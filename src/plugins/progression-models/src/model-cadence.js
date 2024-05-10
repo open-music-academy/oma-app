@@ -2,18 +2,21 @@ import ModelHelper from './model-helper.js';
 
 export default class Cadence {
 
-  static measure = [' | ', ' ', ' | ', ' '];
-  static defaultTransposeValue = [0, 0, 0];
-  static voicesLength = 4;
-  static voices = [[9, 8, 8, 9], [7, 7, 6, 7], [2, 3, 4, 0]];
+  static measure;
+  static defaultTransposeValue;
+  static voicesLength;
+  static voices;
 
-  static getModelVoices(key, octaves, voiceArrangement, isFinal, isBeginning) {
+  static getModelVoices(key, octaves, voiceArrangement, isFinal, begin) {
+    this.init();
     if (isFinal) {
       this.voices[0] = [9, 8, 8, 7];
     }
-    if (isBeginning) {
+    if (begin) {
+      console.log(begin);
       this.voices[2] = [0, 3, 4, 0];
     }    
+    
     const voiceArr = voiceArrangement || [1, 2, 3]
     const localKey = key || 'C';
     const [v1, v2, v3] = octaves || this.defaultTransposeValue;
@@ -43,6 +46,13 @@ export default class Cadence {
       }, []);      
     }
     return abcVoiceArrangement;
+  }
+
+  static init() {
+    this.measure = [' | ', ' ', ' | ', ' '];
+    this.defaultTransposeValue = [0, 0, 0];
+    this.voicesLength = 4;
+    this.voices = [[9, 8, 8, 9], [7, 7, 6, 7], [2, 3, 4, 0]];
   }
 
   static getEmptyStaff() {
