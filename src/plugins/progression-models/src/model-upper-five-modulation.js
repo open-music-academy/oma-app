@@ -1,71 +1,70 @@
 import ModelHelper from './model-helper.js';
 
-export default class UpperFiveModulation {
-
-  static #voices;
-  static #measure;
-  static #defaultTransposeValue;
-  static #voicesLength = 6;
-  static #keys = [{
-    key: 'C',
-    t: 0,
-    accidentals: [
-      ['', '', '', '', '', ''], 
-      ['', '', '', '', '', ''], 
-      ['', '', '', '', '', '']
-    ]
-  },{
-    key: 'Dm',
-    t: 1,
-    accidentals: [
-      ['_', '', '', '', '', ''],
-      ['', '^', '', '', '^', ''],
-      ['', '', '', '', '', '']
-    ]
-  },{
-    key: 'G',
-    t: -3,
-    accidentals: [
-      ['', '', '', '', '', ''],
-      ['', '^', '', '', '^', ''],
-      ['', '', '', '', '', '']
-    ]
-  }];
-
-  static #init() {
-    this.#defaultTransposeValue = [0, 0, 0];
-    this.#measure = [' | ', ' ', ' | ', ' ', ' | ', ' '];
-    this.#voices = [[12, 11, 11, 10, 10, 9], [7, 6, 7, 7, 6, 7], [3, 3, 2, 1, 4, 0]];
+function _getKeyObject(change) {
+  switch (change) {      
+    case 'Dm':
+      return { key: 'Dm', t: 1, accidentals: [['_', '', '', '', '', ''], ['', '^', '', '', '^', ''], ['', '', '', '', '', '']] };
+    case 'G':
+      return { key: 'G', t: -3, accidentals: [['', '', '', '', '', ''], ['', '^', '', '', '^', ''], ['', '', '', '', '', '']] };
+    case 'Gm':
+      return { key: 'Gm', t: -3, accidentals: [['_', '', '', '', '', '_'], ['', '^', '', '', '^', ''], ['', '', '', '', '', '']] };
+    case 'Am':
+      return { key: 'Am', t: -2, accidentals: [['', '', '', '', '', ''], ['', '^', '', '', '^', ''], ['', '', '', '^', '', '']] };
+    default:
+      return { key: 'C', t: 0, accidentals: [['', '', '', '', '', ''], ['', '', '', '', '', ''], ['', '', '', '', '', '']] };
   }
+}
 
-  static getModelVoices(key, octaves, voiceArrangement) {
+const getOptions = (change) => {
+  return {
+    key: change || 'C',  
+    voicesLength: 6,
+    measure: [' | ', ' ', ' | ', ' ', ' | ', ' '],
+    transposeValues: [0, 0, -1],
+    voiceArrangement: [1, 2, 3],
+    isFinal: false,
+    isBegin: false
+  }
+}
 
-    this.#init();
+const getVoices = (upperFifthModulationOptions) => {
 
-    const localKey = key || 'C';
-    const [v1, v2, v3] = octaves && octaves.length ? octaves : this.#defaultTransposeValue;
-    const voiceArr = voiceArrangement && voiceArrangement.length ? voiceArrangement : [1, 2, 3];
+    const voices = [[12, 11, 11, 10, 10, 9], [7, 6, 7, 7, 6, 7], [3, 3, 2, 1, 4, 0]];
+    const options = upperFifthModulationOptions || getOptions();
+    const [v1, v2, v3] = options.transposeValues;
+    const voiceArr = options.voiceArrangement;
+    const keyObject = _getKeyObject(options.key);
 
-    const keyObject = this.#keys.find(elem => elem.key === localKey);
     const abcVoices = ['', '', ''];
-
-    for (let index = 0; index < this.#voicesLength; index += 1) {
+    for (let index = 0; index < options.voicesLength; index += 1) {
       abcVoices[voiceArr[0]-1] += keyObject.accidentals[0][index];
-      abcVoices[voiceArr[0]-1] += ModelHelper.transposeOctave(v1, ModelHelper.validateValue(this.#voices[0][index] + keyObject.t));
-      abcVoices[voiceArr[0]-1] += this.#measure[index];
+      abcVoices[voiceArr[0]-1] += ModelHelper.transposeOctave(v1, ModelHelper.validateValue(voices[0][index] + keyObject.t));
+      abcVoices[voiceArr[0]-1] += options.measure[index];
 
       abcVoices[voiceArr[1]-1] += keyObject.accidentals[1][index];
-      abcVoices[voiceArr[1]-1] += ModelHelper.transposeOctave(v2, ModelHelper.validateValue(this.#voices[1][index] + keyObject.t));
-      abcVoices[voiceArr[1]-1] += this.#measure[index];
+      abcVoices[voiceArr[1]-1] += ModelHelper.transposeOctave(v2, ModelHelper.validateValue(voices[1][index] + keyObject.t));
+      abcVoices[voiceArr[1]-1] += options.measure[index];
       
       abcVoices[voiceArr[2]-1] += keyObject.accidentals[2][index];
-      abcVoices[voiceArr[2]-1] += ModelHelper.transposeOctave(v3, ModelHelper.validateValue(this.#voices[2][index] + keyObject.t));
-      abcVoices[voiceArr[2]-1] += this.#measure[index];  
+      abcVoices[voiceArr[2]-1] += ModelHelper.transposeOctave(v3, ModelHelper.validateValue(voices[2][index] + keyObject.t));
+      abcVoices[voiceArr[2]-1] += options.measure[index];  
     }
     return abcVoices;
   }
 
-  static getEmptyStaff() {
+  const getStaff = () => {
     return ['x | x x | x x | x]', 'x | x x | x x | x]', 'x | x x | x x | x]'];
   }
-}
+
+  const getExample = () => {
+    return ['', '', '']; 
+  }
+
+  const UpperFiveModulation = {
+    getDefaultOptions: getOptions,
+    getVoices: getVoices,
+    getEmptyStaff: getStaff,
+    getMusicWxample: getExample
+  }
+  
+  export default UpperFiveModulation;
