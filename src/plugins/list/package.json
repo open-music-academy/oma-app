@@ -1,7 +1,7 @@
 {
-  "name": "@benewagner/educandu-plugin-list",
-  "version": "1.1.1",
-  "description": "A csv list plugin for educandu",
+  "name": "@educandu/educandu-plugin-example",
+  "version": "0.0.0",
+  "description": "An example plugin for educandu",
   "type": "module",
   "exports": {
     ".": "./dist/index.js",
@@ -11,16 +11,14 @@
     "node": "^20.0.0"
   },
   "keywords": [
-    "educandu",
-    "csv",
-    "list"
+    "educandu"
   ],
   "license": "MIT",
-  "author": "Educandu Team <team@educandu.dev>, Benedikt Wagner <benewagner-npm@gmx.de>",
-  "homepage": "https://github.com/benewagner/educandu-plugin-list",
+  "author": "Educandu Team <team@educandu.dev>",
+  "homepage": "https://github.com/educandu/educandu-plugin-example",
   "repository": {
     "type": "git",
-    "url": "https://github.com/benewagner/educandu-plugin-list"
+    "url": "https://github.com/educandu/educandu-plugin-example"
   },
   "dependencies": {
     "jschardet": "^3.0.0"
@@ -28,7 +26,7 @@
   "devDependencies": {
     "@ant-design/icons": "5.5.1",
     "@educandu/dev-tools": "^14.0.0",
-    "@educandu/educandu": "3.21.0",
+    "@educandu/educandu": "^3.26.0",
     "@educandu/node-jsx-loader": "^4.0.0",
     "@educandu/rooms-auth-lambda": "^6.2.1",
     "@vitest/coverage-v8": "^1.0.2",
@@ -45,7 +43,7 @@
   },
   "peerDependencies": {
     "@ant-design/icons": ">=5.5.1",
-    "@educandu/educandu": ">=3.21.0",
+    "@educandu/educandu": ">=3.26.0",
     "antd": ">=5.21.2",
     "joi": ">=17.11.0",
     "react": ">=18.2.0",
