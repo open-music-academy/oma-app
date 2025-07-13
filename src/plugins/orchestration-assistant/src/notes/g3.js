@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-const img41 = () => (
+const g3 = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width={37.795}
@@ -151,4 +151,4 @@ const img41 = () => (
       />
   </svg>);
 
-export default img41;
+export default g3;
