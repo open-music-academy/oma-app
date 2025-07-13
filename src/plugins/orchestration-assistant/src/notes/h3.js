@@ -6,7 +6,7 @@ const h3 = () => (
     width={37.795}
     height={132.283}
     viewBox="0 0 28.346 99.213"
-    data-name="h3"
+    data-name="h4"
     >
     <path
       d="M0 0h30.337"
@@ -148,30 +148,6 @@ const h3 = () => (
         stroke: 'none',
       }}
       transform="translate(12.078 67.243)"
-      />
-    <path
-      d="M0 0v35.208"
-      style={{
-        fill: 'none',
-        strokeWidth: 0.658038,
-        strokeLinecap: 'butt',
-        strokeLinejoin: 'bevel',
-        strokeDasharray: 'none',
-        stroke: '#000',
-      }}
-      transform="translate(28.082 36.319)"
-      />
-    <path
-      d="M0 0v16.977"
-      style={{
-        fill: 'none',
-        strokeWidth: 0.658038,
-        strokeLinecap: 'butt',
-        strokeLinejoin: 'bevel',
-        strokeDasharray: 'none',
-        stroke: '#000',
-      }}
-      transform="translate(28.082 71.26)"
       />
   </svg>);
 
