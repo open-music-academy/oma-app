@@ -1,20 +1,19 @@
 /* eslint-disable react/jsx-indent */
+import PropTypes from 'prop-types';
 import React, { useState } from 'react';
-import ViolinTable from './violin-table.js';
-import Flageolett from '../images/flageolett.js';
+import FlageolettVioline from '../images/flageolett-violine.js';
+import ViolinFingeringTable from './violin-fingering-table.js';
+import OrchestrationUtilities from '../orchestration-utilities.js';
 
 export default function Violin({ from, to }) {
 
-  console.log(from)
   const [isVisible, setIsVisible] = useState(false);
 
   const onInstrumentClick = () => {
     setIsVisible(!isVisible);
   };
-  //TODO: clip instrument range at the begin, if from is greater than 20
-  const begin = 20 - from;
-  //TODO: clip instrument range at the end, if to is lesser than 50
-  const end = 45 - from;
+
+  const [begin, end] = OrchestrationUtilities.calculateGridColumnsForInstruments(20, 45, from, to);  
   const calculation = `${begin}/${end}`;
 
   const layout = {
@@ -37,12 +36,12 @@ export default function Violin({ from, to }) {
             <p style={layout}><b>Doppelgriffe:</b> Intervalle mit einer leeren Saite (sehr leicht), Sexten (leicht), Quinten, Quarten und Terzen (schwer), Oktave und Einklang (sehr schwer)</p>
             <p style={layout}><b>Flageolett</b></p>
             <div className='instrument-image'>
-              <Flageolett width="80%" />
+              <FlageolettVioline width="80%" />
             </div>            
             <p style={layout}><b>Spielweisen:</b> liegend (détaché), gebunden (legato), nicht gebunden (von non legato bis staccato), akzentuiert (martelé), Bogen hüpfend (spiccato), auf die Saite fallend (ricochet), über dem Griffbrett (flautando), mit der Bogenstange schlagend (col legno), mit der rechten (im Solospiel auch mit der linken) Hand gezupft (pizzicato), glissando (geschliffen), Vibrato / non Vibrato, mit Dämpfer (con sordino)</p>
             <p style={layout}><b>Kombinationen:</b> Streichinstrumente können gut zur Klangverstärkung von (anderen) Streichinstrumenten oktaviert werden (z. B. die Violine I durch Violine II, Viola oder auch Cello in der Unteroktave); hohe Klangverschmelzung mit allen Holzbläsern und dem Horn, geringere Klangverschmelzung mit Trompete, Posaune und Tuba.</p>
             <p style={layout}><b>Grifftechnik:</b> Beispiele für die Basis-Positionen des Dur-Tetrachords, das mit den Fingern 1–4 gespielt wird auf der a&apos;-Saite:</p>
-            <ViolinTable />
+            <ViolinFingeringTable />
             <p style={layout}><b>Schulorchester:</b> Flageolett, Doppel- und Mehrfachgriffe meiden bzw. mit besonderer Vorsicht einsetzen, Umfang nur in Ausnahmefällen über der 3. Lage fordern (d&apos;&apos;&apos;).</p>
             <p style={layout}><b>Literaturbeispiele für eine solistische Violine im Orchestersatz:</b></p>
             <ul style={layout}>
@@ -54,3 +53,13 @@ export default function Violin({ from, to }) {
         : null}
     </div>);
 }
+
+Violin.propTypes = {
+  from: PropTypes.number,
+  to: PropTypes.number
+};
+
+Violin.defaultProps = {
+  from: 1,
+  to: 50
+};
