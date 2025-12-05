@@ -139,16 +139,16 @@ const loadInstrumentsFromNames = names => {
     names.forEach(name => {
       switch (name) {
         case 'tutti':
-          selection.push(...Object.values(collection).map(cloneDeep));
+          selection.push(...Object.values(collection).map(item => cloneDeep(item)));
           break;
         case 'strings':
-          selection.push(...Object.values(strings).map(cloneDeep));
+          selection.push(...Object.values(strings).map(item => cloneDeep(item)));
           break;
         case 'winds':
-          selection.push(...Object.values(winds).map(cloneDeep));
+          selection.push(...Object.values(winds).map(item => cloneDeep(item)));
           break;
         case 'brass':
-          selection.push(...Object.values(brass).map(cloneDeep));
+          selection.push(...Object.values(brass).map(item => cloneDeep(item)));
           break;
         default: {
           const instrument = collection?.[name];
