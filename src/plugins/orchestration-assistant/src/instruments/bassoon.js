@@ -4,7 +4,7 @@ const bassoon = {
   id: 'oap-default-bassoon',
   name: 'bassoon',
   begin: 7,
-  end: 32,
+  end: 31,
   before: false,
   after: false,
   color: colors.wood,
@@ -12,7 +12,7 @@ const bassoon = {
     
 Das Fagott ist ein Blasinstrument aus Holz mit doppeltem Rohrblatt.
 
-**Tonumfang:** B₁–d² (bis f² mit speziellem Doppelrohr)
+**Tonumfang:** B₁–e² (im Orchester selten höher als g¹)
 
 **Notation:** Klingend
 
