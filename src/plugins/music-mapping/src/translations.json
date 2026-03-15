@@ -124,6 +124,10 @@
       "en": "The following questions have no answers assigned:",
       "de": "Folgenden Fragen wurden keine Antworten zugewiesen:"
     },
+    "answersWithoutQuestions": {
+      "en": "The following answers are not assigned to any question:",
+      "de": "Folgende Antworten sind keiner Frage zugewiesen:"
+    },
     "ariaExerciseRegion": {
       "en": "Music mapping exercise. Connect questions on the left with answers on the right.",
       "de": "Musik-Mapping-Übung. Verbinde Fragen links mit Antworten rechts."

@@ -189,7 +189,7 @@ function Card({ elem, mediaNumber, onClick, isSelected }) {
         width={600}
         className="MusicMapping-previewModal"
         >
-        <div style={{ maxHeight: '85vh', overflow: 'auto' }}>
+        <div style={{ maxHeight: '85vh', overflow: 'auto', paddingRight: '1.5rem' }}>
           {text}
         </div>
       </Modal>

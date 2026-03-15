@@ -407,6 +407,15 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
     .filter(el => el.type === 'question' && (!el.answers || el.answers.length === 0))
     .map(el => el.label || el.key);
 
+  const assignedAnswerKeys = new Set(
+    elements
+      .filter(el => el.type === 'question')
+      .flatMap(el => el.answers ?? [])
+  );
+  const answersWithoutQuestions = answers
+    .filter(([key]) => !assignedAnswerKeys.has(key))
+    .map(([, label]) => label || answers.find(([k]) => k)?.[0]);
+
   return (
     <div className='EP_Educandu_Example_Editor'>
       <Form labelAlign='left'>
@@ -419,9 +428,18 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
 
       {questionsWithoutAnswers.length > 0 && (
         <Alert
-          type="warning"
+          type="info"
           showIcon
           message={`${t('questionsWithoutAnswers')} ${questionsWithoutAnswers.join(', ')}`}
+          style={{ marginBottom: '0.75rem', backgroundColor: 'rgba(255, 0, 0, 0.08)', borderColor: 'rgba(255, 0, 0, 0.3)', color: 'rgba(180, 0, 0, 0.85)' }}
+          />
+      )}
+
+      {answersWithoutQuestions.length > 0 && (
+        <Alert
+          type="info"
+          showIcon
+          message={`${t('answersWithoutQuestions')} ${answersWithoutQuestions.join(', ')}`}
           style={{ marginBottom: '0.75rem' }}
           />
       )}

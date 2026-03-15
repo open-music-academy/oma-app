@@ -224,8 +224,10 @@ export default function MusicMappingDisplay({ content }) {
 
   if (!shuffledElements) {return null;}
 
-  const questionCount = shuffledElements.filter(el => el.type === 'question').length;
+  const questions = shuffledElements.filter(el => el.type === 'question');
+  const questionCount = questions.length;
   const isSingleQuestion = questionCount <= 1;
+  const hasQuestionWithoutAnswer = questions.some(el => !el.answers || el.answers.length === 0);
 
   // Build media number map: assign sequential numbers to all audio and video cards
   const mediaNumberMap = new Map();
@@ -282,9 +284,9 @@ export default function MusicMappingDisplay({ content }) {
       </div>
 
       <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1.5rem' }}>
-        <Button disabled={isSingleQuestion} onClick={() => setIsCheck(prev => !prev)}>{t('check')}</Button>
+        <Button disabled={isSingleQuestion || hasQuestionWithoutAnswer} onClick={() => setIsCheck(prev => !prev)}>{t('check')}</Button>
         <Button
-          disabled={isSingleQuestion}
+          disabled={isSingleQuestion || hasQuestionWithoutAnswer}
           onClick={() => {
             arrowIdentifiers.current.clear();
             drawNewArrowRef.current = {};
