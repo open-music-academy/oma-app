@@ -122,6 +122,7 @@
     "@educandu/dev-tools": "^15.1.0",
     "@educandu/node-jsx-loader": "^4.0.0",
     "@educandu/rooms-auth-lambda": "^9.0.0",
+    "@playwright/test": "^1.66.0",
     "@vitest/coverage-v8": "^1.0.4",
     "del": "^7.1.0",
     "eslint": "^8.55.0",
@@ -138,5 +139,10 @@
   "resolutions": {
     "**/gl": "8.0.2"
   },
-  "packageManager": "yarn@1.22.22"
+  "packageManager": "yarn@1.22.22",
+  "scripts": {
+    "e2e": "playwright test -c e2e/playwright.config.js",
+    "e2e:serve": "node e2e/harness/serve.js",
+    "e2e:report": "playwright show-report e2e/.state/report"
+  }
 }

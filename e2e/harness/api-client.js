@@ -1,0 +1,99 @@
+import { promises as fs } from 'node:fs';
+import { APP_URL, SESSION_COOKIE_NAME } from './config.js';
+
+// Minimal HTTP client for the app's JSON API with a session cookie, used for seeding test data
+// and for creating the logged-in browser states of the fixture users.
+export class ApiClient {
+  constructor(baseUrl = APP_URL) {
+    this.baseUrl = baseUrl;
+    this.cookies = new Map();
+  }
+
+  async request(method, path, { json, body, headers = {}, expectedStatus } = {}) {
+    const finalHeaders = { ...headers };
+    if (this.cookies.size) {
+      finalHeaders.cookie = [...this.cookies].map(([name, value]) => `${name}=${value}`).join('; ');
+    }
+
+    let finalBody = body;
+    if (typeof json !== 'undefined') {
+      finalHeaders['content-type'] = 'application/json';
+      finalBody = JSON.stringify(json);
+    }
+
+    const res = await fetch(new URL(path, this.baseUrl), { method, headers: finalHeaders, body: finalBody, redirect: 'manual' });
+
+    for (const setCookie of res.headers.getSetCookie()) {
+      const [nameValue] = setCookie.split(';');
+      const separatorIndex = nameValue.indexOf('=');
+      this.cookies.set(nameValue.slice(0, separatorIndex).trim(), nameValue.slice(separatorIndex + 1).trim());
+    }
+
+    const text = await res.text();
+    let data = text;
+    try {
+      data = text ? JSON.parse(text) : null;
+    } catch {
+      // not JSON
+    }
+
+    const isExpected = expectedStatus ? [].concat(expectedStatus).includes(res.status) : res.ok;
+    if (!isExpected) {
+      throw new Error(`${method} ${path} returned ${res.status}: ${text.slice(0, 500)}`);
+    }
+
+    return data;
+  }
+
+  get(path, options) {
+    return this.request('GET', path, options);
+  }
+
+  post(path, json, options = {}) {
+    return this.request('POST', path, { ...options, json });
+  }
+
+  patch(path, json, options = {}) {
+    return this.request('PATCH', path, { ...options, json });
+  }
+
+  put(path, json, options = {}) {
+    return this.request('PUT', path, { ...options, json });
+  }
+
+  delete(path, json, options = {}) {
+    return this.request('DELETE', path, { ...options, json });
+  }
+
+  async login({ email, password }) {
+    const data = await this.post('/api/v1/users/login', { email, password, connectExternalAccount: false }, { expectedStatus: [200, 201] });
+    if (!data?.user) {
+      throw new Error(`Login failed for ${email}`);
+    }
+    this.user = data.user;
+    return data.user;
+  }
+
+  async saveStorageState(file) {
+    const sessionId = this.cookies.get(SESSION_COOKIE_NAME);
+    if (!sessionId) {
+      throw new Error('No session cookie to save; log in first');
+    }
+    const state = {
+      cookies: [
+        {
+          name: SESSION_COOKIE_NAME,
+          value: sessionId,
+          domain: 'localhost',
+          path: '/',
+          expires: -1,
+          httpOnly: true,
+          secure: false,
+          sameSite: 'Lax'
+        }
+      ],
+      origins: []
+    };
+    await fs.writeFile(file, JSON.stringify(state, null, 2));
+  }
+}
