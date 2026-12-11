@@ -1,0 +1,15 @@
+name: Start MongoDB
+description: Creates the "mongo" container that the gulp tasks reuse, with a higher open-files limit
+runs:
+  using: composite
+  steps:
+    # With Docker's default limit of 1024 open files, MongoDB crashes under the test suite.
+    - name: Start MongoDB
+      shell: bash
+      run: |
+        docker run -d --name mongo --ulimit nofile=64000:64000 -p 27017:27017 \
+          -e MONGODB_ROOT_USER="root" -e MONGODB_ROOT_PASSWORD="rootpw" \
+          -e MONGODB_ADVERTISED_HOSTNAME="localhost" \
+          -e MONGODB_REPLICA_SET_KEY="educandurs" -e MONGODB_REPLICA_SET_NAME="educandurs" \
+          -e MONGODB_REPLICA_SET_MODE="primary" \
+          educandu/mongo:8.0.0

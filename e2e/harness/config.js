@@ -14,6 +14,11 @@ export const repoDir = path.resolve(e2eDir, '..');
 export const workspaceDir = path.resolve(repoDir, '..');
 export const stateDir = path.resolve(e2eDir, '.state');
 
+// Server and browser must use the same timezone. The app renders dates on the server and again in
+// the browser; with different timezones (a CI runner in UTC, the browser in Berlin) the texts differ
+// and React reports hydration errors.
+export const TIMEZONE = 'Europe/Berlin';
+
 export const APP_PORT = 3100;
 export const CDN_PROXY_PORT = 10100;
 export const APP_URL = `http://localhost:${APP_PORT}`;
@@ -53,6 +58,7 @@ export const INITIAL_ADMIN = {
 export function getAppEnv() {
   return {
     NODE_ENV: 'production',
+    TZ: TIMEZONE,
     OMA_PORT: String(APP_PORT),
     OMA_APP_ROOT_URL: APP_URL,
     OMA_WEB_CONNECTION_STRING: DB_URL,

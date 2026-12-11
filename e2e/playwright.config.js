@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import { APP_URL } from './harness/config.js';
+import { APP_URL, TIMEZONE } from './harness/config.js';
 
 const chromium = {
   ...devices['Desktop Chrome'],
@@ -38,7 +38,7 @@ export default defineConfig({
   use: {
     baseURL: APP_URL,
     locale: 'en-US',
-    timezoneId: 'Europe/Berlin',
+    timezoneId: TIMEZONE,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'off'

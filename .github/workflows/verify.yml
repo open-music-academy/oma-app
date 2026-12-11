@@ -1,45 +1,83 @@
 name: Verify
+# Lint, test and build only. Nothing is published or deployed from this repository before the cutover
+# (decision D-021); "gulp verifyWorkflows" fails the run if a workflow or action tries to.
+# The four jobs run in parallel. oma-app is checked out to ./oma-app, because the e2e job needs the
+# frozen oma-web next to it; the shared steps are in .github/actions/.
 on:
   push:
     branches:
       - '**'
+env:
+  NODE_ENV: development
+defaults:
+  run:
+    working-directory: oma-app
 jobs:
-  verify:
+  lint:
     runs-on: ubuntu-24.04
-    env:
-      NODE_ENV: development
-    services:
-      mongo:
-        image: educandu/mongo:8.0.0
-        ports:
-          - 27017:27017
-        env:
-          MONGODB_ROOT_USER: root
-          MONGODB_ROOT_PASSWORD: rootpw
-          MONGODB_REPLICA_SET_KEY: educandurs
-          MONGODB_REPLICA_SET_NAME: educandurs
-          MONGODB_REPLICA_SET_MODE: primary
+    timeout-minutes: 15
     steps:
       - name: Checkout code
         uses: actions/checkout@v4.2.1
         with:
-          fetch-depth: 0
-      - name: Install node
-        uses: actions/setup-node@v6.0.0
-        with:
-          node-version: "20.17.0"
-          cache: "yarn"
-      - name: Install node modules
-        run: yarn install --non-interactive --check-files --frozen-lockfile
+          path: oma-app
+      - name: Set up
+        uses: ./oma-app/.github/actions/setup
+      - name: Check workflows
+        run: ./node_modules/.bin/gulp verifyWorkflows
       - name: Lint
         run: ./node_modules/.bin/gulp lint
-      - name: Test
+
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4.2.1
+        with:
+          path: oma-app
+      - name: Start MongoDB
+        uses: ./oma-app/.github/actions/start-mongo
+      - name: Set up
+        uses: ./oma-app/.github/actions/setup
+      - name: Unit tests
         run: ./node_modules/.bin/gulp test
+
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4.2.1
+        with:
+          path: oma-app
+      - name: Set up
+        uses: ./oma-app/.github/actions/setup
       - name: Build
         run: ./node_modules/.bin/gulp build
-      - name: Codecov
-        uses: codecov/codecov-action@v4.6.0
+
+  e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4.2.1
         with:
-          files: ./coverage/coverage-final.json
-        env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+          path: oma-app
+      - name: Start MongoDB
+        uses: ./oma-app/.github/actions/start-mongo
+      - name: Set up
+        uses: ./oma-app/.github/actions/setup
+        with:
+          with-oma-web: 'true'
+      - name: Install Chromium for Playwright
+        run: node node_modules/@playwright/test/cli.js install --with-deps chromium
+      - name: E2E tests
+        run: ./node_modules/.bin/gulp e2e
+      - name: Upload e2e report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          name: e2e-report
+          path: oma-app/e2e/.state/report
+          retention-days: 14
