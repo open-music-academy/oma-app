@@ -27,11 +27,71 @@ export async function waitForHydration(page) {
   });
 }
 
+// Runs in every page and frame before the app's scripts. Until React has hydrated the page, the
+// page ignores pointer events. Playwright treats such elements as not yet clickable and waits, so a
+// click after a navigation the app starts itself (login redirect, popup) is not lost (issue I-002).
+// Pages without the app root (iframes, files) are released at DOMContentLoaded.
+function guardUntilHydrated() {
+  const style = document.createElement('style');
+  style.textContent = 'html { pointer-events: none !important; }';
+  const isHydrated = () => {
+    const root = document.getElementById('root');
+    return !!root && Object.keys(root).some(key => key.startsWith('__reactContainer$'));
+  };
+  const attach = () => {
+    if (!style.isConnected && document.documentElement) {
+      document.documentElement.append(style);
+    }
+  };
+  let timer = null;
+  const release = () => {
+    clearInterval(timer);
+    style.remove();
+  };
+  attach();
+  timer = setInterval(() => {
+    attach();
+    if (isHydrated()) {
+      release();
+    }
+  }, 20);
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!document.getElementById('root')) {
+      release();
+    }
+  });
+}
+
+// Page loads through goto() and reload() wait for hydration, so tests can interact right away.
+function waitForHydrationOnLoad(page) {
+  for (const method of ['goto', 'reload']) {
+    const original = page[method].bind(page);
+    page[method] = async (...args) => {
+      const response = await original(...args);
+      await waitForHydration(page);
+      return response;
+    };
+  }
+  return page;
+}
+
+// A page in another browser context (a second user, an anonymous visitor) that waits for hydration
+// like the test's own page. Use it instead of context.newPage().
+export async function newPageIn(context) {
+  await context.addInitScript(guardUntilHydrated);
+  return waitForHydrationOnLoad(await context.newPage());
+}
+
 const isOwnOrigin = requestUrl => requestUrl.startsWith(APP_URL) || requestUrl.startsWith(CDN_PROXY_URL);
 
 export const test = base.extend({
   // Messages that a single test expects (for example a deliberate 403), as strings or regular expressions.
   allowedErrors: [[], { option: true }],
+
+  context: async ({ context }, use) => {
+    await context.addInitScript(guardUntilHydrated);
+    await use(context);
+  },
 
   page: async ({ page, allowedErrors }, use, testInfo) => {
     const problems = [];
@@ -63,15 +123,7 @@ export const test = base.extend({
       }
     });
 
-    // Page loads through goto() and reload() wait for hydration, so tests can interact right away.
-    for (const method of ['goto', 'reload']) {
-      const original = page[method].bind(page);
-      page[method] = async (...args) => {
-        const response = await original(...args);
-        await waitForHydration(page);
-        return response;
-      };
-    }
+    waitForHydrationOnLoad(page);
 
     await use(page);
 

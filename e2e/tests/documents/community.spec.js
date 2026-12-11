@@ -1,4 +1,4 @@
-import { test, expect, authStateOf, getFixture } from '../../support/test.js';
+import { test, expect, authStateOf, getFixture, newPageIn } from '../../support/test.js';
 import { apiClientFor, createUser, signIn, uniqueSuffix } from '../../support/actors.js';
 import { dashboardUrl, docUrl } from '../../support/urls.js';
 import { createRoom } from '../../support/rooms.js';
@@ -44,7 +44,7 @@ test.describe('Comments', () => {
     await expect(page.getByRole('paragraph').filter({ hasText: 'The cadence example could use a figure.' })).toBeVisible();
 
     const otherContext = await browser.newContext({ storageState: authStateOf('editor') });
-    const otherPage = await otherContext.newPage();
+    const otherPage = await newPageIn(otherContext);
     await otherPage.goto(`${docUrl(doc)}?view=comments`);
     await expect(otherPage.getByText(topic)).toBeVisible();
     await expect(otherPage.getByRole('paragraph').filter({ hasText: 'The cadence example could use a figure.' })).toBeVisible();

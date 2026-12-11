@@ -1,4 +1,4 @@
-import { test, expect, authStateOf, getFixture } from '../../support/test.js';
+import { test, expect, authStateOf, getFixture, newPageIn } from '../../support/test.js';
 import { withDatabase } from '../../harness/reset.js';
 import { chooseSelectOption, createPublicDocument } from '../../support/documents.js';
 import { adminUrl, docUrl, searchUrl } from '../../support/urls.js';
@@ -43,7 +43,7 @@ test.describe('Global settings', () => {
     await panel.getByText('warning', { exact: true }).click();
     await saveSettings(page);
 
-    const visitor = await (await browser.newContext({ storageState: ANONYMOUS })).newPage();
+    const visitor = await newPageIn(await browser.newContext({ storageState: ANONYMOUS }));
     await visitor.goto('/');
     const announcement = visitor.getByRole('alert').filter({ hasText: text });
     await expect(announcement).toBeVisible();
@@ -65,7 +65,7 @@ test.describe('Global settings', () => {
     await chooseSelectOption(page, page.locator('.ant-collapse-item-active'), tag, tag);
     await saveSettings(page);
 
-    const visitor = await (await browser.newContext({ storageState: ANONYMOUS })).newPage();
+    const visitor = await newPageIn(await browser.newContext({ storageState: ANONYMOUS }));
     await visitor.goto('/');
     await visitor.getByText(tag, { exact: true }).click();
     await expect(visitor).toHaveURL(new RegExp(`/search\\?.*${tag}`));
@@ -89,7 +89,7 @@ test.describe('Global settings', () => {
     await page.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option').filter({ hasText: title }).first().click();
     await saveSettings(page);
 
-    const visitor = await (await browser.newContext({ storageState: ANONYMOUS })).newPage();
+    const visitor = await newPageIn(await browser.newContext({ storageState: ANONYMOUS }));
     await visitor.goto(searchUrl('e2e'));
     await visitor.getByRole('contentinfo').getByRole('link', { name: linkTitle }).click();
     await expect(visitor).toHaveURL(new RegExp(`/docs/${doc._id}`));
@@ -136,7 +136,7 @@ test.describe('Statistics', () => {
 
   test('regular users cannot open the statistics page', async ({ browser }) => {
     const context = await browser.newContext({ storageState: authStateOf('user') });
-    const page = await context.newPage();
+    const page = await newPageIn(context);
     await page.goto('/statistics');
     await expect(page.getByText('Page access not allowed')).toBeVisible();
     await expect(page.getByRole('tab', { name: 'Search requests' })).toHaveCount(0);

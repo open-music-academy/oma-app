@@ -1,4 +1,4 @@
-import { test, expect, authStateOf, getFixture } from '../../support/test.js';
+import { test, expect, authStateOf, getFixture, newPageIn } from '../../support/test.js';
 import { apiClientFor, uniqueSuffix } from '../../support/actors.js';
 import { docEditUrl, docUrl } from '../../support/urls.js';
 import {
@@ -95,7 +95,7 @@ test.describe('Protection, verification and review', () => {
 
     // A user without the maintainer role can no longer edit it.
     const userContext = await browser.newContext({ storageState: authStateOf('user') });
-    const userPage = await userContext.newPage();
+    const userPage = await newPageIn(userContext);
     await userPage.goto(docUrl(doc));
     await expect(await findDocumentAction(userPage, 'This document cannot be edited because it is protected')).toBeDisabled();
     await userContext.close();
@@ -106,14 +106,14 @@ test.describe('Protection, verification and review', () => {
 
   test('allowed editors may edit a protected document', async ({ browser }) => {
     const userContext = await browser.newContext({ storageState: authStateOf('user') });
-    const userPage = await userContext.newPage();
+    const userPage = await newPageIn(userContext);
     await userPage.goto(docUrl(documents.allowedEditors));
     await clickButtonWithTooltip(userPage, userPage.locator('.DocumentPage-actionsPanelWrapper .ant-float-btn'), 'Edit document');
     await expect(editModeHeader(userPage).getByRole('button', { name: 'Save changes' })).toBeVisible();
     await userContext.close();
 
     const otherContext = await browser.newContext({ storageState: authStateOf('accreditedAuthor') });
-    const otherPage = await otherContext.newPage();
+    const otherPage = await newPageIn(otherContext);
     await otherPage.goto(docUrl(documents.allowedEditors));
     await expect(await findDocumentAction(otherPage, 'This document cannot be edited because it is protected')).toBeDisabled();
     await otherContext.close();
@@ -148,7 +148,7 @@ test.describe('Archiving', () => {
 
     // Contexts from browser.newContext() inherit the storage state of test.use(), so it is reset here.
     const anonymous = await browser.newContext({ storageState: { cookies: [], origins: [] } });
-    const anonymousPage = await anonymous.newPage();
+    const anonymousPage = await newPageIn(anonymous);
     await anonymousPage.goto(docUrl(doc));
     await expect(anonymousPage).toHaveURL(new RegExp(docUrl(documents.harmony)));
 
