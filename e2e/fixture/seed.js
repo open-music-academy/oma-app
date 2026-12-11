@@ -104,7 +104,16 @@ export async function seed({ log }) {
         tags: item.tags
       }
     });
-    ctx.media[item.key] = { _id: created._id, name: created.name, url: created.url, contentType: created.contentType, tags: item.tags, description: item.description };
+    // Documents refer to media by portable URL (cdn://...), like content created in the app does.
+    ctx.media[item.key] = {
+      _id: created._id,
+      name: created.name,
+      url: created.url,
+      portableUrl: `cdn://media-library/${created.name}`,
+      contentType: created.contentType,
+      tags: item.tags,
+      description: item.description
+    };
   }
   log(`Uploaded ${MEDIA_LIBRARY_FILES.length} media library items`);
 
@@ -147,7 +156,7 @@ export async function seed({ log }) {
         const overview = await uploadFile(owner, `/api/v1/room-media/${created._id}`, item);
         const baseName = path.parse(item.file).name;
         const uploaded = overview.roomStorage.roomMediaItems.find(mediaItem => mediaItem.name.startsWith(baseName));
-        ctx.roomMedia.private[item.key] = { _id: uploaded._id, name: uploaded.name, url: uploaded.url };
+        ctx.roomMedia.private[item.key] = { _id: uploaded._id, name: uploaded.name, url: uploaded.url, portableUrl: `cdn://room-media/${created._id}/${uploaded.name}` };
       }
     }
   }

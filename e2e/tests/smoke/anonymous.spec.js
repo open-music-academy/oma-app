@@ -70,11 +70,12 @@ test.describe('Smoke: public pages for anonymous visitors', () => {
     await expect(page.locator(`img[src*="${media.image.name}"]`).first()).toBeVisible();
   });
 
+  // Other tests create documents as the fixture editor; the fixture user only has its own document.
   test('user profile lists the created documents', async ({ page }) => {
-    await page.goto(userProfileUrl(users.editor));
-    await expect(page.getByText(users.editor.displayName).first()).toBeVisible();
+    await page.goto(userProfileUrl(users.user));
+    await expect(page.getByText(users.user.displayName).first()).toBeVisible();
     await expect(page.getByText('Created documents')).toBeVisible();
-    await expect(page.getByText('E2E Basics of Harmony')).toBeVisible();
+    await expect(page.getByText('E2E Rhythmusübungen')).toBeVisible();
   });
 
   test('login page shows the form', async ({ page }) => {

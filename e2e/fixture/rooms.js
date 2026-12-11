@@ -53,7 +53,7 @@ export function getRoomDocuments(ctx) {
         tags: ['e2e', 'room'],
         sections: [
           markdown('room-lesson-intro', '# Room lesson\n\nOnly members of the room can read this.'),
-          image('room-lesson-image', ctx.roomMedia.private.image.url, { copyrightNotice: 'E2E room image, CC0' })
+          image('room-lesson-image', ctx.roomMedia.private.image.portableUrl, { copyrightNotice: 'E2E room image, CC0' })
         ]
       }
     },
@@ -89,7 +89,7 @@ export function getRoomDocuments(ctx) {
           selectField('homework-select', 'Which chord is a dominant seventh chord?', ['G7', 'Cmaj7', 'Am']),
           selectField('homework-multi-select', 'Which intervals are perfect?', ['Fourth', 'Fifth', 'Third'], { mode: 'multiSelection' }),
           fileUploadField('homework-upload', 'Upload your analysis'),
-          whiteboard('homework-whiteboard', 'Mark the cadence in the image', ctx.roomMedia.private.image.url),
+          whiteboard('homework-whiteboard', 'Mark the cadence in the image', ctx.roomMedia.private.image.portableUrl),
           chartsVoting('homework-voting', 'Class vote', [{ text: 'Which era do you prefer?', options: ['Baroque', 'Classical', 'Romantic'] }])
         ]
       }

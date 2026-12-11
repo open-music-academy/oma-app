@@ -2,14 +2,15 @@ import { promises as fs } from 'node:fs';
 import { getTarget } from './targets.js';
 import { seed } from '../fixture/seed.js';
 import { resetBucket, resetDatabase } from './reset.js';
-import { startProcess, waitForUrl } from './processes.js';
-import { APP_URL, CDN_PROXY_URL, getAppEnv, getCdnProxyEnv, stateDir } from './config.js';
+import { assertPortIsFree, startProcess, waitForUrl } from './processes.js';
+import { APP_PORT, APP_URL, CDN_PROXY_PORT, CDN_PROXY_URL, getAppEnv, getCdnProxyEnv, stateDir } from './config.js';
 
 // Brings up the complete test environment: production build of the target, empty database and bucket,
 // CDN proxy and app, then the fixture data. Returns a function that stops the processes again.
 export async function startEnvironment({ log = console.log } = {}) {
   const target = getTarget();
   await fs.mkdir(stateDir, { recursive: true });
+  await Promise.all([assertPortIsFree(APP_PORT), assertPortIsFree(CDN_PROXY_PORT)]);
 
   await target.ensureBuild({ log });
 

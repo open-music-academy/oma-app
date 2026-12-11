@@ -24,7 +24,7 @@ export function getPublicDocuments(ctx) {
         tags: ['e2e', 'harmony', 'cadence'],
         sections: [
           markdown('harmony-intro', '# Triads\n\nA triad consists of a root, a third and a fifth. This text is part of the E2E fixture.'),
-          image('harmony-image', ctx.media.image.url),
+          image('harmony-image', ctx.media.image.portableUrl),
           markdown('harmony-cadence', '## Cadences\n\nThe authentic cadence leads from the dominant to the tonic.')
         ]
       }

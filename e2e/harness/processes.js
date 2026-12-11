@@ -1,3 +1,4 @@
+import net from 'node:net';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { createWriteStream, mkdirSync } from 'node:fs';
@@ -90,4 +91,15 @@ export async function waitForUrl(url, { process: proc, timeoutMs = 120000, isRea
     });
   }
   throw new Error(`Timed out after ${timeoutMs} ms waiting for ${url}${proc ? `. See ${proc.logFile}` : ''}`);
+}
+
+// Fails early when a port is taken, for example by a test environment that was not shut down.
+// Otherwise the tests would silently run against the old processes.
+export function assertPortIsFree(port) {
+  return new Promise((resolve, reject) => {
+    const server = net.createServer();
+    server.once('error', () => reject(new Error(`Port ${port} is in use. Stop the process listening on it (e.g. a previous "yarn e2e:serve").`)));
+    server.once('listening', () => server.close(() => resolve()));
+    server.listen(port, '127.0.0.1');
+  });
 }

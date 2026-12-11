@@ -116,6 +116,7 @@ test.describe('Smoke: pages for an administrator', () => {
   test('content management page lists documents', async ({ page }) => {
     await page.goto('/content-management');
     await expect(page.getByText('Content management').first()).toBeVisible();
+    await page.getByRole('textbox', { name: 'Filter by document title or contributor display name' }).fill('E2E Basics of Harmony');
     await expect(page.getByRole('link', { name: 'E2E Basics of Harmony' })).toBeVisible();
   });
 
