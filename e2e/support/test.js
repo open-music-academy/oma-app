@@ -18,6 +18,15 @@ export function authStateOf(userKey) {
   return path.resolve(authDir, `${userKey}.json`);
 }
 
+// The app renders pages on the server and hydrates them in the browser. Clicks before hydrateRoot()
+// is called get lost; after that React replays them, so waiting for the root container is enough.
+export async function waitForHydration(page) {
+  await page.waitForFunction(() => {
+    const root = document.getElementById('root');
+    return !!root && Object.keys(root).some(key => key.startsWith('__reactContainer$'));
+  });
+}
+
 const isOwnOrigin = requestUrl => requestUrl.startsWith(APP_URL) || requestUrl.startsWith(CDN_PROXY_URL);
 
 export const test = base.extend({
@@ -53,6 +62,16 @@ export const test = base.extend({
         }
       }
     });
+
+    // Page loads through goto() and reload() wait for hydration, so tests can interact right away.
+    for (const method of ['goto', 'reload']) {
+      const original = page[method].bind(page);
+      page[method] = async (...args) => {
+        const response = await original(...args);
+        await waitForHydration(page);
+        return response;
+      };
+    }
 
     await use(page);
 

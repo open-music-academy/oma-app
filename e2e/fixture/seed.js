@@ -22,7 +22,8 @@ export const CATEGORIES = [
   }
 ];
 
-function buildUserRecord(user, passwordHash) {
+// User document as the app stores it for a verified, active account.
+export function buildUserRecord(user, passwordHash) {
   return {
     _id: user._id,
     email: user.email,

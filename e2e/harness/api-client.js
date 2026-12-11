@@ -74,12 +74,13 @@ export class ApiClient {
     return data.user;
   }
 
-  async saveStorageState(file) {
+  // Playwright storage state with the session of this client, for browser contexts.
+  getStorageState() {
     const sessionId = this.cookies.get(SESSION_COOKIE_NAME);
     if (!sessionId) {
-      throw new Error('No session cookie to save; log in first');
+      throw new Error('No session cookie; log in first');
     }
-    const state = {
+    return {
       cookies: [
         {
           name: SESSION_COOKIE_NAME,
@@ -94,6 +95,9 @@ export class ApiClient {
       ],
       origins: []
     };
-    await fs.writeFile(file, JSON.stringify(state, null, 2));
+  }
+
+  async saveStorageState(file) {
+    await fs.writeFile(file, JSON.stringify(this.getStorageState(), null, 2));
   }
 }
