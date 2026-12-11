@@ -1,7 +1,5 @@
 # educandu
 
-[![codecov](https://codecov.io/gh/educandu/educandu/branch/main/graph/badge.svg)](https://codecov.io/gh/educandu/educandu)
-
 The educandu framework
 
 ## Prerequisites

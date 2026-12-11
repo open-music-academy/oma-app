@@ -53,6 +53,15 @@ Everything the suite produces goes to `e2e/.state/` (git-ignored): the fixture s
 states, test results with traces and screenshots of failures, and the HTML report. The screenshot
 baseline is kept separately in `e2e/.baseline/` (git-ignored).
 
+## CI
+
+The `Verify` workflow ([.github/workflows/verify.yml](../.github/workflows/verify.yml)) runs on
+every push to any branch: lint, unit tests, build, then `gulp e2e`. It checks out `oma-web` next
+to `oma-app` at a pinned commit, creates the `mongo` container with a higher open-files limit and
+installs Chromium. The HTML report of every run is attached to the workflow run as the
+`e2e-report` artifact (kept 14 days). The screenshot comparison does not run in CI, because its
+baseline is local (D-020).
+
 ## What a run does
 
 1. **Build** (`harness/targets.js`). Creates a production build of `oma-web` (JS and CSS only),

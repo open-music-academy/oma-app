@@ -1,4 +1,6 @@
 name: Verify
+# Lint, test and build only. Nothing is published or deployed from this repository before the cutover
+# (decision D-021); "gulp verifyWorkflows" fails the run if a workflow tries to.
 on:
   push:
     branches:
@@ -6,40 +8,65 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: oma-app
     env:
       NODE_ENV: development
-    services:
-      mongo:
-        image: educandu/mongo:8.0.0
-        ports:
-          - 27017:27017
-        env:
-          MONGODB_ROOT_USER: root
-          MONGODB_ROOT_PASSWORD: rootpw
-          MONGODB_REPLICA_SET_KEY: educandurs
-          MONGODB_REPLICA_SET_NAME: educandurs
-          MONGODB_REPLICA_SET_MODE: primary
     steps:
       - name: Checkout code
         uses: actions/checkout@v4.2.1
         with:
+          path: oma-app
           fetch-depth: 0
+      # Until the consolidation, the e2e suite tests the frozen oma-web, which must sit next to
+      # oma-app (see e2e/harness/targets.js). The commit is pinned so the target cannot change.
+      - name: Checkout oma-web (e2e target)
+        uses: actions/checkout@v4.2.1
+        with:
+          repository: open-music-academy/oma-web
+          ref: 7e04495b9627195e6eafb6e9e4a79d6ed5cabff1
+          path: oma-web
       - name: Install node
         uses: actions/setup-node@v6.0.0
         with:
-          node-version: "20.17.0"
+          node-version-file: oma-app/.node-version
           cache: "yarn"
+          cache-dependency-path: |
+            oma-app/yarn.lock
+            oma-web/yarn.lock
       - name: Install node modules
         run: yarn install --non-interactive --check-files --frozen-lockfile
+      - name: Install node modules of oma-web
+        working-directory: oma-web
+        run: yarn install --non-interactive --check-files --frozen-lockfile --production=false
+      - name: Check workflows
+        run: ./node_modules/.bin/gulp verifyWorkflows
+      # The gulp tasks reuse an existing "mongo" container. Creating it here sets the open-files limit;
+      # with Docker's default of 1024, MongoDB crashes under the test suite.
+      - name: Start MongoDB
+        run: |
+          docker run -d --name mongo --ulimit nofile=64000:64000 -p 27017:27017 \
+            -e MONGODB_ROOT_USER="root" -e MONGODB_ROOT_PASSWORD="rootpw" \
+            -e MONGODB_ADVERTISED_HOSTNAME="localhost" \
+            -e MONGODB_REPLICA_SET_KEY="educandurs" -e MONGODB_REPLICA_SET_NAME="educandurs" \
+            -e MONGODB_REPLICA_SET_MODE="primary" \
+            educandu/mongo:8.0.0
       - name: Lint
         run: ./node_modules/.bin/gulp lint
       - name: Test
         run: ./node_modules/.bin/gulp test
       - name: Build
         run: ./node_modules/.bin/gulp build
-      - name: Codecov
-        uses: codecov/codecov-action@v4.6.0
+      - name: Install Chromium for Playwright
+        run: node node_modules/@playwright/test/cli.js install --with-deps chromium
+      - name: E2E tests
+        run: ./node_modules/.bin/gulp e2e
+      - name: Upload e2e report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4.6.2
         with:
-          files: ./coverage/coverage-final.json
-        env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+          name: e2e-report
+          path: oma-app/e2e/.state/report
+          retention-days: 14

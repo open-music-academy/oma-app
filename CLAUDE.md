@@ -142,9 +142,14 @@ The suite in `e2e/` is the safety net for the modernization; read [e2e/README.md
 - Run from the repo root with the pinned Node: `gulp e2e [--spec path] [--grep title]`. It starts the Docker services and its own environment (ports 3100/10100, database `e2e-educandu-db`, bucket `e2e-educandu-cdn`). Other tasks: `e2eUi` (Playwright UI mode), `e2eDebug` (Inspector), `e2eServe`, `e2eReport`, and `e2eGallery` / `e2eGalleryUpdate` (screenshot comparison with a local baseline taken from `oma-web`; run it after changes that can affect rendering).
 - While iterating: `gulp e2eServe` in one terminal, `gulp e2e --external …` in another.
 - The project uses gulp tasks only, no `package.json` scripts.
+- CI (`.github/workflows/verify.yml`) runs lint, unit tests, build and `gulp e2e` on every push.
 - Today the suite tests the frozen `oma-web` checkout next to this repo (`E2E_TARGET`, see `e2e/harness/targets.js`).
 - Tests create their own data with the helpers in `e2e/support/`; the fixture is read-only. Selectors use roles, labels and text.
 - A behavior change in the app that breaks a test needs a deliberate decision: fix the app, or change the test and say why in the commit.
+
+### GitHub workflows
+
+Workflows may only lint, test and build. Nothing is published or deployed from this repository until the cutover: no npm publish, Docker push, releases or deployments, also not when workflows come in with imported repositories (decision D-021). `gulp verifyWorkflows` enforces this in CI. The package is marked `private`.
 
 ### Build System
 

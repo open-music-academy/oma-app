@@ -8,10 +8,6 @@ import { promises as fs } from 'node:fs';
 import { spawn } from 'node:child_process';
 import {
   cliArgs,
-  createGithubRelease,
-  createLabelInJiraIssues,
-  createReleaseNotesFromCurrentTag,
-  ensureIsValidSemverTag,
   esbuild,
   eslint,
   getEnvAsString,
@@ -316,40 +312,41 @@ export async function migrate() {
   });
 }
 
-export function verifySemverTag(done) {
-  ensureIsValidSemverTag(cliArgs.tag);
-  done();
-}
-
-export async function release() {
-  const { currentTag, releaseNotes, jiraIssueKeys } = await createReleaseNotesFromCurrentTag({
-    jiraBaseUrl: cliArgs.jiraBaseUrl,
-    jiraProjectKeys: cliArgs.jiraProjectKeys.split(',')
-  });
-
-  await createGithubRelease({
-    githubToken: cliArgs.githubToken,
-    currentTag,
-    releaseNotes,
-    files: []
-  });
-
-  await createLabelInJiraIssues({
-    jiraBaseUrl: cliArgs.jiraBaseUrl,
-    jiraUser: cliArgs.jiraUser,
-    jiraApiKey: cliArgs.jiraApiKey,
-    jiraIssueKeys,
-    label: currentTag
-  });
-}
-
 export const up = gulp.parallel(mongoUp, minioUp, maildevUp);
 
 export const down = gulp.parallel(mongoDown, minioDown, maildevDown);
 
 export const serve = gulp.series(clean, gulp.parallel(up, build), buildTestApp, startServer);
 
-export const verify = gulp.series(lint, test, build);
+// Nothing gets published or deployed before the cutover: GitHub workflows may only lint, test and build.
+// This check catches publishing steps that come in with imported repositories (decision D-021).
+const FORBIDDEN_WORKFLOW_PATTERNS = [
+  /\b(npm|yarn|pnpm) publish\b/,
+  /\bdocker push\b/,
+  /^\s*push:\s*true\b/m,
+  /docker\/login-action/,
+  /id-token:\s*write/,
+  /codecov/i
+];
+
+export async function verifyWorkflows() {
+  const workflowDir = '.github/workflows';
+  const fileNames = await fs.readdir(workflowDir);
+  const violations = [];
+  for (const fileName of fileNames) {
+    const content = await fs.readFile(`${workflowDir}/${fileName}`, 'utf8');
+    for (const pattern of FORBIDDEN_WORKFLOW_PATTERNS) {
+      if (pattern.test(content)) {
+        violations.push(`${workflowDir}/${fileName}: ${pattern}`);
+      }
+    }
+  }
+  if (violations.length) {
+    throw new Error(`Workflows must not publish or deploy anything (D-021):\n${violations.join('\n')}`);
+  }
+}
+
+export const verify = gulp.series(verifyWorkflows, lint, test, build);
 
 // End-to-end tests (Playwright), see e2e/README.md. Arguments for all e2e tasks:
 //   --spec <path>   only test files whose path matches (e.g. --spec rooms), can be repeated
