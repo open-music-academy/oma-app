@@ -7,6 +7,8 @@ const chromium = {
   launchOptions: { args: ['--host-resolver-rules=MAP localhost 127.0.0.1'] }
 };
 
+const GLOBAL_SETTINGS_TESTS = '**/global-settings.spec.js';
+
 // The screenshot gallery (gallery/) only runs on request: `gulp e2eGallery` compares with the
 // baseline in e2e/.baseline/gallery/ (git-ignored), `gulp e2eGalleryUpdate` replaces the baseline.
 const galleryProject = {
@@ -41,7 +43,12 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     video: 'off'
   },
+  // Tests that change global settings run after all other tests (project dependency), so their
+  // announcement or footer links don't disturb other tests. Filtered gulp runs skip the dependency.
   projects: process.env.E2E_GALLERY
     ? [galleryProject]
-    : [{ name: 'chromium', testDir: './tests', use: chromium }]
+    : [
+      { name: 'chromium', testDir: './tests', testIgnore: GLOBAL_SETTINGS_TESTS, use: chromium },
+      { name: 'global-settings', testDir: './tests', testMatch: GLOBAL_SETTINGS_TESTS, dependencies: ['chromium'], use: chromium }
+    ]
 });

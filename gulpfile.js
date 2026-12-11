@@ -361,7 +361,10 @@ async function runPlaywright({ args, env = {} }) {
   const grepArgs = grep ? ['--grep', String(grep)] : [];
   const workerArgs = workers ? ['--workers', String(workers)] : [];
   const specArgs = [].concat(spec ?? []).map(String);
-  const fullArgs = ['node_modules/@playwright/test/cli.js', ...args, ...grepArgs, ...workerArgs, ...specArgs];
+  // The global settings tests depend on all other tests (they run last). For a filtered run, that
+  // dependency would pull in the whole suite, so it is skipped.
+  const noDepsArgs = args[0] === 'test' && (grep || spec) ? ['--no-deps'] : [];
+  const fullArgs = ['node_modules/@playwright/test/cli.js', ...args, ...grepArgs, ...workerArgs, ...noDepsArgs, ...specArgs];
   const fullEnv = { ...process.env, ...env };
   if (external) {
     fullEnv.E2E_EXTERNAL_SERVER = '1';

@@ -89,15 +89,22 @@ The hand-written documents and all media carry the tag `e2e-fixture`, so searche
 - **Own data.** Tests that change data create it themselves. Helpers in `support/`:
   `createUser`, `apiClientFor`, `signIn`, `createPublicDocument`, `createRoom`,
   `uploadMediaLibraryItem`. Fixture data is only read.
-- **Global settings.** Tests that change them run serially and restore them
-  (see `tests/admin/admin.spec.js`).
+- **Global settings.** Tests that change settings for the whole site (announcement, footer links,
+  homepage tags) go into a file named `global-settings.spec.js`. They run in the project
+  `global-settings`, which depends on all other tests, so they run last; inside, they run serially
+  and restore the settings. Run in parallel, an announcement shifted the header under other tests.
+  A filtered gulp run (`--spec`, `--grep`) skips the dependency. If an earlier test fails, the
+  global settings tests are reported as not run.
 - **Selectors.** Use roles, labels and visible text. Ant Design does not link form labels to
   inputs; use `formItem(container, /^Label$/)`. Icon-only buttons are found by their tooltip
   (`clickSectionAction`, `clickDocumentAction`). A few plugin-internal class names are used where
   nothing else exists (`section.SectionDisplay`, upload dropzones).
-- **Hydration.** `page.goto` and `page.reload` wait until React has hydrated; clicks before that
-  are lost. Pages opened from a new `browser.newContext()` don't get this automatically; see
-  `newPageAs` in `tests/rooms/homework.spec.js`.
+- **Hydration.** Clicks before React has hydrated a page are lost (issue I-002). An init script
+  (`guardUntilHydrated` in `support/test.js`) makes pages ignore pointer events until then, so
+  Playwright waits before clicking, also after navigations the app starts itself (login redirect,
+  popups). `page.goto` and `page.reload` additionally wait for hydration. For pages in another
+  browser context, use `newPageIn(context)` instead of `context.newPage()`.
+- **Language switch.** Use `switchLanguage(page, 'EN', 'DE - Deutsch')` from `support/language.js`.
 - **New contexts.** `browser.newContext()` inherits the test's `storageState`. Pass
   `{ storageState: { cookies: [], origins: [] } }` for an anonymous visitor.
 - **Errors.** Every test fails on uncaught page errors, console errors and 5xx responses. A test
@@ -122,7 +129,7 @@ The hand-written documents and all media carry the tag `e2e-fixture`, so searche
 | `tests/search` | Search by tags, filters by type and tag, sorting, media search. |
 | `tests/rooms` | Rooms, invitations, members, room media through the CDN proxy, drafts, collaborative editing, message board, homework submissions with all input plugins, comments on submissions, closed homework. |
 | `tests/plugins` | All 39 plugins: rendering for anonymous visitors, then one edit in the section editor that is saved and shown. |
-| `tests/admin` | Announcement, recommended tags, footer links, document validation batch, statistics. |
+| `tests/admin` | Announcement, recommended tags, footer links (`global-settings.spec.js`, run last), document validation batch, statistics. |
 | `tests/notifications` | Notifications for edits of favorite documents. |
 | `tests/i18n` | Switching the interface to German and back. |
 | `tests/site` | The parts oma-web adds to educandu: homepage template (document cards, presentations, trust logos, hero images, scroll indicator), header logo and sticky header, mobile navigation, favicons and web manifest, Lato font, OMA texts in German, response headers, AMB metadata endpoint. |
