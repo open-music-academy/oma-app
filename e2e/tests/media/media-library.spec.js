@@ -1,0 +1,249 @@
+import { test, expect, authStateOf, getFixture } from '../../support/test.js';
+import { apiClientFor, uniqueSuffix } from '../../support/actors.js';
+import { CDN_PROXY_URL } from '../../harness/config.js';
+import { clickButtonWithTooltip, createPublicDocument, saveDocumentChanges } from '../../support/documents.js';
+import { docEditUrl, docUrl, mediaLibraryItemUrl } from '../../support/urls.js';
+import { findMediaLibraryItems, findMediaTrashItems, mediaFile, uploadMediaLibraryItem } from '../../support/media.js';
+
+const { media, users } = getFixture();
+
+const MEDIA_TAB_URL = '/content-management?tab=media-library';
+const TRASH_TAB_URL = '/content-management?tab=media-trash';
+
+async function chooseOption(page, combobox, searchText, optionText) {
+  await combobox.click();
+  await combobox.fill(searchText);
+  await page.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option')
+    .filter({ hasText: optionText }).first().click();
+  await combobox.press('Escape');
+}
+
+async function addTags(combobox, tags) {
+  for (const tag of tags) {
+    await combobox.fill(tag);
+    await combobox.press('Enter');
+  }
+  await combobox.press('Escape');
+}
+
+// After an upload, a summary of the created entries is shown.
+async function confirmCreatedEntries(page) {
+  const summary = page.getByRole('dialog', { name: 'Created media center entries' });
+  await expect(summary.getByRole('img', { name: 'check' }).first()).toBeVisible();
+  await summary.getByRole('button', { name: 'OK' }).click();
+  await expect(summary).toBeHidden();
+}
+
+function mediaRow(page, text) {
+  return page.getByRole('row').filter({ hasText: text });
+}
+
+async function filterMediaCenter(page, text) {
+  await page.getByRole('textbox', { name: 'Filter by name, tag or user' }).fill(text);
+}
+
+function clickRowAction(page, row, tooltip) {
+  return clickButtonWithTooltip(page, row.locator('.ActionButton'), tooltip);
+}
+
+test.describe('Media library uploads', () => {
+  test.use({ storageState: authStateOf('editor') });
+
+  test('an editor uploads an image with a free license and metadata', async ({ page, request }) => {
+    const tag = `upload${uniqueSuffix()}`;
+    const description = `E2E uploaded image ${tag}`;
+
+    await page.goto(MEDIA_TAB_URL);
+    await page.getByRole('button', { name: 'Create' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Create', exact: true });
+    await dialog.locator('input[type="file"]').setInputFiles(mediaFile('e2e-image.png'));
+    await dialog.getByRole('textbox', { name: /Short description/ }).fill(description);
+    await chooseOption(page, dialog.getByRole('combobox', { name: 'Languages' }), 'English', 'English');
+    await chooseOption(page, dialog.getByRole('combobox', { name: /Licenses/ }), 'CC0', 'CC0-1.0');
+    await addTags(dialog.getByRole('combobox', { name: /Tags/ }), ['e2e', tag]);
+    await dialog.getByRole('button', { name: 'Create' }).click();
+    await confirmCreatedEntries(page);
+
+    await filterMediaCenter(page, tag);
+    await expect(mediaRow(page, tag)).toHaveCount(1);
+    await expect(mediaRow(page, tag)).toContainText(/e2e-image-\w+\.png/);
+
+    const [item] = await findMediaLibraryItems({ tags: tag });
+    expect(item).toMatchObject({ shortDescription: description, languages: ['en'], licenses: ['CC0-1.0'], allRightsReserved: false, contentType: 'image/png' });
+
+    await page.goto(mediaLibraryItemUrl(item));
+    await expect(page.getByText(description)).toBeVisible();
+    await expect(page.getByText('CC0-1.0')).toBeVisible();
+    await expect(page.locator(`img[src*="${item.name}"]`).first()).toBeVisible();
+
+    const file = await request.get(`${CDN_PROXY_URL}/media-library/${item.name}`);
+    expect(file.status()).toBe(200);
+    expect(file.headers()['content-type']).toBe('image/png');
+  });
+
+  test('an editor uploads several file types at once with all rights reserved', async ({ page }) => {
+    const tag = `multi${uniqueSuffix()}`;
+
+    await page.goto(MEDIA_TAB_URL);
+    await page.getByRole('button', { name: 'Create' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Create', exact: true });
+    await dialog.locator('input[type="file"]').setInputFiles([
+      mediaFile('e2e-document.pdf'),
+      mediaFile('e2e-audio.wav'),
+      mediaFile('e2e-video.webm')
+    ]);
+    await dialog.getByRole('textbox', { name: /Short description/ }).fill(`E2E batch upload ${tag}`);
+    await dialog.getByText('All rights reserved', { exact: true }).click();
+    await dialog.getByRole('checkbox', { name: /I hereby confirm/ }).check();
+    await addTags(dialog.getByRole('combobox', { name: /Tags/ }), [tag]);
+    await dialog.getByRole('button', { name: 'Create' }).click();
+    await confirmCreatedEntries(page);
+
+    await filterMediaCenter(page, tag);
+    await expect(mediaRow(page, tag)).toHaveCount(3);
+
+    const items = await findMediaLibraryItems({ tags: tag });
+    expect(items.map(item => item.contentType).sort()).toEqual(['application/pdf', 'audio/wav', 'video/webm'].sort());
+    expect(items.every(item => item.allRightsReserved && item.licenses.length === 0)).toBe(true);
+  });
+
+  test('an editor changes the metadata of a media item', async ({ page }) => {
+    const tag = `edit${uniqueSuffix()}`;
+    const editor = await apiClientFor(users.editor);
+    const item = await uploadMediaLibraryItem(editor, 'e2e-image.svg', { contentType: 'image/svg+xml', description: 'Before edit', tags: [tag] });
+
+    await page.goto(MEDIA_TAB_URL);
+    await filterMediaCenter(page, tag);
+    await clickRowAction(page, mediaRow(page, tag), 'Edit');
+    const dialog = page.getByRole('dialog');
+    await dialog.getByRole('textbox', { name: /Short description/ }).fill(`After edit ${tag}`);
+    await addTags(dialog.getByRole('combobox', { name: /Tags/ }), [`${tag}extra`]);
+    await dialog.getByRole('button', { name: 'Save' }).click();
+    await expect(dialog).toBeHidden();
+
+    await page.goto(mediaLibraryItemUrl(item));
+    await expect(page.getByText(`After edit ${tag}`)).toBeVisible();
+    await expect(page.getByText(`${tag}extra`)).toBeVisible();
+  });
+
+  test('the media center is filtered by name and tag', async ({ page }) => {
+    await page.goto(MEDIA_TAB_URL);
+    await filterMediaCenter(page, 'checkerboard');
+    await expect(mediaRow(page, media.image2.name)).toBeVisible();
+    await expect(mediaRow(page, media.image.name)).toHaveCount(0);
+
+    await filterMediaCenter(page, media.pdf.name);
+    await expect(mediaRow(page, media.pdf.name)).toBeVisible();
+    await expect(mediaRow(page, media.image2.name)).toHaveCount(0);
+  });
+
+  test('the usage overview lists documents that use a media item', async ({ page }) => {
+    await page.goto(MEDIA_TAB_URL);
+    await filterMediaCenter(page, media.image.name);
+    await clickRowAction(page, mediaRow(page, media.image.name), 'Usage overview');
+    const dialog = page.getByRole('dialog', { name: 'Media usage' });
+    await expect(dialog.getByRole('link', { name: 'E2E Basics of Harmony' }).first()).toBeVisible();
+  });
+});
+
+test.describe('Media trash', () => {
+  test.use({ storageState: authStateOf('maintainer') });
+
+  test('a maintainer moves a media item to the trash and restores it', async ({ page }) => {
+    const tag = `trash${uniqueSuffix()}`;
+    const editor = await apiClientFor(users.editor);
+    const item = await uploadMediaLibraryItem(editor, 'e2e-list.csv', { contentType: 'text/csv', description: 'To be trashed', tags: [tag] });
+
+    await page.goto(MEDIA_TAB_URL);
+    await filterMediaCenter(page, tag);
+    await clickRowAction(page, mediaRow(page, tag), 'Delete');
+    await page.getByRole('dialog').getByRole('button', { name: 'Yes' }).click();
+    await expect(mediaRow(page, tag)).toHaveCount(0);
+    expect(await findMediaLibraryItems({ _id: item._id })).toHaveLength(0);
+
+    await page.goto(TRASH_TAB_URL);
+    await filterMediaCenter(page, tag);
+    await clickRowAction(page, mediaRow(page, tag), 'Restore');
+    await page.getByRole('dialog').getByRole('button', { name: 'Yes' }).click();
+    await expect(mediaRow(page, tag)).toHaveCount(0);
+
+    await expect.poll(async () => (await findMediaLibraryItems({ tags: tag })).length).toBe(1);
+  });
+
+  test('a maintainer deletes a media item from the trash for good', async ({ page }) => {
+    const tag = `purge${uniqueSuffix()}`;
+    const editor = await apiClientFor(users.editor);
+    await uploadMediaLibraryItem(editor, 'e2e-list.csv', { contentType: 'text/csv', description: 'To be purged', tags: [tag] });
+
+    await page.goto(MEDIA_TAB_URL);
+    await filterMediaCenter(page, tag);
+    await clickRowAction(page, mediaRow(page, tag), 'Delete');
+    await page.getByRole('dialog').getByRole('button', { name: 'Yes' }).click();
+
+    await page.goto(TRASH_TAB_URL);
+    await filterMediaCenter(page, tag);
+    await clickRowAction(page, mediaRow(page, tag), 'Delete');
+    await page.getByRole('dialog').getByRole('button', { name: 'Yes' }).click();
+    await expect(mediaRow(page, tag)).toHaveCount(0);
+
+    await expect.poll(async () => (await findMediaTrashItems({ tags: tag })).length).toBe(0);
+    expect(await findMediaLibraryItems({ tags: tag })).toHaveLength(0);
+  });
+});
+
+test.describe('Media in the document editor', () => {
+  test.use({ storageState: authStateOf('editor') });
+
+  async function addImageSectionAndOpenSelector(page) {
+    const editor = await apiClientFor(users.editor);
+    const doc = await createPublicDocument(editor);
+    await page.goto(docEditUrl(doc));
+    await page.getByRole('button', { name: 'plus' }).first().click();
+    const addSectionDialog = page.getByRole('dialog', { name: 'Add section' });
+    await addSectionDialog.getByText('Image', { exact: true }).click();
+    await addSectionDialog.getByRole('button', { name: 'OK' }).click();
+    const section = page.locator('section.SectionDisplay').first();
+    await section.getByRole('button', { name: 'Select' }).click();
+    // The selector switches between screens (search, upload, preview), so it is found by its container.
+    return { doc, section, selector: page.locator('.ResourceSelector') };
+  }
+
+  test('an editor picks an image from the media library', async ({ page }) => {
+    const { doc, section, selector } = await addImageSectionAndOpenSelector(page);
+
+    const searchField = selector.getByRole('textbox', { name: 'Search terms' });
+    await searchField.fill('checkerboard');
+    await searchField.press('Enter');
+    await selector.getByText(media.image2.name).click();
+    await selector.getByRole('button', { name: 'Select' }).click();
+
+    await expect(section.getByRole('textbox').first()).toHaveValue(`cdn://media-library/${media.image2.name}`);
+    await saveDocumentChanges(page);
+    await page.goto(docUrl(doc));
+    await expect(page.locator(`img[src*="${media.image2.name}"]`)).toBeVisible();
+  });
+
+  test('an editor uploads a new image from the document editor', async ({ page }) => {
+    const tag = `inline${uniqueSuffix()}`;
+    const { doc, section, selector } = await addImageSectionAndOpenSelector(page);
+
+    await selector.locator('input[type="file"]').setInputFiles(mediaFile('e2e-image.svg'));
+    // The first upload to the public storage in a session asks to confirm the liability notice.
+    const liabilityDialog = page.getByRole('dialog').filter({ hasText: 'You are about to save a file to the public storage.' });
+    await expect(liabilityDialog).toBeVisible();
+    await liabilityDialog.getByRole('button', { name: 'OK' }).click();
+    await selector.getByRole('textbox', { name: /Short description/ }).fill(`E2E inline upload ${tag}`);
+    await chooseOption(page, selector.getByRole('combobox', { name: /Licenses/ }), 'CC0', 'CC0-1.0');
+    await addTags(selector.getByRole('combobox', { name: /Tags/ }), [tag]);
+    await selector.getByRole('button', { name: 'Upload' }).click();
+    await selector.getByRole('button', { name: 'Select' }).click();
+
+    await expect(section.getByRole('textbox').first()).toHaveValue(/^cdn:\/\/media-library\/e2e-image-\w+\.svg$/);
+    await saveDocumentChanges(page);
+    const [item] = await findMediaLibraryItems({ tags: tag });
+    expect(item.contentType).toBe('image/svg+xml');
+
+    await page.goto(docUrl(doc));
+    await expect(page.locator(`img[src*="${item.name}"]`)).toBeVisible();
+  });
+});

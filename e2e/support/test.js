@@ -1,0 +1,85 @@
+import path from 'node:path';
+import { readFileSync } from 'node:fs';
+import { test as base, expect } from '@playwright/test';
+import { APP_URL, CDN_PROXY_URL } from '../harness/config.js';
+import { authDir, fixtureFile } from '../fixture/seed.js';
+import { KNOWN_CONSOLE_ERRORS } from './known-errors.js';
+
+let cachedFixture = null;
+
+// IDs and credentials of the seeded data, written by the global setup.
+export function getFixture() {
+  cachedFixture ||= JSON.parse(readFileSync(fixtureFile, 'utf8'));
+  return cachedFixture;
+}
+
+// Browser state of a logged-in fixture user, for test.use({ storageState: authStateOf('admin') }).
+export function authStateOf(userKey) {
+  return path.resolve(authDir, `${userKey}.json`);
+}
+
+// The app renders pages on the server and hydrates them in the browser. Clicks before hydrateRoot()
+// is called get lost; after that React replays them, so waiting for the root container is enough.
+export async function waitForHydration(page) {
+  await page.waitForFunction(() => {
+    const root = document.getElementById('root');
+    return !!root && Object.keys(root).some(key => key.startsWith('__reactContainer$'));
+  });
+}
+
+const isOwnOrigin = requestUrl => requestUrl.startsWith(APP_URL) || requestUrl.startsWith(CDN_PROXY_URL);
+
+export const test = base.extend({
+  // Messages that a single test expects (for example a deliberate 403), as strings or regular expressions.
+  allowedErrors: [[], { option: true }],
+
+  page: async ({ page, allowedErrors }, use, testInfo) => {
+    const problems = [];
+    const allowList = [...KNOWN_CONSOLE_ERRORS, ...allowedErrors];
+    const isAllowed = message => allowList.some(entry => typeof entry === 'string' ? message.includes(entry) : entry.test(message));
+
+    page.on('pageerror', error => {
+      const message = `Uncaught error: ${error.message}`;
+      if (!isAllowed(message)) {
+        problems.push(message);
+      }
+    });
+
+    page.on('console', msg => {
+      if (msg.type() === 'error') {
+        const message = `Console error: ${msg.text()} (${msg.location().url || 'unknown location'})`;
+        if (!isAllowed(message)) {
+          problems.push(message);
+        }
+      }
+    });
+
+    page.on('response', response => {
+      if (response.status() >= 500 && isOwnOrigin(response.url())) {
+        const message = `HTTP ${response.status()}: ${response.request().method()} ${response.url()}`;
+        if (!isAllowed(message)) {
+          problems.push(message);
+        }
+      }
+    });
+
+    // Page loads through goto() and reload() wait for hydration, so tests can interact right away.
+    for (const method of ['goto', 'reload']) {
+      const original = page[method].bind(page);
+      page[method] = async (...args) => {
+        const response = await original(...args);
+        await waitForHydration(page);
+        return response;
+      };
+    }
+
+    await use(page);
+
+    if (problems.length) {
+      await testInfo.attach('page-problems', { body: problems.join('\n'), contentType: 'text/plain' });
+      expect(problems, 'The page reported errors (see the "page-problems" attachment)').toEqual([]);
+    }
+  }
+});
+
+export { expect };

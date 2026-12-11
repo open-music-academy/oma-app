@@ -135,6 +135,16 @@ See [README.md](README.md) for complete configuration options.
 - Mocking: Sinon for stubs/spies, `node-mocks-http` for HTTP mocking
 - Run specific tests: `npx vitest run path/to/file.spec.js`
 
+### End-to-end tests (Playwright)
+
+The suite in `e2e/` is the safety net for the modernization; read [e2e/README.md](e2e/README.md) before changing it.
+
+- Run from the repo root with the pinned Node: `fnm exec --using=.node-version yarn e2e [path] [-g title]`. It starts its own environment (ports 3100/10100, database `e2e-educandu-db`, bucket `e2e-educandu-cdn`) on top of the Docker services from `gulp up`.
+- While iterating: `yarn e2e:serve` in one terminal, `E2E_EXTERNAL_SERVER=1 yarn e2e …` in another.
+- Today the suite tests the frozen `oma-web` checkout next to this repo (`E2E_TARGET`, see `e2e/harness/targets.js`).
+- Tests create their own data with the helpers in `e2e/support/`; the fixture is read-only. Selectors use roles, labels and text.
+- A behavior change in the app that breaks a test needs a deliberate decision: fix the app, or change the test and say why in the commit.
+
 ### Build System
 
 - Build tool: Gulp with tasks defined in `gulpfile.js`

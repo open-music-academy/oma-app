@@ -1,0 +1,125 @@
+import { test, expect, authStateOf, getFixture } from '../../support/test.js';
+import { apiClientFor, uniqueSuffix } from '../../support/actors.js';
+import { docEditUrl, docUrl } from '../../support/urls.js';
+import {
+  addTags,
+  clickDocumentAction,
+  clickSectionAction,
+  clickSectionMove,
+  createPublicDocument,
+  editModeHeader,
+  formItem,
+  leaveEditMode,
+  markdownSections,
+  saveDocumentChanges,
+  sectionWithText
+} from '../../support/documents.js';
+
+const { users } = getFixture();
+
+const sectionTexts = page => page.locator('section.SectionDisplay').allInnerTexts();
+
+test.describe('Creating and editing documents', () => {
+  test.use({ storageState: authStateOf('editor') });
+
+  test('an editor creates a document, adds a section and saves it', async ({ page }) => {
+    const suffix = uniqueSuffix();
+    const title = `E2E Created ${suffix}`;
+
+    await page.goto('/content-management');
+    await page.getByRole('button', { name: 'Create' }).click();
+    const dialog = page.getByRole('dialog', { name: 'New document' });
+    await formItem(dialog, 'Title').getByRole('textbox').fill(title);
+    await formItem(dialog, 'Short description').getByRole('textbox').fill('Document created through the UI.');
+    await formItem(dialog, 'Slug').getByRole('textbox').fill(`e2e-created-${suffix}`);
+    await addTags(formItem(dialog, 'Tags'), ['e2e', `created${suffix}`]);
+    await dialog.getByRole('button', { name: 'Create' }).click();
+
+    await expect(page).toHaveURL(new RegExp(`/docs/\\w+/e2e-created-${suffix}\\?view=edit`));
+    await expect(page.getByText('This document is empty')).toBeVisible();
+    await page.getByRole('button', { name: 'Add section' }).click();
+    const addSectionDialog = page.getByRole('dialog', { name: 'Add section' });
+    await addSectionDialog.getByText('Markdown', { exact: true }).click();
+    await addSectionDialog.getByRole('button', { name: 'OK' }).click();
+    await page.locator('section.SectionDisplay').getByRole('textbox').first().fill('## Created heading\n\nCreated paragraph.');
+
+    await expect(editModeHeader(page).getByText('There are unsaved changes')).toBeVisible();
+    await saveDocumentChanges(page);
+    await expect(editModeHeader(page).getByText('There are no unsaved changes')).toBeVisible();
+    await leaveEditMode(page);
+
+    await expect(page.getByRole('heading', { name: 'Created heading' })).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Created heading' })).toBeVisible();
+    await expect(page.getByText('Created paragraph.')).toBeVisible();
+  });
+
+  test('sections are moved, duplicated and deleted', async ({ page }) => {
+    const editor = await apiClientFor(users.editor);
+    const doc = await createPublicDocument(editor, { sections: markdownSections('Section Alpha', 'Section Beta', 'Section Gamma') });
+
+    await page.goto(docEditUrl(doc));
+    await clickSectionMove(sectionWithText(page, 'Section Gamma'), 'up');
+    await expect.poll(() => sectionTexts(page)).toEqual([
+      expect.stringContaining('Section Alpha'),
+      expect.stringContaining('Section Gamma'),
+      expect.stringContaining('Section Beta')
+    ]);
+
+    await clickSectionAction(page, sectionWithText(page, 'Section Alpha'), 'Duplicate');
+    await expect(sectionWithText(page, 'Section Alpha')).toHaveCount(2);
+
+    await clickSectionAction(page, sectionWithText(page, 'Section Beta'), 'Delete');
+    await page.getByRole('dialog').getByRole('button', { name: 'Yes' }).click();
+    await expect(sectionWithText(page, 'Section Beta')).toHaveCount(0);
+
+    await saveDocumentChanges(page);
+    await page.goto(docUrl(doc));
+    await expect.poll(() => sectionTexts(page)).toEqual([
+      expect.stringContaining('Section Alpha'),
+      expect.stringContaining('Section Alpha'),
+      expect.stringContaining('Section Gamma')
+    ]);
+  });
+
+  test('a section is edited in place and the change is saved', async ({ page }) => {
+    const editor = await apiClientFor(users.editor);
+    const doc = await createPublicDocument(editor, { sections: markdownSections('Original text') });
+
+    await page.goto(docEditUrl(doc));
+    const section = sectionWithText(page, 'Original text');
+    await clickSectionAction(page, section, 'Edit');
+    await page.locator('section.SectionDisplay').getByRole('textbox').first().fill('Changed text');
+    await saveDocumentChanges(page);
+    await leaveEditMode(page);
+
+    await expect(page.getByText('Changed text')).toBeVisible();
+    await expect(page.getByText('Original text')).toHaveCount(0);
+  });
+
+  test('leaving edit mode with unsaved changes asks for confirmation', async ({ page }) => {
+    const editor = await apiClientFor(users.editor);
+    const doc = await createPublicDocument(editor, { sections: markdownSections('Keep this text') });
+
+    await page.goto(docEditUrl(doc));
+    await clickSectionAction(page, sectionWithText(page, 'Keep this text'), 'Edit');
+    await page.locator('section.SectionDisplay').getByRole('textbox').first().fill('Discarded text');
+    await leaveEditMode(page);
+    await page.getByRole('dialog').getByRole('button', { name: 'OK' }).click();
+
+    await expect(page.getByText('Keep this text')).toBeVisible();
+    await page.reload();
+    await expect(page.getByText('Keep this text')).toBeVisible();
+    await expect(page.getByText('Discarded text')).toHaveCount(0);
+  });
+
+  test('the edit button of the document page opens the editor', async ({ page }) => {
+    const editor = await apiClientFor(users.editor);
+    const doc = await createPublicDocument(editor);
+
+    await page.goto(docUrl(doc));
+    await clickDocumentAction(page, 'Edit document');
+    await expect(page).toHaveURL(/view=edit/);
+    await expect(editModeHeader(page).getByText('Edit document')).toBeVisible();
+  });
+});

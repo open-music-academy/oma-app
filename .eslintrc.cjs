@@ -5,6 +5,12 @@ module.exports = {
   },
   overrides: [
     {
+      files: ['e2e/**/*.js'],
+      rules: {
+        'no-console': ['off']
+      }
+    },
+    {
       files: ['migrations/**/*.js'],
       rules: {
         'camelcase': ['off'],
