@@ -17,7 +17,8 @@ installed. The tasks start the Docker services (MongoDB, MinIO, Maildev) themsel
 | `gulp e2eUi` | Opens Playwright's UI mode: test tree, single runs, watch mode, and a snapshot of the page for every step of a test. The environment stays up while the window is open. |
 | `gulp e2eDebug` | Runs tests in a visible browser with the Playwright Inspector, one worker, paused before every action. Use it with `--grep` or `--spec`. |
 | `gulp e2eServe` | Starts the test environment and keeps it running until Ctrl+C. |
-| `gulp e2eGallery` | Takes the screenshot gallery (see below). |
+| `gulp e2eGallery` | Compares screenshots of all pages and plugins with the baseline (see below). |
+| `gulp e2eGalleryUpdate` | Takes the screenshots as the new baseline. |
 | `gulp e2eReport` | Opens the HTML report of the last run, with traces of failed tests. |
 
 Arguments for all tasks except `e2eServe` and `e2eReport`:
@@ -49,7 +50,8 @@ Environment variables (the tasks set them from the arguments; Playwright reads t
 | `E2E_GALLERY=1` | Run the screenshot gallery instead of the tests (set by `gulp e2eGallery`). |
 
 Everything the suite produces goes to `e2e/.state/` (git-ignored): the fixture summary, login
-states, test results with traces and screenshots of failures, the HTML report and the gallery.
+states, test results with traces and screenshots of failures, and the HTML report. The screenshot
+baseline is kept separately in `e2e/.baseline/` (git-ignored).
 
 ## What a run does
 
@@ -123,14 +125,36 @@ The hand-written documents and all media carry the tag `e2e-fixture`, so searche
 | `tests/admin` | Announcement, recommended tags, footer links, document validation batch, statistics. |
 | `tests/notifications` | Notifications for edits of favorite documents. |
 | `tests/i18n` | Switching the interface to German and back. |
+| `tests/site` | The parts oma-web adds to educandu: homepage template (document cards, presentations, trust logos, hero images, scroll indicator), header logo and sticky header, mobile navigation, favicons and web manifest, Lato font, OMA texts in German, response headers, AMB metadata endpoint. |
 
-Not covered: SAML login, the AMB endpoint, sending of notification emails (cron job).
+Not covered: SAML login, sending of notification emails (cron job).
 
-## Screenshot gallery
+## Screenshot comparison
 
-`gulp e2eGallery` (with a running environment: `--external`) saves full-page
-screenshots of every page type, and of every plugin as display and editor, to `e2e/.state/gallery/`.
-They are a reference for the UI migration and are not compared automatically.
+`gallery/` takes full-page screenshots of 43 pages, 5 pages at phone size plus the open mobile
+navigation, and every plugin as display and editor (127 screenshots, about 3 minutes). It catches
+styling problems that functional tests miss, for example a plugin that loses its styles when its
+code moves.
+
+```bash
+gulp e2eGalleryUpdate   # take the baseline (e2e/.baseline/gallery/, git-ignored)
+gulp e2eGallery         # compare with the baseline; differences fail the run
+gulp e2eReport          # expected, actual and diff image of every difference
+```
+
+- **Always on a fresh environment.** Run the gallery without `--external`, so it starts its own
+  environment with only the fixture. Data from other test runs changes the lists on many pages.
+- **The baseline comes from `oma-web`.** It is taken from the frozen production code and stays
+  local: it depends on the fonts and rendering of the machine, and it can be taken again at any time
+  with `E2E_TARGET=oma-web gulp e2eGalleryUpdate`. After an intended visual change, take a new one.
+- **No tolerance.** The comparison allows no differing pixels (antialiasing aside); two runs on
+  fresh environments produce identical screenshots.
+- **Content that changes between runs is fixed before each screenshot:** dates and times, generated
+  IDs (in file names and links), the random order of the homepage document cards, and `Math.random`
+  (seeded, for plugins that shuffle). Pages are scrolled to the top. The rows of the statistics
+  tables are masked, because their request counts depend on the order in which pages are visited.
+- When the UI changes on purpose (Phase 5, shadcn/ui), the comparison is not useful until a new
+  baseline is taken.
 
 ## Findings
 

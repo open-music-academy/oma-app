@@ -1,7 +1,5 @@
-import path from 'node:path';
-import { stateDir } from '../harness/config.js';
-import { test, getFixture, authStateOf } from '../support/test.js';
 import { PLUGIN_TYPES } from '../fixture/plugins/contents.js';
+import { test, expect, getFixture, authStateOf } from '../support/test.js';
 import {
   adminUrl,
   categoryUrl,
@@ -14,15 +12,18 @@ import {
   userProfileUrl
 } from '../support/urls.js';
 
-// Reference screenshots of every page type and every plugin, taken from the current app.
-// They are not compared automatically; they show what the UI looked like before the shadcn
-// migration. Run with `gulp e2eGallery`, output goes to e2e/.state/gallery/.
+// Screenshots of every page type and every plugin, compared with a baseline (see e2e/README.md,
+// "Screenshot comparison"). `gulp e2eGalleryUpdate` takes the baseline, `gulp e2eGallery` compares.
+// Content that changes between runs (dates, random IDs, the order of the homepage cards) is made
+// fixed before each screenshot, so a difference means the rendering changed.
 
 const { documents, rooms, users, media, categories } = getFixture();
-const galleryDir = path.resolve(stateDir, 'gallery');
+
+const ANONYMOUS = { cookies: [], origins: [] };
+const MOBILE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
 
 const PAGES = [
-  // [file name, user key or null for anonymous, url]
+  // [name, user key or null for anonymous, url]
   ['home', null, '/'],
   ['login', null, '/login'],
   ['register', null, '/register'],
@@ -56,28 +57,132 @@ const PAGES = [
     .map(tab => [`admin-${tab}`, 'admin', adminUrl(tab)])
 ];
 
+const MOBILE_PAGES = [
+  ['home', null, '/'],
+  ['search', null, searchUrl('e2e-fixture')],
+  ['document', null, docUrl(documents.harmony)],
+  ['room-document', 'memberA', docUrl(documents.roomLesson)],
+  ['dashboard-activities', 'user', dashboardUrl('activities')]
+];
+
 const shortName = pluginType => pluginType.replace(/^.*\/educandu-plugin-/, '');
 
-async function capture(page, fileName) {
-  // Media, fonts and score renderers load late; give them a moment after the network settles.
-  await page.waitForLoadState('networkidle');
-  await page.waitForTimeout(1000);
-  await page.screenshot({ path: path.join(galleryDir, `${fileName}.png`), fullPage: true });
+// Replaces dates, times and random IDs in text and form fields with fixed values. They come from
+// the seed time and generated IDs, so they differ between runs. A mutation observer keeps doing it,
+// because tables render their rows again while the screenshots are taken.
+function installContentNormalizer() {
+  // Generated IDs: 22 base58 characters with a digit or mixed case (plain words don't qualify)
+  const ID = /(?<![A-Za-z0-9])[1-9A-HJ-NP-Za-km-z]{22}(?![A-Za-z0-9])/g;
+  const replaceId = match => /\d/.test(match) || (/[A-Z]/.test(match) && /[a-z]/.test(match)) ? 'E2EFIXEDIDE2EFIXEDIDxx' : match;
+  const DATE = String.raw`(\d{1,2}/\d{1,2}/\d{4}|\d{2}\.\d{2}\.\d{4})`;
+  const TIME = String.raw`(,?\s\d{1,2}:\d{2}(:\d{2})?(\s?[AP]M)?)?`;
+  const replacements = [
+    [new RegExp(DATE + TIME, 'g'), '01/01/2000, 12:00'],
+    [/\b\d{4}-\d{2}-\d{2}(T[\d:.]+Z?)?\b/g, '2000-01-01'],
+    [/\b(a few seconds|a minute|\d+ minutes|an hour|\d+ hours) ago\b/g, 'a few seconds ago'],
+    [/\bvor (ein paar Sekunden|einer Minute|\d+ Minuten|einer Stunde|\d+ Stunden)\b/g, 'vor ein paar Sekunden'],
+    [ID, replaceId]
+  ];
+  const normalize = value => replacements.reduce((result, [pattern, replacement]) => result.replace(pattern, replacement), value);
+
+  const normalizeTree = root => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const value = normalize(node.nodeValue);
+      if (value !== node.nodeValue) {
+        node.nodeValue = value;
+      }
+    }
+    for (const field of document.querySelectorAll('input, textarea')) {
+      const value = normalize(field.value);
+      if (value !== field.value) {
+        field.value = value;
+      }
+    }
+  };
+
+  normalizeTree(document.body);
+  new MutationObserver(() => normalizeTree(document.body))
+    .observe(document.body, { subtree: true, childList: true, characterData: true });
 }
 
-// The gallery is a record, not a check: known console errors should not stop it.
+// Plugins that shuffle content (music mapping, ear training) use Math.random; a fixed seed makes
+// them show the same order in every run.
+function seedRandom() {
+  // Park-Miller generator
+  let state = 20261211;
+  Math.random = () => {
+    state = (state * 16807) % 2147483647;
+    return (state - 1) / 2147483646;
+  };
+}
+
+// The homepage shows its document cards in random order; sort them by title.
+async function sortHomepageDocuments(page) {
+  await page.route('**/api/v1/docs/homepage', async route => {
+    const response = await route.fetch();
+    const body = await response.json();
+    body.documents.sort((a, b) => a.title.localeCompare(b.title));
+    await route.fulfill({ response, json: body });
+  });
+}
+
+// maskTables: the statistics tables show the top entries by request count, and the counts depend on
+// the order in which the gallery visits the pages. Their rows are masked, the layout stays checked.
+async function capture(page, name, { maskTables = false } = {}) {
+  // Media, fonts and score renderers load late; give them a moment after the network settles.
+  await page.waitForLoadState('networkidle');
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(1000);
+  // Some views scroll to their content; fixed headers would then land at slightly different places.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.evaluate(installContentNormalizer);
+  const mask = maskTables ? [page.locator('.ant-table-tbody')] : [];
+  await expect(page).toHaveScreenshot(`${name}.png`, { fullPage: true, mask });
+}
+
+// The gallery checks rendering, not behavior: known console errors should not stop it.
 test.use({ allowedErrors: [/.*/] });
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(seedRandom);
+  await sortHomepageDocuments(page);
+});
+
 test.describe('Gallery: pages', () => {
-  for (const [fileName, userKey, url] of PAGES) {
-    test.describe(fileName, () => {
-      test.use({ storageState: userKey ? authStateOf(userKey) : { cookies: [], origins: [] } });
-      test(`page ${fileName}`, async ({ page }) => {
+  for (const [name, userKey, url] of PAGES) {
+    test.describe(name, () => {
+      test.use({ storageState: userKey ? authStateOf(userKey) : ANONYMOUS });
+      test(`page ${name}`, async ({ page }) => {
         await page.goto(url);
-        await capture(page, `page-${fileName}`);
+        await capture(page, `page-${name}`, { maskTables: name.startsWith('statistics-') });
       });
     });
   }
+});
+
+test.describe('Gallery: mobile pages', () => {
+  test.use(MOBILE);
+
+  for (const [name, userKey, url] of MOBILE_PAGES) {
+    test.describe(name, () => {
+      test.use({ storageState: userKey ? authStateOf(userKey) : ANONYMOUS });
+      test(`mobile ${name}`, async ({ page }) => {
+        await page.goto(url);
+        await capture(page, `mobile-${name}`);
+      });
+    });
+  }
+
+  test.describe('navigation', () => {
+    test.use({ storageState: authStateOf('user') });
+    test('mobile navigation drawer', async ({ page }) => {
+      await page.goto(docUrl(documents.harmony));
+      await page.locator('.PageHeader-navigation--mobile button').click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+      await capture(page, 'mobile-navigation');
+    });
+  });
 });
 
 test.describe('Gallery: plugins', () => {

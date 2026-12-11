@@ -7,8 +7,18 @@ const chromium = {
   launchOptions: { args: ['--host-resolver-rules=MAP localhost 127.0.0.1'] }
 };
 
-// The screenshot gallery (gallery/) only runs on request: `gulp e2eGallery`.
-const galleryProject = { name: 'gallery', testDir: './gallery', use: chromium };
+// The screenshot gallery (gallery/) only runs on request: `gulp e2eGallery` compares with the
+// baseline in e2e/.baseline/gallery/ (git-ignored), `gulp e2eGalleryUpdate` replaces the baseline.
+const galleryProject = {
+  name: 'gallery',
+  testDir: './gallery',
+  snapshotPathTemplate: '{testDir}/../.baseline/gallery/{arg}{ext}',
+  expect: {
+    timeout: 20000,
+    toHaveScreenshot: { animations: 'disabled', caret: 'hide', scale: 'css' }
+  },
+  use: chromium
+};
 
 export default defineConfig({
   outputDir: './.state/test-results',

@@ -399,6 +399,10 @@ function runE2eGallery() {
   return runPlaywright({ args: e2eConfigArgs, env: { E2E_GALLERY: '1' } });
 }
 
+function runE2eGalleryUpdate() {
+  return runPlaywright({ args: [...e2eConfigArgs, '--update-snapshots=all'], env: { E2E_GALLERY: '1' } });
+}
+
 async function startE2eEnvironment() {
   const { startEnvironment } = await import('./e2e/harness/environment.js');
   // eslint-disable-next-line no-console
@@ -420,8 +424,11 @@ export const e2eDebug = gulp.series(up, runE2eDebug);
 // Starts the test environment and keeps it running until Ctrl+C
 export const e2eServe = gulp.series(up, startE2eEnvironment);
 
-// Screenshot gallery of all pages and plugins
+// Screenshots of all pages and plugins, compared with the baseline in e2e/.baseline/gallery/
 export const e2eGallery = gulp.series(up, runE2eGallery);
+
+// Takes the screenshots as the new baseline
+export const e2eGalleryUpdate = gulp.series(up, runE2eGalleryUpdate);
 
 // HTML report of the last run, including traces of failed tests
 export function e2eReport() {

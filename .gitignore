@@ -4,3 +4,4 @@
 /test-app/dist/**
 .DS_Store
 /e2e/.state
+/e2e/.baseline
