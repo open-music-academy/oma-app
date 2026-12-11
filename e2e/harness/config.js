@@ -35,6 +35,7 @@ export const S3_BUCKET_URL = `${S3.endpoint}/${S3.bucketName}`;
 export const MAILDEV_URL = 'http://localhost:8000';
 export const SMTP_URL = 'smtp://127.0.0.1:8025/?ignoreTLS=true';
 
+export const AMB_API_KEY = 'E2EAMB0000000000000000000000000A';
 export const SESSION_COOKIE_NAME = 'SESSION_ID_OMA_E2E';
 export const CONSENT_COOKIE_NAME_PREFIX = 'CONSENT_OMA_E2E';
 export const UPLOAD_LIABILITY_COOKIE_NAME = 'UPLOAD_LIABILITY_OMA_E2E';
@@ -75,10 +76,11 @@ export function getAppEnv() {
     OMA_INITIAL_USER: JSON.stringify(INITIAL_ADMIN),
     OMA_EXPOSE_ERROR_DETAILS: 'true',
     OMA_SKIP_MAINTENANCE: 'false',
-    OMA_AMB_API_KEY: 'E2EAMB0000000000000000000000000A',
+    OMA_AMB_API_KEY: AMB_API_KEY,
     OMA_SAML_AUTH_DECRYPTION: '',
     OMA_SAML_IDENTITY_PROVIDER_KEYS: '',
-    OMA_TRUST_PROXY: 'true'
+    OMA_TRUST_PROXY: 'true',
+    OMA_X_FRAME_OPTIONS: 'SAMEORIGIN'
   };
 }
 

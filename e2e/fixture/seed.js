@@ -4,6 +4,7 @@ import { promises as fs } from 'node:fs';
 import { ROOMS, getRoomDocuments } from './rooms.js';
 import { ApiClient } from '../harness/api-client.js';
 import { withDatabase } from '../harness/reset.js';
+import { getHomepageSettings } from './settings.js';
 import { getPluginDocuments } from './plugins/index.js';
 import { USERS, USERS_WITH_STORAGE_PLAN } from './users.js';
 import { INITIAL_ADMIN, stateDir } from '../harness/config.js';
@@ -137,6 +138,10 @@ export async function seed({ log }) {
     ctx.categories[category.key] = { _id: created._id, name: category.name, documents: category.documents };
   }
 
+  const settings = getHomepageSettings(ctx);
+  await initialAdmin.post('/api/v1/settings', { settings });
+  log('Saved homepage settings');
+
   for (const room of ROOMS) {
     const owner = clients[room.owner];
     const created = await owner.post('/api/v1/rooms', room.data, { expectedStatus: [200, 201] });
@@ -183,7 +188,8 @@ export async function seed({ log }) {
     roomMedia: ctx.roomMedia,
     documents: ctx.documents,
     categories: ctx.categories,
-    rooms: ctx.rooms
+    rooms: ctx.rooms,
+    settings
   };
 
   await fs.writeFile(fixtureFile, JSON.stringify(fixture, null, 2));
