@@ -5,6 +5,7 @@ import selfsigned from 'selfsigned';
 import Graceful from 'node-graceful';
 import { promisify } from 'node:util';
 import { promises as fs } from 'node:fs';
+import { spawn } from 'node:child_process';
 import {
   cliArgs,
   createGithubRelease,
@@ -31,6 +32,8 @@ let currentApp = null;
 let isInWatchMode = false;
 let currentCdnProxy = null;
 let currentAppBuildContext = null;
+let currentE2eProcess = null;
+let currentE2eEnvironment = null;
 
 process.env.NODE_ENV ||= 'development';
 
@@ -87,6 +90,8 @@ Graceful.on('exit', async () => {
   await currentAppBuildContext?.dispose();
   await currentApp?.waitForExit();
   await currentCdnProxy?.waitForExit();
+  await currentE2eProcess?.exited;
+  await currentE2eEnvironment?.stop();
 });
 
 export async function clean() {
@@ -345,6 +350,83 @@ export const down = gulp.parallel(mongoDown, minioDown, maildevDown);
 export const serve = gulp.series(clean, gulp.parallel(up, build), buildTestApp, startServer);
 
 export const verify = gulp.series(lint, test, build);
+
+// End-to-end tests (Playwright), see e2e/README.md. Arguments for all e2e tasks:
+//   --spec <path>   only test files whose path matches (e.g. --spec rooms), can be repeated
+//   --grep <text>   only tests whose title matches
+//   --workers <n>   number of parallel workers
+//   --external      use the environment started by "gulp e2eServe" instead of starting one
+async function runPlaywright({ args, env = {} }) {
+  const { spec, grep, workers, external } = cliArgs;
+  const grepArgs = grep ? ['--grep', String(grep)] : [];
+  const workerArgs = workers ? ['--workers', String(workers)] : [];
+  const specArgs = [].concat(spec ?? []).map(String);
+  const fullArgs = ['node_modules/@playwright/test/cli.js', ...args, ...grepArgs, ...workerArgs, ...specArgs];
+  const fullEnv = { ...process.env, ...env };
+  if (external) {
+    fullEnv.E2E_EXTERNAL_SERVER = '1';
+  }
+
+  const child = spawn(process.execPath, fullArgs, { env: fullEnv, stdio: 'inherit' });
+  const exited = new Promise((resolve, reject) => {
+    child.once('error', reject);
+    child.once('exit', resolve);
+  });
+  currentE2eProcess = { exited };
+
+  const code = await exited;
+  currentE2eProcess = null;
+  if (code !== 0) {
+    throw new Error(`Playwright exited with code ${code}`);
+  }
+}
+
+const e2eConfigArgs = ['test', '-c', 'e2e/playwright.config.js'];
+
+function runE2eTests() {
+  return runPlaywright({ args: e2eConfigArgs });
+}
+
+function runE2eUi() {
+  return runPlaywright({ args: [...e2eConfigArgs, '--ui'] });
+}
+
+function runE2eDebug() {
+  return runPlaywright({ args: [...e2eConfigArgs, '--debug'] });
+}
+
+function runE2eGallery() {
+  return runPlaywright({ args: e2eConfigArgs, env: { E2E_GALLERY: '1' } });
+}
+
+async function startE2eEnvironment() {
+  const { startEnvironment } = await import('./e2e/harness/environment.js');
+  // eslint-disable-next-line no-console
+  const stop = await startEnvironment({ log: message => console.log(`[e2e] ${message}`) });
+  currentE2eEnvironment = { stop };
+  // eslint-disable-next-line no-console
+  console.log('[e2e] Environment is running. Run e2e tasks with --external in another terminal; Ctrl+C stops it.');
+}
+
+// Headless run of the whole suite (or a part of it), also used in CI (CI=1 enables retries)
+export const e2e = gulp.series(up, runE2eTests);
+
+// Playwright UI mode: test tree, watch mode, step-by-step snapshots of every action
+export const e2eUi = gulp.series(up, runE2eUi);
+
+// Visible browser with the Playwright Inspector, pauses before every action; best with --grep or --spec
+export const e2eDebug = gulp.series(up, runE2eDebug);
+
+// Starts the test environment and keeps it running until Ctrl+C
+export const e2eServe = gulp.series(up, startE2eEnvironment);
+
+// Screenshot gallery of all pages and plugins
+export const e2eGallery = gulp.series(up, runE2eGallery);
+
+// HTML report of the last run, including traces of failed tests
+export function e2eReport() {
+  return runPlaywright({ args: ['show-report', 'e2e/.state/report'] });
+}
 
 export function setupWatchMode(done) {
   isInWatchMode = true;

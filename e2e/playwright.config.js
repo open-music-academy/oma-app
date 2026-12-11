@@ -7,7 +7,7 @@ const chromium = {
   launchOptions: { args: ['--host-resolver-rules=MAP localhost 127.0.0.1'] }
 };
 
-// The screenshot gallery (gallery/) only runs on request: `yarn e2e:gallery`.
+// The screenshot gallery (gallery/) only runs on request: `gulp e2eGallery`.
 const galleryProject = { name: 'gallery', testDir: './gallery', use: chromium };
 
 export default defineConfig({

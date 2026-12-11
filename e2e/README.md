@@ -7,30 +7,46 @@ Today it tests the frozen `oma-web` (production code). After the consolidation (
 
 ## Running
 
-Requirements: the Docker services from `gulp up` (MongoDB, MinIO, Maildev) and the `oma-web`
-checkout next to `oma-app` with its dependencies installed. Run everything from the `oma-app` root
-with the pinned Node version:
+Requirements: Docker and the `oma-web` checkout next to `oma-app` with its dependencies
+installed. The tasks start the Docker services (MongoDB, MinIO, Maildev) themselves, like
+`gulp up`. Run them from the `oma-app` root with the pinned Node version (`.node-version`):
 
-```bash
-fnm exec --using=.node-version yarn e2e                 # whole suite, starts and stops the environment
-fnm exec --using=.node-version yarn e2e tests/rooms     # one folder or file
-fnm exec --using=.node-version yarn e2e -g "homework"   # by test title
-fnm exec --using=.node-version yarn e2e:report          # HTML report of the last run
-```
+| Task | What it does |
+| --- | --- |
+| `gulp e2e` | Runs the suite headless, with a list in the terminal and an HTML report. This is also the CI command; with `CI=1`, failed tests are retried once and `test.only` fails the run. |
+| `gulp e2eUi` | Opens Playwright's UI mode: test tree, single runs, watch mode, and a snapshot of the page for every step of a test. The environment stays up while the window is open. |
+| `gulp e2eDebug` | Runs tests in a visible browser with the Playwright Inspector, one worker, paused before every action. Use it with `--grep` or `--spec`. |
+| `gulp e2eServe` | Starts the test environment and keeps it running until Ctrl+C. |
+| `gulp e2eGallery` | Takes the screenshot gallery (see below). |
+| `gulp e2eReport` | Opens the HTML report of the last run, with traces of failed tests. |
+
+Arguments for all tasks except `e2eServe` and `e2eReport`:
+
+| Argument | Effect |
+| --- | --- |
+| `--spec <path>` | Only test files whose path matches, e.g. `--spec rooms` or `--spec tests/auth/login`. Can be repeated. |
+| `--grep <text>` | Only tests whose title matches, e.g. `--grep "closed homework"`. |
+| `--workers <n>` | Number of parallel workers (default 4). |
+| `--external` | Use the environment from `gulp e2eServe` instead of starting one; saves the startup time of every run. Only clears the login rate limit before the run. |
 
 While writing tests, keep the environment running in a second terminal and reuse it:
 
 ```bash
-fnm exec --using=.node-version yarn e2e:serve                         # terminal 1, Ctrl+C to stop
-E2E_EXTERNAL_SERVER=1 fnm exec --using=.node-version yarn e2e tests/…  # terminal 2
+gulp e2eServe                               # terminal 1, Ctrl+C to stop
+gulp e2e --external --spec rooms            # terminal 2
+gulp e2eDebug --external --grep "homework"  # terminal 2
 ```
+
+Tests that change data are not repeatable against the same environment; restart it to reset.
+
+Environment variables (the tasks set them from the arguments; Playwright reads them directly):
 
 | Variable | Effect |
 | --- | --- |
-| `E2E_EXTERNAL_SERVER=1` | Use the environment started by `yarn e2e:serve` instead of starting one. Only clears the login rate limit before the run. |
-| `E2E_WORKERS=<n>` | Number of parallel workers (default 4). |
+| `E2E_EXTERNAL_SERVER=1` | Set by `--external`. |
+| `E2E_WORKERS=<n>` | Default number of workers if `--workers` is not given. |
 | `E2E_TARGET=<name>` | Application under test (`oma-web` today; `oma-app` is added in Phase 2), see `harness/targets.js`. |
-| `E2E_GALLERY=1` | Run the screenshot gallery instead of the tests (`yarn e2e:gallery` sets it). |
+| `E2E_GALLERY=1` | Run the screenshot gallery instead of the tests (set by `gulp e2eGallery`). |
 
 Everything the suite produces goes to `e2e/.state/` (git-ignored): the fixture summary, login
 states, test results with traces and screenshots of failures, the HTML report and the gallery.
@@ -112,7 +128,7 @@ Not covered: SAML login, the AMB endpoint, sending of notification emails (cron 
 
 ## Screenshot gallery
 
-`yarn e2e:gallery` (with a running environment: `E2E_EXTERNAL_SERVER=1`) saves full-page
+`gulp e2eGallery` (with a running environment: `--external`) saves full-page
 screenshots of every page type, and of every plugin as display and editor, to `e2e/.state/gallery/`.
 They are a reference for the UI migration and are not compared automatically.
 

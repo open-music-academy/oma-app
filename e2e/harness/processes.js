@@ -98,7 +98,7 @@ export async function waitForUrl(url, { process: proc, timeoutMs = 120000, isRea
 export function assertPortIsFree(port) {
   return new Promise((resolve, reject) => {
     const server = net.createServer();
-    server.once('error', () => reject(new Error(`Port ${port} is in use. Stop the process listening on it (e.g. a previous "yarn e2e:serve").`)));
+    server.once('error', () => reject(new Error(`Port ${port} is in use. Stop the process listening on it (e.g. a previous "gulp e2eServe").`)));
     server.once('listening', () => server.close(() => resolve()));
     server.listen(port, '127.0.0.1');
   });

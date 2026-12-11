@@ -139,8 +139,9 @@ See [README.md](README.md) for complete configuration options.
 
 The suite in `e2e/` is the safety net for the modernization; read [e2e/README.md](e2e/README.md) before changing it.
 
-- Run from the repo root with the pinned Node: `fnm exec --using=.node-version yarn e2e [path] [-g title]`. It starts its own environment (ports 3100/10100, database `e2e-educandu-db`, bucket `e2e-educandu-cdn`) on top of the Docker services from `gulp up`.
-- While iterating: `yarn e2e:serve` in one terminal, `E2E_EXTERNAL_SERVER=1 yarn e2e …` in another.
+- Run from the repo root with the pinned Node: `gulp e2e [--spec path] [--grep title]`. It starts the Docker services and its own environment (ports 3100/10100, database `e2e-educandu-db`, bucket `e2e-educandu-cdn`). Other tasks: `e2eUi` (Playwright UI mode), `e2eDebug` (Inspector), `e2eServe`, `e2eGallery`, `e2eReport`.
+- While iterating: `gulp e2eServe` in one terminal, `gulp e2e --external …` in another.
+- The project uses gulp tasks only, no `package.json` scripts.
 - Today the suite tests the frozen `oma-web` checkout next to this repo (`E2E_TARGET`, see `e2e/harness/targets.js`).
 - Tests create their own data with the helpers in `e2e/support/`; the fixture is read-only. Selectors use roles, labels and text.
 - A behavior change in the app that breaks a test needs a deliberate decision: fix the app, or change the test and say why in the commit.

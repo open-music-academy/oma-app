@@ -16,7 +16,7 @@ import {
 
 // Reference screenshots of every page type and every plugin, taken from the current app.
 // They are not compared automatically; they show what the UI looked like before the shadcn
-// migration. Run with `yarn e2e:gallery`, output goes to e2e/.state/gallery/.
+// migration. Run with `gulp e2eGallery`, output goes to e2e/.state/gallery/.
 
 const { documents, rooms, users, media, categories } = getFixture();
 const galleryDir = path.resolve(stateDir, 'gallery');

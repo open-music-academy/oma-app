@@ -139,11 +139,5 @@
   "resolutions": {
     "**/gl": "8.0.2"
   },
-  "packageManager": "yarn@1.22.22",
-  "scripts": {
-    "e2e": "playwright test -c e2e/playwright.config.js",
-    "e2e:serve": "node e2e/harness/serve.js",
-    "e2e:report": "playwright show-report e2e/.state/report",
-    "e2e:gallery": "E2E_GALLERY=1 playwright test -c e2e/playwright.config.js"
-  }
+  "packageManager": "yarn@1.22.22"
 }
