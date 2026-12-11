@@ -71,8 +71,8 @@ test.describe('Document search', () => {
     await page.goto(searchUrl('Basics'));
     await expect(nothingFound(page)).toBeVisible();
 
-    // Both have the tag "e2e", like all fixture documents.
-    await page.goto('/search?query=e2e&type=document&pageSize=100');
+    // All hand-written fixture documents and media carry the tag "e2e-fixture".
+    await page.goto('/search?query=e2e-fixture&type=document&pageSize=100');
     await expect(page.getByRole('link', { name: 'E2E Basics of Harmony' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'E2E Archived Document' })).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'E2E Room Lesson' })).toHaveCount(0);
@@ -111,7 +111,7 @@ test.describe('Media search', () => {
   });
 
   test('the "any" filter finds documents and media together', async ({ page }) => {
-    await page.goto('/search?query=e2e&type=any&pageSize=100');
+    await page.goto('/search?query=e2e-fixture&type=any&pageSize=100');
     await expect(page.getByRole('link', { name: 'E2E Basics of Harmony' })).toBeVisible();
     await expect(page.getByRole('link', { name: media.image.name })).toBeVisible();
   });

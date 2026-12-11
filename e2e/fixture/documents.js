@@ -21,7 +21,7 @@ export function getPublicDocuments(ctx) {
         shortDescription: 'An introduction to triads and cadences for the end-to-end tests.',
         slug: 'e2e-basics-of-harmony',
         language: 'en',
-        tags: ['e2e', 'harmony', 'cadence'],
+        tags: ['e2e', 'e2e-fixture', 'harmony', 'cadence'],
         sections: [
           markdown('harmony-intro', '# Triads\n\nA triad consists of a root, a third and a fifth. This text is part of the E2E fixture.'),
           image('harmony-image', ctx.media.image.portableUrl),
@@ -37,7 +37,7 @@ export function getPublicDocuments(ctx) {
         shortDescription: 'Deutschsprachiges Dokument für die End-to-End-Tests.',
         slug: 'e2e-rhythmusuebungen',
         language: 'de',
-        tags: ['e2e', 'rhythmus', 'metrum'],
+        tags: ['e2e', 'e2e-fixture', 'rhythmus', 'metrum'],
         sections: [
           markdown('rhythm-intro', '# Rhythmus\n\nViertel, Achtel und Sechzehntel. Dieser Text gehört zur E2E-Fixture.')
         ]
@@ -52,7 +52,7 @@ export function getPublicDocuments(ctx) {
         shortDescription: 'Only privileged users and allowed editors may edit this document.',
         slug: 'e2e-protected-document',
         language: 'en',
-        tags: ['e2e', 'protected'],
+        tags: ['e2e', 'e2e-fixture', 'protected'],
         sections: [markdown('protected-intro', 'This document is **protected**.')]
       }
     },
@@ -65,7 +65,7 @@ export function getPublicDocuments(ctx) {
         shortDescription: 'Protected, but E2E User is an allowed editor.',
         slug: 'e2e-document-with-allowed-editor',
         language: 'en',
-        tags: ['e2e', 'protected', 'allowed-editors'],
+        tags: ['e2e', 'e2e-fixture', 'protected', 'allowed-editors'],
         sections: [markdown('allowed-intro', 'E2E User may edit this protected document.')]
       }
     },
@@ -78,7 +78,7 @@ export function getPublicDocuments(ctx) {
         shortDescription: 'A document marked as verified.',
         slug: 'e2e-verified-document',
         language: 'en',
-        tags: ['e2e', 'verified'],
+        tags: ['e2e', 'e2e-fixture', 'verified'],
         sections: [markdown('verified-intro', 'This document is **verified**.')]
       }
     },
@@ -91,7 +91,7 @@ export function getPublicDocuments(ctx) {
         shortDescription: 'A document with an open review note.',
         slug: 'e2e-document-under-review',
         language: 'en',
-        tags: ['e2e', 'review'],
+        tags: ['e2e', 'e2e-fixture', 'review'],
         sections: [markdown('review-intro', 'This document has a review note.')]
       }
     },
@@ -104,7 +104,7 @@ export function getPublicDocuments(ctx) {
         shortDescription: 'Archived; redirects to the basics of harmony.',
         slug: 'e2e-archived-document',
         language: 'en',
-        tags: ['e2e', 'archived'],
+        tags: ['e2e', 'e2e-fixture', 'archived'],
         sections: [markdown('archived-intro', 'This document is archived.')]
       }
     }

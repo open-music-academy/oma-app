@@ -143,6 +143,7 @@
   "scripts": {
     "e2e": "playwright test -c e2e/playwright.config.js",
     "e2e:serve": "node e2e/harness/serve.js",
-    "e2e:report": "playwright show-report e2e/.state/report"
+    "e2e:report": "playwright show-report e2e/.state/report",
+    "e2e:gallery": "E2E_GALLERY=1 playwright test -c e2e/playwright.config.js"
   }
 }

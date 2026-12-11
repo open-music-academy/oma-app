@@ -1,8 +1,16 @@
 import { defineConfig, devices } from '@playwright/test';
 import { APP_URL } from './harness/config.js';
 
+const chromium = {
+  ...devices['Desktop Chrome'],
+  // Same IP as the Node side, see harness/config.js
+  launchOptions: { args: ['--host-resolver-rules=MAP localhost 127.0.0.1'] }
+};
+
+// The screenshot gallery (gallery/) only runs on request: `yarn e2e:gallery`.
+const galleryProject = { name: 'gallery', testDir: './gallery', use: chromium };
+
 export default defineConfig({
-  testDir: './tests',
   outputDir: './.state/test-results',
   globalSetup: './harness/global-setup.js',
   fullyParallel: true,
@@ -23,14 +31,7 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     video: 'off'
   },
-  projects: [
-    {
-      name: 'chromium',
-      use: {
-        ...devices['Desktop Chrome'],
-        // Same IP as the Node side, see harness/config.js
-        launchOptions: { args: ['--host-resolver-rules=MAP localhost 127.0.0.1'] }
-      }
-    }
-  ]
+  projects: process.env.E2E_GALLERY
+    ? [galleryProject]
+    : [{ name: 'chromium', testDir: './tests', use: chromium }]
 });

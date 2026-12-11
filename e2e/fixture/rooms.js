@@ -50,7 +50,7 @@ export function getRoomDocuments(ctx) {
         shortDescription: 'A published lesson in the private room.',
         slug: 'e2e-room-lesson',
         language: 'en',
-        tags: ['e2e', 'room'],
+        tags: ['e2e', 'e2e-fixture', 'room'],
         sections: [
           markdown('room-lesson-intro', '# Room lesson\n\nOnly members of the room can read this.'),
           image('room-lesson-image', ctx.roomMedia.private.image.portableUrl, { copyrightNotice: 'E2E room image, CC0' })
@@ -67,7 +67,7 @@ export function getRoomDocuments(ctx) {
         shortDescription: 'A draft that only the room owner sees.',
         slug: 'e2e-room-draft',
         language: 'en',
-        tags: ['e2e', 'room', 'draft'],
+        tags: ['e2e', 'e2e-fixture', 'room', 'draft'],
         sections: [markdown('room-draft-intro', 'This draft is not visible to members yet.')]
       }
     },
@@ -81,7 +81,7 @@ export function getRoomDocuments(ctx) {
         shortDescription: 'Homework with all input plugins.',
         slug: 'e2e-homework',
         language: 'en',
-        tags: ['e2e', 'room', 'homework'],
+        tags: ['e2e', 'e2e-fixture', 'room', 'homework'],
         sections: [
           markdown('homework-intro', '# Homework\n\nAnswer all questions and submit your input.'),
           textField('homework-text', 'Name the key of the piece'),
@@ -104,7 +104,7 @@ export function getRoomDocuments(ctx) {
         shortDescription: 'Homework that no longer accepts submissions.',
         slug: 'e2e-closed-homework',
         language: 'en',
-        tags: ['e2e', 'room', 'homework'],
+        tags: ['e2e', 'e2e-fixture', 'room', 'homework'],
         sections: [textField('homework-closed-text', 'This question is closed')]
       }
     },
@@ -118,7 +118,7 @@ export function getRoomDocuments(ctx) {
         shortDescription: 'Members of the collaborative room edit these notes.',
         slug: 'e2e-shared-notes',
         language: 'en',
-        tags: ['e2e', 'room', 'collaborative'],
+        tags: ['e2e', 'e2e-fixture', 'room', 'collaborative'],
         sections: [markdown('collaborative-intro', 'Notes that every member may edit.')]
       }
     }
