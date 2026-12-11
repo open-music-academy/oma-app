@@ -1,4 +1,4 @@
-import { test, expect, getFixture, waitForHydration } from '../../support/test.js';
+import { test, expect, getFixture, newPageIn } from '../../support/test.js';
 import { CDN_PROXY_URL } from '../../harness/config.js';
 import { CHARTS_HYDRATION_ERRORS } from '../../support/known-errors.js';
 import { addRoomMembers, createRoom } from '../../support/rooms.js';
@@ -28,14 +28,8 @@ async function createHomeworkRoom({ roomContext = {} } = {}) {
 // Pages opened here bypass the fixture `page`, so they wait for hydration themselves.
 async function newPageAs(browser, user) {
   const context = await browser.newContext({ storageState: { cookies: [], origins: [] } });
-  const page = await context.newPage();
+  const page = await newPageIn(context);
   await signIn(page, user);
-  const goto = page.goto.bind(page);
-  page.goto = async (...args) => {
-    const response = await goto(...args);
-    await waitForHydration(page);
-    return response;
-  };
   return page;
 }
 

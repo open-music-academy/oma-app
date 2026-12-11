@@ -1,4 +1,4 @@
-import { test, expect, authStateOf } from '../../support/test.js';
+import { test, expect, authStateOf, newPageIn } from '../../support/test.js';
 import { waitForEmail, extractVerificationCode } from '../../support/mail.js';
 import { apiClientFor, createUser, findUserRecord, signIn, uniqueSuffix } from '../../support/actors.js';
 import { adminUrl, dashboardUrl, loginRedirectPattern, userProfileUrl } from '../../support/urls.js';
@@ -175,7 +175,7 @@ test.describe('User administration', () => {
     await expect.poll(async () => (await findUserRecord(user._id)).role).toBe('editor');
 
     const userContext = await browser.newContext();
-    const userPage = await userContext.newPage();
+    const userPage = await newPageIn(userContext);
     await signIn(userPage, user);
     await userPage.goto(dashboardUrl());
     await expect(userPage.getByText('Your role: Editor')).toBeVisible();

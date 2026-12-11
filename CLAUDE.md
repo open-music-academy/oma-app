@@ -139,7 +139,7 @@ See [README.md](README.md) for complete configuration options.
 
 The suite in `e2e/` is the safety net for the modernization; read [e2e/README.md](e2e/README.md) before changing it.
 
-- Run from the repo root with the pinned Node: `gulp e2e [--spec path] [--grep title]`. It starts the Docker services and its own environment (ports 3100/10100, database `e2e-educandu-db`, bucket `e2e-educandu-cdn`). Other tasks: `e2eUi` (Playwright UI mode), `e2eDebug` (Inspector), `e2eServe`, `e2eGallery`, `e2eReport`.
+- Run from the repo root with the pinned Node: `gulp e2e [--spec path] [--grep title]`. It starts the Docker services and its own environment (ports 3100/10100, database `e2e-educandu-db`, bucket `e2e-educandu-cdn`). Other tasks: `e2eUi` (Playwright UI mode), `e2eDebug` (Inspector), `e2eServe`, `e2eReport`, and `e2eGallery` / `e2eGalleryUpdate` (screenshot comparison with a local baseline taken from `oma-web`; run it after changes that can affect rendering).
 - While iterating: `gulp e2eServe` in one terminal, `gulp e2e --external …` in another.
 - The project uses gulp tasks only, no `package.json` scripts.
 - Today the suite tests the frozen `oma-web` checkout next to this repo (`E2E_TARGET`, see `e2e/harness/targets.js`).

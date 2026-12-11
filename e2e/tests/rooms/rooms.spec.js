@@ -1,4 +1,4 @@
-import { test, expect, authStateOf, getFixture } from '../../support/test.js';
+import { test, expect, authStateOf, getFixture, newPageIn } from '../../support/test.js';
 import { waitForEmail } from '../../support/mail.js';
 import { CDN_PROXY_URL } from '../../harness/config.js';
 import { apiClientFor, createUser, signIn, uniqueSuffix } from '../../support/actors.js';
@@ -33,7 +33,7 @@ async function createRoomWithMembers({ memberCount = 0, isCollaborative = false 
 
 async function newPageAs(browser, user) {
   const context = await browser.newContext({ storageState: { cookies: [], origins: [] } });
-  const page = await context.newPage();
+  const page = await newPageIn(context);
   await signIn(page, user);
   return page;
 }
@@ -169,7 +169,7 @@ test.describe('Private room content', () => {
     const roomImageUrl = `${CDN_PROXY_URL}/room-media/${rooms.private._id}/${roomMedia.private.image.name}`;
 
     const memberContext = await browser.newContext({ storageState: authStateOf('memberA') });
-    const memberPage = await memberContext.newPage();
+    const memberPage = await newPageIn(memberContext);
     await memberPage.goto(docUrl(documents.roomLesson));
     const image = memberPage.locator(`img[src*="${roomMedia.private.image.name}"]`);
     await expect(image).toBeVisible();
@@ -189,7 +189,7 @@ test.describe('Private room content', () => {
 
   test('outsiders cannot open room documents', async ({ browser }) => {
     const context = await browser.newContext({ storageState: authStateOf('outsider') });
-    const page = await context.newPage();
+    const page = await newPageIn(context);
     await page.goto(docUrl(documents.homework));
     await expect(page.getByText(FORBIDDEN_TEXT)).toBeVisible();
     await context.close();
@@ -197,7 +197,7 @@ test.describe('Private room content', () => {
 
   test('drafts are only visible to the owner', async ({ browser }) => {
     const memberContext = await browser.newContext({ storageState: authStateOf('memberA') });
-    const memberPage = await memberContext.newPage();
+    const memberPage = await newPageIn(memberContext);
     await memberPage.goto(roomUrl(rooms.private));
     await expect(memberPage.getByRole('link', { name: 'E2E Room Lesson' })).toBeVisible();
     await expect(memberPage.getByRole('link', { name: 'E2E Room Draft' })).toHaveCount(0);
@@ -206,7 +206,7 @@ test.describe('Private room content', () => {
     await memberContext.close();
 
     const ownerContext = await browser.newContext({ storageState: authStateOf('roomOwner') });
-    const ownerPage = await ownerContext.newPage();
+    const ownerPage = await newPageIn(ownerContext);
     await ownerPage.goto(docUrl(documents.roomDraft));
     await expect(ownerPage.getByText(FORBIDDEN_TEXT)).toHaveCount(0);
     await expect(ownerPage.getByRole('navigation').getByRole('link', { name: rooms.private.name })).toBeVisible();

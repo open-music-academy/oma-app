@@ -1,9 +1,6 @@
-import { test, expect, authStateOf } from '../../support/test.js';
-
-async function switchLanguage(page, current, target) {
-  await page.getByText(current, { exact: true }).first().click();
-  await page.getByRole('menuitem', { name: target }).click();
-}
+import { switchLanguage } from '../../support/language.js';
+import { test, expect } from '../../support/test.js';
+import { createUser, signIn } from '../../support/actors.js';
 
 test.describe('Interface language', () => {
   test.use({ storageState: { cookies: [], origins: [] } });
@@ -25,9 +22,11 @@ test.describe('Interface language', () => {
 });
 
 test.describe('Interface language for users', () => {
-  test.use({ storageState: authStateOf('user') });
+  test.use({ storageState: { cookies: [], origins: [] } });
 
+  // A fresh user, because the chosen language is stored with the user
   test('the chosen language applies to the dashboard', async ({ page }) => {
+    await signIn(page, await createUser());
     await page.goto('/dashboard');
     await switchLanguage(page, 'EN', 'DE - Deutsch');
     await expect(page.getByRole('tab', { name: /Einstellungen/ })).toBeVisible();
