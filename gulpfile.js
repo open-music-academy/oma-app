@@ -319,7 +319,8 @@ export const down = gulp.parallel(mongoDown, minioDown, maildevDown);
 export const serve = gulp.series(clean, gulp.parallel(up, build), buildTestApp, startServer);
 
 // Nothing gets published or deployed before the cutover: GitHub workflows may only lint, test and build.
-// This check catches publishing steps that come in with imported repositories (decision D-021).
+// This check scans all workflows and local actions in .github/ and catches publishing steps that come in
+// with imported repositories (decision D-021).
 const FORBIDDEN_WORKFLOW_PATTERNS = [
   /\b(npm|yarn|pnpm) publish\b/,
   /\bdocker push\b/,
@@ -330,19 +331,18 @@ const FORBIDDEN_WORKFLOW_PATTERNS = [
 ];
 
 export async function verifyWorkflows() {
-  const workflowDir = '.github/workflows';
-  const fileNames = await fs.readdir(workflowDir);
+  const fileNames = await fs.readdir('.github', { recursive: true });
   const violations = [];
-  for (const fileName of fileNames) {
-    const content = await fs.readFile(`${workflowDir}/${fileName}`, 'utf8');
+  for (const fileName of fileNames.filter(name => /\.ya?ml$/.test(name))) {
+    const content = await fs.readFile(`.github/${fileName}`, 'utf8');
     for (const pattern of FORBIDDEN_WORKFLOW_PATTERNS) {
       if (pattern.test(content)) {
-        violations.push(`${workflowDir}/${fileName}: ${pattern}`);
+        violations.push(`.github/${fileName}: ${pattern}`);
       }
     }
   }
   if (violations.length) {
-    throw new Error(`Workflows must not publish or deploy anything (D-021):\n${violations.join('\n')}`);
+    throw new Error(`Workflows and actions must not publish or deploy anything (D-021):\n${violations.join('\n')}`);
   }
 }
 
