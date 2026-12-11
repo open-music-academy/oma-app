@@ -1,0 +1,27 @@
+import { uniqueSuffix } from './actors.js';
+import { withDatabase } from '../harness/reset.js';
+import { chartsVoting, fileUploadField, markdown, selectField, textField, whiteboard } from '../fixture/sections.js';
+
+// Sections of a homework document with every input plugin. Keys and the voting ID are unique per call.
+export function homeworkSections({ whiteboardImageUrl = '' } = {}) {
+  const suffix = uniqueSuffix();
+  return [
+    markdown(`hw-intro-${suffix}`, '# Homework\n\nAnswer all questions and submit your input.'),
+    textField(`hw-text-${suffix}`, 'Name the key of the piece'),
+    textField(`hw-text-multi-${suffix}`, 'Describe the form of the piece', { mode: 'multiLine' }),
+    selectField(`hw-select-${suffix}`, 'Which chord is a dominant seventh chord?', ['G7', 'Cmaj7', 'Am']),
+    selectField(`hw-multi-select-${suffix}`, 'Which intervals are perfect?', ['Fourth', 'Fifth', 'Third'], { mode: 'multiSelection' }),
+    fileUploadField(`hw-upload-${suffix}`, 'Upload your analysis'),
+    whiteboard(`hw-whiteboard-${suffix}`, 'Mark the cadence in the image', whiteboardImageUrl),
+    chartsVoting(`hw-voting-${suffix}`, 'Class vote', [{ text: 'Which era do you prefer?', options: ['Baroque', 'Classical', 'Romantic'] }])
+  ];
+}
+
+export function findDocumentInputs(filter) {
+  return withDatabase(db => db.collection('documentInputs').find(filter).toArray());
+}
+
+// Section of the document page by the label of its input field.
+export function inputSection(page, label) {
+  return page.locator('section.SectionDisplay').filter({ hasText: label });
+}

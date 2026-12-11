@@ -68,3 +68,9 @@ export async function resetBucket() {
     continuationToken = page.IsTruncated ? page.NextContinuationToken : null;
   } while (continuationToken);
 }
+
+// The app allows 60 logins per hour and IP address, and all test logins come from 127.0.0.1.
+// Clearing the counter before each API login keeps the suite (and repeated runs) below that limit.
+export async function resetLoginRateLimit() {
+  await withDatabase(db => db.collection('requestLimitRecords').deleteMany({ _id: { $regex: '^/api/v1/users/login\\|' } }));
+}

@@ -1,4 +1,5 @@
 import { promises as fs } from 'node:fs';
+import { resetLoginRateLimit } from './reset.js';
 import { APP_URL, SESSION_COOKIE_NAME } from './config.js';
 
 // Minimal HTTP client for the app's JSON API with a session cookie, used for seeding test data
@@ -67,6 +68,7 @@ export class ApiClient {
   }
 
   async login({ email, password }) {
+    await resetLoginRateLimit();
     const data = await this.post('/api/v1/users/login', { email, password, connectExternalAccount: false }, { expectedStatus: [200, 201] });
     if (!data?.user) {
       throw new Error(`Login failed for ${email}`);
