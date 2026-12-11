@@ -62,6 +62,10 @@ installs Chromium. The HTML report of every run is attached to the workflow run 
 `e2e-report` artifact (kept 14 days). The screenshot comparison does not run in CI, because its
 baseline is local (D-020).
 
+Until the consolidation in Phase 2, the e2e step tests oma-web, which takes educandu from npm,
+so it does not catch mistakes in oma-app's own code yet. It checks that the tests, the harness
+and the CI setup work; once the target switches to `oma-app`, the same step tests this repository.
+
 ## What a run does
 
 1. **Build** (`harness/targets.js`). Creates a production build of `oma-web` (JS and CSS only),

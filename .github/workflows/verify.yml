@@ -22,6 +22,8 @@ jobs:
           fetch-depth: 0
       # Until the consolidation, the e2e suite tests the frozen oma-web, which must sit next to
       # oma-app (see e2e/harness/targets.js). The commit is pinned so the target cannot change.
+      # oma-web takes educandu from npm, so until the target switches to oma-app in Phase 2 the e2e
+      # step does not test the code of this repository.
       - name: Checkout oma-web (e2e target)
         uses: actions/checkout@v4.2.1
         with:
