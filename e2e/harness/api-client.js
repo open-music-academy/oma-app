@@ -10,7 +10,8 @@ export class ApiClient {
   }
 
   async request(method, path, { json, body, headers = {}, expectedStatus } = {}) {
-    const finalHeaders = { ...headers };
+    // Like the app's own API client: without this header, errors come back as HTML pages.
+    const finalHeaders = { accept: 'application/json', ...headers };
     if (this.cookies.size) {
       finalHeaders.cookie = [...this.cookies].map(([name, value]) => `${name}=${value}`).join('; ');
     }
