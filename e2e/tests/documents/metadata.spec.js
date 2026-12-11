@@ -7,6 +7,7 @@ import {
   clickButtonWithTooltip,
   createPublicDocument,
   editModeHeader,
+  findDocumentAction,
   formItem,
   leaveEditMode
 } from '../../support/documents.js';
@@ -96,8 +97,7 @@ test.describe('Protection, verification and review', () => {
     const userContext = await browser.newContext({ storageState: authStateOf('user') });
     const userPage = await userContext.newPage();
     await userPage.goto(docUrl(doc));
-    await userPage.locator('.DocumentPage-actionsPanelWrapper .ant-float-btn').last().hover();
-    await expect(userPage.getByText('This document cannot be edited because it is protected')).toBeVisible();
+    await expect(await findDocumentAction(userPage, 'This document cannot be edited because it is protected')).toBeDisabled();
     await userContext.close();
 
     const user = await apiClientFor(users.user);
@@ -115,8 +115,7 @@ test.describe('Protection, verification and review', () => {
     const otherContext = await browser.newContext({ storageState: authStateOf('accreditedAuthor') });
     const otherPage = await otherContext.newPage();
     await otherPage.goto(docUrl(documents.allowedEditors));
-    await otherPage.locator('.DocumentPage-actionsPanelWrapper .ant-float-btn').last().hover();
-    await expect(otherPage.getByText('This document cannot be edited because it is protected')).toBeVisible();
+    await expect(await findDocumentAction(otherPage, 'This document cannot be edited because it is protected')).toBeDisabled();
     await otherContext.close();
   });
 

@@ -62,8 +62,8 @@ export function getDocumentRevisions(client, documentId) {
 }
 
 // The section toolbar buttons and the document's action buttons only show their purpose in a
-// tooltip. This hovers the buttons until the tooltip with the given text appears and clicks it.
-export async function clickButtonWithTooltip(page, buttons, tooltipText) {
+// tooltip. This hovers the buttons until the tooltip with the given text appears and returns that button.
+export async function findButtonWithTooltip(page, buttons, tooltipText) {
   // Some button groups (like the document actions) only render once the page has measured its layout.
   await buttons.first().waitFor();
   const count = await buttons.count();
@@ -73,11 +73,15 @@ export async function clickButtonWithTooltip(page, buttons, tooltipText) {
     const tooltip = page.locator('.ant-tooltip:not(.ant-tooltip-hidden)').filter({ has: page.getByText(tooltipText, { exact: true }) });
     const hasTooltip = await tooltip.first().waitFor({ state: 'visible', timeout: 2000 }).then(() => true, () => false);
     if (hasTooltip) {
-      await button.click();
-      return;
+      return button;
     }
   }
   throw new Error(`No button with tooltip "${tooltipText}"`);
+}
+
+export async function clickButtonWithTooltip(page, buttons, tooltipText) {
+  const button = await findButtonWithTooltip(page, buttons, tooltipText);
+  await button.click();
 }
 
 // Section in the document page, identified by text it contains.
@@ -89,8 +93,15 @@ export function clickSectionAction(page, section, tooltipText) {
   return clickButtonWithTooltip(page, section.locator('.SectionDisplay-toolbarButtons button'), tooltipText);
 }
 
+const documentActionButtons = page => page.locator('.DocumentPage-actionsPanelWrapper .ant-float-btn');
+
 export function clickDocumentAction(page, tooltipText) {
-  return clickButtonWithTooltip(page, page.locator('.DocumentPage-actionsPanelWrapper .ant-float-btn'), tooltipText);
+  return clickButtonWithTooltip(page, documentActionButtons(page), tooltipText);
+}
+
+// Finds the document action whose tooltip has the given text (also for disabled actions, whose tooltip explains why).
+export function findDocumentAction(page, tooltipText) {
+  return findButtonWithTooltip(page, documentActionButtons(page), tooltipText);
 }
 
 // The move buttons have no tooltip. They are the last two buttons of the toolbar
