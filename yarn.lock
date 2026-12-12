@@ -784,10 +784,6 @@
   dependencies:
     abc-notation-transposition "^1.0.5"
 
-"@educandu/educandu@link:.":
-  version "0.0.0"
-  uid ""
-
 "@educandu/multitrack-audio-player@^1.0.3":
   version "1.0.3"
   resolved "https://registry.yarnpkg.com/@educandu/multitrack-audio-player/-/multitrack-audio-player-1.0.3.tgz#63d342efc30315bd46a55cfc4f4b73e3a7d99c74"
@@ -1154,39 +1150,6 @@
   dependencies:
     call-me-maybe "^1.0.1"
     glob-to-regexp "^0.3.0"
-
-"@musikisum/educandu-plugin-flipbook@~1.5.0":
-  version "1.5.0"
-  resolved "https://registry.yarnpkg.com/@musikisum/educandu-plugin-flipbook/-/educandu-plugin-flipbook-1.5.0.tgz#6d1ad205b10a78ed00c9d084d590912e9e8d7e3a"
-  integrity sha512-uRmAuIcBvmpxIjrFP1TNJOXL/hQWcOGVWgLjkyMFmnBojcLtr3yuTR/7emrB0BOer5sKpsL3sWmjxc1+m59F/w==
-  dependencies:
-    page-flip "^2.0.7"
-
-"@musikisum/educandu-plugin-mei-studio@~1.1.3":
-  version "1.1.3"
-  resolved "https://registry.yarnpkg.com/@musikisum/educandu-plugin-mei-studio/-/educandu-plugin-mei-studio-1.1.3.tgz#b2b220df9a77d1e3735afe03c4314669322bf6f3"
-  integrity sha512-Oczn0g8QEv64jyfv/C9Z3zuHjqc7p+jnBVI4PZjtycvetuYE/1gIpjBjrzJbGqyxbM3mse1+YO3Q4FsTlEESvg==
-  dependencies:
-    dompurify "^3.4.12"
-    smplr "^1.0.0"
-    verovio "^6.2.0"
-
-"@musikisum/educandu-plugin-orchestration-assistant@~1.0.6":
-  version "1.0.6"
-  resolved "https://registry.yarnpkg.com/@musikisum/educandu-plugin-orchestration-assistant/-/educandu-plugin-orchestration-assistant-1.0.6.tgz#5ff2228b43db70d314514f320ae928613ebf55a8"
-  integrity sha512-oYgx5AUp+VVp91/YJBTxGP5fpE7UU9/j/FTcwHjbc7sLbYcrY3s4L34L003cbvQfYU7RBkNUuRdjS07U4mmtMQ==
-
-"@musikisum/educandu-plugin-pitch-analyzer@~1.1.85":
-  version "1.1.85"
-  resolved "https://registry.yarnpkg.com/@musikisum/educandu-plugin-pitch-analyzer/-/educandu-plugin-pitch-analyzer-1.1.85.tgz#2c2b09cc01a6446cf4020fabef3f06dd218b9ecf"
-  integrity sha512-XIeTUkoT8/LFaPARAA3pWTzyY+OXze7HigNMXlVmrFJZEIjGOqgHvE0zXR4DULsfOk+UfKB4hhF2en4kQP4N3g==
-
-"@musikisum/educandu-plugin-progression-models@~2.1.2":
-  version "2.1.2"
-  resolved "https://registry.yarnpkg.com/@musikisum/educandu-plugin-progression-models/-/educandu-plugin-progression-models-2.1.2.tgz#a9008b8dab56108569c48c73e3bb34adacda74be"
-  integrity sha512-XTxerPeTQ02uXey2VRA/Ulukfs09U69S37QrxrOlG5CuQoxR9rIRDFNqLouD/E8Vu9yUQcyRdHJi9JxDBCtHWw==
-  dependencies:
-    abc-notation-transposition "^1.0.5"
 
 "@node-saml/node-saml@^4.0.4":
   version "4.0.5"

@@ -1,0 +1,85 @@
+musikisum/educandu-plugin-mei-studio:
+  name:
+    en: MEI Studio
+    de: MEI-Studio
+  zoom:
+    en: Zoom
+    de: Zoom
+  spacingSystem:
+    en: System spacing
+    de: Akkoladenabstand
+  measuresPerLine:
+    en: Measures per line
+    de: Takte pro Zeile
+  measuresPerLineInfo:
+    en: At 0 (automatic), the notation wraps lines by available width. At a value above 0, that many measures are forced onto each line, overriding any line breaks encoded in the MEI document.
+    de: Bei 0 (automatisch) bricht die Notenanzeige nach verfügbarer Breite um. Bei einem Wert über 0 wird auf jeder Zeile die entsprechende Anzahl Takte erzwungen, im MEI-Dokument codierte Zeilenumbrüche werden dabei überschrieben.
+  automatic:
+    en: Automatic
+    de: Automatisch
+  renderError:
+    en: The file could not be displayed. Please check whether it is a valid MEI file.
+    de: Die Datei konnte nicht angezeigt werden. Bitte prüfen Sie, ob es sich um eine gültige MEI-Datei handelt.
+  largeFileWarning:
+    en: This is a large file. Loading and displaying it may take a while.
+    de: Dies ist eine große Datei. Laden und Anzeigen können eine Weile dauern.
+  renderTooLargeError:
+    en: This file has too many notes to display safely in the browser.
+    de: Diese Datei hat zu viele Noten, um sie sicher im Browser anzuzeigen.
+  playbackEnabled:
+    en: Ear training
+    de: Gehörbildung
+  playbackEnabledInfo:
+    en: "Adds ear-training tools for multi-voice pieces: set the volume of each voice individually, highlight the currently audible voice in the notation, and hide voices from the notation. Playback itself works independently of this setting."
+    de: "Fügt Gehörbildungswerkzeuge für mehrstimmige Stücke hinzu die Lautstärke jeder Stimme einzeln einstellen: die gerade hörbare Stimme in der Notation hervorheben und Stimmen aus der Notation ausblenden. Die Wiedergabe selbst funktioniert unabhängig von dieser Einstellung."
+  tempo:
+    en: Tempo
+    de: Tempo
+  tempoInfo:
+    en: Scales the playback speed without artifacts in the audio.
+    de: Skaliert das Wiedergabetempo ohne Artefakte in der Wiedergabe.
+  removeSilence:
+    en: Remove silence
+    de: Stille entfernen
+  removeSilenceInfo:
+    en: Shortens unusually long silent gaps in the playback (e.g. a written-out repeat with no notes for the second pass) down to a normal pause. Turn this off if a piece has an intentionally long pause that should be kept.
+    de: Kürzt ungewöhnlich lange stille Abschnitte in der Wiedergabe (z. B. bei einer ausgeschriebenen Wiederholung ohne Noten für den zweiten Durchgang) auf eine normale Pause. Ausschalten, wenn ein Stück eine bewusst lange Pause hat, die erhalten bleiben soll.
+  voiceVolumes:
+    en: Volume
+    de: Lautstärke
+  voiceVolumesInfo:
+    en: Sets the volume of each voice for playback. Notes of louder voices are also shown in a stronger highlight color in the notation.
+    de: Legt die Lautstärke jeder Stimme für die Wiedergabe fest. Noten lauterer Stimmen werden zudem stärker in der Hervorhebungsfarbe eingefärbt.
+  voiceFallbackLabel:
+    en: Voice {voiceNumber}
+    de: Stimme {voiceNumber}
+  playbackTooLargeWarning:
+    en: This piece has too many notes for audio playback to render in a reasonable time. Playback is disabled for this file; the display and voice highlighting are not affected.
+    de: Dieses Stück hat zu viele Noten, um die Audio-Wiedergabe in angemessener Zeit zu erzeugen. Die Wiedergabe ist für diese Datei deaktiviert, die Anzeige und die farbliche Stimmenhervorhebung sind davon nicht betroffen.
+  highlightColor:
+    en: Color
+    de: Farbe
+  resizeHint:
+    en: The browser window was resized. Please reload the page so the notation adjusts to the new size correctly.
+    de: Das Browserfenster wurde in der Größe geändert. Bitte die Seite neu laden, damit sich die Notenansicht korrekt anpasst.
+  hiddenVoices:
+    en: Hide
+    de: Ausblenden
+  hiddenVoicesInfo:
+    en: Hides the selected voices from the notation. Playback is not affected.
+    de: Blendet die ausgewählten Stimmen aus der Notenansicht aus. Die Wiedergabe ist davon nicht betroffen.
+  practiceControls:
+    en: Practice settings
+    de: Einstellungen zum Üben
+  playbackSettings:
+    en: Playback
+    de: Wiedergabe
+  earTrainingTools:
+    en: Ear training
+    de: Gehörbildung
+  soundEnabledInfo:
+    en: Adds an audio playback with a piano sound, generated from the notation.
+    de: Fügt eine aus der Notation erzeugte Audio-Wiedergabe mit Klaviersound hinzu.
+  practiceControlsRerenderHint:
+    en: Changing any setting here regenerates the audio and restarts playback from the beginning.
+    de: Jede Änderung hier erzeugt die Audiodatei neu und startet die Wiedergabe von vorn.

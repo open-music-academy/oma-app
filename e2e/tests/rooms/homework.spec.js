@@ -139,7 +139,13 @@ test.describe('Homework submissions', () => {
     const keySection = inputSection(page, 'Name the key of the piece');
     await keySection.getByRole('button', { name: /Comments 0/ }).click();
     await keySection.getByRole('textbox').last().fill('Correct, well done!');
+    // The comment editor's live preview renders the same paragraph while typing, so the
+    // paragraph check below can pass before the comment is saved: wait for the request.
+    const commentSaved = page.waitForResponse(response => response.request().method() === 'POST'
+      && /\/api\/v1\/doc-inputs\/[^/]+\/sections\/[^/]+\/comments$/.test(new URL(response.url()).pathname)
+      && response.status() === 201);
     await keySection.getByRole('button', { name: /Post|Send|Save/ }).first().click();
+    await commentSaved;
     await expect(keySection.getByRole('paragraph').filter({ hasText: 'Correct, well done!' })).toBeVisible();
 
     await memberPage.goto(docInputsUrl(input._id));
