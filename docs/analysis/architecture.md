@@ -1,7 +1,7 @@
 # Architektur – Detailanalyse
 
-Stand: 2026-04-12
-Commit: 67fb9ab4
+Stand: 2026-12-12
+Commit: b1a1d031
 
 Ergänzt die Übersicht in [../../CLAUDE.md](../../CLAUDE.md) um Details, die aus der Kurzbeschreibung nicht hervorgehen.
 
@@ -26,7 +26,7 @@ Drei Phasen in fester Reihenfolge:
 2. **`pageAndApiControllers`** – eigentliche Anwendungs-Routen (Seiten + APIs).
 3. **`finalMiddlewareControllers`** – Fehlerbehandlung, 404.
 
-Jeder Controller deklariert `static dependencies` und wird einmal pro Container instanziiert. Custom-Controller aus `serverConfig.additionalControllers` werden zur Laufzeit über `ControllerFactory.registerAdditionalControllers()` nachgezogen.
+Jeder Controller deklariert `static dependencies` und wird einmal pro Container instanziiert. Neue Controller werden in die Liste in [src/server/controller-factory.js](../../src/server/controller-factory.js) eingetragen (die früheren `additionalControllers` gibt es seit Phase 2b nicht mehr, D-036).
 
 ## Job-Scheduler (`src/services/scheduling/job-scheduler.js`)
 

@@ -1,8 +1,8 @@
 # Server configuration
 
-`app/src/index.js` starts the server with `educandu(config)` (from `src/index.js`); `config` holds the options below. In the OMA app they come from `OMA_*` environment variables (for example `mongoConnectionString` from `OMA_WEB_CONNECTION_STRING`, `cdnRootUrl` from `OMA_CDN_ROOT_URL`); `app/src/index.js` shows which variable feeds which option. `src/bootstrap/server-config.js` validates the options with Joi.
+The server entry `src/index.js` starts the server with the options below. `src/bootstrap/environment-config.js` builds them from `OMA_*` environment variables (for example `mongoConnectionString` from `OMA_WEB_CONNECTION_STRING`, `cdnRootUrl` from `OMA_CDN_ROOT_URL`) and shows which variable feeds which option; some options are fixed there (`appName`, the plugin list, the SAML identity providers, parts of `ambConfig`). `src/bootstrap/server-config.js` validates the options with Joi.
 
-This reference was the configuration section of educandu's README; it moved here when `oma-app` stopped being an npm package (Phase 2, D-028).
+This reference was the configuration section of educandu's README; it moved here when `oma-app` stopped being an npm package (Phase 2, D-028). The options through which a host application extended educandu (`customResolvers`, `publicFolders`, `entryPoints`, `resources`, `themeFile`, `additionalControllers`, `additionalHeadHtml`) were removed in Phase 2b (D-036): the page templates, site logo and plugins, the static folders, the entry files in `dist/`, the translations, the theme, the controllers and the favicon markup are part of the code.
 
 ## Options
 
@@ -19,12 +19,6 @@ This reference was the configuration section of educandu's README; it moved here
 | cdnSecretKey | The secret key of the AWS-hosted CDN | `string` | yes |
 | cdnBucketName | The name of the AWS S3 bucket storing the CDN data | `string` | yes |
 | cdnRootUrl | The root url of the CDN | `string` | yes |
-| customResolvers | The same object that is also used to hydrate the app on the client side | `{ resolveCustomPageTemplate, resolveCustomHomePageTemplate, resolveCustomSiteLogo, resolveCustomPluginInfos }` | yes, accepts `null` for either property and it will default to the internal setup
-| publicFolders | The project-specific public folders that need to be accesible on the project domain | `array` of `{ publicPath: <string>, destination: <string>, setHeaders: <function(res, path){}> }` | no, also `setHeaders` is optional |
-| resources | URLs to additional resource bundles, e.g. extra translations  | `array` of string  | no |
-| themeFile | URL to overrides of educandu LESS variables, through which the AntDesign theme is set | `string`  | no |
-| additionalControllers | Custom controllers | arrayOfControllers: [] | no, defaults to [] |
-| additionalHeadHtml | Custom HTML to inject in the `<head>` of the document | `string` | no |
 | sessionSecret | The unique ID of the user session | `string` | no, defaults to a generated unique id |
 | sessionCookieDomain | The domain attribute to be set on the session cookie | `string` | no, defaults to the request's host header domain |
 | sessionCookieName | The name to be used for the session cookie | `string` | yes |
@@ -44,7 +38,7 @@ This reference was the configuration section of educandu's README; it moved here
 | emailAddressIgnorePattern | A RegExp pattern to match receiver addresses of emails that should not be sent, defaults to `^.+@test\.com$` | `string` | no |
 | initialUser | The first user account, with admin role | `{ email, password, displayName }` or `null` | no |
 | basicAuthUsers | When provided, the web pages become protected by a basic auth layer through which the provided users can authenticate. This way non-production environments can be protected. | `object` with usernames as keys and passwords as values | no |
-| plugins | List of plugins available to platform users when they create website content | `array` of `string` | no, defaults to `['markdown', 'image']` |
+| plugins | List of plugins available to platform users when they create website content, in the order in which they are offered (`OMA_DISABLED_PLUGINS` removes some from the list in `environment-config.js`) | `array` of `string` | no, defaults to `['markdown', 'image']` |
 | allowedLicenses | A list of SPDX license names that should be usable inside the app (defaults to the whole currently "known" list) | `string[]` | no |
 | disabledFeatures | A list of names of disabled features | `string[]` | no |
 | exposeErrorDetails | Whether or not to expose details of thrown errors (e.g. stack trace) | `boolean` | no, defaults to `false` |
@@ -54,4 +48,4 @@ This reference was the configuration section of educandu's README; it moved here
 
 ## Styles
 
-The Ant Design theme and the LESS variables are set in `app/src/theme.less` (option `themeFile`); `app/src/main.less` imports the styles of `src/` and of the plugins. `src/styles/global-variables.less` lists the variables that can be overridden.
+`src/main.less` is the style entry; it imports all styles below `src/` (base styles and components, then the plugins). The LESS variables are in `src/styles/global-variables.less`; the server also reads them to build the Ant Design theme.
