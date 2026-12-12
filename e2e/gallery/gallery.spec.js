@@ -154,7 +154,29 @@ async function capture(page, name, { maskTables = false } = {}) {
 // The gallery checks rendering, not behavior: known console errors should not stop it.
 test.use({ allowedErrors: [/.*/] });
 
+// For a full-page screenshot, Chromium renders beyond the viewport, and while doing so it fires
+// window resize events, sometimes with a 1 x 1 px viewport. mei-studio shows a "window was resized"
+// hint when the width changes by more than 20 px, so such an event put the hint into its screenshot.
+// No real browser window reports 1 x 1 px; these events are dropped before the app sees them.
+function dropCaptureResizeEvents() {
+  window.addEventListener('resize', event => {
+    if (window.innerWidth <= 1 && window.innerHeight <= 1) {
+      event.stopImmediatePropagation();
+    }
+  }, true);
+}
+
+// Plugins whose display renders after the page has loaded, and what shows that it is done. A fixed wait
+// is not enough under load: two equal screenshots of the not-yet-rendered state count as stable.
+const PLUGIN_READY = {
+  'musikisum/educandu-plugin-mei-studio': async page => {
+    await expect(page.locator('.EP_Musikisum_MeiStudio_Document svg').first()).toBeVisible({ timeout: 30000 });
+    await expect(page.locator('.EP_Musikisum_MeiStudio_Document-spinner')).toHaveCount(0);
+  }
+};
+
 test.beforeEach(async ({ page }) => {
+  await page.addInitScript(dropCaptureResizeEvents);
   await page.addInitScript(seedRandom);
   await sortHomepageDocuments(page);
 });
@@ -201,7 +223,9 @@ test.describe('Gallery: plugins', () => {
   for (const pluginType of PLUGIN_TYPES) {
     test(`plugin ${shortName(pluginType)}`, async ({ page }) => {
       const doc = documents[`plugin:${pluginType}`];
+      const waitUntilReady = PLUGIN_READY[pluginType] || (async () => {});
       await page.goto(docUrl(doc));
+      await waitUntilReady(page);
       await capture(page, `plugin-${shortName(pluginType)}-display`);
 
       await page.goto(docEditUrl(doc));
