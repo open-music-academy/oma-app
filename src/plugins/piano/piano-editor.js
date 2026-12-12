@@ -4,18 +4,18 @@ import PianoInfo from './piano-info.js';
 import { useTranslation } from 'react-i18next';
 import { pianoLayout } from './custom/piano.js';
 import { PlusOutlined } from '@ant-design/icons';
-import id from '@educandu/educandu/utils/unique-id.js';
+import id from '../../utils/unique-id.js';
 import AbcEditorItem from './custom/abc-editor-item.js';
 import React, { useState, useRef, useEffect } from 'react';
-import cloneDeep from '@educandu/educandu/utils/clone-deep.js';
+import cloneDeep from '../../utils/clone-deep.js';
 import { KeyWhite, KeyWhiteWithBlack } from './custom/keys.js';
-import UrlInput from '@educandu/educandu/components/url-input.js';
-import ItemPanel from '@educandu/educandu/components/item-panel.js';
-import { FORM_ITEM_LAYOUT } from '@educandu/educandu/domain/constants.js';
+import UrlInput from '../../components/url-input.js';
+import ItemPanel from '../../components/item-panel.js';
+import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { Form, Input, Radio, Button, Slider, Checkbox, Divider } from 'antd';
-import { useService } from '@educandu/educandu/components/container-context.js';
-import { sectionEditorProps } from '@educandu/educandu/ui/default-prop-types.js';
-import { swapItemsAt, removeItemAt } from '@educandu/educandu/utils/array-utils.js';
+import { useService } from '../../components/container-context.js';
+import { sectionEditorProps } from '../../ui/default-prop-types.js';
+import { swapItemsAt, removeItemAt } from '../../utils/array-utils.js';
 import { EXERCISE_TYPES, INTERVAL_NAMES, TRIADS, SEVENTH_CHORDS, INVERSIONS } from './custom/constants.js';
 
 export default function PianoEditor({ content, onContentChanged }) {

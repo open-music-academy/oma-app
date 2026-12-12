@@ -7,14 +7,14 @@ import { useTranslation } from 'react-i18next';
 import BackspaceIcon from './icons/backspace-icon.js';
 import { Button, Radio, InputNumber, Slider } from 'antd';
 import React, { useEffect, useRef, useState } from 'react';
-import AbcNotation from '@educandu/educandu/components/abc-notation.js';
-import ClientConfig from '@educandu/educandu/bootstrap/client-config.js';
-import CardSelector from '@educandu/educandu/components/card-selector.js';
-import { useService } from '@educandu/educandu/components/container-context.js';
-import { sectionDisplayProps } from '@educandu/educandu/ui/default-prop-types.js';
-import PlayIcon from '@educandu/educandu/components/icons/media-player/play-icon.js';
-import PauseIcon from '@educandu/educandu/components/icons/media-player/pause-icon.js';
-import { getAccessibleUrl, isInternalSourceType } from '@educandu/educandu/utils/source-utils.js';
+import AbcNotation from '../../components/abc-notation.js';
+import ClientConfig from '../../bootstrap/client-config.js';
+import CardSelector from '../../components/card-selector.js';
+import { useService } from '../../components/container-context.js';
+import { sectionDisplayProps } from '../../ui/default-prop-types.js';
+import PlayIcon from '../../components/icons/media-player/play-icon.js';
+import PauseIcon from '../../components/icons/media-player/pause-icon.js';
+import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
 import { useMidiData, usePianoId, useToneJsSampler, useMidiDevice, useExercise, useMidiPlayer } from './custom/hooks.js';
 
 export default function PianoDisplay({ content }) {
