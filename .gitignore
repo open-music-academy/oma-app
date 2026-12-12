@@ -1,6 +1,7 @@
 /node_modules/**
 /coverage/**
 /app/dist/
+/dump/
 .DS_Store
 /e2e/.state
 /e2e/.baseline
