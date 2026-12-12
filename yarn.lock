@@ -784,10 +784,6 @@
   dependencies:
     abc-notation-transposition "^1.0.5"
 
-"@educandu/educandu@link:.":
-  version "0.0.0"
-  uid ""
-
 "@educandu/multitrack-audio-player@^1.0.3":
   version "1.0.3"
   resolved "https://registry.yarnpkg.com/@educandu/multitrack-audio-player/-/multitrack-audio-player-1.0.3.tgz#63d342efc30315bd46a55cfc4f4b73e3a7d99c74"
