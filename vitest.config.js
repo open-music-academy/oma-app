@@ -11,6 +11,9 @@ export default defineConfig({
     exclude: ['migrations/archived/**/*.spec.js'],
     setupFiles: ['src/test-setup.js'],
     hookTimeout: 25000,
+    // jsdom loads the native canvas addon, which can only be loaded once per process,
+    // so specs that use the jsdom environment must not share a worker thread's process
+    poolMatchGlobs: [['**/src/plugins/mei-studio/**/*.spec.js', 'forks']],
     coverage: {
       reporter: ['text', 'json', 'html'],
       include: ['src/**'],
