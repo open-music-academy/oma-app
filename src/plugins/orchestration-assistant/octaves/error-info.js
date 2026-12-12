@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import Markdown from '@educandu/educandu/components/markdown.js';
+import Markdown from '../../../components/markdown.js';
 
 export default function ErrorInfo() {
 

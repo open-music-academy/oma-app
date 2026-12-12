@@ -2,9 +2,9 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import Markdown from '@educandu/educandu/components/markdown.js';
+import Markdown from '../../../components/markdown.js';
 import OrchestrationUtilities from '../orchestration-utilities.js';
-import { getContrastColor } from '@educandu/educandu/ui/color-helper.js';
+import { getContrastColor } from '../../../ui/color-helper.js';
 
 export default function InstrumentTemplate({ from, to, instrument, row }) {
 

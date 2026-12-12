@@ -4,9 +4,9 @@ import joi from 'joi';
 import { describe, it, expect, beforeEach } from 'vitest';
 
 import OrchestrationAssitantInfo from './orchestration-assistant-info.js';
-import { PLUGIN_GROUP } from '@educandu/educandu/domain/constants.js';
-import { couldAccessUrlFromRoom } from '@educandu/educandu/utils/source-utils.js';
-import GithubFlavoredMarkdown from '@educandu/educandu/common/github-flavored-markdown.js';
+import { PLUGIN_GROUP } from '../../domain/constants.js';
+import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 
 describe('OrchestrationAssitantInfo', () => {
   let gfm;

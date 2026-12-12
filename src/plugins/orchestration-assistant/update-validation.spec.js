@@ -2,7 +2,7 @@ import version from './version.js';
 import updateValidation from './update-validation.js';
 import { describe, it, expect, beforeEach } from 'vitest';
 import OrchestrationAssistantInfo from './orchestration-assistant-info.js';
-import GithubFlavoredMarkdown from '@educandu/educandu/common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 
 const CURRENT_VERSION = version.toString();
 

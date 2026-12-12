@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
-import Markdown from '@educandu/educandu/components/markdown.js';
+import Markdown from '../../../components/markdown.js';
 
 export default function Four({ toneName }) {
 

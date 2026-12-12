@@ -7,22 +7,22 @@ import ToneSlider from './components/tone-slider.js';
 import updateValidation from './update-validation.js';
 import BeforeAfter from './components/before-after.js';
 import EditSplitter from './components/edit-splitter.js';
-import Info from '@educandu/educandu/components/info.js';
+import Info from '../../components/info.js';
 import SelectDialog from './components/select-dialog.js';
 import React, { useRef, useState, useEffect } from 'react';
 import EditSetSelect from './components/edit-set-select.js';
 import instrumentsProvider from './instruments-provider.js';
 import InstrumentEntry from './components/instrument-entry.js';
-import cloneDeep from '@educandu/educandu/utils/clone-deep.js';
+import cloneDeep from '../../utils/clone-deep.js';
 import EditRangeSliders from './components/edit-range-sliders.js';
-import { FORM_ITEM_LAYOUT } from '@educandu/educandu/domain/constants.js';
-import { sectionEditorProps } from '@educandu/educandu/ui/default-prop-types.js';
+import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
+import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import InstrumentMarkdownEditor from './components/instrument-markdown-editor.js';
-import ObjectWidthSlider from '@educandu/educandu/components/object-width-slider.js';
+import ObjectWidthSlider from '../../components/object-width-slider.js';
 import { PlusOutlined, UnorderedListOutlined, MinusOutlined } from '@ant-design/icons';
 import DeleteCustomInstrumentButton from './components/delete-custom-instrument-button.js';
-import DragAndDropContainer from '@educandu/educandu/components/drag-and-drop-container.js';
-import { swapItemsAt, removeItemAt, moveItem } from '@educandu/educandu/utils/array-utils.js';
+import DragAndDropContainer from '../../components/drag-and-drop-container.js';
+import { swapItemsAt, removeItemAt, moveItem } from '../../utils/array-utils.js';
 
 export default function OrchestrationAssistantEditor({ content, onContentChanged }) {
 

@@ -24,7 +24,7 @@ import SopranoRecorder from './instruments/s-recorder.js';
 import PiccoloFlute from './instruments/piccolo-flute.js';
 import TenorSaxophone from './instruments/t-saxophone.js';
 import ContraBassoon from './instruments/contra-bassoon.js';
-import cloneDeep from '@educandu/educandu/utils/clone-deep.js';
+import cloneDeep from '../../utils/clone-deep.js';
 import defaultInstrument from './instruments/default-instrument.js';
 
 // section of instrument collections

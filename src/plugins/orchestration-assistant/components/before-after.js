@@ -2,7 +2,7 @@ import React from 'react';
 import { Checkbox } from 'antd';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
-import Info from '@educandu/educandu/components/info.js';
+import Info from '../../../components/info.js';
 
 function BeforeAfter({ instrument, saveInstrumentInContent }) {
 

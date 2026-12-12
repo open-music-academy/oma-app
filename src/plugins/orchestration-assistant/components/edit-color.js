@@ -1,7 +1,7 @@
 import React from 'react';
 import colors from '../colors.js';
 import PropTypes from 'prop-types';
-import ColorPicker from '@educandu/educandu/components/color-picker.js';
+import ColorPicker from '../../../components/color-picker.js';
 
 function EditColor({ instrument, saveInstrumentInContent }) {
 

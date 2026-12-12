@@ -2,7 +2,7 @@ import { Slider } from 'antd';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect } from 'react';
-import Info from '@educandu/educandu/components/info.js';
+import Info from '../../../components/info.js';
 import OrchestrationUtilities from '../orchestration-utilities.js';
 
 function EditRangeSliders({ instrument, saveSliderData }) {

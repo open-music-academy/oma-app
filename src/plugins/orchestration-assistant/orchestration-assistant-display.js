@@ -1,7 +1,7 @@
 import React from 'react';
 import updateValidation from './update-validation.js';
 import TableOfInstruments from './table-of-instruments.js'; 
-import { sectionDisplayProps } from '@educandu/educandu/ui/default-prop-types.js';
+import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 
 export default function OrchestrationAssistantDisplay({ content }) {
 

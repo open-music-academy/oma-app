@@ -11,7 +11,7 @@ import EducanduPluginEmbeddedHtml from '../../src/plugins/embedded-html/index.js
 import EducanduPluginMusicMapping from '../../src/plugins/music-mapping/index.js';
 import EducanduPluginPitchAnalyzer from '../../src/plugins/pitch-analyzer/index.js';
 import EducanduPluginProgressionModels from '@musikisum/educandu-plugin-progression-models';
-import EducanduPluginOrchestrationAssistant from '@musikisum/educandu-plugin-orchestration-assistant';
+import EducanduPluginOrchestrationAssistant from '../../src/plugins/orchestration-assistant/index.js';
 
 export default {
   resolveCustomPageTemplate: () => PageTemplate,
