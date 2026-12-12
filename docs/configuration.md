@@ -1,50 +1,95 @@
-# Server configuration
+# Configuration
 
-The server entry `src/index.js` starts the server with the options below. `src/bootstrap/environment-config.js` builds them from `OMA_*` environment variables (for example `mongoConnectionString` from `OMA_WEB_CONNECTION_STRING`, `cdnRootUrl` from `OMA_CDN_ROOT_URL`) and shows which variable feeds which option; some options are fixed there (`appName`, the plugin list, the SAML identity providers, parts of `ambConfig`). `src/bootstrap/server-config.js` validates the options with Joi.
+The server is configured in two places:
 
-This reference was the configuration section of educandu's README; it moved here when `oma-app` stopped being an npm package (Phase 2, D-028). The options through which a host application extended educandu (`customResolvers`, `publicFolders`, `entryPoints`, `resources`, `themeFile`, `additionalControllers`, `additionalHeadHtml`) were removed in Phase 2b (D-036): the page templates, site logo and plugins, the static folders, the entry files in `dist/`, the translations, the theme, the controllers and the favicon markup are part of the code.
+- **Environment variables `OMA_*`** for everything that differs between environments (local development, e2e, staging, production). [src/bootstrap/environment-config.js](../src/bootstrap/environment-config.js) reads them.
+- **[src/bootstrap/app-config.js](../src/bootstrap/app-config.js)** for the fixed values of the application: its name, the enabled plugins and their order, the e-mail ignore pattern, the AMB metadata and the SAML identity providers that can be enabled.
 
-## Options
+[src/bootstrap/server-config.js](../src/bootstrap/server-config.js) (`ServerConfig`) combines both and validates the result with Joi; the server does not start if a value is missing or invalid. A few values go to the browser as well (`exportClientConfigValues`): the application name, the CDN root URL, the disabled features, the admin e-mail address, the cookie names and the plugins.
 
-| Option | Description | Type | Required |
-| --- | --- | --- | --- |
-| appName | The name of the application using educandu | `string` | yes |
-| port | Port on which the project is run | `number`, mininum 1 | no, defaults to 80 |
-| trustProxy | Whether to trust proxies at all or how many maximum consecutive proxy hubs to trust | `boolean` or `number` (mininum 0) | no, defaults to `false` |
-| mongoConnectionString | The URI for the project's MongoDB | `string` | yes |
-| skipMaintenance | Whether or not to run MongoDB migrations and checks on startup | `boolean` | no, defaults to `false` |
-| cdnEndpoint | The URL of the AWS-hosted CDN | `string` | yes |
-| cdnRegion | The region of the AWS-hosted CDN | `string` | yes |
-| cdnAccessKey | The access key of the AWS-hosted CDN | `string` | yes |
-| cdnSecretKey | The secret key of the AWS-hosted CDN | `string` | yes |
-| cdnBucketName | The name of the AWS S3 bucket storing the CDN data | `string` | yes |
-| cdnRootUrl | The root url of the CDN | `string` | yes |
-| sessionSecret | The unique ID of the user session | `string` | no, defaults to a generated unique id |
-| sessionCookieDomain | The domain attribute to be set on the session cookie | `string` | no, defaults to the request's host header domain |
-| sessionCookieName | The name to be used for the session cookie | `string` | yes |
-| sessionCookieSecure | The value of the cookie's "secure" flag. Note: When set to `true`, the cookie only gets set over an HTTPS connection | `boolean`, defaults to `false` | no |
-| sessionDurationInMinutes | The validity of the user session in minutes | `number`, minumum 1 | no, defaults to 60 |
-| consentCookieNamePrefix | Prefix for the consent cookie name | `string` | yes |
-| uploadLiabilityCookieName | Name for the public storage upload liability cookie | `string` | yes |
-| announcementCookieNamePrefix | Prefix for the admin-set announcement cookie | `string` | yes |
-| xFrameOptions | Value for the `x-frame-options` header set on pages response | `string` ('DENY' or 'SAMEORIGIN') | no, by default the header is not set |
-| xRoomsAuthSecret | Value for the `x-rooms-auth-secret` header expected from `rooms-auth-lambda` authorization requests upon accessing rooms CDN resources | `string` | no, when not provided the effect of the request is an automatic session cookie invalidation/regeneration |
-| mediaTrashExpiryTimeoutInDays | The time after that an item should be cleared from the media trash | `number`, minumum 1 | no, defaults to 365 |
-| searchRequestExpiryTimeoutInDays | The time after that an item should be cleared from the search request statistics | `number`, minumum 1 | no, defaults to 365 |
-| documentRequestExpiryTimeoutInDays | The time after that an item should be cleared from the document request statistics | `number`, minumum 1 | no, defaults to 365 |
-| smtpOptions | The SMTP setup for sending emails to users upon registration or password reset | anything | yes |
-| emailSenderAddress | The email address from which emails are sent | `string` | yes |
-| adminEmailAddress | The email address to show to users as the admin email address | `string` | no |
-| emailAddressIgnorePattern | A RegExp pattern to match receiver addresses of emails that should not be sent, defaults to `^.+@test\.com$` | `string` | no |
-| initialUser | The first user account, with admin role | `{ email, password, displayName }` or `null` | no |
-| basicAuthUsers | When provided, the web pages become protected by a basic auth layer through which the provided users can authenticate. This way non-production environments can be protected. | `object` with usernames as keys and passwords as values | no |
-| plugins | List of plugins available to platform users when they create website content, in the order in which they are offered (`OMA_DISABLED_PLUGINS` removes some from the list in `environment-config.js`) | `array` of `string` | no, defaults to `['markdown', 'image']` |
-| allowedLicenses | A list of SPDX license names that should be usable inside the app (defaults to the whole currently "known" list) | `string[]` | no |
-| disabledFeatures | A list of names of disabled features | `string[]` | no |
-| exposeErrorDetails | Whether or not to expose details of thrown errors (e.g. stack trace) | `boolean` | no, defaults to `false` |
-| disableScheduling | Whether or not to run job schedulers | `boolean` | no, defaults to `false` |
-| ambConfig | Configuration for the AMB endpoint (https://dini-ag-kim.github.io/amb/) | `{ apiKey: <string>, image: <string>, publisher: [{ type: <'Organization'/'Person'>, name: <string> }], about: [{ id: <category URL from https://skohub.io/dini-ag-kim/hochschulfaechersystematik/heads/master/w3id.org/kim/hochschulfaechersystematik/scheme.en.html>}] }` | no, however if provided, `apiKey` is mandatory |
-| samlAuth | Configuration for SAML authentication | `{ decryption: { pvk: <string>, cert: <string> }, identityProviders: [{ key: <string>, displayName: <string>, entryPoint: <string>,  cert: <string>, logoUrl: <string>, expiryTimeoutInDays: <number> }] }` | no, however if provided, `decryption.pvk`, `decryption.cert`, `identityProviders.key`, `identityProviders.displayName`, `identityProviders.entryPoint` and `identityProviders.cert` are mandatory, while `identityProviders.logoUrl` defaults to null and `identityProviders.expiryTimeoutInDays` defaults to 180 days |
+`gulpfile.js` (`omaEnv`) sets the variables for local development, `e2e/harness/config.js` (`getAppEnv`) for the e2e tests. Staging and production set them in their deployment.
+
+History: until Phase 2 this was the option reference of the npm package educandu, which the application `oma-web` called with its options. The options through which a host application extended educandu were removed in Phase 2b (D-036); the fixed values moved from the options to `app-config.js` in Phase 2c.
+
+## Environment variables
+
+Boolean values are `true` or `false`; lists are comma-separated, and spaces around the items are ignored.
+
+### Server
+
+| Variable | Meaning | Required / default |
+| --- | --- | --- |
+| `OMA_APP_ROOT_URL` | Public URL of the application, for example `https://openmusic.academy`; used for links in e-mails | required |
+| `OMA_PORT` | Port the server listens on | `3000` |
+| `OMA_TRUST_PROXY` | Whether to trust proxies (`true`/`false`), or how many consecutive proxies to trust (a number) | `false` |
+| `OMA_SKIP_MAINTENANCE` | `true` skips the maintenance on startup; otherwise the server starts in maintenance mode, runs the database migrations and checks, then opens | `false` |
+| `OMA_DISABLE_SCHEDULING` | `true` does not start the job scheduler | `false` |
+| `OMA_EXPOSE_ERROR_DETAILS` | `true` shows error details (for example the stack trace) in error responses | `false` |
+| `OMA_X_FRAME_OPTIONS` | Value of the `X-Frame-Options` header of the pages: `DENY` or `SAMEORIGIN` | header not set |
+| `OMA_BASIC_AUTH_USERS` | JSON object with user names as keys and passwords as values; when set, all pages are protected by basic authentication (used on staging) | `{}` (no protection) |
+
+### Database and CDN
+
+| Variable | Meaning | Required / default |
+| --- | --- | --- |
+| `OMA_WEB_CONNECTION_STRING` | MongoDB connection string (the database needs a replica set) | required |
+| `OMA_CDN_ENDPOINT` | Endpoint of the S3-compatible storage | required |
+| `OMA_CDN_REGION` | Region of the storage | required |
+| `OMA_CDN_ACCESS_KEY` | Access key of the storage | required |
+| `OMA_CDN_SECRET_KEY` | Secret key of the storage | required |
+| `OMA_CDN_BUCKET_NAME` | Bucket that holds the media files | required |
+| `OMA_CDN_ROOT_URL` | URL under which the browser loads the media files | required |
+| `OMA_X_ROOMS_AUTH_SECRET` | Secret that `rooms-auth-lambda` sends in the `x-rooms-auth-secret` header when it asks whether a user may access a room's media files | not set: such requests are not recognized, and the session cookie is invalidated and created again |
+
+### Sessions and cookies
+
+| Variable | Meaning | Required / default |
+| --- | --- | --- |
+| `OMA_SESSION_SECRET` | Secret that signs the session cookie | a random value per process start (sessions do not survive a restart and are not shared between instances) |
+| `OMA_SESSION_COOKIE_NAME` | Name of the session cookie | required |
+| `OMA_SESSION_COOKIE_DOMAIN` | Domain attribute of the session cookie | the domain of the request |
+| `OMA_SESSION_COOKIE_SECURE` | `true` sets the cookie's secure flag (it is then only sent over HTTPS) | `false` |
+| `OMA_SESSION_DURATION_IN_MINUTES` | How long a session stays valid | `60` |
+| `OMA_CONSENT_COOKIE_NAME_PREFIX` | Prefix of the name of the consent cookie | required |
+| `OMA_UPLOAD_LIABILITY_COOKIE_NAME` | Name of the cookie that records the upload liability confirmation for the public media library | required |
+| `OMA_ANNOUNCEMENT_COOKIE_NAME_PREFIX` | Prefix of the name of the cookie that records dismissed announcements | required |
+
+### E-mail and users
+
+| Variable | Meaning | Required / default |
+| --- | --- | --- |
+| `OMA_SMTP_OPTIONS` | SMTP connection for e-mails (registration, password reset, notifications), for example `smtp://host:port` | required |
+| `OMA_EMAIL_SENDER_ADDRESS` | Sender address of the e-mails | required |
+| `OMA_ADMIN_EMAIL_ADDRESS` | Admin address shown to users | not shown |
+| `OMA_INITIAL_USER` | JSON object `{ "email", "password", "displayName" }`; on startup an admin with this e-mail address is created if none exists | no initial user |
+
+### Content
+
+| Variable | Meaning | Required / default |
+| --- | --- | --- |
+| `OMA_ALLOWED_LICENSES` | List of SPDX license identifiers that authors can choose for their content | empty list |
+| `OMA_DISABLED_PLUGINS` | List of plugin type names (see `app-config.js`) that are not offered | all plugins of `app-config.js` |
+| `OMA_DISABLED_FEATURES` | List of disabled features; the application has no feature toggles at the moment, so it has no effect (I-010) | `[]` |
+
+### Integrations
+
+| Variable | Meaning | Required / default |
+| --- | --- | --- |
+| `OMA_AMB_API_KEY` | API key that clients of the AMB endpoint `/api/v1/amb/metadata` must send; the endpoint delivers the metadata of the public documents in the [AMB](https://dini-ag-kim.github.io/amb/) format, for example for [OERSI](https://oersi.org/resources/?provider=%5B%22Open+Music+Academy%22%5D). The other AMB values (publisher, subject, image) are in `app-config.js` | required |
+| `OMA_SAML_AUTH_DECRYPTION` | JSON object `{ "pvk", "cert" }` with the private key and certificate of the SAML service provider; enables the login through SAML identity providers | SAML login disabled |
+| `OMA_SAML_IDENTITY_PROVIDER_KEYS` | List of keys of the identity providers in `app-config.js` that are offered for the SAML login (for example `hfmutm, hfmn`); unknown keys are ignored. Only used when `OMA_SAML_AUTH_DECRYPTION` is set | none |
+
+## Fixed values (`app-config.js`)
+
+| Value | Meaning |
+| --- | --- |
+| `appName` | Name of the application (`Open Music Academy`), used in page titles and e-mails |
+| `plugins` | The plugins that authors can use, in the order in which they are offered; `OMA_DISABLED_PLUGINS` removes some. The plugins themselves are registered in [src/plugins/plugin-registry.js](../src/plugins/plugin-registry.js) |
+| `emailAddressIgnorePattern` | Regular expression for recipient addresses to which no e-mail is sent (`^.+@test\.com$`) |
+| `ambMetadata` | Publisher, subject (`about`) and image of the AMB metadata |
+| `samlIdentityProviders` | The SAML identity providers that `OMA_SAML_IDENTITY_PROVIDER_KEYS` can enable: key, display name, logo, how long an external account stays connected, metadata URL and entity id |
+
+The unit tests (`src/test-helper.js`) start the container with their own values for these: their own name and plugin list, e-mails to all addresses, no AMB metadata.
 
 ## Styles
 

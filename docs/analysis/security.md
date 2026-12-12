@@ -1,7 +1,7 @@
 # Sicherheit – Analyse
 
-Stand: 2026-04-12
-Commit: 67fb9ab4
+Stand: 2026-12-12
+Commit: HEAD
 
 Fokus auf sicherheitsrelevante Flows. Beobachtungen, keine Audit-Aussagen.
 
@@ -62,8 +62,8 @@ Rollenbasiert, Definitionen in [src/domain/permissions.js](../../src/domain/perm
 
 ## Secrets / Konfiguration
 
-- Kein `.env`-Support im Framework selbst. Secrets werden vom einbettenden App-Projekt in `ServerConfig` gereicht – Joi validiert die Struktur.
-- `basicAuthUsers`-Option schützt nicht-Produktions-Umgebungen.
+- Kein `.env`-Support. Secrets kommen aus `OMA_*`-Umgebungsvariablen ([src/bootstrap/environment-config.js](../../src/bootstrap/environment-config.js)); `ServerConfig` kombiniert sie mit den festen Werten aus [src/bootstrap/app-config.js](../../src/bootstrap/app-config.js) und validiert das Ergebnis mit Joi (Referenz: [docs/configuration.md](../configuration.md)).
+- `OMA_BASIC_AUTH_USERS` (`basicAuthUsers`) schützt nicht-Produktions-Umgebungen (Staging).
 - **Ausnahme:** `ServerConfig`-Schema akzeptiert `joi.any()` für `smtpOptions` – keine Strukturvalidierung für SMTP.
 
 ## Kein CSRF-Token

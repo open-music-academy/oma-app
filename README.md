@@ -41,7 +41,7 @@ Local ports: 3000 app (400x for single instances with `--instances`), 10000 CDN 
 
 ## Configuration
 
-The server reads its configuration from `OMA_*` environment variables in `src/bootstrap/environment-config.js`. The options they feed are described in [docs/configuration.md](docs/configuration.md).
+Everything that differs between environments comes from `OMA_*` environment variables (`src/bootstrap/environment-config.js`); the fixed values of the application, such as the enabled plugins, are in `src/bootstrap/app-config.js`. [docs/configuration.md](docs/configuration.md) describes both.
 
 ## CI
 
@@ -49,7 +49,7 @@ The server reads its configuration from `OMA_*` environment variables in `src/bo
 
 ## OERSI integration
 
-The `ambConfig` setup in `src/bootstrap/environment-config.js` integrates OMA into the OERSI platform: <https://oersi.org/resources/?provider=%5B%22Open+Music+Academy%22%5D>
+The AMB endpoint (`OMA_AMB_API_KEY`, and the AMB metadata in `src/bootstrap/app-config.js`) integrates OMA into the OERSI platform: <https://oersi.org/resources/?provider=%5B%22Open+Music+Academy%22%5D>
 
 ---
 

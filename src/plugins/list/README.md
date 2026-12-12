@@ -18,6 +18,6 @@ Never change these: documents store the type name, and the CSS classes and trans
 
 ## Origin
 
-Formerly the separate repository `educandu-plugin-list` (version 2.1.8), imported into `oma-app` with its history in Phase 2. It is no npm package any more: it is registered in `src/plugins/plugin-registry.js` and enabled in `src/bootstrap/environment-config.js`, and its styles and translations are picked up by the build. Its changelog is in [docs/history/list-changelog.md](../../../docs/history/list-changelog.md).
+Formerly the separate repository `educandu-plugin-list` (version 2.1.8), imported into `oma-app` with its history in Phase 2. It is no npm package any more: it is registered in `src/plugins/plugin-registry.js` and enabled in `src/bootstrap/app-config.js`, and its styles and translations are picked up by the build. Its changelog is in [docs/history/list-changelog.md](../../../docs/history/list-changelog.md).
 
 The plugin contract is described in [docs/analysis/plugins.md](../../../docs/analysis/plugins.md). License: MIT, see the [LICENSE](../../../LICENSE) in the repository root.
