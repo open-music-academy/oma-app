@@ -1,40 +1,28 @@
-# educandu-plugin-music-mapping
+# Music mapping
 
+Interactive mapping exercises that connect questions with answers.
 
-A music mapping plugin for educandu
-
----
-
-## Functionality
-
-- Create interactive mapping exercises connecting questions with answers
-- Support for multiple card types: text, image, audio, video and ABC notation
-- Draw visual connection arrows between question and answer cards
-- Remove arrows by clicking on them
-- Check mode to verify answers (correct connections turn green, incorrect turn red)
+- Card types: text, image, audio, video and ABC notation
+- Draw connection arrows between question and answer cards; remove an arrow by clicking on it
+- Check mode: correct connections turn green, incorrect ones red
 - Reset all connections and start over
-- Randomized display order of elements
-- ABC notation with optional MIDI audio playback
-- Drag-and-drop reordering of elements in editor
-- Copyright notices with markdown support for media elements
+- Randomized display order of the elements
+- ABC notation with optional MIDI playback
+- Drag-and-drop reordering of the elements in the editor
+- Copyright notices with Markdown for media elements
 
----
+The CSS classes still carry the `Example` name of the plugin template it was created from.
 
-## License
+## Names that existing content depends on
 
-This music mapping plugin for educandu is released under the MIT License.
+Never change these: documents store the type name, and the CSS classes and translation namespace are used by existing content.
 
----
+- Type name and translation namespace: `benewagner/educandu-plugin-music-mapping`
+- CSS classes: `EP_Educandu_Example_*`
+- Translations: `music-mapping.yml`
 
-## OER learning platform for music
+## Origin
 
-Funded by 'Stiftung Innovation in der Hochschullehre'
+Formerly the separate repository `educandu-plugin-music-mapping` (version 1.0.7), imported into `oma-app` with its history in Phase 2. It is no npm package any more: it is registered in `src/plugins/plugin-registry.js` and enabled in `src/bootstrap/environment-config.js`, and its styles and translations are picked up by the build.
 
-<img src="https://stiftung-hochschullehre.de/wp-content/uploads/2020/07/logo_stiftung_hochschullehre_screenshot.jpg)" alt="Logo der Stiftung Innovation in der Hochschullehre" width="200"/>
-
-A Project of the 'Hochschule für Musik und Theater München' (University for Music and Performing Arts)
-
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/HMTM_Signet_und_Wortzusatz_rechts_DE_schwarz_RGB_D_1.0.jpg/320px-HMTM_Signet_und_Wortzusatz_rechts_DE_schwarz_RGB_D_1.0.jpg" alt="Logo der Hochschule für Musik und Theater München" width="200"/>
-
-Project owner: President\
-Project management: Ulrich Kaiser
+The plugin contract is described in [docs/analysis/plugins.md](../../../docs/analysis/plugins.md). License: MIT, see the [LICENSE](../../../LICENSE) in the repository root.
