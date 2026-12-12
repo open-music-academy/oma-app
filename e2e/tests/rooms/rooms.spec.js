@@ -228,8 +228,18 @@ test.describe('Private room content', () => {
 
     const selector = page.locator('.ResourceSelector');
     await selector.getByRole('tab', { name: 'Room media' }).click();
-    await selector.locator('input[type="file"]').setInputFiles(new URL('../../fixture/media/e2e-image.png', import.meta.url).pathname);
-    await expect(selector.getByRole('heading', { name: 'Files upload' })).toBeVisible();
+    // While the room media list is loading, the dropzone ignores files (onDrop is not set), so set the
+    // file again until the upload screen opens. Chromium fires no change event when an input gets the
+    // same file again, so the input is cleared first.
+    const fileInput = selector.locator('input[type="file"]');
+    const uploadHeading = selector.getByRole('heading', { name: 'Files upload' });
+    await expect(async () => {
+      if (!await uploadHeading.isVisible()) {
+        await fileInput.setInputFiles([], { timeout: 2000 });
+        await fileInput.setInputFiles(new URL('../../fixture/media/e2e-image.png', import.meta.url).pathname, { timeout: 2000 });
+      }
+      await expect(uploadHeading).toBeVisible({ timeout: 2000 });
+    }).toPass({ timeout: 20000 });
     await selector.getByRole('button', { name: 'Start upload' }).click();
     await selector.getByRole('button', { name: 'Select' }).click();
     await expect(section.getByRole('textbox').first()).toHaveValue(new RegExp(`^cdn://room-media/${room._id}/e2e-image-\\w+\\.png$`));
