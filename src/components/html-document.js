@@ -2,7 +2,7 @@ import React from 'react';
 import { parse } from 'parse5';
 import memoizee from 'memoizee';
 import PropTypes from 'prop-types';
-import { kebabCaseToCamelCase } from '../../utils/string-utils.js';
+import { kebabCaseToCamelCase } from '../utils/string-utils.js';
 
 const parseElementDefinitions = memoizee(html => {
   const headElem = parse(html).childNodes[0].childNodes[0];
@@ -18,7 +18,7 @@ const parseElementDefinitions = memoizee(html => {
     });
 });
 
-function PageTemplate({ uiLanguage, title, content, styles, themeStylesData, scripts, additionalHeadHtml }) {
+function HtmlDocument({ uiLanguage, title, content, styles, themeStylesData, scripts, additionalHeadHtml }) {
   const additionalHeadElementDefinitions = parseElementDefinitions(additionalHeadHtml);
 
   const additionalHeadElements = additionalHeadElementDefinitions.map((elem, index) => {
@@ -59,7 +59,7 @@ function PageTemplate({ uiLanguage, title, content, styles, themeStylesData, scr
   );
 }
 
-PageTemplate.propTypes = {
+HtmlDocument.propTypes = {
   additionalHeadHtml: PropTypes.string,
   content: PropTypes.string.isRequired,
   scripts: PropTypes.array,
@@ -72,10 +72,10 @@ PageTemplate.propTypes = {
   uiLanguage: PropTypes.string.isRequired
 };
 
-PageTemplate.defaultProps = {
+HtmlDocument.defaultProps = {
   additionalHeadHtml: '',
   scripts: [],
   styles: []
 };
 
-export default PageTemplate;
+export default HtmlDocument;

@@ -3,6 +3,7 @@ import { Table, List } from 'antd';
 import routes from '../../utils/routes.js';
 import Logger from '../../common/logger.js';
 import { useTranslation } from 'react-i18next';
+import PageTemplate from '../page-template.js';
 import { useIsMounted } from '../../ui/hooks.js';
 import { useDateFormat } from '../locale-context.js';
 import { handleApiError } from '../../ui/error-helper.js';
@@ -44,7 +45,7 @@ const localizeStatus = (status, t) => {
   }
 };
 
-function Batches({ initialState, PageTemplate }) {
+function Batches({ initialState }) {
   const isMounted = useIsMounted();
   const { formatDate } = useDateFormat();
   const { t } = useTranslation('batches');
@@ -356,7 +357,6 @@ function Batches({ initialState, PageTemplate }) {
 }
 
 Batches.propTypes = {
-  PageTemplate: PropTypes.func.isRequired,
   initialState: PropTypes.shape({
     batch: PropTypes.oneOfType([
       documentValidationBatchDetailsShape,

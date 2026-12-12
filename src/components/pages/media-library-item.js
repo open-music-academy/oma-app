@@ -3,6 +3,7 @@ import prettyBytes from 'pretty-bytes';
 import React, { useState } from 'react';
 import routes from '../../utils/routes.js';
 import { useTranslation } from 'react-i18next';
+import PageTemplate from '../page-template.js';
 import { useService } from '../container-context.js';
 import { RESOURCE_TYPE } from '../../domain/constants.js';
 import ClientConfig from '../../bootstrap/client-config.js';
@@ -14,7 +15,7 @@ import ResourcePreview from '../resource-selector/shared/resource-preview.js';
 import LanguageDataProvider from '../../localization/language-data-provider.js';
 import { useDateFormat, useLocale, usePercentageFormat } from '../locale-context.js';
 
-function MediaLibraryItem({ initialState, PageTemplate }) {
+function MediaLibraryItem({ initialState }) {
   const { uiLanguage } = useLocale();
   const { formatDate } = useDateFormat();
   const clientConfig = useService(ClientConfig);
@@ -111,7 +112,6 @@ function MediaLibraryItem({ initialState, PageTemplate }) {
 }
 
 MediaLibraryItem.propTypes = {
-  PageTemplate: PropTypes.func.isRequired,
   initialState: PropTypes.shape({
     mediaLibraryItem: mediaLibraryItemShape
   }).isRequired

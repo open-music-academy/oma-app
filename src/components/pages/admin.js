@@ -1,9 +1,9 @@
 import { Tabs } from 'antd';
-import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import Restricted from '../restricted.js';
 import routes from '../../utils/routes.js';
 import { useTranslation } from 'react-i18next';
+import PageTemplate from '../page-template.js';
 import UserRoleInfo from '../user-role-info.js';
 import { ToolOutlined } from '@ant-design/icons';
 import { useRequest } from '../request-context.js';
@@ -27,7 +27,7 @@ const TABS = {
 
 const determineTab = query => Object.values(TABS).find(val => val === query) || Object.keys(TABS)[0];
 
-function Admin({ PageTemplate }) {
+function Admin() {
   const request = useRequest();
   const { t } = useTranslation('admin');
   const [isCurrentTabDirty, setIsCurrentTabDirty] = useState(false);
@@ -125,9 +125,5 @@ function Admin({ PageTemplate }) {
     </PageTemplate>
   );
 }
-
-Admin.propTypes = {
-  PageTemplate: PropTypes.func.isRequired
-};
 
 export default Admin;

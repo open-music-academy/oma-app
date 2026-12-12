@@ -52,7 +52,7 @@ Im Plugin-Ordner (`src/plugins/<name>/`):
 
 Info-Klasse in `builtInPluginInfos` in [src/plugins/plugin-registry.js](../../src/plugins/plugin-registry.js) eintragen und den `typeName` in die Liste `plugins` in [src/bootstrap/environment-config.js](../../src/bootstrap/environment-config.js) aufnehmen. Styles (`*.less`) und Übersetzungen (`*.yml`) im Plugin-Ordner werden über die Globs in `src/main.less` bzw. `gulp buildTranslations` automatisch eingesammelt.
 
-Die früheren `customResolvers` (Custom-Plugins, Page-Template, Homepage-Template, Site-Logo) gibt es seit Phase 2b nicht mehr (D-036): [src/domain/page-resolver.js](../../src/domain/page-resolver.js) verwendet direkt `PageTemplate`, `HomepageTemplate` und `SiteLogo` aus `src/components/`.
+Die früheren `customResolvers` (Custom-Plugins, Page-Template, Homepage-Template, Site-Logo) gibt es seit Phase 2b nicht mehr (D-036): Seit Phase 2c importieren die Seiten in `src/components/pages/` `PageTemplate`, `HomepageTemplate` und `SiteLogo` aus `src/components/` direkt; [src/domain/page-resolver.js](../../src/domain/page-resolver.js) liefert nur noch die Seitenkomponente.
 
 ## Eingebaute Plugins (Stand Commit b1a1d031)
 

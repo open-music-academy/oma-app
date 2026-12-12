@@ -1,5 +1,4 @@
 import by from 'thenby';
-import PropTypes from 'prop-types';
 import SearchBar from '../search-bar.js';
 import routes from '../../utils/routes.js';
 import Logger from '../../common/logger.js';
@@ -7,6 +6,7 @@ import TagSelector from '../tag-selector.js';
 import FilterInput from '../filter-input.js';
 import TagsExpander from '../tags-expander.js';
 import { useTranslation } from 'react-i18next';
+import PageTemplate from '../page-template.js';
 import { useRequest } from '../request-context.js';
 import SortingSelector from '../sorting-selector.js';
 import { useDateFormat } from '../locale-context.js';
@@ -51,7 +51,7 @@ const getSanitizedQueryFromRequest = request => {
   };
 };
 
-function Search({ PageTemplate }) {
+function Search() {
   const request = useRequest();
   const { t } = useTranslation('search');
   const { formatDate } = useDateFormat();
@@ -317,9 +317,5 @@ function Search({ PageTemplate }) {
     </PageTemplate>
   );
 }
-
-Search.propTypes = {
-  PageTemplate: PropTypes.func.isRequired
-};
 
 export default Search;

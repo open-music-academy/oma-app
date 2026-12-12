@@ -6,6 +6,7 @@ import Logger from '../../common/logger.js';
 import { useUser } from '../user-context.js';
 import FocusHeader from '../focus-header.js';
 import RatingDialog from '../rating-dialog.js';
+import PageTemplate from '../page-template.js';
 import uniqueId from '../../utils/unique-id.js';
 import { ALERT_TYPE } from '../custom-alert.js';
 import CreditsFooter from '../credits-footer.js';
@@ -175,7 +176,7 @@ class DocumentPreloader {
   }
 }
 
-function Document({ initialState, PageTemplate }) {
+function Document({ initialState }) {
   const user = useUser();
   const pageRef = useRef(null);
   const request = useRequest();
@@ -1408,7 +1409,6 @@ function Document({ initialState, PageTemplate }) {
 }
 
 Document.propTypes = {
-  PageTemplate: PropTypes.func.isRequired,
   initialState: PropTypes.shape({
     doc: documentShape.isRequired,
     documentCategories: PropTypes.arrayOf(documentCategoryShape),

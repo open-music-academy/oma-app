@@ -1,6 +1,7 @@
 import { Form } from 'antd';
-import PropTypes from 'prop-types';
+import SiteLogo from '../site-logo.js';
 import { useTranslation } from 'react-i18next';
+import PageTemplate from '../page-template.js';
 import EmailFormItem from '../email-form-item.js';
 import UserStepsForm from '../user-steps-form.js';
 import React, { Fragment, useState } from 'react';
@@ -11,7 +12,7 @@ import WarningIcon from '../icons/general/warning-icon.js';
 import UserApiClient from '../../api-clients/user-api-client.js';
 import { PENDING_PASSWORD_RESET_REQUEST_EXPIRATION_IN_MINUTES } from '../../domain/constants.js';
 
-function ResetPassword({ PageTemplate, SiteLogo }) {
+function ResetPassword() {
   const user = useUser();
   const setUser = useSetUser();
   const [enterDataForm] = Form.useForm();
@@ -76,10 +77,5 @@ function ResetPassword({ PageTemplate, SiteLogo }) {
     </PageTemplate>
   );
 }
-
-ResetPassword.propTypes = {
-  PageTemplate: PropTypes.func.isRequired,
-  SiteLogo: PropTypes.func.isRequired
-};
 
 export default ResetPassword;

@@ -1,10 +1,11 @@
 import { Button } from 'antd';
-import PropTypes from 'prop-types';
+import SiteLogo from '../site-logo.js';
 import React, { useState } from 'react';
 import LoginForm from '../login-form.js';
 import routes from '../../utils/routes.js';
 import CustomAlert from '../custom-alert.js';
 import { useTranslation } from 'react-i18next';
+import PageTemplate from '../page-template.js';
 import { useLocale } from '../locale-context.js';
 import { useRequest } from '../request-context.js';
 import { useService } from '../container-context.js';
@@ -20,7 +21,7 @@ const VIEW = {
   register: 'register'
 };
 
-function ConnectExternalAccount({ PageTemplate, SiteLogo }) {
+function ConnectExternalAccount() {
   const request = useRequest();
   const { uiLanguage } = useLocale();
   const clientConfig = useService(ClientConfig);
@@ -109,10 +110,5 @@ function ConnectExternalAccount({ PageTemplate, SiteLogo }) {
     </PageTemplate>
   );
 }
-
-ConnectExternalAccount.propTypes = {
-  PageTemplate: PropTypes.func.isRequired,
-  SiteLogo: PropTypes.func.isRequired
-};
 
 export default ConnectExternalAccount;

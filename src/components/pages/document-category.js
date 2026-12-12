@@ -4,11 +4,12 @@ import Markdown from '../markdown.js';
 import routes from '../../utils/routes.js';
 import EmptyState from '../empty-state.js';
 import { useTranslation } from 'react-i18next';
+import PageTemplate from '../page-template.js';
 import DocumentIcon from '../icons/general/document-icon.js';
 import DocumentCategoryDisplay from '../document-category-display.js';
 import { documentCategoryShape } from '../../ui/default-prop-types.js';
 
-function DocumentCategory({ initialState, PageTemplate }) {
+function DocumentCategory({ initialState }) {
   const { t } = useTranslation('documentCategory');
 
   const { currentDocumentCategory, otherDocumentCategories } = initialState;
@@ -68,7 +69,6 @@ function DocumentCategory({ initialState, PageTemplate }) {
 }
 
 DocumentCategory.propTypes = {
-  PageTemplate: PropTypes.func.isRequired,
   initialState: PropTypes.shape({
     currentDocumentCategory: documentCategoryShape.isRequired,
     otherDocumentCategories: PropTypes.arrayOf(documentCategoryShape).isRequired

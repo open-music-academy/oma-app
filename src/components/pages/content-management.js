@@ -1,6 +1,6 @@
 import { Tabs } from 'antd';
-import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
+import PageTemplate from '../page-template.js';
 import UserRoleInfo from '../user-role-info.js';
 import React, { useMemo, useState } from 'react';
 import { useRequest } from '../request-context.js';
@@ -15,7 +15,7 @@ import ContentManagementDocumentCategoriesTab from '../content-management/conten
 const determineTab = query => Object.values(TAB)
   .find(val => val === query) || Object.keys(TAB)[0];
 
-function ContentManagement({ PageTemplate }) {
+function ContentManagement() {
   const request = useRequest();
   const { t } = useTranslation('contentManagement');
   const [currentTab, setCurrentTab] = useState(determineTab(request.query.tab));
@@ -84,9 +84,5 @@ function ContentManagement({ PageTemplate }) {
     </PageTemplate>
   );
 }
-
-ContentManagement.propTypes = {
-  PageTemplate: PropTypes.func.isRequired
-};
 
 export default ContentManagement;

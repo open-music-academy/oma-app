@@ -3,11 +3,12 @@ import { Button } from 'antd';
 import PropTypes from 'prop-types';
 import routes from '../../utils/routes.js';
 import { useTranslation } from 'react-i18next';
+import PageTemplate from '../page-template.js';
 import { HTTP_STATUS } from '../../domain/constants.js';
 import EmptyState, { EMPTY_STATE_STATUS } from '../empty-state.js';
 import { ArrowLeftOutlined, ExclamationCircleFilled, FileSearchOutlined, HomeOutlined, StopFilled } from '@ant-design/icons';
 
-function ErrorPage({ PageTemplate, initialState }) {
+function ErrorPage({ initialState }) {
   const { t } = useTranslation('error');
 
   const { error } = initialState;
@@ -78,7 +79,6 @@ function ErrorPage({ PageTemplate, initialState }) {
 }
 
 ErrorPage.propTypes = {
-  PageTemplate: PropTypes.func.isRequired,
   initialState: PropTypes.shape({
     error: PropTypes.shape({
       name: PropTypes.string.isRequired,
