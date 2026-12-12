@@ -1,21 +1,18 @@
 {
-  "name": "@educandu/educandu",
+  "name": "oma-app",
   "version": "0.0.0",
   "private": true,
-  "description": "The educandu framework",
+  "description": "The Open Music Academy application",
   "type": "module",
   "engines": {
     "node": "^20.0.0"
   },
-  "keywords": [
-    "educandu"
-  ],
   "license": "MIT",
   "author": "Educandu Team",
-  "homepage": "https://github.com/educandu/educandu",
+  "homepage": "https://github.com/open-music-academy/oma-app",
   "repository": {
     "type": "git",
-    "url": "https://github.com/educandu/educandu"
+    "url": "https://github.com/open-music-academy/oma-app"
   },
   "dependencies": {
     "@ant-design/icons": "5.5.1",

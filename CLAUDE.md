@@ -15,12 +15,20 @@ Before doing non-trivial work, read the matching file(s) in [docs/analysis/](doc
 
 ## Project Overview
 
-Educandu is an open-source educational content framework for creating and managing OER (Open Educational Resources) learning platforms. The repository produces an npm package (`@educandu/educandu`) that can be integrated into applications to provide a complete learning management system with support for interactive educational content, user management, SAML authentication, and multimedia plugins.
+`oma-app` is the application behind openmusic.academy, the Open Music Academy (OMA), an OER learning platform for music. Since Phase 2 of the modernization it holds everything that used to be separate repositories, with their histories:
+
+- `app/` – the application shell (server and client entry, custom components, theme, OMA texts, static files), formerly `oma-web`
+- `src/` – the educandu framework (server, services, stores, React components, built-in plugins), formerly the npm package `@educandu/educandu`
+- `src/plugins/<name>/` – the 11 OMA plugins (`list`, `music-mapping`, `piano`, `charts`, `embedded-html`, `flipbook`, `mei-studio`, `gap-genius`, `orchestration-assistant`, `pitch-analyzer`, `progression-models`), next to the built-in plugins; some have their own `CLAUDE.md`
+- `dev-tools/` – build, Docker service, lint and migration helpers, formerly `@educandu/dev-tools`
+- `tools/` – maintenance scripts `copy-data`, `dump-db`, `prune-env`, formerly the `tools` repository; never run them against staging or production without being asked
+
+Nothing is an npm package any more: there is no package build, no `exports`, and nothing imports `@educandu/educandu`. Plugins and the app import the framework with relative paths.
 
 ## Common Commands
 
 ### Development
-- `gulp` - Build and start the OMA app (`app/`) in watch mode on port 3000 (default task)
+- `gulp` - Build and start the OMA app (`app/`) in watch mode on port 3000 (default task; `--instances <n>`, `--tunnel`)
 - `gulp test` - Run all tests with coverage
 - `gulp lint` - Run eslint
 - `gulp fix` - Run eslint in fixing mode
@@ -29,6 +37,8 @@ Educandu is an open-source educational content framework for creating and managi
 - `gulp build` - Build the app into `app/dist/` (JS bundle, CSS, translations), without pre-compression
 - `gulp compressAssets` - Pre-compress `app/dist/` and `app/static/` (for the Docker image)
 - `gulp clean` - Remove `app/dist/` and coverage
+
+Node comes from `.node-version` (fnm), yarn 1 from corepack (`corepack yarn install`); the MongoDB, MinIO and Maildev services run in Docker (`gulp up`). The project uses gulp tasks only, no `package.json` scripts.
 
 ### Testing Individual Files
 Use vitest directly:
@@ -91,7 +101,8 @@ npx vitest watch path/to/file.spec.js
   - `{name}.yml` - Plugin-specific translations (optional)
 - `plugin-registry.js` - Registers all built-in plugins
 - Built-in plugins include: markdown, image, video, audio, abc-notation, ear-training, interactive-media, etc.
-- Custom plugins can be added via `customResolvers.resolveCustomPluginInfos`
+- Custom plugins are added via `customResolvers.resolveCustomPluginInfos`; the 11 OMA plugins are registered this way in `app/src/custom-resolvers.js`, their styles are imported in `app/src/main.less`, and `app/src/index.js` enables them in the `plugins` list
+- Plugin type names (for example `musikisum/educandu-plugin-charts`), CSS class names and translation namespaces are stored in documents or used by existing content: never change them
 
 **UI/API Layer**
 - `src/ui/` - Client-side utilities (api-helper, mime-type-helper)
@@ -117,7 +128,7 @@ npx vitest watch path/to/file.spec.js
 
 ### Configuration System
 
-Applications using educandu provide configuration including:
+`app/src/index.js` reads the configuration from `OMA_*` environment variables and passes it to `educandu(config)` (`src/index.js`). It includes:
 - Database connection (MongoDB with replica set)
 - CDN configuration (AWS S3)
 - SMTP settings for emails
@@ -127,7 +138,7 @@ Applications using educandu provide configuration including:
 - SAML authentication setup (optional)
 - AMB endpoint configuration (optional)
 
-See [README.md](README.md) for complete configuration options.
+See [docs/configuration.md](docs/configuration.md) for all configuration options.
 
 ### Testing
 
@@ -135,6 +146,7 @@ See [README.md](README.md) for complete configuration options.
 - Test framework: Vitest with coverage via `@vitest/coverage-v8`
 - Mocking: Sinon for stubs/spies, `node-mocks-http` for HTTP mocking
 - Run specific tests: `npx vitest run path/to/file.spec.js`
+- Specs that use the jsdom environment load the native `canvas` addon, which works only once per process; `vitest.config.js` runs them (today the mei-studio specs) in the `forks` pool
 
 ### End-to-end tests (Playwright)
 
@@ -183,4 +195,4 @@ Required services (Docker containers):
   - Translation YAML files co-located with components
   - Namespaced translation structure
 - **Module system**: ES modules (type: "module")
-- **Package manager**: Yarn
+- **Package manager**: Yarn 1 (through corepack, pinned in `package.json`)
