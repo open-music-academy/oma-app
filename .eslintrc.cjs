@@ -1,7 +1,8 @@
 module.exports = {
   extends: ['./.eslint-config.cjs'],
   rules: {
-    'import/no-unresolved': ['error', { ignore: ['^@educandu/*', '^@benewagner/*', '^@musikisum/*', '^vitest/*', '^p-queue$'] }]
+    // These packages only declare "exports" (no "main"), which eslint-plugin-import 2 cannot resolve
+    'import/no-unresolved': ['error', { ignore: ['^vitest/*', '^p-queue$', '^@educandu/abc-tools$', '^@educandu/multitrack-audio-player$'] }]
   },
   overrides: [
     {
@@ -22,7 +23,7 @@ module.exports = {
       // mei-studio's own config ignored them. For the ESLint migration in Phase 3.
       files: ['src/plugins/mei-studio/**/*.js'],
       rules: {
-        'import/no-unresolved': ['error', { ignore: ['^@educandu/*', '^@benewagner/*', '^@musikisum/*', '^vitest/*', '^p-queue$', '^verovio/'] }]
+        'import/no-unresolved': ['error', { ignore: ['^vitest/*', '^p-queue$', '^@educandu/abc-tools$', '^@educandu/multitrack-audio-player$', '^verovio/'] }]
       }
     },
     {
