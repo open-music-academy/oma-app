@@ -3,9 +3,9 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { Button, Tooltip } from 'antd';
 import { useTranslation } from 'react-i18next';
-import DeleteIcon from '@educandu/educandu/components/icons/general/delete-icon.js';
-import MoveUpIcon from '@educandu/educandu/components/icons/general/move-up-icon.js';
-import MoveDownIcon from '@educandu/educandu/components/icons/general/move-down-icon.js';
+import DeleteIcon from '../../components/icons/general/delete-icon.js';
+import MoveUpIcon from '../../components/icons/general/move-up-icon.js';
+import MoveDownIcon from '../../components/icons/general/move-down-icon.js';
 
 function CustomCSVLabel({
   index,

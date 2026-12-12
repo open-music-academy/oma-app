@@ -1,6 +1,6 @@
 import SiteLogo from './custom-components/site-logo.js';
 import PageTemplate from './custom-components/page-template.js';
-import EducanduPluginList from '@benewagner/educandu-plugin-list';
+import EducanduPluginList from '../../src/plugins/list/index.js';
 import EducanduPluginPiano from '@benewagner/educandu-plugin-piano';
 import EducanduPluginCharts from '../../src/plugins/charts/index.js';
 import HomepageTemplate from './custom-components/homepage-template.js';

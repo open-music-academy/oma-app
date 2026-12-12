@@ -1,9 +1,9 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
-import ClientConfig from '@educandu/educandu/bootstrap/client-config.js';
-import { getAccessibleUrl } from '@educandu/educandu/utils/source-utils.js';
-import Markdown from '@educandu/educandu/components/markdown.js';
-import { useService } from '@educandu/educandu/components/container-context.js';
+import ClientConfig from '../../bootstrap/client-config.js';
+import { getAccessibleUrl } from '../../utils/source-utils.js';
+import Markdown from '../../components/markdown.js';
+import { useService } from '../../components/container-context.js';
 
 function ListItem({ itemArray, isCC0Music, customLabels, firstTrackDataIndex, archivedByBSB, index }) {
 

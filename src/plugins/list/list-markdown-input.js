@@ -3,16 +3,16 @@ import classNames from 'classnames';
 import React, { useRef } from 'react';
 import { Input, Tooltip } from 'antd';
 import { useTranslation } from 'react-i18next';
-import Markdown from '@educandu/educandu/components/markdown.js';
-import MarkdownHelp from '@educandu/educandu/components/markdown-help.js';
-import ClientConfig from '@educandu/educandu/bootstrap/client-config.js';
-import DebouncedInput from '@educandu/educandu/components/debounced-input.js';
-import { useService } from '@educandu/educandu/components/container-context.js';
-import InputAndPreview from '@educandu/educandu/components/input-and-preview.js';
-import PreviewIcon from '@educandu/educandu/components/icons/general/preview-icon.js';
-import NeverScrollingTextArea from '@educandu/educandu/components/never-scrolling-text-area.js';
-import MarkdownResourceSelector from '@educandu/educandu/components/markdown-resource-selector.js';
-import GithubFlavoredMarkdown from '@educandu/educandu/common/github-flavored-markdown.js';
+import Markdown from '../../components/markdown.js';
+import MarkdownHelp from '../../components/markdown-help.js';
+import ClientConfig from '../../bootstrap/client-config.js';
+import DebouncedInput from '../../components/debounced-input.js';
+import { useService } from '../../components/container-context.js';
+import InputAndPreview from '../../components/input-and-preview.js';
+import PreviewIcon from '../../components/icons/general/preview-icon.js';
+import NeverScrollingTextArea from '../../components/never-scrolling-text-area.js';
+import MarkdownResourceSelector from '../../components/markdown-resource-selector.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 
 function MarkdownInput({
   minRows,
