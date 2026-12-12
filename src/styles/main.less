@@ -1,1 +1,4 @@
-@import '../../src/**/*.less';
+// All component and plugin styles, except the plugins that came from their own repositories
+// (src/plugins/<name>/, imported in Phase 2): app/src/main.less imports those after these base
+// styles, in the order oma-web used, so the CSS order stays the same (decision D-032).
+@import '../../src/**/!(list|music-mapping|piano|charts|embedded-html|flipbook|mei-studio|gap-genius|orchestration-assistant|pitch-analyzer|progression-models)/*.less';

@@ -7,7 +7,7 @@ import HomepageTemplate from './custom-components/homepage-template.js';
 import EducanduPluginFlipbook from '@musikisum/educandu-plugin-flipbook';
 import EducanduPluginMeiStudio from '@musikisum/educandu-plugin-mei-studio';
 import EducanduPluginGapGenius from '@musikisum/educandu-plugin-gap-genius';
-import EducanduPluginEmbeddedHtml from '@musikisum/educandu-plugin-embedded-html';
+import EducanduPluginEmbeddedHtml from '../../src/plugins/embedded-html/index.js';
 import EducanduPluginMusicMapping from '@benewagner/educandu-plugin-music-mapping';
 import EducanduPluginPitchAnalyzer from '@musikisum/educandu-plugin-pitch-analyzer';
 import EducanduPluginProgressionModels from '@musikisum/educandu-plugin-progression-models';

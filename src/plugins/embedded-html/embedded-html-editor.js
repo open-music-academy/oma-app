@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { Alert, Button, Collapse, Form, Input, InputNumber, Select, Tabs, Upload } from 'antd';
 import { CheckCircleOutlined, CloseCircleOutlined, CodeOutlined, UploadOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
-import Info from '@educandu/educandu/components/info.js';
-import { FORM_ITEM_LAYOUT } from '@educandu/educandu/domain/constants.js';
-import { sectionEditorProps } from '@educandu/educandu/ui/default-prop-types.js';
-import ObjectWidthSlider from '@educandu/educandu/components/object-width-slider.js';
+import Info from '../../components/info.js';
+import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
+import { sectionEditorProps } from '../../ui/default-prop-types.js';
+import ObjectWidthSlider from '../../components/object-width-slider.js';
 import { extractBodyContent, extractInlineScripts, extractStyles, fixScrollbarIssues, hasScrollbarIssues, stripExtractedTags, stripLocalExternalTags } from './embedded-html-utils.js';
 import examples from './embedded-html-examples.js';
 

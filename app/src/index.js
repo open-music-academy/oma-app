@@ -140,7 +140,6 @@ const config = {
     '../../node_modules/@musikisum/educandu-plugin-gap-genius/dist/translations.json',
     '../../node_modules/@musikisum/educandu-plugin-orchestration-assistant/dist/translations.json',
     '../../node_modules/@musikisum/educandu-plugin-pitch-analyzer/dist/translations.json',
-    '../../node_modules/@musikisum/educandu-plugin-embedded-html/dist/translations.json',
     '../../node_modules/@musikisum/educandu-plugin-flipbook/dist/translations.json',
     '../../node_modules/@musikisum/educandu-plugin-charts/dist/translations.json',
     '../../node_modules/@musikisum/educandu-plugin-mei-studio/dist/translations.json'

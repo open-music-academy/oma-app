@@ -1,9 +1,9 @@
 import joi from 'joi';
 import React from 'react';
 import EmbeddedHtmlIcon from './embedded-html-icon.js';
-import cloneDeep from '@educandu/educandu/utils/clone-deep.js';
-import { PLUGIN_GROUP } from '@educandu/educandu/domain/constants.js';
-import { couldAccessUrlFromRoom } from '@educandu/educandu/utils/source-utils.js';
+import cloneDeep from '../../utils/clone-deep.js';
+import { PLUGIN_GROUP } from '../../domain/constants.js';
+import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
 
 const CDN_URL_REGEX = /cdn:\/\/[^\s"'>]+/g;
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { sectionDisplayProps } from '@educandu/educandu/ui/default-prop-types.js';
+import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 
 const RESIZE_SCRIPT = [
   '<script>',
