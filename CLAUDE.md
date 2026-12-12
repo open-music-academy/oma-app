@@ -157,7 +157,7 @@ Workflows may only lint, test and build. Nothing is published or deployed from t
 - Build tool: Gulp with tasks defined in `gulpfile.js`
 - Bundling: esbuild bundles `app/src/main.js` (the OMA app, which imports `src/`)
 - Styles: LESS compilation
-- Translations: YAML → JSON merging via `@educandu/dev-tools`
+- Translations: YAML → JSON merging via `dev-tools/` (the build, Docker service, lint and migration helpers used by the gulpfile; formerly `@educandu/dev-tools`)
 - Output: `app/dist/`
 
 ### Local Development Environment
