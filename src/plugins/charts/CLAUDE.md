@@ -1,3 +1,5 @@
+> **Note (oma-app, 2026-12):** This plugin was imported from its own repository (`musikisum/educandu-plugin-charts`) into `oma-app` (`src/plugins/charts/`). The sections on building, testing, publishing and the repository below are out of date: the plugin is part of the application, has no package, build or release of its own, and the root `CLAUDE.md` applies. The text is translated and cleaned up in Phase 7 (decisions D-012, D-029).
+
 # CLAUDE.md — Projektkontext educandu-plugin-charts
 
 ## Was ist das hier?

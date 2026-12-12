@@ -1,6 +1,0 @@
-/node_modules/**
-/coverage/**
-/dist/**
-/test-app/dist/**
-.DS_Store
-.claude/
