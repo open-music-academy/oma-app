@@ -1,0 +1,425 @@
+.EP_Musikisum_Flipbook_Page {
+  position: relative;
+  overflow: hidden;
+  background: #f0f0f0;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.12) 0, transparent 8px, transparent calc(100% - 8px), rgba(0, 0, 0, 0.12) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  img {
+    width: 100%;
+    display: block;
+  }
+}
+
+.EP_Musikisum_Flipbook_PageAbcLayout {
+  padding: 8% 10% 13%;
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #f9f6ee;
+
+  .EP_Musikisum_Flipbook_PageAbcNotation {
+    .abcjs-background {
+      fill: transparent;
+    }
+  }
+
+  .EP_Musikisum_Flipbook_PageAbcText {
+    overflow: hidden;
+
+    p {
+      margin: 0 0 4px;
+    }
+  }
+}
+
+.EP_Musikisum_Flipbook_PageText {
+  background: #f9f6ee;
+  padding: 8% 10% 13%;
+  overflow: hidden;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.EP_Musikisum_Flipbook_PageImageText {
+  padding: 8% 10% 13%;
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: #f9f6ee;
+
+  &--column {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &--column .EP_Musikisum_Flipbook_PageImageTextContent {
+    overflow: hidden;
+  }
+
+  .EP_Musikisum_Flipbook_PageImageTextContent {
+    p {
+      margin: 0 0 4px;
+    }
+  }
+}
+
+.EP_Musikisum_Flipbook_Cover {
+  background: #2c5f8a !important;
+
+  .EP_Musikisum_Flipbook_CoverContent {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 16px 10%;
+    box-sizing: border-box;
+    text-align: center;
+    color: #a8c8e8;
+  }
+
+  .EP_Musikisum_Flipbook_CoverTitle {
+    font-size: 40px;
+    font-weight: bold;
+    line-height: normal;
+    margin-bottom: 12px;
+    word-wrap: break-word;
+
+    p {
+      margin: 0;
+    }
+
+    * {
+      color: #fff;
+    }
+  }
+
+  .EP_Musikisum_Flipbook_CoverSubtitle {
+    flex: 1;
+    font-size: 28px;
+    line-height: normal;
+    overflow: hidden;
+
+    p {
+      margin: 0 0 4px;
+    }
+
+    * {
+      color: #a8c8e8;
+    }
+  }
+
+  .EP_Musikisum_Flipbook_CoverEdition {
+    margin-top: auto;
+    margin-bottom: 36px;
+    font-size: 24px;
+  }
+
+  .EP_Musikisum_Flipbook_CoverOma {
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
+
+  &.EP_Musikisum_Flipbook_Cover--front .EP_Musikisum_Flipbook_CoverContent {
+    padding-top: 30%;
+  }
+
+  &.EP_Musikisum_Flipbook_Cover--back .EP_Musikisum_Flipbook_CoverContent {
+    justify-content: flex-end;
+    padding-bottom: 24px;
+  }
+}
+
+.EP_Musikisum_Flipbook_Empty {
+  text-align: center;
+  color: #999;
+  padding: 32px 0;
+}
+
+
+.EP_Musikisum_Flipbook_Display {
+  overflow: hidden;
+
+  .stf__parent {
+    overflow: hidden;
+  }
+
+  .EP_Musikisum_Flipbook_Container {
+    position: relative;
+    width: 100%;
+
+  }
+
+  .EP_Musikisum_Flipbook_Book {
+    width: 100%;
+    box-shadow: -10px 0 20px rgba(0, 0, 0, 0.15), 10px 0 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .EP_Musikisum_Flipbook_Controls {
+    display: flex;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  .EP_Musikisum_Flipbook_ControlsLeft,
+  .EP_Musikisum_Flipbook_ControlsRight {
+    flex: 1;
+  }
+
+  .EP_Musikisum_Flipbook_ControlsCenter {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .EP_Musikisum_Flipbook_ControlsRight {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .EP_Musikisum_Flipbook_NavBtn {
+    background: none;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 24px;
+    line-height: 1;
+    padding: 4px 14px;
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    &:not(:disabled):hover {
+      border-color: #1677ff;
+      color: #1677ff;
+    }
+  }
+
+  .EP_Musikisum_Flipbook_PageIndicator {
+    min-width: 60px;
+    text-align: center;
+  }
+
+  .EP_Musikisum_Flipbook_PageText,
+  .EP_Musikisum_Flipbook_PageAbcLayout,
+  .EP_Musikisum_Flipbook_PageImageText,
+  .EP_Musikisum_Flipbook_CoverContent {
+    zoom: var(--ep-flipbook-content-scale, 1);
+    height: calc(100% / var(--ep-flipbook-content-scale, 1));
+  }
+}
+
+.EP_Musikisum_Flipbook_Editor {
+  .EP_Musikisum_Flipbook_EditorPreview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+
+  .EP_Musikisum_Flipbook_EditorPreviewLabel {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 8px;
+  }
+
+  .EP_Musikisum_Flipbook_EditorPreviewBook {
+    width: 320px;
+    overflow: hidden;
+
+    .stf__parent {
+      overflow: hidden;
+    }
+
+    .EP_Musikisum_Flipbook_Container {
+      position: relative;
+      width: 100%;
+    }
+
+    .EP_Musikisum_Flipbook_Book {
+      width: 100%;
+    }
+
+    .EP_Musikisum_Flipbook_Controls {
+      display: none;
+    }
+
+    .EP_Musikisum_Flipbook_Page > img {
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .EP_Musikisum_Flipbook_PageText,
+    .EP_Musikisum_Flipbook_PageAbcLayout,
+    .EP_Musikisum_Flipbook_PageImageText,
+    .EP_Musikisum_Flipbook_CoverContent {
+      zoom: 0.25;
+      height: 400%;
+    }
+  }
+
+  .EP_Musikisum_Flipbook_AddButtons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+}
+
+.EP_Musikisum_Flipbook_BookArea {
+  position: relative;
+}
+
+.EP_Musikisum_Flipbook_PlayingOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  cursor: default;
+}
+
+.EP_Musikisum_Flipbook_Audio {
+  margin: 12px auto 0;
+}
+
+.EP_Musikisum_Flipbook_TimecodeModal {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.EP_Musikisum_Flipbook_TimecodeRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.EP_Musikisum_Flipbook_TimecodeLabel {
+  min-width: 64px;
+  color: #555;
+}
+
+.EP_Musikisum_Flipbook_PrintBtn {
+  background: none;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 4px 10px;
+
+  &:hover {
+    border-color: #1677ff;
+    color: #1677ff;
+  }
+}
+
+.EP_Musikisum_Flipbook_AutoFlipBtn {
+  background: none;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 4px 10px;
+
+  &:hover {
+    border-color: #1677ff;
+    color: #1677ff;
+  }
+
+  &.is-active {
+    border-color: #1677ff;
+    color: #1677ff;
+    background: #e6f4ff;
+  }
+}
+
+.EP_Musikisum_Flipbook_PrintView {
+  display: none;
+}
+
+@page {
+  margin: 0;
+}
+
+@media print {
+  body {
+    visibility: hidden;
+  }
+
+  .EP_Musikisum_Flipbook_Display {
+    overflow: visible !important;
+  }
+
+  .EP_Musikisum_Flipbook_IsPrinting {
+    visibility: visible !important;
+    overflow: visible !important;
+    height: auto !important;
+    position: static !important;
+
+    .EP_Musikisum_Flipbook_BookArea,
+    .EP_Musikisum_Flipbook_Controls,
+    .EP_Musikisum_Flipbook_Audio {
+      display: none !important;
+    }
+
+    .EP_Musikisum_Flipbook_PrintView {
+      display: block !important;
+      visibility: visible !important;
+      position: static !important;
+      width: 100%;
+
+      * {
+        visibility: visible !important;
+      }
+
+      .EP_Musikisum_Flipbook_Page {
+        display: block !important;
+        position: static !important;
+        transform: none !important;
+        width: 100% !important;
+        height: auto !important;
+        padding: 20mm 10mm !important;
+        overflow: visible !important;
+        page-break-after: always;
+        break-after: page;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        box-sizing: border-box;
+
+        &::before {
+          display: none;
+        }
+      }
+
+      .EP_Musikisum_Flipbook_CoverContent,
+      .EP_Musikisum_Flipbook_PageText,
+      .EP_Musikisum_Flipbook_PageAbcLayout,
+      .EP_Musikisum_Flipbook_PageImageText {
+        zoom: 1 !important;
+        height: auto !important;
+        overflow: visible !important;
+        padding: 0 !important;
+      }
+
+      .EP_Musikisum_Flipbook_Page > img {
+        max-height: calc(100vh - 40mm);
+        width: auto !important;
+        max-width: 100%;
+        display: block;
+        margin: 0 auto;
+      }
+    }
+  }
+}
