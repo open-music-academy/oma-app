@@ -2,9 +2,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import PageHeader from './page-header.js';
-import CustomAlert from '../../../src/components/custom-alert.js';
-import ConsentDialog from '../../../src/components/consent-dialog.js';
-import DefaultPageFooter from '../../../src/components/default-page-footer.js';
+import CustomAlert from './custom-alert.js';
+import ConsentDialog from './consent-dialog.js';
+import DefaultPageFooter from './default-page-footer.js';
 
 function PageTemplate({ children, fullScreen, focusHeader, contentHeader, alerts, headerRef, contentRef }) {
   const contentAreaClasses = classNames({

@@ -11,4 +11,4 @@ RUN apk --no-cache add curl git make gcc g++ python3 pkgconfig pixman-dev cairo-
 
 COPY . /app/
 
-CMD ["node", "--experimental-json-modules", "--experimental-loader", "@educandu/node-jsx-loader", "--enable-source-maps", "app/src/index.js"]
+CMD ["node", "--experimental-json-modules", "--experimental-loader", "@educandu/node-jsx-loader", "--enable-source-maps", "src/index.js"]

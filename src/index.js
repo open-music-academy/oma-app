@@ -7,6 +7,7 @@ import EducanduServer from './server/educandu-server.js';
 import JobScheduler from './services/scheduling/job-scheduler.js';
 import MaintenanceService from './services/maintenance-service.js';
 import { createContainer, disposeContainer } from './bootstrap/server-bootstrapper.js';
+import { getServerConfigFromEnvironment } from './bootstrap/environment-config.js';
 
 const logger = new Logger(import.meta.url);
 
@@ -14,7 +15,7 @@ Graceful.captureExceptions = true;
 Graceful.captureRejections = true;
 Graceful.timeout = 10000;
 
-export default async function educandu(options) {
+async function start(options) {
   let container = null;
 
   Graceful.on('exit', async (signal, detail) => {
@@ -91,3 +92,5 @@ export default async function educandu(options) {
     Graceful.exit(1);
   }
 }
+
+start(getServerConfigFromEnvironment());

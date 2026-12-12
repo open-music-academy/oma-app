@@ -14,7 +14,6 @@ import lessVariablesToJson from 'less-variables-to-json';
 import PluginRegistry from '../plugins/plugin-registry.js';
 import LicenseManager from '../resources/license-manager.js';
 import ResourceManager from '../resources/resource-manager.js';
-import ControllerFactory from '../server/controller-factory.js';
 import { ensurePreResolvedModulesAreLoaded } from '../utils/pre-resolved-modules.js';
 
 const logger = new Logger(import.meta.url);
@@ -54,16 +53,14 @@ export async function createContainer(configValues = {}) {
 
   logger.info('Registering resource manager');
   const builtInResources = await fs.readFile(path.resolve(thisDir, '../resources/resources.json'), 'utf8').then(JSON.parse);
-  const additionalResources = await Promise.all(serverConfig.resources.map(filePath => fs.readFile(filePath, 'utf8').then(JSON.parse)));
   const resourceManager = new ResourceManager();
-  resourceManager.setResourcesFromTranslations([builtInResources, ...additionalResources]);
+  resourceManager.setResourcesFromTranslations([builtInResources]);
   container.registerInstance(ResourceManager, resourceManager);
 
   logger.info('Registering theme manager');
   const themeManager = new ThemeManager();
   const globalVariables = await fs.readFile(path.resolve(thisDir, '../styles/global-variables.less'), 'utf8').then(lessVariablesToJson);
-  const themeOverrideVariables = serverConfig.themeFile ? await fs.readFile(serverConfig.themeFile, 'utf8').then(lessVariablesToJson) : null;
-  themeManager.setThemeFromLessVariables({ ...globalVariables, ...themeOverrideVariables });
+  themeManager.setThemeFromLessVariables(globalVariables);
   container.registerInstance(ThemeManager, themeManager);
 
   logger.info('Registering license manager');
@@ -72,16 +69,12 @@ export async function createContainer(configValues = {}) {
   container.registerInstance(LicenseManager, licenseManager);
 
   logger.info('Registering page resolver');
-  const pageResolver = new PageResolver(serverConfig.customResolvers);
+  const pageResolver = new PageResolver();
   container.registerInstance(PageResolver, pageResolver);
-
-  logger.info('Registering additional controllers');
-  const controllerFactory = container.get(ControllerFactory);
-  controllerFactory.registerAdditionalControllers(serverConfig.additionalControllers);
 
   logger.info('Registering plugins');
   const pluginRegistry = new PluginRegistry();
-  pluginRegistry.setPlugins(container, clientConfig.plugins, serverConfig.customResolvers);
+  pluginRegistry.setPlugins(container, clientConfig.plugins);
   container.registerInstance(PluginRegistry, pluginRegistry);
 
   logger.info('Preloading modules');

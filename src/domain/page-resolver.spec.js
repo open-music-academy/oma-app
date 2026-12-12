@@ -1,14 +1,11 @@
 import { PAGE_NAME } from './page-name.js';
 import PageResolver from './page-resolver.js';
 import { describe, expect, it } from 'vitest';
-import DefaultSiteLogo from '../components/default-site-logo.js';
-import DefaultPageTemplate from '../components/default-page-template.js';
+import SiteLogo from '../components/site-logo.js';
+import PageTemplate from '../components/page-template.js';
+import HomepageTemplate from '../components/homepage-template.js';
 
 const allPageNames = Object.values(PAGE_NAME);
-
-function MyTemplateComponent() {}
-function MySiteLogoComponent() {}
-function MyHomePageTemplateComponent() {}
 
 describe('page-resolver', () => {
 
@@ -17,11 +14,7 @@ describe('page-resolver', () => {
     allPageNames.forEach(pageName => {
       describe(`when called for page '${pageName}'`, () => {
         it('resolves the components', async () => {
-          const sut = new PageResolver({
-            resolveCustomPageTemplate: () => null,
-            resolveCustomHomePageTemplate: () => null,
-            resolveCustomSiteLogo: () => null
-          });
+          const sut = new PageResolver();
 
           const {
             PageComponent,
@@ -36,13 +29,9 @@ describe('page-resolver', () => {
       });
     });
 
-    describe('when called for page with a bundle config that returns null for all components', () => {
-      it('resolves the default components', async () => {
-        const sut = new PageResolver({
-          resolveCustomPageTemplate: () => null,
-          resolveCustomHomePageTemplate: () => null,
-          resolveCustomSiteLogo: () => null
-        });
+    describe('when called for the index page', () => {
+      it('resolves the templates and the site logo of the application', async () => {
+        const sut = new PageResolver();
 
         const {
           PageTemplateComponent,
@@ -50,29 +39,9 @@ describe('page-resolver', () => {
           SiteLogoComponent
         } = await sut.getPageComponentInfo(PAGE_NAME.index);
 
-        expect(PageTemplateComponent).toBe(DefaultPageTemplate);
-        expect(HomePageTemplateComponent).toBe(DefaultPageTemplate);
-        expect(SiteLogoComponent).toBe(DefaultSiteLogo);
-      });
-    });
-
-    describe('when called for page with a bundle config that returns components', () => {
-      it('resolves the configured components', async () => {
-        const sut = new PageResolver({
-          resolveCustomPageTemplate: () => Promise.resolve(MyTemplateComponent),
-          resolveCustomHomePageTemplate: () => Promise.resolve(MyHomePageTemplateComponent),
-          resolveCustomSiteLogo: () => Promise.resolve(MySiteLogoComponent)
-        });
-
-        const {
-          PageTemplateComponent,
-          HomePageTemplateComponent,
-          SiteLogoComponent
-        } = await sut.getPageComponentInfo(PAGE_NAME.index);
-
-        expect(PageTemplateComponent).toBe(MyTemplateComponent);
-        expect(HomePageTemplateComponent).toBe(MyHomePageTemplateComponent);
-        expect(SiteLogoComponent).toBe(MySiteLogoComponent);
+        expect(PageTemplateComponent).toBe(PageTemplate);
+        expect(HomePageTemplateComponent).toBe(HomepageTemplate);
+        expect(SiteLogoComponent).toBe(SiteLogo);
       });
     });
 
@@ -82,11 +51,7 @@ describe('page-resolver', () => {
 
     describe('when called without prefilling the cache upfront', () => {
       it('throws an error', () => {
-        const sut = new PageResolver({
-          resolveCustomPageTemplate: () => null,
-          resolveCustomHomePageTemplate: () => null,
-          resolveCustomSiteLogo: () => null
-        });
+        const sut = new PageResolver();
         expect(() => sut.getCachedPageComponentInfo(PAGE_NAME.index)).toThrow();
       });
     });
@@ -94,11 +59,7 @@ describe('page-resolver', () => {
     allPageNames.forEach(pageName => {
       describe(`when called for page '${pageName}'`, () => {
         it('resolves the components', async () => {
-          const sut = new PageResolver({
-            resolveCustomPageTemplate: () => null,
-            resolveCustomHomePageTemplate: () => null,
-            resolveCustomSiteLogo: () => null
-          });
+          const sut = new PageResolver();
           await sut.ensureAllPagesAreCached();
 
           const {
@@ -114,13 +75,9 @@ describe('page-resolver', () => {
       });
     });
 
-    describe('when called for page with a bundle config that returns null for all components', () => {
-      it('resolves the default components', async () => {
-        const sut = new PageResolver({
-          resolveCustomPageTemplate: () => null,
-          resolveCustomHomePageTemplate: () => null,
-          resolveCustomSiteLogo: () => null
-        });
+    describe('when called for the index page', () => {
+      it('resolves the templates and the site logo of the application', async () => {
+        const sut = new PageResolver();
         await sut.ensureAllPagesAreCached();
 
         const {
@@ -129,30 +86,9 @@ describe('page-resolver', () => {
           SiteLogoComponent
         } = sut.getCachedPageComponentInfo(PAGE_NAME.index);
 
-        expect(PageTemplateComponent).toBe(DefaultPageTemplate);
-        expect(HomePageTemplateComponent).toBe(DefaultPageTemplate);
-        expect(SiteLogoComponent).toBe(DefaultSiteLogo);
-      });
-    });
-
-    describe('when called for page with a bundle config that returns components', () => {
-      it('resolves the configured components', async () => {
-        const sut = new PageResolver({
-          resolveCustomPageTemplate: () => Promise.resolve(MyTemplateComponent),
-          resolveCustomHomePageTemplate: () => Promise.resolve(MyHomePageTemplateComponent),
-          resolveCustomSiteLogo: () => Promise.resolve(MySiteLogoComponent)
-        });
-        await sut.ensureAllPagesAreCached();
-
-        const {
-          PageTemplateComponent,
-          HomePageTemplateComponent,
-          SiteLogoComponent
-        } = sut.getCachedPageComponentInfo(PAGE_NAME.index);
-
-        expect(PageTemplateComponent).toBe(MyTemplateComponent);
-        expect(HomePageTemplateComponent).toBe(MyHomePageTemplateComponent);
-        expect(SiteLogoComponent).toBe(MySiteLogoComponent);
+        expect(PageTemplateComponent).toBe(PageTemplate);
+        expect(HomePageTemplateComponent).toBe(HomepageTemplate);
+        expect(SiteLogoComponent).toBe(SiteLogo);
       });
     });
 

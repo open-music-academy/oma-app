@@ -17,25 +17,6 @@ const configSchema = joi.object({
   cdnSecretKey: joi.string().required(),
   cdnBucketName: joi.string().required(),
   cdnRootUrl: joi.string().required(),
-  customResolvers: joi.object({
-    resolveCustomPageTemplate: joi.func().required().allow(null),
-    resolveCustomHomePageTemplate: joi.func().required().allow(null),
-    resolveCustomSiteLogo: joi.func().required().allow(null),
-    resolveCustomPluginInfos: joi.func().required().allow(null)
-  }).required(),
-  publicFolders: joi.array().items(joi.object({
-    publicPath: joi.string().required(),
-    destination: joi.string().required(),
-    setHeaders: joi.function().optional().default(null)
-  })).optional().default([]),
-  entryPoints: joi.object({
-    scripts: joi.array().items(joi.string()).min(1).required(),
-    styles: joi.array().items(joi.string()).min(1).required(),
-  }).required(),
-  resources: joi.array().items(joi.string()).default([]),
-  themeFile: joi.string().default(''),
-  additionalControllers: joi.array().items(joi.function().class()).default([]),
-  additionalHeadHtml: joi.string().default(''),
   sessionSecret: joi.string().default(uniqueId.create()),
   sessionCookieDomain: joi.string(),
   sessionCookieName: joi.string().required(),

@@ -1,6 +1,7 @@
 import { PAGE_NAME } from './page-name.js';
-import DefaultSiteLogoComponent from '../components/default-site-logo.js';
-import DefaultPageTemplateComponent from '../components/default-page-template.js';
+import SiteLogo from '../components/site-logo.js';
+import PageTemplate from '../components/page-template.js';
+import HomepageTemplate from '../components/homepage-template.js';
 import {
   browserNotSupportedPage,
   connectExternalAccountPage,
@@ -56,8 +57,7 @@ const pageImporters = {
 };
 
 export default class PageResolver {
-  constructor(customResolvers) {
-    this.customResolvers = customResolvers;
+  constructor() {
     this.cache = null;
   }
 
@@ -66,23 +66,13 @@ export default class PageResolver {
       throw new Error(`Invalid page name: '${pageName}'`);
     }
 
-    const [
-      PageComponent,
-      PageTemplateComponent,
-      HomePageTemplateComponent,
-      SiteLogoComponent
-    ] = await Promise.all([
-      pageImporters[pageName](),
-      this.customResolvers.resolveCustomPageTemplate?.(pageName) || DefaultPageTemplateComponent,
-      this.customResolvers.resolveCustomHomePageTemplate?.(pageName) || DefaultPageTemplateComponent,
-      this.customResolvers.resolveCustomSiteLogo?.(pageName) || DefaultSiteLogoComponent
-    ]);
+    const PageComponent = await pageImporters[pageName]();
 
     return {
       PageComponent,
-      PageTemplateComponent,
-      HomePageTemplateComponent,
-      SiteLogoComponent
+      PageTemplateComponent: PageTemplate,
+      HomePageTemplateComponent: HomepageTemplate,
+      SiteLogoComponent: SiteLogo
     };
   }
 

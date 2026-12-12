@@ -25,7 +25,7 @@ const targets = {
       return {
         name: 'app',
         command: process.execPath,
-        args: ['--experimental-json-modules', '--experimental-loader', '@educandu/node-jsx-loader', '--enable-source-maps', 'app/src/index.js'],
+        args: ['--experimental-json-modules', '--experimental-loader', '@educandu/node-jsx-loader', '--enable-source-maps', 'src/index.js'],
         cwd: this.dir
       };
     },

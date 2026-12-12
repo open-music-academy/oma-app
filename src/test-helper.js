@@ -49,16 +49,6 @@ export async function setupTestEnvironment() {
     emailAddressIgnorePattern: null,
     smtpOptions: 'smtp://localhost:8025/?ignoreTLS=true',
     disableScheduling: true,
-    customResolvers: {
-      resolveCustomPageTemplate: null,
-      resolveCustomHomePageTemplate: null,
-      resolveCustomSiteLogo: null,
-      resolveCustomPluginInfos: null
-    },
-    entryPoints: {
-      scripts: ['/main.js'],
-      styles: ['/main.css']
-    },
     plugins: [
       'markdown',
       'markdown-with-image',
