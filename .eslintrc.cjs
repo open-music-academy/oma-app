@@ -11,8 +11,8 @@ module.exports = {
       }
     },
     {
-      // Console tools (from the dev-tools repository, whose own config turned the rule off)
-      files: ['dev-tools/**/*.js'],
+      // Console tools (from the dev-tools and tools repositories, whose own configs turned the rule off)
+      files: ['dev-tools/**/*.js', 'tools/**/*.js'],
       rules: {
         'no-console': ['off']
       }
