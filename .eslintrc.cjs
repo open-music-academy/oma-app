@@ -11,6 +11,13 @@ module.exports = {
       }
     },
     {
+      // Console tools (from the dev-tools repository, whose own config turned the rule off)
+      files: ['dev-tools/**/*.js'],
+      rules: {
+        'no-console': ['off']
+      }
+    },
+    {
       files: ['migrations/**/*.js'],
       rules: {
         'camelcase': ['off'],
