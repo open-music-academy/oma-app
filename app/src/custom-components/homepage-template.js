@@ -5,12 +5,12 @@ import PageHeader from './page-header.js';
 import HeaderLogo from './header-logo.js';
 import { useTranslation } from 'react-i18next';
 import ScrollIndicator from './scroll-indicator.js';
-import ConsentDialog from '@educandu/educandu/components/consent-dialog.js';
-import DefaultPageFooter from '@educandu/educandu/components/default-page-footer.js';
-import HomepageTrustFooter from '@educandu/educandu/components/homepage/homepage-trust-footer.js';
-import HomepageDocumentCards from '@educandu/educandu/components/homepage/homepage-document-cards.js';
-import HomepageOerPresentation from '@educandu/educandu/components/homepage/homepage-oer-presentation.js';
-import HomepageProjectPresentation from '@educandu/educandu/components/homepage/homepage-project-presentation.js';
+import ConsentDialog from '../../../src/components/consent-dialog.js';
+import DefaultPageFooter from '../../../src/components/default-page-footer.js';
+import HomepageTrustFooter from '../../../src/components/homepage/homepage-trust-footer.js';
+import HomepageDocumentCards from '../../../src/components/homepage/homepage-document-cards.js';
+import HomepageOerPresentation from '../../../src/components/homepage/homepage-oer-presentation.js';
+import HomepageProjectPresentation from '../../../src/components/homepage/homepage-project-presentation.js';
 
 function HomepageTemplate({ children }) {
   const headerRef = useRef();

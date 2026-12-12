@@ -2,13 +2,13 @@
 
 This Playwright suite is the safety net for the OMA modernization. It drives the app as a black box
 in Chromium. That means real browser, real server, MongoDB, MinIO and Maildev, and no mocks.
-Today it tests the frozen `oma-web` (production code). After the consolidation (Phase 2) it tests
-`oma-app`, and it must pass there just as it does against `oma-web`.
+It was written against the frozen `oma-web` (production code). Since Phase 2 it tests `oma-app`
+itself, and it must pass there just as it does against `oma-web`.
 
 ## Running
 
-Requirements: Docker and the `oma-web` checkout next to `oma-app` with its dependencies
-installed. The tasks start the Docker services (MongoDB, MinIO, Maildev) themselves, like
+Requirements: Docker. Only the screenshot baseline needs the `oma-web` checkout next to
+`oma-app` with its dependencies installed (see below). The tasks start the Docker services (MongoDB, MinIO, Maildev) themselves, like
 `gulp up`. Run them from the `oma-app` root with the pinned Node version (`.node-version`):
 
 | Task | What it does |
@@ -46,7 +46,7 @@ Environment variables (the tasks set them from the arguments; Playwright reads t
 | --- | --- |
 | `E2E_EXTERNAL_SERVER=1` | Set by `--external`. |
 | `E2E_WORKERS=<n>` | Default number of workers if `--workers` is not given. |
-| `E2E_TARGET=<name>` | Application under test (`oma-web` today; `oma-app` is added in Phase 2), see `harness/targets.js`. |
+| `E2E_TARGET=<name>` | Application under test: `oma-app` (default, this repository) or `oma-web` (the frozen checkout next to it, for the screenshot baseline), see `harness/targets.js`. |
 | `E2E_GALLERY=1` | Run the screenshot gallery instead of the tests (set by `gulp e2eGallery`). |
 
 Everything the suite produces goes to `e2e/.state/` (git-ignored): the fixture summary, login
@@ -57,19 +57,19 @@ baseline is kept separately in `e2e/.baseline/` (git-ignored).
 
 The `Verify` workflow ([.github/workflows/verify.yml](../.github/workflows/verify.yml)) runs on
 every push to any branch, with four parallel jobs: lint, unit tests, build and e2e. The e2e job
-checks out `oma-web` next to `oma-app` at a pinned commit, creates the `mongo` container with a
-higher open-files limit and installs Chromium; the shared steps are in `.github/actions/`. The HTML report of every run is attached to the workflow run as the
+creates the `mongo` container with a higher open-files limit, installs Chromium and tests
+`oma-app`; the shared steps are in `.github/actions/`. The HTML report of every run is attached to the workflow run as the
 `e2e-report` artifact (kept 14 days). The screenshot comparison does not run in CI, because its
 baseline is local (D-020).
 
-Until the consolidation in Phase 2, the e2e step tests oma-web, which takes educandu from npm,
-so it does not catch mistakes in oma-app's own code yet. It checks that the tests, the harness
-and the CI setup work; once the target switches to `oma-app`, the same step tests this repository.
+Until the target switch in Phase 2 (step 1), the e2e job tested the frozen `oma-web`; since then
+it tests this repository's own code.
 
 ## What a run does
 
-1. **Build** (`harness/targets.js`). Creates a production build of `oma-web` (JS and CSS only),
-   unless a build made by the suite is already there.
+1. **Build** (`harness/targets.js`). Creates a production build of `oma-app` (`gulp clean build`)
+   on every run. For the `oma-web` target, it builds JS and CSS only, unless a build made by the
+   suite is already there.
 2. **Reset** (`harness/reset.js`). Empties the database `e2e-educandu-db` and the bucket
    `e2e-educandu-cdn`. The developer's own database and bucket are never touched.
 3. **Start** (`harness/environment.js`). Runs the app on port 3100 and the rooms CDN proxy

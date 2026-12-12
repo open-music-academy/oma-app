@@ -1,8 +1,9 @@
 name: Verify
 # Lint, test and build only. Nothing is published or deployed from this repository before the cutover
 # (decision D-021); "gulp verifyWorkflows" fails the run if a workflow or action tries to.
-# The four jobs run in parallel. oma-app is checked out to ./oma-app, because the e2e job needs the
-# frozen oma-web next to it; the shared steps are in .github/actions/.
+# The four jobs run in parallel; the shared steps are in .github/actions/. The e2e job tests this
+# repository's own code (E2E_TARGET defaults to oma-app). oma-app is checked out to ./oma-app, as it
+# was while the e2e job tested the frozen oma-web next to it.
 on:
   push:
     branches:
@@ -68,8 +69,6 @@ jobs:
         uses: ./oma-app/.github/actions/start-mongo
       - name: Set up
         uses: ./oma-app/.github/actions/setup
-        with:
-          with-oma-web: 'true'
       - name: Install Chromium for Playwright
         run: node node_modules/@playwright/test/cli.js install --with-deps chromium
       - name: E2E tests

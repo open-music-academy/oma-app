@@ -2,7 +2,7 @@ import url from 'url';
 import path from 'path';
 import { glob } from 'glob';
 import parseBool from 'parseboolean';
-import educandu from '@educandu/educandu';
+import educandu from '../../src/index.js';
 import customResolvers from './custom-resolvers.js';
 import faviconData from '../favicon-data.json' assert { type: 'json' };
 
@@ -133,17 +133,17 @@ const config = {
   },
   resources: [
     './resources.json',
-    '../node_modules/@benewagner/educandu-plugin-piano/dist/translations.json',
-    '../node_modules/@benewagner/educandu-plugin-list/dist/translations.json',
-    '../node_modules/@benewagner/educandu-plugin-music-mapping/dist/translations.json',
-    '../node_modules/@musikisum/educandu-plugin-progression-models/dist/translations.json',
-    '../node_modules/@musikisum/educandu-plugin-gap-genius/dist/translations.json',
-    '../node_modules/@musikisum/educandu-plugin-orchestration-assistant/dist/translations.json',
-    '../node_modules/@musikisum/educandu-plugin-pitch-analyzer/dist/translations.json',
-    '../node_modules/@musikisum/educandu-plugin-embedded-html/dist/translations.json',
-    '../node_modules/@musikisum/educandu-plugin-flipbook/dist/translations.json',
-    '../node_modules/@musikisum/educandu-plugin-charts/dist/translations.json',
-    '../node_modules/@musikisum/educandu-plugin-mei-studio/dist/translations.json'
+    '../../node_modules/@benewagner/educandu-plugin-piano/dist/translations.json',
+    '../../node_modules/@benewagner/educandu-plugin-list/dist/translations.json',
+    '../../node_modules/@benewagner/educandu-plugin-music-mapping/dist/translations.json',
+    '../../node_modules/@musikisum/educandu-plugin-progression-models/dist/translations.json',
+    '../../node_modules/@musikisum/educandu-plugin-gap-genius/dist/translations.json',
+    '../../node_modules/@musikisum/educandu-plugin-orchestration-assistant/dist/translations.json',
+    '../../node_modules/@musikisum/educandu-plugin-pitch-analyzer/dist/translations.json',
+    '../../node_modules/@musikisum/educandu-plugin-embedded-html/dist/translations.json',
+    '../../node_modules/@musikisum/educandu-plugin-flipbook/dist/translations.json',
+    '../../node_modules/@musikisum/educandu-plugin-charts/dist/translations.json',
+    '../../node_modules/@musikisum/educandu-plugin-mei-studio/dist/translations.json'
   ].map(x => path.resolve(thisDir, x)),
   themeFile: path.resolve(thisDir, './theme.less'),
   allowedLicenses: getCsv(process.env.OMA_ALLOWED_LICENSES),

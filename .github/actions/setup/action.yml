@@ -1,22 +1,8 @@
 name: Set up oma-app
-description: Installs Node and the node modules of oma-app (checked out to ./oma-app), optionally also oma-web as e2e target
-inputs:
-  with-oma-web:
-    description: Check out and install the frozen oma-web next to oma-app (e2e target until the Phase 2 switch)
-    default: 'false'
+description: Installs Node and the node modules of oma-app (checked out to ./oma-app)
 runs:
   using: composite
   steps:
-    # The e2e suite tests the frozen oma-web, which must sit next to oma-app (see e2e/harness/targets.js).
-    # The commit is pinned so the target cannot change. oma-web takes educandu from npm, so until the
-    # target switches to oma-app in Phase 2 the e2e job does not test the code of this repository.
-    - name: Checkout oma-web (e2e target)
-      if: inputs.with-oma-web == 'true'
-      uses: actions/checkout@v4.2.1
-      with:
-        repository: open-music-academy/oma-web
-        ref: 7e04495b9627195e6eafb6e9e4a79d6ed5cabff1
-        path: oma-web
     - name: Install node
       uses: actions/setup-node@v6.0.0
       with:
@@ -27,8 +13,3 @@ runs:
       shell: bash
       working-directory: oma-app
       run: yarn install --non-interactive --check-files --frozen-lockfile
-    - name: Install node modules of oma-web
-      if: inputs.with-oma-web == 'true'
-      shell: bash
-      working-directory: oma-web
-      run: yarn install --non-interactive --check-files --frozen-lockfile --production=false

@@ -1,13 +1,45 @@
 import path from 'node:path';
 import { promises as fs } from 'node:fs';
 import { runToCompletion } from './processes.js';
-import { workspaceDir } from './config.js';
+import { repoDir, workspaceDir } from './config.js';
 
 const BUILD_MARKER_FILE = '.e2e-production-build';
 
-// The application under test. Phase 1 tests the frozen oma-web (current production code). After the
-// consolidation, an 'oma-app' target is added here and selected with E2E_TARGET=oma-app.
+// The application under test, selected with E2E_TARGET. The default is this repository ('oma-app').
+// 'oma-web' is the frozen production code next to this repository; it is still needed to take the
+// screenshot baseline (decision D-020).
 const targets = {
+  'oma-app': {
+    dir: repoDir,
+
+    // Builds JS, CSS and translations on every run: a build reused from an earlier run would test
+    // stale code. With --external, the running environment of "gulp e2eServe" is used instead.
+    async ensureBuild({ log }) {
+      log('oma-app: creating production build');
+      const gulp = path.resolve(this.dir, 'node_modules/gulp/bin/gulp.js');
+      await runToCompletion({ command: process.execPath, args: [gulp, 'clean'], cwd: this.dir, env: { NODE_ENV: 'production' } });
+      await runToCompletion({ command: process.execPath, args: [gulp, 'build'], cwd: this.dir, env: { NODE_ENV: 'production' } });
+    },
+
+    getAppProcess() {
+      return {
+        name: 'app',
+        command: process.execPath,
+        args: ['--experimental-json-modules', '--experimental-loader', '@educandu/node-jsx-loader', '--enable-source-maps', 'app/src/index.js'],
+        cwd: this.dir
+      };
+    },
+
+    getCdnProxyProcess() {
+      return {
+        name: 'cdn-proxy',
+        command: process.execPath,
+        args: ['node_modules/@educandu/rooms-auth-lambda/src/dev-server/run.js'],
+        cwd: this.dir
+      };
+    }
+  },
+
   'oma-web': {
     dir: path.resolve(workspaceDir, 'oma-web'),
 
@@ -52,7 +84,7 @@ const targets = {
 };
 
 export function getTarget() {
-  const name = process.env.E2E_TARGET || 'oma-web';
+  const name = process.env.E2E_TARGET || 'oma-app';
   const target = targets[name];
   if (!target) {
     throw new Error(`Unknown E2E_TARGET '${name}'. Known targets: ${Object.keys(targets).join(', ')}`);

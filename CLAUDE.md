@@ -20,14 +20,15 @@ Educandu is an open-source educational content framework for creating and managi
 ## Common Commands
 
 ### Development
-- `gulp` - Build and start the test app in watch mode (default task)
+- `gulp` - Build and start the OMA app (`app/`) in watch mode on port 3000 (default task)
 - `gulp test` - Run all tests with coverage
 - `gulp lint` - Run eslint
 - `gulp fix` - Run eslint in fixing mode
 
 ### Build
-- `gulp build` - Build the dist package (JS transpilation + copy non-JS files)
-- `gulp clean` - Remove dist and coverage directories
+- `gulp build` - Build the app into `app/dist/` (JS bundle, CSS, translations), without pre-compression
+- `gulp compressAssets` - Pre-compress `app/dist/` and `app/static/` (for the Docker image)
+- `gulp clean` - Remove `app/dist/` and coverage
 
 ### Testing Individual Files
 Use vitest directly:
@@ -143,7 +144,7 @@ The suite in `e2e/` is the safety net for the modernization; read [e2e/README.md
 - While iterating: `gulp e2eServe` in one terminal, `gulp e2e --external …` in another.
 - The project uses gulp tasks only, no `package.json` scripts.
 - CI (`.github/workflows/verify.yml`) runs lint, unit tests, build and `gulp e2e` as parallel jobs on every push.
-- Today the suite tests the frozen `oma-web` checkout next to this repo (`E2E_TARGET`, see `e2e/harness/targets.js`).
+- The suite tests this repository (`E2E_TARGET=oma-app`, the default; see `e2e/harness/targets.js`). The `oma-web` target (the frozen checkout next to this repo) is only needed to take the screenshot baseline.
 - Tests create their own data with the helpers in `e2e/support/`; the fixture is read-only. Selectors use roles, labels and text.
 - A behavior change in the app that breaks a test needs a deliberate decision: fix the app, or change the test and say why in the commit.
 
@@ -154,10 +155,10 @@ Workflows may only lint, test and build. Nothing is published or deployed from t
 ### Build System
 
 - Build tool: Gulp with tasks defined in `gulpfile.js`
-- Transpilation: esbuild for both dist package and test app
+- Bundling: esbuild bundles `app/src/main.js` (the OMA app, which imports `src/`)
 - Styles: LESS compilation
 - Translations: YAML → JSON merging via `@educandu/dev-tools`
-- Output: `dist/` (npm package), `test-app/dist/` (test application)
+- Output: `app/dist/`
 
 ### Local Development Environment
 
@@ -165,7 +166,7 @@ Required services (Docker containers):
 - **MongoDB** (port 27017) - Main database with replica set
 - **MinIO** (port 9000) - S3-compatible CDN storage, UI at http://localhost:9000
 - **Maildev** (ports 8025 SMTP, 8000 UI) - Email testing at http://localhost:8000
-- **Test app** (port 3000 or 400x for multiple instances)
+- **OMA app** (port 3000 or 400x for multiple instances)
 
 ### Key Technical Details
 
