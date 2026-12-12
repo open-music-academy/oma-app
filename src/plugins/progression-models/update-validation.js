@@ -1,5 +1,5 @@
 import modelTemplates from './model-templates.js';
-import cloneDeep from '@educandu/educandu/utils/clone-deep.js';
+import cloneDeep from '../../utils/clone-deep.js';
 import ProgressionModelsInfo from './progression-models-info.js';
 
 // Update model templates with new properties

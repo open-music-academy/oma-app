@@ -2,7 +2,7 @@ import React from 'react';
 import { Collapse } from 'antd';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
-import MarkdownInput from '@educandu/educandu/components/markdown-input.js';
+import MarkdownInput from '../../../components/markdown-input.js';
 
 function ModelDescription({ modelIndex, modelTemplates, updateContent }) {  
   

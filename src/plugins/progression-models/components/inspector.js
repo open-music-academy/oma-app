@@ -5,8 +5,8 @@ import ModelExample from './modelExample.js';
 import { useTranslation } from 'react-i18next';
 import { PlusOutlined } from '@ant-design/icons';
 import ModelTemplates from '../model-templates.js';
-import uniqueId from '@educandu/educandu/utils/unique-id.js';
-import cloneDeep from '@educandu/educandu/utils/clone-deep.js';
+import uniqueId from '../../../utils/unique-id.js';
+import cloneDeep from '../../../utils/clone-deep.js';
 import { Button, Select, InputNumber, Checkbox, Typography, Tooltip } from 'antd';
 
 function Inspector({ content, updateContent }) {

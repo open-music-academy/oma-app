@@ -7,7 +7,7 @@ import ModelProvider from '../model-provider.js';
 import ModelProperties from './model-properties.js';
 import ModelDescription from './model-description.js';
 import ModelComposition from '../model-composition.js';
-import cloneDeep from '@educandu/educandu/utils/clone-deep.js';
+import cloneDeep from '../../../utils/clone-deep.js';
 import { ArrowUpOutlined, ArrowDownOutlined } from '@ant-design/icons';
 import { Button, Select, Radio, Space, Row, Col, Typography, Switch, Tooltip } from 'antd';
 

@@ -4,12 +4,12 @@ import { useTranslation } from 'react-i18next';
 import Inspector from './components/inspector.js';
 import ModelPanel from './components/model-panel.js';
 import updateValidation from './update-validation.js';
-import Info from '@educandu/educandu/components/info.js';
-import { FORM_ITEM_LAYOUT } from '@educandu/educandu/domain/constants.js';
-import { sectionEditorProps } from '@educandu/educandu/ui/default-prop-types.js';
-import ObjectWidthSlider from '@educandu/educandu/components/object-width-slider.js';
-import DragAndDropContainer from '@educandu/educandu/components/drag-and-drop-container.js';
-import { swapItemsAt, removeItemAt, moveItem } from '@educandu/educandu/utils/array-utils.js';
+import Info from '../../components/info.js';
+import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
+import { sectionEditorProps } from '../../ui/default-prop-types.js';
+import ObjectWidthSlider from '../../components/object-width-slider.js';
+import DragAndDropContainer from '../../components/drag-and-drop-container.js';
+import { swapItemsAt, removeItemAt, moveItem } from '../../utils/array-utils.js';
 
 export default function ProgressionModelsEditor({ content, onContentChanged }) {
 

@@ -6,9 +6,9 @@ import Transposer from './components/transposer.js';
 import AbcSnippet from './components/abc-snippet.js';
 import ModelComposition from './model-composition.js';
 import updateValidation from './update-validation.js';
-import Markdown from '@educandu/educandu/components/markdown.js';
-import Collapse from '@educandu/educandu/components/collapsible.js';
-import { sectionDisplayProps } from '@educandu/educandu/ui/default-prop-types.js';
+import Markdown from '../../components/markdown.js';
+import Collapse from '../../components/collapsible.js';
+import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 
 export default function ProgressionModelsDisplay({ content }) {
 

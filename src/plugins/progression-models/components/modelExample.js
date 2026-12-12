@@ -3,8 +3,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import AbcSnippet from './abc-snippet.js';
 import ModelTemplates from '../model-templates.js';
-import InputAndPreview from '@educandu/educandu/components/input-and-preview.js';
-import NeverScrollingTextArea from '@educandu/educandu/components/never-scrolling-text-area.js';
+import InputAndPreview from '../../../components/input-and-preview.js';
+import NeverScrollingTextArea from '../../../components/never-scrolling-text-area.js';
 
 function ModelExample({ selectedModel, example, updateContent }) { 
 

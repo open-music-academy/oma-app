@@ -10,7 +10,7 @@ import EducanduPluginGapGenius from '../../src/plugins/gap-genius/index.js';
 import EducanduPluginEmbeddedHtml from '../../src/plugins/embedded-html/index.js';
 import EducanduPluginMusicMapping from '../../src/plugins/music-mapping/index.js';
 import EducanduPluginPitchAnalyzer from '../../src/plugins/pitch-analyzer/index.js';
-import EducanduPluginProgressionModels from '@musikisum/educandu-plugin-progression-models';
+import EducanduPluginProgressionModels from '../../src/plugins/progression-models/index.js';
 import EducanduPluginOrchestrationAssistant from '../../src/plugins/orchestration-assistant/index.js';
 
 export default {

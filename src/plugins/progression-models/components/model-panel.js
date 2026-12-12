@@ -5,12 +5,12 @@ import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';
 import ModelTemplates from '../model-templates.js';
 import ModelRenderFactory from './model-render-factory.js';
-import cloneDeep from '@educandu/educandu/utils/clone-deep.js';
+import cloneDeep from '../../../utils/clone-deep.js';
 import { Button, Collapse, Tooltip, Select, Typography } from 'antd';
-import DeleteIcon from '@educandu/educandu/components/icons/general/delete-icon.js';
-import MoveUpIcon from '@educandu/educandu/components/icons/general/move-up-icon.js';
-import MoveDownIcon from '@educandu/educandu/components/icons/general/move-down-icon.js';
-import { confirmDeleteItem } from '@educandu/educandu/components/confirmation-dialogs.js';
+import DeleteIcon from '../../../components/icons/general/delete-icon.js';
+import MoveUpIcon from '../../../components/icons/general/move-up-icon.js';
+import MoveDownIcon from '../../../components/icons/general/move-down-icon.js';
+import { confirmDeleteItem } from '../../../components/confirmation-dialogs.js';
 
 const { Text } = Typography;
 

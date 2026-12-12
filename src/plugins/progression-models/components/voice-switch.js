@@ -2,8 +2,8 @@ import PropTypes from 'prop-types';
 import ArrowPanel from './arrow-panel.js';
 import React, { useRef, useId } from 'react';
 import { useTranslation } from 'react-i18next';
-import { moveItem } from '@educandu/educandu/utils/array-utils.js';
-import DragAndDropContainer from '@educandu/educandu/components/drag-and-drop-container.js';
+import { moveItem } from '../../../utils/array-utils.js';
+import DragAndDropContainer from '../../../components/drag-and-drop-container.js';
 
 function VoiceSwitch({ modelIndex, modelTemplates, updateContent }) {
 

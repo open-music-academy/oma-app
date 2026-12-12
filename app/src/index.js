@@ -133,7 +133,6 @@ const config = {
   },
   resources: [
     './resources.json',
-    '../../node_modules/@musikisum/educandu-plugin-progression-models/dist/translations.json',
   ].map(x => path.resolve(thisDir, x)),
   themeFile: path.resolve(thisDir, './theme.less'),
   allowedLicenses: getCsv(process.env.OMA_ALLOWED_LICENSES),
