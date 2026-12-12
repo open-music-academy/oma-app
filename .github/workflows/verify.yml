@@ -37,10 +37,11 @@ jobs:
         uses: actions/checkout@v4.2.1
         with:
           path: oma-app
-      - name: Start MongoDB
-        uses: ./oma-app/.github/actions/start-mongo
       - name: Set up
         uses: ./oma-app/.github/actions/setup
+      # MongoContainer sets a higher open-files limit; with Docker's default MongoDB crashes under the tests
+      - name: Start MongoDB
+        run: ./node_modules/.bin/gulp mongoUp
       - name: Unit tests
         run: ./node_modules/.bin/gulp test
 
@@ -65,8 +66,6 @@ jobs:
         uses: actions/checkout@v4.2.1
         with:
           path: oma-app
-      - name: Start MongoDB
-        uses: ./oma-app/.github/actions/start-mongo
       - name: Set up
         uses: ./oma-app/.github/actions/setup
       - name: Install Chromium for Playwright

@@ -1,1 +1,1 @@
-module.exports = require('@educandu/dev-tools/eslint-config');
+module.exports = require('./dev-tools/eslint-config.cjs');
