@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Pie } from 'react-chartjs-2';
+import { Pie } from 'gap-genius-react-chartjs-2';
 import { useTranslation } from 'react-i18next';
-import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
+import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'gap-genius-chart.js';
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
