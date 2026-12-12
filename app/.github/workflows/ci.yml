@@ -1,0 +1,59 @@
+name: CI
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    env:
+      NODE_ENV: production
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7.0.1
+      - name: Install node
+        uses: actions/setup-node@v7.0.0
+        with:
+          node-version: "20.17.0"
+          cache: "yarn"
+      - name: Install node modules
+        run: yarn install --non-interactive --check-files --frozen-lockfile --production=false
+      - name: Lint
+        run: ./node_modules/.bin/gulp lint
+      - name: Build
+        run: ./node_modules/.bin/gulp build
+      - name: Get current time
+        uses: josStorer/get-current-time@v2.1.3
+        id: current-time
+      - name: Create release number file
+        run: |
+          echo "${{ steps.current-time.outputs.year }}.${{ steps.current-time.outputs.month }}.${{ steps.current-time.outputs.day }}.$GITHUB_RUN_NUMBER" > ./dist/release.txt
+      - name: Upload workspace
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          name: dist
+          path: dist
+  publish:
+    runs-on: ubuntu-22.04
+    needs: [build]
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/hotfix')
+    env:
+      DOCKER_IMAGE: openmusicacademy/oma-web
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7.0.1
+      - name: Download workspace
+        uses: actions/download-artifact@v7.0.0
+        with:
+          path: dist
+      - name: Read release number file
+        run: echo "RELEASE_NUMBER="$(cat ./dist/release.txt | tr -d '\n')"" >> $GITHUB_ENV
+      - name: Login to DockerHub
+        uses: docker/login-action@v4.6.0
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Build and push Docker image
+        id: docker_build
+        uses: docker/build-push-action@v7.3.0
+        with:
+          push: true
+          context: .
+          tags: ${{ env.DOCKER_IMAGE }}:${{ env.RELEASE_NUMBER }}

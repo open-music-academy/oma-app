@@ -1,0 +1,153 @@
+@homepage-template-hero-transition-breathing-room: 5px;
+
+.HomepageTemplate {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  min-width: @edu-min-page-width;
+}
+
+.HomepageTemplate-main {
+  width: 100%;
+}
+
+.HomepageTemplate-aboveFold {
+  width: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: calc(100vh - @homepage-template-hero-transition-breathing-room);
+  min-height: calc(100svh - @homepage-template-hero-transition-breathing-room);
+}
+
+.HomepageTemplate-pageHeader {
+  grid-row: 1;
+  grid-column: 1;
+}
+
+.HomepageTemplate-aboveFoldContentWrapper {
+  grid-row: 2;
+  grid-column: 1;
+  background:
+    url('./images/homepage-hero-transition.svg') bottom left no-repeat,
+    url('./images/homepage-hero-right.svg') right top no-repeat,
+    url('./images/homepage-hero-left.svg') left top no-repeat;
+  background-size: 100% auto, auto 100%, auto 100%;
+  background-color: @edu-primary-color-light;
+  margin-bottom: -1px; // mitigate subpixel alignment issue of the 3 images
+
+  @media @edu-media-phone {
+    background:
+      url('./images/homepage-hero-transition.svg') bottom left no-repeat,
+      url('./images/homepage-hero-right.svg') right top no-repeat;
+    background-size: 100% auto, auto 100%;
+    background-color: @edu-primary-color-light;
+  }
+
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.HomepageTemplate-aboveFoldContent {
+  .m-page-content;
+  width: 100%;
+  display: grid;
+  gap: @edu-content-padding;
+  align-content: start;
+  grid-auto-flow: row;
+  max-width: @edu-content-width-narrow;
+}
+
+.HomepageTemplate-logo {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  margin-top: auto;
+  margin-bottom: 20px;
+}
+
+.HomepageTemplate-presentationLogo {
+  display: flex;
+  justify-content: center;
+  width: 200px;
+}
+
+.HomepageTemplate-subtitle {
+  font-size: @edu-font-size-xl;
+  font-weight: 300;
+  text-align: center;
+  color: @edu-white;
+  margin-top: 10px;
+
+  @media @edu-media-phone {
+    font-size: @edu-font-size-lg;
+  }
+}
+
+.HomepageTemplate-children {
+  color: @edu-white;
+}
+
+.HomepageTemplate-readMoreButton {
+  grid-row: 2;
+  grid-column: 1;
+  justify-self: center;
+  align-self: end;
+  margin-bottom: 100px;
+  width: 80px;
+  height: 80px;
+
+  @media @edu-media-phone {
+    margin-bottom: 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  // Very small phones
+  @media screen and (max-width: 375px) {
+    display: none;
+  }
+
+  // Landscape phones
+  @media screen and (max-height: 500px) {
+    display: none;
+  }
+}
+
+.HomepageTemplate-underFold {
+  width: 100%;
+  display: grid;
+  grid-auto-flow: row;
+  place-items: center;
+  z-index: @edu-z-index-background-layer;
+}
+
+.HomepageTemplate-underFoldStripe {
+  width: 100%;
+  padding: @edu-page-content-padding;
+
+  &.HomepageTemplate-underFoldStripe--documents {
+    background-color: @edu-background-color-medium;
+  }
+
+  &.HomepageTemplate-underFoldStripe--project {
+    padding-bottom: 3 * @edu-page-content-padding;
+    background: url('./images/homepage-documents-transition.svg') top left no-repeat;
+    background-size: 100% auto;
+  }
+
+  &.HomepageTemplate-underFoldStripe--oer {
+    padding-top: 3 * @edu-page-content-padding;
+    padding-bottom: 3 * @edu-page-content-padding;
+    background-color: @oma-oer-presentation-background-color;
+  }
+}
+
+.HomepageTemplate-underFoldStripeContent {
+  width: 100%;
+  margin: 0 auto;
+  max-width: @edu-content-width-wide;
+}
