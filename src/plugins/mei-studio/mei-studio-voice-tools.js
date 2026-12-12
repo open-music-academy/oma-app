@@ -1,9 +1,9 @@
 import { Checkbox, ColorPicker, Space } from 'antd';
 import PropTypes from 'prop-types';
-import Info from '@educandu/educandu/components/info.js';
+import Info from '../../components/info.js';
 import { useTranslation } from 'react-i18next';
 import React, { Fragment } from 'react';
-import TrackMixerDisplay from '@educandu/educandu/components/media-player/track-mixer-display.js';
+import TrackMixerDisplay from '../../components/media-player/track-mixer-display.js';
 import { DEFAULT_VOICE_VOLUME_VALUE } from './constants.js';
 
 // Ear-training voice tools (hide-voice checkboxes, per-voice volume mixer, highlight color) -

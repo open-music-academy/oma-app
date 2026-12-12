@@ -1,12 +1,12 @@
 import { Button, Divider, Switch } from 'antd';
 import PropTypes from 'prop-types';
-import Info from '@educandu/educandu/components/info.js';
+import Info from '../../components/info.js';
 import { SettingOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import React, { Fragment, useState } from 'react';
-import StepSlider from '@educandu/educandu/components/step-slider.js';
+import StepSlider from '../../components/step-slider.js';
 import MeiStudioVoiceTools from './mei-studio-voice-tools.js';
-import { usePercentageFormat } from '@educandu/educandu/components/locale-context.js';
+import { usePercentageFormat } from '../../components/locale-context.js';
 import { MAX_TEMPO_VALUE, MIN_TEMPO_VALUE } from './constants.js';
 
 // Practice-only controls shown in the display (never persisted to content, reset on reload) -

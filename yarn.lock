@@ -1155,15 +1155,6 @@
     call-me-maybe "^1.0.1"
     glob-to-regexp "^0.3.0"
 
-"@musikisum/educandu-plugin-mei-studio@~1.1.3":
-  version "1.1.3"
-  resolved "https://registry.yarnpkg.com/@musikisum/educandu-plugin-mei-studio/-/educandu-plugin-mei-studio-1.1.3.tgz#b2b220df9a77d1e3735afe03c4314669322bf6f3"
-  integrity sha512-Oczn0g8QEv64jyfv/C9Z3zuHjqc7p+jnBVI4PZjtycvetuYE/1gIpjBjrzJbGqyxbM3mse1+YO3Q4FsTlEESvg==
-  dependencies:
-    dompurify "^3.4.12"
-    smplr "^1.0.0"
-    verovio "^6.2.0"
-
 "@musikisum/educandu-plugin-orchestration-assistant@~1.0.6":
   version "1.0.6"
   resolved "https://registry.yarnpkg.com/@musikisum/educandu-plugin-orchestration-assistant/-/educandu-plugin-orchestration-assistant-1.0.6.tgz#5ff2228b43db70d314514f320ae928613ebf55a8"

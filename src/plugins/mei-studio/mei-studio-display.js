@@ -1,14 +1,14 @@
 import MeiDocument from './mei-document.js';
 import { extractVoices } from './mei-voice-utils.js';
-import CopyrightNotice from '@educandu/educandu/components/copyright-notice.js';
-import ClientConfig from '@educandu/educandu/bootstrap/client-config.js';
-import HttpClient from '@educandu/educandu/api-clients/http-client.js';
-import { useDebouncedCallback, useIsMounted } from '@educandu/educandu/ui/hooks.js';
+import CopyrightNotice from '../../components/copyright-notice.js';
+import ClientConfig from '../../bootstrap/client-config.js';
+import HttpClient from '../../api-clients/http-client.js';
+import { useDebouncedCallback, useIsMounted } from '../../ui/hooks.js';
 import React, { useEffect, useState } from 'react';
 import MeiStudioPracticeControls from './mei-studio-practice-controls.js';
-import { getAccessibleUrl, isInternalSourceType } from '@educandu/educandu/utils/source-utils.js';
-import { useService } from '@educandu/educandu/components/container-context.js';
-import { sectionDisplayProps } from '@educandu/educandu/ui/default-prop-types.js';
+import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
+import { useService } from '../../components/container-context.js';
+import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import { DEFAULT_HIGHLIGHT_COLOR_VALUE, DEFAULT_REMOVE_SILENCE_VALUE, DEFAULT_TEMPO_VALUE } from './constants.js';
 
 export default function MeiStudioDisplay({ content }) {

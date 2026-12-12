@@ -5,7 +5,7 @@ import EducanduPluginPiano from '../../src/plugins/piano/index.js';
 import EducanduPluginCharts from '../../src/plugins/charts/index.js';
 import HomepageTemplate from './custom-components/homepage-template.js';
 import EducanduPluginFlipbook from '../../src/plugins/flipbook/index.js';
-import EducanduPluginMeiStudio from '@musikisum/educandu-plugin-mei-studio';
+import EducanduPluginMeiStudio from '../../src/plugins/mei-studio/index.js';
 import EducanduPluginGapGenius from '../../src/plugins/gap-genius/index.js';
 import EducanduPluginEmbeddedHtml from '../../src/plugins/embedded-html/index.js';
 import EducanduPluginMusicMapping from '../../src/plugins/music-mapping/index.js';

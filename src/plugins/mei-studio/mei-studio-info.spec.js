@@ -1,6 +1,6 @@
 import MeiStudioInfo from './mei-studio-info.js';
 import { beforeEach, describe, expect, it } from 'vitest';
-import GithubFlavoredMarkdown from '@educandu/educandu/common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 
 describe('mei-studio-info', () => {
   let sut;

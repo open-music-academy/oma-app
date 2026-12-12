@@ -1,12 +1,12 @@
 import { Alert, Form, Switch } from 'antd';
 import { countNotes, extractVoices } from './mei-voice-utils.js';
 import { useTranslation } from 'react-i18next';
-import Info from '@educandu/educandu/components/info.js';
-import UrlInput from '@educandu/educandu/components/url-input.js';
-import StepSlider from '@educandu/educandu/components/step-slider.js';
-import { useIsMounted } from '@educandu/educandu/ui/hooks.js';
+import Info from '../../components/info.js';
+import UrlInput from '../../components/url-input.js';
+import StepSlider from '../../components/step-slider.js';
+import { useIsMounted } from '../../ui/hooks.js';
 import React, { Fragment, useEffect, useState } from 'react';
-import HttpClient from '@educandu/educandu/api-clients/http-client.js';
+import HttpClient from '../../api-clients/http-client.js';
 import MeiStudioVoiceTools from './mei-studio-voice-tools.js';
 import {
   MAX_ZOOM_VALUE, MIN_ZOOM_VALUE,
@@ -16,15 +16,15 @@ import {
   MAX_NOTE_COUNT_FOR_PLAYBACK,
   MAX_TEMPO_VALUE, MIN_TEMPO_VALUE, DEFAULT_TEMPO_VALUE, DEFAULT_REMOVE_SILENCE_VALUE
 } from './constants.js';
-import CopyrightNoticeEditor from '@educandu/educandu/components/copyright-notice-editor.js';
-import ClientConfig from '@educandu/educandu/bootstrap/client-config.js';
-import { ensureAreExcluded } from '@educandu/educandu/utils/array-utils.js';
-import { sectionEditorProps } from '@educandu/educandu/ui/default-prop-types.js';
-import ObjectWidthSlider from '@educandu/educandu/components/object-width-slider.js';
-import { useService } from '@educandu/educandu/components/container-context.js';
-import { usePercentageFormat } from '@educandu/educandu/components/locale-context.js';
-import { FORM_ITEM_LAYOUT, SOURCE_TYPE } from '@educandu/educandu/domain/constants.js';
-import { getAccessibleUrl, isInternalSourceType } from '@educandu/educandu/utils/source-utils.js';
+import CopyrightNoticeEditor from '../../components/copyright-notice-editor.js';
+import ClientConfig from '../../bootstrap/client-config.js';
+import { ensureAreExcluded } from '../../utils/array-utils.js';
+import { sectionEditorProps } from '../../ui/default-prop-types.js';
+import ObjectWidthSlider from '../../components/object-width-slider.js';
+import { useService } from '../../components/container-context.js';
+import { usePercentageFormat } from '../../components/locale-context.js';
+import { FORM_ITEM_LAYOUT, SOURCE_TYPE } from '../../domain/constants.js';
+import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
 
 const FormItem = Form.Item;
 

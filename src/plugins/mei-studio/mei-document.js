@@ -3,10 +3,10 @@ import MeiPlayback from './mei-playback.js';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useRef, useState } from 'react';
-import { useIsMounted } from '@educandu/educandu/ui/hooks.js';
+import { useIsMounted } from '../../ui/hooks.js';
 import { applyMeasuresPerLine } from './mei-layout-utils.js';
-import HttpClient from '@educandu/educandu/api-clients/http-client.js';
-import { useService } from '@educandu/educandu/components/container-context.js';
+import HttpClient from '../../api-clients/http-client.js';
+import { useService } from '../../components/container-context.js';
 import { applyVoiceStyling, buildNoteOpacitiesById, buildVoiceKeyByNoteId, collapseLongSilences, countNotes, findVoiceHiddenElementIds, sanitizeNotationSvg } from './mei-voice-utils.js';
 import { DEFAULT_HIGHLIGHT_COLOR_VALUE, DEFAULT_MEASURES_PER_LINE_VALUE, DEFAULT_SPACING_SYSTEM_VALUE, DEFAULT_VOICE_VOLUME_VALUE, MAX_NOTE_COUNT_FOR_DISPLAY, MAX_SILENCE_MS } from './constants.js';
 

@@ -1,15 +1,15 @@
 import { Alert } from 'antd';
 import PropTypes from 'prop-types';
-import Logger from '@educandu/educandu/common/logger.js';
+import Logger from '../../common/logger.js';
 import { useTranslation } from 'react-i18next';
 import { DEFAULT_VOICE_VOLUME_VALUE, MAX_NOTE_COUNT_FOR_PLAYBACK } from './constants.js';
-import { handleError } from '@educandu/educandu/ui/error-helper.js';
-import MediaPlayer from '@educandu/educandu/components/media-player/media-player.js';
-import { MEDIA_SCREEN_MODE } from '@educandu/educandu/domain/constants.js';
+import { handleError } from '../../ui/error-helper.js';
+import MediaPlayer from '../../components/media-player/media-player.js';
+import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
 import React, { useEffect, useRef, useState } from 'react';
-import { useIsMounted, useOnComponentUnmount } from '@educandu/educandu/ui/hooks.js';
-import MediaPlayerProgressBar from '@educandu/educandu/components/media-player/media-player-progress-bar.js';
-import MediaPlayerControls, { MEDIA_PLAYER_CONTROLS_STATE } from '@educandu/educandu/components/media-player/media-player-controls.js';
+import { useIsMounted, useOnComponentUnmount } from '../../ui/hooks.js';
+import MediaPlayerProgressBar from '../../components/media-player/media-player-progress-bar.js';
+import MediaPlayerControls, { MEDIA_PLAYER_CONTROLS_STATE } from '../../components/media-player/media-player-controls.js';
 
 const logger = new Logger(import.meta.url);
 

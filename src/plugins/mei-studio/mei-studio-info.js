@@ -1,14 +1,14 @@
 import joi from 'joi';
 import React from 'react';
 import MeiStudioIcon from './mei-studio-icon.js';
-import cloneDeep from '@educandu/educandu/utils/clone-deep.js';
-import { PLUGIN_GROUP } from '@educandu/educandu/domain/constants.js';
+import cloneDeep from '../../utils/clone-deep.js';
+import { PLUGIN_GROUP } from '../../domain/constants.js';
 import { MAX_ZOOM_VALUE, MIN_ZOOM_VALUE, DEFAULT_SPACING_SYSTEM_VALUE, MAX_SPACING_SYSTEM_VALUE, MIN_SPACING_SYSTEM_VALUE,
   DEFAULT_MEASURES_PER_LINE_VALUE, MAX_MEASURES_PER_LINE_VALUE, MIN_MEASURES_PER_LINE_VALUE,
   DEFAULT_HIGHLIGHT_COLOR_VALUE, MIN_VOICE_VOLUME_VALUE, MAX_VOICE_VOLUME_VALUE,
   DEFAULT_TEMPO_VALUE, MIN_TEMPO_VALUE, MAX_TEMPO_VALUE, DEFAULT_REMOVE_SILENCE_VALUE } from './constants.js';
-import GithubFlavoredMarkdown from '@educandu/educandu/common/github-flavored-markdown.js';
-import { isInternalSourceType, couldAccessUrlFromRoom } from '@educandu/educandu/utils/source-utils.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.js';
 
 class MeiStudioInfo {
   static dependencies = [GithubFlavoredMarkdown];
