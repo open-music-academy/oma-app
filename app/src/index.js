@@ -135,7 +135,6 @@ const config = {
     './resources.json',
     '../../node_modules/@musikisum/educandu-plugin-progression-models/dist/translations.json',
     '../../node_modules/@musikisum/educandu-plugin-orchestration-assistant/dist/translations.json',
-    '../../node_modules/@musikisum/educandu-plugin-pitch-analyzer/dist/translations.json',
   ].map(x => path.resolve(thisDir, x)),
   themeFile: path.resolve(thisDir, './theme.less'),
   allowedLicenses: getCsv(process.env.OMA_ALLOWED_LICENSES),

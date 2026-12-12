@@ -5067,6 +5067,236 @@
       "de": "Jede Änderung hier erzeugt die Audiodatei neu und startet die Wiedergabe von vorn."
     }
   },
+  "musikisum/educandu-plugin-pitch-analyzer": {
+    "name": {
+      "en": "Pitch Analyzer",
+      "de": "Tonhöhen-Analyse"
+    },
+    "label": {
+      "en": "Label",
+      "de": "Label"
+    },
+    "tools": {
+      "en": "Tool",
+      "de": "Werkzeug"
+    },
+    "toolsButtonTooltip": {
+      "en": "Import (*.musicxml)",
+      "de": "Import (*.musicxml)"
+    },
+    "importMusicXmlLabel": {
+      "en": "Import MusicXML",
+      "de": "MusicXML importieren"
+    },
+    "preview": {
+      "en": "Preview",
+      "de": "Vorschau"
+    },
+    "abcPlaceholder": {
+      "en": "Enter ABC notation here...",
+      "de": "ABC-Notation hier eingeben..."
+    },
+    "abcInputLabel": {
+      "en": "ABC Code",
+      "de": "ABC-Code"
+    },
+    "noResults": {
+      "en": "No results",
+      "de": "Keine Treffer"
+    },
+    "importLabel": {
+      "en": "Import",
+      "de": "Import"
+    },
+    "jsonLabel": {
+      "en": "JSON",
+      "de": "JSON"
+    },
+    "cardinalityLabel": {
+      "en": "Cardinality: {count}",
+      "de": "Kardinalität: {count}"
+    },
+    "intervalVectorLabel": {
+      "en": "Interval Vector",
+      "de": "Intervallvektor"
+    },
+    "zMateLabel": {
+      "en": "Z-Mate",
+      "de": "Z-Verwandter"
+    },
+    "forteNameLabel": {
+      "en": "Forte Name",
+      "de": "Forte-Name"
+    },
+    "fortePrimeFormLabel": {
+      "en": "Forte Prime Form",
+      "de": "Forte Prime Form"
+    },
+    "rahnPrimeFormLabel": {
+      "en": "Rahn Prime Form",
+      "de": "Rahn Prime Form"
+    },
+    "superSetsLabel": {
+      "en": "Super Sets",
+      "de": "Super Sets"
+    },
+    "subSetsLabel": {
+      "en": "Sub Sets",
+      "de": "Sub Sets"
+    },
+    "filterPlaceholder": {
+      "en": "Filter (e.g. 0123, 79A, ∅ …)",
+      "de": "Filter (z.B. 0123, 79A, ∅ …)"
+    },
+    "chipsLabel": {
+      "en": "Chips",
+      "de": "Chips"
+    },
+    "listLabel": {
+      "en": "List",
+      "de": "Liste"
+    },
+    "setTitle": {
+      "en": "Set",
+      "de": "Set"
+    },
+    "deleteAllLabel": {
+      "en": "Delete all notes",
+      "de": "Alle Noten löschen"
+    },
+    "deleteFirstLabel": {
+      "en": "Delete first note",
+      "de": "Erste Note löschen"
+    },
+    "deleteLastLabel": {
+      "en": "Delete last note",
+      "de": "Letzte Note löschen"
+    },
+    "importErrorMessage": {
+      "en": "File could not be read",
+      "de": "Datei konnte nicht gelesen werden"
+    },
+    "saveSuccessMessage": {
+      "en": "File saved",
+      "de": "Datei gespeichert"
+    },
+    "taskMode": {
+      "en": "Task type",
+      "de": "Aufgabentyp"
+    },
+    "taskModeNone": {
+      "en": "None",
+      "de": "Keine"
+    },
+    "taskModeAbcCode": {
+      "en": "ABC notation",
+      "de": "ABC-Notation"
+    },
+    "taskModeImage": {
+      "en": "Image",
+      "de": "Bild"
+    },
+    "taskAbcCode": {
+      "en": "ABC notation",
+      "de": "ABC-Notation"
+    },
+    "taskDescription": {
+      "en": "Task description",
+      "de": "Aufgaben (Text)"
+    },
+    "measurePlaceholder": {
+      "en": "Bars (e.g. T. 1–4)",
+      "de": "Takt (z.B. T. 1–4)"
+    },
+    "commentPlaceholder": {
+      "en": "Comment",
+      "de": "Anmerkung"
+    },
+    "saveResultLabel": {
+      "en": "Save result",
+      "de": "Ergebnis speichern"
+    },
+    "downloadAnalysisLabel": {
+      "en": "Download analysis (JSON)",
+      "de": "Analyse herunterladen (JSON)"
+    },
+    "importAnalysisLabel": {
+      "en": "Import analysis (JSON)",
+      "de": "Analyse importieren (JSON)"
+    },
+    "updateResultLabel": {
+      "en": "Update result",
+      "de": "Analyse aktualisieren"
+    },
+    "chordMapLabel": {
+      "en": "Chord Map",
+      "de": "Akkord-Tabelle"
+    },
+    "chordMapUploadLabel": {
+      "en": "Upload annotations (JSON)",
+      "de": "Anmerkungen hochladen (JSON)"
+    },
+    "chordMapEntriesCount": {
+      "en": "{count} entries",
+      "de": "{count} Einträge"
+    },
+    "chordMapClearLabel": {
+      "en": "Remove",
+      "de": "Entfernen"
+    },
+    "chordMatchLabel": {
+      "en": "Chord",
+      "de": "Akkord"
+    },
+    "taskAudioType": {
+      "en": "Audio",
+      "de": "Audio"
+    },
+    "taskAudioTypeNone": {
+      "en": "None",
+      "de": "Keines"
+    },
+    "taskAudioTypeAbcPlayer": {
+      "en": "ABC player",
+      "de": "ABC-Player"
+    },
+    "taskAudioTypeUrlAudio": {
+      "en": "Audio file",
+      "de": "Audiodatei"
+    },
+    "taskAudioSourceUrl": {
+      "en": "Audio URL",
+      "de": "Audio-URL"
+    },
+    "musicXmlAnalyzerVoicesLabel": {
+      "en": "Voices:",
+      "de": "Stimmen:"
+    },
+    "musicXmlAnalyzerFromLabel": {
+      "en": "From:",
+      "de": "Von:"
+    },
+    "musicXmlAnalyzerToLabel": {
+      "en": "To:",
+      "de": "Bis:"
+    },
+    "musicXmlAnalyzerMeasureLabel": {
+      "en": "Measure",
+      "de": "Takt"
+    },
+    "musicXmlAnalyzerBeatLabel": {
+      "en": "Beat",
+      "de": "Zählzeit"
+    },
+    "musicXmlScoreLabel": {
+      "en": "Score (MusicXML)",
+      "de": "Partitur (MusicXML)"
+    },
+    "musicXmlScoreInfo": {
+      "en": "{measureCount} measures, {voiceCount} voices",
+      "de": "{measureCount} Takte, {voiceCount} Stimmen"
+    }
+  },
   "notificationsTab": {
     "emptyStateTitle": {
       "en": "You don't have any notifications",

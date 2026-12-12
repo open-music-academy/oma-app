@@ -6,17 +6,17 @@ import { useTranslation } from 'react-i18next';
 import abcPcsetAdapter from './adapter-abc-pcset.js';
 import MusicXmlAnalyzer from './musicxml-analyzer.js';
 import { TASK_MODE, TASK_AUDIO_TYPE } from './constants.js';
-import Markdown from '@educandu/educandu/components/markdown.js';
-import AbcPlayer from '@educandu/educandu/components/abc-player.js';
-import AbcNotation from '@educandu/educandu/components/abc-notation.js';
-import ClientConfig from '@educandu/educandu/bootstrap/client-config.js';
-import { MEDIA_SCREEN_MODE } from '@educandu/educandu/domain/constants.js';
-import CopyrightNotice from '@educandu/educandu/components/copyright-notice.js';
+import Markdown from '../../components/markdown.js';
+import AbcPlayer from '../../components/abc-player.js';
+import AbcNotation from '../../components/abc-notation.js';
+import ClientConfig from '../../bootstrap/client-config.js';
+import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
+import CopyrightNotice from '../../components/copyright-notice.js';
 import { upgradeContent } from './content-updater.js';
-import { useService } from '@educandu/educandu/components/container-context.js';
-import { sectionDisplayProps } from '@educandu/educandu/ui/default-prop-types.js';
-import MediaPlayer from '@educandu/educandu/components/media-player/media-player.js';
-import { getAccessibleUrl, isInternalSourceType } from '@educandu/educandu/utils/source-utils.js';
+import { useService } from '../../components/container-context.js';
+import { sectionDisplayProps } from '../../ui/default-prop-types.js';
+import MediaPlayer from '../../components/media-player/media-player.js';
+import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
 
 export default function PitchAnalyzerDisplay({ content }) {
 

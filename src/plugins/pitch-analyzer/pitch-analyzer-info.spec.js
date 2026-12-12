@@ -1,7 +1,7 @@
 import { TASK_MODE, TASK_AUDIO_TYPE } from './constants.js';
 import PitchAnalyzerInfo from './pitch-analyzer-info.js';
 import { beforeEach, describe, expect, it } from 'vitest';
-import GithubFlavoredMarkdown from '@educandu/educandu/common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 
 function makeDefaultContent() {
   return {

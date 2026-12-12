@@ -3,10 +3,10 @@ import React from 'react';
 import { TASK_MODE, TASK_AUDIO_TYPE } from './constants.js';
 import { getDefaultContent } from './default-content.js';
 import PitchAnalyzerIcon from './pitch-analyzer-icon.js';
-import cloneDeep from '@educandu/educandu/utils/clone-deep.js';
-import { PLUGIN_GROUP } from '@educandu/educandu/domain/constants.js';
-import GithubFlavoredMarkdown from '@educandu/educandu/common/github-flavored-markdown.js';
-import { isInternalSourceType, couldAccessUrlFromRoom } from '@educandu/educandu/utils/source-utils.js';
+import cloneDeep from '../../utils/clone-deep.js';
+import { PLUGIN_GROUP } from '../../domain/constants.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.js';
 
 class PitchAnalyzerInfo {
   static dependencies = [GithubFlavoredMarkdown];

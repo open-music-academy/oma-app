@@ -9,7 +9,7 @@ import EducanduPluginMeiStudio from '../../src/plugins/mei-studio/index.js';
 import EducanduPluginGapGenius from '../../src/plugins/gap-genius/index.js';
 import EducanduPluginEmbeddedHtml from '../../src/plugins/embedded-html/index.js';
 import EducanduPluginMusicMapping from '../../src/plugins/music-mapping/index.js';
-import EducanduPluginPitchAnalyzer from '@musikisum/educandu-plugin-pitch-analyzer';
+import EducanduPluginPitchAnalyzer from '../../src/plugins/pitch-analyzer/index.js';
 import EducanduPluginProgressionModels from '@musikisum/educandu-plugin-progression-models';
 import EducanduPluginOrchestrationAssistant from '@musikisum/educandu-plugin-orchestration-assistant';
 
