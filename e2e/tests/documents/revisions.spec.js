@@ -25,6 +25,11 @@ async function openHistoryItem(page, doc, versionLabel) {
   const header = page.getByRole('button', { name: new RegExp(`${versionLabel} `) });
   await header.click();
   await expect(header).toHaveAttribute('aria-expanded', 'true');
+  // The entry expands with an animation, and a click on its buttons right at the start is lost (no
+  // popup, no dialog); under load in the full suite this happened to the compare button. So wait
+  // until the animation classes are gone.
+  const content = page.locator('.ant-collapse-item').filter({ has: header }).locator('.ant-collapse-content');
+  await expect(content).not.toHaveClass(/ant-motion-collapse/);
 }
 
 test.describe('Version history', () => {
