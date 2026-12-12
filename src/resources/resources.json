@@ -3759,6 +3759,444 @@
       "de": "Zoom"
     }
   },
+  "musikisum/educandu-plugin-charts": {
+    "name": {
+      "en": "Charts",
+      "de": "Diagramme"
+    },
+    "chartType": {
+      "en": "Chart type",
+      "de": "Diagramm-Typ"
+    },
+    "chartTypeBar": {
+      "en": "Bar (vertical)",
+      "de": "Balken (vertikal)"
+    },
+    "chartTypeBarHorizontal": {
+      "en": "Bar (horizontal)",
+      "de": "Balken (horizontal)"
+    },
+    "chartTypeLine": {
+      "en": "Line",
+      "de": "Linie"
+    },
+    "chartTypePie": {
+      "en": "Pie",
+      "de": "Kreis"
+    },
+    "chartTypeDoughnut": {
+      "en": "Doughnut",
+      "de": "Donut"
+    },
+    "chartTypeRadar": {
+      "en": "Radar",
+      "de": "Netzdiagramm"
+    },
+    "chartTypePolarArea": {
+      "en": "Polar area",
+      "de": "Polarfläche"
+    },
+    "valueAxis": {
+      "en": "Value axis",
+      "de": "Werteachse"
+    },
+    "min": {
+      "en": "Min",
+      "de": "Min"
+    },
+    "max": {
+      "en": "Max",
+      "de": "Max"
+    },
+    "auto": {
+      "en": "Auto",
+      "de": "Auto"
+    },
+    "dataRange": {
+      "en": "Data: {min} – {max}",
+      "de": "Daten: {min} – {max}"
+    },
+    "axisRangeError": {
+      "en": "Min must be less than Max",
+      "de": "Min muss kleiner als Max sein"
+    },
+    "colorPalette": {
+      "en": "Color palette",
+      "de": "Farbpalette"
+    },
+    "colorPaletteTableau": {
+      "en": "Tableau",
+      "de": "Tableau"
+    },
+    "colorPaletteSet2": {
+      "en": "Pastel",
+      "de": "Pastell"
+    },
+    "dataFile": {
+      "en": "Data file",
+      "de": "Datei"
+    },
+    "dataFileInfoSpreadsheet": {
+      "en": "Spreadsheet (xlsx, ods, csv)\nRow 1:\nCell A1 empty (row 1)\nDataset names (legend)\nFrom row 2:\nfirst column = X-axis labels\nfurther columns = Y values",
+      "de": "Tabellendatei (xlsx, ods, csv)\nZeile 1:\nZelle A1 leer (Zeile 1)\nDataset-Namen (Legende)\nAb Zeile 2:\nerste Spalte = X-Achsen-Labels\nweitere Spalten = Y-Werte"
+    },
+    "dataFileInfoText": {
+      "en": "Text file (txt):\n@@Text = X-axis label (always starts a group)\nEach line below = Y value",
+      "de": "Textdatei (txt):\n@@Text = X-Achsen-Label (beginnt immer eine Gruppe)\nJede Zeile darunter = Y-Wert"
+    },
+    "chooseFile": {
+      "en": "Choose file (.xlsx, .ods, .csv, .txt)",
+      "de": "Datei wählen (.xlsx, .ods, .csv, .txt)"
+    },
+    "uploadSuccess": {
+      "en": "{fileName} — {labelCount} labels, {datasetCount} datasets loaded",
+      "de": "{fileName} — {labelCount} Labels, {datasetCount} Datensätze geladen"
+    },
+    "parseErrorFileTooLarge": {
+      "en": "The file is too large (max. 5 MB).",
+      "de": "Die Datei ist zu groß (max. 5 MB)."
+    },
+    "fileReadError": {
+      "en": "The file could not be read.",
+      "de": "Die Datei konnte nicht gelesen werden."
+    },
+    "parseErrorTooFewRows": {
+      "en": "The file must contain at least one header row and one data row.",
+      "de": "Die Datei muss mindestens eine Kopfzeile und eine Datenzeile enthalten."
+    },
+    "parseErrorTooFewColumns": {
+      "en": "The file must contain at least one label column and one data column.",
+      "de": "Die Datei muss mindestens eine Label-Spalte und eine Datenspalte enthalten."
+    },
+    "parseErrorNoData": {
+      "en": "The file contains no usable data.",
+      "de": "Die Datei enthält keine verwertbaren Daten."
+    },
+    "parseWarningTextCells": {
+      "en": "Some data cells contain text instead of numbers and were treated as 0.",
+      "de": "Einige Datenzellen enthalten Text statt Zahlen und wurden als 0 gewertet."
+    },
+    "parseWarningEmptyCells": {
+      "en": "Some data cells are empty and were treated as 0.",
+      "de": "Einige Datenzellen sind leer und wurden als 0 gewertet."
+    },
+    "noData": {
+      "en": "No data loaded yet. Please upload a file in the editor.",
+      "de": "Noch keine Daten geladen. Bitte im Editor eine Datei hochladen."
+    },
+    "title": {
+      "en": "Title",
+      "de": "Titel"
+    },
+    "votingResultsTitle": {
+      "en": "Voting results",
+      "de": "Abstimmungsergebnis"
+    },
+    "behavior": {
+      "en": "Display",
+      "de": "Anzeige"
+    },
+    "behavior_static": {
+      "en": "Static",
+      "de": "Statisch"
+    },
+    "behavior_expandable": {
+      "en": "Expandable",
+      "de": "Ausklappbar"
+    },
+    "behavior_collapsible": {
+      "en": "Collapsible",
+      "de": "Einklappbar"
+    },
+    "mode": {
+      "en": "Mode",
+      "de": "Modus"
+    },
+    "modeChart": {
+      "en": "Chart",
+      "de": "Diagramm"
+    },
+    "modeVoting": {
+      "en": "Voting",
+      "de": "Abstimmung"
+    },
+    "votingQuestionPlaceholder": {
+      "en": "Question text...",
+      "de": "Fragetext..."
+    },
+    "votingOptionPlaceholder": {
+      "en": "Option text...",
+      "de": "Optionstext..."
+    },
+    "ownerVotes": {
+      "en": "Moderator votes",
+      "de": "Moderator stimmt ab"
+    },
+    "ownerVotesYes": {
+      "en": "Yes",
+      "de": "Ja"
+    },
+    "ownerVotesNo": {
+      "en": "No",
+      "de": "Nein"
+    },
+    "votingSubmittedHint": {
+      "en": "Your vote has been saved and cannot be changed.",
+      "de": "Deine Abstimmung wurde gespeichert und kann nicht mehr geändert werden."
+    },
+    "votingNotAvailable": {
+      "en": "Voting is only available in room documents.",
+      "de": "Abstimmungen sind nur in Raum-Dokumenten verfügbar."
+    },
+    "votingOwnerExcluded": {
+      "en": "As moderator you are not participating in this vote.",
+      "de": "Als Moderator nimmst du nicht an dieser Abstimmung teil."
+    },
+    "votingUploadSuccess": {
+      "en": "{fileName} — {questionCount} questions loaded",
+      "de": "{fileName} — {questionCount} Fragen geladen"
+    },
+    "votingSubmissions": {
+      "en": "Submissions",
+      "de": "Abgaben"
+    },
+    "votingRefreshCount": {
+      "en": "Refresh",
+      "de": "Aktualisieren"
+    },
+    "votingSubmissionCount": {
+      "en": "{count} submitted",
+      "de": "{count} abgegeben"
+    },
+    "votingLockButton": {
+      "en": "Lock voting and show results",
+      "de": "Abstimmung sperren und auswerten"
+    },
+    "votingLockedHint": {
+      "en": "Voting is locked — results are being displayed.",
+      "de": "Abstimmung gesperrt — Ergebnisse werden angezeigt."
+    },
+    "votingWasClosed": {
+      "en": "The voting has been closed by the moderator.",
+      "de": "Die Abstimmung wurde vom Moderator geschlossen."
+    },
+    "votingQuestions": {
+      "en": "Questions",
+      "de": "Fragen"
+    },
+    "votingSingleChoice": {
+      "en": "Single",
+      "de": "Einfach"
+    },
+    "votingMultipleChoice": {
+      "en": "Multiple",
+      "de": "Mehrfach"
+    },
+    "votingMaxSelections": {
+      "en": "Max. answers",
+      "de": "Max. Antworten"
+    },
+    "votingNoLimit": {
+      "en": "No limit",
+      "de": "Keine Begrenzung"
+    }
+  },
+  "musikisum/educandu-plugin-embedded-html": {
+    "name": {
+      "en": "Embedded HTML plugin",
+      "de": "Eingebettetes-HTML-Plugin"
+    },
+    "uploads": {
+      "en": "Uploads",
+      "de": "Uploads"
+    },
+    "scrollbarWarning": {
+      "en": "The CSS contains overflow: auto or overflow: scroll, which may cause scrollbars inside the content.",
+      "de": "Die CSS enthält overflow: auto oder overflow: scroll, was zu Scrollbalken im Inhalt führen kann."
+    },
+    "scrollbarFix": {
+      "en": "Fix automatically",
+      "de": "Automatisch beheben"
+    },
+    "scrollbarFixed": {
+      "en": "Scrollbar fix applied. The original CSS is preserved.",
+      "de": "Scrollbalken-Fix angewendet. Die ursprüngliche CSS bleibt erhalten."
+    },
+    "scrollbarUndo": {
+      "en": "Undo",
+      "de": "Rückgängig"
+    },
+    "sizeWarning": {
+      "en": "The total size of the uploaded files exceeds 1 MB. This may affect performance.",
+      "de": "Die Gesamtgröße der hochgeladenen Dateien überschreitet 1 MB. Das kann die Performance beeinträchtigen."
+    },
+    "sourceCode": {
+      "en": "View / edit source code",
+      "de": "Quellcode anzeigen / bearbeiten"
+    },
+    "height": {
+      "en": "Height",
+      "de": "Höhe"
+    },
+    "heightInfo": {
+      "en": "Display height of the iframe in pixels",
+      "de": "Anzeigehöhe des iframes in Pixeln"
+    },
+    "clearContent": {
+      "en": "Remove content",
+      "de": "Inhalt entfernen"
+    },
+    "loadExample": {
+      "en": "Load example …",
+      "de": "Beispiel laden …"
+    },
+    "example_metronome": {
+      "en": "Metronome",
+      "de": "Metronom"
+    },
+    "example_intervals": {
+      "en": "Interval table",
+      "de": "Intervall-Tabelle"
+    },
+    "example_infobox": {
+      "en": "Info cards",
+      "de": "Info-Karten"
+    },
+    "example_turntable": {
+      "en": "Turntable",
+      "de": "Plattenspieler"
+    }
+  },
+  "musikisum/educandu-plugin-gap-genius": {
+    "name": {
+      "en": "Gap or footnote text",
+      "de": "Lücken- oder Fußnotentext"
+    },
+    "gapText": {
+      "en": "Text with variables",
+      "de": "Text mit Variablen"
+    },
+    "insertText": {
+      "en": "Demo mode",
+      "de": "Demo-Modus"
+    },
+    "deleteText": {
+      "en": "... exit",
+      "de": "... verlassen"
+    },
+    "gameMode": {
+      "en": "Gap text",
+      "de": "Lückentext"
+    },
+    "switchLabelText": {
+      "en": "Settings",
+      "de": "Einstellungen"
+    },
+    "footNoteMode": {
+      "en": "Footnotes",
+      "de": "Fußnoten"
+    },
+    "defaultFootnoteInputText": {
+      "en": "Insert footnote text here ...",
+      "de": "Hier Fußnotentext einfügen ..."
+    },
+    "defaultGapInputText": {
+      "en": "Insert semicolon or comma separated synonyms without search term ...",
+      "de": "Semikolon oder Komma separierte Synonyme ohne den Suchbegriff einfügen ..."
+    },
+    "keywordsInputMode": {
+      "en": "Change variables ↓",
+      "de": "Variablen ändern ↓"
+    },
+    "textInputMode": {
+      "en": "Modify text ↑",
+      "de": "Text bearbeiten ↑"
+    },
+    "modeRadios": {
+      "en": "Toggle between Gap-Game mode and footnotes mode",
+      "de": "Wechsel zwischen Lückentext- und Fußnoten-Modus"
+    },
+    "buttonTextInput": {
+      "en": "Change input mode",
+      "de": "Eingabemodus ändern"
+    },
+    "buttonExample": {
+      "en": "Activate/Exit demo mode (Insert sample text!)",
+      "de": "Demo-Modus aktivieren/verlassen (Beispieltext wird eingefügt!)"
+    },
+    "inputButtonText": {
+      "en": "Edit synonyms or a footnote",
+      "de": "Synonyme oder Fußnote bearbeiten"
+    },
+    "saveButtonText": {
+      "en": "Save synonyms or a footnote",
+      "de": "Synonyme oder Fußnote speichern"
+    },
+    "inputTextVariables": {
+      "en": "Please provide a number of synonyms for the variables marked in the text:",
+      "de": "Bitte geben Sie für die im Text gekennzeichneten Variablen Synonyme an:"
+    },
+    "inputFootnoteVariables": {
+      "en": "Please provide values for the footnotes marked in the text:",
+      "de": "Bitte geben Sie für die im Text gekennzeichneten Fußnoten Inhalte an:"
+    },
+    "checkResult": {
+      "en": "Check inputs",
+      "de": "Eingaben überprüfen"
+    },
+    "refreshResult": {
+      "en": "Refresh result",
+      "de": "Ergebnis aktualisieren"
+    },
+    "hideResult": {
+      "en": "Hide Result",
+      "de": "Ergebnis ausblenden"
+    },
+    "switchExample": {
+      "en": "Fill-in/delete example solutions",
+      "de": "Beispiellösungen einfügen/löschen"
+    },
+    "showExampleResult": {
+      "en": "Example results",
+      "de": "Beispiellösungen"
+    },
+    "checkText": {
+      "en": "right",
+      "de": "richtig"
+    },
+    "checkText2": {
+      "en": "meant right",
+      "de": "richtig gemeint"
+    },
+    "crossText": {
+      "en": "wrong",
+      "de": "falsch"
+    },
+    "searchTerm": {
+      "en": "Gaptext expression",
+      "de": "Lückentext-Begriff"
+    },
+    "yourInput": {
+      "en": "Your input",
+      "de": "Deine Eingabe"
+    },
+    "yourResult": {
+      "en": "Your result",
+      "de": "Dein Ergebnis"
+    },
+    "resultButton": {
+      "en": "Show / Hide result",
+      "de": "Ergebnis zeigen / verbergen"
+    },
+    "refreshButton": {
+      "en": "Refresh your result after new inputs",
+      "de": "Aktualisiere dein Ergebnis nach neuen Eingaben"
+    },
+    "votesText": {
+      "en": "# of your inputs",
+      "de": "# von deinen Eingaben"
+    }
+  },
   "notificationsTab": {
     "emptyStateTitle": {
       "en": "You don't have any notifications",

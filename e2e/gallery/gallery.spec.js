@@ -139,7 +139,13 @@ async function capture(page, name, { maskTables = false } = {}) {
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(1000);
   // Some views scroll to their content; fixed headers would then land at slightly different places.
-  await page.evaluate(() => window.scrollTo(0, 0));
+  // The comments view of a document starts a smooth scroll after a delay, which under load can still
+  // be running (or only start) after one scroll to the top. So scroll until the page stays at the top.
+  await expect(async () => {
+    await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  }).toPass({ timeout: 10000 });
   await page.evaluate(installContentNormalizer);
   const mask = maskTables ? [page.locator('.ant-table-tbody')] : [];
   await expect(page).toHaveScreenshot(`${name}.png`, { fullPage: true, mask });
@@ -203,4 +209,16 @@ test.describe('Gallery: plugins', () => {
       await capture(page, `plugin-${shortName(pluginType)}-editor`);
     });
   }
+
+  // The result view of gap-genius (a table and a chart.js pie) only appears after the inputs are
+  // checked, so the display screenshot above does not cover the chart.
+  test('plugin gap-genius evaluation', async ({ page }) => {
+    await page.goto(docUrl(documents['plugin:musikisum/educandu-plugin-gap-genius']));
+    await page.locator('.gaptext-content input').first().fill('dominant');
+    await page.getByRole('button', { name: 'Check inputs' }).click();
+    await expect(page.locator('.gaptext-evaluation-area canvas')).toBeVisible();
+    // Away from the button, so its tooltip is not in the screenshot
+    await page.mouse.move(0, 0);
+    await capture(page, 'plugin-gap-genius-evaluation');
+  });
 });

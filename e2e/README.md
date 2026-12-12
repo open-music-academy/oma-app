@@ -152,9 +152,9 @@ Not covered: SAML login, sending of notification emails (cron job).
 ## Screenshot comparison
 
 `gallery/` takes full-page screenshots of 43 pages, 5 pages at phone size plus the open mobile
-navigation, and every plugin as display and editor (127 screenshots, about 3 minutes). It catches
-styling problems that functional tests miss, for example a plugin that loses its styles when its
-code moves.
+navigation, every plugin as display and editor, and the result view of gap-genius (128 screenshots,
+about 3 minutes). It catches styling problems that functional tests miss, for example a plugin
+that loses its styles when its code moves.
 
 ```bash
 gulp e2eGalleryUpdate   # take the baseline (e2e/.baseline/gallery/, git-ignored)

@@ -24,6 +24,7 @@ import {
   runInteractiveMigrations,
   TunnelProxyContainer,
   compressFiles,
+  packageRedirectPlugin,
   verovioNodeModuleImportPlugin
 } from './dev-tools/index.js';
 
@@ -144,7 +145,13 @@ export async function buildJs() {
       incremental: isInWatchMode,
       inject: ['./app/src/polyfills.js'],
       metaFilePath: './app/dist/.meta.json',
-      plugins: [verovioNodeModuleImportPlugin()]
+      plugins: [
+        verovioNodeModuleImportPlugin(),
+        // gap-genius keeps the chart.js and react-chartjs-2 versions it had in oma-web (D-033)
+        packageRedirectPlugin([
+          { importer: /[\\/]node_modules[\\/]gap-genius-react-chartjs-2[\\/]/, from: 'chart.js', to: 'gap-genius-chart.js' }
+        ])
+      ]
     });
   }
 }

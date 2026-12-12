@@ -101,6 +101,11 @@ test.describe('Media library uploads', () => {
     await dialog.getByRole('checkbox', { name: /I hereby confirm/ }).check();
     await addTags(dialog.getByRole('combobox', { name: /Tags/ }), [tag]);
     await dialog.getByRole('button', { name: 'Create' }).click();
+    // The upload stage shows a new preview, which loads the PDF again; closing the dialog before that
+    // has finished causes the same error (B-009). The pager shows the page count once it has loaded.
+    // Under load this second load can take longer than the default timeout.
+    const summary = page.getByRole('dialog', { name: 'Created media center entries' });
+    await expect(summary.getByText('1 / 2', { exact: true })).toBeVisible({ timeout: 30000 });
     await confirmCreatedEntries(page);
 
     await filterMediaCenter(page, tag);
