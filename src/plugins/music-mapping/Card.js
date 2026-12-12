@@ -3,14 +3,14 @@ import PropTypes from 'prop-types';
 import { Modal, Popover } from 'antd';
 import { ExpandOutlined, InfoCircleOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
-import Markdown from '@educandu/educandu/components/markdown.js';
-import ClientConfig from '@educandu/educandu/bootstrap/client-config.js';
-import { useService } from '@educandu/educandu/components/container-context.js';
-import MediaPlayer from '@educandu/educandu/components/media-player/media-player.js';
-import AbcNotation from '@educandu/educandu/components/abc-notation.js';
-import AbcPlayer from '@educandu/educandu/components/abc-player.js';
-import { MEDIA_SCREEN_MODE } from '@educandu/educandu/domain/constants.js';
-import { getAccessibleUrl, isInternalSourceType } from '@educandu/educandu/utils/source-utils.js';
+import Markdown from '../../components/markdown.js';
+import ClientConfig from '../../bootstrap/client-config.js';
+import { useService } from '../../components/container-context.js';
+import MediaPlayer from '../../components/media-player/media-player.js';
+import AbcNotation from '../../components/abc-notation.js';
+import AbcPlayer from '../../components/abc-player.js';
+import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
+import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
 
 function Card({ elem, mediaNumber, onClick, isSelected }) {
   const { cardType, text, sourceUrl, key, abcCode, playMidi, type, label, copyrightNotice, playbackRange } = elem;

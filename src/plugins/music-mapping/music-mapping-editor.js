@@ -5,17 +5,17 @@ import { useTranslation } from 'react-i18next';
 import { PlusOutlined } from '@ant-design/icons';
 import MusicMappingInfo from './music-mapping-info.js';
 import { Form, Button, Radio, Input, Select, Checkbox, Alert } from 'antd';
-import cloneDeep from '@educandu/educandu/utils/clone-deep.js';
-import UrlInput from '@educandu/educandu/components/url-input.js';
-import AbcInput from '@educandu/educandu/components/abc-input.js';
-import MarkdownInput from '@educandu/educandu/components/markdown-input.js';
-import { useService } from '@educandu/educandu/components/container-context.js';
-import { sectionEditorProps } from '@educandu/educandu/ui/default-prop-types.js';
-import { FORM_ITEM_LAYOUT, SOURCE_TYPE } from '@educandu/educandu/domain/constants.js';
-import DragAndDropContainer from '@educandu/educandu/components/drag-and-drop-container.js';
-import MediaRangeSelector from '@educandu/educandu/components/media-player/media-range-selector.js';
-import MediaRangeReadonlyInput from '@educandu/educandu/components/media-player/media-range-readonly-input.js';
-import { swapItemsAt, removeItemAt, ensureIsExcluded, moveItem } from '@educandu/educandu/utils/array-utils.js';
+import cloneDeep from '../../utils/clone-deep.js';
+import UrlInput from '../../components/url-input.js';
+import AbcInput from '../../components/abc-input.js';
+import MarkdownInput from '../../components/markdown-input.js';
+import { useService } from '../../components/container-context.js';
+import { sectionEditorProps } from '../../ui/default-prop-types.js';
+import { FORM_ITEM_LAYOUT, SOURCE_TYPE } from '../../domain/constants.js';
+import DragAndDropContainer from '../../components/drag-and-drop-container.js';
+import MediaRangeSelector from '../../components/media-player/media-range-selector.js';
+import MediaRangeReadonlyInput from '../../components/media-player/media-range-readonly-input.js';
+import { swapItemsAt, removeItemAt, ensureIsExcluded, moveItem } from '../../utils/array-utils.js';
 
 function isExternalUrl(url) {
   return !!url && !url.startsWith('cdn:') && !url.startsWith('https://cdn.');

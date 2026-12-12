@@ -4,7 +4,7 @@ import { Button } from 'antd';
 import XarrowImport from 'react-xarrows';
 import { useTranslation } from 'react-i18next';
 import React, { useLayoutEffect, useRef, useState, useMemo } from 'react';
-import { sectionDisplayProps } from '@educandu/educandu/ui/default-prop-types.js';
+import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 
 const Arrow = XarrowImport?.default ?? XarrowImport;
 

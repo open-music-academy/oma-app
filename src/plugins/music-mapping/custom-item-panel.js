@@ -3,10 +3,10 @@ import classNames from 'classnames';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, Collapse, Tooltip } from 'antd';
-import DeleteIcon from '@educandu/educandu/components/icons/general/delete-icon.js';
-import MoveUpIcon from '@educandu/educandu/components/icons/general/move-up-icon.js';
-import MoveDownIcon from '@educandu/educandu/components/icons/general/move-down-icon.js';
-import { confirmDeleteItem } from '@educandu/educandu/components/confirmation-dialogs.js';
+import DeleteIcon from '../../components/icons/general/delete-icon.js';
+import MoveUpIcon from '../../components/icons/general/move-up-icon.js';
+import MoveDownIcon from '../../components/icons/general/move-down-icon.js';
+import { confirmDeleteItem } from '../../components/confirmation-dialogs.js';
 
 function ItemPanel({
   index,

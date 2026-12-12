@@ -8,7 +8,7 @@ import EducanduPluginFlipbook from '@musikisum/educandu-plugin-flipbook';
 import EducanduPluginMeiStudio from '@musikisum/educandu-plugin-mei-studio';
 import EducanduPluginGapGenius from '../../src/plugins/gap-genius/index.js';
 import EducanduPluginEmbeddedHtml from '../../src/plugins/embedded-html/index.js';
-import EducanduPluginMusicMapping from '@benewagner/educandu-plugin-music-mapping';
+import EducanduPluginMusicMapping from '../../src/plugins/music-mapping/index.js';
 import EducanduPluginPitchAnalyzer from '@musikisum/educandu-plugin-pitch-analyzer';
 import EducanduPluginProgressionModels from '@musikisum/educandu-plugin-progression-models';
 import EducanduPluginOrchestrationAssistant from '@musikisum/educandu-plugin-orchestration-assistant';
