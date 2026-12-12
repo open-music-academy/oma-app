@@ -1,0 +1,456 @@
+/* eslint-disable react/jsx-no-leaked-render */
+import React, { useRef, useId, useEffect, useState } from 'react';
+import ItemPanel from './custom-item-panel.js';
+import { useTranslation } from 'react-i18next';
+import { PlusOutlined } from '@ant-design/icons';
+import MusicMappingInfo from './music-mapping-info.js';
+import { Form, Button, Radio, Input, Select, Checkbox, Alert } from 'antd';
+import cloneDeep from '../../utils/clone-deep.js';
+import UrlInput from '../../components/url-input.js';
+import AbcInput from '../../components/abc-input.js';
+import MarkdownInput from '../../components/markdown-input.js';
+import { useService } from '../../components/container-context.js';
+import { sectionEditorProps } from '../../ui/default-prop-types.js';
+import { FORM_ITEM_LAYOUT, SOURCE_TYPE } from '../../domain/constants.js';
+import DragAndDropContainer from '../../components/drag-and-drop-container.js';
+import MediaRangeSelector from '../../components/media-player/media-range-selector.js';
+import MediaRangeReadonlyInput from '../../components/media-player/media-range-readonly-input.js';
+import { swapItemsAt, removeItemAt, ensureIsExcluded, moveItem } from '../../utils/array-utils.js';
+
+function isExternalUrl(url) {
+  return !!url && !url.startsWith('cdn:') && !url.startsWith('https://cdn.');
+}
+
+function createCopyrightForSource({ oldSourceUrl, oldCopyrightNotice, sourceUrl }) {
+  if (oldSourceUrl === sourceUrl) {
+    return oldCopyrightNotice;
+  }
+  if (!sourceUrl) {
+    return '';
+  }
+  if (isExternalUrl(sourceUrl)) {
+    return `Externer [Link](${sourceUrl})`;
+  }
+  return oldCopyrightNotice || '';
+}
+
+const FormItem = Form.Item;
+const RadioGroup = Radio.Group;
+const RadioButton = Radio.Button;
+
+export default function MusicMappingEditor({ content, onContentChanged }) {
+  const { t } = useTranslation('benewagner/educandu-plugin-music-mapping');
+
+  // defensiv: content kann fehlen
+  const { elements = [], answers = [] } = content ?? {};
+
+  const droppableIdRef = useRef(useId());
+  const musicMappingInfo = useService(MusicMappingInfo);
+  const [newlyAddedKey, setNewlyAddedKey] = useState(elements.length === 1 ? elements[0].key : null);
+
+  // Einmalige Normalisierung: Falls alte Inhalte Labels in question.answers hatten,
+  // versuchen wir, diese auf Keys zu mappen.
+  const didNormalizeRef = useRef(false);
+  useEffect(() => {
+    if (didNormalizeRef.current) {return;}
+
+    const labelToKey = new Map((answers ?? []).map(([k, lbl]) => [lbl, k]));
+    let changed = false;
+
+    const normalized = (elements ?? []).map(el => {
+      if (el?.type !== 'question') {return el;}
+      const raw = el.answers ?? [];
+      const mapped = raw.map(x => {
+        // Wenn x bereits ein bekannter Key ist, so lassen; sonst über Label->Key map
+        if ((answers ?? []).some(a => a?.[0] === x)) {return x;}
+        return labelToKey.get(x) ?? x;
+      });
+      if (JSON.stringify(mapped) !== JSON.stringify(raw)) {
+        changed = true;
+        return { ...el, answers: mapped };
+      }
+      return el;
+    });
+
+    // Initiale Fragen ohne Label mit Standardnamen versehen
+    let questionIndex = 0;
+    const withLabels = normalized.map(el => {
+      if (el.type === 'question') {
+        questionIndex += 1;
+        if (!el.label) {
+          changed = true;
+          return { ...el, label: `${t('question')} ${questionIndex}` };
+        }
+      }
+      return el;
+    });
+
+    if (changed) {
+      onContentChanged({ ...content, elements: withLabels });
+    }
+    didNormalizeRef.current = true;
+  }, [content, elements, answers, onContentChanged, t]);
+
+  const changeContent = newContentValues => {
+    const newContent = { ...content, ...newContentValues };
+    onContentChanged(newContent);
+  };
+
+  // Element-Typ umschalten (question/answer)
+  const handleElementTypeChanged = (event, index, elem) => {
+    const value = event.target.value;
+    const newElements = cloneDeep(elements);
+    let newAnswers = [...answers ?? []];
+
+    const oldType = newElements[index].type;
+    newElements[index].type = value;
+
+    // Auto-rename if label matches old auto-generated pattern
+    const oldLabel = newElements[index].label ?? '';
+    const oldPrefix = oldType === 'question' ? t('question') : t('answer');
+    if (!oldLabel || /^\s*$/.test(oldLabel) || new RegExp(`^${oldPrefix} \\d+$`).test(oldLabel)) {
+      const newPrefix = value === 'question' ? t('question') : t('answer');
+      const countOfNewType = newElements.filter((el, i) => i !== index && el.type === value).length;
+      newElements[index].label = `${newPrefix} ${countOfNewType + 1}`;
+    }
+
+    if (value === 'question') {
+      // Wenn es vorher eine answer war: Mapping-Eintrag entfernen
+      newAnswers = newAnswers.filter(a => a?.[0] !== elem.key);
+    } else {
+      // Wird zu answer: Mapping [key, label] erzeugen (falls noch nicht vorhanden)
+      const exists = newAnswers.some(a => a?.[0] === elem.key);
+      if (!exists) {
+        newAnswers.push([elem.key, newElements[index].label ?? '']);
+      }
+    }
+
+    changeContent({ elements: newElements, answers: newAnswers });
+  };
+
+  // Karten-Content-Typ (text/image/audio/video/abc)
+  const handleCardTypeChanged = (event, index) => {
+    const value = event.target.value;
+    const newElements = cloneDeep(elements);
+    newElements[index].cardType = value;
+    if (value === 'text') {
+      newElements[index].copyrightNotice = '';
+      newElements[index].sourceUrl = '';
+      newElements[index].abcCode = '';
+      newElements[index].playMidi = false;
+      newElements[index].playbackRange = [0, 1];
+    } else if (value === 'abc') {
+      newElements[index].sourceUrl = '';
+      newElements[index].abcCode ||= '';
+      newElements[index].playMidi ||= false;
+      newElements[index].playbackRange = [0, 1];
+    } else {
+      newElements[index].abcCode = '';
+      newElements[index].playMidi = false;
+    }
+    changeContent({ elements: newElements });
+  };
+
+  // Neues Element hinzufügen
+  const handleAddButtonClick = () => {
+    const newElements = cloneDeep(elements);
+    const newElement = musicMappingInfo.getDefaultElement();
+    const questionCount = newElements.filter(el => el.type === 'question').length;
+    newElement.label = `${t('question')} ${questionCount + 1}`;
+    newElements.push(newElement);
+    setNewlyAddedKey(newElement.key);
+    changeContent({ elements: newElements });
+  };
+
+  // Element löschen
+  const handleDeleteElement = (index, elem) => {
+    // 1) Element aus der Liste entfernen
+    const newElements = removeItemAt(elements, index).map(el => {
+      // Wenn ein Frage-Element gelöscht wird: nichts zu tun für andere
+      // Wenn eine Antwort gelöscht wird: alle Fragen, die diesen Antwort-Key referenzieren, bereinigen
+      if (el.type === 'question') {
+        const old = el.answers ?? [];
+        const filtered = old.filter(ansKey => ansKey !== elem.key);
+        if (filtered.length !== old.length) {
+          return { ...el, answers: filtered };
+        }
+      }
+      return el;
+    });
+
+    // 2) Mapping-Eintrag entfernen, wenn das gelöschte Element eine Antwort war
+    const newAnswers = (answers ?? []).filter(answer => answer?.[0] !== elem.key);
+
+    changeContent({ elements: newElements, answers: newAnswers });
+  };
+
+  // Reihenfolge ändern (Up/Down oder Drag)
+  const handleMoveElementUp = index => {
+    const newElements = swapItemsAt(elements, index, index - 1);
+    changeContent({ elements: newElements });
+  };
+
+  const handleMoveElementDown = index => {
+    const newElements = swapItemsAt(elements, index, index + 1);
+    changeContent({ elements: newElements });
+  };
+
+  const handleMoveElement = (fromIndex, toIndex) => {
+    changeContent({ elements: moveItem(elements, fromIndex, toIndex) });
+  };
+
+  // Text für Text-Karte
+  const handleTextChanged = (event, index) => {
+    const newElements = cloneDeep(elements);
+    newElements[index].text = event.target.value;
+    changeContent({ elements: newElements });
+  };
+
+  // Medien-URL ändern
+  const handleSourceUrlChange = (value, elem, index) => {
+    const newElements = cloneDeep(elements);
+    newElements[index] = {
+      ...elem,
+      sourceUrl: value,
+      playbackRange: [0, 1],
+      copyrightNotice: createCopyrightForSource({
+        oldSourceUrl: elem.sourceUrl,
+        oldCopyrightNotice: elem.copyrightNotice,
+        sourceUrl: value
+      })
+    };
+    changeContent({ elements: newElements });
+  };
+
+  // Images don't support YouTube, but audio/video do
+  const allowedImageSourceTypes = ensureIsExcluded(Object.values(SOURCE_TYPE), SOURCE_TYPE.youtube);
+  const allowedMediaSourceTypes = Object.values(SOURCE_TYPE);
+
+  // Label-Änderung eines Elements
+  const onLabelChange = (event, index, elem) => {
+    const value = event.target.value;
+
+    const newElements = cloneDeep(elements);
+    newElements[index].label = value;
+
+    let newAnswers = [...answers ?? []];
+    if (elem.type === 'answer') {
+      // Mapping-Eintrag [key, label] aktualisieren
+      newAnswers = newAnswers.map(answer =>
+        answer?.[0] === elem.key ? [answer[0], value] : answer
+      );
+    }
+
+    changeContent({ elements: newElements, answers: newAnswers });
+  };
+
+  // Abspielbereich ändern
+  const handlePlaybackRangeChange = (range, index) => {
+    const newElements = cloneDeep(elements);
+    newElements[index].playbackRange = range;
+    changeContent({ elements: newElements });
+  };
+
+  // Copyright Notice (Markdown) ändern
+  const handleCopyrightNoticeChange = (event, index) => {
+    const newElements = cloneDeep(elements);
+    newElements[index].copyrightNotice = event.target.value;
+    changeContent({ elements: newElements });
+  };
+
+  // ABC Code ändern
+  const handleAbcCodeChange = (event, index) => {
+    const newElements = cloneDeep(elements);
+    newElements[index].abcCode = event.target.value;
+    changeContent({ elements: newElements });
+  };
+
+  // Play MIDI ändern
+  const handlePlayMidiChange = (event, index) => {
+    const newElements = cloneDeep(elements);
+    newElements[index].playMidi = event.target.checked;
+    changeContent({ elements: newElements });
+  };
+
+  // Antworten der Frage ändern (hier werden Antwort-KEYS gespeichert)
+  const handleAnswerChanged = (values, index) => {
+    const newElements = cloneDeep(elements);
+    newElements[index].answers = values ?? [];
+    changeContent({ elements: newElements });
+  };
+
+  // UI-Subkomponenten
+  const renderCopyrightNoticeInput = (value, onChangeHandler, index) => (
+    <Form.Item label={t('common:copyrightNotice')} {...FORM_ITEM_LAYOUT}>
+      <MarkdownInput value={value} onChange={e => onChangeHandler(e, index)} />
+    </Form.Item>
+  );
+
+  const renderAnswerDropdown = index => (
+    <Form.Item label={t('answers')} {...FORM_ITEM_LAYOUT}>
+      <Select
+        mode='multiple'
+        allowClear
+        value={(elements[index].answers ?? [])}
+        onChange={vals => handleAnswerChanged(vals, index)}
+        placeholder={t('selectAnswers')}
+        >
+        {(answers ?? []).map(answer => (
+          <Select.Option key={answer[0]} value={answer[0]}>
+            {answer[1]}
+          </Select.Option>
+        ))}
+      </Select>
+    </Form.Item>
+  );
+
+  const renderElementItemPanel = ({ elem, index, dragHandleProps, isDragged, isOtherDragged }) => {
+    // Get answer names for questions
+    const answerKeyToLabel = new Map((answers ?? []).map(([k, lbl]) => [k, lbl]));
+    const answerNames = (elem.answers ?? []).map(key => answerKeyToLabel.get(key) || key).filter(Boolean);
+
+    // Get question names for answers (find all questions that reference this answer)
+    const questionNames = elements
+      .filter(el => el.type === 'question' && (el.answers ?? []).includes(elem.key))
+      .map(el => el.label || el.key)
+      .filter(Boolean);
+
+    return (
+      <ItemPanel
+        index={index}
+        key={elem.key}
+        itemsCount={elements.length}
+        isDragged={isDragged}
+        isOtherDragged={isOtherDragged}
+        dragHandleProps={dragHandleProps}
+        label={elem.label}
+        answerNames={answerNames}
+        questionNames={questionNames}
+        elemType={elem.type}
+        defaultExpanded={elem.key === newlyAddedKey}
+        onMoveUp={handleMoveElementUp}
+        onMoveDown={handleMoveElementDown}
+        onDelete={i => handleDeleteElement(i, elem)}
+        >
+        <FormItem label={t('elementType')} {...FORM_ITEM_LAYOUT}>
+          <RadioGroup value={elem.type} onChange={event => handleElementTypeChanged(event, index, elem)}>
+            <RadioButton value='question'>{t('question')}</RadioButton>
+            <RadioButton value='answer'>{t('answer')}</RadioButton>
+          </RadioGroup>
+        </FormItem>
+
+        <FormItem label={t('cardName')} {...FORM_ITEM_LAYOUT}>
+          <Input value={elem.label} onChange={e => onLabelChange(e, index, elem)} />
+        </FormItem>
+
+        <FormItem label={t('cardType')} {...FORM_ITEM_LAYOUT}>
+          <RadioGroup value={elem.cardType} onChange={event => handleCardTypeChanged(event, index)}>
+            <RadioButton value='text'>{t('text')}</RadioButton>
+            <RadioButton value='image'>{t('image')}</RadioButton>
+            <RadioButton value='audio'>{t('audio')}</RadioButton>
+            <RadioButton value='video'>{t('video')}</RadioButton>
+            <RadioButton value='abc'>{t('abc')}</RadioButton>
+          </RadioGroup>
+        </FormItem>
+
+        {['image', 'audio', 'video'].includes(elem.cardType) && (
+          <Form.Item label={t('URL')} {...FORM_ITEM_LAYOUT}>
+            <UrlInput
+              value={elem.sourceUrl}
+              allowedSourceTypes={elem.cardType === 'image' ? allowedImageSourceTypes : allowedMediaSourceTypes}
+              onChange={value => handleSourceUrlChange(value, elem, index)}
+              />
+          </Form.Item>
+        )}
+
+        {['audio', 'video'].includes(elem.cardType) && !!elem.sourceUrl && (
+          <Form.Item label={t('common:playbackRange')} {...FORM_ITEM_LAYOUT}>
+            <div className="u-input-and-button">
+              <MediaRangeReadonlyInput sourceUrl={elem.sourceUrl} playbackRange={elem.playbackRange || [0, 1]} />
+              <MediaRangeSelector sourceUrl={elem.sourceUrl} range={elem.playbackRange || [0, 1]} onRangeChange={range => handlePlaybackRangeChange(range, index)} />
+            </div>
+          </Form.Item>
+        )}
+
+        {elem.cardType === 'text' && (
+          <Form.Item label={t('text')} {...FORM_ITEM_LAYOUT}>
+            <Input value={elem.text} onChange={e => handleTextChanged(e, index)} />
+          </Form.Item>
+        )}
+
+        {elem.cardType === 'abc' && (
+          <Form.Item label={t('abcCode')} {...FORM_ITEM_LAYOUT}>
+            <AbcInput value={elem.abcCode} onChange={e => handleAbcCodeChange(e, index)} debounced />
+          </Form.Item>
+        )}
+
+        {elem.cardType === 'abc' && (
+          <Form.Item {...FORM_ITEM_LAYOUT} label={t('playMidi')}>
+            <Checkbox checked={elem.playMidi} onChange={e => handlePlayMidiChange(e, index)} />
+          </Form.Item>
+        )}
+
+        {!['text', 'abc'].includes(elem.cardType) && renderCopyrightNoticeInput(elem.copyrightNotice, handleCopyrightNoticeChange, index)}
+
+        {elem.type === 'question' && renderAnswerDropdown(index)}
+      </ItemPanel>
+    );
+  };
+
+  const dragAndDropPanelItems = (elements ?? []).map((elem, index) => ({
+    key: elem.key,
+    render: ({ dragHandleProps, isDragged, isOtherDragged }) =>
+      renderElementItemPanel({ elem, index, dragHandleProps, isDragged, isOtherDragged })
+  }));
+
+  const questionsWithoutAnswers = elements
+    .filter(el => el.type === 'question' && (!el.answers || el.answers.length === 0))
+    .map(el => el.label || el.key);
+
+  const assignedAnswerKeys = new Set(
+    elements
+      .filter(el => el.type === 'question')
+      .flatMap(el => el.answers ?? [])
+  );
+  const answersWithoutQuestions = answers
+    .filter(([key]) => !assignedAnswerKeys.has(key))
+    .map(([, label]) => label || answers.find(([k]) => k)?.[0]);
+
+  return (
+    <div className='EP_Educandu_Example_Editor'>
+      <Form labelAlign='left'>
+        <DragAndDropContainer
+          droppableId={droppableIdRef.current}
+          items={dragAndDropPanelItems}
+          onItemMove={handleMoveElement}
+          />
+      </Form>
+
+      {questionsWithoutAnswers.length > 0 && (
+        <Alert
+          type="info"
+          showIcon
+          message={`${t('questionsWithoutAnswers')} ${questionsWithoutAnswers.join(', ')}`}
+          style={{ marginBottom: '0.75rem', backgroundColor: 'rgba(255, 0, 0, 0.08)', borderColor: 'rgba(255, 0, 0, 0.3)', color: 'rgba(180, 0, 0, 0.85)' }}
+          />
+      )}
+
+      {answersWithoutQuestions.length > 0 && (
+        <Alert
+          type="info"
+          showIcon
+          message={`${t('answersWithoutQuestions')} ${answersWithoutQuestions.join(', ')}`}
+          style={{ marginBottom: '0.75rem' }}
+          />
+      )}
+
+      <Button type='primary' icon={<PlusOutlined />} onClick={handleAddButtonClick}>
+        {t('addElement')}
+      </Button>
+    </div>
+  );
+}
+
+MusicMappingEditor.propTypes = {
+  ...sectionEditorProps
+};

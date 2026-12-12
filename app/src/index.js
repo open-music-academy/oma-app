@@ -133,9 +133,6 @@ const config = {
   },
   resources: [
     './resources.json',
-    '../../node_modules/@benewagner/educandu-plugin-piano/dist/translations.json',
-    '../../node_modules/@benewagner/educandu-plugin-list/dist/translations.json',
-    '../../node_modules/@benewagner/educandu-plugin-music-mapping/dist/translations.json',
     '../../node_modules/@musikisum/educandu-plugin-progression-models/dist/translations.json',
     '../../node_modules/@musikisum/educandu-plugin-orchestration-assistant/dist/translations.json',
     '../../node_modules/@musikisum/educandu-plugin-pitch-analyzer/dist/translations.json',
