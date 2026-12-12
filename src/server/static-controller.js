@@ -2,13 +2,8 @@ import compression from 'compression';
 import { fileURLToPath } from 'node:url';
 import expressStaticGzip from 'express-static-gzip';
 
-// Images, then the build output (hashed file names, cached for a week), then the other static files
+// The build output (hashed file names, cached for a week), then the static files (favicons, fonts, images)
 const publicFolders = [
-  {
-    publicPath: '/images/',
-    destination: fileURLToPath(new URL('../images', import.meta.url)),
-    setHeaders: null
-  },
   {
     publicPath: '/',
     destination: fileURLToPath(new URL('../../dist', import.meta.url)),

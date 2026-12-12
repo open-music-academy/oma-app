@@ -34,7 +34,7 @@ Nothing is an npm package any more: there is no package build, no `exports`, and
 
 ### Build
 - `gulp build` - Build the app into `dist/` (JS bundle, CSS) and the translations, without pre-compression
-- `gulp compressAssets` - Pre-compress `dist/`, `src/static/` and `src/images/` (for the Docker image)
+- `gulp compressAssets` - Pre-compress `dist/` and `src/static/` (for the Docker image)
 - `gulp clean` - Remove `dist/` and coverage
 
 Node comes from `.node-version` (fnm), yarn 1 from corepack (`corepack yarn install`); the MongoDB, MinIO and Maildev services run in Docker (`gulp up`). The project uses gulp tasks only, no `package.json` scripts.
@@ -167,7 +167,7 @@ Workflows may only lint, test and build. Nothing is published or deployed from t
 - Bundling: esbuild bundles `src/main.js`
 - Styles: LESS compilation of `src/main.less`, which imports all styles below `src/` with two globs (base styles and components, then plugins)
 - Translations: YAML → JSON merging via `dev-tools/` (the build, Docker service, lint and migration helpers used by the gulpfile; formerly `@educandu/dev-tools`)
-- Output: `dist/` (served at `/` with the static files of `src/static/`; `src/images/` is served at `/images/`)
+- Output: `dist/` (served at `/` together with the static files of `src/static/`, which include the images in `src/static/images/`)
 
 ### Local Development Environment
 
