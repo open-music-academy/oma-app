@@ -1,3 +1,5 @@
+> **Note (oma-app, 2026-12):** This plugin was imported from its own repository (`musikisum/educandu-plugin-flipbook`) into `oma-app` (`src/plugins/flipbook/`). The sections on building, testing, publishing and the repository below are out of date: the plugin is part of the application, has no package, build or release of its own, and the root `CLAUDE.md` applies. The text is translated and cleaned up in Phase 7 (decisions D-012, D-029).
+
 # Flipbook Plugin – Projektkontext
 
 Natives FlipBook-Plugin für die Open Music Academy, gebaut mit dem Educandu-Plugin-Template. Kein iFrame — vollständig nativer React-Ansatz.
@@ -175,3 +177,11 @@ Button „Drucken / Als PDF speichern" neben den Navigationsbuttons ruft `window
 - `CoverContent/PageText/PageAbcLayout/PageImageText`: `padding: 0` im Druck (das Seiten-Padding übernimmt)
 - `padding-top: 30%` auf dem Cover-CoverContent ist für schmale Flipbook-Seiten (~400px) berechnet — im Druck wäre das ~240px. Wird durch `padding: 0 !important` neutralisiert (Seiten-Padding greift)
 - Reine Bildseiten: `img` ist direktes Kind des Page-Div → `.EP_Musikisum_Flipbook_Page > img { max-height: calc(100vh - 40mm) }` begrenzt auf Seitenhöhe. `> img` (direktes Kind) schließt Bilder in Image+Text-Seiten aus — deren Inline-Styles (Breite, Float) bleiben unberührt
+
+## Ergänzungen aus `.claude/memory/` (Stand 2026-05-01, übernommen beim Import in oma-app)
+
+Das frühere Memory-Verzeichnis des Repositorys ist gelöscht (D-029). Was darin stand und hier oben fehlt:
+
+- **Warum nativ:** Das embedded-html-Plugin hat ein FlipBook per iFrame gezeigt. Dieses Plugin macht dasselbe nativ, um besser in educandu integriert zu sein; Aufbau und Konventionen folgen dem embedded-html-Plugin als Referenz.
+- **page-flip überschreibt `display`:** Die Library setzt `display: block` per `style.cssText` (inline) direkt auf das Seiten-Element. Das überschreibt `display: flex` aus CSS-Klassen, deshalb keine Flex-Layouts direkt auf `.EP_Musikisum_Flipbook_Page`. Ein innerer Wrapper (`position: absolute; inset: 0; display: flex`) wurde versucht, hat die Darstellung aber verschlechtert.
+- **Scrollbalken-Fix:** `.stf__parent { overflow: hidden }` in Display und `EditorPreviewBook`.
