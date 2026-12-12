@@ -19,6 +19,8 @@ Before doing non-trivial work, read the matching file(s) in [docs/analysis/](doc
 
 - `src/` – the application: the server entry `src/index.js`, the client entry `src/main.js`, the style entry `src/main.less`, server, services, stores, React components and plugins. It was the npm package `@educandu/educandu`; the application shell of `oma-web` (page and homepage templates, header, logo, OMA texts, static files) was merged into it in Phase 2b
 - `src/plugins/<name>/` – the 11 OMA plugins (`list`, `music-mapping`, `piano`, `charts`, `embedded-html`, `flipbook`, `mei-studio`, `gap-genius`, `orchestration-assistant`, `pitch-analyzer`, `progression-models`), next to the built-in plugins; some have their own `CLAUDE.md`
+- `src/utils/abc-tools/`, `src/utils/multitrack-audio-player/` – MusicXML/ABC conversion and the multitrack audio player, formerly the npm packages `@educandu/abc-tools` and `@educandu/multitrack-audio-player` (Phase 2d)
+- `src/vendor/` – third-party code under its own license (`xml2abc.cjs`, LGPL): keep it unchanged and mark any change in the code; see `src/vendor/README.md`
 - `dev-tools/` – build, Docker service, lint and migration helpers, formerly `@educandu/dev-tools`
 - `tools/` – maintenance scripts `copy-data`, `dump-db`, `prune-env`, formerly the `tools` repository; never run them against staging or production without being asked
 
