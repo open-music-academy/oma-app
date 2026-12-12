@@ -3,12 +3,12 @@ import PropTypes from 'prop-types';
 import PageFlipModule from 'page-flip';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import ClientConfig from '@educandu/educandu/bootstrap/client-config.js';
-import { MEDIA_SCREEN_MODE } from '@educandu/educandu/domain/constants.js';
-import { useService } from '@educandu/educandu/components/container-context.js';
-import { getAccessibleUrl } from '@educandu/educandu/utils/source-utils.js';
-import GithubFlavoredMarkdown from '@educandu/educandu/common/github-flavored-markdown.js';
-import MediaPlayer from '@educandu/educandu/components/media-player/media-player.js';
+import ClientConfig from '../../bootstrap/client-config.js';
+import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
+import { useService } from '../../components/container-context.js';
+import { getAccessibleUrl } from '../../utils/source-utils.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import MediaPlayer from '../../components/media-player/media-player.js';
 
 const ABC_OPTIONS = { paddingtop: 0, paddingbottom: 10, paddingright: 0, paddingleft: 0, responsive: 'resize' };
 

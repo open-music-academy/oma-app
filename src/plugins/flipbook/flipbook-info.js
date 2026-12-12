@@ -1,10 +1,10 @@
 import joi from 'joi';
 import React from 'react';
 import FlipbookIcon from './flipbook-icon.js';
-import cloneDeep from '@educandu/educandu/utils/clone-deep.js';
-import { PLUGIN_GROUP } from '@educandu/educandu/domain/constants.js';
-import { couldAccessUrlFromRoom } from '@educandu/educandu/utils/source-utils.js';
-import GithubFlavoredMarkdown from '@educandu/educandu/common/github-flavored-markdown.js';
+import cloneDeep from '../../utils/clone-deep.js';
+import { PLUGIN_GROUP } from '../../domain/constants.js';
+import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 
 class FlipbookInfo {
   static dependencies = [GithubFlavoredMarkdown];

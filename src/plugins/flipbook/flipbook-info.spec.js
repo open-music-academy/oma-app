@@ -1,6 +1,6 @@
 import FlipbookInfo from './flipbook-info.js';
 import { beforeEach, describe, expect, it } from 'vitest';
-import GithubFlavoredMarkdown from '@educandu/educandu/common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 
 const ROOM_A = '63cHjt3BAhGnNxzJGrTsN1';
 const ROOM_B = 'rebhjf4MLq7yjeoCnYfn7E';
