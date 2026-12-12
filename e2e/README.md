@@ -173,6 +173,11 @@ gulp e2eReport          # expected, actual and diff image of every difference
   IDs (in file names and links), the random order of the homepage document cards, and `Math.random`
   (seeded, for plugins that shuffle). Pages are scrolled to the top. The rows of the statistics
   tables are masked, because their request counts depend on the order in which pages are visited.
+- **Rendering artifacts are kept out.** For a full-page screenshot Chromium fires window resize
+  events, sometimes with a 1 × 1 px viewport; an init script drops those (mei-studio would show its
+  "window was resized" hint). Plugins that render after the page has loaded (mei-studio's verovio
+  notation) are waited for (`PLUGIN_READY` in `gallery/gallery.spec.js`), because two equal
+  screenshots of the unrendered state would count as stable.
 - When the UI changes on purpose (Phase 5, shadcn/ui), the comparison is not useful until a new
   baseline is taken.
 
