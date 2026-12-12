@@ -177,7 +177,7 @@ function Card({ elem, mediaNumber, onClick, isSelected }) {
       <div className="MusicMapping-card-content" style={contentStyle}>
         <div className="MusicMapping-card-mediaWrapper">
           {text !== '' ? <div ref={textWrapperRef} style={textWrapperStyle}>{text}</div> : null}
-          {isTextOverflowing && renderEnlargeButton()}
+          {isTextOverflowing ? renderEnlargeButton() : null}
         </div>
       </div>
       <div className="MusicMapping-clickArea" />
