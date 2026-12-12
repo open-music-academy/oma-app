@@ -94,15 +94,15 @@ Graceful.on('exit', async () => {
 });
 
 export async function clean() {
-  await deleteAsync(['app/dist', 'coverage']);
+  await deleteAsync(['dist', 'coverage']);
 }
 
 export async function cleanCss() {
-  await deleteAsync(['app/dist/**/*.{css,css.br,css.gz,css.map,css.map.br,css.map.gz}']);
+  await deleteAsync(['dist/**/*.{css,css.br,css.gz,css.map,css.map.br,css.map.gz}']);
 }
 
 export async function cleanJs() {
-  await deleteAsync(['app/dist/**/*.{js,js.br,js.gz,js.map,js.map.br,js.map.gz}']);
+  await deleteAsync(['dist/**/*.{js,js.br,js.gz,js.map,js.map.br,js.map.gz}']);
 }
 
 export async function lint() {
@@ -127,8 +127,8 @@ export async function buildTranslations() {
 
 export async function buildCss() {
   await less.compile({
-    inputFile: './app/src/main.less',
-    outputFile: './app/dist/[name]-[hash].css',
+    inputFile: './src/main.less',
+    outputFile: './dist/[name]-[hash].css',
     optimize: true
   });
 }
@@ -139,12 +139,12 @@ export async function buildJs() {
   } else {
     // eslint-disable-next-line require-atomic-updates
     currentAppBuildContext = await esbuild.bundle({
-      entryPoints: ['./app/src/main.js'],
-      outdir: './app/dist',
+      entryPoints: ['./src/main.js'],
+      outdir: './dist',
       minify: true,
       incremental: isInWatchMode,
-      inject: ['./app/src/polyfills.js'],
-      metaFilePath: './app/dist/.meta.json',
+      inject: ['./src/polyfills.js'],
+      metaFilePath: './dist/.meta.json',
       plugins: [
         verovioNodeModuleImportPlugin(),
         // gap-genius keeps the chart.js and react-chartjs-2 versions it had in oma-web (D-033)
@@ -160,9 +160,10 @@ export async function buildJs() {
 // Docker image (decision D-027).
 export const build = gulp.parallel(buildJs, buildCss, buildTranslations);
 
-// Pre-compresses the build output and the static files (brotli and gzip), for the Docker image
+// Pre-compresses the build output, the static files and the images (brotli and gzip), for the Docker image;
+// files that already have compressed variants (committed in src/images) are skipped
 export async function compressAssets() {
-  await compressFiles({ sourceDir: ['./app/dist', './app/static'] });
+  await compressFiles({ sourceDir: ['./dist', './src/static', './src/images'] });
 }
 
 // Pre-compresses educandu's own images, which are committed with their compressed variants
@@ -172,8 +173,8 @@ export async function compressStaticFiles() {
 
 export function faviconGenerate(done) {
   realFavicon.generateFavicon({
-    masterPicture: 'app/favicon.png',
-    dest: 'app/static',
+    masterPicture: 'src/favicon/favicon.png',
+    dest: 'src/static',
     iconsPath: '/',
     design: {
       ios: {
@@ -238,11 +239,11 @@ export function faviconGenerate(done) {
       paramName: 'v',
       paramValue: 'cakfaagbe'
     },
-    markupFile: 'app/favicon-data.json'
+    markupFile: 'src/favicon/favicon-data.json'
   }, async () => {
-    const faviconData = await fs.readFile('app/favicon-data.json', 'utf8');
+    const faviconData = await fs.readFile('src/favicon/favicon-data.json', 'utf8');
     const faviconDataPrettified = JSON.stringify(JSON.parse(faviconData), null, 2);
-    await fs.writeFile('app/favicon-data.json', faviconDataPrettified, 'utf8');
+    await fs.writeFile('src/favicon/favicon-data.json', faviconDataPrettified, 'utf8');
     done();
   });
 }
@@ -250,7 +251,7 @@ export function faviconGenerate(done) {
 // Known bug B-007 (issues.md): the comma operator makes faviconData the string 'utf8', so this task
 // cannot work. Kept as in oma-web until the bugs are re-assessed (decision D-018).
 export async function faviconCheckUpdate(done) {
-  const faviconData = await ('app/favicon-data.json', 'utf8');
+  const faviconData = await ('src/favicon/favicon-data.json', 'utf8');
   const currentVersion = JSON.parse(faviconData).version;
   realFavicon.checkForUpdates(currentVersion, done);
 }
@@ -363,7 +364,7 @@ export async function startServer() {
 
   if (instances > 1) {
     currentApp = new LoadBalancedNodeProcessGroup({
-      script: 'app/src/index.js',
+      script: 'src/index.js',
       jsx: true,
       loadBalancerPort: 3000,
       getNodeProcessPort: index => 4000 + index,
@@ -375,7 +376,7 @@ export async function startServer() {
     });
   } else {
     currentApp = new NodeProcess({
-      script: 'app/src/index.js',
+      script: 'src/index.js',
       jsx: true,
       env: {
         ...finalOmaEnv,
@@ -537,8 +538,8 @@ export function setupWatchMode(done) {
 }
 
 export function startWatchers(done) {
-  gulp.watch(['src/**/*.{js,json}', 'app/src/**/*.{js,json}'], gulp.series(cleanJs, buildJs, restartServer));
-  gulp.watch(['src/**/*.less', 'app/src/**/*.less'], gulp.series(cleanCss, buildCss, restartServer));
+  gulp.watch(['src/**/*.{js,json}'], gulp.series(cleanJs, buildJs, restartServer));
+  gulp.watch(['src/**/*.less'], gulp.series(cleanCss, buildCss, restartServer));
   gulp.watch(['src/**/*.yml'], buildTranslations);
   done();
 }

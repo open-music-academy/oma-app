@@ -13,7 +13,7 @@ import { ensurePreResolvedModulesAreLoaded } from '../utils/pre-resolved-modules
 
 const logger = new Logger(import.meta.url);
 
-export async function hydrateApp({ customResolvers }) {
+export async function hydrateApp() {
   logger.info('Starting application');
 
   const request = window.__request__;
@@ -37,11 +37,11 @@ export async function hydrateApp({ customResolvers }) {
   licenseManager.setLicenses(window.__licenses__);
   container.registerInstance(LicenseManager, licenseManager);
 
-  const pageResolver = new PageResolver(customResolvers);
+  const pageResolver = new PageResolver();
   container.registerInstance(PageResolver, pageResolver);
 
   const pluginRegistry = new PluginRegistry();
-  pluginRegistry.setPlugins(container, clientConfig.plugins, customResolvers);
+  pluginRegistry.setPlugins(container, clientConfig.plugins);
   container.registerInstance(PluginRegistry, pluginRegistry);
 
   logger.info('Preloading modules');

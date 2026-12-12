@@ -1,5 +1,8 @@
 import React from 'react';
+import { globSync } from 'glob';
 import { EOL } from 'node:os';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import htmlescape from 'htmlescape';
 import Root from '../components/root.js';
 import { Container } from '../common/di.js';
@@ -17,6 +20,17 @@ import pageRendererUtils from '../utils/page-renderer-utils.js';
 import PageTemplate from '../components/templates/page-template.js';
 import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
+
+// The build writes the client entry and the styles with hashed file names into dist/ (one of each)
+const distDir = fileURLToPath(new URL('../../dist', import.meta.url));
+const entryPoints = {
+  scripts: globSync(`main-${'[A-Z0-9]'.repeat(8)}.js`, { cwd: distDir }).map(fileName => `/${fileName}`),
+  styles: globSync(`main-${'[A-Z0-9]'.repeat(8)}.css`, { cwd: distDir }).map(fileName => `/${fileName}`)
+};
+
+// Favicon and web manifest links, generated with the favicon tasks of the gulpfile
+const faviconDataUrl = new URL('../favicon/favicon-data.json', import.meta.url);
+const faviconHeadHtml = JSON.parse(readFileSync(faviconDataUrl, 'utf8')).favicon.html_code;
 
 class PageRenderer {
   static dependencies = [Container, ServerConfig, ClientConfig, ClientDataMappingService, ResourceManager, ThemeManager, LicenseManager, PageResolver];
@@ -112,9 +126,9 @@ class PageRenderer {
       `window.__licenses__=${htmlescape(licenses)};`
     ].join('');
 
-    const styles = [...this.serverConfig.entryPoints.styles.map(style => ({ href: style }))];
+    const styles = [...entryPoints.styles.map(style => ({ href: style }))];
 
-    const scripts = [{ content: inlineScript }, ...this.serverConfig.entryPoints.scripts.map(script => ({ src: script }))];
+    const scripts = [{ content: inlineScript }, ...entryPoints.scripts.map(script => ({ src: script }))];
 
     const html = this.renderHtml({
       uiLanguage,
@@ -123,7 +137,7 @@ class PageRenderer {
       scripts,
       ContentRoot: Root,
       contentProps: props,
-      additionalHeadHtml: this.serverConfig.additionalHeadHtml
+      additionalHeadHtml: faviconHeadHtml
     });
 
     const headers = this.getHeaders({ xFrameOptions: this.serverConfig.xFrameOptions });

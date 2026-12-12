@@ -29,6 +29,17 @@ import InteractiveMediaInfo from './interactive-media/interactive-media-info.js'
 import MusicAccentuationInfo from './music-accentuation/music-accentuation-info.js';
 import MarkdownWithImageInfo from './markdown-with-image/markdown-with-image-info.js';
 import CombinedMultitrackMediaInfo from './combined-multitrack-media/combined-multitrack-media-info.js';
+import ListInfo from './list/list-info.js';
+import PianoInfo from './piano/piano-info.js';
+import ChartsInfo from './charts/charts-info.js';
+import FlipbookInfo from './flipbook/flipbook-info.js';
+import GapGeniusInfo from './gap-genius/gap-genius-info.js';
+import MeiStudioInfo from './mei-studio/mei-studio-info.js';
+import EmbeddedHtmlInfo from './embedded-html/embedded-html-info.js';
+import MusicMappingInfo from './music-mapping/music-mapping-info.js';
+import PitchAnalyzerInfo from './pitch-analyzer/pitch-analyzer-info.js';
+import ProgressionModelsInfo from './progression-models/progression-models-info.js';
+import OrchestrationAssistantInfo from './orchestration-assistant/orchestration-assistant-info.js';
 
 const logger = new Logger(import.meta.url);
 
@@ -61,7 +72,19 @@ const builtInPluginInfos = [
   InteractiveMediaInfo,
   MusicAccentuationInfo,
   MarkdownWithImageInfo,
-  CombinedMultitrackMediaInfo
+  CombinedMultitrackMediaInfo,
+  // The OMA plugins (formerly separate packages, decision D-022)
+  PianoInfo,
+  ListInfo,
+  MusicMappingInfo,
+  ProgressionModelsInfo,
+  GapGeniusInfo,
+  OrchestrationAssistantInfo,
+  PitchAnalyzerInfo,
+  EmbeddedHtmlInfo,
+  FlipbookInfo,
+  ChartsInfo,
+  MeiStudioInfo
 ];
 
 class PluginRegistry {
@@ -69,11 +92,10 @@ class PluginRegistry {
     this.pluginMap = new Map();
   }
 
-  setPlugins(container, plugins, customResolvers) {
+  setPlugins(container, plugins) {
     for (const name of plugins) {
       logger.info(`Registering plugin '${name}'`);
-      const customPluginInfos = customResolvers.resolveCustomPluginInfos?.() || [];
-      const type = [...builtInPluginInfos, ...customPluginInfos].find(plugin => plugin.typeName === name);
+      const type = builtInPluginInfos.find(plugin => plugin.typeName === name);
       if (!type) {
         throw new Error(`Could not resolve plugin '${name}'`);
       }

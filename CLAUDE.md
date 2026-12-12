@@ -17,26 +17,25 @@ Before doing non-trivial work, read the matching file(s) in [docs/analysis/](doc
 
 `oma-app` is the application behind openmusic.academy, the Open Music Academy (OMA), an OER learning platform for music. Since Phase 2 of the modernization it holds everything that used to be separate repositories, with their histories:
 
-- `app/` – the application shell (server and client entry, custom components, theme, OMA texts, static files), formerly `oma-web`
-- `src/` – the educandu framework (server, services, stores, React components, built-in plugins), formerly the npm package `@educandu/educandu`
+- `src/` – the application: the server entry `src/index.js`, the client entry `src/main.js`, the style entry `src/main.less`, server, services, stores, React components and plugins. It was the npm package `@educandu/educandu`; the application shell of `oma-web` (page and homepage templates, header, logo, OMA texts, static files) was merged into it in Phase 2b
 - `src/plugins/<name>/` – the 11 OMA plugins (`list`, `music-mapping`, `piano`, `charts`, `embedded-html`, `flipbook`, `mei-studio`, `gap-genius`, `orchestration-assistant`, `pitch-analyzer`, `progression-models`), next to the built-in plugins; some have their own `CLAUDE.md`
 - `dev-tools/` – build, Docker service, lint and migration helpers, formerly `@educandu/dev-tools`
 - `tools/` – maintenance scripts `copy-data`, `dump-db`, `prune-env`, formerly the `tools` repository; never run them against staging or production without being asked
 
-Nothing is an npm package any more: there is no package build, no `exports`, and nothing imports `@educandu/educandu`. Plugins and the app import the framework with relative paths.
+Nothing is an npm package any more: there is no package build, no `exports`, and nothing imports `@educandu/educandu`. There are no extension points for a host application either (custom resolvers, additional controllers, theme file and so on were removed in Phase 2b): the code is used only with the configuration in `src/bootstrap/environment-config.js`.
 
 ## Common Commands
 
 ### Development
-- `gulp` - Build and start the OMA app (`app/`) in watch mode on port 3000 (default task; `--instances <n>`, `--tunnel`)
+- `gulp` - Build and start the app in watch mode on port 3000 (default task; `--instances <n>`, `--tunnel`)
 - `gulp test` - Run all tests with coverage
 - `gulp lint` - Run eslint
 - `gulp fix` - Run eslint in fixing mode
 
 ### Build
-- `gulp build` - Build the app into `app/dist/` (JS bundle, CSS, translations), without pre-compression
-- `gulp compressAssets` - Pre-compress `app/dist/` and `app/static/` (for the Docker image)
-- `gulp clean` - Remove `app/dist/` and coverage
+- `gulp build` - Build the app into `dist/` (JS bundle, CSS) and the translations, without pre-compression
+- `gulp compressAssets` - Pre-compress `dist/`, `src/static/` and `src/images/` (for the Docker image)
+- `gulp clean` - Remove `dist/` and coverage
 
 Node comes from `.node-version` (fnm), yarn 1 from corepack (`corepack yarn install`); the MongoDB, MinIO and Maildev services run in Docker (`gulp up`). The project uses gulp tasks only, no `package.json` scripts.
 
@@ -99,9 +98,8 @@ npx vitest watch path/to/file.spec.js
   - `{name}-icon.js` - Plugin icon component
   - `{name}.less` - Plugin-specific styles (optional)
   - `{name}.yml` - Plugin-specific translations (optional)
-- `plugin-registry.js` - Registers all built-in plugins
-- Built-in plugins include: markdown, image, video, audio, abc-notation, ear-training, interactive-media, etc.
-- Custom plugins are added via `customResolvers.resolveCustomPluginInfos`; the 11 OMA plugins are registered this way in `app/src/custom-resolvers.js`, their styles are imported in `app/src/main.less`, and `app/src/index.js` enables them in the `plugins` list
+- `plugin-registry.js` - Lists all plugins (`builtInPluginInfos`): educandu's (markdown, image, video, audio, abc-notation, ear-training, interactive-media, etc.) and the 11 OMA plugins
+- The `plugins` list in `src/bootstrap/environment-config.js` enables plugins and sets the order in which they are offered (`annotation` is not enabled; `OMA_DISABLED_PLUGINS` disables more); styles and translations in a plugin folder are picked up by the globs of `src/main.less` and `gulp buildTranslations`
 - Plugin type names (for example `musikisum/educandu-plugin-charts`), CSS class names and translation namespaces are stored in documents or used by existing content: never change them
 
 **UI/API Layer**
@@ -128,12 +126,11 @@ npx vitest watch path/to/file.spec.js
 
 ### Configuration System
 
-`app/src/index.js` reads the configuration from `OMA_*` environment variables and passes it to `educandu(config)` (`src/index.js`). It includes:
+`src/bootstrap/environment-config.js` reads the configuration from `OMA_*` environment variables; `src/index.js` validates it (`src/bootstrap/server-config.js`) and starts the server. It includes:
 - Database connection (MongoDB with replica set)
 - CDN configuration (AWS S3)
 - SMTP settings for emails
 - Session/cookie configuration
-- Custom resolvers for templates, logos, plugins
 - Plugin list to enable
 - SAML authentication setup (optional)
 - AMB endpoint configuration (optional)
@@ -167,10 +164,10 @@ Workflows may only lint, test and build. Nothing is published or deployed from t
 ### Build System
 
 - Build tool: Gulp with tasks defined in `gulpfile.js`
-- Bundling: esbuild bundles `app/src/main.js` (the OMA app, which imports `src/`)
-- Styles: LESS compilation
+- Bundling: esbuild bundles `src/main.js`
+- Styles: LESS compilation of `src/main.less`, which imports all styles below `src/` with two globs (base styles and components, then plugins)
 - Translations: YAML → JSON merging via `dev-tools/` (the build, Docker service, lint and migration helpers used by the gulpfile; formerly `@educandu/dev-tools`)
-- Output: `app/dist/`
+- Output: `dist/` (served at `/` with the static files of `src/static/`; `src/images/` is served at `/images/`)
 
 ### Local Development Environment
 

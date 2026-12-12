@@ -1,0 +1,6 @@
+// All styles below src/: first the components and other base styles (including the OMA templates,
+// header and logo), then all plugins (the built-in ones and the OMA plugins imported in Phase 2),
+// each in glob order (decisions D-032 and D-036). less-plugin-glob also tries the patterns relative to
+// the working directory; "../src/" only exists relative to this file, so node_modules is never matched.
+@import '../src/!(plugins)/**/*.less';
+@import '../src/plugins/**/*.less';

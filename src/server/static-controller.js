@@ -1,25 +1,31 @@
 import compression from 'compression';
 import { fileURLToPath } from 'node:url';
 import expressStaticGzip from 'express-static-gzip';
-import ServerConfig from '../bootstrap/server-config.js';
+
+// Images, then the build output (hashed file names, cached for a week), then the other static files
+const publicFolders = [
+  {
+    publicPath: '/images/',
+    destination: fileURLToPath(new URL('../images', import.meta.url)),
+    setHeaders: null
+  },
+  {
+    publicPath: '/',
+    destination: fileURLToPath(new URL('../../dist', import.meta.url)),
+    setHeaders: res => {
+      res.setHeader('Cache-Control', 'public, max-age=604800');
+    }
+  },
+  {
+    publicPath: '/',
+    destination: fileURLToPath(new URL('../static', import.meta.url)),
+    setHeaders: null
+  }
+];
 
 class StaticController {
-  static dependencies = [ServerConfig];
-
-  constructor(serverConfig) {
-    this.serverConfig = serverConfig;
-  }
-
   registerMiddleware(router) {
-    const imagesDirUrl = new URL('../images', import.meta.url);
-    const imagesDirPath = fileURLToPath(imagesDirUrl);
-
-    const mergedConfig = [
-      { publicPath: '/images/', destination: imagesDirPath, setHeaders: null },
-      ...this.serverConfig.publicFolders
-    ];
-
-    mergedConfig.forEach(({ publicPath, destination, setHeaders }) => {
+    publicFolders.forEach(({ publicPath, destination, setHeaders }) => {
       router.use(publicPath, expressStaticGzip(destination, {
         index: false,
         enableBrotli: true,

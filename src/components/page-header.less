@@ -1,6 +1,6 @@
-.DefaultPageHeader {}
+.PageHeader {}
 
-.DefaultPageHeader-container {
+.PageHeader-container {
   background-color: @edu-white;
   z-index: @edu-z-index-sticky-content-layer;
 
@@ -15,11 +15,17 @@
   }
 }
 
+.PageHeader-contentWrapper {
+  .m-page-content;
+}
+
+// page-header.js renders this class of educandu's former default page header (DefaultPageHeader, deleted
+// in Phase 2b); the rule moved here with the same content, so the markup stays unchanged (D-036)
 .DefaultPageHeader-contentWrapper {
   .m-page-content;
 }
 
-.DefaultPageHeader-content {
+.PageHeader-content {
   display: grid;
   place-items: start;
   align-items: center;
@@ -27,21 +33,18 @@
   background-color: @edu-white;
 }
 
-.DefaultPageHeader-logo {
-  width: 50px;
-  aspect-ratio: 1;
-}
+.PageHeader-logo {}
 
-.DefaultPageHeader-navigation {
+.PageHeader-navigation {
   width: 100%;
 
-  &.DefaultPageHeader-navigation--desktop {
+  &.PageHeader-navigation--desktop {
     @media @edu-media-phone {
       display: none;
     }
   }
 
-  &.DefaultPageHeader-navigation--mobile {
+  &.PageHeader-navigation--mobile {
     display: none;
 
     @media @edu-media-phone {
@@ -50,6 +53,6 @@
   }
 }
 
-.DefaultPageHeader-announcement {
+.PageHeader-announcement {
   margin-top: @edu-page-content-padding !important;
 }

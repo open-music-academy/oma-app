@@ -4,15 +4,15 @@ import classNames from 'classnames';
 import HeaderLogo from './header-logo.js';
 import useDimensionsNs from 'react-cool-dimensions';
 import React, { useEffect, useMemo, useState } from 'react';
-import Markdown from '../../../src/components/markdown.js';
-import { useScrollTopOffset } from '../../../src/ui/hooks.js';
-import CustomAlert from '../../../src/components/custom-alert.js';
-import ClientConfig from '../../../src/bootstrap/client-config.js';
-import { useSettings } from '../../../src/components/settings-context.js';
-import { useService } from '../../../src/components/container-context.js';
-import NavigationMobile from '../../../src/components/navigation-mobile.js';
-import NavigationDesktop from '../../../src/components/navigation-desktop.js';
-import { getCookie, setLongLastingCookie } from '../../../src/common/cookie.js';
+import Markdown from './markdown.js';
+import { useScrollTopOffset } from '../ui/hooks.js';
+import CustomAlert from './custom-alert.js';
+import ClientConfig from '../bootstrap/client-config.js';
+import { useSettings } from './settings-context.js';
+import { useService } from './container-context.js';
+import NavigationMobile from './navigation-mobile.js';
+import NavigationDesktop from './navigation-desktop.js';
+import { getCookie, setLongLastingCookie } from '../common/cookie.js';
 
 const useDimensions = useDimensionsNs.default || useDimensionsNs;
 

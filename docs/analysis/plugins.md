@@ -1,12 +1,12 @@
 # Plugin-System – Analyse
 
-Stand: 2026-04-12
-Commit: 67fb9ab4
+Stand: 2026-12-12
+Commit: b1a1d031
 
 ## Registrierung
 
 - Zentrale Stelle: [src/plugins/plugin-registry.js](../../src/plugins/plugin-registry.js).
-- Registriert werden 29 eingebaute Plugins + beliebig viele Custom-Plugins aus `customResolvers.resolveCustomPluginInfos()`.
+- Registriert werden 29 eingebaute Plugins und die 11 OMA-Plugins (Phase 2 importiert, seit Phase 2b in derselben Liste `builtInPluginInfos`). Welche davon aktiv sind und in welcher Reihenfolge sie angeboten werden, legt die Liste `plugins` in [src/bootstrap/environment-config.js](../../src/bootstrap/environment-config.js) fest; `OMA_DISABLED_PLUGINS` nimmt einzelne heraus. `annotation` ist eingebaut, aber nicht aktiv.
 - Plugin-Info-Klassen werden über den DI-Container instanziiert und können daher selbst Dependencies haben (z. B. `MarkdownInfo` → `GithubFlavoredMarkdown`).
 
 ## Contract (Plugin-Info-Klasse)
@@ -48,27 +48,20 @@ Im Plugin-Ordner (`src/plugins/<name>/`):
 
 [src/plugins/registered-plugin.js](../../src/plugins/registered-plugin.js) wrappt jede Info-Instanz und cached geladene Display-/Editor-Komponenten in `ensureDisplayComponentIsLoaded()` / `ensureEditorComponentIsLoaded()`. Bootstrap ruft `pluginRegistry.ensureAllComponentsAreLoaded()`, sodass zur Request-Zeit nichts mehr dynamisch importiert wird.
 
-## Custom Plugins einhängen
+## Neues Plugin hinzufügen
 
-Via `customResolvers`-Objekt beim Bootstrap:
+Info-Klasse in `builtInPluginInfos` in [src/plugins/plugin-registry.js](../../src/plugins/plugin-registry.js) eintragen und den `typeName` in die Liste `plugins` in [src/bootstrap/environment-config.js](../../src/bootstrap/environment-config.js) aufnehmen. Styles (`*.less`) und Übersetzungen (`*.yml`) im Plugin-Ordner werden über die Globs in `src/main.less` bzw. `gulp buildTranslations` automatisch eingesammelt.
 
-```js
-customResolvers: {
-  resolveCustomPluginInfos: () => [MyPluginInfo, ...],
-  resolveCustomPageTemplate: ...,
-  resolveCustomHomePageTemplate: ...,
-  resolveCustomSiteLogo: ...
-}
-```
+Die früheren `customResolvers` (Custom-Plugins, Page-Template, Homepage-Template, Site-Logo) gibt es seit Phase 2b nicht mehr (D-036): [src/domain/page-resolver.js](../../src/domain/page-resolver.js) verwendet direkt `PageTemplate`, `HomepageTemplate` und `SiteLogo` aus `src/components/`.
 
-Nicht gesetzte Resolver fallen auf Defaults zurück (`DefaultPageTemplateComponent`, `DefaultSiteLogoComponent`).
-
-## Eingebaute Plugins (Stand Commit 67fb9ab4)
+## Eingebaute Plugins (Stand Commit b1a1d031)
 
 Audio, Video, Image, Table, Iframe, Catalog, Markdown, PdfViewer, TextField, Separator, Whiteboard, Annotation, DiagramNet, QuickTester, AbcNotation, EarTraining, SelectField, AudioWaveform, MediaAnalysis, MatchingCards, MediaSlideshow, MusicXmlViewer, TableOfContents, FileUploadField, MultitrackMedia, InteractiveMedia, MusicAccentuation, MarkdownWithImage, CombinedMultitrackMedia.
 
-## Hinweise für Custom-Plugin-Entwicklung
+OMA-Plugins (Typnamen mit Präfix, z. B. `musikisum/educandu-plugin-charts`, in Dokumenten gespeichert und daher unveränderlich): Piano, List, MusicMapping, ProgressionModels, GapGenius, OrchestrationAssistant, PitchAnalyzer, EmbeddedHtml, Flipbook, Charts, MeiStudio.
 
-- **Kein offizielles Sample-Plugin** im Repo – beim Schreiben eines Custom-Plugins am ehesten `markdown` oder `image` als Vorlage nehmen.
+## Hinweise für neue Plugins
+
+- **Kein offizielles Sample-Plugin** im Repo – beim Schreiben eines neuen Plugins am ehesten `markdown` oder `image` als Vorlage nehmen.
 - Der `validateContent()`-Check läuft auch beim Laden aus der DB – ein inkompatibles Schema-Update muss mit Migration der bestehenden Dokumente einhergehen.
 - `getCdnResources()` ist wichtig für die Media-Library-Pflege (sonst werden referenzierte Dateien als verwaist behandelt und ggf. gelöscht).

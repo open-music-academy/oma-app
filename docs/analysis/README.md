@@ -6,7 +6,7 @@ Dieser Ordner enthält eingecheckte Analysen des Repositories, die von Claude Co
 
 - [architecture.md](architecture.md) – Detailanalyse der Architektur (DI, Controller, SSR/Hydration, Job-Scheduler)
 - [security.md](security.md) – Authentifizierung, Autorisierung, Session, Uploads, Validierung
-- [plugins.md](plugins.md) – Plugin-System, Contract, eingebaute Plugins, Custom Plugins
+- [plugins.md](plugins.md) – Plugin-System, Contract, eingebaute Plugins, neue Plugins
 - [open-issues.md](open-issues.md) – Bekannte Probleme, Unschärfen, Verbesserungswünsche
 
 ## Kopfzeile jeder Datei

@@ -6,8 +6,7 @@ The application behind [openmusic.academy](https://openmusic.academy): the Open 
 
 | Folder | Content | Formerly |
 | --- | --- | --- |
-| `app/` | Server and client entry (`app/src/index.js`, `main.js`, `main.less`), custom components, theme, OMA texts, static files | `oma-web` |
-| `src/` | The framework: server, services, stores, React components, built-in plugins | `educandu` |
+| `src/` | The application: server entry (`index.js`), client entry (`main.js`), style entry (`main.less`), server, services, stores, React components (including the OMA page templates, header and logo), plugins, translations, images (`images/`), static files (`static/`), favicon sources (`favicon/`) | `educandu` and `oma-web` |
 | `src/plugins/<name>/` | The OMA plugins (`list`, `music-mapping`, `piano`, `charts`, `embedded-html`, `flipbook`, `mei-studio`, `gap-genius`, `orchestration-assistant`, `pitch-analyzer`, `progression-models`), next to the built-in ones | 11 plugin repositories |
 | `migrations/` | MongoDB migrations (umzug) | `educandu` |
 | `dev-tools/` | Build, Docker service, lint and migration helpers used by the gulpfile | `@educandu/dev-tools` |
@@ -27,9 +26,9 @@ The application behind [openmusic.academy](https://openmusic.academy): the Open 
 | Task | What it does |
 | --- | --- |
 | `gulp` | Starts the containers, builds the app and runs it on port 3000 in watch mode. `--instances 3` runs several instances behind a load balancer (ports 400x); `--tunnel` serves the app over a tunnel (needs `TUNNEL_TOKEN`, `TUNNEL_WEBSITE_DOMAIN`, `TUNNEL_WEBSITE_CDN_DOMAIN`) |
-| `gulp build` | Builds `app/dist/` (JS bundle, CSS, translations) |
-| `gulp compressAssets` | Pre-compresses `app/dist/` and `app/static/` (for the Docker image) |
-| `gulp clean` | Removes `app/dist/` and the coverage report |
+| `gulp build` | Builds `dist/` (JS bundle, CSS) and the translations (`src/resources/resources.json`) |
+| `gulp compressAssets` | Pre-compresses `dist/`, `src/static/` and `src/images/` (for the Docker image) |
+| `gulp clean` | Removes `dist/` and the coverage report |
 | `gulp lint` / `gulp fix` | ESLint, checking or fixing |
 | `gulp test` / `gulp testWatch` | Unit tests (Vitest), with coverage or in watch mode |
 | `gulp e2e` | End-to-end tests against a fresh build; more e2e tasks in [e2e/README.md](e2e/README.md) |
@@ -42,7 +41,7 @@ Local ports: 3000 app (400x for single instances with `--instances`), 10000 CDN 
 
 ## Configuration
 
-The server reads its configuration from `OMA_*` environment variables in `app/src/index.js`. The options they feed are described in [docs/configuration.md](docs/configuration.md).
+The server reads its configuration from `OMA_*` environment variables in `src/bootstrap/environment-config.js`. The options they feed are described in [docs/configuration.md](docs/configuration.md).
 
 ## CI
 
@@ -50,7 +49,7 @@ The server reads its configuration from `OMA_*` environment variables in `app/sr
 
 ## OERSI integration
 
-The `ambConfig` setup in `app/src/index.js` integrates OMA into the OERSI platform: <https://oersi.org/resources/?provider=%5B%22Open+Music+Academy%22%5D>
+The `ambConfig` setup in `src/bootstrap/environment-config.js` integrates OMA into the OERSI platform: <https://oersi.org/resources/?provider=%5B%22Open+Music+Academy%22%5D>
 
 ---
 
