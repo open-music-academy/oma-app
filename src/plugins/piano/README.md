@@ -1,36 +1,21 @@
-# educandu-plugin-piano
+# Piano
 
+A piano that can be played with a MIDI device or the mouse, with basic ear training:
 
-A piano plugin for educandu
-
----
-
-## Functionality
-
-The piano can be played via midi device input or via mouse.
-
-The piano provides basic ear training functionality including:
 - intervals
 - chords
 - note sequences
 
----
+## Names that existing content depends on
 
-## License
+Never change these: documents store the type name, and the CSS classes and translation namespace are used by existing content.
 
-This piano plugin for educandu is released under the MIT License.
+- Type name and translation namespace: `benewagner/educandu-plugin-piano`
+- CSS classes: `Piano-*`
+- Translations: `piano.yml`
 
----
+## Origin
 
-## OER learning platform for music
+Formerly the separate repository `educandu-plugin-piano` (version 1.1.5), imported into `oma-app` with its history in Phase 2. It is no npm package any more: it is registered in `src/plugins/plugin-registry.js` and enabled in `src/bootstrap/app-config.js`, and its styles and translations are picked up by the build. Its changelog is in [docs/history/piano-changelog.md](../../../docs/history/piano-changelog.md).
 
-Funded by 'Stiftung Innovation in der Hochschullehre'
-
-<img src="https://stiftung-hochschullehre.de/wp-content/uploads/2020/07/logo_stiftung_hochschullehre_screenshot.jpg)" alt="Logo der Stiftung Innovation in der Hochschullehre" width="200"/>
-
-A Project of the 'Hochschule für Musik und Theater München' (University for Music and Performing Arts)
-
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/HMTM_Signet_und_Wortzusatz_rechts_DE_schwarz_RGB_D_1.0.jpg/320px-HMTM_Signet_und_Wortzusatz_rechts_DE_schwarz_RGB_D_1.0.jpg" alt="Logo der Hochschule für Musik und Theater München" width="200"/>
-
-Project owner: President\
-Project management: Ulrich Kaiser
+The plugin contract is described in [docs/analysis/plugins.md](../../../docs/analysis/plugins.md). License: MIT, see the [LICENSE](../../../LICENSE) in the repository root.

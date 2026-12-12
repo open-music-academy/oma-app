@@ -3,6 +3,7 @@ import classNames from 'classnames';
 import DiffView from '../diff-view.js';
 import routes from '../../utils/routes.js';
 import { Button, Select, Tooltip } from 'antd';
+import PageTemplate from '../page-template.js';
 import SectionDisplay from '../section-display.js';
 import { useRequest } from '../request-context.js';
 import { useService } from '../container-context.js';
@@ -70,7 +71,7 @@ const createEmptyDocumentInput = comparison => {
   };
 };
 
-function Comparison({ initialState, PageTemplate }) {
+function Comparison({ initialState }) {
   const request = useRequest();
   const { revisions } = initialState;
   const { formatDate } = useDateFormat();
@@ -342,7 +343,6 @@ function Comparison({ initialState, PageTemplate }) {
 }
 
 Comparison.propTypes = {
-  PageTemplate: PropTypes.func.isRequired,
   initialState: PropTypes.shape({
     revisions: PropTypes.arrayOf(documentRevisionShape).isRequired
   }).isRequired

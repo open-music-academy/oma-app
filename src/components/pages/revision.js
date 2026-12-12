@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import PageTemplate from '../page-template.js';
 import CreditsFooter from '../credits-footer.js';
 import SectionsDisplay from '../sections-display.js';
 import PluginRegistry from '../../plugins/plugin-registry.js';
@@ -22,7 +23,7 @@ class RevisionPreloader {
   }
 }
 
-function Revision({ initialState, PageTemplate }) {
+function Revision({ initialState }) {
   const { revision } = initialState;
 
   return (
@@ -36,7 +37,6 @@ function Revision({ initialState, PageTemplate }) {
 }
 
 Revision.propTypes = {
-  PageTemplate: PropTypes.func.isRequired,
   initialState: PropTypes.shape({
     revision: documentRevisionShape.isRequired
   }).isRequired

@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 import routes from '../../utils/routes.js';
 import { useUser } from '../user-context.js';
 import { useTranslation } from 'react-i18next';
+import PageTemplate from '../page-template.js';
 import UserRoleInfo from '../user-role-info.js';
 import urlUtils from '../../utils/url-utils.js';
 import RoomsTab from '../dashboard/rooms-tab.js';
@@ -44,7 +45,7 @@ import {
   userActivitiesShape
 } from '../../ui/default-prop-types.js';
 
-function Dashboard({ PageTemplate, initialState }) {
+function Dashboard({ initialState }) {
   const user = useUser();
   const settings = useSettings();
   const { uiLanguage } = useLocale();
@@ -347,8 +348,7 @@ Dashboard.propTypes = {
     roomInvitations: PropTypes.arrayOf(roomInvitationShape),
     notificationGroups: PropTypes.arrayOf(notificationGroupShape),
     allRoomMediaOverview: allRoomMediaOverviewShape
-  }).isRequired,
-  PageTemplate: PropTypes.func.isRequired
+  }).isRequired
 };
 
 export default Dashboard;

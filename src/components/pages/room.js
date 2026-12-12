@@ -8,6 +8,7 @@ import { useUser } from '../user-context.js';
 import RoomMedia from '../room/room-media.js';
 import { InputsIcon } from '../icons/icons.js';
 import { useTranslation } from 'react-i18next';
+import PageTemplate from '../page-template.js';
 import RoomMembers from '../room/room-members.js';
 import { useRequest } from '../request-context.js';
 import FavoriteToggle from '../favorite-toggle.js';
@@ -47,7 +48,7 @@ const TAB_KEYS = {
   settings: 'settings'
 };
 
-export default function Room({ PageTemplate, initialState }) {
+export default function Room({ initialState }) {
   const user = useUser();
   const request = useRequest();
   const { t } = useTranslation('room');
@@ -272,7 +273,6 @@ export default function Room({ PageTemplate, initialState }) {
 }
 
 Room.propTypes = {
-  PageTemplate: PropTypes.func.isRequired,
   initialState: PropTypes.shape({
     room: roomShape.isRequired,
     invitations: PropTypes.arrayOf(roomInvitationShape).isRequired,

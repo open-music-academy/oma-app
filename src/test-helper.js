@@ -16,6 +16,7 @@ import GithubFlavoredMarkdown from './common/github-flavored-markdown.js';
 import DocumentCommentService from './services/document-comment-service.js';
 import DocumentCategoryService from './services/document-category-service.js';
 import { createDocumentInputUploadedFileName } from './utils/document-input-utils.js';
+import { APP_CONFIG } from './bootstrap/app-config.js';
 import { createContainer, disposeContainer } from './bootstrap/server-bootstrapper.js';
 import { CDN_URL_PREFIX, DEFAULT_CONTENT_TYPE, SAVE_USER_RESULT } from './domain/constants.js';
 
@@ -30,8 +31,9 @@ export async function setupTestEnvironment() {
   const region = 'eu-central-1';
   const bucketName = `test-educandu-cdn-${randomId}`;
 
+  // The values of the environment, then the application configuration of the tests: their own name, the plugins
+  // the specs need, mails to all addresses, no AMB metadata
   const container = await createContainer({
-    appName: 'test',
     appRootUrl: 'http://localhost:3000',
     mongoConnectionString: `mongodb://root:rootpw@localhost:27017/test-educandu-db-${randomId}?replicaSet=educandurs&authSource=admin`,
     cdnEndpoint: 'http://localhost:9000',
@@ -46,9 +48,14 @@ export async function setupTestEnvironment() {
     uploadLiabilityCookieName: 'LIABILITY',
     announcementCookieNamePrefix: 'ANNOUNCEMENT',
     emailSenderAddress: 'educandu-test-app@test.com',
-    emailAddressIgnorePattern: null,
     smtpOptions: 'smtp://localhost:8025/?ignoreTLS=true',
     disableScheduling: true,
+    ambApiKey: 'test'
+  }, {
+    ...APP_CONFIG,
+    appName: 'test',
+    emailAddressIgnorePattern: null,
+    ambMetadata: {},
     plugins: [
       'markdown',
       'markdown-with-image',

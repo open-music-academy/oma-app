@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import Markdown from '../markdown.js';
 import routes from '../../utils/routes.js';
 import { useTranslation } from 'react-i18next';
+import PageTemplate from '../page-template.js';
 import { ALERT_TYPE } from '../custom-alert.js';
 import CreditsFooter from '../credits-footer.js';
 import SectionsDisplay from '../sections-display.js';
@@ -27,7 +28,7 @@ class DocumentInputPreloader {
   }
 }
 
-function DocumentInput({ initialState, PageTemplate }) {
+function DocumentInput({ initialState }) {
   const { formatDate } = useDateFormat();
   const { t } = useTranslation('documentInput');
   const { documentInput, documentRevision } = initialState;
@@ -65,7 +66,6 @@ function DocumentInput({ initialState, PageTemplate }) {
 }
 
 DocumentInput.propTypes = {
-  PageTemplate: PropTypes.func.isRequired,
   initialState: PropTypes.shape({
     documentInput: documentInputShape.isRequired,
     documentRevision: documentRevisionShape.isRequired

@@ -50,12 +50,7 @@ export async function hydrateApp() {
     pageResolver.ensurePageIsCached(pageName)
   ]);
 
-  const {
-    PageComponent,
-    PageTemplateComponent,
-    HomePageTemplateComponent,
-    SiteLogoComponent
-  } = pageResolver.getCachedPageComponentInfo(pageName);
+  const PageComponent = pageResolver.getCachedPageComponent(pageName);
 
   const PreloaderType = PageComponent.clientPreloader;
   if (PreloaderType) {
@@ -73,10 +68,7 @@ export async function hydrateApp() {
     container,
     initialState,
     theme: window.__theme__,
-    PageComponent,
-    PageTemplateComponent,
-    HomePageTemplateComponent,
-    SiteLogoComponent
+    PageComponent
   };
 
   logger.info('Hydrating application');

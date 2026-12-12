@@ -1,8 +1,9 @@
 import React from 'react';
-import PropTypes from 'prop-types';
+import SiteLogo from '../site-logo.js';
+import PageTemplate from '../page-template.js';
 import RegistrationForm from '../registration-form.js';
 
-function Register({ PageTemplate, SiteLogo }) {
+function Register() {
   return (
     <PageTemplate fullScreen>
       <div className="RegisterPage">
@@ -16,10 +17,5 @@ function Register({ PageTemplate, SiteLogo }) {
     </PageTemplate>
   );
 }
-
-Register.propTypes = {
-  PageTemplate: PropTypes.func.isRequired,
-  SiteLogo: PropTypes.func.isRequired
-};
 
 export default Register;

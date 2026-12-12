@@ -1,90 +1,19 @@
-# educandu-plugin-embedded-html
+# Embedded HTML
 
-[![codecov](https://codecov.io/gh/musikisum/educandu-plugin-embedded-html/branch/main/graph/badge.svg)](https://codecov.io/gh/musikisum/educandu-plugin-embedded-html)
+Hosts a static website (HTML, CSS and JavaScript) in a sandboxed iframe.
 
-An embedded HTML plugin for educandu
+Developer notes (German, partly out of date): [CLAUDE.md](CLAUDE.md).
 
-## Prerequisites
+## Names that existing content depends on
 
-* node.js ^20.0.0
-* optional: globally installed gulp: `npm i -g gulp-cli`
+Never change these: documents store the type name, and the CSS classes and translation namespace are used by existing content.
 
-The output of this repository is an npm package (`@musikisum/educandu-plugin-embedded-html`).
+- Type name and translation namespace: `musikisum/educandu-plugin-embedded-html`
+- CSS classes: `EP_Musikisum_EmbeddedHtml_*`
+- Translations: `embedded-html.yml`
 
-## Development
+## Origin
 
-* Clone this repository
-* Run `yarn install`
-* Use `gulp build` to build the plugin
+Formerly the separate repository `educandu-plugin-embedded-html` (version 1.2.1), imported into `oma-app` with its history in Phase 2. It is no npm package any more: it is registered in `src/plugins/plugin-registry.js` and enabled in `src/bootstrap/app-config.js`, and its styles and translations are picked up by the build.
 
-## Usage
-
-Import the published package into your educandu driven website:
-
-~~~ sh
-$ yarn add @musikisum/educandu-plugin-embedded-html
-~~~
-
-Add the plugin info to the application's custom resolvers module:
-
-~~~ js
-import EmbeddedHtmlPlugin from '@musikisum/educandu-plugin-embedded-html';
-
-export default {
-  resolveCustomPageTemplate: null,
-  resolveCustomHomePageTemplate: null,
-  resolveCustomSiteLogo: null,
-  resolveCustomPluginInfos: () => [EmbeddedHtmlPlugin]
-};
-~~~
-
-Add the plugin name and the translations to your server config:
-
-~~~ js
-import educandu from '@educandu/educandu';
-import { createRequire } from 'node:module';
-
-const require = createRequire(import.meta.url);
-const embeddedHtmlPluginTranslationsPath = require.resolve('@musikisum/educandu-plugin-embedded-html/translations.json');
-
-educandu({
-  plugins: [/* your other plugins here */, 'musikisum/educandu-plugin-embedded-html'],
-  resources: [/* your other translations here */, embeddedHtmlPluginTranslationsPath],
-  /* your other server config here */
-});
-~~~
-
-Import the plugin styles to your main LESS entry point:
-
-~~~ less
-// Base styles from Educandu:
-@import url('@educandu/educandu/styles/main.less');
-
-// Styles for the custom plugin:
-@import url('@musikisum/educandu-plugin-embedded-html/embedded-html.less');
-
-// Other styles here
-~~~
-
-## Naming conventions
-
-* **Namespace:** `musikisum`
-* **Plugin name:** `embedded-html`
-* **npm / GitHub name:** `musikisum/educandu-plugin-embedded-html`
-* **CSS class prefix:** `EP_Musikisum_EmbeddedHtml_`
-* **typeName:** `musikisum/educandu-plugin-embedded-html`
-
----
-
-## OER learning platform for music
-
-Funded by 'Stiftung Innovation in der Hochschullehre'
-
-<img src="https://stiftung-hochschullehre.de/wp-content/uploads/2020/07/logo_stiftung_hochschullehre_screenshot.jpg)" alt="Logo der Stiftung Innovation in der Hochschullehre" width="200"/>
-
-A Project of the 'Hochschule für Musik und Theater München' (University for Music and Performing Arts)
-
-<img src="https://upload.wikimedia.org/wikipedia/commons/d/d8/Logo_Hochschule_f%C3%BCr_Musik_und_Theater_M%C3%BCnchen_.png" alt="Logo der Hochschule für Musik und Theater München" width="200"/>
-
-Project owner: Hochschule für Musik und Theater München\
-Project management: Ulrich Kaiser
+The plugin contract is described in [docs/analysis/plugins.md](../../../docs/analysis/plugins.md). License: MIT, see the [LICENSE](../../../LICENSE) in the repository root.

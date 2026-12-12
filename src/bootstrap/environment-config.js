@@ -1,105 +1,16 @@
 import parseBool from 'parseboolean';
 
-// The server configuration of the application, read from the OMA_* environment variables
+// The configuration values that differ between environments, read from the OMA_* environment variables;
+// the fixed values are in app-config.js
 
 const getCsv = str => (str || '').split(',').map(x => x.trim()).filter(x => !!x);
 
-const availableIdentityProviders = {
-  hfmutm: {
-    key: 'hfmutm',
-    displayName: 'Hochschule für Musik und Theater München',
-    logoUrl: 'https://hmtm.de/wp-content/uploads/logos/hmtm_logo.svg',
-    expiryTimeoutInDays: 6 * 30,
-    metadata: {
-      url: 'https://www.aai.dfn.de/metadata/dfn-aai-idp-metadata.xml',
-      entityId: 'https://sso.hmtm.de/idp/shibboleth'
-    }
-  },
-  hfmn: {
-    key: 'hfmn',
-    displayName: 'Hochschule für Musik Nürnberg',
-    logoUrl: 'https://cdn.openmusic.academy/media-library/hf-m-nuernberg-logo-023-web-klein-GDyJ8hWx2J3wMzCWDLon1g.jpg',
-    expiryTimeoutInDays: 6 * 30,
-    metadata: {
-      url: 'https://www.aai.dfn.de/metadata/dfn-aai-idp-metadata.xml',
-      entityId: 'https://sso.hfm-nuernberg.de/idp/shibboleth'
-    }
-  },
-  hfmdd: {
-    key: 'hfmdd',
-    displayName: 'Hochschule für Musik Dresden',
-    logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/7/76/Musik_HS_Dresden.svg',
-    expiryTimeoutInDays: 6 * 30,
-    metadata: {
-      url: 'https://www.aai.dfn.de/metadata/dfn-aai-idp-metadata.xml',
-      entityId: 'https://idp-vw.hfmdd.de/idp/shibboleth'
-    }
-  },
-  samltest: {
-    key: 'samltest',
-    displayName: 'SAMLTEST.ID',
-    logoUrl: 'https://samltest.id/wp-content/uploads/2018/08/Logo-2-73x73.png',
-    expiryTimeoutInDays: 6 * 30,
-    metadata: {
-      url: 'https://samltest.id/saml/idp',
-      entityId: 'https://samltest.id/saml/idp'
-    }
-  }
-};
-
-// The plugins in the order in which they are offered; OMA_DISABLED_PLUGINS disables some of them
-const plugins = [
-  'markdown',
-  'markdown-with-image',
-  'image',
-  'catalog',
-  'separator',
-  'music-accentuation',
-  'audio',
-  'video',
-  'table',
-  'pdf-viewer',
-  'table-of-contents',
-  'matching-cards',
-  'diagram-net',
-  'iframe',
-  'abc-notation',
-  'music-xml-viewer',
-  'quick-tester',
-  'ear-training',
-  'audio-waveform',
-  'media-slideshow',
-  'interactive-media',
-  'multitrack-media',
-  'combined-multitrack-media',
-  'media-analysis',
-  'benewagner/educandu-plugin-piano',
-  'benewagner/educandu-plugin-music-mapping',
-  'text-field',
-  'select-field',
-  'file-upload-field',
-  'whiteboard',
-  'benewagner/educandu-plugin-list',
-  'musikisum/educandu-plugin-progression-models',
-  'musikisum/educandu-plugin-gap-genius',
-  'musikisum/educandu-plugin-orchestration-assistant',
-  'musikisum/educandu-plugin-pitch-analyzer',
-  'musikisum/educandu-plugin-embedded-html',
-  'musikisum/educandu-plugin-flipbook',
-  'musikisum/educandu-plugin-charts',
-  'musikisum/educandu-plugin-mei-studio'
-];
-
-export function getServerConfigFromEnvironment() {
+export function getEnvironmentConfig() {
   const trustProxy = /^\d+$/.test(process.env.OMA_TRUST_PROXY)
     ? Number.parseInt(process.env.OMA_TRUST_PROXY, 10)
     : parseBool(process.env.OMA_TRUST_PROXY || false.toString());
 
-  const disabledPlugins = getCsv(process.env.OMA_DISABLED_PLUGINS);
-  const enabledPlugins = plugins.filter(plugin => !disabledPlugins.includes(plugin));
-
   return {
-    appName: 'Open Music Academy',
     appRootUrl: process.env.OMA_APP_ROOT_URL,
     port: Number(process.env.OMA_PORT) || 3000,
     trustProxy,
@@ -130,32 +41,12 @@ export function getServerConfigFromEnvironment() {
     adminEmailAddress: process.env.OMA_ADMIN_EMAIL_ADDRESS || null,
     initialUser: process.env.OMA_INITIAL_USER ? JSON.parse(process.env.OMA_INITIAL_USER) : null,
     basicAuthUsers: JSON.parse(process.env.OMA_BASIC_AUTH_USERS || '{}'),
-    plugins: enabledPlugins,
+    disabledPlugins: getCsv(process.env.OMA_DISABLED_PLUGINS),
     disabledFeatures: getCsv(process.env.OMA_DISABLED_FEATURES),
     disableScheduling: parseBool(process.env.OMA_DISABLE_SCHEDULING || false.toString()),
     exposeErrorDetails: parseBool(process.env.OMA_EXPOSE_ERROR_DETAILS || false.toString()),
-    ambConfig: {
-      apiKey: process.env.OMA_AMB_API_KEY,
-      publisher: [
-        {
-          type: 'Organization',
-          name: 'Open Music Academy'
-        }
-      ],
-      about: [
-        {
-          id: 'https://w3id.org/kim/hochschulfaechersystematik/n78'
-        }
-      ],
-      image: './images/oma-amb-hero-logo.png'
-    },
-    samlAuth: process.env.OMA_SAML_AUTH_DECRYPTION
-      ? {
-        decryption: JSON.parse(process.env.OMA_SAML_AUTH_DECRYPTION),
-        identityProviders: getCsv(process.env.OMA_SAML_IDENTITY_PROVIDER_KEYS)
-          .map(key => availableIdentityProviders[key.trim()])
-          .filter(provider => !!provider)
-      }
-      : null
+    ambApiKey: process.env.OMA_AMB_API_KEY,
+    samlAuthDecryption: process.env.OMA_SAML_AUTH_DECRYPTION ? JSON.parse(process.env.OMA_SAML_AUTH_DECRYPTION) : null,
+    samlIdentityProviderKeys: getCsv(process.env.OMA_SAML_IDENTITY_PROVIDER_KEYS)
   };
 }

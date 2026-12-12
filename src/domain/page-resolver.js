@@ -1,7 +1,4 @@
 import { PAGE_NAME } from './page-name.js';
-import SiteLogo from '../components/site-logo.js';
-import PageTemplate from '../components/page-template.js';
-import HomepageTemplate from '../components/homepage-template.js';
 import {
   browserNotSupportedPage,
   connectExternalAccountPage,
@@ -61,22 +58,15 @@ export default class PageResolver {
     this.cache = null;
   }
 
-  async getPageComponentInfo(pageName) {
+  async getPageComponent(pageName) {
     if (!(pageName in pageImporters)) {
       throw new Error(`Invalid page name: '${pageName}'`);
     }
 
-    const PageComponent = await pageImporters[pageName]();
-
-    return {
-      PageComponent,
-      PageTemplateComponent: PageTemplate,
-      HomePageTemplateComponent: HomepageTemplate,
-      SiteLogoComponent: SiteLogo
-    };
+    return await pageImporters[pageName]();
   }
 
-  getCachedPageComponentInfo(pageName) {
+  getCachedPageComponent(pageName) {
     if (!this.cache) {
       throw new Error('Cached execution is only possible after prefilling the cache');
     }
@@ -89,7 +79,7 @@ export default class PageResolver {
   }
 
   async _prefillCache(pageNames) {
-    const getEntryFromPageName = async pageName => [pageName, await this.getPageComponentInfo(pageName)];
+    const getEntryFromPageName = async pageName => [pageName, await this.getPageComponent(pageName)];
     const allEntries = await Promise.all(pageNames.map(pageName => getEntryFromPageName(pageName)));
     this.cache = Object.fromEntries(allEntries);
   }

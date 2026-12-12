@@ -23,10 +23,7 @@ function Root({
   settings,
   uiLanguage,
   pageName,
-  PageComponent,
-  PageTemplateComponent,
-  HomePageTemplateComponent,
-  SiteLogoComponent
+  PageComponent
 }) {
 
   useReloadPersistedWindow();
@@ -41,12 +38,7 @@ function Root({
                 <UserProvider value={user}>
                   <NotificationProvider value={notificationsCount}>
                     <DialogProvider>
-                      <PageComponent
-                        initialState={initialState}
-                        PageTemplate={PageTemplateComponent}
-                        HomePageTemplate={HomePageTemplateComponent}
-                        SiteLogo={SiteLogoComponent}
-                        />
+                      <PageComponent initialState={initialState} />
                     </DialogProvider>
                   </NotificationProvider>
                 </UserProvider>
@@ -65,7 +57,6 @@ Root.propTypes = {
   ...settingsProps,
   ...pageNameProps,
   PageComponent: PropTypes.func.isRequired,
-  PageTemplateComponent: PropTypes.func.isRequired,
   container: PropTypes.instanceOf(Container).isRequired,
   initialState: PropTypes.any,
   theme: PropTypes.any.isRequired,

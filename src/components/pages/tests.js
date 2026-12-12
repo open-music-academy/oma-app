@@ -7,6 +7,7 @@ import UrlInput from '../url-input.js';
 import TagSelect from '../tag-select.js';
 import ColorPicker from '../color-picker.js';
 import ImageEditor from '../image-editor.js';
+import PageTemplate from '../page-template.js';
 import LicenseSelect from '../license-select.js';
 import MarkdownInput from '../markdown-input.js';
 import DocumentRating from '../document-rating.js';
@@ -48,7 +49,7 @@ const IMAGE_URL_PNG = 'https://cdn.openmusic.academy/media-library/Bossa%20Nova%
 
 const createTimelinePart = (startPosition, key) => ({ key, title: `Part ${key}`, startPosition });
 
-function Tests({ PageTemplate, initialState }) {
+function Tests({ initialState }) {
   // Page
   const req = useRequest();
   const initialTab = req.query.tab || null;
@@ -637,7 +638,6 @@ function Tests({ PageTemplate, initialState }) {
 }
 
 Tests.propTypes = {
-  PageTemplate: PropTypes.func.isRequired,
   initialState: PropTypes.shape({
     room: roomShape,
     roomMediaContext: roomMediaContextShape

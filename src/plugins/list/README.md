@@ -1,35 +1,23 @@
-# educandu-plugin-list
+# List
 
+A list with collapsible items, created from a CSV file.
 
-A list plugin for educandu
-
----
-
-## Functionality
-
-- Create a list with collapsible data from csv file
-- Edit the csv headers
-- Change order of columns
-- Download modified csv file
+- Create a list with collapsible data from a CSV file
+- Edit the CSV headers
+- Change the order of columns
+- Download the modified CSV file
 - Search for list items
 
----
+## Names that existing content depends on
 
-## License
+Never change these: documents store the type name, and the CSS classes and translation namespace are used by existing content.
 
-This list plugin for educandu is released under the MIT License.
+- Type name and translation namespace: `benewagner/educandu-plugin-list`
+- CSS classes: `List-*`
+- Translations: `list.yml`
 
----
+## Origin
 
-## OER learning platform for music
+Formerly the separate repository `educandu-plugin-list` (version 2.1.8), imported into `oma-app` with its history in Phase 2. It is no npm package any more: it is registered in `src/plugins/plugin-registry.js` and enabled in `src/bootstrap/app-config.js`, and its styles and translations are picked up by the build. Its changelog is in [docs/history/list-changelog.md](../../../docs/history/list-changelog.md).
 
-Funded by 'Stiftung Innovation in der Hochschullehre'
-
-<img src="https://stiftung-hochschullehre.de/wp-content/uploads/2020/07/logo_stiftung_hochschullehre_screenshot.jpg)" alt="Logo der Stiftung Innovation in der Hochschullehre" width="200"/>
-
-A Project of the 'Hochschule für Musik und Theater München' (University for Music and Performing Arts)
-
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/HMTM_Signet_und_Wortzusatz_rechts_DE_schwarz_RGB_D_1.0.jpg/320px-HMTM_Signet_und_Wortzusatz_rechts_DE_schwarz_RGB_D_1.0.jpg" alt="Logo der Hochschule für Musik und Theater München" width="200"/>
-
-Project owner: President\
-Project management: Ulrich Kaiser
+The plugin contract is described in [docs/analysis/plugins.md](../../../docs/analysis/plugins.md). License: MIT, see the [LICENSE](../../../LICENSE) in the repository root.

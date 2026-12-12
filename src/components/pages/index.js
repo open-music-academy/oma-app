@@ -4,8 +4,9 @@ import PropTypes from 'prop-types';
 import SearchBar from '../search-bar.js';
 import routes from '../../utils/routes.js';
 import { useTranslation } from 'react-i18next';
+import HomepageTemplate from '../homepage-template.js';
 
-function Index({ HomePageTemplate, initialState }) {
+function Index({ initialState }) {
   const { t } = useTranslation('index');
   const { tags, documentsCount, mediaItemsCount } = initialState;
 
@@ -26,7 +27,7 @@ function Index({ HomePageTemplate, initialState }) {
   };
 
   return (
-    <HomePageTemplate>
+    <HomepageTemplate>
       <div className="IndexPage">
         <SearchBar onSearch={handleSearch} autoFocus />
         {!!documentsCount && !!mediaItemsCount && (
@@ -43,12 +44,11 @@ function Index({ HomePageTemplate, initialState }) {
           </div>
         )}
       </div>
-    </HomePageTemplate>
+    </HomepageTemplate>
   );
 }
 
 Index.propTypes = {
-  HomePageTemplate: PropTypes.func.isRequired,
   initialState: PropTypes.shape({
     tags: PropTypes.arrayOf(PropTypes.string),
     documentsCount: PropTypes.number,

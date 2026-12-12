@@ -5,6 +5,7 @@ import routes from '../../utils/routes.js';
 import { useUser } from '../user-context.js';
 import { useTranslation } from 'react-i18next';
 import DocumentCard from '../document-card.js';
+import PageTemplate from '../page-template.js';
 import { PlusOutlined } from '@ant-design/icons';
 import FavoriteToggle from '../favorite-toggle.js';
 import { useService } from '../container-context.js';
@@ -20,7 +21,7 @@ import { AVATAR_SIZE_BIG, CONTACT_REQUEST_EXPIRATION_IN_DAYS, FAVORITE_TYPE } fr
 
 const DOCUMENTS_BATCH_SIZE = 8;
 
-export default function UserProfile({ PageTemplate, initialState }) {
+export default function UserProfile({ initialState }) {
   const { user } = initialState;
   const { formatDate } = useDateFormat();
   const { t } = useTranslation('userProfile');
@@ -203,7 +204,6 @@ export default function UserProfile({ PageTemplate, initialState }) {
 }
 
 UserProfile.propTypes = {
-  PageTemplate: PropTypes.func.isRequired,
   initialState: PropTypes.shape({
     user: publicUserShape.isRequired,
     contactRequestSentOn: PropTypes.string

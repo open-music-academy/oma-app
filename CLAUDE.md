@@ -22,7 +22,7 @@ Before doing non-trivial work, read the matching file(s) in [docs/analysis/](doc
 - `dev-tools/` – build, Docker service, lint and migration helpers, formerly `@educandu/dev-tools`
 - `tools/` – maintenance scripts `copy-data`, `dump-db`, `prune-env`, formerly the `tools` repository; never run them against staging or production without being asked
 
-Nothing is an npm package any more: there is no package build, no `exports`, and nothing imports `@educandu/educandu`. There are no extension points for a host application either (custom resolvers, additional controllers, theme file and so on were removed in Phase 2b): the code is used only with the configuration in `src/bootstrap/environment-config.js`.
+Nothing is an npm package any more: there is no package build, no `exports`, and nothing imports `@educandu/educandu`. There are no extension points for a host application either (custom resolvers, additional controllers, theme file and so on were removed in Phase 2b): the code is used only with its own configuration: the fixed values in `src/bootstrap/app-config.js` and the `OMA_*` environment variables read by `src/bootstrap/environment-config.js`.
 
 ## Common Commands
 
@@ -34,7 +34,7 @@ Nothing is an npm package any more: there is no package build, no `exports`, and
 
 ### Build
 - `gulp build` - Build the app into `dist/` (JS bundle, CSS) and the translations, without pre-compression
-- `gulp compressAssets` - Pre-compress `dist/`, `src/static/` and `src/images/` (for the Docker image)
+- `gulp compressAssets` - Pre-compress `dist/` and `src/static/` (for the Docker image)
 - `gulp clean` - Remove `dist/` and coverage
 
 Node comes from `.node-version` (fnm), yarn 1 from corepack (`corepack yarn install`); the MongoDB, MinIO and Maildev services run in Docker (`gulp up`). The project uses gulp tasks only, no `package.json` scripts.
@@ -99,7 +99,7 @@ npx vitest watch path/to/file.spec.js
   - `{name}.less` - Plugin-specific styles (optional)
   - `{name}.yml` - Plugin-specific translations (optional)
 - `plugin-registry.js` - Lists all plugins (`builtInPluginInfos`): educandu's (markdown, image, video, audio, abc-notation, ear-training, interactive-media, etc.) and the 11 OMA plugins
-- The `plugins` list in `src/bootstrap/environment-config.js` enables plugins and sets the order in which they are offered (`annotation` is not enabled; `OMA_DISABLED_PLUGINS` disables more); styles and translations in a plugin folder are picked up by the globs of `src/main.less` and `gulp buildTranslations`
+- The `plugins` list in `src/bootstrap/app-config.js` enables plugins and sets the order in which they are offered (`annotation` is not enabled; `OMA_DISABLED_PLUGINS` disables more); styles and translations in a plugin folder are picked up by the globs of `src/main.less` and `gulp buildTranslations`
 - Plugin type names (for example `musikisum/educandu-plugin-charts`), CSS class names and translation namespaces are stored in documents or used by existing content: never change them
 
 **UI/API Layer**
@@ -126,7 +126,7 @@ npx vitest watch path/to/file.spec.js
 
 ### Configuration System
 
-`src/bootstrap/environment-config.js` reads the configuration from `OMA_*` environment variables; `src/index.js` validates it (`src/bootstrap/server-config.js`) and starts the server. It includes:
+`src/bootstrap/environment-config.js` reads the values that differ between environments from `OMA_*` environment variables; `src/bootstrap/app-config.js` holds the fixed values (application name, plugin list, AMB metadata, SAML identity providers). `ServerConfig` (`src/bootstrap/server-config.js`) combines and validates both, and `src/index.js` starts the server. It includes:
 - Database connection (MongoDB with replica set)
 - CDN configuration (AWS S3)
 - SMTP settings for emails
@@ -167,7 +167,7 @@ Workflows may only lint, test and build. Nothing is published or deployed from t
 - Bundling: esbuild bundles `src/main.js`
 - Styles: LESS compilation of `src/main.less`, which imports all styles below `src/` with two globs (base styles and components, then plugins)
 - Translations: YAML → JSON merging via `dev-tools/` (the build, Docker service, lint and migration helpers used by the gulpfile; formerly `@educandu/dev-tools`)
-- Output: `dist/` (served at `/` with the static files of `src/static/`; `src/images/` is served at `/images/`)
+- Output: `dist/` (served at `/` together with the static files of `src/static/`, which include the images in `src/static/images/`)
 
 ### Local Development Environment
 

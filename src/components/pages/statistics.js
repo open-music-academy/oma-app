@@ -1,6 +1,6 @@
 import { Tabs } from 'antd';
-import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
+import PageTemplate from '../page-template.js';
 import UserRoleInfo from '../user-role-info.js';
 import React, { useMemo, useState } from 'react';
 import { TAB } from '../statistics/constants.js';
@@ -15,7 +15,7 @@ import StatisticsUserContributionsTab from '../statistics/statistics-user-contri
 const determineTab = query => Object.values(TAB)
   .find(val => val === query) || Object.keys(TAB)[0];
 
-function Statistics({ PageTemplate }) {
+function Statistics() {
   const request = useRequest();
   const { t } = useTranslation('statistics');
   const [currentTab, setCurrentTab] = useState(determineTab(request.query.tab));
@@ -84,9 +84,5 @@ function Statistics({ PageTemplate }) {
     </PageTemplate>
   );
 }
-
-Statistics.propTypes = {
-  PageTemplate: PropTypes.func.isRequired
-};
 
 export default Statistics;

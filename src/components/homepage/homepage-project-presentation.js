@@ -7,7 +7,6 @@ import { useTranslation } from 'react-i18next';
 import { useLocale } from '../locale-context.js';
 import { useService } from '../container-context.js';
 import { useSettings } from '../settings-context.js';
-import DefaultSiteLogo from '../default-site-logo.js';
 import MediaPlayer from '../media-player/media-player.js';
 import ClientConfig from '../../bootstrap/client-config.js';
 import PdfIcon from '../icons/homepage-features/pdf-icon.js';
@@ -78,7 +77,7 @@ function HomepageProjectPresentation({ logo }) {
         </div>
       )}
       <div className="HomepageProjectPresentation-details">
-        {logo || <DefaultSiteLogo />}
+        {logo}
 
         <div className="HomepageProjectPresentation-description">
           <Markdown>{t('descriptionMarkdown')}</Markdown>
@@ -97,11 +96,7 @@ function HomepageProjectPresentation({ logo }) {
 }
 
 HomepageProjectPresentation.propTypes = {
-  logo: PropTypes.node
-};
-
-HomepageProjectPresentation.defaultProps = {
-  logo: null
+  logo: PropTypes.node.isRequired
 };
 
 export default HomepageProjectPresentation;

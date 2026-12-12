@@ -1,4 +1,5 @@
 import joi from 'joi';
+import { APP_CONFIG } from './app-config.js';
 import uniqueId from '../utils/unique-id.js';
 import spdxLicenseList from 'spdx-license-list';
 import { FEATURE_TOGGLES } from '../domain/constants.js';
@@ -33,14 +34,14 @@ const configSchema = joi.object({
   smtpOptions: joi.any().required(),
   emailSenderAddress: joi.string().required(),
   adminEmailAddress: joi.string().allow(null).default(null),
-  emailAddressIgnorePattern: joi.string().allow(null).default('^.+@test\\.com$'),
+  emailAddressIgnorePattern: joi.string().allow(null).required(),
   initialUser: joi.object({
     email: joi.string().required(),
     password: joi.string().required(),
     displayName: joi.string().required()
   }).allow(null),
   basicAuthUsers: joi.object().default({}),
-  plugins: joi.array().items(joi.string().required()).default(['markdown', 'image']),
+  plugins: joi.array().items(joi.string().required()).required(),
   allowedLicenses: joi.array().items(joi.string().valid(...Object.keys(spdxLicenseList))).default(Object.keys(spdxLicenseList)),
   disabledFeatures: joi.array().items(joi.string().valid(...Object.values(FEATURE_TOGGLES))).default([]),
   exposeErrorDetails: joi.boolean().default(false),
@@ -55,7 +56,7 @@ const configSchema = joi.object({
     about: joi.array().items(joi.object({
       id: joi.string().required()
     }))
-  }).default({}),
+  }).required(),
   samlAuth: joi.object({
     decryption: joi.object({
       pvk: joi.string().required(),
@@ -74,15 +75,40 @@ const configSchema = joi.object({
   }).allow(null).default(null)
 });
 
+// Combines the values from the environment (environment-config.js) with the fixed configuration of the
+// application (app-config.js); tests pass their own application configuration
+function combineConfigValues(environmentValues, appConfig) {
+  const { disabledPlugins = [], ambApiKey, samlAuthDecryption = null, samlIdentityProviderKeys = [], ...otherValues } = environmentValues;
+
+  return {
+    ...otherValues,
+    appName: appConfig.appName,
+    plugins: appConfig.plugins.filter(plugin => !disabledPlugins.includes(plugin)),
+    emailAddressIgnorePattern: appConfig.emailAddressIgnorePattern,
+    ambConfig: {
+      apiKey: ambApiKey,
+      ...appConfig.ambMetadata
+    },
+    samlAuth: samlAuthDecryption
+      ? {
+        decryption: samlAuthDecryption,
+        identityProviders: samlIdentityProviderKeys
+          .map(key => appConfig.samlIdentityProviders[key])
+          .filter(provider => !!provider)
+      }
+      : null
+  };
+}
+
 class ServerConfig {
-  constructor(values = {}) {
+  constructor(environmentValues = {}, appConfig = APP_CONFIG) {
     const validationOptions = {
       ...defaultValidationOptions,
       convert: true,
       noDefaults: false
     };
 
-    const config = validate(values, configSchema, validationOptions);
+    const config = validate(combineConfigValues(environmentValues, appConfig), configSchema, validationOptions);
 
     Object.assign(this, config);
   }

@@ -160,15 +160,10 @@ export async function buildJs() {
 // Docker image (decision D-027).
 export const build = gulp.parallel(buildJs, buildCss, buildTranslations);
 
-// Pre-compresses the build output, the static files and the images (brotli and gzip), for the Docker image;
-// files that already have compressed variants (committed in src/images) are skipped
+// Pre-compresses the build output and the static files (brotli and gzip), for the Docker image;
+// files that already have compressed variants (some are committed in src/static) are skipped
 export async function compressAssets() {
-  await compressFiles({ sourceDir: ['./dist', './src/static', './src/images'] });
-}
-
-// Pre-compresses educandu's own images, which are committed with their compressed variants
-export async function compressStaticFiles() {
-  await compressFiles({ sourceDir: ['./src/images'] });
+  await compressFiles({ sourceDir: ['./dist', './src/static'] });
 }
 
 export function faviconGenerate(done) {

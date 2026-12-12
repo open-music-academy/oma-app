@@ -1,11 +1,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import SiteLogo from '../site-logo.js';
 import LoginForm from '../login-form.js';
 import routes from '../../utils/routes.js';
+import PageTemplate from '../page-template.js';
 import { useRequest } from '../request-context.js';
 import { samlIdentityProviderClientShape } from '../../ui/default-prop-types.js';
 
-function Login({ initialState, PageTemplate, SiteLogo }) {
+function Login({ initialState }) {
   const request = useRequest();
 
   const handleLoginSucceeded = () => {
@@ -36,8 +38,6 @@ function Login({ initialState, PageTemplate, SiteLogo }) {
 }
 
 Login.propTypes = {
-  PageTemplate: PropTypes.func.isRequired,
-  SiteLogo: PropTypes.func.isRequired,
   initialState: PropTypes.shape({
     samlIdentityProviders: PropTypes.arrayOf(samlIdentityProviderClientShape).isRequired
   }).isRequired

@@ -17,7 +17,7 @@ import { resetServerContext } from 'react-beautiful-dnd';
 import LicenseManager from '../resources/license-manager.js';
 import ResourceManager from '../resources/resource-manager.js';
 import pageRendererUtils from '../utils/page-renderer-utils.js';
-import PageTemplate from '../components/templates/page-template.js';
+import HtmlDocument from '../components/html-document.js';
 import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
 
@@ -57,7 +57,7 @@ class PageRenderer {
     const themeStylesData = pageRendererUtils.parseThemeText(themeText);
 
     const pageProps = { uiLanguage, title, content, styles, themeStylesData, scripts, additionalHeadHtml };
-    const page = ReactDOMServer.renderToStaticMarkup(<PageTemplate {...pageProps} />);
+    const page = ReactDOMServer.renderToStaticMarkup(<HtmlDocument {...pageProps} />);
 
     return `<!DOCTYPE html>${EOL}${page}${EOL}`;
   }
@@ -89,12 +89,7 @@ class PageRenderer {
     const theme = this.themeManager.getTheme();
     const licenses = this.licenseManager.getLicenses();
 
-    const {
-      PageComponent,
-      PageTemplateComponent,
-      HomePageTemplateComponent,
-      SiteLogoComponent
-    } = this.pageResolver.getCachedPageComponentInfo(pageName);
+    const PageComponent = this.pageResolver.getCachedPageComponent(pageName);
 
     const props = {
       request: cloneDeep(request),
@@ -106,10 +101,7 @@ class PageRenderer {
       uiLanguage,
       pageName,
       settings: cloneDeep(settings),
-      PageComponent,
-      PageTemplateComponent,
-      HomePageTemplateComponent,
-      SiteLogoComponent
+      PageComponent
     };
 
     const inlineScript = [

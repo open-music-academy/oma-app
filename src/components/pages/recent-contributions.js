@@ -1,8 +1,8 @@
-import PropTypes from 'prop-types';
 import { Tabs, Table } from 'antd';
 import routes from '../../utils/routes.js';
 import TagsExpander from '../tags-expander.js';
 import { useTranslation } from 'react-i18next';
+import PageTemplate from '../page-template.js';
 import React, { useEffect, useState } from 'react';
 import { useRequest } from '../request-context.js';
 import FileIcon from '../icons/general/file-icon.js';
@@ -37,7 +37,7 @@ const getSanitizedQueryFromRequest = request => {
   };
 };
 
-function RecentContributions({ PageTemplate }) {
+function RecentContributions() {
   const request = useRequest();
   const { t } = useTranslation('recentContributions');
   const recentContributionsApiClient = useSessionAwareApiClient(RecentContributionsApiClient);
@@ -256,9 +256,5 @@ function RecentContributions({ PageTemplate }) {
     </PageTemplate>
   );
 }
-
-RecentContributions.propTypes = {
-  PageTemplate: PropTypes.func.isRequired
-};
 
 export default RecentContributions;

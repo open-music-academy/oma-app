@@ -1,9 +1,11 @@
 import { Button } from 'antd';
 import PropTypes from 'prop-types';
 import Spinner from '../spinner.js';
+import SiteLogo from '../site-logo.js';
 import Countdown from '../countdown.js';
 import routes from '../../utils/routes.js';
 import Logger from '../../common/logger.js';
+import PageTemplate from '../page-template.js';
 import React, { Fragment, useEffect } from 'react';
 import { useTranslation, Trans } from 'react-i18next';
 import { handleApiError } from '../../ui/error-helper.js';
@@ -14,7 +16,7 @@ import { INVALID_ROOM_INVITATION_REASON } from '../../domain/constants.js';
 
 const logger = new Logger(import.meta.url);
 
-function RoomMembershipConfirmation({ initialState, PageTemplate, SiteLogo }) {
+function RoomMembershipConfirmation({ initialState }) {
   const { t } = useTranslation('roomMembershipConfirmation');
   const roomApiClient = useSessionAwareApiClient(RoomApiClient);
 
@@ -80,8 +82,6 @@ function RoomMembershipConfirmation({ initialState, PageTemplate, SiteLogo }) {
 }
 
 RoomMembershipConfirmation.propTypes = {
-  PageTemplate: PropTypes.func.isRequired,
-  SiteLogo: PropTypes.func.isRequired,
   initialState: PropTypes.shape({
     token: PropTypes.string,
     roomId: PropTypes.string,

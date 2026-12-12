@@ -27,7 +27,7 @@ The application behind [openmusic.academy](https://openmusic.academy): the Open 
 | --- | --- |
 | `gulp` | Starts the containers, builds the app and runs it on port 3000 in watch mode. `--instances 3` runs several instances behind a load balancer (ports 400x); `--tunnel` serves the app over a tunnel (needs `TUNNEL_TOKEN`, `TUNNEL_WEBSITE_DOMAIN`, `TUNNEL_WEBSITE_CDN_DOMAIN`) |
 | `gulp build` | Builds `dist/` (JS bundle, CSS) and the translations (`src/resources/resources.json`) |
-| `gulp compressAssets` | Pre-compresses `dist/`, `src/static/` and `src/images/` (for the Docker image) |
+| `gulp compressAssets` | Pre-compresses `dist/` and `src/static/` (for the Docker image) |
 | `gulp clean` | Removes `dist/` and the coverage report |
 | `gulp lint` / `gulp fix` | ESLint, checking or fixing |
 | `gulp test` / `gulp testWatch` | Unit tests (Vitest), with coverage or in watch mode |
@@ -41,7 +41,7 @@ Local ports: 3000 app (400x for single instances with `--instances`), 10000 CDN 
 
 ## Configuration
 
-The server reads its configuration from `OMA_*` environment variables in `src/bootstrap/environment-config.js`. The options they feed are described in [docs/configuration.md](docs/configuration.md).
+Everything that differs between environments comes from `OMA_*` environment variables (`src/bootstrap/environment-config.js`); the fixed values of the application, such as the enabled plugins, are in `src/bootstrap/app-config.js`. [docs/configuration.md](docs/configuration.md) describes both.
 
 ## CI
 
@@ -49,7 +49,7 @@ The server reads its configuration from `OMA_*` environment variables in `src/bo
 
 ## OERSI integration
 
-The `ambConfig` setup in `src/bootstrap/environment-config.js` integrates OMA into the OERSI platform: <https://oersi.org/resources/?provider=%5B%22Open+Music+Academy%22%5D>
+The AMB endpoint (`OMA_AMB_API_KEY`, and the AMB metadata in `src/bootstrap/app-config.js`) integrates OMA into the OERSI platform: <https://oersi.org/resources/?provider=%5B%22Open+Music+Academy%22%5D>
 
 ---
 

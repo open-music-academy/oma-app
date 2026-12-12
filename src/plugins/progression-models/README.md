@@ -1,8 +1,17 @@
-# Progression models plugin
+# Progression models
 
-A plugin for the [Open Music Academy](https://openmusic.academy/).
+Progression models for musical analysis, illustrated with music examples, for developing listening skills. The models can be combined into larger musical forms and used for practice.
 
-## Description
+## Names that existing content depends on
 
-This *progression models plugin* provides functionality for learning models in musical analysis, illustrating them with music examples, and developing listening skills. The progression models can be combined into larger musical forms and used for practice.
+Never change these: documents store the type name, and the CSS classes and translation namespace are used by existing content.
 
+- Type name and translation namespace: `musikisum/educandu-plugin-progression-models`
+- CSS classes: `EP_Educandu_Progression_Models_*`
+- Translations: `progression-models.yml`
+
+## Origin
+
+Formerly the separate repository `progression-models-plugin` (version 2.1.2), imported into `oma-app` with its history in Phase 2. It is no npm package any more: it is registered in `src/plugins/plugin-registry.js` and enabled in `src/bootstrap/app-config.js`, and its styles and translations are picked up by the build.
+
+The plugin contract is described in [docs/analysis/plugins.md](../../../docs/analysis/plugins.md). License: MIT, see the [LICENSE](../../../LICENSE) in the repository root.

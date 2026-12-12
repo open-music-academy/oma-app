@@ -6,6 +6,7 @@ import { promises as fs } from 'node:fs';
 import { Container } from '../common/di.js';
 import Database from '../stores/database.js';
 import ServerConfig from './server-config.js';
+import { APP_CONFIG } from './app-config.js';
 import ClientConfig from './client-config.js';
 import spdxLicenseList from 'spdx-license-list';
 import PageResolver from '../domain/page-resolver.js';
@@ -20,11 +21,11 @@ const logger = new Logger(import.meta.url);
 
 const thisDir = path.dirname(url.fileURLToPath(import.meta.url));
 
-export async function createContainer(configValues = {}) {
+export async function createContainer(environmentValues = {}, appConfig = APP_CONFIG) {
   logger.info('Creating container');
   const container = new Container();
 
-  const serverConfig = new ServerConfig(configValues);
+  const serverConfig = new ServerConfig(environmentValues, appConfig);
   container.registerInstance(ServerConfig, serverConfig);
 
   const clientConfig = new ClientConfig(serverConfig.exportClientConfigValues());
