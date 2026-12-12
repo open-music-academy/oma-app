@@ -6,7 +6,10 @@ import { destroyTestEnvironment, setupTestEnvironment, pruneTestEnvironment } fr
 describe('request-limit-record-store', () => {
   let sut;
   let container;
-  const now = new Date();
+  // The collection has a TTL index on expiresOn, and MongoDB's TTL monitor (every 60 s) uses the real
+  // clock. With the fake clock at the real time, records written during the test are already expired
+  // and can be deleted between two calls. One hour ahead keeps them for the test's duration.
+  const now = new Date(Date.now() + 60 * 60 * 1000);
   const sandbox = createSandbox();
 
   beforeAll(async () => {
