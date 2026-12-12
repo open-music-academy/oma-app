@@ -1,34 +1,41 @@
-import React from 'react';
 import PropTypes from 'prop-types';
+import SiteLogo from './site-logo.js';
+import React, { useRef } from 'react';
+import PageHeader from './page-header.js';
+import HeaderLogo from './header-logo.js';
 import { useTranslation } from 'react-i18next';
+import ScrollIndicator from './scroll-indicator.js';
 import ConsentDialog from '../../../src/components/consent-dialog.js';
-import DefaultSiteLogo from '../../../src/components/default-site-logo.js';
 import DefaultPageFooter from '../../../src/components/default-page-footer.js';
-import DefaultPageHeader from '../../../src/components/default-page-header.js';
-import DefaultHeaderLogo from '../../../src/components/default-header-logo.js';
 import HomepageTrustFooter from '../../../src/components/homepage/homepage-trust-footer.js';
 import HomepageDocumentCards from '../../../src/components/homepage/homepage-document-cards.js';
 import HomepageOerPresentation from '../../../src/components/homepage/homepage-oer-presentation.js';
 import HomepageProjectPresentation from '../../../src/components/homepage/homepage-project-presentation.js';
 
 function HomepageTemplate({ children }) {
-  const { t } = useTranslation('testApp');
+  const headerRef = useRef();
+  const { t } = useTranslation('oma');
 
   return (
     <div className="HomepageTemplate">
       <main className="HomepageTemplate-main">
         <section className="HomepageTemplate-aboveFold">
-          <DefaultPageHeader />
+          <div className="HomepageTemplate-pageHeader" ref={headerRef}>
+            <PageHeader />
+          </div>
           <div className="HomepageTemplate-aboveFoldContentWrapper">
             <div className="HomepageTemplate-aboveFoldContent">
               <div className="HomepageTemplate-logo" >
-                <DefaultSiteLogo inverted />
-                <div className="HomepageTemplate-subtitle">{t('homepage.subtitle')}</div>
+                <SiteLogo inverted />
+                <div className="HomepageTemplate-subtitle">{t('homepageSubtitle')}</div>
               </div>
               <div className="HomepageTemplate-children">
                 {children}
               </div>
             </div>
+          </div>
+          <div className="HomepageTemplate-readMoreButton">
+            <ScrollIndicator headerRef={headerRef} />
           </div>
         </section>
         <section className="HomepageTemplate-underFold">
@@ -39,7 +46,7 @@ function HomepageTemplate({ children }) {
           </div>
           <div className="HomepageTemplate-underFoldStripe HomepageTemplate-underFoldStripe--project">
             <div className="HomepageTemplate-underFoldStripeContent">
-              <HomepageProjectPresentation logo={(<div className="HomepageTemplate-presentationLogo"><DefaultHeaderLogo /></div>)} />
+              <HomepageProjectPresentation logo={<HeaderLogo width={300} />} />
             </div>
           </div>
           <div className="HomepageTemplate-underFoldStripe HomepageTemplate-underFoldStripe--oer">

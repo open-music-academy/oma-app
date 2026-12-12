@@ -18,9 +18,17 @@
   display: grid;
   grid-template-rows: auto 1fr;
   min-height: calc(100vh - @homepage-template-hero-transition-breathing-room);
+  min-height: calc(100svh - @homepage-template-hero-transition-breathing-room);
+}
+
+.HomepageTemplate-pageHeader {
+  grid-row: 1;
+  grid-column: 1;
 }
 
 .HomepageTemplate-aboveFoldContentWrapper {
+  grid-row: 2;
+  grid-column: 1;
   background:
     url('./images/homepage-hero-transition.svg') bottom left no-repeat,
     url('./images/homepage-hero-right.svg') right top no-repeat,
@@ -64,8 +72,7 @@
 .HomepageTemplate-presentationLogo {
   display: flex;
   justify-content: center;
-  width: 80px;
-  aspect-ratio: 1;
+  width: 200px;
 }
 
 .HomepageTemplate-subtitle {
@@ -84,11 +91,38 @@
   color: @edu-white;
 }
 
+.HomepageTemplate-readMoreButton {
+  grid-row: 2;
+  grid-column: 1;
+  justify-self: center;
+  align-self: end;
+  margin-bottom: 100px;
+  width: 80px;
+  height: 80px;
+
+  @media @edu-media-phone {
+    margin-bottom: 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  // Very small phones
+  @media screen and (max-width: 375px) {
+    display: none;
+  }
+
+  // Landscape phones
+  @media screen and (max-height: 500px) {
+    display: none;
+  }
+}
+
 .HomepageTemplate-underFold {
   width: 100%;
   display: grid;
   grid-auto-flow: row;
   place-items: center;
+  z-index: @edu-z-index-background-layer;
 }
 
 .HomepageTemplate-underFoldStripe {
@@ -108,7 +142,7 @@
   &.HomepageTemplate-underFoldStripe--oer {
     padding-top: 3 * @edu-page-content-padding;
     padding-bottom: 3 * @edu-page-content-padding;
-    background-color: @test-app-oer-presentation-background-color;
+    background-color: @oma-oer-presentation-background-color;
   }
 }
 

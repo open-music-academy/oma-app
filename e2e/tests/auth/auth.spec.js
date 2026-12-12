@@ -2,6 +2,7 @@ import { test, expect, authStateOf, newPageIn } from '../../support/test.js';
 import { waitForEmail, extractVerificationCode } from '../../support/mail.js';
 import { apiClientFor, createUser, findUserRecord, signIn, uniqueSuffix } from '../../support/actors.js';
 import { adminUrl, dashboardUrl, loginRedirectPattern, userProfileUrl } from '../../support/urls.js';
+import { clickMenuItem } from '../../support/menu.js';
 
 async function fillLoginForm(page, { email, password }) {
   await page.getByLabel('Email address').fill(email);
@@ -19,8 +20,7 @@ test.describe('Login and logout', () => {
     await fillLoginForm(page, user);
     await expect(header(page).getByText(user.displayName)).toBeVisible();
 
-    await header(page).getByText(user.displayName).click();
-    await page.getByRole('menuitem', { name: 'Log out' }).click();
+    await clickMenuItem(header(page).getByText(user.displayName), page.getByRole('menuitem', { name: 'Log out' }));
     await expect(page.getByText('Log in', { exact: true }).first()).toBeVisible();
 
     await page.goto(dashboardUrl());

@@ -1,4 +1,6 @@
-/dist/**
 /coverage/**
-/test-app/dist/**
+/app/dist/**
 /e2e/.state/**
+/node_modules/**
+# Uses an import assertion, which ESLint 8 cannot parse (excluded in oma-web as well)
+/app/src/index.js

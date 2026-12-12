@@ -92,6 +92,10 @@ test.describe('Media library uploads', () => {
       mediaFile('e2e-audio.wav'),
       mediaFile('e2e-video.webm')
     ]);
+    // The dialog previews the first file (the PDF). If the preview is unmounted while pdf.js is still
+    // loading it, pdf.js reports an uncaught "Worker was terminated" error (issue B-009), so wait until
+    // the page is rendered. react-pdf's class name is the only handle on the rendered page.
+    await expect(dialog.locator('canvas.react-pdf__Page__canvas')).toBeVisible();
     await dialog.getByRole('textbox', { name: /Short description/ }).fill(`E2E batch upload ${tag}`);
     await dialog.getByText('All rights reserved', { exact: true }).click();
     await dialog.getByRole('checkbox', { name: /I hereby confirm/ }).check();

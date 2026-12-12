@@ -67,8 +67,8 @@ const MOBILE_PAGES = [
 
 const shortName = pluginType => pluginType.replace(/^.*\/educandu-plugin-/, '');
 
-// Replaces dates, times and random IDs in text and form fields with fixed values. They come from
-// the seed time and generated IDs, so they differ between runs. A mutation observer keeps doing it,
+// Replaces dates, times, random IDs and absolute file paths in text and form fields with fixed values.
+// Most of them come from the seed time and generated IDs, so they differ between runs. A mutation observer keeps doing it,
 // because tables render their rows again while the screenshots are taken.
 function installContentNormalizer() {
   // Generated IDs: 22 base58 characters with a digit or mixed case (plain words don't qualify)
@@ -81,7 +81,11 @@ function installContentNormalizer() {
     [/\b\d{4}-\d{2}-\d{2}(T[\d:.]+Z?)?\b/g, '2000-01-01'],
     [/\b(a few seconds|a minute|\d+ minutes|an hour|\d+ hours) ago\b/g, 'a few seconds ago'],
     [/\bvor (ein paar Sekunden|einer Minute|\d+ Minuten|einer Stunde|\d+ Stunden)\b/g, 'vor ein paar Sekunden'],
-    [ID, replaceId]
+    [ID, replaceId],
+    // Stack traces in the error details (OMA_EXPOSE_ERROR_DETAILS) contain absolute file paths, which
+    // depend on the machine and on where the code lives (oma-web took educandu from node_modules,
+    // oma-app has it in src/). Only file name, line and column are kept.
+    [/\/(?:[^\s()/]+\/)+([^\s()/]+\.js:\d+:\d+)/g, '$1']
   ];
   const normalize = value => replacements.reduce((result, [pattern, replacement]) => result.replace(pattern, replacement), value);
 

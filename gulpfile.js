@@ -1,4 +1,5 @@
 import gulp from 'gulp';
+import { glob } from 'glob';
 import { mkdirp } from 'mkdirp';
 import { deleteAsync } from 'del';
 import selfsigned from 'selfsigned';
@@ -6,6 +7,7 @@ import Graceful from 'node-graceful';
 import { promisify } from 'node:util';
 import { promises as fs } from 'node:fs';
 import { spawn } from 'node:child_process';
+import realFavicon from 'gulp-real-favicon';
 import {
   cliArgs,
   esbuild,
@@ -33,34 +35,33 @@ let currentE2eEnvironment = null;
 
 process.env.NODE_ENV ||= 'development';
 
-const testAppEnv = {
-  TEST_APP_APP_ROOT_URL: 'http://localhost:3000',
-  TEST_APP_WEB_CONNECTION_STRING: 'mongodb://root:rootpw@localhost:27017/dev-educandu-db?replicaSet=educandurs&authSource=admin',
-  TEST_APP_SKIP_MAINTENANCE: false.toString(),
-  TEST_APP_CDN_ENDPOINT: 'http://localhost:9000',
-  TEST_APP_CDN_REGION: 'eu-central-1',
-  TEST_APP_CDN_ACCESS_KEY: 'UVDXF41PYEAX0PXD8826',
-  TEST_APP_CDN_SECRET_KEY: 'SXtajmM3uahrQ1ALECh3Z3iKT76s2s5GBJlbQMZx',
-  TEST_APP_CDN_BUCKET_NAME: 'dev-educandu-cdn',
-  TEST_APP_CDN_ROOT_URL: 'http://localhost:9000/dev-educandu-cdn',
-  TEST_APP_SESSION_SECRET: 'd4340515fa834498b3ab1aba1e4d9013',
-  TEST_APP_SESSION_COOKIE_DOMAIN: 'localhost',
-  TEST_APP_SESSION_COOKIE_NAME: 'SESSION_ID_TEST_APP_LOCAL',
-  TEST_APP_CONSENT_COOKIE_NAME_PREFIX: 'CONSENT_TEST_APP',
-  TEST_APP_UPLOAD_LIABILITY_COOKIE_NAME: 'UPLOAD_LIABILITY_TEST_APP',
-  TEST_APP_ANNOUNCEMENT_COOKIE_NAME_PREFIX: 'ANNOUNCEMENT_TEST_APP',
-  TEST_APP_X_FRAME_OPTIONS: 'SAMEORIGIN',
-  TEST_APP_X_ROOMS_AUTH_SECRET: '5do47sdh37',
-  TEST_APP_ADMIN_EMAIL_ADDRESS: 'educandu-test-admin@test.com',
-  TEST_APP_EMAIL_SENDER_ADDRESS: 'educandu-test-app@test.com',
-  TEST_APP_SMTP_OPTIONS: 'smtp://127.0.0.1:8025/?ignoreTLS=true',
-  TEST_APP_INITIAL_USER: JSON.stringify({ email: 'test@test.com', password: 'test', displayName: 'Testibus' }),
-  TEST_APP_EXPOSE_ERROR_DETAILS: true.toString(),
-  TEST_APP_AMB_API_KEY: '4985nvcz56v1',
-  TEST_APP_ENABLE_SAML_AUTH: false.toString(),
-  TEST_APP_SAML_AUTH_DECRYPTION: String(null),
-  EDUCANDU_LOG_COLOR: true.toString(),
-  EDUCANDU_LOG_LEVEL: 'info'
+// Development settings of the OMA app (from oma-web's gulpfile)
+const omaEnv = {
+  OMA_APP_ROOT_URL: 'http://localhost:3000',
+  OMA_WEB_CONNECTION_STRING: 'mongodb://root:rootpw@localhost:27017/dev-educandu-db?replicaSet=educandurs&authSource=admin',
+  OMA_CDN_ENDPOINT: 'http://localhost:9000',
+  OMA_CDN_REGION: 'eu-central-1',
+  OMA_CDN_ACCESS_KEY: 'UVDXF41PYEAX0PXD8826',
+  OMA_CDN_SECRET_KEY: 'SXtajmM3uahrQ1ALECh3Z3iKT76s2s5GBJlbQMZx',
+  OMA_CDN_BUCKET_NAME: 'dev-educandu-cdn',
+  OMA_CDN_ROOT_URL: 'http://localhost:9000/dev-educandu-cdn',
+  OMA_ALLOWED_LICENSES: 'CC0-1.0,CC-BY-4.0,CC-BY-SA-4.0,CC-BY-NC-4.0,CC-BY-NC-SA-4.0,CC-BY-ND-4.0,CC-BY-NC-ND-4.0,MIT',
+  OMA_SESSION_SECRET: 'd4340515fa834498b3ab1aba1e4d9013',
+  OMA_SESSION_COOKIE_DOMAIN: 'localhost',
+  OMA_SESSION_COOKIE_NAME: 'SESSION_ID_OMA_LOCAL',
+  OMA_CONSENT_COOKIE_NAME_PREFIX: 'CONSENT_OMA_LOCAL',
+  OMA_UPLOAD_LIABILITY_COOKIE_NAME: 'UPLOAD_LIABILITY_OMA_LOCAL',
+  OMA_ANNOUNCEMENT_COOKIE_NAME_PREFIX: 'ANNOUNCEMENT_OMA_LOCAL',
+  OMA_X_ROOMS_AUTH_SECRET: 'F3BCBB69EC8442E79AE3D0EA9647AA96',
+  OMA_EMAIL_SENDER_ADDRESS: 'educandu-test-app@test.com',
+  OMA_SMTP_OPTIONS: 'smtp://127.0.0.1:8025/?ignoreTLS=true',
+  OMA_INITIAL_USER: JSON.stringify({ displayName: 'test', password: 'test', email: 'test@test.com' }),
+  OMA_EXPOSE_ERROR_DETAILS: true.toString(),
+  OMA_SKIP_MAINTENANCE: false.toString(),
+  OMA_AMB_API_KEY: 'ABEE12673E7044D89F5D908893BABE77',
+  OMA_SAML_AUTH_DECRYPTION: process.env.TUNNEL_WEBSITE_SAML_AUTH_DECRYPTION || '',
+  OMA_SAML_IDENTITY_PROVIDER_KEYS: 'hfmutm, hfmn, samltest',
+  OMA_TRUST_PROXY: true.toString()
 };
 
 const mongoContainer = new MongoContainer({
@@ -91,7 +92,15 @@ Graceful.on('exit', async () => {
 });
 
 export async function clean() {
-  await deleteAsync(['dist', 'coverage', 'test-app/dist']);
+  await deleteAsync(['app/dist', 'coverage']);
+}
+
+export async function cleanCss() {
+  await deleteAsync(['app/dist/**/*.{css,css.br,css.gz,css.map,css.map.br,css.map.gz}']);
+}
+
+export async function cleanJs() {
+  await deleteAsync(['app/dist/**/*.{js,js.br,js.gz,js.map,js.map.br,js.map.gz}']);
 }
 
 export async function lint() {
@@ -110,58 +119,132 @@ export async function testWatch() {
   await vitest.watch();
 }
 
-export async function buildJs() {
-  await esbuild.transpileDir({ inputDir: 'src', outputDir: 'dist', ignore: '**/*.spec.js' });
-}
-
-export function copyToDist() {
-  return gulp.src(['src/**', '!src/**/*.{js,yml}'], { base: 'src' }).pipe(gulp.dest('dist'));
-}
-
 export async function buildTranslations() {
   await mergeYamlFilesToJson({ inputFilesPattern: './src/**/*.yml', outputFile: './src/resources/resources.json' });
 }
 
-export async function compressStaticFiles() {
-  await compressFiles({ sourceDir: ['./src/images', 'test-app/static'] });
-}
-
-export const build = gulp.parallel(copyToDist, buildJs);
-
-export async function buildTestAppCss() {
-  await deleteAsync('test-app/dist/**/*.{css,css.br,css.gz,css.map,css.map.br,css.map.gz}');
+export async function buildCss() {
   await less.compile({
-    inputFile: 'test-app/src/main.less',
-    outputFile: 'test-app/dist/[name]-[hash].css',
-    optimize: !!cliArgs.optimize
+    inputFile: './app/src/main.less',
+    outputFile: './app/dist/[name]-[hash].css',
+    optimize: true
   });
 }
 
-export async function buildTestAppJs() {
-  await deleteAsync('test-app/dist/**/*.{js,js.br,js.gz,js.map,js.map.br,js.map.gz}');
+export async function buildJs() {
   if (currentAppBuildContext) {
     await currentAppBuildContext.rebuild();
   } else {
     // eslint-disable-next-line require-atomic-updates
     currentAppBuildContext = await esbuild.bundle({
-      entryPoints: ['./test-app/src/main.js'],
-      outdir: './test-app/dist',
-      minify: !!cliArgs.optimize,
+      entryPoints: ['./app/src/main.js'],
+      outdir: './app/dist',
+      minify: true,
       incremental: isInWatchMode,
-      inject: ['./test-app/src/polyfills.js'],
-      metaFilePath: './test-app/dist/.esbuild-meta.json'
+      inject: ['./app/src/polyfills.js'],
+      metaFilePath: './app/dist/.meta.json'
     });
   }
 }
 
-export async function optimizeTestAppAssets() {
-  if (cliArgs.optimize) {
-    await compressFiles({ sourceDir: ['./test-app/dist'] });
-  }
+// Builds the application (JS, CSS, translations). Pre-compressing the files is a separate task for the
+// Docker image (decision D-027).
+export const build = gulp.parallel(buildJs, buildCss, buildTranslations);
+
+// Pre-compresses the build output and the static files (brotli and gzip), for the Docker image
+export async function compressAssets() {
+  await compressFiles({ sourceDir: ['./app/dist', './app/static'] });
 }
 
-export const compileTestApp = gulp.parallel(buildTestAppCss, buildTranslations, buildTestAppJs);
-export const buildTestApp = gulp.series(compileTestApp, optimizeTestAppAssets);
+// Pre-compresses educandu's own images, which are committed with their compressed variants
+export async function compressStaticFiles() {
+  await compressFiles({ sourceDir: ['./src/images'] });
+}
+
+export function faviconGenerate(done) {
+  realFavicon.generateFavicon({
+    masterPicture: 'app/favicon.png',
+    dest: 'app/static',
+    iconsPath: '/',
+    design: {
+      ios: {
+        pictureAspect: 'backgroundAndMargin',
+        backgroundColor: '#ffffff',
+        margin: '14%',
+        assets: {
+          ios6AndPriorIcons: false,
+          ios7AndLaterIcons: false,
+          precomposedIcons: false,
+          declareOnlyDefaultIcon: true
+        },
+        appName: 'Open Music Academy'
+      },
+      desktopBrowser: {},
+      windows: {
+        pictureAspect: 'noChange',
+        backgroundColor: '#2b5797',
+        onConflict: 'override',
+        assets: {
+          windows80Ie10Tile: false,
+          windows10Ie11EdgeTiles: {
+            small: false,
+            medium: true,
+            big: false,
+            rectangle: false
+          }
+        },
+        appName: 'Open Music Academy'
+      },
+      androidChrome: {
+        pictureAspect: 'backgroundAndMargin',
+        margin: '17%',
+        backgroundColor: '#ffffff',
+        themeColor: '#ffffff',
+        manifest: {
+          name: 'Open Music Academy',
+          display: 'standalone',
+          orientation: 'notSet',
+          onConflict: 'override',
+          declared: true
+        },
+        assets: {
+          legacyIcon: false,
+          lowResolutionIcons: false
+        }
+      },
+      safariPinnedTab: {
+        pictureAspect: 'blackAndWhite',
+        threshold: 71.09375,
+        themeColor: '#5bbad5'
+      }
+    },
+    settings: {
+      scalingAlgorithm: 'Mitchell',
+      errorOnImageTooSmall: true,
+      readmeFile: false,
+      htmlCodeFile: false,
+      usePathAsIs: false
+    },
+    versioning: {
+      paramName: 'v',
+      paramValue: 'cakfaagbe'
+    },
+    markupFile: 'app/favicon-data.json'
+  }, async () => {
+    const faviconData = await fs.readFile('app/favicon-data.json', 'utf8');
+    const faviconDataPrettified = JSON.stringify(JSON.parse(faviconData), null, 2);
+    await fs.writeFile('app/favicon-data.json', faviconDataPrettified, 'utf8');
+    done();
+  });
+}
+
+// Known bug B-007 (issues.md): the comma operator makes faviconData the string 'utf8', so this task
+// cannot work. Kept as in oma-web until the bugs are re-assessed (decision D-018).
+export async function faviconCheckUpdate(done) {
+  const faviconData = await ('app/favicon-data.json', 'utf8');
+  const currentVersion = JSON.parse(faviconData).version;
+  realFavicon.checkForUpdates(currentVersion, done);
+}
 
 export async function maildevUp() {
   await maildevContainer.ensureIsRunning();
@@ -215,20 +298,19 @@ export async function startServer() {
   const tunnelToken = tunnel ? getEnvAsString('TUNNEL_TOKEN') : null;
   const tunnelWebsiteDomain = tunnel ? getEnvAsString('TUNNEL_WEBSITE_DOMAIN') : null;
   const tunnelWebsiteCdnDomain = tunnel ? getEnvAsString('TUNNEL_WEBSITE_CDN_DOMAIN') : null;
-  const tunnelWebsiteSamlAuthDecryption = tunnel ? getEnvAsString('TUNNEL_WEBSITE_SAML_AUTH_DECRYPTION') : null;
 
   if (tunnel) {
     // eslint-disable-next-line no-console
     console.log('Opening tunnel connections');
     const websiteTunnel = new TunnelProxyContainer({
-      name: 'website-tunnel',
+      name: 'oma-web-tunnel',
       tunnelToken,
       tunnelDomain: tunnelWebsiteDomain,
       localPort: 3000
     });
 
     const websiteCdnTunnel = new TunnelProxyContainer({
-      name: 'website-cdn-tunnel',
+      name: 'oma-web-cdn-tunnel',
       tunnelToken,
       tunnelDomain: tunnelWebsiteCdnDomain,
       localPort: 10000
@@ -249,13 +331,13 @@ export async function startServer() {
     });
   }
 
-  const finalTestAppEnv = {
+  const finalOmaEnv = {
     NODE_ENV: process.env.NODE_ENV,
-    ...testAppEnv,
-    TEST_APP_ENABLE_SAML_AUTH: (!!tunnel).toString(),
-    TEST_APP_SAML_AUTH_DECRYPTION: tunnel ? tunnelWebsiteSamlAuthDecryption : String(null),
-    TEST_APP_CDN_ROOT_URL: tunnel ? `https://${tunnelWebsiteCdnDomain}` : 'http://localhost:10000',
-    TEST_APP_SESSION_COOKIE_DOMAIN: tunnel ? tunnelWebsiteDomain : testAppEnv.TEST_APP_SESSION_COOKIE_DOMAIN
+    ...omaEnv,
+    OMA_CDN_ROOT_URL: tunnel ? `https://${tunnelWebsiteCdnDomain}` : 'http://localhost:10000',
+    OMA_SESSION_COOKIE_DOMAIN: tunnel ? tunnelWebsiteDomain : omaEnv.OMA_SESSION_COOKIE_DOMAIN,
+    OMA_SAML_AUTH_DECRYPTION: tunnel ? omaEnv.OMA_SAML_AUTH_DECRYPTION : '',
+    OMA_SAML_IDENTITY_PROVIDER_KEYS: tunnel ? omaEnv.OMA_SAML_IDENTITY_PROVIDER_KEYS : ''
   };
 
   currentCdnProxy = new NodeProcess({
@@ -265,30 +347,30 @@ export async function startServer() {
       PORT: 10000,
       WEBSITE_BASE_URL: tunnel ? `https://${tunnelWebsiteDomain}` : 'http://localhost:3000',
       CDN_BASE_URL: 'http://localhost:9000/dev-educandu-cdn',
-      SESSION_COOKIE_NAME: finalTestAppEnv.TEST_APP_SESSION_COOKIE_NAME,
-      X_ROOMS_AUTH_SECRET: finalTestAppEnv.TEST_APP_X_ROOMS_AUTH_SECRET
+      SESSION_COOKIE_NAME: omaEnv.OMA_SESSION_COOKIE_NAME,
+      X_ROOMS_AUTH_SECRET: omaEnv.OMA_X_ROOMS_AUTH_SECRET
     }
   });
 
   if (instances > 1) {
     currentApp = new LoadBalancedNodeProcessGroup({
-      script: 'test-app/src/index.js',
+      script: 'app/src/index.js',
       jsx: true,
       loadBalancerPort: 3000,
       getNodeProcessPort: index => 4000 + index,
       instanceCount: cliArgs.instances,
       getInstanceEnv: index => ({
-        ...finalTestAppEnv,
-        TEST_APP_PORT: (4000 + index).toString()
+        ...finalOmaEnv,
+        OMA_PORT: (4000 + index).toString()
       })
     });
   } else {
     currentApp = new NodeProcess({
-      script: 'test-app/src/index.js',
+      script: 'app/src/index.js',
       jsx: true,
       env: {
-        ...finalTestAppEnv,
-        TEST_APP_PORT: (3000).toString()
+        ...finalOmaEnv,
+        OMA_PORT: (3000).toString()
       }
     });
   }
@@ -301,7 +383,7 @@ export async function startServer() {
 
 export async function restartServer() {
   await currentApp.restart({
-    TEST_APP_SKIP_MAINTENANCE: true.toString()
+    OMA_SKIP_MAINTENANCE: true.toString()
   });
 }
 
@@ -316,11 +398,12 @@ export const up = gulp.parallel(mongoUp, minioUp, maildevUp);
 
 export const down = gulp.parallel(mongoDown, minioDown, maildevDown);
 
-export const serve = gulp.series(clean, gulp.parallel(up, build), buildTestApp, startServer);
+export const serve = gulp.series(clean, gulp.parallel(up, build), startServer);
 
 // Nothing gets published or deployed before the cutover: GitHub workflows may only lint, test and build.
 // This check scans all workflows and local actions in .github/ and catches publishing steps that come in
-// with imported repositories (decision D-021).
+// with imported repositories (decision D-021). GitHub only reads workflows from the root .github folder,
+// so a .github folder anywhere else (left over from an imported repository) is an error as well.
 const FORBIDDEN_WORKFLOW_PATTERNS = [
   /\b(npm|yarn|pnpm) publish\b/,
   /\bdocker push\b/,
@@ -340,6 +423,10 @@ export async function verifyWorkflows() {
         violations.push(`.github/${fileName}: ${pattern}`);
       }
     }
+  }
+  const nestedGithubFolders = await glob('**/.github/', { dot: true, ignore: ['.github/**', '**/node_modules/**', '.git/**'] });
+  for (const folder of nestedGithubFolders) {
+    violations.push(`${folder}: .github folders are only allowed at the repository root`);
   }
   if (violations.length) {
     throw new Error(`Workflows and actions must not publish or deploy anything (D-021):\n${violations.join('\n')}`);
@@ -441,8 +528,8 @@ export function setupWatchMode(done) {
 }
 
 export function startWatchers(done) {
-  gulp.watch(['src/**/*.{js,json}', 'test-app/src/**/*.{js,json}'], gulp.series(buildTestAppJs, restartServer));
-  gulp.watch(['src/**/*.less', 'test-app/src/**/*.less'], gulp.series(copyToDist, buildTestAppCss, restartServer));
+  gulp.watch(['src/**/*.{js,json}', 'app/src/**/*.{js,json}'], gulp.series(cleanJs, buildJs, restartServer));
+  gulp.watch(['src/**/*.less', 'app/src/**/*.less'], gulp.series(cleanCss, buildCss, restartServer));
   gulp.watch(['src/**/*.yml'], buildTranslations);
   done();
 }

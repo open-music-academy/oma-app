@@ -1,7 +1,7 @@
 module.exports = {
   extends: ['./.eslint-config.cjs'],
   rules: {
-    'import/no-unresolved': ['error', { ignore: ['^@educandu/*', '^vitest/*', '^p-queue$'] }]
+    'import/no-unresolved': ['error', { ignore: ['^@educandu/*', '^@benewagner/*', '^@musikisum/*', '^vitest/*', '^p-queue$'] }]
   },
   overrides: [
     {
