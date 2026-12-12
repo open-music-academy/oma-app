@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect } from 'react';
 import { Alert, Checkbox, Radio, Space } from 'antd';
-import { useUser } from '@educandu/educandu/components/user-context.js';
-import { sectionDisplayProps } from '@educandu/educandu/ui/default-prop-types.js';
+import { useUser } from '../../components/user-context.js';
+import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 
 export default function VotingForm({ content, input, canModifyInput, onInputChanged }) {
   const { t } = useTranslation('musikisum/educandu-plugin-charts');

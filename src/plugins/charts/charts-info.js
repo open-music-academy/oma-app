@@ -1,9 +1,9 @@
 import joi from 'joi';
 import React from 'react';
 import ChartIcon from './chart-icon.js';
-import uniqueId from '@educandu/educandu/utils/unique-id.js';
-import cloneDeep from '@educandu/educandu/utils/clone-deep.js';
-import { PLUGIN_GROUP } from '@educandu/educandu/domain/constants.js';
+import uniqueId from '../../utils/unique-id.js';
+import cloneDeep from '../../utils/clone-deep.js';
+import { PLUGIN_GROUP } from '../../domain/constants.js';
 
 export const BEHAVIOR = {
   static: 'static',

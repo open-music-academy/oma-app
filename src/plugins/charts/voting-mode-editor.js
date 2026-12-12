@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { UploadOutlined } from '@ant-design/icons';
-import uniqueId from '@educandu/educandu/utils/unique-id.js';
-import { FORM_ITEM_LAYOUT } from '@educandu/educandu/domain/constants.js';
-import { useService } from '@educandu/educandu/components/container-context.js';
-import { sectionEditorProps } from '@educandu/educandu/ui/default-prop-types.js';
+import uniqueId from '../../utils/unique-id.js';
+import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
+import { useService } from '../../components/container-context.js';
+import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import { Alert, Button, Form, InputNumber, Radio, Space, Upload } from 'antd';
-import DocumentInputApiClient from '@educandu/educandu/api-clients/document-input-api-client.js';
+import DocumentInputApiClient from '../../api-clients/document-input-api-client.js';
 import VotingLockedEditor from './voting-locked-editor.js';
 import {
   parseVotingWorkbook,

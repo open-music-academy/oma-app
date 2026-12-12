@@ -1,5 +1,5 @@
 import * as XLSX from 'xlsx';
-import uniqueId from '@educandu/educandu/utils/unique-id.js';
+import uniqueId from '../../utils/unique-id.js';
 
 export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 

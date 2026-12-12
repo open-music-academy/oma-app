@@ -3,9 +3,9 @@ import { Alert, Space } from 'antd';
 import VotingForm from './voting-form.js';
 import { useTranslation } from 'react-i18next';
 import { BEHAVIOR, COLOR_PALETTE } from './charts-info.js';
-import Collapsible from '@educandu/educandu/components/collapsible.js';
+import Collapsible from '../../components/collapsible.js';
 import { Bar, Line, Pie, Doughnut, Radar, PolarArea } from 'react-chartjs-2';
-import { sectionDisplayProps } from '@educandu/educandu/ui/default-prop-types.js';
+import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import {
   Chart as ChartJS,
   CategoryScale,

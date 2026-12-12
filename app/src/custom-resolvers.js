@@ -2,7 +2,7 @@ import SiteLogo from './custom-components/site-logo.js';
 import PageTemplate from './custom-components/page-template.js';
 import EducanduPluginList from '@benewagner/educandu-plugin-list';
 import EducanduPluginPiano from '@benewagner/educandu-plugin-piano';
-import EducanduPluginCharts from '@musikisum/educandu-plugin-charts';
+import EducanduPluginCharts from '../../src/plugins/charts/index.js';
 import HomepageTemplate from './custom-components/homepage-template.js';
 import EducanduPluginFlipbook from '@musikisum/educandu-plugin-flipbook';
 import EducanduPluginMeiStudio from '@musikisum/educandu-plugin-mei-studio';

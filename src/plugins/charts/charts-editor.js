@@ -3,10 +3,10 @@ import { Form, Radio } from 'antd';
 import { useTranslation } from 'react-i18next';
 import ChartModeEditor from './chart-mode-editor.js';
 import VotingModeEditor from './voting-mode-editor.js';
-import { useUser } from '@educandu/educandu/components/user-context.js';
-import { FORM_ITEM_LAYOUT } from '@educandu/educandu/domain/constants.js';
+import { useUser } from '../../components/user-context.js';
+import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { CHART_TYPE, createDefaultVotingContent } from './charts-info.js';
-import { sectionEditorProps } from '@educandu/educandu/ui/default-prop-types.js';
+import { sectionEditorProps } from '../../ui/default-prop-types.js';
 
 export default function ChartsEditor({ context, content, onContentChanged }) {
   const { t } = useTranslation('musikisum/educandu-plugin-charts');

@@ -1,11 +1,11 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import Info from '@educandu/educandu/components/info.js';
+import Info from '../../components/info.js';
 import { BEHAVIOR, COLOR_PALETTE } from './charts-info.js';
 import { Alert, Form, Input, InputNumber, Radio, Space } from 'antd';
-import { FORM_ITEM_LAYOUT } from '@educandu/educandu/domain/constants.js';
-import { sectionEditorProps } from '@educandu/educandu/ui/default-prop-types.js';
-import ObjectWidthSlider from '@educandu/educandu/components/object-width-slider.js';
+import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
+import { sectionEditorProps } from '../../ui/default-prop-types.js';
+import ObjectWidthSlider from '../../components/object-width-slider.js';
 
 export default function VotingLockedEditor({ content, onContentChanged }) {
   const { t } = useTranslation('musikisum/educandu-plugin-charts');
