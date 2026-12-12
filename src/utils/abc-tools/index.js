@@ -1,4 +1,4 @@
-import { vertaal } from './xml2abc.cjs';
+import { vertaal } from '../../vendor/xml2abc.cjs';
 import { transposeABC } from 'abc-notation-transposition';
 
 export function convertMusicXmlToAbc(xmlString, options) {

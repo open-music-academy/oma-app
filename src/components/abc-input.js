@@ -10,7 +10,7 @@ import InputAndPreview from './input-and-preview.js';
 import PreviewIcon from './icons/general/preview-icon.js';
 import { handleError, handleWarning } from '../ui/error-helper.js';
 import NeverScrollingTextArea from './never-scrolling-text-area.js';
-import { convertMusicXmlToAbc, transposeAbc } from '@educandu/abc-tools';
+import { convertMusicXmlToAbc, transposeAbc } from '../utils/abc-tools/index.js';
 import { ArrowsDownUpIcon, SourceCodeIcon, ToolIcon } from './icons/icons.js';
 
 const ReactDropzone = reactDropzoneNs.default || reactDropzoneNs;

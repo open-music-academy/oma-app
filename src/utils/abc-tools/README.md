@@ -1,9 +1,9 @@
 # abc-tools
-Neues Dokument
-## Usage
+
+Converts MusicXML to ABC notation and transposes ABC notation. Used by `src/components/abc-input.js`.
 
 ~~~js
-import { convertMusicXmlToAbc, transposeAbc } from '@educandu/abc-tools';
+import { convertMusicXmlToAbc, transposeAbc } from '../utils/abc-tools/index.js';
 
 // converts MusicXML to ABC code (with denominator 4)
 const result1 = convertMusicXmlToAbc(xmlString, { d: 4 });
@@ -12,21 +12,6 @@ const result1 = convertMusicXmlToAbc(xmlString, { d: 4 });
 const result2 = transposeAbc(abcCode, -2);
 ~~~
 
-## Sources
+The conversion is done by `xml2abc.cjs` by Wim Vree, third-party code under the LGPL, which is in [src/vendor/](../../vendor/README.md). `fake-jquery.cjs` provides the small part of the jQuery API that it uses.
 
-The source file `src/xml2abc.js` was written by Wim Vree (available [here](https://wim.vree.org/js/xml2abc-js_index.html)). This code is licensed under the [Lesser GNU General Public License](http://www.gnu.org/licenses/lgpl.html). Changes made compared to the original code are marked inside the code itself.
-
----
-
-## OER learning platform for music
-
-Funded by 'Stiftung Innovation in der Hochschullehre'
-
-<img src="https://stiftung-hochschullehre.de/wp-content/uploads/2020/07/logo_stiftung_hochschullehre_screenshot.jpg)" alt="Logo der Stiftung Innovation in der Hochschullehre" width="200"/>
-
-A Project of the 'Hochschule für Musik und Theater München' (University for Music and Performing Arts)
-
-<img src="https://upload.wikimedia.org/wikipedia/commons/d/d8/Logo_Hochschule_f%C3%BCr_Musik_und_Theater_M%C3%BCnchen_.png" alt="Logo der Hochschule für Musik und Theater München" width="200"/>
-
-Project owner: Hochschule für Musik und Theater München\
-Project management: Ulrich Kaiser
+Formerly the npm package `@educandu/abc-tools` (repository `educandu/abc-tools`, version 3.0.0), imported into `oma-app` with its history in Phase 2d (D-038). License: MIT, see the [LICENSE](../../../LICENSE) in the repository root.
