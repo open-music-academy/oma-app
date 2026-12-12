@@ -3,6 +3,7 @@ export { cliArgs } from './cli.js';
 export { vitest } from './vitest.js';
 export { eslint } from './eslint.js';
 export { esbuild } from './esbuild.js';
+export { verovioNodeModuleImportPlugin } from './esbuild-plugin-verovio.js';
 export { Process } from './process.js';
 export { getEnvAsString } from './env.js';
 export { NodeProcess } from './node-process.js';

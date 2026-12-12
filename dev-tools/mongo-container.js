@@ -3,6 +3,9 @@ import { DEFAULT_STARTUP_GRACE_PERIOD, DockerContainer } from './docker-containe
 
 const DEFAULT_MONGO_CONTAINER_NAME = 'mongo';
 const DEFAULT_MONGO_IMAGE = 'educandu/mongo:8.0.0';
+// With Docker's default soft limit of 1024 open files, MongoDB crashes under the test suites
+// ("Too many open files").
+const DEFAULT_MONGO_ULIMITS = ['nofile=64000:64000'];
 
 export class MongoContainer extends DockerContainer {
   constructor({
@@ -16,6 +19,7 @@ export class MongoContainer extends DockerContainer {
     image = DEFAULT_MONGO_IMAGE,
     env = {},
     netHost = false,
+    ulimits = DEFAULT_MONGO_ULIMITS,
     cmd = [],
     onFirstRun = noop,
     startupGracePeriod = DEFAULT_STARTUP_GRACE_PERIOD
@@ -41,6 +45,7 @@ export class MongoContainer extends DockerContainer {
         ...env
       },
       netHost,
+      ulimits,
       cmd,
       onFirstRun
     });

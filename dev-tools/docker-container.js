@@ -6,12 +6,13 @@ const docker = new Docker({ echo: false });
 export const DEFAULT_STARTUP_GRACE_PERIOD = isMac() ? 4000 : 2000;
 
 export class DockerContainer {
-  constructor({ name, image, portMappings = [], env = {}, netHost = false, cmd = [], onFirstRun = noop, startupGracePeriod = DEFAULT_STARTUP_GRACE_PERIOD }) {
+  constructor({ name, image, portMappings = [], env = {}, netHost = false, ulimits = [], cmd = [], onFirstRun = noop, startupGracePeriod = DEFAULT_STARTUP_GRACE_PERIOD }) {
     this.name = name;
     this.image = image;
     this.portMappings = portMappings;
     this.env = env;
     this.netHost = netHost;
+    this.ulimits = ulimits;
     this.cmd = cmd;
     this.onFirstRun = onFirstRun;
     this.startupGracePeriod = startupGracePeriod;
@@ -37,6 +38,9 @@ export class DockerContainer {
     if (this.netHost) {
       dockerCmd += ' --net host';
     }
+    this.ulimits.forEach(ulimit => {
+      dockerCmd += ` --ulimit ${ulimit}`;
+    });
     this.portMappings.forEach(portMapping => {
       dockerCmd += ` -p ${portMapping}`;
     });

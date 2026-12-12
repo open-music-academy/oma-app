@@ -23,8 +23,9 @@ import {
   NodeProcess,
   runInteractiveMigrations,
   TunnelProxyContainer,
-  compressFiles
-} from '@educandu/dev-tools';
+  compressFiles,
+  verovioNodeModuleImportPlugin
+} from './dev-tools/index.js';
 
 let currentApp = null;
 let isInWatchMode = false;
@@ -142,7 +143,8 @@ export async function buildJs() {
       minify: true,
       incremental: isInWatchMode,
       inject: ['./app/src/polyfills.js'],
-      metaFilePath: './app/dist/.meta.json'
+      metaFilePath: './app/dist/.meta.json',
+      plugins: [verovioNodeModuleImportPlugin()]
     });
   }
 }
