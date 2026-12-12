@@ -7,7 +7,7 @@ import GapResultTable from './gap-result-table.js';
 import React, { useState, useEffect } from 'react';
 import GapGeniusUtils from '../gap-genius-utils.js';
 import GapGameTextInput from './gap-game-text-input.js';
-import cloneDeep from '@educandu/educandu/utils/clone-deep.js';
+import cloneDeep from '../../../utils/clone-deep.js';
 
 function GapGameText({ content }) {
 

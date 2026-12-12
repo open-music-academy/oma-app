@@ -2,14 +2,14 @@ import React, { useState } from 'react';
 import Updater from './update-validation.js';
 import { useTranslation } from 'react-i18next';
 import GapGeniusUtils from './gap-genius-utils.js';
-import Info from '@educandu/educandu/components/info.js';
+import Info from '../../components/info.js';
 import EditableInput from './components/editable-input.js';
 import { Button, Form, Switch, Radio, Tooltip } from 'antd';
-import cloneDeep from '@educandu/educandu/utils/clone-deep.js';
-import MarkdownInput from '@educandu/educandu/components/markdown-input.js';
-import { sectionEditorProps } from '@educandu/educandu/ui/default-prop-types.js';
-import ObjectWidthSlider from '@educandu/educandu/components/object-width-slider.js';
-import { FORM_ITEM_LAYOUT, FORM_ITEM_LAYOUT_WITHOUT_LABEL } from '@educandu/educandu/domain/constants.js';
+import cloneDeep from '../../utils/clone-deep.js';
+import MarkdownInput from '../../components/markdown-input.js';
+import { sectionEditorProps } from '../../ui/default-prop-types.js';
+import ObjectWidthSlider from '../../components/object-width-slider.js';
+import { FORM_ITEM_LAYOUT, FORM_ITEM_LAYOUT_WITHOUT_LABEL } from '../../domain/constants.js';
 
 export default function GapGeniusEditor({ content, onContentChanged }) {
 

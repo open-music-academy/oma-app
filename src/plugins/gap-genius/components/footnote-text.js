@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import React, { useMemo } from 'react';
 import GapGeniusUtils from '../gap-genius-utils.js';
-import Markdown from '@educandu/educandu/components/markdown.js';
+import Markdown from '../../../components/markdown.js';
 
 function FootnoteText({ content }) {
 
