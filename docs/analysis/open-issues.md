@@ -1,7 +1,7 @@
 # Offene Punkte / Beobachtungen
 
-Stand: 2026-04-12
-Commit: 67fb9ab4
+Stand: 2026-12-14
+Commit: 98974d9b
 
 Liste von Auffälligkeiten aus der ersten Durchsicht. Keine Bugs, die User melden, sondern Dinge, die einem neuen Entwickler (oder Claude in einer späteren Session) sofort Kontext geben sollen. Einträge bei Erledigung in Abschnitt `## Erledigt` verschieben (mit Commit-Hash).
 
@@ -65,7 +65,7 @@ Subjektive Einschätzung aus der ersten Durchsicht – zu diskutieren, nicht ges
 
 ## Versionen & Pinning
 
-- `engines.node`: `^20.0.0` – lose; lokaler Rechner läuft auf Node 22. Keine `.nvmrc` → potenzielle Drift zwischen Dev-Maschinen und CI.
+- Node: `.node-version` (26.15.0) gilt für fnm, CI (`setup-node`) und das Docker-Image; `engines.node`: `^26.0.0` (Phase 3).
 - Ant Design: exakt auf `5.21.2` gepinnt, Icons auf `5.5.1`. Blockiert ggf. Sicherheitsupdates.
 - React / React-DOM: `~18.2.0` (Patch-Updates ok).
 - `passport-saml`: `^4.0.4`.

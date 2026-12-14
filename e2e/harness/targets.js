@@ -25,7 +25,8 @@ const targets = {
       return {
         name: 'app',
         command: process.execPath,
-        args: ['--experimental-json-modules', '--experimental-loader', '@educandu/node-jsx-loader', '--enable-source-maps', 'src/index.js'],
+        // Without Node's global "navigator", as in dev-tools/node-process.js (D-039)
+        args: ['--no-experimental-global-navigator', '--experimental-json-modules', '--experimental-loader', '@educandu/node-jsx-loader', '--enable-source-maps', 'src/index.js'],
         cwd: this.dir
       };
     },
