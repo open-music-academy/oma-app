@@ -1,6 +1,6 @@
 # multitrack-audio-player
 
-A multitrack audio player using the Web Audio API. Used by `src/components/media-player/precise-multitrack-media-player.js`.
+A multitrack audio player using the Web Audio API. Used by `src/components/media-player/precise-multitrack-media-player.jsx`.
 
 Formerly the npm package `@educandu/multitrack-audio-player` (repository `educandu/multitrack-audio-player`, version 1.0.3), imported into `oma-app` with its history in Phase 2d (D-038). License: MIT, see the [LICENSE](../../../LICENSE) in the repository root.
 

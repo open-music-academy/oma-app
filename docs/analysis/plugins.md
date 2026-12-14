@@ -1,6 +1,6 @@
 # Plugin-System – Analyse
 
-Stand: 2026-12-12
+Stand: 2026-12-14
 Commit: HEAD
 
 ## Registrierung
@@ -11,7 +11,7 @@ Commit: HEAD
 
 ## Contract (Plugin-Info-Klasse)
 
-Pro Plugin existiert eine `*-info.js`. Referenz: [src/plugins/image/image-info.js](../../src/plugins/image/image-info.js).
+Pro Plugin existiert eine `*-info.jsx`. Referenz: [src/plugins/image/image-info.jsx](../../src/plugins/image/image-info.jsx).
 
 **Statisch:**
 

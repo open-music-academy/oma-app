@@ -106,11 +106,11 @@ export async function cleanJs() {
 }
 
 export async function lint() {
-  await eslint.lint('**/*.js', { failOnError: !isInWatchMode });
+  await eslint.lint('**/*.{js,jsx}', { failOnError: !isInWatchMode });
 }
 
 export async function fix() {
-  await eslint.fix('**/*.js');
+  await eslint.fix('**/*.{js,jsx}');
 }
 
 export async function test() {
@@ -535,7 +535,7 @@ export function setupWatchMode(done) {
 }
 
 export function startWatchers(done) {
-  gulp.watch(['src/**/*.{js,json}'], gulp.series(cleanJs, buildJs, restartServer));
+  gulp.watch(['src/**/*.{js,jsx,json}'], gulp.series(cleanJs, buildJs, restartServer));
   gulp.watch(['src/**/*.less'], gulp.series(cleanCss, buildCss, restartServer));
   gulp.watch(['src/**/*.yml'], buildTranslations);
   done();

@@ -21,7 +21,7 @@ Subjektive Einschätzung aus der ersten Durchsicht – zu diskutieren, nicht ges
 - `[Repo]` **`smtpOptions` validieren.** Das `joi.any()` im `ServerConfig`-Schema durch eine konkrete Struktur ersetzen. Uns betrifft das nur, falls wir SMTP mal umkonfigurieren und uns vertippen. → _Validierungs-Lücken_.
 - `[Repo]` **`.nvmrc` anlegen.** Node-Version explizit festhalten, Drift zwischen Maschinen/CI vermeiden. → _Versionen & Pinning_.
 - `[Repo]` **Auskommentierten Code entfernen** in `media-library-controller.js` oder aufklären, was dort geplant war. → _Code-Stil & Legacy_.
-- `[Repo]` **Un-gated `console.error()`** in `components/pages/tests.js` sauber hinter Dev-Flag oder weg. → _Logging / Dev-Output_.
+- `[Repo]` **Un-gated `console.error()`** in `components/pages/tests.jsx` sauber hinter Dev-Flag oder weg. → _Logging / Dev-Output_.
 
 ### Mittelfristig (Monate, klar umrissen, braucht Planung)
 
@@ -41,7 +41,7 @@ Subjektive Einschätzung aus der ersten Durchsicht – zu diskutieren, nicht ges
 
 ## Code-Stil & Legacy
 
-- **Typo im Globals-Key:** `window.__initalState__` (fehlendes „i") ist auf Server- **und** Client-Seite hart verdrahtet. Rename erfordert koordinierte Änderung in [src/server/page-renderer.js](../../src/server/page-renderer.js) und [src/bootstrap/client-bootstrapper.js](../../src/bootstrap/client-bootstrapper.js). Bis dahin: nicht anfassen.
+- **Typo im Globals-Key:** `window.__initalState__` (fehlendes „i") ist auf Server- **und** Client-Seite hart verdrahtet. Rename erfordert koordinierte Änderung in [src/server/page-renderer.jsx](../../src/server/page-renderer.jsx) und [src/bootstrap/client-bootstrapper.js](../../src/bootstrap/client-bootstrapper.js). Bis dahin: nicht anfassen.
 - **`boolStringSchema`** akzeptiert `true`/`false` als Boolean *oder* String – vermutlich Legacy-Kompat für alte Clients. Beim Neu-Schreiben von Endpunkten nicht übernehmen.
 - **Auskommentierter Code** in [src/server/media-library-controller.js](../../src/server/media-library-controller.js) Z. 56–63 deutet auf unvollständigen Refactor.
 
@@ -56,7 +56,7 @@ Subjektive Einschätzung aus der ersten Durchsicht – zu diskutieren, nicht ges
 - 98 Spec-Dateien auf 846 Source-Dateien (~11,6 %). Größere Lücken:
   - [src/domain/multipart-middleware.js](../../src/domain/multipart-middleware.js)
   - [src/domain/rate-limit-middleware.js](../../src/domain/rate-limit-middleware.js)
-  - [src/server/page-renderer.js](../../src/server/page-renderer.js)
+  - [src/server/page-renderer.jsx](../../src/server/page-renderer.jsx)
   - [src/bootstrap/client-bootstrapper.js](../../src/bootstrap/client-bootstrapper.js)
   - Session-Ablauf/Erneuerung
   - `LoadSamlMetadataJob` (Metadaten-Refresh zur Laufzeit)
@@ -86,7 +86,7 @@ Subjektive Einschätzung aus der ersten Durchsicht – zu diskutieren, nicht ges
 ## Logging / Dev-Output
 
 - [src/common/logger.js](../../src/common/logger.js) nutzt im Browser `console.log()` ungefiltert.
-- [src/components/pages/tests.js](../../src/components/pages/tests.js) hat un-gated `console.error()` – sollte Test-Only sein.
+- [src/components/pages/tests.jsx](../../src/components/pages/tests.jsx) hat un-gated `console.error()` – sollte Test-Only sein.
 
 ## Erledigt
 
