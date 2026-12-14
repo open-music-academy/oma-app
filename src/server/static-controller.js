@@ -1,19 +1,19 @@
 import compression from 'compression';
-import { fileURLToPath } from 'node:url';
+import { appPaths } from '../utils/app-paths.js';
 import expressStaticGzip from 'express-static-gzip';
 
 // The build output (hashed file names, cached for a week), then the static files (favicons, fonts, images)
 const publicFolders = [
   {
     publicPath: '/',
-    destination: fileURLToPath(new URL('../../dist', import.meta.url)),
+    destination: appPaths.clientDir,
     setHeaders: res => {
       res.setHeader('Cache-Control', 'public, max-age=604800');
     }
   },
   {
     publicPath: '/',
-    destination: fileURLToPath(new URL('../static', import.meta.url)),
+    destination: appPaths.staticDir,
     setHeaders: null
   }
 ];

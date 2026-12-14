@@ -18,7 +18,7 @@ const colors = [
 export class LoadBalancedNodeProcessGroup {
   constructor({
     script,
-    jsx = false,
+    nodeArgs = [],
     loadBalancerPort,
     getNodeProcessPort,
     instanceCount = DEFAULT_INSTANCE_COUNT,
@@ -30,7 +30,7 @@ export class LoadBalancedNodeProcessGroup {
       downStreamPorts.push(getNodeProcessPort(index));
       this._processes.push(new NodeProcess({
         script,
-        jsx,
+        nodeArgs,
         env: getInstanceEnv(index),
         stdio: ['ignore', 'pipe', process.stderr]
       }));

@@ -1,5 +1,6 @@
 import by from 'thenby';
 import url from 'node:url';
+import { appPaths } from '../utils/app-paths.js';
 import path from 'node:path';
 import Logger from '../common/logger.js';
 import { readdir } from 'node:fs/promises';
@@ -147,7 +148,7 @@ class Database {
   }
 
   async _generateUmzug() {
-    const migrationsDirectory = url.fileURLToPath(new URL('../../migrations', import.meta.url));
+    const migrationsDirectory = appPaths.migrationsDir;
     let allPossibleMigrationFiles = await readdir(path.resolve(migrationsDirectory), { withFileTypes: true });
 
     allPossibleMigrationFiles = allPossibleMigrationFiles

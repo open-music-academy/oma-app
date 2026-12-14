@@ -1,6 +1,6 @@
 name: Verify
 # Lint, test and build only. Nothing is published or deployed from this repository before the cutover
-# (decision D-021); "gulp verifyWorkflows" fails the run if a workflow or action tries to.
+# (decision D-021); "pnpm verify:workflows" fails the run if a workflow or action tries to.
 # The four jobs run in parallel; the shared steps are in .github/actions/. The e2e job tests this
 # repository's own code (E2E_TARGET defaults to oma-app). oma-app is checked out to ./oma-app, as it
 # was while the e2e job tested the frozen oma-web next to it.
@@ -25,9 +25,9 @@ jobs:
       - name: Set up
         uses: ./oma-app/.github/actions/setup
       - name: Check workflows
-        run: ./node_modules/.bin/gulp verifyWorkflows
+        run: pnpm verify:workflows
       - name: Lint
-        run: ./node_modules/.bin/gulp lint
+        run: pnpm lint
 
   test:
     runs-on: ubuntu-24.04
@@ -41,9 +41,9 @@ jobs:
         uses: ./oma-app/.github/actions/setup
       # MongoContainer sets a higher open-files limit; with Docker's default MongoDB crashes under the tests
       - name: Start MongoDB
-        run: ./node_modules/.bin/gulp mongoUp
+        run: pnpm mongo:up
       - name: Unit tests
-        run: ./node_modules/.bin/gulp test
+        run: pnpm test
 
   build:
     runs-on: ubuntu-24.04
@@ -56,7 +56,7 @@ jobs:
       - name: Set up
         uses: ./oma-app/.github/actions/setup
       - name: Build
-        run: ./node_modules/.bin/gulp build
+        run: pnpm build
 
   e2e:
     runs-on: ubuntu-24.04
@@ -71,7 +71,7 @@ jobs:
       - name: Install Chromium for Playwright
         run: node node_modules/@playwright/test/cli.js install --with-deps chromium
       - name: E2E tests
-        run: ./node_modules/.bin/gulp e2e
+        run: pnpm e2e
       - name: Upload e2e report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4.6.2

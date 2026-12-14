@@ -15,5 +15,6 @@ RUN apk --no-cache add curl git make gcc g++ python3 \
 
 COPY . /app/
 
-# --no-experimental-global-navigator: see dev-tools/node-process.js
-CMD ["node", "--no-experimental-global-navigator", "--experimental-json-modules", "--experimental-loader", "@educandu/node-jsx-loader", "--enable-source-maps", "src/index.js"]
+# Expects dist/ from "pnpm build" (and "pnpm compress") in the build context; Phase 3 step 8 moves the build into the image.
+# The flags are SERVER_NODE_ARGS in dev-tools/node-process.js.
+CMD ["node", "--no-experimental-global-navigator", "--enable-source-maps", "dist/server/index.js"]
