@@ -426,6 +426,9 @@ importers:
       passport-strategy:
         specifier: ^1.0.0
         version: 1.0.0
+      pdfjs-dist:
+        specifier: 3.11.174
+        version: 3.11.174(encoding@0.1.13)(supports-color@7.2.0)
       plyr:
         specifier: ^3.7.8
         version: 3.7.8
