@@ -33,7 +33,7 @@ The `package.json` scripts call the tasks in `dev-tools/tasks.js` through `node 
 | `pnpm start` | Runs the compiled server with plain node (after `pnpm build`), as the Docker image does |
 | `pnpm compress` | Pre-compresses `dist/client/` and `src/static/` (brotli and gzip, for the Docker image) |
 | `pnpm clean` | Removes `dist/` and the coverage report |
-| `pnpm lint` / `pnpm lint:fix` | ESLint, checking or fixing |
+| `pnpm lint` / `pnpm lint:fix` | Biome: lint rules and formatting, checking or fixing |
 | `pnpm test` / `pnpm test:watch` | Unit tests (Vitest), with coverage or in watch mode |
 | `pnpm e2e` | End-to-end tests against a fresh build; more e2e scripts in [e2e/README.md](e2e/README.md) |
 | `pnpm services:up` / `pnpm services:down` | Starts or removes all containers (`pnpm mongo:up` starts MongoDB only) |
