@@ -8,46 +8,46 @@ itself, and it must pass there just as it does against `oma-web`.
 ## Running
 
 Requirements: Docker. Only the screenshot baseline needs the `oma-web` checkout next to
-`oma-app` with its dependencies installed (see below). The tasks start the Docker services (MongoDB, MinIO, Maildev) themselves, like
-`gulp up`. Run them from the `oma-app` root with the pinned Node version (`.node-version`):
+`oma-app` with its dependencies installed (see below). The scripts start the Docker services (MongoDB, MinIO, Maildev) themselves, like
+`pnpm services:up`. Run them from the `oma-app` root with the pinned Node version (`.node-version`):
 
-| Task | What it does |
+| Script | What it does |
 | --- | --- |
-| `gulp e2e` | Runs the suite headless, with a list in the terminal and an HTML report. This is also the CI command; with `CI=1`, failed tests are retried once and `test.only` fails the run. |
-| `gulp e2eUi` | Opens Playwright's UI mode: test tree, single runs, watch mode, and a snapshot of the page for every step of a test. The environment stays up while the window is open. |
-| `gulp e2eDebug` | Runs tests in a visible browser with the Playwright Inspector, one worker, paused before every action. Use it with `--grep` or `--spec`. |
-| `gulp e2eServe` | Starts the test environment and keeps it running until Ctrl+C. |
-| `gulp e2eGallery` | Compares screenshots of all pages and plugins with the baseline (see below). |
-| `gulp e2eGalleryUpdate` | Takes the screenshots as the new baseline. |
-| `gulp e2eReport` | Opens the HTML report of the last run, with traces of failed tests. |
+| `pnpm e2e` | Runs the suite headless, with a list in the terminal and an HTML report. This is also the CI command; with `CI=1`, failed tests are retried once and `test.only` fails the run. |
+| `pnpm e2e:ui` | Opens Playwright's UI mode: test tree, single runs, watch mode, and a snapshot of the page for every step of a test. The environment stays up while the window is open. |
+| `pnpm e2e:debug` | Runs tests in a visible browser with the Playwright Inspector, one worker, paused before every action. Use it with `--grep` or `--spec`. |
+| `pnpm e2e:serve` | Starts the test environment and keeps it running until Ctrl+C. |
+| `pnpm e2e:gallery` | Compares screenshots of all pages and plugins with the baseline (see below). |
+| `pnpm e2e:gallery:update` | Takes the screenshots as the new baseline. |
+| `pnpm e2e:report` | Opens the HTML report of the last run, with traces of failed tests. |
 
-Arguments for all tasks except `e2eServe` and `e2eReport`:
+Arguments for all scripts except `e2eServe` and `e2eReport`:
 
 | Argument | Effect |
 | --- | --- |
 | `--spec <path>` | Only test files whose path matches, e.g. `--spec rooms` or `--spec tests/auth/login`. Can be repeated. |
 | `--grep <text>` | Only tests whose title matches, e.g. `--grep "closed homework"`. |
 | `--workers <n>` | Number of parallel workers (default 4). |
-| `--external` | Use the environment from `gulp e2eServe` instead of starting one; saves the startup time of every run. Only clears the login rate limit before the run. |
+| `--external` | Use the environment from `pnpm e2e:serve` instead of starting one; saves the startup time of every run. Only clears the login rate limit before the run. |
 
 While writing tests, keep the environment running in a second terminal and reuse it:
 
 ```bash
-gulp e2eServe                               # terminal 1, Ctrl+C to stop
-gulp e2e --external --spec rooms            # terminal 2
-gulp e2eDebug --external --grep "homework"  # terminal 2
+pnpm e2e:serve                               # terminal 1, Ctrl+C to stop
+pnpm e2e --external --spec rooms            # terminal 2
+pnpm e2e:debug --external --grep "homework"  # terminal 2
 ```
 
 Tests that change data are not repeatable against the same environment; restart it to reset.
 
-Environment variables (the tasks set them from the arguments; Playwright reads them directly):
+Environment variables (the scripts set them from the arguments; Playwright reads them directly):
 
 | Variable | Effect |
 | --- | --- |
 | `E2E_EXTERNAL_SERVER=1` | Set by `--external`. |
 | `E2E_WORKERS=<n>` | Default number of workers if `--workers` is not given. |
 | `E2E_TARGET=<name>` | Application under test: `oma-app` (default, this repository) or `oma-web` (the frozen checkout next to it, for the screenshot baseline), see `harness/targets.js`. |
-| `E2E_GALLERY=1` | Run the screenshot gallery instead of the tests (set by `gulp e2eGallery`). |
+| `E2E_GALLERY=1` | Run the screenshot gallery instead of the tests (set by `pnpm e2e:gallery`). |
 
 Everything the suite produces goes to `e2e/.state/` (git-ignored): the fixture summary, login
 states, test results with traces and screenshots of failures, and the HTML report. The screenshot
@@ -57,7 +57,7 @@ baseline is kept separately in `e2e/.baseline/` (git-ignored).
 
 The `Verify` workflow ([.github/workflows/verify.yml](../.github/workflows/verify.yml)) runs on
 every push to any branch, with four parallel jobs: lint, unit tests, build and e2e. The e2e job
-installs Chromium and tests `oma-app`; `gulp e2e` starts MongoDB, MinIO and Maildev itself
+installs Chromium and tests `oma-app`; `pnpm e2e` starts MongoDB, MinIO and Maildev itself
 (`MongoContainer` in `dev-tools/` gives MongoDB a higher open-files limit); the shared steps are in `.github/actions/`. The HTML report of every run is attached to the workflow run as the
 `e2e-report` artifact (kept 14 days). The screenshot comparison does not run in CI, because its
 baseline is local (D-020).
@@ -67,8 +67,8 @@ it tests this repository's own code.
 
 ## What a run does
 
-1. **Build** (`harness/targets.js`). Creates a production build of `oma-app` (`gulp clean build`)
-   on every run. For the `oma-web` target, it builds JS and CSS only, unless a build made by the
+1. **Build** (`harness/targets.js`). Creates a production build of `oma-app` (the tasks `clean` and `build`
+   of `dev-tools/tasks.js`) on every run and runs the compiled server (`dist/server/index.js`) with plain node. For the `oma-web` target, it builds JS and CSS only, unless a build made by the
    suite is already there.
 2. **Reset** (`harness/reset.js`). Empties the database `e2e-educandu-db` and the bucket
    `e2e-educandu-cdn`. The developer's own database and bucket are never touched.
@@ -106,7 +106,7 @@ The hand-written documents and all media carry the tag `e2e-fixture`, so searche
   homepage tags) go into a file named `global-settings.spec.js`. They run in the project
   `global-settings`, which depends on all other tests, so they run last; inside, they run serially
   and restore the settings. Run in parallel, an announcement shifted the header under other tests.
-  A filtered gulp run (`--spec`, `--grep`) skips the dependency. If an earlier test fails, the
+  A filtered run (`--spec`, `--grep`) skips the dependency. If an earlier test fails, the
   global settings tests are reported as not run.
 - **Selectors.** Use roles, labels and visible text. Ant Design does not link form labels to
   inputs; use `formItem(container, /^Label$/)`. Icon-only buttons are found by their tooltip
@@ -157,16 +157,16 @@ about 3 minutes). It catches styling problems that functional tests miss, for ex
 that loses its styles when its code moves.
 
 ```bash
-gulp e2eGalleryUpdate   # take the baseline (e2e/.baseline/gallery/, git-ignored)
-gulp e2eGallery         # compare with the baseline; differences fail the run
-gulp e2eReport          # expected, actual and diff image of every difference
+pnpm e2e:gallery:update   # take the baseline (e2e/.baseline/gallery/, git-ignored)
+pnpm e2e:gallery         # compare with the baseline; differences fail the run
+pnpm e2e:report          # expected, actual and diff image of every difference
 ```
 
 - **Always on a fresh environment.** Run the gallery without `--external`, so it starts its own
   environment with only the fixture. Data from other test runs changes the lists on many pages.
 - **The baseline comes from `oma-web`.** It is taken from the frozen production code and stays
   local: it depends on the fonts and rendering of the machine, and it can be taken again at any time
-  with `E2E_TARGET=oma-web gulp e2eGalleryUpdate`. After an intended visual change, take a new one.
+  with `E2E_TARGET=oma-web pnpm e2e:gallery:update`. After an intended visual change, take a new one.
 - **No tolerance.** The comparison allows no differing pixels (antialiasing aside); two runs on
   fresh environments produce identical screenshots.
 - **Content that changes between runs is fixed before each screenshot:** dates and times, generated

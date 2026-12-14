@@ -11,7 +11,7 @@ The application behind [openmusic.academy](https://openmusic.academy): the Open 
 | `src/utils/abc-tools/`, `src/utils/multitrack-audio-player/` | MusicXML to ABC conversion and transposition; the multitrack audio player (Web Audio API) | npm packages `@educandu/abc-tools`, `@educandu/multitrack-audio-player` |
 | `src/vendor/` | Third-party code under its own license (`xml2abc.cjs`, LGPL) | `@educandu/abc-tools` |
 | `migrations/` | MongoDB migrations (umzug) | `educandu` |
-| `dev-tools/` | Build, Docker service, lint and migration helpers used by the gulpfile | `@educandu/dev-tools` |
+| `dev-tools/` | The development tasks (`tasks.js`, run by the `package.json` scripts) and their build, Docker service, lint and migration helpers | `@educandu/dev-tools` |
 | `tools/` | Maintenance scripts `copy-data`, `dump-db`, `prune-env`, see [tools/README.md](tools/README.md) | `tools` |
 | `e2e/` | Playwright end-to-end tests and the screenshot comparison, see [e2e/README.md](e2e/README.md) | |
 | `docs/` | [Server configuration](docs/configuration.md), [code analysis](docs/analysis/) | |
@@ -21,23 +21,26 @@ The application behind [openmusic.academy](https://openmusic.academy): the Open 
 - Node.js in the version of `.node-version` (for example with fnm: `fnm use`)
 - pnpm through corepack, in the version pinned in `package.json` (`packageManager`): Node 26 no longer ships corepack; run it without installing it: `npx corepack@0.37.0 pnpm install`. Build scripts of dependencies run only when listed under `allowBuilds` in `pnpm-workspace.yaml`
 - Docker, for MongoDB, MinIO and Maildev
-- gulp: the project uses gulp tasks only, no `package.json` scripts (`npx gulp <task>` works without a global install)
 
 ## Commands
 
-| Task | What it does |
+The `package.json` scripts call the tasks in `dev-tools/tasks.js` through `node dev-tools/run.js <task>`; arguments follow the script name (`pnpm e2e --spec rooms`).
+
+| Script | What it does |
 | --- | --- |
-| `gulp` | Starts the containers, builds the app and runs it on port 3000 in watch mode. `--instances 3` runs several instances behind a load balancer (ports 400x); `--tunnel` serves the app over a tunnel (needs `TUNNEL_TOKEN`, `TUNNEL_WEBSITE_DOMAIN`, `TUNNEL_WEBSITE_CDN_DOMAIN`) |
-| `gulp build` | Builds `dist/` (JS bundle, CSS) and the translations (`src/resources/resources.json`) |
-| `gulp compressAssets` | Pre-compresses `dist/` and `src/static/` (for the Docker image) |
-| `gulp clean` | Removes `dist/` and the coverage report |
-| `gulp lint` / `gulp fix` | ESLint, checking or fixing |
-| `gulp test` / `gulp testWatch` | Unit tests (Vitest), with coverage or in watch mode |
-| `gulp e2e` | End-to-end tests against a fresh build; more e2e tasks in [e2e/README.md](e2e/README.md) |
-| `gulp up` / `gulp down` | Starts or removes all containers; single ones with `mongoUp`, `minioUp`, `maildevUp` and their `Down` tasks |
-| `gulp migrate` | Runs the database migrations |
-| `gulp createSamlCertificate --domain <name>` | Creates a self-signed certificate for SAML (`--days`, `--dir` optional) |
-| `gulp verify` | Workflow check, lint, unit tests and build, as in CI |
+| `pnpm dev` | Starts the containers, builds the client and runs the server from the sources (tsx) on port 3000; rebuilds and restarts on changes. `--instances 3` runs several instances behind a load balancer (ports 400x); `--tunnel` serves the app over a tunnel (needs `TUNNEL_TOKEN`, `TUNNEL_WEBSITE_DOMAIN`, `TUNNEL_WEBSITE_CDN_DOMAIN`) |
+| `pnpm build` | Builds `dist/`: client bundle and CSS (`dist/client/`, served at `/`), translations (`dist/resources.json`), the compiled server (`dist/server/`) |
+| `pnpm start` | Runs the compiled server with plain node (after `pnpm build`), as the Docker image does |
+| `pnpm compress` | Pre-compresses `dist/client/` and `src/static/` (brotli and gzip, for the Docker image) |
+| `pnpm clean` | Removes `dist/` and the coverage report |
+| `pnpm lint` / `pnpm lint:fix` | ESLint, checking or fixing |
+| `pnpm test` / `pnpm test:watch` | Unit tests (Vitest), with coverage or in watch mode |
+| `pnpm e2e` | End-to-end tests against a fresh build; more e2e scripts in [e2e/README.md](e2e/README.md) |
+| `pnpm services:up` / `pnpm services:down` | Starts or removes all containers (`pnpm mongo:up` starts MongoDB only) |
+| `pnpm migrate` | Runs the database migrations |
+| `pnpm saml:certificate --domain <name>` | Creates a self-signed certificate for SAML (`--days`, `--dir` optional) |
+| `pnpm favicon:generate` | Generates the favicons from `src/favicon/favicon.png` |
+| `pnpm verify` | Workflow check, lint, unit tests and build, as in CI (`pnpm verify:workflows` alone) |
 
 Local ports: 3000 app (400x for single instances with `--instances`), 10000 CDN proxy for room media, 9000 MinIO (UI at <http://localhost:9000>), 8000 Maildev UI (<http://localhost:8000>), 8025 Maildev SMTP, 27017 MongoDB.
 
@@ -47,7 +50,7 @@ Everything that differs between environments comes from `OMA_*` environment vari
 
 ## CI
 
-`.github/workflows/verify.yml` runs lint, unit tests, build and the e2e suite on every push. Nothing is published or deployed from this repository (no npm package, Docker push or release); `gulp verifyWorkflows` enforces this for all workflows.
+`.github/workflows/verify.yml` runs lint, unit tests, build and the e2e suite on every push. Nothing is published or deployed from this repository (no npm package, Docker push or release); `pnpm verify:workflows` enforces this for all workflows.
 
 ## OERSI integration
 
