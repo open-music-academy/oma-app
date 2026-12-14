@@ -5,6 +5,7 @@ export default defineConfig({
     include: ['src/**/*.spec.js', 'migrations/**/*.spec.js'],
     exclude: ['migrations/archived/**/*.spec.js'],
     setupFiles: ['src/test-setup.js'],
+    globalSetup: ['vitest.global-setup.js'],
     hookTimeout: 25000,
     // Without Node's global "navigator", as the server runs (see dev-tools/node-process.js): libraries
     // that take it as the sign of a browser, such as plyr, would fail when a spec imports them (D-039)

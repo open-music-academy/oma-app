@@ -146,6 +146,7 @@ See [docs/configuration.md](docs/configuration.md) for all configuration options
 - Test files: `*.spec.js` alongside source files
 - Files that contain JSX end in `.jsx` (since Phase 3); all other JavaScript files end in `.js`
 - Test framework: Vitest with coverage via `@vitest/coverage-v8`
+- `vitest.global-setup.js` builds `dist/resources.json` before the specs run: specs that bootstrap the server container read the translations from it
 - Mocking: Sinon for stubs/spies, `node-mocks-http` for HTTP mocking
 - Run specific tests: `pnpm exec vitest run path/to/file.spec.js`
 - The specs run without Node's global `navigator` (`--no-experimental-global-navigator` in `vitest.config.js`), like the server: libraries such as plyr take it as the sign of a browser
