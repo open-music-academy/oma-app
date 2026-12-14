@@ -38,6 +38,7 @@ export default class EducanduServer {
 
     this.app.set('trust proxy', this.serverConfig.trustProxy);
 
+    // biome-ignore lint/nursery/useCapitalizedConstructors: Express's router factory is called without new (ESLint's new-cap had an exception for it)
     const router = express.Router();
     this.app.use('/', router);
 

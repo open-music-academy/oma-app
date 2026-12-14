@@ -264,6 +264,34 @@
           }
         },
         "useStrictMode": "error"
+      },
+      "nursery": {
+        "noArgumentsCallerOrCallee": "error",
+        "noDuplicateExports": "error",
+        "noExtendNative": "error",
+        "noImpliedEval": "error",
+        "noInvalidThis": "error",
+        "noJsRestrictedProperties": "error",
+        "noMixedReturns": "error",
+        "noObjectConstructor": "error",
+        "noOctal": "error",
+        "noPromiseExecutorReturn": "error",
+        "noReactDirectStateMutation": "error",
+        "noReactObjectTypeAsDefaultProp": "error",
+        "noUnmodifiedLoopCondition": "error",
+        "noUnresolvedDefaultImport": "error",
+        "noUselessBind": "error",
+        "noUselessCall": "error",
+        "noUselessReExportAll": "error",
+        "useAccessorPairs": "error",
+        "useCapitalizedConstructors": "error",
+        "useConsistentUnicodeBom": "error",
+        "useMatchingFunctionName": "error",
+        "useNamedFunction": "error",
+        "usePromiseRejectErrors": "error",
+        "useValidNamespaceImports": "error",
+        "useAtomicUpdates": "off",
+        "useReactFunctionComponentDefinition": "off"
       }
     }
   },
@@ -299,12 +327,6 @@
             "noConsole": "off"
           }
         }
-      }
-    },
-    {
-      "includes": ["src/plugins/mei-studio/**/*.{js,jsx}"],
-      "linter": {
-        "rules": {}
       }
     },
     {
