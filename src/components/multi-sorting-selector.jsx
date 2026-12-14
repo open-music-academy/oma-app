@@ -28,32 +28,20 @@ function MultiSortingSelector({ sortings, defaultSorting, options, size, onChang
     <div className="MultiSortingSelector">
       {sortings.map((sorting, sortingsIndex) => (
         <Fragment key={sortingsIndex}>
-          {sortingsIndex > 0 && (
-            <div className='MultiSortingSelector-sortersSeparator'>
-              {t('sortersJoiningText')}
-            </div>
-          )}
+          {sortingsIndex > 0 && <div className="MultiSortingSelector-sortersSeparator">{t('sortersJoiningText')}</div>}
           <SortingSelector
             size={size}
             options={options}
             sorting={sorting}
             onChange={newValue => handleSortingChange(sortingsIndex, newValue)}
-            />
+          />
         </Fragment>
       ))}
       <div className="MultiSortingSelector-sorterButtons">
-        <Button
-          size="small"
-          icon={<PlusOutlined />}
-          onClick={handleAddSorterClick}
-          >
+        <Button size="small" icon={<PlusOutlined />} onClick={handleAddSorterClick}>
           {t('addSorterButton')}
         </Button>
-        <Button
-          size="small"
-          icon={<ResetIcon />}
-          onClick={handleResetClick}
-          >
+        <Button size="small" icon={<ResetIcon />} onClick={handleResetClick}>
           {t('resetSortersButton')}
         </Button>
       </div>
@@ -63,16 +51,20 @@ function MultiSortingSelector({ sortings, defaultSorting, options, size, onChang
 
 MultiSortingSelector.propTypes = {
   onChange: PropTypes.func.isRequired,
-  options: PropTypes.arrayOf(PropTypes.shape({
-    appliedLabel: PropTypes.string,
-    label: PropTypes.string.isRequired,
-    value: PropTypes.string.isRequired
-  })).isRequired,
+  options: PropTypes.arrayOf(
+    PropTypes.shape({
+      appliedLabel: PropTypes.string,
+      label: PropTypes.string.isRequired,
+      value: PropTypes.string.isRequired
+    })
+  ).isRequired,
   size: PropTypes.oneOf(['small', 'middle', 'large']),
-  sortings: PropTypes.arrayOf(PropTypes.shape({
-    value: PropTypes.string.isRequired,
-    direction: PropTypes.oneOf(Object.values(SORTING_DIRECTION)).isRequired
-  })).isRequired,
+  sortings: PropTypes.arrayOf(
+    PropTypes.shape({
+      value: PropTypes.string.isRequired,
+      direction: PropTypes.oneOf(Object.values(SORTING_DIRECTION)).isRequired
+    })
+  ).isRequired,
   defaultSorting: PropTypes.shape({
     value: PropTypes.string.isRequired,
     direction: PropTypes.oneOf(Object.values(SORTING_DIRECTION)).isRequired

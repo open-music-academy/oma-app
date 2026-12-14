@@ -92,7 +92,7 @@ function ItemPanel({
                 disabled={actionButton.disabled}
                 className={classNames('u-action-button', { 'u-danger-action-button': actionButton.danger })}
                 onClick={event => handleActionButtonClick(event, actionButton)}
-                />
+              />
             </Tooltip>
           </div>
         ))}
@@ -100,45 +100,41 @@ function ItemPanel({
     );
   };
 
-  const classes = classNames(
-    'ItemPanel',
-    { 'is-dragged': isDragged },
-    { 'is-other-dragged': isOtherDragged }
-  );
+  const classes = classNames('ItemPanel', { 'is-dragged': isDragged }, { 'is-other-dragged': isOtherDragged });
 
   return (
     <Collapse
       collapsible="icon"
       defaultActiveKey="panel"
       className={classes}
-      items={[{
-        key: 'panel',
-        label: (
-          <div {...dragHandleProps} className="ItemPanel-header">
-            {header}
-          </div>
-        ),
-        extra: renderActionButtons(),
-        children: (
-          <div className="ItemPanel-contentWrapper">
-            {children}
-          </div>
-        )
-      }]}
-      />
+      items={[
+        {
+          key: 'panel',
+          label: (
+            <div {...dragHandleProps} className="ItemPanel-header">
+              {header}
+            </div>
+          ),
+          extra: renderActionButtons(),
+          children: <div className="ItemPanel-contentWrapper">{children}</div>
+        }
+      ]}
+    />
   );
 }
 
 ItemPanel.propTypes = {
   canDeleteLastItem: PropTypes.bool,
   children: PropTypes.node.isRequired,
-  extraActionButtons: PropTypes.arrayOf(PropTypes.shape({
-    key: PropTypes.string.isRequired,
-    title: PropTypes.string.isRequired,
-    icon: PropTypes.node,
-    danger: PropTypes.bool,
-    disabled: PropTypes.bool
-  })),
+  extraActionButtons: PropTypes.arrayOf(
+    PropTypes.shape({
+      key: PropTypes.string.isRequired,
+      title: PropTypes.string.isRequired,
+      icon: PropTypes.node,
+      danger: PropTypes.bool,
+      disabled: PropTypes.bool
+    })
+  ),
   header: PropTypes.string,
   index: PropTypes.number,
   dragHandleProps: PropTypes.object,

@@ -58,12 +58,9 @@ function IframeEditor({ content, onContentChanged }) {
             value={content.height}
             formatter={pxFormatter}
             onChange={handleHeightValueChanged}
-            />
+          />
         </Form.Item>
-        <Form.Item
-          label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
           <ObjectWidthSlider value={width} onChange={handleWidthValueChanged} />
         </Form.Item>
       </Form>

@@ -1,4 +1,3 @@
-
 import mime from 'mime';
 
 const DEFAULT_CONTENT_TYPE = 'application/octet-stream';
@@ -43,17 +42,13 @@ const resorceTypeByExtension = {
 export function splitFileNameAtExtension(fileName) {
   const sanitizedUrl = (fileName || '').trim();
   const matches = sanitizedUrl.match(/^(.*[^/])(\.[^./]+)$/i);
-  return matches
-    ? { baseName: matches[1], extension: matches[2] }
-    : { baseName: sanitizedUrl, extension: '' };
+  return matches ? { baseName: matches[1], extension: matches[2] } : { baseName: sanitizedUrl, extension: '' };
 }
 
 export function getResourceType(fileName) {
   const { extension } = splitFileNameAtExtension(fileName);
   const lowercasedExtension = extension.toLowerCase();
-  return extension
-    ? resorceTypeByExtension[lowercasedExtension] || RESOURCE_TYPE.unknown
-    : RESOURCE_TYPE.none;
+  return extension ? resorceTypeByExtension[lowercasedExtension] || RESOURCE_TYPE.unknown : RESOURCE_TYPE.none;
 }
 
 export function getContentType(fileName) {

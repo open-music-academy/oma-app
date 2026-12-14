@@ -42,8 +42,7 @@ export const CDN_RESOURCES_CONSOLIDATION_TYPE = {
   setting: 'setting'
 };
 
-export const FEATURE_TOGGLES = {
-};
+export const FEATURE_TOGGLES = {};
 
 export const ROOM_USER_ROLE = {
   owner: 'owner',

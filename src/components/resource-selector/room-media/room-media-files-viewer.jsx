@@ -55,21 +55,21 @@ function RoomMediaFilesViewer({
     onFilesViewerDisplayChange(value);
   };
 
-  const getFilesViewerClasses = isDragActive => classNames({
-    'RoomMediaFilesViewer-filesViewer': true,
-    'is-dropping': isDragActive && !isLoading,
-    'is-drop-rejected': isDragActive && isLoading
-  });
+  const getFilesViewerClasses = isDragActive =>
+    classNames({
+      'RoomMediaFilesViewer-filesViewer': true,
+      'is-dropping': isDragActive && !isLoading,
+      'is-drop-rejected': isDragActive && isLoading
+    });
 
-  const getFilesViewerContentClasses = () => classNames({
-    'RoomMediaFilesViewer-filesViewerContent': true,
-    'RoomMediaFilesViewer-filesViewerContent--gridView': filesViewerDisplay === FILES_VIEWER_DISPLAY.grid,
-    'RoomMediaFilesViewer-filesViewerContent--listView': filesViewerDisplay === FILES_VIEWER_DISPLAY.list
-  });
+  const getFilesViewerContentClasses = () =>
+    classNames({
+      'RoomMediaFilesViewer-filesViewerContent': true,
+      'RoomMediaFilesViewer-filesViewerContent--gridView': filesViewerDisplay === FILES_VIEWER_DISPLAY.grid,
+      'RoomMediaFilesViewer-filesViewerContent--listView': filesViewerDisplay === FILES_VIEWER_DISPLAY.list
+    });
 
-  const FilesViewer = filesViewerDisplay === FILES_VIEWER_DISPLAY.grid
-    ? FilesGridViewer
-    : FilesListViewer;
+  const FilesViewer = filesViewerDisplay === FILES_VIEWER_DISPLAY.grid ? FilesGridViewer : FilesListViewer;
 
   const showEmptyState = !files.length;
 
@@ -94,12 +94,7 @@ function RoomMediaFilesViewer({
           </RadioGroup>
         </div>
       </div>
-      <ReactDropzone
-        noClick
-        noKeyboard
-        ref={dropzoneRef}
-        onDrop={!isLoading ? onFilesDropped : null}
-        >
+      <ReactDropzone noClick noKeyboard ref={dropzoneRef} onDrop={!isLoading ? onFilesDropped : null}>
         {({ getRootProps, getInputProps, isDragActive }) => (
           <div {...getRootProps({ className: getFilesViewerClasses(isDragActive) })}>
             <input {...getInputProps()} hidden />
@@ -116,7 +111,7 @@ function RoomMediaFilesViewer({
                   icon={filterText ? <FilterIcon /> : <CloudUploadOutlined />}
                   title={filterText ? t('common:filterResultEmptyStateTitle') : t('emptyStateTitle')}
                   subtitle={filterText ? t('common:searchOrFilterResultEmptyStateSubtitle') : t('emptyStateSubtitle')}
-                  />
+                />
               </div>
             )}
             {!isLoading && !showEmptyState && (
@@ -130,7 +125,7 @@ function RoomMediaFilesViewer({
                   onFileDoubleClick={onFileDoubleClick}
                   onDeleteFileClick={onDeleteFileClick}
                   onPreviewFileClick={onPreviewFileClick}
-                  />
+                />
               </div>
             )}
           </div>

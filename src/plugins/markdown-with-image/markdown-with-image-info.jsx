@@ -56,12 +56,17 @@ class MarkdownWithImageInfo {
       text: joi.string().allow('').required(),
       textOffsetInEm: joi.number().min(0).max(2).required(),
       width: joi.number().min(0).max(100).required(),
-      image: joi.object({
-        sourceUrl: joi.string().allow('').required(),
-        width: joi.number().min(0).max(100).required(),
-        position: joi.string().valid(...Object.values(IMAGE_POSITION)).required(),
-        copyrightNotice: joi.string().allow('').required()
-      }).required()
+      image: joi
+        .object({
+          sourceUrl: joi.string().allow('').required(),
+          width: joi.number().min(0).max(100).required(),
+          position: joi
+            .string()
+            .valid(...Object.values(IMAGE_POSITION))
+            .required(),
+          copyrightNotice: joi.string().allow('').required()
+        })
+        .required()
     });
 
     joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
@@ -74,14 +79,12 @@ class MarkdownWithImageInfo {
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
 
-    redactedContent.text = this.gfm.redactCdnResources(
-      redactedContent.text,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.text = this.gfm.redactCdnResources(redactedContent.text, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
-    redactedContent.image.copyrightNotice = this.gfm.redactCdnResources(
-      redactedContent.image.copyrightNotice,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.image.copyrightNotice = this.gfm.redactCdnResources(redactedContent.image.copyrightNotice, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
     if (!couldAccessUrlFromRoom(redactedContent.image.sourceUrl, targetRoomId)) {

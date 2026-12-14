@@ -40,10 +40,8 @@ export function createSectionRevision({ section, ancestorSection = null, isResto
 
   // If the section has no content, it could be ...
   if (!section.content) {
-
     // (a) ... the restore of a hard-deleted section
     if (isRestoreOperation) {
-
       // In this case the date, user and reason have to be defined:
       if (!section.deletedOn || !section.deletedBy || !section.deletedBecause) {
         throw new Error('Restoring a deleted section without deletion information is not allowed');
@@ -55,7 +53,9 @@ export function createSectionRevision({ section, ancestorSection = null, isResto
         && section.deletedBy === ancestorSection?.deletedBy
         && section.deletedBecause === ancestorSection?.deletedBecause
       ) {
-        logger.info(`Section has not changed compared to ancestor section with revision ${ancestorSection.revision}, using the existing`);
+        logger.info(
+          `Section has not changed compared to ancestor section with revision ${ancestorSection.revision}, using the existing`
+        );
         return cloneDeep(ancestorSection);
       }
 
@@ -77,10 +77,8 @@ export function createSectionRevision({ section, ancestorSection = null, isResto
 
   // If there is an ancestor section with the same key but the ancestor section has no content ...
   if (ancestorSection && !ancestorSection.content) {
-
     // ... it could be that we restore an earlier revision of a section before it has been hard-deleted
     if (isRestoreOperation) {
-
       // In this case we start a new revision:
       logger.info(`Creating new revision for section key ${section.key}`);
       return createNewSectionRevisionFrom(section);
@@ -94,7 +92,9 @@ export function createSectionRevision({ section, ancestorSection = null, isResto
 
   // If there is an ancestor section with the same key and it has exactly the same content, we re-use the existing revision
   if (ancestorSection && deepEqual(ancestorSection.content, section.content)) {
-    logger.info(`Section has not changed compared to ancestor section with revision ${ancestorSection.revision}, using the existing`);
+    logger.info(
+      `Section has not changed compared to ancestor section with revision ${ancestorSection.revision}, using the existing`
+    );
     return cloneDeep(ancestorSection);
   }
 
@@ -142,10 +142,12 @@ function _clipboardDecode(clipboardText, encryptionKey) {
 }
 
 function _isValidClipboardSection(clipboardObject) {
-  return clipboardObject
+  return (
+    clipboardObject
     && typeof clipboardObject === 'object'
     && typeof clipboardObject.type === 'string'
-    && typeof clipboardObject.content === 'object';
+    && typeof clipboardObject.content === 'object'
+  );
 }
 
 export function createClipboardTextForSection(section, origin) {
@@ -168,7 +170,5 @@ export function createNewSectionFromClipboardText(clipboardText, origin) {
 
 export function redactSectionContent({ section, pluginRegistry, targetRoomId }) {
   const plugin = pluginRegistry.getRegisteredPlugin(section.type);
-  return plugin
-    ? { ...section, content: plugin.info.redactContent(section.content, targetRoomId) }
-    : section;
+  return plugin ? { ...section, content: plugin.info.redactContent(section.content, targetRoomId) } : section;
 }

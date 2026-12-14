@@ -1,10 +1,11 @@
-// Text for exemplification, hwo does the plugin work 
-const exampleText = 'Carl Dahlhaus hat die Begriffe Akkord und Klang sehr scharfsinnig definiert. Man spricht von einem (Akkord)(), wenn man einen Grundton hört, hören wir keinen Grundton, wird von einem (Klang)(Geräusch) gesprochen. Nach dieser Definition ist unser musikalisches (Hören)(Wahrnehmen, Denken, Vorstellen) entscheidend für die Verwendung der Begriffe. Man kann (zwei)(drei) Töne als Akkord hören, (drei)(vier) Töne in Terzschichtung dagegen auch als (Klang)(). Aus dieser Perspektive ist der Ausdruck C-Dur-Dreiklang (falsch)(ungenau, schlecht, zu vermeiden, widersprüchlich), denn es müsste (C-Dur-Akkord)() heißen, weil der Ausdruck aussagt, dass wir (c)() als Grundton wahrnehmen. Ist die Definition so gut, dass es sich lohnt, gegen (Windmühlen)(die Masse, Vorurteile, ungenaues Denken, alle, die meisten, andere Meinungen, Unwissenheit) anzukämpfen?';
+// Text for exemplification, hwo does the plugin work
+const exampleText =
+  'Carl Dahlhaus hat die Begriffe Akkord und Klang sehr scharfsinnig definiert. Man spricht von einem (Akkord)(), wenn man einen Grundton hört, hören wir keinen Grundton, wird von einem (Klang)(Geräusch) gesprochen. Nach dieser Definition ist unser musikalisches (Hören)(Wahrnehmen, Denken, Vorstellen) entscheidend für die Verwendung der Begriffe. Man kann (zwei)(drei) Töne als Akkord hören, (drei)(vier) Töne in Terzschichtung dagegen auch als (Klang)(). Aus dieser Perspektive ist der Ausdruck C-Dur-Dreiklang (falsch)(ungenau, schlecht, zu vermeiden, widersprüchlich), denn es müsste (C-Dur-Akkord)() heißen, weil der Ausdruck aussagt, dass wir (c)() als Grundton wahrnehmen. Ist die Definition so gut, dass es sich lohnt, gegen (Windmühlen)(die Masse, Vorurteile, ungenaues Denken, alle, die meisten, andere Meinungen, Unwissenheit) anzukämpfen?';
 
 // Example object for example mode
 const exampleResults = ['Akord', 'Klang', 'Gehör', 'zwei', 'drei', 'Klang', 'falsch', 'c-Dur Akord', 'c', 'Blödheit'];
 
-// Create an replacement object with index, espression and list properties from text 
+// Create an replacement object with index, espression and list properties from text
 const createNewReplacementObjects = (text, footnotes) => {
   const matches = [];
   let searchIndex = 0;
@@ -23,7 +24,7 @@ const createNewReplacementObjects = (text, footnotes) => {
         openParens += 1;
       } else if (text[leftIndex] === '(') {
         if (openParens > 0) {
-          openParens -= 1; 
+          openParens -= 1;
         } else {
           break; // match the (-sign of an expression
         }
@@ -96,8 +97,8 @@ const createInputfromList = (expression, list, footnotes) => {
   if (!list || list.length === 0) {
     return '';
   }
-  const tempList = footnotes 
-    ? [...list] 
+  const tempList = footnotes
+    ? [...list]
     : [...new Set(list)].filter(item => item.toLowerCase() !== expression.toLowerCase());
   return footnotes ? tempList.join(' ') : tempList.join('; ');
 };
@@ -118,7 +119,7 @@ const createListFromInputLine = (inputLine, expression, footnotes) => {
 
 const createClippedLabelText = text => {
   if (text.length > 14) {
-    return `${text.substring(0, 14)} ...`;    
+    return `${text.substring(0, 14)} ...`;
   }
   return text;
 };
@@ -134,4 +135,3 @@ const GapGeniusUtils = {
 };
 
 export default GapGeniusUtils;
-

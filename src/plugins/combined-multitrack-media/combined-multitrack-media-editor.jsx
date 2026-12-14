@@ -152,12 +152,12 @@ function CombinedMultitrackMediaEditor({ content, onContentChanged }) {
             onMoveUp={() => handleMovePlayer2TrackUp(index)}
             onMoveDown={() => handleMovePlayer2TrackDown(index)}
             onDelete={() => handleDeletePlayer2Track(index)}
-            >
+          >
             <TrackEditor
               content={track}
               usePlaybackRange={false}
               onContentChange={value => handlePlayer2TrackContentChange(index, value)}
-              />
+            />
           </ItemPanel>
         );
       }
@@ -172,26 +172,16 @@ function CombinedMultitrackMediaEditor({ content, onContentChanged }) {
           {t('common:playerNotSupportedOnIOS')}
         </div>
 
-        <Form.Item
-          {...FORM_ITEM_LAYOUT}
-          label={<Info tooltip={t('noteInfo')}>{t('note')}</Info>}
-          >
+        <Form.Item {...FORM_ITEM_LAYOUT} label={<Info tooltip={t('noteInfo')}>{t('note')}</Info>}>
           <MarkdownInput inline value={note} onChange={handleNoteChange} />
         </Form.Item>
 
-        <Form.Item
-          {...FORM_ITEM_LAYOUT}
-          label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          >
+        <Form.Item {...FORM_ITEM_LAYOUT} label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}>
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </Form.Item>
 
         <ItemPanel header={t('playerNumber', { number: 1 })}>
-          <TrackEditor
-            content={player1.track}
-            useName={false}
-            onContentChange={handlePlayer1TrackContentChange}
-            />
+          <TrackEditor content={player1.track} useName={false} onContentChange={handlePlayer1TrackContentChange} />
           <PlayerSettingsEditor
             useShowVideo
             useAspectRatio
@@ -199,7 +189,7 @@ function CombinedMultitrackMediaEditor({ content, onContentChanged }) {
             content={player1}
             disableVideo={disableVideo}
             onContentChange={handlePlayer1SettingsContentChange}
-            />
+          />
         </ItemPanel>
 
         <ItemPanel header={t('playerNumber', { number: 2 })}>
@@ -207,31 +197,29 @@ function CombinedMultitrackMediaEditor({ content, onContentChanged }) {
             content={player2}
             useMultitrackPlayerType
             onContentChange={handlePlayer2SettingsContentChange}
-            />
+          />
         </ItemPanel>
 
         <DragAndDropContainer
           droppableId={droppableIdRef.current}
           items={dragAndDropPlayer2Tracks}
           onItemMove={handleMovePlayer2Track}
-          />
+        />
 
         <Button type="primary" icon={<PlusOutlined />} onClick={handleAddPlayer2TrackButtonClick}>
           {t('addPlayer2Track')}
         </Button>
 
-        <ItemPanel header={`${t('playerNumber', { number: 2 } )} - ${t('common:trackMixer')}`}>
+        <ItemPanel header={`${t('playerNumber', { number: 2 })} - ${t('common:trackMixer')}`}>
           <div className="CombinedMultitrackMediaEditor-trackMixerPreview">
-            <div className="CombinedMultitrackMediaEditor-trackMixerPreviewLabel">
-              {t('common:preview')}
-            </div>
+            <div className="CombinedMultitrackMediaEditor-trackMixerPreviewLabel">{t('common:preview')}</div>
             {player2.multitrackPlayerType === MULTITRACK_PLAYER_TYPE.default && (
               <DefaultMultitrackMediaPlayer
                 initialVolume={player2.initialVolume}
                 selectedVolumePresetIndex={selectedVolumePresetIndex}
                 sources={player2Sources}
                 volumePresets={player2.volumePresets}
-                />
+              />
             )}
             {player2.multitrackPlayerType === MULTITRACK_PLAYER_TYPE.precise && (
               <PreciseMultitrackMediaPlayer
@@ -239,7 +227,7 @@ function CombinedMultitrackMediaEditor({ content, onContentChanged }) {
                 initialVolume={player2.initialVolume}
                 sources={player2Sources}
                 volumePresets={player2.volumePresets}
-                />
+              />
             )}
           </div>
           <TrackMixerEditor
@@ -248,7 +236,7 @@ function CombinedMultitrackMediaEditor({ content, onContentChanged }) {
             onVolumePresetsChange={handleVolumePresetsChange}
             selectedVolumePresetIndex={selectedVolumePresetIndex}
             onSelectedVolumePresetIndexChange={handleSelectedVolumePresetChange}
-            />
+          />
         </ItemPanel>
       </Form>
     </div>

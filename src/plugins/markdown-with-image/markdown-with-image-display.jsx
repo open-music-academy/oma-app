@@ -27,7 +27,9 @@ export default function MarkdownWithImageDisplay({ content }) {
         <img src={imageSrc} className="MarkdownWithImageDisplay-image" />
         {!!image.copyrightNotice && <CopyrightNotice value={image.copyrightNotice} />}
       </div>
-      <Markdown style={{ paddingTop: `${textOffsetInEm}em` }} renderAnchors>{text}</Markdown>
+      <Markdown style={{ paddingTop: `${textOffsetInEm}em` }} renderAnchors>
+        {text}
+      </Markdown>
     </div>
   );
 }

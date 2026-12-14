@@ -16,81 +16,145 @@ export const getCommonNavigationMenuItems = ({ t, user, notificationsCount, help
     {
       key: 'dashboard',
       label: t('pageNames:dashboard'),
-      icon: <div><DashboardIcon /></div>,
+      icon: (
+        <div>
+          <DashboardIcon />
+        </div>
+      ),
       badge: null,
-      onClick: () => { window.location = routes.getDashboardUrl(); },
+      onClick: () => {
+        window.location = routes.getDashboardUrl();
+      },
       showWhen: !!user
     },
     {
       key: 'notifications',
       label: t('common:notifications'),
-      icon: <div><BellOutlined /></div>,
-      badge: <div><Badge size="small" count={notificationsCount} /></div>,
-      onClick: () => { window.location = routes.getDashboardUrl({ tab: 'notifications' }); },
+      icon: (
+        <div>
+          <BellOutlined />
+        </div>
+      ),
+      badge: (
+        <div>
+          <Badge size="small" count={notificationsCount} />
+        </div>
+      ),
+      onClick: () => {
+        window.location = routes.getDashboardUrl({ tab: 'notifications' });
+      },
       showWhen: !!user
     },
     {
       key: 'profile',
       label: t('pageNames:userProfile'),
-      icon: <div><UsersIcon /></div>,
+      icon: (
+        <div>
+          <UsersIcon />
+        </div>
+      ),
       badge: null,
-      onClick: () => { window.location = routes.getUserProfileUrl(user._id); },
+      onClick: () => {
+        window.location = routes.getUserProfileUrl(user._id);
+      },
       showWhen: !!user
     },
     {
       key: 'settings',
       label: t('common:settings'),
-      icon: <div><SettingsIcon /></div>,
+      icon: (
+        <div>
+          <SettingsIcon />
+        </div>
+      ),
       badge: null,
-      onClick: () => { window.location = routes.getDashboardUrl({ tab: 'settings' }); },
+      onClick: () => {
+        window.location = routes.getDashboardUrl({ tab: 'settings' });
+      },
       showWhen: !!user
     },
     {
       key: 'recentContributions',
       label: t('pageNames:recentContributions'),
-      icon: <div><RecentContributionsIcon /></div>,
+      icon: (
+        <div>
+          <RecentContributionsIcon />
+        </div>
+      ),
       badge: null,
-      onClick: () => { window.location = routes.getRecentContributionsUrl(); },
+      onClick: () => {
+        window.location = routes.getRecentContributionsUrl();
+      },
       showWhen: !!user
     },
     {
       key: 'documentCategories',
       label: documentCategoriesPage?.linkTitle,
-      icon: <div><CategoryIcon /></div>,
+      icon: (
+        <div>
+          <CategoryIcon />
+        </div>
+      ),
       badge: null,
-      onClick: () => { window.location = documentCategoriesPage ? routes.getDocUrl({ id: documentCategoriesPage.documentId }) : ''; },
+      onClick: () => {
+        window.location = documentCategoriesPage ? routes.getDocUrl({ id: documentCategoriesPage.documentId }) : '';
+      },
       showWhen: !!documentCategoriesPage?.documentId
     },
     {
       key: 'contentManagement',
       label: t('pageNames:contentManagement'),
-      icon: <div><ContentManagementIcon /></div>,
+      icon: (
+        <div>
+          <ContentManagementIcon />
+        </div>
+      ),
       badge: null,
-      onClick: () => { window.location = routes.getContentManagementUrl(); },
+      onClick: () => {
+        window.location = routes.getContentManagementUrl();
+      },
       showWhen: hasUserPermission(user, permissions.MANAGE_PUBLIC_CONTENT)
     },
     {
       key: 'statistics',
       label: t('pageNames:statistics'),
-      icon: <div><StatisticsIcon /></div>,
+      icon: (
+        <div>
+          <StatisticsIcon />
+        </div>
+      ),
       badge: null,
-      onClick: () => { window.location = routes.getStatisticsUrl(); },
+      onClick: () => {
+        window.location = routes.getStatisticsUrl();
+      },
       showWhen: hasUserPermission(user, permissions.VIEW_STATISTICS)
     },
     {
       key: 'admin',
       label: t('pageNames:admin'),
-      icon: <div><AdministrationIcon /></div>,
+      icon: (
+        <div>
+          <AdministrationIcon />
+        </div>
+      ),
       badge: null,
-      onClick: () => { window.location = routes.getAdminUrl(); },
+      onClick: () => {
+        window.location = routes.getAdminUrl();
+      },
       showWhen: hasUserPermission(user, permissions.MANAGE_SETUP)
     },
     {
       key: 'help',
       label: helpPage?.linkTitle,
-      icon: <div><HelpIcon /></div>,
+      icon: (
+        <div>
+          <HelpIcon />
+        </div>
+      ),
       badge: null,
-      onClick: () => { window.location = helpPage ? routes.getDocUrl({ id: helpPage.documentId }) : ''; },
+      onClick: () => {
+        window.location = helpPage ? routes.getDocUrl({ id: helpPage.documentId }) : '';
+      },
       showWhen: !!helpPage?.documentId
     }
   ];

@@ -18,8 +18,18 @@ const targets = {
     async ensureBuild({ log }) {
       log('oma-app: creating production build');
       const run = path.resolve(this.dir, 'dev-tools/run.js');
-      await runToCompletion({ command: process.execPath, args: [run, 'clean'], cwd: this.dir, env: { NODE_ENV: 'production' } });
-      await runToCompletion({ command: process.execPath, args: [run, 'build'], cwd: this.dir, env: { NODE_ENV: 'production' } });
+      await runToCompletion({
+        command: process.execPath,
+        args: [run, 'clean'],
+        cwd: this.dir,
+        env: { NODE_ENV: 'production' }
+      });
+      await runToCompletion({
+        command: process.execPath,
+        args: [run, 'build'],
+        cwd: this.dir,
+        env: { NODE_ENV: 'production' }
+      });
     },
 
     // The compiled server with plain node, as in the Docker image ("pnpm start")
@@ -60,8 +70,18 @@ const targets = {
       // We build only JS and CSS; the pre-compression step of "gulp build" takes minutes and is not needed.
       log('oma-web: creating production build (JS and CSS)');
       const gulp = path.resolve(this.dir, 'node_modules/gulp/bin/gulp.js');
-      await runToCompletion({ command: process.execPath, args: [gulp, 'clean'], cwd: this.dir, env: { NODE_ENV: 'production' } });
-      await runToCompletion({ command: process.execPath, args: [gulp, 'buildJs', 'buildCss'], cwd: this.dir, env: { NODE_ENV: 'production' } });
+      await runToCompletion({
+        command: process.execPath,
+        args: [gulp, 'clean'],
+        cwd: this.dir,
+        env: { NODE_ENV: 'production' }
+      });
+      await runToCompletion({
+        command: process.execPath,
+        args: [gulp, 'buildJs', 'buildCss'],
+        cwd: this.dir,
+        env: { NODE_ENV: 'production' }
+      });
       await fs.writeFile(markerFile, new Date().toISOString());
     },
 
@@ -69,7 +89,13 @@ const targets = {
       return {
         name: 'app',
         command: process.execPath,
-        args: ['--experimental-json-modules', '--experimental-loader', '@educandu/node-jsx-loader', '--enable-source-maps', 'src/index.js'],
+        args: [
+          '--experimental-json-modules',
+          '--experimental-loader',
+          '@educandu/node-jsx-loader',
+          '--enable-source-maps',
+          'src/index.js'
+        ],
         cwd: this.dir
       };
     },

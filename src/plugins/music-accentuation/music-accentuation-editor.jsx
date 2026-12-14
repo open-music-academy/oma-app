@@ -107,7 +107,11 @@ export default function MusicAccentuationEditor({ content, onContentChanged }) {
           </RadioGroup>
         </FormItem>
         <FormItem label={t('colorScheme')} {...FORM_ITEM_LAYOUT}>
-          <RadioGroup className="MusicAccentuationEditor-radioGroup" value={colorScheme} onChange={handleColorSchemeChange}>
+          <RadioGroup
+            className="MusicAccentuationEditor-radioGroup"
+            value={colorScheme}
+            onChange={handleColorSchemeChange}
+          >
             {sortedColorSchemes.map(renderColorSchemeRadio)}
           </RadioGroup>
         </FormItem>
@@ -121,10 +125,7 @@ export default function MusicAccentuationEditor({ content, onContentChanged }) {
         <FormItem label={t('common:text')} {...FORM_ITEM_LAYOUT}>
           <MarkdownInput value={text} onChange={handleTextChange} />
         </FormItem>
-        <FormItem
-          label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </FormItem>
       </Form>

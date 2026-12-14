@@ -101,16 +101,13 @@ export default class SamlConfigService {
       };
 
       parser.onend = () => {
-        const result = !!entryPoint && !!certificates.length
-          ? { entryPoint, certificates }
-          : null;
+        const result = !!entryPoint && !!certificates.length ? { entryPoint, certificates } : null;
 
         resolve(result);
       };
 
       parser.write(xml).close();
     });
-
   }
 
   async resolveIdentityProviderMetadata() {

@@ -51,10 +51,7 @@ class UserAgentController {
   }
 
   registerPages(router) {
-    router.get(
-      `/${PAGE_NAME.browserNotSupported}`,
-      (req, res) => this.handleGetNotSupportedBrowserPage(req, res)
-    );
+    router.get(`/${PAGE_NAME.browserNotSupported}`, (req, res) => this.handleGetNotSupportedBrowserPage(req, res));
   }
 }
 

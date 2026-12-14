@@ -8,8 +8,12 @@ function IframeDisplay({ content }) {
       <iframe
         src={content.url}
         style={{ height: `${content.height}px` }}
-        className={classNames('Iframe-frame', { 'Iframe-frame--borderVisible': content.isBorderVisible }, `u-width-${content.width || 100}`)}
-        />
+        className={classNames(
+          'Iframe-frame',
+          { 'Iframe-frame--borderVisible': content.isBorderVisible },
+          `u-width-${content.width || 100}`
+        )}
+      />
     </div>
   );
 }

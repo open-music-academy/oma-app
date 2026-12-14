@@ -6,7 +6,17 @@ const docker = new Docker({ echo: false });
 export const DEFAULT_STARTUP_GRACE_PERIOD = isMac() ? 4000 : 2000;
 
 export class DockerContainer {
-  constructor({ name, image, portMappings = [], env = {}, netHost = false, ulimits = [], cmd = [], onFirstRun = noop, startupGracePeriod = DEFAULT_STARTUP_GRACE_PERIOD }) {
+  constructor({
+    name,
+    image,
+    portMappings = [],
+    env = {},
+    netHost = false,
+    ulimits = [],
+    cmd = [],
+    onFirstRun = noop,
+    startupGracePeriod = DEFAULT_STARTUP_GRACE_PERIOD
+  }) {
     this.name = name;
     this.image = image;
     this.portMappings = portMappings;

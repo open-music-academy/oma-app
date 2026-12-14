@@ -14,27 +14,39 @@ describe('catalog-info', () => {
 
   describe('redactContent', () => {
     it('redacts all unreachable resources', () => {
-      const result = sut.redactContent({
-        title: `We have a link here: <cdn://room-media/${currentRoomId}/my-file-1.pdf>`,
-        items: [
-          {
-            title: `Some title with [reachable link](cdn://room-media/${otherRoomId}/my-pdf.pdf)`,
-            link: { sourceUrl: `cdn://room-media/${otherRoomId}/my-pdf.pdf`, description: `[Click me](cdn://room-media/${otherRoomId}/my-pdf.pdf)` },
-            image: { sourceUrl: `cdn://room-media/${otherRoomId}/my-image.png` }
-          },
-          {
-            title: `Some title with [unreachable link](cdn://room-media/${currentRoomId}/my-pdf.pdf)`,
-            link: { sourceUrl: `cdn://room-media/${currentRoomId}/my-pdf.pdf`, description: `[Click me](cdn://room-media/${currentRoomId}/my-pdf.pdf)` },
-            image: { sourceUrl: `cdn://room-media/${currentRoomId}/my-image.png` }
-          }
-        ]
-      }, otherRoomId);
+      const result = sut.redactContent(
+        {
+          title: `We have a link here: <cdn://room-media/${currentRoomId}/my-file-1.pdf>`,
+          items: [
+            {
+              title: `Some title with [reachable link](cdn://room-media/${otherRoomId}/my-pdf.pdf)`,
+              link: {
+                sourceUrl: `cdn://room-media/${otherRoomId}/my-pdf.pdf`,
+                description: `[Click me](cdn://room-media/${otherRoomId}/my-pdf.pdf)`
+              },
+              image: { sourceUrl: `cdn://room-media/${otherRoomId}/my-image.png` }
+            },
+            {
+              title: `Some title with [unreachable link](cdn://room-media/${currentRoomId}/my-pdf.pdf)`,
+              link: {
+                sourceUrl: `cdn://room-media/${currentRoomId}/my-pdf.pdf`,
+                description: `[Click me](cdn://room-media/${currentRoomId}/my-pdf.pdf)`
+              },
+              image: { sourceUrl: `cdn://room-media/${currentRoomId}/my-image.png` }
+            }
+          ]
+        },
+        otherRoomId
+      );
       expect(result).toStrictEqual({
         title: 'We have a link here: <>',
         items: [
           {
             title: `Some title with [reachable link](cdn://room-media/${otherRoomId}/my-pdf.pdf)`,
-            link: { sourceUrl: `cdn://room-media/${otherRoomId}/my-pdf.pdf`, description: `[Click me](cdn://room-media/${otherRoomId}/my-pdf.pdf)` },
+            link: {
+              sourceUrl: `cdn://room-media/${otherRoomId}/my-pdf.pdf`,
+              description: `[Click me](cdn://room-media/${otherRoomId}/my-pdf.pdf)`
+            },
             image: { sourceUrl: `cdn://room-media/${otherRoomId}/my-image.png` }
           },
           {
@@ -74,7 +86,10 @@ describe('catalog-info', () => {
           },
           {
             title: 'Some title',
-            link: { sourceUrl: 'cdn://media-library/some-pdf-2.png', description: 'Some description with [link](cdn://media-library/some-pdf-3.png)' },
+            link: {
+              sourceUrl: 'cdn://media-library/some-pdf-2.png',
+              description: 'Some description with [link](cdn://media-library/some-pdf-3.png)'
+            },
             image: { sourceUrl: 'cdn://room-media/12345/some-image-5.png' }
           }
         ]

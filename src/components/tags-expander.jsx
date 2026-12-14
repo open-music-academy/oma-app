@@ -10,15 +10,19 @@ function TagsExpander({ tags, initialTagCount, small }) {
   const showExpander = tags.length > initialTagCount + 1;
   const tagClassName = small ? 'Tag Tag--small' : 'Tag';
   const componentClassName = small ? 'TagsExpander TagsExpander--small' : 'TagsExpander';
-  const expandLinkClassName = small ? 'TagsExpander-expandLink TagsExpander-expandLink--small' : 'TagsExpander-expandLink';
+  const expandLinkClassName = small
+    ? 'TagsExpander-expandLink TagsExpander-expandLink--small'
+    : 'TagsExpander-expandLink';
 
   return (
     <div className={componentClassName}>
-      {
-        tags
-          .filter((_tag, index) => isExpanded || !showExpander || index < initialTagCount)
-          .map(tag => <Tag className={tagClassName} key={tag}>{tag}</Tag>)
-      }
+      {tags
+        .filter((_tag, index) => isExpanded || !showExpander || index < initialTagCount)
+        .map(tag => (
+          <Tag className={tagClassName} key={tag}>
+            {tag}
+          </Tag>
+        ))}
 
       {!!showExpander && !!isExpanded && (
         <a className={expandLinkClassName} onClick={() => setIsExpanded(false)}>

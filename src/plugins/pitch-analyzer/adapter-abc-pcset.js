@@ -32,7 +32,7 @@ function abcNoteToPitchClass(note) {
     return null;
   }
   // Add the offset to the note and safely wrap the result back into the 0–11 range.
-  return ((NOTE_PC[letter] + offset) % 12 + 12) % 12;
+  return (((NOTE_PC[letter] + offset) % 12) + 12) % 12;
 }
 
 function nextPermutation(orderedSet) {
@@ -52,13 +52,18 @@ function getAllOrders(orderedSet) {
 
 function createInversion(orderedSet) {
   const biggest = orderedSet[orderedSet.length - 1];
-  return orderedSet.slice().reverse().map(x => biggest - x);
+  return orderedSet
+    .slice()
+    .reverse()
+    .map(x => biggest - x);
 }
 
 function getBestNormalOrder(selection) {
   return selection.slice().sort((a, b) => {
     for (let i = 0; i < a.length; i += 1) {
-      if (a[i] !== b[i]) { return a[i] - b[i]; }
+      if (a[i] !== b[i]) {
+        return a[i] - b[i];
+      }
     }
     return 0;
   })[0];
@@ -83,4 +88,4 @@ export default function lookupPcsetTable(abcSet = []) {
   const compact = allOrders.filter(x => x[x.length - 1] === minInterval);
   const candidates = compact.concat(compact.map(createInversion));
   return lookupPcSet(getBestNormalOrder(candidates));
-};
+}

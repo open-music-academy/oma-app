@@ -3,11 +3,15 @@ import { customAlphabet } from 'nanoid';
 
 const createUniqueId = customAlphabet('123456789abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ', 22);
 
-const validateKeysAreUnique = arrayToValidate => joi.attempt(
-  arrayToValidate,
-  joi.array().items(joi.object({ key: joi.string().required() })).unique('key'),
-  { abortEarly: false, convert: false, allowUnknown: true, noDefaults: true }
-);
+const validateKeysAreUnique = arrayToValidate =>
+  joi.attempt(
+    arrayToValidate,
+    joi
+      .array()
+      .items(joi.object({ key: joi.string().required() }))
+      .unique('key'),
+    { abortEarly: false, convert: false, allowUnknown: true, noDefaults: true }
+  );
 
 export default class Educandu_2023_11_23_01_fix_unique_keys_in_section_contents {
   constructor(db) {
@@ -112,7 +116,9 @@ export default class Educandu_2023_11_23_01_fix_unique_keys_in_section_contents 
     const totalMigratedDocumentCount = new Set(sectionsToFix.flatMap(stf => [...stf.affectedDocumentIds])).size;
     console.log(`Migrated ${totalMigratedDocumentCount} documents in collection '${collectionName}'`);
     for (const stf of sectionsToFix) {
-      console.log(`  * ${stf.affectedSectionKeys.size} '${stf.type}' sections in ${stf.affectedDocumentIds.size} documents`);
+      console.log(
+        `  * ${stf.affectedSectionKeys.size} '${stf.type}' sections in ${stf.affectedDocumentIds.size} documents`
+      );
     }
   }
 

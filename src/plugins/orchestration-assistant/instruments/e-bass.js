@@ -1,6 +1,6 @@
 import colors from '../colors.js';
 
-const electricbass = { 
+const electricbass = {
   id: 'oap-default-electricbass',
   name: 'electricbass',
   begin: 3,
@@ -30,7 +30,6 @@ The electric bass was developed in the mid-20th century. It has a solid wooden b
 **Construction:** Most electric basses have 20 or 21 frets, though many modern models offer 22, and some extended-range instruments go up to 24 frets.
 
 **Playing techniques:** various plucking techniques, especially the **slap technique** (striking, pulling, muting with the thumb of the plucking hand), and use of an **octaver** (octave doubling effect). Additional effects as listed for the *guitar* (in practice, electronic effects are rarely used or mostly reserved for solo playing). Highly agile.`
-
 };
 
 export default electricbass;

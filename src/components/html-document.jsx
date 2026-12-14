@@ -9,10 +9,13 @@ const parseElementDefinitions = memoizee(html => {
   return headElem.childNodes
     .filter(({ nodeName }) => !nodeName.startsWith('#'))
     .map(({ tagName, attrs }) => {
-      const attributes = attrs.reduce((accu, { name, value }) => ({
-        ...accu,
-        [kebabCaseToCamelCase(name)]: value
-      }), {});
+      const attributes = attrs.reduce(
+        (accu, { name, value }) => ({
+          ...accu,
+          [kebabCaseToCamelCase(name)]: value
+        }),
+        {}
+      );
 
       return { tagName, attributes };
     });
@@ -26,27 +29,36 @@ function HtmlDocument({ uiLanguage, title, content, styles, themeStylesData, scr
   });
 
   const styleElements = styles.map((style, index) => {
-    return style.href
-      ? (<link key={index.toString()} rel="stylesheet" href={style.href} />)
-      : (<style key={index.toString()} dangerouslySetInnerHTML={{ __html: style.content }} />);
+    return style.href ? (
+      <link key={index.toString()} rel="stylesheet" href={style.href} />
+    ) : (
+      <style key={index.toString()} dangerouslySetInnerHTML={{ __html: style.content }} />
+    );
   });
 
   const themeStyleElements = themeStylesData.map((styleData, index) => {
-    return <style key={`theme-${index}`} {...styleData.attributes} dangerouslySetInnerHTML={{ __html: styleData.content }} />;
+    return (
+      <style key={`theme-${index}`} {...styleData.attributes} dangerouslySetInnerHTML={{ __html: styleData.content }} />
+    );
   });
 
   const scriptElements = scripts.map((script, index) => {
-    return script.src
-      ? (<script key={index.toString()} type="module" src={script.src} />)
-      : (<script key={index.toString()} type="module" dangerouslySetInnerHTML={{ __html: script.content }} />);
+    return script.src ? (
+      <script key={index.toString()} type="module" src={script.src} />
+    ) : (
+      <script key={index.toString()} type="module" dangerouslySetInnerHTML={{ __html: script.content }} />
+    );
   });
 
   return (
     <html language={uiLanguage}>
       <head>
-        <title>{ title }</title>
+        <title>{title}</title>
         <meta charSet="utf-8" />
-        <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+        <meta
+          name="viewport"
+          content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0"
+        />
         {additionalHeadElements}
         {styleElements}
         {themeStyleElements}
@@ -64,10 +76,12 @@ HtmlDocument.propTypes = {
   content: PropTypes.string.isRequired,
   scripts: PropTypes.array,
   styles: PropTypes.array,
-  themeStylesData: PropTypes.arrayOf(PropTypes.shape({
-    attributes: PropTypes.object.isRequired,
-    content: PropTypes.string.isRequired
-  })).isRequired,
+  themeStylesData: PropTypes.arrayOf(
+    PropTypes.shape({
+      attributes: PropTypes.object.isRequired,
+      content: PropTypes.string.isRequired
+    })
+  ).isRequired,
   title: PropTypes.string.isRequired,
   uiLanguage: PropTypes.string.isRequired
 };

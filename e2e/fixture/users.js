@@ -13,15 +13,17 @@ const userDefinitions = [
   { key: 'outsider', displayName: 'E2E Outsider', role: 'user' }
 ];
 
-export const USERS = Object.fromEntries(userDefinitions.map(user => [
-  user.key,
-  {
-    ...user,
-    _id: fixtureId(`user-${user.key}`),
-    email: `${user.key.toLowerCase()}@e2e.test`,
-    password: `e2e-password-${user.key}`
-  }
-]));
+export const USERS = Object.fromEntries(
+  userDefinitions.map(user => [
+    user.key,
+    {
+      ...user,
+      _id: fixtureId(`user-${user.key}`),
+      email: `${user.key.toLowerCase()}@e2e.test`,
+      password: `e2e-password-${user.key}`
+    }
+  ])
+);
 
 // Users that get a storage plan, so they can upload files into rooms.
 export const USERS_WITH_STORAGE_PLAN = ['roomOwner', 'user', 'editor', 'admin'];

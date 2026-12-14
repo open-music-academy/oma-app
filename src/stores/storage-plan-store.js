@@ -39,7 +39,8 @@ class StoragePlanStore {
     const pipeline = [
       {
         $match: matchFilter
-      }, {
+      },
+      {
         $lookup: {
           from: 'users',
           localField: '_id',
@@ -51,11 +52,13 @@ class StoragePlanStore {
             }
           ]
         }
-      }, {
+      },
+      {
         $set: {
           assignedUserCount: { $sum: '$_tmpAssignedUserCountObject_.count' }
         }
-      }, {
+      },
+      {
         $unset: '_tmpAssignedUserCountObject_'
       }
     ];

@@ -1,6 +1,6 @@
 // Avalable voice model names
 const getAvailableModels = [
-  'cadence', 
+  'cadence',
   'halfCadence',
   'initialCadence',
   'ariaDiFiorenza',
@@ -19,7 +19,26 @@ const getAvailableModels = [
   'lowerFiveModulation'
 ];
 
-const standardKeys = ['E','C#m', 'A', 'F#m', 'D', 'Bm', 'G', 'Em', 'C', 'Am', 'F', 'Dm', 'Bb', 'Gm', 'Eb', 'Cm', 'Ab', 'Fm'];
+const standardKeys = [
+  'E',
+  'C#m',
+  'A',
+  'F#m',
+  'D',
+  'Bm',
+  'G',
+  'Em',
+  'C',
+  'Am',
+  'F',
+  'Dm',
+  'Bb',
+  'Gm',
+  'Eb',
+  'Cm',
+  'Ab',
+  'Fm'
+];
 
 // Model templates to create a voice model
 const templates = {
@@ -56,7 +75,7 @@ V:3 bass
       isFinal: [false, false],
       isVariation: [false, false],
       short: [false, false]
-    },
+    }
   },
   initialCadence: {
     key: '',
@@ -116,7 +135,7 @@ V:3 bass
 A,, z | B,, z C, z | F, z C, z | D, z E, z | A, z E, z |
 "_W. A. Mozart, Sinfonie A-Dur KV 201, 1. Satz, T. 92–99"F, z G, z | C [K:treble]z G, z | A, z B, z | [K:bass]E,/E,/E,/E,/ |`
     },
-    addProps: { 
+    addProps: {
       isBegin: [false, false],
       isFinal: [false, false],
       isDeceptiv: [false, false]
@@ -152,7 +171,7 @@ V:2 bass
       isBegin: [false, false]
     }
   },
-  circleOfFifths:  {
+  circleOfFifths: {
     key: '',
     name: 'circleOfFifths',
     modelKey: 'C',
@@ -177,7 +196,7 @@ E4- | E2 C2 D4- | D2 B,2 C4- | C2 A,2 B,4 | C2
 V:3 bass
 z2 C2 | F,4 z2 B,2 | E,4 z2 A,2 | D,4 z2 G,2- | G,2
 V:4 bass
-"_J. S. Bach, Präludium und Fuge C-Dur BWV 545, Fuge T. 96–100"z4 | z8 | z8 | z8 | C,,2`,
+"_J. S. Bach, Präludium und Fuge C-Dur BWV 545, Fuge T. 96–100"z4 | z8 | z8 | z8 | C,,2`
     },
     addProps: {
       partLengthValues: [4, 4, false],
@@ -186,7 +205,7 @@ V:4 bass
       endWithoutSuspension: [true, false]
     }
   },
-  circleOfFifthsUp:  {
+  circleOfFifthsUp: {
     key: '',
     name: 'circleOfFifthsUp',
     modelKey: 'C',
@@ -207,7 +226,7 @@ K:C
 V:1
 z Gce z Gce z Gcd z Bdg | z Adf z Adf z Ade z cea | z Bea z Beg |
 V:2 bass
-"_J. S. Bach, kleines Präludium C-Dur BWV 924, T. 1–3"C,4 E,4 G,4 G,,4 | D,4 F,4 A,4 A,,4 | E,4 E4 |`,
+"_J. S. Bach, kleines Präludium C-Dur BWV 924, T. 1–3"C,4 E,4 G,4 G,,4 | D,4 F,4 A,4 A,,4 | E,4 E4 |`
     },
     addProps: {
       partLengthValues: [4, 4, false],
@@ -352,7 +371,7 @@ D, z/ D3/2 | ^C3/2 =C3/2 | B,3/2 _B,3/2 | A,3/2-  A,,3/2 |  D,3/2- D,,3/2 |
       chromatic2: [false, false]
     }
   },
-  regola:  {
+  regola: {
     key: '',
     name: 'regola',
     modelKey: 'C',
@@ -378,13 +397,13 @@ V:3 bass
  E | x x/4 B,3/4 C3/2 B,/4A,/4 | B, B,- B,3/4 z/4 z/4 A,/G,/4 | z/ z/4 E,/4 A,/4B,/4E,/4F,/4 |
 V:4
  "_J. S. Bach, Allemande aus der Suite in A-Dur BWV 806, T. 4–6 (vereinfachte Partitur),"A,/4C/4F,/4G,/4 | A,/4F,/4^D,/4B,,/4 G, F,2 | E,- E,/4F,/4B,,/4C,/4 =D,/4B,,/4G,,/4E,,/4 C,/B,,/ | A,, x |
-`,
+`
     },
     addProps: {
       partLengthValues: [4, 4, false],
       partToBeginValues: [1, 4, false],
       isUpwards: [false, false],
-      isVariation: [false, false],
+      isVariation: [false, false]
     }
   },
   fiveSixConsecutive: {
@@ -596,9 +615,9 @@ C/B,/A,/G,/ F,/_G,/F,/E,/ | "_G. B- Pergolesi, Stabat Mater P77 (Anfang)"D,/C,/D
       syncopation: [false, false],
       endWithoutSuspension: [true, false]
     }
-  }  
+  }
 };
- 
+
 const ModelTemplates = {
   getModelTemplate: modelName => templates[modelName],
   getAvailableModels

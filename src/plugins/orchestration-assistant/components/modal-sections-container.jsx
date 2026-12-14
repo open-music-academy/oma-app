@@ -5,27 +5,28 @@ import { useTranslation } from 'react-i18next';
 import styles from '../styles-modal-dialog.js';
 import instrumentsProvider from '../instruments-provider.js';
 
-export default function ModalSectionsContainer({ 
-  modalSelections, 
-  onSelectionsChange, 
-  instrumentsSelection, 
-  customInstrumentsCache 
+export default function ModalSectionsContainer({
+  modalSelections,
+  onSelectionsChange,
+  instrumentsSelection,
+  customInstrumentsCache
 }) {
-
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
-  
-  // Plugin collections contains id-name-objects 
+
+  // Plugin collections contains id-name-objects
   const strings = instrumentsProvider.getModalSectionObjects('strings', instrumentsSelection);
   const winds = instrumentsProvider.getModalSectionObjects('winds', instrumentsSelection);
   const brass = instrumentsProvider.getModalSectionObjects('brass', instrumentsSelection);
   const other = instrumentsProvider.getModalSectionObjects('other', instrumentsSelection);
   const tutti = instrumentsProvider.getModalSectionObjects('tutti', instrumentsSelection); // change from 'default'
-  // Custom instruments as section objects 
-  const custom = customInstrumentsCache.map(item => { return { id: item.id, name: item.name }; });
+  // Custom instruments as section objects
+  const custom = customInstrumentsCache.map(item => {
+    return { id: item.id, name: item.name };
+  });
 
   const selectionSet = useMemo(() => new Set(modalSelections), [modalSelections]);
-  
-  // Method for checking security (filter undefied) 
+
+  // Method for checking security (filter undefied)
   const sectionIds = {
     tutti: tutti.map(item => item.id),
     strings: strings.map(item => item.id),
@@ -34,10 +35,10 @@ export default function ModalSectionsContainer({
     other: other.map(item => item.id),
     custom: custom.map(item => item.id)
   };
-  
+
   const onInstrumentToggle = (id, checked) => {
     const s = new Set(modalSelections);
-    if(checked) {
+    if (checked) {
       s.add(id);
     } else {
       s.delete(id);
@@ -48,12 +49,12 @@ export default function ModalSectionsContainer({
   const onSectionToggle = (sectionKey, checked) => {
     const ids = (sectionIds[sectionKey] || []).filter(Boolean);
     const s = new Set(modalSelections);
-    if (checked) { 
-      ids.forEach(id => s.add(id)); 
-    } else { 
-      ids.forEach(id => s.delete(id)); 
+    if (checked) {
+      ids.forEach(id => s.add(id));
+    } else {
+      ids.forEach(id => s.delete(id));
     }
-    onSelectionsChange(Array.from(s)); 
+    onSelectionsChange(Array.from(s));
   };
 
   const sectionState = key => {
@@ -66,24 +67,24 @@ export default function ModalSectionsContainer({
     return { checked, indeterminate };
   };
 
-  const tuttiState   = sectionState('tutti');
+  const tuttiState = sectionState('tutti');
   const stringsState = sectionState('strings');
-  const windsState   = sectionState('winds');
-  const brassState   = sectionState('brass');
-  const otherState   = sectionState('other');
-  const customState  = sectionState('custom');
+  const windsState = sectionState('winds');
+  const brassState = sectionState('brass');
+  const otherState = sectionState('other');
+  const customState = sectionState('custom');
 
   const renderSection = sec => {
     return sec.map(instrument => {
       return (
-        <Checkbox 
-          key={instrument.id} 
+        <Checkbox
+          key={instrument.id}
           checked={selectionSet.has(instrument.id)}
           onChange={e => onInstrumentToggle(instrument.id, e.target.checked)}
-          >
+        >
           {t(instrument.name)}
         </Checkbox>
-      ); 
+      );
     });
   };
 
@@ -95,7 +96,7 @@ export default function ModalSectionsContainer({
             checked={tuttiState.checked}
             indeterminate={tuttiState.indeterminate}
             onChange={e => onSectionToggle('tutti', e.target.checked)}
-            >
+          >
             {t('tutti')}
           </Checkbox>
         </div>
@@ -106,7 +107,7 @@ export default function ModalSectionsContainer({
             checked={stringsState.checked}
             indeterminate={stringsState.indeterminate}
             onChange={e => onSectionToggle('strings', e.target.checked)}
-            >
+          >
             {t('strings')}
           </Checkbox>
         </div>
@@ -115,7 +116,7 @@ export default function ModalSectionsContainer({
             checked={windsState.checked}
             indeterminate={windsState.indeterminate}
             onChange={e => onSectionToggle('winds', e.target.checked)}
-            >
+          >
             {t('winds')}
           </Checkbox>
         </div>
@@ -124,7 +125,7 @@ export default function ModalSectionsContainer({
             checked={brassState.checked}
             indeterminate={brassState.indeterminate}
             onChange={e => onSectionToggle('brass', e.target.checked)}
-            >
+          >
             {t('brass')}
           </Checkbox>
         </div>
@@ -133,20 +134,20 @@ export default function ModalSectionsContainer({
             checked={otherState.checked}
             indeterminate={otherState.indeterminate}
             onChange={e => onSectionToggle('other', e.target.checked)}
-            >
+          >
             {t('other')}
           </Checkbox>
         </div>
         {sectionIds.custom.length > 0 && (
-        <div style={styles.section}>
-          <Checkbox
-            checked={customState.checked}
-            indeterminate={customState.indeterminate}
-            onChange={e => onSectionToggle('custom', e.target.checked)}
+          <div style={styles.section}>
+            <Checkbox
+              checked={customState.checked}
+              indeterminate={customState.indeterminate}
+              onChange={e => onSectionToggle('custom', e.target.checked)}
             >
-            {t('custom')}
-          </Checkbox>
-        </div>
+              {t('custom')}
+            </Checkbox>
+          </div>
         )}
       </div>
       <div style={styles.sectionContainer}>
@@ -154,10 +155,8 @@ export default function ModalSectionsContainer({
         <div style={styles.section}>{renderSection(winds)}</div>
         <div style={styles.section}>{renderSection(brass)}</div>
         <div style={styles.section}>{renderSection(other)}</div>
-        {sectionIds.custom.length > 0 
-          ? <div style={styles.section}>{renderSection(custom)}</div>
-          : null}
-      </div>      
+        {sectionIds.custom.length > 0 ? <div style={styles.section}>{renderSection(custom)}</div> : null}
+      </div>
     </div>
   );
 }

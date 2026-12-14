@@ -21,15 +21,19 @@ const tracksCanBeConsideredEqual = (config1, config2) => {
     return config1 === config2;
   }
 
-  return config1.tracks.length === config2.tracks.length
+  return (
+    config1.tracks.length === config2.tracks.length
     && config1.tracks.every((track1, index) => {
       const track2 = config2.tracks[index];
-      return track1.customProps.key === track2.customProps.key
+      return (
+        track1.customProps.key === track2.customProps.key
         && track1.sourceUrl === track2.sourceUrl
         && track1.playbackRange[0] === track2.playbackRange[0]
         && track1.playbackRange[1] === track2.playbackRange[1]
-        && deepEqual(track1.customProps, track2.customProps);
-    });
+        && deepEqual(track1.customProps, track2.customProps)
+      );
+    })
+  );
 };
 
 const adjustPlayerGainValues = (oldPlayer, newPlayerConfiguration) => {
@@ -39,13 +43,7 @@ const adjustPlayerGainValues = (oldPlayer, newPlayerConfiguration) => {
   }
 };
 
-const createPlayerConfiguration = ({
-  sources,
-  mixVolume,
-  trackVolumes,
-  mediaDownloader,
-  audioContextProvider
-}) => {
+const createPlayerConfiguration = ({ sources, mixVolume, trackVolumes, mediaDownloader, audioContextProvider }) => {
   return {
     trackConfiguration: {
       tracks: sources.map((source, sourceIndex) => ({
@@ -95,18 +93,21 @@ function PreciseMultitrackMediaPlayer({
     currentPlayer.gainParams = { ...currentPlayer.gainParams, gain: newVolume };
   };
 
-  const handlePlayerStateChanged = useCallback(newState => {
-    if (newState === STATE.initialized && wasCurrentPlayerLoadClicked.current) {
-      currentPlayerRef.current.load();
-    }
+  const handlePlayerStateChanged = useCallback(
+    newState => {
+      if (newState === STATE.initialized && wasCurrentPlayerLoadClicked.current) {
+        currentPlayerRef.current.load();
+      }
 
-    if (newState === STATE.faulted) {
-      const error = currentPlayerRef.current.error;
-      handleError({ message: error.message, error, logger, t });
-    }
+      if (newState === STATE.faulted) {
+        const error = currentPlayerRef.current.error;
+        handleError({ message: error.message, error, logger, t });
+      }
 
-    setSemaphore(oldValue => oldValue + 1);
-  }, [t]);
+      setSemaphore(oldValue => oldValue + 1);
+    },
+    [t]
+  );
 
   const handlePlayerPlayStateChanged = useCallback(() => {
     setSemaphore(oldValue => oldValue + 1);
@@ -124,13 +125,15 @@ function PreciseMultitrackMediaPlayer({
     setTrackVolumes(volumePresets[appliedSelectedVolumePresetIndex].tracks);
   }, [appliedSelectedVolumePresetIndex, volumePresets]);
 
-  const [playerConfiguration, setPlayerConfiguration] = useState(createPlayerConfiguration({
-    sources,
-    mixVolume,
-    trackVolumes,
-    mediaDownloader,
-    audioContextProvider
-  }));
+  const [playerConfiguration, setPlayerConfiguration] = useState(
+    createPlayerConfiguration({
+      sources,
+      mixVolume,
+      trackVolumes,
+      mediaDownloader,
+      audioContextProvider
+    })
+  );
 
   useEffect(() => {
     const newPlayerConfig = createPlayerConfiguration({
@@ -165,7 +168,6 @@ function PreciseMultitrackMediaPlayer({
     });
 
     wasCurrentPlayerLoadClicked.current = false;
-
   }, [playerConfiguration, handlePlayerPlayStateChanged, handlePlayerPositionChanged, handlePlayerStateChanged]);
 
   useOnComponentUnmount(() => {
@@ -227,14 +229,15 @@ function PreciseMultitrackMediaPlayer({
           title={t('common:cannotPlayMediaEmptyStateTitle')}
           subtitle={t('emptyStateSubtitle')}
           status={EMPTY_STATE_STATUS.error}
-          />
+        />
       </div>
     );
   }
 
-  const mediaPlayerControlsState = currentPlayer?.playState === PLAY_STATE.started
-    ? MEDIA_PLAYER_CONTROLS_STATE.playing
-    : MEDIA_PLAYER_CONTROLS_STATE.paused;
+  const mediaPlayerControlsState =
+    currentPlayer?.playState === PLAY_STATE.started
+      ? MEDIA_PLAYER_CONTROLS_STATE.playing
+      : MEDIA_PLAYER_CONTROLS_STATE.paused;
 
   const loopMedia = currentPlayer?.loop || false;
   const durationInMilliseconds = (currentPlayer?.duration || 0) * 1000;
@@ -248,7 +251,7 @@ function PreciseMultitrackMediaPlayer({
         durationInMilliseconds={durationInMilliseconds}
         playedMilliseconds={playedMilliseconds}
         onSeek={handleSeek}
-        />
+      />
       <MediaPlayerControls
         allowLoop={allowLoop}
         volume={mixVolume}
@@ -260,7 +263,7 @@ function PreciseMultitrackMediaPlayer({
         onPlayClick={handlePlayClick}
         onPauseClick={handlePauseClick}
         onLoopMediaChange={handleLoopMediaChange}
-        />
+      />
       {!!showTrackMixer && trackStates.length > 1 && (
         <div className="MultitrackMediaPlayer-trackMixerDisplay">
           <TrackMixerDisplay
@@ -270,7 +273,7 @@ function PreciseMultitrackMediaPlayer({
             selectedVolumePresetIndex={appliedSelectedVolumePresetIndex}
             onVolumesChange={handleVolumesChange}
             onSelectedVolumePresetIndexChange={handleSelectedVolumePresetIndexChange}
-            />
+          />
         </div>
       )}
       {overlayStates.includes(currentPlayer?.state) && (
@@ -281,7 +284,7 @@ function PreciseMultitrackMediaPlayer({
             icon={<LoadMusicIcon />}
             loading={currentPlayer?.state === STATE.loading}
             onClick={handleLoadClick}
-            >
+          >
             {t('loadButtonText')}
           </Button>
         </div>
@@ -295,16 +298,20 @@ PreciseMultitrackMediaPlayer.propTypes = {
   initialVolume: PropTypes.number,
   selectedVolumePresetIndex: PropTypes.number,
   showTrackMixer: PropTypes.bool,
-  sources: PropTypes.arrayOf(PropTypes.shape({
-    key: PropTypes.string,
-    name: PropTypes.string,
-    sourceUrl: PropTypes.string,
-    playbackRange: PropTypes.arrayOf(PropTypes.number)
-  })).isRequired,
-  volumePresets: PropTypes.arrayOf(PropTypes.shape({
-    name: PropTypes.string,
-    tracks: PropTypes.arrayOf(PropTypes.number)
-  })).isRequired
+  sources: PropTypes.arrayOf(
+    PropTypes.shape({
+      key: PropTypes.string,
+      name: PropTypes.string,
+      sourceUrl: PropTypes.string,
+      playbackRange: PropTypes.arrayOf(PropTypes.number)
+    })
+  ).isRequired,
+  volumePresets: PropTypes.arrayOf(
+    PropTypes.shape({
+      name: PropTypes.string,
+      tracks: PropTypes.arrayOf(PropTypes.number)
+    })
+  ).isRequired
 };
 
 PreciseMultitrackMediaPlayer.defaultProps = {

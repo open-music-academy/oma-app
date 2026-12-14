@@ -110,7 +110,9 @@ export default function PitchAnalyzerEditor({ content, onContentChanged }) {
   const handleChordMapFile = async event => {
     const { target } = event;
     const file = target.files?.[0];
-    if (!file) { return; }
+    if (!file) {
+      return;
+    }
     try {
       const text = await file.text();
       const parsed = JSON.parse(text);
@@ -146,11 +148,7 @@ export default function PitchAnalyzerEditor({ content, onContentChanged }) {
 
         {taskMode === TASK_MODE.abcCode && (
           <FormItem label={t('taskAbcCode')} {...FORM_ITEM_LAYOUT_VERTICAL}>
-            <AbcInput
-              debounced
-              value={taskAbcCode}
-              onChange={handleTaskAbcCodeChange}
-              />
+            <AbcInput debounced value={taskAbcCode} onChange={handleTaskAbcCodeChange} />
           </FormItem>
         )}
 
@@ -160,7 +158,7 @@ export default function PitchAnalyzerEditor({ content, onContentChanged }) {
               value={taskImage.sourceUrl}
               onChange={handleTaskImageSourceUrlChange}
               allowedSourceTypes={ensureIsExcluded(Object.values(SOURCE_TYPE), SOURCE_TYPE.youtube)}
-              />
+            />
           </FormItem>
         )}
 
@@ -171,28 +169,25 @@ export default function PitchAnalyzerEditor({ content, onContentChanged }) {
               value={taskImage.copyrightNotice}
               sourceUrl={taskImage.sourceUrl}
               onChange={handleTaskImageCopyrightNoticeChange}
-              />
+            />
           </FormItem>
         )}
 
         {taskMode !== TASK_MODE.none && (
-        <FormItem label={t('taskAudioType')} {...FORM_ITEM_LAYOUT}>
-          <RadioGroup value={taskAudioType} onChange={handleTaskAudioTypeChange}>
-            <RadioButton value={TASK_AUDIO_TYPE.none}>{t('taskAudioTypeNone')}</RadioButton>
-            {taskMode === TASK_MODE.abcCode && (
-            <RadioButton value={TASK_AUDIO_TYPE.abcPlayer}>{t('taskAudioTypeAbcPlayer')}</RadioButton>
-            )}
-            <RadioButton value={TASK_AUDIO_TYPE.urlAudio}>{t('taskAudioTypeUrlAudio')}</RadioButton>
-          </RadioGroup>
-        </FormItem>
+          <FormItem label={t('taskAudioType')} {...FORM_ITEM_LAYOUT}>
+            <RadioGroup value={taskAudioType} onChange={handleTaskAudioTypeChange}>
+              <RadioButton value={TASK_AUDIO_TYPE.none}>{t('taskAudioTypeNone')}</RadioButton>
+              {taskMode === TASK_MODE.abcCode && (
+                <RadioButton value={TASK_AUDIO_TYPE.abcPlayer}>{t('taskAudioTypeAbcPlayer')}</RadioButton>
+              )}
+              <RadioButton value={TASK_AUDIO_TYPE.urlAudio}>{t('taskAudioTypeUrlAudio')}</RadioButton>
+            </RadioGroup>
+          </FormItem>
         )}
 
         {taskMode !== TASK_MODE.none && taskAudioType === TASK_AUDIO_TYPE.urlAudio && (
           <FormItem label={t('taskAudioSourceUrl')} {...FORM_ITEM_LAYOUT}>
-            <UrlInput
-              value={taskAudioSourceUrl}
-              onChange={handleTaskAudioSourceUrlChange}
-              />
+            <UrlInput value={taskAudioSourceUrl} onChange={handleTaskAudioSourceUrlChange} />
           </FormItem>
         )}
 
@@ -202,9 +197,7 @@ export default function PitchAnalyzerEditor({ content, onContentChanged }) {
               {t('chordMapUploadLabel')}
             </Button>
             {!!chordMap && (
-              <Text type="secondary">
-                {t('chordMapEntriesCount', { count: Object.keys(chordMap).length })}
-              </Text>
+              <Text type="secondary">{t('chordMapEntriesCount', { count: Object.keys(chordMap).length })}</Text>
             )}
             {!!chordMap && (
               <Button size="small" danger onClick={handleChordMapClear}>
@@ -218,17 +211,14 @@ export default function PitchAnalyzerEditor({ content, onContentChanged }) {
             accept=".json"
             style={{ display: 'none' }}
             onChange={handleChordMapFile}
-            />
+          />
         </FormItem>
 
         <FormItem label={t('taskDescription')} {...FORM_ITEM_LAYOUT}>
           <MarkdownInput value={taskDescription} onChange={handleTaskDescriptionChange} renderAnchors />
         </FormItem>
 
-        <FormItem
-          label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </FormItem>
       </Form>

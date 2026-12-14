@@ -21,17 +21,8 @@ function HomepageTrustFooter() {
     const logoUrl = getAccessibleUrl({ url: item.logoUrl, cdnRootUrl: clientConfig.cdnRootUrl });
 
     return (
-      <a
-        key={index}
-        className="HomepageTrustFooter-logo"
-        href={item.institutionUrl}
-        target="_blank"
-        rel="noreferrer"
-        >
-        <div
-          className="HomepageTrustFooter-logoImage"
-          style={{ backgroundImage: cssUrl(logoUrl) }}
-          />
+      <a key={index} className="HomepageTrustFooter-logo" href={item.institutionUrl} target="_blank" rel="noreferrer">
+        <div className="HomepageTrustFooter-logoImage" style={{ backgroundImage: cssUrl(logoUrl) }} />
       </a>
     );
   };
@@ -39,9 +30,7 @@ function HomepageTrustFooter() {
   return (
     <div className="HomepageTrustFooter">
       {t('supportedBy')}
-      <div className="HomepageTrustFooter-content">
-        {homepageTrustLogos.map(renderTrustLogo)}
-      </div>
+      <div className="HomepageTrustFooter-content">{homepageTrustLogos.map(renderTrustLogo)}</div>
     </div>
   );
 }

@@ -19,31 +19,35 @@ const processImageSection = ({ content }) => {
   return urls;
 };
 
-const processVideoSection = ({ content }) => content?.sourceType === INTERNAL_URL_TYPE ? [content.sourceUrl] : [];
+const processVideoSection = ({ content }) => (content?.sourceType === INTERNAL_URL_TYPE ? [content.sourceUrl] : []);
 
 const processImageTilesSection = ({ content }) => {
-  return content?.tiles?.reduce((acc, tile) => {
-    if (tile.image?.type === INTERNAL_URL_TYPE) {
-      acc.push(tile.image.url);
-    }
+  return (
+    content?.tiles?.reduce((acc, tile) => {
+      if (tile.image?.type === INTERNAL_URL_TYPE) {
+        acc.push(tile.image.url);
+      }
 
-    return acc;
-  }, []) || [];
+      return acc;
+    }, []) || []
+  );
 };
 
 const processEarTrainingSection = ({ content }) => {
-  return content?.tests?.reduce((acc, test) => {
-    if (test.sound?.type === INTERNAL_URL_TYPE) {
-      acc.push(test.sound.url);
-    }
+  return (
+    content?.tests?.reduce((acc, test) => {
+      if (test.sound?.type === INTERNAL_URL_TYPE) {
+        acc.push(test.sound.url);
+      }
 
-    return acc;
-  }, []) || [];
+      return acc;
+    }, []) || []
+  );
 };
 
-const processAnavisSection = ({ content }) => content?.media?.type === INTERNAL_URL_TYPE ? [content.media.url] : [];
+const processAnavisSection = ({ content }) => (content?.media?.type === INTERNAL_URL_TYPE ? [content.media.url] : []);
 
-const processAudioSection = ({ content }) => content?.type === INTERNAL_URL_TYPE ? [content.url] : [];
+const processAudioSection = ({ content }) => (content?.type === INTERNAL_URL_TYPE ? [content.url] : []);
 
 const processMarkdownSection = ({ content }) => {
   if (!content) {
@@ -54,26 +58,27 @@ const processMarkdownSection = ({ content }) => {
   return matches || [];
 };
 
-export const aggregateSectionUrls = sections => sections.reduce((acc, section) => {
-  switch (section.type) {
-    case 'image':
-      return [...acc, ...processImageSection(section)];
-    case 'video':
-      return [...acc, ...processVideoSection(section)];
-    case 'image-tiles':
-      return [...acc, ...processImageTilesSection(section)];
-    case 'ear-training':
-      return [...acc, ...processEarTrainingSection(section)];
-    case 'anavis':
-      return [...acc, ...processAnavisSection(section)];
-    case 'audio':
-      return [...acc, ...processAudioSection(section)];
-    case 'markdown':
-      return [...acc, ...processMarkdownSection(section)];
-    default:
-      throw new Error('Unsupported type');
-  }
-}, []);
+export const aggregateSectionUrls = sections =>
+  sections.reduce((acc, section) => {
+    switch (section.type) {
+      case 'image':
+        return [...acc, ...processImageSection(section)];
+      case 'video':
+        return [...acc, ...processVideoSection(section)];
+      case 'image-tiles':
+        return [...acc, ...processImageTilesSection(section)];
+      case 'ear-training':
+        return [...acc, ...processEarTrainingSection(section)];
+      case 'anavis':
+        return [...acc, ...processAnavisSection(section)];
+      case 'audio':
+        return [...acc, ...processAudioSection(section)];
+      case 'markdown':
+        return [...acc, ...processMarkdownSection(section)];
+      default:
+        throw new Error('Unsupported type');
+    }
+  }, []);
 
 async function updateAll(collection, query, updateFn) {
   const cursor = collection.find(query);

@@ -37,7 +37,7 @@ function StepSlider({ min, max, step, marksStep, labelsStep, formatter, ...slide
       marks={marks}
       className="StepSlider"
       tooltip={{ formatter: actualFormatter }}
-      />
+    />
   );
 }
 

@@ -10,17 +10,24 @@ const allValuesIndexByValueMap = new Map(allValues.map((value, index) => [value,
 
 function ExtendedAspectRatioPicker({ value, onChange, ...sliderProps }) {
   const sliderMarks = useMemo(() => {
-    return Object.fromEntries(allValues.map((val, index) => {
-      const isFirstOrLast = index === 0 || index === allValues.length - 1;
-      const isSpecial = val === EXTENDED_ASPECT_RATIO.sixteenToNine || val === EXTENDED_ASPECT_RATIO.fourToThree;
-      const classes = classNames({
-        'ExtendedAspectRatioPicker-mark': true,
-        'ExtendedAspectRatioPicker-mark--special': isSpecial,
-        'ExtendedAspectRatioPicker-mark--firstOrLast': isFirstOrLast
-      });
+    return Object.fromEntries(
+      allValues.map((val, index) => {
+        const isFirstOrLast = index === 0 || index === allValues.length - 1;
+        const isSpecial = val === EXTENDED_ASPECT_RATIO.sixteenToNine || val === EXTENDED_ASPECT_RATIO.fourToThree;
+        const classes = classNames({
+          'ExtendedAspectRatioPicker-mark': true,
+          'ExtendedAspectRatioPicker-mark--special': isSpecial,
+          'ExtendedAspectRatioPicker-mark--firstOrLast': isFirstOrLast
+        });
 
-      return [index, <span key={index} className={classes}>{val}</span>];
-    }));
+        return [
+          index,
+          <span key={index} className={classes}>
+            {val}
+          </span>
+        ];
+      })
+    );
   }, []);
 
   const sliderTooltipFormatter = index => {
@@ -34,7 +41,7 @@ function ExtendedAspectRatioPicker({ value, onChange, ...sliderProps }) {
           <div
             style={{ width: `${width}%`, height: `${height}%` }}
             className="ExtendedAspectRatioPicker-toolTipExample"
-            />
+          />
         </div>
         <div className="ExtendedAspectRatioPicker-toolTipLabel">{val}</div>
       </div>
@@ -56,7 +63,7 @@ function ExtendedAspectRatioPicker({ value, onChange, ...sliderProps }) {
       className="ExtendedAspectRatioPicker"
       tooltip={{ formatter: sliderTooltipFormatter }}
       onChange={handleValueInfoIndexChange}
-      />
+    />
   );
 }
 

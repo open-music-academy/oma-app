@@ -30,8 +30,8 @@ function PageTemplate({ children, fullScreen, focusHeader, contentHeader, alerts
         type={alert.type}
         message={alert.message}
         closable={alert.closable || false}
-        onClose={alert.onClose || (() => { })}
-        />
+        onClose={alert.onClose || (() => {})}
+      />
     );
   };
 
@@ -41,11 +41,7 @@ function PageTemplate({ children, fullScreen, focusHeader, contentHeader, alerts
       <main className={contentAreaClasses}>
         {contentHeader}
         <div className={contentClasses} ref={contentRef}>
-          {!!alerts?.length && (
-            <div className="PageTemplate-contentAlerts">
-              {alerts.map(renderAlert)}
-            </div>
-          )}
+          {!!alerts?.length && <div className="PageTemplate-contentAlerts">{alerts.map(renderAlert)}</div>}
           {children}
         </div>
       </main>
@@ -56,11 +52,13 @@ function PageTemplate({ children, fullScreen, focusHeader, contentHeader, alerts
 }
 
 PageTemplate.propTypes = {
-  alerts: PropTypes.arrayOf(PropTypes.shape({
-    message: PropTypes.node.isRequired,
-    closable: PropTypes.bool,
-    onClose: PropTypes.func
-  })),
+  alerts: PropTypes.arrayOf(
+    PropTypes.shape({
+      message: PropTypes.node.isRequired,
+      closable: PropTypes.bool,
+      onClose: PropTypes.func
+    })
+  ),
   children: PropTypes.node,
   fullScreen: PropTypes.bool,
   focusHeader: PropTypes.node,

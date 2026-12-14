@@ -52,7 +52,11 @@ describe('document-input-service', () => {
 
     const storagePlan = { _id: uniqueId.create(), name: 'test-plan', maxBytes: 10000 };
     await storagePlanStore.saveStoragePlan(storagePlan);
-    roomOwnerUser = await createTestUser(container, { email: 'room_owner_user@test.com', role: ROLE.user, storage: { planId: storagePlan._id, usedBytes: 0, reminders: [] } });
+    roomOwnerUser = await createTestUser(container, {
+      email: 'room_owner_user@test.com',
+      role: ROLE.user,
+      storage: { planId: storagePlan._id, usedBytes: 0, reminders: [] }
+    });
     inputtingUser = await createTestUser(container, { email: 'inputting_user@test.com', role: ROLE.user });
     nonInputtingUser = await createTestUser(container, { email: 'non_inputting_user@test.com', role: ROLE.user });
   });
@@ -73,18 +77,15 @@ describe('document-input-service', () => {
     let documentInput;
 
     beforeEach(async () => {
-      room = await createTestRoom(
-        container,
-        {
-          isCollaborative: true,
-          ownedBy: roomOwnerUser._id,
-          createdBy: roomOwnerUser._id,
-          members: [
-            { userId: inputtingUser._id, joinedOn: now },
-            { userId: nonInputtingUser._id, joinedOn: now }
-          ]
-        }
-      );
+      room = await createTestRoom(container, {
+        isCollaborative: true,
+        ownedBy: roomOwnerUser._id,
+        createdBy: roomOwnerUser._id,
+        members: [
+          { userId: inputtingUser._id, joinedOn: now },
+          { userId: nonInputtingUser._id, joinedOn: now }
+        ]
+      });
       document = await createTestDocument(container, roomOwnerUser, {
         roomId: room._id,
         roomContext: { draft: false, inputSubmittingDisabled: false },
@@ -99,7 +100,9 @@ describe('document-input-service', () => {
 
     describe('when the document input does not exist', () => {
       it('should throw NotFound', async () => {
-        await expect(() => sut.getDocumentInputById({ documentInputId: uniqueId.create(), user: inputtingUser })).rejects.toThrow(NotFound);
+        await expect(() =>
+          sut.getDocumentInputById({ documentInputId: uniqueId.create(), user: inputtingUser })
+        ).rejects.toThrow(NotFound);
       });
     });
 
@@ -109,7 +112,9 @@ describe('document-input-service', () => {
       });
 
       it('should throw NotFound', async () => {
-        await expect(() => sut.getDocumentInputById({ documentInputId: documentInput._id, user: inputtingUser })).rejects.toThrow(NotFound);
+        await expect(() =>
+          sut.getDocumentInputById({ documentInputId: documentInput._id, user: inputtingUser })
+        ).rejects.toThrow(NotFound);
       });
     });
 
@@ -158,7 +163,9 @@ describe('document-input-service', () => {
       });
 
       it('should throw Forbidden', async () => {
-        await expect(() => sut.getDocumentInputById({ documentInputId: documentInput._id, user: nonInputtingUser })).rejects.toThrow(Forbidden);
+        await expect(() =>
+          sut.getDocumentInputById({ documentInputId: documentInput._id, user: nonInputtingUser })
+        ).rejects.toThrow(Forbidden);
       });
     });
 
@@ -189,18 +196,15 @@ describe('document-input-service', () => {
     let document;
 
     beforeEach(async () => {
-      room = await createTestRoom(
-        container,
-        {
-          isCollaborative: true,
-          ownedBy: roomOwnerUser._id,
-          createdBy: roomOwnerUser._id,
-          members: [
-            { userId: inputtingUser._id, joinedOn: now },
-            { userId: nonInputtingUser._id, joinedOn: now }
-          ]
-        }
-      );
+      room = await createTestRoom(container, {
+        isCollaborative: true,
+        ownedBy: roomOwnerUser._id,
+        createdBy: roomOwnerUser._id,
+        members: [
+          { userId: inputtingUser._id, joinedOn: now },
+          { userId: nonInputtingUser._id, joinedOn: now }
+        ]
+      });
       document = await createTestDocument(container, roomOwnerUser, {
         roomId: room._id,
         roomContext: { draft: false, inputSubmittingDisabled: false },
@@ -214,13 +218,15 @@ describe('document-input-service', () => {
       });
 
       it('should throw NotFound', async () => {
-        await expect(() => sut.createDocumentInput({
-          documentId: document._id,
-          documentRevisionId: document.revision,
-          sections: {},
-          files: [],
-          user: inputtingUser
-        })).rejects.toThrow(NotFound);
+        await expect(() =>
+          sut.createDocumentInput({
+            documentId: document._id,
+            documentRevisionId: document.revision,
+            sections: {},
+            files: [],
+            user: inputtingUser
+          })
+        ).rejects.toThrow(NotFound);
       });
     });
 
@@ -234,13 +240,15 @@ describe('document-input-service', () => {
       });
 
       it('should throw BadRequest', async () => {
-        await expect(() => sut.createDocumentInput({
-          documentId: document._id,
-          documentRevisionId: otherDocument.revision,
-          sections: {},
-          files: [],
-          user: inputtingUser
-        })).rejects.toThrow(BadRequest);
+        await expect(() =>
+          sut.createDocumentInput({
+            documentId: document._id,
+            documentRevisionId: otherDocument.revision,
+            sections: {},
+            files: [],
+            user: inputtingUser
+          })
+        ).rejects.toThrow(BadRequest);
       });
     });
 
@@ -261,13 +269,15 @@ describe('document-input-service', () => {
       });
 
       it('should throw BadRequest', async () => {
-        await expect(() => sut.createDocumentInput({
-          documentId: updatedDocument._id,
-          documentRevisionId: updatedDocument.revision,
-          sections: {},
-          files: [],
-          user: inputtingUser
-        })).rejects.toThrow(BadRequest);
+        await expect(() =>
+          sut.createDocumentInput({
+            documentId: updatedDocument._id,
+            documentRevisionId: updatedDocument.revision,
+            sections: {},
+            files: [],
+            user: inputtingUser
+          })
+        ).rejects.toThrow(BadRequest);
       });
     });
 
@@ -281,13 +291,15 @@ describe('document-input-service', () => {
       });
 
       it('should throw BadRequest', async () => {
-        await expect(() => sut.createDocumentInput({
-          documentId: publicDocument._id,
-          documentRevisionId: publicDocument.revision,
-          sections: {},
-          files: [],
-          user: inputtingUser
-        })).rejects.toThrow(BadRequest);
+        await expect(() =>
+          sut.createDocumentInput({
+            documentId: publicDocument._id,
+            documentRevisionId: publicDocument.revision,
+            sections: {},
+            files: [],
+            user: inputtingUser
+          })
+        ).rejects.toThrow(BadRequest);
       });
     });
 
@@ -328,17 +340,14 @@ describe('document-input-service', () => {
     beforeEach(async () => {
       const textFieldInfo = container.get(TextFieldInfo);
       sectionKey = 'SAQVpmre63mCHqeCUiEbNR';
-      room = await createTestRoom(
-        container,
-        {
-          isCollaborative: true,
-          ownedBy: roomOwnerUser._id,
-          members: [
-            { userId: inputtingUser._id, joinedOn: now },
-            { userId: nonInputtingUser._id, joinedOn: now }
-          ]
-        }
-      );
+      room = await createTestRoom(container, {
+        isCollaborative: true,
+        ownedBy: roomOwnerUser._id,
+        members: [
+          { userId: inputtingUser._id, joinedOn: now },
+          { userId: nonInputtingUser._id, joinedOn: now }
+        ]
+      });
       document = await createTestDocument(container, roomOwnerUser, {
         roomId: room._id,
         roomContext: { draft: false, inputSubmittingDisabled: false },
@@ -370,23 +379,27 @@ describe('document-input-service', () => {
       });
 
       it('should throw NotFound', async () => {
-        await expect(() => sut.createDocumentInputSectionComment({
-          documentInputId: documentInput._id,
-          sectionKey,
-          text: 'First comment',
-          user: inputtingUser
-        })).rejects.toThrow(NotFound);
+        await expect(() =>
+          sut.createDocumentInputSectionComment({
+            documentInputId: documentInput._id,
+            sectionKey,
+            text: 'First comment',
+            user: inputtingUser
+          })
+        ).rejects.toThrow(NotFound);
       });
     });
 
     describe('when the section key does not exist', () => {
       it('should throw BadRequest', async () => {
-        await expect(() => sut.createDocumentInputSectionComment({
-          documentInputId: documentInput._id,
-          sectionKey: 'sectionKey-x',
-          text: 'First comment',
-          user: inputtingUser
-        })).rejects.toThrow(BadRequest);
+        await expect(() =>
+          sut.createDocumentInputSectionComment({
+            documentInputId: documentInput._id,
+            sectionKey: 'sectionKey-x',
+            text: 'First comment',
+            user: inputtingUser
+          })
+        ).rejects.toThrow(BadRequest);
       });
     });
 
@@ -396,12 +409,14 @@ describe('document-input-service', () => {
       });
 
       it('should throw Forbidden', async () => {
-        await expect(() => sut.createDocumentInputSectionComment({
-          documentInputId: documentInput._id,
-          sectionKey,
-          text: 'First comment',
-          user: nonInputtingUser
-        })).rejects.toThrow(Forbidden);
+        await expect(() =>
+          sut.createDocumentInputSectionComment({
+            documentInputId: documentInput._id,
+            sectionKey,
+            text: 'First comment',
+            user: nonInputtingUser
+          })
+        ).rejects.toThrow(Forbidden);
       });
     });
 
@@ -515,17 +530,14 @@ describe('document-input-service', () => {
     beforeEach(async () => {
       sandbox.stub(cdn, 'deleteDirectory').resolves();
 
-      room = await createTestRoom(
-        container,
-        {
-          isCollaborative: true,
-          ownedBy: roomOwnerUser._id,
-          members: [
-            { userId: inputtingUser._id, joinedOn: now },
-            { userId: nonInputtingUser._id, joinedOn: now }
-          ]
-        }
-      );
+      room = await createTestRoom(container, {
+        isCollaborative: true,
+        ownedBy: roomOwnerUser._id,
+        members: [
+          { userId: inputtingUser._id, joinedOn: now },
+          { userId: nonInputtingUser._id, joinedOn: now }
+        ]
+      });
       document = await createTestDocument(container, roomOwnerUser, {
         roomId: room._id,
         roomContext: { draft: false, inputSubmittingDisabled: false },
@@ -544,7 +556,9 @@ describe('document-input-service', () => {
 
     describe('when the document input does not exist', () => {
       it('should throw NotFound', async () => {
-        await expect(() => sut.hardDeleteDocumentInput({ documentInputId: uniqueId.create(), user: inputtingUser })).rejects.toThrow(NotFound);
+        await expect(() =>
+          sut.hardDeleteDocumentInput({ documentInputId: uniqueId.create(), user: inputtingUser })
+        ).rejects.toThrow(NotFound);
       });
     });
 
@@ -554,7 +568,9 @@ describe('document-input-service', () => {
       });
 
       it('should throw NotFound', async () => {
-        await expect(() => sut.hardDeleteDocumentInput({ documentInputId: documentInput._id, user: inputtingUser })).rejects.toThrow(NotFound);
+        await expect(() =>
+          sut.hardDeleteDocumentInput({ documentInputId: documentInput._id, user: inputtingUser })
+        ).rejects.toThrow(NotFound);
       });
     });
 
@@ -574,7 +590,9 @@ describe('document-input-service', () => {
       });
 
       it('should delete the CDN resources', () => {
-        assert.calledWith(cdn.deleteDirectory, { directoryPath: `document-input-media/${room._id}/${documentInput._id}` });
+        assert.calledWith(cdn.deleteDirectory, {
+          directoryPath: `document-input-media/${room._id}/${documentInput._id}`
+        });
       });
     });
 
@@ -594,7 +612,9 @@ describe('document-input-service', () => {
       });
 
       it('should delete the CDN resources', () => {
-        assert.calledWith(cdn.deleteDirectory, { directoryPath: `document-input-media/${room._id}/${documentInput._id}` });
+        assert.calledWith(cdn.deleteDirectory, {
+          directoryPath: `document-input-media/${room._id}/${documentInput._id}`
+        });
       });
     });
 
@@ -604,7 +624,9 @@ describe('document-input-service', () => {
       });
 
       it('should throw Forbidden', async () => {
-        await expect(() => sut.hardDeleteDocumentInput({ documentInputId: documentInput._id, user: nonInputtingUser })).rejects.toThrow(Forbidden);
+        await expect(() =>
+          sut.hardDeleteDocumentInput({ documentInputId: documentInput._id, user: nonInputtingUser })
+        ).rejects.toThrow(Forbidden);
       });
     });
 
@@ -625,7 +647,9 @@ describe('document-input-service', () => {
       });
 
       it('should delete the CDN resources', () => {
-        assert.calledWith(cdn.deleteDirectory, { directoryPath: `document-input-media/${room._id}/${documentInput._id}` });
+        assert.calledWith(cdn.deleteDirectory, {
+          directoryPath: `document-input-media/${room._id}/${documentInput._id}`
+        });
       });
     });
   });

@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { extractBodyContent, extractInlineScripts, extractStyles, fixScrollbarIssues, hasScrollbarIssues, stripExtractedTags, stripLocalExternalTags } from './embedded-html-utils.js';
+import {
+  extractBodyContent,
+  extractInlineScripts,
+  extractStyles,
+  fixScrollbarIssues,
+  hasScrollbarIssues,
+  stripExtractedTags,
+  stripLocalExternalTags
+} from './embedded-html-utils.js';
 
 describe('extractStyles', () => {
   it('should extract content from a single style tag', () => {
@@ -7,11 +15,14 @@ describe('extractStyles', () => {
   });
 
   it('should extract and join multiple style tags', () => {
-    expect(extractStyles('<style>a { color: red; }</style><style>b { color: blue; }</style>')).toBe('a { color: red; }\nb { color: blue; }');
+    expect(extractStyles('<style>a { color: red; }</style><style>b { color: blue; }</style>')).toBe(
+      'a { color: red; }\nb { color: blue; }'
+    );
   });
 
   it('should extract styles from head and body', () => {
-    const html = '<html><head><style>h1 { font-size: 2rem; }</style></head><body><style>p { margin: 0; }</style></body></html>';
+    const html =
+      '<html><head><style>h1 { font-size: 2rem; }</style></head><body><style>p { margin: 0; }</style></body></html>';
     expect(extractStyles(html)).toBe('h1 { font-size: 2rem; }\np { margin: 0; }');
   });
 
@@ -30,7 +41,9 @@ describe('extractInlineScripts', () => {
   });
 
   it('should extract and join multiple inline script tags', () => {
-    expect(extractInlineScripts('<script>var a = 1;</script><script>var b = 2;</script>')).toBe('var a = 1;\nvar b = 2;');
+    expect(extractInlineScripts('<script>var a = 1;</script><script>var b = 2;</script>')).toBe(
+      'var a = 1;\nvar b = 2;'
+    );
   });
 
   it('should not extract scripts with a src attribute', () => {

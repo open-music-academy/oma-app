@@ -3,12 +3,7 @@ import Database from '../stores/database.js';
 import DocumentCategoryService from './document-category-service.js';
 import { SAVE_DOCUMENT_CATEGORY_RESULT } from '../domain/constants.js';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import {
-  destroyTestEnvironment,
-  setupTestEnvironment,
-  pruneTestEnvironment,
-  createTestUser
-} from '../test-helper.js';
+import { destroyTestEnvironment, setupTestEnvironment, pruneTestEnvironment, createTestUser } from '../test-helper.js';
 import uniqueId from '../utils/unique-id.js';
 
 describe('document-category-service', () => {
@@ -36,8 +31,16 @@ describe('document-category-service', () => {
   beforeEach(async () => {
     sandbox.useFakeTimers(now);
 
-    user1 = await createTestUser(container, { email: 'john-doe@test.com', password: 'john-doe-12345$$$', displayName: 'John Doe' });
-    user2 = await createTestUser(container, { email: 'jane-doe@test.com', password: 'jane-doe-12345$$$', displayName: 'Jane Doe' });
+    user1 = await createTestUser(container, {
+      email: 'john-doe@test.com',
+      password: 'john-doe-12345$$$',
+      displayName: 'John Doe'
+    });
+    user2 = await createTestUser(container, {
+      email: 'jane-doe@test.com',
+      password: 'jane-doe-12345$$$',
+      displayName: 'Jane Doe'
+    });
   });
 
   afterEach(async () => {
@@ -46,7 +49,6 @@ describe('document-category-service', () => {
   });
 
   describe('createDocumentCategory', () => {
-
     describe('when the name is not unique', () => {
       beforeEach(async () => {
         await sut.createDocumentCategory({
@@ -186,7 +188,7 @@ describe('document-category-service', () => {
       });
     });
 
-    describe('when the name hasn\'t changed', () => {
+    describe("when the name hasn't changed", () => {
       beforeEach(async () => {
         await sut.createDocumentCategory({
           name: 'category1',
@@ -280,7 +282,7 @@ describe('document-category-service', () => {
         {
           $set: {
             iconUrl: 'cdn://media-library/icon.svg',
-            description: '[Click here](cdn://media-library/file-1.png)',
+            description: '[Click here](cdn://media-library/file-1.png)'
           }
         }
       );

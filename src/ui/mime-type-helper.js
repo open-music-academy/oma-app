@@ -14,7 +14,6 @@ const CATEGORY_FOLDER = 'folder';
 const CATEGORY_UNKNOWN = 'unknown';
 
 const predefinedMappings = {
-
   // Archive:
   'application/x-cpio': CATEGORY_ARCHIVE,
   'application/x-shar': CATEGORY_ARCHIVE,

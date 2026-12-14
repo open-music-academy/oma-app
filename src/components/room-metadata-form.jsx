@@ -47,16 +47,32 @@ function RoomMetadataForm({ room, editMode, formRef, onFieldsChange, onSubmit })
   const formInputsLayouts = editMode ? editModeFormInputLayouts : {};
 
   return (
-    <Form onFinish={handleFinish} onFieldsChange={handleFieldsChange} name="room-metadata-form" ref={formRef} layout="vertical">
-      <FormItem label={t('common:name')} name="name" rules={nameValidationRules} initialValue={room.name} {...formInputsLayouts}>
+    <Form
+      onFinish={handleFinish}
+      onFieldsChange={handleFieldsChange}
+      name="room-metadata-form"
+      ref={formRef}
+      layout="vertical"
+    >
+      <FormItem
+        label={t('common:name')}
+        name="name"
+        rules={nameValidationRules}
+        initialValue={room.name}
+        {...formInputsLayouts}
+      >
         <Input />
       </FormItem>
       <FormItem
         {...formInputsLayouts}
         name="shortDescription"
-        label={<Info tooltip={t('common:shortDescriptionInfo')} iconAfterContent>{t('common:shortDescription')}</Info>}
+        label={
+          <Info tooltip={t('common:shortDescriptionInfo')} iconAfterContent>
+            {t('common:shortDescription')}
+          </Info>
+        }
         initialValue={room.shortDescription}
-        >
+      >
         <NeverScrollingTextArea minRows={2} maxLength={maxRoomShortDescriptionLength} />
       </FormItem>
       <FormItem
@@ -64,8 +80,12 @@ function RoomMetadataForm({ room, editMode, formRef, onFieldsChange, onSubmit })
         name="slug"
         initialValue={room.slug}
         rules={slugValidationRules}
-        label={<Info tooltip={t('common:slugInfo')} iconAfterContent>{t('common:slug')}</Info>}
-        >
+        label={
+          <Info tooltip={t('common:slugInfo')} iconAfterContent>
+            {t('common:slug')}
+          </Info>
+        }
+      >
         <Input />
       </FormItem>
       <FormItem name="isCollaborative" valuePropName="checked" initialValue={room.isCollaborative}>

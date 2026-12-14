@@ -64,10 +64,7 @@ function FavoritesTab({ favorites, loading }) {
   const renderFavoriteUserState = favoriteUserState => {
     return (
       <div key={favoriteUserState.id}>
-        <UserCard
-          favoriteUser={favoriteUserState}
-          onToggleFavorite={handleToggleFavoriteUser}
-          />
+        <UserCard favoriteUser={favoriteUserState} onToggleFavorite={handleToggleFavoriteUser} />
       </div>
     );
   };
@@ -75,10 +72,7 @@ function FavoritesTab({ favorites, loading }) {
   const renderFavoriteRoomState = favoriteRoomState => {
     return (
       <div key={favoriteRoomState.id}>
-        <RoomCard
-          favoriteRoom={favoriteRoomState}
-          onToggleFavorite={handleToggleFavoriteRoom}
-          />
+        <RoomCard favoriteRoom={favoriteRoomState} onToggleFavorite={handleToggleFavoriteRoom} />
       </div>
     );
   };
@@ -86,15 +80,13 @@ function FavoritesTab({ favorites, loading }) {
   const renderFavoriteDocumentState = favoriteDocumentState => {
     return (
       <div key={favoriteDocumentState.id}>
-        <DocumentCard
-          favoriteDocument={favoriteDocumentState}
-          onToggleFavorite={handleToggleFavoriteDocument}
-          />
+        <DocumentCard favoriteDocument={favoriteDocumentState} onToggleFavorite={handleToggleFavoriteDocument} />
       </div>
     );
   };
 
-  const hasData = displayData.favoriteUsersStates.length
+  const hasData =
+    displayData.favoriteUsersStates.length
     || displayData.favoriteRoomsStates.length
     || displayData.favoriteDocumentsStates.length;
 
@@ -116,7 +108,9 @@ function FavoritesTab({ favorites, loading }) {
               </div>
               <section className="FavoritesTab-cards">
                 {displayData.favoriteUsersStates.map(renderFavoriteUserState)}
-                {!displayData.favoriteUsersStates.length && <div className="FavoritesTab-noContent">{t('sectionPlaceholder')}</div>}
+                {!displayData.favoriteUsersStates.length && (
+                  <div className="FavoritesTab-noContent">{t('sectionPlaceholder')}</div>
+                )}
               </section>
             </Fragment>
           )}
@@ -131,7 +125,9 @@ function FavoritesTab({ favorites, loading }) {
               </div>
               <section className="FavoritesTab-cards">
                 {displayData.favoriteRoomsStates.map(renderFavoriteRoomState)}
-                {!displayData.favoriteRoomsStates.length && <div className="FavoritesTab-noContent">{t('sectionPlaceholder')}</div>}
+                {!displayData.favoriteRoomsStates.length && (
+                  <div className="FavoritesTab-noContent">{t('sectionPlaceholder')}</div>
+                )}
               </section>
             </Fragment>
           )}
@@ -146,7 +142,9 @@ function FavoritesTab({ favorites, loading }) {
               </div>
               <section className="FavoritesTab-cards">
                 {displayData.favoriteDocumentsStates.map(renderFavoriteDocumentState)}
-                {!displayData.favoriteDocumentsStates.length && <div className="FavoritesTab-noContent">{t('sectionPlaceholder')}</div>}
+                {!displayData.favoriteDocumentsStates.length && (
+                  <div className="FavoritesTab-noContent">{t('sectionPlaceholder')}</div>
+                )}
               </section>
             </Fragment>
           )}

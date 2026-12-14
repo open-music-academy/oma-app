@@ -6,10 +6,20 @@ const NOTE_PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 
 function abcNoteToPc(note) {
   const match = note.match(/^([\^_=]*)([A-Ga-g])/);
-  if (!match) { return 0; }
+  if (!match) {
+    return 0;
+  }
   const [, accidental, letter] = match;
   let pc = NOTE_PC[letter.toUpperCase()] ?? 0;
-  if (accidental === '^^') { pc += 2; } else if (accidental === '^') { pc += 1; } else if (accidental === '__') { pc -= 2; } else if (accidental === '_') { pc -= 1; }
+  if (accidental === '^^') {
+    pc += 2;
+  } else if (accidental === '^') {
+    pc += 1;
+  } else if (accidental === '__') {
+    pc -= 2;
+  } else if (accidental === '_') {
+    pc -= 1;
+  }
   return ((pc % 12) + 12) % 12;
 }
 

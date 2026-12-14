@@ -11,12 +11,21 @@ import { getVersionedDocumentRevisions } from '../utils/document-utils.js';
 import { ensureIsExcluded, ensureIsIncluded } from '../utils/array-utils.js';
 import { EyeOutlined, LinkOutlined, SwapOutlined, UndoOutlined } from '@ant-design/icons';
 
-function DocumentVersionHistory({ documentRevisions, selectedDocumentRevision, canRestore, onViewClick, onRestoreClick }) {
+function DocumentVersionHistory({
+  documentRevisions,
+  selectedDocumentRevision,
+  canRestore,
+  onViewClick,
+  onRestoreClick
+}) {
   const { formatDate } = useDateFormat();
   const { t } = useTranslation('documentVersionHistory');
   const [idsOfExpandedDocumentRevisions, setIdsOfExpandedDocumentRevisions] = useState([]);
 
-  const versionedDocumentRevisions = useMemo(() => getVersionedDocumentRevisions(documentRevisions, t), [documentRevisions, t]);
+  const versionedDocumentRevisions = useMemo(
+    () => getVersionedDocumentRevisions(documentRevisions, t),
+    [documentRevisions, t]
+  );
 
   const handleCollapseChange = (documentRevisionId, isOpen) => {
     if (isOpen) {
@@ -68,9 +77,7 @@ function DocumentVersionHistory({ documentRevisions, selectedDocumentRevision, c
       );
     }
 
-    return (
-      <div className="HistoryPanel-itemDot HistoryPanel-itemDot--circle" />
-    );
+    return <div className="HistoryPanel-itemDot HistoryPanel-itemDot--circle" />;
   };
 
   const renderTimelineItemHeader = documentRevision => {
@@ -81,9 +88,7 @@ function DocumentVersionHistory({ documentRevisions, selectedDocumentRevision, c
         <div className={classNames('HistoryPanel-itemHeaderText', { 'is-open-panel': isOpenPanel })}>
           {documentRevision.versionText}
         </div>
-        <div className="HistoryPanel-itemHeaderSubtext">
-          {formatDate(documentRevision.createdOn)}
-        </div>
+        <div className="HistoryPanel-itemHeaderSubtext">{formatDate(documentRevision.createdOn)}</div>
       </span>
     );
   };
@@ -92,10 +97,7 @@ function DocumentVersionHistory({ documentRevisions, selectedDocumentRevision, c
     return (
       <div className="HistoryPanel-itemActions">
         <Tooltip title={t('common:permalinkButtonTooltip')}>
-          <Button
-            icon={<LinkOutlined />}
-            onClick={() => handlePermalinkButtonClick(documentRevision)}
-            />
+          <Button icon={<LinkOutlined />} onClick={() => handlePermalinkButtonClick(documentRevision)} />
         </Tooltip>
         {!!canRestore && (
           <Tooltip title={t('restoreButtonToltip')}>
@@ -103,7 +105,7 @@ function DocumentVersionHistory({ documentRevisions, selectedDocumentRevision, c
               icon={<UndoOutlined />}
               disabled={documentRevision.isLatestVersion}
               onClick={() => handleRestoreButtonClick(documentRevision)}
-              />
+            />
           </Tooltip>
         )}
         {!documentRevision.isLatestVersion && (
@@ -112,14 +114,11 @@ function DocumentVersionHistory({ documentRevisions, selectedDocumentRevision, c
               icon={<SwapOutlined />}
               disabled={documentRevision.isLatestVersion}
               onClick={() => handleCompareToLatestButtonClick(documentRevision)}
-              />
+            />
           </Tooltip>
         )}
         <Tooltip title={t('viewButtonTooltip')}>
-          <Button
-            icon={<EyeOutlined />}
-            onClick={() => onViewClick(documentRevision._id)}
-            />
+          <Button icon={<EyeOutlined />} onClick={() => onViewClick(documentRevision._id)} />
         </Tooltip>
       </div>
     );
@@ -142,7 +141,9 @@ function DocumentVersionHistory({ documentRevisions, selectedDocumentRevision, c
         </div>
         <div className="HistoryPanel-itemContentRow">
           <div>{t('reasonRowLabel')}:</div>
-          <div className="HistoryPanel-itemContentRowValue">{documentRevision.createdBecause || t('reasonRowMissingValue')}</div>
+          <div className="HistoryPanel-itemContentRowValue">
+            {documentRevision.createdBecause || t('reasonRowMissingValue')}
+          </div>
         </div>
         {renderTimelineItemActions(documentRevision)}
       </div>
@@ -157,13 +158,15 @@ function DocumentVersionHistory({ documentRevisions, selectedDocumentRevision, c
           <Collapse
             ghost
             expandIconPosition="end"
-            items={[{
-              key: documentRevision._id,
-              label: renderTimelineItemHeader(documentRevision),
-              children: renderTimelineItemContent(documentRevision)
-            }]}
+            items={[
+              {
+                key: documentRevision._id,
+                label: renderTimelineItemHeader(documentRevision),
+                children: renderTimelineItemContent(documentRevision)
+              }
+            ]}
             onChange={activeKeys => handleCollapseChange(documentRevision._id, !!activeKeys.length)}
-            />
+          />
         </div>
       )
     };

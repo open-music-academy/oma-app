@@ -15,7 +15,15 @@ const MARKER_WIDTH_IN_PX = 14;
 const MIN_PART_WIDTH_IN_PX = 35;
 const MIN_PART_FRACTION_IN_PERCENTAGE = 0.005;
 
-function Timeline({ durationInMilliseconds, parts, selectedPartIndex, onPartAdd, onPartDelete, onStartPositionChange, onPartClick }) {
+function Timeline({
+  durationInMilliseconds,
+  parts,
+  selectedPartIndex,
+  onPartAdd,
+  onPartDelete,
+  onStartPositionChange,
+  onPartClick
+}) {
   const timelineRef = useRef(null);
   const { t } = useTranslation('timeline');
   const formatPercentage = usePercentageFormat({ decimalPlaces: 2 });
@@ -53,39 +61,42 @@ function Timeline({ durationInMilliseconds, parts, selectedPartIndex, onPartAdd,
     setDragState(null);
   }, []);
 
-  const handleDragMove = useCallback(event => {
-    if (!timelineState.currentTimelineWidth) {
-      return;
-    }
+  const handleDragMove = useCallback(
+    event => {
+      if (!timelineState.currentTimelineWidth) {
+        return;
+      }
 
-    if (event.type === 'mousemove') {
-      // Disable selection of DOM elements (e.g. text, image)
-      event.preventDefault();
-    }
+      if (event.type === 'mousemove') {
+        // Disable selection of DOM elements (e.g. text, image)
+        event.preventDefault();
+      }
 
-    const timelineBounds = timelineRef.current.getBoundingClientRect();
-    const currentLeft = (event.touches?.[0].clientX ?? event.clientX) - timelineBounds.left;
-    const marker = { ...timelineState.markers.find(m => m.key === dragState.marker.key) };
+      const timelineBounds = timelineRef.current.getBoundingClientRect();
+      const currentLeft = (event.touches?.[0].clientX ?? event.clientX) - timelineBounds.left;
+      const marker = { ...timelineState.markers.find(m => m.key === dragState.marker.key) };
 
-    if (dragState.bounds.left > currentLeft && dragState.bounds.left !== marker.left) {
-      marker.left = dragState.bounds.left;
-    }
-    if (dragState.bounds.left <= currentLeft && currentLeft <= dragState.bounds.right) {
-      marker.left = currentLeft;
-    }
-    if (currentLeft > dragState.bounds.right && dragState.bounds.left !== marker.left) {
-      marker.left = dragState.bounds.right;
-    }
+      if (dragState.bounds.left > currentLeft && dragState.bounds.left !== marker.left) {
+        marker.left = dragState.bounds.left;
+      }
+      if (dragState.bounds.left <= currentLeft && currentLeft <= dragState.bounds.right) {
+        marker.left = currentLeft;
+      }
+      if (currentLeft > dragState.bounds.right && dragState.bounds.left !== marker.left) {
+        marker.left = dragState.bounds.right;
+      }
 
-    setDragState(oldState => ({ ...oldState, marker }));
-    setTimelineState(oldState => ({
-      ...oldState,
-      markers: oldState.markers.map(prevMarker => prevMarker.key === marker.key ? marker : prevMarker)
-    }));
+      setDragState(oldState => ({ ...oldState, marker }));
+      setTimelineState(oldState => ({
+        ...oldState,
+        markers: oldState.markers.map(prevMarker => (prevMarker.key === marker.key ? marker : prevMarker))
+      }));
 
-    const newStartPosition = ensureValidMediaPosition(dragState.marker.left / timelineState.currentTimelineWidth);
-    onStartPositionChange(dragState.marker.key, newStartPosition);
-  }, [dragState, timelineState, onStartPositionChange]);
+      const newStartPosition = ensureValidMediaPosition(dragState.marker.left / timelineState.currentTimelineWidth);
+      onStartPositionChange(dragState.marker.key, newStartPosition);
+    },
+    [dragState, timelineState, onStartPositionChange]
+  );
 
   const createNewMarkerStateFromMouseEvent = event => {
     const timelineBounds = timelineRef.current.getBoundingClientRect();
@@ -95,22 +106,24 @@ function Timeline({ durationInMilliseconds, parts, selectedPartIndex, onPartAdd,
     const segmentsBarMaxTop = timelineBounds.top + timelineBarHeight;
 
     const isExceedingVerticalBounds = event.clientY > segmentsBarMaxTop || event.clientY < segmentsBarMinTop;
-    const isExceedingHorizontalBounds = event.clientX < timelineBounds.x || event.clientX > timelineBounds.x + timelineBounds.width;
+    const isExceedingHorizontalBounds =
+      event.clientX < timelineBounds.x || event.clientX > timelineBounds.x + timelineBounds.width;
     if (isExceedingVerticalBounds || isExceedingHorizontalBounds) {
       return null;
     }
 
     const currentLeft = event.clientX - timelineBounds.left;
 
-    const isOverlappingPin = timelineState.markers
-      .some(marker => currentLeft >= marker.left - (MARKER_WIDTH_IN_PX / 2) && currentLeft <= marker.left + (MARKER_WIDTH_IN_PX / 2));
+    const isOverlappingPin = timelineState.markers.some(
+      marker =>
+        currentLeft >= marker.left - MARKER_WIDTH_IN_PX / 2 && currentLeft <= marker.left + MARKER_WIDTH_IN_PX / 2
+    );
 
     if (isOverlappingPin) {
       return null;
     }
 
-    const isInBounds = newMarkerBounds
-      .some(bounds => bounds.leftMin <= currentLeft && currentLeft <= bounds.leftMax);
+    const isInBounds = newMarkerBounds.some(bounds => bounds.leftMin <= currentLeft && currentLeft <= bounds.leftMax);
 
     return { left: currentLeft, isInBounds };
   };
@@ -163,24 +176,26 @@ function Timeline({ durationInMilliseconds, parts, selectedPartIndex, onPartAdd,
       return segment;
     });
 
-    const markerBounds = parts.map((part, index) => {
-      const nextPartStartPosition = parts[index + 1]?.startPosition || 1;
-      const currentPartFraction = nextPartStartPosition - part.startPosition;
+    const markerBounds = parts
+      .map((part, index) => {
+        const nextPartStartPosition = parts[index + 1]?.startPosition || 1;
+        const currentPartFraction = nextPartStartPosition - part.startPosition;
 
-      if (currentPartFraction <= MIN_PART_FRACTION_IN_PERCENTAGE) {
-        return null;
-      }
+        if (currentPartFraction <= MIN_PART_FRACTION_IN_PERCENTAGE) {
+          return null;
+        }
 
-      let leftMin = (part.startPosition * currentTimelineWidth) + minSegmentWidth;
-      let leftMax = (nextPartStartPosition * currentTimelineWidth) - minSegmentWidth;
-      const thereIsAlmostAPixelLeft = (leftMax - leftMin) <= 0;
+        let leftMin = part.startPosition * currentTimelineWidth + minSegmentWidth;
+        let leftMax = nextPartStartPosition * currentTimelineWidth - minSegmentWidth;
+        const thereIsAlmostAPixelLeft = leftMax - leftMin <= 0;
 
-      if (thereIsAlmostAPixelLeft) {
-        leftMin -= 0.5;
-        leftMax += 0.5;
-      }
-      return { leftMin, leftMax };
-    }).filter(bound => bound);
+        if (thereIsAlmostAPixelLeft) {
+          leftMin -= 0.5;
+          leftMax += 0.5;
+        }
+        return { leftMin, leftMax };
+      })
+      .filter(bound => bound);
 
     setNewMarkerBounds(markerBounds);
     setTimelineState({ markers, segments, currentTimelineWidth, minSegmentLength: minSegmentWidth });
@@ -218,18 +233,20 @@ function Timeline({ durationInMilliseconds, parts, selectedPartIndex, onPartAdd,
 
   const renderExistingMarker = (marker, index) => {
     const percentage = marker.left / timelineState.currentTimelineWidth;
-    const markerText = formatMediaPosition({ position: percentage, duration: durationInMilliseconds, formatPercentage });
+    const markerText = formatMediaPosition({
+      position: percentage,
+      duration: durationInMilliseconds,
+      formatPercentage
+    });
     const dragStartTriggerPropName = isTouchDevice() ? 'onTouchStart' : 'onMouseDown';
 
     return (
       <div
         key={marker.key}
-        style={{ left: `${marker.left - (MARKER_WIDTH_IN_PX / 2)}px` }}
+        style={{ left: `${marker.left - MARKER_WIDTH_IN_PX / 2}px` }}
         className="Timeline-marker Timeline-marker--draggable"
-        >
-        {!!dragState && (
-          <div className="Timeline-markerTimecode">{markerText}</div>
-        )}
+      >
+        {!!dragState && <div className="Timeline-markerTimecode">{markerText}</div>}
         <div {...{ [dragStartTriggerPropName]: event => handleDragStart(event, index) }}>
           <PinIcon />
         </div>
@@ -243,21 +260,25 @@ function Timeline({ durationInMilliseconds, parts, selectedPartIndex, onPartAdd,
     }
 
     const percentage = newMarkerState.left / timelineState.currentTimelineWidth;
-    const markerText = formatMediaPosition({ position: percentage, duration: durationInMilliseconds, formatPercentage });
+    const markerText = formatMediaPosition({
+      position: percentage,
+      duration: durationInMilliseconds,
+      formatPercentage
+    });
 
     return (
       <div
         key="new-marker"
         className="Timeline-marker Timeline-marker--new"
-        style={{ left: `${newMarkerState.left - (MARKER_WIDTH_IN_PX / 2)}px` }}
-        >
+        style={{ left: `${newMarkerState.left - MARKER_WIDTH_IN_PX / 2}px` }}
+      >
         <div
           className={classNames(
             'Timeline-markerTimecode',
             { 'Timeline-markerTimecode--valid': newMarkerState.isInBounds },
             { 'Timeline-markerTimecode--invalid': !newMarkerState.isInBounds }
           )}
-          >
+        >
           {markerText}
         </div>
         {!!newMarkerState.isInBounds && <PinIcon />}
@@ -268,10 +289,9 @@ function Timeline({ durationInMilliseconds, parts, selectedPartIndex, onPartAdd,
 
   const renderSegment = (segment, index) => {
     const style = { width: `${segment.width}px` };
-    const classes = classNames(
-      'Timeline-segment',
-      { 'is-selected': index === selectedPartIndex && timelineState.segments.length > 1 }
-    );
+    const classes = classNames('Timeline-segment', {
+      'is-selected': index === selectedPartIndex && timelineState.segments.length > 1
+    });
 
     if (segment.color) {
       style.backgroundColor = segment.color;
@@ -279,37 +299,26 @@ function Timeline({ durationInMilliseconds, parts, selectedPartIndex, onPartAdd,
     }
 
     return (
-      <div
-        key={segment.key}
-        style={style}
-        className={classes}
-        onClick={event => handleSegmentClick(event, segment)}
-        >
+      <div key={segment.key} style={style} className={classes} onClick={event => handleSegmentClick(event, segment)}>
         {segment.title}
       </div>
     );
   };
 
   const renderNewSegmentStart = () => {
-    return (
-      <div className="Timeline-newSegmentStart" style={{ left: `${newMarkerState.left}px` }} />
-    );
+    return <div className="Timeline-newSegmentStart" style={{ left: `${newMarkerState.left}px` }} />;
   };
 
   const renderDeleteSegment = (segment, index) => {
     const style = { width: `${segment.width}px` };
-    const classes = classNames(
-      'Timeline-deleteSegment',
-      { 'is-selected': index === selectedPartIndex && timelineState.segments.length > 1 }
-    );
+    const classes = classNames('Timeline-deleteSegment', {
+      'is-selected': index === selectedPartIndex && timelineState.segments.length > 1
+    });
 
     return (
       <div key={segment.key} className={classes} style={style}>
         {segment.width >= MIN_PART_WIDTH_IN_PX && (
-          <DeleteButton
-            onClick={() => handleSegmentDelete(segment)}
-            disabled={timelineState.segments.length === 1}
-            />
+          <DeleteButton onClick={() => handleSegmentDelete(segment)} disabled={timelineState.segments.length === 1} />
         )}
       </div>
     );
@@ -321,11 +330,7 @@ function Timeline({ durationInMilliseconds, parts, selectedPartIndex, onPartAdd,
 
   return (
     <div className={classNames('Timeline', { 'is-dragging': !!dragState })} ref={timelineRef}>
-      <div
-        className="Timeline-markersBar"
-        onClick={handleMarkersBarClick}
-        {...nonTouchOnlyHoverHandlers}
-        >
+      <div className="Timeline-markersBar" onClick={handleMarkersBarClick} {...nonTouchOnlyHoverHandlers}>
         {parts.length <= 1 && (
           <div className="Timeline-markersBarPlaceholder">
             {isTouchDevice() ? t('markersBarPlaceholderTouch') : t('markersBarPlaceholderNonTouch')}
@@ -336,13 +341,9 @@ function Timeline({ durationInMilliseconds, parts, selectedPartIndex, onPartAdd,
       </div>
       <div className="Timeline-segmentsBarWrapper">
         {!!newMarkerState && renderNewSegmentStart()}
-        <div className="Timeline-segmentsBar">
-          {timelineState.segments.map(renderSegment)}
-        </div>
+        <div className="Timeline-segmentsBar">{timelineState.segments.map(renderSegment)}</div>
       </div>
-      <div className="Timeline-deletionBar">
-        {timelineState.segments.map(renderDeleteSegment)}
-      </div>
+      <div className="Timeline-deletionBar">{timelineState.segments.map(renderDeleteSegment)}</div>
     </div>
   );
 }
@@ -353,21 +354,23 @@ Timeline.propTypes = {
   onPartClick: PropTypes.func,
   onPartDelete: PropTypes.func,
   onStartPositionChange: PropTypes.func,
-  parts: PropTypes.arrayOf(PropTypes.shape({
-    key: PropTypes.string.isRequired,
-    title: PropTypes.string,
-    color: PropTypes.string,
-    startPosition: PropTypes.number.isRequired
-  })).isRequired,
+  parts: PropTypes.arrayOf(
+    PropTypes.shape({
+      key: PropTypes.string.isRequired,
+      title: PropTypes.string,
+      color: PropTypes.string,
+      startPosition: PropTypes.number.isRequired
+    })
+  ).isRequired,
   selectedPartIndex: PropTypes.number
 };
 
 Timeline.defaultProps = {
   durationInMilliseconds: 0,
-  onPartAdd: () => { },
-  onPartClick: () => { },
-  onPartDelete: () => { },
-  onStartPositionChange: () => { },
+  onPartAdd: () => {},
+  onPartClick: () => {},
+  onPartDelete: () => {},
+  onStartPositionChange: () => {},
   selectedPartIndex: -1
 };
 

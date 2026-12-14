@@ -31,12 +31,12 @@ function ExternalAccountProviderDialog({ providers, isOpen, onCancel, onOk }) {
   return (
     <Modal
       title={t('title')}
-      className='u-modal'
+      className="u-modal"
       open={isOpen}
       onOk={handleOk}
       okButtonProps={{ disabled: !selectedProvider }}
       onCancel={handleCancel}
-      >
+    >
       <div className="u-modal-body">
         <div className="ExternalAccountProviderDialog-explanation">{t('explanation')}</div>
         <div className="ExternalAccountProviderDialog-providers">
@@ -45,9 +45,13 @@ function ExternalAccountProviderDialog({ providers, isOpen, onCancel, onOk }) {
               key={provider.key}
               onClick={() => handleProviderChange(provider, false)}
               onDoubleClick={() => handleProviderChange(provider, true)}
-              className={classNames('ExternalAccountProviderDialog-provider', { 'is-selected': selectedProvider === provider })}
-              >
-              {!!provider.logoUrl && <img className="ExternalAccountProviderDialog-providerLogo" src={provider.logoUrl} />}
+              className={classNames('ExternalAccountProviderDialog-provider', {
+                'is-selected': selectedProvider === provider
+              })}
+            >
+              {!!provider.logoUrl && (
+                <img className="ExternalAccountProviderDialog-providerLogo" src={provider.logoUrl} />
+              )}
               <div className="ExternalAccountProviderDialog-providerName">{provider.displayName}</div>
             </div>
           ))}

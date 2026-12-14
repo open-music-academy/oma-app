@@ -19,13 +19,22 @@ import { DAY_OF_WEEK, SORTING_DIRECTION } from '../../domain/constants.js';
 import StatisticsApiClient from '../../api-clients/statistics-api-client.js';
 import { useDebouncedFetchingState, useInitialQuery } from '../../ui/hooks.js';
 import { createSorter, useSorting, useSortingConfiguration } from '../../ui/sorting-hooks.js';
-import { createDateFilter, createTextFilter, useFiltering, useFilteringConfiguration } from '../../ui/filtering-hooks.js';
+import {
+  createDateFilter,
+  createTextFilter,
+  useFiltering,
+  useFilteringConfiguration
+} from '../../ui/filtering-hooks.js';
 
 const { RangePicker } = DatePicker;
 
-const textFilter = createTextFilter('text', (item, filterValue) => {
-  return item.documentTitle.toLowerCase().includes(filterValue);
-}, { prepareFilterValue: filterValue => filterValue.toLowerCase(), skipFilterIf: filterValue => !filterValue });
+const textFilter = createTextFilter(
+  'text',
+  (item, filterValue) => {
+    return item.documentTitle.toLowerCase().includes(filterValue);
+  },
+  { prepareFilterValue: filterValue => filterValue.toLowerCase(), skipFilterIf: filterValue => !filterValue }
+);
 const registeredFromFilter = createDateFilter('registeredFrom');
 const registeredUntilFilter = createDateFilter('registeredUntil');
 const daysOfWeekFilter = createTextFilter('daysOfWeek', null, { defaultValue: Object.values(DAY_OF_WEEK).join('') });
@@ -34,11 +43,27 @@ const filteringParams = {
   filters: [textFilter, registeredFromFilter, registeredUntilFilter, daysOfWeekFilter]
 };
 
-const totalCountSorter = createSorter('totalCount', 'totalCountColumnHeader', 'sortedByTotalCount', direction => by(item => item.totalCount, { direction }));
-const readCountSorter = createSorter('readCount', 'readCountColumnHeader', 'sortedByReadCount', direction => by(item => item.readCount, { direction }));
-const writeCountSorter = createSorter('writeCount', 'writeCountColumnHeader', 'sortedByWriteCount', direction => by(item => item.writeCount, { direction }));
-const anonymousCountSorter = createSorter('anonymousCount', 'anonymousCountColumnHeader', 'sortedByAnonymousCount', direction => by(item => item.anonymousCount, { direction }));
-const loggedInCountSorter = createSorter('loggedInCount', 'loggedInCountColumnHeader', 'sortedByLoggedInCount', direction => by(item => item.loggedInCount, { direction }));
+const totalCountSorter = createSorter('totalCount', 'totalCountColumnHeader', 'sortedByTotalCount', direction =>
+  by(item => item.totalCount, { direction })
+);
+const readCountSorter = createSorter('readCount', 'readCountColumnHeader', 'sortedByReadCount', direction =>
+  by(item => item.readCount, { direction })
+);
+const writeCountSorter = createSorter('writeCount', 'writeCountColumnHeader', 'sortedByWriteCount', direction =>
+  by(item => item.writeCount, { direction })
+);
+const anonymousCountSorter = createSorter(
+  'anonymousCount',
+  'anonymousCountColumnHeader',
+  'sortedByAnonymousCount',
+  direction => by(item => item.anonymousCount, { direction })
+);
+const loggedInCountSorter = createSorter(
+  'loggedInCount',
+  'loggedInCountColumnHeader',
+  'sortedByLoggedInCount',
+  direction => by(item => item.loggedInCount, { direction })
+);
 
 const sortingParams = {
   sorters: [totalCountSorter, readCountSorter, writeCountSorter, anonymousCountSorter, loggedInCountSorter],
@@ -53,13 +78,26 @@ function StatisticsDocumentRequestsTab() {
   const statisticsApiClient = useSessionAwareApiClient(StatisticsApiClient);
   const [isFetchingItems, setIsFetchingItems] = useDebouncedFetchingState(true);
 
-  const initialQuery = useInitialQuery(query => query.tab === TAB.documentRequests ? query : {});
+  const initialQuery = useInitialQuery(query => (query.tab === TAB.documentRequests ? query : {}));
 
   const { filteringConfiguration } = useFilteringConfiguration(filteringParams.filters);
 
-  const { sortingConfiguration, sortingSelectorOptions, multiSortingSelectorDefaultSorting } = useSortingConfiguration(sortingParams.sorters, sortingParams.defaultSorting, t, true);
+  const { sortingConfiguration, sortingSelectorOptions, multiSortingSelectorDefaultSorting } = useSortingConfiguration(
+    sortingParams.sorters,
+    sortingParams.defaultSorting,
+    t,
+    true
+  );
 
-  const { filtering, getTextFilterValue, getDateFilterValuesAsMilliseconds, getRangePickerFilterValues, handleTextFilterChange, handleDateRangeFilterChange, filterItems } = useFiltering(initialQuery, filteringConfiguration);
+  const {
+    filtering,
+    getTextFilterValue,
+    getDateFilterValuesAsMilliseconds,
+    getRangePickerFilterValues,
+    handleTextFilterChange,
+    handleDateRangeFilterChange,
+    filterItems
+  } = useFiltering(initialQuery, filteringConfiguration);
   const { sorting, handleMultiSortingSelectorChange, sortItems } = useSorting(initialQuery, sortingConfiguration);
   const { paging, handleAntdTableChange, adjustPagingToItems } = usePaging(initialQuery);
 
@@ -91,11 +129,15 @@ function StatisticsDocumentRequestsTab() {
   }, [paging]);
 
   useEffect(() => {
-    history.replaceState(null, '', routes.getStatisticsUrl(TAB.documentRequests, {
-      ...filtering.query,
-      ...sorting.query,
-      ...paging.query
-    }));
+    history.replaceState(
+      null,
+      '',
+      routes.getStatisticsUrl(TAB.documentRequests, {
+        ...filtering.query,
+        ...sorting.query,
+        ...paging.query
+      })
+    );
   }, [filtering, sorting, paging]);
 
   useEffect(() => {
@@ -132,7 +174,15 @@ function StatisticsDocumentRequestsTab() {
     setTotals(newTotals);
     setDisplayedItems(newDisplayedItems);
     adjustPagingToItems(newDisplayedItems);
-  }, [isFetchingItems, allItems, getDateFilterValuesAsMilliseconds, getTextFilterValue, filterItems, sortItems, adjustPagingToItems]);
+  }, [
+    isFetchingItems,
+    allItems,
+    getDateFilterValuesAsMilliseconds,
+    getTextFilterValue,
+    filterItems,
+    sortItems,
+    adjustPagingToItems
+  ]);
 
   const handleExportToCsvButtonClick = async () => {
     const rowPropsToIncludeInCsv = [
@@ -157,12 +207,8 @@ function StatisticsDocumentRequestsTab() {
   const renderColumnTitleWithCountSubtitle = ({ title, count = 0 }) => {
     return (
       <div className="StatisticsDocumentRequestsTab-titleCell">
-        <div>
-          {title}
-        </div>
-        <div className='StatisticsDocumentRequestsTab-titleCellSubtitle'>
-          ({formatNumber(count)})
-        </div>
+        <div>{title}</div>
+        <div className="StatisticsDocumentRequestsTab-titleCellSubtitle">({formatNumber(count)})</div>
       </div>
     );
   };
@@ -183,10 +229,11 @@ function StatisticsDocumentRequestsTab() {
       render: renderDocument
     },
     {
-      title: () => renderColumnTitleWithCountSubtitle({
-        title: t('totalCountColumnHeader'),
-        count: totals?.totalCount
-      }),
+      title: () =>
+        renderColumnTitleWithCountSubtitle({
+          title: t('totalCountColumnHeader'),
+          count: totals?.totalCount
+        }),
       key: 'totalCount',
       render: (_, item) => formatNumber(item.totalCount),
       align: 'center',
@@ -197,20 +244,22 @@ function StatisticsDocumentRequestsTab() {
       responsive: ['sm'],
       children: [
         {
-          title: () => renderColumnTitleWithCountSubtitle({
-            title: t('readCountColumnHeader'),
-            count: totals?.readCount
-          }),
+          title: () =>
+            renderColumnTitleWithCountSubtitle({
+              title: t('readCountColumnHeader'),
+              count: totals?.readCount
+            }),
           key: 'readCount',
           render: (_, item) => formatNumber(item.readCount),
           align: 'center',
           width: '100px'
         },
         {
-          title: () => renderColumnTitleWithCountSubtitle({
-            title: t('writeCountColumnHeader'),
-            count: totals?.writeCount
-          }),
+          title: () =>
+            renderColumnTitleWithCountSubtitle({
+              title: t('writeCountColumnHeader'),
+              count: totals?.writeCount
+            }),
           key: 'writeCount',
           render: (_, item) => formatNumber(item.writeCount),
           align: 'center',
@@ -223,20 +272,22 @@ function StatisticsDocumentRequestsTab() {
       responsive: ['md'],
       children: [
         {
-          title: () => renderColumnTitleWithCountSubtitle({
-            title: t('anonymousCountColumnHeader'),
-            count: totals?.anonymousCount
-          }),
+          title: () =>
+            renderColumnTitleWithCountSubtitle({
+              title: t('anonymousCountColumnHeader'),
+              count: totals?.anonymousCount
+            }),
           key: 'anonymousCount',
           render: (_, item) => formatNumber(item.anonymousCount),
           align: 'center',
           width: '100px'
         },
         {
-          title: () => renderColumnTitleWithCountSubtitle({
-            title: t('loggedInCountColumnHeader'),
-            count: totals?.loggedInCount
-          }),
+          title: () =>
+            renderColumnTitleWithCountSubtitle({
+              title: t('loggedInCountColumnHeader'),
+              count: totals?.loggedInCount
+            }),
           key: 'loggedInCount',
           render: (_, item) => formatNumber(item.loggedInCount),
           align: 'center',
@@ -255,7 +306,7 @@ function StatisticsDocumentRequestsTab() {
           placeholder={t('titlePlaceholder')}
           className="StatisticsDocumentRequestsTab-textFilter"
           onChange={event => handleTextFilterChange('text', event.target.value)}
-          />
+        />
         <RangePicker
           allowClear
           allowEmpty
@@ -266,13 +317,13 @@ function StatisticsDocumentRequestsTab() {
           placeholder={[t('common:fromDate'), t('common:untilDate')]}
           value={getRangePickerFilterValues(['registeredFrom', 'registeredUntil'])}
           onChange={newValues => handleDateRangeFilterChange(['registeredFrom', 'registeredUntil'], newValues)}
-          />
+        />
         <div className="StatisticsDocumentRequestsTab-daysOfWeekFilter">
           <DaysOfWeekSelect
             disabled={isFetchingItems}
             value={getTextFilterValue('daysOfWeek')}
             onChange={newValue => handleTextFilterChange('daysOfWeek', newValue)}
-            />
+          />
         </div>
         <div className="StatisticsDocumentRequestsTab-sortingSelector">
           <MultiSortingSelector
@@ -281,16 +332,12 @@ function StatisticsDocumentRequestsTab() {
             sortings={sorting.multiSortingSelectorSorting}
             defaultSorting={multiSortingSelectorDefaultSorting}
             onChange={handleMultiSortingSelectorChange}
-            />
+          />
         </div>
       </div>
       <div className="StatisticsDocumentRequestsTab-csvExportButton">
         <Tooltip title={t('exportAsCsv')}>
-          <Button
-            disabled={isFetchingItems}
-            icon={<TableExportIcon />}
-            onClick={handleExportToCsvButtonClick}
-            />
+          <Button disabled={isFetchingItems} icon={<TableExportIcon />} onClick={handleExportToCsvButtonClick} />
         </Tooltip>
       </div>
       <Table
@@ -301,7 +348,7 @@ function StatisticsDocumentRequestsTab() {
         className="u-table-with-pagination"
         pagination={paging.antdTablePagination}
         onChange={handleAntdTableChange}
-        />
+      />
     </div>
   );
 }

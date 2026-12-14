@@ -50,9 +50,8 @@ class MediaAnalysisInfo {
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
 
-    redactedContent.copyrightNotice = this.gfm.redactCdnResources(
-      redactedContent.copyrightNotice,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.copyrightNotice = this.gfm.redactCdnResources(redactedContent.copyrightNotice, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
     if (!couldAccessUrlFromRoom(redactedContent.sourceUrl, targetRoomId)) {
@@ -64,9 +63,8 @@ class MediaAnalysisInfo {
     }
 
     for (const chapter of redactedContent.chapters) {
-      chapter.text = this.gfm.redactCdnResources(
-        chapter.text,
-        url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+      chapter.text = this.gfm.redactCdnResources(chapter.text, url =>
+        couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
       );
     }
 

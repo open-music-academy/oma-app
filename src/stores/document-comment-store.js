@@ -27,7 +27,11 @@ class DocumentCommentStore {
   }
 
   updateDocumentCommentsTopic({ documentId, oldTopic, newTopic }, { session } = {}) {
-    return this.collection.updateMany({ documentId, topic: oldTopic }, { $set: { topic: newTopic } }, { session, upsert: true });
+    return this.collection.updateMany(
+      { documentId, topic: oldTopic },
+      { $set: { topic: newTopic } },
+      { session, upsert: true }
+    );
   }
 
   deleteDocumentCommentsByDocumentId(documentId, { session } = {}) {

@@ -47,14 +47,24 @@ const PAGES = [
   ['room-settings', 'roomOwner', roomUrl(rooms.private, 'settings')],
   ['room-document', 'memberA', docUrl(documents.roomLesson)],
   ['room-homework', 'memberA', docUrl(documents.homework)],
-  ...['activities', 'favorites', 'documents', 'rooms', 'document-inputs', 'notifications', 'storage', 'settings']
-    .map(tab => [`dashboard-${tab}`, 'user', dashboardUrl(tab)]),
-  ...['documents', 'document-categories', 'media-library', 'media-trash']
-    .map(tab => [`content-management-${tab}`, 'maintainer', `/content-management?tab=${tab}`]),
-  ...['tags', 'document-requests', 'search-requests', 'user-contributions']
-    .map(tab => [`statistics-${tab}`, 'maintainer', `/statistics?tab=${tab}`]),
-  ...['settings', 'user-accounts', 'storage-plans', 'technical-maintenance']
-    .map(tab => [`admin-${tab}`, 'admin', adminUrl(tab)])
+  ...['activities', 'favorites', 'documents', 'rooms', 'document-inputs', 'notifications', 'storage', 'settings'].map(
+    tab => [`dashboard-${tab}`, 'user', dashboardUrl(tab)]
+  ),
+  ...['documents', 'document-categories', 'media-library', 'media-trash'].map(tab => [
+    `content-management-${tab}`,
+    'maintainer',
+    `/content-management?tab=${tab}`
+  ]),
+  ...['tags', 'document-requests', 'search-requests', 'user-contributions'].map(tab => [
+    `statistics-${tab}`,
+    'maintainer',
+    `/statistics?tab=${tab}`
+  ]),
+  ...['settings', 'user-accounts', 'storage-plans', 'technical-maintenance'].map(tab => [
+    `admin-${tab}`,
+    'admin',
+    adminUrl(tab)
+  ])
 ];
 
 const MOBILE_PAGES = [
@@ -73,7 +83,8 @@ const shortName = pluginType => pluginType.replace(/^.*\/educandu-plugin-/, '');
 function installContentNormalizer() {
   // Generated IDs: 22 base58 characters with a digit or mixed case (plain words don't qualify)
   const ID = /(?<![A-Za-z0-9])[1-9A-HJ-NP-Za-km-z]{22}(?![A-Za-z0-9])/g;
-  const replaceId = match => /\d/.test(match) || (/[A-Z]/.test(match) && /[a-z]/.test(match)) ? 'E2EFIXEDIDE2EFIXEDIDxx' : match;
+  const replaceId = match =>
+    /\d/.test(match) || (/[A-Z]/.test(match) && /[a-z]/.test(match)) ? 'E2EFIXEDIDE2EFIXEDIDxx' : match;
   const DATE = String.raw`(\d{1,2}/\d{1,2}/\d{4}|\d{2}\.\d{2}\.\d{4})`;
   const TIME = String.raw`(,?\s\d{1,2}:\d{2}(:\d{2})?(\s?[AP]M)?)?`;
   const replacements = [
@@ -90,7 +101,8 @@ function installContentNormalizer() {
     // "Function.process_params" on Node 20 (the baseline from oma-web) and "router.process_params" on Node 26.
     [/\brouter\.process_params\b/g, 'Function.process_params']
   ];
-  const normalize = value => replacements.reduce((result, [pattern, replacement]) => result.replace(pattern, replacement), value);
+  const normalize = value =>
+    replacements.reduce((result, [pattern, replacement]) => result.replace(pattern, replacement), value);
 
   const normalizeTree = root => {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -109,8 +121,11 @@ function installContentNormalizer() {
   };
 
   normalizeTree(document.body);
-  new MutationObserver(() => normalizeTree(document.body))
-    .observe(document.body, { subtree: true, childList: true, characterData: true });
+  new MutationObserver(() => normalizeTree(document.body)).observe(document.body, {
+    subtree: true,
+    childList: true,
+    characterData: true
+  });
 }
 
 // Plugins that shuffle content (music mapping, ear training) use Math.random; a fixed seed makes
@@ -162,11 +177,15 @@ test.use({ allowedErrors: [/.*/] });
 // hint when the width changes by more than 20 px, so such an event put the hint into its screenshot.
 // No real browser window reports 1 x 1 px; these events are dropped before the app sees them.
 function dropCaptureResizeEvents() {
-  window.addEventListener('resize', event => {
-    if (window.innerWidth <= 1 && window.innerHeight <= 1) {
-      event.stopImmediatePropagation();
-    }
-  }, true);
+  window.addEventListener(
+    'resize',
+    event => {
+      if (window.innerWidth <= 1 && window.innerHeight <= 1) {
+        event.stopImmediatePropagation();
+      }
+    },
+    true
+  );
 }
 
 // Plugins whose display renders after the page has loaded, and what shows that it is done. A fixed wait
@@ -232,7 +251,10 @@ test.describe('Gallery: plugins', () => {
       await capture(page, `plugin-${shortName(pluginType)}-display`);
 
       await page.goto(docEditUrl(doc));
-      await page.locator('section.SectionDisplay').nth(1).click({ modifiers: ['Alt'], position: { x: 5, y: 5 } });
+      await page
+        .locator('section.SectionDisplay')
+        .nth(1)
+        .click({ modifiers: ['Alt'], position: { x: 5, y: 5 } });
       await capture(page, `plugin-${shortName(pluginType)}-editor`);
     });
   }

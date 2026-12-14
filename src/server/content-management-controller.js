@@ -15,10 +15,8 @@ class ContentManagementController {
   }
 
   registerPages(router) {
-    router.get(
-      '/content-management',
-      needsPermission(permissions.MANAGE_PUBLIC_CONTENT),
-      (req, res) => this.handleGetContentManagementPage(req, res)
+    router.get('/content-management', needsPermission(permissions.MANAGE_PUBLIC_CONTENT), (req, res) =>
+      this.handleGetContentManagementPage(req, res)
     );
   }
 }

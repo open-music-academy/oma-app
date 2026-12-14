@@ -11,7 +11,6 @@ import {
 } from './string-utils.js';
 
 describe('string-utils', () => {
-
   describe('hasMoreWordCharactersThanNonWordCharacters', () => {
     const testCases = [
       { input: '---', expectedResult: false },
@@ -40,15 +39,7 @@ describe('string-utils', () => {
   });
 
   describe('escapeMarkdown', () => {
-    const markdown = [
-      '#1!',
-      '1 < 2',
-      '* and text',
-      '> not a quote',
-      '< not a tag >',
-      '[]',
-      '____'
-    ].join('\n\n');
+    const markdown = ['#1!', '1 < 2', '* and text', '> not a quote', '< not a tag >', '[]', '____'].join('\n\n');
     const expectedResult = [
       '\\#1!',
       '1 &lt; 2',
@@ -99,7 +90,20 @@ describe('string-utils', () => {
   describe('splitAroundWords', () => {
     it('returns an array of tokens keeping all words intact', () => {
       const result = splitAroundWords('Wörter und Zeichen/Sonderzeichen und Café!');
-      expect(result).toStrictEqual(['Wörter', ' ', 'und', ' ', 'Zeichen', '/', 'Sonderzeichen', ' ', 'und', ' ', 'Café', '!']);
+      expect(result).toStrictEqual([
+        'Wörter',
+        ' ',
+        'und',
+        ' ',
+        'Zeichen',
+        '/',
+        'Sonderzeichen',
+        ' ',
+        'und',
+        ' ',
+        'Café',
+        '!'
+      ]);
     });
   });
 
@@ -120,7 +124,9 @@ describe('string-utils', () => {
           e: null,
           f: undefined,
           g: Symbol('this is a symbol'),
-          h: function h() { return 'h'; },
+          h: function h() {
+            return 'h';
+          },
           i: new Date('2023-03-31T12:00:00.000Z')
         },
         expectedResult: [
@@ -147,14 +153,7 @@ describe('string-utils', () => {
           },
           c: new Date('2023-03-31T12:00:00.000Z')
         },
-        expectedResult: [
-          'a: a',
-          'b:',
-          '  ba: ba',
-          '  bb:',
-          '    bba: bba',
-          'c: 2023-03-31T12:00:00.000Z'
-        ].join('\n')
+        expectedResult: ['a: a', 'b:', '  ba: ba', '  bb:', '    bba: bba', 'c: 2023-03-31T12:00:00.000Z'].join('\n')
       },
       {
         description: 'when the object has nested objects and arrays',

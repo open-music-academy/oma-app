@@ -74,11 +74,13 @@ const validEmailCases = [
 describe('postUserRegistrationRequestBodySchema', () => {
   const validBody = { email, password, displayName };
 
-  const validTestCases = [...validDisplayNameCases, ...validPasswordCases, ...validEmailCases]
-    .map(({ description, body }) => ({ description, body: { ...validBody, ...body } }));
+  const validTestCases = [...validDisplayNameCases, ...validPasswordCases, ...validEmailCases].map(
+    ({ description, body }) => ({ description, body: { ...validBody, ...body } })
+  );
 
-  const invalidTestCases = [...invalidDisplayNameCases, ...invalidPasswordCases, ...invalidEmailCases]
-    .map(({ description, body }) => ({ description, body: { ...validBody, ...body } }));
+  const invalidTestCases = [...invalidDisplayNameCases, ...invalidPasswordCases, ...invalidEmailCases].map(
+    ({ description, body }) => ({ description, body: { ...validBody, ...body } })
+  );
 
   describe('when displayName is missing', () => {
     it('should fail validation', () => {
@@ -103,7 +105,8 @@ describe('postUserRegistrationRequestBodySchema', () => {
 
   validTestCases.forEach(({ description, body }) => {
     describe(description, () => {
-      it('should pass validation', () => expect(() => validate(body, postUserRegistrationRequestBodySchema)).not.toThrow());
+      it('should pass validation', () =>
+        expect(() => validate(body, postUserRegistrationRequestBodySchema)).not.toThrow());
     });
   });
 
@@ -116,8 +119,10 @@ describe('postUserRegistrationRequestBodySchema', () => {
 
 describe('postUserAccountBodySchema', () => {
   const validBody = { email };
-  const invalidTestCases = [...invalidEmailCases]
-    .map(({ description, body }) => ({ description, body: { ...validBody, ...body } }));
+  const invalidTestCases = [...invalidEmailCases].map(({ description, body }) => ({
+    description,
+    body: { ...validBody, ...body }
+  }));
 
   describe('when body contains correct data', () => {
     it('should pass validation', () => {
@@ -127,7 +132,7 @@ describe('postUserAccountBodySchema', () => {
 
   describe('when email is missing', () => {
     it('should fail validation', () => {
-      const body = { };
+      const body = {};
       expect(() => validate(body, postUserAccountBodySchema)).toThrow();
     });
   });
@@ -141,8 +146,10 @@ describe('postUserAccountBodySchema', () => {
 
 describe('postUserPasswordResetRequestBodySchema', () => {
   const validBody = { email, password };
-  const invalidTestCases = [...invalidEmailCases]
-    .map(({ description, body }) => ({ description, body: { ...validBody, ...body } }));
+  const invalidTestCases = [...invalidEmailCases].map(({ description, body }) => ({
+    description,
+    body: { ...validBody, ...body }
+  }));
 
   describe('when body contains correct data', () => {
     it('should pass validation', () => {
@@ -164,7 +171,8 @@ describe('postUserPasswordResetRequestBodySchema', () => {
 
   invalidTestCases.forEach(({ description, body }) => {
     describe(description, () => {
-      it('should fail validation', () => expect(() => validate(body, postUserPasswordResetRequestBodySchema)).toThrow());
+      it('should fail validation', () =>
+        expect(() => validate(body, postUserPasswordResetRequestBodySchema)).toThrow());
     });
   });
 });
@@ -180,8 +188,7 @@ describe('postUserPasswordResetCompletionBodySchema', () => {
       description: 'verificationCode is empty',
       body: { passwordResetRequestId: validBody.passwordResetRequestId, verificationCode: '' }
     }
-  ]
-    .map(({ description, body }) => ({ description, body: { ...validBody, ...body } }));
+  ].map(({ description, body }) => ({ description, body: { ...validBody, ...body } }));
 
   describe('when body contains correct data', () => {
     it('should pass validation', () => {
@@ -205,7 +212,8 @@ describe('postUserPasswordResetCompletionBodySchema', () => {
 
   invalidTestCases.forEach(({ description, body }) => {
     describe(description, () => {
-      it('should fail validation', () => expect(() => validate(body, postUserPasswordResetCompletionBodySchema)).toThrow());
+      it('should fail validation', () =>
+        expect(() => validate(body, postUserPasswordResetCompletionBodySchema)).toThrow());
     });
   });
 });
@@ -219,23 +227,33 @@ describe('postUserProfileBodySchema', () => {
 
   describe('when body contains with empty data', () => {
     it('should pass validation', () => {
-      expect(() => validate({
-        displayName: '',
-        organization: '',
-        profileOverview: '',
-        shortDescription: ''
-      }, postUserProfileBodySchema)).toThrow();
+      expect(() =>
+        validate(
+          {
+            displayName: '',
+            organization: '',
+            profileOverview: '',
+            shortDescription: ''
+          },
+          postUserProfileBodySchema
+        )
+      ).toThrow();
     });
   });
 
   describe('when body contains displayName', () => {
     it('should pass validation', () => {
-      expect(() => validate({
-        displayName: 'Educandu User',
-        organization: '',
-        profileOverview: '',
-        shortDescription: ''
-      }, postUserProfileBodySchema)).not.toThrow();
+      expect(() =>
+        validate(
+          {
+            displayName: 'Educandu User',
+            organization: '',
+            profileOverview: '',
+            shortDescription: ''
+          },
+          postUserProfileBodySchema
+        )
+      ).not.toThrow();
     });
   });
 });

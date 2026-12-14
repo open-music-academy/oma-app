@@ -70,7 +70,7 @@ export default function EmbeddedHtmlDisplay({ content }) {
           sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
           srcDoc={srcDoc}
           style={{ height: `${autoHeight ?? height ?? 600}px` }}
-          />
+        />
       </div>
     </div>
   );

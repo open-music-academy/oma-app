@@ -19,7 +19,7 @@ const DOCUMENT_EDIT_RESTRICTION_REASON = {
 function userIsAllowedEditor({ user, doc }) {
   // Check against potentially client-data-mapped user as well as pure string IDs (DB model):
   return (doc.publicContext.allowedEditors || [])
-    .map(item => typeof item === 'object' ? item._id : item)
+    .map(item => (typeof item === 'object' ? item._id : item))
     .includes(user._id);
 }
 
@@ -121,10 +121,7 @@ export function canRestoreDocumentRevisions({ user, doc, room }) {
     return isRoomOwnerOrInvitedCollaborator({ room, userId: user?._id });
   }
 
-  if (
-    doc.publicContext
-    && !hasUserPermission(user, permissions.MANAGE_PUBLIC_CONTENT)
-  ) {
+  if (doc.publicContext && !hasUserPermission(user, permissions.MANAGE_PUBLIC_CONTENT)) {
     return false;
   }
 
@@ -136,8 +133,10 @@ export function findCurrentlyWorkedOnSectionKey() {
     return null;
   }
 
-  const measurements = [...window.document.body.querySelectorAll(`[${DATA_ATTRIBUTE_SECTION_KEY}]`)]
-    .map(element => ({ element, ...getViewportMeasurementsForElement(element) }));
+  const measurements = [...window.document.body.querySelectorAll(`[${DATA_ATTRIBUTE_SECTION_KEY}]`)].map(element => ({
+    element,
+    ...getViewportMeasurementsForElement(element)
+  }));
 
   if (!measurements.length) {
     return null;

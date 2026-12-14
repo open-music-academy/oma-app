@@ -28,7 +28,8 @@ function MediaLibraryItem({ initialState }) {
   const { mediaLibraryItem } = initialState;
 
   const hasDimensions = resourceData.resourceType === RESOURCE_TYPE.image;
-  const hasDuration = resourceData.resourceType === RESOURCE_TYPE.audio || resourceData.resourceType === RESOURCE_TYPE.video;
+  const hasDuration =
+    resourceData.resourceType === RESOURCE_TYPE.audio || resourceData.resourceType === RESOURCE_TYPE.video;
   const hasUpdateDate = mediaLibraryItem.createdOn !== mediaLibraryItem.updatedOn;
 
   const accessibleUrl = getAccessibleUrl({ url: mediaLibraryItem.url, cdnRootUrl: clientConfig.cdnRootUrl });
@@ -39,7 +40,8 @@ function MediaLibraryItem({ initialState }) {
     .map(language => {
       const { name } = languageDataProvider.getLanguageData(language, uiLanguage);
       return name;
-    }).join(', ');
+    })
+    .join(', ');
 
   return (
     <PageTemplate>
@@ -60,7 +62,9 @@ function MediaLibraryItem({ initialState }) {
             {!!hasDimensions && (
               <div className="MediaLibraryItemPage-infoSection">
                 <div>{t('common:size')}:</div>
-                <div>{resourceData.width}&nbsp;⨉&nbsp;{resourceData.height}&nbsp;px</div>
+                <div>
+                  {resourceData.width}&nbsp;⨉&nbsp;{resourceData.height}&nbsp;px
+                </div>
               </div>
             )}
             {!!hasDuration && (
@@ -72,14 +76,16 @@ function MediaLibraryItem({ initialState }) {
             <div className="MediaLibraryItemPage-infoSection">
               <div>{t('created')}:</div>
               <div>
-                {formatDate(mediaLibraryItem.createdOn)}, <a href={createdByProfileUrl}>{mediaLibraryItem.createdBy.displayName}</a>
+                {formatDate(mediaLibraryItem.createdOn)},{' '}
+                <a href={createdByProfileUrl}>{mediaLibraryItem.createdBy.displayName}</a>
               </div>
             </div>
             {!!hasUpdateDate && (
               <div className="MediaLibraryItemPage-infoSection">
                 <div>{t('updated')}:</div>
                 <div>
-                  {formatDate(mediaLibraryItem.updatedOn)}, <a href={updatedByProfileUrl}>{mediaLibraryItem.updatedBy.displayName}</a>
+                  {formatDate(mediaLibraryItem.updatedOn)},{' '}
+                  <a href={updatedByProfileUrl}>{mediaLibraryItem.updatedBy.displayName}</a>
                 </div>
               </div>
             )}
@@ -91,12 +97,8 @@ function MediaLibraryItem({ initialState }) {
             )}
             <div className="MediaLibraryItemPage-infoSection">
               <div>{t('common:licenses')}:</div>
-              {!mediaLibraryItem.allRightsReserved && (
-                <div>{mediaLibraryItem.licenses.join(', ')}</div>
-              )}
-              {!!mediaLibraryItem.allRightsReserved && (
-                <div>{t('common:allRightsReserved')}</div>
-              )}
+              {!mediaLibraryItem.allRightsReserved && <div>{mediaLibraryItem.licenses.join(', ')}</div>}
+              {!!mediaLibraryItem.allRightsReserved && <div>{t('common:allRightsReserved')}</div>}
             </div>
             <div className="MediaLibraryItemPage-infoSection">
               <div>{t('common:tags')}:</div>

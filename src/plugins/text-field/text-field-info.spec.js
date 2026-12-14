@@ -14,17 +14,23 @@ describe('text-field-info', () => {
 
   describe('redactContent', () => {
     it('redacts all unreachable resources', () => {
-      const result = sut.redactContent({
-        label: `We have a link here: <cdn://room-media/${currentRoomId}/my-file-1.pdf>, and here: <https://google.com>`
-      }, otherRoomId);
+      const result = sut.redactContent(
+        {
+          label: `We have a link here: <cdn://room-media/${currentRoomId}/my-file-1.pdf>, and here: <https://google.com>`
+        },
+        otherRoomId
+      );
       expect(result).toStrictEqual({
         label: 'We have a link here: <>, and here: <https://google.com>'
       });
     });
     it('keeps reachable resources intact', () => {
-      const result = sut.redactContent({
-        label: `We have a link here: <cdn://room-media/${otherRoomId}/my-file-1.pdf>`
-      }, otherRoomId);
+      const result = sut.redactContent(
+        {
+          label: `We have a link here: <cdn://room-media/${otherRoomId}/my-file-1.pdf>`
+        },
+        otherRoomId
+      );
       expect(result).toStrictEqual({
         label: `We have a link here: <cdn://room-media/${otherRoomId}/my-file-1.pdf>`
       });
@@ -34,11 +40,10 @@ describe('text-field-info', () => {
   describe('getCdnResources', () => {
     it('returns a list with all referenced internal URLs', () => {
       const result = sut.getCdnResources({
-        label: 'Some label with [internal link](cdn://media-library/some-pdf-1.png) and [external link](https://google.com)'
+        label:
+          'Some label with [internal link](cdn://media-library/some-pdf-1.png) and [external link](https://google.com)'
       });
-      expect(result).toStrictEqual([
-        'cdn://media-library/some-pdf-1.png'
-      ]);
+      expect(result).toStrictEqual(['cdn://media-library/some-pdf-1.png']);
     });
   });
 });

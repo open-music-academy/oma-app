@@ -59,7 +59,7 @@ function ByteInput({ value, onChange }) {
       onChange={handleChange}
       numberFieldProps={{ className: 'ByteInput-numberField' }}
       unitFieldProps={{ className: 'ByteInput-unitField' }}
-      />
+    />
   );
 }
 

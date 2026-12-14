@@ -18,9 +18,7 @@ describe('media-analysis-info', () => {
     it('redacts the copyrightNotice', () => {
       content = {
         copyrightNotice: `[Click me](cdn://room-media/${currentRoomId}/my-file-1.pdf)`,
-        chapters: [
-          { text: '' }
-        ],
+        chapters: [{ text: '' }],
         posterImage: {
           sourceUrl: ''
         }
@@ -33,9 +31,7 @@ describe('media-analysis-info', () => {
       content = {
         sourceUrl: `cdn://room-media/${currentRoomId}/my-video-1.mp4`,
         copyrightNotice: '',
-        chapters: [
-          { text: '' }
-        ],
+        chapters: [{ text: '' }],
         posterImage: {
           sourceUrl: `cdn://room-media/${currentRoomId}/my-photo.jpeg`
         }
@@ -49,9 +45,7 @@ describe('media-analysis-info', () => {
       content = {
         sourceUrl: '',
         copyrightNotice: '',
-        chapters: [
-          { text: '' }
-        ],
+        chapters: [{ text: '' }],
         posterImage: {
           sourceUrl: `cdn://room-media/${currentRoomId}/my-image.jpg`
         }
@@ -64,9 +58,7 @@ describe('media-analysis-info', () => {
       content = {
         sourceUrl: '',
         copyrightNotice: '',
-        chapters: [
-          { text: `[Click me](cdn://room-media/${currentRoomId}/my-file.pdf)` }
-        ],
+        chapters: [{ text: `[Click me](cdn://room-media/${currentRoomId}/my-file.pdf)` }],
         posterImage: {
           sourceUrl: ''
         }
@@ -79,9 +71,7 @@ describe('media-analysis-info', () => {
       content = {
         sourceUrl: `cdn://room-media/${currentRoomId}/my-file-1.pdf`,
         copyrightNotice: '',
-        chapters: [
-          { text: `[Click me](cdn://room-media/${currentRoomId}/my-file.pdf)` }
-        ],
+        chapters: [{ text: `[Click me](cdn://room-media/${currentRoomId}/my-file.pdf)` }],
         posterImage: {
           sourceUrl: `cdn://room-media/${currentRoomId}/my-image.jpg`
         }
@@ -96,9 +86,7 @@ describe('media-analysis-info', () => {
       content = {
         sourceUrl: '',
         copyrightNotice: 'This [hyperlink](cdn://media-library/my-file-1.pdf) and [another one](https://google.com)',
-        chapters: [
-          { text: '' }
-        ],
+        chapters: [{ text: '' }],
         posterImage: {
           sourceUrl: ''
         }
@@ -111,9 +99,7 @@ describe('media-analysis-info', () => {
       content = {
         sourceUrl: '',
         copyrightNotice: '',
-        chapters: [
-          { text: 'This [hyperlink](cdn://media-library/my-file.pdf) and [another one](https://google.com)' }
-        ],
+        chapters: [{ text: 'This [hyperlink](cdn://media-library/my-file.pdf) and [another one](https://google.com)' }],
         posterImage: {
           sourceUrl: ''
         }
@@ -126,9 +112,7 @@ describe('media-analysis-info', () => {
       content = {
         sourceUrl: 'https://youtube.com/something',
         copyrightNotice: '',
-        chapters: [
-          { text: '' }
-        ],
+        chapters: [{ text: '' }],
         posterImage: {
           sourceUrl: ''
         }
@@ -141,9 +125,7 @@ describe('media-analysis-info', () => {
       content = {
         sourceUrl: 'https://someplace.com/video.mp4',
         copyrightNotice: '',
-        chapters: [
-          { text: '' }
-        ],
+        chapters: [{ text: '' }],
         posterImage: {
           sourceUrl: 'https://someplace.com/image.jpg'
         }
@@ -156,9 +138,7 @@ describe('media-analysis-info', () => {
       content = {
         sourceUrl: null,
         copyrightNotice: '',
-        chapters: [
-          { text: '' }
-        ],
+        chapters: [{ text: '' }],
         posterImage: {
           sourceUrl: ''
         }
@@ -171,36 +151,26 @@ describe('media-analysis-info', () => {
       content = {
         sourceUrl: 'cdn://media-library/some-video-1.mp4',
         copyrightNotice: '',
-        chapters: [
-          { text: '' }
-        ],
+        chapters: [{ text: '' }],
         posterImage: {
           sourceUrl: 'cdn://media-library/some-image.jpg'
         }
       };
       result = sut.getCdnResources(content);
-      expect(result).toEqual([
-        'cdn://media-library/some-video-1.mp4',
-        'cdn://media-library/some-image.jpg'
-      ]);
+      expect(result).toEqual(['cdn://media-library/some-video-1.mp4', 'cdn://media-library/some-image.jpg']);
     });
 
     it('returns a list with the url for an internal room-media resource', () => {
       content = {
         sourceUrl: 'cdn://room-media/12345/some-video-1.mp4',
         copyrightNotice: '',
-        chapters: [
-          { text: '' }
-        ],
+        chapters: [{ text: '' }],
         posterImage: {
           sourceUrl: 'cdn://room-media/12345/some-image.jpg'
         }
       };
       result = sut.getCdnResources(content);
-      expect(result).toEqual([
-        'cdn://room-media/12345/some-video-1.mp4',
-        'cdn://room-media/12345/some-image.jpg'
-      ]);
+      expect(result).toEqual(['cdn://room-media/12345/some-video-1.mp4', 'cdn://room-media/12345/some-image.jpg']);
     });
   });
 });

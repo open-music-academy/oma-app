@@ -1,6 +1,6 @@
 import colors from '../colors.js';
 
-const coranglais = { 
+const coranglais = {
   id: 'oap-default-coranglais',
   name: 'coranglais',
   begin: 18,
@@ -40,7 +40,6 @@ The English horn is the tenor instrument of the oboe family (see Oboe for more d
 - R. Wagner, *Tristan und Isolde*, Act III, Scene 1  
 - G. Rossini, *Overture to William Tell*, Andante in G (bars 176 ff.)  
 - A. Dvořák, *Symphony No. 9 in E minor*, 2nd movement`
-
 };
 
 export default coranglais;

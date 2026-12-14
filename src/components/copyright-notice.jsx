@@ -3,10 +3,12 @@ import PropTypes from 'prop-types';
 import Markdown from './markdown.jsx';
 
 function CopyrightNotice({ value }) {
-  return !!value && (
-    <div className="CopyrightNotice">
-      <Markdown>{value}</Markdown>
-    </div>
+  return (
+    !!value && (
+      <div className="CopyrightNotice">
+        <Markdown>{value}</Markdown>
+      </div>
+    )
   );
 }
 

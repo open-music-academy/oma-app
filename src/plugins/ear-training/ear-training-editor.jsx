@@ -48,13 +48,13 @@ function EarTrainingEditor({ content, onContentChanged }) {
 
   const handleQuestionAbcCodeChanged = (event, index) => {
     const { value } = event.target;
-    const newTests = tests.map((test, i) => i === index ? { ...test, questionAbcCode: value } : test);
+    const newTests = tests.map((test, i) => (i === index ? { ...test, questionAbcCode: value } : test));
     changeContent({ tests: newTests });
   };
 
   const handleAnswerAbcCodeChanged = (event, index) => {
     const { value } = event.target;
-    const newTests = tests.map((test, i) => i === index ? { ...test, answerAbcCode: value } : test);
+    const newTests = tests.map((test, i) => (i === index ? { ...test, answerAbcCode: value } : test));
     changeContent({ tests: newTests });
   };
 
@@ -121,11 +121,17 @@ function EarTrainingEditor({ content, onContentChanged }) {
       case SOUND_MODE.abcMidi:
         newTest.soundMode = SOUND_MODE.abcMidi;
         newTest.sourceSound = earTrainingInfo.getDefaultSourceSound();
-        newTest.abcMidiSound = { ...earTrainingInfo.getDefaultAbcMidiSound(), initialVolume: oldTest.sourceSound.initialVolume };
+        newTest.abcMidiSound = {
+          ...earTrainingInfo.getDefaultAbcMidiSound(),
+          initialVolume: oldTest.sourceSound.initialVolume
+        };
         break;
       case SOUND_MODE.source:
         newTest.soundMode = SOUND_MODE.source;
-        newTest.sourceSound = { ...earTrainingInfo.getDefaultSourceSound(), initialVolume: oldTest.abcMidiSound.initialVolume };
+        newTest.sourceSound = {
+          ...earTrainingInfo.getDefaultSourceSound(),
+          initialVolume: oldTest.abcMidiSound.initialVolume
+        };
         newTest.abcMidiSound = earTrainingInfo.getDefaultAbcMidiSound();
         break;
       default:
@@ -199,7 +205,7 @@ function EarTrainingEditor({ content, onContentChanged }) {
           value={value}
           sourceUrl={sourceUrl}
           onChange={newValue => handleValueChange(newValue, index)}
-          />
+        />
       </FormItem>
     );
   };
@@ -217,7 +223,7 @@ function EarTrainingEditor({ content, onContentChanged }) {
         onMoveUp={handleMoveTestUp}
         onMoveDown={handleMoveTestDown}
         onDelete={handleDeleteTest}
-        >
+      >
         <FormItem label={t('testMode')} {...FORM_ITEM_LAYOUT}>
           <RadioGroup value={test.testMode} onChange={event => handleTestModeChange(event, index)}>
             <RadioButton value={TEST_MODE.image}>{t('testModeImage')}</RadioButton>
@@ -233,9 +239,14 @@ function EarTrainingEditor({ content, onContentChanged }) {
                 value={test.questionImage.sourceUrl}
                 onChange={value => handleQuestionImageSourceUrlChange(value, index)}
                 allowedSourceTypes={ensureIsExcluded(Object.values(SOURCE_TYPE), SOURCE_TYPE.youtube)}
-                />
+              />
             </FormItem>
-            {renderCopyrightNoticeInput(index, test.questionImage.copyrightNotice, test.questionImage.sourceUrl, handleQuestionImageCopyrightNoticeChange)}
+            {renderCopyrightNoticeInput(
+              index,
+              test.questionImage.copyrightNotice,
+              test.questionImage.sourceUrl,
+              handleQuestionImageCopyrightNoticeChange
+            )}
 
             <Divider plain>{t('testAnswer')}</Divider>
             <FormItem label={t('common:url')} {...FORM_ITEM_LAYOUT}>
@@ -243,9 +254,14 @@ function EarTrainingEditor({ content, onContentChanged }) {
                 value={test.answerImage.sourceUrl}
                 onChange={value => handleAnswerImageSourceUrlChange(value, index)}
                 allowedSourceTypes={ensureIsExcluded(Object.values(SOURCE_TYPE), SOURCE_TYPE.youtube)}
-                />
+              />
             </FormItem>
-            {renderCopyrightNoticeInput(index, test.answerImage.copyrightNotice, test.answerImage.sourceUrl, handleAnswerImageCopyrightNoticeChange)}
+            {renderCopyrightNoticeInput(
+              index,
+              test.answerImage.copyrightNotice,
+              test.answerImage.sourceUrl,
+              handleAnswerImageCopyrightNoticeChange
+            )}
           </Fragment>
         )}
 
@@ -257,7 +273,7 @@ function EarTrainingEditor({ content, onContentChanged }) {
                 debounced
                 value={test.questionAbcCode}
                 onChange={event => handleQuestionAbcCodeChanged(event, index)}
-                />
+              />
             </FormItem>
             <Divider plain>{t('testAnswer')}</Divider>
             <FormItem label={t('abcCode')} {...FORM_ITEM_LAYOUT_VERTICAL}>
@@ -265,7 +281,7 @@ function EarTrainingEditor({ content, onContentChanged }) {
                 debounced
                 value={test.answerAbcCode}
                 onChange={event => handleAnswerAbcCodeChanged(event, index)}
-                />
+              />
             </FormItem>
           </Fragment>
         )}
@@ -275,53 +291,70 @@ function EarTrainingEditor({ content, onContentChanged }) {
         <FormItem label={t('soundMode')} {...FORM_ITEM_LAYOUT}>
           <RadioGroup value={test.soundMode} onChange={event => handleSoundModeChange(event, index)}>
             <RadioButton value={SOUND_MODE.source}>{t('soundModeSource')}</RadioButton>
-            <RadioButton value={SOUND_MODE.abcMidi} disabled={test.testMode !== TEST_MODE.abcCode}>{t('soundModeAbcMidi')}</RadioButton>
+            <RadioButton value={SOUND_MODE.abcMidi} disabled={test.testMode !== TEST_MODE.abcCode}>
+              {t('soundModeAbcMidi')}
+            </RadioButton>
           </RadioGroup>
         </FormItem>
 
         {test.soundMode === SOUND_MODE.source && (
           <Fragment>
             <FormItem label={t('common:url')} {...FORM_ITEM_LAYOUT}>
-              <UrlInput value={test.sourceSound.sourceUrl} onChange={value => handleSourceSoundSourceUrlChange(value, index)} />
+              <UrlInput
+                value={test.sourceSound.sourceUrl}
+                onChange={value => handleSourceSoundSourceUrlChange(value, index)}
+              />
             </FormItem>
             <FormItem label={t('common:playbackRange')} {...FORM_ITEM_LAYOUT}>
               <div className="u-input-and-button">
-                <MediaRangeReadonlyInput sourceUrl={test.sourceSound.sourceUrl} playbackRange={test.sourceSound.playbackRange} />
-                <MediaRangeSelector sourceUrl={test.sourceSound.sourceUrl} range={test.sourceSound.playbackRange} onRangeChange={value => handleSourceSoundPlaybackRangeChange(value, index)} />
+                <MediaRangeReadonlyInput
+                  sourceUrl={test.sourceSound.sourceUrl}
+                  playbackRange={test.sourceSound.playbackRange}
+                />
+                <MediaRangeSelector
+                  sourceUrl={test.sourceSound.sourceUrl}
+                  range={test.sourceSound.playbackRange}
+                  onRangeChange={value => handleSourceSoundPlaybackRangeChange(value, index)}
+                />
               </div>
             </FormItem>
-            {renderCopyrightNoticeInput(index, test.sourceSound.copyrightNotice, test.sourceSound.sourceUrl, handleSourceSoundCopyrightNoticeChange)}
-            <FormItem label={t('common:initialVolume')} {...FORM_ITEM_LAYOUT} >
+            {renderCopyrightNoticeInput(
+              index,
+              test.sourceSound.copyrightNotice,
+              test.sourceSound.sourceUrl,
+              handleSourceSoundCopyrightNoticeChange
+            )}
+            <FormItem label={t('common:initialVolume')} {...FORM_ITEM_LAYOUT}>
               <MediaVolumeSlider
                 value={test.sourceSound.initialVolume}
                 useValueLabel
                 useButton={false}
                 showIOSWarning
                 onChange={value => handleSourceSoundInitialVolumeChange(value, index)}
-                />
+              />
             </FormItem>
           </Fragment>
         )}
 
         {test.soundMode === SOUND_MODE.abcMidi && (
-          <FormItem label={t('common:initialVolume')} {...FORM_ITEM_LAYOUT} >
+          <FormItem label={t('common:initialVolume')} {...FORM_ITEM_LAYOUT}>
             <MediaVolumeSlider
               value={test.abcMidiSound.initialVolume}
               useValueLabel
               useButton={false}
               showIOSWarning
               onChange={value => handleAbcMidiSoundInitialVolumeChange(value, index)}
-              />
+            />
           </FormItem>
         )}
-
       </ItemPanel>
     );
   };
 
   const dragAndDropPanelItems = tests.map((test, index) => ({
     key: test.key,
-    render: ({ dragHandleProps, isDragged, isOtherDragged }) => renderTestItemPanel({ test, index, dragHandleProps, isDragged, isOtherDragged })
+    render: ({ dragHandleProps, isDragged, isOtherDragged }) =>
+      renderTestItemPanel({ test, index, dragHandleProps, isDragged, isOtherDragged })
   }));
 
   return (
@@ -330,10 +363,7 @@ function EarTrainingEditor({ content, onContentChanged }) {
         <FormItem label={t('common:title')} {...FORM_ITEM_LAYOUT}>
           <MarkdownInput inline value={content.title} onChange={handleTitleChanged} />
         </FormItem>
-        <FormItem
-          label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
           <ObjectWidthSlider value={content.width} onChange={handleWidthChanged} />
         </FormItem>
         <FormItem label={t('testsOrder')} {...FORM_ITEM_LAYOUT}>
@@ -343,7 +373,11 @@ function EarTrainingEditor({ content, onContentChanged }) {
           </RadioGroup>
         </FormItem>
 
-        <DragAndDropContainer droppableId={droppableIdRef.current} items={dragAndDropPanelItems} onItemMove={handleMoveTest} />
+        <DragAndDropContainer
+          droppableId={droppableIdRef.current}
+          items={dragAndDropPanelItems}
+          onItemMove={handleMoveTest}
+        />
       </Form>
 
       <Button type="primary" icon={<PlusOutlined />} onClick={handleAddButtonClick}>

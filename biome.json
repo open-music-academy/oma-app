@@ -180,11 +180,7 @@
                   "kind": "any"
                 },
                 "match": "[_$]*([^_$].*?)_*",
-                "formats": [
-                  "camelCase",
-                  "PascalCase",
-                  "CONSTANT_CASE"
-                ]
+                "formats": ["camelCase", "PascalCase", "CONSTANT_CASE"]
               }
             ]
           }
@@ -286,9 +282,7 @@
   },
   "overrides": [
     {
-      "includes": [
-        "e2e/**/*.js"
-      ],
+      "includes": ["e2e/**/*.js"],
       "linter": {
         "rules": {
           "suspicious": {
@@ -298,10 +292,7 @@
       }
     },
     {
-      "includes": [
-        "dev-tools/**/*.js",
-        "tools/**/*.js"
-      ],
+      "includes": ["dev-tools/**/*.js", "tools/**/*.js"],
       "linter": {
         "rules": {
           "suspicious": {
@@ -311,17 +302,13 @@
       }
     },
     {
-      "includes": [
-        "src/plugins/mei-studio/**/*.{js,jsx}"
-      ],
+      "includes": ["src/plugins/mei-studio/**/*.{js,jsx}"],
       "linter": {
         "rules": {}
       }
     },
     {
-      "includes": [
-        "migrations/**/*.js"
-      ],
+      "includes": ["migrations/**/*.js"],
       "linter": {
         "rules": {
           "style": {

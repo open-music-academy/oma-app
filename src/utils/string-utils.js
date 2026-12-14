@@ -24,7 +24,9 @@ const MARKDOWN_REPLACEMENT_MAP = {
 };
 
 const HTML_ESCAPE_TEST_PATTERN = new RegExp(`[${Object.keys(HTML_REPLACEMENT_MAP).map(escapeStringRegexp).join('')}]`);
-const MARKDOWN_ESCAPE_TEST_PATTERN = new RegExp(`[${Object.keys(MARKDOWN_REPLACEMENT_MAP).map(escapeStringRegexp).join('')}]`);
+const MARKDOWN_ESCAPE_TEST_PATTERN = new RegExp(
+  `[${Object.keys(MARKDOWN_REPLACEMENT_MAP).map(escapeStringRegexp).join('')}]`
+);
 
 const HTML_ESCAPE_REPLACEMENT_PATTERN = new RegExp(HTML_ESCAPE_TEST_PATTERN.source, 'g');
 const MARKDOWN_ESCAPE_REPLACEMENT_PATTERN = new RegExp(MARKDOWN_ESCAPE_TEST_PATTERN.source, 'g');
@@ -33,7 +35,7 @@ export const NO_BREAK_SPACE = '\u00A0';
 export const ZERO_WIDTH_SPACE = '\u200B';
 
 export function hasMoreWordCharactersThanNonWordCharacters(str) {
-  return [...str.matchAll(/\w/g)].length > (str.length / 2);
+  return [...str.matchAll(/\w/g)].length > str.length / 2;
 }
 
 export function escapeHtml(str) {
@@ -57,9 +59,7 @@ export function hyphenizeExpression(expression) {
 }
 
 export function makeCompoundWord(expression, language) {
-  return language === 'de'
-    ? hyphenizeExpression(expression)
-    : expression;
+  return language === 'de' ? hyphenizeExpression(expression) : expression;
 }
 
 export function shorten(str, maxLength) {
@@ -71,7 +71,7 @@ export function shorten(str, maxLength) {
 }
 
 export function isLetter(char) {
-  return (/^\p{L}+$/u).test(char);
+  return /^\p{L}+$/u.test(char);
 }
 
 export function splitAroundWords(word) {

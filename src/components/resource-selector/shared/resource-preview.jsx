@@ -25,7 +25,10 @@ function ResourcePreview({ urlOrFile, fullWidth, onResourceLoad }) {
       const accessibleUrl = getAccessibleUrl({ url: urlOrFile, cdnRootUrl: clientConfig.cdnRootUrl });
       setSourceUrl(accessibleUrl);
       setResourceType(getResourceType(accessibleUrl));
-      setPdfFile({ url: accessibleUrl, withCredentials: isInternalSourceType({ url: accessibleUrl, cdnRootUrl: clientConfig.cdnRootUrl }) });
+      setPdfFile({
+        url: accessibleUrl,
+        withCredentials: isInternalSourceType({ url: accessibleUrl, cdnRootUrl: clientConfig.cdnRootUrl })
+      });
       setPdfPageNumber(1);
       return () => {};
     }
@@ -48,20 +51,20 @@ function ResourcePreview({ urlOrFile, fullWidth, onResourceLoad }) {
     onResourceLoad({ resourceType, width: event.target.naturalWidth, height: event.target.naturalHeight });
   };
 
-  const handlePdfLoad = useCallback(loadedPdf => {
-    setPdf(loadedPdf);
-    onResourceLoad({ resourceType, numPages: loadedPdf.numPages });
-  }, [onResourceLoad, resourceType]);
+  const handlePdfLoad = useCallback(
+    loadedPdf => {
+      setPdf(loadedPdf);
+      onResourceLoad({ resourceType, numPages: loadedPdf.numPages });
+    },
+    [onResourceLoad, resourceType]
+  );
 
   const handleMediaLoad = durationInMilliseconds => {
     onResourceLoad({ resourceType, durationInMilliseconds });
   };
 
   const renderAudio = () => {
-    const classes = classNames(
-      'ResourcePreview-mediaPlayer',
-      { 'ResourcePreview-mediaPlayer--fullWidth': fullWidth }
-    );
+    const classes = classNames('ResourcePreview-mediaPlayer', { 'ResourcePreview-mediaPlayer--fullWidth': fullWidth });
 
     return (
       <div className={classes}>
@@ -72,46 +75,34 @@ function ResourcePreview({ urlOrFile, fullWidth, onResourceLoad }) {
           sourceUrl={sourceUrl}
           screenMode={MEDIA_SCREEN_MODE.none}
           onDuration={handleMediaLoad}
-          />
+        />
       </div>
     );
   };
 
   const renderVideo = () => (
     <div className="ResourcePreview-mediaPlayer">
-      <MediaPlayer
-        allowDownload
-        allowLoop
-        allowPlaybackRate
-        sourceUrl={sourceUrl}
-        onDuration={handleMediaLoad}
-        />
+      <MediaPlayer allowDownload allowLoop allowPlaybackRate sourceUrl={sourceUrl} onDuration={handleMediaLoad} />
     </div>
   );
 
   const renderImage = () => (
-    <div className="ResourcePreview-image" >
+    <div className="ResourcePreview-image">
       <img src={sourceUrl} onLoad={handleImageLoad} />
     </div>
   );
 
   const renderPdf = () => (
     <div className="ResourcePreview-pdf">
-      <PdfDocument
-        file={pdfFile}
-        pageNumber={pdfPageNumber}
-        onLoadSuccess={handlePdfLoad}
-        />
-      <MiniPager
-        currentPage={pdfPageNumber}
-        totalPages={pdf?.numPages || 0}
-        onNavigate={setPdfPageNumber}
-        />
+      <PdfDocument file={pdfFile} pageNumber={pdfPageNumber} onLoadSuccess={handlePdfLoad} />
+      <MiniPager currentPage={pdfPageNumber} totalPages={pdf?.numPages || 0} onNavigate={setPdfPageNumber} />
     </div>
   );
 
   const renderGenericFile = () => (
-    <div className="ResourcePreview-icon"><FileUnknownFilledIcon /></div>
+    <div className="ResourcePreview-icon">
+      <FileUnknownFilledIcon />
+    </div>
   );
 
   const classes = classNames(
@@ -133,10 +124,7 @@ function ResourcePreview({ urlOrFile, fullWidth, onResourceLoad }) {
 }
 
 ResourcePreview.propTypes = {
-  urlOrFile: PropTypes.oneOfType([
-    PropTypes.string,
-    browserFileType
-  ]).isRequired,
+  urlOrFile: PropTypes.oneOfType([PropTypes.string, browserFileType]).isRequired,
   fullWidth: PropTypes.bool,
   onResourceLoad: PropTypes.func
 };

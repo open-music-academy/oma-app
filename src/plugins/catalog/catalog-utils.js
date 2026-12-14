@@ -42,26 +42,47 @@ export function createDefaultContent() {
 
 export function validateContent(content) {
   const schema = joi.object({
-    displayMode: joi.string().valid(...Object.values(DISPLAY_MODE)).required(),
+    displayMode: joi
+      .string()
+      .valid(...Object.values(DISPLAY_MODE))
+      .required(),
     title: joi.string().allow('').required(),
     width: joi.number().min(0).max(100).required(),
-    items: joi.array().items(joi.object({
-      key: joi.string().required(),
-      title: joi.string().allow('').required(),
-      image: joi.object({
-        sourceUrl: joi.string().allow('').required()
-      }).required(),
-      link: joi.object({
-        sourceType: joi.string().valid(...Object.values(LINK_SOURCE_TYPE)).required(),
-        sourceUrl: joi.string().allow('').required(),
-        documentId: joi.string().allow(null).required(),
-        description: joi.string().allow('').max(maxDocumentCommentTextLength).required()
-      }).required()
-    })).unique('key').required(),
-    imageTilesConfig: joi.object({
-      maxTilesPerRow: joi.number().min(1).required(),
-      hoverEffect: joi.string().valid(...Object.values(TILES_HOVER_EFFECT)).required()
-    }).required()
+    items: joi
+      .array()
+      .items(
+        joi.object({
+          key: joi.string().required(),
+          title: joi.string().allow('').required(),
+          image: joi
+            .object({
+              sourceUrl: joi.string().allow('').required()
+            })
+            .required(),
+          link: joi
+            .object({
+              sourceType: joi
+                .string()
+                .valid(...Object.values(LINK_SOURCE_TYPE))
+                .required(),
+              sourceUrl: joi.string().allow('').required(),
+              documentId: joi.string().allow(null).required(),
+              description: joi.string().allow('').max(maxDocumentCommentTextLength).required()
+            })
+            .required()
+        })
+      )
+      .unique('key')
+      .required(),
+    imageTilesConfig: joi
+      .object({
+        maxTilesPerRow: joi.number().min(1).required(),
+        hoverEffect: joi
+          .string()
+          .valid(...Object.values(TILES_HOVER_EFFECT))
+          .required()
+      })
+      .required()
   });
 
   joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });

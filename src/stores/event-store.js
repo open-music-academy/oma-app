@@ -28,7 +28,12 @@ class EventStore {
   recordDocumentRevisionCreatedEvent({ documentRevision, user }, { session } = {}) {
     return this._recordEvent(
       EVENT_TYPE.documentRevisionCreated,
-      { userId: user._id, documentId: documentRevision.documentId, documentRevisionId: documentRevision._id, roomId: documentRevision.roomId },
+      {
+        userId: user._id,
+        documentId: documentRevision.documentId,
+        documentRevisionId: documentRevision._id,
+        roomId: documentRevision.roomId
+      },
       { session }
     );
   }
@@ -36,17 +41,18 @@ class EventStore {
   recordDocumentCommentCreatedEvent({ documentComment, document, user }, { session } = {}) {
     return this._recordEvent(
       EVENT_TYPE.documentCommentCreated,
-      { userId: user._id, documentId: documentComment.documentId, documentCommentId: documentComment._id, roomId: document.roomId },
+      {
+        userId: user._id,
+        documentId: documentComment.documentId,
+        documentCommentId: documentComment._id,
+        roomId: document.roomId
+      },
       { session }
     );
   }
 
   recordRoomMessageCreatedEvent({ userId, roomId, roomMessageKey }, { session } = {}) {
-    return this._recordEvent(
-      EVENT_TYPE.roomMessageCreated,
-      { userId, roomId, roomMessageKey },
-      { session }
-    );
+    return this._recordEvent(EVENT_TYPE.roomMessageCreated, { userId, roomId, roomMessageKey }, { session });
   }
 
   recordDocumentInputCreatedEvent({ documentInput, room, user }, { session } = {}) {
@@ -60,7 +66,13 @@ class EventStore {
   recordDocumentInputCommentCreatedEvent({ commentKey, documentInput, room, user }, { session } = {}) {
     return this._recordEvent(
       EVENT_TYPE.documentInputCommentCreated,
-      { userId: user._id, commentKey, documentInputId: documentInput._id, documentId: documentInput.documentId, roomId: room._id },
+      {
+        userId: user._id,
+        commentKey,
+        documentInputId: documentInput._id,
+        documentId: documentInput.documentId,
+        roomId: room._id
+      },
       { session }
     );
   }

@@ -32,7 +32,7 @@ function StoragePlanSelect({ storagePlans, value, onChange }) {
       options={options}
       optionRender={renderOption}
       onChange={onChange}
-      />
+    />
   );
 }
 

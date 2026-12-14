@@ -16,7 +16,13 @@ export function image(keyName, sourceUrl, { copyrightNotice = 'E2E test image, C
     width,
     effectType: 'none',
     hoverEffect: { sourceUrl: '', copyrightNotice: '', hoverAction: 'switch' },
-    revealEffect: { sourceUrl: '', copyrightNotice: '', startPosition: 0, orientation: 'horizontal', revealAction: 'switch' },
+    revealEffect: {
+      sourceUrl: '',
+      copyrightNotice: '',
+      startPosition: 0,
+      orientation: 'horizontal',
+      revealAction: 'switch'
+    },
     clipEffect: { region: { x: 0, y: 0, width: 100, height: 100 } }
   });
 }
@@ -67,7 +73,10 @@ export function chartsVoting(keyName, title, questions, { ownerUserId = null } =
       text: question.text,
       multipleChoice: !!question.multipleChoice,
       maxSelections: question.multipleChoice ? question.options.length : null,
-      options: question.options.map((text, optionIndex) => ({ key: fixtureId(`${keyName}-q-${questionIndex}-o-${optionIndex}`), text }))
+      options: question.options.map((text, optionIndex) => ({
+        key: fixtureId(`${keyName}-q-${questionIndex}-o-${optionIndex}`),
+        text
+      }))
     })),
     isLocked: false,
     results: null

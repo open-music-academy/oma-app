@@ -51,17 +51,23 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
   // versuchen wir, diese auf Keys zu mappen.
   const didNormalizeRef = useRef(false);
   useEffect(() => {
-    if (didNormalizeRef.current) {return;}
+    if (didNormalizeRef.current) {
+      return;
+    }
 
     const labelToKey = new Map((answers ?? []).map(([k, lbl]) => [lbl, k]));
     let changed = false;
 
     const normalized = (elements ?? []).map(el => {
-      if (el?.type !== 'question') {return el;}
+      if (el?.type !== 'question') {
+        return el;
+      }
       const raw = el.answers ?? [];
       const mapped = raw.map(x => {
         // Wenn x bereits ein bekannter Key ist, so lassen; sonst über Label->Key map
-        if ((answers ?? []).some(a => a?.[0] === x)) {return x;}
+        if ((answers ?? []).some(a => a?.[0] === x)) {
+          return x;
+        }
         return labelToKey.get(x) ?? x;
       });
       if (JSON.stringify(mapped) !== JSON.stringify(raw)) {
@@ -99,7 +105,7 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
   const handleElementTypeChanged = (event, index, elem) => {
     const value = event.target.value;
     const newElements = cloneDeep(elements);
-    let newAnswers = [...answers ?? []];
+    let newAnswers = [...(answers ?? [])];
 
     const oldType = newElements[index].type;
     newElements[index].type = value;
@@ -232,12 +238,10 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
     const newElements = cloneDeep(elements);
     newElements[index].label = value;
 
-    let newAnswers = [...answers ?? []];
+    let newAnswers = [...(answers ?? [])];
     if (elem.type === 'answer') {
       // Mapping-Eintrag [key, label] aktualisieren
-      newAnswers = newAnswers.map(answer =>
-        answer?.[0] === elem.key ? [answer[0], value] : answer
-      );
+      newAnswers = newAnswers.map(answer => (answer?.[0] === elem.key ? [answer[0], value] : answer));
     }
 
     changeContent({ elements: newElements, answers: newAnswers });
@@ -288,12 +292,12 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
   const renderAnswerDropdown = index => (
     <Form.Item label={t('answers')} {...FORM_ITEM_LAYOUT}>
       <Select
-        mode='multiple'
+        mode="multiple"
         allowClear
-        value={(elements[index].answers ?? [])}
+        value={elements[index].answers ?? []}
         onChange={vals => handleAnswerChanged(vals, index)}
         placeholder={t('selectAnswers')}
-        >
+      >
         {(answers ?? []).map(answer => (
           <Select.Option key={answer[0]} value={answer[0]}>
             {answer[1]}
@@ -330,11 +334,11 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
         onMoveUp={handleMoveElementUp}
         onMoveDown={handleMoveElementDown}
         onDelete={i => handleDeleteElement(i, elem)}
-        >
+      >
         <FormItem label={t('elementType')} {...FORM_ITEM_LAYOUT}>
           <RadioGroup value={elem.type} onChange={event => handleElementTypeChanged(event, index, elem)}>
-            <RadioButton value='question'>{t('question')}</RadioButton>
-            <RadioButton value='answer'>{t('answer')}</RadioButton>
+            <RadioButton value="question">{t('question')}</RadioButton>
+            <RadioButton value="answer">{t('answer')}</RadioButton>
           </RadioGroup>
         </FormItem>
 
@@ -344,11 +348,11 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
 
         <FormItem label={t('cardType')} {...FORM_ITEM_LAYOUT}>
           <RadioGroup value={elem.cardType} onChange={event => handleCardTypeChanged(event, index)}>
-            <RadioButton value='text'>{t('text')}</RadioButton>
-            <RadioButton value='image'>{t('image')}</RadioButton>
-            <RadioButton value='audio'>{t('audio')}</RadioButton>
-            <RadioButton value='video'>{t('video')}</RadioButton>
-            <RadioButton value='abc'>{t('abc')}</RadioButton>
+            <RadioButton value="text">{t('text')}</RadioButton>
+            <RadioButton value="image">{t('image')}</RadioButton>
+            <RadioButton value="audio">{t('audio')}</RadioButton>
+            <RadioButton value="video">{t('video')}</RadioButton>
+            <RadioButton value="abc">{t('abc')}</RadioButton>
           </RadioGroup>
         </FormItem>
 
@@ -358,7 +362,7 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
               value={elem.sourceUrl}
               allowedSourceTypes={elem.cardType === 'image' ? allowedImageSourceTypes : allowedMediaSourceTypes}
               onChange={value => handleSourceUrlChange(value, elem, index)}
-              />
+            />
           </Form.Item>
         )}
 
@@ -366,7 +370,11 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
           <Form.Item label={t('common:playbackRange')} {...FORM_ITEM_LAYOUT}>
             <div className="u-input-and-button">
               <MediaRangeReadonlyInput sourceUrl={elem.sourceUrl} playbackRange={elem.playbackRange || [0, 1]} />
-              <MediaRangeSelector sourceUrl={elem.sourceUrl} range={elem.playbackRange || [0, 1]} onRangeChange={range => handlePlaybackRangeChange(range, index)} />
+              <MediaRangeSelector
+                sourceUrl={elem.sourceUrl}
+                range={elem.playbackRange || [0, 1]}
+                onRangeChange={range => handlePlaybackRangeChange(range, index)}
+              />
             </div>
           </Form.Item>
         )}
@@ -389,7 +397,8 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
           </Form.Item>
         )}
 
-        {!['text', 'abc'].includes(elem.cardType) && renderCopyrightNoticeInput(elem.copyrightNotice, handleCopyrightNoticeChange, index)}
+        {!['text', 'abc'].includes(elem.cardType)
+          && renderCopyrightNoticeInput(elem.copyrightNotice, handleCopyrightNoticeChange, index)}
 
         {elem.type === 'question' && renderAnswerDropdown(index)}
       </ItemPanel>
@@ -406,23 +415,19 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
     .filter(el => el.type === 'question' && (!el.answers || el.answers.length === 0))
     .map(el => el.label || el.key);
 
-  const assignedAnswerKeys = new Set(
-    elements
-      .filter(el => el.type === 'question')
-      .flatMap(el => el.answers ?? [])
-  );
+  const assignedAnswerKeys = new Set(elements.filter(el => el.type === 'question').flatMap(el => el.answers ?? []));
   const answersWithoutQuestions = answers
     .filter(([key]) => !assignedAnswerKeys.has(key))
     .map(([, label]) => label || answers.find(([k]) => k)?.[0]);
 
   return (
-    <div className='EP_Educandu_Example_Editor'>
-      <Form labelAlign='left'>
+    <div className="EP_Educandu_Example_Editor">
+      <Form labelAlign="left">
         <DragAndDropContainer
           droppableId={droppableIdRef.current}
           items={dragAndDropPanelItems}
           onItemMove={handleMoveElement}
-          />
+        />
       </Form>
 
       {questionsWithoutAnswers.length > 0 && (
@@ -430,8 +435,13 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
           type="info"
           showIcon
           message={`${t('questionsWithoutAnswers')} ${questionsWithoutAnswers.join(', ')}`}
-          style={{ marginBottom: '0.75rem', backgroundColor: 'rgba(255, 0, 0, 0.08)', borderColor: 'rgba(255, 0, 0, 0.3)', color: 'rgba(180, 0, 0, 0.85)' }}
-          />
+          style={{
+            marginBottom: '0.75rem',
+            backgroundColor: 'rgba(255, 0, 0, 0.08)',
+            borderColor: 'rgba(255, 0, 0, 0.3)',
+            color: 'rgba(180, 0, 0, 0.85)'
+          }}
+        />
       )}
 
       {answersWithoutQuestions.length > 0 && (
@@ -440,10 +450,10 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
           showIcon
           message={`${t('answersWithoutQuestions')} ${answersWithoutQuestions.join(', ')}`}
           style={{ marginBottom: '0.75rem' }}
-          />
+        />
       )}
 
-      <Button type='primary' icon={<PlusOutlined />} onClick={handleAddButtonClick}>
+      <Button type="primary" icon={<PlusOutlined />} onClick={handleAddButtonClick}>
         {t('addElement')}
       </Button>
     </div>

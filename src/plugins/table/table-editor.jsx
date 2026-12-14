@@ -34,10 +34,7 @@ function TableEditor({ content, onContentChanged }) {
             <Radio.Button value={COLUMN_DISTRIBUTION.even}>{t('columnDistribution_even')}</Radio.Button>
           </Radio.Group>
         </Form.Item>
-        <Form.Item
-          label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </Form.Item>
       </Form>

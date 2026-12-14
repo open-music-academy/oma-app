@@ -27,7 +27,7 @@ function FilesListViewer({
   const { t } = useTranslation('');
   const { formatDate } = useDateFormat();
 
-  const getFile = row => row ? files.find(file => file.portableUrl === row.key) : null;
+  const getFile = row => (row ? files.find(file => file.portableUrl === row.key) : null);
 
   const handleRowClick = row => {
     onFileClick(getFile(row));
@@ -55,7 +55,7 @@ function FilesListViewer({
     const Icon = getResourceIconByUrl({ url: row.key });
     return (
       <Tooltip title={name}>
-        <div className="FilesListViewer-fileNameCell" >
+        <div className="FilesListViewer-fileNameCell">
           <Icon />
           <div className="FilesListViewer-fileName">{name}</div>
         </div>
@@ -72,7 +72,7 @@ function FilesListViewer({
           <a
             className="FilesListViewer-action FilesListViewer-action--preview"
             onClick={event => handlePreviewFileClick(event, row)}
-            >
+          >
             <PreviewIcon />
           </a>
         </Tooltip>
@@ -81,7 +81,7 @@ function FilesListViewer({
             <a
               className="FilesListViewer-action FilesListViewer-action--delete"
               onClick={event => handleDeleteFileClick(event, row)}
-              >
+            >
               <DeleteIcon />
             </a>
           </Tooltip>
@@ -166,7 +166,7 @@ function FilesListViewer({
                 onDoubleClick: () => handleRowDoubleClick(row)
               })}
               scroll={{ y: scrollY }}
-              />
+            />
           );
         }}
       </DimensionsProvider>

@@ -21,57 +21,90 @@ export const CHART_TYPE = {
   polarArea: 'polarArea'
 };
 
-export const AXIS_CHART_TYPES = new Set([
-  'bar', 'barHorizontal', 'line', 'radar', 'polarArea'
-]);
+export const AXIS_CHART_TYPES = new Set(['bar', 'barHorizontal', 'line', 'radar', 'polarArea']);
 
 export const COLOR_PALETTE = {
   tableau: 'tableau',
   set2: 'set2'
 };
 
-const chartSchema = joi.object({
-  mode: joi.string().valid('chart').required(),
-  behavior: joi.string().valid(...Object.values(BEHAVIOR)).optional(),
-  title: joi.string().allow('').optional(),
-  width: joi.number().min(0).max(100).optional(),
-  chartType: joi.string().valid(...Object.values(CHART_TYPE)).required(),
-  axisMin: joi.number().allow(null).optional(),
-  axisMax: joi.number().allow(null).optional(),
-  colorPalette: joi.string().valid(...Object.values(COLOR_PALETTE)).optional(),
-  chartData: joi.object({
-    labels: joi.array().items(joi.string().allow('')).required(),
-    datasets: joi.array().items(joi.object({
-      label: joi.string().allow('').required(),
-      data: joi.array().items(joi.number()).required()
-    })).required()
-  }).required()
-}).custom((value, helpers) => {
-  if (value.axisMin !== null && value.axisMax !== null && value.axisMin >= value.axisMax) {
-    return helpers.error('any.invalid');
-  }
-  return value;
-});
+const chartSchema = joi
+  .object({
+    mode: joi.string().valid('chart').required(),
+    behavior: joi
+      .string()
+      .valid(...Object.values(BEHAVIOR))
+      .optional(),
+    title: joi.string().allow('').optional(),
+    width: joi.number().min(0).max(100).optional(),
+    chartType: joi
+      .string()
+      .valid(...Object.values(CHART_TYPE))
+      .required(),
+    axisMin: joi.number().allow(null).optional(),
+    axisMax: joi.number().allow(null).optional(),
+    colorPalette: joi
+      .string()
+      .valid(...Object.values(COLOR_PALETTE))
+      .optional(),
+    chartData: joi
+      .object({
+        labels: joi.array().items(joi.string().allow('')).required(),
+        datasets: joi
+          .array()
+          .items(
+            joi.object({
+              label: joi.string().allow('').required(),
+              data: joi.array().items(joi.number()).required()
+            })
+          )
+          .required()
+      })
+      .required()
+  })
+  .custom((value, helpers) => {
+    if (value.axisMin !== null && value.axisMax !== null && value.axisMin >= value.axisMax) {
+      return helpers.error('any.invalid');
+    }
+    return value;
+  });
 
 const votingSchema = joi.object({
   mode: joi.string().valid('voting').required(),
-  behavior: joi.string().valid(...Object.values(BEHAVIOR)).optional(),
+  behavior: joi
+    .string()
+    .valid(...Object.values(BEHAVIOR))
+    .optional(),
   title: joi.string().allow('').optional(),
   width: joi.number().min(0).max(100).optional(),
   votingId: joi.string().required(),
   ownerUserId: joi.string().allow(null).optional(),
   ownerVotes: joi.boolean().optional(),
-  questions: joi.array().items(joi.object({
-    key: joi.string().required(),
-    text: joi.string().allow('').required(),
-    multipleChoice: joi.boolean().optional(),
-    maxSelections: joi.number().integer().min(2).allow(null).optional(),
-    options: joi.array().items(joi.object({
-      key: joi.string().required(),
-      text: joi.string().allow('').required()
-    })).min(1).required()
-  })).required(),
-  colorPalette: joi.string().valid(...Object.values(COLOR_PALETTE)).optional(),
+  questions: joi
+    .array()
+    .items(
+      joi.object({
+        key: joi.string().required(),
+        text: joi.string().allow('').required(),
+        multipleChoice: joi.boolean().optional(),
+        maxSelections: joi.number().integer().min(2).allow(null).optional(),
+        options: joi
+          .array()
+          .items(
+            joi.object({
+              key: joi.string().required(),
+              text: joi.string().allow('').required()
+            })
+          )
+          .min(1)
+          .required()
+      })
+    )
+    .required(),
+  colorPalette: joi
+    .string()
+    .valid(...Object.values(COLOR_PALETTE))
+    .optional(),
   axisMin: joi.number().allow(null).optional(),
   axisMax: joi.number().allow(null).optional(),
   isLocked: joi.boolean().required(),
@@ -143,7 +176,9 @@ class ChartsInfo {
   }
 
   cloneContent(content) {
-    if (content.mode !== 'voting') {return cloneDeep(content);}
+    if (content.mode !== 'voting') {
+      return cloneDeep(content);
+    }
     return {
       ...cloneDeep(content),
       votingId: uniqueId.create(),

@@ -14,25 +14,22 @@ export const EMPTY_STATE_STATUS = {
 };
 
 function EmptyState({ icon, title, subtitle, button, compact, status }) {
-
   const actions = [];
 
   if (button) {
-    actions.push((
+    actions.push(
       <div key="button">
         <Button
           type={button.isDefaultType ? 'default' : 'primary'}
           icon={button.icon || null}
           disabled={!!button.isDisabled}
           onClick={event => button.onClick(event)}
-          >
+        >
           {button.text}
         </Button>
-        {!!button.subtext && (
-          <div className="EmptyState-buttonSubtext">{button.subtext}</div>
-        )}
+        {!!button.subtext && <div className="EmptyState-buttonSubtext">{button.subtext}</div>}
       </div>
-    ));
+    );
   }
 
   let defaultIcon;
@@ -57,13 +54,7 @@ function EmptyState({ icon, title, subtitle, button, compact, status }) {
 
   return (
     <div className={classNames('EmptyState', { 'EmptyState--compact': compact })}>
-      <Result
-        icon={icon || defaultIcon}
-        title={title}
-        status={status}
-        subTitle={subtitle}
-        extra={actions}
-        />
+      <Result icon={icon || defaultIcon} title={title} status={status} subTitle={subtitle} extra={actions} />
     </div>
   );
 }

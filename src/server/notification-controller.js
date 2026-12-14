@@ -18,7 +18,10 @@ class NotificationController {
   async handleGetNotificationGroups(req, res) {
     const { user } = req;
     const notificationGroups = await this.notificationService.getNotificationGroups({ user });
-    const mappedNotificationGroups = await this.clientDataMappingService.mapUserNotificationGroups(notificationGroups, user);
+    const mappedNotificationGroups = await this.clientDataMappingService.mapUserNotificationGroups(
+      notificationGroups,
+      user
+    );
     return res.send({ notificationGroups: mappedNotificationGroups });
   }
 
@@ -28,7 +31,10 @@ class NotificationController {
 
     await this.notificationService.deleteUserNotificationsByIds({ user, notificationIds });
     const notificationGroups = await this.notificationService.getNotificationGroups({ user });
-    const mappedNotificationGroups = await this.clientDataMappingService.mapUserNotificationGroups(notificationGroups, user);
+    const mappedNotificationGroups = await this.clientDataMappingService.mapUserNotificationGroups(
+      notificationGroups,
+      user
+    );
     return res.send({ notificationGroups: mappedNotificationGroups });
   }
 
@@ -52,10 +58,8 @@ class NotificationController {
   }
 
   registerApi(router) {
-    router.get(
-      '/api/v1/notifications/groups',
-      needsAuthentication(),
-      (req, res) => this.handleGetNotificationGroups(req, res)
+    router.get('/api/v1/notifications/groups', needsAuthentication(), (req, res) =>
+      this.handleGetNotificationGroups(req, res)
     );
 
     router.delete(

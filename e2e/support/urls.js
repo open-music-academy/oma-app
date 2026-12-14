@@ -18,4 +18,5 @@ export const adminUrl = (tab = null) => `/admin${tab ? `?tab=${tab}` : ''}`;
 export const searchUrl = query => `/search?query=${encodeURIComponent(query)}`;
 
 // The app redirects anonymous users to the login page and keeps the original target.
-export const loginRedirectPattern = target => new RegExp(`/login\\?redirect=${escapeRegExp(encodeURIComponent(target))}$`);
+export const loginRedirectPattern = target =>
+  new RegExp(`/login\\?redirect=${escapeRegExp(encodeURIComponent(target))}$`);

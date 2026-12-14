@@ -1,7 +1,13 @@
 import RoomStore from './room-store.js';
 import uniqueId from '../utils/unique-id.js';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { destroyTestEnvironment, setupTestEnvironment, pruneTestEnvironment, createTestUser, createTestRoom } from '../test-helper.js';
+import {
+  destroyTestEnvironment,
+  setupTestEnvironment,
+  pruneTestEnvironment,
+  createTestUser,
+  createTestRoom
+} from '../test-helper.js';
 
 describe('room-store', () => {
   let sut;
@@ -121,42 +127,36 @@ describe('room-store', () => {
       const roomId2 = uniqueId.create();
 
       await Promise.all([
-        createTestRoom(
-          container,
-          {
-            _id: roomId1,
-            name: 'owned room',
-            ownedBy: myUser._id,
-            members: [
-              {
-                userId: otherUser._id,
-                joinedOn: new Date()
-              },
-              {
-                userId: uniqueId.create(),
-                joinedOn: new Date()
-              }
-            ]
-          }
-        ),
-        createTestRoom(
-          container,
-          {
-            _id: roomId2,
-            name: 'member of room',
-            ownedBy: otherUser._id,
-            members: [
-              {
-                userId: myUser._id,
-                joinedOn: new Date()
-              },
-              {
-                userId: uniqueId.create(),
-                joinedOn: new Date()
-              }
-            ]
-          }
-        )
+        createTestRoom(container, {
+          _id: roomId1,
+          name: 'owned room',
+          ownedBy: myUser._id,
+          members: [
+            {
+              userId: otherUser._id,
+              joinedOn: new Date()
+            },
+            {
+              userId: uniqueId.create(),
+              joinedOn: new Date()
+            }
+          ]
+        }),
+        createTestRoom(container, {
+          _id: roomId2,
+          name: 'member of room',
+          ownedBy: otherUser._id,
+          members: [
+            {
+              userId: myUser._id,
+              joinedOn: new Date()
+            },
+            {
+              userId: uniqueId.create(),
+              joinedOn: new Date()
+            }
+          ]
+        })
       ]);
 
       await sut.deleteRoomsMemberById(myUser._id);

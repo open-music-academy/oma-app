@@ -3,7 +3,7 @@ import ModelTemplates from '../model-templates.js';
 
 const getOptions = change => {
   const modelTemplate = ModelTemplates.getModelTemplate('circleOfFifthsLinear');
-  if(change) {
+  if (change) {
     modelTemplate.modelKey = change;
   }
   return modelTemplate;
@@ -57,17 +57,17 @@ const getVoices = fifthsCircleLinearOptions => {
 
   if (options.addProps.lastBassNoteUp[0]) {
     const signArr = voices[2][voices[2].length - 1].split('');
-    if(!isMinor) {
+    if (!isMinor) {
       signArr.splice(2, 1, '4');
     } else {
       signArr.splice(2, 1, '3');
-    }    
+    }
     voices[2][voices[2].length - 1] = signArr.join('');
   }
-  
+
   let decreasedVoices = [];
   if (partLengthValue !== 4) {
-    decreasedVoices = voices.map(arr => arr.slice(0, partLengthValue * 2));    
+    decreasedVoices = voices.map(arr => arr.slice(0, partLengthValue * 2));
   }
   if (partToBeginValues !== 1) {
     decreasedVoices = voices.map(arr => arr.slice((partToBeginValues - 1) * 2));

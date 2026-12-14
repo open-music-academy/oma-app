@@ -18,7 +18,10 @@ class ContactRequestService {
   }
 
   async createContactRequest({ fromUserId, toUserId, contactEmailAddress }) {
-    const existingContactRequest = await this.contactRequestStore.getContactRequestFromUserToUser({ fromUserId, toUserId });
+    const existingContactRequest = await this.contactRequestStore.getContactRequestFromUserToUser({
+      fromUserId,
+      toUserId
+    });
     if (existingContactRequest) {
       throw new Error(`Contact request from user ${fromUserId} to user ${toUserId} already exists!`);
     }

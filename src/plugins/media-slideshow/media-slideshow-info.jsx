@@ -73,17 +73,31 @@ class MediaSlideshowInfo {
       playbackRange: joi.array().items(joi.number().min(0).max(1)).required(),
       width: joi.number().min(0).max(100).required(),
       initialVolume: joi.number().min(0).max(1).required(),
-      chapters: joi.array().items(joi.object({
-        key: joi.string().required(),
-        startPosition: joi.number().min(0).max(1).required(),
-        type: joi.string().valid(...Object.values(CHAPTER_TYPE)).required(),
-        image: joi.object({
-          sourceUrl: joi.string().allow('').required(),
-          fit: joi.string().valid(...Object.values(IMAGE_FIT)).required(),
-          copyrightNotice: joi.string().allow('').required()
-        }).required(),
-        text: joi.string().allow('').required()
-      })).unique('key').required()
+      chapters: joi
+        .array()
+        .items(
+          joi.object({
+            key: joi.string().required(),
+            startPosition: joi.number().min(0).max(1).required(),
+            type: joi
+              .string()
+              .valid(...Object.values(CHAPTER_TYPE))
+              .required(),
+            image: joi
+              .object({
+                sourceUrl: joi.string().allow('').required(),
+                fit: joi
+                  .string()
+                  .valid(...Object.values(IMAGE_FIT))
+                  .required(),
+                copyrightNotice: joi.string().allow('').required()
+              })
+              .required(),
+            text: joi.string().allow('').required()
+          })
+        )
+        .unique('key')
+        .required()
     });
 
     joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
@@ -96,9 +110,8 @@ class MediaSlideshowInfo {
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
 
-    redactedContent.copyrightNotice = this.gfm.redactCdnResources(
-      redactedContent.copyrightNotice,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.copyrightNotice = this.gfm.redactCdnResources(redactedContent.copyrightNotice, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
     if (!couldAccessUrlFromRoom(redactedContent.sourceUrl, targetRoomId)) {
@@ -106,14 +119,12 @@ class MediaSlideshowInfo {
     }
 
     redactedContent.chapters.forEach(chapter => {
-      chapter.text = this.gfm.redactCdnResources(
-        chapter.text,
-        url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+      chapter.text = this.gfm.redactCdnResources(chapter.text, url =>
+        couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
       );
 
-      chapter.image.copyrightNotice = this.gfm.redactCdnResources(
-        chapter.image.copyrightNotice,
-        url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+      chapter.image.copyrightNotice = this.gfm.redactCdnResources(chapter.image.copyrightNotice, url =>
+        couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
       );
 
       if (!couldAccessUrlFromRoom(chapter.image.sourceUrl, targetRoomId)) {

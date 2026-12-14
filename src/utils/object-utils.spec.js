@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { ensureKeyIsExcluded } from './object-utils.js';
 
 describe('object-utils', () => {
-
   describe('ensureKeyIsExcluded', () => {
     it('returns the original object if the key was not included anyway in the original object', () => {
       const input = { a: 'a' };

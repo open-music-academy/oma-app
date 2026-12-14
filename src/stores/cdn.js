@@ -47,7 +47,10 @@ class Cdn {
   async deleteDirectory({ directoryPath }) {
     const prefix = urlUtils.ensureTrailingSlash(directoryPath);
     const objects = await this.s3Client.listObjects(this.bucketName, prefix);
-    await this.s3Client.deleteObjects(this.bucketName, objects.map(obj => obj.name));
+    await this.s3Client.deleteObjects(
+      this.bucketName,
+      objects.map(obj => obj.name)
+    );
   }
 
   [getDisposalInfo]() {

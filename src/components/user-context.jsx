@@ -18,11 +18,7 @@ export function UserProvider({ value, children }) {
   const [user, setUser] = useState(value);
   useEffect(() => setUser(value), [value]);
   const contextValue = useMemo(() => ({ user, setUser }), [user]);
-  return (
-    <UserContext.Provider value={contextValue}>
-      {children}
-    </UserContext.Provider>
-  );
+  return <UserContext.Provider value={contextValue}>{children}</UserContext.Provider>;
 }
 
 UserProvider.propTypes = {

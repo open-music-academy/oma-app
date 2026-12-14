@@ -7,7 +7,11 @@ import DocumentCommentService from '../services/document-comment-service.js';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
 import { documentIdParamsOrQuerySchema } from '../domain/schemas/document-schemas.js';
 import { validateBody, validateParams, validateQuery } from '../domain/validation-middleware.js';
-import { documentCommentIdParamsOrQuerySchema, postDocumentCommentsTopicBodySchema, putDocumentCommentBodySchema } from '../domain/schemas/document-comment-schemas.js';
+import {
+  documentCommentIdParamsOrQuerySchema,
+  postDocumentCommentsTopicBodySchema,
+  putDocumentCommentBodySchema
+} from '../domain/schemas/document-comment-schemas.js';
 
 const jsonParser = express.json();
 const { BadRequest, NotFound } = httpErrors;
@@ -68,10 +72,8 @@ class DocumentCommentController {
   }
 
   registerApi(router) {
-    router.get(
-      '/api/v1/document-comments',
-      [validateQuery(documentIdParamsOrQuerySchema)],
-      (req, res) => this.handleGetDocumentComments(req, res)
+    router.get('/api/v1/document-comments', [validateQuery(documentIdParamsOrQuerySchema)], (req, res) =>
+      this.handleGetDocumentComments(req, res)
     );
 
     router.put(
@@ -84,16 +86,23 @@ class DocumentCommentController {
 
     router.post(
       '/api/v1/document-comments/topic',
-      [needsPermission(permissions.MANAGE_PUBLIC_CONTENT), jsonParser, validateBody(postDocumentCommentsTopicBodySchema)],
+      [
+        needsPermission(permissions.MANAGE_PUBLIC_CONTENT),
+        jsonParser,
+        validateBody(postDocumentCommentsTopicBodySchema)
+      ],
       (req, res) => this.handlePostDocumentCommentsTopic(req, res)
     );
 
     router.delete(
       '/api/v1/document-comments/:documentCommentId',
-      [needsPermission(permissions.DELETE_PUBLIC_CONTENT), jsonParser, validateParams(documentCommentIdParamsOrQuerySchema)],
+      [
+        needsPermission(permissions.DELETE_PUBLIC_CONTENT),
+        jsonParser,
+        validateParams(documentCommentIdParamsOrQuerySchema)
+      ],
       (req, res) => this.handleDeleteDocumentComment(req, res)
     );
-
   }
 }
 

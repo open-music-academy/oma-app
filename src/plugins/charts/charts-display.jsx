@@ -20,7 +20,18 @@ import {
   Legend
 } from 'chart.js';
 
-ChartJS.register(CategoryScale, LinearScale, RadialLinearScale, BarElement, LineElement, PointElement, ArcElement, Title, Tooltip, Legend);
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  RadialLinearScale,
+  BarElement,
+  LineElement,
+  PointElement,
+  ArcElement,
+  Title,
+  Tooltip,
+  Legend
+);
 
 const PALETTES = {
   [COLOR_PALETTE.tableau]: ['#4e79a7', '#f28e2b', '#e15759', '#76b7b2', '#59a14f', '#edc948', '#b07aa1', '#ff9da7'],
@@ -51,9 +62,7 @@ function buildChartJsData(chartData, chartType, colorPalette) {
       backgroundColor: isPieLike
         ? chartData.labels.map((_, j) => `${colors[j % colors.length]}cc`)
         : `${colors[i % colors.length]}cc`,
-      borderColor: isPieLike
-        ? chartData.labels.map((_, j) => colors[j % colors.length])
-        : colors[i % colors.length],
+      borderColor: isPieLike ? chartData.labels.map((_, j) => colors[j % colors.length]) : colors[i % colors.length],
       borderWidth: 1
     }))
   };
@@ -117,22 +126,29 @@ export default function ChartsDisplay({ content, input, canModifyInput, onInputC
             const questionResults = content.results[question.key] || {};
             const chartData = {
               labels: question.options.map(o => o.text),
-              datasets: [{
-                label: question.text,
-                data: question.options.map(o => questionResults[o.key] || 0),
-                backgroundColor: question.options.map((_, j) => `${colors[j % colors.length]}cc`),
-                borderColor: question.options.map((_, j) => colors[j % colors.length]),
-                borderWidth: 1,
-                barThickness
-              }]
+              datasets: [
+                {
+                  label: question.text,
+                  data: question.options.map(o => questionResults[o.key] || 0),
+                  backgroundColor: question.options.map((_, j) => `${colors[j % colors.length]}cc`),
+                  borderColor: question.options.map((_, j) => colors[j % colors.length]),
+                  borderWidth: 1,
+                  barThickness
+                }
+              ]
             };
             return (
               <div key={question.key}>
-                {multipleQuestions ? <div className="EP_Musikisum_Charts_Display-questionText">{question.text}</div> : null}
+                {multipleQuestions ? (
+                  <div className="EP_Musikisum_Charts_Display-questionText">{question.text}</div>
+                ) : null}
                 <Bar
                   data={chartData}
-                  options={{ ...buildOptions('bar', content.axisMin ?? null, content.axisMax ?? null), plugins: { legend: { display: !multipleQuestions } } }}
-                  />
+                  options={{
+                    ...buildOptions('bar', content.axisMin ?? null, content.axisMax ?? null),
+                    plugins: { legend: { display: !multipleQuestions } }
+                  }}
+                />
               </div>
             );
           })}
@@ -142,17 +158,17 @@ export default function ChartsDisplay({ content, input, canModifyInput, onInputC
       return (
         <div className="EP_Musikisum_Charts_Display EP_Musikisum_Charts_Display--noInput">
           <div style={{ width: `${content.width ?? 100}%`, margin: '0 auto' }}>
-            {useCollapsible
-              ? (
-                <Collapsible
-                  title={content.title || null}
-                  isCollapsible={behavior !== BEHAVIOR.static}
-                  isCollapsed={behavior === BEHAVIOR.expandable}
-                  >
-                  {lockedContent}
-                </Collapsible>
-              )
-              : lockedContent}
+            {useCollapsible ? (
+              <Collapsible
+                title={content.title || null}
+                isCollapsible={behavior !== BEHAVIOR.static}
+                isCollapsed={behavior === BEHAVIOR.expandable}
+              >
+                {lockedContent}
+              </Collapsible>
+            ) : (
+              lockedContent
+            )}
           </div>
         </div>
       );
@@ -167,13 +183,10 @@ export default function ChartsDisplay({ content, input, canModifyInput, onInputC
     }
 
     return (
-      <div className={`EP_Musikisum_Charts_Display${!canModifyInput && !hasVoteData ? ' EP_Musikisum_Charts_Display-votingForm' : ''}`}>
-        <VotingForm
-          content={content}
-          input={input}
-          canModifyInput={canModifyInput}
-          onInputChanged={onInputChanged}
-          />
+      <div
+        className={`EP_Musikisum_Charts_Display${!canModifyInput && !hasVoteData ? ' EP_Musikisum_Charts_Display-votingForm' : ''}`}
+      >
+        <VotingForm content={content} input={input} canModifyInput={canModifyInput} onInputChanged={onInputChanged} />
       </div>
     );
   }
@@ -186,24 +199,26 @@ export default function ChartsDisplay({ content, input, canModifyInput, onInputC
   const hasTitle = !!content.title;
   const useCollapsible = hasTitle || effectiveBehavior !== BEHAVIOR.static;
 
-  const chartContent = hasData
-    ? <ChartComponent data={buildChartJsData(chartData, chartType, content.colorPalette)} options={options} />
-    : <div className="EP_Musikisum_Charts_Display-empty">{t('noData')}</div>;
+  const chartContent = hasData ? (
+    <ChartComponent data={buildChartJsData(chartData, chartType, content.colorPalette)} options={options} />
+  ) : (
+    <div className="EP_Musikisum_Charts_Display-empty">{t('noData')}</div>
+  );
 
   return (
     <div className="EP_Musikisum_Charts_Display EP_Musikisum_Charts_Display--noInput">
       <div style={{ width: `${content.width ?? 100}%`, margin: '0 auto' }}>
-        {useCollapsible
-          ? (
-            <Collapsible
-              title={content.title || null}
-              isCollapsible={effectiveBehavior !== BEHAVIOR.static}
-              isCollapsed={effectiveBehavior === BEHAVIOR.expandable}
-              >
-              {chartContent}
-            </Collapsible>
-          )
-          : chartContent}
+        {useCollapsible ? (
+          <Collapsible
+            title={content.title || null}
+            isCollapsible={effectiveBehavior !== BEHAVIOR.static}
+            isCollapsed={effectiveBehavior === BEHAVIOR.expandable}
+          >
+            {chartContent}
+          </Collapsible>
+        ) : (
+          chartContent
+        )}
       </div>
     </div>
   );

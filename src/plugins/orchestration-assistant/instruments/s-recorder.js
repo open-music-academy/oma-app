@@ -1,6 +1,6 @@
 import colors from '../colors.js';
 
-const sopranorecorder = { 
+const sopranorecorder = {
   id: 'oap-default-sopranorecorder',
   name: 'sopranorecorder',
   begin: 29,
@@ -46,7 +46,6 @@ he recorder is a vertical (duct) flute made of wood, available in various sizes:
 **Repertoire example:**
 
 - J. S. Bach, *Brandenburg Concerto No. 4 in G major*, BWV 1049`
-
 };
 
 export default sopranorecorder;

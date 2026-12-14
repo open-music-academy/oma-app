@@ -46,7 +46,9 @@ class UserStore {
   }
 
   getAllUsersByReferencedCdnResourceName(cdnResourceName, { session } = {}) {
-    return this.collection.find({ cdnResources: cdnResourceName }, { projection: idAndDisplayNameProjection, session }).toArray();
+    return this.collection
+      .find({ cdnResources: cdnResourceName }, { projection: idAndDisplayNameProjection, session })
+      .toArray();
   }
 
   findUserByVerificationCode(verificationCode, { session } = {}) {
@@ -70,9 +72,7 @@ class UserStore {
   }
 
   getUsersByIds(ids, { session } = {}) {
-    return ids.length
-      ? this.collection.find({ _id: { $in: ids } }, { session }).toArray()
-      : Promise.resolve([]);
+    return ids.length ? this.collection.find({ _id: { $in: ids } }, { session }).toArray() : Promise.resolve([]);
   }
 
   getFavoritesCount(favoriteItemId, { session } = {}) {
@@ -118,11 +118,19 @@ class UserStore {
   }
 
   addToUserHiddenRooms({ userId, roomId }, { session } = {}) {
-    return this.collection.updateOne({ _id: userId }, { $push: { 'dashboardSettings.rooms.hiddenRooms': roomId } }, { session });
+    return this.collection.updateOne(
+      { _id: userId },
+      { $push: { 'dashboardSettings.rooms.hiddenRooms': roomId } },
+      { session }
+    );
   }
 
   removeFromUserHiddenRooms({ userId, roomId }, { session } = {}) {
-    return this.collection.updateOne({ _id: userId }, { $pull: { 'dashboardSettings.rooms.hiddenRooms': roomId } }, { session });
+    return this.collection.updateOne(
+      { _id: userId },
+      { $pull: { 'dashboardSettings.rooms.hiddenRooms': roomId } },
+      { session }
+    );
   }
 
   async checkUsersWithStoragePlanExistByStoragePlanId(storagePlanId, { session } = {}) {

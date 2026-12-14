@@ -27,7 +27,7 @@ function FooterLinksSettings({ footerLinks, onChange }) {
           <SettingsDocumentsTable
             settingsDocuments={footerLinks?.[uiLanguageCode] || []}
             onChange={items => handleChange(uiLanguageCode, items)}
-            />
+          />
         </React.Fragment>
       ))}
     </div>

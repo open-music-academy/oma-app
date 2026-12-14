@@ -9,7 +9,7 @@ const getConfigFromParsingArguments = () => {
   const onEnv = args[on + 1];
 
   if (on === -1 || !onEnv) {
-    throw new Error('Expected arguments: -on \'environment\'');
+    throw new Error("Expected arguments: -on 'environment'");
   }
 
   const sanitizedEnv = onEnv.trim().toUpperCase();
@@ -28,7 +28,6 @@ const getConfigFromParsingArguments = () => {
 };
 
 (async () => {
-
   const { pruneEnv } = getConfigFromParsingArguments();
 
   console.log(`Pruning \n${JSON.stringify(pruneEnv)}\n`);
@@ -42,5 +41,4 @@ const getConfigFromParsingArguments = () => {
   const s3 = createS3(pruneEnv);
 
   await deleteAllObjects(s3, pruneEnv.s3BucketName);
-
 })();

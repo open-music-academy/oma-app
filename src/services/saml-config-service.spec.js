@@ -59,5 +59,4 @@ describe('saml-config-service', () => {
       });
     });
   });
-
 });

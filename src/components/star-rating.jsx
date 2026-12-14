@@ -19,7 +19,7 @@ function StarRating({ value, small, allowHalf, onChange }) {
         allowHalf={allowHalf}
         character={<StarIcon />}
         onChange={onChange}
-        />
+      />
     </div>
   );
 }

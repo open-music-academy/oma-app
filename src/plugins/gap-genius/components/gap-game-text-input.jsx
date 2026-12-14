@@ -4,7 +4,6 @@ import PropTypes from 'prop-types';
 import GapGeniusUtils from '../gap-genius-utils.js';
 
 function GapGameTextInput({ index, onTextInputChange, showFillIns }) {
-
   const exampleResults = GapGeniusUtils.exampleResults;
 
   const onTextChange = (key, value) => {
@@ -13,10 +12,10 @@ function GapGameTextInput({ index, onTextInputChange, showFillIns }) {
 
   return (
     <Input
-      defaultValue={showFillIns ? exampleResults[index] ?? '' : ''}
-      onChange={e => onTextChange(index, e.target.value)} 
+      defaultValue={showFillIns ? (exampleResults[index] ?? '') : ''}
+      onChange={e => onTextChange(index, e.target.value)}
       style={{ display: 'inline-block', width: 200, margin: '0 10px' }}
-      />
+    />
   );
 }
 

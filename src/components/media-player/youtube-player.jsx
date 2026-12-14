@@ -86,22 +86,25 @@ function YoutubePlayer({
     player?.pause();
   }, [player]);
 
-  const triggerSeek = useCallback(seekedTimeWithinRangeInMs => {
-    if (player) {
-      const startTimeInMs = startTimeInS * 1000;
-      const currentActualTimeInMs = startTimeInMs + seekedTimeWithinRangeInMs;
-      player.currentTime = currentActualTimeInMs / 1000;
+  const triggerSeek = useCallback(
+    seekedTimeWithinRangeInMs => {
+      if (player) {
+        const startTimeInMs = startTimeInS * 1000;
+        const currentActualTimeInMs = startTimeInMs + seekedTimeWithinRangeInMs;
+        player.currentTime = currentActualTimeInMs / 1000;
 
-      if (!wasPlayTriggeredOnce) {
-        setWasSeekingBeforeFirstPlay(true);
-      }
+        if (!wasPlayTriggeredOnce) {
+          setWasSeekingBeforeFirstPlay(true);
+        }
 
-      if (!isPlaying) {
-        const currentTimeWithinRangeInMs = currentActualTimeInMs - startTimeInMs;
-        onProgress(currentTimeWithinRangeInMs);
+        if (!isPlaying) {
+          const currentTimeWithinRangeInMs = currentActualTimeInMs - startTimeInMs;
+          onProgress(currentTimeWithinRangeInMs);
+        }
       }
-    }
-  }, [player, isPlaying, startTimeInS, onProgress, wasPlayTriggeredOnce]);
+    },
+    [player, isPlaying, startTimeInS, onProgress, wasPlayTriggeredOnce]
+  );
 
   const triggerStop = useCallback(() => {
     player?.stop();
@@ -123,7 +126,8 @@ function YoutubePlayer({
   };
 
   useEffect(() => {
-    const playbackRangeChanged = !lastPlaybackRange || playbackRange[0] !== lastPlaybackRange[0] || playbackRange[1] !== lastPlaybackRange[1];
+    const playbackRangeChanged =
+      !lastPlaybackRange || playbackRange[0] !== lastPlaybackRange[0] || playbackRange[1] !== lastPlaybackRange[1];
     if (sourceDurationInfo.duration && playbackRangeChanged) {
       setLastPlaybackRange(playbackRange);
       triggerSeek(0);
@@ -208,8 +212,8 @@ function YoutubePlayer({
     setProgressInterval(null);
 
     if (player.currentTime > startTimeInS) {
-    // Compensate for cases where youtube actual source duration is shorter than reported,
-    // thus having playback end 1s earlier. Likely a rounding issue on their side
+      // Compensate for cases where youtube actual source duration is shorter than reported,
+      // thus having playback end 1s earlier. Likely a rounding issue on their side
       onProgress((endTimeInS - startTimeInS) * 1000);
     }
   }, [player, startTimeInS, endTimeInS, onProgress, onEnded]);
@@ -242,7 +246,7 @@ function YoutubePlayer({
       }
 
       const currentActualTimeInMs = player.currentTime * 1000;
-      const currentTimeWithinRangeInMs = currentActualTimeInMs - (startTimeInS * 1000);
+      const currentTimeWithinRangeInMs = currentActualTimeInMs - startTimeInS * 1000;
       onProgress(currentTimeWithinRangeInMs);
     }
   }, [player, startTimeInS, endTimeInS, triggerPause, onProgress, handleEnded]);
@@ -274,23 +278,26 @@ function YoutubePlayer({
     setProgressInterval(null);
   }, [player, wasPlayTriggeredOnce, wasPlayStartedOnce, wasSeekingBeforeFirstPlay, startTimeInS]);
 
-  const handleYoutubeStateChange = useCallback(event => {
-    // this call is essential for manual seeking, so that we have the latest progress reported on any state change
-    handleProgress();
+  const handleYoutubeStateChange = useCallback(
+    event => {
+      // this call is essential for manual seeking, so that we have the latest progress reported on any state change
+      handleProgress();
 
-    if (event.detail.code === YOUTUBE_STATE.playing) {
-      handlePlaying();
-    }
-    if (event.detail.code === YOUTUBE_STATE.paused) {
-      handlePause();
-    }
-    if (event.detail.code === YOUTUBE_STATE.ended) {
-      handleEnded();
-    }
-    if (event.detail.code === YOUTUBE_STATE.buffering) {
-      handleBuffering();
-    }
-  }, [handlePlaying, handlePause, handleEnded, handleProgress, handleBuffering]);
+      if (event.detail.code === YOUTUBE_STATE.playing) {
+        handlePlaying();
+      }
+      if (event.detail.code === YOUTUBE_STATE.paused) {
+        handlePause();
+      }
+      if (event.detail.code === YOUTUBE_STATE.ended) {
+        handleEnded();
+      }
+      if (event.detail.code === YOUTUBE_STATE.buffering) {
+        handleBuffering();
+      }
+    },
+    [handlePlaying, handlePause, handleEnded, handleProgress, handleBuffering]
+  );
 
   const handleEnterFullscreen = useCallback(() => {
     onEnterFullscreen();
@@ -326,14 +333,17 @@ function YoutubePlayer({
     setProgressInterval(null);
   });
 
-  playerRef.current = useMemo(() => ({
-    play: triggerPlay,
-    pause: triggerPause,
-    seekToTimecode: triggerSeek,
-    stop: triggerStop,
-    reset: triggerReset,
-    fullscreen: player?.fullscreen
-  }), [player, triggerPlay, triggerPause, triggerSeek, triggerStop, triggerReset]);
+  playerRef.current = useMemo(
+    () => ({
+      play: triggerPlay,
+      pause: triggerPause,
+      seekToTimecode: triggerSeek,
+      stop: triggerStop,
+      reset: triggerReset,
+      fullscreen: player?.fullscreen
+    }),
+    [player, triggerPlay, triggerPause, triggerSeek, triggerStop, triggerReset]
+  );
 
   return (
     <div className="YoutubePlayer" onClick={isPlaying ? triggerPause : triggerPlay}>
@@ -341,7 +351,10 @@ function YoutubePlayer({
       {!audioOnly && !isPlaying && !!clickToPlay && (
         <div className="YoutubePlayer-playOverlay" onClick={triggerPlay}>
           {!!posterOrThumbnailImageUrl && !wasPlayTriggeredOnce && (
-            <div className="YoutubePlayer-posterImage" style={{ backgroundImage: `url(${posterOrThumbnailImageUrl})` }} />
+            <div
+              className="YoutubePlayer-posterImage"
+              style={{ backgroundImage: `url(${posterOrThumbnailImageUrl})` }}
+            />
           )}
           {!!sourceDurationInMs && (
             <div className="YoutubePlayer-playIcon">
@@ -399,24 +412,17 @@ YoutubePlayer.defaultProps = {
   onReady: () => {}
 };
 
-export default memoAndTransformProps(YoutubePlayer, ({
-  onDuration,
-  onEnded,
-  onEnterFullscreen,
-  onExitFullscreen,
-  onPause,
-  onPlay,
-  onProgress,
-  onReady,
-  ...rest
-}) => ({
-  onDuration: useStableCallback(onDuration),
-  onEnded: useStableCallback(onEnded),
-  onEnterFullscreen: useStableCallback(onEnterFullscreen),
-  onExitFullscreen: useStableCallback(onExitFullscreen),
-  onPause: useStableCallback(onPause),
-  onPlay: useStableCallback(onPlay),
-  onProgress: useStableCallback(onProgress),
-  onReady: useStableCallback(onReady),
-  ...rest
-}));
+export default memoAndTransformProps(
+  YoutubePlayer,
+  ({ onDuration, onEnded, onEnterFullscreen, onExitFullscreen, onPause, onPlay, onProgress, onReady, ...rest }) => ({
+    onDuration: useStableCallback(onDuration),
+    onEnded: useStableCallback(onEnded),
+    onEnterFullscreen: useStableCallback(onEnterFullscreen),
+    onExitFullscreen: useStableCallback(onExitFullscreen),
+    onPause: useStableCallback(onPause),
+    onPlay: useStableCallback(onPlay),
+    onProgress: useStableCallback(onProgress),
+    onReady: useStableCallback(onReady),
+    ...rest
+  })
+);

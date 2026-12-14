@@ -17,7 +17,8 @@ const autoLinkPattern = /(<)([a-zA-Z][a-zA-Z0-9+.-]{1,31}:[^<>]*)(>)/g;
 
 const overrideRenderer = (md, tokenType, targetAttributeName, allowMediaRendering) => {
   // Remember original renderer, if overridden, or proxy to default renderer
-  const originalRender = md.renderer.rules[tokenType]
+  const originalRender =
+    md.renderer.rules[tokenType]
     || ((tokens, idx, options, env, self) => self.renderToken(tokens, idx, options, env, self));
 
   md.renderer.rules[tokenType] = (tokens, idx, options, env, self) => {
@@ -56,8 +57,7 @@ function educanduFeatures(md) {
   overrideRenderer(md, 'image', 'src', true);
 }
 
-const markdownBlock = new MarkdownIt()
-  .use(educanduFeatures);
+const markdownBlock = new MarkdownIt().use(educanduFeatures);
 
 const markdownBlockWithAnchors = new MarkdownIt()
   .use(markdownItAnchor, {
@@ -96,20 +96,25 @@ class GithubFlavoredMarkdown {
     }
 
     const linkSet = new Set();
-    markdownBlock.render(markdown, { collectCdnUrl: link => {
-      if (link) {
-        linkSet.add(link);
+    markdownBlock.render(markdown, {
+      collectCdnUrl: link => {
+        if (link) {
+          linkSet.add(link);
+        }
       }
-    } });
+    });
     return [...linkSet];
   }
 
   _redactUrls(markdown, redactionCallback) {
     return typeof markdown === 'string'
       ? markdown
-        .replace(imageInsideOfLinkPattern, (_match, g1, g2, g3, g4, g5) => `${g1}${redactionCallback(g2)}${g3}${redactionCallback(g4)}${g5}`)
-        .replace(simpleLinkOrImagePattern, (_match, g1, g2, g3) => `${g1}${redactionCallback(g2)}${g3}`)
-        .replace(autoLinkPattern, (_match, g1, g2, g3) => `${g1}${redactionCallback(g2)}${g3}`)
+          .replace(
+            imageInsideOfLinkPattern,
+            (_match, g1, g2, g3, g4, g5) => `${g1}${redactionCallback(g2)}${g3}${redactionCallback(g4)}${g5}`
+          )
+          .replace(simpleLinkOrImagePattern, (_match, g1, g2, g3) => `${g1}${redactionCallback(g2)}${g3}`)
+          .replace(autoLinkPattern, (_match, g1, g2, g3) => `${g1}${redactionCallback(g2)}${g3}`)
       : markdown;
   }
 

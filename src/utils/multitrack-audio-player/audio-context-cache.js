@@ -114,9 +114,7 @@ export class AudioContextCache {
   #innerCache;
 
   constructor() {
-    this.#innerCache = IS_BROWSER
-      ? new BrowserAudioContextCache()
-      : new ServerAudioContextCache();
+    this.#innerCache = IS_BROWSER ? new BrowserAudioContextCache() : new ServerAudioContextCache();
   }
 
   get audioContext() {

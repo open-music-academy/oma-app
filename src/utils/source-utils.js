@@ -1,4 +1,3 @@
-
 import urlUtils from './url-utils.js';
 import escapeStringRegexp from 'escape-string-regexp';
 import { determineMediaDuration } from './media-utils.js';

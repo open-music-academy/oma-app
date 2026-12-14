@@ -41,10 +41,14 @@ function ResourcePreviewScreen({ file, renderMediaLibraryMetadata, onBackClick, 
       </div>
 
       <div className="u-resource-selector-screen-footer">
-        <Button onClick={onBackClick} icon={<ArrowLeftOutlined />}>{t('common:back')}</Button>
+        <Button onClick={onBackClick} icon={<ArrowLeftOutlined />}>
+          {t('common:back')}
+        </Button>
         <div className="u-resource-selector-screen-footer-buttons">
           <Button onClick={onCancelClick}>{t('common:cancel')}</Button>
-          <Button type="primary" onClick={onSelectClick}>{t('common:select')}</Button>
+          <Button type="primary" onClick={onSelectClick}>
+            {t('common:select')}
+          </Button>
         </div>
       </div>
     </div>

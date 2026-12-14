@@ -5,7 +5,6 @@ import AbcPlayer from '../../../components/abc-player.jsx';
 import AbcNotation from '../../../components/abc-notation.jsx';
 
 function AbcSnippet({ playableABC }) {
-
   const { t } = useTranslation('musikisum/educandu-plugin-progression-models');
 
   const musicErrorMessageHead = `X:1\nT:${t('noAbcTextU1')}\nT:${t('noAbcTextU2')}\n`;
@@ -29,7 +28,7 @@ w:Es ist nun nichts, nichts,
 V:5 bass
 E, G, F, | G, z z | "_J. S. Bach, BWV 227, Nr. 2, T. 1–4"^G, z z | z x x
 w:Es ist nun nichts, nichts,`;
-  
+
   const [lastRenderResult, setLastRenderResult] = useState();
   const abc = playableABC === 'X:' || !playableABC ? `${musicErrorMessageHead}${musicErrorMessage}` : playableABC;
   const hasMusic = lastRenderResult?.[0]?.lines.length !== 0;
@@ -37,7 +36,7 @@ w:Es ist nun nichts, nichts,`;
   return (
     <div>
       <AbcNotation abcCode={abc} onRender={setLastRenderResult} />
-      { hasMusic ? <AbcPlayer renderResult={lastRenderResult} /> : null }
+      {hasMusic ? <AbcPlayer renderResult={lastRenderResult} /> : null}
     </div>
   );
 }

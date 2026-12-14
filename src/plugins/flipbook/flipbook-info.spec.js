@@ -21,28 +21,36 @@ describe('flipbook-info', () => {
     });
 
     it('accepts a valid abc page with optional fields', () => {
-      expect(() => sut.validateContent({
-        pages: [{ key: 'k1', type: 'abc', text: 'X:1\nK:C', markdown: 'Example:', abcSize: 60, abcPosition: 'top' }],
-        width: 100
-      })).not.toThrow();
+      expect(() =>
+        sut.validateContent({
+          pages: [{ key: 'k1', type: 'abc', text: 'X:1\nK:C', markdown: 'Example:', abcSize: 60, abcPosition: 'top' }],
+          width: 100
+        })
+      ).not.toThrow();
     });
 
     it('accepts a valid image+text page with imagePosition and imageSize', () => {
-      expect(() => sut.validateContent({
-        pages: [{ key: 'k1', type: 'image+text', image: IMG_LIBRARY, text: 'Caption', imagePosition: 'left', imageSize: 40 }],
-        width: 100
-      })).not.toThrow();
+      expect(() =>
+        sut.validateContent({
+          pages: [
+            { key: 'k1', type: 'image+text', image: IMG_LIBRARY, text: 'Caption', imagePosition: 'left', imageSize: 40 }
+          ],
+          width: 100
+        })
+      ).not.toThrow();
     });
 
     it('accepts a full cover configuration', () => {
-      expect(() => sut.validateContent({
-        pages: [],
-        width: 100,
-        showCover: true,
-        coverTitle: '# My Book',
-        coverSubtitle: 'A subtitle',
-        coverEdition: '2nd Edition'
-      })).not.toThrow();
+      expect(() =>
+        sut.validateContent({
+          pages: [],
+          width: 100,
+          showCover: true,
+          coverTitle: '# My Book',
+          coverSubtitle: 'A subtitle',
+          coverEdition: '2nd Edition'
+        })
+      ).not.toThrow();
     });
 
     it('allows unknown top-level fields for backward compatibility', () => {
@@ -64,56 +72,74 @@ describe('flipbook-info', () => {
 
   describe('redactContent', () => {
     it('redacts room-media image from a different room', () => {
-      const result = sut.redactContent({
-        pages: [{ type: 'image', image: IMG_ROOM_A }],
-        coverTitle: '',
-        coverSubtitle: ''
-      }, ROOM_B);
+      const result = sut.redactContent(
+        {
+          pages: [{ type: 'image', image: IMG_ROOM_A }],
+          coverTitle: '',
+          coverSubtitle: ''
+        },
+        ROOM_B
+      );
       expect(result.pages[0].image).toBe('');
     });
 
     it('keeps room-media image from the same room', () => {
-      const result = sut.redactContent({
-        pages: [{ type: 'image', image: IMG_ROOM_A }],
-        coverTitle: '',
-        coverSubtitle: ''
-      }, ROOM_A);
+      const result = sut.redactContent(
+        {
+          pages: [{ type: 'image', image: IMG_ROOM_A }],
+          coverTitle: '',
+          coverSubtitle: ''
+        },
+        ROOM_A
+      );
       expect(result.pages[0].image).toBe(IMG_ROOM_A);
     });
 
     it('keeps media-library image regardless of room', () => {
-      const result = sut.redactContent({
-        pages: [{ type: 'image', image: IMG_LIBRARY }],
-        coverTitle: '',
-        coverSubtitle: ''
-      }, ROOM_B);
+      const result = sut.redactContent(
+        {
+          pages: [{ type: 'image', image: IMG_LIBRARY }],
+          coverTitle: '',
+          coverSubtitle: ''
+        },
+        ROOM_B
+      );
       expect(result.pages[0].image).toBe(IMG_LIBRARY);
     });
 
     it('redacts room-media URL embedded in page.markdown', () => {
-      const result = sut.redactContent({
-        pages: [{ type: 'abc', text: 'X:1', markdown: `![](${IMG_ROOM_A})` }],
-        coverTitle: '',
-        coverSubtitle: ''
-      }, ROOM_B);
+      const result = sut.redactContent(
+        {
+          pages: [{ type: 'abc', text: 'X:1', markdown: `![](${IMG_ROOM_A})` }],
+          coverTitle: '',
+          coverSubtitle: ''
+        },
+        ROOM_B
+      );
       expect(result.pages[0].markdown).not.toContain(IMG_ROOM_A);
     });
 
     it('redacts room-media URL embedded in coverTitle', () => {
-      const result = sut.redactContent({
-        pages: [],
-        coverTitle: `![](${IMG_ROOM_A})`,
-        coverSubtitle: ''
-      }, ROOM_B);
+      const result = sut.redactContent(
+        {
+          pages: [],
+          coverTitle: `![](${IMG_ROOM_A})`,
+          coverSubtitle: ''
+        },
+        ROOM_B
+      );
       expect(result.coverTitle).not.toContain(IMG_ROOM_A);
     });
 
     it('redacts room-media URL embedded in coverSubtitle', () => {
-      const result = sut.redactContent({
-        pages: [],
-        coverTitle: '',
-        coverSubtitle: `![](${IMG_ROOM_A})`
-      }, ROOM_B);
+      const result = sut.redactContent(
+        {
+          pages: [],
+          coverTitle: '',
+          coverSubtitle: `![](${IMG_ROOM_A})`
+        },
+        ROOM_B
+      );
       expect(result.coverSubtitle).not.toContain(IMG_ROOM_A);
     });
 

@@ -23,7 +23,13 @@ import { maxDocumentCommentTextLength, maxDocumentCommentTopicLength } from '../
 
 const NEW_TOPIC_PANEL_KEY = '__NEW_TOPIC__';
 
-function DocumentCommentsPanel({ documentComments, isLoading, onDocumentCommentPostClick, onTopicChangeClick, onDocumentCommentDeleteClick }) {
+function DocumentCommentsPanel({
+  documentComments,
+  isLoading,
+  onDocumentCommentPostClick,
+  onTopicChangeClick,
+  onDocumentCommentDeleteClick
+}) {
   const user = useUser();
   const { formatDate } = useDateFormat();
   const { t } = useTranslation('documentCommentsPanel');
@@ -151,9 +157,7 @@ function DocumentCommentsPanel({ documentComments, isLoading, onDocumentCommentP
           </div>
         )}
         {!!comment.deletedOn && (
-          <div className="DocumentCommentsPanel-text DocumentCommentsPanel-text--deleted">
-            {t('commentDeleted')}
-          </div>
+          <div className="DocumentCommentsPanel-text DocumentCommentsPanel-text--deleted">{t('commentDeleted')}</div>
         )}
         <Restricted to={permissions.DELETE_PUBLIC_CONTENT}>
           <div className="DocumentCommentsPanel-commentDeleteButton">
@@ -169,19 +173,20 @@ function DocumentCommentsPanel({ documentComments, isLoading, onDocumentCommentP
       <div className="DocumentCommentsPanel-topicHeader">
         <div className="DocumentCommentsPanel-topicInputPrefix">{t('topicHeaderPrefix')}:</div>
         {topic === editedTopic && (
-          <div className="DocumentCommentsPanel-topicInput DocumentCommentsPanel-topicInput--edit" onClick={handleTopicInputClick}>
+          <div
+            className="DocumentCommentsPanel-topicInput DocumentCommentsPanel-topicInput--edit"
+            onClick={handleTopicInputClick}
+          >
             <MarkdownInput
               inline
               value={editedTopicNewText}
               readOnly={isRenamingTopic}
               onChange={handleEditedTopicChange}
               maxLength={maxDocumentCommentTopicLength}
-              />
+            />
           </div>
         )}
-        {topic !== editedTopic && (
-          <Markdown inline>{topic}</Markdown>
-        )}
+        {topic !== editedTopic && <Markdown inline>{topic}</Markdown>}
       </div>
     );
   };
@@ -194,29 +199,21 @@ function DocumentCommentsPanel({ documentComments, isLoading, onDocumentCommentP
     if (topic === editedTopic) {
       return (
         <div className="DocumentCommentsPanel-editTopicButtonsGroup">
-          <Button
-            icon={<CloseOutlined />}
-            disabled={isRenamingTopic}
-            onClick={handleCancelEditedTopicClick}
-            />
+          <Button icon={<CloseOutlined />} disabled={isRenamingTopic} onClick={handleCancelEditedTopicClick} />
           <Button
             type="primary"
             icon={<SaveOutlined />}
             loading={isRenamingTopic}
             onClick={handleSaveEditedTopicClick}
             disabled={editedTopicNewText.trim().length === 0}
-            />
+          />
         </div>
       );
     }
 
     if (topic === expandedTopic) {
       return (
-        <Button
-          icon={<EditIcon />}
-          disabled={isRenamingTopic}
-          onClick={event => handleEditTopicClick(event, topic)}
-          />
+        <Button icon={<EditIcon />} disabled={isRenamingTopic} onClick={event => handleEditTopicClick(event, topic)} />
       );
     }
 
@@ -238,14 +235,14 @@ function DocumentCommentsPanel({ documentComments, isLoading, onDocumentCommentP
             placeholder={t('common:newCommentPlaceholder')}
             maxLength={maxDocumentCommentTextLength}
             onChange={handleCurrentCommentChange}
-            />
+          />
           <Button
             type="primary"
             className="DocumentCommentsPanel-postCommentButton"
             onClick={handlePostCommentClick}
             loading={showAsLoading}
             disabled={isPostingDisabled}
-            >
+          >
             {t('common:postCommentButtonText')}
           </Button>
         </div>
@@ -257,7 +254,7 @@ function DocumentCommentsPanel({ documentComments, isLoading, onDocumentCommentP
   const shouldShowNewTopicPanel = expandedTopic === NEW_TOPIC_PANEL_KEY;
   const userCanWriteComments = hasUserPermission(user, permissions.CREATE_CONTENT);
 
-  const collapseItems =  topics.map(topic => ({
+  const collapseItems = topics.map(topic => ({
     key: topic,
     label: renderTopicHeader(topic),
     extra: renderEditTopicButton(topic),
@@ -287,7 +284,7 @@ function DocumentCommentsPanel({ documentComments, isLoading, onDocumentCommentP
               onChange={handleNewTopicChange}
               maxLength={maxDocumentCommentTopicLength}
               placeholder={t('newTopicPlaceholder')}
-              />
+            />
           </div>
         </div>
       ),
@@ -297,21 +294,23 @@ function DocumentCommentsPanel({ documentComments, isLoading, onDocumentCommentP
 
   return (
     <div className="DocumentCommentsPanel">
-      {!!isLoading && <Spinner /> }
+      {!!isLoading && <Spinner />}
 
       {!isLoading && !!showEmptyState && (
         <EmptyState
           icon={<CommentIcon />}
           title={t('emptyStateTitle')}
           subtitle={t('emptyStateSubtitle')}
-          button={userCanWriteComments
-            ? {
-              icon: <WriteIcon />,
-              text: t('emptyStateButton'),
-              onClick: () => setShowEmptyState(false)
-            }
-            : null}
-          />
+          button={
+            userCanWriteComments
+              ? {
+                  icon: <WriteIcon />,
+                  text: t('emptyStateButton'),
+                  onClick: () => setShowEmptyState(false)
+                }
+              : null
+          }
+        />
       )}
 
       {!isLoading && !showEmptyState && (
@@ -322,13 +321,9 @@ function DocumentCommentsPanel({ documentComments, isLoading, onDocumentCommentP
             className="DocumentCommentsPanel"
             activeKey={expandedTopic}
             items={collapseItems}
-            />
+          />
           {!!userCanWriteComments && !shouldShowNewTopicPanel && (
-            <Button
-              type="primary"
-              className="DocumentCommentsPanel-newTopicButton"
-              onClick={handleNewTopicButtonClick}
-              >
+            <Button type="primary" className="DocumentCommentsPanel-newTopicButton" onClick={handleNewTopicButtonClick}>
               {t('addNewTopicButtonText')}
             </Button>
           )}

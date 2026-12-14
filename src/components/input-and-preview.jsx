@@ -3,11 +3,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 
 function InputAndPreview({ input, preview, inline }) {
-
-  const previewClasses = classNames(
-    'InputAndPreview-preview',
-    { 'InputAndPreview-preview--inline': inline }
-  );
+  const previewClasses = classNames('InputAndPreview-preview', { 'InputAndPreview-preview--inline': inline });
   return (
     <div className="InputAndPreview">
       <div className="InputAndPreview-input">{input}</div>

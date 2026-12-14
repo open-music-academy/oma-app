@@ -4,7 +4,6 @@ import { Button, Modal } from 'antd';
 import { useTranslation } from 'react-i18next';
 
 function DeleteCustomInstrumentButton({ instrument, deleteCustomInstrument }) {
-
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
 
   const [open, setOpen] = useState(false);
@@ -25,8 +24,10 @@ function DeleteCustomInstrumentButton({ instrument, deleteCustomInstrument }) {
     return null;
   }
   return (
-    <div className='delete-button-inspector-child'>
-      <Button type='primary' onClick={showModal} danger>{t('deleteCustom')}</Button>
+    <div className="delete-button-inspector-child">
+      <Button type="primary" onClick={showModal} danger>
+        {t('deleteCustom')}
+      </Button>
       <Modal
         title={t('deleteCustomTitle')}
         open={open}
@@ -36,11 +37,11 @@ function DeleteCustomInstrumentButton({ instrument, deleteCustomInstrument }) {
           <Button key="back" onClick={hideModal}>
             {t('deleteCustomNo')}
           </Button>,
-          <Button key="delete" type='primary' onClick={handleOnOkClick} danger>
+          <Button key="delete" type="primary" onClick={handleOnOkClick} danger>
             {t('deleteCustom')}
-          </Button>,
+          </Button>
         ]}
-        >
+      >
         <p>{t('deleteCustomText')}</p>
       </Modal>
     </div>

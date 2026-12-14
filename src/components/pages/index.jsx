@@ -21,7 +21,9 @@ function Index({ initialState }) {
   const renderTag = tag => {
     return (
       <div key={tag} className="IndexPage-searchesTag">
-        <Tag className="Tag Tag--clickableInverted" onClick={() => handleTagClick(tag)}>{tag}</Tag>
+        <Tag className="Tag Tag--clickableInverted" onClick={() => handleTagClick(tag)}>
+          {tag}
+        </Tag>
       </div>
     );
   };
@@ -31,16 +33,12 @@ function Index({ initialState }) {
       <div className="IndexPage">
         <SearchBar onSearch={handleSearch} autoFocus />
         {!!documentsCount && !!mediaItemsCount && (
-          <div className="IndexPage-infoText">
-            {t('infoText', { documentsCount, mediaItemsCount })}
-          </div>
+          <div className="IndexPage-infoText">{t('infoText', { documentsCount, mediaItemsCount })}</div>
         )}
         {!!tags?.length && (
           <div className="IndexPage-searchesWrapper">
             <div className="IndexPage-searchesLabel">{t('recommendedSearches')}:</div>
-            <div className="IndexPage-searches">
-              {tags.map(renderTag)}
-            </div>
+            <div className="IndexPage-searches">{tags.map(renderTag)}</div>
           </div>
         )}
       </div>

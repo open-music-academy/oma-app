@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 import Info from '../../../components/info.jsx';
 
 function BeforeAfter({ instrument, saveInstrumentInContent }) {
-
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
 
   if (!instrument) {
@@ -24,18 +23,14 @@ function BeforeAfter({ instrument, saveInstrumentInContent }) {
   };
 
   return (
-    <div className='prop-container-inspector-child'>
-      <div><Info tooltip={t('beforeAfterInfo')} /></div>
-      <Checkbox
-        checked={!!instrument.before}
-        onChange={e => handleCheckChange('before', e.target.checked)}
-        >
+    <div className="prop-container-inspector-child">
+      <div>
+        <Info tooltip={t('beforeAfterInfo')} />
+      </div>
+      <Checkbox checked={!!instrument.before} onChange={e => handleCheckChange('before', e.target.checked)}>
         {t('before')}
       </Checkbox>
-      <Checkbox
-        checked={!!instrument.after}
-        onChange={e => handleCheckChange('after', e.target.checked)}
-        >
+      <Checkbox checked={!!instrument.after} onChange={e => handleCheckChange('after', e.target.checked)}>
         {t('after')}
       </Checkbox>
     </div>

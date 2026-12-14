@@ -12,13 +12,13 @@ describe('sanitizeReplacements', () => {
     const input = [
       { index: 1, expression: 'valid', gaptext: 'gap', list: ['a', 'b'] },
       { index: 'not a number', expression: 'invalid' },
-      { index: 2, expression: 123, gaptext: null, list: ['valid'] },
+      { index: 2, expression: 123, gaptext: null, list: ['valid'] }
     ];
-    
+
     const expectedOutput = [
       { index: 1, expression: 'valid', gaptext: 'gap', list: ['a', 'b'] },
-      { index: 2, expression: '', gaptext: '', list: ['valid'] },
-    ];    
+      { index: 2, expression: '', gaptext: '', list: ['valid'] }
+    ];
     expect(Updater.sanitizeContent({ replacements: input }).replacements).toEqual(expectedOutput);
   });
 });

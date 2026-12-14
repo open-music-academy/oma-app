@@ -46,7 +46,6 @@ describe('di', () => {
   });
 
   describe('Container', () => {
-
     describe('after creation', () => {
       it('should resolve itself', () => {
         const container = new Container();
@@ -134,7 +133,5 @@ describe('di', () => {
         assert.callOrder(disposalInfoA.dispose, disposalInfoB.dispose);
       });
     });
-
   });
-
 });

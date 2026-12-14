@@ -10,12 +10,15 @@ describe('embedded-html-info', () => {
 
   describe('redactContent', () => {
     it('redacts room-media resources from different rooms', () => {
-      const result = sut.redactContent({
-        html: '<img src="cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png">',
-        css: 'body { background: url("cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/bg.png"); }',
-        js: '',
-        width: 100
-      }, 'rebhjf4MLq7yjeoCnYfn7E');
+      const result = sut.redactContent(
+        {
+          html: '<img src="cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png">',
+          css: 'body { background: url("cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/bg.png"); }',
+          js: '',
+          width: 100
+        },
+        'rebhjf4MLq7yjeoCnYfn7E'
+      );
       expect(result).toStrictEqual({
         html: '<img src="">',
         css: 'body { background: url(""); }',
@@ -25,12 +28,15 @@ describe('embedded-html-info', () => {
     });
 
     it('leaves room-media resources from the same room intact', () => {
-      const result = sut.redactContent({
-        html: '<img src="cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png">',
-        css: '',
-        js: '',
-        width: 100
-      }, '63cHjt3BAhGnNxzJGrTsN1');
+      const result = sut.redactContent(
+        {
+          html: '<img src="cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png">',
+          css: '',
+          js: '',
+          width: 100
+        },
+        '63cHjt3BAhGnNxzJGrTsN1'
+      );
       expect(result).toStrictEqual({
         html: '<img src="cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png">',
         css: '',
@@ -40,12 +46,15 @@ describe('embedded-html-info', () => {
     });
 
     it('leaves non room-media resources intact', () => {
-      const result = sut.redactContent({
-        html: '<img src="cdn://media-library/JgTaqob5vqosBiHsZZoh1/some-image.png">',
-        css: '',
-        js: '',
-        width: 100
-      }, 'rebhjf4MLq7yjeoCnYfn7E');
+      const result = sut.redactContent(
+        {
+          html: '<img src="cdn://media-library/JgTaqob5vqosBiHsZZoh1/some-image.png">',
+          css: '',
+          js: '',
+          width: 100
+        },
+        'rebhjf4MLq7yjeoCnYfn7E'
+      );
       expect(result).toStrictEqual({
         html: '<img src="cdn://media-library/JgTaqob5vqosBiHsZZoh1/some-image.png">',
         css: '',

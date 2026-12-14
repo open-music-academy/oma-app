@@ -3,7 +3,7 @@ import ModelTemplates from '../model-templates.js';
 
 const getOptions = change => {
   const modelTemplate = ModelTemplates.getModelTemplate('ariaDiFiorenza');
-  if(change) {
+  if (change) {
     modelTemplate.modelKey = change;
   }
   return modelTemplate;
@@ -25,7 +25,7 @@ const voicesFactory = (short, isMinor, isFinal, isVariation) => {
       voicesArr[1][11] = isFinal ? '=C42' : '=E42';
     } else {
       voicesArr[0][11] = isFinal ? '=C52' : '=E52';
-    }    
+    }
   }
   if (!short && isMinor) {
     voicesArr = [
@@ -41,8 +41,8 @@ const voicesFactory = (short, isMinor, isFinal, isVariation) => {
       voicesArr[1][11] = isFinal ? '=A32' : '=C42';
     } else {
       voicesArr[0][11] = isFinal ? '=A42' : '=C52';
-    }    
-  } 
+    }
+  }
   if (short && !isMinor) {
     voicesArr = [
       ['=D52', '=E52', '=E52', '=E52', '=E52', '=D52', '=D52', '=E52'],
@@ -52,7 +52,7 @@ const voicesFactory = (short, isMinor, isFinal, isVariation) => {
     voicesArr[0][2] = isVariation ? '=G52' : '=E52';
     voicesArr[1][2] = isVariation ? '=D52' : '=C52';
     voicesArr[0][7] = isFinal ? '=C52' : '=E52';
-  } 
+  }
   if (short && isMinor) {
     voicesArr = [
       ['=B42', '=C52', '=C52', '=C52', '=C52', '=B42', '=B42', '=C52'],

@@ -1,6 +1,6 @@
 import colors from '../colors.js';
 
-const bassoon = { 
+const bassoon = {
   id: 'oap-default-bassoon',
   name: 'bassoon',
   begin: 7,
@@ -54,7 +54,6 @@ The bassoon is a double-reed woodwind instrument.
 - G. Donizetti, *L'elisir d'amore*, Act II, No. 19, “Una furtiva lagrima”  
 - I. Stravinsky, *The Rite of Spring*, Introduction  
 - S. Prokofiev, *Peter and the Wolf*, Op. 67 (“Grandfather” theme)`
-
 };
 
 export default bassoon;

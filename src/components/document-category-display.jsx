@@ -18,7 +18,8 @@ function DocumentCategoryDisplay({ documentCategory, bordered, detailed, asLink,
     ? getAccessibleUrl({ url: documentCategory.iconUrl, cdnRootUrl: clientConfig.cdnRootUrl })
     : null;
 
-  const getDocumentCategoryUrl = () => routes.getDocumentCategoryUrl({ id: documentCategory._id, slug: slugify(documentCategory.name) });
+  const getDocumentCategoryUrl = () =>
+    routes.getDocumentCategoryUrl({ id: documentCategory._id, slug: slugify(documentCategory.name) });
 
   const rootClasses = classNames({
     'DocumentCategoryDisplay': true,
@@ -41,22 +42,20 @@ function DocumentCategoryDisplay({ documentCategory, bordered, detailed, asLink,
   const renderContent = () => {
     return (
       <Fragment>
-        <div className='DocumentCategoryDisplay-iconContainer'>
+        <div className="DocumentCategoryDisplay-iconContainer">
           {!!iconUrl && <img src={iconUrl} className={iconClasses} />}
         </div>
         <div>
           <div className={nameClasses}>{documentCategory.name}</div>
           {!!detailed && !!documentCategory.description && (
-          <Markdown className="DocumentCategoryDisplay-description">
-            {documentCategory.description}
-          </Markdown>
+            <Markdown className="DocumentCategoryDisplay-description">{documentCategory.description}</Markdown>
           )}
           {!!detailed && (
-          <div className="DocumentCategoryDisplay-documentCategoryPageLink">
-            <a href={getDocumentCategoryUrl()}>
-              {t('navigateToDocumentCategoryPage', { documentCategoryName: documentCategory.name })}
-            </a>
-          </div>
+            <div className="DocumentCategoryDisplay-documentCategoryPageLink">
+              <a href={getDocumentCategoryUrl()}>
+                {t('navigateToDocumentCategoryPage', { documentCategoryName: documentCategory.name })}
+              </a>
+            </div>
           )}
         </div>
       </Fragment>
@@ -71,11 +70,7 @@ function DocumentCategoryDisplay({ documentCategory, bordered, detailed, asLink,
     );
   }
 
-  return (
-    <div className={rootClasses}>
-      {renderContent()}
-    </div>
-  );
+  return <div className={rootClasses}>{renderContent()}</div>;
 }
 
 DocumentCategoryDisplay.propTypes = {

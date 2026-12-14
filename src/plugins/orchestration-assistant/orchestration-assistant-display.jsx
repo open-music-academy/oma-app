@@ -1,25 +1,15 @@
 import React from 'react';
 import updateValidation from './update-validation.js';
-import TableOfInstruments from './table-of-instruments.jsx'; 
+import TableOfInstruments from './table-of-instruments.jsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 
 export default function OrchestrationAssistantDisplay({ content }) {
-
-  const { 
-    from, 
-    to, 
-    width,
-    instrumentsSelection,
-  } = updateValidation.checkContentAfterUpdate(content);
+  const { from, to, width, instrumentsSelection } = updateValidation.checkContentAfterUpdate(content);
 
   return (
     <div className="EP_Educandu_Orchestration_Assistant_Display">
       <div className={`u-horizontally-centered u-width-${width}`}>
-        <TableOfInstruments 
-          from={from} 
-          to={to} 
-          selection={instrumentsSelection}
-          />
+        <TableOfInstruments from={from} to={to} selection={instrumentsSelection} />
       </div>
     </div>
   );

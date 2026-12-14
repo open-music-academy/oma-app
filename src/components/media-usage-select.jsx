@@ -49,7 +49,9 @@ function MediaUsageSelect({ value, onChange, disabled }) {
     return (
       <div key={optionKey} className="MediaUsageSelect-usageOptionDisplay">
         <div className="MediaUsageSelect-usageOptionDisplayLetter">{optionKey}</div>
-        <div className={iconClasses}><CircleFilledIcon /></div>
+        <div className={iconClasses}>
+          <CircleFilledIcon />
+        </div>
       </div>
     );
   };
@@ -57,36 +59,37 @@ function MediaUsageSelect({ value, onChange, disabled }) {
   const renderUsageOptionEditor = optionKey => (
     <div key={optionKey} className="MediaUsageSelect-usageOptionEditor">
       <div className="MediaUsageSelect-usageOptionEditorLetter">{optionKey}</div>
-      <div className="MediaUsageSelect-usageOptionEditorOptionText">{t(`usageOptionEditorOptionText_${optionKey}`)}</div>
+      <div className="MediaUsageSelect-usageOptionEditorOptionText">
+        {t(`usageOptionEditorOptionText_${optionKey}`)}
+      </div>
       <div className="MediaUsageSelect-usageOptionEditorRadioGroup">
         <Radio.Group
           name={optionKey}
           disabled={disabled}
           value={editorPopoverOptionValues[optionKey]}
           onChange={event => handleEditorPopoverOptionChange(optionKey, event.target.value)}
-          options={MEDIA_USAGE_FILTER_CRITERIA_VALUES.map(val => ({ label: t(`usageOptionRadioLabel_${val}`), value: val }))}
-          />
+          options={MEDIA_USAGE_FILTER_CRITERIA_VALUES.map(val => ({
+            label: t(`usageOptionRadioLabel_${val}`),
+            value: val
+          }))}
+        />
       </div>
     </div>
   );
 
   const renderEditorPopoverTitle = () => {
-    return (
-      <div className="MediaUsageSelect-editorPopoverTitle">{t('editorPopoverTitle')}</div>
-    );
+    return <div className="MediaUsageSelect-editorPopoverTitle">{t('editorPopoverTitle')}</div>;
   };
 
   const renderEditorPopoverContent = () => {
     return (
       <div className="MediaUsageSelect-editorPopoverContent">
-        <div className="MediaUsageSelect-editorPopoverStartingPhrase">
-          {t('usageOptionStartingPhrase')}
-        </div>
-        <div>
-          {MEDIA_USAGE_KEYS.map(renderUsageOptionEditor)}
-        </div>
+        <div className="MediaUsageSelect-editorPopoverStartingPhrase">{t('usageOptionStartingPhrase')}</div>
+        <div>{MEDIA_USAGE_KEYS.map(renderUsageOptionEditor)}</div>
         <div className="MediaUsageSelect-editorPopoverCloseButton">
-          <Button type="primary" onClick={applyEditorPopoverChanges}>{t('common:apply')}</Button>
+          <Button type="primary" onClick={applyEditorPopoverChanges}>
+            {t('common:apply')}
+          </Button>
         </div>
       </div>
     );
@@ -101,15 +104,9 @@ function MediaUsageSelect({ value, onChange, disabled }) {
         title={renderEditorPopoverTitle()}
         content={renderEditorPopoverContent()}
         onOpenChange={handleEditorPopoverOpenChange}
-        >
-        <Button
-          className="MediaUsageSelect-usageOptionsButton"
-          disabled={disabled}
-          type="default"
-          >
-          <div className="MediaUsageSelect-usageOptions">
-            {MEDIA_USAGE_KEYS.map(renderUsageOptionDisplay)}
-          </div>
+      >
+        <Button className="MediaUsageSelect-usageOptionsButton" disabled={disabled} type="default">
+          <div className="MediaUsageSelect-usageOptions">{MEDIA_USAGE_KEYS.map(renderUsageOptionDisplay)}</div>
         </Button>
       </Popover>
     </div>

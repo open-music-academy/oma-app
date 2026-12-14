@@ -11,10 +11,15 @@ test.describe('Technical maintenance', () => {
     await expect(page).toHaveURL(/\/batches\/\w+/);
     await expect(page.getByText('Batch type: Document validation')).toBeVisible();
 
-    await expect.poll(async () => {
-      await page.reload();
-      return page.getByText(/Status: .*/).innerText();
-    }, { timeout: 60_000, intervals: [1000, 2000, 3000] }).toContain('Successfully completed');
+    await expect
+      .poll(
+        async () => {
+          await page.reload();
+          return page.getByText(/Status: .*/).innerText();
+        },
+        { timeout: 60_000, intervals: [1000, 2000, 3000] }
+      )
+      .toContain('Successfully completed');
     await expect(page.getByText('No errors or warnings')).toBeVisible();
   });
 });

@@ -16,19 +16,17 @@ class TaskStore {
   }
 
   async getRandomUnprocessedTaskWithBatchId(batchId) {
-    const results = await this.collection.aggregate([
-      { $match: { batchId, processed: false } },
-      { $sample: { size: 1 } }
-    ]).toArray();
+    const results = await this.collection
+      .aggregate([{ $match: { batchId, processed: false } }, { $sample: { size: 1 } }])
+      .toArray();
 
     return results[0];
   }
 
   countTasksWithBatchIdGroupedByProcessedStatus(batchId) {
-    return this.collection.aggregate([
-      { $match: { batchId } },
-      { $group: { _id: '$processed', count: { $sum: 1 } } }
-    ]).toArray();
+    return this.collection
+      .aggregate([{ $match: { batchId } }, { $group: { _id: '$processed', count: { $sum: 1 } } }])
+      .toArray();
   }
 
   saveTask(task, { session } = {}) {

@@ -52,7 +52,7 @@ Die Violine ist das Sopraninstrument der Geigenfamilie (Quintenstimmung, F-Löch
 - J. Haydn, *Sinfonie Nr. 6* (Hob.I:6), »Le Matin«, 4. Satz
 - J. Brahms, *1. Sinfonie* Op. 68, 2. Satz
 - City, *Am Fenster*`,
-  en:`# The Violin
+  en: `# The Violin
 
 The violin is the soprano instrument of the violin family (tuned in fifths, with f-holes and the characteristic body shape), extending into the alto register.
 
@@ -96,7 +96,6 @@ The violin is the soprano instrument of the violin family (tuned in fifths, with
 - J. Haydn, *Symphony No. 6* (Hob.I:6), *"Le Matin"*, 4th movement  
 - J. Brahms, *Symphony No. 1*, Op. 68, 2nd movement  
 - City, *Am Fenster*`
-  
 };
 
 export default violin;

@@ -50,14 +50,13 @@ class CombinedMultitrackMediaInfo {
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
 
-    redactedContent.note = this.gfm.redactCdnResources(
-      redactedContent.note,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.note = this.gfm.redactCdnResources(redactedContent.note, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
     redactedContent.player1.track.copyrightNotice = this.gfm.redactCdnResources(
       redactedContent.player1.track.copyrightNotice,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+      url => (couldAccessUrlFromRoom(url, targetRoomId) ? url : '')
     );
 
     if (!couldAccessUrlFromRoom(redactedContent.player1.track.sourceUrl, targetRoomId)) {
@@ -69,9 +68,8 @@ class CombinedMultitrackMediaInfo {
     }
 
     redactedContent.player2.tracks.forEach(track => {
-      track.copyrightNotice = this.gfm.redactCdnResources(
-        track.copyrightNotice,
-        url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+      track.copyrightNotice = this.gfm.redactCdnResources(track.copyrightNotice, url =>
+        couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
       );
 
       if (!couldAccessUrlFromRoom(track.sourceUrl, targetRoomId)) {

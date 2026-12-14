@@ -63,9 +63,7 @@ class EmbeddedHtmlInfo {
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
 
-    const redact = text => text.replace(CDN_URL_REGEX, url =>
-      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
-    );
+    const redact = text => text.replace(CDN_URL_REGEX, url => (couldAccessUrlFromRoom(url, targetRoomId) ? url : ''));
 
     redactedContent.html = redact(redactedContent.html);
     redactedContent.css = redact(redactedContent.css);
@@ -74,10 +72,7 @@ class EmbeddedHtmlInfo {
   }
 
   getCdnResources(content) {
-    return [
-      ...content.html.match(CDN_URL_REGEX) || [],
-      ...content.css.match(CDN_URL_REGEX) || []
-    ];
+    return [...(content.html.match(CDN_URL_REGEX) || []), ...(content.css.match(CDN_URL_REGEX) || [])];
   }
 }
 

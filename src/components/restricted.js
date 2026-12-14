@@ -16,10 +16,7 @@ function Restricted({ to, children }) {
 
 Restricted.propTypes = {
   children: PropTypes.node,
-  to: PropTypes.oneOfType([
-    PropTypes.string,
-    PropTypes.arrayOf(PropTypes.string)
-  ]).isRequired
+  to: PropTypes.oneOfType([PropTypes.string, PropTypes.arrayOf(PropTypes.string)]).isRequired
 };
 
 Restricted.defaultProps = {

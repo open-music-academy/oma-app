@@ -87,7 +87,6 @@ and an image from [the-great-interwebs](https://amazing-domain.de/amazing-pictur
 };
 
 describe('aggregateSectionUrls', () => {
-
   it('should gather all CDN resources', () => {
     const sections = [
       { type: 'image', content: imageContent1 },
@@ -118,5 +117,4 @@ describe('aggregateSectionUrls', () => {
       'media/annotation-content-2.png'
     ]);
   });
-
 });

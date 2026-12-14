@@ -21,7 +21,6 @@ const environmentValues = {
 };
 
 describe('server-config', () => {
-
   describe('when created from the environment values', () => {
     const sut = new ServerConfig(environmentValues);
 
@@ -71,11 +70,15 @@ describe('server-config', () => {
 
   describe('when an application configuration is given', () => {
     it('uses it instead of the configuration of the application', () => {
-      const sut = new ServerConfig(environmentValues, { ...APP_CONFIG, appName: 'test', plugins: ['markdown'], ambMetadata: {} });
+      const sut = new ServerConfig(environmentValues, {
+        ...APP_CONFIG,
+        appName: 'test',
+        plugins: ['markdown'],
+        ambMetadata: {}
+      });
       expect(sut.appName).toBe('test');
       expect(sut.plugins).toStrictEqual(['markdown']);
       expect(sut.ambConfig).toStrictEqual({ apiKey: 'amb-api-key' });
     });
   });
-
 });

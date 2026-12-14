@@ -197,7 +197,11 @@ describe('document-service', () => {
     });
 
     it('saves all referenced cdn resources with the revision', () => {
-      expect(createdRevision.cdnResources).toEqual(['cdn://media-library/image-1.png', 'cdn://media-library/image-2.png', 'cdn://media-library/video-1.mp4']);
+      expect(createdRevision.cdnResources).toEqual([
+        'cdn://media-library/image-1.png',
+        'cdn://media-library/image-2.png',
+        'cdn://media-library/video-1.mp4'
+      ]);
     });
 
     it('creates a document', () => {
@@ -205,7 +209,11 @@ describe('document-service', () => {
     });
 
     it('saves all referenced cdn resources from the revision to the document', () => {
-      expect(createdDocument.cdnResources).toEqual(['cdn://media-library/image-1.png', 'cdn://media-library/image-2.png', 'cdn://media-library/video-1.mp4']);
+      expect(createdDocument.cdnResources).toEqual([
+        'cdn://media-library/image-1.png',
+        'cdn://media-library/image-2.png',
+        'cdn://media-library/video-1.mp4'
+      ]);
     });
 
     it('saves a copy of all referenced cdn resources in `trackedCdnResources`', () => {
@@ -241,7 +249,11 @@ describe('document-service', () => {
     });
 
     it('saves all referenced cdn resources with the document', () => {
-      expect(createdDocument.cdnResources).toEqual(['cdn://media-library/image-1.png', 'cdn://media-library/image-2.png', 'cdn://media-library/video-1.mp4']);
+      expect(createdDocument.cdnResources).toEqual([
+        'cdn://media-library/image-1.png',
+        'cdn://media-library/image-2.png',
+        'cdn://media-library/video-1.mp4'
+      ]);
     });
 
     it('releases the lock on the document', () => {
@@ -421,7 +433,10 @@ describe('document-service', () => {
     });
 
     it('updates the referenced cdn resources to only the used ones', () => {
-      expect(persistedRevision2.cdnResources).toEqual(['cdn://media-library/video-1.mp4', 'cdn://media-library/video-2.mp4']);
+      expect(persistedRevision2.cdnResources).toEqual([
+        'cdn://media-library/video-1.mp4',
+        'cdn://media-library/video-2.mp4'
+      ]);
     });
 
     it('saves the second revision data onto the document', () => {
@@ -448,11 +463,19 @@ describe('document-service', () => {
     });
 
     it('saves only the currently referenced cdn resources in `cdnResources` on the document', () => {
-      expect(documentAfterRev2.cdnResources).toEqual(['cdn://media-library/video-1.mp4', 'cdn://media-library/video-2.mp4']);
+      expect(documentAfterRev2.cdnResources).toEqual([
+        'cdn://media-library/video-1.mp4',
+        'cdn://media-library/video-2.mp4'
+      ]);
     });
 
     it('saves all historically referenced cdn resources in `trackedCdnResources` on the document', () => {
-      expect(documentAfterRev2.trackedCdnResources).toEqual(['cdn://media-library/image-1.png', 'cdn://media-library/image-2.png', 'cdn://media-library/video-1.mp4', 'cdn://media-library/video-2.mp4']);
+      expect(documentAfterRev2.trackedCdnResources).toEqual([
+        'cdn://media-library/image-1.png',
+        'cdn://media-library/image-2.png',
+        'cdn://media-library/video-1.mp4',
+        'cdn://media-library/video-2.mp4'
+      ]);
     });
 
     it('creates an event', () => {
@@ -461,7 +484,6 @@ describe('document-service', () => {
   });
 
   describe('publishDocument', () => {
-
     describe('when the document is not a room document', () => {
       let document;
       let documentData;
@@ -493,12 +515,14 @@ describe('document-service', () => {
       });
 
       it('should throw BadRequest', async () => {
-        await expect(() => sut.publishDocument({
-          documentId: document._id,
-          metadata: { ...documentMetadata },
-          user,
-          silentPublish: true
-        })).rejects.toThrow(BadRequest);
+        await expect(() =>
+          sut.publishDocument({
+            documentId: document._id,
+            metadata: { ...documentMetadata },
+            user,
+            silentPublish: true
+          })
+        ).rejects.toThrow(BadRequest);
       });
     });
 
@@ -531,12 +555,14 @@ describe('document-service', () => {
       });
 
       it('should throw Forbidden', async () => {
-        await expect(() => sut.publishDocument({
-          documentId: document._id,
-          metadata: { ...documentMetadata },
-          user: publishingUser,
-          silentPublish: true
-        })).rejects.toThrow(Forbidden);
+        await expect(() =>
+          sut.publishDocument({
+            documentId: document._id,
+            metadata: { ...documentMetadata },
+            user: publishingUser,
+            silentPublish: true
+          })
+        ).rejects.toThrow(Forbidden);
       });
     });
 
@@ -622,13 +648,15 @@ describe('document-service', () => {
           _id: expect.stringMatching(/\w+/),
           revision: expect.stringMatching(/\w+/),
           searchTokens: publishedDocumentMetadata.tags,
-          sections: [{
-            ...roomDocument.sections[0],
-            content: {
-              ...roomDocument.sections[0].content,
-              posterImage: { sourceUrl: '' }
+          sections: [
+            {
+              ...roomDocument.sections[0],
+              content: {
+                ...roomDocument.sections[0].content,
+                posterImage: { sourceUrl: '' }
+              }
             }
-          }],
+          ],
           cdnResources: ['cdn://media-library/video.mp4'],
           trackedCdnResources: ['cdn://media-library/video.mp4']
         });
@@ -656,7 +684,11 @@ describe('document-service', () => {
       room = await createTestRoom(container, { ownedBy: user._id });
       documentToDelete = await createTestDocument(container, user, { roomId: room._id });
       await createTestDocumentComment(container, user, { documentId: documentToDelete._id });
-      documentInputToDelete = await createTestDocumentInput(container, user, { documentId: documentToDelete._id, documentRevisionId: documentToDelete.revision, sections: {} });
+      documentInputToDelete = await createTestDocumentInput(container, user, {
+        documentId: documentToDelete._id,
+        documentRevisionId: documentToDelete.revision,
+        sections: {}
+      });
       await createTestDocumentInputMediaItem(container, user, { documentInputId: documentInputToDelete._id });
 
       await db.rooms.updateOne({ _id: room._id }, { $set: { documents: ['otherDocumentId', documentToDelete._id] } });
@@ -693,7 +725,9 @@ describe('document-service', () => {
     });
 
     it('deletes the document input media items', async () => {
-      const mediaItemsAfterDeletion = await db.documentInputMediaItems.find({ documentInputId: documentInputToDelete._id }).toArray();
+      const mediaItemsAfterDeletion = await db.documentInputMediaItems
+        .find({ documentInputId: documentInputToDelete._id })
+        .toArray();
       expect(mediaItemsAfterDeletion).toEqual([]);
     });
 
@@ -703,7 +737,9 @@ describe('document-service', () => {
     });
 
     it('deleted the CDN resources for the document inputs', () => {
-      assert.calledWith(cdn.deleteDirectory, { directoryPath: `document-input-media/${room._id}/${documentInputToDelete._id}` });
+      assert.calledWith(cdn.deleteDirectory, {
+        directoryPath: `document-input-media/${room._id}/${documentInputToDelete._id}`
+      });
     });
 
     it('releases the lock on the document', () => {
@@ -716,14 +752,15 @@ describe('document-service', () => {
   });
 
   describe('restoreDocumentRevision', () => {
-
     describe('when the document does not exists', () => {
       it('should throw NotFound', async () => {
-        await expect(() => sut.restoreDocumentRevision({
-          documentId: null,
-          revisionId: null,
-          user: adminUser
-        })).rejects.toThrow(NotFound);
+        await expect(() =>
+          sut.restoreDocumentRevision({
+            documentId: null,
+            revisionId: null,
+            user: adminUser
+          })
+        ).rejects.toThrow(NotFound);
       });
     });
 
@@ -743,11 +780,13 @@ describe('document-service', () => {
       });
 
       it('should throw Forbidden', async () => {
-        await expect(() => sut.restoreDocumentRevision({
-          documentId: document._id,
-          revisionId: document.revision,
-          user
-        })).rejects.toThrow(Forbidden);
+        await expect(() =>
+          sut.restoreDocumentRevision({
+            documentId: document._id,
+            revisionId: document.revision,
+            user
+          })
+        ).rejects.toThrow(Forbidden);
       });
     });
 
@@ -756,13 +795,10 @@ describe('document-service', () => {
       let document;
 
       beforeEach(async () => {
-        room = await createTestRoom(
-          container,
-          {
-            ownedBy: adminUser._id,
-            members: [{ userId: user._id, joinedOn: new Date() }]
-          }
-        );
+        room = await createTestRoom(container, {
+          ownedBy: adminUser._id,
+          members: [{ userId: user._id, joinedOn: new Date() }]
+        });
         document = await createTestDocument(container, adminUser, {
           title: 'Title',
           slug: 'my-doc',
@@ -775,11 +811,13 @@ describe('document-service', () => {
       });
 
       it('should throw Forbidden', async () => {
-        await expect(() => sut.restoreDocumentRevision({
-          documentId: document._id,
-          revisionId: document.revision,
-          user
-        })).rejects.toThrow(Forbidden);
+        await expect(() =>
+          sut.restoreDocumentRevision({
+            documentId: document._id,
+            revisionId: document.revision,
+            user
+          })
+        ).rejects.toThrow(Forbidden);
       });
     });
 
@@ -1165,7 +1203,6 @@ describe('document-service', () => {
           });
         });
       });
-
     });
   });
 
@@ -1205,40 +1242,70 @@ describe('document-service', () => {
             title: 'Revision 1',
             slug: 'rev-1',
             sections: [
-              { ...cloneDeep(unrelatedSection), content: { ...unrelatedSection.content, copyrightNotice: 'Unrelated A' } },
-              { ...cloneDeep(sectionToBeDeleted), content: { ...sectionToBeDeleted.content, copyrightNotice: 'Doomed section A' } }
+              {
+                ...cloneDeep(unrelatedSection),
+                content: { ...unrelatedSection.content, copyrightNotice: 'Unrelated A' }
+              },
+              {
+                ...cloneDeep(sectionToBeDeleted),
+                content: { ...sectionToBeDeleted.content, copyrightNotice: 'Doomed section A' }
+              }
             ]
           },
           {
             title: 'Revision 2',
             slug: 'rev-2',
             sections: [
-              { ...cloneDeep(unrelatedSection), content: { ...unrelatedSection.content, copyrightNotice: 'Unrelated B' } },
-              { ...cloneDeep(sectionToBeDeleted), content: { ...sectionToBeDeleted.content, copyrightNotice: 'Doomed section B' } }
+              {
+                ...cloneDeep(unrelatedSection),
+                content: { ...unrelatedSection.content, copyrightNotice: 'Unrelated B' }
+              },
+              {
+                ...cloneDeep(sectionToBeDeleted),
+                content: { ...sectionToBeDeleted.content, copyrightNotice: 'Doomed section B' }
+              }
             ]
           },
           {
             title: 'Revision 3',
             slug: 'rev-3',
             sections: [
-              { ...cloneDeep(unrelatedSection), content: { ...unrelatedSection.content, copyrightNotice: 'Unrelated C' } },
-              { ...cloneDeep(sectionToBeDeleted), content: { ...sectionToBeDeleted.content, copyrightNotice: 'Doomed section B' } }
+              {
+                ...cloneDeep(unrelatedSection),
+                content: { ...unrelatedSection.content, copyrightNotice: 'Unrelated C' }
+              },
+              {
+                ...cloneDeep(sectionToBeDeleted),
+                content: { ...sectionToBeDeleted.content, copyrightNotice: 'Doomed section B' }
+              }
             ]
           },
           {
             title: 'Revision 4',
             slug: 'rev-4',
             sections: [
-              { ...cloneDeep(unrelatedSection), content: { ...unrelatedSection.content, copyrightNotice: 'Unrelated D' } },
-              { ...cloneDeep(sectionToBeDeleted), content: { ...sectionToBeDeleted.content, copyrightNotice: 'Doomed section B' } }
+              {
+                ...cloneDeep(unrelatedSection),
+                content: { ...unrelatedSection.content, copyrightNotice: 'Unrelated D' }
+              },
+              {
+                ...cloneDeep(sectionToBeDeleted),
+                content: { ...sectionToBeDeleted.content, copyrightNotice: 'Doomed section B' }
+              }
             ]
           },
           {
             title: 'Revision 5',
             slug: 'rev-5',
             sections: [
-              { ...cloneDeep(unrelatedSection), content: { ...unrelatedSection.content, copyrightNotice: 'Unrelated E' } },
-              { ...cloneDeep(sectionToBeDeleted), content: { ...sectionToBeDeleted.content, copyrightNotice: 'Doomed section C' } }
+              {
+                ...cloneDeep(unrelatedSection),
+                content: { ...unrelatedSection.content, copyrightNotice: 'Unrelated E' }
+              },
+              {
+                ...cloneDeep(sectionToBeDeleted),
+                content: { ...sectionToBeDeleted.content, copyrightNotice: 'Doomed section C' }
+              }
             ]
           }
         ]);
@@ -1257,7 +1324,9 @@ describe('document-service', () => {
             user: adminUser
           });
 
-          documentRevisionsAfterDeletion = await sut.getAllDocumentRevisionsByDocumentId(documentRevisionsBeforeDeletion[0].documentId);
+          documentRevisionsAfterDeletion = await sut.getAllDocumentRevisionsByDocumentId(
+            documentRevisionsBeforeDeletion[0].documentId
+          );
         });
 
         it('deletes all earlier and later occurrences of that section revision', () => {
@@ -1298,7 +1367,9 @@ describe('document-service', () => {
 
         it('does not modify unrelated sections', () => {
           [0, 1, 2, 3, 4].forEach(index => {
-            expect(documentRevisionsBeforeDeletion[index].sections[0]).toEqual(documentRevisionsAfterDeletion[index].sections[0]);
+            expect(documentRevisionsBeforeDeletion[index].sections[0]).toEqual(
+              documentRevisionsAfterDeletion[index].sections[0]
+            );
           });
         });
       });
@@ -1316,7 +1387,9 @@ describe('document-service', () => {
             user: adminUser
           });
 
-          documentRevisionsAfterDeletion = await sut.getAllDocumentRevisionsByDocumentId(documentRevisionsBeforeDeletion[0].documentId);
+          documentRevisionsAfterDeletion = await sut.getAllDocumentRevisionsByDocumentId(
+            documentRevisionsBeforeDeletion[0].documentId
+          );
         });
 
         it('deletes all occurrences of that section', () => {
@@ -1332,7 +1405,9 @@ describe('document-service', () => {
 
         it('does not modify unrelated sections', () => {
           [0, 1, 2, 3, 4].forEach(index => {
-            expect(documentRevisionsBeforeDeletion[index].sections[0]).toEqual(documentRevisionsAfterDeletion[index].sections[0]);
+            expect(documentRevisionsBeforeDeletion[index].sections[0]).toEqual(
+              documentRevisionsAfterDeletion[index].sections[0]
+            );
           });
         });
       });
@@ -1359,7 +1434,9 @@ describe('document-service', () => {
             user: adminUser
           });
 
-          documentRevisionsAfterDeletion = await sut.getAllDocumentRevisionsByDocumentId(documentRevisionsBeforeDeletion[0].documentId);
+          documentRevisionsAfterDeletion = await sut.getAllDocumentRevisionsByDocumentId(
+            documentRevisionsBeforeDeletion[0].documentId
+          );
         });
 
         it('does not modify the already hard-deleted revision', () => {
@@ -1385,17 +1462,20 @@ describe('document-service', () => {
             user: adminUser
           });
 
-          documentRevisionsAfterDeletion = await sut.getAllDocumentRevisionsByDocumentId(documentRevisionsBeforeDeletion[0].documentId);
+          documentRevisionsAfterDeletion = await sut.getAllDocumentRevisionsByDocumentId(
+            documentRevisionsBeforeDeletion[0].documentId
+          );
         });
 
         it('removes the cdn resources of the hard-deleted section', () => {
-          expect(documentRevisionsBeforeDeletion[4].cdnResources).toMatchObject(['cdn://media-library/audio-1.mp3', 'cdn://media-library/audio-2.mp3']);
+          expect(documentRevisionsBeforeDeletion[4].cdnResources).toMatchObject([
+            'cdn://media-library/audio-1.mp3',
+            'cdn://media-library/audio-2.mp3'
+          ]);
           expect(documentRevisionsAfterDeletion[4].cdnResources).toMatchObject(['cdn://media-library/audio-1.mp3']);
         });
       });
-
     });
-
   });
 
   describe('getSearchableDocumentsMetadataByTags', () => {
@@ -1510,7 +1590,6 @@ describe('document-service', () => {
           expect(results).toHaveLength(test.resultLength);
         });
       });
-
     });
 
     describe('when the query consists of tokens with a length less than 3 that require tags to match exactly', () => {
@@ -1646,7 +1725,10 @@ describe('document-service', () => {
         }
       };
 
-      const [{ documentId }] = await createTestRevisions(container, user, [{ sections: [sectionRevision1] }, { sections: [sectionRevision2] }]);
+      const [{ documentId }] = await createTestRevisions(container, user, [
+        { sections: [sectionRevision1] },
+        { sections: [sectionRevision2] }
+      ]);
 
       await Promise.all([
         db.documentRevisions.updateMany({ documentId }, { $set: { cdnResources: [] } }),
@@ -1672,7 +1754,9 @@ describe('document-service', () => {
 
     it('should have changed document revisions that were not correct', () => {
       expect(documentRevisionsAfterConsolidation[1]).not.toStrictEqual(documentRevisionsBeforeConsolidation[1]);
-      expect(documentRevisionsAfterConsolidation[1].cdnResources).toStrictEqual(['cdn://media-library/some-resource.jpg']);
+      expect(documentRevisionsAfterConsolidation[1].cdnResources).toStrictEqual([
+        'cdn://media-library/some-resource.jpg'
+      ]);
     });
 
     it('should have regenerated the document', () => {
@@ -1706,7 +1790,12 @@ describe('document-service', () => {
 
         sandbox.clock.tick(1000);
         const docToArchive = await createTestDocument(container, user, { title: 'Created doc 2' });
-        await updateTestDocument({ container, documentId: docToArchive._id, user: adminUser, data: { publicContext: { archived: true } } });
+        await updateTestDocument({
+          container,
+          documentId: docToArchive._id,
+          user: adminUser,
+          data: { publicContext: { archived: true } }
+        });
         result = await sut.getPublicNonArchivedDocumentsByContributingUser(user._id);
       });
 
@@ -1716,7 +1805,6 @@ describe('document-service', () => {
     });
 
     describe('when the user is the first and only contributor on 2 document', () => {
-
       beforeEach(async () => {
         await createTestDocument(container, user, { title: 'Created doc 1' });
 
@@ -1730,14 +1818,11 @@ describe('document-service', () => {
       });
 
       it('should return the user created documents sorted by last update descending', () => {
-        expect(result).toMatchObject([
-          { title: 'Created doc 2' },
-          { title: 'Created doc 1' }
-        ]);
+        expect(result).toMatchObject([{ title: 'Created doc 2' }, { title: 'Created doc 1' }]);
       });
     });
 
-    describe('when the user is the last contributor on someone else\'s documents', () => {
+    describe("when the user is the last contributor on someone else's documents", () => {
       beforeEach(async () => {
         let doc = await createTestDocument(container, otherUser, {});
         sandbox.clock.tick(1000);
@@ -1755,10 +1840,7 @@ describe('document-service', () => {
       });
 
       it('should return the user updated documents sorted by last update descending', () => {
-        expect(result).toMatchObject([
-          { title: 'Updated doc 2' },
-          { title: 'Updated doc 1' }
-        ]);
+        expect(result).toMatchObject([{ title: 'Updated doc 2' }, { title: 'Updated doc 1' }]);
       });
     });
 
@@ -1767,12 +1849,22 @@ describe('document-service', () => {
         sandbox.clock.tick(1000);
         let doc = await createTestDocument(container, otherUser, {});
         sandbox.clock.tick(1000);
-        await updateTestDocument({ container, documentId: doc._id, user, data: { title: 'Doc 1 - Last updated by contributor' } });
+        await updateTestDocument({
+          container,
+          documentId: doc._id,
+          user,
+          data: { title: 'Doc 1 - Last updated by contributor' }
+        });
 
         sandbox.clock.tick(1000);
         doc = await createTestDocument(container, otherUser, {});
         sandbox.clock.tick(1000);
-        await updateTestDocument({ container, documentId: doc._id, user, data: { title: 'Doc 2 - Mid updated by contributor' } });
+        await updateTestDocument({
+          container,
+          documentId: doc._id,
+          user,
+          data: { title: 'Doc 2 - Mid updated by contributor' }
+        });
         sandbox.clock.tick(1000);
         await updateTestDocument({ container, documentId: doc._id, user: otherUser, data: {} });
 
@@ -1783,12 +1875,22 @@ describe('document-service', () => {
         sandbox.clock.tick(1000);
         doc = await createTestDocument(container, otherUser, {});
         sandbox.clock.tick(1000);
-        await updateTestDocument({ container, documentId: doc._id, user, data: { title: 'Doc 4 - Last updated by contributor' } });
+        await updateTestDocument({
+          container,
+          documentId: doc._id,
+          user,
+          data: { title: 'Doc 4 - Last updated by contributor' }
+        });
 
         sandbox.clock.tick(1000);
         doc = await createTestDocument(container, otherUser, {});
         sandbox.clock.tick(1000);
-        await updateTestDocument({ container, documentId: doc._id, user, data: { title: 'Doc 5 - Mid updated by contributor' } });
+        await updateTestDocument({
+          container,
+          documentId: doc._id,
+          user,
+          data: { title: 'Doc 5 - Mid updated by contributor' }
+        });
         sandbox.clock.tick(1000);
         await updateTestDocument({ container, documentId: doc._id, user: otherUser, data: {} });
 

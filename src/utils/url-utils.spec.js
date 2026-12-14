@@ -30,11 +30,9 @@ describe('url-utils', () => {
         });
       });
     });
-
   });
 
   describe('removeLeadingSlashes', () => {
-
     const testCases = [
       {
         path: 'some-path/some-other-path/',
@@ -294,5 +292,4 @@ describe('url-utils', () => {
       });
     });
   });
-
 });

@@ -50,10 +50,13 @@ export default class Educandu_2022_09_01_01_transform_image_tiles_plugin_to_cata
 
     for (const doc of docsToUpdate) {
       console.log(`Updating ${collectionName} ${doc._id}`);
-      await this.db.collection(collectionName).replaceOne({ _id: doc._id }, {
-        ...doc,
-        sections: doc.sections.map(section => section.type === sectionType ? sectionHandler(section) : section)
-      });
+      await this.db.collection(collectionName).replaceOne(
+        { _id: doc._id },
+        {
+          ...doc,
+          sections: doc.sections.map(section => (section.type === sectionType ? sectionHandler(section) : section))
+        }
+      );
     }
 
     return docsToUpdate.length;
@@ -61,13 +64,17 @@ export default class Educandu_2022_09_01_01_transform_image_tiles_plugin_to_cata
 
   async up() {
     const documentsCount = await this.processCollection('documents', 'image-tiles', section => this.sectionUp(section));
-    const documentRevisionsCount = await this.processCollection('documentRevisions', 'image-tiles', section => this.sectionUp(section));
+    const documentRevisionsCount = await this.processCollection('documentRevisions', 'image-tiles', section =>
+      this.sectionUp(section)
+    );
     console.log(`Updated ${documentsCount} documents and ${documentRevisionsCount} documentRevisions`);
   }
 
   async down() {
     const documentsCount = await this.processCollection('documents', 'catalog', section => this.sectionDown(section));
-    const documentRevisionsCount = await this.processCollection('documentRevisions', 'catalog', section => this.sectionDown(section));
+    const documentRevisionsCount = await this.processCollection('documentRevisions', 'catalog', section =>
+      this.sectionDown(section)
+    );
     console.log(`Updated ${documentsCount} documents and ${documentRevisionsCount} documentRevisions`);
   }
 }

@@ -4,10 +4,9 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import MarkdownInput from '../../../components/markdown-input.jsx';
 
 function InstrumentMarkdownEditor({ instrument, saveInstrumentInContent, language }) {
-
   const lang = language;
   const containerRef = useRef(null);
-  const [description, setDescription] = useState(instrument ? instrument[lang]: 'de');
+  const [description, setDescription] = useState(instrument ? instrument[lang] : 'de');
 
   useEffect(() => {
     if (!instrument) {
@@ -21,7 +20,7 @@ function InstrumentMarkdownEditor({ instrument, saveInstrumentInContent, languag
       return;
     }
     if (description !== instrument[lang]) {
-      saveInstrumentInContent(null, instrument.id, { ... instrument, [lang]: description });
+      saveInstrumentInContent(null, instrument.id, { ...instrument, [lang]: description });
     }
   }, [description, instrument, lang, saveInstrumentInContent]);
 
@@ -35,13 +34,9 @@ function InstrumentMarkdownEditor({ instrument, saveInstrumentInContent, languag
     return null;
   }
   return (
-    <div ref={containerRef} className='instrument-editor'>
-      <MarkdownInput
-        value={description}
-        onChange={handleChange}
-        renderAnchors
-        />
-    </div>    
+    <div ref={containerRef} className="instrument-editor">
+      <MarkdownInput value={description} onChange={handleChange} renderAnchors />
+    </div>
   );
 }
 
@@ -57,4 +52,3 @@ InstrumentMarkdownEditor.defaultProps = {
   instrument: null,
   language: 'de'
 };
-

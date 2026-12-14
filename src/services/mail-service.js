@@ -29,7 +29,9 @@ class MailService {
     this.resourceManager = resourceManager;
     this.transport = nodemailer.createTransport(serverConfig.smtpOptions);
     this.translators = SUPPORTED_UI_LANGUAGES.map(language => this.resourceManager.createI18n(language).t);
-    this.emailAddressIgnorePattern = serverConfig.emailAddressIgnorePattern ? new RegExp(serverConfig.emailAddressIgnorePattern, 'i') : null;
+    this.emailAddressIgnorePattern = serverConfig.emailAddressIgnorePattern
+      ? new RegExp(serverConfig.emailAddressIgnorePattern, 'i')
+      : null;
   }
 
   sendRegistrationVerificationEmail({ email, displayName, verificationCode }) {
@@ -40,22 +42,28 @@ class MailService {
       .join(SUBJECT_LANGUAGE_SEPARATOR);
 
     const text = this.translators
-      .map(t => t('mailService:registrationVerificationEmail.text', {
-        appName: this.serverConfig.appName,
-        displayName,
-        verificationCode,
-        minutes: PENDING_USER_REGISTRATION_EXPIRATION_IN_MINUTES
-      }))
+      .map(t =>
+        t('mailService:registrationVerificationEmail.text', {
+          appName: this.serverConfig.appName,
+          displayName,
+          verificationCode,
+          minutes: PENDING_USER_REGISTRATION_EXPIRATION_IN_MINUTES
+        })
+      )
       .join(TEXT_LANGUAGE_SEPARATOR);
 
-    const html = this.gfm.render(this.translators
-      .map(t => t('mailService:registrationVerificationEmail.markdown', {
-        appName: escapeMarkdown(this.serverConfig.appName),
-        displayName: escapeMarkdown(displayName),
-        verificationCode: escapeMarkdown(verificationCode),
-        minutes: PENDING_USER_REGISTRATION_EXPIRATION_IN_MINUTES
-      }))
-      .join(MARKDOWN_LANGUAGE_SEPARATOR));
+    const html = this.gfm.render(
+      this.translators
+        .map(t =>
+          t('mailService:registrationVerificationEmail.markdown', {
+            appName: escapeMarkdown(this.serverConfig.appName),
+            displayName: escapeMarkdown(displayName),
+            verificationCode: escapeMarkdown(verificationCode),
+            minutes: PENDING_USER_REGISTRATION_EXPIRATION_IN_MINUTES
+          })
+        )
+        .join(MARKDOWN_LANGUAGE_SEPARATOR)
+    );
 
     const message = { from: this.serverConfig.emailSenderAddress, to: email, subject, text, html };
     return this._sendMail(message);
@@ -69,22 +77,28 @@ class MailService {
       .join(SUBJECT_LANGUAGE_SEPARATOR);
 
     const text = this.translators
-      .map(t => t('mailService:passwordResetEmail.text', {
-        appName: this.serverConfig.appName,
-        displayName,
-        verificationCode,
-        minutes: PENDING_PASSWORD_RESET_REQUEST_EXPIRATION_IN_MINUTES
-      }))
+      .map(t =>
+        t('mailService:passwordResetEmail.text', {
+          appName: this.serverConfig.appName,
+          displayName,
+          verificationCode,
+          minutes: PENDING_PASSWORD_RESET_REQUEST_EXPIRATION_IN_MINUTES
+        })
+      )
       .join(TEXT_LANGUAGE_SEPARATOR);
 
-    const html = this.gfm.render(this.translators
-      .map(t => t('mailService:passwordResetEmail.markdown', {
-        appName: escapeMarkdown(this.serverConfig.appName),
-        displayName: escapeMarkdown(displayName),
-        verificationCode,
-        minutes: PENDING_PASSWORD_RESET_REQUEST_EXPIRATION_IN_MINUTES
-      }))
-      .join(MARKDOWN_LANGUAGE_SEPARATOR));
+    const html = this.gfm.render(
+      this.translators
+        .map(t =>
+          t('mailService:passwordResetEmail.markdown', {
+            appName: escapeMarkdown(this.serverConfig.appName),
+            displayName: escapeMarkdown(displayName),
+            verificationCode,
+            minutes: PENDING_PASSWORD_RESET_REQUEST_EXPIRATION_IN_MINUTES
+          })
+        )
+        .join(MARKDOWN_LANGUAGE_SEPARATOR)
+    );
 
     const message = { from: this.serverConfig.emailSenderAddress, to: email, subject, text, html };
     return this._sendMail(message);
@@ -93,19 +107,23 @@ class MailService {
   async sendRoomInvitationEmails({ invitations, ownerName, roomName }) {
     const origin = this.serverConfig.appRootUrl;
 
-    await Promise.all(invitations.map(({ email, token }) => {
-      const invitationLink = new URL(routes.getRoomMembershipConfirmationUrl(token), origin).href;
-      return this._sendRoomInvitationEmail({ ownerName, roomName, email, invitationLink });
-    }));
+    await Promise.all(
+      invitations.map(({ email, token }) => {
+        const invitationLink = new URL(routes.getRoomMembershipConfirmationUrl(token), origin).href;
+        return this._sendRoomInvitationEmail({ ownerName, roomName, email, invitationLink });
+      })
+    );
   }
 
   async sendRoomDeletionNotificationEmails({ roomName, ownerName, roomMembers }) {
     const userIds = roomMembers.map(({ userId }) => userId);
     const users = await this.userStore.getUsersByIds(userIds);
 
-    await Promise.all(users.map(({ email }) => {
-      return this._sendRoomDeletionNotificationEmail({ email, roomName, ownerName });
-    }));
+    await Promise.all(
+      users.map(({ email }) => {
+        return this._sendRoomDeletionNotificationEmail({ email, roomName, ownerName });
+      })
+    );
   }
 
   sendNotificationReminderEmail({ user, notificationsCount }) {
@@ -121,24 +139,30 @@ class MailService {
       .join(SUBJECT_LANGUAGE_SEPARATOR);
 
     const text = this.translators
-      .map(t => t('mailService:userNotificationEmail.text', {
-        appName,
-        userDisplayName: user.displayName,
-        notificationsCount,
-        notificationsLink,
-        settingsLink
-      }))
+      .map(t =>
+        t('mailService:userNotificationEmail.text', {
+          appName,
+          userDisplayName: user.displayName,
+          notificationsCount,
+          notificationsLink,
+          settingsLink
+        })
+      )
       .join(TEXT_LANGUAGE_SEPARATOR);
 
-    const html = this.gfm.render(this.translators
-      .map(t => t('mailService:userNotificationEmail.markdown', {
-        appName: escapeMarkdown(appName),
-        userDisplayName: escapeMarkdown(user.displayName),
-        notificationsCount: escapeMarkdown(notificationsCount),
-        notificationsLink: escapeMarkdown(notificationsLink),
-        settingsLink: escapeMarkdown(settingsLink)
-      }))
-      .join(MARKDOWN_LANGUAGE_SEPARATOR));
+    const html = this.gfm.render(
+      this.translators
+        .map(t =>
+          t('mailService:userNotificationEmail.markdown', {
+            appName: escapeMarkdown(appName),
+            userDisplayName: escapeMarkdown(user.displayName),
+            notificationsCount: escapeMarkdown(notificationsCount),
+            notificationsLink: escapeMarkdown(notificationsLink),
+            settingsLink: escapeMarkdown(settingsLink)
+          })
+        )
+        .join(MARKDOWN_LANGUAGE_SEPARATOR)
+    );
 
     const message = { from: this.serverConfig.emailSenderAddress, to: user.email, subject, text, html };
     return this._sendMail(message);
@@ -159,16 +183,26 @@ class MailService {
       .join(SUBJECT_LANGUAGE_SEPARATOR);
 
     const text = this.translators
-      .map(t => t('mailService:roomMemberRemovalNotificationEmail.text', { displayName: memberUser.displayName, ownerName, roomName }))
+      .map(t =>
+        t('mailService:roomMemberRemovalNotificationEmail.text', {
+          displayName: memberUser.displayName,
+          ownerName,
+          roomName
+        })
+      )
       .join(TEXT_LANGUAGE_SEPARATOR);
 
-    const html = this.gfm.render(this.translators
-      .map(t => t('mailService:roomMemberRemovalNotificationEmail.markdown', {
-        displayName: escapeMarkdown(memberUser.displayName),
-        ownerName: escapeMarkdown(ownerName),
-        roomName: escapeMarkdown(roomName)
-      }))
-      .join(MARKDOWN_LANGUAGE_SEPARATOR));
+    const html = this.gfm.render(
+      this.translators
+        .map(t =>
+          t('mailService:roomMemberRemovalNotificationEmail.markdown', {
+            displayName: escapeMarkdown(memberUser.displayName),
+            ownerName: escapeMarkdown(ownerName),
+            roomName: escapeMarkdown(roomName)
+          })
+        )
+        .join(MARKDOWN_LANGUAGE_SEPARATOR)
+    );
 
     const message = { from: this.serverConfig.emailSenderAddress, to: memberUser.email, subject, text, html };
     return this._sendMail(message);
@@ -185,12 +219,16 @@ class MailService {
       .map(t => t('mailService:roomInvitationDeletionNotificationEmail.text', { ownerName, roomName }))
       .join(TEXT_LANGUAGE_SEPARATOR);
 
-    const html = this.gfm.render(this.translators
-      .map(t => t('mailService:roomInvitationDeletionNotificationEmail.markdown', {
-        ownerName: escapeMarkdown(ownerName),
-        roomName: escapeMarkdown(roomName)
-      }))
-      .join(MARKDOWN_LANGUAGE_SEPARATOR));
+    const html = this.gfm.render(
+      this.translators
+        .map(t =>
+          t('mailService:roomInvitationDeletionNotificationEmail.markdown', {
+            ownerName: escapeMarkdown(ownerName),
+            roomName: escapeMarkdown(roomName)
+          })
+        )
+        .join(MARKDOWN_LANGUAGE_SEPARATOR)
+    );
 
     const message = { from: this.serverConfig.emailSenderAddress, to: email, subject, text, html };
     return this._sendMail(message);
@@ -198,7 +236,11 @@ class MailService {
 
   sendContactRequestEmail({ fromUser, toUser, contactEmailAddress }) {
     logger.info(`Sending contact request email to ${toUser.email}`);
-    return this._sendContactRequestEmail({ displayName: fromUser.displayName, contactEmailAddress, email: toUser.email });
+    return this._sendContactRequestEmail({
+      displayName: fromUser.displayName,
+      contactEmailAddress,
+      email: toUser.email
+    });
   }
 
   _sendRoomInvitationEmail({ ownerName, roomName, email, invitationLink }) {
@@ -209,22 +251,28 @@ class MailService {
       .join(SUBJECT_LANGUAGE_SEPARATOR);
 
     const text = this.translators
-      .map(t => t('mailService:roomInvitationEmail.text', {
-        ownerName,
-        roomName,
-        invitationLink,
-        days: PENDING_ROOM_INVITATION_EXPIRATION_IN_DAYS
-      }))
+      .map(t =>
+        t('mailService:roomInvitationEmail.text', {
+          ownerName,
+          roomName,
+          invitationLink,
+          days: PENDING_ROOM_INVITATION_EXPIRATION_IN_DAYS
+        })
+      )
       .join(TEXT_LANGUAGE_SEPARATOR);
 
-    const html = this.gfm.render(this.translators
-      .map(t => t('mailService:roomInvitationEmail.markdown', {
-        ownerName: escapeMarkdown(ownerName),
-        roomName: escapeMarkdown(roomName),
-        invitationLink,
-        days: PENDING_ROOM_INVITATION_EXPIRATION_IN_DAYS
-      }))
-      .join(MARKDOWN_LANGUAGE_SEPARATOR));
+    const html = this.gfm.render(
+      this.translators
+        .map(t =>
+          t('mailService:roomInvitationEmail.markdown', {
+            ownerName: escapeMarkdown(ownerName),
+            roomName: escapeMarkdown(roomName),
+            invitationLink,
+            days: PENDING_ROOM_INVITATION_EXPIRATION_IN_DAYS
+          })
+        )
+        .join(MARKDOWN_LANGUAGE_SEPARATOR)
+    );
 
     const message = { from: this.serverConfig.emailSenderAddress, to: email, subject, text, html };
     return this._sendMail(message);
@@ -241,12 +289,16 @@ class MailService {
       .map(t => t('mailService:roomDeletionNotificationEmail.text', { ownerName, roomName }))
       .join(TEXT_LANGUAGE_SEPARATOR);
 
-    const html = this.gfm.render(this.translators
-      .map(t => t('mailService:roomDeletionNotificationEmail.markdown', {
-        ownerName: escapeMarkdown(ownerName),
-        roomName: escapeMarkdown(roomName)
-      }))
-      .join(MARKDOWN_LANGUAGE_SEPARATOR));
+    const html = this.gfm.render(
+      this.translators
+        .map(t =>
+          t('mailService:roomDeletionNotificationEmail.markdown', {
+            ownerName: escapeMarkdown(ownerName),
+            roomName: escapeMarkdown(roomName)
+          })
+        )
+        .join(MARKDOWN_LANGUAGE_SEPARATOR)
+    );
 
     const message = { from: this.serverConfig.emailSenderAddress, to: email, subject, text, html };
     return this._sendMail(message);
@@ -264,47 +316,61 @@ class MailService {
       .join(SUBJECT_LANGUAGE_SEPARATOR);
 
     const text = this.translators
-      .map(t => t('mailService:roomMessageEmail.text', {
-        appName,
-        userDisplayName: user.displayName,
-        roomLink,
-        roomName: room.name
-      }))
+      .map(t =>
+        t('mailService:roomMessageEmail.text', {
+          appName,
+          userDisplayName: user.displayName,
+          roomLink,
+          roomName: room.name
+        })
+      )
       .join(TEXT_LANGUAGE_SEPARATOR);
 
-    const html = this.gfm.render(this.translators
-      .map(t => t('mailService:roomMessageEmail.markdown', {
-        appName: escapeMarkdown(appName),
-        userDisplayName: escapeMarkdown(user.displayName),
-        roomLink: escapeMarkdown(roomLink),
-        roomName: escapeMarkdown(room.name)
-      }))
-      .join(MARKDOWN_LANGUAGE_SEPARATOR));
+    const html = this.gfm.render(
+      this.translators
+        .map(t =>
+          t('mailService:roomMessageEmail.markdown', {
+            appName: escapeMarkdown(appName),
+            userDisplayName: escapeMarkdown(user.displayName),
+            roomLink: escapeMarkdown(roomLink),
+            roomName: escapeMarkdown(room.name)
+          })
+        )
+        .join(MARKDOWN_LANGUAGE_SEPARATOR)
+    );
 
     const message = { from: this.serverConfig.emailSenderAddress, to: user.email, subject, text, html };
     return this._sendMail(message);
   }
 
   _sendContactRequestEmail({ displayName, contactEmailAddress, email }) {
-    logger.info(`Creating email with contact request from user '${displayName}' (contact email addresss: ${contactEmailAddress}) to send to ${email}`);
+    logger.info(
+      `Creating email with contact request from user '${displayName}' (contact email addresss: ${contactEmailAddress}) to send to ${email}`
+    );
 
     const subject = this.translators
       .map(t => t('mailService:contactRequestEmail.subject'))
       .join(SUBJECT_LANGUAGE_SEPARATOR);
 
     const text = this.translators
-      .map(t => t('mailService:contactRequestEmail.text', {
-        displayName,
-        contactEmailAddress
-      }))
+      .map(t =>
+        t('mailService:contactRequestEmail.text', {
+          displayName,
+          contactEmailAddress
+        })
+      )
       .join(TEXT_LANGUAGE_SEPARATOR);
 
-    const html = this.gfm.render(this.translators
-      .map(t => t('mailService:contactRequestEmail.markdown', {
-        displayName: escapeMarkdown(displayName),
-        contactEmailAddress: escapeMarkdown(contactEmailAddress)
-      }))
-      .join(MARKDOWN_LANGUAGE_SEPARATOR));
+    const html = this.gfm.render(
+      this.translators
+        .map(t =>
+          t('mailService:contactRequestEmail.markdown', {
+            displayName: escapeMarkdown(displayName),
+            contactEmailAddress: escapeMarkdown(contactEmailAddress)
+          })
+        )
+        .join(MARKDOWN_LANGUAGE_SEPARATOR)
+    );
 
     const message = { from: this.serverConfig.emailSenderAddress, to: email, subject, text, html };
     return this._sendMail(message);

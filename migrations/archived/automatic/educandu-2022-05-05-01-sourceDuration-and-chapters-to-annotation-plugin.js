@@ -11,7 +11,9 @@ export default class Educandu_2022_05_05_01_add_sourceDuration_and_chapters_to_i
       {
         $set: {
           'sections.$[sectionElement].content.sourceDuration': 0,
-          'sections.$[sectionElement].content.chapters': [{ key: uniqueId.create(), title: 'Chapter', startTimecode: 0 }]
+          'sections.$[sectionElement].content.chapters': [
+            { key: uniqueId.create(), title: 'Chapter', startTimecode: 0 }
+          ]
         }
       },
       {

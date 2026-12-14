@@ -10,17 +10,16 @@ const MULTITRACK_MEDIA_SECTION = {
   type: 'media-analysis',
   content: {
     width: 100,
-    mainTrack:
-      {
-        name: 'Main track',
-        sourceType: 'internal',
-        sourceUrl: 'https://main.track',
-        copyrightNotice: 'Main track copyright',
-        aspectRatio: '16:9',
-        showVideo: true,
-        playbackRange: [0, 1],
-        volume: 0.1
-      },
+    mainTrack: {
+      name: 'Main track',
+      sourceType: 'internal',
+      sourceUrl: 'https://main.track',
+      copyrightNotice: 'Main track copyright',
+      aspectRatio: '16:9',
+      showVideo: true,
+      playbackRange: [0, 1],
+      volume: 0.1
+    },
     secondaryTracks: [
       {
         name: 'Secondary track 1',
@@ -49,16 +48,15 @@ const MIGRATED_MULTITRACK_MEDIA_SECTION = {
   type: 'media-analysis',
   content: {
     width: 100,
-    mainTrack:
-      {
-        name: 'Main track',
-        sourceType: 'internal',
-        sourceUrl: 'https://main.track',
-        copyrightNotice: 'Main track copyright',
-        aspectRatio: '16:9',
-        showVideo: true,
-        playbackRange: [0, 1]
-      },
+    mainTrack: {
+      name: 'Main track',
+      sourceType: 'internal',
+      sourceUrl: 'https://main.track',
+      copyrightNotice: 'Main track copyright',
+      aspectRatio: '16:9',
+      showVideo: true,
+      playbackRange: [0, 1]
+    },
     secondaryTracks: [
       {
         name: 'Secondary track 1',

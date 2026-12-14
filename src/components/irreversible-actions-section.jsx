@@ -20,7 +20,7 @@ function IrreversibleActionsSection({ actions, className }) {
                 type="primary"
                 icon={action.button.icon || null}
                 onClick={action.button.onClick || (() => {})}
-                >
+              >
                 {action.button.text}
               </Button>
             </div>
@@ -32,15 +32,17 @@ function IrreversibleActionsSection({ actions, className }) {
 }
 
 IrreversibleActionsSection.propTypes = {
-  actions: PropTypes.arrayOf(PropTypes.shape({
-    name: PropTypes.string.isRequired,
-    description: PropTypes.string,
-    button: PropTypes.shape({
-      text: PropTypes.string,
-      icon: PropTypes.node,
-      onClick: PropTypes.func
+  actions: PropTypes.arrayOf(
+    PropTypes.shape({
+      name: PropTypes.string.isRequired,
+      description: PropTypes.string,
+      button: PropTypes.shape({
+        text: PropTypes.string,
+        icon: PropTypes.node,
+        onClick: PropTypes.func
+      })
     })
-  })).isRequired,
+  ).isRequired,
   className: PropTypes.string
 };
 

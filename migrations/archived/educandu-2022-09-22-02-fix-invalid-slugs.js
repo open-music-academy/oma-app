@@ -7,16 +7,17 @@ export default class Educandu_2022_09_22_02_fix_invalid_slugs {
 
   async processCollection(collectionName) {
     const invalidSlugCondition = {
-      $and: [
-        { slug: { $ne: '' } },
-        { slug: { $not: { $regex: /^[a-z0-9-]+(\/[a-z0-9-]+)*$/ } } }
-      ]
+      $and: [{ slug: { $ne: '' } }, { slug: { $not: { $regex: /^[a-z0-9-]+(\/[a-z0-9-]+)*$/ } } }]
     };
 
     const docsToUpdate = await this.db.collection(collectionName).find(invalidSlugCondition).toArray();
 
     for (const doc of docsToUpdate) {
-      doc.slug = doc.slug.split('/').map(part => slugify(part)).filter(x => x).join('/');
+      doc.slug = doc.slug
+        .split('/')
+        .map(part => slugify(part))
+        .filter(x => x)
+        .join('/');
       await this.db.collection(collectionName).replaceOne({ _id: doc._id }, doc);
     }
 

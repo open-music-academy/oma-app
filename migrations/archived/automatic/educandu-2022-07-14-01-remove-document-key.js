@@ -22,74 +22,82 @@ export default class Educandu_2022_07_14_01_remove_document_key {
       }
     ]);
 
-    await this.db.collection('settings').updateOne({ _id: 'templateDocument' }, {
-      $rename: {
-        'value.documentKey': 'value.documentId'
+    await this.db.collection('settings').updateOne(
+      { _id: 'templateDocument' },
+      {
+        $rename: {
+          'value.documentKey': 'value.documentId'
+        }
       }
-    });
+    );
 
-    await this.db.collection('settings').updateOne({ _id: 'termsPage' }, {
-      $rename: {
-        'value.en.documentKey': 'value.en.documentId',
-        'value.de.documentKey': 'value.de.documentId'
+    await this.db.collection('settings').updateOne(
+      { _id: 'termsPage' },
+      {
+        $rename: {
+          'value.en.documentKey': 'value.en.documentId',
+          'value.de.documentKey': 'value.de.documentId'
+        }
       }
-    });
+    );
 
-    await this.db.collection('settings').updateOne({ _id: 'helpPage' }, {
-      $rename: {
-        'value.en.documentKey': 'value.en.documentId',
-        'value.de.documentKey': 'value.de.documentId'
+    await this.db.collection('settings').updateOne(
+      { _id: 'helpPage' },
+      {
+        $rename: {
+          'value.en.documentKey': 'value.en.documentId',
+          'value.de.documentKey': 'value.de.documentId'
+        }
       }
-    });
+    );
 
-    await this.db.collection('settings')
-      .updateMany(
-        { $and: [{ _id: 'footerLinks' }, { 'value.en': { $exists: true } }] },
-        [
-          {
-            $set: {
-              'value.en': {
-                $map: {
-                  input: '$value.en',
-                  in: {
-                    linkTitle: '$$this.linkTitle',
-                    documentId: '$$this.documentKey'
-                  }
+    await this.db
+      .collection('settings')
+      .updateMany({ $and: [{ _id: 'footerLinks' }, { 'value.en': { $exists: true } }] }, [
+        {
+          $set: {
+            'value.en': {
+              $map: {
+                input: '$value.en',
+                in: {
+                  linkTitle: '$$this.linkTitle',
+                  documentId: '$$this.documentKey'
                 }
               }
             }
           }
-        ]
-      );
-    await this.db.collection('settings')
-      .updateMany(
-        { $and: [{ _id: 'footerLinks' }, { 'value.de': { $exists: true } }] },
-        [
-          {
-            $set: {
-              'value.de': {
-                $map: {
-                  input: '$value.de',
-                  in: {
-                    linkTitle: '$$this.linkTitle',
-                    documentId: '$$this.documentKey'
-                  }
+        }
+      ]);
+    await this.db
+      .collection('settings')
+      .updateMany({ $and: [{ _id: 'footerLinks' }, { 'value.de': { $exists: true } }] }, [
+        {
+          $set: {
+            'value.de': {
+              $map: {
+                input: '$value.de',
+                in: {
+                  linkTitle: '$$this.linkTitle',
+                  documentId: '$$this.documentKey'
                 }
               }
             }
           }
-        ]
+        }
+      ]);
+
+    await this.db
+      .collection('tasks')
+      .updateMany(
+        { taskType: { $in: ['document-import', 'document-regeneration'] } },
+        { $rename: { 'taskParams.key': 'taskParams.documentId' } }
       );
-
-    await this.db.collection('tasks').updateMany(
-      { taskType: { $in: ['document-import', 'document-regeneration'] } },
-      { $rename: { 'taskParams.key': 'taskParams.documentId' } }
-    );
-    await this.db.collection('tasks').updateMany(
-      { taskType: { $in: ['cdn-upload-directory-creation', 'cdn-resources-consolidation'] } },
-      { $rename: { 'taskParams.documentKey': 'taskParams.documentId' } }
-    );
-
+    await this.db
+      .collection('tasks')
+      .updateMany(
+        { taskType: { $in: ['cdn-upload-directory-creation', 'cdn-resources-consolidation'] } },
+        { $rename: { 'taskParams.documentKey': 'taskParams.documentId' } }
+      );
   }
 
   async down() {
@@ -116,76 +124,85 @@ export default class Educandu_2022_07_14_01_remove_document_key {
       }
     ]);
 
-    await this.db.collection('settings').updateOne({ _id: 'templateDocument' }, {
-      $rename: {
-        'value.documentId': 'value.documentKey'
+    await this.db.collection('settings').updateOne(
+      { _id: 'templateDocument' },
+      {
+        $rename: {
+          'value.documentId': 'value.documentKey'
+        }
       }
-    });
+    );
 
-    await this.db.collection('settings').updateOne({ _id: 'termsPage' }, {
-      $rename: {
-        'value.en.documentId': 'value.en.documentKey',
-        'value.de.documentId': 'value.de.documentKey'
+    await this.db.collection('settings').updateOne(
+      { _id: 'termsPage' },
+      {
+        $rename: {
+          'value.en.documentId': 'value.en.documentKey',
+          'value.de.documentId': 'value.de.documentKey'
+        }
       }
-    });
+    );
 
-    await this.db.collection('settings').updateOne({ _id: 'helpPage' }, {
-      $rename: {
-        'value.en.documentId': 'value.en.documentKey',
-        'value.de.documentId': 'value.de.documentKey'
+    await this.db.collection('settings').updateOne(
+      { _id: 'helpPage' },
+      {
+        $rename: {
+          'value.en.documentId': 'value.en.documentKey',
+          'value.de.documentId': 'value.de.documentKey'
+        }
       }
-    });
+    );
 
-    await this.db.collection('settings')
-      .updateMany(
-        { $and: [{ _id: 'footerLinks' }, { 'value.en': { $exists: true } }] },
-        [
-          {
-            $set: {
-              'value.en': {
-                $map: {
-                  input: '$value.en',
-                  in: {
-                    linkTitle: '$$this.linkTitle',
-                    documentKey: '$$this.documentId'
-                  }
+    await this.db
+      .collection('settings')
+      .updateMany({ $and: [{ _id: 'footerLinks' }, { 'value.en': { $exists: true } }] }, [
+        {
+          $set: {
+            'value.en': {
+              $map: {
+                input: '$value.en',
+                in: {
+                  linkTitle: '$$this.linkTitle',
+                  documentKey: '$$this.documentId'
                 }
               }
             }
           }
-        ]
-      );
-    await this.db.collection('settings')
-      .updateMany(
-        { $and: [{ _id: 'footerLinks' }, { 'value.de': { $exists: true } }] },
-        [
-          {
-            $set: {
-              'value.de': {
-                $map: {
-                  input: '$value.de',
-                  in: {
-                    linkTitle: '$$this.linkTitle',
-                    documentKey: '$$this.documentId'
-                  }
+        }
+      ]);
+    await this.db
+      .collection('settings')
+      .updateMany({ $and: [{ _id: 'footerLinks' }, { 'value.de': { $exists: true } }] }, [
+        {
+          $set: {
+            'value.de': {
+              $map: {
+                input: '$value.de',
+                in: {
+                  linkTitle: '$$this.linkTitle',
+                  documentKey: '$$this.documentId'
                 }
               }
             }
           }
-        ]
-      );
+        }
+      ]);
 
     await this.db.collection('tasks').updateMany(
       { taskType: { $in: ['document-import', 'document-regeneration'] } },
-      { $rename: {
-        'taskParams.documentId': 'taskParams.key'
-      } }
+      {
+        $rename: {
+          'taskParams.documentId': 'taskParams.key'
+        }
+      }
     );
     await this.db.collection('tasks').updateMany(
       { taskType: { $in: ['cdn-upload-directory-creation', 'cdn-resources-consolidation'] } },
-      { $rename: {
-        'taskParams.documentId': 'taskParams.documentKey'
-      } }
+      {
+        $rename: {
+          'taskParams.documentId': 'taskParams.documentKey'
+        }
+      }
     );
   }
 }

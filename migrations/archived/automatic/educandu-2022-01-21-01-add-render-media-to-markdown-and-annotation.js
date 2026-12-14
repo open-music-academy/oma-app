@@ -22,7 +22,10 @@ export default class Educandu_2022_01_21_01_add_render_media_to_markdown_and_ann
 
   async updateSectionsInCollection(collectionName, sectionTypes, updateFunc) {
     await this.updateAll(collectionName, { 'sections.type': { $in: sectionTypes } }, doc => {
-      const hasUpdates = doc.sections.reduce((accu, section) => accu || this.tryUpdateSection(section, sectionTypes, updateFunc), false);
+      const hasUpdates = doc.sections.reduce(
+        (accu, section) => accu || this.tryUpdateSection(section, sectionTypes, updateFunc),
+        false
+      );
       return hasUpdates ? doc : null;
     });
   }

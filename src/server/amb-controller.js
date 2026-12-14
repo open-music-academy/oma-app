@@ -22,10 +22,8 @@ class AmbController {
   registerApi(router) {
     const expectedApiKey = this.serverConfig.ambConfig?.apiKey || null;
     if (expectedApiKey) {
-      router.get(
-        '/api/v1/amb/metadata',
-        needsApiKey(expectedApiKey),
-        (req, res) => this.handleGetAmbMetadata(req, res)
+      router.get('/api/v1/amb/metadata', needsApiKey(expectedApiKey), (req, res) =>
+        this.handleGetAmbMetadata(req, res)
       );
     }
   }

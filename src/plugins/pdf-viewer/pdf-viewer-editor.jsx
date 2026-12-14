@@ -40,7 +40,10 @@ function PdfViewerEditor({ content, onContentChanged }) {
     triggerContentChanged({ caption: event.target.value });
   };
 
-  const allowedSourceTypes = ensureAreExcluded(Object.values(SOURCE_TYPE), [SOURCE_TYPE.youtube, SOURCE_TYPE.wikimedia]);
+  const allowedSourceTypes = ensureAreExcluded(Object.values(SOURCE_TYPE), [
+    SOURCE_TYPE.youtube,
+    SOURCE_TYPE.wikimedia
+  ]);
 
   return (
     <div className="PdfViewerEditor">
@@ -51,19 +54,13 @@ function PdfViewerEditor({ content, onContentChanged }) {
         <Form.Item label={t('initialPageNumber')} {...FORM_ITEM_LAYOUT}>
           <InputNumber min={1} step={1} value={initialPageNumber} onChange={handleInitialPageNumberChange} />
         </Form.Item>
-        <Form.Item
-          label={<Info tooltip={t('showTextOverlayInfo')}>{t('showTextOverlay')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <Form.Item label={<Info tooltip={t('showTextOverlayInfo')}>{t('showTextOverlay')}</Info>} {...FORM_ITEM_LAYOUT}>
           <Switch size="small" checked={showTextOverlay} onChange={handleShowTextOverlayChange} />
         </Form.Item>
         <Form.Item label={t('common:caption')} {...FORM_ITEM_LAYOUT}>
           <MarkdownInput inline value={caption} onChange={handleCaptionChange} />
         </Form.Item>
-        <Form.Item
-          label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </Form.Item>
       </Form>

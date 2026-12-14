@@ -13,13 +13,19 @@ async function fetchEmails() {
 // Every test uses its own address, so tests running in parallel do not see each other's emails.
 export async function waitForEmail({ to, subject = /.*/ }) {
   let found = null;
-  await expect.poll(async () => {
-    const emails = await fetchEmails();
-    found = emails
-      .filter(email => email.to.some(recipient => recipient.address === to) && subject.test(email.subject))
-      .at(-1) || null;
-    return found;
-  }, { message: `Email to ${to} with subject ${subject}`, timeout: 15000 }).not.toBeNull();
+  await expect
+    .poll(
+      async () => {
+        const emails = await fetchEmails();
+        found =
+          emails
+            .filter(email => email.to.some(recipient => recipient.address === to) && subject.test(email.subject))
+            .at(-1) || null;
+        return found;
+      },
+      { message: `Email to ${to} with subject ${subject}`, timeout: 15000 }
+    )
+    .not.toBeNull();
   return found;
 }
 

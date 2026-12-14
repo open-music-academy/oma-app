@@ -37,23 +37,41 @@ function MediaPlayerProgressBar({
     setProgressBarWidthInPx(progressBarRef.current?.clientWidth || 0);
   }, [progressBarRef]);
 
-  const convertClientXToPosition = useCallback(clientX => {
-    const barLeft = progressBarRef.current.getBoundingClientRect().left;
-    const currentLeft = Math.max(clientX - barLeft, 0);
-    const position = progressBarWidthInPx ? currentLeft / progressBarWidthInPx : 0;
-    return ensureValidMediaPosition(position);
-  }, [progressBarWidthInPx]);
+  const convertClientXToPosition = useCallback(
+    clientX => {
+      const barLeft = progressBarRef.current.getBoundingClientRect().left;
+      const currentLeft = Math.max(clientX - barLeft, 0);
+      const position = progressBarWidthInPx ? currentLeft / progressBarWidthInPx : 0;
+      return ensureValidMediaPosition(position);
+    },
+    [progressBarWidthInPx]
+  );
 
-  const seekToClientX = useCallback(clientX => {
-    const position = convertClientXToPosition(clientX);
+  const seekToClientX = useCallback(
+    clientX => {
+      const position = convertClientXToPosition(clientX);
 
-    setTooltipState({
-      title: formatMediaPosition({ formatPercentage, position, duration: durationInMilliseconds, millisecondsLength }),
-      left: (position * progressBarWidthInPx) - (TOOLTIP_WIDTH_IN_PX / 2)
-    });
+      setTooltipState({
+        title: formatMediaPosition({
+          formatPercentage,
+          position,
+          duration: durationInMilliseconds,
+          millisecondsLength
+        }),
+        left: position * progressBarWidthInPx - TOOLTIP_WIDTH_IN_PX / 2
+      });
 
-    onSeek(position * durationInMilliseconds);
-  }, [convertClientXToPosition, formatPercentage, durationInMilliseconds, progressBarWidthInPx, millisecondsLength, onSeek]);
+      onSeek(position * durationInMilliseconds);
+    },
+    [
+      convertClientXToPosition,
+      formatPercentage,
+      durationInMilliseconds,
+      progressBarWidthInPx,
+      millisecondsLength,
+      onSeek
+    ]
+  );
 
   const handleBarMouseHover = event => {
     if (!isMediaLoaded || isDragging || isTouchDevice()) {
@@ -64,7 +82,7 @@ function MediaPlayerProgressBar({
 
     setTooltipState({
       title: formatMediaPosition({ formatPercentage, position, duration: durationInMilliseconds, millisecondsLength }),
-      left: (position * progressBarWidthInPx) - (TOOLTIP_WIDTH_IN_PX / 2)
+      left: position * progressBarWidthInPx - TOOLTIP_WIDTH_IN_PX / 2
     });
   };
 
@@ -93,15 +111,21 @@ function MediaPlayerProgressBar({
     seekToClientX(event.touches[0].clientX);
   };
 
-  const handleWindowMouseMove = useCallback(event => {
-    // Disable selection of DOM elements (e.g. text, image)
-    event.preventDefault();
-    seekToClientX(event.clientX);
-  }, [seekToClientX]);
+  const handleWindowMouseMove = useCallback(
+    event => {
+      // Disable selection of DOM elements (e.g. text, image)
+      event.preventDefault();
+      seekToClientX(event.clientX);
+    },
+    [seekToClientX]
+  );
 
-  const handleWindowTouchMove = useCallback(event => {
-    seekToClientX(event.touches[0].clientX);
-  }, [seekToClientX]);
+  const handleWindowTouchMove = useCallback(
+    event => {
+      seekToClientX(event.touches[0].clientX);
+    },
+    [seekToClientX]
+  );
 
   const handleWindowTouchEnd = stopDragging;
   const handleWindowMouseUp = stopDragging;
@@ -153,36 +177,37 @@ function MediaPlayerProgressBar({
     }
 
     const leftPx = progressBarWidthInPx * part.startPosition;
-    const markTextClasses = classNames(
-      'MediaPlayerProgressBar-markText',
-      { 'MediaPlayerProgressBar-markText--clickable': !disabled && allowPartClick }
-    );
+    const markTextClasses = classNames('MediaPlayerProgressBar-markText', {
+      'MediaPlayerProgressBar-markText--clickable': !disabled && allowPartClick
+    });
 
     return (
       <Fragment key={part.startPosition}>
         <div className="MediaPlayerProgressBar-mark" style={{ left: `${leftPx}px` }} />
         <div
           className={markTextClasses}
-          style={{ width: `${MARK_TIMECODE_WIDTH_IN_PX}px`, left: `${leftPx - (MARK_TIMECODE_WIDTH_IN_PX / 2)}px` }}
+          style={{ width: `${MARK_TIMECODE_WIDTH_IN_PX}px`, left: `${leftPx - MARK_TIMECODE_WIDTH_IN_PX / 2}px` }}
           onClick={disabled ? null : () => handlePartClick(part)}
-          >
-          {part.text || formatMediaPosition({
-            position: part.startPosition,
-            duration: durationInMilliseconds,
-            millisecondsLength,
-            formatPercentage
-          })}
+        >
+          {part.text
+            || formatMediaPosition({
+              position: part.startPosition,
+              duration: durationInMilliseconds,
+              millisecondsLength,
+              formatPercentage
+            })}
         </div>
       </Fragment>
     );
   };
 
   const rootClasses = classNames('MediaPlayerProgressBar', { 'is-enabled': !disabled && isMediaLoaded });
-  const interractionOverlayClasses = classNames('MediaPlayerProgressBar-interractionOverlay', { 'is-disabled': disabled });
+  const interractionOverlayClasses = classNames('MediaPlayerProgressBar-interractionOverlay', {
+    'is-disabled': disabled
+  });
 
-  const currentProgressInPx = !disabled && isMediaLoaded
-    ? (playedMilliseconds / durationInMilliseconds) * progressBarWidthInPx
-    : 0;
+  const currentProgressInPx =
+    !disabled && isMediaLoaded ? (playedMilliseconds / durationInMilliseconds) * progressBarWidthInPx : 0;
 
   return (
     <div className={rootClasses} ref={progressBarRef}>
@@ -191,7 +216,7 @@ function MediaPlayerProgressBar({
         <div
           className="MediaPlayerProgressBar-progressTooltip"
           style={{ width: `${TOOLTIP_WIDTH_IN_PX}px`, left: `${tooltipState.left}px` }}
-          >
+        >
           <div className="MediaPlayerProgressBar-progressTooltipText">{tooltipState.title}</div>
           <div className="MediaPlayerProgressBar-progressTooltipArrow" />
         </div>
@@ -205,7 +230,7 @@ function MediaPlayerProgressBar({
         onMouseOver={disabled ? null : handleBarMouseHover}
         onMouseMove={disabled ? null : handleBarMouseHover}
         onMouseLeave={disabled ? null : handleBarMouseLeave}
-        />
+      />
     </div>
   );
 }
@@ -218,10 +243,12 @@ MediaPlayerProgressBar.propTypes = {
   onSeek: PropTypes.func,
   onSeekEnd: PropTypes.func,
   onSeekStart: PropTypes.func,
-  parts: PropTypes.arrayOf(PropTypes.shape({
-    startPosition: PropTypes.number.isRequired,
-    text: PropTypes.string
-  })),
+  parts: PropTypes.arrayOf(
+    PropTypes.shape({
+      startPosition: PropTypes.number.isRequired,
+      text: PropTypes.string
+    })
+  ),
   playedMilliseconds: PropTypes.number
 };
 

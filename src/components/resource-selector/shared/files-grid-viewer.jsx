@@ -50,16 +50,22 @@ function FilesGridViewer({
       const Icon = getResourceIconByUrl({ url: file.url, filled: true });
       fileDisplay = <Icon />;
     }
-    const classes = classNames('FilesGridViewer-fileContainer', { 'is-selected': file.portableUrl === selectedFileUrl });
-    const actionsClasses = classNames('FilesGridViewer-actions', { 'are-visible': file.portableUrl === selectedFileUrl });
+    const classes = classNames('FilesGridViewer-fileContainer', {
+      'is-selected': file.portableUrl === selectedFileUrl
+    });
+    const actionsClasses = classNames('FilesGridViewer-actions', {
+      'are-visible': file.portableUrl === selectedFileUrl
+    });
 
     return (
       <div className={classes} key={file.portableUrl}>
         <Tooltip title={file.name} placement="bottom">
-          <a className="FilesGridViewer-file" onClick={() => onFileClick(file)} onDoubleClick={() => onFileDoubleClick(file)}>
-            <div className="FilesGridViewer-fileDisplay">
-              {fileDisplay}
-            </div>
+          <a
+            className="FilesGridViewer-file"
+            onClick={() => onFileClick(file)}
+            onDoubleClick={() => onFileDoubleClick(file)}
+          >
+            <div className="FilesGridViewer-fileDisplay">{fileDisplay}</div>
             <span className="FilesGridViewer-fileName">{file.name}</span>
           </a>
         </Tooltip>
@@ -70,14 +76,14 @@ function FilesGridViewer({
               icon={<PreviewIcon />}
               onClick={event => handlePreviewClick(event, file)}
               overlay
-              />
+            />
             {!!canEdit && (
               <ActionButton
                 title={t('common:edit')}
                 icon={<EditIcon />}
                 onClick={event => handleEditClick(event, file)}
                 overlay
-                />
+              />
             )}
             {!!canDelete && (
               <ActionButton
@@ -86,7 +92,7 @@ function FilesGridViewer({
                 intent={ACTION_BUTTON_INTENT.error}
                 onClick={event => handleDeleteClick(event, file)}
                 overlay
-                />
+              />
             )}
           </ActionButtonGroup>
         </div>
@@ -104,12 +110,10 @@ function FilesGridViewer({
             icon={<SearchOutlined />}
             title={t('common:searchResultEmptyStateTitle', { text: searchTerm })}
             subtitle={t('common:searchOrFilterResultEmptyStateSubtitle')}
-            />
+          />
         </div>
       )}
-      <div className="FilesGridViewer-content">
-        {files.map(renderFile)}
-      </div>
+      <div className="FilesGridViewer-content">{files.map(renderFile)}</div>
     </div>
   );
 }

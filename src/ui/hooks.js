@@ -9,7 +9,7 @@ import { getCurrentQueryFromLocation, getCurrentUrlFromLocation, isBrowser } fro
 
 export function useGetCurrentUrl() {
   const req = useRequest();
-  return useMemo(() => () => isBrowser() ? getCurrentUrlFromLocation() : req.originalUrl, [req]);
+  return useMemo(() => () => (isBrowser() ? getCurrentUrlFromLocation() : req.originalUrl), [req]);
 }
 
 export function useInitialQuery(sanitize = x => x) {
@@ -24,10 +24,7 @@ export function useInitialQuery(sanitize = x => x) {
 export function usePermission(permissionToCheck) {
   const user = useUser();
 
-  return useMemo(
-    () => hasUserPermission(user, permissionToCheck),
-    [permissionToCheck, user]
-  );
+  return useMemo(() => hasUserPermission(user, permissionToCheck), [permissionToCheck, user]);
 }
 
 export function useReloadPersistedWindow() {
@@ -72,14 +69,17 @@ export function useDebouncedCallback(callback, timeLimit = 250) {
     [timeLimit, storedCallback]
   );
 
-  const debouncedCallback = useCallback((...args) => {
-    lastPendingArgs.current = args;
-    cancelTimeout(timeout);
-    timeout.current = setTimeout(() => {
-      timeout.current = null;
-      flushPendingArgs(lastPendingArgs, storedCallback);
-    }, timeLimit);
-  }, [timeLimit, storedCallback]);
+  const debouncedCallback = useCallback(
+    (...args) => {
+      lastPendingArgs.current = args;
+      cancelTimeout(timeout);
+      timeout.current = setTimeout(() => {
+        timeout.current = null;
+        flushPendingArgs(lastPendingArgs, storedCallback);
+      }, timeLimit);
+    },
+    [timeLimit, storedCallback]
+  );
 
   if (!debouncedCallback.flush) {
     debouncedCallback.flush = function flush() {
@@ -183,10 +183,7 @@ export function useLoadingState() {
     }
   };
 
-  return [
-    isLoading,
-    setIsLoadingAfterMinimumPeriod
-  ];
+  return [isLoading, setIsLoadingAfterMinimumPeriod];
 }
 
 export function useDebouncedFetchingState(initialValue, timeLimit = 250) {
@@ -194,18 +191,18 @@ export function useDebouncedFetchingState(initialValue, timeLimit = 250) {
 
   const debouncedSetIsFetching = useDebouncedCallback(setIsFetching, timeLimit);
 
-  const conditionallyDebouncedSetIsFetching = useCallback(newIsLoading => {
-    if (newIsLoading === true) {
-      setIsFetching(true);
-    } else {
-      debouncedSetIsFetching(false);
-    }
-  }, [debouncedSetIsFetching]);
+  const conditionallyDebouncedSetIsFetching = useCallback(
+    newIsLoading => {
+      if (newIsLoading === true) {
+        setIsFetching(true);
+      } else {
+        debouncedSetIsFetching(false);
+      }
+    },
+    [debouncedSetIsFetching]
+  );
 
-  return [
-    isFetching,
-    conditionallyDebouncedSetIsFetching
-  ];
+  return [isFetching, conditionallyDebouncedSetIsFetching];
 }
 
 export function useIsFullscreenSupported() {

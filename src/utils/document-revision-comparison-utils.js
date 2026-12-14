@@ -79,11 +79,19 @@ export function getInterleavedSectionsChanges(oldSectionKeys, newSectionKeys) {
       processedSectionKeys.add(newSectionKey);
       indexInNewSections += 1;
     } else if (hasSectionBeenMovedFromHere) {
-      result.push([oldSectionKey, processedSectionKeys.has(oldSectionKey) ? SECTION_CHANGE_TYPE.movedUp : SECTION_CHANGE_TYPE.movedDown]);
+      result.push([
+        oldSectionKey,
+        processedSectionKeys.has(oldSectionKey) ? SECTION_CHANGE_TYPE.movedUp : SECTION_CHANGE_TYPE.movedDown
+      ]);
       processedSectionKeys.add(oldSectionKey);
       indexInOldSections += 1;
     } else {
-      logger.fatal('Unexpected case while creating section diff', { oldSectionKeys, newSectionKeys, indexInOldSections, indexInNewSections });
+      logger.fatal('Unexpected case while creating section diff', {
+        oldSectionKeys,
+        newSectionKeys,
+        indexInOldSections,
+        indexInNewSections
+      });
       return [];
     }
   }

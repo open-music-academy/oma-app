@@ -14,7 +14,14 @@ import PlayIcon from '../../components/icons/media-player/play-icon.jsx';
 import MediaPlayer from '../../components/media-player/media-player.jsx';
 import { MEDIA_SCREEN_MODE, RESOURCE_TYPE } from '../../domain/constants.js';
 
-function MatchingCardsTileDisplay({ text, sourceUrl, playbackRange, playMedia, canTogglePlayMedia, onTogglePlayMedia }) {
+function MatchingCardsTileDisplay({
+  text,
+  sourceUrl,
+  playbackRange,
+  playMedia,
+  canTogglePlayMedia,
+  onTogglePlayMedia
+}) {
   const mediaPlayerRef = useRef();
   const isMounted = useIsMounted();
   const timeoutToPlayMedia = useRef();
@@ -70,7 +77,7 @@ function MatchingCardsTileDisplay({ text, sourceUrl, playbackRange, playMedia, c
         renderProgressBar={() => null}
         mediaPlayerRef={mediaPlayerRef}
         onReady={handleMediaReady}
-        />
+      />
     );
   };
 
@@ -92,18 +99,13 @@ function MatchingCardsTileDisplay({ text, sourceUrl, playbackRange, playMedia, c
       return null;
     }
 
-    const classes = classNames(
-      'MatchingCardsTileDisplay-mediaControlBar',
-      { 'is-visible': isTouchDevice() || !!playMedia }
-    );
+    const classes = classNames('MatchingCardsTileDisplay-mediaControlBar', {
+      'is-visible': isTouchDevice() || !!playMedia
+    });
 
     return (
       <div className={classes}>
-        <Button
-          size="small"
-          icon={playMedia ? <StopIcon /> : <PlayIcon />}
-          onClick={handleMediaControlClick}
-          />
+        <Button size="small" icon={playMedia ? <StopIcon /> : <PlayIcon />} onClick={handleMediaControlClick} />
       </div>
     );
   };
@@ -111,12 +113,14 @@ function MatchingCardsTileDisplay({ text, sourceUrl, playbackRange, playMedia, c
   return (
     <div className="MatchingCardsTileDisplay">
       <div>
-        {!!text && (<div className="MatchingCardsTileDisplay-markdown"><Markdown>{text}</Markdown></div>)}
+        {!!text && (
+          <div className="MatchingCardsTileDisplay-markdown">
+            <Markdown>{text}</Markdown>
+          </div>
+        )}
         {!!accessibleUrl && renderMedia()}
       </div>
-      <div className="MatchingCardsTileDisplay-surfaceOverlay">
-        {!!canTogglePlayMedia && renderMediaControlBar()}
-      </div>
+      <div className="MatchingCardsTileDisplay-surfaceOverlay">{!!canTogglePlayMedia && renderMediaControlBar()}</div>
     </div>
   );
 }

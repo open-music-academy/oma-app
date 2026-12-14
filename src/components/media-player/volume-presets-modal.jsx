@@ -66,25 +66,18 @@ function VolumePresetsModal({ volumePresets, isOpen, onOk, onClose }) {
   const renderVolumePreset = (preset, index) => {
     return (
       <div key={index} className="VolumePresetsModal">
-        <Button
-          icon={<MoveUpIcon />}
-          disabled={index === 0}
-          onClick={() => handleMoveUpClick(index)}
-          />
+        <Button icon={<MoveUpIcon />} disabled={index === 0} onClick={() => handleMoveUpClick(index)} />
         <Button
           icon={<MoveDownIcon />}
           onClick={() => handleMoveDownClick(index)}
-          disabled={index === (managedVolumePresets.length - 1)}
-          />
+          disabled={index === managedVolumePresets.length - 1}
+        />
         <Input
           value={preset.name}
           status={preset.name ? null : 'error'}
           onChange={event => handleNameChange(event, index)}
-          />
-        <DeleteButton
-          onClick={() => handleDeleteClick(index)}
-          disabled={managedVolumePresets.length === 1}
-          />
+        />
+        <DeleteButton onClick={() => handleDeleteClick(index)} disabled={managedVolumePresets.length === 1} />
       </div>
     );
   };
@@ -95,7 +88,7 @@ function VolumePresetsModal({ volumePresets, isOpen, onOk, onClose }) {
     <Modal
       title={t('modalTitle')}
       open={isOpen}
-      className='u-modal'
+      className="u-modal"
       onCancel={handleCancel}
       footer={[
         <Button key="cancel" onClick={handleCancel}>
@@ -105,7 +98,7 @@ function VolumePresetsModal({ volumePresets, isOpen, onOk, onClose }) {
           {t('common:ok')}
         </Button>
       ]}
-      >
+    >
       <div className="u-modal-body">
         {managedVolumePresets.map(renderVolumePreset)}
         <Button onClick={handleAddClick} type="primary" shape="circle" icon={<PlusOutlined />} />
@@ -118,10 +111,12 @@ VolumePresetsModal.propTypes = {
   isOpen: PropTypes.bool.isRequired,
   onClose: PropTypes.func.isRequired,
   onOk: PropTypes.func.isRequired,
-  volumePresets: PropTypes.arrayOf(PropTypes.shape({
-    name: PropTypes.string,
-    tracks: PropTypes.arrayOf(PropTypes.number)
-  })).isRequired
+  volumePresets: PropTypes.arrayOf(
+    PropTypes.shape({
+      name: PropTypes.string,
+      tracks: PropTypes.arrayOf(PropTypes.number)
+    })
+  ).isRequired
 };
 
 export default VolumePresetsModal;

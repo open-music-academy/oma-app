@@ -57,10 +57,13 @@ export default class Educandu_2022_09_27_01_migrate_anavis_to_media_analysis {
 
     for (const doc of docsToUpdate) {
       console.log(`Updating ${collectionName} ${doc._id}`);
-      await this.db.collection(collectionName).replaceOne({ _id: doc._id }, {
-        ...doc,
-        sections: doc.sections.map(section => section.type === sectionType ? sectionHandler(section) : section)
-      });
+      await this.db.collection(collectionName).replaceOne(
+        { _id: doc._id },
+        {
+          ...doc,
+          sections: doc.sections.map(section => (section.type === sectionType ? sectionHandler(section) : section))
+        }
+      );
     }
 
     return docsToUpdate.length;
@@ -68,7 +71,9 @@ export default class Educandu_2022_09_27_01_migrate_anavis_to_media_analysis {
 
   async up() {
     const documentsCount = await this.processCollection('documents', 'anavis', section => this.sectionUp(section));
-    const documentRevisionsCount = await this.processCollection('documentRevisions', 'anavis', section => this.sectionUp(section));
+    const documentRevisionsCount = await this.processCollection('documentRevisions', 'anavis', section =>
+      this.sectionUp(section)
+    );
     console.log(`Updated ${documentsCount} documents and ${documentRevisionsCount} documentRevisions`);
   }
 

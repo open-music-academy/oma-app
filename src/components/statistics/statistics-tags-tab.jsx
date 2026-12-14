@@ -21,23 +21,49 @@ const TAG_CATEGORY_FILTER = {
   mediaOnly: 'mediaOnly'
 };
 
-const textFilter = createTextFilter('text', (item, filterValue) => {
-  return item.tag.toLowerCase().includes(filterValue);
-}, { prepareFilterValue: filterValue => filterValue.toLowerCase(), skipFilterIf: filterValue => !filterValue });
-const tagCategoryFilter = createTextFilter('tagCategory', (item, filterValue) => {
-  return (filterValue === TAG_CATEGORY_FILTER.documentsOnly && item.documentCount)
-    || (filterValue === TAG_CATEGORY_FILTER.mediaOnly && item.mediaLibraryItemCount);
-}, { defaultValue: TAG_CATEGORY_FILTER.documentsAndMedia, skipFilterIf: filterValue => !filterValue || filterValue === TAG_CATEGORY_FILTER.documentsAndMedia });
+const textFilter = createTextFilter(
+  'text',
+  (item, filterValue) => {
+    return item.tag.toLowerCase().includes(filterValue);
+  },
+  { prepareFilterValue: filterValue => filterValue.toLowerCase(), skipFilterIf: filterValue => !filterValue }
+);
+const tagCategoryFilter = createTextFilter(
+  'tagCategory',
+  (item, filterValue) => {
+    return (
+      (filterValue === TAG_CATEGORY_FILTER.documentsOnly && item.documentCount)
+      || (filterValue === TAG_CATEGORY_FILTER.mediaOnly && item.mediaLibraryItemCount)
+    );
+  },
+  {
+    defaultValue: TAG_CATEGORY_FILTER.documentsAndMedia,
+    skipFilterIf: filterValue => !filterValue || filterValue === TAG_CATEGORY_FILTER.documentsAndMedia
+  }
+);
 
 const filteringParams = {
   filters: [textFilter, tagCategoryFilter]
 };
 
-const tagSorter = createSorter('tag', 'tag', 'sortedByTag', direction => by(item => item.tag, { direction, ignoreCase: true }));
-const lengthSorter = createSorter('length', 'length', 'sortedByLength', direction => by(item => item.tag.length, { direction }));
-const totalCountSorter = createSorter('totalCount', 'totalCount', 'sortedByTotalCount', direction => by(item => item.totalCount, { direction }));
-const documentCountSorter = createSorter('documentCount', 'documentCount', 'sortedByDocumentCount', direction => by(item => item.documentCount, { direction }));
-const mediaLibraryItemCountSorter = createSorter('mediaLibraryItemCount', 'mediaLibraryItemCount', 'sortedByMediaLibraryItemCount', direction => by(item => item.mediaLibraryItemCount, { direction }));
+const tagSorter = createSorter('tag', 'tag', 'sortedByTag', direction =>
+  by(item => item.tag, { direction, ignoreCase: true })
+);
+const lengthSorter = createSorter('length', 'length', 'sortedByLength', direction =>
+  by(item => item.tag.length, { direction })
+);
+const totalCountSorter = createSorter('totalCount', 'totalCount', 'sortedByTotalCount', direction =>
+  by(item => item.totalCount, { direction })
+);
+const documentCountSorter = createSorter('documentCount', 'documentCount', 'sortedByDocumentCount', direction =>
+  by(item => item.documentCount, { direction })
+);
+const mediaLibraryItemCountSorter = createSorter(
+  'mediaLibraryItemCount',
+  'mediaLibraryItemCount',
+  'sortedByMediaLibraryItemCount',
+  direction => by(item => item.mediaLibraryItemCount, { direction })
+);
 
 const sortingParams = {
   sorters: [tagSorter, lengthSorter, totalCountSorter, documentCountSorter, mediaLibraryItemCountSorter],
@@ -50,13 +76,20 @@ function StatisticsTagsTab() {
   const statisticsApiClient = useSessionAwareApiClient(StatisticsApiClient);
   const [isFetchingItems, setIsFetchingItems] = useDebouncedFetchingState(true);
 
-  const initialQuery = useInitialQuery(query => query.tab === TAB.tags ? query : {});
+  const initialQuery = useInitialQuery(query => (query.tab === TAB.tags ? query : {}));
 
   const { filteringConfiguration } = useFilteringConfiguration(filteringParams.filters);
 
-  const { sortingConfiguration, sortingSelectorOptions } = useSortingConfiguration(sortingParams.sorters, sortingParams.defaultSorting, t);
+  const { sortingConfiguration, sortingSelectorOptions } = useSortingConfiguration(
+    sortingParams.sorters,
+    sortingParams.defaultSorting,
+    t
+  );
 
-  const { filtering, getTextFilterValue, handleTextFilterChange, filterItems } = useFiltering(initialQuery, filteringConfiguration);
+  const { filtering, getTextFilterValue, handleTextFilterChange, filterItems } = useFiltering(
+    initialQuery,
+    filteringConfiguration
+  );
   const { sorting, handleSortingSelectorChange, sortItems } = useSorting(initialQuery, sortingConfiguration);
   const { paging, handleAntdTableChange, adjustPagingToItems } = usePaging(initialQuery);
 
@@ -75,24 +108,27 @@ function StatisticsTagsTab() {
     }
   }, [setIsFetchingItems, statisticsApiClient]);
 
-  const fetchTagDetails = useCallback(async tag => {
-    setTagDetailsMap(oldValue => ({
-      ...oldValue,
-      [tag]: { isLoading: true, hasError: false, tagDetails: null }
-    }));
-    try {
-      const apiClientResponse = await statisticsApiClient.getTagDetails({ tag });
+  const fetchTagDetails = useCallback(
+    async tag => {
       setTagDetailsMap(oldValue => ({
         ...oldValue,
-        [tag]: { isLoading: false, hasError: false, tagDetails: apiClientResponse.tagDetails }
+        [tag]: { isLoading: true, hasError: false, tagDetails: null }
       }));
-    } catch {
-      setTagDetailsMap(oldValue => ({
-        ...oldValue,
-        [tag]: { isLoading: false, hasError: true, tagDetails: null }
-      }));
-    }
-  }, [statisticsApiClient]);
+      try {
+        const apiClientResponse = await statisticsApiClient.getTagDetails({ tag });
+        setTagDetailsMap(oldValue => ({
+          ...oldValue,
+          [tag]: { isLoading: false, hasError: false, tagDetails: apiClientResponse.tagDetails }
+        }));
+      } catch {
+        setTagDetailsMap(oldValue => ({
+          ...oldValue,
+          [tag]: { isLoading: false, hasError: true, tagDetails: null }
+        }));
+      }
+    },
+    [statisticsApiClient]
+  );
 
   useEffect(() => {
     fetchItems();
@@ -103,11 +139,15 @@ function StatisticsTagsTab() {
   }, [paging]);
 
   useEffect(() => {
-    history.replaceState(null, '', routes.getStatisticsUrl(TAB.tags, {
-      ...filtering.query,
-      ...sorting.query,
-      ...paging.query
-    }));
+    history.replaceState(
+      null,
+      '',
+      routes.getStatisticsUrl(TAB.tags, {
+        ...filtering.query,
+        ...sorting.query,
+        ...paging.query
+      })
+    );
   }, [filtering, sorting, paging]);
 
   useEffect(() => {
@@ -206,12 +246,8 @@ function StatisticsTagsTab() {
   const renderColumnTitleWithCountSubtitle = ({ title, count = 0 }) => {
     return (
       <div className="StatisticsTagsTab-titleCell">
-        <div>
-          {title}
-        </div>
-        <div className='StatisticsTagsTab-titleCellSubtitle'>
-          ({formatNumber(count)})
-        </div>
+        <div>{title}</div>
+        <div className="StatisticsTagsTab-titleCellSubtitle">({formatNumber(count)})</div>
       </div>
     );
   };
@@ -223,10 +259,11 @@ function StatisticsTagsTab() {
       key: 'tag'
     },
     {
-      title: () => renderColumnTitleWithCountSubtitle({
-        title: t('frequencyHeaderTotal'),
-        count: totals?.totalCount
-      }),
+      title: () =>
+        renderColumnTitleWithCountSubtitle({
+          title: t('frequencyHeaderTotal'),
+          count: totals?.totalCount
+        }),
       dataIndex: 'totalCount',
       key: 'totalCount',
       align: 'center',
@@ -238,20 +275,22 @@ function StatisticsTagsTab() {
       align: 'center',
       children: [
         {
-          title: () => renderColumnTitleWithCountSubtitle({
-            title: t('frequencyHeaderDocuments'),
-            count: totals?.documentCount
-          }),
+          title: () =>
+            renderColumnTitleWithCountSubtitle({
+              title: t('frequencyHeaderDocuments'),
+              count: totals?.documentCount
+            }),
           dataIndex: 'documentCount',
           key: 'documentCount',
           align: 'center',
           width: '140px'
         },
         {
-          title: () => renderColumnTitleWithCountSubtitle({
-            title: t('frequencyHeaderMediaLibraryItems'),
-            count: totals?.mediaLibraryItemCount
-          }),
+          title: () =>
+            renderColumnTitleWithCountSubtitle({
+              title: t('frequencyHeaderMediaLibraryItems'),
+              count: totals?.mediaLibraryItemCount
+            }),
           dataIndex: 'mediaLibraryItemCount',
           key: 'mediaLibraryItemCount',
           align: 'center',
@@ -270,21 +309,21 @@ function StatisticsTagsTab() {
           placeholder={t('textFilterPlaceholder')}
           className="StatisticsTagsTab-textFilter"
           onChange={event => handleTextFilterChange('text', event.target.value)}
-          />
+        />
         <Select
           disabled={isFetchingItems}
           options={tagCategoryFilterOptions}
           value={getTextFilterValue('tagCategory')}
           className="StatisticsTagsTab-tagCategoryFilter"
           onChange={newValue => handleTextFilterChange('tagCategory', newValue)}
-          />
+        />
         <div className="StatisticsTagsTab-sortingSelector">
           <SortingSelector
             size="large"
             options={sortingSelectorOptions}
             sorting={sorting.sortingSelectorSorting}
             onChange={handleSortingSelectorChange}
-            />
+          />
         </div>
       </div>
       <Table
@@ -296,7 +335,7 @@ function StatisticsTagsTab() {
         pagination={paging.antdTablePagination}
         expandable={{ expandedRowRender: renderExpandedRow }}
         onChange={handleAntdTableChange}
-        />
+      />
     </div>
   );
 }

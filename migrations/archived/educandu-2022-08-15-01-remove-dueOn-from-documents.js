@@ -8,7 +8,10 @@ export default class Educandu_2022_08_11_01_remove_dueOn_from_documents {
   }
 
   async updateCollection(collectionName) {
-    const docs = await this.db.collection(collectionName).find({ dueOn: { $ne: null } }).toArray();
+    const docs = await this.db
+      .collection(collectionName)
+      .find({ dueOn: { $ne: null } })
+      .toArray();
 
     for (const doc of docs) {
       const formattedDueOnDate = moment(doc.dueOn).locale(doc.language).format(localePattern);

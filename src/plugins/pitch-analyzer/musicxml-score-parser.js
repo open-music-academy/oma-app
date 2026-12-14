@@ -130,7 +130,11 @@ function parseMeasureStr(str, lNum, lDen, mDen, keyAcc) {
   // Strip all inline headers [X:...] (M: changes already extracted by caller)
   let s = str.replace(/\[[A-Z]:[^\]]*\]/g, ' ');
   // Strip decorations !...!, +...+, grace notes {...}, and text annotations "..."
-  s = s.replace(/![^!]*!/g, '').replace(/\+[^+]*\+/g, '').replace(/\{[^}]*\}/g, '').replace(/"[^"]*"/g, '');
+  s = s
+    .replace(/![^!]*!/g, '')
+    .replace(/\+[^+]*\+/g, '')
+    .replace(/\{[^}]*\}/g, '')
+    .replace(/"[^"]*"/g, '');
 
   let i = 0;
   while (i < s.length) {

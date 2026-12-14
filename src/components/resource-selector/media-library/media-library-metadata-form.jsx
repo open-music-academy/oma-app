@@ -18,7 +18,14 @@ const RadioGroup = Radio.Group;
 
 const logger = new Logger(import.meta.url);
 
-function MediaLibraryMetadataForm({ form, file, useAllRightsReserved, useOptimizeImages, disableOptimizeImages, onFinish }) {
+function MediaLibraryMetadataForm({
+  form,
+  file,
+  useAllRightsReserved,
+  useOptimizeImages,
+  disableOptimizeImages,
+  onFinish
+}) {
   const { t } = useTranslation('mediaLibraryMetadataForm');
   const mediaLibraryApiClient = useSessionAwareApiClient(MediaLibraryApiClient);
 
@@ -37,10 +44,13 @@ function MediaLibraryMetadataForm({ form, file, useAllRightsReserved, useOptimiz
     };
   }, [file]);
 
-  const allRightsReservedOptions = useMemo(() => [
-    { label: t('freeLicense'), value: false },
-    { label: t('common:allRightsReserved'), value: true }
-  ], [t]);
+  const allRightsReservedOptions = useMemo(
+    () => [
+      { label: t('freeLicense'), value: false },
+      { label: t('common:allRightsReserved'), value: true }
+    ],
+    [t]
+  );
 
   const handleMediaLibraryTagSuggestionsNeeded = searchText => {
     return mediaLibraryApiClient.getMediaLibraryTagSuggestions(searchText).catch(error => {
@@ -75,7 +85,8 @@ function MediaLibraryMetadataForm({ form, file, useAllRightsReserved, useOptimiz
   const agreementValidationRules = [
     {
       message: t('common:confirmationValidationMessage'),
-      validator: (_, value) => value ? Promise.resolve() : Promise.reject(new Error(t('common:confirmationValidationMessage')))
+      validator: (_, value) =>
+        value ? Promise.resolve() : Promise.reject(new Error(t('common:confirmationValidationMessage')))
     }
   ];
 
@@ -86,11 +97,15 @@ function MediaLibraryMetadataForm({ form, file, useAllRightsReserved, useOptimiz
       initialValues={initialFormValues}
       onFinish={onFinish}
       onValuesChange={handleFormValuesChange}
-      >
+    >
       <FormItem
         name="shortDescription"
-        label={<Info tooltip={t('common:shortDescriptionInfo')} iconAfterContent>{t('common:shortDescription')}</Info>}
-        >
+        label={
+          <Info tooltip={t('common:shortDescriptionInfo')} iconAfterContent>
+            {t('common:shortDescription')}
+          </Info>
+        }
+      >
         <NeverScrollingTextArea rows={3} maxLength={maxMediaLibraryItemShortDescriptionLength} />
       </FormItem>
       <FormItem name="languages" label={t('common:languages')}>
@@ -105,7 +120,7 @@ function MediaLibraryMetadataForm({ form, file, useAllRightsReserved, useOptimiz
         hidden={isAllRightsReservedChecked}
         dependencies={['allRightsReserved']}
         rules={[{ required: !isAllRightsReservedChecked, message: t('licensesRequired') }]}
-        >
+      >
         <LicenseSelect multi />
       </FormItem>
       <FormItem
@@ -114,15 +129,22 @@ function MediaLibraryMetadataForm({ form, file, useAllRightsReserved, useOptimiz
         hidden={!isAllRightsReservedChecked}
         dependencies={['allRightsReserved']}
         rules={isAllRightsReservedChecked ? agreementValidationRules : null}
-        >
+      >
         <Checkbox>{t('allRightsReservedConfirmationWarning')}</Checkbox>
       </FormItem>
       <FormItem
         name="tags"
-        label={<Info tooltip={t('tagsInfo')} iconAfterContent>{t('common:tags')}</Info>}
+        label={
+          <Info tooltip={t('tagsInfo')} iconAfterContent>
+            {t('common:tags')}
+          </Info>
+        }
         rules={[{ required: true, message: t('tagsRequired') }]}
-        >
-        <TagSelect placeholder={t('common:tagsPlaceholder')} onSuggestionsNeeded={handleMediaLibraryTagSuggestionsNeeded} />
+      >
+        <TagSelect
+          placeholder={t('common:tagsPlaceholder')}
+          onSuggestionsNeeded={handleMediaLibraryTagSuggestionsNeeded}
+        />
       </FormItem>
       <FormItem name="optimizeImages" valuePropName="checked" hidden={!useOptimizeImages}>
         <Checkbox disabled={disableOptimizeImages}>{t('common:optimizeImages')}</Checkbox>

@@ -52,33 +52,36 @@ describe('document-comment-controller', () => {
     let documentComments;
     let mappedDocumentComments;
 
-    beforeEach(() => new Promise((resolve, reject) => {
-      documentId = uniqueId.create();
-      documentComments = [
-        {
-          documentId,
-          _id: uniqueId.create(),
-          topic: 'comment-topic-1',
-          text: 'comment-text-1'
-        },
-        {
-          documentId,
-          _id: uniqueId.create(),
-          topic: 'comment-topic-2',
-          text: 'comment-text-2'
-        }
-      ];
-      mappedDocumentComments = cloneDeep(documentComments);
+    beforeEach(
+      () =>
+        new Promise((resolve, reject) => {
+          documentId = uniqueId.create();
+          documentComments = [
+            {
+              documentId,
+              _id: uniqueId.create(),
+              topic: 'comment-topic-1',
+              text: 'comment-text-1'
+            },
+            {
+              documentId,
+              _id: uniqueId.create(),
+              topic: 'comment-topic-2',
+              text: 'comment-text-2'
+            }
+          ];
+          mappedDocumentComments = cloneDeep(documentComments);
 
-      documentCommentService.getAllDocumentComments.resolves(documentComments);
-      clientDataMappingService.mapDocumentComments.resolves(mappedDocumentComments);
+          documentCommentService.getAllDocumentComments.resolves(documentComments);
+          clientDataMappingService.mapDocumentComments.resolves(mappedDocumentComments);
 
-      req = { user, query: { documentId } };
-      res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-      res.on('end', resolve);
+          req = { user, query: { documentId } };
+          res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+          res.on('end', resolve);
 
-      sut.handleGetDocumentComments(req, res).catch(reject);
-    }));
+          sut.handleGetDocumentComments(req, res).catch(reject);
+        })
+    );
 
     it('should call documentCommentService.getAllDocumentComments', () => {
       assert.calledWith(documentCommentService.getAllDocumentComments, documentId);
@@ -114,26 +117,29 @@ describe('document-comment-controller', () => {
     });
 
     describe('when the payload is correct', () => {
-      beforeEach(() => new Promise((resolve, reject) => {
-        documentId = uniqueId.create();
-        data = {
-          documentId,
-          topic: 'comment-topic-1',
-          text: 'comment-text-1'
-        };
-        documentComment = cloneDeep(data);
-        mappedDocumentComment = cloneDeep(documentComment);
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            documentId = uniqueId.create();
+            data = {
+              documentId,
+              topic: 'comment-topic-1',
+              text: 'comment-text-1'
+            };
+            documentComment = cloneDeep(data);
+            mappedDocumentComment = cloneDeep(documentComment);
 
-        documentService.getDocumentById.resolves({});
-        documentCommentService.createDocumentComment.resolves(documentComment);
-        clientDataMappingService.mapDocumentComment.resolves(mappedDocumentComment);
+            documentService.getDocumentById.resolves({});
+            documentCommentService.createDocumentComment.resolves(documentComment);
+            clientDataMappingService.mapDocumentComment.resolves(mappedDocumentComment);
 
-        req = { user, body: { ...data } };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            req = { user, body: { ...data } };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        sut.handlePutDocumentComment(req, res).catch(reject);
-      }));
+            sut.handlePutDocumentComment(req, res).catch(reject);
+          })
+      );
 
       it('should call documentService.getDocumentById', () => {
         assert.calledWith(documentService.getDocumentById, documentId);
@@ -151,7 +157,6 @@ describe('document-comment-controller', () => {
         expect(res._getData()).toEqual(mappedDocumentComment);
       });
     });
-
   });
 
   describe('handleDeleteDocumentComment', () => {
@@ -186,17 +191,20 @@ describe('document-comment-controller', () => {
     describe('when the payload is correct', () => {
       let documentCommentId;
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        documentCommentId = uniqueId.create();
-        documentCommentService.getDocumentCommentById.withArgs(documentCommentId).resolves({});
-        documentCommentService.deleteDocumentComment.resolves();
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            documentCommentId = uniqueId.create();
+            documentCommentService.getDocumentCommentById.withArgs(documentCommentId).resolves({});
+            documentCommentService.deleteDocumentComment.resolves();
 
-        req = { user, params: { documentCommentId } };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            req = { user, params: { documentCommentId } };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        sut.handleDeleteDocumentComment(req, res).catch(reject);
-      }));
+            sut.handleDeleteDocumentComment(req, res).catch(reject);
+          })
+      );
 
       it('should call documentCommentService.deleteDocumentComment', () => {
         assert.calledWith(documentCommentService.deleteDocumentComment, { documentCommentId, user });

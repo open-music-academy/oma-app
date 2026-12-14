@@ -53,14 +53,24 @@ function ResourceSearchBar({ isLoading, initialSearchParams, onSearch }) {
           placeholder={t('searchTerms')}
           onPressEnter={handleSearchEnterKey}
           onChange={handleSearchTermChange}
-          />
+        />
       </div>
       <RadioGroup value={selectedResourceType} disabled={isLoading} onChange={handleSelectedResourceTypeChange}>
-        <RadioButton value={MEDIA_SEARCH_RESOURCE_TYPE.audio}>{t(`common:resourceType_${MEDIA_SEARCH_RESOURCE_TYPE.audio}`)}</RadioButton>
-        <RadioButton value={MEDIA_SEARCH_RESOURCE_TYPE.video}>{t(`common:resourceType_${MEDIA_SEARCH_RESOURCE_TYPE.video}`)}</RadioButton>
-        <RadioButton value={MEDIA_SEARCH_RESOURCE_TYPE.image}>{t(`common:resourceType_${MEDIA_SEARCH_RESOURCE_TYPE.image}`)}</RadioButton>
-        <RadioButton value={MEDIA_SEARCH_RESOURCE_TYPE.pdf}>{t(`common:resourceType_${MEDIA_SEARCH_RESOURCE_TYPE.pdf}`)}</RadioButton>
-        <RadioButton value={MEDIA_SEARCH_RESOURCE_TYPE.any}>{t(`common:resourceType_${MEDIA_SEARCH_RESOURCE_TYPE.any}`)}</RadioButton>
+        <RadioButton value={MEDIA_SEARCH_RESOURCE_TYPE.audio}>
+          {t(`common:resourceType_${MEDIA_SEARCH_RESOURCE_TYPE.audio}`)}
+        </RadioButton>
+        <RadioButton value={MEDIA_SEARCH_RESOURCE_TYPE.video}>
+          {t(`common:resourceType_${MEDIA_SEARCH_RESOURCE_TYPE.video}`)}
+        </RadioButton>
+        <RadioButton value={MEDIA_SEARCH_RESOURCE_TYPE.image}>
+          {t(`common:resourceType_${MEDIA_SEARCH_RESOURCE_TYPE.image}`)}
+        </RadioButton>
+        <RadioButton value={MEDIA_SEARCH_RESOURCE_TYPE.pdf}>
+          {t(`common:resourceType_${MEDIA_SEARCH_RESOURCE_TYPE.pdf}`)}
+        </RadioButton>
+        <RadioButton value={MEDIA_SEARCH_RESOURCE_TYPE.any}>
+          {t(`common:resourceType_${MEDIA_SEARCH_RESOURCE_TYPE.any}`)}
+        </RadioButton>
       </RadioGroup>
     </div>
   );

@@ -45,9 +45,7 @@ const redactCdnResources = (markdown, redactionCallback) => {
 
 const redactUrl = (url = '') => {
   if (url.startsWith(OLD_ROOMS_CDN_PREFIX)) {
-    return url
-      .replace(OLD_ROOMS_CDN_PREFIX, 'cdn://room-media/')
-      .replace('/media/', '/');
+    return url.replace(OLD_ROOMS_CDN_PREFIX, 'cdn://room-media/').replace('/media/', '/');
   }
   if (url.startsWith(OLD_MEDIA_CDN_PREFIX)) {
     return url.replace(OLD_MEDIA_CDN_PREFIX, 'cdn://document-media/');
@@ -211,7 +209,9 @@ export default class Educandu_2023_02_01_02_change_cdn_urls {
   }
 
   async processCollection(collectionName) {
-    const cursor = this.db.collection(collectionName).find({ $and: [{ cdnResources: { $ne: [] } }, { cdnResources: { $ne: null } }] });
+    const cursor = this.db
+      .collection(collectionName)
+      .find({ $and: [{ cdnResources: { $ne: [] } }, { cdnResources: { $ne: null } }] });
 
     let counter = 0;
     while (await cursor.hasNext()) {

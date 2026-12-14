@@ -65,9 +65,8 @@ class FileUploadFieldInfo {
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
 
-    redactedContent.label = this.gfm.redactCdnResources(
-      redactedContent.label,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.label = this.gfm.redactCdnResources(redactedContent.label, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
     return redactedContent;

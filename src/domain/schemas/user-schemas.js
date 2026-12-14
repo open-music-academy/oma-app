@@ -41,7 +41,10 @@ export const postUserProfileBodySchema = joi.object({
 });
 
 export const postUserNotificationSettingsBodySchema = joi.object({
-  emailNotificationFrequency: joi.string().valid(...Object.values(EMAIL_NOTIFICATION_FREQUENCY)).required(),
+  emailNotificationFrequency: joi
+    .string()
+    .valid(...Object.values(EMAIL_NOTIFICATION_FREQUENCY))
+    .required(),
   allowContactRequestEmails: joi.boolean().required()
 });
 
@@ -56,7 +59,10 @@ export const postUserPasswordResetCompletionBodySchema = joi.object({
 });
 
 export const postUserRoleBodySchema = joi.object({
-  role: joi.string().valid(...Object.values(ROLE)).required()
+  role: joi
+    .string()
+    .valid(...Object.values(ROLE))
+    .required()
 });
 
 export const postUserAccountLockedOnBodySchema = joi.object({
@@ -76,7 +82,10 @@ export const externalAccountIdParamsSchema = joi.object({
 });
 
 export const favoriteBodySchema = joi.object({
-  type: joi.string().valid(...Object.values(FAVORITE_TYPE)).required(),
+  type: joi
+    .string()
+    .valid(...Object.values(FAVORITE_TYPE))
+    .required(),
   id: idOrKeySchema.required()
 });
 
@@ -107,7 +116,10 @@ const storageDBSchema = joi.object({
 });
 
 export const favoriteDBSchema = joi.object({
-  type: joi.string().valid(...Object.values(FAVORITE_TYPE)).required(),
+  type: joi
+    .string()
+    .valid(...Object.values(FAVORITE_TYPE))
+    .required(),
   id: idOrKeySchema.required(),
   setOn: joi.date().required()
 });
@@ -120,12 +132,18 @@ export const userDBSchema = joi.object({
   organization: joi.string().allow('').max(maxUserOrganizationLength).required(),
   profileOverview: joi.string().allow('').required(),
   shortDescription: joi.string().allow('').max(maxUserShortDescriptionLength).required(),
-  role: joi.string().valid(...Object.values(ROLE)).required(),
+  role: joi
+    .string()
+    .valid(...Object.values(ROLE))
+    .required(),
   expiresOn: joi.date().allow(null).required(),
   verificationCode: joi.string().allow(null).required(),
   storage: storageDBSchema.required(),
   favorites: joi.array().required().items(favoriteDBSchema),
-  emailNotificationFrequency: joi.string().valid(...Object.values(EMAIL_NOTIFICATION_FREQUENCY)).required(),
+  emailNotificationFrequency: joi
+    .string()
+    .valid(...Object.values(EMAIL_NOTIFICATION_FREQUENCY))
+    .required(),
   allowContactRequestEmails: joi.boolean().required(),
   accountLockedOn: joi.date().allow(null).required(),
   accountClosedOn: joi.date().allow(null).required(),

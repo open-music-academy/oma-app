@@ -27,16 +27,23 @@ class DocumentRatingStore {
   }
 
   getDocumentRatingsByDocumentIds(documentIds, { session } = {}) {
-    return this.collection.find({ documentId: { $in: documentIds } }, { projection: documentRatingProjection, session }).toArray();
+    return this.collection
+      .find({ documentId: { $in: documentIds } }, { projection: documentRatingProjection, session })
+      .toArray();
   }
 
   async getRating({ documentId, userId }, { session } = {}) {
-    const foundRatings = await this.collection.aggregate([
-      { $match : { documentId, 'ratings.userId': userId } },
-      { $unwind : '$ratings' },
-      { $match : { 'ratings.userId': userId } },
-      { $replaceRoot: { newRoot: '$ratings' } }
-    ], { session }).toArray();
+    const foundRatings = await this.collection
+      .aggregate(
+        [
+          { $match: { documentId, 'ratings.userId': userId } },
+          { $unwind: '$ratings' },
+          { $match: { 'ratings.userId': userId } },
+          { $replaceRoot: { newRoot: '$ratings' } }
+        ],
+        { session }
+      )
+      .toArray();
 
     return foundRatings[0] || null;
   }
@@ -70,7 +77,7 @@ class DocumentRatingStore {
       },
       {
         $set: {
-          ratings: { $filter: { input: '$ratings', cond: { $ne: [ '$$this.userId', userId ] } } }
+          ratings: { $filter: { input: '$ratings', cond: { $ne: ['$$this.userId', userId] } } }
         }
       },
       {
@@ -96,7 +103,7 @@ class DocumentRatingStore {
     const updatePipeline = [
       {
         $set: {
-          ratings: { $filter: { input: '$ratings', cond: { $ne: [ '$$this.userId', userId ] } } }
+          ratings: { $filter: { input: '$ratings', cond: { $ne: ['$$this.userId', userId] } } }
         }
       },
       {

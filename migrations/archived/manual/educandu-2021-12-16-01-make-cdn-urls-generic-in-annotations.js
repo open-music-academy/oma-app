@@ -13,7 +13,8 @@ async function updateAll(collection, query, updateFn) {
 export function processSection(section) {
   let updateCount = 0;
   if (section.type === 'annotation' && section.content) {
-    const regexp = /\]\((https:\/\/((staging\.)?cdn\.elmu\.online)|(https:\/\/cdn\.((integration|staging)\.)?openmusic\.academy))\//g;
+    const regexp =
+      /\]\((https:\/\/((staging\.)?cdn\.elmu\.online)|(https:\/\/cdn\.((integration|staging)\.)?openmusic\.academy))\//g;
     section.content.text = section.content.text.replace(regexp, () => {
       updateCount += 1;
       return '](cdn://';

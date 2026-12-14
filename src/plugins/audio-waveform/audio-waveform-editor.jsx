@@ -82,7 +82,6 @@ function AudioWaveformEditor({ content, onContentChanged }) {
   return (
     <div>
       <Form layout="horizontal" labelAlign="left">
-
         <FormItem {...FORM_ITEM_LAYOUT} label={<Info tooltip={t('createImageLabelInfo')}>{t('common:create')}</Info>}>
           <Button type="primary" onClick={handleGenerateWaveform}>
             {t('createImageButton')}
@@ -111,7 +110,10 @@ function AudioWaveformEditor({ content, onContentChanged }) {
             <FormItem label={t('backgroundColor')} {...FORM_ITEM_LAYOUT}>
               <ColorPicker color={backgroundColor} onChange={handleBackgroundColorChange} />
             </FormItem>
-            <FormItem {...FORM_ITEM_LAYOUT} label={<Info tooltip={t('opacityWhenResolvedInfo')}>{t('opacityWhenResolved')}</Info>}>
+            <FormItem
+              {...FORM_ITEM_LAYOUT}
+              label={<Info tooltip={t('opacityWhenResolvedInfo')}>{t('opacityWhenResolved')}</Info>}
+            >
               <StepSlider
                 min={0}
                 max={1}
@@ -120,7 +122,7 @@ function AudioWaveformEditor({ content, onContentChanged }) {
                 value={opacityWhenResolved}
                 formatter={formatPercentage}
                 onChange={handleOpacityWhenResolvedChange}
-                />
+              />
             </FormItem>
           </Fragment>
         )}
@@ -133,7 +135,7 @@ function AudioWaveformEditor({ content, onContentChanged }) {
         isOpen={isWaveformGeneratorDialogOpen}
         onSelect={handleWaveformGeneratorDialogSelect}
         onCancel={handleWaveformGeneratorDialogCancel}
-        />
+      />
     </div>
   );
 }

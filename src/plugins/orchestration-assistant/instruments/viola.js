@@ -1,6 +1,6 @@
 import colors from '../colors.js';
 
-const viola = { 
+const viola = {
   id: 'oap-default-viola',
   name: 'viola',
   begin: 15,
@@ -98,7 +98,6 @@ The viola is the alto instrument of the violin family (tuned in fifths, with f-h
 - R. Wagner, *Die Meistersinger*  
   - Act II (Scenes 3 and 7)  
   - Act III (Scene 5)`
-
 };
 
 export default viola;

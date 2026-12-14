@@ -25,9 +25,7 @@ function DocumentCategory({ initialState }) {
   };
 
   const renderOtherDocumentCategory = documentCategory => {
-    return (
-      <DocumentCategoryDisplay key={documentCategory._id} bordered asLink documentCategory={documentCategory} />
-    );
+    return <DocumentCategoryDisplay key={documentCategory._id} bordered asLink documentCategory={documentCategory} />;
   };
 
   return (
@@ -43,20 +41,20 @@ function DocumentCategory({ initialState }) {
           </section>
 
           <section className="DocumentCategoryPage-section">
-            <div className='DocumentCategoryPage-sectionHeadline'>{t('common:documentCategoryDocumentListHeader')}</div>
+            <div className="DocumentCategoryPage-sectionHeadline">{t('common:documentCategoryDocumentListHeader')}</div>
             {!currentDocumentCategory.documents.length && (
               <EmptyState
                 icon={<DocumentIcon />}
                 title={t('documentsSectionmptyStateTitle')}
                 subtitle={t('documentsSectionmptyStateSubtitle')}
-                />
+              />
             )}
             {!!currentDocumentCategory.documents.length && currentDocumentCategory.documents.map(renderDocument)}
           </section>
 
           {!!otherDocumentCategories.length && (
             <section className="DocumentCategoryPage-section">
-              <div className='DocumentCategoryPage-sectionHeadline'>{t('otherDocumentCategories')}</div>
+              <div className="DocumentCategoryPage-sectionHeadline">{t('otherDocumentCategories')}</div>
               <div className="DocumentCategoryPage-otherCategories">
                 {otherDocumentCategories.map(renderOtherDocumentCategory)}
               </div>

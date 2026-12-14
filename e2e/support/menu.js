@@ -6,7 +6,7 @@ import { expect } from './test.js';
 // item are retried together.
 export async function clickMenuItem(trigger, item) {
   await expect(async () => {
-    if (!await item.isVisible()) {
+    if (!(await item.isVisible())) {
       await trigger.click({ timeout: 2000 });
     }
     await item.click({ timeout: 2000 });

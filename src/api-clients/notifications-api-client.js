@@ -8,23 +8,15 @@ class NotificationsApiClient {
   }
 
   getNotificationGroups() {
-    return this.httpClient
-      .get(
-        '/api/v1/notifications/groups',
-        { responseType: 'json' }
-      )
-      .then(res => res.data);
+    return this.httpClient.get('/api/v1/notifications/groups', { responseType: 'json' }).then(res => res.data);
   }
 
   removeNotifications(notificationIds) {
     return this.httpClient
-      .delete(
-        '/api/v1/notifications',
-        {
-          data: { notificationIds },
-          responseType: 'json'
-        }
-      )
+      .delete('/api/v1/notifications', {
+        data: { notificationIds },
+        responseType: 'json'
+      })
       .then(res => res.data);
   }
 }

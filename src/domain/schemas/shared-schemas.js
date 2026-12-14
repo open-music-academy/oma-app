@@ -14,7 +14,10 @@ export const emailSchema = joi.string().pattern(emailValidationPattern);
 
 export const commonMediaItemProperties = {
   _id: idOrKeySchema.required(),
-  resourceType: joi.string().valid(...Object.values(RESOURCE_TYPE)).required(),
+  resourceType: joi
+    .string()
+    .valid(...Object.values(RESOURCE_TYPE))
+    .required(),
   contentType: joi.string().required(),
   size: joi.number().integer().min(0).required(),
   createdOn: joi.date().required(),

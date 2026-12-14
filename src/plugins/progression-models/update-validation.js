@@ -33,7 +33,7 @@ const updateModelTemplates = dbContentModelTemplates => {
 // Validate content after updates
 const validateContentAfterUpdates = dbContent => {
   const updatedContent = new ProgressionModelsInfo().getDefaultContent();
-  const dbClonedContent  = cloneDeep(dbContent);
+  const dbClonedContent = cloneDeep(dbContent);
   for (const key in updatedContent) {
     if (key !== 'modelTemplates') {
       if (!Object.hasOwn(dbClonedContent, key)) {
@@ -53,7 +53,7 @@ const validateContentAfterUpdates = dbContent => {
   return dbClonedContent;
 };
 
-const UpdateValidator = { 
+const UpdateValidator = {
   validateContentAfterUpdates
 };
 

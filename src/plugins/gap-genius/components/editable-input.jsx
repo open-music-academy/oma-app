@@ -5,13 +5,12 @@ import React, { useState, useEffect } from 'react';
 import { EditOutlined, CheckOutlined } from '@ant-design/icons';
 
 function EditableInput({ line, footnotes, onSave }) {
-
   const { t } = useTranslation('musikisum/educandu-plugin-gap-genius');
 
   const [editing, setEditing] = useState(false);
   const [inputLine, setInputLine] = useState('');
 
-  useEffect(() => {    
+  useEffect(() => {
     setInputLine(line);
   }, [line]);
 
@@ -22,41 +21,34 @@ function EditableInput({ line, footnotes, onSave }) {
     onSave(temp);
   };
 
-  const content = editing 
-    ? (
-      <React.Fragment>
-        <Input
-          className="text-editable-input"
-          value={inputLine}
-          autoFocus
-          onChange={e => setInputLine(e.target.value)}
-          onPressEnter={handleSave}
-          onBlur={handleSave}
-          />
-        <Tooltip title={t('saveButtonText')}>
-          <Button type="primary" icon={<CheckOutlined />} onClick={handleSave} />
-        </Tooltip>
-      </React.Fragment>
-    )
-    : (
-      <React.Fragment>
-        <div
-          className="text-editable-input-display"
-          onClick={() => setEditing(true)}
-          >
-          {inputLine || (
-            <div style={{ color: '#aaa' }}>
-              {footnotes ? t('defaultFootnoteInputText') : t('defaultGapInputText')}
-            </div>
-          )}
-        </div>
-        <Tooltip title={t('inputButtonText')}>
-          <Button type="link" icon={<EditOutlined />} onClick={() => setEditing(true)} />
-        </Tooltip>
-      </React.Fragment>
-    );
+  const content = editing ? (
+    <React.Fragment>
+      <Input
+        className="text-editable-input"
+        value={inputLine}
+        autoFocus
+        onChange={e => setInputLine(e.target.value)}
+        onPressEnter={handleSave}
+        onBlur={handleSave}
+      />
+      <Tooltip title={t('saveButtonText')}>
+        <Button type="primary" icon={<CheckOutlined />} onClick={handleSave} />
+      </Tooltip>
+    </React.Fragment>
+  ) : (
+    <React.Fragment>
+      <div className="text-editable-input-display" onClick={() => setEditing(true)}>
+        {inputLine || (
+          <div style={{ color: '#aaa' }}>{footnotes ? t('defaultFootnoteInputText') : t('defaultGapInputText')}</div>
+        )}
+      </div>
+      <Tooltip title={t('inputButtonText')}>
+        <Button type="link" icon={<EditOutlined />} onClick={() => setEditing(true)} />
+      </Tooltip>
+    </React.Fragment>
+  );
 
-  return <div className='editable-input-container'>{content}</div>;
+  return <div className="editable-input-container">{content}</div>;
 }
 
 EditableInput.propTypes = {
@@ -68,7 +60,7 @@ EditableInput.propTypes = {
 EditableInput.defaultProps = {
   line: null,
   footnotes: false,
-  onSave: null,
+  onSave: null
 };
 
 export default EditableInput;

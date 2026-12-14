@@ -24,7 +24,10 @@ export async function tryApiCallWithLoginFallback({ executeCall, onLoginRequired
 
 function handleLoginRequired(dialogs) {
   return new Promise(resolve => {
-    dialogs.reloginAfterSessionExpired(() => resolve(true), () => resolve(false));
+    dialogs.reloginAfterSessionExpired(
+      () => resolve(true),
+      () => resolve(false)
+    );
   });
 }
 
@@ -42,9 +45,7 @@ function createFunctionProxy(func, dialogs) {
 function createObjectProxy(obj, dialogs) {
   return new Proxy(obj, {
     get(target, key) {
-      return typeof target[key] === 'function'
-        ? createFunctionProxy(target[key], dialogs)
-        : target[key];
+      return typeof target[key] === 'function' ? createFunctionProxy(target[key], dialogs) : target[key];
     }
   });
 }

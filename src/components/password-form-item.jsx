@@ -30,15 +30,10 @@ function PasswordFormItem({ name, label, skipLengthValidation, onPressEnter, ...
     });
   }
 
-  const renderIcon = isVisible => isVisible ? <EyeOutlined /> : <EyeInvisibleOutlined />;
+  const renderIcon = isVisible => (isVisible ? <EyeOutlined /> : <EyeInvisibleOutlined />);
 
   return (
-    <FormItem
-      name={name}
-      label={label || t('common:password')}
-      rules={passwordValidationRules}
-      {...formItemProps}
-      >
+    <FormItem name={name} label={label || t('common:password')} rules={passwordValidationRules} {...formItemProps}>
       <Password iconRender={renderIcon} onPressEnter={onPressEnter} />
     </FormItem>
   );

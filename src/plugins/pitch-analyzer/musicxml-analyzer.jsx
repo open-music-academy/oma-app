@@ -45,9 +45,7 @@ function deduplicateByPitchClass(tokens) {
 export default function MusicXmlAnalyzer({ parsedScore, onNotesChange }) {
   const { t } = useTranslation('musikisum/educandu-plugin-pitch-analyzer');
 
-  const [selectedVoices, setSelectedVoices] = useState(
-    () => new Set(parsedScore.voices.map(v => v.id))
-  );
+  const [selectedVoices, setSelectedVoices] = useState(() => new Set(parsedScore.voices.map(v => v.id)));
   const [fromMeasure, setFromMeasure] = useState(1);
   const [fromBeat, setFromBeat] = useState(1);
   const [toMeasure, setToMeasure] = useState(parsedScore.measureCount);
@@ -117,23 +115,13 @@ export default function MusicXmlAnalyzer({ parsedScore, onNotesChange }) {
         options={parsedScore.voices.map(v => ({ label: v.label, value: v.id }))}
         value={[...selectedVoices]}
         onChange={ids => setSelectedVoices(new Set(ids))}
-        />
+      />
       <Space wrap>
         <span>{t('musicXmlAnalyzerFromLabel')}</span>
         <span>{t('musicXmlAnalyzerMeasureLabel')}</span>
-        <InputNumber
-          min={1}
-          max={toMeasure}
-          value={fromMeasure}
-          onChange={handleFromMeasureChange}
-          />
+        <InputNumber min={1} max={toMeasure} value={fromMeasure} onChange={handleFromMeasureChange} />
         <span>{t('musicXmlAnalyzerBeatLabel')}</span>
-        <InputNumber
-          min={1}
-          max={fromBeatMax}
-          value={fromBeat}
-          onChange={handleFromBeatChange}
-          />
+        <InputNumber min={1} max={fromBeatMax} value={fromBeat} onChange={handleFromBeatChange} />
         <span>{t('musicXmlAnalyzerToLabel')}</span>
         <span>{t('musicXmlAnalyzerMeasureLabel')}</span>
         <InputNumber
@@ -141,14 +129,9 @@ export default function MusicXmlAnalyzer({ parsedScore, onNotesChange }) {
           max={parsedScore.measureCount}
           value={toMeasure}
           onChange={handleToMeasureChange}
-          />
+        />
         <span>{t('musicXmlAnalyzerBeatLabel')}</span>
-        <InputNumber
-          min={1}
-          max={toBeatMax}
-          value={toBeat}
-          onChange={handleToBeatChange}
-          />
+        <InputNumber min={1} max={toBeatMax} value={toBeat} onChange={handleToBeatChange} />
       </Space>
     </div>
   );
@@ -156,15 +139,19 @@ export default function MusicXmlAnalyzer({ parsedScore, onNotesChange }) {
 
 MusicXmlAnalyzer.propTypes = {
   parsedScore: PropTypes.shape({
-    voices: PropTypes.arrayOf(PropTypes.shape({
-      id: PropTypes.string.isRequired,
-      label: PropTypes.string.isRequired
-    })).isRequired,
+    voices: PropTypes.arrayOf(
+      PropTypes.shape({
+        id: PropTypes.string.isRequired,
+        label: PropTypes.string.isRequired
+      })
+    ).isRequired,
     measureCount: PropTypes.number.isRequired,
-    measures: PropTypes.arrayOf(PropTypes.shape({
-      mNum: PropTypes.number.isRequired,
-      mDen: PropTypes.number.isRequired
-    })).isRequired,
+    measures: PropTypes.arrayOf(
+      PropTypes.shape({
+        mNum: PropTypes.number.isRequired,
+        mDen: PropTypes.number.isRequired
+      })
+    ).isRequired,
     voiceMeasures: PropTypes.object.isRequired
   }).isRequired,
   onNotesChange: PropTypes.func.isRequired

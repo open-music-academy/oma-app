@@ -7,9 +7,23 @@ import DocumentRevisionStore from '../stores/document-revision-store.js';
 import MediaLibraryItemStore from '../stores/media-library-item-store.js';
 
 class StatisticsService {
-  static dependencies = [DocumentStore, DocumentRevisionStore, DocumentRequestStore, MediaLibraryItemStore, UserStore, SearchRequestStore];
+  static dependencies = [
+    DocumentStore,
+    DocumentRevisionStore,
+    DocumentRequestStore,
+    MediaLibraryItemStore,
+    UserStore,
+    SearchRequestStore
+  ];
 
-  constructor(documentStore, documentRevisionStore, documentRequestStore, mediaLibraryItemStore, userStore, searchRequestStore) {
+  constructor(
+    documentStore,
+    documentRevisionStore,
+    documentRequestStore,
+    mediaLibraryItemStore,
+    userStore,
+    searchRequestStore
+  ) {
     this.documentStore = documentStore;
     this.documentRevisionStore = documentRevisionStore;
     this.documentRequestStore = documentRequestStore;
@@ -102,7 +116,11 @@ class StatisticsService {
     });
 
     const mergedCounters = [];
-    const countersCursor = this.documentRequestStore.getAllDocumentRequestCountersCursor({ registeredFrom, registeredUntil, daysOfWeek });
+    const countersCursor = this.documentRequestStore.getAllDocumentRequestCountersCursor({
+      registeredFrom,
+      registeredUntil,
+      daysOfWeek
+    });
 
     for await (const counter of countersCursor) {
       const document = documentsById.get(counter.documentId);
@@ -130,11 +148,17 @@ class StatisticsService {
   async getUserContributions({ contributedFrom, contributedUntil }) {
     const [usersById, documentsById] = await Promise.all([
       this.userStore.getAllUserIdsAndDisplayNames().then(users => new Map(users.map(user => [user._id, user]))),
-      this.documentStore.getAllPublicDocumentsCreationMetadata().then(documents => new Map(documents.map(document => [document._id, document])))
+      this.documentStore
+        .getAllPublicDocumentsCreationMetadata()
+        .then(documents => new Map(documents.map(document => [document._id, document])))
     ]);
 
     const contributionsByUserId = new Map();
-    const revisionsCursor = await this.documentRevisionStore.getAllPublicDocumentRevisionCreationMetadataCursorInInterval({ contributedFrom, contributedUntil });
+    const revisionsCursor =
+      await this.documentRevisionStore.getAllPublicDocumentRevisionCreationMetadataCursorInInterval({
+        contributedFrom,
+        contributedUntil
+      });
 
     for await (const revision of revisionsCursor) {
       const user = usersById.get(revision.createdBy);
@@ -194,7 +218,12 @@ class StatisticsService {
     const documentsCreated = new Set();
     const affectedDocumentIds = new Set();
 
-    const revisionsCursor = await this.documentRevisionStore.getAllPublicDocumentRevisionCreationMetadataCursorInInterval({ createdBy: userId, contributedFrom, contributedUntil });
+    const revisionsCursor =
+      await this.documentRevisionStore.getAllPublicDocumentRevisionCreationMetadataCursorInInterval({
+        createdBy: userId,
+        contributedFrom,
+        contributedUntil
+      });
 
     for await (const revision of revisionsCursor) {
       const document = documentsById.get(revision.documentId);

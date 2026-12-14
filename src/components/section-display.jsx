@@ -82,13 +82,11 @@ function SectionDisplay({
     }
 
     if (isEditing && !components.editorComponent) {
-      registeredPlugin.ensureEditorComponentIsLoaded()
-        .then(() => setComponents(createComponents(registeredPlugin)));
+      registeredPlugin.ensureEditorComponentIsLoaded().then(() => setComponents(createComponents(registeredPlugin)));
     }
 
     if (!isEditing && !components.displayComponent) {
-      registeredPlugin.ensureDisplayComponentIsLoaded()
-        .then(() => setComponents(createComponents(registeredPlugin)));
+      registeredPlugin.ensureDisplayComponentIsLoaded().then(() => setComponents(createComponents(registeredPlugin)));
     }
   }, [registeredPlugin, components, isEditing]);
 
@@ -201,7 +199,7 @@ function SectionDisplay({
         title={t('notSupportedSectionEmptyStateTitle')}
         subtitle={t('notSupportedSectionEmptyStateSubtitle')}
         status={EMPTY_STATE_STATUS.error}
-        />
+      />
     );
   };
 
@@ -213,7 +211,7 @@ function SectionDisplay({
           title={t('deletedSectionEmptyStateTitle')}
           subtitle={section.deletedBecause}
           status={EMPTY_STATE_STATUS.error}
-          />
+        />
       );
     }
 
@@ -234,13 +232,13 @@ function SectionDisplay({
           content={section.content}
           canModifyInput={canModifyInput}
           onInputChanged={onSectionInputChange}
-          />
+        />
         {!!registeredPlugin.info.allowsInput && !!documentInputId && (
           <DocumentInputSectionComments
             documentInputId={documentInputId}
             sectionKey={section.key}
             initialComments={sectionInput.comments}
-            />
+          />
         )}
       </Fragment>
     );
@@ -264,13 +262,7 @@ function SectionDisplay({
       return <LoadingSection />;
     }
 
-    return (
-      <EditorComponent
-        context={context}
-        content={section.content}
-        onContentChanged={handleContentChange}
-        />
-    );
+    return <EditorComponent context={context} content={section.content} onContentChanged={handleContentChange} />;
   };
 
   const renderToolbarAction = action => {
@@ -283,12 +275,16 @@ function SectionDisplay({
         disabled={!action.isEnabled}
         className={classNames('u-action-button', { 'u-danger-action-button': action.isEnabled && action.isDangerous })}
         onClick={action.handleAction}
-        />
+      />
     );
 
-    return action.isEnabled
-      ? <Tooltip key={action.type} title={action.tooltip} placement="topRight">{button}</Tooltip>
-      : button;
+    return action.isEnabled ? (
+      <Tooltip key={action.type} title={action.tooltip} placement="topRight">
+        {button}
+      </Tooltip>
+    ) : (
+      button
+    );
   };
 
   const renderSectionType = () => {
@@ -299,11 +295,7 @@ function SectionDisplay({
     if (!section.revision) {
       return null;
     }
-    return (
-      <span className="SectionDisplay-sectionRevision">
-        {`${t('common:version')}: ${section.revision}`}
-      </span>
-    );
+    return <span className="SectionDisplay-sectionRevision">{`${t('common:version')}: ${section.revision}`}</span>;
   };
 
   const handleSectionClick = event => {
@@ -355,9 +347,7 @@ function SectionDisplay({
             {!!section.revision && <span className="SectionDisplay-sectionRevisionSeparator">|</span>}
             {renderSectionRevision()}
           </div>
-          <div className="SectionDisplay-toolbarButtons">
-            {toolbarActions.map(renderToolbarAction)}
-          </div>
+          <div className="SectionDisplay-toolbarButtons">{toolbarActions.map(renderToolbarAction)}</div>
         </div>
       )}
 
@@ -370,8 +360,10 @@ function SectionDisplay({
                 type="link"
                 onClick={onPendingSectionApply}
                 className="SectionDisplay-overlayButton SectionDisplay-overlayButton--apply"
-                >
-                <div className="SectionDisplay-overlayButtonIcon"><CheckOutlined /></div>
+              >
+                <div className="SectionDisplay-overlayButtonIcon">
+                  <CheckOutlined />
+                </div>
               </Button>
             </Tooltip>
             <Tooltip title={t('common:discard')}>
@@ -379,8 +371,10 @@ function SectionDisplay({
                 type="link"
                 onClick={onPendingSectionDiscard}
                 className="SectionDisplay-overlayButton SectionDisplay-overlayButton--discard"
-                >
-                <div className="SectionDisplay-overlayButtonIcon"><CloseOutlined /></div>
+              >
+                <div className="SectionDisplay-overlayButtonIcon">
+                  <CloseOutlined />
+                </div>
               </Button>
             </Tooltip>
           </div>
@@ -389,11 +383,11 @@ function SectionDisplay({
 
       <Modal
         footer={null}
-        className='u-modal'
+        className="u-modal"
         open={isHelpModalOpen}
         onCancel={() => setIsHelpModalOpen(false)}
         destroyOnClose
-        >
+      >
         <Markdown className="u-modal-body">{settings.pluginsHelpTexts?.[section.type]?.[uiLanguage]}</Markdown>
       </Modal>
     </section>
@@ -433,32 +427,35 @@ SectionDisplay.defaultProps = {
   sectionInput: null
 };
 
-export default memoAndTransformProps(SectionDisplay, ({
-  onPendingSectionApply,
-  onPendingSectionDiscard,
-  onSectionDuplicate,
-  onSectionDelete,
-  onSectionEditEnter,
-  onSectionEditLeave,
-  onSectionMoveUp,
-  onSectionMoveDown,
-  onSectionContentChange,
-  onSectionInputChange,
-  onSectionCopyToClipboard,
-  onSectionHardDelete,
-  ...rest
-}) => ({
-  onPendingSectionApply: useStableCallback(onPendingSectionApply),
-  onPendingSectionDiscard: useStableCallback(onPendingSectionDiscard),
-  onSectionDuplicate: useStableCallback(onSectionDuplicate),
-  onSectionDelete: useStableCallback(onSectionDelete),
-  onSectionEditEnter: useStableCallback(onSectionEditEnter),
-  onSectionEditLeave: useStableCallback(onSectionEditLeave),
-  onSectionMoveUp: useStableCallback(onSectionMoveUp),
-  onSectionMoveDown: useStableCallback(onSectionMoveDown),
-  onSectionContentChange: useStableCallback(onSectionContentChange),
-  onSectionInputChange: useStableCallback(onSectionInputChange),
-  onSectionCopyToClipboard: useStableCallback(onSectionCopyToClipboard),
-  onSectionHardDelete: useStableCallback(onSectionHardDelete),
-  ...rest
-}));
+export default memoAndTransformProps(
+  SectionDisplay,
+  ({
+    onPendingSectionApply,
+    onPendingSectionDiscard,
+    onSectionDuplicate,
+    onSectionDelete,
+    onSectionEditEnter,
+    onSectionEditLeave,
+    onSectionMoveUp,
+    onSectionMoveDown,
+    onSectionContentChange,
+    onSectionInputChange,
+    onSectionCopyToClipboard,
+    onSectionHardDelete,
+    ...rest
+  }) => ({
+    onPendingSectionApply: useStableCallback(onPendingSectionApply),
+    onPendingSectionDiscard: useStableCallback(onPendingSectionDiscard),
+    onSectionDuplicate: useStableCallback(onSectionDuplicate),
+    onSectionDelete: useStableCallback(onSectionDelete),
+    onSectionEditEnter: useStableCallback(onSectionEditEnter),
+    onSectionEditLeave: useStableCallback(onSectionEditLeave),
+    onSectionMoveUp: useStableCallback(onSectionMoveUp),
+    onSectionMoveDown: useStableCallback(onSectionMoveDown),
+    onSectionContentChange: useStableCallback(onSectionContentChange),
+    onSectionInputChange: useStableCallback(onSectionInputChange),
+    onSectionCopyToClipboard: useStableCallback(onSectionCopyToClipboard),
+    onSectionHardDelete: useStableCallback(onSectionHardDelete),
+    ...rest
+  })
+);

@@ -32,7 +32,10 @@ export default class Educandu_2022_04_25_01_rename_cell_properties_in_table_plug
     };
 
     await this.updateAll(this.db.collection('documentRevisions'), { 'sections.type': 'table' }, documentRevision => {
-      const updateCount = documentRevision.sections.reduce((accu, section) => accu + Number(updateFunction(section)), 0);
+      const updateCount = documentRevision.sections.reduce(
+        (accu, section) => accu + Number(updateFunction(section)),
+        0
+      );
       console.log(`Updating ${updateCount} sections in document revision ${documentRevision._id}`);
       return updateCount ? documentRevision : null;
     });
@@ -67,7 +70,10 @@ export default class Educandu_2022_04_25_01_rename_cell_properties_in_table_plug
     };
 
     await this.updateAll(this.db.collection('documentRevisions'), { 'sections.type': 'table' }, documentRevision => {
-      const updateCount = documentRevision.sections.reduce((accu, section) => accu + Number(updateFunction(section)), 0);
+      const updateCount = documentRevision.sections.reduce(
+        (accu, section) => accu + Number(updateFunction(section)),
+        0
+      );
       console.log(`Updating ${updateCount} sections in document revision ${documentRevision._id}`);
       return updateCount ? documentRevision : null;
     });

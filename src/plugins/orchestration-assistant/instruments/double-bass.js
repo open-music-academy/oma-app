@@ -1,6 +1,6 @@
 import colors from '../colors.js';
 
-const doublebass = { 
+const doublebass = {
   id: 'oap-default-doublebass',
   name: 'doublebass',
   begin: 3,
@@ -65,7 +65,6 @@ The double bass is a four- (or five-) stringed bowed instrument that shows struc
 - J. Haydn, *Symphony No. 6* (Hob.I:6), “Le Matin”, 3rd movement  
 - C. Saint-Saëns, *The Carnival of the Animals*, “The Elephant”  
 - G. Verdi, *Otello*, Act IV, opening`
-
 };
 
 export default doublebass;

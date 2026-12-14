@@ -95,7 +95,7 @@ function SectionsDisplay({
         onSectionContentChange={newContent => onSectionContentChange(index, newContent)}
         onSectionInputChange={(newData, fileOperations) => onSectionInputChange(section.key, newData, fileOperations)}
         onSectionHardDelete={() => onSectionHardDelete(index)}
-        />
+      />
     );
   };
 
@@ -108,7 +108,7 @@ function SectionsDisplay({
           icon={<PlusOutlined />}
           className="SectionsDisplay-dividerButton"
           onClick={() => handleNewSectionClick(insertIndex)}
-          />
+        />
       </div>
     );
   };
@@ -123,7 +123,7 @@ function SectionsDisplay({
       return (
         <Fragment>
           {renderSection({ section, index, dragHandleProps, isDragged, isOtherDragged })}
-          {renderSectionDivider({ insertIndex: index + 1, isDragged }) }
+          {renderSectionDivider({ insertIndex: index + 1, isDragged })}
         </Fragment>
       );
     }
@@ -143,12 +143,16 @@ function SectionsDisplay({
             text: t('emptyStateButton'),
             onClick: () => handleNewSectionClick(0)
           }}
-          />
+        />
       )}
       {!showEmptyState && (
         <Fragment>
-          { renderSectionDivider({ insertIndex: 0, isDragged: false }) }
-          <DragAndDropContainer droppableId={droppableIdRef.current} items={dragAndDropItems} onItemMove={handleSectionMove} />
+          {renderSectionDivider({ insertIndex: 0, isDragged: false })}
+          <DragAndDropContainer
+            droppableId={droppableIdRef.current}
+            items={dragAndDropItems}
+            onItemMove={handleSectionMove}
+          />
         </Fragment>
       )}
 
@@ -157,7 +161,7 @@ function SectionsDisplay({
         onSelect={handlePluginSelectorDialogSelect}
         onCancel={handlePluginSelectorDialogCancel}
         onPasteFromClipboard={handlePasteFromClipboard}
-        />
+      />
     </Fragment>
   );
 }

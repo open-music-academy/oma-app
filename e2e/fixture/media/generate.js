@@ -60,7 +60,7 @@ function createWav({ seconds, frequency, sampleRate = 8000 }) {
   const data = Buffer.alloc(sampleCount * 2);
   for (let i = 0; i < sampleCount; i += 1) {
     const fade = Math.min(1, i / 400, (sampleCount - i) / 400);
-    data.writeInt16LE(Math.round(Math.sin(2 * Math.PI * frequency * i / sampleRate) * 12000 * fade), i * 2);
+    data.writeInt16LE(Math.round(Math.sin((2 * Math.PI * frequency * i) / sampleRate) * 12000 * fade), i * 2);
   }
   const header = Buffer.alloc(44);
   header.write('RIFF', 0, 'ascii');
@@ -151,49 +151,55 @@ async function createWithBrowser() {
 
   // Short WebM video and audio, recorded from a canvas and an oscillator with MediaRecorder
   await page.setContent('<canvas id="c" width="320" height="180"></canvas>');
-  const record = (kind, ms) => page.evaluate(async ({ recordKind, durationMs }) => {
-    let stream;
-    let stop = () => {};
-    if (recordKind === 'video') {
-      const canvas = document.getElementById('c');
-      const ctx = canvas.getContext('2d');
-      let frame = 0;
-      const timer = setInterval(() => {
-        frame += 1;
-        ctx.fillStyle = `hsl(${frame * 6 % 360}, 60%, 70%)`;
-        ctx.fillRect(0, 0, 320, 180);
-        ctx.fillStyle = '#1a3d7c';
-        ctx.font = '24px sans-serif';
-        ctx.fillText(`E2E video ${frame}`, 70, 100);
-      }, 40);
-      stop = () => clearInterval(timer);
-      stream = canvas.captureStream(25);
-    } else {
-      const audioContext = new AudioContext();
-      const oscillator = audioContext.createOscillator();
-      oscillator.frequency.value = 330;
-      const destination = audioContext.createMediaStreamDestination();
-      oscillator.connect(destination);
-      oscillator.start();
-      stop = () => oscillator.stop();
-      stream = destination.stream;
-    }
-    const recorder = new MediaRecorder(stream, { mimeType: recordKind === 'video' ? 'video/webm;codecs=vp8' : 'audio/webm;codecs=opus' });
-    const chunks = [];
-    recorder.ondataavailable = event => chunks.push(event.data);
-    const done = new Promise(resolve => {
-      recorder.onstop = resolve;
-    });
-    recorder.start();
-    await new Promise(resolve => {
-      setTimeout(resolve, durationMs);
-    });
-    recorder.stop();
-    stop();
-    await done;
-    const buffer = await new Blob(chunks).arrayBuffer();
-    return Array.from(new Uint8Array(buffer));
-  }, { recordKind: kind, durationMs: ms });
+  const record = (kind, ms) =>
+    page.evaluate(
+      async ({ recordKind, durationMs }) => {
+        let stream;
+        let stop = () => {};
+        if (recordKind === 'video') {
+          const canvas = document.getElementById('c');
+          const ctx = canvas.getContext('2d');
+          let frame = 0;
+          const timer = setInterval(() => {
+            frame += 1;
+            ctx.fillStyle = `hsl(${(frame * 6) % 360}, 60%, 70%)`;
+            ctx.fillRect(0, 0, 320, 180);
+            ctx.fillStyle = '#1a3d7c';
+            ctx.font = '24px sans-serif';
+            ctx.fillText(`E2E video ${frame}`, 70, 100);
+          }, 40);
+          stop = () => clearInterval(timer);
+          stream = canvas.captureStream(25);
+        } else {
+          const audioContext = new AudioContext();
+          const oscillator = audioContext.createOscillator();
+          oscillator.frequency.value = 330;
+          const destination = audioContext.createMediaStreamDestination();
+          oscillator.connect(destination);
+          oscillator.start();
+          stop = () => oscillator.stop();
+          stream = destination.stream;
+        }
+        const recorder = new MediaRecorder(stream, {
+          mimeType: recordKind === 'video' ? 'video/webm;codecs=vp8' : 'audio/webm;codecs=opus'
+        });
+        const chunks = [];
+        recorder.ondataavailable = event => chunks.push(event.data);
+        const done = new Promise(resolve => {
+          recorder.onstop = resolve;
+        });
+        recorder.start();
+        await new Promise(resolve => {
+          setTimeout(resolve, durationMs);
+        });
+        recorder.stop();
+        stop();
+        await done;
+        const buffer = await new Blob(chunks).arrayBuffer();
+        return Array.from(new Uint8Array(buffer));
+      },
+      { recordKind: kind, durationMs: ms }
+    );
 
   const video = Buffer.from(await record('video', 2000));
   const audio = Buffer.from(await record('audio', 2000));
@@ -206,7 +212,11 @@ const { pdf, video, audio } = await createWithBrowser();
 
 const files = {
   'e2e-image.png': createPng({ width: 320, height: 200, pixel: (x, y) => [80 + (x % 160), 120 + (y % 100), 200] }),
-  'e2e-image-2.png': createPng({ width: 200, height: 200, pixel: (x, y) => (Math.floor(x / 25) + Math.floor(y / 25)) % 2 ? [30, 60, 120] : [230, 230, 240] }),
+  'e2e-image-2.png': createPng({
+    width: 200,
+    height: 200,
+    pixel: (x, y) => ((Math.floor(x / 25) + Math.floor(y / 25)) % 2 ? [30, 60, 120] : [230, 230, 240])
+  }),
   'e2e-image.svg': svg,
   'e2e-audio.wav': createWav({ seconds: 2, frequency: 440 }),
   'e2e-audio.webm': audio,

@@ -31,10 +31,7 @@ export default defineConfig({
   workers: process.env.E2E_WORKERS ? Number(process.env.E2E_WORKERS) : 4,
   timeout: 60000,
   expect: { timeout: 10000 },
-  reporter: [
-    ['list'],
-    ['html', { outputFolder: './.state/report', open: 'never' }]
-  ],
+  reporter: [['list'], ['html', { outputFolder: './.state/report', open: 'never' }]],
   use: {
     baseURL: APP_URL,
     locale: 'en-US',
@@ -48,7 +45,13 @@ export default defineConfig({
   projects: process.env.E2E_GALLERY
     ? [galleryProject]
     : [
-      { name: 'chromium', testDir: './tests', testIgnore: GLOBAL_SETTINGS_TESTS, use: chromium },
-      { name: 'global-settings', testDir: './tests', testMatch: GLOBAL_SETTINGS_TESTS, dependencies: ['chromium'], use: chromium }
-    ]
+        { name: 'chromium', testDir: './tests', testIgnore: GLOBAL_SETTINGS_TESTS, use: chromium },
+        {
+          name: 'global-settings',
+          testDir: './tests',
+          testMatch: GLOBAL_SETTINGS_TESTS,
+          dependencies: ['chromium'],
+          use: chromium
+        }
+      ]
 });

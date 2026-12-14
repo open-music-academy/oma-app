@@ -6,7 +6,19 @@ import { useDateFormat } from './locale-context.jsx';
 import ResourceInfoCell from './resource-info-cell.jsx';
 import { documentRatingShape, otherUserShape } from '../ui/default-prop-types.js';
 
-function ResourceTitleCell({ title, shortDescription, url, documentRating, createdOn, createdBy, updatedOn, updatedBy, deletedOn, deletedBy, expiresOn }) {
+function ResourceTitleCell({
+  title,
+  shortDescription,
+  url,
+  documentRating,
+  createdOn,
+  createdBy,
+  updatedOn,
+  updatedBy,
+  deletedOn,
+  deletedBy,
+  expiresOn
+}) {
   const { formatDate } = useDateFormat();
   const { t } = useTranslation('resourceTitleCell');
 
@@ -39,7 +51,7 @@ function ResourceTitleCell({ title, shortDescription, url, documentRating, creat
           )}
         </div>
       }
-      />
+    />
   );
 }
 

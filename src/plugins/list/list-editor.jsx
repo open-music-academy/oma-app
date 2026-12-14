@@ -21,7 +21,6 @@ const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
 
 export default function ListEditor({ content, onContentChanged }) {
-
   const droppableIdRef = useRef(useId());
   const { t } = useTranslation('benewagner/educandu-plugin-list');
   const { listName, csvData, renderSearch } = content;
@@ -76,10 +75,7 @@ export default function ListEditor({ content, onContentChanged }) {
         const url = isCC0MusicLocal ? row[i + 2] : row[i + 1];
         const bsb = isCC0MusicLocal ? row[i + 1] : undefined;
 
-        const hasAny
-          = (title && title !== '')
-          || (url && url !== '')
-          || (isCC0MusicLocal && bsb && bsb !== '');
+        const hasAny = (title && title !== '') || (url && url !== '') || (isCC0MusicLocal && bsb && bsb !== '');
 
         if (!hasAny) {
           // biome-ignore lint/style/noContinue: carried over from an eslint-disable comment
@@ -121,10 +117,7 @@ export default function ListEditor({ content, onContentChanged }) {
         const url = isCC0MusicLocal ? row[i + 2] : row[i + 1];
         const bsb = isCC0MusicLocal ? row[i + 1] : undefined;
 
-        const hasAny
-          = (title && title !== '')
-          || (url && url !== '')
-          || (isCC0MusicLocal && bsb && bsb !== '');
+        const hasAny = (title && title !== '') || (url && url !== '') || (isCC0MusicLocal && bsb && bsb !== '');
 
         if (hasAny) {
           trackCountForRow += 1;
@@ -148,21 +141,20 @@ export default function ListEditor({ content, onContentChanged }) {
   const updateContent = newContentValues => {
     const newContent = { ...content, ...newContentValues };
     let cleaned = cleanTrackPairsPerRow(cloneDeep(newContent.csvData), isCC0Music); // pro Zeile leere Tracks entfernen/zusammenschieben
-    cleaned = trimTrackHeadersToMaxUsage(cleaned, isCC0Music);          // unbenutzte Track-Header entfernen
-   
+    cleaned = trimTrackHeadersToMaxUsage(cleaned, isCC0Music); // unbenutzte Track-Header entfernen
+
     onContentChanged({ ...newContent, csvData: cleaned });
   };
 
   // customRequest also provides onError
   const customRequest = ({ file, onSuccess }) => {
-
     Papa.parse(file, {
       encoding: encodingRef.current,
       complete: result => {
         const displayData = cloneDeep(result.data);
         if (displayData[0].length === 1) {
           // biome-ignore lint/suspicious/noAssignInExpressions: kept as accepted by ESLint
-          displayData.indexOf(';') ? displayData[0] = displayData[0][0].split(';') : displayData.shift();
+          displayData.indexOf(';') ? (displayData[0] = displayData[0][0].split(';')) : displayData.shift();
         }
         const csvDataLabels = displayData.shift();
         displayData.sort((a, b) => a[0].localeCompare(b[0]));
@@ -197,7 +189,10 @@ export default function ListEditor({ content, onContentChanged }) {
 
             // Erkennung der Kodierung mit jschardet
             const encoding = jschardet.detect(binaryString)?.encoding;
-            if (!encoding) { reject(new Error('No encoding detected')); return; }
+            if (!encoding) {
+              reject(new Error('No encoding detected'));
+              return;
+            }
             encodingRef.current = encoding;
             resolve();
           } catch (error) {
@@ -294,7 +289,6 @@ export default function ListEditor({ content, onContentChanged }) {
   };
 
   const renderCustomListCsvData = ({ label, index, dragHandleProps, isDragged, isOtherDragged, arrayLength }) => {
-
     return (
       <React.Fragment>
         <CSVLabel
@@ -308,13 +302,21 @@ export default function ListEditor({ content, onContentChanged }) {
           onMoveDown={handleMoveLabelDown}
           onDelete={handleDeleteLabel}
           itemsCount={customLabels.length}
-          >
+        >
           <div style={{ display: 'flex', alignItems: 'center', width: '100%', maxWidth: '900px', padding: '0.5rem 0' }}>
-            <div style={{ margin: '0 1rem 0 2rem', width: '100%', maxWidth: '154px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{label !== '' ? `${label}:` : `[${t('new')}]:`}</div>
-            <Input
-              value={customLabels[index]}
-              onChange={e => handleCustomLabelChanged(e, index)}
-              />
+            <div
+              style={{
+                margin: '0 1rem 0 2rem',
+                width: '100%',
+                maxWidth: '154px',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis'
+              }}
+            >
+              {label !== '' ? `${label}:` : `[${t('new')}]:`}
+            </div>
+            <Input value={customLabels[index]} onChange={e => handleCustomLabelChanged(e, index)} />
           </div>
         </CSVLabel>
         {index === 0 ? <Divider plain>{t('foldOutContent')}</Divider> : null}
@@ -322,10 +324,21 @@ export default function ListEditor({ content, onContentChanged }) {
     );
   };
 
-  const getDragAndDropCustomListItems = () => customLabels?.filter(label => !label.includes('track-title-') && !label.includes('track-url-') && !label.includes('bsb-url-')).map((label, index) => ({
-    key: `new-label-${index}`,
-    render: ({ dragHandleProps, isDragged, isOtherDragged }) => renderCustomListCsvData({ label, index, dragHandleProps, isDragged, isOtherDragged, arrayLength: customLabels.length })
-  }));
+  const getDragAndDropCustomListItems = () =>
+    customLabels
+      ?.filter(label => !label.includes('track-title-') && !label.includes('track-url-') && !label.includes('bsb-url-'))
+      .map((label, index) => ({
+        key: `new-label-${index}`,
+        render: ({ dragHandleProps, isDragged, isOtherDragged }) =>
+          renderCustomListCsvData({
+            label,
+            index,
+            dragHandleProps,
+            isDragged,
+            isOtherDragged,
+            arrayLength: customLabels.length
+          })
+      }));
 
   let dragAndDropCustomListLabels = [];
 
@@ -340,13 +353,12 @@ export default function ListEditor({ content, onContentChanged }) {
         droppableId={droppableIdRef.current}
         items={dragAndDropCustomListLabels}
         onItemMove={handleMoveLabel}
-        />
+      />
       <FormItem {...FORM_ITEM_LAYOUT}>
         <Button
           icon={<PlusOutlined />}
-          type='primary'
+          type="primary"
           onClick={() => {
-
             const newCsvData = csvData.map((arr, index) => {
               const newValue = index === 0 ? t('newProperty') : '';
               if (firstTrackDataIndex !== -1) {
@@ -359,7 +371,7 @@ export default function ListEditor({ content, onContentChanged }) {
 
             updateContent({ csvData: newCsvData });
           }}
-          >
+        >
           {t('property')}
         </Button>
       </FormItem>
@@ -368,83 +380,75 @@ export default function ListEditor({ content, onContentChanged }) {
 
   const renderCustomListEditor = () => (
     <React.Fragment>
-
       {renderCustomListLabels()}
 
       {hasListBeenCreated
         ? newAudios.current.map((arr, index) => {
-          const key = audioKeys.current[index];
+            const key = audioKeys.current[index];
 
-          if (!isCC0Music) {
+            if (!isCC0Music) {
+              return (
+                <div key={key}>
+                  <FormItem {...FORM_ITEM_LAYOUT} label={`${t('common:title')} ${index + 1}`}>
+                    <Input
+                      onChange={e => {
+                        newAudios.current[index][0] = e.target.value;
+                      }}
+                    />
+                  </FormItem>
+
+                  <FormItem {...FORM_ITEM_LAYOUT} label={`URL ${index + 1}`}>
+                    <UrlInput
+                      value={audioUrls[index]}
+                      onChange={value => {
+                        newAudios.current[index][1] = value;
+                        setAudioUrls(prev => {
+                          const next = cloneDeep(prev);
+                          next[index] = value;
+                          return next;
+                        });
+                      }}
+                    />
+                  </FormItem>
+                </div>
+              );
+            }
+
             return (
-              <div key={key}>
-                <FormItem
-                  {...FORM_ITEM_LAYOUT}
-                  label={`${t('common:title')} ${index + 1}`}
-                  >
+              <div key={`${key}-CC0`}>
+                <FormItem {...FORM_ITEM_LAYOUT} label={`${t('common:title')} ${index + 1}`}>
                   <Input
                     onChange={e => {
                       newAudios.current[index][0] = e.target.value;
                     }}
-                    />
+                  />
                 </FormItem>
 
                 <FormItem {...FORM_ITEM_LAYOUT} label={`URL ${index + 1}`}>
                   <UrlInput
                     value={audioUrls[index]}
                     onChange={value => {
-                      newAudios.current[index][1] = value;
+                      newAudios.current[index][2] = value;
                       setAudioUrls(prev => {
                         const next = cloneDeep(prev);
                         next[index] = value;
                         return next;
                       });
                     }}
-                    />
+                  />
+                </FormItem>
+
+                <FormItem {...FORM_ITEM_LAYOUT} label={`BSB-URL ${index + 1}`}>
+                  <Input
+                    onChange={e => {
+                      newAudios.current[index][1] = e.target.value;
+                    }}
+                  />
                 </FormItem>
               </div>
             );
-          }
-
-          return (
-            <div key={`${key}-CC0`}>
-              <FormItem
-                {...FORM_ITEM_LAYOUT}
-                label={`${t('common:title')} ${index + 1}`}
-                >
-                <Input
-                  onChange={e => {
-                    newAudios.current[index][0] = e.target.value;
-                  }}
-                  />
-              </FormItem>
-
-              <FormItem {...FORM_ITEM_LAYOUT} label={`URL ${index + 1}`}>
-                <UrlInput
-                  value={audioUrls[index]}
-                  onChange={value => {
-                    newAudios.current[index][2] = value;
-                    setAudioUrls(prev => {
-                      const next = cloneDeep(prev);
-                      next[index] = value;
-                      return next;
-                    });
-                  }}
-                  />
-              </FormItem>
-
-              <FormItem {...FORM_ITEM_LAYOUT} label={`BSB-URL ${index + 1}`}>
-                <Input
-                  onChange={e => {
-                    newAudios.current[index][1] = e.target.value;
-                  }}
-                  />
-              </FormItem>
-            </div>
-          );
-        })
+          })
         : null}
-
     </React.Fragment>
   );
 
@@ -467,7 +471,7 @@ export default function ListEditor({ content, onContentChanged }) {
 
   const handleAddItem = () => {
     const newContent = cloneDeep(content);
-    const newItem = customLabels.map((label, index) => index === 0 ? 'Neuer Datensatz' : '');
+    const newItem = customLabels.map((label, index) => (index === 0 ? 'Neuer Datensatz' : ''));
     newContent.csvData.push(newItem);
     updateContent(newContent);
     setItemToEditIndex(newContent.csvData.length - 1);
@@ -482,159 +486,166 @@ export default function ListEditor({ content, onContentChanged }) {
 
   const renderItemEditor = () => (
     <React.Fragment>
-      {csvData.length > 1
-        ? (
-          <FormItem label={t('item')} {...FORM_ITEM_LAYOUT}>
-            <InputNumber
-              min={1}
-              max={csvData.length - 1}
-              value={itemToEditIndex}
-              onChange={value => {
-                if (value === null) {
-                  setItemToEditIndex(1);
-                  return;
-                }
-                setItemToEditIndex(value);
-              }}
-              />
-          </FormItem>
-        )
-        : null}
+      {csvData.length > 1 ? (
+        <FormItem label={t('item')} {...FORM_ITEM_LAYOUT}>
+          <InputNumber
+            min={1}
+            max={csvData.length - 1}
+            value={itemToEditIndex}
+            onChange={value => {
+              if (value === null) {
+                setItemToEditIndex(1);
+                return;
+              }
+              setItemToEditIndex(value);
+            }}
+          />
+        </FormItem>
+      ) : null}
 
       <Divider plain>{csvData.length > 1 ? t('editItem') : t('noItemsYet')}</Divider>
 
       <FormItem {...FORM_ITEM_LAYOUT}>
-        <Button icon={<PlusOutlined />} type='primary' onClick={handleAddItem} />
-        <Button icon={<DeleteOutlined />} type='primary' style={{ marginLeft: '0.5rem' }} onClick={handleDeleteItem} />
+        <Button icon={<PlusOutlined />} type="primary" onClick={handleAddItem} />
+        <Button icon={<DeleteOutlined />} type="primary" style={{ marginLeft: '0.5rem' }} onClick={handleDeleteItem} />
       </FormItem>
 
-      {csvData.length > 1 && csvData[0].map((label, index) => {
-        if (index > csvData[itemToEditIndex].length - 1) {
-          return null;
-        }
-        if (String(label).includes('track-title-')) {
-          if (!csvData[itemToEditIndex][index] && !csvData[itemToEditIndex][index + 1]) {
-            if (isCC0Music && !csvData[itemToEditIndex][index + 2]) {
-              return null;
-            }
-            if (!isCC0Music) {
-              return null;
-            }
-          }
-        }
-        if (String(label).includes('bsb-url-')) {
-          if (!csvData[itemToEditIndex][index] && !csvData[itemToEditIndex][index - 1] && !csvData[itemToEditIndex][index + 1]) {
+      {csvData.length > 1
+        && csvData[0].map((label, index) => {
+          if (index > csvData[itemToEditIndex].length - 1) {
             return null;
           }
-        }
-        if (String(label).includes('track-url-')) {
-          if (!csvData[itemToEditIndex][index] && !csvData[itemToEditIndex][index - 1]) {
-            if (isCC0Music && !csvData[itemToEditIndex][index - 2]) {
-              return null;
+          if (String(label).includes('track-title-')) {
+            if (!csvData[itemToEditIndex][index] && !csvData[itemToEditIndex][index + 1]) {
+              if (isCC0Music && !csvData[itemToEditIndex][index + 2]) {
+                return null;
+              }
+              if (!isCC0Music) {
+                return null;
+              }
             }
-            if (!isCC0Music) {
+          }
+          if (String(label).includes('bsb-url-')) {
+            if (
+              !csvData[itemToEditIndex][index]
+              && !csvData[itemToEditIndex][index - 1]
+              && !csvData[itemToEditIndex][index + 1]
+            ) {
               return null;
             }
           }
-        }
-        let type = String(label).includes('track-title-') ? 'trackTitle' : '';
-        type = String(label).includes('track-url-') ? 'trackUrl' : type;
-        type = String(label).includes('bsb-url-') ? 'bsbUrl' : type;
-        let newLabel = String(label).includes('track-title-') || label.includes('track-url-') || label.includes('bsb-url-') ? t(type) : label;
+          if (String(label).includes('track-url-')) {
+            if (!csvData[itemToEditIndex][index] && !csvData[itemToEditIndex][index - 1]) {
+              if (isCC0Music && !csvData[itemToEditIndex][index - 2]) {
+                return null;
+              }
+              if (!isCC0Music) {
+                return null;
+              }
+            }
+          }
+          let type = String(label).includes('track-title-') ? 'trackTitle' : '';
+          type = String(label).includes('track-url-') ? 'trackUrl' : type;
+          type = String(label).includes('bsb-url-') ? 'bsbUrl' : type;
+          let newLabel =
+            String(label).includes('track-title-') || label.includes('track-url-') || label.includes('bsb-url-')
+              ? t(type)
+              : label;
 
-        if (newLabel !== label) {
-          const incrementedNumber = type === 'trackTitle' ? itemToEditAudioCount.current + 1 : itemToEditAudioCount.current;
-          newLabel = `${newLabel} ${incrementedNumber}`;
-        }
+          if (newLabel !== label) {
+            const incrementedNumber =
+              type === 'trackTitle' ? itemToEditAudioCount.current + 1 : itemToEditAudioCount.current;
+            newLabel = `${newLabel} ${incrementedNumber}`;
+          }
 
-        if (index === 0) {
-          itemToEditAudioCount.current = 0;
-        }
+          if (index === 0) {
+            itemToEditAudioCount.current = 0;
+          }
 
-        const isTrackTitle = String(label).includes('track-title-');
-        const isTrackUrl = String(label).includes('track-url-');
+          const isTrackTitle = String(label).includes('track-title-');
+          const isTrackUrl = String(label).includes('track-url-');
 
-        if (isTrackTitle) {
-          itemToEditAudioCount.current += 1;
-        }
+          if (isTrackTitle) {
+            itemToEditAudioCount.current += 1;
+          }
 
-        if (isTrackUrl) {
+          if (isTrackUrl) {
+            return (
+              <React.Fragment key={customListLabelKeys.current[index]}>
+                <FormItem key={customListLabelKeys.current[index]} label={newLabel} {...FORM_ITEM_LAYOUT}>
+                  <UrlInput
+                    value={csvData[itemToEditIndex][index]}
+                    onChange={e => handleItemWasEdited(e, index, true)}
+                  />
+                </FormItem>
+              </React.Fragment>
+            );
+          }
+
           return (
             <React.Fragment key={customListLabelKeys.current[index]}>
-              <FormItem key={customListLabelKeys.current[index]} label={newLabel} {...FORM_ITEM_LAYOUT}><UrlInput value={csvData[itemToEditIndex][index]} onChange={e => handleItemWasEdited(e, index, true)} /></FormItem>
+              <FormItem label={newLabel} {...FORM_ITEM_LAYOUT}>
+                {/* <Input value={csvData[itemToEditIndex][index]} onChange={e => handleItemWasEdited(e, index)} /> */}
+                <MarkdownInput
+                  minRows={1}
+                  value={csvData[itemToEditIndex][index]}
+                  onChange={e => handleItemWasEdited(e, index)}
+                />
+              </FormItem>
             </React.Fragment>
           );
-        }
+        })}
+      {csvData.length > 1 ? (
+        <Button
+          icon={<PlusOutlined />}
+          type="primary"
+          style={{ marginLeft: '32px', marginTop: '16px' }}
+          onClick={() => {
+            const newCsvData = cloneDeep(csvData);
+            let validFirstTrackDataIndex = firstTrackDataIndex;
 
-        return (
-          <React.Fragment key={customListLabelKeys.current[index]}>
-            <FormItem label={newLabel} {...FORM_ITEM_LAYOUT}>
-              {/* <Input value={csvData[itemToEditIndex][index]} onChange={e => handleItemWasEdited(e, index)} /> */}
-              <MarkdownInput minRows={1} value={csvData[itemToEditIndex][index]} onChange={e => handleItemWasEdited(e, index)} />
-            </FormItem>
-          </React.Fragment>
-        );
-      })}
-      {csvData.length > 1
-        ? (
-          <Button
-            icon={<PlusOutlined />}
-            type="primary"
-            style={{ marginLeft: '32px', marginTop: '16px' }}
-            onClick={() => {
-              const newCsvData = cloneDeep(csvData);
-              let validFirstTrackDataIndex = firstTrackDataIndex;
+            if (validFirstTrackDataIndex === -1) {
+              validFirstTrackDataIndex = newCsvData[0].length;
+            }
 
-              if (validFirstTrackDataIndex === -1) {
-                validFirstTrackDataIndex = newCsvData[0].length;
-              }
+            const numberOfTrackProperties = isCC0Music ? 3 : 2;
 
-              const numberOfTrackProperties = isCC0Music ? 3 : 2;
+            newCsvData[itemToEditIndex][
+              validFirstTrackDataIndex + itemToEditAudioCount.current * numberOfTrackProperties
+            ] = t('newTitle');
 
+            newCsvData[itemToEditIndex][
+              validFirstTrackDataIndex + itemToEditAudioCount.current * numberOfTrackProperties + 1
+            ] = t('newUrl');
+
+            if (isCC0Music) {
               newCsvData[itemToEditIndex][
-                validFirstTrackDataIndex
-                + itemToEditAudioCount.current * numberOfTrackProperties
-              ] = t('newTitle');
-
-              newCsvData[itemToEditIndex][
-                validFirstTrackDataIndex
-                + itemToEditAudioCount.current * numberOfTrackProperties
-                + 1
+                validFirstTrackDataIndex + itemToEditAudioCount.current * numberOfTrackProperties + 2
               ] = t('newUrl');
+            }
 
+            itemToEditAudioCount.current += 1;
+
+            if (newCsvData[itemToEditIndex].length > newCsvData[0].length) {
+              const newTrackNumber = getNextTrackNumber(newCsvData[0]);
+
+              newCsvData[0].push(`track-title-${newTrackNumber}`);
               if (isCC0Music) {
-                newCsvData[itemToEditIndex][
-                  validFirstTrackDataIndex
-                  + itemToEditAudioCount.current * numberOfTrackProperties
-                  + 2
-                ] = t('newUrl');
+                newCsvData[0].push(`bsb-url-${newTrackNumber}`);
               }
+              newCsvData[0].push(`track-url-${newTrackNumber}`);
+            }
 
-              itemToEditAudioCount.current += 1;
-
-              if (newCsvData[itemToEditIndex].length > newCsvData[0].length) {
-                const newTrackNumber = getNextTrackNumber(newCsvData[0]);
-
-                newCsvData[0].push(`track-title-${newTrackNumber}`);
-                if (isCC0Music) {
-                  newCsvData[0].push(`bsb-url-${newTrackNumber}`);
-                }
-                newCsvData[0].push(`track-url-${newTrackNumber}`);
-              }
-
-              updateContent({ csvData: newCsvData });
-            }}
-            >
-            Audio
-          </Button>
-        )
-        : null}
-
+            updateContent({ csvData: newCsvData });
+          }}
+        >
+          Audio
+        </Button>
+      ) : null}
     </React.Fragment>
   );
 
   const renderDragger = () => (
-
     <FormItem label={t('csvImport')} {...FORM_ITEM_LAYOUT}>
       <Dragger {...props}>
         <p className="ant-upload-drag-icon">
@@ -642,9 +653,7 @@ export default function ListEditor({ content, onContentChanged }) {
         </p>
         <p className="ant-upload-text">{t('uploadCsvFile')}</p>
         <div style={{ display: 'flex', justifyContent: 'center' }}>
-          <p className="EmptyState-buttonSubtext List-buttonSubtext">
-            {t('dragAndDropOrClick')}
-          </p>
+          <p className="EmptyState-buttonSubtext List-buttonSubtext">{t('dragAndDropOrClick')}</p>
         </div>
       </Dragger>
     </FormItem>
@@ -652,7 +661,6 @@ export default function ListEditor({ content, onContentChanged }) {
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: carried over from an eslint-disable comment
   useEffect(() => {
-
     const newContent = cloneDeep(content);
     const newCsvData = cloneDeep(csvData);
 
@@ -685,7 +693,6 @@ export default function ListEditor({ content, onContentChanged }) {
     newContent.csvData = newCsvData;
 
     onContentChanged({ ...newContent });
-
   }, []);
 
   return (
@@ -696,55 +703,46 @@ export default function ListEditor({ content, onContentChanged }) {
         </FormItem>
         {csvData.length < 2 && csvData[0].length === 0 && renderDragger()}
         <FormItem label={t('csvExport')} {...FORM_ITEM_LAYOUT}>
-          <Button icon={<DownloadOutlined />} onClick={downloadCSV}>Download CSV</Button>
+          <Button icon={<DownloadOutlined />} onClick={downloadCSV}>
+            Download CSV
+          </Button>
         </FormItem>
         <FormItem label={t('searchFunctionality')} {...FORM_ITEM_LAYOUT}>
-          <Switch
-            size="small"
-            checked={renderSearch}
-            onChange={e => updateContent({ renderSearch: e })}
-            />
+          <Switch size="small" checked={renderSearch} onChange={e => updateContent({ renderSearch: e })} />
         </FormItem>
 
-        {hasCsvData
-          ? (
-            <FormItem label={t('edit')} {...FORM_ITEM_LAYOUT}>
-              <RadioGroup value={editorType}>
-                <RadioButton
-                  value="edit-list"
-                  onChange={() => setEditorType('edit-list')}
-                  >
-                  {t('list')}
-                </RadioButton>
+        {hasCsvData ? (
+          <FormItem label={t('edit')} {...FORM_ITEM_LAYOUT}>
+            <RadioGroup value={editorType}>
+              <RadioButton value="edit-list" onChange={() => setEditorType('edit-list')}>
+                {t('list')}
+              </RadioButton>
 
-                <RadioButton
-                  value="edit-items"
-                  onChange={() => {
-                    setEditorType('edit-items');
-                  }}
-                  >
-                  {t('items')}
-                </RadioButton>
-              </RadioGroup>
-            </FormItem>
-          )
-          : null}
-
-        {!hasListBeenCreated && !hasCsvData
-          ? (
-            <FormItem {...FORM_ITEM_LAYOUT}>
-              <Button
-                icon={<PlusOutlined />}
-                type='primary'
-                onClick={() => {
-                  updateContent({ csvData: [[t('newProperty'), t('newProperty')]] });
+              <RadioButton
+                value="edit-items"
+                onChange={() => {
+                  setEditorType('edit-items');
                 }}
-                >
-                {t('createNewList')}
-              </Button>
-            </FormItem>
-          )
-          : null}
+              >
+                {t('items')}
+              </RadioButton>
+            </RadioGroup>
+          </FormItem>
+        ) : null}
+
+        {!hasListBeenCreated && !hasCsvData ? (
+          <FormItem {...FORM_ITEM_LAYOUT}>
+            <Button
+              icon={<PlusOutlined />}
+              type="primary"
+              onClick={() => {
+                updateContent({ csvData: [[t('newProperty'), t('newProperty')]] });
+              }}
+            >
+              {t('createNewList')}
+            </Button>
+          </FormItem>
+        ) : null}
 
         {hasCsvData && editorType === 'edit-list' ? renderCustomListEditor() : null}
 
@@ -752,7 +750,6 @@ export default function ListEditor({ content, onContentChanged }) {
       </Form>
     </div>
   );
-
 }
 
 ListEditor.propTypes = {

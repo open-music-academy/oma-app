@@ -9,10 +9,7 @@ export default class SearchApiClient {
 
   search(query) {
     return this.httpClient
-      .get(
-        `/api/v1/search?query=${encodeURIComponent(query)}`,
-        { responseType: 'json' }
-      )
+      .get(`/api/v1/search?query=${encodeURIComponent(query)}`, { responseType: 'json' })
       .then(res => res.data);
   }
 }

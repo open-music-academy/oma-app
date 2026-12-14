@@ -30,7 +30,9 @@ function DashboardHelpLinksSettings({ settings, onChange }) {
 
   const handleDocumentIdChange = (language, value) => {
     const displayList = settingsToDisplayList(supportedUiLanguages, settings);
-    const updatedDisplayList = displayList.map(item => item.language === language ? { ...item, documentId: value } : item);
+    const updatedDisplayList = displayList.map(item =>
+      item.language === language ? { ...item, documentId: value } : item
+    );
     onChange(displayListToSettings(updatedDisplayList));
   };
 
@@ -44,7 +46,7 @@ function DashboardHelpLinksSettings({ settings, onChange }) {
           <DocumentSelector
             documentId={item.documentId}
             onChange={value => handleDocumentIdChange(item.language, value)}
-            />
+          />
         </div>
       ))}
     </div>

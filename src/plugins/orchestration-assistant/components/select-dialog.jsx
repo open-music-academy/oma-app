@@ -4,22 +4,25 @@ import { Modal, Button } from 'antd';
 import { useTranslation } from 'react-i18next';
 import ModalSectionsContainer from './modal-sections-container.jsx';
 
-function SelectDialog({ 
-  open, 
-  loading, 
-  onOk, 
-  onCancel, 
-  modalSelections, 
-  onSelectionsChange, 
-  instrumentsSelection, 
-  customInstrumentsCache 
+function SelectDialog({
+  open,
+  loading,
+  onOk,
+  onCancel,
+  modalSelections,
+  onSelectionsChange,
+  instrumentsSelection,
+  customInstrumentsCache
 }) {
-
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
-  
+
   const defaultFooter = [
-    <Button key="back" onClick={onCancel}>{t('dialogReturn')}</Button>,
-    <Button key="submit" type="primary" loading={loading} onClick={onOk}>{t('dialogSubmit')}</Button>,
+    <Button key="back" onClick={onCancel}>
+      {t('dialogReturn')}
+    </Button>,
+    <Button key="submit" type="primary" loading={loading} onClick={onOk}>
+      {t('dialogSubmit')}
+    </Button>
   ];
 
   return (
@@ -29,16 +32,16 @@ function SelectDialog({
       onOk={onOk}
       onCancel={onCancel}
       footer={defaultFooter}
-      type='primary'
-      width='90%'
-      style={{ maxWidth:'800px' }}
-      >
-      <ModalSectionsContainer 
+      type="primary"
+      width="90%"
+      style={{ maxWidth: '800px' }}
+    >
+      <ModalSectionsContainer
         modalSelections={modalSelections}
         onSelectionsChange={onSelectionsChange}
         instrumentsSelection={instrumentsSelection}
         customInstrumentsCache={customInstrumentsCache}
-        />
+      />
     </Modal>
   );
 }

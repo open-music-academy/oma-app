@@ -33,18 +33,18 @@ function FileEditorScreen({ file, onBackClick, onCancelClick, onApplyClick }) {
       <h3 className="u-resource-selector-screen-headline">{t('headline')}</h3>
       <div className="u-resource-selector-screen-content">
         <div className="FileEditorScreen">
-          <ImageEditor
-            file={file}
-            editorRef={imageEditorRef}
-            onCrop={handleImageEditorCrop}
-            />
+          <ImageEditor file={file} editorRef={imageEditorRef} onCrop={handleImageEditorCrop} />
         </div>
       </div>
       <div className="u-resource-selector-screen-footer">
-        <Button onClick={handleBackClick} icon={<ArrowLeftOutlined />}>{t('common:back')}</Button>
+        <Button onClick={handleBackClick} icon={<ArrowLeftOutlined />}>
+          {t('common:back')}
+        </Button>
         <div className="u-resource-selector-screen-footer-buttons">
           <Button onClick={onCancelClick}>{t('common:cancel')}</Button>
-          <Button type="primary" disabled={!fileIsDirty} onClick={handleApplyChanges}>{t('applyChanges')}</Button>
+          <Button type="primary" disabled={!fileIsDirty} onClick={handleApplyChanges}>
+            {t('applyChanges')}
+          </Button>
         </div>
       </div>
     </div>

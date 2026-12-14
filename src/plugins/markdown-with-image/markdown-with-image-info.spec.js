@@ -13,13 +13,16 @@ describe('markdown-with-image-info', () => {
       const roomId = '12345';
       const targetRoomId = '67890';
 
-      const result = sut.redactContent({
-        text: `[Click here](cdn://room-media/${roomId}/file-1.pdf)`,
-        image: {
-          sourceUrl: `cdn://room-media/${roomId}/image-1.jpeg`,
-          copyrightNotice: `[Click here](cdn://room-media/${roomId}/file-2.pdf)`
-        }
-      }, targetRoomId);
+      const result = sut.redactContent(
+        {
+          text: `[Click here](cdn://room-media/${roomId}/file-1.pdf)`,
+          image: {
+            sourceUrl: `cdn://room-media/${roomId}/image-1.jpeg`,
+            copyrightNotice: `[Click here](cdn://room-media/${roomId}/file-2.pdf)`
+          }
+        },
+        targetRoomId
+      );
       expect(result).toStrictEqual({
         text: '[Click here]()',
         image: {
@@ -32,13 +35,16 @@ describe('markdown-with-image-info', () => {
     it('leaves accessible resources intact', () => {
       const roomId = '12345';
 
-      const result = sut.redactContent({
-        text: `[Click here](cdn://room-media/${roomId}/file-1.pdf [and here](cdn://media-library/file-2.pdf)`,
-        image: {
-          sourceUrl: `cdn://room-media/${roomId}/image-1.jpeg`,
-          copyrightNotice: `[Click here](cdn://room-media/${roomId}/file-3.pdf)`
-        }
-      }, roomId);
+      const result = sut.redactContent(
+        {
+          text: `[Click here](cdn://room-media/${roomId}/file-1.pdf [and here](cdn://media-library/file-2.pdf)`,
+          image: {
+            sourceUrl: `cdn://room-media/${roomId}/image-1.jpeg`,
+            copyrightNotice: `[Click here](cdn://room-media/${roomId}/file-3.pdf)`
+          }
+        },
+        roomId
+      );
       expect(result).toStrictEqual({
         text: `[Click here](cdn://room-media/${roomId}/file-1.pdf [and here](cdn://media-library/file-2.pdf)`,
         image: {

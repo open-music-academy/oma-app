@@ -2,7 +2,7 @@ import { nanoid } from 'nanoid';
 import Oboe from './instruments/oboe.js';
 import Horn from './instruments/horn.js';
 import Tuba from './instruments/tuba.js';
-import Harp from './instruments/harp.js'; 
+import Harp from './instruments/harp.js';
 import Piano from './instruments/piano.js';
 import Viola from './instruments/viola.js';
 import Flute from './instruments/flute.js';
@@ -28,27 +28,27 @@ import cloneDeep from '../../utils/clone-deep.js';
 import defaultInstrument from './instruments/default-instrument.js';
 
 // section of instrument collections
-const strings = { 
-  violin: Violin, 
-  viola: Viola, 
-  violoncello: Violoncello, 
-  doublebass: DoubleBass, 
+const strings = {
+  violin: Violin,
+  viola: Viola,
+  violoncello: Violoncello,
+  doublebass: DoubleBass,
   guitar: Guitar,
   electricbass: ElectricBass,
-  piano: Piano, 
+  piano: Piano,
   harp: Harp
 };
 
-const winds = { 
-  sopranorecorder: SopranoRecorder, 
-  altorecorder: AltoRecorder, 
-  flute: Flute, 
-  piccoloflute: PiccoloFlute, 
-  oboe: Oboe, 
-  coranglais: CorAnglais, 
-  clarinet: Clarinet, 
-  bassclarinet: BassClarinet, 
-  bassoon: Bassoon, 
+const winds = {
+  sopranorecorder: SopranoRecorder,
+  altorecorder: AltoRecorder,
+  flute: Flute,
+  piccoloflute: PiccoloFlute,
+  oboe: Oboe,
+  coranglais: CorAnglais,
+  clarinet: Clarinet,
+  bassclarinet: BassClarinet,
+  bassoon: Bassoon,
   contrabassoon: ContraBassoon,
   altosaxophone: AltoSaxophone,
   tenorsaxophone: TenorSaxophone
@@ -65,7 +65,7 @@ const other = {
   timpani: Timpani
 };
 
-const collection = { ...strings, ...winds, ... brass, ...other };
+const collection = { ...strings, ...winds, ...brass, ...other };
 
 // section for helper functions
 
@@ -75,7 +75,7 @@ const uniqueById = list => {
     if (!seen.has(item.id)) {
       seen.add(item.id);
       return true;
-    } 
+    }
     return false;
   });
 };
@@ -99,9 +99,7 @@ const getModalSectionObjects = (section, instrumentsSelection) => {
       source = collection;
   }
   return Object.values(source).map(instr => {
-    const content = Array.isArray(instrumentsSelection)
-      ? instrumentsSelection.find(it => it.id === instr.id)
-      : null;
+    const content = Array.isArray(instrumentsSelection) ? instrumentsSelection.find(it => it.id === instr.id) : null;
 
     let name;
     if (content && typeof content.name === 'string' && content.name.trim()) {
@@ -118,14 +116,14 @@ const getModalSectionObjects = (section, instrumentsSelection) => {
 const includesAll = (set, ids) => {
   if (!(set instanceof Set) || !Array.isArray(ids)) {
     return false;
-  };
+  }
   return ids.every(id => set.has(id));
 };
 
 const includesAny = (set, ids) => {
   if (!(set instanceof Set) || !Array.isArray(ids)) {
     return false;
-  };
+  }
   return ids.some(id => set.has(id));
 };
 
@@ -157,15 +155,15 @@ const loadInstrumentsFromNames = names => {
           }
           break;
         }
-      }      
+      }
     });
   }
   // Remove duplicates (first wins)
   const seen = new Set();
   const unique = selection.filter(item => {
-    if (seen.has(item.id)) { 
+    if (seen.has(item.id)) {
       return false;
-    };
+    }
     seen.add(item.id);
     return true;
   });
@@ -175,52 +173,85 @@ const loadInstrumentsFromNames = names => {
 const loadInstrumentsFromIds = (ids, contentList) => {
   if (!Array.isArray(ids) || ids.length === 0) {
     return [];
-  }  
+  }
   const selection = ids
     .filter(id => id && typeof id === 'string')
     .map(id => {
-      const fromContent = Array.isArray(contentList)
-        ? contentList.find(item => item?.id === id)
-        : null;      
+      const fromContent = Array.isArray(contentList) ? contentList.find(item => item?.id === id) : null;
       if (fromContent) {
         return fromContent;
-      };      
-      const fromDefault = Object.values(collection)
-        .find(item => item?.id === id);      
-      return fromDefault && typeof fromDefault === 'object' 
-        ? cloneDeep(fromDefault) 
-        : null;
+      }
+      const fromDefault = Object.values(collection).find(item => item?.id === id);
+      return fromDefault && typeof fromDefault === 'object' ? cloneDeep(fromDefault) : null;
     })
-    .filter(Boolean);  
-  return uniqueById(selection); 
+    .filter(Boolean);
+  return uniqueById(selection);
 };
 
-const getOrchestraSets = { 
-  orch1760: ['oap-default-flute', 'oap-default-oboe', 'oap-default-bassoon', 'oap-default-horn', 'oap-default-violin', 
-    'oap-default-viola', 'oap-default-violoncello', 'oap-default-doublebass'],
-  orch1810: ['oap-default-piccoloflute', 'oap-default-flute', 'oap-default-oboe', 'oap-default-clarinet', 'oap-default-bassoon', 
-    'oap-default-contrabassoon', 'oap-default-horn', 'oap-default-trumpet', 'oap-default-trombone', 'oap-default-timpani', 'oap-default-violin', 
-    'oap-default-viola', 'oap-default-violoncello', 'oap-default-doublebass']
+const getOrchestraSets = {
+  orch1760: [
+    'oap-default-flute',
+    'oap-default-oboe',
+    'oap-default-bassoon',
+    'oap-default-horn',
+    'oap-default-violin',
+    'oap-default-viola',
+    'oap-default-violoncello',
+    'oap-default-doublebass'
+  ],
+  orch1810: [
+    'oap-default-piccoloflute',
+    'oap-default-flute',
+    'oap-default-oboe',
+    'oap-default-clarinet',
+    'oap-default-bassoon',
+    'oap-default-contrabassoon',
+    'oap-default-horn',
+    'oap-default-trumpet',
+    'oap-default-trombone',
+    'oap-default-timpani',
+    'oap-default-violin',
+    'oap-default-viola',
+    'oap-default-violoncello',
+    'oap-default-doublebass'
+  ]
 };
 
-const getChamberSets = { 
+const getChamberSets = {
   string3: ['oap-default-violin', 'oap-default-viola', 'oap-default-violoncello'],
   piano3: ['oap-default-violin', 'oap-default-violoncello', 'oap-default-piano'],
   horn3: ['oap-default-horn', 'oap-default-violin', 'oap-default-piano'],
   piano4: ['oap-default-violin', 'oap-default-viola', 'oap-default-violoncello', 'oap-default-piano'],
   flute4: ['oap-default-flute', 'oap-default-violin', 'oap-default-viola', 'oap-default-violoncello'],
   clarinet5: ['oap-default-clarinet', 'oap-default-violin', 'oap-default-viola', 'oap-default-violoncello'],
-  septett: ['oap-default-clarinet', 'oap-default-horn', 'oap-default-bassoon', 'oap-default-violin', 'oap-default-viola', 'oap-default-violoncello'],
-  octett: ['oap-default-clarinet', 'oap-default-horn', 'oap-default-bassoon', 'oap-default-violin', 'oap-default-viola', 'oap-default-violoncello', 'oap-default-doublebass']
+  septett: [
+    'oap-default-clarinet',
+    'oap-default-horn',
+    'oap-default-bassoon',
+    'oap-default-violin',
+    'oap-default-viola',
+    'oap-default-violoncello'
+  ],
+  octett: [
+    'oap-default-clarinet',
+    'oap-default-horn',
+    'oap-default-bassoon',
+    'oap-default-violin',
+    'oap-default-viola',
+    'oap-default-violoncello',
+    'oap-default-doublebass'
+  ]
 };
 
 const getSets = { ...getOrchestraSets, ...getChamberSets };
 
 const hasTheSameInstruments = (setA, setB) => {
-  return Array.isArray(setA) 
-  && Array.isArray(setB) 
-  && setA.length === setB.length 
-  && setA.every(instr => setB.includes(instr));
+  return (
+    Array.isArray(setA)
+    && Array.isArray(setB)
+    && setA.length === setB.length
+    && setA.every(instr => setB.includes(instr))
+  );
 };
 
 const instrumentsProvider = {

@@ -15,7 +15,17 @@ import FilesUploadViewer from '../shared/files-upload-viewer.jsx';
 
 const ReactDropzone = reactDropzoneNs.default || reactDropzoneNs;
 
-function MediaLibraryFilesDropzone({ dropzoneRef, uploadItems, readOnly, uploadLimit, previewedItemIndex, onPreviewItemClick, onFilesDrop, onEditImageClick, onClear }) {
+function MediaLibraryFilesDropzone({
+  dropzoneRef,
+  uploadItems,
+  readOnly,
+  uploadLimit,
+  previewedItemIndex,
+  onPreviewItemClick,
+  onFilesDrop,
+  onEditImageClick,
+  onClear
+}) {
   const clientConfig = useService(ClientConfig);
   const { t } = useTranslation('mediaLibraryFilesDropzone');
 
@@ -41,12 +51,13 @@ function MediaLibraryFilesDropzone({ dropzoneRef, uploadItems, readOnly, uploadL
     onFilesDrop(allowedFiles);
   };
 
-  const getPreviewAreaClasses = isDragActive => classNames(
-    'MediaLibraryFilesDropzone',
-    { 'MediaLibraryFilesDropzone--error': !!uploadItems.some(item => item.errorMessage) },
-    { 'is-dropping': !readOnly && isDragActive },
-    { 'is-drop-rejected': readOnly && isDragActive }
-  );
+  const getPreviewAreaClasses = isDragActive =>
+    classNames(
+      'MediaLibraryFilesDropzone',
+      { 'MediaLibraryFilesDropzone--error': !!uploadItems.some(item => item.errorMessage) },
+      { 'is-dropping': !readOnly && isDragActive },
+      { 'is-drop-rejected': readOnly && isDragActive }
+    );
 
   return (
     <ReactDropzone ref={dropzoneRef} onDrop={handleFilesDrop} noKeyboard noClick>
@@ -56,7 +67,9 @@ function MediaLibraryFilesDropzone({ dropzoneRef, uploadItems, readOnly, uploadL
             <input {...getInputProps()} hidden />
             {!!uploadItems.length && (
               <div>
-                <div className="MediaLibraryFilesDropzone-title">{t('common:mediaFilesSelectedForUpload', { fileCount: uploadItems.length })}</div>
+                <div className="MediaLibraryFilesDropzone-title">
+                  {t('common:mediaFilesSelectedForUpload', { fileCount: uploadItems.length })}
+                </div>
                 <FilesUploadViewer
                   compact
                   items={uploadItems}
@@ -65,8 +78,8 @@ function MediaLibraryFilesDropzone({ dropzoneRef, uploadItems, readOnly, uploadL
                   previewedItemIndex={previewedItemIndex}
                   onEditItemClick={handleUploadViewerEditItemClick}
                   onItemClick={handleUploadViewerItemClick}
-                  />
-                <div className='MediaLibraryFilesDropzone-clearButton'>
+                />
+                <div className="MediaLibraryFilesDropzone-clearButton">
                   <Button icon={<DeleteIcon />} disabled={readOnly} onClick={onClear}>
                     {t('clearDropzone', { count: uploadItems.count })}
                   </Button>
@@ -76,7 +89,11 @@ function MediaLibraryFilesDropzone({ dropzoneRef, uploadItems, readOnly, uploadL
             {!uploadItems.length && (
               <EmptyState
                 icon={<CloudUploadOutlined />}
-                title={uploadItems.length ? t('common:mediaUploadAlternativeTitle') : t('common:mediaUploadMultipleEmptyStateTitle')}
+                title={
+                  uploadItems.length
+                    ? t('common:mediaUploadAlternativeTitle')
+                    : t('common:mediaUploadMultipleEmptyStateTitle')
+                }
                 subtitle={t('common:mediaUploadMultipleEmptyStateSubtitle')}
                 button={{
                   isDefaultType: true,
@@ -84,22 +101,31 @@ function MediaLibraryFilesDropzone({ dropzoneRef, uploadItems, readOnly, uploadL
                   subtext: (
                     <Fragment>
                       {!uploadLimit && t('common:noUploadLimitInfo')}
-                      {!!uploadLimit && t('common:uploadLimitInfo', { limit: prettyBytes(uploadLimit.sizeInBytes), maxFiles: uploadLimit.fileCount })}
+                      {!!uploadLimit
+                        && t('common:uploadLimitInfo', {
+                          limit: prettyBytes(uploadLimit.sizeInBytes),
+                          maxFiles: uploadLimit.fileCount
+                        })}
                       {!!uploadLimit && !!clientConfig.adminEmailAddress && (
                         <Fragment>
                           <br />
                           <Trans
                             t={t}
                             i18nKey="common:uploadLimitAdminContactInfo"
-                            components={[<a key="email-link" href={`mailto:${encodeURIComponent(clientConfig.adminEmailAddress)}`} />]}
-                            />
+                            components={[
+                              <a
+                                key="email-link"
+                                href={`mailto:${encodeURIComponent(clientConfig.adminEmailAddress)}`}
+                              />
+                            ]}
+                          />
                         </Fragment>
                       )}
                     </Fragment>
                   ),
                   onClick: handleUploadButtonClick
                 }}
-                />
+              />
             )}
           </div>
         </div>
@@ -112,19 +138,21 @@ MediaLibraryFilesDropzone.propTypes = {
   dropzoneRef: PropTypes.shape({
     current: PropTypes.object
   }).isRequired,
-  uploadItems: PropTypes.arrayOf(PropTypes.shape({
-    file: PropTypes.object.isRequired,
-    isEditable: PropTypes.bool.isRequired,
-    status: PropTypes.oneOf(Object.values(FILE_UPLOAD_STATUS)),
-    errorMessage: PropTypes.string
-  })).isRequired,
+  uploadItems: PropTypes.arrayOf(
+    PropTypes.shape({
+      file: PropTypes.object.isRequired,
+      isEditable: PropTypes.bool.isRequired,
+      status: PropTypes.oneOf(Object.values(FILE_UPLOAD_STATUS)),
+      errorMessage: PropTypes.string
+    })
+  ).isRequired,
   readOnly: PropTypes.bool,
   previewedItemIndex: PropTypes.number,
   uploadLimit: PropTypes.shape({
     sizeInBytes: PropTypes.number,
     fileCount: PropTypes.number
   }),
-  onPreviewItemClick:PropTypes.func,
+  onPreviewItemClick: PropTypes.func,
   onFilesDrop: PropTypes.func.isRequired,
   onEditImageClick: PropTypes.func.isRequired,
   onClear: PropTypes.func

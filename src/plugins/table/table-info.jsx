@@ -44,7 +44,9 @@ class TableInfo {
     return {
       rowCount: DEFAULT_TABLE_ROW_COUNT,
       columnCount: DEFAULT_TABLE_COLUMN_COUNT,
-      cells: createTableCellsFlat(DEFAULT_TABLE_ROW_COUNT, DEFAULT_TABLE_COLUMN_COUNT, (rowIndex, columnIndex) => createEmptyCell(rowIndex, columnIndex)),
+      cells: createTableCellsFlat(DEFAULT_TABLE_ROW_COUNT, DEFAULT_TABLE_COLUMN_COUNT, (rowIndex, columnIndex) =>
+        createEmptyCell(rowIndex, columnIndex)
+      ),
       columnDistribution: COLUMN_DISTRIBUTION.automatic,
       width: 100
     };
@@ -54,17 +56,34 @@ class TableInfo {
     const schema = joi.object({
       rowCount: joi.number().min(1).required(),
       columnCount: joi.number().min(1).required(),
-      cells: joi.array().items(joi.object({
-        rowIndex: joi.number().min(0).required(),
-        columnIndex: joi.number().min(0).required(),
-        rowSpan: joi.number().min(1).required(),
-        columnSpan: joi.number().min(1).required(),
-        cellType: joi.string().valid(...Object.values(CELL_TYPE)).required(),
-        text: joi.string().allow('').required(),
-        verticalAlignment: joi.string().valid(...Object.values(VERTICAL_ALIGNMENT)).required(),
-        horizontalAlignment: joi.string().valid(...Object.values(HORIZONTAL_ALIGNMENT)).required()
-      })).required(),
-      columnDistribution: joi.string().valid(...Object.values(COLUMN_DISTRIBUTION)).required(),
+      cells: joi
+        .array()
+        .items(
+          joi.object({
+            rowIndex: joi.number().min(0).required(),
+            columnIndex: joi.number().min(0).required(),
+            rowSpan: joi.number().min(1).required(),
+            columnSpan: joi.number().min(1).required(),
+            cellType: joi
+              .string()
+              .valid(...Object.values(CELL_TYPE))
+              .required(),
+            text: joi.string().allow('').required(),
+            verticalAlignment: joi
+              .string()
+              .valid(...Object.values(VERTICAL_ALIGNMENT))
+              .required(),
+            horizontalAlignment: joi
+              .string()
+              .valid(...Object.values(HORIZONTAL_ALIGNMENT))
+              .required()
+          })
+        )
+        .required(),
+      columnDistribution: joi
+        .string()
+        .valid(...Object.values(COLUMN_DISTRIBUTION))
+        .required(),
       width: joi.number().min(0).max(100).required()
     });
 
@@ -79,10 +98,7 @@ class TableInfo {
     const redactedContent = cloneDeep(content);
 
     for (const cell of redactedContent.cells) {
-      cell.text = this.gfm.redactCdnResources(
-        cell.text,
-        url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
-      );
+      cell.text = this.gfm.redactCdnResources(cell.text, url => (couldAccessUrlFromRoom(url, targetRoomId) ? url : ''));
     }
 
     return redactedContent;

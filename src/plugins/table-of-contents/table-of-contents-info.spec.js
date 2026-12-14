@@ -11,27 +11,36 @@ describe('table-of-contents-info', () => {
 
   describe('redactContent', () => {
     it('redacts room-media resources from different rooms', () => {
-      const result = sut.redactContent({
-        text: '![Some image](cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png)'
-      }, 'rebhjf4MLq7yjeoCnYfn7E');
+      const result = sut.redactContent(
+        {
+          text: '![Some image](cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png)'
+        },
+        'rebhjf4MLq7yjeoCnYfn7E'
+      );
       expect(result).toStrictEqual({
         text: '![Some image]()'
       });
     });
 
     it('leaves room-media resources from the same room intact', () => {
-      const result = sut.redactContent({
-        text: '![Some image](cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png)'
-      }, '63cHjt3BAhGnNxzJGrTsN1');
+      const result = sut.redactContent(
+        {
+          text: '![Some image](cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png)'
+        },
+        '63cHjt3BAhGnNxzJGrTsN1'
+      );
       expect(result).toStrictEqual({
         text: '![Some image](cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png)'
       });
     });
 
     it('leaves non room-media resources intact', () => {
-      const result = sut.redactContent({
-        text: '![Some image](cdn://media-library/some-image.png)'
-      }, 'rebhjf4MLq7yjeoCnYfn7E');
+      const result = sut.redactContent(
+        {
+          text: '![Some image](cdn://media-library/some-image.png)'
+        },
+        'rebhjf4MLq7yjeoCnYfn7E'
+      );
       expect(result).toStrictEqual({
         text: '![Some image](cdn://media-library/some-image.png)'
       });

@@ -3,9 +3,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 
 function SiteLogo({ inverted }) {
-  return (
-    <div className={classNames('SiteLogo', { 'SiteLogo--inverted': inverted })}>Open Music Academy</div>
-  );
+  return <div className={classNames('SiteLogo', { 'SiteLogo--inverted': inverted })}>Open Music Academy</div>;
 }
 
 SiteLogo.propTypes = {

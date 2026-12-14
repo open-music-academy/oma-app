@@ -85,18 +85,18 @@ function ItemPanel({
       return null;
     }
     return (
-      <div className='ItemPanel-actionButtons'>
+      <div className="ItemPanel-actionButtons">
         {actionButtons.map(actionButton => (
           <div key={actionButton.key} onClick={event => handleActionButtonWrapperClick(event, actionButton)}>
             <Tooltip title={actionButton.title}>
               <Button
-                type='text'
-                size='small'
+                type="text"
+                size="small"
                 icon={actionButton.icon}
                 disabled={actionButton.disabled}
                 className={classNames('u-action-button', { 'u-danger-action-button': actionButton.danger })}
                 onClick={event => handleActionButtonClick(event, actionButton)}
-                />
+              />
             </Tooltip>
           </div>
         ))}
@@ -113,11 +113,13 @@ function ItemPanel({
 
     return (
       <div
-        className='ItemPanel-header'
+        className="ItemPanel-header"
         {...dragHandleProps}
         style={{ display: 'flex', alignItems: 'center', marginLeft: '0.5rem', height: '32px', gap: '0.5rem' }}
-        >
-        <span><strong>{t(elemType)}:</strong> {displayName}</span>
+      >
+        <span>
+          <strong>{t(elemType)}:</strong> {displayName}
+        </span>
         {!!isQuestion && (
           <span style={{ color: '#666' }}>
             | <strong>{t('answers')}:</strong> {answersText}
@@ -134,12 +136,12 @@ function ItemPanel({
 
   return (
     <Collapse
-      collapsible='icon'
+      collapsible="icon"
       className={classNames('ItemPanel', { 'is-dragged': isDragged, 'is-other-dragged': isOtherDragged })}
       defaultActiveKey={defaultExpanded ? ['panel'] : null}
-      >
-      <Collapse.Panel key='panel' header={renderHeader()} extra={renderActionButtons()}>
-        <div className='ItemPanel-contentWrapper'>{children}</div>
+    >
+      <Collapse.Panel key="panel" header={renderHeader()} extra={renderActionButtons()}>
+        <div className="ItemPanel-contentWrapper">{children}</div>
       </Collapse.Panel>
     </Collapse>
   );

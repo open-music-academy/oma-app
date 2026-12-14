@@ -19,12 +19,7 @@ import {
   searchPage,
   userProfilePage
 } from './page-resolver-primary-pages.js';
-import {
-  adminPage,
-  batchesPage,
-  contentManagementPage,
-  statisticsPage
-} from './page-resolver-secondary-pages.js';
+import { adminPage, batchesPage, contentManagementPage, statisticsPage } from './page-resolver-secondary-pages.js';
 
 const pageImporters = {
   [PAGE_NAME.room]: async () => await Promise.resolve(roomPage),
@@ -50,7 +45,7 @@ const pageImporters = {
   [PAGE_NAME.browserNotSupported]: async () => await Promise.resolve(browserNotSupportedPage),
   [PAGE_NAME.comparison]: async () => (await import('../components/pages/comparison.jsx')).default,
   [PAGE_NAME.connectExternalAccount]: async () => await Promise.resolve(connectExternalAccountPage),
-  [PAGE_NAME.roomMembershipConfirmation]: async () => await Promise.resolve(roomMembershipConfirmationPage),
+  [PAGE_NAME.roomMembershipConfirmation]: async () => await Promise.resolve(roomMembershipConfirmationPage)
 };
 
 export default class PageResolver {

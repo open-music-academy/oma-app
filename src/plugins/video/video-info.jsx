@@ -55,10 +55,15 @@ class VideoInfo {
       sourceUrl: joi.string().allow('').required(),
       copyrightNotice: joi.string().allow('').required(),
       width: joi.number().min(0).max(100).required(),
-      aspectRatio: joi.string().valid(...Object.values(MEDIA_ASPECT_RATIO)).required(),
-      posterImage: joi.object({
-        sourceUrl: joi.string().allow('').required()
-      }).required(),
+      aspectRatio: joi
+        .string()
+        .valid(...Object.values(MEDIA_ASPECT_RATIO))
+        .required(),
+      posterImage: joi
+        .object({
+          sourceUrl: joi.string().allow('').required()
+        })
+        .required(),
       playbackRange: joi.array().items(joi.number().min(0).max(1)).required(),
       initialVolume: joi.number().min(0).max(1).required()
     });
@@ -73,9 +78,8 @@ class VideoInfo {
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
 
-    redactedContent.copyrightNotice = this.gfm.redactCdnResources(
-      redactedContent.copyrightNotice,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.copyrightNotice = this.gfm.redactCdnResources(redactedContent.copyrightNotice, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
     if (!couldAccessUrlFromRoom(redactedContent.sourceUrl, targetRoomId)) {

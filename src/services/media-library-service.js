@@ -81,7 +81,9 @@ class MediaLibraryService {
     const userMap = new Map();
     const usageMap = new Map();
     const mediaLibraryUrlPrefix = `${CDN_URL_PREFIX}${getMediaLibraryPath()}/`;
-    const emptyUsageMapEntry = Object.fromEntries(MEDIA_USAGE_KEYS.filter(key => key !== MEDIA_USAGE_KEY.X).map(key => [key, false]));
+    const emptyUsageMapEntry = Object.fromEntries(
+      MEDIA_USAGE_KEYS.filter(key => key !== MEDIA_USAGE_KEY.X).map(key => [key, false])
+    );
 
     const addToUserMap = users => {
       for (const user of users) {
@@ -133,31 +135,43 @@ class MediaLibraryService {
     };
 
     const [items] = await Promise.all([
-      fromTrash ? this.mediaTrashItemStore.getAllMediaTrashItems() : this.mediaLibraryItemStore.getAllMediaLibraryItems(),
+      fromTrash
+        ? this.mediaTrashItemStore.getAllMediaTrashItems()
+        : this.mediaLibraryItemStore.getAllMediaLibraryItems(),
       this.userStore.getAllUserIdsAndDisplayNames().then(addToUserMap),
-      this.documentStore.getAllCdnResourcesReferencedFromNonArchivedDocuments().then(url => addToUsageMap(url, MEDIA_USAGE_KEY.D)),
-      this.documentStore.getAllTrackedCdnResourcesReferencedFromNonArchivedDocuments().then(url => addToUsageMap(url, MEDIA_USAGE_KEY.H)),
-      this.documentStore.getAllTrackedCdnResourcesReferencedFromArchivedDocuments().then(url => addToUsageMap(url, MEDIA_USAGE_KEY.A)),
-      this.documentStore.getAllTrackedCdnResourcesReferencedFromRoomDocuments().then(url => addToUsageMap(url, MEDIA_USAGE_KEY.R)),
-      this.documentCategoryStore.getAllCdnResourcesReferencedFromDocumentCategories().then(url => addToUsageMap(url, MEDIA_USAGE_KEY.C)),
+      this.documentStore
+        .getAllCdnResourcesReferencedFromNonArchivedDocuments()
+        .then(url => addToUsageMap(url, MEDIA_USAGE_KEY.D)),
+      this.documentStore
+        .getAllTrackedCdnResourcesReferencedFromNonArchivedDocuments()
+        .then(url => addToUsageMap(url, MEDIA_USAGE_KEY.H)),
+      this.documentStore
+        .getAllTrackedCdnResourcesReferencedFromArchivedDocuments()
+        .then(url => addToUsageMap(url, MEDIA_USAGE_KEY.A)),
+      this.documentStore
+        .getAllTrackedCdnResourcesReferencedFromRoomDocuments()
+        .then(url => addToUsageMap(url, MEDIA_USAGE_KEY.R)),
+      this.documentCategoryStore
+        .getAllCdnResourcesReferencedFromDocumentCategories()
+        .then(url => addToUsageMap(url, MEDIA_USAGE_KEY.C)),
       this.userStore.getAllCdnResourcesReferencedFromUsers().then(url => addToUsageMap(url, MEDIA_USAGE_KEY.U)),
       this.roomStore.getAllCdnResourcesReferencedFromRoomsMetadata().then(url => addToUsageMap(url, MEDIA_USAGE_KEY.R)),
-      this.settingStore.getAllCdnResourcesReferencedFromSettings().then(url => addToUsageMap(url, MEDIA_USAGE_KEY.S)),
+      this.settingStore.getAllCdnResourcesReferencedFromSettings().then(url => addToUsageMap(url, MEDIA_USAGE_KEY.S))
     ]);
 
     return fromTrash
       ? items.map(item => ({
-        key: item._id,
-        mediaLibraryItem: mapMediaLibraryItem(item.originalItem),
-        mediaTrashItem: mapMediaTrashItem(item),
-        usage: this._getMediaLibraryItemResourceUsage(item.originalItem, usageMap)
-      }))
+          key: item._id,
+          mediaLibraryItem: mapMediaLibraryItem(item.originalItem),
+          mediaTrashItem: mapMediaTrashItem(item),
+          usage: this._getMediaLibraryItemResourceUsage(item.originalItem, usageMap)
+        }))
       : items.map(item => ({
-        key: item._id,
-        mediaLibraryItem: mapMediaLibraryItem(item),
-        mediaTrashItem: null,
-        usage: this._getMediaLibraryItemResourceUsage(item, usageMap)
-      }));
+          key: item._id,
+          mediaLibraryItem: mapMediaLibraryItem(item),
+          mediaTrashItem: null,
+          usage: this._getMediaLibraryItemResourceUsage(item, usageMap)
+        }));
   }
 
   async getMediaLibraryItemUsageByName({ mediaLibraryItemName }) {
@@ -168,15 +182,10 @@ class MediaLibraryService {
     const storagePath = urlUtils.concatParts(getMediaLibraryPath(), mediaLibraryItemName);
     const cdnResourceName = `${CDN_URL_PREFIX}${storagePath}`;
 
-    const [
-      affectedFirstDocumentRevisions,
-      documentCategories,
-      users,
-      rooms,
-      settings
-    ]
-    = await Promise.all([
-      this.documentRevisionStore.getFirstAffectedDocumentRevisionsPerDocumentByReferencedCdnResourceName(cdnResourceName),
+    const [affectedFirstDocumentRevisions, documentCategories, users, rooms, settings] = await Promise.all([
+      this.documentRevisionStore.getFirstAffectedDocumentRevisionsPerDocumentByReferencedCdnResourceName(
+        cdnResourceName
+      ),
       this.documentCategoryStore.getAllDocumentCategoriesByReferencedCdnResourceName(cdnResourceName),
       this.userStore.getAllUsersByReferencedCdnResourceName(cdnResourceName),
       this.roomStore.getAllRoomsByReferencedCdnResourceName(cdnResourceName),
@@ -203,7 +212,7 @@ class MediaLibraryService {
       if (revision.roomId) {
         affectedRoomIds.add(revision.roomId);
         affectedRoomDocumentIds.add(revision.documentId);
-      } else{
+      } else {
         affectedPublicDocumentIds.add(revision.documentId);
         if (revision.isDocumentArchived) {
           archivedDocumentsWithHistory.push(resultDoc);
@@ -254,11 +263,15 @@ class MediaLibraryService {
       textAndResourceTypeQueryConditions.push({ resourceType: { $in: resourceTypes } });
     }
 
-    const mediaLibraryItems = await this.mediaLibraryItemStore.getMediaLibraryItemsWithSearchTokensByConditions(textAndResourceTypeQueryConditions);
+    const mediaLibraryItems = await this.mediaLibraryItemStore.getMediaLibraryItemsWithSearchTokensByConditions(
+      textAndResourceTypeQueryConditions
+    );
 
     const itemsWithRelevance = mediaLibraryItems
       .map(item => {
-        const exactTokenMatchCount = item.searchTokens.filter(searchToken => textQuery.positiveTokens.has(searchToken.toLowerCase())).length;
+        const exactTokenMatchCount = item.searchTokens.filter(searchToken =>
+          textQuery.positiveTokens.has(searchToken.toLowerCase())
+        ).length;
         delete item.searchTokens;
         return { ...item, relevance: exactTokenMatchCount };
       })
@@ -342,7 +355,8 @@ class MediaLibraryService {
   }
 
   async deleteMediaLibraryItem({ mediaLibraryItemId, user }) {
-    const oldMediaLibraryItem = await this.mediaLibraryItemStore.getMediaLibraryItemWithSearchTokensById(mediaLibraryItemId);
+    const oldMediaLibraryItem =
+      await this.mediaLibraryItemStore.getMediaLibraryItemWithSearchTokensById(mediaLibraryItemId);
     if (oldMediaLibraryItem) {
       const now = new Date();
       const newMediaTrashItemId = uniqueId.create();
@@ -371,7 +385,10 @@ class MediaLibraryService {
       try {
         await this.cdn.moveObject(oldStoragePath, newStoragePath);
       } catch (error) {
-        logger.error(`Error moving ${oldStoragePath} to ${newStoragePath} while deleting media library item with ID ${mediaLibraryItemId}`, error);
+        logger.error(
+          `Error moving ${oldStoragePath} to ${newStoragePath} while deleting media library item with ID ${mediaLibraryItemId}`,
+          error
+        );
       }
     }
   }
@@ -399,7 +416,10 @@ class MediaLibraryService {
       try {
         await this.cdn.moveObject(oldStoragePath, newStoragePath);
       } catch (error) {
-        logger.error(`Error moving ${oldStoragePath} to ${newStoragePath} while restoring media trash item with ID ${mediaTrashItemId}`, error);
+        logger.error(
+          `Error moving ${oldStoragePath} to ${newStoragePath} while restoring media trash item with ID ${mediaTrashItemId}`,
+          error
+        );
       }
     }
   }

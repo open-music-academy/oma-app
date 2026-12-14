@@ -116,7 +116,9 @@ test.describe('Smoke: pages for an administrator', () => {
   test('content management page lists documents', async ({ page }) => {
     await page.goto('/content-management');
     await expect(page.getByText('Content management').first()).toBeVisible();
-    await page.getByRole('textbox', { name: 'Filter by document title or contributor display name' }).fill('E2E Basics of Harmony');
+    await page
+      .getByRole('textbox', { name: 'Filter by document title or contributor display name' })
+      .fill('E2E Basics of Harmony');
     await expect(page.getByRole('link', { name: 'E2E Basics of Harmony' })).toBeVisible();
   });
 
@@ -128,7 +130,9 @@ test.describe('Smoke: pages for an administrator', () => {
   test('archived document is shown with the archive notice', async ({ page }) => {
     await page.goto(docUrl(documents.archived));
     await expect(page).toHaveURL(new RegExp(docUrl(documents.archived)));
-    await expect(page.getByText('This document is archived and accessible only by users with admin or maintainer role')).toBeVisible();
+    await expect(
+      page.getByText('This document is archived and accessible only by users with admin or maintainer role')
+    ).toBeVisible();
     await expect(page.getByRole('button', { name: 'Unarchive' })).toBeVisible();
   });
 

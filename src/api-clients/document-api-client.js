@@ -9,84 +9,50 @@ class DocumentApiClient {
 
   getDocument(documentId) {
     return this.httpClient
-      .get(
-        `/api/v1/docs/${encodeURIComponent(documentId)}`,
-        { responseType: 'json' }
-      )
+      .get(`/api/v1/docs/${encodeURIComponent(documentId)}`, { responseType: 'json' })
       .then(res => res.data);
   }
 
   getSearchableDocumentsTitles({ query }) {
     return this.httpClient
-      .get(
-        `/api/v1/docs/titles?query=${encodeURIComponent(query || '')}`,
-        { responseType: 'json' }
-      )
+      .get(`/api/v1/docs/titles?query=${encodeURIComponent(query || '')}`, { responseType: 'json' })
       .then(res => res.data);
   }
 
   getHomepageDocuments() {
-    return this.httpClient
-      .get(
-        '/api/v1/docs/homepage',
-        { responseType: 'json' }
-      )
-      .then(res => res.data);
+    return this.httpClient.get('/api/v1/docs/homepage', { responseType: 'json' }).then(res => res.data);
   }
 
   getContentManagementDocuments() {
-    return this.httpClient
-      .get(
-        '/api/v1/docs/content-management',
-        { responseType: 'json' }
-      )
-      .then(res => res.data);
+    return this.httpClient.get('/api/v1/docs/content-management', { responseType: 'json' }).then(res => res.data);
   }
 
   getStatisticsDocuments() {
-    return this.httpClient
-      .get(
-        '/api/v1/docs/statistics',
-        { responseType: 'json' }
-      )
-      .then(res => res.data);
+    return this.httpClient.get('/api/v1/docs/statistics', { responseType: 'json' }).then(res => res.data);
   }
 
   getDocumentRevisions(documentId) {
     return this.httpClient
-      .get(
-        `/api/v1/docs/${encodeURIComponent(documentId)}/revisions`,
-        { responseType: 'json' }
-      )
+      .get(`/api/v1/docs/${encodeURIComponent(documentId)}/revisions`, { responseType: 'json' })
       .then(res => res.data);
   }
 
   getDocumentTagSuggestions(tagsSuggestionQuery) {
     return this.httpClient
-      .get(
-        `/api/v1/docs/tags/${encodeURIComponent(tagsSuggestionQuery)}`,
-        { responseType: 'json' }
-      )
+      .get(`/api/v1/docs/tags/${encodeURIComponent(tagsSuggestionQuery)}`, { responseType: 'json' })
       .then(res => res.data);
   }
 
   getPublicNonArchivedDocumentsByContributingUser({ userId, createdOnly = false }) {
     return this.httpClient
-      .get(
-        `/api/v1/docs/users/${encodeURIComponent(userId)}?createdOnly=${encodeURIComponent(createdOnly)}`,
-        { responseType: 'json' }
-      )
+      .get(`/api/v1/docs/users/${encodeURIComponent(userId)}?createdOnly=${encodeURIComponent(createdOnly)}`, {
+        responseType: 'json'
+      })
       .then(res => res.data);
   }
 
   createDocument(data) {
-    return this.httpClient
-      .post(
-        '/api/v1/docs',
-        data,
-        { responseType: 'json' }
-      )
-      .then(res => res.data);
+    return this.httpClient.post('/api/v1/docs', data, { responseType: 'json' }).then(res => res.data);
   }
 
   updateDocumentMetadata({ documentId, metadata, revisionCreatedBecause = '' }) {
@@ -101,11 +67,7 @@ class DocumentApiClient {
 
   publishDocument({ documentId, metadata }) {
     return this.httpClient
-      .patch(
-        `/api/v1/docs/${encodeURIComponent(documentId)}/publish`,
-        { metadata },
-        { responseType: 'json' }
-      )
+      .patch(`/api/v1/docs/${encodeURIComponent(documentId)}/publish`, { metadata }, { responseType: 'json' })
       .then(res => res.data);
   }
 
@@ -131,31 +93,25 @@ class DocumentApiClient {
 
   hardDeleteSection({ documentId, sectionKey, sectionRevision, reason, deleteAllRevisions }) {
     return this.httpClient
-      .delete(
-        '/api/v1/docs/sections',
-        {
-          data: {
-            documentId,
-            sectionKey,
-            sectionRevision,
-            reason,
-            deleteAllRevisions: !!deleteAllRevisions
-          },
-          responseType: 'json'
-        }
-      )
+      .delete('/api/v1/docs/sections', {
+        data: {
+          documentId,
+          sectionKey,
+          sectionRevision,
+          reason,
+          deleteAllRevisions: !!deleteAllRevisions
+        },
+        responseType: 'json'
+      })
       .then(res => res.data);
   }
 
   hardDeletePrivateDocument(documentId) {
     return this.httpClient
-      .delete(
-        '/api/v1/docs',
-        {
-          data: { documentId },
-          responseType: 'json'
-        }
-      )
+      .delete('/api/v1/docs', {
+        data: { documentId },
+        responseType: 'json'
+      })
       .then(res => res.data);
   }
 }

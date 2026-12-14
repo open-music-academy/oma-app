@@ -23,7 +23,12 @@ import ClientDataMappingService from '../services/client-data-mapping-service.js
 import RequestLimitRecordService from '../services/request-limit-record-service.js';
 import PasswordResetRequestService from '../services/password-reset-request-service.js';
 import { validateBody, validateParams, validateQuery } from '../domain/validation-middleware.js';
-import { ANTI_BRUTE_FORCE_MAX_REQUESTS, ANTI_BRUTE_FORCE_EXPIRES_IN_MS, SAVE_USER_RESULT, ERROR_CODES } from '../domain/constants.js';
+import {
+  ANTI_BRUTE_FORCE_MAX_REQUESTS,
+  ANTI_BRUTE_FORCE_EXPIRES_IN_MS,
+  SAVE_USER_RESULT,
+  ERROR_CODES
+} from '../domain/constants.js';
 import {
   postUserRegistrationRequestBodySchema,
   postUserRegistrationCompletionBodySchema,
@@ -98,36 +103,43 @@ class UserController {
       service: this.requestLimitRecordService
     };
 
-    this.localStrategy = new LocalStrategy({
-      usernameField: 'email',
-      passwordField: 'password'
-    }, (email, password, cb) => {
-      this.userService.findConfirmedActiveUserByEmailAndPassword({ email, password, throwIfLocked: true })
-        .then(user => cb(null, user || false))
-        .catch(err => cb(err));
-    });
-
-    this.samlStrategy = new MultiSamlStrategy({
-      getSamlOptions: (req, done) => {
-        const { redirect } = req.query;
-        const provider = this.getProviderForRequest(req);
-        const { origin } = requestUtils.getHostInfo(req);
-        done(null, {
-          providerName: this.serverConfig.appName,
-          issuer: `${origin}/saml-auth/id/${provider.key}`,
-          entryPoint: provider.resolvedMetadata.entryPoint,
-          cert: provider.resolvedMetadata.certificates,
-          callbackUrl: urlUtils.concatParts(origin, routes.getSamlAuthLoginCallbackPath(provider.key)),
-          decryptionPvk: this.serverConfig.samlAuth.decryption.pvk,
-          wantAssertionsSigned: false,
-          forceAuthn: true,
-          identifierFormat: 'urn:oasis:names:tc:SAML:2.0:nameid-format:persistent',
-          additionalParams: {
-            RelayState: redirect || ''
-          }
-        });
+    this.localStrategy = new LocalStrategy(
+      {
+        usernameField: 'email',
+        passwordField: 'password'
+      },
+      (email, password, cb) => {
+        this.userService
+          .findConfirmedActiveUserByEmailAndPassword({ email, password, throwIfLocked: true })
+          .then(user => cb(null, user || false))
+          .catch(err => cb(err));
       }
-    }, (profile, done) => done(null, { ...profile }));
+    );
+
+    this.samlStrategy = new MultiSamlStrategy(
+      {
+        getSamlOptions: (req, done) => {
+          const { redirect } = req.query;
+          const provider = this.getProviderForRequest(req);
+          const { origin } = requestUtils.getHostInfo(req);
+          done(null, {
+            providerName: this.serverConfig.appName,
+            issuer: `${origin}/saml-auth/id/${provider.key}`,
+            entryPoint: provider.resolvedMetadata.entryPoint,
+            cert: provider.resolvedMetadata.certificates,
+            callbackUrl: urlUtils.concatParts(origin, routes.getSamlAuthLoginCallbackPath(provider.key)),
+            decryptionPvk: this.serverConfig.samlAuth.decryption.pvk,
+            wantAssertionsSigned: false,
+            forceAuthn: true,
+            identifierFormat: 'urn:oasis:names:tc:SAML:2.0:nameid-format:persistent',
+            additionalParams: {
+              RelayState: redirect || ''
+            }
+          });
+        }
+      },
+      (profile, done) => done(null, { ...profile })
+    );
 
     passport.use('local', this.localStrategy);
     passport.use('saml', this.samlStrategy);
@@ -175,7 +187,8 @@ class UserController {
       return res.redirect(routes.getDefaultLoginRedirectUrl());
     }
 
-    const samlIdentityProviders = this.samlConfigService.getIdentityProviders()
+    const samlIdentityProviders = this.samlConfigService
+      .getIdentityProviders()
       .map(provider => this.clientDataMappingService.mapSamlIdentityProvider(provider));
 
     const initialState = { samlIdentityProviders };
@@ -184,9 +197,10 @@ class UserController {
 
   async handleGetLogoutPage(req, res) {
     if (req.isAuthenticated()) {
-      const logout = () => new Promise((resolve, reject) => {
-        req.logout(err => err ? reject(err) : resolve());
-      });
+      const logout = () =>
+        new Promise((resolve, reject) => {
+          req.logout(err => (err ? reject(err) : resolve()));
+        });
 
       await logout();
       res.clearCookie(this.serverConfig.sessionCookieName);
@@ -219,10 +233,18 @@ class UserController {
       throw new NotFound();
     }
 
-    const contactRequest = viewingUser ? await this.contactRequestService.getContactRequestFromUserToUser({ fromUserId: viewingUser._id, toUserId: userId }) : null;
+    const contactRequest = viewingUser
+      ? await this.contactRequestService.getContactRequestFromUserToUser({
+          fromUserId: viewingUser._id,
+          toUserId: userId
+        })
+      : null;
     const mappedViewedUser = this.clientDataMappingService.mapWebsitePublicUser({ viewedUser, viewingUser });
 
-    return this.pageRenderer.sendPage(req, res, PAGE_NAME.userProfile, { user: mappedViewedUser, contactRequestSentOn: contactRequest?.createdOn.toISOString() || '' });
+    return this.pageRenderer.sendPage(req, res, PAGE_NAME.userProfile, {
+      user: mappedViewedUser,
+      contactRequestSentOn: contactRequest?.createdOn.toISOString() || ''
+    });
   }
 
   async handleGetUsers(req, res) {
@@ -236,7 +258,9 @@ class UserController {
     const viewingUser = req.user;
 
     const users = await this.userService.getActiveUsersBySearch({ query, limit: 10 });
-    const mappedUsers = users.map(viewedUser => this.clientDataMappingService.mapWebsitePublicUser({ viewedUser, viewingUser }));
+    const mappedUsers = users.map(viewedUser =>
+      this.clientDataMappingService.mapWebsitePublicUser({ viewedUser, viewingUser })
+    );
     res.send({ users: mappedUsers });
   }
 
@@ -258,7 +282,11 @@ class UserController {
     const { result, user } = await this.userService.createUser({ email, password, displayName });
 
     if (result === SAVE_USER_RESULT.success) {
-      await this.mailService.sendRegistrationVerificationEmail({ email, displayName, verificationCode: user.verificationCode });
+      await this.mailService.sendRegistrationVerificationEmail({
+        email,
+        displayName,
+        verificationCode: user.verificationCode
+      });
     }
 
     res.status(201).send({ result, user: user ? this.clientDataMappingService.mapWebsiteUser(user) : null });
@@ -284,7 +312,7 @@ class UserController {
 
     const updatedUser = await this.userService.recordUserLogIn(user._id);
     await new Promise((resolve, reject) => {
-      req.login(updatedUser, err => err ? reject(err) : resolve());
+      req.login(updatedUser, err => (err ? reject(err) : resolve()));
     });
 
     res.status(201).send({
@@ -305,7 +333,13 @@ class UserController {
   async handlePostUserProfile(req, res) {
     const userId = req.user._id;
     const { displayName, organization, profileOverview, shortDescription } = req.body;
-    const updatedUser = await this.userService.updateUserProfile({ userId, displayName, organization, profileOverview, shortDescription });
+    const updatedUser = await this.userService.updateUserProfile({
+      userId,
+      displayName,
+      organization,
+      profileOverview,
+      shortDescription
+    });
 
     if (!updatedUser) {
       throw new NotFound();
@@ -317,7 +351,11 @@ class UserController {
   async handlePostUserNotificationSettings(req, res) {
     const userId = req.user._id;
     const { emailNotificationFrequency, allowContactRequestEmails } = req.body;
-    const updatedUser = await this.userService.updateUserNotificationSettings({ userId, emailNotificationFrequency, allowContactRequestEmails });
+    const updatedUser = await this.userService.updateUserNotificationSettings({
+      userId,
+      emailNotificationFrequency,
+      allowContactRequestEmails
+    });
 
     if (!updatedUser) {
       throw new NotFound();
@@ -351,7 +389,7 @@ class UserController {
       }
 
       await new Promise((resolve, reject) => {
-        req.login(updatedUser, err => err ? reject(err) : resolve());
+        req.login(updatedUser, err => (err ? reject(err) : resolve()));
       });
 
       return res.status(201).send({
@@ -399,7 +437,7 @@ class UserController {
 
     const updatedUser = await this.userService.recordUserLogIn(user._id);
     await new Promise((resolve, reject) => {
-      req.login(updatedUser, err => err ? reject(err) : resolve());
+      req.login(updatedUser, err => (err ? reject(err) : resolve()));
     });
 
     res.status(201).send({
@@ -508,7 +546,11 @@ class UserController {
     }
 
     try {
-      createdContactRequest = await this.contactRequestService.createContactRequest({ fromUserId: user._id, toUserId, contactEmailAddress });
+      createdContactRequest = await this.contactRequestService.createContactRequest({
+        fromUserId: user._id,
+        toUserId,
+        contactEmailAddress
+      });
     } catch (error) {
       throw new BadRequest(error.message);
     }
@@ -539,9 +581,14 @@ class UserController {
       '/saml-auth/metadata/:idpKey',
       (req, res, next) => this.setIdpKeyFromRequestParam('idpKey', req, res, next),
       (req, res, next) => {
-        this.samlStrategy.generateServiceProviderMetadata(req, this.serverConfig.samlAuth.decryption.cert, null, (err, metadata) => {
-          return err ? next(err) : res.set('content-type', 'text/xml').send(metadata);
-        });
+        this.samlStrategy.generateServiceProviderMetadata(
+          req,
+          this.serverConfig.samlAuth.decryption.cert,
+          null,
+          (err, metadata) => {
+            return err ? next(err) : res.set('content-type', 'text/xml').send(metadata);
+          }
+        );
       }
     );
 
@@ -549,7 +596,7 @@ class UserController {
       '/saml-auth/login/:idpKey',
       (req, res, next) => this.setIdpKeyFromRequestParam('idpKey', req, res, next),
       (req, res, next) => {
-        passport.authenticate('saml', err => err ? next(err) : res.end())(req, res, next);
+        passport.authenticate('saml', err => (err ? next(err) : res.end()))(req, res, next);
       }
     );
 
@@ -573,8 +620,10 @@ class UserController {
 
           try {
             req[SYMBOL_REDIRECT_AFTER_SAML_LOGIN] = RelayState || null;
-            req.session.externalAccount = await this.externalAccountService
-              .createOrUpdateExternalAccountOnLogin({ providerKey, externalUserId });
+            req.session.externalAccount = await this.externalAccountService.createOrUpdateExternalAccountOnLogin({
+              providerKey,
+              externalUserId
+            });
           } catch (error) {
             return next(error);
           }
@@ -603,7 +652,10 @@ class UserController {
       }
 
       try {
-        const user = await this.userService.findConfirmedActiveUserById({ userId: externalAccount.userId, throwIfLocked: true });
+        const user = await this.userService.findConfirmedActiveUserById({
+          userId: externalAccount.userId,
+          throwIfLocked: true
+        });
         if (!user) {
           req.session.externalAccount = await this.externalAccountService.updateExternalAccountUserId({
             externalAccountId: externalAccount._id,
@@ -614,7 +666,7 @@ class UserController {
 
         const updatedUser = await this.userService.recordUserLogIn(user._id);
         await new Promise((resolve, reject) => {
-          req.login(updatedUser, err => err ? reject(err) : resolve());
+          req.login(updatedUser, err => (err ? reject(err) : resolve()));
         });
 
         delete req.session.externalAccount;
@@ -644,11 +696,7 @@ class UserController {
   }
 
   registerApi(router) {
-    router.get(
-      '/api/v1/users',
-      needsPermission(permissions.MANAGE_USERS),
-      (req, res) => this.handleGetUsers(req, res)
-    );
+    router.get('/api/v1/users', needsPermission(permissions.MANAGE_USERS), (req, res) => this.handleGetUsers(req, res));
 
     router.get(
       '/api/v1/users/search',
@@ -657,10 +705,8 @@ class UserController {
       (req, res) => this.handleGetUsersBySearch(req, res)
     );
 
-    router.get(
-      '/api/v1/users/external-accounts',
-      needsPermission(permissions.MANAGE_USERS),
-      (req, res) => this.handleGetExternalUserAccounts(req, res)
+    router.get('/api/v1/users/external-accounts', needsPermission(permissions.MANAGE_USERS), (req, res) =>
+      this.handleGetExternalUserAccounts(req, res)
     );
 
     router.delete(
@@ -732,9 +778,8 @@ class UserController {
       (req, res, next) => this.handlePostUserLogin(req, res, next)
     );
 
-    router.delete(
-      '/api/v1/users/abort-external-account-connection',
-      (req, res, next) => this.handleDeleteAbortExternalAccountConnection(req, res, next)
+    router.delete('/api/v1/users/abort-external-account-connection', (req, res, next) =>
+      this.handleDeleteAbortExternalAccountConnection(req, res, next)
     );
 
     router.post(
@@ -778,11 +823,7 @@ class UserController {
       (req, res) => this.handleDeleteAllUserStorageReminders(req, res)
     );
 
-    router.get(
-      '/api/v1/users/favorites',
-      needsAuthentication(),
-      (req, res) => this.handleGetFavorites(req, res)
-    );
+    router.get('/api/v1/users/favorites', needsAuthentication(), (req, res) => this.handleGetFavorites(req, res));
 
     router.post(
       '/api/v1/users/favorites',
@@ -816,11 +857,7 @@ class UserController {
       (req, res) => this.handleDeleteHiddenRoom(req, res)
     );
 
-    router.get(
-      '/api/v1/users/activities',
-      needsAuthentication(),
-      (req, res) => this.handleGetActivities(req, res)
-    );
+    router.get('/api/v1/users/activities', needsAuthentication(), (req, res) => this.handleGetActivities(req, res));
 
     router.post(
       '/api/v1/users/contact-requests',
@@ -830,10 +867,8 @@ class UserController {
       (req, res) => this.handlePostContactRequest(req, res)
     );
 
-    router.delete(
-      '/api/v1/users/account',
-      needsAuthentication(),
-      (req, res) => this.handleCloseOwnUserAccount(req, res)
+    router.delete('/api/v1/users/account', needsAuthentication(), (req, res) =>
+      this.handleCloseOwnUserAccount(req, res)
     );
   }
 }

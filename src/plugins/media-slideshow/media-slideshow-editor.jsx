@@ -44,16 +44,22 @@ function MediaSlideshowEditor({ content, onContentChanged }) {
 
   const { sourceUrl, playbackRange, initialVolume, chapters } = content;
 
-  const [mediaDuration] = useMediaDurations([getAccessibleUrl({ url: sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl })]);
+  const [mediaDuration] = useMediaDurations([
+    getAccessibleUrl({ url: sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl })
+  ]);
   const sourceDuration = mediaDuration.duration;
   const canRenderMediaPlayer = !!sourceUrl;
 
   const playbackDuration = (playbackRange[1] - playbackRange[0]) * sourceDuration;
   const playerParts = useMemo(() => chapters.map(chapter => ({ startPosition: chapter.startPosition })), [chapters]);
-  const timelineParts = useMemo(() => chapters.map((chapter, index) => ({
-    ...chapter,
-    title: `${t('common:segment')} ${index + 1}`
-  })), [chapters, t]);
+  const timelineParts = useMemo(
+    () =>
+      chapters.map((chapter, index) => ({
+        ...chapter,
+        title: `${t('common:segment')} ${index + 1}`
+      })),
+    [chapters, t]
+  );
 
   useEffect(() => {
     const nextChapterStartPosition = chapters[selectedChapterIndex + 1]?.startPosition || 1;
@@ -149,10 +155,7 @@ function MediaSlideshowEditor({ content, onContentChanged }) {
       return null;
     }
 
-    const {
-      sourceUrl: imageSourceUrl,
-      fit: imageFit
-    } = chapters[playingChapterIndex].image;
+    const { sourceUrl: imageSourceUrl, fit: imageFit } = chapters[playingChapterIndex].image;
 
     const imageUrl = getAccessibleUrl({ url: imageSourceUrl, cdnRootUrl: clientConfig.cdnRootUrl });
 
@@ -165,7 +168,7 @@ function MediaSlideshowEditor({ content, onContentChanged }) {
         <div
           className="MediaSlideshow-chapterImageOverlay"
           style={{ backgroundImage: cssUrl(imageUrl), backgroundSize: imageFit }}
-          />
+        />
       </div>
     );
   };
@@ -176,19 +179,11 @@ function MediaSlideshowEditor({ content, onContentChanged }) {
     <div className="MediaSlideshowEditor">
       <Form layout="horizontal" labelAlign="left">
         <ItemPanel header={t('common:track')}>
-          <TrackEditor
-            content={content}
-            useName={false}
-            onContentChange={handleTrackContentChange}
-            />
+          <TrackEditor content={content} useName={false} onContentChange={handleTrackContentChange} />
         </ItemPanel>
 
         <ItemPanel header={t('common:player')}>
-          <PlayerSettingsEditor
-            useWidth
-            content={content}
-            onContentChange={handlePlayerSettingsContentChange}
-            />
+          <PlayerSettingsEditor useWidth content={content} onContentChange={handlePlayerSettingsContentChange} />
         </ItemPanel>
 
         <ItemPanel header={t('common:segments')}>
@@ -199,7 +194,7 @@ function MediaSlideshowEditor({ content, onContentChanged }) {
                 title={t('common:cannotPlayMediaEmptyStateTitle')}
                 subtitle={t('common:cannotPlayMediaEmptyStateSubtitle')}
                 status={EMPTY_STATE_STATUS.error}
-                />
+              />
             )}
             {!!canRenderMediaPlayer && (
               <MediaPlayer
@@ -214,7 +209,7 @@ function MediaSlideshowEditor({ content, onContentChanged }) {
                 customScreenOverlay={renderPlayingChapterImage()}
                 onPlayingPartIndexChange={handlePlayingPartIndexChange}
                 sourceUrl={getAccessibleUrl({ url: sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl })}
-                />
+              />
             )}
           </div>
 
@@ -226,62 +221,67 @@ function MediaSlideshowEditor({ content, onContentChanged }) {
             onPartClick={handleChapterClick}
             onPartDelete={handleChapterDelete}
             onStartPositionChange={handleChapterStartPositionChange}
-            />
+          />
 
           {!!chapters.length && (
-          <Fragment key={selectedChapterIndex}>
-            <FormItem label={t('common:startTimecode')} {...FORM_ITEM_LAYOUT}>
-              <span className="MediaSlideshowEditor-readonlyValue">
-                {formatMediaPosition({ formatPercentage, position: chapters[selectedChapterIndex].startPosition, duration: playbackDuration })}
-              </span>
-            </FormItem>
-            <FormItem label={t('common:duration')} {...FORM_ITEM_LAYOUT}>
-              <span className="MediaSlideshowEditor-readonlyValue">
-                {formatMediaPosition({ formatPercentage, position: selectedChapterFraction, duration: playbackDuration })}
-              </span>
-            </FormItem>
-            <FormItem label={t('common:type')} {...FORM_ITEM_LAYOUT}>
-              <RadioGroup value={chapters[selectedChapterIndex].type} onChange={handleChapterTypeChange}>
-                <RadioButton value={CHAPTER_TYPE.image}>{t('chapterType_image')}</RadioButton>
-                <RadioButton value={CHAPTER_TYPE.text}>{t('chapterType_text')}</RadioButton>
-              </RadioGroup>
-            </FormItem>
-            {chapters[selectedChapterIndex].type === CHAPTER_TYPE.image && (
-              <Fragment>
-                <FormItem
-                  label={t('common:url')}
-                  {...FORM_ITEM_LAYOUT}
-                  >
-                  <UrlInput
-                    value={chapters[selectedChapterIndex].image.sourceUrl}
-                    onChange={handleChapterImageSourceUrlChange}
-                    allowedSourceTypes={allowedImageSourceTypes}
-                    />
-                </FormItem>
-                <FormItem
-                  label={<Info tooltip={<Markdown>{t('imageFitInfoMarkdown')}</Markdown>}>{t('imageFit')}</Info>}
-                  {...FORM_ITEM_LAYOUT}
-                  >
-                  <RadioGroup value={chapters[selectedChapterIndex].image.fit} onChange={handleChapterImageFitChange}>
-                    <RadioButton value={IMAGE_FIT.cover}>{t('imageFit_cover')}</RadioButton>
-                    <RadioButton value={IMAGE_FIT.contain}>{t('imageFit_contain')}</RadioButton>
-                  </RadioGroup>
-                </FormItem>
-                <FormItem label={t('common:copyrightNotice')} {...FORM_ITEM_LAYOUT}>
-                  <CopyrightNoticeEditor
-                    value={chapters[selectedChapterIndex].image.copyrightNotice}
-                    sourceUrl={chapters[selectedChapterIndex].image.sourceUrl}
-                    onChange={handleChapterImageCopyrightNoticeChanged}
-                    />
-                </FormItem>
-              </Fragment>
-            )}
-            {chapters[selectedChapterIndex].type === CHAPTER_TYPE.text && (
-              <FormItem label={t('common:text')} {...FORM_ITEM_LAYOUT}>
-                <MarkdownInput value={chapters[selectedChapterIndex].text} onChange={handleChapterTextChanged} />
+            <Fragment key={selectedChapterIndex}>
+              <FormItem label={t('common:startTimecode')} {...FORM_ITEM_LAYOUT}>
+                <span className="MediaSlideshowEditor-readonlyValue">
+                  {formatMediaPosition({
+                    formatPercentage,
+                    position: chapters[selectedChapterIndex].startPosition,
+                    duration: playbackDuration
+                  })}
+                </span>
               </FormItem>
-            )}
-          </Fragment>
+              <FormItem label={t('common:duration')} {...FORM_ITEM_LAYOUT}>
+                <span className="MediaSlideshowEditor-readonlyValue">
+                  {formatMediaPosition({
+                    formatPercentage,
+                    position: selectedChapterFraction,
+                    duration: playbackDuration
+                  })}
+                </span>
+              </FormItem>
+              <FormItem label={t('common:type')} {...FORM_ITEM_LAYOUT}>
+                <RadioGroup value={chapters[selectedChapterIndex].type} onChange={handleChapterTypeChange}>
+                  <RadioButton value={CHAPTER_TYPE.image}>{t('chapterType_image')}</RadioButton>
+                  <RadioButton value={CHAPTER_TYPE.text}>{t('chapterType_text')}</RadioButton>
+                </RadioGroup>
+              </FormItem>
+              {chapters[selectedChapterIndex].type === CHAPTER_TYPE.image && (
+                <Fragment>
+                  <FormItem label={t('common:url')} {...FORM_ITEM_LAYOUT}>
+                    <UrlInput
+                      value={chapters[selectedChapterIndex].image.sourceUrl}
+                      onChange={handleChapterImageSourceUrlChange}
+                      allowedSourceTypes={allowedImageSourceTypes}
+                    />
+                  </FormItem>
+                  <FormItem
+                    label={<Info tooltip={<Markdown>{t('imageFitInfoMarkdown')}</Markdown>}>{t('imageFit')}</Info>}
+                    {...FORM_ITEM_LAYOUT}
+                  >
+                    <RadioGroup value={chapters[selectedChapterIndex].image.fit} onChange={handleChapterImageFitChange}>
+                      <RadioButton value={IMAGE_FIT.cover}>{t('imageFit_cover')}</RadioButton>
+                      <RadioButton value={IMAGE_FIT.contain}>{t('imageFit_contain')}</RadioButton>
+                    </RadioGroup>
+                  </FormItem>
+                  <FormItem label={t('common:copyrightNotice')} {...FORM_ITEM_LAYOUT}>
+                    <CopyrightNoticeEditor
+                      value={chapters[selectedChapterIndex].image.copyrightNotice}
+                      sourceUrl={chapters[selectedChapterIndex].image.sourceUrl}
+                      onChange={handleChapterImageCopyrightNoticeChanged}
+                    />
+                  </FormItem>
+                </Fragment>
+              )}
+              {chapters[selectedChapterIndex].type === CHAPTER_TYPE.text && (
+                <FormItem label={t('common:text')} {...FORM_ITEM_LAYOUT}>
+                  <MarkdownInput value={chapters[selectedChapterIndex].text} onChange={handleChapterTextChanged} />
+                </FormItem>
+              )}
+            </Fragment>
           )}
         </ItemPanel>
       </Form>

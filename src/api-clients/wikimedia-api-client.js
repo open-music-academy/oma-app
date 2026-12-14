@@ -9,7 +9,13 @@ class WikimediaApiClient {
     this.httpClient = httpClient;
   }
 
-  queryMediaFiles({ searchText, fileTypes = Object.values(WIKIMEDIA_API_FILE_TYPE), thumbnailHeight = 180, limit = 50, offset = 0 }) {
+  queryMediaFiles({
+    searchText,
+    fileTypes = Object.values(WIKIMEDIA_API_FILE_TYPE),
+    thumbnailHeight = 180,
+    limit = 50,
+    offset = 0
+  }) {
     const queryString = urlUtils.composeQueryString({
       action: 'query',
       format: 'json',

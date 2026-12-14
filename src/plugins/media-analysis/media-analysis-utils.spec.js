@@ -2,9 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { exportChaptersToCsv, importChaptersFromCsv } from './media-analysis-utils.js';
 
 describe('media-analysis-utils', () => {
-
   describe('exportChaptersToCsv', () => {
-
     it('exports the chapters correctly', () => {
       const chapters = [
         {
@@ -32,19 +30,19 @@ describe('media-analysis-utils', () => {
 
       const csv = exportChaptersToCsv(chapters);
 
-      expect(csv).toBe([
-        '"startPosition","title","color","text"',
-        '0,"Intro","#4582b4","Annotation 1 - Segment 1\n\nAnnotation 2 - Segment 1"',
-        '0.3,"Chorus","#228b22","Annotation with ""QUOTES"" inside"',
-        '0.6,"Outro","#000000","Another annotation"',
-        ''
-      ].join('\n'));
+      expect(csv).toBe(
+        [
+          '"startPosition","title","color","text"',
+          '0,"Intro","#4582b4","Annotation 1 - Segment 1\n\nAnnotation 2 - Segment 1"',
+          '0.3,"Chorus","#228b22","Annotation with ""QUOTES"" inside"',
+          '0.6,"Outro","#000000","Another annotation"',
+          ''
+        ].join('\n')
+      );
     });
-
   });
 
   describe('importChaptersFromCsv', () => {
-
     it('parses the chapters correctly', async () => {
       const csv = [
         '"startPosition","title","color","text"',
@@ -82,20 +80,13 @@ describe('media-analysis-utils', () => {
     });
 
     it('throws if the CSV does not contain any chapters', async () => {
-      const csv = [
-        '"startPosition","title","color","text"',
-        ''
-      ].join('\n');
+      const csv = ['"startPosition","title","color","text"', ''].join('\n');
 
       await expect(() => importChaptersFromCsv(csv)).rejects.toThrow('There has to be at least one chapter');
     });
 
     it('throws if chapters do not start at position 0', async () => {
-      const csv = [
-        '"startPosition","title","color","text"',
-        '0.1,Intro,#4582b4,"Annotation"',
-        ''
-      ].join('\n');
+      const csv = ['"startPosition","title","color","text"', '0.1,Intro,#4582b4,"Annotation"', ''].join('\n');
 
       await expect(() => importChaptersFromCsv(csv)).rejects.toThrow('First chapter has to start at position 0');
     });
@@ -135,7 +126,5 @@ describe('media-analysis-utils', () => {
 
       await expect(() => importChaptersFromCsv(csv)).rejects.toThrow('#invalid_color');
     });
-
   });
-
 });

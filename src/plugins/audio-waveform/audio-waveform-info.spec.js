@@ -9,20 +9,26 @@ describe('audio-waveform-info', () => {
 
   describe('redactContent', () => {
     it('redacts inaccessible resources', () => {
-      const result = sut.redactContent({
-        sourceUrl: 'cdn://room-media/12345/some-image.png',
-        width: 100
-      }, '67890');
+      const result = sut.redactContent(
+        {
+          sourceUrl: 'cdn://room-media/12345/some-image.png',
+          width: 100
+        },
+        '67890'
+      );
       expect(result).toStrictEqual({
         sourceUrl: '',
         width: 100
       });
     });
     it('leaves accessible resources intact', () => {
-      const result = sut.redactContent({
-        sourceUrl: 'cdn://room-media/12345/some-image.png',
-        width: 100
-      }, '12345');
+      const result = sut.redactContent(
+        {
+          sourceUrl: 'cdn://room-media/12345/some-image.png',
+          width: 100
+        },
+        '12345'
+      );
       expect(result).toStrictEqual({
         sourceUrl: 'cdn://room-media/12345/some-image.png',
         width: 100

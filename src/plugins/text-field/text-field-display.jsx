@@ -39,7 +39,7 @@ export default function TextFieldDisplay({ content, input, canModifyInput, onInp
             disabled={!canModifyInput}
             onChange={handleCurrentValueChange}
             className={classNames({ 'u-readonly-input': !canModifyInput })}
-            />
+          />
         </FormItem>
       </Form>
     </div>

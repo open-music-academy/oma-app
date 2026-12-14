@@ -7,8 +7,11 @@ export const SUPPORTED_UI_LANGUAGES = [UI_LANGUAGE_EN, UI_LANGUAGE_DE];
 
 export function getLocale(language) {
   switch (language) {
-    case UI_LANGUAGE_EN: return UI_LOCALE_EN_US;
-    case UI_LANGUAGE_DE: return UI_LOCALE_DE_DE;
-    default: throw new Error(`No locale for language ${language}!`);
+    case UI_LANGUAGE_EN:
+      return UI_LOCALE_EN_US;
+    case UI_LANGUAGE_DE:
+      return UI_LOCALE_DE_DE;
+    default:
+      throw new Error(`No locale for language ${language}!`);
   }
 }

@@ -9,7 +9,7 @@ import { documentShape, documentRevisionShape } from '../ui/default-prop-types.j
 
 function CreditsFooter({ doc, revision }) {
   if (!doc && !revision) {
-    throw new Error('One of \'doc\' or \'revision\' is required by \'CreditsFooter\' component.');
+    throw new Error("One of 'doc' or 'revision' is required by 'CreditsFooter' component.");
   }
 
   const request = useRequest();
@@ -52,11 +52,17 @@ function CreditsFooter({ doc, revision }) {
       </Fragment>
     ));
 
-    return <span><b>{t('common:contributionsBy')}:</b> {mappedContributors}</span>;
+    return (
+      <span>
+        <b>{t('common:contributionsBy')}:</b> {mappedContributors}
+      </span>
+    );
   };
 
   const renderRevisionAuthor = () => (
-    <span><b>{t('versionCreatedBy')}:</b> {renderUser(revision.createdBy)}</span>
+    <span>
+      <b>{t('versionCreatedBy')}:</b> {renderUser(revision.createdBy)}
+    </span>
   );
 
   return (

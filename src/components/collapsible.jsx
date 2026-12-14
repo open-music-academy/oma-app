@@ -10,8 +10,16 @@ export const COLLAPSIBLE_COLOR = {
   red: 'red'
 };
 
-export default function Collapsible({ title, icon, color, width, children, isCollapsible, isCollapsed, customColorSchemeClassName }) {
-
+export default function Collapsible({
+  title,
+  icon,
+  color,
+  width,
+  children,
+  isCollapsible,
+  isCollapsed,
+  customColorSchemeClassName
+}) {
   const [isExpanded, setIsExpanded] = useState((isCollapsible && !isCollapsed) || !isCollapsed);
 
   const handleHeaderClick = () => {
@@ -23,12 +31,9 @@ export default function Collapsible({ title, icon, color, width, children, isCol
       return null;
     }
 
-    const iconClasses = classNames(
-      'Collapsible-icon',
-      { 'Collapsible-icon--standalone': standalone }
-    );
+    const iconClasses = classNames('Collapsible-icon', { 'Collapsible-icon--standalone': standalone });
 
-    return (<div className={iconClasses}>{icon}</div>);
+    return <div className={iconClasses}>{icon}</div>;
   };
 
   const renderContent = ({ standalone }) => {
@@ -70,7 +75,7 @@ export default function Collapsible({ title, icon, color, width, children, isCol
             {renderIcon({ standalone: false })}
             {title}
           </div>
-          { renderContent({ standalone: false }) }
+          {renderContent({ standalone: false })}
         </Fragment>
       )}
 
@@ -81,7 +86,7 @@ export default function Collapsible({ title, icon, color, width, children, isCol
             {title}
             <RightOutlined className={classNames('Collapsible-headerArrow', { 'is-rotated-downwards': isExpanded })} />
           </a>
-          {!!isExpanded && renderContent({ standalone: false }) }
+          {!!isExpanded && renderContent({ standalone: false })}
         </Fragment>
       )}
     </div>

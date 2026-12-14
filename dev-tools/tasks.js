@@ -40,7 +40,8 @@ process.env.NODE_ENV ||= 'development';
 // Development settings of the OMA app (from oma-web's gulpfile)
 const omaEnv = {
   OMA_APP_ROOT_URL: 'http://localhost:3000',
-  OMA_WEB_CONNECTION_STRING: 'mongodb://root:rootpw@localhost:27017/dev-educandu-db?replicaSet=educandurs&authSource=admin',
+  OMA_WEB_CONNECTION_STRING:
+    'mongodb://root:rootpw@localhost:27017/dev-educandu-db?replicaSet=educandurs&authSource=admin',
   OMA_CDN_ENDPOINT: 'http://localhost:9000',
   OMA_CDN_REGION: 'eu-central-1',
   OMA_CDN_ACCESS_KEY: 'UVDXF41PYEAX0PXD8826',
@@ -94,12 +95,17 @@ Graceful.on('exit', async () => {
 });
 
 // Runs tasks one after the other, or all at the same time
-const series = (...tasks) => async () => {
-  for (const task of tasks) {
-    await task();
-  }
-};
-const parallel = (...tasks) => () => Promise.all(tasks.map(task => task()));
+const series =
+  (...tasks) =>
+  async () => {
+    for (const task of tasks) {
+      await task();
+    }
+  };
+const parallel =
+  (...tasks) =>
+  () =>
+    Promise.all(tasks.map(task => task()));
 
 export async function clean() {
   await deleteAsync(['dist', 'coverage']);
@@ -162,7 +168,11 @@ export async function buildJs() {
         // the alias "gap-genius-react-chartjs-2" under its real name, node_modules/.pnpm/react-chartjs-2@5.3.0_…,
         // which esbuild sees as the importer; the charts plugin uses react-chartjs-2 5.3.1
         packageRedirectPlugin([
-          { importer: /[\\/]node_modules[\\/]\.pnpm[\\/]react-chartjs-2@5\.3\.0[_\\/]/, from: 'chart.js', to: 'gap-genius-chart.js' }
+          {
+            importer: /[\\/]node_modules[\\/]\.pnpm[\\/]react-chartjs-2@5\.3\.0[_\\/]/,
+            from: 'chart.js',
+            to: 'gap-genius-chart.js'
+          }
         ])
       ]
     });
@@ -193,80 +203,83 @@ export async function compress() {
 
 export function faviconGenerate() {
   return new Promise(resolve => {
-    realFavicon.generateFavicon({
-      masterPicture: 'src/favicon/favicon.png',
-      dest: 'src/static',
-      iconsPath: '/',
-      design: {
-        ios: {
-          pictureAspect: 'backgroundAndMargin',
-          backgroundColor: '#ffffff',
-          margin: '14%',
-          assets: {
-            ios6AndPriorIcons: false,
-            ios7AndLaterIcons: false,
-            precomposedIcons: false,
-            declareOnlyDefaultIcon: true
+    realFavicon.generateFavicon(
+      {
+        masterPicture: 'src/favicon/favicon.png',
+        dest: 'src/static',
+        iconsPath: '/',
+        design: {
+          ios: {
+            pictureAspect: 'backgroundAndMargin',
+            backgroundColor: '#ffffff',
+            margin: '14%',
+            assets: {
+              ios6AndPriorIcons: false,
+              ios7AndLaterIcons: false,
+              precomposedIcons: false,
+              declareOnlyDefaultIcon: true
+            },
+            appName: 'Open Music Academy'
           },
-          appName: 'Open Music Academy'
-        },
-        desktopBrowser: {},
-        windows: {
-          pictureAspect: 'noChange',
-          backgroundColor: '#2b5797',
-          onConflict: 'override',
-          assets: {
-            windows80Ie10Tile: false,
-            windows10Ie11EdgeTiles: {
-              small: false,
-              medium: true,
-              big: false,
-              rectangle: false
+          desktopBrowser: {},
+          windows: {
+            pictureAspect: 'noChange',
+            backgroundColor: '#2b5797',
+            onConflict: 'override',
+            assets: {
+              windows80Ie10Tile: false,
+              windows10Ie11EdgeTiles: {
+                small: false,
+                medium: true,
+                big: false,
+                rectangle: false
+              }
+            },
+            appName: 'Open Music Academy'
+          },
+          androidChrome: {
+            pictureAspect: 'backgroundAndMargin',
+            margin: '17%',
+            backgroundColor: '#ffffff',
+            themeColor: '#ffffff',
+            manifest: {
+              name: 'Open Music Academy',
+              display: 'standalone',
+              orientation: 'notSet',
+              onConflict: 'override',
+              declared: true
+            },
+            assets: {
+              legacyIcon: false,
+              lowResolutionIcons: false
             }
           },
-          appName: 'Open Music Academy'
-        },
-        androidChrome: {
-          pictureAspect: 'backgroundAndMargin',
-          margin: '17%',
-          backgroundColor: '#ffffff',
-          themeColor: '#ffffff',
-          manifest: {
-            name: 'Open Music Academy',
-            display: 'standalone',
-            orientation: 'notSet',
-            onConflict: 'override',
-            declared: true
-          },
-          assets: {
-            legacyIcon: false,
-            lowResolutionIcons: false
+          safariPinnedTab: {
+            pictureAspect: 'blackAndWhite',
+            threshold: 71.09375,
+            themeColor: '#5bbad5'
           }
         },
-        safariPinnedTab: {
-          pictureAspect: 'blackAndWhite',
-          threshold: 71.09375,
-          themeColor: '#5bbad5'
-        }
+        settings: {
+          scalingAlgorithm: 'Mitchell',
+          errorOnImageTooSmall: true,
+          readmeFile: false,
+          htmlCodeFile: false,
+          usePathAsIs: false
+        },
+        versioning: {
+          paramName: 'v',
+          paramValue: 'cakfaagbe'
+        },
+        markupFile: 'src/favicon/favicon-data.json'
       },
-      settings: {
-        scalingAlgorithm: 'Mitchell',
-        errorOnImageTooSmall: true,
-        readmeFile: false,
-        htmlCodeFile: false,
-        usePathAsIs: false
-      },
-      versioning: {
-        paramName: 'v',
-        paramValue: 'cakfaagbe'
-      },
-      markupFile: 'src/favicon/favicon-data.json'
-    }, async () => {
-      const faviconData = await fs.readFile('src/favicon/favicon-data.json', 'utf8');
-      const faviconDataPrettified = JSON.stringify(JSON.parse(faviconData), null, 2);
-      await fs.writeFile('src/favicon/favicon-data.json', faviconDataPrettified, 'utf8');
-      resolve();
-    });
+      async () => {
+        const faviconData = await fs.readFile('src/favicon/favicon-data.json', 'utf8');
+        const faviconDataPrettified = JSON.stringify(JSON.parse(faviconData), null, 2);
+        await fs.writeFile('src/favicon/favicon-data.json', faviconDataPrettified, 'utf8');
+        resolve();
+      }
+    );
   });
 }
 
@@ -309,7 +322,7 @@ export async function createSamlCertificate() {
   const { domain, days, dir } = cliArgs;
   const outputDirectory = dir || './certificates';
   const attributes = [{ name: 'commonName', value: domain }];
-  const options = { days: days || (100 * 365) };
+  const options = { days: days || 100 * 365 };
   const pems = await promisify(selfsigned.generate)(attributes, options);
 
   console.log(pems);
@@ -349,17 +362,11 @@ export async function startServer() {
       localPort: 10000
     });
 
-    await Promise.all([
-      websiteTunnel.ensureIsRunning(),
-      websiteCdnTunnel.ensureIsRunning()
-    ]);
+    await Promise.all([websiteTunnel.ensureIsRunning(), websiteCdnTunnel.ensureIsRunning()]);
 
     Graceful.on('exit', async () => {
       console.log('Closing tunnel connections');
-      await Promise.all([
-        websiteTunnel.ensureIsRemoved(),
-        websiteCdnTunnel.ensureIsRemoved()
-      ]);
+      await Promise.all([websiteTunnel.ensureIsRemoved(), websiteCdnTunnel.ensureIsRemoved()]);
     });
   }
 
@@ -407,10 +414,7 @@ export async function startServer() {
     });
   }
 
-  await Promise.all([
-    currentCdnProxy.start(),
-    currentApp.start()
-  ]);
+  await Promise.all([currentCdnProxy.start(), currentApp.start()]);
 }
 
 export async function restartServer() {
@@ -459,7 +463,10 @@ export async function verifyWorkflows() {
       }
     }
   }
-  const nestedGithubFolders = await glob('**/.github/', { dot: true, ignore: ['.github/**', '**/node_modules/**', '.git/**'] });
+  const nestedGithubFolders = await glob('**/.github/', {
+    dot: true,
+    ignore: ['.github/**', '**/node_modules/**', '.git/**']
+  });
   for (const folder of nestedGithubFolders) {
     violations.push(`${folder}: .github folders are only allowed at the repository root`);
   }
@@ -483,7 +490,14 @@ async function runPlaywright({ args, env = {} }) {
   // The global settings tests depend on all other tests (they run last). For a filtered run, that
   // dependency would pull in the whole suite, so it is skipped.
   const noDepsArgs = args[0] === 'test' && (grep || spec) ? ['--no-deps'] : [];
-  const fullArgs = ['node_modules/@playwright/test/cli.js', ...args, ...grepArgs, ...workerArgs, ...noDepsArgs, ...specArgs];
+  const fullArgs = [
+    'node_modules/@playwright/test/cli.js',
+    ...args,
+    ...grepArgs,
+    ...workerArgs,
+    ...noDepsArgs,
+    ...specArgs
+  ];
   const fullEnv = { ...process.env, ...env };
   if (external) {
     fullEnv.E2E_EXTERNAL_SERVER = '1';

@@ -31,9 +31,7 @@ function CatalogDisplay({ content }) {
   const renderLinkListItem = (item, index) => {
     const itemLinkUrl = getItemLinkUrl({ item, cdnRootUrl: clientConfig.cdnRootUrl });
 
-    const itemTitle = item.title
-      ? <Markdown inline>{item.title}</Markdown>
-      : `[${t('noTitle')}]`;
+    const itemTitle = item.title ? <Markdown inline>{item.title}</Markdown> : `[${t('noTitle')}]`;
 
     return (
       <li key={index.toString()} className="CatalogDisplay-linkListItem">
@@ -52,11 +50,16 @@ function CatalogDisplay({ content }) {
       'CatalogDisplay-imageTile': true,
       'CatalogDisplay-imageTile--noLink': !itemLinkUrl,
       'u-img-color-flip': imageTilesConfig.hoverEffect === TILES_HOVER_EFFECT.colorizeZoom && itemLinkUrl,
-      'u-img-color-flip-hover-disabled': imageTilesConfig.hoverEffect === TILES_HOVER_EFFECT.colorizeZoom && !itemLinkUrl
+      'u-img-color-flip-hover-disabled':
+        imageTilesConfig.hoverEffect === TILES_HOVER_EFFECT.colorizeZoom && !itemLinkUrl
     });
 
     const itemImage = <img className="CatalogDisplay-imageTileImage" src={itemImageUrl} />;
-    const itemTitle = <Markdown className="CatalogDisplay-imageTileTitle" inline>{item.title}</Markdown>;
+    const itemTitle = (
+      <Markdown className="CatalogDisplay-imageTileTitle" inline>
+        {item.title}
+      </Markdown>
+    );
 
     return (
       <li key={index.toString()} className={itemClasses}>
@@ -66,18 +69,21 @@ function CatalogDisplay({ content }) {
             {itemTitle}
           </Fragment>
         )}
-        {!!itemLinkUrl && <a href={itemLinkUrl}>{itemImage}{itemTitle}</a>}
-        <Markdown className="CatalogDisplay-itemLinkDescription CatalogDisplay-itemLinkDescription--centered">{item.link.description}</Markdown>
+        {!!itemLinkUrl && (
+          <a href={itemLinkUrl}>
+            {itemImage}
+            {itemTitle}
+          </a>
+        )}
+        <Markdown className="CatalogDisplay-itemLinkDescription CatalogDisplay-itemLinkDescription--centered">
+          {item.link.description}
+        </Markdown>
       </li>
     );
   };
 
   const renderLinkListItems = () => {
-    return (
-      <ol className="CatalogDisplay-linkList">
-        {items.map(renderLinkListItem)}
-      </ol>
-    );
+    return <ol className="CatalogDisplay-linkList">{items.map(renderLinkListItem)}</ol>;
   };
 
   const renderImageTileItems = () => {
@@ -85,7 +91,7 @@ function CatalogDisplay({ content }) {
       <ol
         className="CatalogDisplay-imageTiles"
         style={{ gridTemplateColumns: `repeat(${imageTilesConfig.maxTilesPerRow}, 1fr)` }}
-        >
+      >
         {items.map(renderImageTileItem)}
       </ol>
     );

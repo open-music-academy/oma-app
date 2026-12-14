@@ -50,9 +50,18 @@ class MusicAccentuationInfo {
   validateContent(content) {
     const schema = joi.object({
       title: joi.string().allow('').required(),
-      icon: joi.string().valid(...Object.values(ICON)).required(),
-      colorScheme: joi.string().valid(...Object.values(COLOR_SCHEME)).required(),
-      behavior: joi.string().valid(...Object.values(BEHAVIOR)).required(),
+      icon: joi
+        .string()
+        .valid(...Object.values(ICON))
+        .required(),
+      colorScheme: joi
+        .string()
+        .valid(...Object.values(COLOR_SCHEME))
+        .required(),
+      behavior: joi
+        .string()
+        .valid(...Object.values(BEHAVIOR))
+        .required(),
       text: joi.string().allow('').required(),
       width: joi.number().min(0).max(100).required()
     });
@@ -67,14 +76,12 @@ class MusicAccentuationInfo {
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
 
-    redactedContent.title = this.gfm.redactCdnResources(
-      redactedContent.title,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.title = this.gfm.redactCdnResources(redactedContent.title, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
-    redactedContent.text = this.gfm.redactCdnResources(
-      redactedContent.text,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.text = this.gfm.redactCdnResources(redactedContent.text, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
     return redactedContent;

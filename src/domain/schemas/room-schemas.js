@@ -21,7 +21,10 @@ export const getRoomMembershipConfirmationParamsSchema = joi.object({
 });
 
 export const getRoomsQuerySchema = joi.object({
-  userRole: joi.string().valid(...Object.values(ROOM_USER_ROLE)).required()
+  userRole: joi
+    .string()
+    .valid(...Object.values(ROOM_USER_ROLE))
+    .required()
 });
 
 export const postRoomBodySchema = joi.object({
@@ -50,9 +53,11 @@ export const deleteRoomMessageParamsSchema = joi.object({
   messageKey: idOrKeySchema.required()
 });
 
-export const getRoomWithSlugParamsSchema = joi.object({
-  roomId: idOrKeySchema.required()
-}).unknown(true);
+export const getRoomWithSlugParamsSchema = joi
+  .object({
+    roomId: idOrKeySchema.required()
+  })
+  .unknown(true);
 
 export const getRoomParamsSchema = joi.object({
   roomId: idOrKeySchema.required()

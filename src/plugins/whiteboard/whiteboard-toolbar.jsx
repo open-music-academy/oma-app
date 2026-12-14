@@ -207,10 +207,14 @@ export function WhiteboardToolbar({
       <div className="WhiteboardToolbar-group">
         <RadioGroup value={mode} onChange={handleModeChange}>
           <Tooltip title={t('selectTooltip')} placement="bottom">
-            <RadioButton value={MODE.select}><SelectIcon /></RadioButton>
+            <RadioButton value={MODE.select}>
+              <SelectIcon />
+            </RadioButton>
           </Tooltip>
           <Tooltip title={t('freeDrawTooltip')} placement="bottom">
-            <RadioButton value={MODE.freeDraw}><FreeDrawIcon /></RadioButton>
+            <RadioButton value={MODE.freeDraw}>
+              <FreeDrawIcon />
+            </RadioButton>
           </Tooltip>
         </RadioGroup>
         <Tooltip title={t('textTooltip')} placement="bottom">
@@ -223,7 +227,7 @@ export function WhiteboardToolbar({
             open={openMenu === MENU.shape}
             onOpenChange={() => handleMenuOpenChange(MENU.shape)}
             menu={{ items: shapeMenuItems, onClick: handleShapeMenuClick }}
-            >
+          >
             <Button icon={<ShapeIcon />} />
           </Dropdown>
         </Tooltip>
@@ -248,11 +252,9 @@ export function WhiteboardToolbar({
             open={openMenu === MENU.fontSize}
             onOpenChange={() => handleMenuOpenChange(MENU.fontSize)}
             menu={{ items: fontSizeMenuItems, onClick: handleFontSizeMenuClick }}
-            >
+          >
             <Button icon={<FontSizeIcon />} className="WhiteboardToolbar-buttonWithSelection">
-              <span className="WhiteboardToolbar-buttonWithSelectionText">
-                {selectedFontSizeItem.label}
-              </span>
+              <span className="WhiteboardToolbar-buttonWithSelectionText">{selectedFontSizeItem.label}</span>
             </Button>
           </Dropdown>
         </Tooltip>
@@ -264,11 +266,9 @@ export function WhiteboardToolbar({
             open={openMenu === MENU.strokeWidth}
             onOpenChange={() => handleMenuOpenChange(MENU.strokeWidth)}
             menu={{ items: strokeWidthMenuItems, onClick: handleStrokeWidthMenuClick }}
-            >
+          >
             <Button icon={<StrokeWidthIcon />} className="WhiteboardToolbar-buttonWithSelection">
-              <span className="WhiteboardToolbar-buttonWithSelectionText">
-                {selectedStrokeWidthItem.label}
-              </span>
+              <span className="WhiteboardToolbar-buttonWithSelectionText">{selectedStrokeWidthItem.label}</span>
             </Button>
           </Dropdown>
         </Tooltip>
@@ -284,9 +284,9 @@ export function WhiteboardToolbar({
               colors={DEFAULT_COLOR_SWATCHES}
               width={DEFAULT_COLOR_PICKER_WIDTH}
               onChange={handleStrokeColorChange}
-              />
+            />
           }
-          >
+        >
           <Tooltip title={t('strokeColorTooltip')} placement="bottom">
             <Button icon={<StrokeColorIcon />} className="WhiteboardToolbar-buttonWithSelection">
               <div className="WhiteboardToolbar-selectedColor" style={{ backgroundColor: strokeColor }} />
@@ -306,13 +306,13 @@ export function WhiteboardToolbar({
                 colors={DEFAULT_COLOR_SWATCHES}
                 width={DEFAULT_COLOR_PICKER_WIDTH}
                 onChange={handleFillColorChange}
-                />
+              />
               <Button className="WhiteboardToolbar-removeColor" onClick={handleFillColorRemove}>
                 {t('removeFillColor')}
               </Button>
             </Fragment>
           }
-          >
+        >
           <Tooltip title={t('fillColorTooltip')} placement="bottom">
             <Button icon={<FillColorIcon />} className="WhiteboardToolbar-buttonWithSelection">
               <div className="WhiteboardToolbar-selectedColor" style={{ backgroundColor: fillColor }}>
@@ -348,5 +348,5 @@ WhiteboardToolbar.propTypes = {
   onFillColorChange: PropTypes.func.isRequired,
   onFillColorRemove: PropTypes.func.isRequired,
   onResetClick: PropTypes.func.isRequired,
-  onExportImageClick: PropTypes.func.isRequired,
+  onExportImageClick: PropTypes.func.isRequired
 };

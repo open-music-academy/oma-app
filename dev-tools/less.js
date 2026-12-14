@@ -45,10 +45,17 @@ async function compileLess({ inputFile, outputFile, optimize }) {
   const hash = crypto.createHash('md5').update(finalResult.css).digest('hex').substring(0, 8).toUpperCase();
 
   const realOutputFile = outputFile.replace(/\[name\]/, baseNameWithoutExtension).replace(/\[hash\]/, hash);
-  const realSourceMapOutputFile = sourceMapOutputFile.replace(/\[name\]/, baseNameWithoutExtension).replace(/\[hash\]/, hash);
-  const realRelativeSourceMapUrl = relativeSourceMapUrl.replace(/\[name\]/, baseNameWithoutExtension).replace(/\[hash\]/, hash);
+  const realSourceMapOutputFile = sourceMapOutputFile
+    .replace(/\[name\]/, baseNameWithoutExtension)
+    .replace(/\[hash\]/, hash);
+  const realRelativeSourceMapUrl = relativeSourceMapUrl
+    .replace(/\[name\]/, baseNameWithoutExtension)
+    .replace(/\[hash\]/, hash);
 
-  finalResult.css = finalResult.css.replace(new RegExp(escapeStringRegexp(relativeSourceMapUrl)), realRelativeSourceMapUrl);
+  finalResult.css = finalResult.css.replace(
+    new RegExp(escapeStringRegexp(relativeSourceMapUrl)),
+    realRelativeSourceMapUrl
+  );
 
   // Less will fail if the output dir does not exist:
   await fse.mkdirp(outputDir);

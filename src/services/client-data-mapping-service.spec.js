@@ -10,8 +10,22 @@ import MarkdownInfo from '../plugins/markdown/markdown-info.jsx';
 import DocumentInputStore from '../stores/document-input-store.js';
 import ClientDataMappingService from './client-data-mapping-service.js';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { createTestRoom, destroyTestEnvironment, pruneTestEnvironment, setupTestEnvironment, createTestUser } from '../test-helper.js';
-import { BATCH_TYPE, EMAIL_NOTIFICATION_FREQUENCY, EVENT_TYPE, FAVORITE_TYPE, ROLE, SEARCH_RESOURCE_TYPE, TASK_TYPE } from '../domain/constants.js';
+import {
+  createTestRoom,
+  destroyTestEnvironment,
+  pruneTestEnvironment,
+  setupTestEnvironment,
+  createTestUser
+} from '../test-helper.js';
+import {
+  BATCH_TYPE,
+  EMAIL_NOTIFICATION_FREQUENCY,
+  EVENT_TYPE,
+  FAVORITE_TYPE,
+  ROLE,
+  SEARCH_RESOURCE_TYPE,
+  TASK_TYPE
+} from '../domain/constants.js';
 
 describe('client-data-mapping-service', () => {
   const sandbox = createSandbox();
@@ -342,7 +356,6 @@ describe('client-data-mapping-service', () => {
         });
       });
     });
-
   });
 
   describe('mapRoom', () => {
@@ -555,7 +568,6 @@ describe('client-data-mapping-service', () => {
         });
       });
     });
-
   });
 
   describe('mapRoomInvitations', () => {
@@ -685,7 +697,7 @@ describe('client-data-mapping-service', () => {
       it('sets the revision to null for that section', () => {
         expect(result[0].revision).toBeNull();
       });
-      it('calls redactContent for that section\'s content on the respective plugin info', () => {
+      it("calls redactContent for that section's content on the respective plugin info", () => {
         assert.calledOnceWithExactly(markdownInfo.redactContent, testSection.content, targetRoomId);
       });
       it('assigns the redacted content to that section', () => {
@@ -1181,8 +1193,18 @@ describe('client-data-mapping-service', () => {
       ];
       rooms = [
         { _id: 'room-id-1', ownedBy: user1._id, members: [] },
-        { _id: 'room-id-2', ownedBy: user2._id, members: [{ userId: user1._id, joinedOn: now }], isCollaborative: true },
-        { _id: 'room-id-3', ownedBy: user2._id, members: [{ userId: user1._id, joinedOn: now }], isCollaborative: false }
+        {
+          _id: 'room-id-2',
+          ownedBy: user2._id,
+          members: [{ userId: user1._id, joinedOn: now }],
+          isCollaborative: true
+        },
+        {
+          _id: 'room-id-3',
+          ownedBy: user2._id,
+          members: [{ userId: user1._id, joinedOn: now }],
+          isCollaborative: false
+        }
       ];
 
       sandbox.stub(documentStore, 'getDocumentsMetadataByIds').resolves(documents);
@@ -1254,7 +1276,12 @@ describe('client-data-mapping-service', () => {
           eventParams: {
             document: { _id: 'document-id-2', roomId: 'room-id-2' },
             documentInput: { _id: 'document-input-id-2', documentId: 'document-id-2' },
-            room: { _id: 'room-id-2', ownedBy: user2._id, members: [{ userId: user1._id, joinedOn: now }], isCollaborative: true }
+            room: {
+              _id: 'room-id-2',
+              ownedBy: user2._id,
+              members: [{ userId: user1._id, joinedOn: now }],
+              isCollaborative: true
+            }
           },
           eventType: EVENT_TYPE.documentInputCreated,
           notificationIds: ['notification-id-G'],
@@ -1348,7 +1375,8 @@ describe('client-data-mapping-service', () => {
             averageRatingValue: 4.5
           },
           verified: true
-        }, {
+        },
+        {
           _id: 'MLI1',
           tags: ['theory'],
           slug: null,
@@ -1364,5 +1392,4 @@ describe('client-data-mapping-service', () => {
       ]);
     });
   });
-
 });

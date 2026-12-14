@@ -23,7 +23,7 @@ describe('educandu-2023-02-08-02-change-accessible-cdn-urls-in-documents', () =>
             type: 'abc-notation',
             content: {
               copyrightNotice:
-                  'Notice document accessible Int: ![](https://cdn.integration.openmusic.academy/media/123/logo.svg)'
+                'Notice document accessible Int: ![](https://cdn.integration.openmusic.academy/media/123/logo.svg)'
                 + 'Notice document accessible Stag: ![](https://cdn.staging.openmusic.academy/media/123/logo.svg)'
                 + 'Notice document accessible Prod: ![](https://cdn.openmusic.academy/media/123/logo.svg)'
                 + 'Notice document accessible Elmu: ![](https://cdn.elmu.online/media/123/logo.svg)'
@@ -53,7 +53,7 @@ describe('educandu-2023-02-08-02-change-accessible-cdn-urls-in-documents', () =>
             type: 'abc-notation',
             content: {
               copyrightNotice:
-                  'Notice document accessible Int: ![](cdn://document-media/123/logo.svg)'
+                'Notice document accessible Int: ![](cdn://document-media/123/logo.svg)'
                 + 'Notice document accessible Stag: ![](cdn://document-media/123/logo.svg)'
                 + 'Notice document accessible Prod: ![](cdn://document-media/123/logo.svg)'
                 + 'Notice document accessible Elmu: ![](cdn://document-media/123/logo.svg)'

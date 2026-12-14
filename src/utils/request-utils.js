@@ -60,9 +60,7 @@ function requestToPlainObject(req) {
   for (const propName of requestPropsToSerialize) {
     const value = req[propName];
     if (typeof value !== 'undefined') {
-      result[propName] = typeof value === 'object' && value !== null
-        ? JSON.parse(fastSafeStringify(value))
-        : value;
+      result[propName] = typeof value === 'object' && value !== null ? JSON.parse(fastSafeStringify(value)) : value;
     }
   }
 

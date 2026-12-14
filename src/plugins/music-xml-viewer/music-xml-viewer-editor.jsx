@@ -40,7 +40,10 @@ function MusicXmlViewerEditor({ content, onContentChanged }) {
     triggerContentChanged({ caption: event.target.value });
   };
 
-  const allowedSourceTypes = ensureAreExcluded(Object.values(SOURCE_TYPE), [SOURCE_TYPE.youtube, SOURCE_TYPE.wikimedia]);
+  const allowedSourceTypes = ensureAreExcluded(Object.values(SOURCE_TYPE), [
+    SOURCE_TYPE.youtube,
+    SOURCE_TYPE.wikimedia
+  ]);
 
   return (
     <div className="MusicXmlViewerEditor">
@@ -61,12 +64,9 @@ function MusicXmlViewerEditor({ content, onContentChanged }) {
             max={MAX_ZOOM_VALUE}
             onChange={handleZoomChange}
             formatter={percentageFormatter}
-            />
+          />
         </Form.Item>
-        <Form.Item
-          label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </Form.Item>
       </Form>

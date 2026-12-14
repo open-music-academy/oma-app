@@ -29,7 +29,7 @@ function HomepageTagsSettings({ tags, onChange }) {
         minSearchTextLength={1}
         onChange={onChange}
         onSuggestionsNeeded={handleTagSuggestionsNeeded}
-        />
+      />
     </div>
   );
 }

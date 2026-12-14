@@ -43,8 +43,14 @@ export function getViewportMeasurementsForElement(element) {
   const elementRectArea = elementRect.width * elementRect.height;
   const viewportRectArea = viewportRect.width * viewportRect.height;
 
-  const xOverlap = Math.max(0, Math.min(viewportRect.right, elementRect.right) - Math.max(viewportRect.left, elementRect.left));
-  const yOverlap = Math.max(0, Math.min(viewportRect.bottom, elementRect.bottom) - Math.max(viewportRect.top, elementRect.top));
+  const xOverlap = Math.max(
+    0,
+    Math.min(viewportRect.right, elementRect.right) - Math.max(viewportRect.left, elementRect.left)
+  );
+  const yOverlap = Math.max(
+    0,
+    Math.min(viewportRect.bottom, elementRect.bottom) - Math.max(viewportRect.top, elementRect.top)
+  );
 
   const overlapArea = xOverlap * yOverlap;
 

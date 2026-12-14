@@ -58,9 +58,7 @@ function MusicXmlDocument({ url, zoom }) {
     })();
   }, [url, zoom, osmd, httpClient, isMounted]);
 
-  return (
-    <div ref={divRef} />
-  );
+  return <div ref={divRef} />;
 }
 
 MusicXmlDocument.propTypes = {

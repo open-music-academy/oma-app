@@ -1,6 +1,15 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
-import { applyVoiceStyling, buildNoteOpacitiesById, buildVoiceKeyByNoteId, collapseLongSilences, countNotes, extractVoices, findVoiceHiddenElementIds, sanitizeNotationSvg } from './mei-voice-utils.js';
+import {
+  applyVoiceStyling,
+  buildNoteOpacitiesById,
+  buildVoiceKeyByNoteId,
+  collapseLongSilences,
+  countNotes,
+  extractVoices,
+  findVoiceHiddenElementIds,
+  sanitizeNotationSvg
+} from './mei-voice-utils.js';
 
 const MEI_NAMESPACE = 'http://www.music-encoding.org/ns/mei';
 
@@ -115,7 +124,7 @@ describe('findVoiceHiddenElementIds', () => {
     expect(ids.has('a2')).toBe(false);
   });
 
-  it('resolves a tie/slur to its starting note\'s voice and includes its own id when hidden', () => {
+  it("resolves a tie/slur to its starting note's voice and includes its own id when hidden", () => {
     const voiceKeyByNoteId = buildVoiceKeyByNoteId(MEI_WITH_TIE_AND_SLUR);
     const idsForVoice1 = findVoiceHiddenElementIds(MEI_WITH_TIE_AND_SLUR, voiceKeyByNoteId, ['1-1']);
     expect(idsForVoice1.has('tie1')).toBe(true);
@@ -135,7 +144,11 @@ describe('findVoiceHiddenElementIds', () => {
 
 describe('buildNoteOpacitiesById', () => {
   it('maps each note id to its voice volume, clamped to [0, 1]', () => {
-    const voiceKeyByNoteId = new Map([['n1', '1-1'], ['n2', '1-2'], ['n3', '2-1']]);
+    const voiceKeyByNoteId = new Map([
+      ['n1', '1-1'],
+      ['n2', '1-2'],
+      ['n3', '2-1']
+    ]);
     const voiceVolumes = { '1-1': 0.5, '1-2': -3, '2-1': 7 };
     const result = buildNoteOpacitiesById(voiceKeyByNoteId, voiceVolumes, 1);
     expect(result.get('n1')).toBe(0.5);
@@ -202,7 +215,8 @@ describe('applyVoiceStyling', () => {
 
 describe('sanitizeNotationSvg', () => {
   it('leaves ordinary Verovio-shaped SVG content untouched', () => {
-    const svg = '<svg xmlns="http://www.w3.org/2000/svg"><defs><path id="g1"/></defs>'
+    const svg =
+      '<svg xmlns="http://www.w3.org/2000/svg"><defs><path id="g1"/></defs>'
       + '<g id="n1" class="note"><use xlink:href="#g1" transform="translate(1,2)"/></g></svg>';
     const sanitized = sanitizeNotationSvg(svg);
     expect(sanitized).toContain('<use');

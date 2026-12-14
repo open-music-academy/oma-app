@@ -4,14 +4,10 @@ export default class Educandu_2022_11_26_02_add_roomContext_to_documents {
   }
 
   async collectionUp(collectionName) {
-    await this.db.collection(collectionName).updateMany(
-      { roomId: null },
-      { $set: { roomContext: null } }
-    );
-    await this.db.collection(collectionName).updateMany(
-      { roomId: { $ne: null } },
-      { $set: { 'roomContext.draft': false } }
-    );
+    await this.db.collection(collectionName).updateMany({ roomId: null }, { $set: { roomContext: null } });
+    await this.db
+      .collection(collectionName)
+      .updateMany({ roomId: { $ne: null } }, { $set: { 'roomContext.draft': false } });
   }
 
   async collectionDown(collectionName) {

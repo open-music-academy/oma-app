@@ -69,24 +69,16 @@ function PdfViewerDisplay({ content }) {
           pageNumber={pageNumber}
           showTextOverlay={showTextOverlay}
           onLoadSuccess={handleDocumentLoadSuccess}
-          />
+        />
       </div>
       {!!caption && (
         <div className={`PdfViewerDisplay-caption u-width-${width || 100}`}>
           <Markdown inline>{caption}</Markdown>
         </div>
       )}
-      <MiniPager
-        currentPage={pageNumber}
-        totalPages={pdf?.numPages || 0}
-        onNavigate={setPageNumber}
-        />
+      <MiniPager currentPage={pageNumber} totalPages={pdf?.numPages || 0} onNavigate={setPageNumber} />
       {!!downloadUrl && !!fileName && (
-        <a
-          className="PdfViewerDisplay-downloadLink"
-          download={fileName}
-          href={downloadUrl}
-          >
+        <a className="PdfViewerDisplay-downloadLink" download={fileName} href={downloadUrl}>
           {t('downloadLinkText')}
         </a>
       )}

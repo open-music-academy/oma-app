@@ -45,10 +45,7 @@ export async function hydrateApp() {
   container.registerInstance(PluginRegistry, pluginRegistry);
 
   logger.info('Preloading modules');
-  await Promise.all([
-    ensurePreResolvedModulesAreLoaded(),
-    pageResolver.ensurePageIsCached(pageName)
-  ]);
+  await Promise.all([ensurePreResolvedModulesAreLoaded(), pageResolver.ensurePageIsCached(pageName)]);
 
   const PageComponent = pageResolver.getCachedPageComponent(pageName);
 
@@ -72,8 +69,5 @@ export async function hydrateApp() {
   };
 
   logger.info('Hydrating application');
-  ReactDOMClient.hydrateRoot(
-    document.getElementById('root'),
-    React.createElement(Root, props)
-  );
+  ReactDOMClient.hydrateRoot(document.getElementById('root'), React.createElement(Root, props));
 }

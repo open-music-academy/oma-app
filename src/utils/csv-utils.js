@@ -2,9 +2,7 @@ import papaparse from 'papaparse';
 
 export function objectsToCsv(objects, headerKeys) {
   const encodeCsvValue = value => {
-    return typeof value === 'number'
-      ? value.toString()
-      : `"${String(value).replace(/"/g, '""')}"`;
+    return typeof value === 'number' ? value.toString() : `"${String(value).replace(/"/g, '""')}"`;
   };
 
   const toCsvRow = values => values.map(encodeCsvValue).join(',');
@@ -23,7 +21,7 @@ export function csvToObjects(csvStringOrFile) {
       header: true,
       skipEmptyLines: true,
       error: error => rejectWithCsvError(error),
-      complete: ({ data, errors }) => errors.length ? rejectWithCsvError(errors[0]) : resolve(data)
+      complete: ({ data, errors }) => (errors.length ? rejectWithCsvError(errors[0]) : resolve(data))
     });
   });
 }

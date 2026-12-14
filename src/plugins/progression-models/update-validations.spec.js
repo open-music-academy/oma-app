@@ -25,19 +25,39 @@ describe('updateValidationTests', () => {
         abc: ''
       },
       selectedModel: 'cadence',
-      modelTemplates: [{
-        key: '',
-        name: 'initialCadence',
-        modelKey: 'C',
-        availableKeys: ['E','C#m', 'A', 'F#m', 'D', 'Bm', 'G', 'Em', 'C', 'Am', 'F', 'Dm', 'Bb', 'Gm', 'Eb', 'Cm', 'Ab', 'Fm'],
-        transposeValues: [0, 0, 0],
-        voiceArrangement: [1, 2, 3],
-        radioValue: 0,
-        customDescription: '',
-        showDescription: false,
-        example: {
+      modelTemplates: [
+        {
+          key: '',
           name: 'initialCadence',
-          abc: `X:1
+          modelKey: 'C',
+          availableKeys: [
+            'E',
+            'C#m',
+            'A',
+            'F#m',
+            'D',
+            'Bm',
+            'G',
+            'Em',
+            'C',
+            'Am',
+            'F',
+            'Dm',
+            'Bb',
+            'Gm',
+            'Eb',
+            'Cm',
+            'Ab',
+            'Fm'
+          ],
+          transposeValues: [0, 0, 0],
+          voiceArrangement: [1, 2, 3],
+          radioValue: 0,
+          customDescription: '',
+          showDescription: false,
+          example: {
+            name: 'initialCadence',
+            abc: `X:1
         %%score [1 (2 3)]
         L:1/4
         M:3/4
@@ -49,11 +69,12 @@ describe('updateValidationTests', () => {
         x | c c c | B B e | e e B | c/>d/ e/>d/ c3/4 x/4 |
         V:3
         "_J. S. Bach, Mathäus-Passion BWV 244, Teil II, Nr. 58, ›Aus Liebe‹"x | A A A | A A A | ^G G G | A/>B/ c/>B/ A3/4 x/4 |`
-        },
-        addProps: {
-          begin65: [false, false]
+          },
+          addProps: {
+            begin65: [false, false]
+          }
         }
-      }]
+      ]
     };
   });
 

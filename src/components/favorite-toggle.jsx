@@ -54,11 +54,7 @@ function FavoriteToggle({ type, id, useTooltip, showAsButton, disabled, onToggle
     }
   };
 
-  const classes = classNames(
-    'FavoriteToggle',
-    { 'is-set': isSet },
-    { 'is-disabled': disabled }
-  );
+  const classes = classNames('FavoriteToggle', { 'is-set': isSet }, { 'is-disabled': disabled });
 
   const renderFavoriteIcon = () => (
     <div className={classes} onClick={handleClick}>
@@ -68,13 +64,9 @@ function FavoriteToggle({ type, id, useTooltip, showAsButton, disabled, onToggle
 
   const renderFavoriteButton = () => (
     <Button
-      icon={
-        <div className={classes}>
-          {isSet ? <FavoriteIconFilled /> : <FavoriteIcon />}
-        </div>
-      }
+      icon={<div className={classes}>{isSet ? <FavoriteIconFilled /> : <FavoriteIcon />}</div>}
       onClick={handleClick}
-      />
+    />
   );
 
   const renderFavoriteIconOrButton = showAsButton ? renderFavoriteButton : renderFavoriteIcon;

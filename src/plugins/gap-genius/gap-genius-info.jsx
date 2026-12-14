@@ -73,7 +73,7 @@ class GapGeniusInfo {
 
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
-    const redact = url => couldAccessUrlFromRoom(url, targetRoomId) ? url : '';
+    const redact = url => (couldAccessUrlFromRoom(url, targetRoomId) ? url : '');
 
     redactedContent.text = this.gfm.redactCdnResources(redactedContent.text || '', redact);
     redactedContent.cacheText = this.gfm.redactCdnResources(redactedContent.cacheText || '', redact);

@@ -80,12 +80,12 @@ function CatalogItemEditor({ item, enableImageEditing, onChange }) {
               documentId={link.documentId}
               onChange={handleLinkDocumentIdChange}
               onTitleChange={handleDocumentTitleChange}
-              />
+            />
             <Button
               type="primary"
               disabled={!currentDocumentTitle || currentDocumentTitle === title}
               onClick={handleAdoptDocumentTitle}
-              >
+            >
               {t('adoptDocumentTitle')}
             </Button>
           </div>
@@ -93,16 +93,15 @@ function CatalogItemEditor({ item, enableImageEditing, onChange }) {
       )}
       {!!enableImageEditing && (
         <FormItem {...FORM_ITEM_LAYOUT} label={t('common:imageSource')}>
-          <UrlInput value={image.sourceUrl} onChange={handleInternalImageUrlChange} allowedSourceTypes={allowedImageSourceTypes} />
+          <UrlInput
+            value={image.sourceUrl}
+            onChange={handleInternalImageUrlChange}
+            allowedSourceTypes={allowedImageSourceTypes}
+          />
         </FormItem>
       )}
       <FormItem {...FORM_ITEM_LAYOUT} label={t('common:description')}>
-        <MarkdownInput
-          debounced
-          minRows={3}
-          value={link.description}
-          onChange={handleOnLinkDescriptionChange}
-          />
+        <MarkdownInput debounced minRows={3} value={link.description} onChange={handleOnLinkDescriptionChange} />
       </FormItem>
     </Fragment>
   );

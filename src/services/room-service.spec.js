@@ -145,10 +145,7 @@ describe('room-service', () => {
       roomDocumentIds = [uniqueId.create(), uniqueId.create()];
 
       remainingRooms = [{ _id: uniqueId.create() }, { _id: uniqueId.create() }];
-      remainingRoomsMediaItems = [
-        [{ size: 10 }, { size: 10 }],
-        [{ size: 30 }]
-      ];
+      remainingRoomsMediaItems = [[{ size: 10 }, { size: 10 }], [{ size: 30 }]];
 
       lockStore.takeUserLock.resolves(userLock);
       lockStore.releaseLock.resolves();
@@ -166,8 +163,12 @@ describe('room-service', () => {
 
       sandbox.stub(roomStore, 'getRoomsByOwnerUserId').resolves(remainingRooms);
       sandbox.stub(roomMediaItemStore, 'getAllRoomMediaItemsByRoomId');
-      roomMediaItemStore.getAllRoomMediaItemsByRoomId.withArgs(remainingRooms[0]._id).resolves(remainingRoomsMediaItems[0]);
-      roomMediaItemStore.getAllRoomMediaItemsByRoomId.withArgs(remainingRooms[1]._id).resolves(remainingRoomsMediaItems[1]);
+      roomMediaItemStore.getAllRoomMediaItemsByRoomId
+        .withArgs(remainingRooms[0]._id)
+        .resolves(remainingRoomsMediaItems[0]);
+      roomMediaItemStore.getAllRoomMediaItemsByRoomId
+        .withArgs(remainingRooms[1]._id)
+        .resolves(remainingRoomsMediaItems[1]);
 
       await sut.deleteRoom({ room, roomOwner: myUser });
     });
@@ -181,7 +182,9 @@ describe('room-service', () => {
     });
 
     it('should call commentStore.deleteDocumentCommentsByDocumentIds', () => {
-      assert.calledWith(documentCommentStore.deleteDocumentCommentsByDocumentIds, roomDocumentIds, { session: match.object });
+      assert.calledWith(documentCommentStore.deleteDocumentCommentsByDocumentIds, roomDocumentIds, {
+        session: match.object
+      });
     });
 
     it('should call documentStore.deleteDocumentsByRoomId', () => {
@@ -189,7 +192,9 @@ describe('room-service', () => {
     });
 
     it('should call documentInputStore.deleteDocumentInputsByDocumentIds', () => {
-      assert.calledWith(documentInputStore.deleteDocumentInputsByDocumentIds, roomDocumentIds, { session: match.object });
+      assert.calledWith(documentInputStore.deleteDocumentInputsByDocumentIds, roomDocumentIds, {
+        session: match.object
+      });
     });
 
     it('should call documentRevisionStore.deleteDocumentRevisionsByRoomId', () => {
@@ -209,7 +214,9 @@ describe('room-service', () => {
     });
 
     it('should call documentInputMediaItemStore.deleteDocumentInputMediaItemsByRoomId', () => {
-      assert.calledWith(documentInputMediaItemStore.deleteDocumentInputMediaItemsByRoomId, room._id, { session: match.object });
+      assert.calledWith(documentInputMediaItemStore.deleteDocumentInputMediaItemsByRoomId, room._id, {
+        session: match.object
+      });
     });
 
     it('should call cdn.deleteDirectory for the room being deleted', () => {
@@ -221,10 +228,8 @@ describe('room-service', () => {
     });
 
     it('should call userStore.updateUserUsedBytes', () => {
-      const usedBytes
-        = remainingRoomsMediaItems[0][0].size
-        + remainingRoomsMediaItems[0][1].size
-        + remainingRoomsMediaItems[1][0].size;
+      const usedBytes =
+        remainingRoomsMediaItems[0][0].size + remainingRoomsMediaItems[0][1].size + remainingRoomsMediaItems[1][0].size;
       assert.calledWith(userStore.updateUserUsedBytes, { userId: myUser._id, usedBytes });
     });
 
@@ -241,18 +246,32 @@ describe('room-service', () => {
     });
 
     it('should create a new invitation for a room if it does not exist', async () => {
-      const { invitations } = await sut.createOrUpdateInvitations({ roomId: room._id, emails: ['invited-user@test.com'], ownerUserId: myUser._id });
+      const { invitations } = await sut.createOrUpdateInvitations({
+        roomId: room._id,
+        emails: ['invited-user@test.com'],
+        ownerUserId: myUser._id
+      });
       expect(invitations[0].token).toBeDefined();
     });
 
     it('should throw a bad request if the owner invites themselves', async () => {
-      await expect(() => sut.createOrUpdateInvitations({ roomId: room._id, emails: [myUser.email], ownerUserId: myUser._id })).rejects.toThrow(BadRequest);
+      await expect(() =>
+        sut.createOrUpdateInvitations({ roomId: room._id, emails: [myUser.email], ownerUserId: myUser._id })
+      ).rejects.toThrow(BadRequest);
     });
 
     it('should update an invitation if it already exists', async () => {
-      const { invitations: originalInvitations } = await sut.createOrUpdateInvitations({ roomId: room._id, emails: ['invited-user@test.com'], ownerUserId: myUser._id });
+      const { invitations: originalInvitations } = await sut.createOrUpdateInvitations({
+        roomId: room._id,
+        emails: ['invited-user@test.com'],
+        ownerUserId: myUser._id
+      });
       sandbox.clock.tick(1000);
-      const { invitations: updatedInvitations } = await sut.createOrUpdateInvitations({ roomId: room._id, emails: ['invited-user@test.com'], ownerUserId: myUser._id });
+      const { invitations: updatedInvitations } = await sut.createOrUpdateInvitations({
+        roomId: room._id,
+        emails: ['invited-user@test.com'],
+        ownerUserId: myUser._id
+      });
       expect(updatedInvitations[0]._id).toBe(originalInvitations[0]._id);
       expect(updatedInvitations[0].token).toBe(originalInvitations[0].token);
       expect(updatedInvitations[0].sentOn).not.toBe(originalInvitations[0].sentOn);
@@ -261,13 +280,21 @@ describe('room-service', () => {
 
     it('should throw a NotFound error when the room does not exist', async () => {
       await expect(async () => {
-        await sut.createOrUpdateInvitations({ roomId: 'abcabcabcabcabc', emails: ['invited-user@test.com'], ownerUserId: myUser._id });
+        await sut.createOrUpdateInvitations({
+          roomId: 'abcabcabcabcabc',
+          emails: ['invited-user@test.com'],
+          ownerUserId: myUser._id
+        });
       }).rejects.toThrow(NotFound);
     });
 
     it('should throw a NotFound error when the room exists, but belongs to a different user', async () => {
       await expect(async () => {
-        await sut.createOrUpdateInvitations({ roomId: 'abcabcabcabcabc', emails: ['invited-user@test.com'], ownerUserId: 'xyzxyzxyzxyzxyz' });
+        await sut.createOrUpdateInvitations({
+          roomId: 'abcabcabcabcabc',
+          emails: ['invited-user@test.com'],
+          ownerUserId: 'xyzxyzxyzxyzxyz'
+        });
       }).rejects.toThrow(NotFound);
     });
   });
@@ -277,13 +304,25 @@ describe('room-service', () => {
     let invitation = null;
 
     beforeEach(async () => {
-      testRoom = await createTestRoom(container, { name: 'my room', slug: 'room-slug', ownedBy: myUser._id, createdBy: myUser._id });
-      const { invitations } = await sut.createOrUpdateInvitations({ roomId: testRoom._id, emails: [otherUser.email], ownerUserId: myUser._id });
+      testRoom = await createTestRoom(container, {
+        name: 'my room',
+        slug: 'room-slug',
+        ownedBy: myUser._id,
+        createdBy: myUser._id
+      });
+      const { invitations } = await sut.createOrUpdateInvitations({
+        roomId: testRoom._id,
+        emails: [otherUser.email],
+        ownerUserId: myUser._id
+      });
       invitation = invitations[0];
     });
 
     it('should be valid if user and token are valid', async () => {
-      const { roomId, roomName, roomSlug, invalidInvitationReason } = await sut.verifyInvitationToken({ token: invitation.token, user: otherUser });
+      const { roomId, roomName, roomSlug, invalidInvitationReason } = await sut.verifyInvitationToken({
+        token: invitation.token,
+        user: otherUser
+      });
       expect(invalidInvitationReason).toBe(null);
       expect(roomId).toBe(testRoom._id);
       expect(roomName).toBe(testRoom.name);
@@ -291,7 +330,10 @@ describe('room-service', () => {
     });
 
     it('should be invalid if user is valid but token is invalid', async () => {
-      const { roomId, roomName, roomSlug, invalidInvitationReason } = await sut.verifyInvitationToken({ token: '34z5c7z47z92234z592qz', user: otherUser });
+      const { roomId, roomName, roomSlug, invalidInvitationReason } = await sut.verifyInvitationToken({
+        token: '34z5c7z47z92234z592qz',
+        user: otherUser
+      });
       expect(invalidInvitationReason).toBe(INVALID_ROOM_INVITATION_REASON.token);
       expect(roomId).toBeNull();
       expect(roomName).toBeNull();
@@ -299,7 +341,10 @@ describe('room-service', () => {
     });
 
     it('should be invalid if token is valid but user different', async () => {
-      const { roomId, roomName, roomSlug, invalidInvitationReason } = await sut.verifyInvitationToken({ token: invitation.token, user: myUser });
+      const { roomId, roomName, roomSlug, invalidInvitationReason } = await sut.verifyInvitationToken({
+        token: invitation.token,
+        user: myUser
+      });
       expect(invalidInvitationReason).toBe(INVALID_ROOM_INVITATION_REASON.differenUser);
       expect(roomId).toBeNull();
       expect(roomName).toBeNull();
@@ -308,7 +353,10 @@ describe('room-service', () => {
 
     it('should be invalid if token is valid but user unconfirmed', async () => {
       myUser.expiresOn = now;
-      const { roomId, roomName, roomSlug, invalidInvitationReason } = await sut.verifyInvitationToken({ token: invitation.token, user: myUser });
+      const { roomId, roomName, roomSlug, invalidInvitationReason } = await sut.verifyInvitationToken({
+        token: invitation.token,
+        user: myUser
+      });
       expect(invalidInvitationReason).toBe(INVALID_ROOM_INVITATION_REASON.unconfirmedUser);
       expect(roomId).toBeNull();
       expect(roomName).toBeNull();
@@ -322,7 +370,11 @@ describe('room-service', () => {
 
     beforeEach(async () => {
       testRoom = await createTestRoom(container, { name: 'my room', ownedBy: myUser._id, createdBy: myUser._id });
-      const { invitations } = await sut.createOrUpdateInvitations({ roomId: testRoom._id, emails: [otherUser.email], ownerUserId: myUser._id });
+      const { invitations } = await sut.createOrUpdateInvitations({
+        roomId: testRoom._id,
+        emails: [otherUser.email],
+        ownerUserId: myUser._id
+      });
       invitation = invitations[0];
     });
 
@@ -375,7 +427,11 @@ describe('room-service', () => {
         let existingMemberJoinedOn;
 
         beforeEach(async () => {
-          const { invitations } = await sut.createOrUpdateInvitations({ roomId: testRoom._id, emails: [otherUser.email], ownerUserId: myUser._id });
+          const { invitations } = await sut.createOrUpdateInvitations({
+            roomId: testRoom._id,
+            emails: [otherUser.email],
+            ownerUserId: myUser._id
+          });
           invitation = invitations[0];
 
           const roomFromDb = await db.rooms.findOne({ _id: testRoom._id });
@@ -409,7 +465,11 @@ describe('room-service', () => {
 
     beforeEach(async () => {
       testRoom = await createTestRoom(container, { name: 'my room', ownedBy: myUser._id, createdBy: myUser._id });
-      const { invitations } = await sut.createOrUpdateInvitations({ roomId: testRoom._id, emails: [otherUser.email], ownerUserId: myUser._id });
+      const { invitations } = await sut.createOrUpdateInvitations({
+        roomId: testRoom._id,
+        emails: [otherUser.email],
+        ownerUserId: myUser._id
+      });
       invitation = invitations[0];
     });
 
@@ -454,9 +514,18 @@ describe('room-service', () => {
     beforeEach(async () => {
       lock = { key: 'room' };
       room = await createTestRoom(container, { createdBy: myUser._id, ownedBy: myUser._id });
-      document1 = await createTestDocument(container, myUser, { roomId: room._id, roomContext: { draft: false, inputSubmittingDisabled: false } });
-      document2 = await createTestDocument(container, myUser, { roomId: room._id, roomContext: { draft: false, inputSubmittingDisabled: false } });
-      document3 = await createTestDocument(container, myUser, { roomId: room._id, roomContext: { draft: true, inputSubmittingDisabled: false } });
+      document1 = await createTestDocument(container, myUser, {
+        roomId: room._id,
+        roomContext: { draft: false, inputSubmittingDisabled: false }
+      });
+      document2 = await createTestDocument(container, myUser, {
+        roomId: room._id,
+        roomContext: { draft: false, inputSubmittingDisabled: false }
+      });
+      document3 = await createTestDocument(container, myUser, {
+        roomId: room._id,
+        roomContext: { draft: true, inputSubmittingDisabled: false }
+      });
       await roomStore.saveRoom({ ...room, documents: [document1._id, document2._id, document3._id] });
 
       lockStore.takeRoomLock.resolves(lock);
@@ -561,28 +630,25 @@ describe('room-service', () => {
     let result;
 
     beforeEach(async () => {
-      room = await createTestRoom(
-        container,
-        {
-          name: 'room',
-          ownedBy: myUser._id,
-          createdBy: myUser._id,
-          messages: [
-            {
-              key: uniqueId.create(),
-              text: 'message 1',
-              emailNotification: true,
-              createdOn: now
-            },
-            {
-              key: uniqueId.create(),
-              text: 'message 2',
-              emailNotification: true,
-              createdOn: now
-            }
-          ]
-        }
-      );
+      room = await createTestRoom(container, {
+        name: 'room',
+        ownedBy: myUser._id,
+        createdBy: myUser._id,
+        messages: [
+          {
+            key: uniqueId.create(),
+            text: 'message 1',
+            emailNotification: true,
+            createdOn: now
+          },
+          {
+            key: uniqueId.create(),
+            text: 'message 2',
+            emailNotification: true,
+            createdOn: now
+          }
+        ]
+      });
       result = await sut.deleteRoomMessage({ room, messageKey: room.messages[0].key });
     });
 
@@ -708,7 +774,9 @@ describe('room-service', () => {
       });
 
       it('should throw forbidden', async () => {
-        await expect(() => sut.createRoomMedia({ user: myUser, roomId: room._id, file: {} })).rejects.toThrow(Forbidden);
+        await expect(() => sut.createRoomMedia({ user: myUser, roomId: room._id, file: {} })).rejects.toThrow(
+          Forbidden
+        );
       });
     });
 
@@ -725,7 +793,9 @@ describe('room-service', () => {
       });
 
       it('should throw bad request', async () => {
-        await expect(() => sut.createRoomMedia({ user: myUser, roomId: room._id, file: {} })).rejects.toThrow(BadRequest);
+        await expect(() => sut.createRoomMedia({ user: myUser, roomId: room._id, file: {} })).rejects.toThrow(
+          BadRequest
+        );
       });
     });
 
@@ -869,7 +939,9 @@ describe('room-service', () => {
       });
 
       it('should throw forbidden', async () => {
-        await expect(() => sut.deleteRoomMedia({ user: myUser, roomId: room._id, roomMediaItemId: roomMediaItems[0]._id })).rejects.toThrow(Forbidden);
+        await expect(() =>
+          sut.deleteRoomMedia({ user: myUser, roomId: room._id, roomMediaItemId: roomMediaItems[0]._id })
+        ).rejects.toThrow(Forbidden);
       });
     });
 
@@ -919,7 +991,10 @@ describe('room-service', () => {
       });
 
       it('should call cdn.deleteObject for the file being deleted', () => {
-        assert.calledWith(cdn.deleteObject, 'room-media/dD6coNQoTsK8pgmy94P83g/flight-schedule-UtzL4CqWGfoptve6Ddkazn.png');
+        assert.calledWith(
+          cdn.deleteObject,
+          'room-media/dD6coNQoTsK8pgmy94P83g/flight-schedule-UtzL4CqWGfoptve6Ddkazn.png'
+        );
       });
 
       it('should call userStore.updateUserUsedBytes', () => {
@@ -952,7 +1027,10 @@ describe('room-service', () => {
           ownedBy: otherUser._id,
           members: [{ userId: myUser._id, joinedOn: new Date() }]
         });
-        documentInCurrentRoom = await createTestDocument(container, otherUser, { roomId: currentRoomId, roomContext: { draft: false, inputSubmittingDisabled: false } });
+        documentInCurrentRoom = await createTestDocument(container, otherUser, {
+          roomId: currentRoomId,
+          roomContext: { draft: false, inputSubmittingDisabled: false }
+        });
         await db.rooms.updateOne({ _id: currentRoomId }, { $set: { documents: [documentInCurrentRoom._id] } });
         currentRoom = await db.rooms.findOne({ _id: currentRoom._id });
 
@@ -961,7 +1039,10 @@ describe('room-service', () => {
           ownedBy: otherUser._id,
           members: [{ userId: myUser._id, joinedOn: new Date() }]
         });
-        documentInOtherRoom = await createTestDocument(container, otherUser, { roomId: otherRoomId, roomContext: { draft: false, inputSubmittingDisabled: false } });
+        documentInOtherRoom = await createTestDocument(container, otherUser, {
+          roomId: otherRoomId,
+          roomContext: { draft: false, inputSubmittingDisabled: false }
+        });
         await db.rooms.updateOne({ _id: currentRoomId }, { $set: { documents: [documentInOtherRoom._id] } });
         otherRoom = await db.rooms.findOne({ _id: otherRoom._id });
 
@@ -1005,14 +1086,16 @@ describe('room-service', () => {
         expect(updatedRoom.members).toEqual([]);
       });
 
-      it('should delete the user\'s document inputs in the current room', async () => {
+      it("should delete the user's document inputs in the current room", async () => {
         const allRemainingUserDocumentInputs = await db.documentInputs.find({ createdBy: myUser._id }).toArray();
         expect(allRemainingUserDocumentInputs.length).toEqual(1);
         expect(allRemainingUserDocumentInputs[0]._id).toEqual(documentInputInOtherRoom._id);
       });
 
-      it('should delete the user\'s document inputs media in the current room', async () => {
-        const allRemainingDocumentInputsMediaInCurrentRoom = await db.documentInputMediaItems.find({ roomId: currentRoom._id }).toArray();
+      it("should delete the user's document inputs media in the current room", async () => {
+        const allRemainingDocumentInputsMediaInCurrentRoom = await db.documentInputMediaItems
+          .find({ roomId: currentRoom._id })
+          .toArray();
         expect(allRemainingDocumentInputsMediaInCurrentRoom.length).toEqual(1);
         expect(allRemainingDocumentInputsMediaInCurrentRoom[0].createdBy).toEqual(otherUser._id);
       });

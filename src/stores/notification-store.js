@@ -10,11 +10,7 @@ class NotificationStore {
   }
 
   getNotificationsByNotifiedUserId(notifiedUserId, { session } = {}) {
-    return this.collection
-      .find({ notifiedUserId }, { session })
-      .sort({ createdOn: 1 })
-      .limit(1000)
-      .toArray();
+    return this.collection.find({ notifiedUserId }, { session }).sort({ createdOn: 1 }).limit(1000).toArray();
   }
 
   async insertNotifications(notifications, { session } = {}) {

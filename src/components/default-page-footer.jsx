@@ -14,7 +14,9 @@ function DefaultPageFooter() {
       {links.map((link, index) => (
         <Fragment key={index.toString()}>
           <span className="DefaultPageFooter-linkWrapper">
-            <a className="DefaultPageFooter-link" href={routes.getDocUrl({ id: link.documentId })}>{link.linkTitle}</a>
+            <a className="DefaultPageFooter-link" href={routes.getDocUrl({ id: link.documentId })}>
+              {link.linkTitle}
+            </a>
           </span>
           <div className="DefaultPageFooter-linkDivider"> | </div>
         </Fragment>

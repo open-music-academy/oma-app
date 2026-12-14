@@ -1,4 +1,10 @@
-import { slugValidationPattern, passwordValidationPattern, minUserPasswordLength, documentTagValidationPattern, emailValidationPattern } from '../domain/validation-constants.js';
+import {
+  slugValidationPattern,
+  passwordValidationPattern,
+  minUserPasswordLength,
+  documentTagValidationPattern,
+  emailValidationPattern
+} from '../domain/validation-constants.js';
 
 function isValidPassword(password) {
   const sanitizedPassword = (password || '').trim();

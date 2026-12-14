@@ -52,9 +52,27 @@ const jsonParser = express.json();
 const { NotFound, Forbidden, BadRequest } = httpErrors;
 
 export default class RoomController {
-  static dependencies = [ServerConfig, RoomService, DocumentService, UserService, MailService, ClientDataMappingService, PageRenderer, Cdn];
+  static dependencies = [
+    ServerConfig,
+    RoomService,
+    DocumentService,
+    UserService,
+    MailService,
+    ClientDataMappingService,
+    PageRenderer,
+    Cdn
+  ];
 
-  constructor(serverConfig, roomService, documentService, userService, mailService, clientDataMappingService, pageRenderer, cdn) {
+  constructor(
+    serverConfig,
+    roomService,
+    documentService,
+    userService,
+    mailService,
+    clientDataMappingService,
+    pageRenderer,
+    cdn
+  ) {
     this.cdn = cdn;
     this.roomService = roomService;
     this.userService = userService;
@@ -68,7 +86,10 @@ export default class RoomController {
   async handleGetAllRoomMediaOverview(req, res) {
     const { user } = req;
     const allRoomMediaOverview = await this.roomService.getAllRoomMediaOverview({ user });
-    const mappedAllRoomMediaOverview = await this.clientDataMappingService.mapAllRoomMediaOverview(allRoomMediaOverview, user);
+    const mappedAllRoomMediaOverview = await this.clientDataMappingService.mapAllRoomMediaOverview(
+      allRoomMediaOverview,
+      user
+    );
 
     return res.send(mappedAllRoomMediaOverview);
   }
@@ -77,7 +98,10 @@ export default class RoomController {
     const { user } = req;
     const { roomId } = req.params;
     const singleRoomMediaOverview = await this.roomService.getSingleRoomMediaOverview({ user, roomId });
-    const mappedSingleRoomMediaOverview = await this.clientDataMappingService.mapSingleRoomMediaOverview(singleRoomMediaOverview, user);
+    const mappedSingleRoomMediaOverview = await this.clientDataMappingService.mapSingleRoomMediaOverview(
+      singleRoomMediaOverview,
+      user
+    );
 
     return res.send(mappedSingleRoomMediaOverview);
   }
@@ -86,7 +110,10 @@ export default class RoomController {
     const { user, file } = req;
     const { roomId } = req.params;
     const singleRoomMediaOverview = await this.roomService.createRoomMedia({ user, roomId, file });
-    const mappedSingleRoomMediaOverview = await this.clientDataMappingService.mapSingleRoomMediaOverview(singleRoomMediaOverview, user);
+    const mappedSingleRoomMediaOverview = await this.clientDataMappingService.mapSingleRoomMediaOverview(
+      singleRoomMediaOverview,
+      user
+    );
 
     return res.status(201).send(mappedSingleRoomMediaOverview);
   }
@@ -95,7 +122,10 @@ export default class RoomController {
     const { user } = req;
     const { roomId, roomMediaItemId } = req.params;
     const singleRoomMediaOverview = await this.roomService.deleteRoomMedia({ user, roomId, roomMediaItemId });
-    const mappedSingleRoomMediaOverview = await this.clientDataMappingService.mapSingleRoomMediaOverview(singleRoomMediaOverview, user);
+    const mappedSingleRoomMediaOverview = await this.clientDataMappingService.mapSingleRoomMediaOverview(
+      singleRoomMediaOverview,
+      user
+    );
 
     return res.send(mappedSingleRoomMediaOverview);
   }
@@ -104,7 +134,10 @@ export default class RoomController {
     const { user } = req;
     const { token } = req.params;
 
-    const { roomId, roomName, roomSlug, invalidInvitationReason } = await this.roomService.verifyInvitationToken({ token, user });
+    const { roomId, roomName, roomSlug, invalidInvitationReason } = await this.roomService.verifyInvitationToken({
+      token,
+      user
+    });
     const initialState = { token, roomId, roomName, roomSlug, invalidInvitationReason };
 
     return this.pageRenderer.sendPage(req, res, PAGE_NAME.roomMembershipConfirmation, initialState);
@@ -128,7 +161,9 @@ export default class RoomController {
       default:
         throw new BadRequest();
     }
-    const mappedRooms = await Promise.all(rooms.map(room => this.clientDataMappingService.mapRoom({ room, viewingUser: user })));
+    const mappedRooms = await Promise.all(
+      rooms.map(room => this.clientDataMappingService.mapRoom({ room, viewingUser: user }))
+    );
 
     return res.send({ rooms: mappedRooms });
   }
@@ -175,7 +210,12 @@ export default class RoomController {
       throw new Forbidden(NOT_ROOM_OWNER_ERROR_MESSAGE);
     }
 
-    const updatedRoom = await this.roomService.updateRoomMetadata(roomId, { name, slug, isCollaborative, shortDescription });
+    const updatedRoom = await this.roomService.updateRoomMetadata(roomId, {
+      name,
+      slug,
+      isCollaborative,
+      shortDescription
+    });
     const mappedRoom = await this.clientDataMappingService.mapRoom({ room: updatedRoom, viewingUser: user });
 
     return res.status(201).send({ room: mappedRoom });
@@ -278,7 +318,11 @@ export default class RoomController {
     const updatedRoom = await this.roomService.removeRoomMember({ room, memberUserId });
     const mappedRoom = await this.clientDataMappingService.mapRoom({ room: updatedRoom, viewingUser: user });
     if (memberUserId !== user._id) {
-      await this.mailService.sendRoomMemberRemovalNotificationEmail({ roomName: room.name, ownerName: user.displayName, memberUser });
+      await this.mailService.sendRoomMemberRemovalNotificationEmail({
+        roomName: room.name,
+        ownerName: user.displayName,
+        memberUser
+      });
     }
     return res.send({ room: mappedRoom });
   }
@@ -299,7 +343,11 @@ export default class RoomController {
 
     const remainingRoomInvitations = await this.roomService.deleteRoomInvitation({ room, invitation });
     const mappedInvitations = this.clientDataMappingService.mapRoomInvitations(remainingRoomInvitations);
-    await this.mailService.sendRoomInvitationDeletionNotificationEmail({ roomName: room.name, ownerName: user.displayName, email: invitation.email });
+    await this.mailService.sendRoomInvitationDeletionNotificationEmail({
+      roomName: room.name,
+      ownerName: user.displayName,
+      email: invitation.email
+    });
 
     return res.send({ invitations: mappedInvitations });
   }
@@ -307,7 +355,9 @@ export default class RoomController {
   async handleGetRoomInvitations(req, res) {
     const { user } = req;
     const invitations = await this.roomService.getRoomInvitationsByEmail(user.email);
-    const mappedInvitations = await Promise.all(invitations.map(invitation => this.clientDataMappingService.mapUserOwnRoomInvitations(invitation)));
+    const mappedInvitations = await Promise.all(
+      invitations.map(invitation => this.clientDataMappingService.mapUserOwnRoomInvitations(invitation))
+    );
 
     return res.send({ invitations: mappedInvitations });
   }
@@ -316,8 +366,16 @@ export default class RoomController {
     const { user } = req;
     const { roomId, emails } = req.body;
 
-    const { room, ownerUser, invitations } = await this.roomService.createOrUpdateInvitations({ roomId, ownerUserId: user._id, emails });
-    await this.mailService.sendRoomInvitationEmails({ invitations, roomName: room.name, ownerName: ownerUser.displayName });
+    const { room, ownerUser, invitations } = await this.roomService.createOrUpdateInvitations({
+      roomId,
+      ownerUserId: user._id,
+      emails
+    });
+    await this.mailService.sendRoomInvitationEmails({
+      invitations,
+      roomName: room.name,
+      ownerName: ownerUser.displayName
+    });
 
     return res.status(201).send(invitations);
   }
@@ -388,14 +446,18 @@ export default class RoomController {
       : [];
 
     const singleRoomMediaOverview = await this.roomService.getSingleRoomMediaOverview({ user, roomId });
-    const mappedSingleRoomMediaOverview = await this.clientDataMappingService.mapSingleRoomMediaOverview(singleRoomMediaOverview, user);
+    const mappedSingleRoomMediaOverview = await this.clientDataMappingService.mapSingleRoomMediaOverview(
+      singleRoomMediaOverview,
+      user
+    );
 
-    const roomMediaContext = singleRoomMediaOverview.storagePlan || singleRoomMediaOverview.usedBytes
-      ? {
-        singleRoomMediaOverview: mappedSingleRoomMediaOverview,
-        isDeletionEnabled: isRoomOwner({ room: room || null, userId: user._id })
-      }
-      : null;
+    const roomMediaContext =
+      singleRoomMediaOverview.storagePlan || singleRoomMediaOverview.usedBytes
+        ? {
+            singleRoomMediaOverview: mappedSingleRoomMediaOverview,
+            isDeletionEnabled: isRoomOwner({ room: room || null, userId: user._id })
+          }
+        : null;
 
     const documentsMetadata = await this.documentService.getRoomDocumentsMetadataByDocumentIds(room.documents);
 
@@ -459,19 +521,34 @@ export default class RoomController {
 
     router.patch(
       '/api/v1/rooms/:roomId/metadata',
-      [needsPermission(permissions.CREATE_CONTENT), jsonParser, validateParams(patchRoomParamsSchema), validateBody(patchRoomMetadataBodySchema)],
+      [
+        needsPermission(permissions.CREATE_CONTENT),
+        jsonParser,
+        validateParams(patchRoomParamsSchema),
+        validateBody(patchRoomMetadataBodySchema)
+      ],
       (req, res) => this.handlePatchRoomMetadata(req, res)
     );
 
     router.patch(
       '/api/v1/rooms/:roomId/content',
-      [needsPermission(permissions.CREATE_CONTENT), jsonParser, validateParams(patchRoomParamsSchema), validateBody(patchRoomContentBodySchema)],
+      [
+        needsPermission(permissions.CREATE_CONTENT),
+        jsonParser,
+        validateParams(patchRoomParamsSchema),
+        validateBody(patchRoomContentBodySchema)
+      ],
       (req, res) => this.handlePatchRoomContent(req, res)
     );
 
     router.patch(
       '/api/v1/rooms/:roomId/documents',
-      [needsPermission(permissions.CREATE_CONTENT), jsonParser, validateParams(patchRoomParamsSchema), validateBody(patchRoomDocumentsBodySchema)],
+      [
+        needsPermission(permissions.CREATE_CONTENT),
+        jsonParser,
+        validateParams(patchRoomParamsSchema),
+        validateBody(patchRoomDocumentsBodySchema)
+      ],
       (req, res) => this.handlePatchRoomDocuments(req, res)
     );
 
@@ -493,10 +570,8 @@ export default class RoomController {
       (req, res) => this.handleDeleteRoomMember(req, res)
     );
 
-    router.get(
-      '/api/v1/room-media-overview',
-      needsPermission(permissions.BROWSE_STORAGE),
-      (req, res) => this.handleGetAllRoomMediaOverview(req, res)
+    router.get('/api/v1/room-media-overview', needsPermission(permissions.BROWSE_STORAGE), (req, res) =>
+      this.handleGetAllRoomMediaOverview(req, res)
     );
 
     router.get(
@@ -521,10 +596,8 @@ export default class RoomController {
       (req, res) => this.handleDeleteRoomMedia(req, res)
     );
 
-    router.get(
-      '/api/v1/room-invitations',
-      needsAuthentication(),
-      (req, res) => this.handleGetRoomInvitations(req, res)
+    router.get('/api/v1/room-invitations', needsAuthentication(), (req, res) =>
+      this.handleGetRoomInvitations(req, res)
     );
 
     router.post(
@@ -565,11 +638,8 @@ export default class RoomController {
   }
 
   registerPages(router) {
-    router.get(
-      '/rooms/:roomId*',
-      needsAuthentication(),
-      validateParams(getRoomWithSlugParamsSchema),
-      (req, res) => this.handleGetRoomPage(req, res)
+    router.get('/rooms/:roomId*', needsAuthentication(), validateParams(getRoomWithSlugParamsSchema), (req, res) =>
+      this.handleGetRoomPage(req, res)
     );
 
     router.get(

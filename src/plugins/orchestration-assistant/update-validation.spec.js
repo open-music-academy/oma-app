@@ -21,7 +21,7 @@ describe('updateValidation.checkContentAfterUpdate', () => {
       after: false,
       color: '#612500',
       de: 'Violine',
-      en: 'Violin',
+      en: 'Violin'
     };
     gfm = new GithubFlavoredMarkdown();
     REAL_DEFAULTS = new OrchestrationAssistantInfo(gfm).getDefaultContent();
@@ -37,7 +37,7 @@ describe('updateValidation.checkContentAfterUpdate', () => {
       after: false,
       instrumentsSelection: [baseInstrument],
       customInstrumentsCache: [],
-      unknownKey: 'should-stay-because-no-update',
+      unknownKey: 'should-stay-because-no-update'
     };
     const res = updateValidation.checkContentAfterUpdate(db);
     expect(res).toBe(db);
@@ -52,7 +52,7 @@ describe('updateValidation.checkContentAfterUpdate', () => {
       after: false,
       instrumentsSelection: [baseInstrument, null],
       customInstrumentsCache: [null, baseInstrument],
-      unknownKey: 'remove-me',
+      unknownKey: 'remove-me'
     };
     const res = updateValidation.checkContentAfterUpdate(db);
     expect(res._v).toBe(CURRENT_VERSION);
@@ -73,7 +73,7 @@ describe('updateValidation.checkContentAfterUpdate', () => {
       _v: '0.9',
       ...REAL_DEFAULTS,
       instrumentsSelection: [],
-      customInstrumentsCache: [],
+      customInstrumentsCache: []
     };
     const res = updateValidation.checkContentAfterUpdate(db);
     expect(res._v).toBe(CURRENT_VERSION);
@@ -84,7 +84,7 @@ describe('updateValidation.checkContentAfterUpdate', () => {
       _v: '0.8.5',
       ...REAL_DEFAULTS,
       instrumentsSelection: [baseInstrument],
-      customInstrumentsCache: [],
+      customInstrumentsCache: []
     };
 
     const res = updateValidation.checkContentAfterUpdate(db);
@@ -96,7 +96,7 @@ describe('updateValidation.checkContentAfterUpdate', () => {
       _v: 'abc',
       ...REAL_DEFAULTS,
       instrumentsSelection: [],
-      customInstrumentsCache: [],
+      customInstrumentsCache: []
     };
 
     const res = updateValidation.checkContentAfterUpdate(db);
@@ -111,7 +111,7 @@ describe('updateValidation.checkContentAfterUpdate', () => {
       before: true,
       after: false,
       instrumentsSelection: [],
-      customInstrumentsCache: [],
+      customInstrumentsCache: []
     };
 
     const res = updateValidation.checkContentAfterUpdate(db);
@@ -123,11 +123,13 @@ describe('updateValidation.checkContentAfterUpdate', () => {
     const db = {
       ...REAL_DEFAULTS,
       _v: '0.0.0',
-      instrumentsSelection: [{
-        ...baseInstrument,
-        extra: 'will-be-dropped-implicitly-by-sanitizeInstrumentItem',
-      }],
-      customInstrumentsCache: [],
+      instrumentsSelection: [
+        {
+          ...baseInstrument,
+          extra: 'will-be-dropped-implicitly-by-sanitizeInstrumentItem'
+        }
+      ],
+      customInstrumentsCache: []
     };
 
     const res = updateValidation.checkContentAfterUpdate(db);

@@ -189,9 +189,8 @@ export default class Educandu_2022_09_07_02_streamline_nulls_in_plugins {
     if (section.type === 'anavis') {
       if (section.content.media?.aspectRatio?.h) {
         // Convert legacy AR object -> AR enum
-        section.content.media.aspectRatio = section.content.media.aspectRatio.h === 4
-          ? MEDIA_ASPECT_RATIO.fourToThree
-          : MEDIA_ASPECT_RATIO.sixteenToNine;
+        section.content.media.aspectRatio =
+          section.content.media.aspectRatio.h === 4 ? MEDIA_ASPECT_RATIO.fourToThree : MEDIA_ASPECT_RATIO.sixteenToNine;
         sectionWasUpdated = true;
       }
       for (const part of section.content.parts) {
@@ -211,14 +210,17 @@ export default class Educandu_2022_09_07_02_streamline_nulls_in_plugins {
   async processCollection(collectionName) {
     const docsToUpdate = new Set();
 
-    await this.db.collection(collectionName).find().forEach(doc => {
-      for (const section of doc.sections) {
-        const shouldUpdate = this.tryUpdateSection(section);
-        if (shouldUpdate) {
-          docsToUpdate.add(doc);
+    await this.db
+      .collection(collectionName)
+      .find()
+      .forEach(doc => {
+        for (const section of doc.sections) {
+          const shouldUpdate = this.tryUpdateSection(section);
+          if (shouldUpdate) {
+            docsToUpdate.add(doc);
+          }
         }
-      }
-    });
+      });
 
     for (const doc of docsToUpdate) {
       console.log(`Updating ${collectionName} ${doc._id}`);

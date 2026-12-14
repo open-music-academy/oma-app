@@ -30,10 +30,12 @@ function LanguageSelect({ multi, languages, ...rest }) {
       style={{ width: '100%' }}
       mode={multi ? 'multiple' : null}
       {...rest}
-      >
+    >
       {languageList.map(ln => (
         <Option key={ln.code} value={ln.code} title={ln.name}>
-          <span>{ln.name} ({ln.code})</span>
+          <span>
+            {ln.name} ({ln.code})
+          </span>
         </Option>
       ))}
     </Select>

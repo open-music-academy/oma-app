@@ -89,7 +89,11 @@ describe('event-service', () => {
         lockStore.takeEventLock.resolves(lock);
         lockStore.releaseLock.resolves();
 
-        await eventStore.recordRoomMessageCreatedEvent({ userId: myUser._id, roomId: myRoom._id, roomMessageKey: message.key });
+        await eventStore.recordRoomMessageCreatedEvent({
+          userId: myUser._id,
+          roomId: myRoom._id,
+          roomMessageKey: message.key
+        });
 
         result = await sut.processNextEvent(context);
       });
@@ -119,7 +123,11 @@ describe('event-service', () => {
           lockStore.takeEventLock.resolves(lock);
           lockStore.releaseLock.resolves();
 
-          event = await eventStore.recordRoomMessageCreatedEvent({ userId: myUser._id, roomId: myRoom._id, roomMessageKey: message.key });
+          event = await eventStore.recordRoomMessageCreatedEvent({
+            userId: myUser._id,
+            roomId: myRoom._id,
+            roomMessageKey: message.key
+          });
 
           notificationUtils.determineNotificationReasonsForRoomMessageCreatedEvent.returns([]);
 
@@ -152,10 +160,13 @@ describe('event-service', () => {
           lockStore.takeEventLock.resolves(lock);
           lockStore.releaseLock.resolves();
 
-          event = await eventStore.recordRoomMessageCreatedEvent({ userId: myUser._id, roomId: myRoom._id, roomMessageKey: message.key });
+          event = await eventStore.recordRoomMessageCreatedEvent({
+            userId: myUser._id,
+            roomId: myRoom._id,
+            roomMessageKey: message.key
+          });
 
-          notificationUtils.determineNotificationReasonsForRoomMessageCreatedEvent
-            .returns([]);
+          notificationUtils.determineNotificationReasonsForRoomMessageCreatedEvent.returns([]);
           notificationUtils.determineNotificationReasonsForRoomMessageCreatedEvent
             .withArgs({ event, room: myRoom, notifiedUser: otherUser })
             .returns([NOTIFICATION_REASON.roomMembership]);

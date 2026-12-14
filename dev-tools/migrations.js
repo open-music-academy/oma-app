@@ -25,7 +25,7 @@ export async function runInteractiveMigrations({ migrationsDirectory, migrationF
         name: 'connectionString',
         type: 'input',
         filter: s => (s || '').trim(),
-        validate: s => !s || !s.trim() ? 'Please provide a value' : true
+        validate: s => (!s || !s.trim() ? 'Please provide a value' : true)
       },
       {
         message: 'Migrations collection name:',
@@ -33,18 +33,20 @@ export async function runInteractiveMigrations({ migrationsDirectory, migrationF
         type: 'input',
         default: 'migrations',
         filter: s => (s || '').trim(),
-        validate: s => !s || !s.trim() ? 'Please provide a value' : true
+        validate: s => (!s || !s.trim() ? 'Please provide a value' : true)
       }
     ]);
 
     mongoClient = await MongoClient.connect(connectionString, { serverApi: ServerApiVersion.v1 });
 
-    await Promise.all(migrationInfos.map(async info => {
-      const Migration = (await import(url.pathToFileURL(info.filePath).href)).default;
-      const instance = new Migration(mongoClient.db(), mongoClient);
-      instance.name = info.name;
-      info.migration = instance;
-    }));
+    await Promise.all(
+      migrationInfos.map(async info => {
+        const Migration = (await import(url.pathToFileURL(info.filePath).href)).default;
+        const instance = new Migration(mongoClient.db(), mongoClient);
+        instance.name = info.name;
+        info.migration = instance;
+      })
+    );
 
     const umzug = new Umzug({
       migrations: migrationInfos.map(info => info.migration),
@@ -76,11 +78,12 @@ export async function runInteractiveMigrations({ migrationsDirectory, migrationF
       },
       {
         when: currentAnswers => !!currentAnswers.migrationsToRun.length,
-        message: currentAnswers => [
-          'You have selected the follwing migrations:',
-          ...currentAnswers.migrationsToRun,
-          'Do you want to run them now?'
-        ].join(EOL),
+        message: currentAnswers =>
+          [
+            'You have selected the follwing migrations:',
+            ...currentAnswers.migrationsToRun,
+            'Do you want to run them now?'
+          ].join(EOL),
         name: 'isConfirmed',
         type: 'confirm'
       }

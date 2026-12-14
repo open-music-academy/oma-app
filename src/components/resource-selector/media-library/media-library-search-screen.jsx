@@ -22,7 +22,11 @@ import SelectedResourceDisplay from '../shared/selected-resource-display.jsx';
 import permissions, { hasUserPermission } from '../../../domain/permissions.js';
 import MediaLibraryApiClient from '../../../api-clients/media-library-api-client.js';
 import { mediaLibraryItemShape, mediaLibraryItemWithRelevanceShape } from '../../../ui/default-prop-types.js';
-import { MEDIA_SEARCH_RESOURCE_TYPE, STORAGE_FILE_UPLOAD_COUNT_LIMIT, STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../../domain/constants.js';
+import {
+  MEDIA_SEARCH_RESOURCE_TYPE,
+  STORAGE_FILE_UPLOAD_COUNT_LIMIT,
+  STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES
+} from '../../../domain/constants.js';
 
 const ReactDropzone = reactDropzoneNs.default || reactDropzoneNs;
 
@@ -112,17 +116,19 @@ function MediaLibrarySearchScreen({
     onFilesDrop(allowedFiles);
   };
 
-  const getFilesViewerClasses = isDragActive => classNames(
-    'MediaLibrarySearchScreen-filesViewer',
-    { 'is-dropping': isDragActive && !isLoading },
-    { 'is-drop-rejected': isDragActive && isLoading }
-  );
+  const getFilesViewerClasses = isDragActive =>
+    classNames(
+      'MediaLibrarySearchScreen-filesViewer',
+      { 'is-dropping': isDragActive && !isLoading },
+      { 'is-drop-rejected': isDragActive && isLoading }
+    );
 
-  const getNoSearchClasses = isDragActive => classNames(
-    'MediaLibrarySearchScreen-noSearch',
-    { 'is-dropping': isDragActive && !isLoading },
-    { 'is-drop-rejected': isDragActive && isLoading }
-  );
+  const getNoSearchClasses = isDragActive =>
+    classNames(
+      'MediaLibrarySearchScreen-noSearch',
+      { 'is-dropping': isDragActive && !isLoading },
+      { 'is-drop-rejected': isDragActive && isLoading }
+    );
 
   const showEmptyState = !initialUrl;
 
@@ -134,7 +140,6 @@ function MediaLibrarySearchScreen({
         </div>
         {currentScreen === SCREEN.search && (
           <div className="MediaLibrarySearchScreen-searchContent u-resource-selector-screen-content">
-
             <ReactDropzone ref={dropzoneRef} noClick noKeyboard onDrop={handleFilesDrop}>
               {({ getRootProps, getInputProps, isDragActive }) => (
                 <div {...getRootProps({ className: getFilesViewerClasses(isDragActive) })}>
@@ -151,12 +156,12 @@ function MediaLibrarySearchScreen({
                       onDeleteFileClick={onDeleteFileClick}
                       onEditFileClick={onEditFileClick}
                       onPreviewFileClick={onPreviewFileClick}
-                      />
+                    />
                   </div>
                   {!!isLoading && (
-                  <div className={classNames('MediaLibrarySearchScreen-filesViewerOverlay')}>
-                    <Spin size="large" />
-                  </div>
+                    <div className={classNames('MediaLibrarySearchScreen-filesViewerOverlay')}>
+                      <Spin size="large" />
+                    </div>
                   )}
                 </div>
               )}
@@ -178,23 +183,28 @@ function MediaLibrarySearchScreen({
                           icon={<SearchOutlined />}
                           title={t('emptyStateTitle')}
                           subtitle={t('common:mediaLibraryEmptyStateSubtitle')}
-                          />
+                        />
                       )}
                       {!showEmptyState && (
                         <SelectedResourceDisplay
                           urlOrFile={initialUrl}
-                          actions={!!initialMediaLibraryItem && (
-                            <Fragment>
-                              <Button icon={<PreviewIcon />} onClick={() => onPreviewFileClick(initialMediaLibraryItem)}>
-                                {t('common:preview')}
-                              </Button>
-                              <Button icon={<EditIcon />} onClick={() => onEditFileClick(initialMediaLibraryItem)}>
-                                {t('common:edit')}
-                              </Button>
-                            </Fragment>
-                          )}
+                          actions={
+                            !!initialMediaLibraryItem && (
+                              <Fragment>
+                                <Button
+                                  icon={<PreviewIcon />}
+                                  onClick={() => onPreviewFileClick(initialMediaLibraryItem)}
+                                >
+                                  {t('common:preview')}
+                                </Button>
+                                <Button icon={<EditIcon />} onClick={() => onEditFileClick(initialMediaLibraryItem)}>
+                                  {t('common:edit')}
+                                </Button>
+                              </Fragment>
+                            )
+                          }
                           footer={t('common:useSearchToChangeFile')}
-                          />
+                        />
                       )}
                     </Fragment>
                   }
@@ -202,7 +212,11 @@ function MediaLibrarySearchScreen({
                     <EmptyState
                       compact
                       icon={<CloudUploadOutlined />}
-                      title={initialUrl ? t('common:mediaUploadAlternativeTitle') : t('common:mediaUploadMultipleEmptyStateTitle')}
+                      title={
+                        initialUrl
+                          ? t('common:mediaUploadAlternativeTitle')
+                          : t('common:mediaUploadMultipleEmptyStateTitle')
+                      }
                       subtitle={t('common:mediaUploadMultipleEmptyStateSubtitle')}
                       button={{
                         isDefaultType: true,
@@ -210,38 +224,55 @@ function MediaLibrarySearchScreen({
                         subtext: (
                           <Fragment>
                             {!!allowUnlimitedUpload && t('common:noUploadLimitInfo')}
-                            {!allowUnlimitedUpload && t('common:uploadLimitInfo', { limit: prettyBytes(STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES), maxFiles: STORAGE_FILE_UPLOAD_COUNT_LIMIT })}
+                            {!allowUnlimitedUpload
+                              && t('common:uploadLimitInfo', {
+                                limit: prettyBytes(STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES),
+                                maxFiles: STORAGE_FILE_UPLOAD_COUNT_LIMIT
+                              })}
                             {!allowUnlimitedUpload && !!clientConfig.adminEmailAddress && (
                               <Fragment>
                                 <br />
                                 <Trans
                                   t={t}
                                   i18nKey="common:uploadLimitAdminContactInfo"
-                                  components={[<a key="email-link" href={`mailto:${encodeURIComponent(clientConfig.adminEmailAddress)}`} />]}
-                                  />
+                                  components={[
+                                    <a
+                                      key="email-link"
+                                      href={`mailto:${encodeURIComponent(clientConfig.adminEmailAddress)}`}
+                                    />
+                                  ]}
+                                />
                               </Fragment>
                             )}
                           </Fragment>
                         ),
                         onClick: handleUploadButtonClick
                       }}
-                      />
+                    />
                   }
-                  />
+                />
               </div>
             )}
           </ReactDropzone>
         )}
-        <div className={currentScreen === SCREEN.search ? 'u-resource-selector-screen-footer' : 'u-resource-selector-screen-footer-right-aligned'}>
+        <div
+          className={
+            currentScreen === SCREEN.search
+              ? 'u-resource-selector-screen-footer'
+              : 'u-resource-selector-screen-footer-right-aligned'
+          }
+        >
           {currentScreen === SCREEN.search && (
             <UploadButton
               uploadLimit={allowUnlimitedUpload ? null : STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES}
               onClick={handleUploadButtonClick}
-              />
+            />
           )}
           <div className="u-resource-selector-screen-footer-buttons">
             <Button onClick={onCancelClick}>{t('common:cancel')}</Button>
-            <Button onClick={handleSelectClick} disabled={!canSelectUrl}>{t('common:select')}</Button>
+            <Button onClick={handleSelectClick} disabled={!canSelectUrl}>
+              {t('common:select')}
+            </Button>
           </div>
         </div>
       </div>

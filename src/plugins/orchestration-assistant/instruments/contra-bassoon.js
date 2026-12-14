@@ -1,6 +1,6 @@
 import colors from '../colors.js';
 
-const contrabassoon = { 
+const contrabassoon = {
   id: 'oap-default-contrabassoon',
   name: 'contrabassoon',
   begin: 1,
@@ -44,7 +44,6 @@ The contrabassoon is a double-reed woodwind instrument.
 - M. Ravel, Boléro (sustained bass foundation)
 - G. Mahler, Symphony No. 1 (3rd movement, contrabassoon reinforces bass lines)
 - R. Strauss, Till Eulenspiegel’s Merry Pranks (comic effects)`
-
 };
 
 export default contrabassoon;

@@ -3,7 +3,14 @@ import { useTranslation } from 'react-i18next';
 import React, { useRef, useState } from 'react';
 import { Button, Input, message, Space, Typography } from 'antd';
 import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
-import { DeleteOutlined, DownloadOutlined, HolderOutlined, RedoOutlined, SaveOutlined, UploadOutlined } from '@ant-design/icons';
+import {
+  DeleteOutlined,
+  DownloadOutlined,
+  HolderOutlined,
+  RedoOutlined,
+  SaveOutlined,
+  UploadOutlined
+} from '@ant-design/icons';
 
 const { Text } = Typography;
 
@@ -14,7 +21,7 @@ async function downloadJson(data, fileName, successMessage) {
     try {
       const handle = await window.showSaveFilePicker({
         suggestedName: fileName,
-        types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }],
+        types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }]
       });
       const writable = await handle.createWritable();
       await writable.write(json);
@@ -22,7 +29,9 @@ async function downloadJson(data, fileName, successMessage) {
       message.success(successMessage);
       return;
     } catch (e) {
-      if (e.name === 'AbortError') { return; }
+      if (e.name === 'AbortError') {
+        return;
+      }
     }
   }
 
@@ -50,15 +59,17 @@ function AnalysisLogItem({ item, isSelected, dragHandleProps, isDragged, isOther
         'EP_Educandu_PitchAnalyzer_Display-analysisLogItem',
         isSelected ? 'EP_Educandu_PitchAnalyzer_Display-analysisLogItem--selected' : '',
         isDragged ? 'is-dragged' : '',
-        isOtherDragged ? 'is-other-dragged' : '',
-      ].filter(Boolean).join(' ')}
+        isOtherDragged ? 'is-other-dragged' : ''
+      ]
+        .filter(Boolean)
+        .join(' ')}
       onClick={() => onSelect(item)}
-      >
+    >
       <span
         {...dragHandleProps}
         className="EP_Educandu_PitchAnalyzer_Display-analysisLogItemHandle"
         onClick={e => e.stopPropagation()}
-        >
+      >
         <HolderOutlined />
       </span>
       <Space wrap style={{ flex: 1 }}>
@@ -75,8 +86,11 @@ function AnalysisLogItem({ item, isSelected, dragHandleProps, isDragged, isOther
           size="small"
           danger
           icon={<DeleteOutlined />}
-          onClick={e => { e.stopPropagation(); onDelete(item.key); }}
-          />
+          onClick={e => {
+            e.stopPropagation();
+            onDelete(item.key);
+          }}
+        />
       </span>
     </div>
   );
@@ -91,15 +105,15 @@ AnalysisLogItem.propTypes = {
     chordValue: PropTypes.string,
     pcSet: PropTypes.shape({
       forteName: PropTypes.string,
-      fortePrimeForm: PropTypes.string,
-    }),
+      fortePrimeForm: PropTypes.string
+    })
   }).isRequired,
   isSelected: PropTypes.bool.isRequired,
   dragHandleProps: PropTypes.object.isRequired,
   isDragged: PropTypes.bool.isRequired,
   isOtherDragged: PropTypes.bool.isRequired,
   onSelect: PropTypes.func.isRequired,
-  onDelete: PropTypes.func.isRequired,
+  onDelete: PropTypes.func.isRequired
 };
 
 export default function AnalysisLog({ pcSetData, abcNotes, onSelect, chordLabel, chordValue }) {
@@ -118,7 +132,7 @@ export default function AnalysisLog({ pcSetData, abcNotes, onSelect, chordLabel,
       abcNotes: [...abcNotes],
       pcSet: { ...pcSetData },
       chordLabel: chordLabel || null,
-      chordValue: chordValue || null,
+      chordValue: chordValue || null
     };
     setResults(prev => [...prev, entry]);
     setMeasure('');
@@ -127,18 +141,22 @@ export default function AnalysisLog({ pcSetData, abcNotes, onSelect, chordLabel,
   };
 
   const handleUpdate = () => {
-    setResults(prev => prev.map(item => {
-      if (item.key !== selectedKey) { return item; }
-      return {
-        ...item,
-        measure,
-        comment,
-        abcNotes: [...abcNotes],
-        pcSet: { ...pcSetData },
-        chordLabel: chordLabel || null,
-        chordValue: chordValue || null,
-      };
-    }));
+    setResults(prev =>
+      prev.map(item => {
+        if (item.key !== selectedKey) {
+          return item;
+        }
+        return {
+          ...item,
+          measure,
+          comment,
+          abcNotes: [...abcNotes],
+          pcSet: { ...pcSetData },
+          chordLabel: chordLabel || null,
+          chordValue: chordValue || null
+        };
+      })
+    );
   };
 
   const handleDelete = key => {
@@ -167,14 +185,16 @@ export default function AnalysisLog({ pcSetData, abcNotes, onSelect, chordLabel,
   const handleImportFile = async event => {
     const { target } = event;
     const file = target.files?.[0];
-    if (!file) { return; }
+    if (!file) {
+      return;
+    }
     try {
       const text = await file.text();
       const parsed = JSON.parse(text);
       if (Array.isArray(parsed)) {
         const withKeys = parsed.map((item, i) => ({
           key: item.key || `entry-${Date.now()}-${i}`,
-          ...item,
+          ...item
         }));
         setResults(withKeys);
         setSelectedKey(null);
@@ -196,8 +216,8 @@ export default function AnalysisLog({ pcSetData, abcNotes, onSelect, chordLabel,
         isOtherDragged={isOtherDragged}
         onSelect={handleSelect}
         onDelete={handleDelete}
-        />
-    ),
+      />
+    )
   }));
 
   const isSaveDisabled = abcNotes.length === 0;
@@ -211,13 +231,13 @@ export default function AnalysisLog({ pcSetData, abcNotes, onSelect, chordLabel,
           onChange={e => setMeasure(e.target.value)}
           placeholder={t('measurePlaceholder')}
           style={{ width: 160 }}
-          />
+        />
         <Input
           value={comment}
           onChange={e => setComment(e.target.value)}
           placeholder={t('commentPlaceholder')}
           style={{ width: 260 }}
-          />
+        />
         <Button icon={<SaveOutlined />} disabled={isSaveDisabled} onClick={handleSave}>
           {t('saveResultLabel')}
         </Button>
@@ -233,10 +253,13 @@ export default function AnalysisLog({ pcSetData, abcNotes, onSelect, chordLabel,
               droppableId="analysis-log"
               items={dragAndDropItems}
               onItemMove={(from, to) => setResults(prev => moveItem(prev, from, to))}
-              />
+            />
           </div>
           <Space style={{ marginTop: 8 }}>
-            <Button icon={<DownloadOutlined />} onClick={() => downloadJson(results, 'analyse.json', t('saveSuccessMessage'))}>
+            <Button
+              icon={<DownloadOutlined />}
+              onClick={() => downloadJson(results, 'analyse.json', t('saveSuccessMessage'))}
+            >
               {t('downloadAnalysisLabel')}
             </Button>
             <Button icon={<UploadOutlined />} onClick={handleImportClick}>
@@ -252,13 +275,7 @@ export default function AnalysisLog({ pcSetData, abcNotes, onSelect, chordLabel,
         </Button>
       )}
 
-      <input
-        ref={importFileRef}
-        type="file"
-        accept=".json"
-        style={{ display: 'none' }}
-        onChange={handleImportFile}
-        />
+      <input ref={importFileRef} type="file" accept=".json" style={{ display: 'none' }} onChange={handleImportFile} />
     </div>
   );
 }
@@ -272,16 +289,16 @@ AnalysisLog.propTypes = {
     cardinality: PropTypes.number,
     zMate: PropTypes.string,
     superSets: PropTypes.arrayOf(PropTypes.string),
-    subSets: PropTypes.arrayOf(PropTypes.string),
+    subSets: PropTypes.arrayOf(PropTypes.string)
   }),
   abcNotes: PropTypes.arrayOf(PropTypes.string).isRequired,
   onSelect: PropTypes.func.isRequired,
   chordLabel: PropTypes.string,
-  chordValue: PropTypes.string,
+  chordValue: PropTypes.string
 };
 
 AnalysisLog.defaultProps = {
   pcSetData: null,
   chordLabel: null,
-  chordValue: null,
+  chordValue: null
 };

@@ -52,7 +52,9 @@ export default class Educandu_2022_03_30_01_add_render_media_to_quick_tester_sec
     const documentsCount = await this.collectionUp('documents');
     const documentRevisionsCount = await this.collectionUp('documentRevisions');
 
-    console.log(`Updated ${lessonsCount} lessons, ${documentsCount} documents, ${documentRevisionsCount} documentRevisions`);
+    console.log(
+      `Updated ${lessonsCount} lessons, ${documentsCount} documents, ${documentRevisionsCount} documentRevisions`
+    );
   }
 
   async down() {
@@ -60,6 +62,8 @@ export default class Educandu_2022_03_30_01_add_render_media_to_quick_tester_sec
     const documentsCount = await this.collectionDown('documents');
     const documentRevisionsCount = await this.collectionDown('documentRevisions');
 
-    console.log(`Updated ${lessonsCount} lessons, ${documentsCount} documents, ${documentRevisionsCount} documentRevisions`);
+    console.log(
+      `Updated ${lessonsCount} lessons, ${documentsCount} documents, ${documentRevisionsCount} documentRevisions`
+    );
   }
 }

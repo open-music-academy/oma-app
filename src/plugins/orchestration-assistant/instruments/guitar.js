@@ -1,6 +1,6 @@
 import colors from '../colors.js';
 
-const guitar = { 
+const guitar = {
   id: 'oap-default-guitar',
   name: 'guitar',
   begin: 10,
@@ -93,7 +93,6 @@ Modern electric guitar construction can be traced back to a few key models:
 - Jimi Hendrix – *The Star-Spangled Banner*  
 - Santana – *Samba Pa Ti*  
 - Van Halen – *Jump*`
-
 };
 
 export default guitar;

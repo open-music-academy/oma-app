@@ -6,7 +6,10 @@ export default class Educandu_2022_06_28_01_rename_max_width_to_width_in_all_plu
   }
 
   async collectionUp(collectionName) {
-    const toUpdate = await this.db.collection(collectionName).find({ 'sections.type': { $in: pluginTypes } }).toArray();
+    const toUpdate = await this.db
+      .collection(collectionName)
+      .find({ 'sections.type': { $in: pluginTypes } })
+      .toArray();
     let updateCount = 0;
 
     for (const doc of toUpdate) {
@@ -30,7 +33,10 @@ export default class Educandu_2022_06_28_01_rename_max_width_to_width_in_all_plu
   }
 
   async collectionDown(collectionName) {
-    const toUpdate = await this.db.collection(collectionName).find({ 'sections.type': { $in: pluginTypes } }).toArray();
+    const toUpdate = await this.db
+      .collection(collectionName)
+      .find({ 'sections.type': { $in: pluginTypes } })
+      .toArray();
     let updateCount = 0;
 
     for (const doc of toUpdate) {
@@ -58,7 +64,9 @@ export default class Educandu_2022_06_28_01_rename_max_width_to_width_in_all_plu
     const documentsCount = await this.collectionUp('documents');
     const documentRevisionsCount = await this.collectionUp('documentRevisions');
 
-    console.log(`Updated ${lessonsCount} lessons, ${documentsCount} documents, ${documentRevisionsCount} documentRevisions`);
+    console.log(
+      `Updated ${lessonsCount} lessons, ${documentsCount} documents, ${documentRevisionsCount} documentRevisions`
+    );
   }
 
   async down() {
@@ -66,6 +74,8 @@ export default class Educandu_2022_06_28_01_rename_max_width_to_width_in_all_plu
     const documentsCount = await this.collectionDown('documents');
     const documentRevisionsCount = await this.collectionDown('documentRevisions');
 
-    console.log(`Updated ${lessonsCount} lessons, ${documentsCount} documents, ${documentRevisionsCount} documentRevisions`);
+    console.log(
+      `Updated ${lessonsCount} lessons, ${documentsCount} documents, ${documentRevisionsCount} documentRevisions`
+    );
   }
 }

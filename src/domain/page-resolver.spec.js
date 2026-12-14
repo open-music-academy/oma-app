@@ -6,9 +6,7 @@ import Index from '../components/pages/index.jsx';
 const allPageNames = Object.values(PAGE_NAME);
 
 describe('page-resolver', () => {
-
   describe('getPageComponent', () => {
-
     allPageNames.forEach(pageName => {
       describe(`when called for page '${pageName}'`, () => {
         it('resolves the page component', async () => {
@@ -33,11 +31,9 @@ describe('page-resolver', () => {
         await expect(() => sut.getPageComponent('unknown')).rejects.toThrow();
       });
     });
-
   });
 
   describe('getCachedPageComponent', () => {
-
     describe('when called without prefilling the cache upfront', () => {
       it('throws an error', () => {
         const sut = new PageResolver();
@@ -72,7 +68,5 @@ describe('page-resolver', () => {
         expect(() => sut.getCachedPageComponent('unknown')).toThrow();
       });
     });
-
   });
-
 });

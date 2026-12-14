@@ -6,7 +6,9 @@ export default class Educandu_2023_01_20_01_correct_volume_presets_in_multitrack
   }
 
   tryProcessSectionContent(content) {
-    const correctionIsNeeded = content.volumePresets.some(preset => preset.secondaryTracks.length !== content.secondaryTracks.length);
+    const correctionIsNeeded = content.volumePresets.some(
+      preset => preset.secondaryTracks.length !== content.secondaryTracks.length
+    );
 
     if (!correctionIsNeeded) {
       return false;
@@ -27,7 +29,8 @@ export default class Educandu_2023_01_20_01_correct_volume_presets_in_multitrack
   }
 
   async processCollection(collectionName) {
-    const docsToUpdate = await this.db.collection(collectionName)
+    const docsToUpdate = await this.db
+      .collection(collectionName)
       .find({ 'sections.type': { $in: targetedPluginTypes } })
       .toArray();
 

@@ -87,7 +87,11 @@ test.describe('Global settings', () => {
     const row = englishTable.getByRole('row').last();
     await row.getByRole('textbox').fill(linkTitle);
     await row.getByRole('combobox').fill(title);
-    await page.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option').filter({ hasText: title }).first().click();
+    await page
+      .locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option')
+      .filter({ hasText: title })
+      .first()
+      .click();
     await saveSettings(page);
 
     const visitor = await newPageIn(await browser.newContext({ storageState: ANONYMOUS }));

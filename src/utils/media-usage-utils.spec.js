@@ -1,5 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { usageFilterValueToUsageFilterMap, usageFilterMapToUsageFilterValue, usageFilterValueToRegExp } from './media-usage-utils.js';
+import {
+  usageFilterValueToUsageFilterMap,
+  usageFilterMapToUsageFilterValue,
+  usageFilterValueToRegExp
+} from './media-usage-utils.js';
 
 describe('media-usage-utils', () => {
   describe('usageFilterValueToUsageFilterMap', () => {
@@ -68,7 +72,7 @@ describe('media-usage-utils', () => {
       it('throws an error', () => {
         expect(() => {
           usageFilterValueToUsageFilterMap('ZyDy');
-        }).toThrow('Invalid filter value \'ZyDy\'');
+        }).toThrow("Invalid filter value 'ZyDy'");
       });
     });
 
@@ -76,7 +80,7 @@ describe('media-usage-utils', () => {
       it('throws an error', () => {
         expect(() => {
           usageFilterValueToUsageFilterMap('XzDy');
-        }).toThrow('Invalid filter value \'XzDy\'');
+        }).toThrow("Invalid filter value 'XzDy'");
       });
     });
 
@@ -162,7 +166,7 @@ describe('media-usage-utils', () => {
 
         expect(() => {
           usageFilterMapToUsageFilterValue(filterMap);
-        }).toThrow('Invalid filter criteria value \'z\'');
+        }).toThrow("Invalid filter criteria value 'z'");
       });
     });
 
@@ -313,7 +317,7 @@ describe('media-usage-utils', () => {
       it('throws an error from usageFilterValueToUsageFilterMap', () => {
         expect(() => {
           usageFilterValueToRegExp('ZyDy');
-        }).toThrow('Invalid filter value \'ZyDy\'');
+        }).toThrow("Invalid filter value 'ZyDy'");
       });
     });
   });

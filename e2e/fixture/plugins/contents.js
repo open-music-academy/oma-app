@@ -22,10 +22,12 @@ const tableCell = (rowIndex, columnIndex, text, cellType = 'body') => ({
 });
 
 // A tiny draw.io diagram: one labelled box, stored uncompressed, plus a matching SVG preview.
-const DIAGRAM_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="162" height="62" viewBox="-0.5 -0.5 162 62">'
+const DIAGRAM_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="162" height="62" viewBox="-0.5 -0.5 162 62">'
   + '<rect x="1" y="1" width="160" height="60" fill="#dae8fc" stroke="#6c8ebf"/>'
   + '<text x="81" y="36" text-anchor="middle" font-family="Helvetica" font-size="12">E2E Diagram Box</text></svg>';
-const DIAGRAM_XML = '<mxfile host="embed.diagrams.net" type="embed"><diagram id="e2e-diagram" name="Page-1">'
+const DIAGRAM_XML =
+  '<mxfile host="embed.diagrams.net" type="embed"><diagram id="e2e-diagram" name="Page-1">'
   + '<mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/>'
   + '<mxCell id="2" value="E2E Diagram Box" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">'
   + '<mxGeometry x="0" y="0" width="160" height="60" as="geometry"/></mxCell></root></mxGraphModel></diagram></mxfile>';
@@ -45,7 +47,12 @@ export const PLUGIN_CONTENTS = {
     text: '### E2E Text Beside Image\n\nThis text floats next to an image.',
     textOffsetInEm: 0,
     width: 100,
-    image: { sourceUrl: ctx.media.svg.portableUrl, width: 30, position: 'left', copyrightNotice: 'E2E vector graphic, CC0' }
+    image: {
+      sourceUrl: ctx.media.svg.portableUrl,
+      width: 30,
+      position: 'left',
+      copyrightNotice: 'E2E vector graphic, CC0'
+    }
   }),
 
   'image': ctx => ({
@@ -54,7 +61,13 @@ export const PLUGIN_CONTENTS = {
     width: 80,
     effectType: 'hover',
     hoverEffect: { sourceUrl: ctx.media.image2.portableUrl, copyrightNotice: '', hoverAction: 'switch' },
-    revealEffect: { sourceUrl: '', copyrightNotice: '', revealAction: 'switch', startPosition: 0, orientation: 'horizontal' },
+    revealEffect: {
+      sourceUrl: '',
+      copyrightNotice: '',
+      revealAction: 'switch',
+      startPosition: 0,
+      orientation: 'horizontal'
+    },
     clipEffect: { region: { x: 0, y: 0, width: 0, height: 0 } }
   }),
 
@@ -67,7 +80,12 @@ export const PLUGIN_CONTENTS = {
         key: k('catalog', 'item-1'),
         title: 'E2E Tile One',
         image: { sourceUrl: ctx.media.image.portableUrl },
-        link: { sourceType: 'documentId', sourceUrl: '', documentId: ctx.documents.harmony?._id ?? null, description: 'Leads to the harmony document' }
+        link: {
+          sourceType: 'documentId',
+          sourceUrl: '',
+          documentId: ctx.documents.harmony?._id ?? null,
+          description: 'Leads to the harmony document'
+        }
       },
       {
         key: k('catalog', 'item-2'),
@@ -156,9 +174,19 @@ export const PLUGIN_CONTENTS = {
   // The CDN proxy serves media library files over plain HTTP, which keeps the frame local.
   'iframe': ctx => ({ url: ctx.media.image.url, width: 100, height: 200, isBorderVisible: true }),
 
-  'abc-notation': () => ({ abcCode: ABC_SCALE, playMidi: true, width: 100, copyrightNotice: 'E2E abc copyright notice' }),
+  'abc-notation': () => ({
+    abcCode: ABC_SCALE,
+    playMidi: true,
+    width: 100,
+    copyrightNotice: 'E2E abc copyright notice'
+  }),
 
-  'music-xml-viewer': ctx => ({ sourceUrl: ctx.media.musicXml.portableUrl, zoom: 1, width: 100, caption: 'E2E MusicXML caption' }),
+  'music-xml-viewer': ctx => ({
+    sourceUrl: ctx.media.musicXml.portableUrl,
+    zoom: 1,
+    width: 100,
+    caption: 'E2E MusicXML caption'
+  }),
 
   'quick-tester': () => ({
     title: 'E2E Quick Tester Title',
@@ -205,7 +233,12 @@ export const PLUGIN_CONTENTS = {
     sourceUrl: ctx.media.image.portableUrl,
     width: 100,
     displayMode: 'interactive',
-    interactivityConfig: { penColor: '#69c0ff', baselineColor: '#e6f7ff', backgroundColor: '#003a8c', opacityWhenResolved: 0.5 }
+    interactivityConfig: {
+      penColor: '#69c0ff',
+      baselineColor: '#e6f7ff',
+      backgroundColor: '#003a8c',
+      opacityWhenResolved: 0.5
+    }
   }),
 
   'media-slideshow': ctx => ({
@@ -215,8 +248,20 @@ export const PLUGIN_CONTENTS = {
     width: 100,
     initialVolume: 1,
     chapters: [
-      { key: k('media-slideshow', 'chapter-1'), startPosition: 0, type: 'image', image: { sourceUrl: ctx.media.image.portableUrl, fit: 'contain', copyrightNotice: '' }, text: '' },
-      { key: k('media-slideshow', 'chapter-2'), startPosition: 0.5, type: 'text', image: { sourceUrl: '', fit: 'contain', copyrightNotice: '' }, text: 'E2E slideshow chapter text' }
+      {
+        key: k('media-slideshow', 'chapter-1'),
+        startPosition: 0,
+        type: 'image',
+        image: { sourceUrl: ctx.media.image.portableUrl, fit: 'contain', copyrightNotice: '' },
+        text: ''
+      },
+      {
+        key: k('media-slideshow', 'chapter-2'),
+        startPosition: 0.5,
+        type: 'text',
+        image: { sourceUrl: '', fit: 'contain', copyrightNotice: '' },
+        text: 'E2E slideshow chapter text'
+      }
     ]
   }),
 
@@ -229,16 +274,42 @@ export const PLUGIN_CONTENTS = {
     width: 100,
     initialVolume: 1,
     chapters: [
-      { key: k('interactive-media', 'chapter-1'), startPosition: 0, title: 'E2E Chapter One', text: 'Listen first.', answers: [], correctAnswerIndex: -1 },
-      { key: k('interactive-media', 'chapter-2'), startPosition: 0.5, title: 'E2E Chapter Two', text: 'Which interval?', answers: ['Third', 'Fifth'], correctAnswerIndex: 1 }
+      {
+        key: k('interactive-media', 'chapter-1'),
+        startPosition: 0,
+        title: 'E2E Chapter One',
+        text: 'Listen first.',
+        answers: [],
+        correctAnswerIndex: -1
+      },
+      {
+        key: k('interactive-media', 'chapter-2'),
+        startPosition: 0.5,
+        title: 'E2E Chapter Two',
+        text: 'Which interval?',
+        answers: ['Third', 'Fifth'],
+        correctAnswerIndex: 1
+      }
     ],
     ...noPoster
   }),
 
   'multitrack-media': ctx => ({
     tracks: [
-      { key: k('multitrack-media', 'track-1'), name: 'E2E Track Sine', sourceUrl: ctx.media.audio.portableUrl, copyrightNotice: '', ...playback },
-      { key: k('multitrack-media', 'track-2'), name: 'E2E Track Recorded', sourceUrl: ctx.media.audioWebm.portableUrl, copyrightNotice: '', ...playback }
+      {
+        key: k('multitrack-media', 'track-1'),
+        name: 'E2E Track Sine',
+        sourceUrl: ctx.media.audio.portableUrl,
+        copyrightNotice: '',
+        ...playback
+      },
+      {
+        key: k('multitrack-media', 'track-2'),
+        name: 'E2E Track Recorded',
+        sourceUrl: ctx.media.audioWebm.portableUrl,
+        copyrightNotice: '',
+        ...playback
+      }
     ],
     volumePresets: [{ name: 'E2E Preset', tracks: [1, 1] }],
     multitrackPlayerType: 'default',
@@ -258,7 +329,15 @@ export const PLUGIN_CONTENTS = {
       initialVolume: 1
     },
     player2: {
-      tracks: [{ key: k('combined-multitrack-media', 'track-1'), name: 'E2E Combined Track', sourceUrl: ctx.media.audio.portableUrl, copyrightNotice: '', ...playback }],
+      tracks: [
+        {
+          key: k('combined-multitrack-media', 'track-1'),
+          name: 'E2E Combined Track',
+          sourceUrl: ctx.media.audio.portableUrl,
+          copyrightNotice: '',
+          ...playback
+        }
+      ],
       volumePresets: [{ name: 'E2E Preset', tracks: [1] }],
       initialVolume: 1,
       multitrackPlayerType: 'default'
@@ -272,8 +351,20 @@ export const PLUGIN_CONTENTS = {
     copyrightNotice: 'E2E media analysis copyright notice',
     ...playback,
     chapters: [
-      { key: k('media-analysis', 'chapter-1'), startPosition: 0, color: '#6D8BB1', title: 'E2E Intro', text: 'The beginning.' },
-      { key: k('media-analysis', 'chapter-2'), startPosition: 0.5, color: '#ca1515', title: 'E2E Outro', text: 'The end.' }
+      {
+        key: k('media-analysis', 'chapter-1'),
+        startPosition: 0,
+        color: '#6D8BB1',
+        title: 'E2E Intro',
+        text: 'The beginning.'
+      },
+      {
+        key: k('media-analysis', 'chapter-2'),
+        startPosition: 0.5,
+        color: '#ca1515',
+        title: 'E2E Outro',
+        text: 'The end.'
+      }
     ],
     showVideo: false,
     aspectRatio: '16:9',
@@ -286,7 +377,14 @@ export const PLUGIN_CONTENTS = {
     sourceUrl: '',
     keyRange: { first: 12, last: 39 },
     midiTrackTitle: '',
-    colors: { blackKey: 'rgb(56, 56, 56)', whiteKey: 'rgb(255, 255, 255)', activeKey: '#82E2FF', correct: '#94F09D', answer: '#F9F793', wrong: '#FF8D8D' },
+    colors: {
+      blackKey: 'rgb(56, 56, 56)',
+      whiteKey: 'rgb(255, 255, 255)',
+      activeKey: '#82E2FF',
+      correct: '#94F09D',
+      answer: '#F9F793',
+      wrong: '#FF8D8D'
+    },
     sampleType: 'piano',
     tests: []
   }),
@@ -378,7 +476,26 @@ export const PLUGIN_CONTENTS = {
         key: k('progression-models', 'template-1'),
         name: 'cadence',
         modelKey: 'C',
-        availableKeys: ['E', 'C#m', 'A', 'F#m', 'D', 'Bm', 'G', 'Em', 'C', 'Am', 'F', 'Dm', 'Bb', 'Gm', 'Eb', 'Cm', 'Ab', 'Fm'],
+        availableKeys: [
+          'E',
+          'C#m',
+          'A',
+          'F#m',
+          'D',
+          'Bm',
+          'G',
+          'Em',
+          'C',
+          'Am',
+          'F',
+          'Dm',
+          'Bb',
+          'Gm',
+          'Eb',
+          'Cm',
+          'Ab',
+          'Fm'
+        ],
         transposeValues: [0, 0, 0],
         voiceArrangement: [1, 2, 3],
         radioValue: 0,
@@ -406,7 +523,17 @@ export const PLUGIN_CONTENTS = {
     from: 1,
     to: 50,
     instrumentsSelection: [
-      { id: 'oap-default-violin', name: 'violin', begin: 19, end: 44, before: false, after: false, color: '#612500', de: 'E2E Violine', en: 'E2E violin range' }
+      {
+        id: 'oap-default-violin',
+        name: 'violin',
+        begin: 19,
+        end: 44,
+        before: false,
+        after: false,
+        color: '#612500',
+        de: 'E2E Violine',
+        en: 'E2E violin range'
+      }
     ],
     customInstrumentsCache: []
   }),
@@ -436,7 +563,13 @@ export const PLUGIN_CONTENTS = {
 
   'musikisum/educandu-plugin-flipbook': ctx => ({
     pages: [
-      { key: k('flipbook', 'page-1'), type: 'text', image: '', text: 'E2E flipbook page one', markdown: '**E2E flipbook page one**' },
+      {
+        key: k('flipbook', 'page-1'),
+        type: 'text',
+        image: '',
+        text: 'E2E flipbook page one',
+        markdown: '**E2E flipbook page one**'
+      },
       { key: k('flipbook', 'page-2'), type: 'image', image: ctx.media.image.portableUrl, text: '', markdown: '' }
     ],
     width: 100,

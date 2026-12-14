@@ -11,14 +11,8 @@ function Info({ children, iconAfterContent, tooltip, className }) {
       {!!tooltip && (
         <Tooltip title={tooltip}>
           <InfoCircleOutlined
-            className={
-              classNames(
-                'Info-icon',
-                'Info-icon--help',
-                { 'Info-icon--afterContent': iconAfterContent }
-              )
-            }
-            />
+            className={classNames('Info-icon', 'Info-icon--help', { 'Info-icon--afterContent': iconAfterContent })}
+          />
         </Tooltip>
       )}
       {!tooltip && <InfoCircleOutlined className="Info-icon" />}

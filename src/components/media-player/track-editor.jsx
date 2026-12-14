@@ -57,7 +57,12 @@ function TrackEditor({ content, onContentChange, useName, usePlaybackRange }) {
         </FormItem>
       )}
       <FormItem label={t('common:copyrightNotice')} {...FORM_ITEM_LAYOUT}>
-        <CopyrightNoticeEditor value={copyrightNotice} sourceUrl={sourceUrl} debounced onChange={handleCopyrightNoticeChanged} />
+        <CopyrightNoticeEditor
+          value={copyrightNotice}
+          sourceUrl={sourceUrl}
+          debounced
+          onChange={handleCopyrightNoticeChanged}
+        />
       </FormItem>
     </Fragment>
   );

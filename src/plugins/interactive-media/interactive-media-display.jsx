@@ -19,7 +19,8 @@ import { ChevronLeftIcon, ChevronLeftPipeIcon, ChevronRightIcon } from '../../co
 const RadioGroup = Radio.Group;
 
 function InteractiveMediaDisplay({ content }) {
-  const { playbackRange, aspectRatio, showVideo, posterImage, copyrightNotice, width, initialVolume, chapters } = content;
+  const { playbackRange, aspectRatio, showVideo, posterImage, copyrightNotice, width, initialVolume, chapters } =
+    content;
 
   const mediaPlayerRef = useRef();
   const clientConfig = useService(ClientConfig);
@@ -34,10 +35,14 @@ function InteractiveMediaDisplay({ content }) {
 
   const playerParts = useMemo(() => chapters.map(chapter => ({ startPosition: chapter.startPosition })), [chapters]);
 
-  const chapterCards = useMemo(() => chapters.map((chapter, index) => ({
-    label: (index + 1).toString(),
-    tooltip: chapter.title
-  })), [chapters]);
+  const chapterCards = useMemo(
+    () =>
+      chapters.map((chapter, index) => ({
+        label: (index + 1).toString(),
+        tooltip: chapter.title
+      })),
+    [chapters]
+  );
 
   const sourceUrl = getAccessibleUrl({ url: content.sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl });
   const canRenderMediaPlayer = !!sourceUrl;
@@ -100,10 +105,20 @@ function InteractiveMediaDisplay({ content }) {
     return (
       <Radio value={index} key={index}>
         <div className="InteractiveMediaDisplay-overlayChapterAnswer">
-          <Markdown tag="div" inline>{answer}</Markdown>
+          <Markdown tag="div" inline>
+            {answer}
+          </Markdown>
           <div className="InteractiveMediaDisplay-answerMark">
-            {!!isCorrectAnswerSelected && <div className="InteractiveMediaDisplay-correctAnswerMark"><CheckOutlined /></div>}
-            {!!isIncorrectAnswerSelected && <div className="InteractiveMediaDisplay-incorrectAnswerMark"><CloseOutlined /></div>}
+            {!!isCorrectAnswerSelected && (
+              <div className="InteractiveMediaDisplay-correctAnswerMark">
+                <CheckOutlined />
+              </div>
+            )}
+            {!!isIncorrectAnswerSelected && (
+              <div className="InteractiveMediaDisplay-incorrectAnswerMark">
+                <CloseOutlined />
+              </div>
+            )}
           </div>
         </div>
       </Radio>
@@ -115,10 +130,9 @@ function InteractiveMediaDisplay({ content }) {
       return null;
     }
 
-    const controlsClasses = classNames(
-      'InteractiveMediaDisplay-overlayChapterControls',
-      { 'is-fullscreen': isFullscreen }
-    );
+    const controlsClasses = classNames('InteractiveMediaDisplay-overlayChapterControls', {
+      'is-fullscreen': isFullscreen
+    });
 
     return (
       <div className="InteractiveMediaDisplay-overlay">
@@ -129,29 +143,27 @@ function InteractiveMediaDisplay({ content }) {
             onChange={handleAnswerIndexChange}
             className="InteractiveMediaDisplay-overlayChapterAnswers"
             value={selectedAnswerPerChapter[interactingChapterIndex]}
-            >
-            <Space direction="vertical">
-              {chapters[interactingChapterIndex].answers.map(renderAnswerRadio)}
-            </Space>
+          >
+            <Space direction="vertical">{chapters[interactingChapterIndex].answers.map(renderAnswerRadio)}</Space>
           </RadioGroup>
         </div>
         <div className={controlsClasses}>
           {interactingChapterIndex === chapters.length - 1 && (
-          <Button
-            type="primary"
-            icon={<ChevronLeftPipeIcon />}
-            onClick={handleResetChaptersClick}
-            className="InteractiveMediaDisplay-overlayChapterControlsButton"
+            <Button
+              type="primary"
+              icon={<ChevronLeftPipeIcon />}
+              onClick={handleResetChaptersClick}
+              className="InteractiveMediaDisplay-overlayChapterControlsButton"
             >
-            {t('common:reset')}
-          </Button>
+              {t('common:reset')}
+            </Button>
           )}
 
           <Button
             icon={<ChevronLeftIcon />}
             onClick={handleReplayChapterClick}
             className="InteractiveMediaDisplay-overlayChapterControlsButton"
-            >
+          >
             {t('replay')}
           </Button>
 
@@ -161,7 +173,7 @@ function InteractiveMediaDisplay({ content }) {
               icon={<ChevronRightIcon />}
               onClick={handleNextChapterClick}
               className="InteractiveMediaDisplay-overlayChapterControlsButton"
-              >
+            >
               {t('continue')}
             </Button>
           )}
@@ -174,16 +186,14 @@ function InteractiveMediaDisplay({ content }) {
     return (
       <div className="InteractiveMediaDisplay-chaptersProgressBar">
         <div className="InteractiveMediaDisplay-chaptersProgressBarCards">
-          <div>
-            {t('currentProgress')}:
-          </div>
+          <div>{t('currentProgress')}:</div>
           <CardSelector
             cards={chapterCards}
             selectedCardIndex={currentChapterIndex}
             visitedCardIndices={visitedChapters}
             onCardSelected={handleGotoChapterClick}
             disabled={!isMediaReady}
-            />
+          />
         </div>
         <IterationPanel
           itemCount={chapters.length}
@@ -193,7 +203,7 @@ function InteractiveMediaDisplay({ content }) {
           onNextClick={handleNextChapterClick}
           disabled={!isMediaReady}
           alwaysAllowPreviousClick
-          />
+        />
       </div>
     );
   };
@@ -226,7 +236,7 @@ function InteractiveMediaDisplay({ content }) {
               onPlayingPartIndexChange={setCurrentChapterIndex}
               onReady={handleMediaReady}
               onSeek={handleSeek}
-              />
+            />
             <CopyrightNotice value={copyrightNotice} />
           </Fragment>
         )}

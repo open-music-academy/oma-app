@@ -39,13 +39,14 @@ function DocumentInput({ initialState }) {
   const alerts = [
     {
       message: (
-        <Markdown>{t('alertMarkdown', {
-          userName: documentInput.createdBy.displayName,
-          userUrl,
-          date: formatDate(documentInput.createdOn),
-          documentTitle: documentInput.documentTitle,
-          documentUrl
-        })}
+        <Markdown>
+          {t('alertMarkdown', {
+            userName: documentInput.createdBy.displayName,
+            userUrl,
+            date: formatDate(documentInput.createdOn),
+            documentTitle: documentInput.documentTitle,
+            documentUrl
+          })}
         </Markdown>
       ),
       type: ALERT_TYPE.info
@@ -55,10 +56,7 @@ function DocumentInput({ initialState }) {
   return (
     <PageTemplate alerts={alerts}>
       <div>
-        <SectionsDisplay
-          documentInput={documentInput}
-          sections={documentRevision.sections}
-          />
+        <SectionsDisplay documentInput={documentInput} sections={documentRevision.sections} />
         <CreditsFooter revision={documentRevision} />
       </div>
     </PageTemplate>

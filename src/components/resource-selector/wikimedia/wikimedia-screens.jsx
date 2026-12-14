@@ -9,7 +9,10 @@ import ResourcePreviewScreen from '../shared/resource-preview-screen.jsx';
 import { MEDIA_SEARCH_RESOURCE_TYPE } from '../../../domain/constants.js';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import WikimediaApiClient from '../../../api-clients/wikimedia-api-client.js';
-import { mapSearchResourceTypeToWikimediaApiFileTypes, processWikimediaResponse } from '../../../utils/wikimedia-utils.js';
+import {
+  mapSearchResourceTypeToWikimediaApiFileTypes,
+  processWikimediaResponse
+} from '../../../utils/wikimedia-utils.js';
 
 const SCREEN = {
   search: 'search',
@@ -26,41 +29,48 @@ function WikimediaScreens({ initialUrl, onSelect, onCancel }) {
   const [highlightedFile, setHighlightedFile] = useState(null);
   const [screenStack, setScreenStack] = useState([SCREEN.search]);
   const [showInitialFileHighlighting, setShowInitialFileHighlighting] = useState(true);
-  const [searchParams, setSearchParams] = useState({ searchTerm: '', searchResourceType: MEDIA_SEARCH_RESOURCE_TYPE.any });
+  const [searchParams, setSearchParams] = useState({
+    searchTerm: '',
+    searchResourceType: MEDIA_SEARCH_RESOURCE_TYPE.any
+  });
 
   const screen = screenStack[screenStack.length - 1];
-  const pushScreen = newScreen => setScreenStack(oldVal => oldVal[oldVal.length - 1] !== newScreen ? [...oldVal, newScreen] : oldVal);
-  const popScreen = () => setScreenStack(oldVal => oldVal.length > 1 ? oldVal.slice(0, -1) : oldVal);
+  const pushScreen = newScreen =>
+    setScreenStack(oldVal => (oldVal[oldVal.length - 1] !== newScreen ? [...oldVal, newScreen] : oldVal));
+  const popScreen = () => setScreenStack(oldVal => (oldVal.length > 1 ? oldVal.slice(0, -1) : oldVal));
 
-  const fetchWikimediaFiles = useCallback(async ({ searchTerm, searchResourceType }, searchOffset) => {
-    if (!isMounted.current) {
-      return;
-    }
-
-    try {
-      setIsLoading(true);
-      const fileTypes = mapSearchResourceTypeToWikimediaApiFileTypes(searchResourceType);
-      const response = await wikimediaApiClient.queryMediaFiles({
-        searchText: searchTerm,
-        offset: searchOffset,
-        fileTypes
-      });
-
-      const result = processWikimediaResponse(response);
-      if (isMounted.current) {
-        setNextSearchOffset(result.canContinue ? result.nextOffset : 0);
-        setFiles(previousFiles => {
-          return searchOffset !== 0
-            ? ensureIsUnique([...previousFiles, ...result.files], file => file.url)
-            : result.files;
-        });
+  const fetchWikimediaFiles = useCallback(
+    async ({ searchTerm, searchResourceType }, searchOffset) => {
+      if (!isMounted.current) {
+        return;
       }
-    } catch (err) {
-      message.error(err.message);
-    } finally {
-      setIsLoading(false);
-    }
-  }, [wikimediaApiClient, isMounted]);
+
+      try {
+        setIsLoading(true);
+        const fileTypes = mapSearchResourceTypeToWikimediaApiFileTypes(searchResourceType);
+        const response = await wikimediaApiClient.queryMediaFiles({
+          searchText: searchTerm,
+          offset: searchOffset,
+          fileTypes
+        });
+
+        const result = processWikimediaResponse(response);
+        if (isMounted.current) {
+          setNextSearchOffset(result.canContinue ? result.nextOffset : 0);
+          setFiles(previousFiles => {
+            return searchOffset !== 0
+              ? ensureIsUnique([...previousFiles, ...result.files], file => file.url)
+              : result.files;
+          });
+        }
+      } catch (err) {
+        message.error(err.message);
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [wikimediaApiClient, isMounted]
+  );
 
   const handleLoadMore = () => {
     fetchWikimediaFiles(searchParams, nextSearchOffset);
@@ -68,7 +78,7 @@ function WikimediaScreens({ initialUrl, onSelect, onCancel }) {
 
   const handleFileClick = newFile => {
     setShowInitialFileHighlighting(false);
-    setHighlightedFile(oldFile => oldFile?.url === newFile.url ? null : newFile);
+    setHighlightedFile(oldFile => (oldFile?.url === newFile.url ? null : newFile));
   };
 
   const handleFileDoubleClick = newFile => {
@@ -152,7 +162,7 @@ function WikimediaScreens({ initialUrl, onSelect, onCancel }) {
         onSelectInitialUrlClick={handleSelectInitialUrlClick}
         onOpenWikimediaPageClick={handleOpenWikimediaPageClick}
         onSelectHighlightedFileClick={handleSelectHighlightedFileClick}
-        />
+      />
 
       {screen === SCREEN.preview && (
         <ResourcePreviewScreen
@@ -160,7 +170,7 @@ function WikimediaScreens({ initialUrl, onSelect, onCancel }) {
           onCancelClick={onCancel}
           onBackClick={handleScreenBackClick}
           onSelectClick={handleSelectHighlightedFileClick}
-          />
+        />
       )}
     </Fragment>
   );

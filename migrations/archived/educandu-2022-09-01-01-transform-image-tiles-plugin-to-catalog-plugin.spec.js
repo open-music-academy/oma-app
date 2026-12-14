@@ -18,7 +18,8 @@ const IMAGE_TILES_SECTION = {
         },
         link: {
           sourceType: 'external',
-          sourceUrl: 'https://cdn.elmu.online/media/ugnhuEX3jbriSqUdKUyxno/schubert-winterreise-17-im-dorfe-seite-1-agnFZQFvaeLxR4ktQUkDa8.jpg',
+          sourceUrl:
+            'https://cdn.elmu.online/media/ugnhuEX3jbriSqUdKUyxno/schubert-winterreise-17-im-dorfe-seite-1-agnFZQFvaeLxR4ktQUkDa8.jpg',
           documentId: ''
         }
       },
@@ -61,7 +62,8 @@ const CATALOG_SECTION = {
         },
         link: {
           sourceType: 'external',
-          sourceUrl: 'https://cdn.elmu.online/media/ugnhuEX3jbriSqUdKUyxno/schubert-winterreise-17-im-dorfe-seite-1-agnFZQFvaeLxR4ktQUkDa8.jpg',
+          sourceUrl:
+            'https://cdn.elmu.online/media/ugnhuEX3jbriSqUdKUyxno/schubert-winterreise-17-im-dorfe-seite-1-agnFZQFvaeLxR4ktQUkDa8.jpg',
           documentId: ''
         }
       },
@@ -110,5 +112,4 @@ describe('educandu-2022-09-01-01-transform-image-tiles-plugin-to-catalog-plugin'
       expect(actualResult).toStrictEqual(expectedResult);
     });
   });
-
 });

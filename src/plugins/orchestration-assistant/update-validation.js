@@ -29,7 +29,7 @@ function sanitizeInstrumentItem(instrument) {
 function sanitizeInstrumentCollection(dbCollection) {
   if (!Array.isArray(dbCollection)) {
     return [];
-  };
+  }
   const sanitizedColl = [];
   for (let index = 0; index < dbCollection.length; index += 1) {
     const instrument = dbCollection[index];
@@ -76,12 +76,11 @@ function checkContentAfterUpdate(dbContent) {
   if (typeof v === 'string') {
     const m = /^(\d+)\.(\d+)\.(\d+)$/.exec(v);
     if (m) {
-      const [ , majStr, minStr, patStr ] = m;
+      const [, majStr, minStr, patStr] = m;
       const major = Number.parseInt(majStr, 10);
       const minor = Number.parseInt(minStr, 10);
       const patch = Number.parseInt(patStr, 10);
-      if (isNum(major) && isNum(minor) && isNum(patch)
-        && major === MAJOR && minor === MINOR && patch === PATCH) {
+      if (isNum(major) && isNum(minor) && isNum(patch) && major === MAJOR && minor === MINOR && patch === PATCH) {
         return dbContent; // if version matching return
       }
     }

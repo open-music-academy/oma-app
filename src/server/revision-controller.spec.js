@@ -31,7 +31,7 @@ describe('revision-controller', () => {
     };
 
     documentRequestService = {
-      tryRegisterDocumentRevisionReadRequest: sandbox.stub(),
+      tryRegisterDocumentRevisionReadRequest: sandbox.stub()
     };
 
     roomService = {
@@ -52,7 +52,13 @@ describe('revision-controller', () => {
     document = { _id: uniqueId.create() };
     revision = { _id: uniqueId.create(), documentId: document._id, slug: '', sections: [] };
 
-    sut = new RevisionController(documentService, roomService, documentRequestService, clientDataMappingService, pageRenderer);
+    sut = new RevisionController(
+      documentService,
+      roomService,
+      documentRequestService,
+      clientDataMappingService,
+      pageRenderer
+    );
   });
 
   afterEach(() => {
@@ -94,7 +100,10 @@ describe('revision-controller', () => {
       });
 
       it('should call documentRequestService.tryRegisterDocumentRevisionReadRequest', () => {
-        assert.calledWith(documentRequestService.tryRegisterDocumentRevisionReadRequest, { documentRevision: revision, user: null });
+        assert.calledWith(documentRequestService.tryRegisterDocumentRevisionReadRequest, {
+          documentRevision: revision,
+          user: null
+        });
       });
 
       it('should call pageRenderer.sendPage', () => {
@@ -141,7 +150,10 @@ describe('revision-controller', () => {
       });
 
       it('should call documentRequestService.tryRegisterDocumentRevisionReadRequest', () => {
-        assert.calledWith(documentRequestService.tryRegisterDocumentRevisionReadRequest, { documentRevision: revision, user });
+        assert.calledWith(documentRequestService.tryRegisterDocumentRevisionReadRequest, {
+          documentRevision: revision,
+          user
+        });
       });
 
       it('should call pageRenderer.sendPage', () => {
@@ -166,7 +178,10 @@ describe('revision-controller', () => {
       });
 
       it('should call documentRequestService.tryRegisterDocumentRevisionReadRequest', () => {
-        assert.calledWith(documentRequestService.tryRegisterDocumentRevisionReadRequest, { documentRevision: revision, user });
+        assert.calledWith(documentRequestService.tryRegisterDocumentRevisionReadRequest, {
+          documentRevision: revision,
+          user
+        });
       });
 
       it('should call pageRenderer.sendPage', () => {
@@ -212,7 +227,10 @@ describe('revision-controller', () => {
       });
 
       it('should call documentRequestService.tryRegisterDocumentRevisionReadRequest', () => {
-        assert.calledWith(documentRequestService.tryRegisterDocumentRevisionReadRequest, { documentRevision: revision, user });
+        assert.calledWith(documentRequestService.tryRegisterDocumentRevisionReadRequest, {
+          documentRevision: revision,
+          user
+        });
       });
 
       it('should call pageRenderer.sendPage', () => {
@@ -220,5 +238,4 @@ describe('revision-controller', () => {
       });
     });
   });
-
 });

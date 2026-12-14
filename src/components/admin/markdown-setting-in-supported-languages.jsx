@@ -26,7 +26,7 @@ function MarkdownSettingInSupportedLanguages({ settingValue, onChange }) {
             preview
             value={settingValue?.[uiLanguageCode] || ''}
             onChange={event => handleSettingTextChanged(uiLanguageCode, event.target.value)}
-            />
+          />
         </React.Fragment>
       ))}
     </div>

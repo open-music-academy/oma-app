@@ -78,16 +78,18 @@ class ListInfo {
       const elem = items[i];
       for (let index = 0; index < elem.length; index += 1) {
         const value = elem[index];
-        if (typeof value === 'string' && value.startsWith('https://cdn.openmusic.academy/')){
+        if (typeof value === 'string' && value.startsWith('https://cdn.openmusic.academy/')) {
           items[i][index] = value.replace('https://cdn.openmusic.academy/', 'cdn://');
         }
       }
     }
-    const cdnUrlIndices = headers.map((header, index) => header.startsWith('track-url-') ? index : false).filter(item => item);
+    const cdnUrlIndices = headers
+      .map((header, index) => (header.startsWith('track-url-') ? index : false))
+      .filter(item => item);
     const cdnResources = [];
     for (const item of items) {
       for (const index of cdnUrlIndices) {
-        if (item[index]){
+        if (item[index]) {
           item[index] = `![](${item[index]})`;
           cdnResources.push(item[index]);
         }

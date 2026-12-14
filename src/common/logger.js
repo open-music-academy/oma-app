@@ -114,7 +114,6 @@ class Logger {
     const timestamp = new Date().toISOString();
     this.logFunction(messageLogLevel, timestamp, this.callerPath, args);
   }
-
 }
 
 export default Logger;

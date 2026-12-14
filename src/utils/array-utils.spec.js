@@ -15,7 +15,6 @@ import {
 } from './array-utils.js';
 
 describe('array-utils', () => {
-
   describe('swapItemsAt', () => {
     it('does not mutate the original array', () => {
       const input = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -114,22 +113,46 @@ describe('array-utils', () => {
 
   describe('replaceItem', () => {
     it('does not mutate the original array', () => {
-      const input = [{ _id: 0, prop: 'a1' }, { _id: 1, prop: 'a2' }, { _id: 2, prop: 'a3' }];
+      const input = [
+        { _id: 0, prop: 'a1' },
+        { _id: 1, prop: 'a2' },
+        { _id: 2, prop: 'a3' }
+      ];
       const result = replaceItem(input, { _id: 1, prop: 'b' });
       expect(result).not.toBe(input);
-      expect(input).toEqual([{ _id: 0, prop: 'a1' }, { _id: 1, prop: 'a2' }, { _id: 2, prop: 'a3' }]);
+      expect(input).toEqual([
+        { _id: 0, prop: 'a1' },
+        { _id: 1, prop: 'a2' },
+        { _id: 2, prop: 'a3' }
+      ]);
     });
     it('replaces the correct item', () => {
-      const input = [{ _id: 0, prop: 'a1' }, { _id: 1, prop: 'a2' }, { _id: 2, prop: 'a3' }];
+      const input = [
+        { _id: 0, prop: 'a1' },
+        { _id: 1, prop: 'a2' },
+        { _id: 2, prop: 'a3' }
+      ];
       const result = replaceItem(input, { _id: 1, prop: 'b' });
       expect(result).not.toBe(input);
-      expect(result).toEqual([{ _id: 0, prop: 'a1' }, { _id: 1, prop: 'b' }, { _id: 2, prop: 'a3' }]);
+      expect(result).toEqual([
+        { _id: 0, prop: 'a1' },
+        { _id: 1, prop: 'b' },
+        { _id: 2, prop: 'a3' }
+      ]);
     });
     it('uses the third parameter to match the item', () => {
-      const input = [{ _id: 0, prop: 'a1' }, { _id: 1, prop: 'a2' }, { _id: 2, prop: 'a3' }];
+      const input = [
+        { _id: 0, prop: 'a1' },
+        { _id: 1, prop: 'a2' },
+        { _id: 2, prop: 'a3' }
+      ];
       const result = replaceItem(input, { _id: 24, prop: 'a2' }, 'prop');
       expect(result).not.toBe(input);
-      expect(result).toEqual([{ _id: 0, prop: 'a1' }, { _id: 24, prop: 'a2' }, { _id: 2, prop: 'a3' }]);
+      expect(result).toEqual([
+        { _id: 0, prop: 'a1' },
+        { _id: 24, prop: 'a2' },
+        { _id: 2, prop: 'a3' }
+      ]);
     });
   });
 
@@ -183,12 +206,19 @@ describe('array-utils', () => {
   describe('splitIntoChunks', () => {
     it('splits arrays correctly into chunks of 2', () => {
       const input = ['a', 'b', 'c', 'd', 'e', 'f'];
-      expect(splitIntoChunks(input, 2)).toStrictEqual([['a', 'b'], ['c', 'd'], ['e', 'f']]);
+      expect(splitIntoChunks(input, 2)).toStrictEqual([
+        ['a', 'b'],
+        ['c', 'd'],
+        ['e', 'f']
+      ]);
     });
 
     it('splits arrays correctly into chunks of 3', () => {
       const input = ['a', 'b', 'c', 'd', 'e', 'f'];
-      expect(splitIntoChunks(input, 3)).toStrictEqual([['a', 'b', 'c'], ['d', 'e', 'f']]);
+      expect(splitIntoChunks(input, 3)).toStrictEqual([
+        ['a', 'b', 'c'],
+        ['d', 'e', 'f']
+      ]);
     });
 
     it('handles the last chunk correctly', () => {

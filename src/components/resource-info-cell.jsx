@@ -20,12 +20,16 @@ function ResourceInfoCell({ title, url, shortDescription, subtext, documentRatin
     </Fragment>
   );
 
-  const titleElement = url
-    ? <a className="ResourceInfoCell-title" href={url} onClick={onTitleClick}>{titleContent}</a>
-    : <span className="ResourceInfoCell-title">{titleContent}</span>;
+  const titleElement = url ? (
+    <a className="ResourceInfoCell-title" href={url} onClick={onTitleClick}>
+      {titleContent}
+    </a>
+  ) : (
+    <span className="ResourceInfoCell-title">{titleContent}</span>
+  );
 
   return (
-    <div className="ResourceInfoCell" >
+    <div className="ResourceInfoCell">
       <div className="ResourceInfoCell-content">
         <div>
           {titleElement}
@@ -36,7 +40,7 @@ function ResourceInfoCell({ title, url, shortDescription, subtext, documentRatin
                 oneLine
                 value={documentRating.averageRatingValue}
                 totalCount={documentRating.ratingsCount}
-                />
+              />
             </div>
           )}
           {!!shortDescription && <div className="ResourceInfoCell-description">{shortDescription}</div>}

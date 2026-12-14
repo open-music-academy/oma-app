@@ -21,7 +21,11 @@ import { CDN_URL_PREFIX, DEFAULT_CONTENT_TYPE } from '../domain/constants.js';
 import DocumentInputMediaItemStore from '../stores/document-input-media-item-store.js';
 import { createDocumentInputUploadedFileName } from '../utils/document-input-utils.js';
 import { isRoomOwnerOrInvitedMember, isRoomOwnerOrInvitedCollaborator, isRoomOwner } from '../utils/room-utils.js';
-import { createUniqueStorageFileName, getDocumentInputMediaPath, getPrivateStorageOverview } from '../utils/storage-utils.js';
+import {
+  createUniqueStorageFileName,
+  getDocumentInputMediaPath,
+  getPrivateStorageOverview
+} from '../utils/storage-utils.js';
 
 const { BadRequest, Forbidden, NotFound } = httpErrors;
 
@@ -133,7 +137,9 @@ class DocumentInputService {
         throw new Forbidden(`User is not authorized to create document inputs for room '${room._id}'`);
       }
 
-      const roomOwner = isRoomOwner({ room, userId: user._id }) ? user : await this.userStore.findActiveUserById(room.ownedBy);
+      const roomOwner = isRoomOwner({ room, userId: user._id })
+        ? user
+        : await this.userStore.findActiveUserById(room.ownedBy);
       if (files.length && !roomOwner.storage.planId) {
         throw new BadRequest('Cannot upload to room-media storage without a storage plan');
       }
@@ -152,7 +158,10 @@ class DocumentInputService {
           }
 
           const storageFileName = createUniqueStorageFileName(sectionFile.name);
-          const storagePath = urlUtils.concatParts(getDocumentInputMediaPath({ roomId: room._id, documentInputId }), storageFileName);
+          const storagePath = urlUtils.concatParts(
+            getDocumentInputMediaPath({ roomId: room._id, documentInputId }),
+            storageFileName
+          );
           const storageUrl = `${CDN_URL_PREFIX}${storagePath}`;
 
           const resourceType = getResourceType(storageUrl);
@@ -202,7 +211,9 @@ class DocumentInputService {
         const storagePlan = await this.storagePlanStore.getStoragePlanById(roomOwner.storage.planId);
         const availableBytes = storagePlan.maxBytes - roomOwner.storage.usedBytes;
         if (availableBytes < totalRequiredSize) {
-          throw new BadRequest(`Not enough storage space: available ${prettyBytes(availableBytes)}, required ${prettyBytes(totalRequiredSize)}`);
+          throw new BadRequest(
+            `Not enough storage space: available ${prettyBytes(availableBytes)}, required ${prettyBytes(totalRequiredSize)}`
+          );
         }
 
         for (const newCdnFile of newCdnFiles) {
@@ -221,7 +232,10 @@ class DocumentInputService {
           documentInputMediaItemStore: this.documentInputMediaItemStore
         });
 
-        const updatedUser = await this.userStore.updateUserUsedBytes({ userId: roomOwner._id, usedBytes: overview.usedBytes });
+        const updatedUser = await this.userStore.updateUserUsedBytes({
+          userId: roomOwner._id,
+          usedBytes: overview.usedBytes
+        });
         Object.assign(roomOwner, updatedUser);
       }
 
@@ -271,7 +285,12 @@ class DocumentInputService {
     documentInput.sections[sectionKey].comments.push(newComment);
 
     if (!silentCreation) {
-      await this.eventStore.recordDocumentInputCommentCreatedEvent({ documentInput, commentKey: newComment.key, room, user });
+      await this.eventStore.recordDocumentInputCommentCreatedEvent({
+        documentInput,
+        commentKey: newComment.key,
+        room,
+        user
+      });
     }
 
     await this.documentInputStore.saveDocumentInput(documentInput);
@@ -327,7 +346,9 @@ class DocumentInputService {
     }
 
     await this.transactionRunner.run(async session => {
-      await this.documentInputMediaItemStore.deleteDocumentInputMediaItemsByDocumentInputId(documentInputId, { session });
+      await this.documentInputMediaItemStore.deleteDocumentInputMediaItemsByDocumentInputId(documentInputId, {
+        session
+      });
       await this.documentInputStore.deleteDocumentInputById(documentInputId, { session });
     });
 

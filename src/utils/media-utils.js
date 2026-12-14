@@ -16,7 +16,11 @@ export function analyzeMediaUrl(url) {
     parsedUrl = null;
   }
 
-  if (parsedUrl?.origin === 'https://www.youtube.com' && parsedUrl?.pathname === '/watch' && parsedUrl?.searchParams.has('v')) {
+  if (
+    parsedUrl?.origin === 'https://www.youtube.com'
+    && parsedUrl?.pathname === '/watch'
+    && parsedUrl?.searchParams.has('v')
+  ) {
     const videoId = parsedUrl.searchParams.get('v');
 
     return {
@@ -43,70 +47,76 @@ export function analyzeMediaUrl(url) {
   };
 }
 
-export const determineMediaDuration = memoizee(async url => {
-  const element = window.document.createElement('div');
-  element.style.display = 'none';
-  window.document.body.appendChild(element);
+export const determineMediaDuration = memoizee(
+  async url => {
+    const element = window.document.createElement('div');
+    element.style.display = 'none';
+    window.document.body.appendChild(element);
 
-  const root = ReactDOMClient.createRoot(element);
+    const root = ReactDOMClient.createRoot(element);
 
-  let cleanedUp = false;
-  const ensureCleanup = () => {
-    if (!cleanedUp) {
-      root.unmount();
-      element.remove();
-      cleanedUp = true;
-    }
-  };
+    let cleanedUp = false;
+    const ensureCleanup = () => {
+      if (!cleanedUp) {
+        root.unmount();
+        element.remove();
+        cleanedUp = true;
+      }
+    };
 
-  // This function should never throw synchronously,
-  // so we have to await for a little moment here!
-  await Promise.resolve();
+    // This function should never throw synchronously,
+    // so we have to await for a little moment here!
+    await Promise.resolve();
 
-  const playerPromise = new Promise((resolve, reject) => {
-    let validUrl;
-    if (!url) {
-      resolve(null);
-    }
+    const playerPromise = new Promise((resolve, reject) => {
+      let validUrl;
+      if (!url) {
+        resolve(null);
+      }
 
-    try {
-      validUrl = new URL(url).href;
-    } catch {
-      resolve(null);
-    }
+      try {
+        validUrl = new URL(url).href;
+      } catch {
+        resolve(null);
+      }
 
-    try {
-      const player = React.createElement(MediaDurationIdentifier, {
-        sourceUrl: validUrl,
-        onDuration: durationInMiliseconds => {
-          resolve(durationInMiliseconds);
-          ensureCleanup();
-        }
-      });
-      root.render(player);
-    } catch (error) {
-      ensureCleanup();
-      reject(error);
-    }
-  });
-  const timeoutPromise = new Promise((_resolve, reject) => {
-    setTimeout(() => {
-      reject(new Error(`Timeout determining duration of ${url}`));
-      ensureCleanup();
-    }, MEDIA_TIMEOUT_IN_MS);
-  });
-  return Promise.race([playerPromise, timeoutPromise]);
-}, { promise: true });
+      try {
+        const player = React.createElement(MediaDurationIdentifier, {
+          sourceUrl: validUrl,
+          onDuration: durationInMiliseconds => {
+            resolve(durationInMiliseconds);
+            ensureCleanup();
+          }
+        });
+        root.render(player);
+      } catch (error) {
+        ensureCleanup();
+        reject(error);
+      }
+    });
+    const timeoutPromise = new Promise((_resolve, reject) => {
+      setTimeout(() => {
+        reject(new Error(`Timeout determining duration of ${url}`));
+        ensureCleanup();
+      }, MEDIA_TIMEOUT_IN_MS);
+    });
+    return Promise.race([playerPromise, timeoutPromise]);
+  },
+  { promise: true }
+);
 
-export const verifyMediaThumbnailUrl = memoizee((url, minAcceptedWidth) => {
-  const imagePromise = preloadImage(url, minAcceptedWidth);
+export const verifyMediaThumbnailUrl = memoizee(
+  (url, minAcceptedWidth) => {
+    const imagePromise = preloadImage(url, minAcceptedWidth);
 
-  const timeoutPromise = new Promise((_resolve, reject) => {
-    setTimeout(() => reject(new Error(`Timeout verifying thumbnail URL ${url}`)), MEDIA_TIMEOUT_IN_MS);
-  });
+    const timeoutPromise = new Promise((_resolve, reject) => {
+      setTimeout(() => reject(new Error(`Timeout verifying thumbnail URL ${url}`)), MEDIA_TIMEOUT_IN_MS);
+    });
 
-  return Promise.race([imagePromise, timeoutPromise]);
-}, { promise: true });
+    return Promise.race([imagePromise, timeoutPromise]);
+  },
+  { promise: true }
+);
 
 export function formatMillisecondsAsDuration(milliseconds, { millisecondsLength } = {}) {
   const millisecondsToFormat = !Number.isFinite(milliseconds) || milliseconds < 1 ? 0 : milliseconds;
@@ -165,7 +175,7 @@ export function tryConvertDurationToMilliseconds(duration) {
     return null;
   }
 
-  return milliseconds + (seconds * 1000) + (minutes * 60 * 1000) + (hours * 60 * 60 * 1000);
+  return milliseconds + seconds * 1000 + minutes * 60 * 1000 + hours * 60 * 60 * 1000;
 }
 
 export function ensureValidMediaPosition(position) {

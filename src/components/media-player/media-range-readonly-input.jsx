@@ -24,13 +24,15 @@ function MediaRangeReadonlyInput({ sourceUrl, playbackRange }) {
   const { t } = useTranslation('mediaRangeReadonlyInput');
   const formatPercentage = usePercentageFormat({ decimalPlaces: 2 });
 
-  const from = playbackRange[0] !== 0
-    ? formatMediaPosition({ formatPercentage, position: playbackRange[0], duration: sourceDuration })
-    : 'start';
+  const from =
+    playbackRange[0] !== 0
+      ? formatMediaPosition({ formatPercentage, position: playbackRange[0], duration: sourceDuration })
+      : 'start';
 
-  const to = playbackRange[1] !== 1
-    ? formatMediaPosition({ formatPercentage, position: playbackRange[1], duration: sourceDuration })
-    : 'end';
+  const to =
+    playbackRange[1] !== 1
+      ? formatMediaPosition({ formatPercentage, position: playbackRange[1], duration: sourceDuration })
+      : 'end';
 
   return <Input value={t('info', { from, to })} readOnly />;
 }

@@ -3,7 +3,7 @@ import ModelTemplates from '../model-templates.js';
 
 const getOptions = change => {
   const modelTemplate = ModelTemplates.getModelTemplate('cadence');
-  if(change) {
+  if (change) {
     modelTemplate.modelKey = change;
   }
   return modelTemplate;
@@ -34,7 +34,7 @@ const getVoices = cadenceOptions => {
   }
   options.addProps.isFinal[1] = isDeceptive;
 
-  if(isBegin) {
+  if (isBegin) {
     voices[2][0] = !isMinor ? '=C42' : '=A32';
   }
   if (isFinal) {

@@ -15,25 +15,65 @@ import StandardSolutionIcon from '../../components/icons/music-accentuation/stan
 function MusicAccentuationIconRenderer({ icon, className }) {
   switch (icon) {
     case ICON.assignment:
-      return <div className={className}><AssignmentIcon /></div>;
+      return (
+        <div className={className}>
+          <AssignmentIcon />
+        </div>
+      );
     case ICON.harmony:
-      return <div className={className}><HarmonyIcon /></div>;
+      return (
+        <div className={className}>
+          <HarmonyIcon />
+        </div>
+      );
     case ICON.hint:
-      return <div className={className}><HintIcon /></div>;
+      return (
+        <div className={className}>
+          <HintIcon />
+        </div>
+      );
     case ICON.melody:
-      return <div className={className}><MelodyIcon /></div>;
+      return (
+        <div className={className}>
+          <MelodyIcon />
+        </div>
+      );
     case ICON.movement:
-      return <div className={className}><MovementIcon /></div>;
+      return (
+        <div className={className}>
+          <MovementIcon />
+        </div>
+      );
     case ICON.playing:
-      return <div className={className}><PlayingIcon /></div>;
+      return (
+        <div className={className}>
+          <PlayingIcon />
+        </div>
+      );
     case ICON.reading:
-      return <div className={className}><ReadingIcon /></div>;
+      return (
+        <div className={className}>
+          <ReadingIcon />
+        </div>
+      );
     case ICON.research:
-      return <div className={className}><ResearchIcon /></div>;
+      return (
+        <div className={className}>
+          <ResearchIcon />
+        </div>
+      );
     case ICON.rhythm:
-      return <div className={className}><RhythmIcon /></div>;
+      return (
+        <div className={className}>
+          <RhythmIcon />
+        </div>
+      );
     case ICON.standardSolution:
-      return <div className={className}><StandardSolutionIcon /></div>;
+      return (
+        <div className={className}>
+          <StandardSolutionIcon />
+        </div>
+      );
     default:
       return null;
   }

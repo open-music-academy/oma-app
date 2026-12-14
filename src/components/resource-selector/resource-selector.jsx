@@ -14,11 +14,7 @@ import WikimediaIcon from '../icons/wikimedia/wikimedia-icon.jsx';
 import RoomMediaScreens from './room-media/room-media-screens.jsx';
 import MediaLibraryScreens from './media-library/media-library-screens.jsx';
 
-const possibleSourceTypes = [
-  SOURCE_TYPE.mediaLibrary,
-  SOURCE_TYPE.wikimedia,
-  SOURCE_TYPE.roomMedia
-];
+const possibleSourceTypes = [SOURCE_TYPE.mediaLibrary, SOURCE_TYPE.wikimedia, SOURCE_TYPE.roomMedia];
 
 function ResourceSelector({ allowedSourceTypes, initialUrl, onCancel, onSelect }) {
   const clientConfig = useService(ClientConfig);
@@ -97,7 +93,7 @@ function ResourceSelector({ allowedSourceTypes, initialUrl, onCancel, onSelect }
           label: t(`sourceType_${sourceType}`),
           children: renderTabContent(sourceType)
         }))}
-        />
+      />
     </div>
   );
 }

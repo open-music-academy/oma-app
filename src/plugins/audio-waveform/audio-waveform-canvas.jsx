@@ -91,9 +91,9 @@ class Wavedrawer {
   }
 
   _handleUserDraw(canvasX, canvasY) {
-    const newPeakValue = Math.abs((this._options.height / 2) - canvasY) * 2 / this._options.height;
+    const newPeakValue = (Math.abs(this._options.height / 2 - canvasY) * 2) / this._options.height;
 
-    const startX = Math.round(canvasX - (this._options.penWidth / 2));
+    const startX = Math.round(canvasX - this._options.penWidth / 2);
     const stopX = startX + this._options.penWidth;
 
     for (let x = startX; x <= stopX; x += 1) {
@@ -105,11 +105,11 @@ class Wavedrawer {
     if (this._options.smoothing) {
       if (startX > 0) {
         const oldPeakValue = this._peaks[startX - 1];
-        this._peaks[startX - 1] = oldPeakValue + ((newPeakValue - oldPeakValue) / 2);
+        this._peaks[startX - 1] = oldPeakValue + (newPeakValue - oldPeakValue) / 2;
       }
       if (stopX < this._options.width) {
         const oldPeakValue = this._peaks[stopX + 1];
-        this._peaks[stopX + 1] = oldPeakValue + ((newPeakValue - oldPeakValue) / 2);
+        this._peaks[stopX + 1] = oldPeakValue + (newPeakValue - oldPeakValue) / 2;
       }
     }
 
@@ -143,15 +143,24 @@ function AudioWaveformCanvas({ apiRef, backgroundColor, baselineColor, height, p
         apiRef.current = wavedrawerRef.current;
       }
     }
-  }, [containerRef, wavedrawerRef, apiRef, backgroundColor, baselineColor, height, penColor, penWidth, smoothing, width]);
+  }, [
+    containerRef,
+    wavedrawerRef,
+    apiRef,
+    backgroundColor,
+    baselineColor,
+    height,
+    penColor,
+    penWidth,
+    smoothing,
+    width
+  ]);
 
   useEffect(() => {
     return () => wavedrawerRef.current.destroy();
   }, [wavedrawerRef]);
 
-  return (
-    <div ref={containerRef} />
-  );
+  return <div ref={containerRef} />;
 }
 
 AudioWaveformCanvas.propTypes = {

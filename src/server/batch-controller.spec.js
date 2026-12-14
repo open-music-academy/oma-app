@@ -39,21 +39,24 @@ describe('admin-controller', () => {
   describe('handlePostBatchRequest', () => {
     const batchType = BATCH_TYPE.documentRegeneration;
     const batch = { _id: uniqueId.create(), batchType };
-    beforeEach(() => new Promise((resolve, reject) => {
-      batchService.createBatch.withArgs({ batchType, user }).resolves(batch);
+    beforeEach(
+      () =>
+        new Promise((resolve, reject) => {
+          batchService.createBatch.withArgs({ batchType, user }).resolves(batch);
 
-      req = httpMocks.createRequest({
-        protocol: 'https',
-        headers: { host: 'educandu.dev' },
-        params: { batchType }
-      });
-      req.user = user;
+          req = httpMocks.createRequest({
+            protocol: 'https',
+            headers: { host: 'educandu.dev' },
+            params: { batchType }
+          });
+          req.user = user;
 
-      res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-      res.on('end', resolve);
+          res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+          res.on('end', resolve);
 
-      sut.handlePostBatchRequest(req, res).catch(reject);
-    }));
+          sut.handlePostBatchRequest(req, res).catch(reject);
+        })
+    );
 
     it('should call batchService.createBatch with the batch type and user', () => {
       assert.calledWith(batchService.createBatch, { batchType, user });
@@ -63,5 +66,4 @@ describe('admin-controller', () => {
       expect(res._getData()).toEqual(batch);
     });
   });
-
 });

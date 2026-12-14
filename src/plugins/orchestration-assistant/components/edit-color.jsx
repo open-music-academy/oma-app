@@ -4,23 +4,18 @@ import PropTypes from 'prop-types';
 import ColorPicker from '../../../components/color-picker.jsx';
 
 function EditColor({ instrument, saveInstrumentInContent }) {
-
   if (!instrument) {
     return null;
   }
 
   const handleColorChange = changedColor => {
-    saveInstrumentInContent(null, instrument.id, { ... instrument, color: changedColor });
+    saveInstrumentInContent(null, instrument.id, { ...instrument, color: changedColor });
   };
 
   return (
-    <div className='prop-container-inspector-child'>
-      <span>Farbe:</span> 
-      <ColorPicker 
-        className='cp' 
-        color={instrument.color ?? colors.default} 
-        onChange={handleColorChange}
-        />
+    <div className="prop-container-inspector-child">
+      <span>Farbe:</span>
+      <ColorPicker className="cp" color={instrument.color ?? colors.default} onChange={handleColorChange} />
     </div>
   );
 }

@@ -9,7 +9,7 @@ function UsedStorage({ usedBytes, maxBytes, showLabel }) {
   const { t } = useTranslation('usedStorage');
   const { uiLocale } = useLocale();
 
-  const percent = maxBytes ? usedBytes * 100 / maxBytes : 101;
+  const percent = maxBytes ? (usedBytes * 100) / maxBytes : 101;
   const displayedPercent = percent > 100 ? t('storageSpaceExceeded') : `${Math.round(percent)} %`;
   const status = percent >= 95 ? 'exception' : 'normal';
 

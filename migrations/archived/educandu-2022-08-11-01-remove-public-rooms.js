@@ -4,11 +4,9 @@ export default class Educandu_2022_08_11_01_remove_public_rooms {
   }
 
   extractDocumentsFromPublicRooms(collectionName) {
-    return this.db.collection(collectionName)
-      .updateMany(
-        { $and: [{ access: 'public' }, { roomId: { $ne: null } }] },
-        { $set: { roomId: null } }
-      );
+    return this.db
+      .collection(collectionName)
+      .updateMany({ $and: [{ access: 'public' }, { roomId: { $ne: null } }] }, { $set: { roomId: null } });
   }
 
   async up() {

@@ -4,14 +4,26 @@ export default class Educandu_2023_02_17_01_add_protected_flag_to_documents {
   }
 
   async collectionUp(collection) {
-    await collection.updateMany({ 'publicContext.allowedOpenContribution': 'metadataAndContent' }, { $set: { 'publicContext.protected': false } });
-    await collection.updateMany({ 'publicContext.allowedOpenContribution': { $in: ['content', 'none'] } }, { $set: { 'publicContext.protected': true } });
+    await collection.updateMany(
+      { 'publicContext.allowedOpenContribution': 'metadataAndContent' },
+      { $set: { 'publicContext.protected': false } }
+    );
+    await collection.updateMany(
+      { 'publicContext.allowedOpenContribution': { $in: ['content', 'none'] } },
+      { $set: { 'publicContext.protected': true } }
+    );
     await collection.updateMany({}, { $unset: { 'publicContext.allowedOpenContribution': null } });
   }
 
   async collectionDown(collection) {
-    await collection.updateMany({ 'publicContext.protected': true }, { $set: { 'publicContext.allowedOpenContribution': 'none' } });
-    await collection.updateMany({ 'publicContext.protected': false }, { $set: { 'publicContext.allowedOpenContribution': 'metadataAndContent' } });
+    await collection.updateMany(
+      { 'publicContext.protected': true },
+      { $set: { 'publicContext.allowedOpenContribution': 'none' } }
+    );
+    await collection.updateMany(
+      { 'publicContext.protected': false },
+      { $set: { 'publicContext.allowedOpenContribution': 'metadataAndContent' } }
+    );
     await collection.updateMany({}, { $unset: { 'publicContext.protected': null } });
   }
 

@@ -80,7 +80,8 @@ export default class TaskProcessor {
       currentAttempt.completedOn = new Date();
       nextTask.attempts.push(currentAttempt);
 
-      nextTask.processed = currentAttempt.errors.length === 0
+      nextTask.processed =
+        currentAttempt.errors.length === 0
         || hasFailedIrrecoverably
         || nextTask.attempts.length >= MAX_TASK_PROCESSING_ATTEMPTS;
 

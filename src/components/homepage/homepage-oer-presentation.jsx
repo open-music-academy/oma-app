@@ -17,14 +17,14 @@ function HomepageOerPresentation() {
 
   return (
     <div className="HomepageOerPresentation">
-      <div className="HomepageOerPresentation-headline">
-        {t('headline')}
-      </div>
+      <div className="HomepageOerPresentation-headline">{t('headline')}</div>
       <div className="HomepageOerPresentation-description">
         <Markdown>{t('descriptionMarkdown')}</Markdown>
       </div>
       <div className="HomepageOerPresentation-button">
-        <Button type="primary" size="large" onClick={handleSignUpClick}>{t('signUp')}</Button>
+        <Button type="primary" size="large" onClick={handleSignUpClick}>
+          {t('signUp')}
+        </Button>
       </div>
       <a href={logInUrl}>{t('common:logInAlternative')}</a>
     </div>

@@ -9,16 +9,15 @@ import cloneDeep from '../../../utils/clone-deep.js';
 import { Button, Select, InputNumber, Checkbox, Typography, Tooltip } from 'antd';
 
 function Inspector({ content, updateContent }) {
-
   const { t } = useTranslation('musikisum/educandu-plugin-progression-models');
   const { Text } = Typography;
-  const { 
+  const {
     transposeValue,
-    tempo, 
+    tempo,
     measure,
-    measuresPerLine, 
-    stretchLastLine, 
-    showDescription, 
+    measuresPerLine,
+    stretchLastLine,
+    showDescription,
     hideUpperSystem,
     hideLowerSystem,
     withTies,
@@ -47,7 +46,7 @@ function Inspector({ content, updateContent }) {
   };
 
   const onMeasureChange = event => {
-    const tripleMeters = ['3/2', '3/4', '3/8','6/8'];
+    const tripleMeters = ['3/2', '3/4', '3/8', '6/8'];
     const value = invertRhythm && tripleMeters.includes(event);
     updateContent({ measure: event, withTies: false, invertRhythm: value });
   };
@@ -56,7 +55,7 @@ function Inspector({ content, updateContent }) {
     updateContent({ measuresPerLine: number });
   };
 
-  const onStretchLastLineChange = event => {    
+  const onStretchLastLineChange = event => {
     updateContent({ stretchLastLine: event.target.checked });
   };
 
@@ -139,7 +138,7 @@ function Inspector({ content, updateContent }) {
       const so = {
         label: t(`Q${value}`),
         value
-      }; 
+      };
       akku.push(so);
       return akku;
     }, []);
@@ -151,14 +150,14 @@ function Inspector({ content, updateContent }) {
       const so = {
         value: modelName,
         label: t(modelName)
-      }; 
+      };
       akku.push(so);
       return akku;
     }, []);
     const defaultSo = {
       value: 'default',
       label: t('modelNameSelect')
-    }; 
+    };
     options.splice(0, 0, defaultSo);
     return options;
   };
@@ -191,124 +190,144 @@ function Inspector({ content, updateContent }) {
         return `${t('cancelUpbeatToolTip')}`;
       default:
         return '';
-    }    
+    }
   };
-  
+
   const createExampleSelect = () => {
-    return (<div className='inspectorUnit elementWidth'>
-      <Tooltip title={showTooltipText('showExampleDescription')}>
-        <Select
-          className='inspectorSelect'
-          defaultValue={exampleName}
-          onChange={onExampleSelectionChange}
-          options={getOptionsForExampleSelect()}
-          />      
-      </Tooltip>
-    </div>);
+    return (
+      <div className="inspectorUnit elementWidth">
+        <Tooltip title={showTooltipText('showExampleDescription')}>
+          <Select
+            className="inspectorSelect"
+            defaultValue={exampleName}
+            onChange={onExampleSelectionChange}
+            options={getOptionsForExampleSelect()}
+          />
+        </Tooltip>
+      </div>
+    );
   };
 
   return (
     <div>
-      {showExample ? <ModelExample selectedModel={exampleName} example={content.example} updateContent={updateContent} /> : null}
-      <div className='inspectorItemContainer'>
-        <div className='inspectorUnit'>
-          <Button 
-            className='inspectorElement elementWidth'
-            type="primary" 
-            icon={<PlusOutlined />} 
+      {showExample ? (
+        <ModelExample selectedModel={exampleName} example={content.example} updateContent={updateContent} />
+      ) : null}
+      <div className="inspectorItemContainer">
+        <div className="inspectorUnit">
+          <Button
+            className="inspectorElement elementWidth"
+            type="primary"
+            icon={<PlusOutlined />}
             onClick={handleAddModelButtonClick}
-            >
+          >
             {t('addModel')}
           </Button>
         </div>
-        <div className='inspectorUnit'>
-          <Text className='iu-first'>{t('transposeToolTip')}</Text>
+        <div className="inspectorUnit">
+          <Text className="iu-first">{t('transposeToolTip')}</Text>
           <Tooltip title={showTooltipText('transpose')}>
             <Select
-              className='inspectorElement'
+              className="inspectorElement"
               style={{ width: 120 }}
               value={transposeValue}
               onChange={e => onTransposeValueChange(e)}
               options={getOptionsForKeySelect()}
-              />
+            />
           </Tooltip>
         </div>
-        <div className='inspectorUnit'>
-          <Text className='iu-first'>{t('measureToolTip')}</Text>
+        <div className="inspectorUnit">
+          <Text className="iu-first">{t('measureToolTip')}</Text>
           <Tooltip title={showTooltipText('measure')}>
             <Select
-              className='inspectorElement'
+              className="inspectorElement"
               style={{ width: 80 }}
               value={measure ?? 'C|'}
               onChange={e => onMeasureChange(e)}
               options={getOptionsForMeasureSelect()}
-              />
+            />
           </Tooltip>
         </div>
-        <div className='inspectorUnit'>
-          <Text className='iu-first'>
+        <div className="inspectorUnit">
+          <Text className="iu-first">
             <span>{`${t('tempoToolTip')}`}</span>
           </Text>
           <Tooltip title={showTooltipText('tempo')}>
-            <InputNumber 
-              className='inspectorElement'
+            <InputNumber
+              className="inspectorElement"
               style={{ width: 80 }}
               min={10}
               max={180}
               step={10}
               value={tempo ?? 120}
               onChange={e => onTempoChange(e)}
-              />
+            />
           </Tooltip>
         </div>
-        <div className='inspectorUnit'>          
-          <Text className='iu-first'>
+        <div className="inspectorUnit">
+          <Text className="iu-first">
             <span>{`${t('measurePerLineToolTip')}`}</span>
           </Text>
           <Tooltip title={showTooltipText('measurePerLine')}>
             <InputNumber
-              className='inspectorElement' 
+              className="inspectorElement"
               style={{ width: 80 }}
-              min={2} 
-              max={10} 
+              min={2}
+              max={10}
               value={measuresPerLine}
               onChange={e => onNumberOfMaesuresChange(e)}
-              />
+            />
           </Tooltip>
         </div>
-        <div>
-          { createExampleSelect() }
-        </div>
+        <div>{createExampleSelect()}</div>
       </div>
-      <div className='inspectorItemContainer pt30'>
-        <div className='ui-displayLabel'>
-          <Text strong style={{ display: 'block' }}>{t('displayLayout')}</Text>
+      <div className="inspectorItemContainer pt30">
+        <div className="ui-displayLabel">
+          <Text strong style={{ display: 'block' }}>
+            {t('displayLayout')}
+          </Text>
         </div>
         <Checkbox checked={showDescription} onChange={e => onShowDescriptionChange(e)}>
-          <Tooltip title={showTooltipText('showDescription')}><span>{`${t('showDescription')}`}</span></Tooltip>
+          <Tooltip title={showTooltipText('showDescription')}>
+            <span>{`${t('showDescription')}`}</span>
+          </Tooltip>
         </Checkbox>
-        <Checkbox checked={stretchLastLine} onChange={e => onStretchLastLineChange(e)}> 
-          <Tooltip title={showTooltipText('stretchLastLine')}><span>{`${t('stretchLastLine')}`}</span></Tooltip>
-        </Checkbox>        
+        <Checkbox checked={stretchLastLine} onChange={e => onStretchLastLineChange(e)}>
+          <Tooltip title={showTooltipText('stretchLastLine')}>
+            <span>{`${t('stretchLastLine')}`}</span>
+          </Tooltip>
+        </Checkbox>
         <Checkbox checked={hideUpperSystem} onChange={e => onHideSystem(e, 'UPPER')}>
-          <Tooltip title={showTooltipText('hideUpperSystem')}><span>{`${t('hideUpperSystem')}`}</span></Tooltip>
+          <Tooltip title={showTooltipText('hideUpperSystem')}>
+            <span>{`${t('hideUpperSystem')}`}</span>
+          </Tooltip>
         </Checkbox>
         <Checkbox checked={hideLowerSystem} onChange={e => onHideSystem(e, 'LOWER')}>
-          <Tooltip title={showTooltipText('hideLowerSystem')}><span>{`${t('hideLowerSystem')}`}</span></Tooltip>
+          <Tooltip title={showTooltipText('hideLowerSystem')}>
+            <span>{`${t('hideLowerSystem')}`}</span>
+          </Tooltip>
         </Checkbox>
-        { (measure === 'C|' || measure === 'C' || measure === '2/4') && (
+        {(measure === 'C|' || measure === 'C' || measure === '2/4') && (
           <Checkbox checked={withTies} onChange={e => onWithTiesChange(e)}>
-            <Tooltip title={showTooltipText('withTies')}><span>&#9833; &#9833; &#129062; &#119134;</span></Tooltip>
-          </Checkbox>)}
-        { (measure === '3/2' || measure === '3/4' || measure === '3/8') && ( 
-          <Checkbox checked={invertRhythm} onChange={e => onInvertRhythmChange(e)}> 
-            <Tooltip title={showTooltipText('invertRhythm')}><span>{`${t('invertRhythm')}`}</span></Tooltip>
-          </Checkbox>)}
-        { (cancelUpbeat
-          ? <Text className='iu-first'>
-            <Tooltip title={showTooltipText('cancelUpbeat')}><span>{`${t('cancelUpbeat')}`}</span></Tooltip>
+            <Tooltip title={showTooltipText('withTies')}>
+              <span>&#9833; &#9833; &#129062; &#119134;</span>
+            </Tooltip>
+          </Checkbox>
+        )}
+        {(measure === '3/2' || measure === '3/4' || measure === '3/8') && (
+          <Checkbox checked={invertRhythm} onChange={e => onInvertRhythmChange(e)}>
+            <Tooltip title={showTooltipText('invertRhythm')}>
+              <span>{`${t('invertRhythm')}`}</span>
+            </Tooltip>
+          </Checkbox>
+        )}
+        {cancelUpbeat ? (
+          <Text className="iu-first">
+            <Tooltip title={showTooltipText('cancelUpbeat')}>
+              <span>{`${t('cancelUpbeat')}`}</span>
+            </Tooltip>
           </Text>
-          : null)}
+        ) : null}
       </div>
     </div>
   );
@@ -317,11 +336,11 @@ function Inspector({ content, updateContent }) {
 Inspector.propTypes = {
   content: PropTypes.shape({
     transposeValue: PropTypes.number,
-    tempo: PropTypes.number, 
+    tempo: PropTypes.number,
     measure: PropTypes.string,
-    measuresPerLine: PropTypes.number, 
-    stretchLastLine: PropTypes.bool, 
-    showDescription: PropTypes.bool, 
+    measuresPerLine: PropTypes.number,
+    stretchLastLine: PropTypes.bool,
+    showDescription: PropTypes.bool,
     hideUpperSystem: PropTypes.bool,
     hideLowerSystem: PropTypes.bool,
     withTies: PropTypes.bool,
@@ -339,11 +358,11 @@ Inspector.propTypes = {
 Inspector.defaultProps = {
   content: {
     transposeValue: 0,
-    tempo: 120, 
+    tempo: 120,
     measure: 'C|',
-    measuresPerLine: 6, 
-    stretchLastLine: false, 
-    showDescription: false, 
+    measuresPerLine: 6,
+    stretchLastLine: false,
+    showDescription: false,
     hideUpperSystem: false,
     hideLowerSystem: false,
     withTies: false,

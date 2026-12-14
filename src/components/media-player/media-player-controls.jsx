@@ -11,7 +11,16 @@ import PlayIcon from '../icons/media-player/play-icon.jsx';
 import PauseIcon from '../icons/media-player/pause-icon.jsx';
 import { formatMillisecondsAsDuration } from '../../utils/media-utils.js';
 import { MEDIA_SCREEN_MODE, DEFAULT_MEDIA_PLAYBACK_RATE, MEDIA_PLAYBACK_RATES } from '../../domain/constants.js';
-import { DownloadIcon, EnterFullscreenIcon, ExitFullscreenIcon, InfoIcon, PlaybackRateIcon, RepeatIcon, RepeatOffIcon, SpinIcon } from '../icons/icons.jsx';
+import {
+  DownloadIcon,
+  EnterFullscreenIcon,
+  ExitFullscreenIcon,
+  InfoIcon,
+  PlaybackRateIcon,
+  RepeatIcon,
+  RepeatOffIcon,
+  SpinIcon
+} from '../icons/icons.jsx';
 
 export const MEDIA_PLAYER_CONTROLS_STATE = {
   paused: 'paused',
@@ -80,9 +89,13 @@ function MediaPlayerControls({
   const formattedDuration = formatMillisecondsAsDuration(durationInMilliseconds, { millisecondsLength });
 
   const renderTimeDisplay = () => {
-    return durationInMilliseconds
-      ? <Fragment>{formattedPlayedTime}&nbsp;/&nbsp;{formattedDuration}</Fragment>
-      : <Fragment>--:--&nbsp;/&nbsp;--:--</Fragment>;
+    return durationInMilliseconds ? (
+      <Fragment>
+        {formattedPlayedTime}&nbsp;/&nbsp;{formattedDuration}
+      </Fragment>
+    ) : (
+      <Fragment>--:--&nbsp;/&nbsp;--:--</Fragment>
+    );
   };
 
   const renderMediaPlaybackRate = () => {
@@ -116,10 +129,9 @@ function MediaPlayerControls({
       throw new Error(`Invalid media player control state '${state}'`);
   }
 
-  const mainClasses = classNames(
-    'MediaPlayerControls',
-    { 'MediaPlayerControls--noScreen': screenMode === MEDIA_SCREEN_MODE.none }
-  );
+  const mainClasses = classNames('MediaPlayerControls', {
+    'MediaPlayerControls--noScreen': screenMode === MEDIA_SCREEN_MODE.none
+  });
 
   return (
     <div id={componentInstanceId} className={mainClasses}>
@@ -130,9 +142,7 @@ function MediaPlayerControls({
             <MediaVolumeSlider value={volume} disabled={disableSecondaryControls} onChange={onVolumeChange} />
           </div>
         )}
-        <div className="MediaPlayerControls-timeDisplay">
-          {renderTimeDisplay()}
-        </div>
+        <div className="MediaPlayerControls-timeDisplay">{renderTimeDisplay()}</div>
       </div>
       <div className="MediaPlayerControls-controlsGroup">
         <div>
@@ -143,12 +153,12 @@ function MediaPlayerControls({
               getPopupContainer={() => document.getElementById(componentInstanceId)}
               disabled={disableSecondaryControls}
               menu={{ items: getPlaybackRateMenuItems(), onClick: handlePlaybackRateMenuItemClick }}
-              >
+            >
               <Button
                 type="link"
                 disabled={disableSecondaryControls}
                 icon={playbackRate === DEFAULT_MEDIA_PLAYBACK_RATE ? <PlaybackRateIcon /> : null}
-                >
+              >
                 {playbackRate === DEFAULT_MEDIA_PLAYBACK_RATE ? null : renderMediaPlaybackRate()}
               </Button>
             </Dropdown>
@@ -159,7 +169,7 @@ function MediaPlayerControls({
               disabled={disableSecondaryControls}
               icon={loopMedia ? <RepeatIcon /> : <RepeatOffIcon />}
               onClick={handleLoopToggleButtonClick}
-              />
+            />
           )}
           {!!allowMediaInfo && (
             <Button
@@ -167,15 +177,10 @@ function MediaPlayerControls({
               icon={<InfoIcon />}
               disabled={disableSecondaryControls}
               onClick={onShowMediaInfoClick}
-              />
+            />
           )}
           {!!allowDownload && (
-            <Button
-              type="link"
-              icon={<DownloadIcon />}
-              disabled={disableSecondaryControls}
-              onClick={onDownloadClick}
-              />
+            <Button type="link" icon={<DownloadIcon />} disabled={disableSecondaryControls} onClick={onDownloadClick} />
           )}
           {!!allowFullscreen && !isFullscreen && (
             <Button type="link" icon={<EnterFullscreenIcon />} onClick={handleFullscreenButtonClick} />

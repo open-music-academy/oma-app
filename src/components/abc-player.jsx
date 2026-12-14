@@ -24,7 +24,9 @@ const registerUrlForDisposal = url => url && setTimeout(() => URL.revokeObjectUR
 
 const createDownloadFileName = renderResult => {
   const songTitleBaseName = slugify(renderResult?.[0]?.metaText?.title || '');
-  return songTitleBaseName.length > 3 && songTitleBaseName.length < 100 && hasMoreWordCharactersThanNonWordCharacters(songTitleBaseName)
+  return songTitleBaseName.length > 3
+    && songTitleBaseName.length < 100
+    && hasMoreWordCharactersThanNonWordCharacters(songTitleBaseName)
     ? `${songTitleBaseName}.wav`
     : 'generated-audio.wav';
 };
@@ -59,7 +61,11 @@ function AbcPlayer({ renderResult, initialVolume }) {
     (async () => {
       const createSynth = new abcjs.synth.CreateSynth();
       try {
-        await createSynth.init({ audioContext: runningAudioContext, visualObj: renderResult[0], options: synthOptions });
+        await createSynth.init({
+          audioContext: runningAudioContext,
+          visualObj: renderResult[0],
+          options: synthOptions
+        });
         await createSynth.prime();
         if (renderResult === lastRenderResult.current && isMounted.current) {
           setSoundUrl(oldValue => {
@@ -109,7 +115,7 @@ function AbcPlayer({ renderResult, initialVolume }) {
             state={controlsState}
             volume={initialVolume}
             onPlayClick={handlePlayClick}
-            />
+          />
         </div>
       </div>
     );
@@ -127,7 +133,7 @@ function AbcPlayer({ renderResult, initialVolume }) {
         screenMode={MEDIA_SCREEN_MODE.none}
         downloadFileName={downloadFileName}
         onDuration={handleMediaPlayerDuration}
-        />
+      />
     </div>
   );
 }

@@ -127,7 +127,7 @@ export function confirmRoomMessageDelete(t, timestamp, onOk, onCancel = () => {}
   });
 }
 
-export function confirmDelete(t, title, onOk, onCancel = () => { }) {
+export function confirmDelete(t, title, onOk, onCancel = () => {}) {
   confirm({
     title: t('confirmationDialogs:areYouSure'),
     content: t('confirmationDialogs:genericDeleteConfirmation', { title }),
@@ -155,9 +155,10 @@ export function confirmMediaFileSoftDelete(t, fileNameOrFileNames, onOk, onCance
   const fileNames = Array.isArray(fileNameOrFileNames) ? fileNameOrFileNames : [fileNameOrFileNames];
   confirm({
     title: t('confirmationDialogs:areYouSure'),
-    content: fileNames.length === 1
-      ? t('confirmationDialogs:softDeleteMediaFileConfirmation', { fileName: fileNames[0] })
-      : t('confirmationDialogs:bulkSoftDeleteMediaFileConfirmation', { count: fileNames.length }),
+    content:
+      fileNames.length === 1
+        ? t('confirmationDialogs:softDeleteMediaFileConfirmation', { fileName: fileNames[0] })
+        : t('confirmationDialogs:bulkSoftDeleteMediaFileConfirmation', { count: fileNames.length }),
     okText: t('common:yes'),
     okType: 'danger',
     cancelText: t('common:no'),
@@ -170,9 +171,10 @@ export function confirmMediaFileHardDelete(t, fileNameOrFileNames, onOk, onCance
   const fileNames = Array.isArray(fileNameOrFileNames) ? fileNameOrFileNames : [fileNameOrFileNames];
   confirm({
     title: t('confirmationDialogs:areYouSure'),
-    content: fileNames.length === 1
-      ? t('confirmationDialogs:hardDeleteMediaFileConfirmation', { fileName: fileNames[0] })
-      : t('confirmationDialogs:bulkHardDeleteMediaFileConfirmation', { count: fileNames.length }),
+    content:
+      fileNames.length === 1
+        ? t('confirmationDialogs:hardDeleteMediaFileConfirmation', { fileName: fileNames[0] })
+        : t('confirmationDialogs:bulkHardDeleteMediaFileConfirmation', { count: fileNames.length }),
     okText: t('common:yes'),
     okType: 'danger',
     cancelText: t('common:no'),
@@ -185,9 +187,10 @@ export function confirmMediaFileRestore(t, fileNameOrFileNames, onOk, onCancel =
   const fileNames = Array.isArray(fileNameOrFileNames) ? fileNameOrFileNames : [fileNameOrFileNames];
   confirm({
     title: t('confirmationDialogs:areYouSure'),
-    content: fileNames.length === 1
-      ? t('confirmationDialogs:restoreMediaFileConfirmation', { fileName: fileNames[0] })
-      : t('confirmationDialogs:bulkRestoreMediaFileConfirmation', { count: fileNames.length }),
+    content:
+      fileNames.length === 1
+        ? t('confirmationDialogs:restoreMediaFileConfirmation', { fileName: fileNames[0] })
+        : t('confirmationDialogs:bulkRestoreMediaFileConfirmation', { count: fileNames.length }),
     okText: t('common:yes'),
     okType: 'primary',
     cancelText: t('common:no'),
@@ -196,11 +199,7 @@ export function confirmMediaFileRestore(t, fileNameOrFileNames, onOk, onCancel =
   });
 }
 
-export function confirmSectionHardDelete(
-  t,
-  onOk,
-  onCancel = () => {}
-) {
+export function confirmSectionHardDelete(t, onOk, onCancel = () => {}) {
   let dialog = null;
   let createDialogProps = null;
   const formRef = React.createRef();
@@ -220,9 +219,7 @@ export function confirmSectionHardDelete(
       <div>
         {t('confirmationDialogs:deleteSectionConfirmation')}
         <br />
-        <b className="u-danger">
-          {t('confirmationDialogs:thisActionIsIrreversible')}
-        </b>
+        <b className="u-danger">{t('confirmationDialogs:thisActionIsIrreversible')}</b>
         <br />
         <br />
         <span>{t('confirmationDialogs:pleaseSpecifyAReason')}:</span>
@@ -234,9 +231,7 @@ export function confirmSectionHardDelete(
           <br />
           <br />
           <FormItem name="deleteAllRevisions" initialValue={false} valuePropName="checked">
-            <Checkbox>
-              {t('confirmationDialogs:deleteAllVersions')}
-            </Checkbox>
+            <Checkbox>{t('confirmationDialogs:deleteAllVersions')}</Checkbox>
           </FormItem>
         </Form>
       </div>
@@ -263,12 +258,7 @@ export function confirmSectionHardDelete(
   dialog = confirm(createDialogProps());
 }
 
-export function confirmDocumentRevisionRestoration(
-  t,
-  revision,
-  onOk,
-  onCancel = () => {}
-) {
+export function confirmDocumentRevisionRestoration(t, revision, onOk, onCancel = () => {}) {
   let dialog = null;
   let createDialogProps = null;
   const formRef = React.createRef();
@@ -283,7 +273,7 @@ export function confirmDocumentRevisionRestoration(
   };
 
   function createContent() {
-    return  (
+    return (
       <div>
         {t('confirmationDialogs:restoreDocumentVersionConfirmation', { id: revision._id })}
         <br />
@@ -293,7 +283,7 @@ export function confirmDocumentRevisionRestoration(
             initialValue=""
             name="revisionRestoredBecause"
             label={`${t('confirmationDialogs:restoreDocumentVersionInputLabel')}:`}
-            >
+          >
             <NeverScrollingTextArea onChange={updateDialog} maxLength={maxDocumentRevisionCreatedBecauseLength} />
           </FormItem>
         </Form>
@@ -316,12 +306,7 @@ export function confirmDocumentRevisionRestoration(
   dialog = confirm(createDialogProps());
 }
 
-export function confirmStoragePlanDeletion(
-  t,
-  storagePlan,
-  onOk,
-  onCancel = () => {}
-) {
+export function confirmStoragePlanDeletion(t, storagePlan, onOk, onCancel = () => {}) {
   let dialog = null;
   let isDeleting = false;
   let createDialogProps = null;
@@ -410,7 +395,7 @@ export function reloginAfterSessionExpired(modal, t, onOk, onCancel) {
           onLoginStarted={handleLoginStarted}
           onLoginSucceeded={handleLoginSucceeded}
           onLoginBlocked={handleLoginBlocked}
-          />
+        />
       </div>
     );
   }
@@ -478,7 +463,7 @@ export function confirmWithPassword(modal, t, email, onOk, onCancel = () => {}) 
         onLoginStarted={handleLoginStarted}
         onLoginSucceeded={handleLoginSucceeded}
         onLoginBlocked={handleLoginBlocked}
-        />
+      />
     </div>
   );
 
@@ -510,7 +495,7 @@ export function confirmDeleteItem(t, name, onOk, onCancel = () => {}) {
   });
 }
 
-export function confirmPublicUploadLiability(t, onOk, onCancel = () => { }) {
+export function confirmPublicUploadLiability(t, onOk, onCancel = () => {}) {
   confirm({
     title: t('confirmationDialogs:attention'),
     content: t('confirmationDialogs:confirmPublicUploadLiability'),
@@ -522,7 +507,7 @@ export function confirmPublicUploadLiability(t, onOk, onCancel = () => { }) {
   });
 }
 
-export function confirmCloseAccount(t, onOk, onCancel = () => { }) {
+export function confirmCloseAccount(t, onOk, onCancel = () => {}) {
   confirm({
     title: t('confirmationDialogs:areYouSure'),
     content: t('confirmationDialogs:closeAccountConfirmation'),
@@ -534,7 +519,7 @@ export function confirmCloseAccount(t, onOk, onCancel = () => { }) {
   });
 }
 
-export function confirmExitFileEditor(t, onOk, onCancel = () => { }) {
+export function confirmExitFileEditor(t, onOk, onCancel = () => {}) {
   confirm({
     title: t('confirmationDialogs:areYouSure'),
     content: t('confirmationDialogs:exitFileEditor'),
@@ -546,7 +531,7 @@ export function confirmExitFileEditor(t, onOk, onCancel = () => { }) {
   });
 }
 
-export function confirmDocumentCommentDelete(t, author, timestamp, onOk, onCancel = () => { }) {
+export function confirmDocumentCommentDelete(t, author, timestamp, onOk, onCancel = () => {}) {
   confirm({
     title: t('confirmationDialogs:areYouSure'),
     content: t('confirmationDialogs:deleteDocumentCommentConfirmation', { author, timestamp }),
@@ -558,7 +543,7 @@ export function confirmDocumentCommentDelete(t, author, timestamp, onOk, onCance
   });
 }
 
-export function confirmDocumentInputSectionCommentDelete(t, timestamp, onOk, onCancel = () => { }) {
+export function confirmDocumentInputSectionCommentDelete(t, timestamp, onOk, onCancel = () => {}) {
   confirm({
     title: t('confirmationDialogs:areYouSure'),
     content: t('confirmationDialogs:deleteDocumentInputSectionCommentConfirmation', { timestamp }),

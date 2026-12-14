@@ -61,14 +61,14 @@ export default function WhiteboardEditor({ content, onContentChanged }) {
             value={image.sourceUrl}
             onChange={handleImageSourceUrlChange}
             allowedSourceTypes={allowedImageSourceTypes}
-            />
+          />
         </FormItem>
         <FormItem label={t('common:copyrightNotice')} {...FORM_ITEM_LAYOUT}>
           <CopyrightNoticeEditor
             value={image.copyrightNotice}
             sourceUrl={image.sourceUrl}
             onChange={handleImageCopyrightNoticeChange}
-            />
+          />
         </FormItem>
         <Form.Item label={t('common:border')} {...FORM_ITEM_LAYOUT}>
           <Checkbox checked={content.isBorderVisible} onChange={handleIsBorderVisibleValueChanged} />
@@ -76,10 +76,7 @@ export default function WhiteboardEditor({ content, onContentChanged }) {
         <FormItem label={t('common:aspectRatio')} {...FORM_ITEM_LAYOUT}>
           <ExtendedAspectRatioPicker value={aspectRatio} onChange={handleAspectRatioChange} />
         </FormItem>
-        <FormItem
-          label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </FormItem>
       </Form>

@@ -88,12 +88,12 @@ function CatalogEditor({ content, onContentChanged }) {
           onMoveUp={handleItemMoveUp}
           onMoveDown={handleItemMoveDown}
           onDelete={handleItemDelete}
-          >
+        >
           <CatalogItemEditor
             item={item}
             enableImageEditing={displayMode === DISPLAY_MODE.imageTiles}
             onChange={newItem => handleItemChange(index, newItem)}
-            />
+          />
         </ItemPanel>
       );
     }
@@ -105,10 +105,7 @@ function CatalogEditor({ content, onContentChanged }) {
         <FormItem label={t('headline')} {...FORM_ITEM_LAYOUT}>
           <MarkdownInput inline value={title} onChange={handleTitleChange} />
         </FormItem>
-        <FormItem
-          label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </FormItem>
         <FormItem label={t('common:displayMode')} {...FORM_ITEM_LAYOUT}>
@@ -127,7 +124,7 @@ function CatalogEditor({ content, onContentChanged }) {
                 max={MAX_ALLOWED_TILES_PER_ROW}
                 value={imageTilesConfig.maxTilesPerRow}
                 onChange={handleMaxTilesPerRowChange}
-                />
+              />
             </FormItem>
             <FormItem label={t('hoverEffect')} {...FORM_ITEM_LAYOUT}>
               <RadioGroup value={imageTilesConfig.hoverEffect} onChange={handleHoverEffectChange}>
@@ -137,7 +134,11 @@ function CatalogEditor({ content, onContentChanged }) {
             </FormItem>
           </Fragment>
         )}
-        <DragAndDropContainer droppableId={droppableIdRef.current} items={dragAndDropPanelItems} onItemMove={handleItemMove} />
+        <DragAndDropContainer
+          droppableId={droppableIdRef.current}
+          items={dragAndDropPanelItems}
+          onItemMove={handleItemMove}
+        />
         <Button type="primary" icon={<PlusOutlined />} onClick={handleItemAdd}>
           {t('addItem')}
         </Button>

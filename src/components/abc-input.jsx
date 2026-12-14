@@ -19,14 +19,7 @@ const logger = new Logger(import.meta.url);
 
 const TRANSPOSITION_HALF_STEPS = [6, 5, 4, 3, 2, 1, -1, -2, -3, -4, -5, -6];
 
-function AbcInput({
-  value,
-  minRows,
-  disabled,
-  debounced,
-  onChange,
-  ...rest
-}) {
+function AbcInput({ value, minRows, disabled, debounced, onChange, ...rest }) {
   const dropzoneRef = useRef(null);
   const inputContainerRef = useRef(null);
   const { t } = useTranslation('abcInput');
@@ -71,7 +64,6 @@ function AbcInput({
       if (warningMessage) {
         handleWarning({ message: warningMessage, logger, t });
       }
-
     } catch (error) {
       handleError({ message: error.message, error, logger, t });
     }
@@ -113,14 +105,14 @@ function AbcInput({
       disabled={disabled}
       arrow={{ pointAtCenter: true }}
       menu={{ items: toolsItems, onClick: handleToolsItemClick }}
-      >
+    >
       <Tooltip title={t('toolsButtonTooltip')} placement="left">
         <div
           className={classNames({
             'AbcInput-abcToolsButton': true,
             'is-disabled': disabled
           })}
-          >
+        >
           <ToolIcon />
         </div>
       </Tooltip>
@@ -138,10 +130,8 @@ function AbcInput({
         className="AbcInput-textarea"
         debouncedApiRef={debouncedInputApiRef}
         onChange={onChange}
-        />
-      <div className="AbcInput-abcToolsContainer">
-        {renderToolsButton()}
-      </div>
+      />
+      <div className="AbcInput-abcToolsContainer">{renderToolsButton()}</div>
     </div>
   );
 

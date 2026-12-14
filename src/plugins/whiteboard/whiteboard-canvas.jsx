@@ -14,13 +14,28 @@ import { drawImageToCanvas } from '../../utils/image-utils.js';
 import { useService } from '../../components/container-context.js';
 import { isInternalSourceType } from '../../utils/source-utils.js';
 import { confirmWhiteboardReset } from '../../components/confirmation-dialogs.jsx';
-import { DEFAULT_STROKE_COLOR, FONT_SIZE, MODE, STROKE_WIDTH, TRANSPARENT_FILL_COLOR, WhiteboardToolbar } from './whiteboard-toolbar.jsx';
+import {
+  DEFAULT_STROKE_COLOR,
+  FONT_SIZE,
+  MODE,
+  STROKE_WIDTH,
+  TRANSPARENT_FILL_COLOR,
+  WhiteboardToolbar
+} from './whiteboard-toolbar.jsx';
 
 const useDimensions = useDimensionsNs.default || useDimensionsNs;
 
 const logger = new Logger(import.meta.url);
 
-export function WhiteboardCanvas({ data, disabled, viewportWidth, viewportHeight, backgroundImageUrl, isBorderVisible, onChange }) {
+export function WhiteboardCanvas({
+  data,
+  disabled,
+  viewportWidth,
+  viewportHeight,
+  backgroundImageUrl,
+  isBorderVisible,
+  onChange
+}) {
   const parentRef = useRef();
   const canvasRef = useRef();
   const isLoadingData = useRef(false);
@@ -113,17 +128,17 @@ export function WhiteboardCanvas({ data, disabled, viewportWidth, viewportHeight
     const isOffByOnlyFewPixels = pixelsLeftWhenInNaturalScale >= 0 && pixelsLeftWhenInNaturalScale < 10;
     const newViewportInfo = isOffByOnlyFewPixels
       ? {
-        width: viewportWidth,
-        height: viewportHeight,
-        scale: 1,
-        offset: Math.round(pixelsLeftWhenInNaturalScale / 2)
-      }
+          width: viewportWidth,
+          height: viewportHeight,
+          scale: 1,
+          offset: Math.round(pixelsLeftWhenInNaturalScale / 2)
+        }
       : {
-        width: Math.round(containerWidth),
-        height: Math.round(containerWidth / (viewportWidth / viewportHeight)),
-        scale: containerWidth / viewportWidth,
-        offset: 0
-      };
+          width: Math.round(containerWidth),
+          height: Math.round(containerWidth / (viewportWidth / viewportHeight)),
+          scale: containerWidth / viewportWidth,
+          offset: 0
+        };
     setCanvasViewportInfo(newViewportInfo);
   }, [canvas, containerWidth, viewportWidth, viewportHeight]);
 
@@ -395,7 +410,7 @@ export function WhiteboardCanvas({ data, disabled, viewportWidth, viewportHeight
         ref={dimensionsContainerRef}
         className={classNames('WhiteboardCanvas-dimensionsContainer', { 'is-disabled': disabled })}
         style={{ height: canvasViewportInfo.height }}
-        >
+      >
         <div
           ref={parentRef}
           className={classNames(
@@ -409,7 +424,7 @@ export function WhiteboardCanvas({ data, disabled, viewportWidth, viewportHeight
             height: canvasViewportInfo.height,
             backgroundImage: backgroundImageUrl ? cssUrl(backgroundImageUrl) : 'none'
           }}
-          >
+        >
           <canvas ref={canvasRef} />
         </div>
       </div>
@@ -436,7 +451,7 @@ export function WhiteboardCanvas({ data, disabled, viewportWidth, viewportHeight
           onFillColorRemove={handleFillColorRemove}
           onResetClick={handleResetClick}
           onExportImageClick={handleExportImageClick}
-          />
+        />
       )}
     </div>
   );

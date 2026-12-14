@@ -48,9 +48,7 @@ const getRoleWeight = role => roleWeights.get(role) ?? Number.MAX_VALUE;
 
 const getRoleOptions = t => {
   return Object.values(ROLE).map(role => ({
-    label: (
-      <div className="UserAccountsTab-roleSegmentOption">{t(`common:role_${role}`)}</div>
-    ),
+    label: <div className="UserAccountsTab-roleSegmentOption">{t(`common:role_${role}`)}</div>,
     value: role
   }));
 };
@@ -113,13 +111,15 @@ function createTableItemSubsets(users, externalAccounts, storagePlans) {
 const filterTableItems = (items, filterText) => {
   return filterText
     ? items.filter(item => {
-      const text = filterText.toLowerCase();
-      return item.displayName?.toLowerCase().includes(text)
-        || item.email?.toLowerCase().includes(text)
-        || item.providerKey?.toLowerCase().includes(text)
-        || item.externalUserId?.toLowerCase().includes(text)
-        || item.connectedUser?.displayName.toLowerCase().includes(text);
-    })
+        const text = filterText.toLowerCase();
+        return (
+          item.displayName?.toLowerCase().includes(text)
+          || item.email?.toLowerCase().includes(text)
+          || item.providerKey?.toLowerCase().includes(text)
+          || item.externalUserId?.toLowerCase().includes(text)
+          || item.connectedUser?.displayName.toLowerCase().includes(text)
+        );
+      })
     : items;
 };
 
@@ -188,7 +188,7 @@ function UserAccountsTab() {
 
   const changeUserRole = async (userId, newRole, isBatch) => {
     setIsSaving(true);
-    setUsers(oldUsers => oldUsers.map(user => user._id === userId ? { ...user, role: newRole } : user));
+    setUsers(oldUsers => oldUsers.map(user => (user._id === userId ? { ...user, role: newRole } : user)));
 
     let errorThrown = null;
     try {
@@ -214,12 +214,19 @@ function UserAccountsTab() {
 
   const changeStoragePlan = async (userId, newStoragePlanId, isBatch) => {
     setIsSaving(true);
-    setUsers(oldUsers => oldUsers.map(user => user._id === userId ? { ...user, storage: { ...user.storage, plan: newStoragePlanId } } : user));
+    setUsers(oldUsers =>
+      oldUsers.map(user =>
+        user._id === userId ? { ...user, storage: { ...user.storage, plan: newStoragePlanId } } : user
+      )
+    );
 
     let errorThrown = null;
     try {
-      const updatedStorage = await userApiClient.saveUserStoragePlan({ userId, storagePlanId: newStoragePlanId || null });
-      setUsers(oldUsers => oldUsers.map(user => user._id === userId ? { ...user, storage: updatedStorage } : user));
+      const updatedStorage = await userApiClient.saveUserStoragePlan({
+        userId,
+        storagePlanId: newStoragePlanId || null
+      });
+      setUsers(oldUsers => oldUsers.map(user => (user._id === userId ? { ...user, storage: updatedStorage } : user)));
       if (!isBatch) {
         message.success({ content: t('common:changesSavedSuccessfully') });
       }
@@ -245,11 +252,16 @@ function UserAccountsTab() {
 
   const handleUserAccountLockedOnChange = async (userId, newAccountLockedOn) => {
     setIsSaving(true);
-    setUsers(oldUsers => oldUsers.map(user => user._id === userId ? { ...user, accountLockedOn: newAccountLockedOn } : user));
+    setUsers(oldUsers =>
+      oldUsers.map(user => (user._id === userId ? { ...user, accountLockedOn: newAccountLockedOn } : user))
+    );
 
     try {
-      const updatedUser = await userApiClient.saveUserAccountLockedOnState({ userId, accountLockedOn: newAccountLockedOn });
-      setUsers(oldUsers => oldUsers.map(user => user._id === userId ? updatedUser : user));
+      const updatedUser = await userApiClient.saveUserAccountLockedOnState({
+        userId,
+        accountLockedOn: newAccountLockedOn
+      });
+      setUsers(oldUsers => oldUsers.map(user => (user._id === userId ? updatedUser : user)));
       message.success({ content: t('common:changesSavedSuccessfully') });
     } catch (error) {
       handleApiError({ error, logger, t });
@@ -280,27 +292,29 @@ function UserAccountsTab() {
 
   const handleAddReminderClick = async userId => {
     setIsSaving(true);
-    setUsers(oldUsers => oldUsers.map(user => {
-      return user._id === userId
-        ? {
-          ...user,
-          storage: {
-            ...user.storage,
-            reminders: [
-              ...user.storage.reminders,
-              {
-                timestamp: new Date().toISOString(),
-                createdBy: executingUser._id
+    setUsers(oldUsers =>
+      oldUsers.map(user => {
+        return user._id === userId
+          ? {
+              ...user,
+              storage: {
+                ...user.storage,
+                reminders: [
+                  ...user.storage.reminders,
+                  {
+                    timestamp: new Date().toISOString(),
+                    createdBy: executingUser._id
+                  }
+                ]
               }
-            ]
-          }
-        }
-        : user;
-    }));
+            }
+          : user;
+      })
+    );
 
     try {
       const updatedStorage = await userApiClient.addUserStorageReminder({ userId });
-      setUsers(oldUsers => oldUsers.map(user => user._id === userId ? { ...user, storage: updatedStorage } : user));
+      setUsers(oldUsers => oldUsers.map(user => (user._id === userId ? { ...user, storage: updatedStorage } : user)));
       message.success({ content: t('common:changesSavedSuccessfully') });
     } catch (error) {
       handleApiError({ error, logger, t });
@@ -312,21 +326,23 @@ function UserAccountsTab() {
 
   const handleRemoveRemindersClick = async userId => {
     setIsSaving(true);
-    setUsers(oldUsers => oldUsers.map(user => {
-      return user._id === userId
-        ? {
-          ...user,
-          storage: {
-            ...user.storage,
-            reminders: []
-          }
-        }
-        : user;
-    }));
+    setUsers(oldUsers =>
+      oldUsers.map(user => {
+        return user._id === userId
+          ? {
+              ...user,
+              storage: {
+                ...user.storage,
+                reminders: []
+              }
+            }
+          : user;
+      })
+    );
 
     try {
       const updatedStorage = await userApiClient.deleteAllUserStorageReminders({ userId });
-      setUsers(oldUsers => oldUsers.map(user => user._id === userId ? { ...user, storage: updatedStorage } : user));
+      setUsers(oldUsers => oldUsers.map(user => (user._id === userId ? { ...user, storage: updatedStorage } : user)));
       message.success({ content: t('common:changesSavedSuccessfully') });
     } catch (error) {
       handleApiError({ error, logger, t });
@@ -340,23 +356,25 @@ function UserAccountsTab() {
     const displayName = usersById.get(userId)?.displayName || null;
     confirmAllOwnedRoomsDelete(t, displayName, async () => {
       setIsSaving(true);
-      setUsers(oldUsers => oldUsers.map(user => {
-        return user._id === userId
-          ? {
-            ...user,
-            storage: {
-              ...user.storage,
-              usedBytes: 0,
-              reminders: []
-            }
-          }
-          : user;
-      }));
+      setUsers(oldUsers =>
+        oldUsers.map(user => {
+          return user._id === userId
+            ? {
+                ...user,
+                storage: {
+                  ...user.storage,
+                  usedBytes: 0,
+                  reminders: []
+                }
+              }
+            : user;
+        })
+      );
 
       try {
         await roomApiClient.deleteAllRoomsOwnedByUser({ userId });
         const updatedStorage = await userApiClient.deleteAllUserStorageReminders({ userId });
-        setUsers(oldUsers => oldUsers.map(user => user._id === userId ? { ...user, storage: updatedStorage } : user));
+        setUsers(oldUsers => oldUsers.map(user => (user._id === userId ? { ...user, storage: updatedStorage } : user)));
         message.success({ content: t('common:changesSavedSuccessfully') });
       } catch (error) {
         handleApiError({ error, logger, t });
@@ -425,9 +443,7 @@ function UserAccountsTab() {
   };
 
   const renderConnectedUser = connectedUser => {
-    return connectedUser
-      ? renderDisplayName(connectedUser.displayName, connectedUser)
-      : '';
+    return connectedUser ? renderDisplayName(connectedUser.displayName, connectedUser) : '';
   };
 
   const renderEmail = email => {
@@ -442,7 +458,7 @@ function UserAccountsTab() {
         options={getRoleOptions(t)}
         disabled={item._id === executingUser._id}
         onChange={newRole => handleUserRoleChange(item._id, newRole)}
-        />
+      />
     );
   };
 
@@ -453,7 +469,7 @@ function UserAccountsTab() {
       <UserAccountLockedStateEditor
         userAccountLockedOn={item.accountLockedOn}
         onAccountLockedOnChange={newAccountLockedOn => handleUserAccountLockedOnChange(userId, newAccountLockedOn)}
-        />
+      />
     );
   };
 
@@ -465,14 +481,12 @@ function UserAccountsTab() {
         storagePlans={storagePlans}
         value={item.storage.planId}
         onChange={newPlanId => handleStoragePlanChange(userId, newPlanId)}
-        />
+      />
     );
   };
 
   const renderStorageSpace = (_, item) => {
-    return (
-      <UsedStorage usedBytes={item.storage.usedBytes} maxBytes={item.storagePlan?.maxBytes || 0} />
-    );
+    return <UsedStorage usedBytes={item.storage.usedBytes} maxBytes={item.storagePlan?.maxBytes || 0} />;
   };
 
   const renderReminders = (_, item) => {
@@ -506,22 +520,14 @@ function UserAccountsTab() {
     const menuItems = [
       {
         key: 'addReminder',
-        label: (
-          <div onClick={() => handleAddReminderClick(userId)}>
-            {t('addReminder')}
-          </div>
-        )
+        label: <div onClick={() => handleAddReminderClick(userId)}>{t('addReminder')}</div>
       }
     ];
 
     if (item.storage.reminders.length) {
       menuItems.push({
         key: 'removeReminders',
-        label: (
-          <div onClick={() => handleRemoveRemindersClick(userId)}>
-            {t('removeReminders')}
-          </div>
-        )
+        label: <div onClick={() => handleRemoveRemindersClick(userId)}>{t('removeReminders')}</div>
       });
     }
 
@@ -751,7 +757,6 @@ function UserAccountsTab() {
       sorter: by(x => x.email, { ignoreCase: true })
     },
     {
-
       title: () => t('accountClosedOn'),
       dataIndex: 'accountClosedOn',
       key: 'accountClosedOn',
@@ -763,10 +768,10 @@ function UserAccountsTab() {
   const renderTable = (dataSource, columns, allowSelection) => {
     const rowSelection = allowSelection
       ? {
-        selectedRowKeys: selectedAccountKeys,
-        onChange: setSelectedAccountKeys,
-        preserveSelectedRowKeys: true
-      }
+          selectedRowKeys: selectedAccountKeys,
+          onChange: setSelectedAccountKeys,
+          preserveSelectedRowKeys: true
+        }
       : null;
 
     return (
@@ -779,7 +784,7 @@ function UserAccountsTab() {
           size="middle"
           loading={{ size: 'large', spinning: isLoading || isSaving, delay: 500 }}
           bordered
-          />
+        />
       </div>
     );
   };
@@ -826,21 +831,21 @@ function UserAccountsTab() {
               closeIcon={<CloseIcon />}
               className="Tag Tag--selected"
               onClose={() => setSelectedAccountKeys(ensureIsExcluded(selectedAccountKeys, key))}
-              >
+            >
               {accountTableItemsById.get(key).displayName}
             </Tag>
           ))}
           {!!selectedAccountKeys.length && (
-          <a className="UserAccountsTab-selectedItemsLink" onClick={() => handleProcessAllSelectedItems()}>
-            <EditIcon />
-            <span>{t('processAll')}</span>
-          </a>
+            <a className="UserAccountsTab-selectedItemsLink" onClick={() => handleProcessAllSelectedItems()}>
+              <EditIcon />
+              <span>{t('processAll')}</span>
+            </a>
           )}
           {selectedAccountKeys.length > 1 && (
-          <a className="UserAccountsTab-selectedItemsLink" onClick={() => setSelectedAccountKeys([])}>
-            <CloseIcon />
-            <span>{t('common:removeAll')}</span>
-          </a>
+            <a className="UserAccountsTab-selectedItemsLink" onClick={() => setSelectedAccountKeys([])}>
+              <CloseIcon />
+              <span>{t('common:removeAll')}</span>
+            </a>
           )}
         </div>
       )}
@@ -852,18 +857,18 @@ function UserAccountsTab() {
           onChange={event => setCurrentTable(event.target.value)}
           optionType="button"
           buttonStyle="solid"
-          />
+        />
         <Select
           className="UserAccountsTab-tableSwitcher UserAccountsTab-tableSwitcher--narrow"
           options={options}
           value={currentTable}
           onChange={value => setCurrentTable(value)}
-          />
+        />
         <FilterInput
           value={filterText}
           className="UserAccountsTab-filter"
           onChange={event => setFilterText(event.target.value)}
-          />
+        />
       </div>
       <Tabs
         className="Tabs Tabs--noPadding"
@@ -871,16 +876,16 @@ function UserAccountsTab() {
         disabled={isSaving}
         items={tabs}
         renderTabBar={() => null}
-        />
+      />
       <Modal
-        className='u-modal'
+        className="u-modal"
         okText={t('processAll')}
         open={isBatchProcessingModalOpen}
         title={t('batchProcessingModalTitle')}
         okButtonProps={{ loading: isBatchSaving }}
         onOk={handleBatchProcessingModalOk}
         onCancel={handleBatchProcessingModalCancel}
-        >
+      >
         <div className="UserAccountsTab-batchProcessingModalContent">
           <div className="UserAccountsTab-batchProcessingModalHeader">
             {t('batchProcessingModalHeader', { selectedItemCount: selectedAccountKeys.length })}
@@ -889,9 +894,11 @@ function UserAccountsTab() {
             className="UserAccountsTab-batchProcessingModalActionTypeRadioGroup"
             value={currentBatchActionType}
             onChange={handleCurrentBatchActionTypeChange}
-            >
+          >
             <RadioButton value={BATCH_ACTION_TYPE.assignRole}>{t('batchActionType_assignRole')}</RadioButton>
-            <RadioButton value={BATCH_ACTION_TYPE.assignStoragePlan}>{t('batchActionType_assignStoragePlan')}</RadioButton>
+            <RadioButton value={BATCH_ACTION_TYPE.assignStoragePlan}>
+              {t('batchActionType_assignStoragePlan')}
+            </RadioButton>
           </RadioGroup>
           {currentBatchActionType === BATCH_ACTION_TYPE.assignRole && (
             <Fragment>
@@ -899,11 +906,7 @@ function UserAccountsTab() {
                 {t('batchProcessingModalRoleSelectHeader', { selectedItemCount: selectedAccountKeys.length })}
               </div>
               <div className="UserAccountsTab-batchProcessingModalSelect UserAccountsTab-batchProcessingModalSelect--roles">
-                <Segmented
-                  options={getRoleOptions(t)}
-                  value={currentBatchRole}
-                  onChange={setCurrentBatchRole}
-                  />
+                <Segmented options={getRoleOptions(t)} value={currentBatchRole} onChange={setCurrentBatchRole} />
               </div>
             </Fragment>
           )}
@@ -917,7 +920,7 @@ function UserAccountsTab() {
                   storagePlans={storagePlans}
                   value={currentBatchStoragePlan}
                   onChange={setCurrentBatchStoragePlan}
-                  />
+                />
               </div>
             </Fragment>
           )}

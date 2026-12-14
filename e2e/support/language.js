@@ -10,8 +10,8 @@ export async function switchLanguage(page, current, target) {
   const item = page.getByRole('menuitem', { name: target });
   const switched = page.getByText(target.split(' - ')[0], { exact: true }).first();
   await expect(async () => {
-    if (!await switched.isVisible()) {
-      if (!await item.isVisible()) {
+    if (!(await switched.isVisible())) {
+      if (!(await item.isVisible())) {
         await trigger.click({ timeout: 2000 });
       }
       await item.click({ timeout: 2000 });

@@ -68,21 +68,32 @@ class InteractiveMediaInfo {
       sourceUrl: joi.string().allow('').required(),
       copyrightNotice: joi.string().allow('').required(),
       playbackRange: joi.array().items(joi.number().min(0).max(1)).required(),
-      aspectRatio: joi.string().valid(...Object.values(MEDIA_ASPECT_RATIO)).required(),
+      aspectRatio: joi
+        .string()
+        .valid(...Object.values(MEDIA_ASPECT_RATIO))
+        .required(),
       showVideo: joi.boolean().required(),
       width: joi.number().min(0).max(100).required(),
       initialVolume: joi.number().min(0).max(1).required(),
-      chapters: joi.array().items(joi.object({
-        key: joi.string().required(),
-        startPosition: joi.number().min(0).max(1).required(),
-        title: joi.string().allow('').required(),
-        text: joi.string().allow('').required(),
-        answers: joi.array().items(joi.string().allow('')).required(),
-        correctAnswerIndex: joi.number().min(-1).required()
-      })).unique('key').required(),
-      posterImage: joi.object({
-        sourceUrl: joi.string().allow('').required()
-      }).required()
+      chapters: joi
+        .array()
+        .items(
+          joi.object({
+            key: joi.string().required(),
+            startPosition: joi.number().min(0).max(1).required(),
+            title: joi.string().allow('').required(),
+            text: joi.string().allow('').required(),
+            answers: joi.array().items(joi.string().allow('')).required(),
+            correctAnswerIndex: joi.number().min(-1).required()
+          })
+        )
+        .unique('key')
+        .required(),
+      posterImage: joi
+        .object({
+          sourceUrl: joi.string().allow('').required()
+        })
+        .required()
     });
 
     joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
@@ -95,9 +106,8 @@ class InteractiveMediaInfo {
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
 
-    redactedContent.copyrightNotice = this.gfm.redactCdnResources(
-      redactedContent.copyrightNotice,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.copyrightNotice = this.gfm.redactCdnResources(redactedContent.copyrightNotice, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
     if (!couldAccessUrlFromRoom(redactedContent.sourceUrl, targetRoomId)) {
@@ -109,16 +119,12 @@ class InteractiveMediaInfo {
     }
 
     for (const chapter of redactedContent.chapters) {
-      chapter.text = this.gfm.redactCdnResources(
-        chapter.text,
-        url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+      chapter.text = this.gfm.redactCdnResources(chapter.text, url =>
+        couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
       );
 
       chapter.answers = chapter.answers.map(answer => {
-        return this.gfm.redactCdnResources(
-          answer,
-          url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
-        );
+        return this.gfm.redactCdnResources(answer, url => (couldAccessUrlFromRoom(url, targetRoomId) ? url : ''));
       });
     }
 

@@ -2,7 +2,6 @@ import sut from './input-validators.js';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 describe('input-validators', () => {
-
   describe('isValidPassword', () => {
     let result;
 
@@ -62,5 +61,4 @@ describe('input-validators', () => {
       });
     });
   });
-
 });

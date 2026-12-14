@@ -43,7 +43,7 @@ const getConfigFromParsingArguments = () => {
   const toEnv = args[to + 1];
 
   if (from === -1 || to === -1 || !fromEnv || !toEnv) {
-    throw new Error('Expected arguments: -from \'fromEnvironment\' -to \'toEnvironment\'');
+    throw new Error("Expected arguments: -from 'fromEnvironment' -to 'toEnvironment'");
   }
 
   const fromConfig = ensureConfigForEnv(fromEnv);
@@ -59,15 +59,17 @@ const getConfigFromParsingArguments = () => {
 };
 
 const canCopyDirectlyWithinS3 = (env1, env2) => {
-  return env1.s3Endpoint === env2.s3Endpoint
+  return (
+    env1.s3Endpoint === env2.s3Endpoint
     && env1.s3Region === env2.s3Region
     && env1.s3AccessKey === env2.s3AccessKey
-    && env1.s3SecretKey === env2.s3SecretKey;
+    && env1.s3SecretKey === env2.s3SecretKey
+  );
 };
 
 (async () => {
-
-  const { sourceEnv, destinationEnv, shouldCopyDbOnly, shouldAnonymizeUsers, shouldSkipLargeObjects } = getConfigFromParsingArguments();
+  const { sourceEnv, destinationEnv, shouldCopyDbOnly, shouldAnonymizeUsers, shouldSkipLargeObjects } =
+    getConfigFromParsingArguments();
   const isSameS3Account = canCopyDirectlyWithinS3(sourceEnv, destinationEnv);
 
   console.log(`Copying from\n${JSON.stringify(sourceEnv)}\nto\n${JSON.stringify(destinationEnv)}`);
@@ -121,23 +123,27 @@ const canCopyDirectlyWithinS3 = (env1, env2) => {
   console.log(`Listing all objects from source: ${sourceEnv.s3BucketName}`);
   const sourceObjects = await listAllObjects({ s3: sourceS3, bucketName: sourceEnv.s3BucketName });
 
-  console.log(`Copying ${sourceObjects.length} objects ${isSameS3Account ? 'within S3' : 'between S3 accounts'}  from ${sourceEnv.s3BucketName} to ${destinationEnv.s3BucketName}`);
+  console.log(
+    `Copying ${sourceObjects.length} objects ${isSameS3Account ? 'within S3' : 'between S3 accounts'}  from ${sourceEnv.s3BucketName} to ${destinationEnv.s3BucketName}`
+  );
 
   let errorOccurred = false;
   const copyObject = isSameS3Account
-    ? obj => copyObjectWithinSameS3Account({
-      s3: sourceS3,
-      sourceBucketName: sourceEnv.s3BucketName,
-      destinationBucketName: destinationEnv.s3BucketName,
-      objectKey: obj.Key
-    })
-    : obj => copyObjectBetweenDifferentS3Accounts({
-      sourceS3,
-      destinationS3,
-      sourceBucketName: sourceEnv.s3BucketName,
-      destinationBucketName: destinationEnv.s3BucketName,
-      objectKey: obj.Key
-    });
+    ? obj =>
+        copyObjectWithinSameS3Account({
+          s3: sourceS3,
+          sourceBucketName: sourceEnv.s3BucketName,
+          destinationBucketName: destinationEnv.s3BucketName,
+          objectKey: obj.Key
+        })
+    : obj =>
+        copyObjectBetweenDifferentS3Accounts({
+          sourceS3,
+          destinationS3,
+          sourceBucketName: sourceEnv.s3BucketName,
+          destinationBucketName: destinationEnv.s3BucketName,
+          objectKey: obj.Key
+        });
 
   const q = queue(({ obj, index }, callback) => {
     const percentage = percentageFormatter.format((index + 1) / sourceObjects.length);
@@ -146,7 +152,10 @@ const canCopyDirectlyWithinS3 = (env1, env2) => {
       Promise.resolve().then(() => callback?.());
     } else {
       console.log(`[${percentage}] COPY object ${obj.Key}`);
-      copyObject(obj).then(() => callback?.(), err => callback?.(err));
+      copyObject(obj).then(
+        () => callback?.(),
+        err => callback?.(err)
+      );
     }
   }, OBJECT_COPY_CONCURRENCY);
 
@@ -165,5 +174,4 @@ const canCopyDirectlyWithinS3 = (env1, env2) => {
   } else {
     console.log('SUCESSFULLY FINISHED!');
   }
-
 })();

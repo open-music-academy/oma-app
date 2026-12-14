@@ -14,7 +14,11 @@ parentPort.on('message', ({ filePath, minSize, override }) => {
   }
   const variants = [
     ['gzip', `${filePath}.gz`, () => zlib.gzipSync(content, { level: 9 })],
-    ['brotli', `${filePath}.br`, () => zlib.brotliCompressSync(content, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 } })]
+    [
+      'brotli',
+      `${filePath}.br`,
+      () => zlib.brotliCompressSync(content, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 } })
+    ]
   ];
   for (const [name, targetPath, compress] of variants) {
     if (!override && existsSync(targetPath)) {

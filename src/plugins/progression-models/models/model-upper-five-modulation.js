@@ -3,7 +3,7 @@ import ModelTemplates from '../model-templates.js';
 
 const getOptions = change => {
   const modelTemplate = ModelTemplates.getModelTemplate('upperFiveModulation');
-  if(change) {
+  if (change) {
     modelTemplate.modelKey = change;
   }
   return modelTemplate;
@@ -26,7 +26,7 @@ const getVoices = upperFifthModulationOptions => {
       ['=A32', '=A32', '=G32', '^F32', '=B32', '=E32']
     ];
   }
-  // Set values for changeMod selection 
+  // Set values for changeMod selection
   if (options.addProps.changeMode[0]) {
     options.addProps.prinner = [false, true];
     if (!isMinor) {
@@ -37,20 +37,20 @@ const getVoices = upperFifthModulationOptions => {
       voices[2][2] = '^G32';
     }
   }
-  // Set values for prinner selection 
-  if(options.addProps.prinner[0]) {
+  // Set values for prinner selection
+  if (options.addProps.prinner[0]) {
     options.addProps.changeMode = [false, true];
-    voices = !isMinor 
+    voices = !isMinor
       ? [
-        ['=G42', '=G42', '^F42', '=G42'],
-        ['=E42', '=D42', '=C42', '=B32'],
-        ['=C32', '=B22', '=A22', '=G22']
-      ]
+          ['=G42', '=G42', '^F42', '=G42'],
+          ['=E42', '=D42', '=C42', '=B32'],
+          ['=C32', '=B22', '=A22', '=G22']
+        ]
       : [
-        ['=E42', '=E42', '^D42', '=E42'],
-        ['=C42', '=B32', '=A32', '=G32'],
-        ['=A32', '=G32', '^F32', '=E32']
-      ];
+          ['=E42', '=E42', '^D42', '=E42'],
+          ['=C42', '=B32', '=A32', '=G32'],
+          ['=A32', '=G32', '^F32', '=E32']
+        ];
   } else {
     options.addProps.changeMode[1] = false;
   }

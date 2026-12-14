@@ -6,12 +6,8 @@ import { CloseOutlined } from '@ant-design/icons';
 function FocusHeader({ title, children, onClose }) {
   return (
     <div className="FocusHeader">
-      <div className="FocusHeader-title">
-        {title}
-      </div>
-      <div className="FocusHeader-content">
-        {children}
-      </div>
+      <div className="FocusHeader-title">{title}</div>
+      <div className="FocusHeader-content">{children}</div>
       <div>
         <Button type="link" icon={<CloseOutlined />} onClick={onClose} />
       </div>

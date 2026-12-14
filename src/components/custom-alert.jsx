@@ -54,7 +54,7 @@ function CustomAlert({ className, message, description, type, closable, banner, 
       banner={banner}
       icon={renderIcon(type)}
       showIcon
-      />
+    />
   );
 }
 

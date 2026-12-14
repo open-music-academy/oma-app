@@ -15,14 +15,23 @@ export const WIKIMEDIA_API_FILE_TYPE = {
 
 export function mapSearchResourceTypeToWikimediaApiFileTypes(searchResourceType) {
   const fileTypes = [];
-  if (searchResourceType === MEDIA_SEARCH_RESOURCE_TYPE.image || searchResourceType === MEDIA_SEARCH_RESOURCE_TYPE.any) {
+  if (
+    searchResourceType === MEDIA_SEARCH_RESOURCE_TYPE.image
+    || searchResourceType === MEDIA_SEARCH_RESOURCE_TYPE.any
+  ) {
     fileTypes.push(WIKIMEDIA_API_FILE_TYPE.bitmap);
     fileTypes.push(WIKIMEDIA_API_FILE_TYPE.drawing);
   }
-  if (searchResourceType === MEDIA_SEARCH_RESOURCE_TYPE.video || searchResourceType === MEDIA_SEARCH_RESOURCE_TYPE.any) {
+  if (
+    searchResourceType === MEDIA_SEARCH_RESOURCE_TYPE.video
+    || searchResourceType === MEDIA_SEARCH_RESOURCE_TYPE.any
+  ) {
     fileTypes.push(WIKIMEDIA_API_FILE_TYPE.video);
   }
-  if (searchResourceType === MEDIA_SEARCH_RESOURCE_TYPE.audio || searchResourceType === MEDIA_SEARCH_RESOURCE_TYPE.any) {
+  if (
+    searchResourceType === MEDIA_SEARCH_RESOURCE_TYPE.audio
+    || searchResourceType === MEDIA_SEARCH_RESOURCE_TYPE.any
+  ) {
     fileTypes.push(WIKIMEDIA_API_FILE_TYPE.audio);
   }
   if (searchResourceType === MEDIA_SEARCH_RESOURCE_TYPE.pdf || searchResourceType === MEDIA_SEARCH_RESOURCE_TYPE.any) {
@@ -34,9 +43,7 @@ export function mapSearchResourceTypeToWikimediaApiFileTypes(searchResourceType)
 export function processWikimediaResponse(responseData) {
   const continueEntry = responseData.continue?.continue ?? '';
   const nextOffset = responseData.continue?.gsroffset ?? -1;
-  const canContinue = continueEntry.includes('gsroffset')
-    && typeof nextOffset === 'number'
-    && nextOffset > 0;
+  const canContinue = continueEntry.includes('gsroffset') && typeof nextOffset === 'number' && nextOffset > 0;
 
   const files = Object.values(responseData.query?.pages || {})
     .filter(page => page.imageinfo?.length)

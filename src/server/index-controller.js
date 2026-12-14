@@ -26,10 +26,7 @@ class IndexController {
   }
 
   registerPages(router) {
-    router.get(
-      '/',
-      (req, res) => this.handleGetIndexPage(req, res)
-    );
+    router.get('/', (req, res) => this.handleGetIndexPage(req, res));
   }
 }
 

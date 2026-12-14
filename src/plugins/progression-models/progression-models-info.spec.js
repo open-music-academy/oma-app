@@ -111,14 +111,22 @@ describe('ProgressionModelsInfo', () => {
     // with all workers busy, that can take longer than the default timeout of 5 s.
     const COMPONENT_IMPORT_TIMEOUT_MS = 20000;
 
-    it('should resolve the display component correctly', async () => {
-      const component = await progressionModelsInfo.resolveDisplayComponent();
-      expect(component).toBeDefined();
-    }, COMPONENT_IMPORT_TIMEOUT_MS);
+    it(
+      'should resolve the display component correctly',
+      async () => {
+        const component = await progressionModelsInfo.resolveDisplayComponent();
+        expect(component).toBeDefined();
+      },
+      COMPONENT_IMPORT_TIMEOUT_MS
+    );
 
-    it('should resolve the editor component correctly', async () => {
-      const component = await progressionModelsInfo.resolveEditorComponent();
-      expect(component).toBeDefined();
-    }, COMPONENT_IMPORT_TIMEOUT_MS);
+    it(
+      'should resolve the editor component correctly',
+      async () => {
+        const component = await progressionModelsInfo.resolveEditorComponent();
+        expect(component).toBeDefined();
+      },
+      COMPONENT_IMPORT_TIMEOUT_MS
+    );
   });
 });

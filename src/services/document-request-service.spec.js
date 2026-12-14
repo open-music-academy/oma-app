@@ -4,7 +4,14 @@ import Database from '../stores/database.js';
 import { DAY_OF_WEEK } from '../domain/constants.js';
 import DocumentRequestService from './document-request-service.js';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { destroyTestEnvironment, setupTestEnvironment, pruneTestEnvironment, createTestUser, createTestDocument, createTestRoom } from '../test-helper.js';
+import {
+  destroyTestEnvironment,
+  setupTestEnvironment,
+  pruneTestEnvironment,
+  createTestUser,
+  createTestDocument,
+  createTestRoom
+} from '../test-helper.js';
 
 describe('document-request-service', () => {
   let db;
@@ -50,7 +57,11 @@ describe('document-request-service', () => {
       });
 
       it('should not create a document request', async () => {
-        const counter = await db.documentRequests.findOne({ documentId: document._id, day: nowDay, dayOfWeek: nowDayOfWeek });
+        const counter = await db.documentRequests.findOne({
+          documentId: document._id,
+          day: nowDay,
+          dayOfWeek: nowDayOfWeek
+        });
         expect(counter).toEqual(null);
       });
     });
@@ -63,7 +74,11 @@ describe('document-request-service', () => {
         });
 
         it('should increment anonymous read counters', async () => {
-          const counter = await db.documentRequests.findOne({ documentId: document._id, day: nowDay, dayOfWeek: nowDayOfWeek });
+          const counter = await db.documentRequests.findOne({
+            documentId: document._id,
+            day: nowDay,
+            dayOfWeek: nowDayOfWeek
+          });
           expect(counter).toMatchObject({
             _id: expect.any(ObjectId),
             documentId: document._id,
@@ -79,7 +94,11 @@ describe('document-request-service', () => {
 
         it('should increment counters on repeated calls', async () => {
           await sut.tryRegisterDocumentReadRequest({ document });
-          const counter = await db.documentRequests.findOne({ documentId: document._id, day: nowDay, dayOfWeek: nowDayOfWeek });
+          const counter = await db.documentRequests.findOne({
+            documentId: document._id,
+            day: nowDay,
+            dayOfWeek: nowDayOfWeek
+          });
           expect(counter).toMatchObject({
             _id: expect.any(ObjectId),
             totalCount: 2,
@@ -98,7 +117,11 @@ describe('document-request-service', () => {
         });
 
         it('should increment logged-in read counters', async () => {
-          const counter = await db.documentRequests.findOne({ documentId: document._id, day: nowDay, dayOfWeek: nowDayOfWeek });
+          const counter = await db.documentRequests.findOne({
+            documentId: document._id,
+            day: nowDay,
+            dayOfWeek: nowDayOfWeek
+          });
           expect(counter).toMatchObject({
             _id: expect.any(ObjectId),
             documentId: document._id,
@@ -125,7 +148,11 @@ describe('document-request-service', () => {
       });
 
       it('should not create a document request', async () => {
-        const counter = await db.documentRequests.findOne({ documentId: document._id, day: nowDay, dayOfWeek: nowDayOfWeek });
+        const counter = await db.documentRequests.findOne({
+          documentId: document._id,
+          day: nowDay,
+          dayOfWeek: nowDayOfWeek
+        });
         expect(counter).toEqual(null);
       });
     });
@@ -138,7 +165,11 @@ describe('document-request-service', () => {
         });
 
         it('should increment anonymous write counters', async () => {
-          const counter = await db.documentRequests.findOne({ documentId: document._id, day: nowDay, dayOfWeek: nowDayOfWeek });
+          const counter = await db.documentRequests.findOne({
+            documentId: document._id,
+            day: nowDay,
+            dayOfWeek: nowDayOfWeek
+          });
           expect(counter).toMatchObject({
             _id: expect.any(ObjectId),
             documentId: document._id,
@@ -160,7 +191,11 @@ describe('document-request-service', () => {
         });
 
         it('should increment logged-in write counters', async () => {
-          const counter = await db.documentRequests.findOne({ documentId: document._id, day: nowDay, dayOfWeek: nowDayOfWeek });
+          const counter = await db.documentRequests.findOne({
+            documentId: document._id,
+            day: nowDay,
+            dayOfWeek: nowDayOfWeek
+          });
           expect(counter).toMatchObject({
             _id: expect.any(ObjectId),
             documentId: document._id,
@@ -188,7 +223,11 @@ describe('document-request-service', () => {
       });
 
       it('should not create a document request', async () => {
-        const counter = await db.documentRequests.findOne({ documentId: document._id, day: nowDay, dayOfWeek: nowDayOfWeek });
+        const counter = await db.documentRequests.findOne({
+          documentId: document._id,
+          day: nowDay,
+          dayOfWeek: nowDayOfWeek
+        });
         expect(counter).toEqual(null);
       });
     });
@@ -202,7 +241,11 @@ describe('document-request-service', () => {
         });
 
         it('should increment anonymous read counters', async () => {
-          const counter = await db.documentRequests.findOne({ documentId: documentRevision.documentId, day: nowDay, dayOfWeek: nowDayOfWeek });
+          const counter = await db.documentRequests.findOne({
+            documentId: documentRevision.documentId,
+            day: nowDay,
+            dayOfWeek: nowDayOfWeek
+          });
           expect(counter).toMatchObject({
             _id: expect.any(ObjectId),
             documentId: documentRevision.documentId,
@@ -225,7 +268,11 @@ describe('document-request-service', () => {
         });
 
         it('should increment logged-in read counters', async () => {
-          const counter = await db.documentRequests.findOne({ documentId: documentRevision.documentId, day: nowDay, dayOfWeek: nowDayOfWeek });
+          const counter = await db.documentRequests.findOne({
+            documentId: documentRevision.documentId,
+            day: nowDay,
+            dayOfWeek: nowDayOfWeek
+          });
           expect(counter).toMatchObject({
             _id: expect.any(ObjectId),
             documentId: documentRevision.documentId,
@@ -241,5 +288,4 @@ describe('document-request-service', () => {
       });
     });
   });
-
 });

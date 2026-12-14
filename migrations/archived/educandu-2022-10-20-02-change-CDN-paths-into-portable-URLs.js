@@ -4,13 +4,14 @@ export default class Educandu_2022_10_20_02_change_CDN_path_into_portable_URLs {
   }
 
   getPortableUrl(url = '') {
-    return url.startsWith('rooms/') || url.startsWith('media/')
-      ? `cdn://${url}`
-      : url;
+    return url.startsWith('rooms/') || url.startsWith('media/') ? `cdn://${url}` : url;
   }
 
   async processCollection(collectionName) {
-    const toUpdate = await this.db.collection(collectionName).find({ cdnResources: { $exists: true, $ne: [] } }).toArray();
+    const toUpdate = await this.db
+      .collection(collectionName)
+      .find({ cdnResources: { $exists: true, $ne: [] } })
+      .toArray();
 
     for (const doc of toUpdate) {
       for (const section of doc.sections) {

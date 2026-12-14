@@ -86,9 +86,7 @@ function RecentContributions() {
     setPagination({ page: current, pageSize });
   };
 
-  const renderDocumentType = () => (
-    <ResourceTypeCell searchResourceType={SEARCH_RESOURCE_TYPE.document} />
-  );
+  const renderDocumentType = () => <ResourceTypeCell searchResourceType={SEARCH_RESOURCE_TYPE.document} />;
 
   const renderDocumentTitle = (_title, docRow) => (
     <ResourceTitleCell
@@ -99,12 +97,10 @@ function RecentContributions() {
       createdBy={docRow.createdBy}
       updatedOn={docRow.updatedOn}
       updatedBy={docRow.updatedBy}
-      />
+    />
   );
 
-  const renderDocumentBadges = (_, docRow) => (
-    <DocumentBadgesCell publicContext={docRow.publicContext} />
-  );
+  const renderDocumentBadges = (_, docRow) => <DocumentBadgesCell publicContext={docRow.publicContext} />;
 
   const renderMediaLibraryItemType = (_, mediaLibraryItemRow) => (
     <ResourceTypeCell searchResourceType={mediaLibraryItemRow.resourceType} />
@@ -120,13 +116,11 @@ function RecentContributions() {
         createdBy={mediaLibraryItemRow.createdBy}
         updatedOn={mediaLibraryItemRow.updatedOn}
         updatedBy={mediaLibraryItemRow.updatedBy}
-        />
+      />
     );
   };
 
-  const renderTagsOrLicenses = tagsOrLicenses => (
-    <TagsExpander tags={tagsOrLicenses} />
-  );
+  const renderTagsOrLicenses = tagsOrLicenses => <TagsExpander tags={tagsOrLicenses} />;
 
   const documentTableColumns = [
     {
@@ -210,7 +204,7 @@ function RecentContributions() {
             }}
             loading={fetchingData}
             onChange={handleTableChange}
-            />
+          />
         </div>
       )
     },
@@ -233,7 +227,7 @@ function RecentContributions() {
             }}
             loading={fetchingData}
             onChange={handleTableChange}
-            />
+          />
         </div>
       )
     }
@@ -244,14 +238,7 @@ function RecentContributions() {
       <div className="RecentContributionsPage">
         <h1 className="u-page-title-with-subtitle">{t('pageNames:recentContributions')}</h1>
         <div className="u-page-subtitle">{t('pageSubtitle')}</div>
-        <Tabs
-          type="line"
-          size="middle"
-          className="Tabs"
-          items={tabsItems}
-          activeKey={tab}
-          onChange={handleTabChange}
-          />
+        <Tabs type="line" size="middle" className="Tabs" items={tabsItems} activeKey={tab} onChange={handleTabChange} />
       </div>
     </PageTemplate>
   );

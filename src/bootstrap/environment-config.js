@@ -3,7 +3,11 @@ import parseBool from 'parseboolean';
 // The configuration values that differ between environments, read from the OMA_* environment variables;
 // the fixed values are in app-config.js
 
-const getCsv = str => (str || '').split(',').map(x => x.trim()).filter(x => !!x);
+const getCsv = str =>
+  (str || '')
+    .split(',')
+    .map(x => x.trim())
+    .filter(x => !!x);
 
 export function getEnvironmentConfig() {
   const trustProxy = /^\d+$/.test(process.env.OMA_TRUST_PROXY)

@@ -34,9 +34,13 @@ function ImageEditor({ file, editorRef, onCrop }) {
         imageSmoothingQuality: 'high'
       });
       const blob = await new Promise((resolve, reject) => {
-        canvas.toBlob(result => {
-          result ? resolve(result) : reject(new Error('Image cannot be rendered'));
-        }, file.type, quality);
+        canvas.toBlob(
+          result => {
+            result ? resolve(result) : reject(new Error('Image cannot be rendered'));
+          },
+          file.type,
+          quality
+        );
       });
       return new File([blob], file.name, { type: file.type || 'image/png' });
     }
@@ -88,13 +92,14 @@ function ImageEditor({ file, editorRef, onCrop }) {
             scaleY: cropData.scaleY || 0
           };
 
-          const isUnchainged = eventData.naturalHeight === eventData.cropHeight
-           && eventData.naturalWidth === eventData.cropWidth
-           && eventData.cropX === 0
-           && eventData.cropY === 0
-           && eventData.rotate === 0
-           && eventData.scaleX === 1
-           && eventData.scaleY === 1;
+          const isUnchainged =
+            eventData.naturalHeight === eventData.cropHeight
+            && eventData.naturalWidth === eventData.cropWidth
+            && eventData.cropX === 0
+            && eventData.cropY === 0
+            && eventData.rotate === 0
+            && eventData.scaleX === 1
+            && eventData.scaleY === 1;
 
           onCropRef.current?.({ ...eventData, isCropped: !isUnchainged });
         }
@@ -138,7 +143,9 @@ function ImageEditor({ file, editorRef, onCrop }) {
     <div className="ImageEditor">
       <div className="ImageEditor-imageWrapper">
         <DimensionsProvider>
-          {({ containerHeight }) => <img className="ImageEditor-image" ref={cropperImageRef} style={{ height: containerHeight }} />}
+          {({ containerHeight }) => (
+            <img className="ImageEditor-image" ref={cropperImageRef} style={{ height: containerHeight }} />
+          )}
         </DimensionsProvider>
       </div>
       <div className="ImageEditor-controls">

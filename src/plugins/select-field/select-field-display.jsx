@@ -20,9 +20,7 @@ export default function SelectFieldDisplay({ content, input, canModifyInput, onI
     case SELECT_FIELD_MODE.singleSelection:
       InputComponent = Radio;
       handleSelectionChange = event => {
-        const newSelectedValues = event.target.checked
-          ? [event.target.value]
-          : [];
+        const newSelectedValues = event.target.checked ? [event.target.value] : [];
         onInputChanged({ selectedValues: newSelectedValues });
       };
       break;
@@ -52,7 +50,7 @@ export default function SelectFieldDisplay({ content, input, canModifyInput, onI
                 onChange={handleSelectionChange}
                 disabled={!canModifyInput}
                 className={classNames({ 'u-readonly-input': !canModifyInput })}
-                >
+              >
                 <Markdown inline>{item.text}</Markdown>
               </InputComponent>
             ))}

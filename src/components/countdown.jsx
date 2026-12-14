@@ -9,12 +9,12 @@ function Countdown({ children, seconds, isRunning, onComplete }) {
 
   return (
     <ReactCountdown
-      date={Date.now() + (seconds * 1000)}
+      date={Date.now() + seconds * 1000}
       precision={3}
       intervalDelay={1000}
       renderer={props => children(props.seconds)}
       onComplete={onComplete}
-      />
+    />
   );
 }
 

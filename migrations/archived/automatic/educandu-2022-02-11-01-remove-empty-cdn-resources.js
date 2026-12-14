@@ -4,13 +4,18 @@ export default class Educandu_2022_02_11_01_remove_empty_cdn_resources {
   }
 
   async updateDocumentsInCollection(collectionName) {
-    const docsToUpdate = await this.db.collection(collectionName).find({ cdnResources: { $elemMatch: { $eq: '' } } }).toArray();
+    const docsToUpdate = await this.db
+      .collection(collectionName)
+      .find({ cdnResources: { $elemMatch: { $eq: '' } } })
+      .toArray();
 
     for (const doc of docsToUpdate) {
       if (doc.cdnResources.some(resource => !resource)) {
         console.log(`Updating record '${doc._id}' in collection '${collectionName}'`);
         const sanitizedCdnResources = doc.cdnResources.filter(resource => !!resource);
-        await this.db.collection(collectionName).updateOne({ _id: doc._id }, { $set: { cdnResources: sanitizedCdnResources } });
+        await this.db
+          .collection(collectionName)
+          .updateOne({ _id: doc._id }, { $set: { cdnResources: sanitizedCdnResources } });
       }
     }
   }

@@ -10,12 +10,7 @@ export default class Educandu_2022_07_18_01_remove_default_tags {
   async down() {
     await this.db.collection('settings').insertOne({
       _id: 'defaultTags',
-      value: [
-        'Musikhochschule',
-        'Schule',
-        'Musikschule',
-        'Gehörbildung'
-      ]
+      value: ['Musikhochschule', 'Schule', 'Musikschule', 'Gehörbildung']
     });
   }
 }

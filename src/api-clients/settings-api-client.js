@@ -8,22 +8,11 @@ class SettingsApiClient {
   }
 
   getSettings() {
-    return this.httpClient
-      .get(
-        '/api/v1/settings',
-        { responseType: 'json' }
-      )
-      .then(res => res.data);
+    return this.httpClient.get('/api/v1/settings', { responseType: 'json' }).then(res => res.data);
   }
 
   saveSettings({ settings }) {
-    return this.httpClient
-      .post(
-        '/api/v1/settings',
-        { settings },
-        { responseType: 'json' }
-      )
-      .then(res => res.data);
+    return this.httpClient.post('/api/v1/settings', { settings }, { responseType: 'json' }).then(res => res.data);
   }
 }
 

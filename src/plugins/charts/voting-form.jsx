@@ -16,7 +16,9 @@ export default function VotingForm({ content, input, canModifyInput, onInputChan
 
   const [localVotes, setLocalVotes] = useState(savedData);
   const [hasBeenSubmitted, setHasBeenSubmitted] = useState(() => {
-    if (!submittedFlagKey) { return false; }
+    if (!submittedFlagKey) {
+      return false;
+    }
     try {
       return !!window.sessionStorage.getItem(submittedFlagKey);
     } catch {
@@ -30,7 +32,9 @@ export default function VotingForm({ content, input, canModifyInput, onInputChan
       setLocalVotes(votes);
       return;
     }
-    if (!storageKey || !canModifyInput || hasBeenSubmitted) { return; }
+    if (!storageKey || !canModifyInput || hasBeenSubmitted) {
+      return;
+    }
     try {
       const stored = window.localStorage.getItem(storageKey);
       if (stored) {
@@ -48,8 +52,12 @@ export default function VotingForm({ content, input, canModifyInput, onInputChan
   }, [input, content.votingId, storageKey, onInputChanged, canModifyInput, hasBeenSubmitted]);
 
   useEffect(() => {
-    if (!storageKey) { return; }
-    if (!content.isLocked && canModifyInput && !hasBeenSubmitted) { return; }
+    if (!storageKey) {
+      return;
+    }
+    if (!content.isLocked && canModifyInput && !hasBeenSubmitted) {
+      return;
+    }
     try {
       window.localStorage.removeItem(storageKey);
     } catch {
@@ -58,7 +66,9 @@ export default function VotingForm({ content, input, canModifyInput, onInputChan
   }, [content.isLocked, canModifyInput, storageKey, hasBeenSubmitted]);
 
   useEffect(() => {
-    if (hasBeenSubmitted || !submittedFlagKey) { return; }
+    if (hasBeenSubmitted || !submittedFlagKey) {
+      return;
+    }
     if (!canModifyInput && hasVoteData) {
       setHasBeenSubmitted(true);
       try {
@@ -81,25 +91,27 @@ export default function VotingForm({ content, input, canModifyInput, onInputChan
         {content.questions.map(question => (
           <div key={question.key}>
             <div className="EP_Musikisum_Charts_Display-questionText">{question.text}</div>
-            {question.multipleChoice ?? false
-              ? (
-                <Checkbox.Group value={displayData[question.key] || []} disabled>
-                  <Space direction="vertical">
-                    {question.options.map(option => (
-                      <Checkbox key={option.key} value={option.key}>{option.text}</Checkbox>
-                    ))}
-                  </Space>
-                </Checkbox.Group>
-              )
-              : (
-                <Radio.Group value={displayData[question.key] || null} disabled>
-                  <Space direction="vertical">
-                    {question.options.map(option => (
-                      <Radio key={option.key} value={option.key}>{option.text}</Radio>
-                    ))}
-                  </Space>
-                </Radio.Group>
-              )}
+            {(question.multipleChoice ?? false) ? (
+              <Checkbox.Group value={displayData[question.key] || []} disabled>
+                <Space direction="vertical">
+                  {question.options.map(option => (
+                    <Checkbox key={option.key} value={option.key}>
+                      {option.text}
+                    </Checkbox>
+                  ))}
+                </Space>
+              </Checkbox.Group>
+            ) : (
+              <Radio.Group value={displayData[question.key] || null} disabled>
+                <Space direction="vertical">
+                  {question.options.map(option => (
+                    <Radio key={option.key} value={option.key}>
+                      {option.text}
+                    </Radio>
+                  ))}
+                </Space>
+              </Radio.Group>
+            )}
           </div>
         ))}
       </Space>
@@ -115,7 +127,9 @@ export default function VotingForm({ content, input, canModifyInput, onInputChan
   }
 
   const handleVote = (questionKey, optionKey) => {
-    if (content.isLocked) { return; }
+    if (content.isLocked) {
+      return;
+    }
     const newVotes = { ...localVotes, [questionKey]: optionKey };
     setLocalVotes(newVotes);
     onInputChanged({ [content.votingId]: newVotes });
@@ -129,7 +143,9 @@ export default function VotingForm({ content, input, canModifyInput, onInputChan
   };
 
   const handleCheckboxVote = (questionKey, checkedValues) => {
-    if (content.isLocked) { return; }
+    if (content.isLocked) {
+      return;
+    }
     const newVotes = { ...localVotes, [questionKey]: checkedValues };
     setLocalVotes(newVotes);
     onInputChanged({ [content.votingId]: newVotes });
@@ -147,43 +163,40 @@ export default function VotingForm({ content, input, canModifyInput, onInputChan
       {content.questions.map(question => {
         const isMultiple = question.multipleChoice ?? false;
         const currentValues = localVotes[question.key] || [];
-        const maxReached = isMultiple && question.maxSelections !== null
-          && currentValues.length >= question.maxSelections;
+        const maxReached =
+          isMultiple && question.maxSelections !== null && currentValues.length >= question.maxSelections;
 
         return (
           <div key={question.key}>
             <div className="EP_Musikisum_Charts_Display-questionText">{question.text}</div>
-            {isMultiple
-              ? (
-                <Checkbox.Group
-                  value={currentValues}
-                  onChange={values => handleCheckboxVote(question.key, values)}
-                  >
-                  <Space direction="vertical">
-                    {question.options.map(option => (
-                      <Checkbox
-                        key={option.key}
-                        value={option.key}
-                        disabled={maxReached ? !currentValues.includes(option.key) : null}
-                        >
-                        {option.text}
-                      </Checkbox>
-                    ))}
-                  </Space>
-                </Checkbox.Group>
-              )
-              : (
-                <Radio.Group
-                  value={localVotes[question.key] || null}
-                  onChange={e => handleVote(question.key, e.target.value)}
-                  >
-                  <Space direction="vertical">
-                    {question.options.map(option => (
-                      <Radio key={option.key} value={option.key}>{option.text}</Radio>
-                    ))}
-                  </Space>
-                </Radio.Group>
-              )}
+            {isMultiple ? (
+              <Checkbox.Group value={currentValues} onChange={values => handleCheckboxVote(question.key, values)}>
+                <Space direction="vertical">
+                  {question.options.map(option => (
+                    <Checkbox
+                      key={option.key}
+                      value={option.key}
+                      disabled={maxReached ? !currentValues.includes(option.key) : null}
+                    >
+                      {option.text}
+                    </Checkbox>
+                  ))}
+                </Space>
+              </Checkbox.Group>
+            ) : (
+              <Radio.Group
+                value={localVotes[question.key] || null}
+                onChange={e => handleVote(question.key, e.target.value)}
+              >
+                <Space direction="vertical">
+                  {question.options.map(option => (
+                    <Radio key={option.key} value={option.key}>
+                      {option.text}
+                    </Radio>
+                  ))}
+                </Space>
+              </Radio.Group>
+            )}
           </div>
         );
       })}
@@ -191,7 +204,12 @@ export default function VotingForm({ content, input, canModifyInput, onInputChan
   );
 }
 
-const { content: contentPropType, input: inputPropType, canModifyInput: canModifyInputPropType, onInputChanged: onInputChangedPropType } = sectionDisplayProps;
+const {
+  content: contentPropType,
+  input: inputPropType,
+  canModifyInput: canModifyInputPropType,
+  onInputChanged: onInputChangedPropType
+} = sectionDisplayProps;
 VotingForm.propTypes = {
   content: contentPropType,
   input: inputPropType,

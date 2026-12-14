@@ -50,7 +50,7 @@ export function removeItemAt(items, index) {
 }
 
 export function replaceItemAt(items, newItem, index) {
-  if (!items || index < 0 || index > (items.length - 1)) {
+  if (!items || index < 0 || index > items.length - 1) {
     return items;
   }
 
@@ -61,7 +61,7 @@ export function replaceItemAt(items, newItem, index) {
 }
 
 export function replaceItem(items, newItem, keyToMatch = '_id') {
-  return items.map(item => item[keyToMatch] === newItem[keyToMatch] ? newItem : item);
+  return items.map(item => (item[keyToMatch] === newItem[keyToMatch] ? newItem : item));
 }
 
 export function ensureIsIncluded(items, itemToInclude) {
@@ -118,7 +118,7 @@ export function range({ from, to, step }) {
   const multipliedStep = actualStep * roundingCorrectionFactor;
 
   return Array.from({ length: Math.floor((multipliedTo - multipliedFrom) / multipliedStep) + 1 }, (_, i) => {
-    return (multipliedFrom + (i * multipliedStep)) / roundingCorrectionFactor;
+    return (multipliedFrom + i * multipliedStep) / roundingCorrectionFactor;
   });
 }
 
@@ -137,15 +137,10 @@ export function ensureIsUnique(items, keyFunc = item => item) {
 }
 
 export function getSymmetricalDifference(arrayA, arrayB) {
-  return [
-    ...arrayA.filter(x => !arrayB.includes(x)),
-    ...arrayB.filter(x => !arrayA.includes(x))
-  ];
+  return [...arrayA.filter(x => !arrayB.includes(x)), ...arrayB.filter(x => !arrayA.includes(x))];
 }
 
 export function processAsIteratorIfAvailable(array, func) {
   const gt = globalThis || (isBrowser() ? window : global);
-  return typeof gt.Iterator === 'function'
-    ? func(gt.Iterator.from(array)).toArray()
-    : func(array);
-};
+  return typeof gt.Iterator === 'function' ? func(gt.Iterator.from(array)).toArray() : func(array);
+}

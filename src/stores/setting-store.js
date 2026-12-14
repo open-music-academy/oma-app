@@ -28,7 +28,9 @@ class SettingStore {
   }
 
   getAllSettingsByReferencedCdnResourceName(cdnResourceName, { session } = {}) {
-    return this.collection.find({ cdnResources: cdnResourceName }, { projection: cdnResourceUsageMetadataProjection, session }).toArray();
+    return this.collection
+      .find({ cdnResources: cdnResourceName }, { projection: cdnResourceUsageMetadataProjection, session })
+      .toArray();
   }
 
   saveSetting(setting, { session } = {}) {
@@ -36,9 +38,11 @@ class SettingStore {
   }
 
   saveSettings(settings, { session } = {}) {
-    return Promise.all(settings.map(setting => {
-      return this.collection.replaceOne({ _id: setting._id }, setting, { session, upsert: true });
-    }));
+    return Promise.all(
+      settings.map(setting => {
+        return this.collection.replaceOne({ _id: setting._id }, setting, { session, upsert: true });
+      })
+    );
   }
 }
 

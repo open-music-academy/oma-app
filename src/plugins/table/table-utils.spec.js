@@ -15,7 +15,6 @@ import {
 } from './table-utils.js';
 
 describe('table-utils', () => {
-
   describe('calculateEvenColumnWidthsInPercent', () => {
     const testCases = [
       {
@@ -38,7 +37,8 @@ describe('table-utils', () => {
       },
       {
         description: 'when the columns cannot be distributed exactly evenly',
-        expectation: 'it should return an array with nearly identical values adding up to 100, filling up from the left',
+        expectation:
+          'it should return an array with nearly identical values adding up to 100, filling up from the left',
         columnCount: 3,
         expectedOutput: [34, 33, 33]
       }
@@ -100,22 +100,122 @@ describe('table-utils', () => {
           { designerCellType: DESIGNER_CELL_TYPE.rowHeader, rowIndex: 1, columnIndex: -1 },
           { designerCellType: DESIGNER_CELL_TYPE.rowHeader, rowIndex: 2, columnIndex: -1 },
           { designerCellType: DESIGNER_CELL_TYPE.rowHeader, rowIndex: 3, columnIndex: -1 },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '0-0', rowIndex: 0, columnIndex: 0, isFirstInRow: true, isFirstInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '0-1', rowIndex: 0, columnIndex: 1, isFirstInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '0-2', rowIndex: 0, columnIndex: 2, isFirstInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '0-3', rowIndex: 0, columnIndex: 3, isLastInRow: true, isFirstInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '1-0', rowIndex: 1, columnIndex: 0, isFirstInRow: true }) },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '0-0',
+              rowIndex: 0,
+              columnIndex: 0,
+              isFirstInRow: true,
+              isFirstInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '0-1',
+              rowIndex: 0,
+              columnIndex: 1,
+              isFirstInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '0-2',
+              rowIndex: 0,
+              columnIndex: 2,
+              isFirstInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '0-3',
+              rowIndex: 0,
+              columnIndex: 3,
+              isLastInRow: true,
+              isFirstInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '1-0',
+              rowIndex: 1,
+              columnIndex: 0,
+              isFirstInRow: true
+            })
+          },
           { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '1-1', rowIndex: 1, columnIndex: 1 }) },
           { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '1-2', rowIndex: 1, columnIndex: 2 }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '1-3', rowIndex: 1, columnIndex: 3, isLastInRow: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '2-0', rowIndex: 2, columnIndex: 0, isFirstInRow: true }) },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '1-3',
+              rowIndex: 1,
+              columnIndex: 3,
+              isLastInRow: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '2-0',
+              rowIndex: 2,
+              columnIndex: 0,
+              isFirstInRow: true
+            })
+          },
           { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '2-1', rowIndex: 2, columnIndex: 1 }) },
           { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '2-2', rowIndex: 2, columnIndex: 2 }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '2-3', rowIndex: 2, columnIndex: 3, isLastInRow: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '3-0', rowIndex: 3, columnIndex: 0, isFirstInRow: true, isLastInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '3-1', rowIndex: 3, columnIndex: 1, isLastInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '3-2', rowIndex: 3, columnIndex: 2, isLastInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '3-3', rowIndex: 3, columnIndex: 3, isLastInRow: true, isLastInColumn: true }) }
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '2-3',
+              rowIndex: 2,
+              columnIndex: 3,
+              isLastInRow: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '3-0',
+              rowIndex: 3,
+              columnIndex: 0,
+              isFirstInRow: true,
+              isLastInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '3-1',
+              rowIndex: 3,
+              columnIndex: 1,
+              isLastInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '3-2',
+              rowIndex: 3,
+              columnIndex: 2,
+              isLastInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '3-3',
+              rowIndex: 3,
+              columnIndex: 3,
+              isLastInRow: true,
+              isLastInColumn: true
+            })
+          }
         ]
       },
       {
@@ -142,19 +242,106 @@ describe('table-utils', () => {
           { designerCellType: DESIGNER_CELL_TYPE.rowHeader, rowIndex: 1, columnIndex: -1 },
           { designerCellType: DESIGNER_CELL_TYPE.rowHeader, rowIndex: 2, columnIndex: -1 },
           { designerCellType: DESIGNER_CELL_TYPE.rowHeader, rowIndex: 3, columnIndex: -1 },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '0-0', rowIndex: 0, columnIndex: 0, isFirstInRow: true, isFirstInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '0-1', rowIndex: 0, columnIndex: 1, isFirstInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '0-2', rowIndex: 0, columnIndex: 2, isFirstInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '0-3', rowIndex: 0, columnIndex: 3, isLastInRow: true, isFirstInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '1-0', rowIndex: 1, columnIndex: 0, isFirstInRow: true }) },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '0-0',
+              rowIndex: 0,
+              columnIndex: 0,
+              isFirstInRow: true,
+              isFirstInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '0-1',
+              rowIndex: 0,
+              columnIndex: 1,
+              isFirstInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '0-2',
+              rowIndex: 0,
+              columnIndex: 2,
+              isFirstInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '0-3',
+              rowIndex: 0,
+              columnIndex: 3,
+              isLastInRow: true,
+              isFirstInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '1-0',
+              rowIndex: 1,
+              columnIndex: 0,
+              isFirstInRow: true
+            })
+          },
           { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '1-1', rowIndex: 1, columnIndex: 1 }) },
           { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '1-2', rowIndex: 1, columnIndex: 2 }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '1-3', rowIndex: 1, columnIndex: 3, isLastInRow: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '2-0', rowIndex: 2, columnIndex: 0, isFirstInRow: true }) },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '1-3',
+              rowIndex: 1,
+              columnIndex: 3,
+              isLastInRow: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '2-0',
+              rowIndex: 2,
+              columnIndex: 0,
+              isFirstInRow: true
+            })
+          },
           { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '2-1', rowIndex: 2, columnIndex: 1 }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '2-2', rowIndex: 2, columnIndex: 2, rowSpan: 2, columnSpan: 2, isLastInRow: true, isLastInColumn: true, isConnected: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '3-0', rowIndex: 3, columnIndex: 0, isFirstInRow: true, isLastInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '3-1', rowIndex: 3, columnIndex: 1, isLastInColumn: true }) }
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '2-2',
+              rowIndex: 2,
+              columnIndex: 2,
+              rowSpan: 2,
+              columnSpan: 2,
+              isLastInRow: true,
+              isLastInColumn: true,
+              isConnected: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '3-0',
+              rowIndex: 3,
+              columnIndex: 0,
+              isFirstInRow: true,
+              isLastInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '3-1',
+              rowIndex: 3,
+              columnIndex: 1,
+              isLastInColumn: true
+            })
+          }
         ]
       },
       {
@@ -181,19 +368,129 @@ describe('table-utils', () => {
           { designerCellType: DESIGNER_CELL_TYPE.rowHeader, rowIndex: 1, columnIndex: -1 },
           { designerCellType: DESIGNER_CELL_TYPE.rowHeader, rowIndex: 2, columnIndex: -1 },
           { designerCellType: DESIGNER_CELL_TYPE.rowHeader, rowIndex: 3, columnIndex: -1 },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '0-0', rowIndex: 0, columnIndex: 0, isFirstInRow: true, isFirstInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '0-1', rowIndex: 0, columnIndex: 1, isFirstInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '0-2', rowIndex: 0, columnIndex: 2, isFirstInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '0-3', rowIndex: 0, columnIndex: 3, isLastInRow: true, isFirstInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '1-0', rowIndex: 1, columnIndex: 0, isFirstInRow: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '1-1', rowIndex: 1, columnIndex: 1, rowSpan: 2, columnSpan: 2, isConnected: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '1-3', rowIndex: 1, columnIndex: 3, isLastInRow: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '2-0', rowIndex: 2, columnIndex: 0, isFirstInRow: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '2-3', rowIndex: 2, columnIndex: 3, isLastInRow: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '3-0', rowIndex: 3, columnIndex: 0, isFirstInRow: true, isLastInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '3-1', rowIndex: 3, columnIndex: 1, isLastInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '3-2', rowIndex: 3, columnIndex: 2, isLastInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '3-3', rowIndex: 3, columnIndex: 3, isLastInRow: true, isLastInColumn: true }) }
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '0-0',
+              rowIndex: 0,
+              columnIndex: 0,
+              isFirstInRow: true,
+              isFirstInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '0-1',
+              rowIndex: 0,
+              columnIndex: 1,
+              isFirstInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '0-2',
+              rowIndex: 0,
+              columnIndex: 2,
+              isFirstInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '0-3',
+              rowIndex: 0,
+              columnIndex: 3,
+              isLastInRow: true,
+              isFirstInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '1-0',
+              rowIndex: 1,
+              columnIndex: 0,
+              isFirstInRow: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '1-1',
+              rowIndex: 1,
+              columnIndex: 1,
+              rowSpan: 2,
+              columnSpan: 2,
+              isConnected: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '1-3',
+              rowIndex: 1,
+              columnIndex: 3,
+              isLastInRow: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '2-0',
+              rowIndex: 2,
+              columnIndex: 0,
+              isFirstInRow: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '2-3',
+              rowIndex: 2,
+              columnIndex: 3,
+              isLastInRow: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '3-0',
+              rowIndex: 3,
+              columnIndex: 0,
+              isFirstInRow: true,
+              isLastInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '3-1',
+              rowIndex: 3,
+              columnIndex: 1,
+              isLastInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '3-2',
+              rowIndex: 3,
+              columnIndex: 2,
+              isLastInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '3-3',
+              rowIndex: 3,
+              columnIndex: 3,
+              isLastInRow: true,
+              isLastInColumn: true
+            })
+          }
         ]
       },
       {
@@ -220,18 +517,110 @@ describe('table-utils', () => {
           { designerCellType: DESIGNER_CELL_TYPE.rowHeader, rowIndex: 1, columnIndex: -1 },
           { designerCellType: DESIGNER_CELL_TYPE.rowHeader, rowIndex: 2, columnIndex: -1 },
           { designerCellType: DESIGNER_CELL_TYPE.rowHeader, rowIndex: 3, columnIndex: -1 },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '0-0', rowIndex: 0, columnIndex: 0, isFirstInRow: true, isFirstInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '0-1', rowIndex: 0, columnIndex: 1, isFirstInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '0-2', rowIndex: 0, columnIndex: 2, isFirstInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '0-3', rowIndex: 0, columnIndex: 3, isLastInRow: true, isFirstInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '1-0', rowIndex: 1, columnIndex: 0, isFirstInRow: true }) },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '0-0',
+              rowIndex: 0,
+              columnIndex: 0,
+              isFirstInRow: true,
+              isFirstInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '0-1',
+              rowIndex: 0,
+              columnIndex: 1,
+              isFirstInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '0-2',
+              rowIndex: 0,
+              columnIndex: 2,
+              isFirstInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '0-3',
+              rowIndex: 0,
+              columnIndex: 3,
+              isLastInRow: true,
+              isFirstInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '1-0',
+              rowIndex: 1,
+              columnIndex: 0,
+              isFirstInRow: true
+            })
+          },
           { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '1-1', rowIndex: 1, columnIndex: 1 }) },
           { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '1-2', rowIndex: 1, columnIndex: 2 }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '1-3', rowIndex: 1, columnIndex: 3, isLastInRow: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '2-0', rowIndex: 2, columnIndex: 0, rowSpan: 2, isFirstInRow: true, isLastInColumn: true, isConnected: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '2-1', rowIndex: 2, columnIndex: 1, rowSpan: 2, isLastInColumn: true, isConnected: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '2-2', rowIndex: 2, columnIndex: 2, rowSpan: 2, isLastInColumn: true, isConnected: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '2-3', rowIndex: 2, columnIndex: 3, rowSpan: 2, isLastInRow: true }), isLastInColumn: true, isConnected: true }
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '1-3',
+              rowIndex: 1,
+              columnIndex: 3,
+              isLastInRow: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '2-0',
+              rowIndex: 2,
+              columnIndex: 0,
+              rowSpan: 2,
+              isFirstInRow: true,
+              isLastInColumn: true,
+              isConnected: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '2-1',
+              rowIndex: 2,
+              columnIndex: 1,
+              rowSpan: 2,
+              isLastInColumn: true,
+              isConnected: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '2-2',
+              rowIndex: 2,
+              columnIndex: 2,
+              rowSpan: 2,
+              isLastInColumn: true,
+              isConnected: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '2-3',
+              rowIndex: 2,
+              columnIndex: 3,
+              rowSpan: 2,
+              isLastInRow: true
+            }),
+            isLastInColumn: true,
+            isConnected: true
+          }
         ]
       },
       {
@@ -258,18 +647,110 @@ describe('table-utils', () => {
           { designerCellType: DESIGNER_CELL_TYPE.rowHeader, rowIndex: 1, columnIndex: -1 },
           { designerCellType: DESIGNER_CELL_TYPE.rowHeader, rowIndex: 2, columnIndex: -1 },
           { designerCellType: DESIGNER_CELL_TYPE.rowHeader, rowIndex: 3, columnIndex: -1 },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '0-0', rowIndex: 0, columnIndex: 0, isFirstInRow: true, isFirstInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '0-1', rowIndex: 0, columnIndex: 1, isFirstInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '0-2', rowIndex: 0, columnIndex: 2, columnSpan: 2, isLastInRow: true, isFirstInColumn: true, isConnected: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '1-0', rowIndex: 1, columnIndex: 0, isFirstInRow: true }) },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '0-0',
+              rowIndex: 0,
+              columnIndex: 0,
+              isFirstInRow: true,
+              isFirstInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '0-1',
+              rowIndex: 0,
+              columnIndex: 1,
+              isFirstInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '0-2',
+              rowIndex: 0,
+              columnIndex: 2,
+              columnSpan: 2,
+              isLastInRow: true,
+              isFirstInColumn: true,
+              isConnected: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '1-0',
+              rowIndex: 1,
+              columnIndex: 0,
+              isFirstInRow: true
+            })
+          },
           { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '1-1', rowIndex: 1, columnIndex: 1 }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '1-2', rowIndex: 1, columnIndex: 2, columnSpan: 2, isLastInRow: true, isConnected: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '2-0', rowIndex: 2, columnIndex: 0, isFirstInRow: true }) },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '1-2',
+              rowIndex: 1,
+              columnIndex: 2,
+              columnSpan: 2,
+              isLastInRow: true,
+              isConnected: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '2-0',
+              rowIndex: 2,
+              columnIndex: 0,
+              isFirstInRow: true
+            })
+          },
           { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '2-1', rowIndex: 2, columnIndex: 1 }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '2-2', rowIndex: 2, columnIndex: 2, columnSpan: 2, isLastInRow: true, isConnected: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '3-0', rowIndex: 3, columnIndex: 0, isFirstInRow: true, isLastInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '3-1', rowIndex: 3, columnIndex: 1, isLastInColumn: true }) },
-          { ...createDefaultContentCell({ cellType: CELL_TYPE.body, text: '3-2', rowIndex: 3, columnIndex: 2, columnSpan: 2, isLastInRow: true, isLastInColumn: true, isConnected: true }) }
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '2-2',
+              rowIndex: 2,
+              columnIndex: 2,
+              columnSpan: 2,
+              isLastInRow: true,
+              isConnected: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '3-0',
+              rowIndex: 3,
+              columnIndex: 0,
+              isFirstInRow: true,
+              isLastInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '3-1',
+              rowIndex: 3,
+              columnIndex: 1,
+              isLastInColumn: true
+            })
+          },
+          {
+            ...createDefaultContentCell({
+              cellType: CELL_TYPE.body,
+              text: '3-2',
+              rowIndex: 3,
+              columnIndex: 2,
+              columnSpan: 2,
+              isLastInRow: true,
+              isLastInColumn: true,
+              isConnected: true
+            })
+          }
         ]
       }
     ];
@@ -628,7 +1109,7 @@ describe('table-utils', () => {
       },
       {
         description: 'when the deleted row has combined cells',
-        expectation: 'it should delete the row and adjust the combined rows\' row spans',
+        expectation: "it should delete the row and adjust the combined rows' row spans",
         rowIndex: 1,
         input: `
           ┌─────┬─────┬─────┬─────┐
@@ -735,7 +1216,7 @@ describe('table-utils', () => {
       },
       {
         description: 'when the deleted column has combined cells',
-        expectation: 'it should delete the column and adjust the combined columns\' column spans',
+        expectation: "it should delete the column and adjust the combined columns' column spans",
         columnIndex: 1,
         input: `
           ┌─────┬─────┬─────┐
@@ -993,5 +1474,4 @@ describe('table-utils', () => {
       });
     });
   });
-
 });

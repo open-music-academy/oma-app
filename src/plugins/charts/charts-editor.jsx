@@ -13,7 +13,9 @@ export default function ChartsEditor({ context, content, onContentChanged }) {
   const user = useUser();
 
   const handleModeChange = newMode => {
-    if (newMode === content.mode) { return; }
+    if (newMode === content.mode) {
+      return;
+    }
     if (newMode === 'voting') {
       onContentChanged(createDefaultVotingContent(user?._id));
     } else {
@@ -31,17 +33,20 @@ export default function ChartsEditor({ context, content, onContentChanged }) {
     <div className="EP_Musikisum_Charts_Editor">
       <Form labelAlign="left">
         <Form.Item label={t('mode')} {...FORM_ITEM_LAYOUT}>
-          <Radio.Group
-            value={content.mode}
-            onChange={e => handleModeChange(e.target.value)}
-            >
-            <Radio.Button value="chart" disabled={content.mode === 'voting' && content.isLocked}>{t('modeChart')}</Radio.Button>
-            <Radio.Button value="voting" disabled={!window.__initalState__?.room || content.isLocked}>{t('modeVoting')}</Radio.Button>
+          <Radio.Group value={content.mode} onChange={e => handleModeChange(e.target.value)}>
+            <Radio.Button value="chart" disabled={content.mode === 'voting' && content.isLocked}>
+              {t('modeChart')}
+            </Radio.Button>
+            <Radio.Button value="voting" disabled={!window.__initalState__?.room || content.isLocked}>
+              {t('modeVoting')}
+            </Radio.Button>
           </Radio.Group>
         </Form.Item>
-        {content.mode === 'chart'
-          ? <ChartModeEditor content={content} onContentChanged={onContentChanged} />
-          : <VotingModeEditor content={content} context={context} onContentChanged={onContentChanged} />}
+        {content.mode === 'chart' ? (
+          <ChartModeEditor content={content} onContentChanged={onContentChanged} />
+        ) : (
+          <VotingModeEditor content={content} context={context} onContentChanged={onContentChanged} />
+        )}
       </Form>
     </div>
   );

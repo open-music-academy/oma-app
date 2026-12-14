@@ -28,9 +28,14 @@ function HomepageProjectPresentation({ logo }) {
   const { t } = useTranslation('homepageProjectPresentation');
 
   const homepageSettings = settings?.homepagePresentation?.[uiLanguage];
-  const aboutDocumentUrl = homepageSettings?.aboutDocumentId && routes.getDocUrl({ id: homepageSettings.aboutDocumentId });
-  const videoSourceUrl = homepageSettings?.videoSourceUrl && getAccessibleUrl({ url: homepageSettings.videoSourceUrl, cdnRootUrl: clientConfig.cdnRootUrl });
-  const videoPosterImageUrl = homepageSettings?.posterImageSourceUrl && getAccessibleUrl({ url: homepageSettings.posterImageSourceUrl, cdnRootUrl: clientConfig.cdnRootUrl });
+  const aboutDocumentUrl =
+    homepageSettings?.aboutDocumentId && routes.getDocUrl({ id: homepageSettings.aboutDocumentId });
+  const videoSourceUrl =
+    homepageSettings?.videoSourceUrl
+    && getAccessibleUrl({ url: homepageSettings.videoSourceUrl, cdnRootUrl: clientConfig.cdnRootUrl });
+  const videoPosterImageUrl =
+    homepageSettings?.posterImageSourceUrl
+    && getAccessibleUrl({ url: homepageSettings.posterImageSourceUrl, cdnRootUrl: clientConfig.cdnRootUrl });
 
   const handleLearnMoreClick = () => {
     window.location = aboutDocumentUrl;
@@ -52,12 +57,8 @@ function HomepageProjectPresentation({ logo }) {
   const renderFeature = (feature, index) => {
     return (
       <div className="HomepageProjectPresentation-feature" key={index}>
-        <div className="HomepageProjectPresentation-featureIcon">
-          {feature.icon}
-        </div>
-        <div className="HomepageProjectPresentation-featureLabel">
-          {feature.label}
-        </div>
+        <div className="HomepageProjectPresentation-featureIcon">{feature.icon}</div>
+        <div className="HomepageProjectPresentation-featureLabel">{feature.label}</div>
       </div>
     );
   };
@@ -72,7 +73,7 @@ function HomepageProjectPresentation({ logo }) {
               renderProgressBar={() => null}
               sourceUrl={videoSourceUrl}
               posterImageUrl={videoPosterImageUrl}
-              />
+            />
           </div>
         </div>
       )}
@@ -83,12 +84,12 @@ function HomepageProjectPresentation({ logo }) {
           <Markdown>{t('descriptionMarkdown')}</Markdown>
         </div>
 
-        <div className="HomepageProjectPresentation-features">
-          {features.map(renderFeature)}
-        </div>
+        <div className="HomepageProjectPresentation-features">{features.map(renderFeature)}</div>
 
         {!!aboutDocumentUrl && (
-          <Button size="large" onClick={handleLearnMoreClick}>{t('learnMore')}</Button>
+          <Button size="large" onClick={handleLearnMoreClick}>
+            {t('learnMore')}
+          </Button>
         )}
       </div>
     </div>

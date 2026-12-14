@@ -38,13 +38,18 @@ class AudioWaveformInfo {
     const schema = joi.object({
       sourceUrl: joi.string().allow('').required(),
       width: joi.number().min(0).max(100).required(),
-      displayMode: joi.string().valid(...Object.values(DISPLAY_MODE)).required(),
-      interactivityConfig: joi.object({
-        penColor: joi.string().required(),
-        baselineColor: joi.string().required(),
-        backgroundColor: joi.string().required(),
-        opacityWhenResolved: joi.number().min(0).max(1).required()
-      }).required()
+      displayMode: joi
+        .string()
+        .valid(...Object.values(DISPLAY_MODE))
+        .required(),
+      interactivityConfig: joi
+        .object({
+          penColor: joi.string().required(),
+          baselineColor: joi.string().required(),
+          backgroundColor: joi.string().required(),
+          opacityWhenResolved: joi.number().min(0).max(1).required()
+        })
+        .required()
     });
 
     joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });

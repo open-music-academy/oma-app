@@ -9,9 +9,9 @@ function CheckIcon() {
           fill: 'green',
           fillRule: 'evenodd',
           stroke: 'none',
-          strokeWidth: 0.44037,
+          strokeWidth: 0.44037
         }}
-        />
+      />
     </svg>
   );
 }

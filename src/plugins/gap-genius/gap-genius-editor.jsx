@@ -12,7 +12,6 @@ import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import { FORM_ITEM_LAYOUT, FORM_ITEM_LAYOUT_WITHOUT_LABEL } from '../../domain/constants.js';
 
 export default function GapGeniusEditor({ content, onContentChanged }) {
-
   const updatedContent = Updater.sanitizeContent(content);
   const { width, text, cacheText, footnotes, showExample, showFillIns, replacements } = updatedContent;
   const [enableEditorInputs, setEnableEditorInputs] = useState(false);
@@ -39,7 +38,7 @@ export default function GapGeniusEditor({ content, onContentChanged }) {
     onContentChanged({ ...updatedContent, ...safeValues });
   };
 
-  // Handle plugin width in display mode 
+  // Handle plugin width in display mode
   const handleWidthChange = value => {
     updateContent({ width: value });
   };
@@ -59,7 +58,13 @@ export default function GapGeniusEditor({ content, onContentChanged }) {
       updateContent({ text: exampleText, cacheText: temp, replacements: nros, showExample: !showExample });
     } else {
       nros = GapGeniusUtils.createNewReplacementObjects(cacheText, footnotes);
-      updateContent({ text: cacheText, cacheText: '', replacements: nros, showExample: !showExample, showFillIns: false });
+      updateContent({
+        text: cacheText,
+        cacheText: '',
+        replacements: nros,
+        showExample: !showExample,
+        showFillIns: false
+      });
     }
   };
 
@@ -75,7 +80,7 @@ export default function GapGeniusEditor({ content, onContentChanged }) {
     const replacementCopy = cloneDeep(replacements);
     const item = replacementCopy[itemIndex];
     const tempList = GapGeniusUtils.createListFromInputLine(inputLine, item.expression, footnotes);
-    replacementCopy[itemIndex] = { 
+    replacementCopy[itemIndex] = {
       ...item,
       gaptext: inputLine,
       list: tempList
@@ -91,7 +96,7 @@ export default function GapGeniusEditor({ content, onContentChanged }) {
     const newText = GapGeniusUtils.updateText(text, replacementCopy, hasFootnotes);
     updateContent({ text: newText, replacements: replacementCopy, footnotes: hasFootnotes });
   };
-  
+
   // Insert or delete ruslts for example mode input
   const onExampleResultsSwitchChange = value => {
     updateContent({ showFillIns: !value });
@@ -101,70 +106,81 @@ export default function GapGeniusEditor({ content, onContentChanged }) {
     <div className="EP_Educandu_Gap_Genius_Editor">
       <Form labelAlign="left">
         <Form.Item label={t('switchLabelText')} {...FORM_ITEM_LAYOUT}>
-          <div className='flexArea'>
-            <div className='switchContainer'>
+          <div className="flexArea">
+            <div className="switchContainer">
               <Tooltip title={t('modeRadios')}>
-                <RadioGroup options={radioOptions} onChange={onGameModeSwitchChange} optionType='button' value={footnotes} />
+                <RadioGroup
+                  options={radioOptions}
+                  onChange={onGameModeSwitchChange}
+                  optionType="button"
+                  value={footnotes}
+                />
               </Tooltip>
             </div>
-            <div className='switchContainer' style={{ display: showExample && !footnotes ? 'flex' : 'none' }}>
-              <div className='switchlabelLeft'>{t('showExampleResult')}</div>
+            <div className="switchContainer" style={{ display: showExample && !footnotes ? 'flex' : 'none' }}>
+              <div className="switchlabelLeft">{t('showExampleResult')}</div>
               <Tooltip title={t('switchExample')}>
                 <Switch
-                  className='customSwitch'
+                  className="customSwitch"
                   defaultChecked={showFillIns}
                   onChange={checked => onExampleResultsSwitchChange(!checked)}
-                  />
+                />
               </Tooltip>
             </div>
           </div>
         </Form.Item>
         <Form.Item label={t('gapText')} {...FORM_ITEM_LAYOUT}>
-          <MarkdownInput 
-            value={text} 
-            onChange={onTextChange} 
-            disabled={enableEditorInputs || showExample} 
-            className='defaultTextColor' 
-            renderAnchors 
-            />
+          <MarkdownInput
+            value={text}
+            onChange={onTextChange}
+            disabled={enableEditorInputs || showExample}
+            className="defaultTextColor"
+            renderAnchors
+          />
         </Form.Item>
         <Form.Item {...FORM_ITEM_LAYOUT_WITHOUT_LABEL}>
-          <div className='flexArea'>
+          <div className="flexArea">
             <Tooltip title={t('buttonTextInput')}>
-              <Button className='antBtn' type={enableEditorInputs ? 'primary' : ''} onClick={onEnableTextInputsClick} disabled={showExample}>{t('keywordsInputMode')}</Button>
+              <Button
+                className="antBtn"
+                type={enableEditorInputs ? 'primary' : ''}
+                onClick={onEnableTextInputsClick}
+                disabled={showExample}
+              >
+                {t('keywordsInputMode')}
+              </Button>
             </Tooltip>
             <Tooltip title={t('buttonExample')}>
-              <Button className='antBtn errorColor' type='primary' onClick={onExampleButtonClick}>{ showExample ? t('deleteText') : t('insertText')}</Button>
+              <Button className="antBtn errorColor" type="primary" onClick={onExampleButtonClick}>
+                {showExample ? t('deleteText') : t('insertText')}
+              </Button>
             </Tooltip>
           </div>
         </Form.Item>
         <Form.Item {...FORM_ITEM_LAYOUT_WITHOUT_LABEL}>
-          { enableEditorInputs 
-            ? <div className='messageArea' >{ footnotes ? t('inputFootnoteVariables') : t('inputTextVariables')}</div> 
-            : null }
+          {enableEditorInputs ? (
+            <div className="messageArea">{footnotes ? t('inputFootnoteVariables') : t('inputTextVariables')}</div>
+          ) : null}
         </Form.Item>
-        { enableEditorInputs
+        {enableEditorInputs
           ? replacements.map(item => {
-            return (
-              <Form.Item
-                key={item.index}
-                label={`${item.index + 1}. ${GapGeniusUtils.createClippedLabelText(item.expression)}`}
-                {...FORM_ITEM_LAYOUT}
+              return (
+                <Form.Item
+                  key={item.index}
+                  label={`${item.index + 1}. ${GapGeniusUtils.createClippedLabelText(item.expression)}`}
+                  {...FORM_ITEM_LAYOUT}
                 >
-                <EditableInput
-                  line={GapGeniusUtils.createInputfromList(item.expression, item.list, footnotes)}
-                  footnotes={footnotes}
-                  onSave={e => onReplacementsChange(e, item.index)}
-                  classname='editable-input'
+                  <EditableInput
+                    line={GapGeniusUtils.createInputfromList(item.expression, item.list, footnotes)}
+                    footnotes={footnotes}
+                    onSave={e => onReplacementsChange(e, item.index)}
+                    classname="editable-input"
                   />
-              </Form.Item>
-            );
-          })
-          : null }
-        <Form.Item
-          label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} 
-          {...FORM_ITEM_LAYOUT}
-          >
+                </Form.Item>
+              );
+            })
+          : null}
+        <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </Form.Item>
       </Form>

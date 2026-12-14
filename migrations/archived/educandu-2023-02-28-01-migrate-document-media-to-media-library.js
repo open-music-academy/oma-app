@@ -427,7 +427,9 @@ export default class Educandu_2023_02_28_01_migrate_document_media_to_media_libr
   }
 
   async processRoomsCollection() {
-    const cursor = this.db.collection('rooms').find({ $and: [{ description: { $ne: '' } }, { description: { $ne: null } }] });
+    const cursor = this.db
+      .collection('rooms')
+      .find({ $and: [{ description: { $ne: '' } }, { description: { $ne: null } }] });
 
     let counter = 0;
     while (await cursor.hasNext()) {

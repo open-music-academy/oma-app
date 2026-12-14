@@ -11,7 +11,8 @@ import PreciseMultitrackMediaPlayer from '../../components/media-player/precise-
 function MultitrackMediaDisplay({ content }) {
   const clientConfig = useService(ClientConfig);
 
-  const { multitrackPlayerType, tracks, volumePresets, showVideo, aspectRatio, posterImage, width, initialVolume } = content;
+  const { multitrackPlayerType, tracks, volumePresets, showVideo, aspectRatio, posterImage, width, initialVolume } =
+    content;
 
   const sources = useMemo(() => {
     return tracks.map(track => ({
@@ -20,7 +21,10 @@ function MultitrackMediaDisplay({ content }) {
     }));
   }, [tracks, clientConfig]);
 
-  const combinedCopyrightNotice = tracks.map(track => track.copyrightNotice).filter(text => !!text).join('\n\n');
+  const combinedCopyrightNotice = tracks
+    .map(track => track.copyrightNotice)
+    .filter(text => !!text)
+    .join('\n\n');
 
   const canRenderMediaPlayer = tracks.every(track => track.sourceUrl);
 
@@ -41,7 +45,7 @@ function MultitrackMediaDisplay({ content }) {
                 showVideo={showVideo}
                 sources={sources}
                 volumePresets={volumePresets}
-                />
+              />
             )}
             {multitrackPlayerType === MULTITRACK_PLAYER_TYPE.precise && (
               <PreciseMultitrackMediaPlayer
@@ -50,7 +54,7 @@ function MultitrackMediaDisplay({ content }) {
                 showTrackMixer
                 sources={sources}
                 volumePresets={volumePresets}
-                />
+              />
             )}
             <CopyrightNotice value={combinedCopyrightNotice} />
           </Fragment>

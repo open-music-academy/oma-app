@@ -21,11 +21,9 @@ function UserAccountLockedStateEditor({ userAccountLockedOn, onAccountLockedOnCh
         unCheckedChildren={<CloseIcon />}
         checked={!!userAccountLockedOn}
         onChange={handleAccountLockedStateChange}
-        />
+      />
       {!!userAccountLockedOn && (
-        <div className="UserAccountLockedStateEditor-date">
-          {formatDate(userAccountLockedOn)}
-        </div>
+        <div className="UserAccountLockedStateEditor-date">{formatDate(userAccountLockedOn)}</div>
       )}
     </div>
   );

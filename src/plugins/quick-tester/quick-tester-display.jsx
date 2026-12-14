@@ -59,7 +59,10 @@ function QuickTesterDisplay({ content }) {
     setTests(content.testsOrder === TESTS_ORDER.random ? shuffleItems(content.tests) : content.tests);
   };
 
-  const testCards = tests.map((test, index) => ({ label: (index + 1).toString(), tooltip: t('testNumber', { number: index + 1 }) }));
+  const testCards = tests.map((test, index) => ({
+    label: (index + 1).toString(),
+    tooltip: t('testNumber', { number: index + 1 })
+  }));
 
   return (
     <div className="QuickTesterDisplay">
@@ -69,9 +72,11 @@ function QuickTesterDisplay({ content }) {
           isCollapsible
           isCollapsed
           icon={<QuickTesterIcon />}
-          >
+        >
           <div className="QuickTesterDisplay-content">
-            <Markdown tag="div" inline>{content.title}</Markdown>
+            <Markdown tag="div" inline>
+              {content.title}
+            </Markdown>
             {testCards.length > 1 && (
               <div className="QuickTesterDisplay-controlPanel">
                 <div className="QuickTesterDisplay-cards">
@@ -81,7 +86,7 @@ function QuickTesterDisplay({ content }) {
                     visitedCardIndices={viewedTestIndices}
                     onCardSelected={handleTestCardSelected}
                     treatSelectedCardAsVisited
-                    />
+                  />
                   {content.testsOrder === TESTS_ORDER.random && (
                     <Tooltip title={t('common:randomizedTests')}>
                       <SwapOutlined className="QuickTesterDisplay-randomTestsIcon" />
@@ -94,16 +99,24 @@ function QuickTesterDisplay({ content }) {
                   onNextClick={handleNextTestClick}
                   onPreviousClick={handlePreviousTestClick}
                   onResetClick={handleResetTestsClick}
-                  />
+                />
               </div>
             )}
             <div className="QuickTesterDisplay-test">
               {!isCurrentTestAnswerVisible && <Markdown>{tests?.[currentTestIndex]?.question}</Markdown>}
               {!!isCurrentTestAnswerVisible && <Markdown>{tests?.[currentTestIndex]?.answer}</Markdown>}
             </div>
-            <RadioGroup className="QuickTesterDisplay-radioGroup" value={isCurrentTestAnswerVisible} onChange={handleAnswerVisibilityChange}>
-              <RadioButton className="QuickTesterDisplay-radioButton" value={false}>{t('common:question')}</RadioButton>
-              <RadioButton className="QuickTesterDisplay-radioButton" value>{t('common:answer')}</RadioButton>
+            <RadioGroup
+              className="QuickTesterDisplay-radioGroup"
+              value={isCurrentTestAnswerVisible}
+              onChange={handleAnswerVisibilityChange}
+            >
+              <RadioButton className="QuickTesterDisplay-radioButton" value={false}>
+                {t('common:question')}
+              </RadioButton>
+              <RadioButton className="QuickTesterDisplay-radioButton" value>
+                {t('common:answer')}
+              </RadioButton>
             </RadioGroup>
           </div>
         </Collapsible>

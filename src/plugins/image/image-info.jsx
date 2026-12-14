@@ -55,27 +55,47 @@ class ImageInfo {
       sourceUrl: joi.string().allow('').required(),
       copyrightNotice: joi.string().allow('').required(),
       width: joi.number().min(0).max(100).required(),
-      effectType: joi.string().valid(...Object.values(EFFECT_TYPE)).required(),
-      hoverEffect: joi.object({
-        sourceUrl: joi.string().allow('').required(),
-        copyrightNotice: joi.string().allow('').required(),
-        hoverAction: joi.string().valid(...Object.values(HOVER_OR_REVEAL_ACTION)).required()
-      }).required(),
-      revealEffect: joi.object({
-        sourceUrl: joi.string().allow('').required(),
-        copyrightNotice: joi.string().allow('').required(),
-        revealAction: joi.string().valid(...Object.values(HOVER_OR_REVEAL_ACTION)).required(),
-        startPosition: joi.number().min(0).required(),
-        orientation: joi.string().valid(...Object.values(ORIENTATION)).required()
-      }).required(),
-      clipEffect: joi.object({
-        region: joi.object({
-          x: joi.number().min(0).required(),
-          y: joi.number().min(0).required(),
-          width: joi.number().min(0).required(),
-          height: joi.number().min(0).required()
-        }).required()
-      }).required()
+      effectType: joi
+        .string()
+        .valid(...Object.values(EFFECT_TYPE))
+        .required(),
+      hoverEffect: joi
+        .object({
+          sourceUrl: joi.string().allow('').required(),
+          copyrightNotice: joi.string().allow('').required(),
+          hoverAction: joi
+            .string()
+            .valid(...Object.values(HOVER_OR_REVEAL_ACTION))
+            .required()
+        })
+        .required(),
+      revealEffect: joi
+        .object({
+          sourceUrl: joi.string().allow('').required(),
+          copyrightNotice: joi.string().allow('').required(),
+          revealAction: joi
+            .string()
+            .valid(...Object.values(HOVER_OR_REVEAL_ACTION))
+            .required(),
+          startPosition: joi.number().min(0).required(),
+          orientation: joi
+            .string()
+            .valid(...Object.values(ORIENTATION))
+            .required()
+        })
+        .required(),
+      clipEffect: joi
+        .object({
+          region: joi
+            .object({
+              x: joi.number().min(0).required(),
+              y: joi.number().min(0).required(),
+              width: joi.number().min(0).required(),
+              height: joi.number().min(0).required()
+            })
+            .required()
+        })
+        .required()
     });
 
     joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
@@ -88,18 +108,17 @@ class ImageInfo {
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
 
-    redactedContent.copyrightNotice = this.gfm.redactCdnResources(
-      redactedContent.copyrightNotice,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.copyrightNotice = this.gfm.redactCdnResources(redactedContent.copyrightNotice, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
     redactedContent.hoverEffect.copyrightNotice = this.gfm.redactCdnResources(
       redactedContent.hoverEffect.copyrightNotice,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+      url => (couldAccessUrlFromRoom(url, targetRoomId) ? url : '')
     );
     redactedContent.revealEffect.copyrightNotice = this.gfm.redactCdnResources(
       redactedContent.revealEffect.copyrightNotice,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+      url => (couldAccessUrlFromRoom(url, targetRoomId) ? url : '')
     );
 
     if (!couldAccessUrlFromRoom(redactedContent.sourceUrl, targetRoomId)) {

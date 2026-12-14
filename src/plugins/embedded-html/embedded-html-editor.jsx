@@ -6,7 +6,15 @@ import Info from '../../components/info.jsx';
 import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
-import { extractBodyContent, extractInlineScripts, extractStyles, fixScrollbarIssues, hasScrollbarIssues, stripExtractedTags, stripLocalExternalTags } from './embedded-html-utils.js';
+import {
+  extractBodyContent,
+  extractInlineScripts,
+  extractStyles,
+  fixScrollbarIssues,
+  hasScrollbarIssues,
+  stripExtractedTags,
+  stripLocalExternalTags
+} from './embedded-html-utils.js';
 import examples from './embedded-html-examples.js';
 
 const SIZE_WARNING_BYTES = 1_000_000;
@@ -107,63 +115,66 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
   return (
     <div className="EP_Musikisum_EmbeddedHtml_Editor">
       <Form labelAlign="left">
-
         <Form.Item label={t('uploads')} {...FORM_ITEM_LAYOUT}>
           <div className="EP_Musikisum_EmbeddedHtml_Editor-uploadRow">
             <Upload
               accept=".html,.htm"
               showUploadList={false}
-              beforeUpload={file => { handleHtmlUpload(file); return false; }}
-              >
+              beforeUpload={file => {
+                handleHtmlUpload(file);
+                return false;
+              }}
+            >
               <Button icon={<UploadOutlined />}>HTML</Button>
             </Upload>
             <Upload
               accept=".css"
               showUploadList={false}
-              beforeUpload={file => { handleCssUpload(file); return false; }}
-              >
+              beforeUpload={file => {
+                handleCssUpload(file);
+                return false;
+              }}
+            >
               <Button icon={<UploadOutlined />}>CSS</Button>
             </Upload>
             <Upload
               accept=".js"
               showUploadList={false}
-              beforeUpload={file => { handleJsUpload(file); return false; }}
-              >
+              beforeUpload={file => {
+                handleJsUpload(file);
+                return false;
+              }}
+            >
               <Button icon={<UploadOutlined />}>JS</Button>
             </Upload>
             {hasContent ? <CheckCircleOutlined className="EP_Musikisum_EmbeddedHtml_Editor-check" /> : null}
-            {hasContent
-              ? (
-                <Button
-                  size="small"
-                  icon={<CloseCircleOutlined />}
-                  onClick={handleClear}
-                  title={t('clearContent')}
-                  />
-              )
-              : null}
+            {hasContent ? (
+              <Button size="small" icon={<CloseCircleOutlined />} onClick={handleClear} title={t('clearContent')} />
+            ) : null}
             <Select
               value={selectedExampleKey}
               placeholder={t('loadExample')}
               className="EP_Musikisum_EmbeddedHtml_Editor-exampleSelect"
               onChange={handleLoadExample}
               options={examples.map(e => ({ value: e.key, label: t(`example_${e.key}`) }))}
-              />
+            />
           </div>
         </Form.Item>
 
-        {showScrollbarWarning
-          ? (
-            <Form.Item {...FORM_ITEM_LAYOUT}>
-              <Alert
-                type="warning"
-                showIcon
-                message={t('scrollbarWarning')}
-                action={<Button size="small" onClick={handleFixScrollbars}>{t('scrollbarFix')}</Button>}
-                />
-            </Form.Item>
-          )
-          : null}
+        {showScrollbarWarning ? (
+          <Form.Item {...FORM_ITEM_LAYOUT}>
+            <Alert
+              type="warning"
+              showIcon
+              message={t('scrollbarWarning')}
+              action={
+                <Button size="small" onClick={handleFixScrollbars}>
+                  {t('scrollbarFix')}
+                </Button>
+              }
+            />
+          </Form.Item>
+        ) : null}
 
         {!!content.cssOriginal && (
           <Form.Item {...FORM_ITEM_LAYOUT}>
@@ -171,8 +182,12 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
               type="info"
               showIcon
               message={t('scrollbarFixed')}
-              action={<Button size="small" onClick={handleUndoScrollbarFix}>{t('scrollbarUndo')}</Button>}
-              />
+              action={
+                <Button size="small" onClick={handleUndoScrollbarFix}>
+                  {t('scrollbarUndo')}
+                </Button>
+              }
+            />
           </Form.Item>
         )}
 
@@ -182,89 +197,83 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
           </Form.Item>
         )}
 
-        <Form.Item
-          label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
           <ObjectWidthSlider value={content.width} onChange={handleWidthChange} />
         </Form.Item>
 
-        <Form.Item
-          label={<Info tooltip={t('heightInfo')}>{t('height')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
-          <InputNumber
-            min={50}
-            value={content.height}
-            onChange={handleHeightChange}
-            addonAfter="px"
-            />
+        <Form.Item label={<Info tooltip={t('heightInfo')}>{t('height')}</Info>} {...FORM_ITEM_LAYOUT}>
+          <InputNumber min={50} value={content.height} onChange={handleHeightChange} addonAfter="px" />
         </Form.Item>
 
         <Form.Item>
           <Collapse
             ghost
-            items={[{
-              key: 'source',
-              label: <span><CodeOutlined /> {t('sourceCode')}</span>,
-              children: (
-                <div className="EP_Musikisum_EmbeddedHtml_Editor-sourcePanel">
-                  <Tabs
-                    className="EP_Musikisum_EmbeddedHtml_Editor-codeTabs"
-                    items={[
-                      {
-                        key: 'html',
-                        label: 'HTML',
-                        children: (
-                          <Input.TextArea
-                            value={content.html}
-                            onChange={handleHtmlChange}
-                            autoSize={{ minRows: 8, maxRows: 20 }}
-                            className="EP_Musikisum_EmbeddedHtml_Editor-codeArea"
+            items={[
+              {
+                key: 'source',
+                label: (
+                  <span>
+                    <CodeOutlined /> {t('sourceCode')}
+                  </span>
+                ),
+                children: (
+                  <div className="EP_Musikisum_EmbeddedHtml_Editor-sourcePanel">
+                    <Tabs
+                      className="EP_Musikisum_EmbeddedHtml_Editor-codeTabs"
+                      items={[
+                        {
+                          key: 'html',
+                          label: 'HTML',
+                          children: (
+                            <Input.TextArea
+                              value={content.html}
+                              onChange={handleHtmlChange}
+                              autoSize={{ minRows: 8, maxRows: 20 }}
+                              className="EP_Musikisum_EmbeddedHtml_Editor-codeArea"
                             />
-                        )
-                      },
-                      {
-                        key: 'css',
-                        label: 'CSS',
-                        children: (
-                          <Input.TextArea
-                            value={content.css}
-                            onChange={handleCssChange}
-                            autoSize={{ minRows: 8, maxRows: 20 }}
-                            className="EP_Musikisum_EmbeddedHtml_Editor-codeArea"
+                          )
+                        },
+                        {
+                          key: 'css',
+                          label: 'CSS',
+                          children: (
+                            <Input.TextArea
+                              value={content.css}
+                              onChange={handleCssChange}
+                              autoSize={{ minRows: 8, maxRows: 20 }}
+                              className="EP_Musikisum_EmbeddedHtml_Editor-codeArea"
                             />
-                        )
-                      },
-                      {
-                        key: 'js',
-                        label: 'JS',
-                        children: (
-                          <Input.TextArea
-                            value={content.js}
-                            onChange={handleJsChange}
-                            autoSize={{ minRows: 8, maxRows: 20 }}
-                            className="EP_Musikisum_EmbeddedHtml_Editor-codeArea"
+                          )
+                        },
+                        {
+                          key: 'js',
+                          label: 'JS',
+                          children: (
+                            <Input.TextArea
+                              value={content.js}
+                              onChange={handleJsChange}
+                              autoSize={{ minRows: 8, maxRows: 20 }}
+                              className="EP_Musikisum_EmbeddedHtml_Editor-codeArea"
                             />
-                        )
-                      }
-                    ]}
+                          )
+                        }
+                      ]}
                     />
-                  {!!previewSrcDoc && (
-                    <div className="EP_Musikisum_EmbeddedHtml_Editor-previewWrapper">
-                      <iframe
-                        sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
-                        srcDoc={previewSrcDoc}
-                        className="EP_Musikisum_EmbeddedHtml_Editor-previewIframe"
+                    {!!previewSrcDoc && (
+                      <div className="EP_Musikisum_EmbeddedHtml_Editor-previewWrapper">
+                        <iframe
+                          sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+                          srcDoc={previewSrcDoc}
+                          className="EP_Musikisum_EmbeddedHtml_Editor-previewIframe"
                         />
-                    </div>
-                  )}
-                </div>
-              )
-            }]}
-            />
+                      </div>
+                    )}
+                  </div>
+                )
+              }
+            ]}
+          />
         </Form.Item>
-
       </Form>
     </div>
   );

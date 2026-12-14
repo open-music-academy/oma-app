@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import Markdown from '../../../components/markdown.jsx';
 
 export default function Contra({ toneName }) {
-
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
 
   const de = `***Das Kontra-${toneName[0].toUpperCase()} liegt in der Kontraoktave (${toneName[0].toUpperCase()}₁).***  
@@ -46,9 +45,11 @@ For the orchestral sound, the first octave is not characteristic apart from thes
 `;
 
   return (
-    <Markdown className='instrumentDescription' renderAnchors>{t('language') === 'de' ? de : en}</Markdown>
+    <Markdown className="instrumentDescription" renderAnchors>
+      {t('language') === 'de' ? de : en}
+    </Markdown>
   );
-};
+}
 
 Contra.propTypes = {
   toneName: PropTypes.string

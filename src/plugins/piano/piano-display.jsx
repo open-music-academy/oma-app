@@ -15,10 +15,16 @@ import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import PlayIcon from '../../components/icons/media-player/play-icon.jsx';
 import PauseIcon from '../../components/icons/media-player/pause-icon.jsx';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
-import { useMidiData, usePianoId, useToneJsSampler, useMidiDevice, useExercise, useMidiPlayer } from './custom/hooks.js';
+import {
+  useMidiData,
+  usePianoId,
+  useToneJsSampler,
+  useMidiDevice,
+  useExercise,
+  useMidiPlayer
+} from './custom/hooks.js';
 
 export default function PianoDisplay({ content }) {
-
   const clientConfig = useService(ClientConfig);
 
   const keys = useRef(null);
@@ -48,14 +54,7 @@ export default function PianoDisplay({ content }) {
   const [sampler, hasSamplerLoaded] = useToneJsSampler(sampleType); // [ref, state]
   const exerciseData = useExercise(content, currentTestIndex, currentExerciseIndex); // state
 
-  const {
-    clef,
-    keyRange,
-    solution,
-    indication,
-    chordVector,
-    indicationMidiValue
-  } = exerciseData ? exerciseData : {};
+  const { clef, keyRange, solution, indication, chordVector, indicationMidiValue } = exerciseData ? exerciseData : {};
 
   const chord = C.CHORD_VECTOR_MAP.get(JSON.stringify(chordVector));
 
@@ -63,10 +62,13 @@ export default function PianoDisplay({ content }) {
   const [answerAbc, setAnswerAbc] = useState('');
   const [answerMidiValueSequence, setAnswerMidiValueSequence] = useState([]);
 
-  const currentTest = (() => tests[currentTestIndex] ? tests[currentTestIndex] : {})();
+  const currentTest = (() => (tests[currentTestIndex] ? tests[currentTestIndex] : {}))();
   const { exerciseType, customNoteSequences } = currentTest;
 
-  const testCards = tests.map((test, index) => ({ label: (index + 1).toString(), tooltip: t('testNumber', { number: index + 1 }) }));
+  const testCards = tests.map((test, index) => ({
+    label: (index + 1).toString(),
+    tooltip: t('testNumber', { number: index + 1 })
+  }));
 
   const getEventTypeFromMidiCommand = (command, velocity) => {
     switch (command) {
@@ -102,7 +104,6 @@ export default function PianoDisplay({ content }) {
   };
 
   function playOrStopNote(eventType, noteName) {
-
     switch (eventType) {
       case 'Note on':
         sampler.current.triggerAttack(noteName);
@@ -126,7 +127,13 @@ export default function PianoDisplay({ content }) {
       return;
     }
 
-    ut.playNotesSuccessively(sampler.current, midiNoteNameSequence, noteDurationRef, isExercisePlayingRef, playExerciseStartIndex);
+    ut.playNotesSuccessively(
+      sampler.current,
+      midiNoteNameSequence,
+      noteDurationRef,
+      isExercisePlayingRef,
+      playExerciseStartIndex
+    );
   };
 
   const resetEarTrainingControls = params => {
@@ -171,7 +178,8 @@ export default function PianoDisplay({ content }) {
       key.style.backgroundColor = key.dataset.defaultColor;
     }
     if (eventType === C.EVENT_TYPES.toggle) {
-      key.style.backgroundColor = key.style.backgroundColor === colors.activeKey ? key.dataset.defaultColor : colors.activeKey;
+      key.style.backgroundColor =
+        key.style.backgroundColor === colors.activeKey ? key.dataset.defaultColor : colors.activeKey;
     }
   };
 
@@ -186,7 +194,6 @@ export default function PianoDisplay({ content }) {
   };
 
   const inputNote = midiValue => {
-
     const midiValueSequence = exerciseData.midiValueSequence;
     const abcNoteNameSequence = exerciseData.abcNoteNameSequence;
 
@@ -204,7 +211,6 @@ export default function PianoDisplay({ content }) {
     });
 
     if (!ut.isNoteSequenceExercise(currentTest)) {
-
       // Toggle answer key
       if (answerMidiValueSequence.includes(midiValue)) {
         setAnswerMidiValueSequence(prev => {
@@ -246,7 +252,6 @@ export default function PianoDisplay({ content }) {
   };
 
   function handleMidiDeviceEvent(message) {
-
     // Midi input !== note input
     if (!isMidiInputEnabled.current) {
       return;
@@ -337,7 +342,6 @@ export default function PianoDisplay({ content }) {
 
   // Disable midi input for sibling pianos when midi input switch is activated
   const manageSiblingPianosMidiInput = () => {
-
     if (pianoId === 'default' || !isMidiDeviceConnected || !isMidiInputEnabled.current) {
       return;
     }
@@ -383,7 +387,7 @@ export default function PianoDisplay({ content }) {
   };
 
   const renderMidiPlayerControls = () => (
-    <div className="Piano-midiPlayerControls" >
+    <div className="Piano-midiPlayerControls">
       <Button onClick={startMidiPlayer} icon={<PlayIcon />} />
       <Button onClick={pauseMidiPlayer} icon={<PauseIcon />} />
       <Button onClick={stopMidiPlayer} icon={<StopIcon />} />
@@ -397,15 +401,29 @@ export default function PianoDisplay({ content }) {
     </div>
   );
 
-  const renderMidiTrackTitle = () => (
-    <div className="Piano-midiTrackTitle">{midiTrackTitle}</div>
-  );
+  const renderMidiTrackTitle = () => <div className="Piano-midiTrackTitle">{midiTrackTitle}</div>;
 
   const renderPlayExerciseModeRadioGroup = () => (
     <div className="Piano-playExerciseModeRGContainer">
       <RadioGroup defaultValue="successive" className="Piano-playExerciseModeRG">
-        <RadioButton className="Piano-btnPlayExerciseMode" value="successive" onChange={() => { playExerciseMode.current = 'successive'; }}>{t('successive')}</RadioButton>
-        <RadioButton className="Piano-btnPlayExerciseMode" value="simultaneous" onChange={() => { playExerciseMode.current = 'simultaneous'; }}>{t('simultaneous')}</RadioButton>
+        <RadioButton
+          className="Piano-btnPlayExerciseMode"
+          value="successive"
+          onChange={() => {
+            playExerciseMode.current = 'successive';
+          }}
+        >
+          {t('successive')}
+        </RadioButton>
+        <RadioButton
+          className="Piano-btnPlayExerciseMode"
+          value="simultaneous"
+          onChange={() => {
+            playExerciseMode.current = 'simultaneous';
+          }}
+        >
+          {t('simultaneous')}
+        </RadioButton>
       </RadioGroup>
     </div>
   );
@@ -419,8 +437,10 @@ export default function PianoDisplay({ content }) {
           value={playExerciseStartIndex + 1}
           min={1}
           max={exerciseData.abcNoteNameSequence.length}
-          onChange={value => { setPlayExerciseStartIndex(value - 1); }}
-          />
+          onChange={value => {
+            setPlayExerciseStartIndex(value - 1);
+          }}
+        />
       </div>
     );
   };
@@ -434,13 +454,27 @@ export default function PianoDisplay({ content }) {
       </div>
       <div className="Piano-earTrainingControlsItem">
         <Button onClick={playExercise} icon={<PlayIcon />} />
-        <Button onClick={() => { isExercisePlayingRef.current = false; }} icon={<StopIcon />} />
+        <Button
+          onClick={() => {
+            isExercisePlayingRef.current = false;
+          }}
+          icon={<StopIcon />}
+        />
       </div>
       <div className="Piano-earTrainingControlsBody">
         <div className="Piano-noteDurationControlsItem">
           <div className="Piano-controlsLabel">{`${t('noteDuration')}:`}</div>
           <div className="Piano-noteDurationSlider">
-            <Slider tooltip={{ formatter }} defaultValue={2000} min={200} max={4000} step={100} onChange={value => { noteDurationRef.current = value; }} />
+            <Slider
+              tooltip={{ formatter }}
+              defaultValue={2000}
+              min={200}
+              max={4000}
+              step={100}
+              onChange={value => {
+                noteDurationRef.current = value;
+              }}
+            />
           </div>
         </div>
         {ut.isNoteSequenceExercise(test) && renderNoteSequenceControls()}
@@ -451,10 +485,12 @@ export default function PianoDisplay({ content }) {
             onClick={() => {
               setCanShowSolution(prev => !prev);
             }}
-            >
+          >
             {canShowSolution ? t('hideSolution') : t('showSolution')}
           </Button>
-          <Button className="Piano-btnNewExercise" onClick={resetEarTrainingControls}>{t('newExercise')}</Button>
+          <Button className="Piano-btnNewExercise" onClick={resetEarTrainingControls}>
+            {t('newExercise')}
+          </Button>
         </div>
       </div>
     </div>
@@ -502,7 +538,7 @@ export default function PianoDisplay({ content }) {
               onCardSelected={handleTestCardSelected}
               selectedCardIndex={currentTestIndex}
               treatSelectedCardAsVisited
-              />
+            />
           </div>
         </div>
       )}
@@ -511,7 +547,12 @@ export default function PianoDisplay({ content }) {
           <div className="AbcNotation Piano-flex">
             <div className="AbcNotation-wrapper u-width-65 Piano-answerAbcDisplay">
               <div className="Piano-noteInputSwitch">
-                <CustomSwitch handleSwitchClick={isChecked => { isNoteInputEnabled.current = isChecked; }} isNoteInputEnabled={isNoteInputEnabled} />
+                <CustomSwitch
+                  handleSwitchClick={isChecked => {
+                    isNoteInputEnabled.current = isChecked;
+                  }}
+                  isNoteInputEnabled={isNoteInputEnabled}
+                />
                 <div>{t('noteInput')}</div>
               </div>
               <div className="Piano-answerAbcNotation">
@@ -532,12 +573,19 @@ export default function PianoDisplay({ content }) {
         <div className="Piano-threeFlexColumnsContainer">
           <div className="Piano-oneOfThreeFlexColumns">
             <div className="Piano-switchContainer">
-              <CustomSwitch handleSwitchClick={isChecked => { isNoteInputEnabled.current = isChecked; }} isNoteInputEnabled={isNoteInputEnabled} />
+              <CustomSwitch
+                handleSwitchClick={isChecked => {
+                  isNoteInputEnabled.current = isChecked;
+                }}
+                isNoteInputEnabled={isNoteInputEnabled}
+              />
               <div>{t('noteInput')}</div>
             </div>
           </div>
           <div className="Piano-chordSolutionDisplay">
-            {!!canShowSolution && exerciseType === C.EXERCISE_TYPES.chord && <div>{`${t(chord.type)}, ${t(chord.inversion)}`}</div>}
+            {!!canShowSolution && exerciseType === C.EXERCISE_TYPES.chord && (
+              <div>{`${t(chord.type)}, ${t(chord.inversion)}`}</div>
+            )}
           </div>
           <div className="Piano-oneOfThreeFlexColumns">
             <div />
@@ -561,7 +609,7 @@ export default function PianoDisplay({ content }) {
         isNoteInputEnabled={isNoteInputEnabled}
         isExercisePlayingRef={isExercisePlayingRef}
         answerMidiValueSequence={answerMidiValueSequence}
-        />
+      />
       <div className="Piano-controlsContainer">
         <div className="Piano-controlsWrapper">
           {!!sourceUrl && <h5 className="Piano-headlineMidi">MIDI</h5>}
@@ -571,9 +619,7 @@ export default function PianoDisplay({ content }) {
         <div className="Piano-earTrainingControlsContainer">
           {content.tests.length !== 0 && renderEarTrainingControls(currentTest)}
         </div>
-        <div className="Piano-midiInputSwitch">
-          {!!isMidiDeviceConnected && renderMidiInputSwitch()}
-        </div>
+        <div className="Piano-midiInputSwitch">{!!isMidiDeviceConnected && renderMidiInputSwitch()}</div>
       </div>
     </React.Fragment>
   );

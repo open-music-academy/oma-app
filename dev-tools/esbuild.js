@@ -24,7 +24,10 @@ function printMetafileTable(metafile) {
 
   const totalBytes = fileNamesAndBytes.reduce((sum, [, bytes]) => sum + bytes, 0);
   const formattedRows = fileNamesAndBytes.map(([name, bytes]) => [name, formatBytes(bytes)]);
-  const longestRow = formattedRows.reduce((maxValue, [leftCol, rightCol]) => Math.max(maxValue, leftCol.length + rightCol.length), 0);
+  const longestRow = formattedRows.reduce(
+    (maxValue, [leftCol, rightCol]) => Math.max(maxValue, leftCol.length + rightCol.length),
+    0
+  );
   const tableWidth = Math.max(60, longestRow + 3);
 
   printWithSpaceInbetween(['FILE', 'SIZE'], tableWidth);
@@ -53,22 +56,35 @@ export const esbuild = {
       write: false,
       logLevel: 'warning'
     });
-    await Promise.all(result.outputFiles.map(async outputFile => {
-      const content = outputFile.path.endsWith('.js')
-        ? outputFile.text.replace(/(["'])(\.{1,2}\/[^"'\n]*?)\.jsx\1/g, '$1$2.js$1')
-        : outputFile.text;
-      await fs.mkdir(path.dirname(outputFile.path), { recursive: true });
-      await fs.writeFile(outputFile.path, content, 'utf8');
-    }));
+    await Promise.all(
+      result.outputFiles.map(async outputFile => {
+        const content = outputFile.path.endsWith('.js')
+          ? outputFile.text.replace(/(["'])(\.{1,2}\/[^"'\n]*?)\.jsx\1/g, '$1$2.js$1')
+          : outputFile.text;
+        await fs.mkdir(path.dirname(outputFile.path), { recursive: true });
+        await fs.writeFile(outputFile.path, content, 'utf8');
+      })
+    );
     const cjsFiles = await normalizedGlob(path.join(inputDir, './**/*.cjs'), { ignore });
-    await Promise.all(cjsFiles.map(async file => {
-      const target = path.resolve(outputDir, path.relative(inputDir, file));
-      await fs.mkdir(path.dirname(target), { recursive: true });
-      await fs.copyFile(file, target);
-    }));
+    await Promise.all(
+      cjsFiles.map(async file => {
+        const target = path.resolve(outputDir, path.relative(inputDir, file));
+        await fs.mkdir(path.dirname(target), { recursive: true });
+        await fs.copyFile(file, target);
+      })
+    );
     return { fileCount: files.length + cjsFiles.length };
   },
-  async bundle({ entryPoints, outdir, environment = process.env.NODE_ENV || 'development', minify = false, incremental = false, inject = [], metaFilePath = null, ...rest }) {
+  async bundle({
+    entryPoints,
+    outdir,
+    environment = process.env.NODE_ENV || 'development',
+    minify = false,
+    incremental = false,
+    inject = [],
+    metaFilePath = null,
+    ...rest
+  }) {
     const options = {
       entryPoints,
       entryNames: '[name]-[hash]',

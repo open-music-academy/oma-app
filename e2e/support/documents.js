@@ -4,46 +4,57 @@ import { markdown } from '../fixture/sections.js';
 
 // Creates a public document through the API and returns it (as the API returns it).
 // Section keys and the slug are made unique, so tests can run in parallel.
-export function createPublicDocument(client, {
-  title = `E2E Document ${uniqueSuffix()}`,
-  shortDescription = 'Created by an end-to-end test.',
-  language = 'en',
-  tags = ['e2e'],
-  slug = null,
-  sections = null,
-  publicContext = {}
-} = {}) {
+export function createPublicDocument(
+  client,
+  {
+    title = `E2E Document ${uniqueSuffix()}`,
+    shortDescription = 'Created by an end-to-end test.',
+    language = 'en',
+    tags = ['e2e'],
+    slug = null,
+    sections = null,
+    publicContext = {}
+  } = {}
+) {
   const suffix = uniqueSuffix();
-  return client.post('/api/v1/docs', {
-    title,
-    shortDescription,
-    slug: slug ?? `e2e-${suffix}`,
-    language,
-    tags,
-    sections: sections ?? [markdown(`doc-${suffix}`, `Text of ${title}.`)],
-    roomId: null,
-    publicContext: { ...DEFAULT_PUBLIC_CONTEXT, ...publicContext },
-    roomContext: null
-  }, { expectedStatus: [200, 201] });
+  return client.post(
+    '/api/v1/docs',
+    {
+      title,
+      shortDescription,
+      slug: slug ?? `e2e-${suffix}`,
+      language,
+      tags,
+      sections: sections ?? [markdown(`doc-${suffix}`, `Text of ${title}.`)],
+      roomId: null,
+      publicContext: { ...DEFAULT_PUBLIC_CONTEXT, ...publicContext },
+      roomContext: null
+    },
+    { expectedStatus: [200, 201] }
+  );
 }
 
-export function createRoomDocument(client, roomId, {
-  title = `E2E Room Document ${uniqueSuffix()}`,
-  sections = null,
-  roomContext = {}
-} = {}) {
+export function createRoomDocument(
+  client,
+  roomId,
+  { title = `E2E Room Document ${uniqueSuffix()}`, sections = null, roomContext = {} } = {}
+) {
   const suffix = uniqueSuffix();
-  return client.post('/api/v1/docs', {
-    title,
-    shortDescription: '',
-    slug: `e2e-${suffix}`,
-    language: 'en',
-    tags: [],
-    sections: sections ?? [markdown(`doc-${suffix}`, `Text of ${title}.`)],
-    roomId,
-    publicContext: null,
-    roomContext: { draft: false, inputSubmittingDisabled: false, ...roomContext }
-  }, { expectedStatus: [200, 201] });
+  return client.post(
+    '/api/v1/docs',
+    {
+      title,
+      shortDescription: '',
+      slug: `e2e-${suffix}`,
+      language: 'en',
+      tags: [],
+      sections: sections ?? [markdown(`doc-${suffix}`, `Text of ${title}.`)],
+      roomId,
+      publicContext: null,
+      roomContext: { draft: false, inputSubmittingDisabled: false, ...roomContext }
+    },
+    { expectedStatus: [200, 201] }
+  );
 }
 
 // Markdown sections with unique keys, one per text.
@@ -70,8 +81,16 @@ export async function findButtonWithTooltip(page, buttons, tooltipText) {
   for (let index = 0; index < count; index += 1) {
     const button = buttons.nth(index);
     await button.hover();
-    const tooltip = page.locator('.ant-tooltip:not(.ant-tooltip-hidden)').filter({ has: page.getByText(tooltipText, { exact: true }) });
-    const hasTooltip = await tooltip.first().waitFor({ state: 'visible', timeout: 2000 }).then(() => true, () => false);
+    const tooltip = page
+      .locator('.ant-tooltip:not(.ant-tooltip-hidden)')
+      .filter({ has: page.getByText(tooltipText, { exact: true }) });
+    const hasTooltip = await tooltip
+      .first()
+      .waitFor({ state: 'visible', timeout: 2000 })
+      .then(
+        () => true,
+        () => false
+      );
     if (hasTooltip) {
       return button;
     }
@@ -135,7 +154,11 @@ export async function chooseSelectOption(page, selectContainer, optionText, sear
   if (searchText) {
     await selectContainer.getByRole('combobox').fill(searchText);
   }
-  await page.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option').filter({ hasText: optionText }).first().click();
+  await page
+    .locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option')
+    .filter({ hasText: optionText })
+    .first()
+    .click();
 }
 
 export function editModeHeader(page) {

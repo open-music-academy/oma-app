@@ -22,7 +22,19 @@ function createPadPage(index) {
   return { key: `__pad_${index}`, type: 'image', image: '', text: '' };
 }
 
-export default function FlipbookPageFlip({ pages, height, showCover, coverTitle, coverSubtitle, coverEdition, audioUrl, audioPlaybackRange, audioWidth, audioTimecodes, disablePortrait }) {
+export default function FlipbookPageFlip({
+  pages,
+  height,
+  showCover,
+  coverTitle,
+  coverSubtitle,
+  coverEdition,
+  audioUrl,
+  audioPlaybackRange,
+  audioWidth,
+  audioTimecodes,
+  disablePortrait
+}) {
   const wrapperRef = useRef(null);
   const containerRef = useRef(null);
   const printContainerRef = useRef(null);
@@ -54,7 +66,11 @@ export default function FlipbookPageFlip({ pages, height, showCover, coverTitle,
   }, []);
 
   const pagesKey = [
-    pages.map(p => `${p.key}:${p.type}:${p.image}:${p.text}:${p.markdown ?? ''}:${p.imagePosition ?? ''}:${p.imageSize ?? ''}`).join('|'),
+    pages
+      .map(
+        p => `${p.key}:${p.type}:${p.image}:${p.text}:${p.markdown ?? ''}:${p.imagePosition ?? ''}:${p.imageSize ?? ''}`
+      )
+      .join('|'),
     String(showCover),
     coverTitle,
     coverSubtitle,
@@ -97,24 +113,27 @@ export default function FlipbookPageFlip({ pages, height, showCover, coverTitle,
     return () => observer.disconnect();
   }, [disablePortrait]);
 
-  const handleProgress = useCallback(progressMs => {
-    if (!isPlayingRef.current || !autoFlip || !audioTimecodes?.length) {
-      return;
-    }
-    const progressSecs = progressMs / 1000;
-    const coverOffset = showCover ? 2 : 0;
-    let targetContentPage = 0;
-    for (let i = 0; i < audioTimecodes.length; i += 1) {
-      if (audioTimecodes[i] !== null && progressSecs >= audioTimecodes[i]) {
-        targetContentPage = i;
+  const handleProgress = useCallback(
+    progressMs => {
+      if (!isPlayingRef.current || !autoFlip || !audioTimecodes?.length) {
+        return;
       }
-    }
-    const targetFlipPage = targetContentPage + coverOffset;
-    if (targetFlipPage !== currentPageRef.current) {
-      currentPageRef.current = targetFlipPage;
-      pageFlipRef.current?.flip(targetFlipPage);
-    }
-  }, [audioTimecodes, showCover, autoFlip]);
+      const progressSecs = progressMs / 1000;
+      const coverOffset = showCover ? 2 : 0;
+      let targetContentPage = 0;
+      for (let i = 0; i < audioTimecodes.length; i += 1) {
+        if (audioTimecodes[i] !== null && progressSecs >= audioTimecodes[i]) {
+          targetContentPage = i;
+        }
+      }
+      const targetFlipPage = targetContentPage + coverOffset;
+      if (targetFlipPage !== currentPageRef.current) {
+        currentPageRef.current = targetFlipPage;
+        pageFlipRef.current?.flip(targetFlipPage);
+      }
+    },
+    [audioTimecodes, showCover, autoFlip]
+  );
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: carried over from an eslint-disable comment
   useEffect(() => {
@@ -125,9 +144,10 @@ export default function FlipbookPageFlip({ pages, height, showCover, coverTitle,
 
     const coverCount = showCover ? 2 : 0;
     const minContentPages = Math.max(0, MIN_PAGES - coverCount);
-    const paddedPages = pages.length >= minContentPages
-      ? pages
-      : [...pages, ...Array.from({ length: minContentPages - pages.length }, (_, i) => createPadPage(i))];
+    const paddedPages =
+      pages.length >= minContentPages
+        ? pages
+        : [...pages, ...Array.from({ length: minContentPages - pages.length }, (_, i) => createPadPage(i))];
 
     container.innerHTML = '';
     const bookEl = document.createElement('div');
@@ -216,10 +236,12 @@ export default function FlipbookPageFlip({ pages, height, showCover, coverTitle,
         const isFloat = imagePosition === 'left' || imagePosition === 'right';
 
         const layoutEl = document.createElement('div');
-        layoutEl.className = `EP_Musikisum_Flipbook_PageImageText${  isFloat ? '' : ' EP_Musikisum_Flipbook_PageImageText--column'}`;
+        layoutEl.className = `EP_Musikisum_Flipbook_PageImageText${isFloat ? '' : ' EP_Musikisum_Flipbook_PageImageText--column'}`;
 
         const makeImg = () => {
-          if (!page.image) {return null;}
+          if (!page.image) {
+            return null;
+          }
           const img = document.createElement('img');
           img.src = getAccessibleUrl({ url: page.image, cdnRootUrl: clientConfig.cdnRootUrl });
           img.alt = '';
@@ -241,7 +263,9 @@ export default function FlipbookPageFlip({ pages, height, showCover, coverTitle,
             if (isFloat) {
               const temp = document.createElement('div');
               temp.innerHTML = gfm.render(text, { cdnRootUrl: clientConfig.cdnRootUrl, renderMedia: true });
-              while (temp.firstChild) {layoutEl.appendChild(temp.firstChild);}
+              while (temp.firstChild) {
+                layoutEl.appendChild(temp.firstChild);
+              }
             } else {
               const textEl = document.createElement('div');
               textEl.className = 'EP_Musikisum_Flipbook_PageImageTextContent Markdown';
@@ -257,11 +281,15 @@ export default function FlipbookPageFlip({ pages, height, showCover, coverTitle,
         if (parts.length > 1) {
           appendText(parts[0]);
           const img = makeImg();
-          if (img) {layoutEl.appendChild(img);}
+          if (img) {
+            layoutEl.appendChild(img);
+          }
           appendText(parts[1]);
         } else {
           const img = makeImg();
-          if (img) {layoutEl.appendChild(img);}
+          if (img) {
+            layoutEl.appendChild(img);
+          }
           appendText(markdownText);
         }
 
@@ -293,12 +321,18 @@ export default function FlipbookPageFlip({ pages, height, showCover, coverTitle,
         };
 
         if (parts.length > 1) {
-          if (parts[0].trim()) {layoutEl.appendChild(makeTextEl(parts[0]));}
+          if (parts[0].trim()) {
+            layoutEl.appendChild(makeTextEl(parts[0]));
+          }
           layoutEl.appendChild(notationEl);
-          if (parts[1].trim()) {layoutEl.appendChild(makeTextEl(parts[1]));}
+          if (parts[1].trim()) {
+            layoutEl.appendChild(makeTextEl(parts[1]));
+          }
         } else {
           layoutEl.appendChild(notationEl);
-          if (markdownText.trim()) {layoutEl.appendChild(makeTextEl(markdownText));}
+          if (markdownText.trim()) {
+            layoutEl.appendChild(makeTextEl(markdownText));
+          }
         }
 
         el.appendChild(layoutEl);
@@ -340,7 +374,7 @@ export default function FlipbookPageFlip({ pages, height, showCover, coverTitle,
         maxWidth: 1000,
         usePortrait: true,
         showCover: !!showCover,
-        mobileScrollSupport: true,
+        mobileScrollSupport: true
       });
       pageFlip.loadFromHTML(bookEl.querySelectorAll('.EP_Musikisum_Flipbook_Page'));
       pageFlip.on('flip', e => setCurrentPage(e.data));
@@ -381,7 +415,7 @@ export default function FlipbookPageFlip({ pages, height, showCover, coverTitle,
                 type="button"
                 className={`EP_Musikisum_Flipbook_AutoFlipBtn${autoFlip ? ' is-active' : ''}`}
                 onClick={() => setAutoFlip(prev => !prev)}
-                >
+              >
                 {autoFlip ? t('autoFlip') : t('manualFlip')}
               </button>
             )}
@@ -392,7 +426,7 @@ export default function FlipbookPageFlip({ pages, height, showCover, coverTitle,
               className="EP_Musikisum_Flipbook_NavBtn"
               disabled={currentPage === 0 || (isPlaying && autoFlip)}
               onClick={() => pageFlipRef.current?.flipPrev()}
-              >
+            >
               ‹
             </button>
             <span className="EP_Musikisum_Flipbook_PageIndicator">
@@ -403,16 +437,12 @@ export default function FlipbookPageFlip({ pages, height, showCover, coverTitle,
               className="EP_Musikisum_Flipbook_NavBtn"
               disabled={currentPage >= totalPages - 1 || (isPlaying && autoFlip)}
               onClick={() => pageFlipRef.current?.flipNext()}
-              >
+            >
               ›
             </button>
           </div>
           <div className="EP_Musikisum_Flipbook_ControlsRight">
-            <button
-              type="button"
-              className="EP_Musikisum_Flipbook_PrintBtn"
-              onClick={handlePrint}
-              >
+            <button type="button" className="EP_Musikisum_Flipbook_PrintBtn" onClick={handlePrint}>
               {t('printButton')}
             </button>
           </div>
@@ -431,7 +461,7 @@ export default function FlipbookPageFlip({ pages, height, showCover, coverTitle,
             onEnded={() => setIsPlaying(false)}
             allowLoop
             allowPlaybackRate
-            />
+          />
         </div>
       )}
     </div>
@@ -462,10 +492,12 @@ FlipbookPageFlip.propTypes = {
   audioWidth: PropTypes.number,
   audioTimecodes: PropTypes.arrayOf(PropTypes.number),
   disablePortrait: PropTypes.bool,
-  pages: PropTypes.arrayOf(PropTypes.shape({
-    key: PropTypes.string.isRequired,
-    type: PropTypes.oneOf(['image', 'text', 'image+text', 'abc']).isRequired,
-    image: PropTypes.string,
-    text: PropTypes.string
-  })).isRequired
+  pages: PropTypes.arrayOf(
+    PropTypes.shape({
+      key: PropTypes.string.isRequired,
+      type: PropTypes.oneOf(['image', 'text', 'image+text', 'abc']).isRequired,
+      image: PropTypes.string,
+      text: PropTypes.string
+    })
+  ).isRequired
 };

@@ -18,9 +18,7 @@ describe('OrchestrationAssitantInfo', () => {
   it('getDisplayName provides name', () => {
     const info = new OrchestrationAssitantInfo(gfm);
     const t = key => key;
-    expect(info.getDisplayName(t)).toBe(
-      'musikisum/educandu-plugin-orchestration-assistant:name'
-    );
+    expect(info.getDisplayName(t)).toBe('musikisum/educandu-plugin-orchestration-assistant:name');
   });
 
   it('getIcon provides an icon', () => {
@@ -36,14 +34,16 @@ describe('OrchestrationAssitantInfo', () => {
 
   it('getDefaultContent provides default values', () => {
     const info = new OrchestrationAssitantInfo(gfm);
-    expect(info.getDefaultContent()).toEqual(expect.objectContaining({
-      _v: expect.stringMatching(/^\d+\.\d+\.\d+$/),
-      width: 100,
-      from: 1,
-      to: 50,
-      instrumentsSelection: [],
-      customInstrumentsCache: []
-    }));
+    expect(info.getDefaultContent()).toEqual(
+      expect.objectContaining({
+        _v: expect.stringMatching(/^\d+\.\d+\.\d+$/),
+        width: 100,
+        from: 1,
+        to: 50,
+        instrumentsSelection: [],
+        customInstrumentsCache: []
+      })
+    );
   });
 
   it('validateContent with valid content', () => {
@@ -125,17 +125,14 @@ describe('OrchestrationAssitantInfo', () => {
 
     const redacted = info.redactContent(content, targetRoomId);
     expect(redacted).not.toBe(content);
-    const expectedDeI1 = gfm.redactCdnResources(
-      content.instrumentsSelection[0].de,
-      url => couldAccessUrlFromRoom(url, targetRoomId)
+    const expectedDeI1 = gfm.redactCdnResources(content.instrumentsSelection[0].de, url =>
+      couldAccessUrlFromRoom(url, targetRoomId)
     );
-    const expectedEnI1 = gfm.redactCdnResources(
-      content.instrumentsSelection[0].en,
-      url => couldAccessUrlFromRoom(url, targetRoomId)
+    const expectedEnI1 = gfm.redactCdnResources(content.instrumentsSelection[0].en, url =>
+      couldAccessUrlFromRoom(url, targetRoomId)
     );
-    const expectedDeC1 = gfm.redactCdnResources(
-      content.customInstrumentsCache[0].de,
-      url => couldAccessUrlFromRoom(url, targetRoomId)
+    const expectedDeC1 = gfm.redactCdnResources(content.customInstrumentsCache[0].de, url =>
+      couldAccessUrlFromRoom(url, targetRoomId)
     );
 
     expect(redacted.instrumentsSelection[0].de).toBe(expectedDeI1);
@@ -161,7 +158,7 @@ describe('OrchestrationAssitantInfo', () => {
     };
 
     const resources = info.getCdnResources(content);
-    const extract = val => typeof val === 'string' ? gfm.extractCdnResources(val) : [];
+    const extract = val => (typeof val === 'string' ? gfm.extractCdnResources(val) : []);
     const seq = [
       ...extract(content.instrumentsSelection[0].de),
       ...extract(content.instrumentsSelection[0].en),

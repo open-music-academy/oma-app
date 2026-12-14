@@ -83,7 +83,7 @@ describe('user-service', () => {
   describe('findConfirmedActiveUserById', () => {
     let result;
 
-    describe('when userId doesn\'t match', () => {
+    describe("when userId doesn't match", () => {
       beforeEach(async () => {
         result = await sut.findConfirmedActiveUserById({ userId: 'unknown' });
       });
@@ -166,7 +166,7 @@ describe('user-service', () => {
   describe('findConfirmedActiveUserByEmailAndPassword', () => {
     let result;
 
-    describe('when email doesn\'t match', () => {
+    describe("when email doesn't match", () => {
       beforeEach(async () => {
         result = await sut.findConfirmedActiveUserByEmailAndPassword({ email: 'unknown', password });
       });
@@ -175,7 +175,7 @@ describe('user-service', () => {
       });
     });
 
-    describe('when password doesn\'t match', () => {
+    describe("when password doesn't match", () => {
       beforeEach(async () => {
         result = await sut.findConfirmedActiveUserByEmailAndPassword({ email: user.email, password: 'wrong!' });
       });
@@ -232,7 +232,11 @@ describe('user-service', () => {
           user.accountLockedOn = new Date();
           await updateTestUser(container, user);
           try {
-            result = await sut.findConfirmedActiveUserByEmailAndPassword({ email: user.email, password, throwIfLocked: false });
+            result = await sut.findConfirmedActiveUserByEmailAndPassword({
+              email: user.email,
+              password,
+              throwIfLocked: false
+            });
             thrownError = null;
           } catch (error) {
             result = null;
@@ -249,7 +253,11 @@ describe('user-service', () => {
           user.accountLockedOn = new Date();
           await updateTestUser(container, user);
           try {
-            result = await sut.findConfirmedActiveUserByEmailAndPassword({ email: user.email, password, throwIfLocked: true });
+            result = await sut.findConfirmedActiveUserByEmailAndPassword({
+              email: user.email,
+              password,
+              throwIfLocked: true
+            });
             thrownError = null;
           } catch (error) {
             result = null;
@@ -335,7 +343,15 @@ describe('user-service', () => {
       beforeEach(async () => {
         await db.users.updateOne(
           { _id: user._id },
-          { $set: { storage: { planId: 'some-other-plan-id', usedBytes: 250, reminders: [{ timestamp: new Date(), createdBy: executingUser._id }] } } }
+          {
+            $set: {
+              storage: {
+                planId: 'some-other-plan-id',
+                usedBytes: 250,
+                reminders: [{ timestamp: new Date(), createdBy: executingUser._id }]
+              }
+            }
+          }
         );
         result = await sut.updateUserStoragePlan(user._id, null);
       });
@@ -371,7 +387,15 @@ describe('user-service', () => {
       beforeEach(async () => {
         await db.users.updateOne(
           { _id: user._id },
-          { $set: { storage: { planId: 'some-other-plan-id', usedBytes: 0, reminders: [{ timestamp: new Date(), createdBy: executingUser._id }] } } }
+          {
+            $set: {
+              storage: {
+                planId: 'some-other-plan-id',
+                usedBytes: 0,
+                reminders: [{ timestamp: new Date(), createdBy: executingUser._id }]
+              }
+            }
+          }
         );
         result = await sut.addUserStorageReminder(user._id, executingUser);
       });
@@ -391,7 +415,9 @@ describe('user-service', () => {
 
     describe('when called with the ID of a non-existent user', () => {
       it('should throw a not found error', () => {
-        expect(() => sut.deleteAllUserStorageReminders('non-existent-user-id', storagePlan._id)).rejects.toThrowError(NotFound);
+        expect(() => sut.deleteAllUserStorageReminders('non-existent-user-id', storagePlan._id)).rejects.toThrowError(
+          NotFound
+        );
       });
     });
     describe('when called with the ID of a user that has no storage assigned yet', () => {
@@ -442,7 +468,10 @@ describe('user-service', () => {
       let favoriteUser;
 
       beforeEach(async () => {
-        const favoriteDocument = await createTestDocument(container, user, { title: 'Favorite document', createdBy: user._id });
+        const favoriteDocument = await createTestDocument(container, user, {
+          title: 'Favorite document',
+          createdBy: user._id
+        });
         favoriteDocumentMetadata = {
           _id: favoriteDocument._id,
           order: favoriteDocument.order,
@@ -460,8 +489,15 @@ describe('user-service', () => {
           contributors: favoriteDocument.contributors,
           publicContext: favoriteDocument.publicContext
         };
-        favoriteRoom = await createTestRoom(container, { name: 'Favorite room', ownedBy: user._id, createdBy: user._id });
-        favoriteUser = await createTestUser(container, { displayName: 'Favorite user', email: 'favorite-user@test.com' });
+        favoriteRoom = await createTestRoom(container, {
+          name: 'Favorite room',
+          ownedBy: user._id,
+          createdBy: user._id
+        });
+        favoriteUser = await createTestUser(container, {
+          displayName: 'Favorite user',
+          email: 'favorite-user@test.com'
+        });
 
         const favorites = [
           {
@@ -525,8 +561,10 @@ describe('user-service', () => {
       result = await sut.addFavorite({ type: FAVORITE_TYPE.document, id: '9c348ntxgnr9xyz', user: executingUser });
     });
 
-    it('should add a new entry to the user\'s favorite collection', () => {
-      expect(result.favorites).toStrictEqual([{ type: FAVORITE_TYPE.document, id: '9c348ntxgnr9xyz', setOn: expect.any(Date) }]);
+    it("should add a new entry to the user's favorite collection", () => {
+      expect(result.favorites).toStrictEqual([
+        { type: FAVORITE_TYPE.document, id: '9c348ntxgnr9xyz', setOn: expect.any(Date) }
+      ]);
     });
   });
 
@@ -534,20 +572,25 @@ describe('user-service', () => {
     let result;
 
     beforeEach(async () => {
-      await db.users.updateOne({ _id: executingUser._id }, {
-        $set: {
-          favorites: [
-            { type: FAVORITE_TYPE.room, id: '4827ztc1487xmnm', setOn: new Date() },
-            { type: FAVORITE_TYPE.document, id: 'm9vc9qmhc9qcwas', setOn: new Date() }
-          ]
+      await db.users.updateOne(
+        { _id: executingUser._id },
+        {
+          $set: {
+            favorites: [
+              { type: FAVORITE_TYPE.room, id: '4827ztc1487xmnm', setOn: new Date() },
+              { type: FAVORITE_TYPE.document, id: 'm9vc9qmhc9qcwas', setOn: new Date() }
+            ]
+          }
         }
-      });
+      );
 
       result = await sut.deleteFavorite({ type: FAVORITE_TYPE.document, id: 'm9vc9qmhc9qcwas', user: executingUser });
     });
 
-    it('should remove the matching entries from the user\'s favorite collection', () => {
-      expect(result.favorites).toStrictEqual([{ type: FAVORITE_TYPE.room, id: '4827ztc1487xmnm', setOn: expect.any(Date) }]);
+    it("should remove the matching entries from the user's favorite collection", () => {
+      expect(result.favorites).toStrictEqual([
+        { type: FAVORITE_TYPE.room, id: '4827ztc1487xmnm', setOn: expect.any(Date) }
+      ]);
     });
   });
 
@@ -581,22 +624,28 @@ describe('user-service', () => {
 
       beforeEach(async () => {
         createdDocument = await createTestDocument(container, user, { createdBy: user._id, title: 'Created document' });
-        await db.documents.updateOne({ _id: createdDocument._id }, {
-          $set: {
-            createdOn: new Date('2022-03-09T10:00:00.000Z'),
-            updatedOn: new Date('2022-03-09T10:00:00.000Z')
+        await db.documents.updateOne(
+          { _id: createdDocument._id },
+          {
+            $set: {
+              createdOn: new Date('2022-03-09T10:00:00.000Z'),
+              updatedOn: new Date('2022-03-09T10:00:00.000Z')
+            }
           }
-        });
+        );
 
         updatedDocument = await createTestDocument(container, otherUser, { title: 'Created document [other]' });
-        await db.documents.updateOne({ _id: updatedDocument._id }, {
-          $set: {
-            updatedBy: user._id,
-            title: 'Updated document',
-            createdOn: new Date('2022-03-09T10:00:00.000Z'),
-            updatedOn: new Date('2022-03-09T10:01:00.000Z')
+        await db.documents.updateOne(
+          { _id: updatedDocument._id },
+          {
+            $set: {
+              updatedBy: user._id,
+              title: 'Updated document',
+              createdOn: new Date('2022-03-09T10:00:00.000Z'),
+              updatedOn: new Date('2022-03-09T10:01:00.000Z')
+            }
           }
-        });
+        );
 
         createdRoom = await createTestRoom(container, {
           ownedBy: user._id,
@@ -606,14 +655,17 @@ describe('user-service', () => {
           updatedOn: new Date('2022-03-09T10:03:00.000Z'),
           members: [{ userId: otherUser._id, joinedOn: new Date('2022-03-09T10:04:00.000Z') }]
         });
-        await db.rooms.updateOne({ _id: createdRoom._id }, {
-          $set: {
-            updatedBy: user._id,
-            name: 'Updated room',
-            createdOn: new Date('2022-03-09T10:03:00.000Z'),
-            updatedOn: new Date('2022-03-09T10:05:00.000Z')
+        await db.rooms.updateOne(
+          { _id: createdRoom._id },
+          {
+            $set: {
+              updatedBy: user._id,
+              name: 'Updated room',
+              createdOn: new Date('2022-03-09T10:03:00.000Z'),
+              updatedOn: new Date('2022-03-09T10:05:00.000Z')
+            }
           }
-        });
+        );
 
         joinedRoom = await createTestRoom(container, {
           ownedBy: otherUser._id,
@@ -624,30 +676,39 @@ describe('user-service', () => {
           members: [{ userId: user._id, joinedOn: new Date('2022-03-09T10:07:00.000Z') }]
         });
 
-        favoriteRoom = await createTestRoom(container, { name: 'Created popular room [other]', ownedBy: otherUser._id, createdBy: otherUser._id });
-        favoriteDocument = await createTestDocument(container, otherUser, { title: 'Created popular document [other]' });
-        favoriteUser = await createTestUser(container, { displayName: 'Popular user', email: 'popular-user@test.com' });
-        await db.users.updateOne({ _id: user._id }, {
-          $set: {
-            favorites: [
-              {
-                type: FAVORITE_TYPE.room,
-                setOn: new Date('2022-03-09T10:11:00.000Z'),
-                id: favoriteRoom._id
-              },
-              {
-                type: FAVORITE_TYPE.document,
-                setOn: new Date('2022-03-09T10:13:00.000Z'),
-                id: favoriteDocument._id
-              },
-              {
-                type: FAVORITE_TYPE.user,
-                setOn: new Date('2022-03-09T10:15:00.000Z'),
-                id: favoriteUser._id
-              }
-            ]
-          }
+        favoriteRoom = await createTestRoom(container, {
+          name: 'Created popular room [other]',
+          ownedBy: otherUser._id,
+          createdBy: otherUser._id
         });
+        favoriteDocument = await createTestDocument(container, otherUser, {
+          title: 'Created popular document [other]'
+        });
+        favoriteUser = await createTestUser(container, { displayName: 'Popular user', email: 'popular-user@test.com' });
+        await db.users.updateOne(
+          { _id: user._id },
+          {
+            $set: {
+              favorites: [
+                {
+                  type: FAVORITE_TYPE.room,
+                  setOn: new Date('2022-03-09T10:11:00.000Z'),
+                  id: favoriteRoom._id
+                },
+                {
+                  type: FAVORITE_TYPE.document,
+                  setOn: new Date('2022-03-09T10:13:00.000Z'),
+                  id: favoriteDocument._id
+                },
+                {
+                  type: FAVORITE_TYPE.user,
+                  setOn: new Date('2022-03-09T10:15:00.000Z'),
+                  id: favoriteUser._id
+                }
+              ]
+            }
+          }
+        );
 
         allUserActivities = [
           {
@@ -746,24 +807,36 @@ describe('user-service', () => {
       });
     });
 
-    describe('when there are more \'document-created\' activities than the set limit', () => {
+    describe("when there are more 'document-created' activities than the set limit", () => {
       let latestCreatedDocument;
 
       beforeEach(async () => {
-        const firstCreatedDocument = await createTestDocument(container, user, { createdBy: user._id, title: 'Created document 1' });
-        await db.documents.updateOne({ _id: firstCreatedDocument._id }, {
-          $set: {
-            createdOn: new Date('2022-03-09T10:00:00.000Z'),
-            updatedOn: new Date('2022-03-09T10:00:00.000Z')
-          }
+        const firstCreatedDocument = await createTestDocument(container, user, {
+          createdBy: user._id,
+          title: 'Created document 1'
         });
-        latestCreatedDocument = await createTestDocument(container, user, { createdBy: user._id, title: 'Created document 2' });
-        await db.documents.updateOne({ _id: latestCreatedDocument._id }, {
-          $set: {
-            createdOn: new Date('2022-03-09T10:01:00.000Z'),
-            updatedOn: new Date('2022-03-09T10:01:00.000Z')
+        await db.documents.updateOne(
+          { _id: firstCreatedDocument._id },
+          {
+            $set: {
+              createdOn: new Date('2022-03-09T10:00:00.000Z'),
+              updatedOn: new Date('2022-03-09T10:00:00.000Z')
+            }
           }
+        );
+        latestCreatedDocument = await createTestDocument(container, user, {
+          createdBy: user._id,
+          title: 'Created document 2'
         });
+        await db.documents.updateOne(
+          { _id: latestCreatedDocument._id },
+          {
+            $set: {
+              createdOn: new Date('2022-03-09T10:01:00.000Z'),
+              updatedOn: new Date('2022-03-09T10:01:00.000Z')
+            }
+          }
+        );
 
         result = await sut.getActivities({ userId: user._id, limit: 1 });
       });
@@ -783,25 +856,31 @@ describe('user-service', () => {
       });
     });
 
-    describe('when there are more \'document-updated\' activities than the set limit', () => {
+    describe("when there are more 'document-updated' activities than the set limit", () => {
       let updatedDocument;
 
       beforeEach(async () => {
         updatedDocument = await createTestDocument(container, user, { createdBy: user._id, title: 'Created document' });
-        await db.documents.updateOne({ _id: updatedDocument._id }, {
-          $set: {
-            title: 'Document update 1',
-            createdOn: new Date('2022-03-09T10:00:00.000Z'),
-            updatedOn: new Date('2022-03-09T10:01:00.000Z')
+        await db.documents.updateOne(
+          { _id: updatedDocument._id },
+          {
+            $set: {
+              title: 'Document update 1',
+              createdOn: new Date('2022-03-09T10:00:00.000Z'),
+              updatedOn: new Date('2022-03-09T10:01:00.000Z')
+            }
           }
-        });
-        await db.documents.updateOne({ _id: updatedDocument._id }, {
-          $set: {
-            title: 'Document update 2',
-            createdOn: new Date('2022-03-09T10:00:00.000Z'),
-            updatedOn: new Date('2022-03-09T10:02:00.000Z')
+        );
+        await db.documents.updateOne(
+          { _id: updatedDocument._id },
+          {
+            $set: {
+              title: 'Document update 2',
+              createdOn: new Date('2022-03-09T10:00:00.000Z'),
+              updatedOn: new Date('2022-03-09T10:02:00.000Z')
+            }
           }
-        });
+        );
 
         result = await sut.getActivities({ userId: user._id, limit: 1 });
       });
@@ -821,7 +900,7 @@ describe('user-service', () => {
       });
     });
 
-    describe('when there are more \'room-created\' activities than the set limit', () => {
+    describe("when there are more 'room-created' activities than the set limit", () => {
       let latestCreatedRoom;
 
       beforeEach(async () => {
@@ -858,7 +937,7 @@ describe('user-service', () => {
       });
     });
 
-    describe('when there are more \'room-updated\' activities than the set limit', () => {
+    describe("when there are more 'room-updated' activities than the set limit", () => {
       let updatedRoom;
 
       beforeEach(async () => {
@@ -869,22 +948,28 @@ describe('user-service', () => {
           createdOn: new Date('2022-03-09T10:00:00.000Z'),
           updatedOn: new Date('2022-03-09T10:00:00.000Z')
         });
-        await db.rooms.updateOne({ _id: updatedRoom._id }, {
-          $set: {
-            updatedBy: user._id,
-            name: 'Room update 1',
-            createdOn: new Date('2022-03-09T10:00:00.000Z'),
-            updatedOn: new Date('2022-03-09T10:01:00.000Z')
+        await db.rooms.updateOne(
+          { _id: updatedRoom._id },
+          {
+            $set: {
+              updatedBy: user._id,
+              name: 'Room update 1',
+              createdOn: new Date('2022-03-09T10:00:00.000Z'),
+              updatedOn: new Date('2022-03-09T10:01:00.000Z')
+            }
           }
-        });
-        await db.rooms.updateOne({ _id: updatedRoom._id }, {
-          $set: {
-            updatedBy: user._id,
-            name: 'Room update 2',
-            createdOn: new Date('2022-03-09T10:00:00.000Z'),
-            updatedOn: new Date('2022-03-09T10:02:00.000Z')
+        );
+        await db.rooms.updateOne(
+          { _id: updatedRoom._id },
+          {
+            $set: {
+              updatedBy: user._id,
+              name: 'Room update 2',
+              createdOn: new Date('2022-03-09T10:00:00.000Z'),
+              updatedOn: new Date('2022-03-09T10:02:00.000Z')
+            }
           }
-        });
+        );
 
         result = await sut.getActivities({ userId: user._id, limit: 1 });
       });
@@ -904,7 +989,7 @@ describe('user-service', () => {
       });
     });
 
-    describe('when there are more \'room-joined\' activities than the set limit', () => {
+    describe("when there are more 'room-joined' activities than the set limit", () => {
       let latestJoinedRoom;
 
       beforeEach(async () => {
@@ -943,34 +1028,41 @@ describe('user-service', () => {
       });
     });
 
-    describe('when there are more \'marked-as-favorite\' activities than the set limit', () => {
+    describe("when there are more 'marked-as-favorite' activities than the set limit", () => {
       let latestFavorite;
 
       beforeEach(async () => {
-        const favorite1 = await createTestRoom(container, { name: 'Favorite 1', ownedBy: otherUser._id, createdBy: otherUser._id });
+        const favorite1 = await createTestRoom(container, {
+          name: 'Favorite 1',
+          ownedBy: otherUser._id,
+          createdBy: otherUser._id
+        });
         const favorite2 = await createTestDocument(container, otherUser, { title: 'Favorite 2' });
         latestFavorite = await createTestDocument(container, otherUser, { title: 'Favorite 3' });
-        await db.users.updateOne({ _id: user._id }, {
-          $set: {
-            favorites: [
-              {
-                type: FAVORITE_TYPE.room,
-                setOn: new Date('2022-03-09T10:01:00.000Z'),
-                id: favorite1._id
-              },
-              {
-                type: FAVORITE_TYPE.document,
-                setOn: new Date('2022-03-09T10:02:00.000Z'),
-                id: favorite2._id
-              },
-              {
-                type: FAVORITE_TYPE.document,
-                setOn: new Date('2022-03-09T10:03:00.000Z'),
-                id: latestFavorite._id
-              }
-            ]
+        await db.users.updateOne(
+          { _id: user._id },
+          {
+            $set: {
+              favorites: [
+                {
+                  type: FAVORITE_TYPE.room,
+                  setOn: new Date('2022-03-09T10:01:00.000Z'),
+                  id: favorite1._id
+                },
+                {
+                  type: FAVORITE_TYPE.document,
+                  setOn: new Date('2022-03-09T10:02:00.000Z'),
+                  id: favorite2._id
+                },
+                {
+                  type: FAVORITE_TYPE.document,
+                  setOn: new Date('2022-03-09T10:03:00.000Z'),
+                  id: latestFavorite._id
+                }
+              ]
+            }
           }
-        });
+        );
 
         result = await sut.getActivities({ userId: user._id, limit: 1 });
       });
@@ -1038,5 +1130,4 @@ describe('user-service', () => {
       });
     });
   });
-
 });

@@ -41,11 +41,13 @@ const mapToUploadItems = (t, uiLocale, uploadQueue) => {
 };
 
 const processFilesBeforeUpload = ({ items, optimizeImages }) => {
-  return Promise.all(items.map(item =>
-    item.status === FILE_UPLOAD_STATUS.failedValidation
-      ? item.file
-      : processFileBeforeUpload({ file: item.file, optimizeImages })
-  ));
+  return Promise.all(
+    items.map(item =>
+      item.status === FILE_UPLOAD_STATUS.failedValidation
+        ? item.file
+        : processFileBeforeUpload({ file: item.file, optimizeImages })
+    )
+  );
 };
 
 function RoomMediaUploadScreen({
@@ -88,66 +90,73 @@ function RoomMediaUploadScreen({
     }
   }, [currentStage, previewedFileIndex, uploadItems, onFileClick]);
 
-  const ensureCanUpload = useCallback(file => {
-    const maxBytes = roomMediaContext?.singleRoomMediaOverview.storagePlan?.maxBytes || 0;
-    const usedBytes = roomMediaContext?.singleRoomMediaOverview.usedBytes || 0;
-    const availableBytes = Math.max(0, maxBytes - usedBytes);
+  const ensureCanUpload = useCallback(
+    file => {
+      const maxBytes = roomMediaContext?.singleRoomMediaOverview.storagePlan?.maxBytes || 0;
+      const usedBytes = roomMediaContext?.singleRoomMediaOverview.usedBytes || 0;
+      const availableBytes = Math.max(0, maxBytes - usedBytes);
 
-    if (file.size > availableBytes) {
-      throw new Error(t('insufficientPrivateStorge'));
-    }
-  }, [t, roomMediaContext]);
+      if (file.size > availableBytes) {
+        throw new Error(t('insufficientPrivateStorge'));
+      }
+    },
+    [t, roomMediaContext]
+  );
 
-  const doUpload = useCallback(async itemsToUpload => {
-    const allItemsFailedValidation = itemsToUpload.every(item => item.status === FILE_UPLOAD_STATUS.failedValidation);
-    if (allItemsFailedValidation) {
-      return;
-    }
+  const doUpload = useCallback(
+    async itemsToUpload => {
+      const allItemsFailedValidation = itemsToUpload.every(item => item.status === FILE_UPLOAD_STATUS.failedValidation);
+      if (allItemsFailedValidation) {
+        return;
+      }
 
-    const processedFiles = await processFilesBeforeUpload({ items: itemsToUpload, optimizeImages });
+      const processedFiles = await processFilesBeforeUpload({ items: itemsToUpload, optimizeImages });
 
-    for (let i = 0; i < itemsToUpload.length; i += 1) {
-      const isValidItem = itemsToUpload[i].status !== FILE_UPLOAD_STATUS.failedValidation;
+      for (let i = 0; i < itemsToUpload.length; i += 1) {
+        const isValidItem = itemsToUpload[i].status !== FILE_UPLOAD_STATUS.failedValidation;
 
-      if (isValidItem) {
-        const file = processedFiles[i];
-        const currentItem = { ...itemsToUpload[i], file, status: FILE_UPLOAD_STATUS.uploading };
+        if (isValidItem) {
+          const file = processedFiles[i];
+          const currentItem = { ...itemsToUpload[i], file, status: FILE_UPLOAD_STATUS.uploading };
 
-        setUploadItems(prevItems => replaceItemAt(prevItems, currentItem, i));
+          setUploadItems(prevItems => replaceItemAt(prevItems, currentItem, i));
 
-        let updatedItem;
-        try {
-          ensureCanUpload(file);
-          const { storagePlan, usedBytes, roomStorage, createdRoomMediaItemId } = await roomApiClient.postRoomMedia({ roomId, file });
+          let updatedItem;
+          try {
+            ensureCanUpload(file);
+            const { storagePlan, usedBytes, roomStorage, createdRoomMediaItemId } = await roomApiClient.postRoomMedia({
+              roomId,
+              file
+            });
 
-          updatedItem = {
-            ...currentItem,
-            status: FILE_UPLOAD_STATUS.succeededUpload,
-            createdRoomMediaItem: roomStorage.roomMediaItems.find(item => item._id === createdRoomMediaItemId) || null
-          };
+            updatedItem = {
+              ...currentItem,
+              status: FILE_UPLOAD_STATUS.succeededUpload,
+              createdRoomMediaItem: roomStorage.roomMediaItems.find(item => item._id === createdRoomMediaItemId) || null
+            };
 
-          setRoomMediaContext(oldContext => (
-            {
+            setRoomMediaContext(oldContext => ({
               ...oldContext,
               singleRoomMediaOverview: {
                 storagePlan,
                 usedBytes,
                 roomStorage
               }
-            }
-          ));
-        } catch (error) {
-          updatedItem = {
-            ...currentItem,
-            status: FILE_UPLOAD_STATUS.failedUpload,
-            errorMessage: error.message
-          };
-        }
+            }));
+          } catch (error) {
+            updatedItem = {
+              ...currentItem,
+              status: FILE_UPLOAD_STATUS.failedUpload,
+              errorMessage: error.message
+            };
+          }
 
-        setUploadItems(prevItems => replaceItemAt(prevItems, updatedItem, i));
+          setUploadItems(prevItems => replaceItemAt(prevItems, updatedItem, i));
+        }
       }
-    }
-  }, [roomId, roomApiClient, ensureCanUpload, setRoomMediaContext, optimizeImages]);
+    },
+    [roomId, roomApiClient, ensureCanUpload, setRoomMediaContext, optimizeImages]
+  );
 
   const handleStartUploadClick = async () => {
     setCurrentStage(STAGE.uploading);
@@ -191,17 +200,15 @@ function RoomMediaUploadScreen({
       <div className="u-resource-selector-screen-content">
         <div className="RoomMediaUploadScreen">
           {!!roomMediaContext && (
-            <div className="RoomMediaUploadScreen-usedStorage" >
+            <div className="RoomMediaUploadScreen-usedStorage">
               <UsedStorage
                 usedBytes={roomMediaContext.singleRoomMediaOverview.usedBytes}
                 maxBytes={roomMediaContext.singleRoomMediaOverview.storagePlan?.maxBytes || 0}
                 showLabel
-                />
+              />
             </div>
           )}
-          <div className="RoomMediaUploadScreen-uploadStageHeadline">
-            {getUploadStageHeadline()}
-          </div>
+          <div className="RoomMediaUploadScreen-uploadStageHeadline">{getUploadStageHeadline()}</div>
           <FilesUploadViewer
             items={uploadItems}
             canEdit={currentStage === STAGE.uploadNotStarted}
@@ -209,7 +216,7 @@ function RoomMediaUploadScreen({
             showInvalidItems={currentStage === STAGE.uploadNotStarted}
             onItemClick={handleUploadViewerItemClick}
             onEditItemClick={handleUploadViewerEditItemClick}
-            />
+          />
         </div>
       </div>
       <div>
@@ -219,42 +226,50 @@ function RoomMediaUploadScreen({
               checked={optimizeImages}
               onChange={handleImageOptimizationChange}
               disabled={currentStage === STAGE.uploading}
-              >
+            >
               {t('common:optimizeImages')}
             </Checkbox>
           )}
         </div>
-        <div className={canGoBack ? 'u-resource-selector-screen-footer' : 'u-resource-selector-screen-footer-right-aligned'}>
+        <div
+          className={
+            canGoBack ? 'u-resource-selector-screen-footer' : 'u-resource-selector-screen-footer-right-aligned'
+          }
+        >
           {!!canGoBack && (
-          <Button onClick={onBackClick} icon={<ArrowLeftOutlined />} disabled={currentStage === STAGE.uploading}>{t('common:back')}</Button>
+            <Button onClick={onBackClick} icon={<ArrowLeftOutlined />} disabled={currentStage === STAGE.uploading}>
+              {t('common:back')}
+            </Button>
           )}
           <div className="u-resource-selector-screen-footer-buttons">
             {(currentStage !== STAGE.uploadFinished || !!canSelectFilesAfterUpload) && (
-            <Button
-              onClick={onCancelClick}
-              disabled={currentStage === STAGE.uploading}
-              >{t('common:cancel')}
-            </Button>
+              <Button onClick={onCancelClick} disabled={currentStage === STAGE.uploading}>
+                {t('common:cancel')}
+              </Button>
             )}
             {(currentStage === STAGE.uploadNotStarted || currentStage === STAGE.uploading) && (
-            <Button
-              type="primary"
-              onClick={handleStartUploadClick}
-              disabled={uploadItems.every(item => !!item.errorMessage)}
-              loading={currentStage === STAGE.uploading}
-              >{t('startUpload')}
-            </Button>
+              <Button
+                type="primary"
+                onClick={handleStartUploadClick}
+                disabled={uploadItems.every(item => !!item.errorMessage)}
+                loading={currentStage === STAGE.uploading}
+              >
+                {t('startUpload')}
+              </Button>
             )}
             {currentStage === STAGE.uploadFinished && !!canSelectFilesAfterUpload && (
-            <Button
-              type="primary"
-              onClick={handleSelectButtonClick}
-              disabled={uploadItems[previewedFileIndex]?.status !== FILE_UPLOAD_STATUS.succeededUpload}
-              >{t('common:select')}
-            </Button>
+              <Button
+                type="primary"
+                onClick={handleSelectButtonClick}
+                disabled={uploadItems[previewedFileIndex]?.status !== FILE_UPLOAD_STATUS.succeededUpload}
+              >
+                {t('common:select')}
+              </Button>
             )}
             {currentStage === STAGE.uploadFinished && !canSelectFilesAfterUpload && (
-            <Button type="primary" onClick={onOkClick}>{t('common:ok')}</Button>
+              <Button type="primary" onClick={onOkClick}>
+                {t('common:ok')}
+              </Button>
             )}
           </div>
         </div>
@@ -266,10 +281,12 @@ function RoomMediaUploadScreen({
 RoomMediaUploadScreen.propTypes = {
   canGoBack: PropTypes.bool,
   canSelectFilesAfterUpload: PropTypes.bool,
-  uploadQueue: PropTypes.arrayOf(PropTypes.shape({
-    file: PropTypes.object.isRequired,
-    isPristine: PropTypes.bool.isRequired
-  })).isRequired,
+  uploadQueue: PropTypes.arrayOf(
+    PropTypes.shape({
+      file: PropTypes.object.isRequired,
+      isPristine: PropTypes.bool.isRequired
+    })
+  ).isRequired,
   previewedFileIndex: PropTypes.number.isRequired,
   onOkClick: PropTypes.func,
   onBackClick: PropTypes.func,

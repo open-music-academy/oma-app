@@ -12,7 +12,12 @@ const task = tasks[taskName];
 
 if (typeof task !== 'function') {
   console.error(taskName ? `Unknown task: ${taskName}` : 'Usage: node dev-tools/run.js <task> [--args]');
-  console.error(`Tasks: ${Object.keys(tasks).filter(name => typeof tasks[name] === 'function').sort().join(', ')}`);
+  console.error(
+    `Tasks: ${Object.keys(tasks)
+      .filter(name => typeof tasks[name] === 'function')
+      .sort()
+      .join(', ')}`
+  );
   process.exit(1);
 }
 

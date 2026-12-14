@@ -1,4 +1,3 @@
-
 import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
@@ -22,9 +21,7 @@ export function FlipCardFace({ content, color, faceType, locked, hidden, highlig
 
   return (
     <div className={classes} style={faceStyle}>
-      <div className="FlipCard-faceContent">
-        {content}
-      </div>
+      <div className="FlipCard-faceContent">{content}</div>
       {/* Ensures card face is not revealed in browser print or screenshot tools */}
       {!!hidden && <div className="FlipCard-hiddenOverlay" />}
     </div>
@@ -38,17 +35,26 @@ function FlipCard({ flipped, frontContent, frontColor, backContent, backColor, o
     }
   };
 
-  const contentClasses = classNames(
-    'FlipCard-content',
-    { 'is-flipped': flipped },
-    { 'is-highlighted': highlighted }
-  );
+  const contentClasses = classNames('FlipCard-content', { 'is-flipped': flipped }, { 'is-highlighted': highlighted });
 
   return (
     <div className="FlipCard" onClick={handleClick}>
       <div className={contentClasses}>
-        <FlipCardFace content={backContent} color={backColor} locked={locked} hidden={flipped} faceType={FACE_TYPE.back} />
-        <FlipCardFace content={frontContent} color={frontColor} locked={locked} hidden={!flipped} highlighted={highlighted} faceType={FACE_TYPE.front} />
+        <FlipCardFace
+          content={backContent}
+          color={backColor}
+          locked={locked}
+          hidden={flipped}
+          faceType={FACE_TYPE.back}
+        />
+        <FlipCardFace
+          content={frontContent}
+          color={frontColor}
+          locked={locked}
+          hidden={!flipped}
+          highlighted={highlighted}
+          faceType={FACE_TYPE.front}
+        />
       </div>
     </div>
   );

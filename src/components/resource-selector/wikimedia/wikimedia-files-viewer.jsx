@@ -58,7 +58,11 @@ function WikimediaFilesViewer({
     return (
       <div className={classes} key={file.url}>
         <Tooltip title={file.name} placement="bottom">
-          <a className="WikimediaFilesViewer-file" onClick={() => onFileClick(file)} onDoubleClick={() => onFileDoubleClick(file)}>
+          <a
+            className="WikimediaFilesViewer-file"
+            onClick={() => onFileClick(file)}
+            onDoubleClick={() => onFileDoubleClick(file)}
+          >
             <div className="WikimediaFilesViewer-fileDisplay">
               <img className="WikimediaFilesViewer-fileDisplayImage" src={file.thumbnailUrl} />
             </div>
@@ -73,13 +77,13 @@ function WikimediaFilesViewer({
               intent={ACTION_BUTTON_INTENT.default}
               onClick={event => handleOpenWikimediaPageClick(event, file)}
               overlay
-              />
+            />
             <ActionButton
               title={t('common:preview')}
               icon={<PreviewIcon />}
               onClick={event => handlePreviewClick(event, file)}
               overlay
-              />
+            />
           </ActionButtonGroup>
         </div>
       </div>
@@ -116,7 +120,7 @@ function WikimediaFilesViewer({
             icon={<SearchOutlined />}
             title={t('common:searchResultEmptyStateTitle', { text: searchTerm })}
             subtitle={t('common:searchOrFilterResultEmptyStateSubtitle')}
-            />
+          />
         </div>
       )}
       {!showSearchResultEmptyState && (

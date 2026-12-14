@@ -86,31 +86,54 @@ class EarTrainingInfo {
     const schema = joi.object({
       title: joi.string().allow('').required(),
       width: joi.number().min(0).max(100).required(),
-      tests: joi.array().items(joi.object({
-        key: joi.string().required(),
-        testMode: joi.string().valid(...Object.values(TEST_MODE)).required(),
-        questionImage: joi.object({
-          sourceUrl: joi.string().allow('').required(),
-          copyrightNotice: joi.string().allow('').required()
-        }).required(),
-        answerImage: joi.object({
-          sourceUrl: joi.string().allow('').required(),
-          copyrightNotice: joi.string().allow('').required()
-        }).required(),
-        questionAbcCode: joi.string().allow('').required(),
-        answerAbcCode: joi.string().allow('').required(),
-        soundMode: joi.string().valid(...Object.values(SOUND_MODE)).required(),
-        sourceSound: joi.object({
-          sourceUrl: joi.string().allow('').required(),
-          copyrightNotice: joi.string().allow('').required(),
-          playbackRange: joi.array().items(joi.number().min(0).max(1)).required(),
-          initialVolume: joi.number().min(0).max(1).required()
-        }).required(),
-        abcMidiSound: joi.object({
-          initialVolume: joi.number().min(0).max(1).required()
-        }).required()
-      })).unique('key').required(),
-      testsOrder: joi.string().valid(...Object.values(TESTS_ORDER)).required()
+      tests: joi
+        .array()
+        .items(
+          joi.object({
+            key: joi.string().required(),
+            testMode: joi
+              .string()
+              .valid(...Object.values(TEST_MODE))
+              .required(),
+            questionImage: joi
+              .object({
+                sourceUrl: joi.string().allow('').required(),
+                copyrightNotice: joi.string().allow('').required()
+              })
+              .required(),
+            answerImage: joi
+              .object({
+                sourceUrl: joi.string().allow('').required(),
+                copyrightNotice: joi.string().allow('').required()
+              })
+              .required(),
+            questionAbcCode: joi.string().allow('').required(),
+            answerAbcCode: joi.string().allow('').required(),
+            soundMode: joi
+              .string()
+              .valid(...Object.values(SOUND_MODE))
+              .required(),
+            sourceSound: joi
+              .object({
+                sourceUrl: joi.string().allow('').required(),
+                copyrightNotice: joi.string().allow('').required(),
+                playbackRange: joi.array().items(joi.number().min(0).max(1)).required(),
+                initialVolume: joi.number().min(0).max(1).required()
+              })
+              .required(),
+            abcMidiSound: joi
+              .object({
+                initialVolume: joi.number().min(0).max(1).required()
+              })
+              .required()
+          })
+        )
+        .unique('key')
+        .required(),
+      testsOrder: joi
+        .string()
+        .valid(...Object.values(TESTS_ORDER))
+        .required()
     });
 
     joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
@@ -123,23 +146,19 @@ class EarTrainingInfo {
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
 
-    redactedContent.title = this.gfm.redactCdnResources(
-      redactedContent.title,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.title = this.gfm.redactCdnResources(redactedContent.title, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
     for (const test of redactedContent.tests) {
-      test.sourceSound.copyrightNotice = this.gfm.redactCdnResources(
-        test.sourceSound.copyrightNotice,
-        url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+      test.sourceSound.copyrightNotice = this.gfm.redactCdnResources(test.sourceSound.copyrightNotice, url =>
+        couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
       );
-      test.questionImage.copyrightNotice = this.gfm.redactCdnResources(
-        test.questionImage.copyrightNotice,
-        url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+      test.questionImage.copyrightNotice = this.gfm.redactCdnResources(test.questionImage.copyrightNotice, url =>
+        couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
       );
-      test.answerImage.copyrightNotice = this.gfm.redactCdnResources(
-        test.answerImage.copyrightNotice,
-        url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+      test.answerImage.copyrightNotice = this.gfm.redactCdnResources(test.answerImage.copyrightNotice, url =>
+        couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
       );
 
       if (!couldAccessUrlFromRoom(test.sourceSound.sourceUrl, targetRoomId)) {

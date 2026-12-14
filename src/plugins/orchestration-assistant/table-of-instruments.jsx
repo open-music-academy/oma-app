@@ -5,12 +5,7 @@ import React, { useState, useRef } from 'react';
 import OrchestrationUtilities from './orchestration-utilities.jsx';
 import InstrumentTemplate from './components/instrument-template.jsx';
 
-export default function TableOfInstruments({ 
-  from, 
-  to, 
-  selection
-}) {
-  
+export default function TableOfInstruments({ from, to, selection }) {
   const noteArr = notesFactory(from, to);
 
   const columnCount = noteArr.length + 1; // +1 for clef column
@@ -44,7 +39,7 @@ export default function TableOfInstruments({
 
   const getToneNameGrid = () => {
     return (
-      <div className='toneName-grid lightGray' style={gridStyle}>
+      <div className="toneName-grid lightGray" style={gridStyle}>
         <div style={{ marginBottom: '12px' }}>&nbsp;</div>
         {OrchestrationUtilities.getToneNames(from, to).map((tn, index) => (
           <div key={index}>{tn}</div>
@@ -56,11 +51,11 @@ export default function TableOfInstruments({
   const getInstrument = (instrument, index) => {
     return (
       <React.Fragment>
-        { instrument.before ? getToneNameGrid() : null }
+        {instrument.before ? getToneNameGrid() : null}
         <div key={instrument.id} className="orchester-grid" style={gridStyle}>
           <InstrumentTemplate from={from} to={to} instrument={instrument} row={index} />
         </div>
-        { instrument.after ? getToneNameGrid() : null }
+        {instrument.after ? getToneNameGrid() : null}
       </React.Fragment>
     );
   };
@@ -79,52 +74,44 @@ export default function TableOfInstruments({
         ))}
       </div>
       {/* create octave marker  */}
-      <div className='octave-line' style={gridStyle}>
-        {isVisible 
-          ? (
-            <div 
-              className='octave-line-marker' 
-              style={{ gridColumn: OrchestrationUtilities.getOctaveLineFractions(name, from, to) }} 
-              />
-          )
-          : null}
+      <div className="octave-line" style={gridStyle}>
+        {isVisible ? (
+          <div
+            className="octave-line-marker"
+            style={{ gridColumn: OrchestrationUtilities.getOctaveLineFractions(name, from, to) }}
+          />
+        ) : null}
       </div>
       {/* create octave info container */}
-      {isVisible
-        ? (
-          <div className="octave-info-container">
-            <div className='oc-close' onClick={() => onOctaveInfoClick(name)}>x</div>
-            {visibleOctave !== null && OrchestrationUtilities.getInfo(name, visibleOctave)}
+      {isVisible ? (
+        <div className="octave-info-container">
+          <div className="oc-close" onClick={() => onOctaveInfoClick(name)}>
+            x
           </div>
-        )
-        : null}
+          {visibleOctave !== null && OrchestrationUtilities.getInfo(name, visibleOctave)}
+        </div>
+      ) : null}
       {/* create instruments and tone names  */}
       <div className="instrument-wrapper">
-        { getToneNameGrid() }
-        {          
-          selection.map((instrument, index) => {
-            return OrchestrationUtilities.rangeTestforVisibility(from, to, instrument.begin, instrument.end)
-              ? (
-                <React.Fragment key={index}>
-                  { getInstrument(instrument, index) }
-                </React.Fragment>
-              )
-              : null;
-          })
-        }
+        {getToneNameGrid()}
+        {selection.map((instrument, index) => {
+          return OrchestrationUtilities.rangeTestforVisibility(from, to, instrument.begin, instrument.end) ? (
+            <React.Fragment key={index}>{getInstrument(instrument, index)}</React.Fragment>
+          ) : null;
+        })}
       </div>
     </React.Fragment>
   );
-} 
+}
 
 TableOfInstruments.propTypes = {
   from: PropTypes.number,
   to: PropTypes.number,
-  selection: PropTypes.array,
+  selection: PropTypes.array
 };
 
 TableOfInstruments.defaultProps = {
   from: 1,
   to: 50,
-  selection: [],
+  selection: []
 };

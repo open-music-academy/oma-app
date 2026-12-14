@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 import { EXERCISE_TYPES } from './constants.js';
 
 const getStyle = (keyMidiValue, midiValueSequence, colors, answerMidiValueSequence, exerciseType, canShowSolution) => {
-
   if (!midiValueSequence) {
     return null;
   }
@@ -43,15 +42,16 @@ const getStyle = (keyMidiValue, midiValueSequence, colors, answerMidiValueSequen
 };
 
 export function KeyWhite(props) {
-
-  const { index,
+  const {
+    index,
     colors,
     midiValue,
     exerciseType,
     canShowSolution,
     midiValueSequence,
     updateKeyRangeSelection,
-    answerMidiValueSequence } = props;
+    answerMidiValueSequence
+  } = props;
 
   return (
     <div
@@ -61,20 +61,21 @@ export function KeyWhite(props) {
       data-default-color={colors.whiteKey}
       data-index={index}
       style={getStyle(midiValue, midiValueSequence, colors, answerMidiValueSequence, exerciseType, canShowSolution)}
-      />
+    />
   );
 }
 
 export function KeyWhiteWithBlack(props) {
-
-  const { index,
+  const {
+    index,
     colors,
     midiValue,
     exerciseType,
     midiValueSequence,
     canShowSolution,
     updateKeyRangeSelection,
-    answerMidiValueSequence } = props;
+    answerMidiValueSequence
+  } = props;
 
   return (
     <div
@@ -84,13 +85,20 @@ export function KeyWhiteWithBlack(props) {
       data-default-color={colors.whiteKey}
       data-index={index}
       style={getStyle(midiValue, midiValueSequence, colors, answerMidiValueSequence, exerciseType, canShowSolution)}
-      >
+    >
       <div
         className="Piano-key Piano-keyBlack"
         data-midi-value={midiValue + 1}
         data-default-color={colors.blackKey}
-        style={getStyle(midiValue + 1, midiValueSequence, colors, answerMidiValueSequence, exerciseType, canShowSolution)}
-        />
+        style={getStyle(
+          midiValue + 1,
+          midiValueSequence,
+          colors,
+          answerMidiValueSequence,
+          exerciseType,
+          canShowSolution
+        )}
+      />
     </div>
   );
 }

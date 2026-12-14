@@ -146,5 +146,4 @@ describe('educandu-2022-07-29-01-use-percentages-in-interactive-media-plugin', (
       expect(modifiedInput).toStrictEqual(expectedResult);
     });
   });
-
 });

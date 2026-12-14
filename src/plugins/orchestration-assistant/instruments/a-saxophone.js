@@ -1,6 +1,6 @@
 import colors from '../colors.js';
 
-const altosaxophone = { 
+const altosaxophone = {
   id: 'oap-default-altosaxophone',
   name: 'altosaxophone',
   begin: 17,
@@ -58,7 +58,6 @@ The alto saxophone is part of the saxophone family, which includes:
 - D. Milhaud, *Suite Scaramouche*  
 - M. Mussorgsky / M. Ravel, *Pictures at an Exhibition*, orchestrated version, 2nd movement: *Il Vecchio Castello* (alto saxophone)  
 - A. K. Glazunov, *Concerto for Alto Saxophone in E♭ major*, Op. 109`
-
 };
 
 export default altosaxophone;

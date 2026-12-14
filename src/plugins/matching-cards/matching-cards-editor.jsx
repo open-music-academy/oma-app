@@ -32,7 +32,7 @@ function MatchingCardsEditor({ content, onContentChanged }) {
         className="MatchingCardsEditor-tileButton"
         type={selectedTilesPairIndex === index ? 'primary' : 'default'}
         onClick={() => setSelectedTilesPairIndex(index)}
-        >
+      >
         {index + 1}
       </Button>
     );
@@ -87,7 +87,7 @@ function MatchingCardsEditor({ content, onContentChanged }) {
         onTextChange={event => handleTileTextChange(event, tileIndex)}
         onSourceUrlChange={value => handleTileSourceUrlChange(value, tileIndex)}
         onPlaybackRangeChange={value => handleTilePlaybackRangeChange(value, tileIndex)}
-        />
+      />
     );
   };
 
@@ -111,7 +111,7 @@ function MatchingCardsEditor({ content, onContentChanged }) {
           className="ImageEditor-widthInput"
           label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
           {...FORM_ITEM_LAYOUT}
-          >
+        >
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </FormItem>
         <FormItem label={t('tilePairs')} {...FORM_ITEM_LAYOUT}>
@@ -133,27 +133,27 @@ function MatchingCardsEditor({ content, onContentChanged }) {
         <div className="MatchingCardsEditor-previewTile">
           <div className="MatchingCardsEditor-previewTileFace">
             <FlipCardFace
-              content={(
+              content={
                 <MatchingCardsTileDisplay
                   text={tilePairs[selectedTilesPairIndex][0].text}
                   sourceUrl={tilePairs[selectedTilesPairIndex][0].sourceUrl}
                   playbackRange={tilePairs[selectedTilesPairIndex][0].playbackRange}
-                  />
-              )}
-              />
+                />
+              }
+            />
           </div>
         </div>
         <div className="MatchingCardsEditor-previewTile">
           <div className="MatchingCardsEditor-previewTileFace">
             <FlipCardFace
-              content={(
+              content={
                 <MatchingCardsTileDisplay
                   text={tilePairs[selectedTilesPairIndex][1].text}
                   sourceUrl={tilePairs[selectedTilesPairIndex][1].sourceUrl}
                   playbackRange={tilePairs[selectedTilesPairIndex][1].playbackRange}
-                  />
-              )}
-              />
+                />
+              }
+            />
           </div>
         </div>
         <div className="MatchingCardsEditor-previewTile MatchingCardsEditor-previewTile--empty" />
@@ -167,4 +167,3 @@ MatchingCardsEditor.propTypes = {
 };
 
 export default MatchingCardsEditor;
-

@@ -3,7 +3,17 @@ import PropTypes from 'prop-types';
 import { useDebouncedCallback } from '../ui/hooks.js';
 import React, { useEffect, useRef, useState } from 'react';
 
-function DebouncedInput({ apiRef, timeLimit, elementType: Component, value, onChange, onBlur, onSearch, onPressEnter, ...props }) {
+function DebouncedInput({
+  apiRef,
+  timeLimit,
+  elementType: Component,
+  value,
+  onChange,
+  onBlur,
+  onSearch,
+  onPressEnter,
+  ...props
+}) {
   const actualValueRef = useRef(null);
   const [actualValue, setActualValue] = useState(value);
   const debouncedOnChange = useDebouncedCallback(onChange, timeLimit);

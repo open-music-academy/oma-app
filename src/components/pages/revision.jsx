@@ -27,7 +27,7 @@ function Revision({ initialState }) {
   const { revision } = initialState;
 
   return (
-    <PageTemplate >
+    <PageTemplate>
       <div className="RevisionPage">
         <SectionsDisplay sections={revision.sections} />
         <CreditsFooter revision={revision} />

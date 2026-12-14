@@ -3,7 +3,13 @@ import EventStore from '../stores/event-store.js';
 import DocumentCommentService from './document-comment-service.js';
 import DocumentCommentStore from '../stores/document-comment-store.js';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { destroyTestEnvironment, setupTestEnvironment, pruneTestEnvironment, createTestUser, createTestDocument } from '../test-helper.js';
+import {
+  destroyTestEnvironment,
+  setupTestEnvironment,
+  pruneTestEnvironment,
+  createTestUser,
+  createTestDocument
+} from '../test-helper.js';
 
 describe('document-comment-service', () => {
   let sut;
@@ -124,7 +130,11 @@ describe('document-comment-service', () => {
         silentCreation: true
       });
 
-      await sut.updateDocumentCommentsTopic({ documentId: document._id, oldTopic: 'comment-topic', newTopic: 'new-comment-topic' });
+      await sut.updateDocumentCommentsTopic({
+        documentId: document._id,
+        oldTopic: 'comment-topic',
+        newTopic: 'new-comment-topic'
+      });
       comments = await Promise.all([
         documentCommentStore.getDocumentCommentById(comment1._id),
         documentCommentStore.getDocumentCommentById(comment2._id),
@@ -175,5 +185,4 @@ describe('document-comment-service', () => {
       });
     });
   });
-
 });

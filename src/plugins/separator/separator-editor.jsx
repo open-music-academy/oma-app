@@ -56,10 +56,7 @@ function SeparatorEditor({ content, onContentChanged }) {
             <RadioButton value={COLOR_INTENSITY.dark}>{t('colorIntensity_dark')}</RadioButton>
           </RadioGroup>
         </FormItem>
-        <FormItem
-          label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </FormItem>
       </Form>

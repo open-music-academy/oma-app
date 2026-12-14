@@ -10,12 +10,7 @@ function FilterInput({ placeholder, ...props }) {
   const componentProps = { ...props };
 
   return (
-    <Input
-      {...componentProps}
-      allowClear
-      prefix={<FilterIcon />}
-      placeholder={placeholder || t('common:filter')}
-      />
+    <Input {...componentProps} allowClear prefix={<FilterIcon />} placeholder={placeholder || t('common:filter')} />
   );
 }
 

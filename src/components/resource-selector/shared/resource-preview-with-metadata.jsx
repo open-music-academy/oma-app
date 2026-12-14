@@ -22,19 +22,17 @@ function ResourcePreviewWithMetadata({ urlOrFile, size, showName, showUrl }) {
 
   return (
     <div className="ResourcePreviewWithMetadata u-resource-selector-screen-content-rows">
-      {!!showName && (
-        <div className="u-resource-selector-screen-file-name">{fileName}</div>
-      )}
+      {!!showName && <div className="u-resource-selector-screen-file-name">{fileName}</div>}
 
       <div className="ResourcePreviewWithMetadata-preview">
         <ResourcePreview urlOrFile={urlOrFile} onResourceLoad={setResourceData} />
         <div className="ResourcePreviewWithMetadata-metadata">
           <div>{mimeTypeHelper.localizeCategory(category, t)}</div>
-          {typeof size === 'number' && (
-            <div>{prettyBytes(size)}</div>
-          )}
+          {typeof size === 'number' && <div>{prettyBytes(size)}</div>}
           {resourceData.resourceType === RESOURCE_TYPE.image && (
-            <div>{resourceData.width}&nbsp;x&nbsp;{resourceData.height}&nbsp;px</div>
+            <div>
+              {resourceData.width}&nbsp;x&nbsp;{resourceData.height}&nbsp;px
+            </div>
           )}
           {(resourceData.resourceType === RESOURCE_TYPE.audio || resourceData.resourceType === RESOURCE_TYPE.video) && (
             <div>
@@ -53,10 +51,7 @@ ResourcePreviewWithMetadata.propTypes = {
   size: PropTypes.number,
   showName: PropTypes.bool,
   showUrl: PropTypes.bool,
-  urlOrFile: PropTypes.oneOfType([
-    PropTypes.string,
-    browserFileType
-  ]).isRequired,
+  urlOrFile: PropTypes.oneOfType([PropTypes.string, browserFileType]).isRequired
 };
 
 ResourcePreviewWithMetadata.defaultProps = {

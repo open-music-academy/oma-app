@@ -3,7 +3,6 @@ import { getResourceType } from './resource-utils.js';
 import { RESOURCE_TYPE } from '../domain/constants.js';
 
 describe('resource-utils', () => {
-
   describe('getResourceType', () => {
     const testCases = [
       { url: '', expectedResult: RESOURCE_TYPE.none },

@@ -1,6 +1,6 @@
 import colors from '../colors.js';
 
-const violoncello = { 
+const violoncello = {
   id: 'oap-default-violoncello',
   name: 'violoncello',
   begin: 8,
@@ -61,8 +61,7 @@ The violoncello is the bass instrument of the violin family (tuned in fifths, wi
 
 - G. Puccini, *Tosca*, Act 3, introduction to Cavaradossi's aria  
 - J. Brahms, Piano Concerto No. 2 in B-flat major, Op. 83, 3rd movement  
-- G. Rossini, *William Tell Overture*, introduction` 
-
+- G. Rossini, *William Tell Overture*, introduction`
 };
 
 export default violoncello;

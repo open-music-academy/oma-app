@@ -87,16 +87,22 @@ test.describe('Site: homepage', () => {
       await expect(page.locator(`a[href="${logo.institutionUrl}"]`)).toBeVisible();
     }
 
-    const backgroundImages = await page.evaluate(() => [...document.querySelectorAll('.HomepageTemplate *')].flatMap(element => {
-      const value = getComputedStyle(element).backgroundImage;
-      return [...value.matchAll(/url\("([^"]+)"\)/g)].map(match => new URL(match[1]).pathname);
-    }).filter(pathname => pathname.startsWith('/images/')));
-    expect(backgroundImages).toEqual(expect.arrayContaining([
-      '/images/homepage-hero-left.svg',
-      '/images/homepage-hero-right.svg',
-      '/images/homepage-hero-transition.svg',
-      '/images/homepage-documents-transition.svg'
-    ]));
+    const backgroundImages = await page.evaluate(() =>
+      [...document.querySelectorAll('.HomepageTemplate *')]
+        .flatMap(element => {
+          const value = getComputedStyle(element).backgroundImage;
+          return [...value.matchAll(/url\("([^"]+)"\)/g)].map(match => new URL(match[1]).pathname);
+        })
+        .filter(pathname => pathname.startsWith('/images/'))
+    );
+    expect(backgroundImages).toEqual(
+      expect.arrayContaining([
+        '/images/homepage-hero-left.svg',
+        '/images/homepage-hero-right.svg',
+        '/images/homepage-hero-transition.svg',
+        '/images/homepage-documents-transition.svg'
+      ])
+    );
     for (const imageUrl of backgroundImages) {
       await expectAsset(request, imageUrl, 'image/svg+xml');
     }

@@ -48,34 +48,32 @@ function HomepagePresentationSettings({ settings, onChange }) {
     const settingsItem = settings[languageCode];
     return (
       <div className="HomepagePresentationSettings-group" key={languageCode}>
-        <div className="HomepagePresentationSettings-groupLanguage" ><LanguageIcon language={languageCode} /></div>
+        <div className="HomepagePresentationSettings-groupLanguage">
+          <LanguageIcon language={languageCode} />
+        </div>
         <FormItem {...ADMIN_PAGE_FORM_ITEM_LAYOUT} label={t('videoSourceUrl')}>
           <UrlInput
             value={settingsItem?.videoSourceUrl}
             onChange={value => handleVideoSourceUrlChange(languageCode, value)}
-            />
+          />
         </FormItem>
         <FormItem {...ADMIN_PAGE_FORM_ITEM_LAYOUT} label={t('common:posterImageUrl')}>
           <UrlInput
             value={settingsItem?.posterImageSourceUrl}
             onChange={value => handlePosterImageSourceUrlChange(languageCode, value)}
-            />
+          />
         </FormItem>
         <FormItem {...ADMIN_PAGE_FORM_ITEM_LAYOUT} label={t('aboutDocument')}>
           <DocumentSelector
             documentId={settingsItem?.aboutDocumentId}
             onChange={value => handleAboutDocumentIdChange(languageCode, value)}
-            />
+          />
         </FormItem>
       </div>
     );
   };
 
-  return (
-    <Form className="HomepagePresentationSettings">
-      {supportedUiLanguages.map(renderInputsForLanguage)}
-    </Form>
-  );
+  return <Form className="HomepagePresentationSettings">{supportedUiLanguages.map(renderInputsForLanguage)}</Form>;
 }
 
 HomepagePresentationSettings.propTypes = {

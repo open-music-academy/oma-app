@@ -12,13 +12,18 @@ const documentInputCommentSchema = joi.object({
 
 const sectionSchema = joi.object({
   data: joi.object().allow(null).required(),
-  files: joi.array().items(joi.object({
-    key: joi.string().required(),
-    name: joi.string().required(),
-    size: joi.number().integer().min(0).required(),
-    type: joi.string().required(),
-    url: joi.string().required()
-  })).required(),
+  files: joi
+    .array()
+    .items(
+      joi.object({
+        key: joi.string().required(),
+        name: joi.string().required(),
+        size: joi.number().integer().min(0).required(),
+        type: joi.string().required(),
+        url: joi.string().required()
+      })
+    )
+    .required(),
   comments: joi.array().items(documentInputCommentSchema).required()
 });
 
@@ -30,10 +35,7 @@ export const documentInputDbSchema = joi.object({
   createdBy: idOrKeySchema.required(),
   updatedOn: joi.date().required(),
   updatedBy: idOrKeySchema.required(),
-  sections: joi.object().pattern(
-    idOrKeySchema,
-    sectionSchema
-  )
+  sections: joi.object().pattern(idOrKeySchema, sectionSchema)
 });
 
 export const documentInputIdParamsOrQuerySchema = joi.object({
@@ -59,10 +61,7 @@ export const getDocumentInputsByRoomIdParams = joi.object({
 export const createDocumentInputDataBodySchema = joi.object({
   documentId: idOrKeySchema.required(),
   documentRevisionId: idOrKeySchema.required(),
-  sections: joi.object().pattern(
-    idOrKeySchema,
-    sectionSchema
-  )
+  sections: joi.object().pattern(idOrKeySchema, sectionSchema)
 });
 
 export const createDocumentInputSectionCommentParams = joi.object({

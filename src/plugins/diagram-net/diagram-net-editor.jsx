@@ -7,15 +7,16 @@ import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import React, { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 
-const createEmbeddedEditorUrl = lang => [
-  'https://embed.diagrams.net/',
-  '?embed=1',
-  '&ui=atlas',
-  '&modified=unsavedChanges',
-  '&noSaveBtn=1',
-  '&proto=json',
-  `&lang=${lang}`
-].join('');
+const createEmbeddedEditorUrl = lang =>
+  [
+    'https://embed.diagrams.net/',
+    '?embed=1',
+    '&ui=atlas',
+    '&modified=unsavedChanges',
+    '&noSaveBtn=1',
+    '&proto=json',
+    `&lang=${lang}`
+  ].join('');
 
 const modalBodyStyle = {
   position: 'relative',
@@ -55,53 +56,62 @@ function DiagramNetEditor({ content, onContentChanged }) {
   const [iframeUrl, setIframeUrl] = useState(null);
   const [isEditorReady, setIsEditorReady] = useState(false);
 
-  const changeContent = useCallback(newContentValues => {
-    onContentChanged({ ...content, ...newContentValues });
-  }, [content, onContentChanged]);
+  const changeContent = useCallback(
+    newContentValues => {
+      onContentChanged({ ...content, ...newContentValues });
+    },
+    [content, onContentChanged]
+  );
 
-  const handleDiagramChanged = useCallback((xml, data) => {
-    changeContent({ xml, image: data });
-  }, [changeContent]);
+  const handleDiagramChanged = useCallback(
+    (xml, data) => {
+      changeContent({ xml, image: data });
+    },
+    [changeContent]
+  );
 
-  const handleMessage = useCallback(event => {
-    const currentIframe = iframeRef.current;
+  const handleMessage = useCallback(
+    event => {
+      const currentIframe = iframeRef.current;
 
-    if (!currentIframe || event.source !== currentIframe.contentWindow || !event.data.length) {
-      return;
-    }
+      if (!currentIframe || event.source !== currentIframe.contentWindow || !event.data.length) {
+        return;
+      }
 
-    const message = JSON.parse(event.data);
-    const receiver = currentIframe.contentWindow;
+      const message = JSON.parse(event.data);
+      const receiver = currentIframe.contentWindow;
 
-    switch (message.event) {
-      case 'init':
-        // Received when the editor is ready
-        receiver.postMessage(JSON.stringify({ action: 'load', xml: content.xml }), '*');
-        setIsEditorReady(true);
-        break;
-      case 'load':
-        // Received when the document is loaded
-        setIsEditorReady(true);
-        break;
-      case 'save':
-        // Received when the user clicks save
-        receiver.postMessage(JSON.stringify({ action: 'export', format: 'svg' }), '*');
-        break;
-      case 'export':
-        // Received when the export request was processed
-        handleDiagramChanged(message.xml, message.data);
-        setIsEditorReady(false);
-        setIframeUrl(null);
-        break;
-      case 'exit':
-        // Received when the user clicks exit or after export
-        setIsEditorReady(false);
-        setIframeUrl(null);
-        break;
-      default:
-        break;
-    }
-  }, [handleDiagramChanged, content]);
+      switch (message.event) {
+        case 'init':
+          // Received when the editor is ready
+          receiver.postMessage(JSON.stringify({ action: 'load', xml: content.xml }), '*');
+          setIsEditorReady(true);
+          break;
+        case 'load':
+          // Received when the document is loaded
+          setIsEditorReady(true);
+          break;
+        case 'save':
+          // Received when the user clicks save
+          receiver.postMessage(JSON.stringify({ action: 'export', format: 'svg' }), '*');
+          break;
+        case 'export':
+          // Received when the export request was processed
+          handleDiagramChanged(message.xml, message.data);
+          setIsEditorReady(false);
+          setIframeUrl(null);
+          break;
+        case 'exit':
+          // Received when the user clicks exit or after export
+          setIsEditorReady(false);
+          setIframeUrl(null);
+          break;
+        default:
+          break;
+      }
+    },
+    [handleDiagramChanged, content]
+  );
 
   const handleEditClick = () => {
     setIsEditorReady(false);
@@ -128,12 +138,11 @@ function DiagramNetEditor({ content, onContentChanged }) {
           </Form.Item>
         )}
         <Form.Item label={image ? '\u00A0' : t('name')} {...FORM_ITEM_LAYOUT} colon={!image}>
-          <Button type="primary" onClick={handleEditClick}>{t('common:edit')}</Button>
+          <Button type="primary" onClick={handleEditClick}>
+            {t('common:edit')}
+          </Button>
         </Form.Item>
-        <Form.Item
-          label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </Form.Item>
       </Form>
@@ -147,11 +156,15 @@ function DiagramNetEditor({ content, onContentChanged }) {
         destroyOnClose
         centered
         className="DiagramNetEditor-modal"
-        >
+      >
         {!!iframeUrl && (
           <Fragment>
             <iframe ref={iframeRef} src={iframeUrl} style={iframeStyle} />
-            {isEditorReady || <div style={iframeOverlayStyle}><Spin size="large" /></div>}
+            {isEditorReady || (
+              <div style={iframeOverlayStyle}>
+                <Spin size="large" />
+              </div>
+            )}
           </Fragment>
         )}
       </Modal>

@@ -5,7 +5,7 @@ const styles = {
     gridTemplateColumns: '1fr 1fr 1fr 1fr',
     width: '100%',
     minHeight: '400px',
-    maxWidth: '100%', 
+    maxWidth: '100%',
     overflowX: 'auto'
   },
 
@@ -37,16 +37,15 @@ const styles = {
     gridRow: '3 / 4',
     display: 'flex',
     gap: '24px',
-    flexDirection: 'row',
+    flexDirection: 'row'
   },
 
   // Section
   section: {
     display: 'flex',
     flexDirection: 'column',
-    flex: '1 1 25%',
+    flex: '1 1 25%'
   }
 };
 
 export default styles;
-

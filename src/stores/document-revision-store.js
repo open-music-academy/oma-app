@@ -7,7 +7,7 @@ const documentRevisionCreationProjection = {
   _id: 1,
   documentId: 1,
   createdOn: 1,
-  createdBy: 1,
+  createdBy: 1
 };
 
 class DocumentRevisionStore {
@@ -25,7 +25,10 @@ class DocumentRevisionStore {
     return this.collection.find({ documentId }, { sort: [['order', 1]], session }).toArray();
   }
 
-  getAllPublicDocumentRevisionCreationMetadataCursorInInterval({ createdBy, contributedFrom, contributedUntil }, { session } = {}) {
+  getAllPublicDocumentRevisionCreationMetadataCursorInInterval(
+    { createdBy, contributedFrom, contributedUntil },
+    { session } = {}
+  ) {
     const conditions = [{ roomId: null }];
 
     if (createdBy) {
@@ -51,7 +54,8 @@ class DocumentRevisionStore {
         $match: {
           cdnResources: cdnResourceName
         }
-      }, {
+      },
+      {
         $group: {
           _id: '$documentId',
           affectedRevisionCount: {
@@ -72,7 +76,8 @@ class DocumentRevisionStore {
             $addToSet: '$roomId'
           }
         }
-      }, {
+      },
+      {
         $set: {
           _id: '$firstRevision._id',
           documentId: '$_id',
@@ -81,7 +86,8 @@ class DocumentRevisionStore {
           },
           title: '$firstRevision.title'
         }
-      }, {
+      },
+      {
         $lookup: {
           from: 'documents',
           let: {
@@ -94,7 +100,8 @@ class DocumentRevisionStore {
                   $eq: ['$_id', '$$documentId']
                 }
               }
-            }, {
+            },
+            {
               $project: {
                 _id: 1,
                 title: 1,
@@ -106,9 +113,11 @@ class DocumentRevisionStore {
           ],
           as: 'document'
         }
-      }, {
+      },
+      {
         $unwind: '$document'
-      }, {
+      },
+      {
         $set: {
           documentTitle: '$document.title',
           documentSlug: '$document.slug',
@@ -131,7 +140,8 @@ class DocumentRevisionStore {
             }
           }
         }
-      }, {
+      },
+      {
         $unset: ['roomIds', 'firstRevision', 'document']
       }
     ];
@@ -162,8 +172,11 @@ class DocumentRevisionStore {
 
   saveDocumentRevisions(documentRevisions, { session } = {}) {
     documentRevisions.forEach(documentRevision => validate(documentRevision, documentRevisionDBSchema));
-    return Promise.all(documentRevisions
-      .map(documentRevision => this.collection.replaceOne({ _id: documentRevision._id }, documentRevision, { session, upsert: true })));
+    return Promise.all(
+      documentRevisions.map(documentRevision =>
+        this.collection.replaceOne({ _id: documentRevision._id }, documentRevision, { session, upsert: true })
+      )
+    );
   }
 
   deleteDocumentRevisionsByDocumentId(documentId, { session } = {}) {

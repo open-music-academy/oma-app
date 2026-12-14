@@ -21,7 +21,15 @@ import {
 } from '../domain/data-extractors.js';
 
 class ClientDataMappingService {
-  static dependencies = [ServerConfig, UserStore, StoragePlanStore, RoomStore, DocumentStore, DocumentInputStore, PluginRegistry];
+  static dependencies = [
+    ServerConfig,
+    UserStore,
+    StoragePlanStore,
+    RoomStore,
+    DocumentStore,
+    DocumentInputStore,
+    PluginRegistry
+  ];
 
   constructor(serverConfig, userStore, storagePlanStore, roomStore, documentStore, documentInputStore, pluginRegistry) {
     this.serverConfig = serverConfig;
@@ -46,7 +54,7 @@ class ClientDataMappingService {
       shortDescription: viewedUser.shortDescription,
       avatarUrl: urlUtils.getGravatarUrl(viewedUser.accountClosedOn ? null : viewedUser.email),
       allowContactRequestEmails: viewedUser.allowContactRequestEmails,
-      accountClosedOn: viewedUser.accountClosedOn ? viewedUser.accountClosedOn.toISOString() : null,
+      accountClosedOn: viewedUser.accountClosedOn ? viewedUser.accountClosedOn.toISOString() : null
     };
 
     if (hasUserPermission(viewingUser, permissions.MANAGE_USERS)) {
@@ -143,9 +151,7 @@ class ClientDataMappingService {
     const userMap = await this._getUserMapForDocsOrRevisions(docsOrRevisions.filter(x => !!x));
 
     return docsOrRevisions.map(docOrRevision => {
-      return docOrRevision
-        ? this._mapDocOrRevision(docOrRevision, userMap, grantedPermissions)
-        : docOrRevision;
+      return docOrRevision ? this._mapDocOrRevision(docOrRevision, userMap, grantedPermissions) : docOrRevision;
     });
   }
 
@@ -220,9 +226,7 @@ class ClientDataMappingService {
     const userMap = await this._getUserMapForMediaTrashItems(mediaTrashItems.filter(x => !!x));
 
     return mediaTrashItems.map(mediaTrashItem => {
-      return mediaTrashItem
-        ? this._mapMediaTrashItem(mediaTrashItem, userMap, grantedPermissions)
-        : mediaTrashItem;
+      return mediaTrashItem ? this._mapMediaTrashItem(mediaTrashItem, userMap, grantedPermissions) : mediaTrashItem;
     });
   }
 
@@ -244,7 +248,9 @@ class ClientDataMappingService {
     const { roomMediaItems } = mappedSingleRoomMediaOverview.roomStorage;
     const userMap = await this._getUserMapForRoomMediaItems(roomMediaItems.filter(x => !!x));
 
-    const mappedRoomMediaItems = roomMediaItems.map(roomMediaItem => this._mapRoomMediaItem(roomMediaItem, userMap, grantedPermissions));
+    const mappedRoomMediaItems = roomMediaItems.map(roomMediaItem =>
+      this._mapRoomMediaItem(roomMediaItem, userMap, grantedPermissions)
+    );
     mappedSingleRoomMediaOverview.roomStorage.roomMediaItems = mappedRoomMediaItems;
 
     return mappedSingleRoomMediaOverview;
@@ -258,14 +264,22 @@ class ClientDataMappingService {
     const userMap = await this._getUserMapForRoomMediaItems(allRoomMediaItems.filter(x => !!x));
 
     mappedAllRoomMediaOverview.roomStorageList.forEach(storage => {
-      const mappedRoomMediaItems = storage.roomMediaItems.map(roomMediaItem => this._mapRoomMediaItem(roomMediaItem, userMap, grantedPermissions));
+      const mappedRoomMediaItems = storage.roomMediaItems.map(roomMediaItem =>
+        this._mapRoomMediaItem(roomMediaItem, userMap, grantedPermissions)
+      );
       storage.roomMediaItems = mappedRoomMediaItems;
     });
 
     return mappedAllRoomMediaOverview;
   }
 
-  _mapNotificationEventParams(eventType, eventParams, allowedDocumentsById, allowedRoomsById, allowedDocumentInputsById) {
+  _mapNotificationEventParams(
+    eventType,
+    eventParams,
+    allowedDocumentsById,
+    allowedRoomsById,
+    allowedDocumentInputsById
+  ) {
     switch (eventType) {
       case EVENT_TYPE.documentRevisionCreated:
       case EVENT_TYPE.documentCommentCreated:
@@ -290,7 +304,9 @@ class ClientDataMappingService {
 
   async mapUserNotificationGroups(notificationGroups, user) {
     const occurringDocumentIds = [...new Set(notificationGroups.map(g => g.eventParams.documentId).filter(x => x))];
-    const occuringDocumentInputIds = [...new Set(notificationGroups.map(g => g.eventParams.documentInputId).filter(x => x))];
+    const occuringDocumentInputIds = [
+      ...new Set(notificationGroups.map(g => g.eventParams.documentInputId).filter(x => x))
+    ];
 
     const [occurringDocuments, occurringDocumentInputs, allowedRooms] = await Promise.all([
       this.documentStore.getDocumentsMetadataByIds(occurringDocumentIds),
@@ -327,7 +343,13 @@ class ClientDataMappingService {
     return notificationGroups.map(group => ({
       notificationIds: group.notificationIds,
       eventType: group.eventType,
-      eventParams: this._mapNotificationEventParams(group.eventType, group.eventParams, allowedDocumentsById, allowedRoomsById, allowedDocumentInputsById),
+      eventParams: this._mapNotificationEventParams(
+        group.eventType,
+        group.eventParams,
+        allowedDocumentsById,
+        allowedRoomsById,
+        allowedDocumentInputsById
+      ),
       firstCreatedOn: group.firstCreatedOn.toISOString(),
       lastCreatedOn: group.lastCreatedOn.toISOString()
     }));
@@ -458,14 +480,20 @@ class ClientDataMappingService {
 
   async mapDocumentCategory(documentCategory, { includeMappedDocuments } = {}) {
     const userMap = await this._getUserMapForDocumentCategories([documentCategory]);
-    const documentMap = includeMappedDocuments ? await this._getDocumentMapForDocumentCategories([documentCategory]) : null;
+    const documentMap = includeMappedDocuments
+      ? await this._getDocumentMapForDocumentCategories([documentCategory])
+      : null;
     return this._mapDocumentCategory({ documentCategory, userMap, documentMap });
   }
 
   async mapDocumentCategories(documentCategories, { includeMappedDocuments } = {}) {
     const userMap = await this._getUserMapForDocumentCategories(documentCategories);
-    const documentMap = includeMappedDocuments ? await this._getDocumentMapForDocumentCategories(documentCategories) : null;
-    return documentCategories.map(documentCategory => this._mapDocumentCategory({ documentCategory, userMap, documentMap }));
+    const documentMap = includeMappedDocuments
+      ? await this._getDocumentMapForDocumentCategories(documentCategories)
+      : null;
+    return documentCategories.map(documentCategory =>
+      this._mapDocumentCategory({ documentCategory, userMap, documentMap })
+    );
   }
 
   async mapDocumentInput({ documentInput, document }) {
@@ -735,7 +763,9 @@ class ClientDataMappingService {
     return {
       ...section,
       deletedOn: section.deletedOn ? section.deletedOn.toISOString() : section.deletedOn,
-      deletedBy: section.deletedBy ? this._mapOtherUser({ user: userMap.get(section.deletedBy), grantedPermissions }) : section.deletedBy
+      deletedBy: section.deletedBy
+        ? this._mapOtherUser({ user: userMap.get(section.deletedBy), grantedPermissions })
+        : section.deletedBy
     };
   }
 
@@ -765,9 +795,11 @@ class ClientDataMappingService {
         case 'publicContext':
           result[key] = value
             ? {
-              ...value,
-              allowedEditors: value.allowedEditors.map(c => this._mapOtherUser({ user: userMap.get(c), grantedPermissions }))
-            }
+                ...value,
+                allowedEditors: value.allowedEditors.map(c =>
+                  this._mapOtherUser({ user: userMap.get(c), grantedPermissions })
+                )
+              }
             : value;
           break;
         case 'cdnResources':
@@ -806,10 +838,7 @@ class ClientDataMappingService {
   }
 
   _isDeletedSection(section) {
-    return section.deletedOn
-      || section.deletedBy
-      || section.deletedBecause
-      || !section.content;
+    return section.deletedOn || section.deletedBy || section.deletedBecause || !section.content;
   }
 
   async _getUserMapForDocsOrRevisions(docsOrRevisions) {
@@ -875,7 +904,9 @@ class ClientDataMappingService {
     const commentsCreatedByUserIds = commentsData.map(commentData => commentData.createdBy);
     const commentsDeletedByUserIds = commentsData.map(commentData => commentData.deletedBy).filter(x => x);
 
-    const userIds = [...new Set([...createdByUserIds, ...updatedByUserIds, ...commentsCreatedByUserIds, ...commentsDeletedByUserIds])];
+    const userIds = [
+      ...new Set([...createdByUserIds, ...updatedByUserIds, ...commentsCreatedByUserIds, ...commentsDeletedByUserIds])
+    ];
     const users = await this.userStore.getUsersByIds(userIds);
 
     if (users.length !== userIds.length) {

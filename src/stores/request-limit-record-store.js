@@ -11,7 +11,10 @@ class RequestLimitRecordStore {
     return `${requestKey}|${ipAddress}`;
   }
 
-  async createOrUpdateRequestLimitRecord({ ipAddress, requestKey, setExpiresOnOnInsert, maxRequests = 1 }, { session } = {}) {
+  async createOrUpdateRequestLimitRecord(
+    { ipAddress, requestKey, setExpiresOnOnInsert, maxRequests = 1 },
+    { session } = {}
+  ) {
     const filter = {
       _id: this._createId({ requestKey, ipAddress })
     };
@@ -20,10 +23,7 @@ class RequestLimitRecordStore {
       {
         $set: {
           count: {
-            $min: [
-              { $max: [1, { $add: ['$count', 1] }] },
-              maxRequests
-            ]
+            $min: [{ $max: [1, { $add: ['$count', 1] }] }, maxRequests]
           },
           expiresOn: {
             $min: ['$expiresOn', setExpiresOnOnInsert]

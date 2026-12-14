@@ -4,9 +4,8 @@ import { useTranslation } from 'react-i18next';
 import Markdown from '../../../components/markdown.jsx';
 
 export default function Two({ toneName }) {
-
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
-  
+
   const de = `***Das ${toneName[0]}'' liegt in der zweigestrichenen Oktave (${toneName[0]}²).***
 
 # Die zweigestrichene Oktave
@@ -84,9 +83,11 @@ For the following instruments, notes in the 5th octave are either unplayable or 
 `;
 
   return (
-    <Markdown className='instrumentDescription' renderAnchors>{t('language') === 'de' ? de : en}</Markdown>
+    <Markdown className="instrumentDescription" renderAnchors>
+      {t('language') === 'de' ? de : en}
+    </Markdown>
   );
-};
+}
 
 Two.propTypes = {
   toneName: PropTypes.string

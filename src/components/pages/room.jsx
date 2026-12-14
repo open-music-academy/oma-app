@@ -30,7 +30,12 @@ import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import { RoomMediaContextProvider } from '../room-media-context.jsx';
 import RoomExitedIcon from '../icons/user-activities/room-exited-icon.jsx';
 import { isRoomInvitedCollaborator, isRoomOwner } from '../../utils/room-utils.js';
-import { roomShape, roomInvitationShape, roomMediaContextShape, roomDocumentMetadataShape } from '../../ui/default-prop-types.js';
+import {
+  roomShape,
+  roomInvitationShape,
+  roomMediaContextShape,
+  roomDocumentMetadataShape
+} from '../../ui/default-prop-types.js';
 
 const logger = new Logger(import.meta.url);
 
@@ -105,7 +110,10 @@ export default function Room({ initialState }) {
 
     return (
       <div>
-        {t('common:by')} <a className="RoomPage-subtitleLink" href={ownerProfileUrl}>{room.owner.displayName}</a>
+        {t('common:by')}{' '}
+        <a className="RoomPage-subtitleLink" href={ownerProfileUrl}>
+          {room.owner.displayName}
+        </a>
       </div>
     );
   };
@@ -113,7 +121,8 @@ export default function Room({ initialState }) {
   const renderLeaveRoomLink = () => {
     return (
       <a className="RoomPage-leaveRoomLink" onClick={handleLeaveRoomClick}>
-        <RoomExitedIcon />{t('cancelRoomMembership')}
+        <RoomExitedIcon />
+        {t('cancelRoomMembership')}
       </a>
     );
   };
@@ -127,7 +136,7 @@ export default function Room({ initialState }) {
           icon={<WriteIcon />}
           title={t('overviewEmptyStateTitle')}
           subtitle={t('overviewEmptyStateSubtitle')}
-          />
+        />
       );
     }
 
@@ -146,24 +155,20 @@ export default function Room({ initialState }) {
           canPublishDocuments={viewMode === VIEW_MODE.owner}
           canManageDocuments={viewMode === VIEW_MODE.owner || viewMode === VIEW_MODE.collaboratingMember}
           canManageDraftDocuments={viewMode === VIEW_MODE.owner}
-          />
+        />
         <MessageBoard
           roomId={room._id}
           initialMessages={initialState.room.messages}
           canManageMessages={viewMode === VIEW_MODE.owner}
-          />
+        />
       </Fragment>
     );
   };
 
   const getMembersTabTitle = () => {
-    const count = invitationsCount
-      ? `${membersCount}/${membersCount + invitationsCount}`
-      : membersCount;
+    const count = invitationsCount ? `${membersCount}/${membersCount + invitationsCount}` : membersCount;
 
-    const text = room.isCollaborative
-      ? `${t('common:collaborators')} (${count})`
-      : `${t('common:members')} (${count})`;
+    const text = room.isCollaborative ? `${t('common:collaborators')} (${count})` : `${t('common:members')} (${count})`;
 
     return text;
   };
@@ -173,11 +178,7 @@ export default function Room({ initialState }) {
       key: TAB_KEYS.view,
       icon: <RoomIcon />,
       label: t('roomViewTitle'),
-      children: (
-        <div className="Tabs-tabPane">
-          {renderRoomView()}
-        </div>
-      ),
+      children: <div className="Tabs-tabPane">{renderRoomView()}</div>,
       isVisible: true
     },
     {
@@ -214,7 +215,7 @@ export default function Room({ initialState }) {
             initialRoomMembers={initialState.room.members}
             initialRoomInvitations={initialState.invitations}
             onChange={handleRoomMembersChange}
-            />
+          />
         </div>
       ),
       isVisible: viewMode === VIEW_MODE.owner
@@ -224,7 +225,7 @@ export default function Room({ initialState }) {
       icon: <SettingsIcon />,
       label: t('common:settings'),
       children: (
-        <div className="Tabs-tabPane" >
+        <div className="Tabs-tabPane">
           <RoomSettings room={room} onChange={handleRoomSettingsChange} />
         </div>
       ),
@@ -242,11 +243,12 @@ export default function Room({ initialState }) {
               {
                 title: t('common:roomsBreadcrumbPart'),
                 href: routes.getDashboardUrl({ tab: 'rooms' })
-              }, {
+              },
+              {
                 title: room.name
               }
             ]}
-            />
+          />
           <div className="RoomPage-title">
             <div>{room.name}</div>
             <div className="RoomPage-titleFavoriteToggle">
@@ -265,7 +267,7 @@ export default function Room({ initialState }) {
             defaultActiveKey={initialTab}
             onChange={handleTabChange}
             items={tabItems}
-            />
+          />
         </div>
       </PageTemplate>
     </RoomMediaContextProvider>

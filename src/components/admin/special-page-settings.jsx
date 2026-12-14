@@ -32,19 +32,16 @@ const pageListToSettings = pageList => {
 };
 
 function SpecialPageSettings({ settings, onChange }) {
-
   const { t } = useTranslation('specialPageSettings');
   const { supportedUiLanguages } = useLocale();
 
   const handleChange = (index, key, value) => {
     const pageList = settingsToPageList(supportedUiLanguages, settings);
-    const updatedPageList = pageList.map((item, idx) => idx !== index ? item : { ...item, [key]: value });
+    const updatedPageList = pageList.map((item, idx) => (idx !== index ? item : { ...item, [key]: value }));
     onChange(pageListToSettings(updatedPageList));
   };
 
-  const renderLanguage = (text, record) => (
-    <LanguageIcon language={record.language} />
-  );
+  const renderLanguage = (text, record) => <LanguageIcon language={record.language} />;
 
   const renderLinkTitle = (text, record, index) => (
     <FormItem style={{ marginBottom: 0 }}>
@@ -61,20 +58,20 @@ function SpecialPageSettings({ settings, onChange }) {
   const columns = [
     { title: t('common:language'), key: 'language', dataIndex: 'language', width: '100px', render: renderLanguage },
     { title: t('linkTitle'), key: 'linkTitle', dataIndex: 'linkTitle', render: renderLinkTitle },
-    { title: t('common:documentTitle'), key: 'documentId', dataIndex: 'documentId', ellipsis: true, render: renderDocumentId }
+    {
+      title: t('common:documentTitle'),
+      key: 'documentId',
+      dataIndex: 'documentId',
+      ellipsis: true,
+      render: renderDocumentId
+    }
   ];
 
   const data = settingsToPageList(supportedUiLanguages, settings);
 
   return (
     <Form>
-      <Table
-        size="small"
-        columns={columns}
-        dataSource={data}
-        pagination={false}
-        bordered
-        />
+      <Table size="small" columns={columns} dataSource={data} pagination={false} bordered />
     </Form>
   );
 }

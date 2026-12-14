@@ -39,32 +39,92 @@ export const menuGroupInfos = {
 };
 
 export const menuItemInfos = {
-  [DESIGNER_CELL_ACTION.convertAllToHeaderCells]: { translationKey: 'cellAction_convertAllToHeaderCells', icon: BgColorsOutlined },
-  [DESIGNER_CELL_ACTION.convertAllToBodyCells]: { translationKey: 'cellAction_convertAllToBodyCells', icon: BgColorsOutlined },
-  [DESIGNER_CELL_ACTION.convertToHeaderRow]: { translationKey: 'cellAction_convertToHeaderRow', icon: BgColorsOutlined },
+  [DESIGNER_CELL_ACTION.convertAllToHeaderCells]: {
+    translationKey: 'cellAction_convertAllToHeaderCells',
+    icon: BgColorsOutlined
+  },
+  [DESIGNER_CELL_ACTION.convertAllToBodyCells]: {
+    translationKey: 'cellAction_convertAllToBodyCells',
+    icon: BgColorsOutlined
+  },
+  [DESIGNER_CELL_ACTION.convertToHeaderRow]: {
+    translationKey: 'cellAction_convertToHeaderRow',
+    icon: BgColorsOutlined
+  },
   [DESIGNER_CELL_ACTION.convertToBodyRow]: { translationKey: 'cellAction_convertToBodyRow', icon: BgColorsOutlined },
-  [DESIGNER_CELL_ACTION.convertToHeaderColumn]: { translationKey: 'cellAction_convertToHeaderColumn', icon: BgColorsOutlined },
-  [DESIGNER_CELL_ACTION.convertToBodyColumn]: { translationKey: 'cellAction_convertToBodyColumn', icon: BgColorsOutlined },
-  [DESIGNER_CELL_ACTION.convertToHeaderCell]: { translationKey: 'cellAction_convertToHeaderCell', icon: BgColorsOutlined },
+  [DESIGNER_CELL_ACTION.convertToHeaderColumn]: {
+    translationKey: 'cellAction_convertToHeaderColumn',
+    icon: BgColorsOutlined
+  },
+  [DESIGNER_CELL_ACTION.convertToBodyColumn]: {
+    translationKey: 'cellAction_convertToBodyColumn',
+    icon: BgColorsOutlined
+  },
+  [DESIGNER_CELL_ACTION.convertToHeaderCell]: {
+    translationKey: 'cellAction_convertToHeaderCell',
+    icon: BgColorsOutlined
+  },
   [DESIGNER_CELL_ACTION.convertToBodyCell]: { translationKey: 'cellAction_convertToBodyCell', icon: BgColorsOutlined },
-  [DESIGNER_CELL_ACTION.insertRowBefore]: { translationKey: 'cellAction_insertRowBefore', icon: InsertRowAboveOutlined },
+  [DESIGNER_CELL_ACTION.insertRowBefore]: {
+    translationKey: 'cellAction_insertRowBefore',
+    icon: InsertRowAboveOutlined
+  },
   [DESIGNER_CELL_ACTION.insertRowAfter]: { translationKey: 'cellAction_insertRowAfter', icon: InsertRowBelowOutlined },
   [DESIGNER_CELL_ACTION.deleteRow]: { translationKey: 'cellAction_deleteRow', icon: DeleteRowOutlined },
-  [DESIGNER_CELL_ACTION.insertColumnBefore]: { translationKey: 'cellAction_insertColumnBefore', icon: InsertRowLeftOutlined },
-  [DESIGNER_CELL_ACTION.insertColumnAfter]: { translationKey: 'cellAction_insertColumnAfter', icon: InsertRowRightOutlined },
+  [DESIGNER_CELL_ACTION.insertColumnBefore]: {
+    translationKey: 'cellAction_insertColumnBefore',
+    icon: InsertRowLeftOutlined
+  },
+  [DESIGNER_CELL_ACTION.insertColumnAfter]: {
+    translationKey: 'cellAction_insertColumnAfter',
+    icon: InsertRowRightOutlined
+  },
   [DESIGNER_CELL_ACTION.deleteColumn]: { translationKey: 'cellAction_deleteColumn', icon: DeleteColumnOutlined },
-  [DESIGNER_CELL_ACTION.connectToRowBefore]: { translationKey: 'cellAction_connectToRowBefore', icon: MergeCellsOutlined },
-  [DESIGNER_CELL_ACTION.connectToRowAfter]: { translationKey: 'cellAction_connectToRowAfter', icon: MergeCellsOutlined },
-  [DESIGNER_CELL_ACTION.connectToColumnBefore]: { translationKey: 'cellAction_connectToColumnBefore', icon: MergeCellsOutlined },
-  [DESIGNER_CELL_ACTION.connectToColumnAfter]: { translationKey: 'cellAction_connectToColumnAfter', icon: MergeCellsOutlined },
-  [DESIGNER_CELL_ACTION.disconnectAllCells]: { translationKey: 'cellAction_disconnectAllCells', icon: SplitCellsOutlined },
+  [DESIGNER_CELL_ACTION.connectToRowBefore]: {
+    translationKey: 'cellAction_connectToRowBefore',
+    icon: MergeCellsOutlined
+  },
+  [DESIGNER_CELL_ACTION.connectToRowAfter]: {
+    translationKey: 'cellAction_connectToRowAfter',
+    icon: MergeCellsOutlined
+  },
+  [DESIGNER_CELL_ACTION.connectToColumnBefore]: {
+    translationKey: 'cellAction_connectToColumnBefore',
+    icon: MergeCellsOutlined
+  },
+  [DESIGNER_CELL_ACTION.connectToColumnAfter]: {
+    translationKey: 'cellAction_connectToColumnAfter',
+    icon: MergeCellsOutlined
+  },
+  [DESIGNER_CELL_ACTION.disconnectAllCells]: {
+    translationKey: 'cellAction_disconnectAllCells',
+    icon: SplitCellsOutlined
+  },
   [DESIGNER_CELL_ACTION.disconnectCell]: { translationKey: 'cellAction_disconnectCell', icon: SplitCellsOutlined },
-  [DESIGNER_CELL_ACTION.setVerticalAlignmentToTop]: { translationKey: 'cellAction_setVerticalAlignmentToTop', icon: VerticalAlignTopOutlined },
-  [DESIGNER_CELL_ACTION.setVerticalAlignmentToMiddle]: { translationKey: 'cellAction_setVerticalAlignmentToMiddle', icon: VerticalAlignMiddleOutlined },
-  [DESIGNER_CELL_ACTION.setVerticalAlignmentToBottom]: { translationKey: 'cellAction_setVerticalAlignmentToBottom', icon: VerticalAlignBottomOutlined },
-  [DESIGNER_CELL_ACTION.setHorizontalAlignmentToLeft]: { translationKey: 'cellAction_setHorizontalAlignmentToLeft', icon: AlignLeftOutlined },
-  [DESIGNER_CELL_ACTION.setHorizontalAlignmentToCenter]: { translationKey: 'cellAction_setHorizontalAlignmentToCenter', icon: AlignCenterOutlined },
-  [DESIGNER_CELL_ACTION.setHorizontalAlignmentToRight]: { translationKey: 'cellAction_setHorizontalAlignmentToRight', icon: AlignRightOutlined }
+  [DESIGNER_CELL_ACTION.setVerticalAlignmentToTop]: {
+    translationKey: 'cellAction_setVerticalAlignmentToTop',
+    icon: VerticalAlignTopOutlined
+  },
+  [DESIGNER_CELL_ACTION.setVerticalAlignmentToMiddle]: {
+    translationKey: 'cellAction_setVerticalAlignmentToMiddle',
+    icon: VerticalAlignMiddleOutlined
+  },
+  [DESIGNER_CELL_ACTION.setVerticalAlignmentToBottom]: {
+    translationKey: 'cellAction_setVerticalAlignmentToBottom',
+    icon: VerticalAlignBottomOutlined
+  },
+  [DESIGNER_CELL_ACTION.setHorizontalAlignmentToLeft]: {
+    translationKey: 'cellAction_setHorizontalAlignmentToLeft',
+    icon: AlignLeftOutlined
+  },
+  [DESIGNER_CELL_ACTION.setHorizontalAlignmentToCenter]: {
+    translationKey: 'cellAction_setHorizontalAlignmentToCenter',
+    icon: AlignCenterOutlined
+  },
+  [DESIGNER_CELL_ACTION.setHorizontalAlignmentToRight]: {
+    translationKey: 'cellAction_setHorizontalAlignmentToRight',
+    icon: AlignRightOutlined
+  }
 };
 
 function TableDesignerMenu({ canDeleteColumn, canDeleteRow, cell, dotType, onCellAction, onIsActiveChange }) {
@@ -213,7 +273,12 @@ function TableDesignerMenu({ canDeleteColumn, canDeleteRow, cell, dotType, onCel
       break;
     case DESIGNER_CELL_TYPE.content:
       items = [
-        createMenuActionItem({ action: cell.cellType === CELL_TYPE.body ? DESIGNER_CELL_ACTION.convertToHeaderCell : DESIGNER_CELL_ACTION.convertToBodyCell }),
+        createMenuActionItem({
+          action:
+            cell.cellType === CELL_TYPE.body
+              ? DESIGNER_CELL_ACTION.convertToHeaderCell
+              : DESIGNER_CELL_ACTION.convertToBodyCell
+        }),
         createMenuSeparatorItem(),
         createMenuActionGroupItem({
           groupName: MENU_GROUP.verticalAlignment,
@@ -273,8 +338,12 @@ function TableDesignerMenu({ canDeleteColumn, canDeleteRow, cell, dotType, onCel
       arrow={{ pointAtCenter: true }}
       onOpenChange={handleDropdownOpenChange}
       menu={{ items, onClick: handleMenuItemClick }}
+    >
+      <a
+        className="TableDesignerMenu"
+        onMouseOver={() => setIsMouseOver(true)}
+        onMouseLeave={() => setIsMouseOver(false)}
       >
-      <a className="TableDesignerMenu" onMouseOver={() => setIsMouseOver(true)} onMouseLeave={() => setIsMouseOver(false)}>
         <span className={`TableDesignerMenu-dot TableDesignerMenu-dot--${dotType}`} />
       </a>
     </Dropdown>
@@ -293,10 +362,7 @@ TableDesignerMenu.propTypes = {
     isLastInColumn: PropTypes.bool,
     isConnected: PropTypes.bool
   }).isRequired,
-  dotType: PropTypes.oneOf([
-    'normal',
-    'zooming'
-  ]),
+  dotType: PropTypes.oneOf(['normal', 'zooming']),
   onCellAction: PropTypes.func,
   onIsActiveChange: PropTypes.func
 };

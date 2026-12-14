@@ -66,7 +66,10 @@ export function useRunningAudioContext() {
 
 export function useRunningAudioContextProvider() {
   const runningAudioContextCache = useService(RunningAudioContextCache);
-  const audioContextProvider = useMemo(() => new RunningAudioContextProvider(runningAudioContextCache), [runningAudioContextCache]);
+  const audioContextProvider = useMemo(
+    () => new RunningAudioContextProvider(runningAudioContextCache),
+    [runningAudioContextCache]
+  );
   return audioContextProvider;
 }
 

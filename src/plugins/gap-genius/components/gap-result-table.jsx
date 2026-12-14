@@ -7,7 +7,6 @@ import { useTranslation } from 'react-i18next';
 import { EyeOutlined, EyeInvisibleOutlined } from '@ant-design/icons';
 
 function GapResultTable({ tester, results }) {
-
   const { t } = useTranslation('musikisum/educandu-plugin-gap-genius');
 
   const [hideResult, setHideResult] = useState(true);
@@ -35,45 +34,58 @@ function GapResultTable({ tester, results }) {
     <table>
       <thead>
         <tr style={{ backgroundColor: '#6d8bb1', color: 'white' }}>
-          <th scope="col" className='colHead'>
+          <th scope="col" className="colHead">
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              {t('searchTerm')} 
+              {t('searchTerm')}
               <Switch
                 checked={hideResult}
                 onChange={() => setHideResult(!hideResult)}
                 checkedChildren={<EyeOutlined />}
                 unCheckedChildren={<EyeInvisibleOutlined />}
-                />
+              />
             </div>
           </th>
-          <th scope="col" className='colHead'>{t('yourInput')}</th>
-          <th scope="col" className='colHead'>{t('yourResult')}</th>
+          <th scope="col" className="colHead">
+            {t('yourInput')}
+          </th>
+          <th scope="col" className="colHead">
+            {t('yourResult')}
+          </th>
         </tr>
       </thead>
       <tbody>
-        {
-          results.map((result, index) => {
-            if(result) {
-              return (
-                <tr key={index} style={evaluatColor(result)}>
-                  <td className='colBody'>{hideResult ? '' : tester[index].expression}</td>
-                  <td className='colBody'>{result.input}</td>
-                  {result.isRight ? <td className='colBody checkAndCrossTd'><div>{`${t('checkText')} `}</div><CheckIcon /></td> : null }
-                  {!result.isRight ? <td className='colBody checkAndCrossTd'><div>{`${t('crossText')} `}</div><CrossIcon /></td> : null }
-                </tr>
-              );
-            }  
+        {results.map((result, index) => {
+          if (result) {
             return (
-              <tr key={index} style={tableRed}>
-                <td className='colBody'>{hideResult ? '' : tester[index].expression}</td>
-                <td className='colBody'>{tester[index].gapInput}</td>
-                <td className='colBody checkAndCrossTd'>
-                  <div>{`${t('crossText')} `}</div><CrossIcon />
-                </td>
+              <tr key={index} style={evaluatColor(result)}>
+                <td className="colBody">{hideResult ? '' : tester[index].expression}</td>
+                <td className="colBody">{result.input}</td>
+                {result.isRight ? (
+                  <td className="colBody checkAndCrossTd">
+                    <div>{`${t('checkText')} `}</div>
+                    <CheckIcon />
+                  </td>
+                ) : null}
+                {!result.isRight ? (
+                  <td className="colBody checkAndCrossTd">
+                    <div>{`${t('crossText')} `}</div>
+                    <CrossIcon />
+                  </td>
+                ) : null}
               </tr>
             );
-          })
-        }
+          }
+          return (
+            <tr key={index} style={tableRed}>
+              <td className="colBody">{hideResult ? '' : tester[index].expression}</td>
+              <td className="colBody">{tester[index].gapInput}</td>
+              <td className="colBody checkAndCrossTd">
+                <div>{`${t('crossText')} `}</div>
+                <CrossIcon />
+              </td>
+            </tr>
+          );
+        })}
       </tbody>
     </table>
   );

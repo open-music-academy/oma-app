@@ -25,18 +25,11 @@ function DisplayNameFormItem({ name, ...formItemProps }) {
   ];
 
   const renderDisplayNameInputCount = ({ count, maxLength }) => {
-    return (
-      <div className="u-input-count">{`${count} / ${maxLength}`}</div>
-    );
+    return <div className="u-input-count">{`${count} / ${maxLength}`}</div>;
   };
 
   return (
-    <FormItem
-      name={name}
-      label={t('common:displayName')}
-      rules={validationRules}
-      {...formItemProps}
-      >
+    <FormItem name={name} label={t('common:displayName')} rules={validationRules} {...formItemProps}>
       <Input maxLength={maxUserDisplayNameLength} showCount={{ formatter: renderDisplayNameInputCount }} />
     </FormItem>
   );

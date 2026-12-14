@@ -9,12 +9,18 @@ import React, { Fragment, useEffect, useState } from 'react';
 import HttpClient from '../../api-clients/http-client.js';
 import MeiStudioVoiceTools from './mei-studio-voice-tools.jsx';
 import {
-  MAX_ZOOM_VALUE, MIN_ZOOM_VALUE,
-  MAX_SPACING_SYSTEM_VALUE, MIN_SPACING_SYSTEM_VALUE,
-  MAX_MEASURES_PER_LINE_VALUE, MIN_MEASURES_PER_LINE_VALUE,
+  MAX_ZOOM_VALUE,
+  MIN_ZOOM_VALUE,
+  MAX_SPACING_SYSTEM_VALUE,
+  MIN_SPACING_SYSTEM_VALUE,
+  MAX_MEASURES_PER_LINE_VALUE,
+  MIN_MEASURES_PER_LINE_VALUE,
   LARGE_FILE_SIZE_WARNING_THRESHOLD_IN_BYTES,
   MAX_NOTE_COUNT_FOR_PLAYBACK,
-  MAX_TEMPO_VALUE, MIN_TEMPO_VALUE, DEFAULT_TEMPO_VALUE, DEFAULT_REMOVE_SILENCE_VALUE
+  MAX_TEMPO_VALUE,
+  MIN_TEMPO_VALUE,
+  DEFAULT_TEMPO_VALUE,
+  DEFAULT_REMOVE_SILENCE_VALUE
 } from './constants.js';
 import CopyrightNoticeEditor from '../../components/copyright-notice-editor.jsx';
 import ClientConfig from '../../bootstrap/client-config.js';
@@ -39,7 +45,21 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
   const [isLoadingVoices, setIsLoadingVoices] = useState(false);
   const [isTooLargeForPlayback, setIsTooLargeForPlayback] = useState(false);
 
-  const { sourceUrl, zoom, spacingSystem, measuresPerLine, width, copyrightNotice, soundEnabled, playbackEnabled, tempo, removeSilence, voiceVolumes, highlightColor, hiddenVoices } = content;
+  const {
+    sourceUrl,
+    zoom,
+    spacingSystem,
+    measuresPerLine,
+    width,
+    copyrightNotice,
+    soundEnabled,
+    playbackEnabled,
+    tempo,
+    removeSilence,
+    voiceVolumes,
+    highlightColor,
+    hiddenVoices
+  } = content;
   // Content saved before these fields existed doesn't have them yet, so fall back to the same
   // defaults getDefaultContent() uses for new content - otherwise the controls would show a value
   // that doesn't match what's actually being played back. `||`/`??` rather than a destructuring
@@ -147,7 +167,7 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
     triggerContentChanged({ measuresPerLine: newValue });
   };
 
-  const formatMeasuresPerLine = value => value === 0 ? t('automatic') : value.toString();
+  const formatMeasuresPerLine = value => (value === 0 ? t('automatic') : value.toString());
 
   const handleWidthChange = newValue => {
     triggerContentChanged({ width: newValue });
@@ -185,7 +205,10 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
     triggerContentChanged({ hiddenVoices: newHiddenVoices });
   };
 
-  const allowedSourceTypes = ensureAreExcluded(Object.values(SOURCE_TYPE), [SOURCE_TYPE.youtube, SOURCE_TYPE.wikimedia]);
+  const allowedSourceTypes = ensureAreExcluded(Object.values(SOURCE_TYPE), [
+    SOURCE_TYPE.youtube,
+    SOURCE_TYPE.wikimedia
+  ]);
 
   return (
     <div className="EP_Musikisum_MeiStudio_Editor">
@@ -211,7 +234,7 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
             max={MAX_ZOOM_VALUE}
             onChange={handleZoomChange}
             formatter={percentageFormatter}
-            />
+          />
         </Form.Item>
         <Form.Item label={t('spacingSystem')} {...FORM_ITEM_LAYOUT}>
           <StepSlider
@@ -222,12 +245,9 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
             min={MIN_SPACING_SYSTEM_VALUE}
             max={MAX_SPACING_SYSTEM_VALUE}
             onChange={handleSpacingSystemChange}
-            />
+          />
         </Form.Item>
-        <Form.Item
-          label={<Info tooltip={t('measuresPerLineInfo')}>{t('measuresPerLine')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <Form.Item label={<Info tooltip={t('measuresPerLineInfo')}>{t('measuresPerLine')}</Info>} {...FORM_ITEM_LAYOUT}>
           <StepSlider
             step={1}
             value={measuresPerLine}
@@ -237,18 +257,12 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
             max={MAX_MEASURES_PER_LINE_VALUE}
             onChange={handleMeasuresPerLineChange}
             formatter={formatMeasuresPerLine}
-            />
+          />
         </Form.Item>
-        <Form.Item
-          label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </Form.Item>
-        <Form.Item
-          label={<Info tooltip={t('soundEnabledInfo')}>{t('playbackSettings')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <Form.Item label={<Info tooltip={t('soundEnabledInfo')}>{t('playbackSettings')}</Info>} {...FORM_ITEM_LAYOUT}>
           <Switch checked={soundEnabledValue} onChange={handleSoundEnabledChange} />
         </Form.Item>
         {!!soundEnabledValue && (
@@ -263,7 +277,7 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
                 max={MAX_TEMPO_VALUE}
                 onChange={handleTempoChange}
                 formatter={percentageFormatter}
-                />
+              />
             </Form.Item>
             <Form.Item label={<Info tooltip={t('removeSilenceInfo')}>{t('removeSilence')}</Info>} {...FORM_ITEM_LAYOUT}>
               <Switch checked={removeSilenceValue} onChange={handleRemoveSilenceChange} />
@@ -276,7 +290,7 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
             <Form.Item
               label={<Info tooltip={t('playbackEnabledInfo')}>{t('playbackEnabled')}</Info>}
               {...FORM_ITEM_LAYOUT}
-              >
+            >
               <Switch checked={playbackEnabled} onChange={handlePlaybackEnabledChange} />
             </Form.Item>
             {!!playbackEnabled && !isLoadingVoices && !!voices.length && (
@@ -290,7 +304,7 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
                   onHiddenVoicesChange={handleHiddenVoicesChange}
                   onVoiceVolumesChange={handleVoiceVolumesChange}
                   onHighlightColorChange={handleHighlightColorChange}
-                  />
+                />
               </FormItem>
             )}
           </Fragment>

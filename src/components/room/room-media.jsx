@@ -73,7 +73,9 @@ export default function RoomMedia({ roomId }) {
       for (const roomMediaItem of roomMediaItemsToDownload) {
         await Promise.all([
           httpClient.download(roomMediaItem.url, roomMediaItem.name, true),
-          new Promise(resolve => { setTimeout(resolve, MIN_DOWNLOAD_INTERVAL_IN_MS); })
+          new Promise(resolve => {
+            setTimeout(resolve, MIN_DOWNLOAD_INTERVAL_IN_MS);
+          })
         ]);
         if (!isMounted.current) {
           break;
@@ -94,7 +96,10 @@ export default function RoomMedia({ roomId }) {
   const handleDeleteRoomMediaItem = async roomMediaItem => {
     setIsSaving(true);
     try {
-      const singleRoomMediaOverview = await roomApiClient.deleteRoomMedia({ roomId, roomMediaItemId: roomMediaItem._id });
+      const singleRoomMediaOverview = await roomApiClient.deleteRoomMedia({
+        roomId,
+        roomMediaItemId: roomMediaItem._id
+      });
       setRoomMediaItems(singleRoomMediaOverview.roomStorage.roomMediaItems);
       setRoomMediaContext(oldContext => ({ ...oldContext, singleRoomMediaOverview }));
     } catch (error) {
@@ -133,9 +138,7 @@ export default function RoomMedia({ roomId }) {
           </div>
         </div>
         <div className="RoomMedia-itemActions">
-          <div className="RoomMedia-itemSize">
-            {prettyBytes(roomMediaItem.size, { locale: uiLocale })}
-          </div>
+          <div className="RoomMedia-itemSize">{prettyBytes(roomMediaItem.size, { locale: uiLocale })}</div>
           <Tooltip title={t('common:download')}>
             <Button
               type="text"
@@ -143,7 +146,7 @@ export default function RoomMedia({ roomId }) {
               icon={<DownloadIcon />}
               className="u-action-button"
               onClick={() => handleRoomMediaItemDownloadClick(roomMediaItem)}
-              />
+            />
           </Tooltip>
           {!!canDelete && (
             <Tooltip title={t('common:delete')}>
@@ -153,7 +156,7 @@ export default function RoomMedia({ roomId }) {
                 icon={<DeleteIcon />}
                 className="u-action-button u-danger-action-button"
                 onClick={() => handleRoomMediaItemDeleteClick(roomMediaItem)}
-                />
+              />
             </Tooltip>
           )}
         </div>
@@ -165,26 +168,18 @@ export default function RoomMedia({ roomId }) {
     <div className="RoomMedia">
       <Spin spinning={isLoading || isSaving || isDownloading}>
         {!roomMediaItems.length && (
-          <EmptyState
-            icon={<PrivateIcon />}
-            title={t('emptyStateTitle')}
-            subtitle={t('emptyStateSubtitle')}
-            />
+          <EmptyState icon={<PrivateIcon />} title={t('emptyStateTitle')} subtitle={t('emptyStateSubtitle')} />
         )}
         {!!roomMediaItems.length && (
           <Fragment>
             <div className="RoomMedia-controls">
-              <FilterInput
-                className="RoomMedia-textFilter"
-                value={filterText}
-                onChange={handleFilterTextChange}
-                />
+              <FilterInput className="RoomMedia-textFilter" value={filterText} onChange={handleFilterTextChange} />
               <Button
                 type="primary"
                 icon={<DownloadIcon />}
                 disabled={!filteredRoomMediaItems.length}
                 onClick={handleRoomMediaItemsDownloadClick}
-                >
+              >
                 {t('downloadAll')}
               </Button>
             </div>
@@ -193,7 +188,7 @@ export default function RoomMedia({ roomId }) {
                 icon={<FilterIcon />}
                 title={t('common:filterResultEmptyStateTitle')}
                 subtitle={t('common:searchOrFilterResultEmptyStateSubtitle')}
-                />
+              />
             )}
             {filteredRoomMediaItems.map(renderRoomMediaItem)}
           </Fragment>

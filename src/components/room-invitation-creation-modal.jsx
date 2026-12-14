@@ -78,33 +78,39 @@ function RoomInvitationCreationModal({ isOpen, onOk, onCancel, roomId }) {
     form.submit();
   };
 
-  return !!isMounted.current && (
-    <Modal
-      title={t('sendRoomInvitations')}
-      className='u-modal'
-      onCancel={handleModalCancel}
-      onOk={handleModalOk}
-      open={isOpen}
-      okButtonProps={{ loading: isLoading }}
-      forceRender
+  return (
+    !!isMounted.current && (
+      <Modal
+        title={t('sendRoomInvitations')}
+        className="u-modal"
+        onCancel={handleModalCancel}
+        onOk={handleModalOk}
+        open={isOpen}
+        okButtonProps={{ loading: isLoading }}
+        forceRender
       >
-      <Form
-        form={form}
-        layout="vertical"
-        initialValues={initialFormValues}
-        onFinish={handleFormFinish}
-        className="u-modal-body"
+        <Form
+          form={form}
+          layout="vertical"
+          initialValues={initialFormValues}
+          onFinish={handleFormFinish}
+          className="u-modal-body"
         >
-        <FormItem
-          name="emails"
-          label={<Info tooltip={t('emailAddressesInfo')} iconAfterContent>{t('emailAddresses')}</Info>}
-          rules={emailsValidationRules}
-          normalize={normalizeEmails}
+          <FormItem
+            name="emails"
+            label={
+              <Info tooltip={t('emailAddressesInfo')} iconAfterContent>
+                {t('emailAddresses')}
+              </Info>
+            }
+            rules={emailsValidationRules}
+            normalize={normalizeEmails}
           >
-          <NeverScrollingTextArea onChange={handleOnEmailsChange} minRows={3} />
-        </FormItem>
-      </Form>
-    </Modal>
+            <NeverScrollingTextArea onChange={handleOnEmailsChange} minRows={3} />
+          </FormItem>
+        </Form>
+      </Modal>
+    )
   );
 }
 

@@ -41,7 +41,11 @@ function SettingsTab() {
 
   const [isUserProfileFormDirty, setIsUserProfileFormDirty] = useState(false);
   const [isNotificationSettingsFormDirty, setIsNotificationSettingsFormDirty] = useState(false);
-  const [accountAccessFormState, setAccountAccessFormState] = useState({ isDirty: false, email: null, forbiddenEmails: [] });
+  const [accountAccessFormState, setAccountAccessFormState] = useState({
+    isDirty: false,
+    email: null,
+    forbiddenEmails: []
+  });
 
   const gravatarUrl = gravatar.url(user.email, { s: AVATAR_SIZE, d: 'mp' });
   const gravatarRegistrationUrl = `https://${uiLanguage}.gravatar.com/`;
@@ -51,7 +55,10 @@ function SettingsTab() {
   }, [user]);
 
   const emailNotificationFrequencyOptions = useMemo(() => {
-    return Object.values(EMAIL_NOTIFICATION_FREQUENCY).map(value => ({ value, label: t(`emailNotificationFrequency_${value}`) }));
+    return Object.values(EMAIL_NOTIFICATION_FREQUENCY).map(value => ({
+      value,
+      label: t(`emailNotificationFrequency_${value}`)
+    }));
   }, [t]);
 
   const renderAvatarDescription = () => (
@@ -59,8 +66,10 @@ function SettingsTab() {
       <Trans
         t={t}
         i18nKey="avatarDescription"
-        components={[<a key="gravatar-link" href={gravatarRegistrationUrl} target="_blank" rel="noopener noreferrer" />]}
-        />
+        components={[
+          <a key="gravatar-link" href={gravatarRegistrationUrl} target="_blank" rel="noopener noreferrer" />
+        ]}
+      />
     </div>
   );
 
@@ -78,10 +87,7 @@ function SettingsTab() {
           setAccountAccessFormState(prevState => ({
             ...prevState,
             isDirty: true,
-            forbiddenEmails: [
-              ...prevState.forbiddenEmails,
-              email.toLowerCase()
-            ]
+            forbiddenEmails: [...prevState.forbiddenEmails, email.toLowerCase()]
           }));
           await message.error(t('updateErrorMessage'));
           accountAccessFormRef.current.validateFields(['email'], { force: true });
@@ -152,9 +158,7 @@ function SettingsTab() {
   };
 
   const renderInputCount = ({ count, maxLength }) => {
-    return (
-      <div className="u-input-count">{`${count} / ${maxLength}`}</div>
-    );
+    return <div className="u-input-count">{`${count} / ${maxLength}`}</div>;
   };
 
   return (
@@ -165,9 +169,7 @@ function SettingsTab() {
           <Avatar className="u-avatar" shape="circle" size={AVATAR_SIZE} src={gravatarUrl} alt={user.displayName} />
           <div>
             <div className="AccountSettingsTab-avatarTitle">{t('avatarTitle')}</div>
-            <div className="AccountSettingsTab-avatarDescription">
-              {renderAvatarDescription()}
-            </div>
+            <div className="AccountSettingsTab-avatarDescription">{renderAvatarDescription()}</div>
           </div>
         </div>
 
@@ -175,41 +177,39 @@ function SettingsTab() {
           layout="vertical"
           onValuesChange={handleUserProfileFormValuesChange}
           onFinish={handleUserProfileFormFinish}
-          >
+        >
           <DisplayNameFormItem
             name="displayName"
             className="AccountSettingsTab-input"
             initialValue={user.displayName}
-            />
+          />
           <FormItem
             name="organization"
             label={t('organization')}
             className="AccountSettingsTab-input"
             initialValue={user.organization || ''}
-            >
-            <Input
-              type="text"
-              maxLength={maxUserOrganizationLength}
-              showCount={{ formatter: renderInputCount }}
-              />
+          >
+            <Input type="text" maxLength={maxUserOrganizationLength} showCount={{ formatter: renderInputCount }} />
           </FormItem>
           <FormItem
             name="shortDescription"
             className="AccountSettingsTab-input"
             initialValue={user.shortDescription || ''}
-            label={<Info tooltip={t('common:shortDescriptionInfo')} iconAfterContent>{t('common:shortDescription')}</Info>}
-            >
+            label={
+              <Info tooltip={t('common:shortDescriptionInfo')} iconAfterContent>
+                {t('common:shortDescription')}
+              </Info>
+            }
+          >
             <NeverScrollingTextArea minRows={2} maxLength={maxUserShortDescriptionLength} />
           </FormItem>
-          <FormItem
-            name="profileOverview"
-            label={t('profileOverview')}
-            initialValue={user.profileOverview || ''}
-            >
+          <FormItem name="profileOverview" label={t('profileOverview')} initialValue={user.profileOverview || ''}>
             <MarkdownInput preview minRows={5} />
           </FormItem>
           <FormItem>
-            <Button type="primary" htmlType="submit" disabled={!isUserProfileFormDirty}>{t('common:save')}</Button>
+            <Button type="primary" htmlType="submit" disabled={!isUserProfileFormDirty}>
+              {t('common:save')}
+            </Button>
           </FormItem>
         </Form>
       </section>
@@ -221,18 +221,20 @@ function SettingsTab() {
           ref={accountAccessFormRef}
           onValuesChange={handleAccountAccessFormValuesChange}
           onFinish={handleAccountAccessFormFinish}
-          >
+        >
           <EmailFormItem
             name="email"
             className="AccountSettingsTab-input"
             initialValue={user.email}
             emailsInUse={accountAccessFormState.forbiddenEmails}
-            />
+          />
           <FormItem>
             <a href={routes.getResetPasswordUrl()}>{t('resetPassword')}</a>
           </FormItem>
           <FormItem>
-            <Button type="primary" htmlType="submit" disabled={!accountAccessFormState.isDirty}>{t('common:save')}</Button>
+            <Button type="primary" htmlType="submit" disabled={!accountAccessFormState.isDirty}>
+              {t('common:save')}
+            </Button>
           </FormItem>
         </Form>
       </section>
@@ -243,26 +245,25 @@ function SettingsTab() {
           layout="vertical"
           onValuesChange={handleNotificationSettingsFormValuesChange}
           onFinish={handleNotificationSettingsFormFinish}
-          >
+        >
           <FormItem
             name="emailNotificationFrequency"
             label={t('emailNotificationFrequency')}
             initialValue={user.emailNotificationFrequency}
-            >
+          >
             <RadioGroup options={emailNotificationFrequencyOptions} optionType="button" />
           </FormItem>
           <FormItem
             name="allowContactRequestEmails"
             label={t('allowContactRequestEmails')}
             initialValue={user.allowContactRequestEmails}
-            >
-            <Switch
-              checkedChildren={<ContactUserIcon />}
-              unCheckedChildren={<ContactUserNotAllowedIcon />}
-              />
+          >
+            <Switch checkedChildren={<ContactUserIcon />} unCheckedChildren={<ContactUserNotAllowedIcon />} />
           </FormItem>
           <FormItem>
-            <Button type="primary" htmlType="submit" disabled={!isNotificationSettingsFormDirty}>{t('common:save')}</Button>
+            <Button type="primary" htmlType="submit" disabled={!isNotificationSettingsFormDirty}>
+              {t('common:save')}
+            </Button>
           </FormItem>
         </Form>
       </section>
@@ -280,7 +281,7 @@ function SettingsTab() {
             }
           }
         ]}
-        />
+      />
     </div>
   );
 }

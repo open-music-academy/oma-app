@@ -20,14 +20,24 @@ const selectSiblingTextarea = (element, selectStart) => {
 };
 
 const handleTopContainerClick = event => {
-  return (event.target === event.currentTarget) && selectSiblingTextarea(event.target, true);
+  return event.target === event.currentTarget && selectSiblingTextarea(event.target, true);
 };
 
 const handleBottomContainerClick = event => {
-  return (event.target === event.currentTarget) && selectSiblingTextarea(event.target, false);
+  return event.target === event.currentTarget && selectSiblingTextarea(event.target, false);
 };
 
-function NeverScrollingTextArea({ className, disabled, embeddable, debounced, debouncedApiRef, horizontalAlignment, minRows, verticalAlignment, ...textAreaProps }) {
+function NeverScrollingTextArea({
+  className,
+  disabled,
+  embeddable,
+  debounced,
+  debouncedApiRef,
+  horizontalAlignment,
+  minRows,
+  verticalAlignment,
+  ...textAreaProps
+}) {
   const context = useContext(FormItemInputContext);
 
   const componentClasses = classNames(
@@ -47,19 +57,26 @@ function NeverScrollingTextArea({ className, disabled, embeddable, debounced, de
     className
   );
 
-  const renderCount = () => !!textAreaProps.maxLength && (
-    <div className="u-input-count">{(textAreaProps.value || '').length} / {textAreaProps.maxLength}</div>
-  );
+  const renderCount = () =>
+    !!textAreaProps.maxLength && (
+      <div className="u-input-count">
+        {(textAreaProps.value || '').length} / {textAreaProps.maxLength}
+      </div>
+    );
 
   return (
     <div className={componentClasses}>
       <div onClick={disabled ? null : handleTopContainerClick} />
       <FormItemInputContext.Provider value={EMPTY_OBJECT}>
-        {!debounced && (
-          <TextArea {...textAreaProps} autoSize={{ minRows }} disabled={disabled} />
-        )}
+        {!debounced && <TextArea {...textAreaProps} autoSize={{ minRows }} disabled={disabled} />}
         {!!debounced && (
-          <DebouncedInput apiRef={debouncedApiRef} {...textAreaProps} autoSize={{ minRows }} disabled={disabled} elementType={TextArea} />
+          <DebouncedInput
+            apiRef={debouncedApiRef}
+            {...textAreaProps}
+            autoSize={{ minRows }}
+            disabled={disabled}
+            elementType={TextArea}
+          />
         )}
       </FormItemInputContext.Provider>
       <div onClick={disabled ? null : handleBottomContainerClick} />

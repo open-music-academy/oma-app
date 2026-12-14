@@ -3,9 +3,7 @@ import PropTypes from 'prop-types';
 import BreakIntoWords from './break-into-words.jsx';
 
 function LiteralUrlLink({ href, targetBlank, ...rest }) {
-  const attributes = targetBlank
-    ? { ...rest, target: '_blank', rel: 'noopener noreferrer' }
-    : rest;
+  const attributes = targetBlank ? { ...rest, target: '_blank', rel: 'noopener noreferrer' } : rest;
 
   return (
     <a href={href} {...attributes}>

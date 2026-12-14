@@ -25,7 +25,10 @@ class MediaTrashItemStore {
   }
 
   getMediaTrashItemMetadataById(mediaTrashItemId, { session } = {}) {
-    return this.collection.findOne({ _id: mediaTrashItemId }, { projection: mediaTrashItemMetadataProjection, session });
+    return this.collection.findOne(
+      { _id: mediaTrashItemId },
+      { projection: mediaTrashItemMetadataProjection, session }
+    );
   }
 
   getMediaTrashItemWithSearchTokensById(mediaTrashItemId, { session } = {}) {
@@ -33,7 +36,9 @@ class MediaTrashItemStore {
   }
 
   getMediaTrashItemsMetadataCreatedBefore(beforeDate, { session } = {}) {
-    return this.collection.find({ createdOn: { $lt: beforeDate } }, { projection: mediaTrashItemMetadataProjection, session }).toArray();
+    return this.collection
+      .find({ createdOn: { $lt: beforeDate } }, { projection: mediaTrashItemMetadataProjection, session })
+      .toArray();
   }
 
   async insertMediaTrashItem(mediaTrashItem, { session } = {}) {

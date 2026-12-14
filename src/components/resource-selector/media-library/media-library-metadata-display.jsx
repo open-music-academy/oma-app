@@ -11,10 +11,12 @@ function MediaLibraryMetadataDisplay({ mediaLibraryItem }) {
   const languageDataProvider = useService(LanguageDataProvider);
 
   const renderLanguages = () => {
-    return mediaLibraryItem.languages.map(language => {
-      const { name } = languageDataProvider.getLanguageData(language, uiLanguage);
-      return name;
-    }).join(', ');
+    return mediaLibraryItem.languages
+      .map(language => {
+        const { name } = languageDataProvider.getLanguageData(language, uiLanguage);
+        return name;
+      })
+      .join(', ');
   };
 
   const renderMissingData = () => <i>{t('common:missingDataPlaceholder')}</i>;
@@ -33,7 +35,9 @@ function MediaLibraryMetadataDisplay({ mediaLibraryItem }) {
       </div>
       <div>
         <b>{t('common:licenses')}</b>
-        <div>{mediaLibraryItem.allRightsReserved ? renderAllRightsReserved() : mediaLibraryItem.licenses.join(', ')}</div>
+        <div>
+          {mediaLibraryItem.allRightsReserved ? renderAllRightsReserved() : mediaLibraryItem.licenses.join(', ')}
+        </div>
       </div>
       <div>
         <b>{t('common:tags')}</b>

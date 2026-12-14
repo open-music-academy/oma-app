@@ -3,7 +3,7 @@ import ModelTemplates from '../model-templates.js';
 
 const getOptions = change => {
   const modelTemplate = ModelTemplates.getModelTemplate('halfCadence');
-  if(change) {
+  if (change) {
     modelTemplate.modelKey = change;
   }
   return modelTemplate;
@@ -28,10 +28,10 @@ const getVoices = halfCadenceOptions => {
   }
   const hasDd = options.addProps.hasDd[0];
   const isBegin = options.addProps.isBegin[0];
-  if(isBegin) {
+  if (isBegin) {
     voices[2][0] = !isMinor ? '=C32' : '=A32';
   }
-  if(hasDd) {
+  if (hasDd) {
     voices[2][2] = !isMinor ? '^F32' : '^D32';
   }
   return ModelUtilities.getVoices(options, voices);

@@ -151,8 +151,12 @@ describe('storage-utils', () => {
       storagePlanStore.getStoragePlanById.resolves(storagePlan);
       roomMediaItemStore.getAllRoomMediaItemsByRoomId.withArgs(rooms[0]._id).resolves(room1MediaItems);
       roomMediaItemStore.getAllRoomMediaItemsByRoomId.withArgs(rooms[1]._id).resolves(room2MediaItems);
-      documentInputMediaItemStore.getAllDocumentInputMediaItemByRoomId.withArgs(rooms[0]._id).resolves(room1MediaInputItems);
-      documentInputMediaItemStore.getAllDocumentInputMediaItemByRoomId.withArgs(rooms[1]._id).resolves(room2MediaInputItems);
+      documentInputMediaItemStore.getAllDocumentInputMediaItemByRoomId
+        .withArgs(rooms[0]._id)
+        .resolves(room1MediaInputItems);
+      documentInputMediaItemStore.getAllDocumentInputMediaItemByRoomId
+        .withArgs(rooms[1]._id)
+        .resolves(room2MediaInputItems);
 
       result = await getPrivateStorageOverview({
         user,
@@ -164,7 +168,8 @@ describe('storage-utils', () => {
     });
 
     it('should return the private storage overview', () => {
-      const usedBytes = room1MediaItems.reduce((accu, item) => accu + item.size, 0)
+      const usedBytes =
+        room1MediaItems.reduce((accu, item) => accu + item.size, 0)
         + room2MediaItems.reduce((accu, item) => accu + item.size, 0)
         + room1MediaInputItems.reduce((accu, item) => accu + item.size, 0)
         + room2MediaInputItems.reduce((accu, item) => accu + item.size, 0);

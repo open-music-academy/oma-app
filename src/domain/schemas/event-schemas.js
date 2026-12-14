@@ -39,15 +39,16 @@ const documentInputCommentCreatedParamsSchema = joi.object({
 
 export const eventTypeSchema = joi.string().valid(...Object.values(EVENT_TYPE));
 
-export const createEventParamsSchema = eventTypeFieldName => joi.alternatives().conditional(eventTypeFieldName, {
-  switch: [
-    { is: EVENT_TYPE.documentRevisionCreated, then: documentRevisionCreatedParamsSchema },
-    { is: EVENT_TYPE.documentCommentCreated, then: documentCommentCreatedParamsSchema },
-    { is: EVENT_TYPE.roomMessageCreated, then: roomMessageCreatedParamsSchema },
-    { is: EVENT_TYPE.documentInputCreated, then: documentInputCreatedParamsSchema },
-    { is: EVENT_TYPE.documentInputCommentCreated, then: documentInputCommentCreatedParamsSchema }
-  ]
-});
+export const createEventParamsSchema = eventTypeFieldName =>
+  joi.alternatives().conditional(eventTypeFieldName, {
+    switch: [
+      { is: EVENT_TYPE.documentRevisionCreated, then: documentRevisionCreatedParamsSchema },
+      { is: EVENT_TYPE.documentCommentCreated, then: documentCommentCreatedParamsSchema },
+      { is: EVENT_TYPE.roomMessageCreated, then: roomMessageCreatedParamsSchema },
+      { is: EVENT_TYPE.documentInputCreated, then: documentInputCreatedParamsSchema },
+      { is: EVENT_TYPE.documentInputCommentCreated, then: documentInputCommentCreatedParamsSchema }
+    ]
+  });
 
 export const eventDbSchema = joi.object({
   _id: idOrKeySchema.required(),

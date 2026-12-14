@@ -29,9 +29,13 @@ export default function SearchBar({ initialValue, autoFocus, onSearch, ...params
         onPressEnter={handleSearch}
         onChange={handleSearchInputChange}
         autoFocus={autoFocus}
-        suffix={<div className="SearchBar-suffix"><SearchOutlined /></div>}
+        suffix={
+          <div className="SearchBar-suffix">
+            <SearchOutlined />
+          </div>
+        }
         {...params}
-        />
+      />
     </div>
   );
 }

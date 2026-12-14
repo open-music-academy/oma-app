@@ -43,23 +43,21 @@ function ActivitiesTab({ activities, loading }) {
       deprecatedTitle = null;
     }
 
-    return (
-      {
-        label: (
-          <span className="ActivitiesTab-activityLabel">{formatDate(timestamp)}</span>
-        ),
-        dot: (
-          <div className="ActivitiesTab-activityIcon">{icon}</div>
-        ),
-        children: (
-          <div className="ActivitiesTab-activity">
-            <span className="ActivitiesTab-activityDescription">{description}: </span>
-            {!!isDeprecated && <span className="ActivitiesTab-activityDeprecatedTitle">{deprecatedTitle}</span>}
-            {!isDeprecated && <span className="ActivitiesTab-activityLink"><a href={href}>{title}</a></span>}
-          </div>
-        )
-      }
-    );
+    return {
+      label: <span className="ActivitiesTab-activityLabel">{formatDate(timestamp)}</span>,
+      dot: <div className="ActivitiesTab-activityIcon">{icon}</div>,
+      children: (
+        <div className="ActivitiesTab-activity">
+          <span className="ActivitiesTab-activityDescription">{description}: </span>
+          {!!isDeprecated && <span className="ActivitiesTab-activityDeprecatedTitle">{deprecatedTitle}</span>}
+          {!isDeprecated && (
+            <span className="ActivitiesTab-activityLink">
+              <a href={href}>{title}</a>
+            </span>
+          )}
+        </div>
+      )
+    };
   };
 
   const getDocumentCreatedActivityItem = activity => {

@@ -41,7 +41,7 @@ function UserCard({
           id={userId}
           type={FAVORITE_TYPE.user}
           onToggle={isFavorite => onToggleFavorite(userId, isFavorite)}
-          />
+        />
       </div>
     );
   };
@@ -49,7 +49,7 @@ function UserCard({
   const renderEmailAction = () => {
     return (
       <Tooltip title={t('sendEmailTo', { email: userEmail })} key="email">
-        <a href={`mailto:${encodeURIComponent(userEmail)}`} >
+        <a href={`mailto:${encodeURIComponent(userEmail)}`}>
           <MailOutlined />
         </a>
       </Tooltip>
@@ -59,7 +59,9 @@ function UserCard({
   const renderInfoAction = info => {
     return (
       <Tooltip title={info} key="info">
-        <div className="UserCard-helpAction"><InfoCircleOutlined /></div>
+        <div className="UserCard-helpAction">
+          <InfoCircleOutlined />
+        </div>
       </Tooltip>
     );
   };
@@ -81,26 +83,28 @@ function UserCard({
   if (roomMember) {
     actions.push(renderInfoAction(t('common:joinedOnDate', { date: formatDate(roomMember.joinedOn) })));
 
-    actions.push((
+    actions.push(
       <Tooltip title={t('removeMember')} key="removeMember">
         <DeleteButton onClick={onDeleteRoomMember} />
       </Tooltip>
-    ));
+    );
   }
 
   if (roomInvitation) {
-    actions.push(renderInfoAction((
-      <div className="UserCard-infoTooltip">
-        <div>{t('common:invitedOnDate', { date: formatDate(roomInvitation.sentOn) })}</div>
-        <div>{t('invitationExpiresOnDate', { date: formatDate(roomInvitation.expiresOn) })}</div>
-      </div>
-    )));
+    actions.push(
+      renderInfoAction(
+        <div className="UserCard-infoTooltip">
+          <div>{t('common:invitedOnDate', { date: formatDate(roomInvitation.sentOn) })}</div>
+          <div>{t('invitationExpiresOnDate', { date: formatDate(roomInvitation.expiresOn) })}</div>
+        </div>
+      )
+    );
 
-    actions.push((
+    actions.push(
       <Tooltip title={t('revokeInvitation')} key="revokeInvitation">
         <DeleteButton onClick={onDeleteRoomInvitation} />
       </Tooltip>
-    ));
+    );
   }
 
   return (
@@ -108,19 +112,21 @@ function UserCard({
       <div
         className={classNames('UserCard-content', { 'UserCard-content--noAccount': !accessibleUser })}
         onClick={handleCardClick}
-        >
+      >
         <Avatar
           shape="circle"
           size={AVATAR_SIZE}
           className="UserCard-avatar u-avatar"
           src={avatarUrl || urlUtils.getGravatarUrl()}
-          />
+        />
         <div className="UserCard-title">
           {accessibleUser?.displayName}
           {roomInvitation?.email}
         </div>
         <div className="UserCard-details">
-          {!!accessibleUser && !accessibleUser.accounClosedOn && (accessibleUser.shortDescription || accessibleUser.organization)}
+          {!!accessibleUser
+            && !accessibleUser.accounClosedOn
+            && (accessibleUser.shortDescription || accessibleUser.organization)}
           <div className="UserCard-detailsMissingData">
             {!!accessibleUser?.accountClosedOn && t('common:accountClosed')}
             {!!roomInvitation && t('pendingInvitation')}

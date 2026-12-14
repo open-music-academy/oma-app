@@ -6,10 +6,7 @@ import { maxDocumentRevisionCreatedBecauseLength, maxDocumentShortDescriptionLen
 const sectionSchema = joi.object({
   key: idOrKeySchema.required(),
   type: joi.string().required(),
-  content: joi.alternatives().try(
-    joi.object().required(),
-    joi.any().valid(null).required()
-  ).required()
+  content: joi.alternatives().try(joi.object().required(), joi.any().valid(null).required()).required()
 });
 
 export const getSearchableDocumentsTitlesQuerySchema = joi.object({
@@ -42,28 +39,22 @@ export const publicContextSchema = joi.object({
   review: joi.string().allow(null).allow('').required()
 });
 
-export const publicContextConditionalSchema = joi.alternatives().conditional(
-  'roomId',
-  {
-    is: null,
-    then: publicContextSchema.required(),
-    otherwise: null
-  }
-);
+export const publicContextConditionalSchema = joi.alternatives().conditional('roomId', {
+  is: null,
+  then: publicContextSchema.required(),
+  otherwise: null
+});
 
 export const roomContextSchema = joi.object({
   draft: joi.boolean().required(),
   inputSubmittingDisabled: joi.boolean().required()
 });
 
-export const roomContextConditionalSchema = joi.alternatives().conditional(
-  'roomId',
-  {
-    is: idOrKeySchema,
-    then: roomContextSchema.required(),
-    otherwise: null
-  }
-);
+export const roomContextConditionalSchema = joi.alternatives().conditional('roomId', {
+  is: idOrKeySchema,
+  then: roomContextSchema.required(),
+  otherwise: null
+});
 
 export const createDocumentDataBodySchema = joi.object({
   title: joi.string().required(),
@@ -126,10 +117,7 @@ export const documentSectionDBSchema = joi.object({
   deletedBy: idOrKeySchema.allow(null).required(),
   deletedBecause: joi.string().allow(null).required(),
   type: joi.string().required(),
-  content: joi.alternatives().try(
-    joi.object().required(),
-    joi.any().allow(null).required()
-  ).required()
+  content: joi.alternatives().try(joi.object().required(), joi.any().allow(null).required()).required()
 });
 
 export const documentRevisionDBSchema = joi.object({
@@ -173,12 +161,14 @@ export const documentDBSchema = joi.object({
   publicContext: publicContextConditionalSchema,
   roomContext: roomContextConditionalSchema,
   cdnResources: joi.array().items(joi.string()).required(),
-  trackedCdnResources: joi.array().items(joi.string()).required(),
+  trackedCdnResources: joi.array().items(joi.string()).required()
 });
 
-export const getDocumentParamsSchema = joi.object({
-  documentId: idOrKeySchema.required()
-}).unknown(true);
+export const getDocumentParamsSchema = joi
+  .object({
+    documentId: idOrKeySchema.required()
+  })
+  .unknown(true);
 
 export const getDocumentQuerySchema = joi.object({
   view: joi.string().valid(...Object.values(DOC_VIEW_QUERY_PARAM)),

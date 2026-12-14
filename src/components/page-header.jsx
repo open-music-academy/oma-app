@@ -47,9 +47,7 @@ function PageHeader({ focusContent, headerRef }) {
     <header className="PageHeader" style={{ paddingBottom: `${isSticky ? height : 0}px` }}>
       <div ref={observe} className={classNames('PageHeader-container', { 'is-sticky': isSticky })}>
         <div ref={headerRef} className="DefaultPageHeader-contentWrapper">
-          {!!focusContent && (
-            <div>{focusContent}</div>
-          )}
+          {!!focusContent && <div>{focusContent}</div>}
           {!focusContent && (
             <div className="PageHeader-content">
               <div className="PageHeader-logo">
@@ -71,7 +69,7 @@ function PageHeader({ focusContent, headerRef }) {
               message={<Markdown>{settings.announcement.text}</Markdown>}
               className="PageHeader-announcement"
               onClose={handleAnnouncementClose}
-              />
+            />
           )}
         </div>
       </div>

@@ -28,22 +28,23 @@ function RoomsTab({ rooms, roomInvitations, loading }) {
     const lowerCasedFilter = (filterText || '').toLowerCase().trim();
     const hiddenRoomIds = new Set((!includeHiddenRooms && user.dashboardSettings.rooms.hiddenRooms) || []);
 
-    const ownedRooms = rooms
-      .filter(room => room.ownedBy === user._id)
-      .sort(by(room => room.createdOn));
+    const ownedRooms = rooms.filter(room => room.ownedBy === user._id).sort(by(room => room.createdOn));
 
-    const filteredOwnedRooms = ownedRooms
-      .filter(room => room.name.toLowerCase().includes(lowerCasedFilter) && !hiddenRoomIds.has(room._id));
+    const filteredOwnedRooms = ownedRooms.filter(
+      room => room.name.toLowerCase().includes(lowerCasedFilter) && !hiddenRoomIds.has(room._id)
+    );
 
     const memberOfRooms = rooms
       .filter(room => room.ownedBy !== user._id)
       .sort(by(room => room.members.find(member => member.userId === user._id).joinedOn));
 
-    const filteredMemberOfRooms = memberOfRooms
-      .filter(room => room.name.toLowerCase().includes(lowerCasedFilter) && !hiddenRoomIds.has(room._id));
+    const filteredMemberOfRooms = memberOfRooms.filter(
+      room => room.name.toLowerCase().includes(lowerCasedFilter) && !hiddenRoomIds.has(room._id)
+    );
 
-    const filteredRoomInvitations = roomInvitations
-      .filter(invitation => invitation.room.name.toLowerCase().includes(lowerCasedFilter));
+    const filteredRoomInvitations = roomInvitations.filter(invitation =>
+      invitation.room.name.toLowerCase().includes(lowerCasedFilter)
+    );
 
     return {
       ownedRooms,
@@ -82,18 +83,14 @@ function RoomsTab({ rooms, roomInvitations, loading }) {
           {!showOwnedRoomsEmptyState && (
             <div className="RoomsTab-controls">
               <div className="RoomsTab-filters">
-                <FilterInput
-                  className="RoomsTab-textFilter"
-                  value={filterText}
-                  onChange={handleFilterTextChange}
-                  />
+                <FilterInput className="RoomsTab-textFilter" value={filterText} onChange={handleFilterTextChange} />
                 <Tooltip title={includeHiddenRooms ? t('excludeHiddenRoomsTooltip') : t('includeHiddenRoomsTooltip')}>
                   <Switch
                     checkedChildren={<EyeOutlined />}
                     unCheckedChildren={<EyeInvisibleOutlined />}
                     checked={includeHiddenRooms}
                     onChange={handleIncludeHiddenRoomsChange}
-                    />
+                  />
                 </Tooltip>
               </div>
               <Button type="primary" icon={<PlusOutlined />} onClick={handleCreateRoomClick}>
@@ -113,7 +110,7 @@ function RoomsTab({ rooms, roomInvitations, loading }) {
                 icon: <PlusOutlined />,
                 onClick: handleCreateRoomClick
               }}
-              />
+            />
           )}
           {!showOwnedRoomsEmptyState && (
             <section className="RoomsTab-roomsGroup">
@@ -126,7 +123,7 @@ function RoomsTab({ rooms, roomInvitations, loading }) {
                     icon={<FilterIcon />}
                     title={t('multipleFiltersResultEmptyStateTitle')}
                     subtitle={t('common:searchOrFilterResultEmptyStateSubtitle')}
-                    />
+                  />
                 </div>
               )}
             </section>
@@ -138,7 +135,7 @@ function RoomsTab({ rooms, roomInvitations, loading }) {
               icon={<RoomJoinedIcon />}
               title={t('memberRoomsEmptyStateTitle')}
               subtitle={t('memberRoomsEmptyStateSubtitle')}
-              />
+            />
           )}
           {!showMemberRoomsEmptyState && (
             <section className="RoomsTab-roomsGroup">
@@ -154,7 +151,7 @@ function RoomsTab({ rooms, roomInvitations, loading }) {
                     icon={<FilterIcon />}
                     title={t('multipleFiltersResultEmptyStateTitle')}
                     subtitle={t('common:searchOrFilterResultEmptyStateSubtitle')}
-                    />
+                  />
                 </div>
               )}
             </section>

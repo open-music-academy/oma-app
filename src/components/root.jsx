@@ -25,7 +25,6 @@ function Root({
   pageName,
   PageComponent
 }) {
-
   useReloadPersistedWindow();
 
   return (

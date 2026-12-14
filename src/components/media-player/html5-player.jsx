@@ -43,18 +43,18 @@ function Htlm5Player({
   const [lastLoadingSourceUrl, setLastLoadingSourceUrl] = useState(null);
   const [wasPlayTriggeredOnce, setWasPlayTriggeredOnce] = useState(false);
 
-  const playbackRangeInMs = useMemo(() => [
-    playbackRange[0] * sourceDurationInMs,
-    playbackRange[1] * sourceDurationInMs
-  ], [playbackRange, sourceDurationInMs]);
+  const playbackRangeInMs = useMemo(
+    () => [playbackRange[0] * sourceDurationInMs, playbackRange[1] * sourceDurationInMs],
+    [playbackRange, sourceDurationInMs]
+  );
 
   const triggerPlay = useCallback(() => {
     if (player) {
       setWasPlayTriggeredOnce(true);
       const currentActualTimeInMs = player.currentTime * 1000;
 
-      const isCurrentTimeOutsideRange
-        = (!!playbackRangeInMs[0] && currentActualTimeInMs < playbackRangeInMs[0])
+      const isCurrentTimeOutsideRange =
+        (!!playbackRangeInMs[0] && currentActualTimeInMs < playbackRangeInMs[0])
         || (!!playbackRangeInMs[1] && currentActualTimeInMs >= playbackRangeInMs[1]);
 
       if (isCurrentTimeOutsideRange) {
@@ -69,12 +69,15 @@ function Htlm5Player({
     player?.pause();
   }, [player]);
 
-  const triggerSeek = useCallback(seekedTimeWithinRangeInMs => {
-    if (player) {
-      const actualTimeInMs = playbackRangeInMs[0] + seekedTimeWithinRangeInMs;
-      player.currentTime = actualTimeInMs / 1000;
-    }
-  }, [player, playbackRangeInMs]);
+  const triggerSeek = useCallback(
+    seekedTimeWithinRangeInMs => {
+      if (player) {
+        const actualTimeInMs = playbackRangeInMs[0] + seekedTimeWithinRangeInMs;
+        player.currentTime = actualTimeInMs / 1000;
+      }
+    },
+    [player, playbackRangeInMs]
+  );
 
   const triggerStop = useCallback(() => {
     player?.stop();
@@ -271,16 +274,29 @@ function Htlm5Player({
       player.off('exitfullscreen', handleExitFullscreen);
       player.on('exitfullscreen', handleExitFullscreen);
     }
-  }, [player, handleLoadedMetadata, handleReady, handlePlaying, handlePause, handleProgress, handleEnded, handleEnterFullscreen, handleExitFullscreen]);
+  }, [
+    player,
+    handleLoadedMetadata,
+    handleReady,
+    handlePlaying,
+    handlePause,
+    handleProgress,
+    handleEnded,
+    handleEnterFullscreen,
+    handleExitFullscreen
+  ]);
 
-  playerRef.current = useMemo(() => ({
-    play: triggerPlay,
-    pause: triggerPause,
-    seekToTimecode: triggerSeek,
-    stop: triggerStop,
-    reset: triggerReset,
-    fullscreen: player?.fullscreen
-  }), [player, triggerPlay, triggerPause, triggerSeek, triggerStop, triggerReset]);
+  playerRef.current = useMemo(
+    () => ({
+      play: triggerPlay,
+      pause: triggerPause,
+      seekToTimecode: triggerSeek,
+      stop: triggerStop,
+      reset: triggerReset,
+      fullscreen: player?.fullscreen
+    }),
+    [player, triggerPlay, triggerPause, triggerSeek, triggerStop, triggerReset]
+  );
 
   return (
     <div className="Html5Player" onClick={isPlaying ? triggerPause : triggerPlay}>
@@ -346,24 +362,17 @@ Htlm5Player.defaultProps = {
   onReady: () => {}
 };
 
-export default memoAndTransformProps(Htlm5Player, ({
-  onDuration,
-  onEnded,
-  onEnterFullscreen,
-  onExitFullscreen,
-  onPause,
-  onPlay,
-  onProgress,
-  onReady,
-  ...rest
-}) => ({
-  onDuration: useStableCallback(onDuration),
-  onEnded: useStableCallback(onEnded),
-  onEnterFullscreen: useStableCallback(onEnterFullscreen),
-  onExitFullscreen: useStableCallback(onExitFullscreen),
-  onPause: useStableCallback(onPause),
-  onPlay: useStableCallback(onPlay),
-  onProgress: useStableCallback(onProgress),
-  onReady: useStableCallback(onReady),
-  ...rest
-}));
+export default memoAndTransformProps(
+  Htlm5Player,
+  ({ onDuration, onEnded, onEnterFullscreen, onExitFullscreen, onPause, onPlay, onProgress, onReady, ...rest }) => ({
+    onDuration: useStableCallback(onDuration),
+    onEnded: useStableCallback(onEnded),
+    onEnterFullscreen: useStableCallback(onEnterFullscreen),
+    onExitFullscreen: useStableCallback(onExitFullscreen),
+    onPause: useStableCallback(onPause),
+    onPlay: useStableCallback(onPlay),
+    onProgress: useStableCallback(onProgress),
+    onReady: useStableCallback(onReady),
+    ...rest
+  })
+);

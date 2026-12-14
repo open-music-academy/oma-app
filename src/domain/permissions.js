@@ -17,24 +17,11 @@ const DELETE_ANY_PRIVATE_CONTENT = 'delete-any-private-content';
 const UPLOAD_WITHOUT_RESTRICTION = 'upload-without-restriction';
 const MANAGE_DELETED_PUBLIC_CONTENT = 'manage-deleted-public-content';
 
-const userPermissions = [
-  CREATE_CONTENT,
-  BROWSE_STORAGE,
-  DELETE_OWN_PRIVATE_CONTENT
-];
+const userPermissions = [CREATE_CONTENT, BROWSE_STORAGE, DELETE_OWN_PRIVATE_CONTENT];
 
-const accreditedAuthorPermissions = [
-  ...userPermissions,
-  PROTECT_OWN_PUBLIC_CONTENT
-];
+const accreditedAuthorPermissions = [...userPermissions, PROTECT_OWN_PUBLIC_CONTENT];
 
-const editorPermissions = [
-  ...new Set([
-    ...userPermissions,
-    ...accreditedAuthorPermissions,
-    MANAGE_PUBLIC_CONTENT
-  ])
-];
+const editorPermissions = [...new Set([...userPermissions, ...accreditedAuthorPermissions, MANAGE_PUBLIC_CONTENT])];
 
 const maintainerPermissions = [
   ...new Set([

@@ -3,7 +3,7 @@ import ModelTemplates from '../model-templates.js';
 
 const getOptions = change => {
   const modelTemplate = ModelTemplates.getModelTemplate('circleOfFifthsUp');
-  if(change) {
+  if (change) {
     modelTemplate.modelKey = change;
   }
   return modelTemplate;
@@ -12,7 +12,7 @@ const getOptions = change => {
 const getVoices = circleOfFifthsOptionsUp => {
   const options = circleOfFifthsOptionsUp ?? getOptions();
   let voices;
-  if(options.addProps.syncopation[0]) {
+  if (options.addProps.syncopation[0]) {
     voices = [
       ['=E42', '=D42', '=G42', '=G42', '=F42', '=E42', '=A42', '=A42'],
       ['=C42', '=C42', '=B32', '=A32', '=D42', '=D42', '=C42', '=B32'],
@@ -34,7 +34,7 @@ const getVoices = circleOfFifthsOptionsUp => {
   }
   const partLengthValue = options.addProps.partLengthValues[0];
   if (partLengthValue !== 4) {
-    voices = voices.map(arr => arr.slice(0, partLengthValue * 2));    
+    voices = voices.map(arr => arr.slice(0, partLengthValue * 2));
   }
   if (partLengthValue === 1) {
     options.addProps.endWithMajorChord[1] = true;
@@ -43,13 +43,13 @@ const getVoices = circleOfFifthsOptionsUp => {
     switch (partLengthValue) {
       case 3:
         voices[1][voices[1].length - 1] = options.addProps.endWithMajorChord[0] ? '^C42' : '=C42';
-        break;  
+        break;
       case 2:
         voices[0][voices[0].length - 1] = options.addProps.endWithMajorChord[0] ? '^F42' : '=F42';
-        break; 
+        break;
       case 1:
         voices[1][voices[1].length - 1] = '=B32';
-        break;    
+        break;
       default:
         voices[0][voices[0].length - 1] = options.addProps.endWithMajorChord[0] ? '^G42' : '=G42';
         break;
@@ -60,7 +60,7 @@ const getVoices = circleOfFifthsOptionsUp => {
 
 const CircleOfFifthsUp = {
   getDefaultOptions: getOptions,
-  getVoices,
+  getVoices
 };
 
 export default CircleOfFifthsUp;

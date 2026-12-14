@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { RESOURCE_TYPE } from '../domain/constants.js';
-import { analyzeMediaUrl, formatMediaPosition, formatMillisecondsAsDuration, tryConvertDurationToMilliseconds } from './media-utils.js';
+import {
+  analyzeMediaUrl,
+  formatMediaPosition,
+  formatMillisecondsAsDuration,
+  tryConvertDurationToMilliseconds
+} from './media-utils.js';
 
 describe('media-utils', () => {
-
   describe('analyzeMediaUrl', () => {
     const getDefaultResult = url => ({
       sanitizedUrl: url,
@@ -11,7 +15,10 @@ describe('media-utils', () => {
       resourceType: RESOURCE_TYPE.none
     });
 
-    const negativeTestCases = [null, '', 'not a URL', 'https://'].map(url => ({ url, expectedResult: getDefaultResult(url) }));
+    const negativeTestCases = [null, '', 'not a URL', 'https://'].map(url => ({
+      url,
+      expectedResult: getDefaultResult(url)
+    }));
     const testCases = [
       ...negativeTestCases,
       {
@@ -131,18 +138,18 @@ describe('media-utils', () => {
       { duration: '.1000', expectedResult: null },
       { duration: '60', expectedResult: null },
       { duration: '59', expectedResult: 59 * 1000 },
-      { duration: '59.100', expectedResult: 100 + (59 * 1000) },
+      { duration: '59.100', expectedResult: 100 + 59 * 1000 },
       { duration: '59:', expectedResult: 59 * 60 * 1000 },
       { duration: '00:01', expectedResult: 1 * 1000 },
       { duration: '00:60', expectedResult: null },
-      { duration: '1:59', expectedResult: (59 * 1000) + (1 * 60 * 1000) },
-      { duration: '01:59', expectedResult: (59 * 1000) + (1 * 60 * 1000) },
-      { duration: '01:59.100', expectedResult: 100 + (59 * 1000) + (1 * 60 * 1000) },
-      { duration: '59:59', expectedResult: (59 * 1000) + (59 * 60 * 1000) },
+      { duration: '1:59', expectedResult: 59 * 1000 + 1 * 60 * 1000 },
+      { duration: '01:59', expectedResult: 59 * 1000 + 1 * 60 * 1000 },
+      { duration: '01:59.100', expectedResult: 100 + 59 * 1000 + 1 * 60 * 1000 },
+      { duration: '59:59', expectedResult: 59 * 1000 + 59 * 60 * 1000 },
       { duration: '60:59', expectedResult: null },
       { duration: '00:00:01', expectedResult: 1 * 1000 },
-      { duration: '01:01:01', expectedResult: (1 * 1000) + (1 * 60 * 1000) + (1 * 60 * 60 * 1000) },
-      { duration: '01:01:01.100', expectedResult: 100 + (1 * 1000) + (1 * 60 * 1000) + (1 * 60 * 60 * 1000) },
+      { duration: '01:01:01', expectedResult: 1 * 1000 + 1 * 60 * 1000 + 1 * 60 * 60 * 1000 },
+      { duration: '01:01:01.100', expectedResult: 100 + 1 * 1000 + 1 * 60 * 1000 + 1 * 60 * 60 * 1000 },
       { duration: ':01:01:01.100', expectedResult: null },
       { duration: '10:01:01:01.100', expectedResult: null },
       { duration: '01:01.100.99', expectedResult: null },
@@ -176,7 +183,7 @@ describe('media-utils', () => {
       { position: 0.5, duration: 0, expectedResult: '50.00%' },
       { position: 1, duration: 0, expectedResult: '100.00%' },
       { position: 0, duration: 60000, expectedResult: '00:00' },
-      { position: 0.50, duration: 60000, expectedResult: '00:30' },
+      { position: 0.5, duration: 60000, expectedResult: '00:30' },
       { position: 1, duration: 60000, expectedResult: '01:00' }
     ];
 

@@ -7,7 +7,6 @@ import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 
 class ProgressionModelsInfo {
-
   static dependencies = [GithubFlavoredMarkdown];
 
   static typeName = 'musikisum/educandu-plugin-progression-models';
@@ -36,8 +35,8 @@ class ProgressionModelsInfo {
     return (await import('./progression-models-editor.jsx')).default;
   }
 
-  getDefaultContent() {   
-    return  {
+  getDefaultContent() {
+    return {
       width: 70,
       transposeValue: 0,
       tempo: 120,
@@ -58,7 +57,7 @@ class ProgressionModelsInfo {
       modelTemplates: []
     };
   }
-  
+
   validateContent(content) {
     const schema = joi.object({
       width: joi.number().min(0).max(100).required(),
@@ -91,9 +90,8 @@ class ProgressionModelsInfo {
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
     redactedContent.modelTemplates.forEach(obj => {
-      obj.customDescription = this.gfm.redactCdnResources(
-        obj.customDescription,
-        url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+      obj.customDescription = this.gfm.redactCdnResources(obj.customDescription, url =>
+        couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
       );
     });
     return redactedContent;

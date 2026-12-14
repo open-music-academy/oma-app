@@ -48,7 +48,7 @@ function MediaSlideshowDisplay({ content }) {
         <div
           className="MediaSlideshow-chapterImageOverlay"
           style={{ backgroundImage: cssUrl(imageUrl), backgroundSize: imageFit }}
-          />
+        />
       </div>
     );
   };
@@ -89,7 +89,7 @@ function MediaSlideshowDisplay({ content }) {
               screenMode={MEDIA_SCREEN_MODE.audio}
               sourceUrl={sourceUrl}
               onPlayingPartIndexChange={handlePlayingPartIndexChange}
-              />
+            />
             <CopyrightNotice value={copyrightNotice} />
           </Fragment>
         )}

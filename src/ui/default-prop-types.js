@@ -119,10 +119,12 @@ export const storagePlanShape = PropTypes.shape({
 export const userStorageShape = PropTypes.shape({
   plan: PropTypes.string,
   usedBytes: PropTypes.number,
-  reminders: PropTypes.arrayOf(PropTypes.shape({
-    timestamp: PropTypes.string.isRequired,
-    createdBy: PropTypes.string.isRequired
-  }))
+  reminders: PropTypes.arrayOf(
+    PropTypes.shape({
+      timestamp: PropTypes.string.isRequired,
+      createdBy: PropTypes.string.isRequired
+    })
+  )
 });
 
 const favoriteItemProps = {
@@ -193,7 +195,7 @@ export const documentRatingBasicShape = PropTypes.shape({
 export const documentRatingShape = PropTypes.shape({
   ...commonDocumentRatingProps,
   _id: PropTypes.string,
-  documentId: PropTypes.string.isRequired,
+  documentId: PropTypes.string.isRequired
 });
 
 export const sectionShape = PropTypes.shape({
@@ -350,10 +352,7 @@ export const pendingDocumentInputShape = PropTypes.shape({
   pendingFileMap: PropTypes.objectOf(PropTypes.instanceOf(File)).isRequired
 });
 
-export const documentInputShape = PropTypes.oneOfType([
-  pendingDocumentInputShape,
-  persistedDocumentInputShape
-]);
+export const documentInputShape = PropTypes.oneOfType([pendingDocumentInputShape, persistedDocumentInputShape]);
 
 const commonMediaFileProps = {
   _id: PropTypes.string.isRequired,
@@ -467,11 +466,13 @@ export const commonTaskProps = {
   taskType: PropTypes.oneOf(Object.values(TASK_TYPE)).isRequired,
   taskParams: PropTypes.any.isRequired,
   processed: PropTypes.bool.isRequired,
-  attempts: PropTypes.arrayOf(PropTypes.shape({
-    startedOn: PropTypes.string,
-    completedOn: PropTypes.string,
-    errors: PropTypes.arrayOf(PropTypes.any).isRequired
-  })).isRequired
+  attempts: PropTypes.arrayOf(
+    PropTypes.shape({
+      startedOn: PropTypes.string,
+      completedOn: PropTypes.string,
+      errors: PropTypes.arrayOf(PropTypes.any).isRequired
+    })
+  ).isRequired
 };
 
 export const documentValidationTaskShape = PropTypes.shape({

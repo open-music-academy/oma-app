@@ -9,12 +9,9 @@ function firstMeasureNotes(abcString) {
 }
 
 describe('musicxml-score-parser', () => {
-
   describe('parseMusicXmlAbcScore', () => {
-
     // -------------------------------------------------------------------------
     describe('return value structure', () => {
-
       it('returns an object with voices, measureCount, measures, voiceMeasures', () => {
         const result = parseMusicXmlAbcScore('X:1\nL:1/4\nM:4/4\nK:C\nC D E F |');
         expect(result).toHaveProperty('voices');
@@ -40,12 +37,10 @@ describe('musicxml-score-parser', () => {
         const result = parseMusicXmlAbcScore('X:1\nL:1/4\nM:4/4\nK:C\nC D E F |');
         expect(Object.keys(result.voiceMeasures).length).toBe(result.voices.length);
       });
-
     });
 
     // -------------------------------------------------------------------------
     describe('measure counting', () => {
-
       it('counts one measure for a single bar', () => {
         const result = parseMusicXmlAbcScore('X:1\nL:1/4\nM:4/4\nK:C\nC D E F |');
         expect(result.measureCount).toBe(1);
@@ -61,12 +56,10 @@ describe('musicxml-score-parser', () => {
         const result = parseMusicXmlAbcScore(abc);
         expect(result.measureCount).toBe(2);
       });
-
     });
 
     // -------------------------------------------------------------------------
     describe('measures metadata (time signature)', () => {
-
       it('records the header time signature for each measure', () => {
         const result = parseMusicXmlAbcScore('X:1\nL:1/4\nM:3/4\nK:C\nC D E | G A B |');
         expect(result.measures[0]).toEqual({ mNum: 3, mDen: 4 });
@@ -79,12 +72,10 @@ describe('musicxml-score-parser', () => {
         expect(result.measures[0]).toEqual({ mNum: 4, mDen: 4 });
         expect(result.measures[1]).toEqual({ mNum: 3, mDen: 4 });
       });
-
     });
 
     // -------------------------------------------------------------------------
     describe('key signature application', () => {
-
       it('applies no accidentals in C major', () => {
         const notes = firstMeasureNotes('X:1\nL:1/4\nM:4/4\nK:C\nC D E F |');
         expect(notes.map(n => n.token)).toEqual(['C', 'D', 'E', 'F']);
@@ -132,12 +123,10 @@ describe('musicxml-score-parser', () => {
         expect(notes[0].token).toBe('^C');
         expect(notes[1].token).toBe('^C');
       });
-
     });
 
     // -------------------------------------------------------------------------
     describe('beatStart calculation', () => {
-
       it('first note always starts at beatStart 0', () => {
         const notes = firstMeasureNotes('X:1\nL:1/4\nM:4/4\nK:C\nC D E F |');
         expect(notes[0].beatStart).toBe(0);
@@ -174,24 +163,20 @@ describe('musicxml-score-parser', () => {
         expect(notes[0].beatStart).toBe(0);
         expect(notes[1].beatStart).toBeCloseTo(0.5);
       });
-
     });
 
     // -------------------------------------------------------------------------
     describe('rests (z)', () => {
-
       it('a rest advances beat without producing a note token', () => {
         const notes = firstMeasureNotes('X:1\nL:1/4\nM:4/4\nK:C\nz D E F |');
         // rest consumed beat 0, so D starts at beat 1
         expect(notes[0].token).toBe('D');
         expect(notes[0].beatStart).toBe(1);
       });
-
     });
 
     // -------------------------------------------------------------------------
     describe('chord notation [CEG]', () => {
-
       it('emits all chord notes at the same beatStart', () => {
         const notes = firstMeasureNotes('X:1\nL:1/4\nM:4/4\nK:C\n[CEG] D |');
         const chordNotes = notes.filter(n => n.beatStart === 0);
@@ -215,12 +200,10 @@ describe('musicxml-score-parser', () => {
         const tokens = notes.map(n => n.token);
         expect(tokens).toContain('_B');
       });
-
     });
 
     // -------------------------------------------------------------------------
     describe('tuplets', () => {
-
       it('a triplet (3 notes in space of 2 quarter notes) adjusts beatStart positions', () => {
         const notes = firstMeasureNotes('X:1\nL:1/4\nM:4/4\nK:C\n(3CDE F |');
         // Each triplet note takes 2/3 of a quarter note
@@ -230,12 +213,10 @@ describe('musicxml-score-parser', () => {
         // F (after triplet) starts at beat 2
         expect(notes[3].beatStart).toBeCloseTo(2);
       });
-
     });
 
     // -------------------------------------------------------------------------
     describe('voice parsing', () => {
-
       it('falls back to voice id "1" when there are no V: declarations', () => {
         const result = parseMusicXmlAbcScore('X:1\nL:1/4\nM:4/4\nK:C\nC D E F |');
         expect(result.voices[0].id).toBe('1');
@@ -276,24 +257,20 @@ describe('musicxml-score-parser', () => {
         expect(v2Tokens).toContain('G');
         expect(v2Tokens).not.toContain('C');
       });
-
     });
 
     // -------------------------------------------------------------------------
     describe('%%MIDI and %% directives', () => {
-
       it('ignores %%MIDI program lines in the body', () => {
         const abc = 'X:1\nL:1/4\nM:4/4\nK:C\n%%MIDI program 0\nV:1\nC D E F |';
         expect(() => parseMusicXmlAbcScore(abc)).not.toThrow();
         const result = parseMusicXmlAbcScore(abc);
         expect(result.measureCount).toBe(1);
       });
-
     });
 
     // -------------------------------------------------------------------------
     describe('edge cases', () => {
-
       it('does not throw for an empty string', () => {
         expect(() => parseMusicXmlAbcScore('')).not.toThrow();
       });
@@ -312,9 +289,6 @@ describe('musicxml-score-parser', () => {
       it('does not crash for a string with only headers and no body', () => {
         expect(() => parseMusicXmlAbcScore('X:1\nL:1/4\nM:4/4\nK:C\n')).not.toThrow();
       });
-
     });
-
   });
-
 });

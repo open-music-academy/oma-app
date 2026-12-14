@@ -10,8 +10,12 @@ export default class Educandu_2023_03_08_01_change_documentsMode_to_isCollaborat
   }
 
   async down() {
-    await this.db.collection('rooms').updateMany({ isCollaborative: false }, { $set: { isCollaborative: 'exclusive' } });
-    await this.db.collection('rooms').updateMany({ isCollaborative: true }, { $set: { isCollaborative: 'collaborative' } });
+    await this.db
+      .collection('rooms')
+      .updateMany({ isCollaborative: false }, { $set: { isCollaborative: 'exclusive' } });
+    await this.db
+      .collection('rooms')
+      .updateMany({ isCollaborative: true }, { $set: { isCollaborative: 'collaborative' } });
     await this.db.collection('rooms').updateMany({}, { $rename: { isCollaborative: 'documentsMode' } });
   }
 }

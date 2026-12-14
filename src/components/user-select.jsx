@@ -9,7 +9,7 @@ const MIN_SEARCH_TEXT_LENGTH = 3;
 
 const filterOption = (inputValue, option) => option.label.toLowerCase().includes(inputValue.toLowerCase());
 
-const createUserLabel = user => user.email ? `${user.displayName} (${user.email})` : user.displayName;
+const createUserLabel = user => (user.email ? `${user.displayName} (${user.email})` : user.displayName);
 
 function UserSelect({ value, onChange, onSuggestionsNeeded, ...rest }) {
   const fetchRef = useRef(0);
@@ -58,7 +58,7 @@ function UserSelect({ value, onChange, onSuggestionsNeeded, ...rest }) {
       onChange={handleChange}
       onSearch={handleSearch}
       {...rest}
-      />
+    />
   );
 }
 

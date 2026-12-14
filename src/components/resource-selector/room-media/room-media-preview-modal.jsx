@@ -10,26 +10,30 @@ function RoomMediaPreviewModal({ isOpen, file, onClose }) {
   const { t } = useTranslation();
   const isMounted = useIsMounted();
 
-  return !!isMounted.current && (
-    <Modal
-      forceRender
-      open={isOpen}
-      footer={null}
-      closable={false}
-      className='u-modal'
-      maskClosable={false}
-      title={t('common:preview')}
-      onCancel={onClose}
+  return (
+    !!isMounted.current && (
+      <Modal
+        forceRender
+        open={isOpen}
+        footer={null}
+        closable={false}
+        className="u-modal"
+        maskClosable={false}
+        title={t('common:preview')}
+        onCancel={onClose}
       >
-      <div className="RoomMediaPreviewModal">
-        <div className="RoomMediaPreviewModal-preview">
-          {!!file && <ResourcePreviewWithMetadata urlOrFile={file.url} size={file.size} showName showUrl />}
+        <div className="RoomMediaPreviewModal">
+          <div className="RoomMediaPreviewModal-preview">
+            {!!file && <ResourcePreviewWithMetadata urlOrFile={file.url} size={file.size} showName showUrl />}
+          </div>
+          <div className="RoomMediaPreviewModal-buttons">
+            <Button type="primary" onClick={onClose}>
+              {t('common:ok')}
+            </Button>
+          </div>
         </div>
-        <div className="RoomMediaPreviewModal-buttons">
-          <Button type="primary" onClick={onClose}>{t('common:ok')}</Button>
-        </div>
-      </div>
-    </Modal>
+      </Modal>
+    )
   );
 }
 

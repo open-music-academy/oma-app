@@ -2,7 +2,13 @@ import { test, expect, authStateOf, getFixture, newPageIn } from '../../support/
 import { apiClientFor, createUser, signIn, uniqueSuffix } from '../../support/actors.js';
 import { dashboardUrl, docUrl } from '../../support/urls.js';
 import { createRoom } from '../../support/rooms.js';
-import { chooseSelectOption, clickDocumentAction, createPublicDocument, editModeHeader, formItem } from '../../support/documents.js';
+import {
+  chooseSelectOption,
+  clickDocumentAction,
+  createPublicDocument,
+  editModeHeader,
+  formItem
+} from '../../support/documents.js';
 
 const { documents, users } = getFixture();
 
@@ -41,13 +47,17 @@ test.describe('Comments', () => {
     await page.getByPlaceholder('E.g. orthography, citation, etc.').fill(topic);
     await page.getByPlaceholder('Enter your comment here').fill('The cadence example could use a figure.');
     await page.getByRole('button', { name: 'Post comment' }).click();
-    await expect(page.getByRole('paragraph').filter({ hasText: 'The cadence example could use a figure.' })).toBeVisible();
+    await expect(
+      page.getByRole('paragraph').filter({ hasText: 'The cadence example could use a figure.' })
+    ).toBeVisible();
 
     const otherContext = await browser.newContext({ storageState: authStateOf('editor') });
     const otherPage = await newPageIn(otherContext);
     await otherPage.goto(`${docUrl(doc)}?view=comments`);
     await expect(otherPage.getByText(topic)).toBeVisible();
-    await expect(otherPage.getByRole('paragraph').filter({ hasText: 'The cadence example could use a figure.' })).toBeVisible();
+    await expect(
+      otherPage.getByRole('paragraph').filter({ hasText: 'The cadence example could use a figure.' })
+    ).toBeVisible();
     await expect(otherPage.getByText(commenter.displayName).first()).toBeVisible();
     await otherContext.close();
   });

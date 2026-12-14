@@ -53,7 +53,7 @@ export default class ProcessBatchesJob {
       } catch (taskProcessingError) {
         logger.error(`Error processing task '${nextCandidateTask._id}': `, taskProcessingError);
 
-        uncompletedBatch.errors = [...uncompletedBatch.errors || [], serializeError(taskProcessingError)].slice(-10);
+        uncompletedBatch.errors = [...(uncompletedBatch.errors || []), serializeError(taskProcessingError)].slice(-10);
         await this.batchStore.saveBatch(uncompletedBatch);
 
         return false;

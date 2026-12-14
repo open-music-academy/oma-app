@@ -6,12 +6,11 @@ import { moveItem } from '../../../utils/array-utils.js';
 import DragAndDropContainer from '../../../components/drag-and-drop-container.jsx';
 
 function VoiceSwitch({ modelIndex, modelTemplates, updateContent }) {
-
   const { t } = useTranslation('musikisum/educandu-plugin-progression-models');
   const droppableIdRef = useRef(useId());
   const modelTemplate = modelTemplates[modelIndex];
 
-  const switchButtonsFactory = voiceArrangement => {    
+  const switchButtonsFactory = voiceArrangement => {
     const switchButtons = voiceArrangement.reduce((akku, current) => {
       const sbItem = {};
       sbItem.key = `voice${current}`;
@@ -33,26 +32,30 @@ function VoiceSwitch({ modelIndex, modelTemplates, updateContent }) {
         dragHandleProps={dragHandleProps}
         isDragged={isDragged}
         isOtherDragged={isOtherDragged}
-        />
+      />
     );
-  };
-  
+  }
+
   const dragAndDropItems = switchButtons.map((sb, index) => ({
     key: sb.key,
-    render: ({ dragHandleProps, isDragged, isOtherDragged }) => renderVoiceLabels({ sb, index, dragHandleProps, isDragged, isOtherDragged })
+    render: ({ dragHandleProps, isDragged, isOtherDragged }) =>
+      renderVoiceLabels({ sb, index, dragHandleProps, isDragged, isOtherDragged })
   }));
 
   const handleItemMove = (fromIndex, toIndex) => {
     const newOrder = moveItem(switchButtons, fromIndex, toIndex);
-    modelTemplate.voiceArrangement = [newOrder[0].voiceIndex + 1, newOrder[1].voiceIndex + 1, newOrder[2].voiceIndex + 1];
+    modelTemplate.voiceArrangement = [
+      newOrder[0].voiceIndex + 1,
+      newOrder[1].voiceIndex + 1,
+      newOrder[2].voiceIndex + 1
+    ];
     modelTemplates[modelIndex] = modelTemplate;
     updateContent({ modelTemplates });
   };
 
   return (
-    <DragAndDropContainer droppableId={droppableIdRef.current} items={dragAndDropItems} onItemMove={handleItemMove}  />
+    <DragAndDropContainer droppableId={droppableIdRef.current} items={dragAndDropItems} onItemMove={handleItemMove} />
   );
-  
 }
 
 VoiceSwitch.propTypes = {

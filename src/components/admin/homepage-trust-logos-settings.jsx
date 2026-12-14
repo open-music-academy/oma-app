@@ -51,17 +51,14 @@ function HomepageTrustLogosSettings({ settings, onChange }) {
     return (
       <div className="HomepageTrustLogosSettings-group" key={rowItem.key}>
         <FormItem {...ADMIN_PAGE_FORM_ITEM_LAYOUT} label={t('logoUrl')}>
-          <UrlInput
-            value={rowItem.logoUrl}
-            onChange={value => handleLogoUrlChange(rowItem.key, value)}
-            />
+          <UrlInput value={rowItem.logoUrl} onChange={value => handleLogoUrlChange(rowItem.key, value)} />
         </FormItem>
         <FormItem {...ADMIN_PAGE_FORM_ITEM_LAYOUT} label={t('institutionUrl')}>
           <DebouncedInput
             value={rowItem.institutionUrl}
             addonBefore={<GlobalOutlined />}
             onChange={event => handleInstitutionUrlChange(rowItem.key, event)}
-            />
+          />
         </FormItem>
       </div>
     );
@@ -70,7 +67,12 @@ function HomepageTrustLogosSettings({ settings, onChange }) {
   const renderRank = (text, record, index) => (
     <span className="u-small-button-group">
       <Button size="small" icon={<MoveUpIcon />} disabled={index === 0} onClick={() => handleMoveClick(index, -1)} />
-      <Button size="small" icon={<MoveDownIcon />} disabled={index === settings.length - 1} onClick={() => handleMoveClick(index, +1)} />
+      <Button
+        size="small"
+        icon={<MoveDownIcon />}
+        disabled={index === settings.length - 1}
+        onClick={() => handleMoveClick(index, +1)}
+      />
     </span>
   );
 
@@ -78,9 +80,7 @@ function HomepageTrustLogosSettings({ settings, onChange }) {
     <Button size="small" type="primary" icon={<PlusOutlined />} onClick={() => handleAddClick()} />
   );
 
-  const renderActions = (text, record, index) => (
-    <DeleteButton onClick={() => handleDeleteClick(index)} />
-  );
+  const renderActions = (text, record, index) => <DeleteButton onClick={() => handleDeleteClick(index)} />;
 
   const columns = [
     { title: t('common:rank'), key: 'rank', width: '75px', render: renderRank },
@@ -96,13 +96,7 @@ function HomepageTrustLogosSettings({ settings, onChange }) {
 
   return (
     <Form className="HomepageTrustLogosSettings">
-      <Table
-        size="small"
-        columns={columns}
-        dataSource={data}
-        pagination={false}
-        bordered
-        />
+      <Table size="small" columns={columns} dataSource={data} pagination={false} bordered />
     </Form>
   );
 }

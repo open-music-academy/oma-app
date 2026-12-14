@@ -12,22 +12,18 @@ function renderExpandIcon({ isActive }) {
       style={{
         fontSize: 12,
         transform: `rotate(${isActive ? 180 : 0}deg)`,
-        transition: 'transform 0.2s ease',
+        transition: 'transform 0.2s ease'
       }}
-      />
+    />
   );
 }
 
 function ChipTag({ value }) {
-  return (
-    <Tag style={{ marginInlineEnd: 8, marginBottom: 8, borderRadius: 999 }}>
-      {value === '' ? '∅' : value}
-    </Tag>
-  );
+  return <Tag style={{ marginInlineEnd: 8, marginBottom: 8, borderRadius: 999 }}>{value === '' ? '∅' : value}</Tag>;
 }
 
 ChipTag.propTypes = {
-  value: PropTypes.string.isRequired,
+  value: PropTypes.string.isRequired
 };
 
 function SetItems({ filtered, mode }) {
@@ -51,7 +47,7 @@ function SetItems({ filtered, mode }) {
 
 SetItems.propTypes = {
   filtered: PropTypes.arrayOf(PropTypes.string).isRequired,
-  mode: PropTypes.oneOf(['chips', 'list']).isRequired,
+  mode: PropTypes.oneOf(['chips', 'list']).isRequired
 };
 
 function SetCard({ title, all, filtered, mode }) {
@@ -62,10 +58,12 @@ function SetCard({ title, all, filtered, mode }) {
       title={
         <Space wrap style={{ justifyContent: 'space-between', width: '100%' }}>
           <Text strong>{title}</Text>
-          <Tag>{filtered.length} / {all.length}</Tag>
+          <Tag>
+            {filtered.length} / {all.length}
+          </Tag>
         </Space>
       }
-      >
+    >
       <SetItems filtered={filtered} mode={mode} />
     </Card>
   );
@@ -75,7 +73,7 @@ SetCard.propTypes = {
   title: PropTypes.string.isRequired,
   all: PropTypes.arrayOf(PropTypes.string).isRequired,
   filtered: PropTypes.arrayOf(PropTypes.string).isRequired,
-  mode: PropTypes.oneOf(['chips', 'list']).isRequired,
+  mode: PropTypes.oneOf(['chips', 'list']).isRequired
 };
 
 function PcSetDetailsPanel({ data, superSets, subSets }) {
@@ -84,7 +82,11 @@ function PcSetDetailsPanel({ data, superSets, subSets }) {
   const [mode, setMode] = useState('chips');
 
   const filterNorm = filter.trim().toLowerCase();
-  const matches = s => !filterNorm || String(s === '' ? '∅' : s).toLowerCase().includes(filterNorm);
+  const matches = s =>
+    !filterNorm
+    || String(s === '' ? '∅' : s)
+      .toLowerCase()
+      .includes(filterNorm);
   const superFiltered = superSets.filter(matches);
   const subFiltered = subSets.filter(matches);
 
@@ -95,7 +97,7 @@ function PcSetDetailsPanel({ data, superSets, subSets }) {
         column={{ xs: 1, sm: 3, md: 3, lg: 3 }}
         bordered
         style={{ borderRadius: 12, overflow: 'hidden' }}
-        >
+      >
         <Descriptions.Item label={t('forteNameLabel')}>
           <Text>{data?.forteName || null}</Text>
         </Descriptions.Item>
@@ -117,15 +119,15 @@ function PcSetDetailsPanel({ data, superSets, subSets }) {
           prefix={<SearchOutlined />}
           placeholder={t('filterPlaceholder')}
           style={{ maxWidth: 360, borderRadius: 10 }}
-          />
+        />
         <Segmented
           value={mode}
           onChange={setMode}
           options={[
             { label: t('chipsLabel'), value: 'chips' },
-            { label: t('listLabel'), value: 'list' },
+            { label: t('listLabel'), value: 'list' }
           ]}
-          />
+        />
       </Space>
 
       <Space direction="vertical" size={16} style={{ width: '100%' }}>
@@ -140,21 +142,27 @@ PcSetDetailsPanel.propTypes = {
   data: PropTypes.shape({
     forteName: PropTypes.string,
     fortePrimeForm: PropTypes.string,
-    rahnPrimeForm: PropTypes.string,
+    rahnPrimeForm: PropTypes.string
   }),
   superSets: PropTypes.arrayOf(PropTypes.string).isRequired,
-  subSets: PropTypes.arrayOf(PropTypes.string).isRequired,
+  subSets: PropTypes.arrayOf(PropTypes.string).isRequired
 };
 
 PcSetDetailsPanel.defaultProps = {
-  data: null,
+  data: null
 };
 
 function buildSummaryTitle(title, data, t) {
-  if (title) { return title; }
+  if (title) {
+    return title;
+  }
   const parts = [];
-  if (data?.forteName) { parts.push(data.forteName); }
-  if (data?.fortePrimeForm) { parts.push(`PF [${data.fortePrimeForm}]`); }
+  if (data?.forteName) {
+    parts.push(data.forteName);
+  }
+  if (data?.fortePrimeForm) {
+    parts.push(`PF [${data.fortePrimeForm}]`);
+  }
   return parts.length ? parts.join(' · ') : t('setTitle');
 }
 
@@ -166,25 +174,37 @@ export default function PcSetView({ data, defaultOpen, title }) {
   const subSets = Array.isArray(data?.subSets) ? data.subSets : [];
   const summaryTitle = buildSummaryTitle(title, data, t);
 
-  const collapseItems = [{
-    key: 'details',
-    label: (
-      <Space direction="vertical" size={6} style={{ width: '100%' }}>
-        <Text strong style={{ fontSize: 16 }}>{summaryTitle}</Text>
-        <Space wrap>
-          {typeof data?.cardinality === 'number' && (
-            <Badge
-              count={t('cardinalityLabel', { count: data.cardinality })}
-              style={{ backgroundColor: '#f0f0f0', color: '#000' }}
+  const collapseItems = [
+    {
+      key: 'details',
+      label: (
+        <Space direction="vertical" size={6} style={{ width: '100%' }}>
+          <Text strong style={{ fontSize: 16 }}>
+            {summaryTitle}
+          </Text>
+          <Space wrap>
+            {typeof data?.cardinality === 'number' && (
+              <Badge
+                count={t('cardinalityLabel', { count: data.cardinality })}
+                style={{ backgroundColor: '#f0f0f0', color: '#000' }}
               />
-          )}
-          {data?.intervalVector ? <Tag>{t('intervalVectorLabel')} <Text>{data.intervalVector}</Text></Tag> : null}
-          {data?.zMate ? <Tag>{t('zMateLabel')} <Text>{data.zMate}</Text></Tag> : null}
+            )}
+            {data?.intervalVector ? (
+              <Tag>
+                {t('intervalVectorLabel')} <Text>{data.intervalVector}</Text>
+              </Tag>
+            ) : null}
+            {data?.zMate ? (
+              <Tag>
+                {t('zMateLabel')} <Text>{data.zMate}</Text>
+              </Tag>
+            ) : null}
+          </Space>
         </Space>
-      </Space>
-    ),
-    children: <PcSetDetailsPanel data={data} superSets={superSets} subSets={subSets} />,
-  }];
+      ),
+      children: <PcSetDetailsPanel data={data} superSets={superSets} subSets={subSets} />
+    }
+  ];
 
   return (
     <Collapse
@@ -193,7 +213,7 @@ export default function PcSetView({ data, defaultOpen, title }) {
       onChange={setActiveKey}
       expandIcon={renderExpandIcon}
       items={collapseItems}
-      />
+    />
   );
 }
 
@@ -206,14 +226,14 @@ PcSetView.propTypes = {
     cardinality: PropTypes.number,
     zMate: PropTypes.string,
     superSets: PropTypes.arrayOf(PropTypes.string),
-    subSets: PropTypes.arrayOf(PropTypes.string),
+    subSets: PropTypes.arrayOf(PropTypes.string)
   }),
   defaultOpen: PropTypes.bool,
-  title: PropTypes.string,
+  title: PropTypes.string
 };
 
 PcSetView.defaultProps = {
   data: null,
   defaultOpen: false,
-  title: null,
+  title: null
 };

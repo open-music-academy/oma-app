@@ -6,7 +6,7 @@ export const MEDIA_USAGE_KEY = {
   C: 'C', // used in document categories
   U: 'U', // used in user profiles
   S: 'S', // used in settings
-  R: 'R'  // used in rooms or any revision of room documents
+  R: 'R' // used in rooms or any revision of room documents
 };
 
 export const MEDIA_USAGE_KEYS = Object.values(MEDIA_USAGE_KEY);
@@ -14,7 +14,7 @@ export const MEDIA_USAGE_KEYS = Object.values(MEDIA_USAGE_KEY);
 export const MEDIA_USAGE_FILTER_CRITERIA_VALUE = {
   i: 'i', // indeterminate
   y: 'y', // yes
-  n: 'n'  // no
+  n: 'n' // no
 };
 
 export const MEDIA_USAGE_FILTER_CRITERIA_VALUES = Object.values(MEDIA_USAGE_FILTER_CRITERIA_VALUE);
@@ -37,14 +37,13 @@ export function usageFilterValueToUsageFilterMap(filterValue) {
 // Reverts the transformation done in `usageFilterValueToUsageFilterMap`
 // { X: "n", D: "y", H: "y", ... } -> "XnDyHyAnCnUnSnRn"
 export function usageFilterMapToUsageFilterValue(filterMap) {
-  return MEDIA_USAGE_KEYS
-    .reduce((accu, key) => {
-      const criteriaValue = filterMap[key];
-      if (!MEDIA_USAGE_FILTER_CRITERIA_VALUE[criteriaValue]) {
-        throw new Error(`Invalid filter criteria value '${criteriaValue}'`);
-      }
-      return `${accu}${key}${criteriaValue}`;
-    }, '');
+  return MEDIA_USAGE_KEYS.reduce((accu, key) => {
+    const criteriaValue = filterMap[key];
+    if (!MEDIA_USAGE_FILTER_CRITERIA_VALUE[criteriaValue]) {
+      throw new Error(`Invalid filter criteria value '${criteriaValue}'`);
+    }
+    return `${accu}${key}${criteriaValue}`;
+  }, '');
 }
 
 // Converts the string represantation of a usage filter into a RegExp that can

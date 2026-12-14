@@ -20,12 +20,7 @@ function CustomAbcNotation({ clef, initialAbc, abcRef }) {
 
 // Abc preview is child so that preview can rerender without Input losing focus
 export default function AbcEditorItem(props) {
-  const {
-    index,
-    testIndex,
-    noteSequence,
-    handleAbcCodeChanged
-  } = props;
+  const { index, testIndex, noteSequence, handleAbcCodeChanged } = props;
 
   const { abc } = noteSequence;
   const { clef } = noteSequence;
@@ -62,7 +57,7 @@ export default function AbcEditorItem(props) {
           defaultValue={initialAbc}
           onChange={handleCurrentAbcCodeChanged}
           onBlur={() => handleAbcCodeChanged(prevInputValueRef.current, testIndex, index)}
-          />
+        />
       </Form.Item>
     </React.Fragment>
   );
@@ -80,4 +75,3 @@ AbcEditorItem.propTypes = {
   index: PropTypes.number.isRequired,
   testIndex: PropTypes.number.isRequired
 };
-

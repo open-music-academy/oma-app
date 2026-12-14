@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { createTextSearchQuery, createTagsPipelineQuery } from './query-utils.js';
 
 describe('query-utils', () => {
-
   describe('createTextSearchQuery', () => {
     let result;
 
@@ -137,25 +136,26 @@ describe('query-utils', () => {
             { $unwind: '$tags' },
             { $match: { tags: { $regex: '.*ab\\.c.*', $options: 'i' } } },
             { $group: { _id: null, uniqueTags: { $push: '$tags' } } },
-            { $project: {
-              _id: 0,
-              uniqueTags: {
-                $reduce: {
-                  input: '$uniqueTags',
-                  initialValue: [],
-                  in: {
-                    $let: {
-                      vars: { elem: { $concatArrays: [['$$this'], '$$value'] } },
-                      in: { $setUnion: '$$elem' }
+            {
+              $project: {
+                _id: 0,
+                uniqueTags: {
+                  $reduce: {
+                    input: '$uniqueTags',
+                    initialValue: [],
+                    in: {
+                      $let: {
+                        vars: { elem: { $concatArrays: [['$$this'], '$$value'] } },
+                        in: { $setUnion: '$$elem' }
+                      }
                     }
                   }
                 }
               }
-            } }
+            }
           ]
         });
       });
     });
   });
-
 });

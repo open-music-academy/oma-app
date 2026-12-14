@@ -42,19 +42,29 @@ class PitchAnalyzerInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      width: joi.number().min(0).max(100).required(),
-      taskMode: joi.string().valid(...Object.values(TASK_MODE)).optional(),
-      taskWidth: joi.number().min(0).max(100).optional(),
-      taskDescription: joi.string().allow('').optional(),
-      taskAbcCode: joi.string().allow('').optional(),
-      taskImage: joi.object({
-        sourceUrl: joi.string().allow('').required(),
-        copyrightNotice: joi.string().allow('').required()
-      }).optional(),
-      taskAudioType: joi.string().valid(...Object.values(TASK_AUDIO_TYPE)).optional(),
-      taskAudioSourceUrl: joi.string().allow('').optional()
-    }).unknown(true);
+    const schema = joi
+      .object({
+        width: joi.number().min(0).max(100).required(),
+        taskMode: joi
+          .string()
+          .valid(...Object.values(TASK_MODE))
+          .optional(),
+        taskWidth: joi.number().min(0).max(100).optional(),
+        taskDescription: joi.string().allow('').optional(),
+        taskAbcCode: joi.string().allow('').optional(),
+        taskImage: joi
+          .object({
+            sourceUrl: joi.string().allow('').required(),
+            copyrightNotice: joi.string().allow('').required()
+          })
+          .optional(),
+        taskAudioType: joi
+          .string()
+          .valid(...Object.values(TASK_AUDIO_TYPE))
+          .optional(),
+        taskAudioSourceUrl: joi.string().allow('').optional()
+      })
+      .unknown(true);
 
     joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
   }
@@ -66,15 +76,14 @@ class PitchAnalyzerInfo {
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
 
-    redactedContent.taskDescription = this.gfm.redactCdnResources(
-      redactedContent.taskDescription,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.taskDescription = this.gfm.redactCdnResources(redactedContent.taskDescription, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
     if (redactedContent.taskImage) {
       redactedContent.taskImage.copyrightNotice = this.gfm.redactCdnResources(
         redactedContent.taskImage.copyrightNotice,
-        url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+        url => (couldAccessUrlFromRoom(url, targetRoomId) ? url : '')
       );
 
       if (!couldAccessUrlFromRoom(redactedContent.taskImage.sourceUrl, targetRoomId)) {

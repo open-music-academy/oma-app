@@ -137,12 +137,12 @@ function MultitrackMediaEditor({ content, onContentChanged }) {
             onMoveUp={() => handleMoveTrackUp(trackIndex)}
             onMoveDown={() => handleMoveTrackDown(trackIndex)}
             onDelete={() => handleDeleteTrack(trackIndex)}
-            >
+          >
             <TrackEditor
               content={track}
               usePlaybackRange={false}
               onContentChange={value => handleTrackContentChange(trackIndex, value)}
-              />
+            />
           </ItemPanel>
         );
       }
@@ -156,13 +156,14 @@ function MultitrackMediaEditor({ content, onContentChanged }) {
           collapsed
           key={tracks[0].key}
           header={`${t('common:mainTrack')}${tracks[0].name ? ': ' : ''}${tracks[0].name}`}
-          >
-          <TrackEditor
-            content={tracks[0]}
-            onContentChange={value => handleTrackContentChange(0, value)}
-            />
+        >
+          <TrackEditor content={tracks[0]} onContentChange={value => handleTrackContentChange(0, value)} />
         </ItemPanel>
-        <DragAndDropContainer droppableId={droppableIdRef.current} items={dragAndDropSecondaryTracks} onItemMove={handleMoveSecondaryTrack} />
+        <DragAndDropContainer
+          droppableId={droppableIdRef.current}
+          items={dragAndDropSecondaryTracks}
+          onItemMove={handleMoveSecondaryTrack}
+        />
 
         <Button type="primary" icon={<PlusOutlined />} onClick={handleAddTrackButtonClick}>
           {t('common:addTrack')}
@@ -178,14 +179,12 @@ function MultitrackMediaEditor({ content, onContentChanged }) {
             content={content}
             disableVideo={disableVideo}
             onContentChange={handlePlayerSettingsContentChange}
-            />
+          />
         </ItemPanel>
 
         <ItemPanel header={t('common:trackMixer')}>
           <div className="MultitrackMediaEditor-trackMixerPreview">
-            <div className="MultitrackMediaEditor-trackMixerPreviewLabel">
-              {t('common:preview')}
-            </div>
+            <div className="MultitrackMediaEditor-trackMixerPreviewLabel">{t('common:preview')}</div>
             {multitrackPlayerType === MULTITRACK_PLAYER_TYPE.default && (
               <DefaultMultitrackMediaPlayer
                 allowLoop
@@ -198,7 +197,7 @@ function MultitrackMediaEditor({ content, onContentChanged }) {
                 showVideo={!disableVideo && showVideo}
                 sources={sources}
                 volumePresets={volumePresets}
-                />
+              />
             )}
             {multitrackPlayerType === MULTITRACK_PLAYER_TYPE.precise && (
               <PreciseMultitrackMediaPlayer
@@ -206,7 +205,7 @@ function MultitrackMediaEditor({ content, onContentChanged }) {
                 initialVolume={initialVolume}
                 sources={sources}
                 volumePresets={volumePresets}
-                />
+              />
             )}
           </div>
           <TrackMixerEditor
@@ -215,7 +214,7 @@ function MultitrackMediaEditor({ content, onContentChanged }) {
             onVolumePresetsChange={handleVolumePresetsChange}
             selectedVolumePresetIndex={selectedVolumePresetIndex}
             onSelectedVolumePresetIndexChange={handleSelectedVolumePresetChange}
-            />
+          />
         </ItemPanel>
       </Form>
     </div>

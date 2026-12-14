@@ -26,7 +26,9 @@ function RoomMediaUploadModal({ isOpen, files, onOk, onCancel }) {
   };
 
   const handleEditApplyClick = newFile => {
-    setUploadQueue(queue => queue.map((item, index) => index !== currentEditedFileIndex ? item : { file: newFile, isPristine: false }));
+    setUploadQueue(queue =>
+      queue.map((item, index) => (index !== currentEditedFileIndex ? item : { file: newFile, isPristine: false }))
+    );
     setCurrentEditedFileIndex(-1);
   };
 
@@ -34,41 +36,43 @@ function RoomMediaUploadModal({ isOpen, files, onOk, onCancel }) {
     setCurrentPreviewedFileIndex(fileIndex);
   };
 
-  return !!isMounted.current && (
-    <Modal
-      width="80%"
-      forceRender
-      title={null}
-      open={isOpen}
-      footer={null}
-      closable={false}
-      className='u-modal'
-      maskClosable={false}
-      onCancel={onCancel}
+  return (
+    !!isMounted.current && (
+      <Modal
+        width="80%"
+        forceRender
+        title={null}
+        open={isOpen}
+        footer={null}
+        closable={false}
+        className="u-modal"
+        maskClosable={false}
+        onCancel={onCancel}
       >
-      <div className="RoomMediaUploadModal">
-        {currentEditedFileIndex === -1 && (
-          <RoomMediaUploadScreen
-            canGoBack={false}
-            uploadQueue={uploadQueue}
-            canSelectFilesAfterUpload={false}
-            previewedFileIndex={currentPreviewedFileIndex}
-            onOkClick={onOk}
-            onCancelClick={onCancel}
-            onFileClick={handleFileClick}
-            onEditFileClick={handleEditFileClick}
+        <div className="RoomMediaUploadModal">
+          {currentEditedFileIndex === -1 && (
+            <RoomMediaUploadScreen
+              canGoBack={false}
+              uploadQueue={uploadQueue}
+              canSelectFilesAfterUpload={false}
+              previewedFileIndex={currentPreviewedFileIndex}
+              onOkClick={onOk}
+              onCancelClick={onCancel}
+              onFileClick={handleFileClick}
+              onEditFileClick={handleEditFileClick}
             />
-        )}
-        {currentEditedFileIndex !== -1 && (
-          <FileEditorScreen
-            file={uploadQueue[currentEditedFileIndex].file}
-            onCancelClick={onCancel}
-            onBackClick={handleEditBackClick}
-            onApplyClick={handleEditApplyClick}
+          )}
+          {currentEditedFileIndex !== -1 && (
+            <FileEditorScreen
+              file={uploadQueue[currentEditedFileIndex].file}
+              onCancelClick={onCancel}
+              onBackClick={handleEditBackClick}
+              onApplyClick={handleEditApplyClick}
             />
-        )}
-      </div>
-    </Modal>
+          )}
+        </div>
+      </Modal>
+    )
   );
 }
 

@@ -98,7 +98,8 @@ describe('document-rating-store', () => {
               userId: 'RZXM5QxCyYPWzFT2HpzLqz',
               value: 5,
               ratedOn: new Date('2024-04-01T00:00:00.000Z')
-            }, {
+            },
+            {
               userId,
               value: 5,
               ratedOn: new Date('2024-04-01T00:00:00.000Z')
@@ -203,6 +204,5 @@ describe('document-rating-store', () => {
         });
       });
     });
-
   });
 });

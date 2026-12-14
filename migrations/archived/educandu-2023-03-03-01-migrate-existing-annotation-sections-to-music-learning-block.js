@@ -24,10 +24,7 @@ export default class Educandu_2023_03_03_01_migrate_existing_annotation_sections
 
   async processCollection(collectionName) {
     const cursor = this.db.collection(collectionName).find({
-      $and: [
-        { 'sections.type': 'annotation' },
-        { createdBy: { $in: userIdsForWhichToMigrateAnnotations } }
-      ]
+      $and: [{ 'sections.type': 'annotation' }, { createdBy: { $in: userIdsForWhichToMigrateAnnotations } }]
     });
 
     let count = 0;
