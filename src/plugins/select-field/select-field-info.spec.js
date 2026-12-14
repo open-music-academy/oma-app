@@ -1,4 +1,4 @@
-import SelectFieldInfo from './select-field-info.js';
+import SelectFieldInfo from './select-field-info.jsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 

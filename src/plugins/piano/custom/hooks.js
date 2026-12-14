@@ -172,7 +172,7 @@ export function useToneJsSampler(sampleType) {
   return [sampler, hasSamplerLoaded];
 }
 
-// Set unique pianoId which does not start with a number character for use as CSS selector in manageSiblingPianosMidiInput in piano-display.js
+// Set unique pianoId which does not start with a number character for use as CSS selector in manageSiblingPianosMidiInput in piano-display.jsx
 export function usePianoId(defaultValue) {
   const [pianoId, setPianoId] = useState(defaultValue);
 

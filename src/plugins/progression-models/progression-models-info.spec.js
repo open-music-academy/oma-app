@@ -1,6 +1,6 @@
 import joi from 'joi';
 import { describe, it, expect, beforeEach } from 'vitest';
-import ProgressionModelsInfo from './progression-models-info.js';
+import ProgressionModelsInfo from './progression-models-info.jsx';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 
 describe('ProgressionModelsInfo', () => {

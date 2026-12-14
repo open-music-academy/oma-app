@@ -1,4 +1,4 @@
-import MatchingCardsInfo from './matching-cards-info.js';
+import MatchingCardsInfo from './matching-cards-info.jsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 

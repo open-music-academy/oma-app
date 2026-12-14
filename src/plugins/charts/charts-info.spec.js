@@ -1,4 +1,4 @@
-import ChartsInfo from './charts-info.js';
+import ChartsInfo from './charts-info.jsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 describe('charts-info', () => {

@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { useUser } from './user-context.js';
+import { useUser } from './user-context.jsx';
 import { hasUserPermission } from '../domain/permissions.js';
 
 function Restricted({ to, children }) {

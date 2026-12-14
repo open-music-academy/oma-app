@@ -1,4 +1,4 @@
-import CatalogInfo from './catalog-info.js';
+import CatalogInfo from './catalog-info.jsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 

@@ -1,6 +1,6 @@
 import express from 'express';
 import Cdn from '../stores/cdn.js';
-import PageRenderer from './page-renderer.js';
+import PageRenderer from './page-renderer.jsx';
 import permissions from '../domain/permissions.js';
 import { PAGE_NAME } from '../domain/page-name.js';
 import multipartMiddleware from '../domain/multipart-middleware.js';

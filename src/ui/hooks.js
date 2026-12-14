@@ -1,6 +1,6 @@
 import deepEqual from 'fast-deep-equal';
 import { delay } from '../utils/time-utils.js';
-import { useUser } from '../components/user-context.js';
+import { useUser } from '../components/user-context.jsx';
 import { hasUserPermission } from '../domain/permissions.js';
 import { useRequest } from '../components/request-context.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';

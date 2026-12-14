@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import MultitrackMediaInfo from './multitrack-media-info.js';
+import MultitrackMediaInfo from './multitrack-media-info.jsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 
 describe('multitrack-media-info', () => {

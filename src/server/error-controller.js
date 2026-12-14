@@ -1,7 +1,7 @@
 import createError from 'http-errors';
 import routes from '../utils/routes.js';
 import Logger from '../common/logger.js';
-import PageRenderer from './page-renderer.js';
+import PageRenderer from './page-renderer.jsx';
 import { PAGE_NAME } from '../domain/page-name.js';
 import requestUtils from '../utils/request-utils.js';
 import ServerConfig from '../bootstrap/server-config.js';

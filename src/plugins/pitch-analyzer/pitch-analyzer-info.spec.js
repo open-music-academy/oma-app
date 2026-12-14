@@ -1,5 +1,5 @@
 import { TASK_MODE, TASK_AUDIO_TYPE } from './constants.js';
-import PitchAnalyzerInfo from './pitch-analyzer-info.js';
+import PitchAnalyzerInfo from './pitch-analyzer-info.jsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 

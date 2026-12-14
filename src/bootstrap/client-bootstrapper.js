@@ -1,5 +1,5 @@
 import React from 'react';
-import Root from '../components/root.js';
+import Root from '../components/root.jsx';
 import Logger from '../common/logger.js';
 import { Container } from '../common/di.js';
 import ClientConfig from './client-config.js';

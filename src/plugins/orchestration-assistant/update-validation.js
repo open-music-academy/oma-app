@@ -1,6 +1,6 @@
 import version from './version.js';
 import cloneDeep from '../../utils/clone-deep.js';
-import OrchestrationAssistantInfo from './orchestration-assistant-info.js';
+import OrchestrationAssistantInfo from './orchestration-assistant-info.jsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 
 // ---------- Helpers ----------

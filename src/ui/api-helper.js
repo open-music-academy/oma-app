@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { ERROR_CODES } from '../domain/constants.js';
-import { useDialogs } from '../components/dialog-context.js';
+import { useDialogs } from '../components/dialog-context.jsx';
 import { useService } from '../components/container-context.js';
 
 export async function tryApiCallWithLoginFallback({ executeCall, onLoginRequired }) {

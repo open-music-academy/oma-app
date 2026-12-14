@@ -40,7 +40,7 @@ export const MIN_VOICE_VOLUME_VALUE = 0;
 export const MAX_VOICE_VOLUME_VALUE = 1;
 export const DEFAULT_VOICE_VOLUME_VALUE = 1;
 
-// Applied at MIDI rendering time (see mei-document.js's use of verovio's midiTempoAdjustment
+// Applied at MIDI rendering time (see mei-document.jsx's use of verovio's midiTempoAdjustment
 // option), not as post-hoc playback-rate resampling, so there are no pitch/time-stretching
 // artifacts. Verovio's own option range goes up to 4x, but a musically sensible UI range is much
 // narrower - capped at 25%-200% here so the same slider width gives finer control over it.

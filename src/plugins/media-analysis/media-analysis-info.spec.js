@@ -1,4 +1,4 @@
-import MediaAnalysisInfo from './media-analysis-info.js';
+import MediaAnalysisInfo from './media-analysis-info.jsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 

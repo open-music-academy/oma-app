@@ -1,4 +1,4 @@
-import AudioWaveformInfo from './audio-waveform-info.js';
+import AudioWaveformInfo from './audio-waveform-info.jsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 describe('audio-waveform-info', () => {
