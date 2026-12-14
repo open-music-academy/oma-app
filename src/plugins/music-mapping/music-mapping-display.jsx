@@ -1,4 +1,3 @@
-/* eslint-disable react/jsx-no-leaked-render */
 import Card from './Card.jsx';
 import { Button } from 'antd';
 import XarrowImport from 'react-xarrows';

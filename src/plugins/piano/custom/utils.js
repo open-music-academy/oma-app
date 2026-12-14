@@ -155,7 +155,6 @@ export const playNotesSuccessively = async (sampler, midiNoteNameSequence, noteD
       return;
     }
     sampler.triggerAttackRelease(midiNoteNameSequence[i], noteDurationRef.current / 1000);
-    // eslint-disable-next-line no-await-in-loop
     await new Promise(res => {
       setTimeout(() => {
         res();

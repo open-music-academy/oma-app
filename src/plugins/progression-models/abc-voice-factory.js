@@ -68,7 +68,7 @@ export default class AbcVoiceFactory {
             length += 2;
           } else {
             // expand the rest of a measure
-            // eslint-disable-next-line no-loop-func
+            // biome-ignore lint/suspicious/noLoopFunc: carried over from an eslint-disable comment
             tempArr.forEach((_, tempIndex) => {
               if (tempIndex > 0) {
                 tempArr[tempIndex].length *= 2;
@@ -112,7 +112,7 @@ export default class AbcVoiceFactory {
       case 8:
         return '\'\'\'\'';
       default:
-        // eslint-disable-next-line no-console
+        // biome-ignore lint/suspicious/noConsole: carried over from an eslint-disable comment
         console.log(`The octave value is invalid: ${octaveNumber}.`);
         return '';
     }
@@ -168,7 +168,7 @@ export default class AbcVoiceFactory {
       case -8:
         return '_F';
       default:
-        // eslint-disable-next-line no-console
+        // biome-ignore lint/suspicious/noConsole: carried over from an eslint-disable comment
         console.log(`The fifths value ${number} ist out of range`);
         return 0;
     }

@@ -35,12 +35,13 @@ export default function PitchAnalyzerEditor({ content, onContentChanged }) {
     width
   } = content;
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: carried over from an eslint-disable comment
   useEffect(() => {
     const migrated = upgradeContent(content);
     if (migrated !== content) {
       onContentChanged(migrated);
     }
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);
 
   const updateContent = newContentValues => {
     onContentChanged({ ...content, ...newContentValues });

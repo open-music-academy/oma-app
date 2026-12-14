@@ -41,7 +41,7 @@ export default class TaskProcessor {
     let lock;
     try {
       lock = await this.lockStore.takeTaskLock(taskId);
-    } catch (err) {
+    } catch {
       logger.debug(`Failed to take lock for task ${taskId}, will return`);
       return;
     }

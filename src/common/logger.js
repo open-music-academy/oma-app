@@ -63,7 +63,7 @@ const logLevelRank = logLevels[logLevel]?.rank || logLevels.error.rank;
 
 const logInBrowserConsole = (level, timestamp, path, args) => {
   const { browserLevelStyle, browserMessageStyle } = logLevels[level];
-  // eslint-disable-next-line no-console
+  // biome-ignore lint/suspicious/noConsole: carried over from an eslint-disable comment
   console.log(`%c${level}%c [${timestamp}] [${path}]`, browserLevelStyle, browserMessageStyle, ...args);
 };
 
@@ -71,7 +71,7 @@ const logInServerConsole = (level, timestamp, path, args) => {
   const { serverLevelColor, serverMessageColor } = logLevels[level];
   const levelColorOn = supportsColor ? `\u001b${serverLevelColor}` : '';
   const messageColorOn = supportsColor ? `\u001b${serverMessageColor}` : '';
-  // eslint-disable-next-line no-console
+  // biome-ignore lint/suspicious/noConsole: carried over from an eslint-disable comment
   console.log(`${levelColorOn}${level}${messageColorOn} [${timestamp}] [${path}]`, ...args);
 };
 

@@ -182,6 +182,7 @@ function Htlm5Player({
     }
   }, [player, playbackRangeInMs]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: ESLint's exhaustive-deps counts functions without captured values as stable; Biome does not
   const handleEnded = useCallback(() => {
     onEnded();
     setIsPlaying(false);
@@ -218,12 +219,14 @@ function Htlm5Player({
     }
   }, [sourceUrl, loadedSourceUrl, onReady]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: ESLint's exhaustive-deps counts functions without captured values as stable; Biome does not
   const handlePlaying = useCallback(() => {
     onPlay();
     setIsPlaying(true);
     setProgressInterval(() => handleProgress());
   }, [onPlay, handleProgress]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: ESLint's exhaustive-deps counts functions without captured values as stable; Biome does not
   const handlePause = useCallback(() => {
     onPause();
     setIsPlaying(false);

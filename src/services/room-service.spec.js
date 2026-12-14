@@ -954,7 +954,6 @@ describe('room-service', () => {
         });
         documentInCurrentRoom = await createTestDocument(container, otherUser, { roomId: currentRoomId, roomContext: { draft: false, inputSubmittingDisabled: false } });
         await db.rooms.updateOne({ _id: currentRoomId }, { $set: { documents: [documentInCurrentRoom._id] } });
-        // eslint-disable-next-line require-atomic-updates
         currentRoom = await db.rooms.findOne({ _id: currentRoom._id });
 
         otherRoom = await createTestRoom(container, {
@@ -964,7 +963,6 @@ describe('room-service', () => {
         });
         documentInOtherRoom = await createTestDocument(container, otherUser, { roomId: otherRoomId, roomContext: { draft: false, inputSubmittingDisabled: false } });
         await db.rooms.updateOne({ _id: currentRoomId }, { $set: { documents: [documentInOtherRoom._id] } });
-        // eslint-disable-next-line require-atomic-updates
         otherRoom = await db.rooms.findOne({ _id: otherRoom._id });
 
         documentInputInCurrentRoom1 = await createTestDocumentInput(container, myUser, {

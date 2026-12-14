@@ -77,7 +77,7 @@ class S3Client {
     let continuationToken = null;
 
     do {
-      // eslint-disable-next-line no-loop-func
+      // biome-ignore lint/suspicious/noLoopFunc: carried over from an eslint-disable comment
       const response = await this.queue.add(() => this.client.listObjectsV2({
         Bucket: bucketName,
         Prefix: prefix,

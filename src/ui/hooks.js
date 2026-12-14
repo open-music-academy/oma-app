@@ -37,6 +37,7 @@ export function useReloadPersistedWindow() {
     }
   };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: ESLint's exhaustive-deps counts functions without captured values as stable; Biome does not
   useEffect(() => {
     window.addEventListener('pageshow', handlePageShow);
 
@@ -147,6 +148,7 @@ export function useScrollTopOffset() {
     setTopOffset(document.documentElement.scrollTop);
   };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: ESLint's exhaustive-deps counts functions without captured values as stable; Biome does not
   useEffect(() => {
     setTopOffset(document.documentElement.scrollTop);
     window.addEventListener('scroll', handleScroll);

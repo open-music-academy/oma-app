@@ -74,7 +74,6 @@ export default function ListEditor({ content, onContentChanged }) {
       for (let i = firstTrackIndex; i < row.length; i += step) {
         const title = row[i];
         const url = isCC0MusicLocal ? row[i + 2] : row[i + 1];
-        // eslint-disable-next-line no-undefined
         const bsb = isCC0MusicLocal ? row[i + 1] : undefined;
 
         const hasAny
@@ -83,7 +82,7 @@ export default function ListEditor({ content, onContentChanged }) {
           || (isCC0MusicLocal && bsb && bsb !== '');
 
         if (!hasAny) {
-          // eslint-disable-next-line no-continue
+          // biome-ignore lint/style/noContinue: carried over from an eslint-disable comment
           continue;
         }
 
@@ -120,7 +119,6 @@ export default function ListEditor({ content, onContentChanged }) {
       for (let i = firstTrackIndex; i < row.length; i += blockSize) {
         const title = row[i];
         const url = isCC0MusicLocal ? row[i + 2] : row[i + 1];
-        // eslint-disable-next-line no-undefined
         const bsb = isCC0MusicLocal ? row[i + 1] : undefined;
 
         const hasAny
@@ -163,6 +161,7 @@ export default function ListEditor({ content, onContentChanged }) {
       complete: result => {
         const displayData = cloneDeep(result.data);
         if (displayData[0].length === 1) {
+          // biome-ignore lint/suspicious/noAssignInExpressions: kept as accepted by ESLint
           displayData.indexOf(';') ? displayData[0] = displayData[0][0].split(';') : displayData.shift();
         }
         const csvDataLabels = displayData.shift();
@@ -651,6 +650,7 @@ export default function ListEditor({ content, onContentChanged }) {
     </FormItem>
   );
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: carried over from an eslint-disable comment
   useEffect(() => {
 
     const newContent = cloneDeep(content);
@@ -686,7 +686,6 @@ export default function ListEditor({ content, onContentChanged }) {
 
     onContentChanged({ ...newContent });
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

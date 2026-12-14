@@ -18,6 +18,7 @@ const MARKDOWN_REPLACEMENT_MAP = {
   ']': '\\]',
   '<': '&lt;',
   '>': '&gt;',
+  // biome-ignore lint/style/useNamingConvention: the key is the character to escape
   '_': '\\_',
   '`': '\\`'
 };
@@ -80,7 +81,7 @@ export function splitAroundWords(word) {
   for (const char of unicodeChars) {
     if (isLetter(char)) {
       if (isInWord) {
-        tokens[tokens.length - 1] = tokens[tokens.length - 1] + char;
+        tokens[tokens.length - 1] += char;
       } else {
         tokens.push(char);
         isInWord = true;

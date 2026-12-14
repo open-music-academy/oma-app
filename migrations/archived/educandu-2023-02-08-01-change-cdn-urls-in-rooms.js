@@ -71,7 +71,6 @@ export default class Educandu_2023_02_08_01_change_cdn_urls_in_rooms {
     const result = await redactMarkdown(room.description);
 
     if (result.isRedacted) {
-      // eslint-disable-next-line require-atomic-updates
       room.description = result.markdown;
     }
 

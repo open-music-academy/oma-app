@@ -12,7 +12,7 @@ const _getMeta = (modelKey, measure, length, tempo, stretchLastLine) => {
   metaResult.push(`Q:1/4=${tempo}`);
   metaResult.push(`L:${length}`);
   metaResult.push(`K:${modelKey}`);
-  return metaResult.join('\n');;
+  return metaResult.join('\n');
 };
 
 // Convert a voices collection with tone objcts in a collection with abc values 

@@ -22,7 +22,6 @@ function EditableInput({ line, footnotes, onSave }) {
     onSave(temp);
   };
 
-  /* eslint-disable react/jsx-indent */
   const content = editing 
     ? (
       <React.Fragment>
@@ -56,7 +55,6 @@ function EditableInput({ line, footnotes, onSave }) {
         </Tooltip>
       </React.Fragment>
     );
-  /* eslint-enable react/jsx-indent */
 
   return <div className='editable-input-container'>{content}</div>;
 }

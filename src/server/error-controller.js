@@ -22,7 +22,6 @@ class ErrorController {
   registerErrorHandler(router) {
     router.use((_req, _res, next) => next(createError(HTTP_STATUS.notFound)));
 
-    // eslint-disable-next-line no-unused-vars
     router.use((err, req, res, _next) => {
       const isApiCall = this.acceptsJson(req);
       const consolidatedErr = this.consolidateError(err, req);

@@ -64,7 +64,6 @@ function MeiPlayback({ noteEvents, voiceVolumes }) {
           // time), so only the very first note(s) would ever actually sound. Widening the
           // lookahead to cover the whole piece makes every note dispatch synchronously up front,
           // which is what offline rendering needs.
-          // eslint-disable-next-line new-cap
           const scheduler = Scheduler(context, { lookaheadMs: (durationInSeconds * 1000) + 1000 });
           // Only fetch the piano samples actually needed (pitches used in the piece, and only the
           // velocity layers our MIN_VELOCITY..MAX_VELOCITY range ever plays at) instead of the

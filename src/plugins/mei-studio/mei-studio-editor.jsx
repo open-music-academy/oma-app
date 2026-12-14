@@ -194,7 +194,7 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
           <UrlInput value={sourceUrl} onChange={handleSourceUrlChange} allowedSourceTypes={allowedSourceTypes} />
         </FormItem>
         {!!isFileTooLarge && (
-          <FormItem {...FORM_ITEM_LAYOUT} label={' '} colon={false}>
+          <FormItem {...FORM_ITEM_LAYOUT} label=" " colon={false}>
             <Alert type="warning" showIcon message={t('largeFileWarning')} />
           </FormItem>
         )}
@@ -269,7 +269,7 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
               <Switch checked={removeSilenceValue} onChange={handleRemoveSilenceChange} />
             </Form.Item>
             {!!isTooLargeForPlayback && (
-              <FormItem {...FORM_ITEM_LAYOUT} label={' '} colon={false}>
+              <FormItem {...FORM_ITEM_LAYOUT} label=" " colon={false}>
                 <Alert type="warning" showIcon message={t('playbackTooLargeWarning')} />
               </FormItem>
             )}
@@ -280,7 +280,7 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
               <Switch checked={playbackEnabled} onChange={handlePlaybackEnabledChange} />
             </Form.Item>
             {!!playbackEnabled && !isLoadingVoices && !!voices.length && (
-              <FormItem {...FORM_ITEM_LAYOUT} label={' '} colon={false}>
+              <FormItem {...FORM_ITEM_LAYOUT} label=" " colon={false}>
                 <MeiStudioVoiceTools
                   classNamePrefix="EP_Musikisum_MeiStudio_Editor"
                   voices={voices}

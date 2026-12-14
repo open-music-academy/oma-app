@@ -470,6 +470,7 @@ export function useExercise(content, currentTestIndex, currentExerciseIndex) {
     ]
   );
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: carried over from an eslint-disable comment
   const defaultData = useMemo(() => {
     return {
       abcNoteNameSequence: [],
@@ -477,7 +478,6 @@ export function useExercise(content, currentTestIndex, currentExerciseIndex) {
       indication: '',
       solution: ''
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // If getData was called as useState callback, server and client would generate different indicationMidiValues,

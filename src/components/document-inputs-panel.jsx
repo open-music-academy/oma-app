@@ -80,7 +80,7 @@ function DocumentInputsPanel({
     try {
       await window.navigator.clipboard.writeText(entry.permalinkUrl);
       message.success(t('common:permalinkCopied'));
-    } catch (error) {
+    } catch {
       const msg = (
         <span>
           <span>{t('common:permalinkCouldNotBeCopied')}:</span>

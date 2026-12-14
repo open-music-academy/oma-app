@@ -20,6 +20,7 @@ function GapGameText({ content }) {
   const [evaluate, setEvaluate] = useState(false);
   const [results, setResults] = useState();
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: carried over from an eslint-disable comment
   useEffect(() => {
     const repl = GapGeniusUtils.createNewReplacementObjects(text, footnotes); 
     const obj = repl.reduce((akku, item) => {
@@ -32,7 +33,6 @@ function GapGameText({ content }) {
       return akku;
     }, {});
     setTester(obj);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const onChange = (index, value) => {

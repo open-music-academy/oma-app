@@ -15,7 +15,7 @@ import { DEFAULT_HIGHLIGHT_COLOR_VALUE, DEFAULT_MEASURES_PER_LINE_VALUE, DEFAULT
 // Capturing those messages lets the UI show that specific reason instead of a generic
 // "not a valid MEI file" message, which is misleading for files that are well-formed XML/MEI but
 // simply contain no notation (e.g. metadata-only exports).
-/* eslint-disable no-console */
+// biome-ignore-start lint/suspicious/noConsole: carried over from an eslint-disable comment
 function captureVerovioMessages(callback) {
   const messages = [];
   const originalError = console.error;
@@ -28,7 +28,7 @@ function captureVerovioMessages(callback) {
     console.error = originalError;
     console.warn = originalWarn;
   }
-  /* eslint-enable no-console */
+  // biome-ignore-end lint/suspicious/noConsole: carried over from an eslint-disable comment
 }
 
 let verovioToolkitPromise = null;
@@ -149,9 +149,7 @@ function MeiDocument({ url, withCredentials, zoom, width, spacingSystem, measure
             if (isStale || !isMounted.current) {
               return;
             }
-            // eslint-disable-next-line require-atomic-updates
             lastRawMeiData.current = res.data;
-            // eslint-disable-next-line require-atomic-updates
             lastLoadedUrl.current = url;
           }
 
@@ -168,7 +166,6 @@ function MeiDocument({ url, withCredentials, zoom, width, spacingSystem, measure
           if (!isLoaded) {
             throw new Error(messages.join(' ') || 'Verovio could not load the given file as MEI data');
           }
-          // eslint-disable-next-line require-atomic-updates
           lastLoadedMeasuresPerLine.current = measuresPerLine;
         } else {
           toolkit.redoLayout();
@@ -231,11 +228,8 @@ function MeiDocument({ url, withCredentials, zoom, width, spacingSystem, measure
         setHasError(false);
         setErrorDetails('');
       } catch (error) {
-        // eslint-disable-next-line require-atomic-updates
         lastLoadedUrl.current = null;
-        // eslint-disable-next-line require-atomic-updates
         lastRawMeiData.current = null;
-        // eslint-disable-next-line require-atomic-updates
         lastLoadedMeasuresPerLine.current = null;
         if (!isStale && isMounted.current) {
           setHasError(true);

@@ -189,6 +189,7 @@ function StorageTab({ allRoomMediaOverview, loading, onAllRoomMediaOverviewChang
                   <div>{t('storagePlanName')}: <b>{allRoomMediaOverview.storagePlan.name}</b></div>
                 )}
               </div>
+              {/* biome-ignore lint/complexity/noUselessFragments: kept as accepted by ESLint */}
               <Fragment>
                 <div className="StorageTab-usedStorage">
                   <UsedStorage usedBytes={allRoomMediaOverview.usedBytes} maxBytes={allRoomMediaOverview.storagePlan?.maxBytes} showLabel />

@@ -42,11 +42,10 @@ class NotificationController {
       } else {
         notificationsCount = 0;
       }
-    } catch (error) {
+    } catch {
       notificationsCount = 0;
     }
 
-    // eslint-disable-next-line require-atomic-updates
     req.notificationsCount = notificationsCount;
 
     next();

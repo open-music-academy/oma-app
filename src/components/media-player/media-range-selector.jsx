@@ -42,7 +42,7 @@ function MediaRangeSelector({ sourceUrl, range, onRangeChange }) {
       const duration = await getSourceDuration({ url: sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl });
 
       setCurrentMediaInfo({ resourceType, sanitizedUrl, duration });
-    } catch (error) {
+    } catch {
       setCurrentMediaInfo(null);
     } finally {
       setIsRetrievingMediaInfo(false);

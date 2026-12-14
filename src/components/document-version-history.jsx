@@ -31,7 +31,7 @@ function DocumentVersionHistory({ documentRevisions, selectedDocumentRevision, c
     try {
       await window.navigator.clipboard.writeText(permalinkUrl);
       message.success(t('common:permalinkCopied'));
-    } catch (error) {
+    } catch {
       const msg = (
         <span>
           <span>{t('common:permalinkCouldNotBeCopied')}:</span>

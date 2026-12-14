@@ -11,7 +11,7 @@ const getOptions = change => {
 
 const _adjustDisabled = (isMinor, numberOfSections, chromatic, syncopation, endWithoutSuspension) => {
   endWithoutSuspension[1] = !syncopation[0];
-  // eslint-disable-next-line no-return-assign
+  // biome-ignore lint/suspicious/noReturnAssign: carried over from an eslint-disable comment
   const setChromatic = value => chromatic[1] = value;
   if (!isMinor) {
     switch (numberOfSections) {

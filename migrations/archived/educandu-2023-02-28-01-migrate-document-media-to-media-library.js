@@ -420,7 +420,6 @@ export default class Educandu_2023_02_28_01_migrate_document_media_to_media_libr
     const result = await redactMarkdown(room.description);
 
     if (result.isRedacted) {
-      // eslint-disable-next-line require-atomic-updates
       room.description = result.markdown;
     }
 
@@ -449,7 +448,6 @@ export default class Educandu_2023_02_28_01_migrate_document_media_to_media_libr
     const result = await redactMarkdown(user.introduction);
 
     if (result.isRedacted) {
-      // eslint-disable-next-line require-atomic-updates
       user.introduction = result.markdown;
     }
 

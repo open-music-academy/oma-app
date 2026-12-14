@@ -184,6 +184,7 @@ class StatisticsService {
   }
 
   async getUserContributionsDetails({ userId, contributedFrom, contributedUntil }) {
+    // biome-ignore lint/suspicious/noShadow: kept as accepted by ESLint
     const documentsById = await this.documentStore.getAllPublicDocumentsCreationMetadata().then(documents => {
       return new Map(documents.map(document => [document._id, document]));
     });

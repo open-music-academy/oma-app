@@ -103,7 +103,7 @@ function StatisticsUserContributionsTab() {
         ...oldValue,
         ...Object.fromEntries(documents.map(doc => [doc._id, doc]))
       }));
-    } catch (error) {
+    } catch {
       setUserContributionsDetailsMap(oldValue => ({
         ...oldValue,
         [userId]: { isLoading: false, hasError: true, contributions: null }

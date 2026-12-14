@@ -10,7 +10,7 @@ const outDir = path.dirname(url.fileURLToPath(import.meta.url));
 
 // CRC-32 as required by the PNG format
 function crc32(buffer) {
-  /* eslint-disable no-bitwise */
+  // biome-ignore-start lint/suspicious/noBitwiseOperators: carried over from an eslint-disable comment
   let crc = ~0;
   for (const byte of buffer) {
     crc ^= byte;
@@ -19,7 +19,7 @@ function crc32(buffer) {
     }
   }
   return ~crc >>> 0;
-  /* eslint-enable no-bitwise */
+  // biome-ignore-end lint/suspicious/noBitwiseOperators: carried over from an eslint-disable comment
 }
 
 function pngChunk(type, data) {

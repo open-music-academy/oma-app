@@ -1,7 +1,7 @@
 export { less } from './less.js';
 export { cliArgs } from './cli.js';
 export { vitest } from './vitest.js';
-export { eslint } from './eslint.js';
+export { biome } from './biome.js';
 export { esbuild } from './esbuild.js';
 export { verovioNodeModuleImportPlugin } from './esbuild-plugin-verovio.js';
 export { packageRedirectPlugin } from './esbuild-plugin-package-redirect.js';

@@ -93,6 +93,7 @@ export default function ListDisplay({ content }) {
       let nextSelectedTags = checked
         ? [...selectedTags, ...trackTitleTags]
         : selectedTags.filter(tagElem => !trackTitleTags.includes(tagElem));
+      // biome-ignore lint/suspicious/noAssignInExpressions: kept as accepted by ESLint
       checked ? nextSelectedTags.push(t('trackTitle')) : nextSelectedTags = nextSelectedTags.filter(elem => elem !== t('trackTitle'));
       setSelectedTags(nextSelectedTags);
       return;
@@ -130,12 +131,12 @@ export default function ListDisplay({ content }) {
     </React.Fragment>
   );
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: carried over from an eslint-disable comment
   useEffect(() => {
     if (!inputRef.current) {
       return;
     }
     filterData(inputRef.current.input.value);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedTags]);
 
   return (

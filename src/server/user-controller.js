@@ -572,9 +572,7 @@ class UserController {
           const { RelayState } = req.body;
 
           try {
-            // eslint-disable-next-line require-atomic-updates
             req[SYMBOL_REDIRECT_AFTER_SAML_LOGIN] = RelayState || null;
-            // eslint-disable-next-line require-atomic-updates
             req.session.externalAccount = await this.externalAccountService
               .createOrUpdateExternalAccountOnLogin({ providerKey, externalUserId });
           } catch (error) {
@@ -607,7 +605,6 @@ class UserController {
       try {
         const user = await this.userService.findConfirmedActiveUserById({ userId: externalAccount.userId, throwIfLocked: true });
         if (!user) {
-          // eslint-disable-next-line require-atomic-updates
           req.session.externalAccount = await this.externalAccountService.updateExternalAccountUserId({
             externalAccountId: externalAccount._id,
             userId: null

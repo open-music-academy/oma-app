@@ -161,7 +161,7 @@ function YoutubePlayer({
         fs: 0,
         showinfo: 0,
         disablekb: 1,
-        // eslint-disable-next-line camelcase
+        // biome-ignore lint/style/useNamingConvention: carried over from an eslint-disable comment
         iv_load_policy: 3,
         modestbranding: 1,
         controls: 0
@@ -201,6 +201,7 @@ function YoutubePlayer({
     }
   }, [player, volume, wasPlayStartedOnce]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: ESLint's exhaustive-deps counts functions without captured values as stable; Biome does not
   const handleEnded = useCallback(() => {
     onEnded();
     setIsPlaying(false);
@@ -250,6 +251,7 @@ function YoutubePlayer({
     onReady();
   }, [onReady]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: ESLint's exhaustive-deps counts functions without captured values as stable; Biome does not
   const handlePlaying = useCallback(() => {
     onPlay();
     setIsPlaying(true);
@@ -257,12 +259,14 @@ function YoutubePlayer({
     setProgressInterval(() => handleProgress());
   }, [onPlay, handleProgress]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: ESLint's exhaustive-deps counts functions without captured values as stable; Biome does not
   const handlePause = useCallback(() => {
     onPause();
     setIsPlaying(false);
     setProgressInterval(null);
   }, [onPause]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: ESLint's exhaustive-deps counts functions without captured values as stable; Biome does not
   const handleBuffering = useCallback(() => {
     if (wasPlayTriggeredOnce && !wasPlayStartedOnce && !wasSeekingBeforeFirstPlay) {
       player.currentTime = startTimeInS;

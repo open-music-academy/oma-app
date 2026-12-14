@@ -86,7 +86,7 @@ function StatisticsTagsTab() {
         ...oldValue,
         [tag]: { isLoading: false, hasError: false, tagDetails: apiClientResponse.tagDetails }
       }));
-    } catch (error) {
+    } catch {
       setTagDetailsMap(oldValue => ({
         ...oldValue,
         [tag]: { isLoading: false, hasError: true, tagDetails: null }

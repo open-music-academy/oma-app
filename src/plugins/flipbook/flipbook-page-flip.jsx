@@ -116,6 +116,7 @@ export default function FlipbookPageFlip({ pages, height, showCover, coverTitle,
     }
   }, [audioTimecodes, showCover, autoFlip]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: carried over from an eslint-disable comment
   useEffect(() => {
     const container = containerRef.current;
     if (!container) {
@@ -345,7 +346,7 @@ export default function FlipbookPageFlip({ pages, height, showCover, coverTitle,
       pageFlip.on('flip', e => setCurrentPage(e.data));
       pageFlipRef.current = pageFlip;
     } catch (err) {
-      // eslint-disable-next-line no-console
+      // biome-ignore lint/suspicious/noConsole: carried over from an eslint-disable comment
       console.error('[FlipbookPageFlip] page-flip initialization failed:', err);
       return () => {
         pageFlipRef.current = null;
@@ -364,7 +365,6 @@ export default function FlipbookPageFlip({ pages, height, showCover, coverTitle,
         printContainer.innerHTML = '';
       }
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pagesKey, height, clientConfig, gfm, isSinglePage]);
 
   return (

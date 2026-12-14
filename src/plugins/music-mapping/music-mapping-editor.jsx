@@ -1,4 +1,3 @@
-/* eslint-disable react/jsx-no-leaked-render */
 import React, { useRef, useId, useEffect, useState } from 'react';
 import ItemPanel from './custom-item-panel.jsx';
 import { useTranslation } from 'react-i18next';

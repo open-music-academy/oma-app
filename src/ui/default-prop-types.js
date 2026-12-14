@@ -11,6 +11,7 @@ import {
   FAVORITE_TYPE
 } from '../domain/constants.js';
 
+// biome-ignore lint/suspicious/noShadow: fallback class named like the browser global it replaces
 const File = isBrowser() ? window.File : class File {};
 
 export const browserFileType = PropTypes.instanceOf(File);

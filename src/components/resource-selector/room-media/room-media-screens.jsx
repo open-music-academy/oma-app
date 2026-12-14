@@ -137,6 +137,7 @@ function RoomMediaScreens({ initialUrl, onSelect, onCancel }) {
     popScreen();
   };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: ESLint's exhaustive-deps counts functions without captured values as stable; Biome does not
   useEffect(() => {
     if (uploadQueue.length) {
       pushScreen(SCREEN.upload);

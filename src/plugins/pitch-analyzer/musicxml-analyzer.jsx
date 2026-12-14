@@ -57,16 +57,19 @@ export default function MusicXmlAnalyzer({ parsedScore, onNotesChange }) {
     const rawTokens = [];
     for (const voice of parsedScore.voices) {
       if (!selectedVoices.has(voice.id)) {
-        continue; // eslint-disable-line no-continue
+        // biome-ignore lint/style/noContinue: carried over from an eslint-disable comment
+        continue;
       }
       const vMeasures = parsedScore.voiceMeasures[voice.id];
       for (let m = fromMeasure - 1; m <= toMeasure - 1; m += 1) {
         for (const { token, beatStart } of vMeasures[m] ?? []) {
           if (m === fromMeasure - 1 && beatStart < fromBeat - 1) {
-            continue; // eslint-disable-line no-continue
+            // biome-ignore lint/style/noContinue: carried over from an eslint-disable comment
+            continue;
           }
           if (m === toMeasure - 1 && beatStart > toBeat - 1) {
-            continue; // eslint-disable-line no-continue
+            // biome-ignore lint/style/noContinue: carried over from an eslint-disable comment
+            continue;
           }
           rawTokens.push(token);
         }

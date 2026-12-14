@@ -468,19 +468,17 @@ export default function PianoDisplay({ content }) {
   });
 
   // Set event handlers for midiPlayer
+  // biome-ignore lint/correctness/useExhaustiveDependencies: carried over from an eslint-disable comment
   useEffect(() => {
     midiPlayerHandler.current.updateActiveNotes = updateActiveNotes;
     midiPlayerHandler.current.handleMidiPlayerEvent = handleMidiPlayerEvent;
     midiPlayerHandler.current.resetAllKeyStyles = resetAllKeyStyles;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     return function cleanUp() {
       if (midiPlayer.current && hasSamplerLoaded && sampler) {
-        // eslint-disable-next-line react-hooks/exhaustive-deps
         midiPlayer.current.stop();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
         sampler.current.releaseAll();
       }
     };

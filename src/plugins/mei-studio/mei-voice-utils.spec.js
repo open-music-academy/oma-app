@@ -232,11 +232,9 @@ describe('sanitizeNotationSvg', () => {
   });
 
   it('strips a javascript: URI', () => {
-    // eslint-disable-next-line no-script-url
     const dangerousUri = 'javascript:alert(1)';
     const svg = `<svg xmlns="http://www.w3.org/2000/svg"><a href="${dangerousUri}"><text>click</text></a></svg>`;
     const sanitized = sanitizeNotationSvg(svg);
-    // eslint-disable-next-line no-script-url
     expect(sanitized).not.toContain('javascript:');
   });
 });

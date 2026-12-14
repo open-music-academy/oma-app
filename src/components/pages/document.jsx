@@ -459,6 +459,7 @@ function Document({ initialState }) {
     }
   }, [doc._id, t, user, userIsRoomOwnerOrInvitedCollaborator, documentInputApiClient, documentApiClient, setFetchingDocumentInputs]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: ESLint's exhaustive-deps counts functions without captured values as stable; Biome does not
   useEffect(() => {
     setAlerts(createPageAlerts({
       t,

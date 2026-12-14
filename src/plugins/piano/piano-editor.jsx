@@ -1,4 +1,3 @@
-/* eslint-disable max-lines */
 import * as ut from './custom/utils.js';
 import PianoInfo from './piano-info.jsx';
 import { useTranslation } from 'react-i18next';
@@ -596,6 +595,7 @@ export default function PianoEditor({ content, onContentChanged }) {
     );
   };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: carried over from an eslint-disable comment
   useEffect(() => {
 
     if (!content.colors) {
@@ -607,7 +607,6 @@ export default function PianoEditor({ content, onContentChanged }) {
 
     onContentChanged({ ...newContent });
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

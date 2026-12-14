@@ -118,7 +118,6 @@ describe('string-utils', () => {
           c: 1n,
           d: true,
           e: null,
-          // eslint-disable-next-line no-undefined
           f: undefined,
           g: Symbol('this is a symbol'),
           h: function h() { return 'h'; },

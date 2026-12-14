@@ -48,7 +48,6 @@ describe('sorting-hooks', () => {
       });
 
       it('should return null for undefined input', () => {
-        // eslint-disable-next-line no-undefined
         const result = parser(undefined);
         expect(result).toBeNull();
       });

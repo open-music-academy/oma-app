@@ -1,4 +1,4 @@
-/* eslint-disable no-console */
+// biome-ignore-all lint/suspicious/noConsole: carried over from an eslint-disable comment
 import { transposeABC } from 'abc-notation-transposition';
  
 const transpose = (abcNotation, transpositionValue) => {

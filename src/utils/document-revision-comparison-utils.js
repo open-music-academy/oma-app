@@ -157,7 +157,7 @@ function createDiff(oldText, newText, type) {
   let tokens;
   try {
     tokens = hunks ? tokenize(hunks, { highlight: false, enhancers: [markEdits(hunks, { type: 'block' })] }) : null;
-  } catch (ex) {
+  } catch {
     tokens = null;
   }
 

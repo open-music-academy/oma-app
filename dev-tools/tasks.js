@@ -12,7 +12,7 @@ import { spawn } from 'node:child_process';
 import realFavicon from 'gulp-real-favicon';
 import { cliArgs } from './cli.js';
 import { less } from './less.js';
-import { eslint } from './eslint.js';
+import { biome } from './biome.js';
 import { vitest } from './vitest.js';
 import { esbuild } from './esbuild.js';
 import { getEnvAsString } from './env.js';
@@ -113,12 +113,13 @@ export async function cleanJs() {
   await deleteAsync(['dist/client/**/*.{js,js.br,js.gz,js.map,js.map.br,js.map.gz}']);
 }
 
+// Biome: lint rules and formatting of the JavaScript files (biome.json)
 export async function lint() {
-  await eslint.lint('**/*.{js,jsx}', { failOnError: !isInWatchMode });
+  await biome.check();
 }
 
 export async function fix() {
-  await eslint.fix('**/*.{js,jsx}');
+  await biome.fix();
 }
 
 export async function test() {
@@ -148,7 +149,6 @@ export async function buildJs() {
   if (currentAppBuildContext) {
     await currentAppBuildContext.rebuild();
   } else {
-    // eslint-disable-next-line require-atomic-updates
     currentAppBuildContext = await esbuild.bundle({
       entryPoints: ['./src/main.js'],
       outdir: './dist/client',
@@ -273,6 +273,7 @@ export function faviconGenerate() {
 // Known bug B-007 (issues.md): the comma operator makes faviconData the string 'utf8', so this task
 // cannot work. Kept as in oma-web until the bugs are re-assessed (decision D-018).
 export async function faviconCheckUpdate() {
+  // biome-ignore lint/complexity/noCommaOperator: known bug B-007, kept until the bugs are re-assessed (D-018)
   const faviconData = await ('src/favicon/favicon-data.json', 'utf8');
   const currentVersion = JSON.parse(faviconData).version;
   await new Promise(resolve => {
@@ -311,7 +312,6 @@ export async function createSamlCertificate() {
   const options = { days: days || (100 * 365) };
   const pems = await promisify(selfsigned.generate)(attributes, options);
 
-  // eslint-disable-next-line no-console
   console.log(pems);
 
   const decryptionJson = JSON.stringify({ pvk: pems.private, cert: pems.cert });
@@ -334,7 +334,6 @@ export async function startServer() {
   const tunnelWebsiteCdnDomain = tunnel ? getEnvAsString('TUNNEL_WEBSITE_CDN_DOMAIN') : null;
 
   if (tunnel) {
-    // eslint-disable-next-line no-console
     console.log('Opening tunnel connections');
     const websiteTunnel = new TunnelProxyContainer({
       name: 'oma-web-tunnel',
@@ -356,7 +355,6 @@ export async function startServer() {
     ]);
 
     Graceful.on('exit', async () => {
-      // eslint-disable-next-line no-console
       console.log('Closing tunnel connections');
       await Promise.all([
         websiteTunnel.ensureIsRemoved(),
@@ -529,10 +527,8 @@ function runE2eGalleryUpdate() {
 
 async function startE2eEnvironment() {
   const { startEnvironment } = await import('../e2e/harness/environment.js');
-  // eslint-disable-next-line no-console
   const stop = await startEnvironment({ log: message => console.log(`[e2e] ${message}`) });
   currentE2eEnvironment = { stop };
-  // eslint-disable-next-line no-console
   console.log('[e2e] Environment is running. Run e2e tasks with --external in another terminal; Ctrl+C stops it.');
 }
 

@@ -7,6 +7,7 @@ import Gross from './octaves/great.jsx';
 import Klein from './octaves/small.jsx';
 import Three from './octaves/three.jsx';
 import Contra from './octaves/contra.jsx';
+// biome-ignore lint/suspicious/noShadowRestrictedNames: kept as accepted by ESLint
 import Error from './octaves/error-info.jsx';
 
 const getOctaveComponent = (toneName, toneIndex) => {

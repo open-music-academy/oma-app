@@ -1,4 +1,4 @@
-/* eslint-disable no-console */
+// biome-ignore-all lint/suspicious/noConsole: carried over from an eslint-disable comment
 
 import by from 'thenby';
 import axios from 'axios';
@@ -73,7 +73,7 @@ function Tests({ initialState }) {
     axios.post(postUrl).catch(error => {
       console.error(error);
     });
-    // eslint-disable-next-line no-alert
+    // biome-ignore lint/suspicious/noAlert: carried over from an eslint-disable comment
     window.alert('Started DocumentRequests creation, check your console!');
   };
 

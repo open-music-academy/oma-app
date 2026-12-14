@@ -31,6 +31,7 @@ function EditName({ instrument, saveInstrumentInContent }) {
     return (value ?? '').trim();
   };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: ESLint's exhaustive-deps counts functions without captured values as stable; Biome does not
   const saveIfDirty = useCallback(() => {
     if (!instrument) {
       return;

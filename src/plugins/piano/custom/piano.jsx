@@ -134,7 +134,6 @@ export default function Piano(props) {
 
     return function cleanup() {
       piano.current?.removeEventListener('mousedown', handleMouseDown);
-      // eslint-disable-next-line react-hooks/exhaustive-deps
       piano.current?.removeEventListener('mouseup', handleMouseUp);
     };
   });

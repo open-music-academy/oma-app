@@ -36,7 +36,6 @@ function FootnoteText({ content }) {
     return testText;
   };
 
-  /* eslint-disable react/jsx-indent */
   const area = (
     <React.Fragment>
       <Markdown 
@@ -61,7 +60,6 @@ function FootnoteText({ content }) {
       </div>
     </React.Fragment>
   );
-  /* eslint-enable react/jsx-indent */
 
   return area;
 };

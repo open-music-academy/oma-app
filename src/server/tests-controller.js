@@ -52,7 +52,7 @@ class TestsController {
     return res.send({});
   }
 
-  /* eslint-disable no-unreachable, no-console, no-promise-executor-return */
+  // biome-ignore-start lint/correctness/noUnreachable lint/suspicious/noConsole: carried over from an eslint-disable comment
   async createTestDocumentRequests(year) {
     const getRandomInt = (min, max) => Math.floor(Math.random() * (max - min + 1) + min);
 
@@ -90,7 +90,7 @@ class TestsController {
       dayCounter += 1;
     }
   }
-  /* eslint-enable no-unreachable, no-console, no-promise-executor-return */
+  // biome-ignore-end lint/correctness/noUnreachable lint/suspicious/noConsole: carried over from an eslint-disable comment
 
   registerPages(router) {
     router.get(
