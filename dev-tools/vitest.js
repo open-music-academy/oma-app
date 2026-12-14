@@ -1,11 +1,9 @@
-import os from 'node:os';
 import { execa } from 'execa';
 
+// Runs vitest's own entry script with the current Node: the files in node_modules/.bin are shell
+// scripts under pnpm, and .cmd files on Windows
 function runVitest(command, ...args) {
-  const execaOptions = { stdio: 'inherit' };
-  return os.platform() === 'win32'
-    ? execa('./node_modules/.bin/vitest.cmd', [command, ...args], execaOptions)
-    : execa(process.execPath, ['./node_modules/.bin/vitest', command, ...args], execaOptions);
+  return execa(process.execPath, ['./node_modules/vitest/vitest.mjs', command, ...args], { stdio: 'inherit' });
 }
 
 export const vitest = {

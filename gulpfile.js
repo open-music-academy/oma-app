@@ -147,9 +147,11 @@ export async function buildJs() {
       metaFilePath: './dist/.meta.json',
       plugins: [
         verovioNodeModuleImportPlugin(),
-        // gap-genius keeps the chart.js and react-chartjs-2 versions it had in oma-web (D-033)
+        // gap-genius keeps the chart.js and react-chartjs-2 versions it had in oma-web (D-033). pnpm installs
+        // the alias "gap-genius-react-chartjs-2" under its real name, node_modules/.pnpm/react-chartjs-2@5.3.0_…,
+        // which esbuild sees as the importer; the charts plugin uses react-chartjs-2 5.3.1
         packageRedirectPlugin([
-          { importer: /[\\/]node_modules[\\/]gap-genius-react-chartjs-2[\\/]/, from: 'chart.js', to: 'gap-genius-chart.js' }
+          { importer: /[\\/]node_modules[\\/]\.pnpm[\\/]react-chartjs-2@5\.3\.0[_\\/]/, from: 'chart.js', to: 'gap-genius-chart.js' }
         ])
       ]
     });
