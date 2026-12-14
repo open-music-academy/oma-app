@@ -1,15 +1,20 @@
 name: Set up oma-app
-description: Installs Node and the node modules of oma-app (checked out to ./oma-app)
+description: Installs Node, pnpm and the node modules of oma-app (checked out to ./oma-app)
 runs:
   using: composite
   steps:
+    # pnpm first, so setup-node can cache its store; the version comes from "packageManager"
+    - name: Install pnpm
+      uses: pnpm/action-setup@v6.1.1
+      with:
+        package_json_file: oma-app/package.json
     - name: Install node
       uses: actions/setup-node@v6.0.0
       with:
         node-version-file: oma-app/.node-version
-        cache: yarn
-        cache-dependency-path: '*/yarn.lock'
+        cache: pnpm
+        cache-dependency-path: '*/pnpm-lock.yaml'
     - name: Install node modules
       shell: bash
       working-directory: oma-app
-      run: yarn install --non-interactive --check-files --frozen-lockfile
+      run: pnpm install --frozen-lockfile

@@ -39,13 +39,13 @@ Nothing is an npm package any more: there is no package build, no `exports`, and
 - `gulp compressAssets` - Pre-compress `dist/` and `src/static/` (for the Docker image)
 - `gulp clean` - Remove `dist/` and coverage
 
-Node comes from `.node-version` (fnm), yarn 1 from corepack (`corepack yarn install`); the MongoDB, MinIO and Maildev services run in Docker (`gulp up`). The project uses gulp tasks only, no `package.json` scripts.
+Node comes from `.node-version` (fnm), pnpm from corepack (`npx corepack@0.37.0 pnpm install`: the corepack bundled with Node 20.17 cannot verify current pnpm releases); the MongoDB, MinIO and Maildev services run in Docker (`gulp up`). The project uses gulp tasks only, no `package.json` scripts.
 
 ### Testing Individual Files
 Use vitest directly:
 ```bash
-npx vitest run path/to/file.spec.js
-npx vitest watch path/to/file.spec.js
+pnpm exec vitest run path/to/file.spec.js
+pnpm exec vitest watch path/to/file.spec.js
 ```
 
 ## Architecture
@@ -144,7 +144,7 @@ See [docs/configuration.md](docs/configuration.md) for all configuration options
 - Test files: `*.spec.js` alongside source files
 - Test framework: Vitest with coverage via `@vitest/coverage-v8`
 - Mocking: Sinon for stubs/spies, `node-mocks-http` for HTTP mocking
-- Run specific tests: `npx vitest run path/to/file.spec.js`
+- Run specific tests: `pnpm exec vitest run path/to/file.spec.js`
 - Specs that use the jsdom environment load the native `canvas` addon, which works only once per process; `vitest.config.js` runs them (today the mei-studio specs) in the `forks` pool
 
 ### End-to-end tests (Playwright)
@@ -194,4 +194,4 @@ Required services (Docker containers):
   - Translation YAML files co-located with components
   - Namespaced translation structure
 - **Module system**: ES modules (type: "module")
-- **Package manager**: Yarn 1 (through corepack, pinned in `package.json`)
+- **Package manager**: pnpm (through corepack, pinned in `package.json`), strict layout: code can only import packages declared in `package.json`. Version overrides and the dependencies allowed to run build scripts (`allowBuilds`) are in `pnpm-workspace.yaml`
