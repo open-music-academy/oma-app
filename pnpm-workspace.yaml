@@ -1,0 +1,18 @@
+# pnpm settings of oma-app (not a workspace with several packages)
+
+# Dependencies whose install scripts may run. bcrypt, canvas and gl build native addons; esbuild checks
+# its platform binary. The others only print messages.
+allowBuilds:
+  bcrypt: true
+  canvas: true
+  core-js: false
+  es5-ext: false
+  esbuild: true
+  gl: true
+  midi-player-js: false
+
+# Versions forced for every package that depends on them (formerly yarn's "resolutions": oma-web
+# pinned both)
+overrides:
+  gl: 8.0.2
+  rc-resize-observer: 1.4.0

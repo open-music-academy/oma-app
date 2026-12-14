@@ -15,6 +15,7 @@
     "url": "https://github.com/open-music-academy/oma-app"
   },
   "dependencies": {
+    "@ant-design/cssinjs": "1.21.1",
     "@ant-design/icons": "5.5.1",
     "@aws-sdk/client-s3": "^3.665.0",
     "@aws-sdk/lib-storage": "^3.665.0",
@@ -40,6 +41,7 @@
     "croner": "^7.0.5",
     "cropperjs": "^1.6.1",
     "crypto-js": "^4.2.0",
+    "dayjs": "^1.11.13",
     "debounce": "^2.0.0",
     "decompress": "^4.2.1",
     "dompurify": "^3.4.12",
@@ -163,9 +165,5 @@
     "yaml": "^2.3.4",
     "yargs": "^17.7.2"
   },
-  "resolutions": {
-    "**/gl": "8.0.2",
-    "**/rc-resize-observer": "1.4.0"
-  },
-  "packageManager": "yarn@1.22.22"
+  "packageManager": "pnpm@12.29.0"
 }
