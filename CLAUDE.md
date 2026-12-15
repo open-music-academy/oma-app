@@ -161,7 +161,7 @@ The suite in `e2e/` is the safety net for the modernization; read [e2e/README.md
 - Run from the repo root with the pinned Node: `pnpm e2e [--spec path] [--grep title]`. It starts the Docker services and its own environment (ports 3100/10100, database `e2e-educandu-db`, bucket `e2e-educandu-cdn`). Other scripts: `e2e:ui` (Playwright UI mode), `e2e:debug` (Inspector), `e2e:serve`, `e2e:report`, and `e2e:gallery` / `e2e:gallery:update` (screenshot comparison with a local baseline taken from `oma-web`; run it after changes that can affect rendering).
 - While iterating: `pnpm e2e:serve` in one terminal, `pnpm e2e --external …` in another.
 - The e2e environment runs the production build: the compiled server with plain node.
-- CI (`.github/workflows/verify.yml`) runs lint with type check, unit tests, build and `pnpm e2e` as parallel jobs on every push.
+- CI (`.github/workflows/verify.yml`) runs lint with type check, unit tests, build, the Docker image build (not pushed, not run) and `pnpm e2e` as parallel jobs on every push.
 - The suite tests this repository (`E2E_TARGET=oma-app`, the default; see `e2e/harness/targets.js`). The `oma-web` target (the frozen checkout next to this repo) is only needed to take the screenshot baseline.
 - Tests create their own data with the helpers in `e2e/support/`; the fixture is read-only. Selectors use roles, labels and text.
 - A behavior change in the app that breaks a test needs a deliberate decision: fix the app, or change the test and say why in the commit.

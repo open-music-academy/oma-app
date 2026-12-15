@@ -474,7 +474,12 @@ export const serve = series(clean, parallel(up, buildForDevelopment), startServe
 const FORBIDDEN_WORKFLOW_PATTERNS = [
   /\b(npm|yarn|pnpm) publish\b/,
   /\bdocker push\b/,
-  /^\s*push:\s*true\b/m,
+  // docker/build-push-action and "docker build": only "push: false" is allowed, no expression either
+  // ("push:" without a value on its line is the workflow trigger)
+  /^[ \t]*push:[ \t]+(?!false\b)\S/m,
+  /\s--push\b/,
+  /\bpush=true\b/,
+  /\btype=registry\b/,
   /docker\/login-action/,
   /id-token:\s*write/,
   /codecov/i

@@ -55,7 +55,7 @@ Everything that differs between environments comes from `OMA_*` environment vari
 
 ## CI
 
-`.github/workflows/verify.yml` runs lint, type check, unit tests, build and the e2e suite on every push. Nothing is published or deployed from this repository (no npm package, Docker push or release); `pnpm verify:workflows` enforces this for all workflows.
+`.github/workflows/verify.yml` runs lint, type check, unit tests, build, a build of the Docker image (neither pushed nor run) and the e2e suite on every push; a new push to a branch cancels the branch's running check, except on `main`. Nothing is published or deployed from this repository (no npm package, Docker push or release); `pnpm verify:workflows` enforces this for all workflows.
 
 ## OERSI integration
 
