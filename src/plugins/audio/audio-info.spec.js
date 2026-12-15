@@ -1,4 +1,4 @@
-import AudioInfo from './audio-info.js';
+import AudioInfo from './audio-info.jsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 

@@ -1,4 +1,4 @@
-import PageRenderer from './page-renderer.js';
+import PageRenderer from './page-renderer.jsx';
 import { PAGE_NAME } from '../domain/page-name.js';
 import SettingService from '../services/setting-service.js';
 import DocumentService from '../services/document-service.js';

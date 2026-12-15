@@ -1,7 +1,7 @@
 import moment from 'moment';
 import { ObjectId } from 'mongodb';
 import Database from '../stores/database.js';
-import PageRenderer from './page-renderer.js';
+import PageRenderer from './page-renderer.jsx';
 import permissions from '../domain/permissions.js';
 import { PAGE_NAME } from '../domain/page-name.js';
 import RoomService from '../services/room-service.js';

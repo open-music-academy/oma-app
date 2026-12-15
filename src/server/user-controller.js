@@ -11,7 +11,7 @@ import requestUtils from '../utils/request-utils.js';
 import UserService from '../services/user-service.js';
 import MailService from '../services/mail-service.js';
 import RoomService from '../services/room-service.js';
-import PageRenderer from '../server/page-renderer.js';
+import PageRenderer from '../server/page-renderer.jsx';
 import ServerConfig from '../bootstrap/server-config.js';
 import rateLimit from '../domain/rate-limit-middleware.js';
 import SamlConfigService from '../services/saml-config-service.js';

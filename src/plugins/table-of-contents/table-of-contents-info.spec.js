@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import TableOfContentsInfo from './table-of-contents-info.js';
+import TableOfContentsInfo from './table-of-contents-info.jsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 
 describe('table-of-contents-info', () => {

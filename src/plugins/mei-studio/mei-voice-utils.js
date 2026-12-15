@@ -5,13 +5,13 @@ const SANITIZE_SVG_CONFIG = { USE_PROFILES: { svg: true, svgFilters: true }, ADD
 let isUseHookRegistered = false;
 
 // Sanitizes SVG markup rendered by Verovio from MEI data before it gets inserted via innerHTML
-// (see mei-document.js) - the MEI file can come from anyone who can upload/link a file, so it has
+// (see mei-document.jsx) - the MEI file can come from anyone who can upload/link a file, so it has
 // to be treated as untrusted input. Verovio's own XML serialization already escapes text/attribute
 // content correctly (verified empirically against injected <script>/event-handler payloads before
 // this was added), but this stays in as a defense-in-depth layer independent of that: it doesn't
 // require trusting every past and future Verovio version to always get escaping right.
 export function sanitizeNotationSvg(svg) {
-  // Registered lazily on first actual (client-only, called from mei-document.js's effect) call
+  // Registered lazily on first actual (client-only, called from mei-document.jsx's effect) call
   // rather than as a module-load side effect: DOMPurify's default export auto-invokes itself
   // against whatever "window" it detects at import time, and educandu also imports/renders
   // display components during server-side rendering (no real DOM there) - calling DOMPurify
@@ -161,7 +161,7 @@ export function buildNoteOpacitiesById(voiceKeyByNoteId, voiceVolumes, defaultVo
 
 // Applies the ear-training note-opacity/highlight-color styling and voice-hiding to an already
 // rendered SVG (a container element holding Verovio's renderToSVG() output). Pure DOM
-// manipulation given its inputs, kept separate from mei-document.js so it can be unit-tested
+// manipulation given its inputs, kept separate from mei-document.jsx so it can be unit-tested
 // without a real Verovio toolkit.
 export function applyVoiceStyling(container, { noteOpacitiesById, highlightColor, hiddenElementIds }) {
   if (noteOpacitiesById) {

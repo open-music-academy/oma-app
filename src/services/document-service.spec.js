@@ -7,7 +7,7 @@ import cloneDeep from '../utils/clone-deep.js';
 import LockStore from '../stores/lock-store.js';
 import EventStore from '../stores/event-store.js';
 import DocumentService from './document-service.js';
-import MarkdownInfo from '../plugins/markdown/markdown-info.js';
+import MarkdownInfo from '../plugins/markdown/markdown-info.jsx';
 import { MEDIA_ASPECT_RATIO, ROLE } from '../domain/constants.js';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { EFFECT_TYPE, HOVER_OR_REVEAL_ACTION, ORIENTATION } from '../plugins/image/constants.js';

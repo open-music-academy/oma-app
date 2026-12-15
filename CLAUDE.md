@@ -88,16 +88,16 @@ pnpm exec vitest watch path/to/file.spec.js
 **Components** (`src/components/`)
 - React components organized by feature area
 - `pages/` - Full page components (admin, dashboard, document, etc.)
-- Context providers: `user-context.js`, `settings-context.js`, `container-context.js`
+- Context providers: `user-context.jsx`, `settings-context.js`, `container-context.js`
 - Shared UI components for forms, media, navigation
 
 **Plugins System** (`src/plugins/`)
 - Extensible content plugin architecture
 - Each plugin has:
-  - `{name}-info.js` - Plugin metadata and registration
-  - `{name}-display.js` - Component for displaying content to users
-  - `{name}-editor.js` - Component for editing content
-  - `{name}-icon.js` - Plugin icon component
+  - `{name}-info.jsx` - Plugin metadata and registration
+  - `{name}-display.jsx` - Component for displaying content to users
+  - `{name}-editor.jsx` - Component for editing content
+  - `{name}-icon.jsx` - Plugin icon component
   - `{name}.less` - Plugin-specific styles (optional)
   - `{name}.yml` - Plugin-specific translations (optional)
 - `plugin-registry.js` - Lists all plugins (`builtInPluginInfos`): educandu's (markdown, image, video, audio, abc-notation, ear-training, interactive-media, etc.) and the 11 OMA plugins
@@ -142,6 +142,7 @@ See [docs/configuration.md](docs/configuration.md) for all configuration options
 ### Testing
 
 - Test files: `*.spec.js` alongside source files
+- Files that contain JSX end in `.jsx` (since Phase 3); all other JavaScript files end in `.js`
 - Test framework: Vitest with coverage via `@vitest/coverage-v8`
 - Mocking: Sinon for stubs/spies, `node-mocks-http` for HTTP mocking
 - Run specific tests: `pnpm exec vitest run path/to/file.spec.js`

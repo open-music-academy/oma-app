@@ -1,4 +1,4 @@
-import MarkdownInfo from './markdown-info.js';
+import MarkdownInfo from './markdown-info.jsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 

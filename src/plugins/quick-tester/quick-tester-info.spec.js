@@ -1,5 +1,5 @@
 import { TESTS_ORDER } from './constants.js';
-import QuickTesterInfo from './quick-tester-info.js';
+import QuickTesterInfo from './quick-tester-info.jsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 

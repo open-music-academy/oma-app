@@ -1,5 +1,5 @@
 import Logger from '../common/logger.js';
-import PageRenderer from './page-renderer.js';
+import PageRenderer from './page-renderer.jsx';
 import { PAGE_NAME } from '../domain/page-name.js';
 import DocumentService from '../services/document-service.js';
 import { validateQuery } from '../domain/validation-middleware.js';

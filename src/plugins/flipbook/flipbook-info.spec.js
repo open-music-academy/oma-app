@@ -1,4 +1,4 @@
-import FlipbookInfo from './flipbook-info.js';
+import FlipbookInfo from './flipbook-info.jsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 

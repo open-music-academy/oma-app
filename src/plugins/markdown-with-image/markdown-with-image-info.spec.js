@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import MarkdownWithImageInfo from './markdown-with-image-info.js';
+import MarkdownWithImageInfo from './markdown-with-image-info.jsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 
 describe('markdown-with-image-info', () => {

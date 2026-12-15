@@ -1,4 +1,4 @@
-import WhiteboardInfo from './whiteboard-info.js';
+import WhiteboardInfo from './whiteboard-info.jsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 

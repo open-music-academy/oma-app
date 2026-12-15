@@ -6,7 +6,7 @@ import RoomStore from '../stores/room-store.js';
 import permissions from '../domain/permissions.js';
 import DocumentStore from '../stores/document-store.js';
 import ServerConfig from '../bootstrap/server-config.js';
-import MarkdownInfo from '../plugins/markdown/markdown-info.js';
+import MarkdownInfo from '../plugins/markdown/markdown-info.jsx';
 import DocumentInputStore from '../stores/document-input-store.js';
 import ClientDataMappingService from './client-data-mapping-service.js';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';

@@ -1,5 +1,5 @@
 // Maps pitch class (0–11) to ABC note names, using sharps for accidentals.
-// This mirrors the NOTE_BASE_PC mapping in input-section.js.
+// This mirrors the NOTE_BASE_PC mapping in input-section.jsx.
 const PC_TO_ABC = ['C', '^C', 'D', '^D', 'E', 'F', '^F', 'G', '^G', 'A', '^A', 'B'];
 
 const NOTE_PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };

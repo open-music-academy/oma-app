@@ -1,4 +1,4 @@
-import PdfViewerInfo from './pdf-viewer-info.js';
+import PdfViewerInfo from './pdf-viewer-info.jsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 

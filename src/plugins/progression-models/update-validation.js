@@ -1,6 +1,6 @@
 import modelTemplates from './model-templates.js';
 import cloneDeep from '../../utils/clone-deep.js';
-import ProgressionModelsInfo from './progression-models-info.js';
+import ProgressionModelsInfo from './progression-models-info.jsx';
 
 // Update model templates with new properties
 const updateModelTemplates = dbContentModelTemplates => {

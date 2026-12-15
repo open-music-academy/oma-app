@@ -1,6 +1,6 @@
 import { CHAPTER_TYPE } from './constants.js';
 import { beforeEach, describe, expect, it } from 'vitest';
-import MediaSlideShowInfo from './media-slideshow-info.js';
+import MediaSlideShowInfo from './media-slideshow-info.jsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 
 describe('media-slideshow-info', () => {

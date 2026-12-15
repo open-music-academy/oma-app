@@ -1,4 +1,4 @@
-import PageRenderer from './page-renderer.js';
+import PageRenderer from './page-renderer.jsx';
 import { PAGE_NAME } from '../domain/page-name.js';
 import UserService from '../services/user-service.js';
 import RoomService from '../services/room-service.js';

@@ -21,7 +21,7 @@ module.exports = {
     {
       // eslint-plugin-import cannot resolve package "exports" subpaths (verovio/wasm, verovio/esm);
       // mei-studio's own config ignored them. For the ESLint migration in Phase 3.
-      files: ['src/plugins/mei-studio/**/*.js'],
+      files: ['src/plugins/mei-studio/**/*.{js,jsx}'],
       rules: {
         'import/no-unresolved': ['error', { ignore: ['^vitest/*', '^p-queue$', '^@educandu/abc-tools$', '^@educandu/multitrack-audio-player$', '^verovio/'] }]
       }

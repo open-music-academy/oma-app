@@ -1,5 +1,5 @@
 import joi from 'joi';
-import GapGeniusInfo from './gap-genius-info.js';
+import GapGeniusInfo from './gap-genius-info.jsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 

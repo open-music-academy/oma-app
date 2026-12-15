@@ -1,15 +1,15 @@
 import urlUtils from './url-utils.js';
 import { RESOURCE_TYPE } from '../domain/constants.js';
-import FilePdfIcon from '../components/icons/files/file-pdf-icon.js';
-import FileImageIcon from '../components/icons/files/file-image-icon.js';
-import FileAudioIcon from '../components/icons/files/file-audio-icon.js';
-import FileVideoIcon from '../components/icons/files/file-video-icon.js';
-import FileUnknownIcon from '../components/icons/files/file-unknown-icon.js';
-import FilePdfFilledIcon from '../components/icons/files/file-pdf-filled-icon.js';
-import FileImageFilledIcon from '../components/icons/files/file-image-filled-icon.js';
-import FileAudioFilledIcon from '../components/icons/files/file-audio-filled-icon.js';
-import FileVideoFilledIcon from '../components/icons/files/file-video-filled-icon.js';
-import FileUnknownFilledIcon from '../components/icons/files/file-unknown-filled-icon.js';
+import FilePdfIcon from '../components/icons/files/file-pdf-icon.jsx';
+import FileImageIcon from '../components/icons/files/file-image-icon.jsx';
+import FileAudioIcon from '../components/icons/files/file-audio-icon.jsx';
+import FileVideoIcon from '../components/icons/files/file-video-icon.jsx';
+import FileUnknownIcon from '../components/icons/files/file-unknown-icon.jsx';
+import FilePdfFilledIcon from '../components/icons/files/file-pdf-filled-icon.jsx';
+import FileImageFilledIcon from '../components/icons/files/file-image-filled-icon.jsx';
+import FileAudioFilledIcon from '../components/icons/files/file-audio-filled-icon.jsx';
+import FileVideoFilledIcon from '../components/icons/files/file-video-filled-icon.jsx';
+import FileUnknownFilledIcon from '../components/icons/files/file-unknown-filled-icon.jsx';
 
 const resorceTypeByExtension = {
   '.jpg': RESOURCE_TYPE.image,

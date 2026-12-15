@@ -6,7 +6,7 @@ import { assert, createSandbox } from 'sinon';
 import { ROLE } from '../domain/constants.js';
 import StoragePlanStore from '../stores/storage-plan-store.js';
 import DocumentInputService from './document-input-service.js';
-import TextFieldInfo from '../plugins/text-field/text-field-info.js';
+import TextFieldInfo from '../plugins/text-field/text-field-info.jsx';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {
   createTestDocument,

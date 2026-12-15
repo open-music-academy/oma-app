@@ -1,4 +1,4 @@
-import TextFieldInfo from './text-field-info.js';
+import TextFieldInfo from './text-field-info.jsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 

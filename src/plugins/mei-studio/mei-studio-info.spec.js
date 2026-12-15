@@ -1,4 +1,4 @@
-import MeiStudioInfo from './mei-studio-info.js';
+import MeiStudioInfo from './mei-studio-info.jsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 

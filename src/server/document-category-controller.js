@@ -3,7 +3,7 @@ import httpErrors from 'http-errors';
 import routes from '../utils/routes.js';
 import slugify from '@sindresorhus/slugify';
 import urlUtils from '../utils/url-utils.js';
-import PageRenderer from './page-renderer.js';
+import PageRenderer from './page-renderer.jsx';
 import permissions from '../domain/permissions.js';
 import { PAGE_NAME } from '../domain/page-name.js';
 import needsPermission from '../domain/needs-permission-middleware.js';
