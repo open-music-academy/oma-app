@@ -1,0 +1,389 @@
+import { test, expect } from '../../support/test.js';
+import { getYoutubeState, simulateYoutube } from '../../support/youtube.js';
+import {
+  expectPaused,
+  expectPlaying,
+  getMediaStates,
+  MEDIA_DURATION_IN_S,
+  openPluginDocument,
+  playerControls,
+  uploadPlaybackMedia
+} from '../../support/playback.js';
+
+// These tests press the buttons of the media players and check what the browser's media elements do. The files
+// are 8 seconds long.
+
+let media;
+
+test.beforeAll(async () => {
+  media = await uploadPlaybackMedia();
+});
+
+const firstMediaState = container => async () => (await getMediaStates(container))[0];
+
+async function openPlayer(page, pluginType, changeContent) {
+  const section = await openPluginDocument(page, pluginType, media, changeContent);
+  const controls = playerControls(section);
+  await controls.waitUntilLoaded();
+  return { section, controls, getState: firstMediaState(section) };
+}
+
+async function choosePlaybackRate(section, controls, rate) {
+  await controls.playbackRate.click();
+  await section.getByRole('menuitem').filter({ hasText: rate }).click();
+}
+
+test.describe('Audio player', () => {
+  test('plays, pauses and continues where it stopped', async ({ page }) => {
+    const { controls, getState } = await openPlayer(page, 'audio');
+    await expect(controls.time).toHaveText(/00:00\s*\/\s*00:08/);
+    await expectPaused(getState);
+
+    await controls.playOrPause.click();
+    await expectPlaying(getState);
+    await expect(controls.time).toHaveText(/00:01\s*\/\s*00:08/);
+
+    await controls.playOrPause.click();
+    await expectPaused(getState);
+    const { currentTime } = await getState();
+    expect(currentTime).toBeGreaterThan(0.9);
+
+    await controls.playOrPause.click();
+    await expectPlaying(getState);
+    expect((await getState()).currentTime).toBeGreaterThan(currentTime);
+  });
+
+  test('a click on the progress bar seeks, paused and while playing', async ({ page }) => {
+    const { controls, getState } = await openPlayer(page, 'audio');
+
+    await controls.seekTo(0.5);
+    await expect.poll(async () => (await getState()).currentTime).toBeCloseTo(4, 0);
+    await expect(controls.time).toHaveText(/00:04\s*\/\s*00:08/);
+    await expectPaused(getState);
+
+    await controls.playOrPause.click();
+    await expectPlaying(getState);
+    await controls.seekTo(0.125);
+    await expect.poll(async () => (await getState()).currentTime).toBeLessThan(3);
+    await expectPlaying(getState);
+  });
+
+  test('stops at the end and starts again from the beginning', async ({ page }) => {
+    const { controls, getState } = await openPlayer(page, 'audio');
+    await controls.seekTo(0.9);
+    await controls.playOrPause.click();
+    await expectPlaying(getState);
+    await expect(controls.time).toHaveText(/00:08\s*\/\s*00:08/);
+    await expectPaused(getState);
+
+    await controls.playOrPause.click();
+    await expectPlaying(getState);
+    expect((await getState()).currentTime).toBeLessThan(4);
+  });
+
+  test('starts again by itself when repeating is switched on', async ({ page }) => {
+    const { controls, getState } = await openPlayer(page, 'audio');
+    await controls.loop.click();
+    await controls.seekTo(0.9);
+    await controls.playOrPause.click();
+    await expectPlaying(getState);
+    await expect.poll(async () => (await getState()).currentTime).toBeLessThan(4);
+    await expectPlaying(getState);
+  });
+
+  test('plays only the selected range', async ({ page }) => {
+    const { controls, getState } = await openPlayer(page, 'audio', content => ({
+      ...content,
+      playbackRange: [0.25, 0.5]
+    }));
+    await expect(controls.time).toHaveText(/00:00\s*\/\s*00:02/);
+    await expect.poll(async () => (await getState()).currentTime).toBeCloseTo(2, 1);
+
+    await controls.playOrPause.click();
+    await expectPlaying(getState);
+    await expect(controls.time).toHaveText(/00:02\s*\/\s*00:02/);
+    await expectPaused(getState);
+    const { currentTime } = await getState();
+    expect(currentTime).toBeGreaterThanOrEqual(4);
+    expect(currentTime).toBeLessThan(4.5);
+
+    await controls.playOrPause.click();
+    await expectPlaying(getState);
+    expect((await getState()).currentTime).toBeLessThan(4);
+  });
+
+  test('uses the initial volume, and the mute button restores it', async ({ page }) => {
+    const { controls, getState } = await openPlayer(page, 'audio', content => ({ ...content, initialVolume: 0.5 }));
+    await controls.playOrPause.click();
+    await expectPlaying(getState);
+    await expect.poll(async () => (await getState()).volume).toBeCloseTo(0.5);
+    await controls.mute.click();
+    await expect.poll(async () => (await getState()).volume).toBe(0);
+    await controls.mute.click();
+    await expect.poll(async () => (await getState()).volume).toBeCloseTo(0.5);
+  });
+
+  test('changes the speed', async ({ page }) => {
+    const { section, controls, getState } = await openPlayer(page, 'audio');
+    await choosePlaybackRate(section, controls, '1.5');
+    await expect.poll(async () => (await getState()).playbackRate).toBe(1.5);
+    await controls.playOrPause.click();
+    await expectPlaying(getState);
+    expect((await getState()).playbackRate).toBe(1.5);
+    await expect(controls.playbackRate).toHaveText('x 1.5');
+  });
+});
+
+test.describe('Video player', () => {
+  test('plays and pauses with a click on the picture', async ({ page }) => {
+    const { section, controls, getState } = await openPlayer(page, 'video');
+    const picture = section.locator('.Html5Player');
+    await expect(controls.time).toHaveText(/00:00\s*\/\s*00:08/);
+
+    await picture.click();
+    await expectPlaying(getState);
+    await expect(section.locator('.Html5Player-playOverlay')).toBeHidden();
+
+    await picture.click();
+    await expectPaused(getState);
+    await expect(section.locator('.Html5Player-playOverlay')).toBeVisible();
+  });
+
+  test('enters and leaves fullscreen without interrupting playback', async ({ page }) => {
+    const { section, controls, getState } = await openPlayer(page, 'video');
+    const isFullscreen = () => page.evaluate(() => !!document.fullscreenElement?.querySelector('video'));
+    await controls.playOrPause.click();
+    await expectPlaying(getState);
+
+    await controls.fullscreen.click();
+    await expect.poll(isFullscreen).toBe(true);
+    await expect(section.locator('.MediaPlayer').first()).toHaveClass(/is-fullscreen/);
+    await expectPlaying(getState);
+
+    // In fullscreen the controls appear only while the mouse is at the bottom of the screen
+    const { width, height } = page.viewportSize();
+    await page.mouse.move(width / 2, height - 5);
+    await controls.fullscreen.click();
+    await expect.poll(isFullscreen).toBe(false);
+    await expect(section.locator('.MediaPlayer').first()).not.toHaveClass(/is-fullscreen/);
+    await expectPlaying(getState);
+  });
+
+  test('plays only the selected range', async ({ page }) => {
+    const { controls, getState } = await openPlayer(page, 'video', content => ({
+      ...content,
+      playbackRange: [0.5, 0.75]
+    }));
+    await expect(controls.time).toHaveText(/00:00\s*\/\s*00:02/);
+    await controls.playOrPause.click();
+    await expectPlaying(getState);
+    expect((await getState()).currentTime).toBeGreaterThanOrEqual(4);
+    await expect(controls.time).toHaveText(/00:02\s*\/\s*00:02/);
+    await expectPaused(getState);
+    expect((await getState()).currentTime).toBeLessThan(6.5);
+  });
+});
+
+test.describe('YouTube player', () => {
+  const youtubeVideo = content => ({ ...content, sourceUrl: 'https://www.youtube.com/watch?v=e2eE2Ee2eE2' });
+
+  test.beforeEach(async ({ page }) => {
+    await simulateYoutube(page, { durationInS: 20 });
+  });
+
+  test('plays, pauses and seeks', async ({ page }) => {
+    const { controls } = await openPlayer(page, 'video', youtubeVideo);
+    const getState = () => getYoutubeState(page);
+    await expect(controls.time).toHaveText(/00:00\s*\/\s*00:20/);
+
+    await controls.playOrPause.click();
+    await expectPlaying(getState);
+    await controls.playOrPause.click();
+    await expectPaused(getState);
+
+    await controls.seekTo(0.5);
+    await expect.poll(async () => (await getState()).currentTime).toBeCloseTo(10, 0);
+    await expect(controls.time).toHaveText(/00:10\s*\/\s*00:20/);
+    await controls.playOrPause.click();
+    await expectPlaying(getState);
+  });
+
+  test('plays only the selected range', async ({ page }) => {
+    const { controls } = await openPlayer(page, 'video', content => ({
+      ...youtubeVideo(content),
+      playbackRange: [0.5, 0.6]
+    }));
+    const getState = () => getYoutubeState(page);
+    await expect(controls.time).toHaveText(/00:00\s*\/\s*00:02/);
+
+    await controls.playOrPause.click();
+    await expectPlaying(getState);
+    const state = await getState();
+    expect(state).toMatchObject({ start: 10, end: 12 });
+    expect(state.currentTime).toBeGreaterThanOrEqual(10);
+    await expectPaused(getState);
+    await expect(controls.time).toHaveText(/00:02\s*\/\s*00:02/);
+    expect((await getState()).currentTime).toBeLessThan(12.5);
+  });
+
+  test('changes speed and volume', async ({ page }) => {
+    const { section, controls } = await openPlayer(page, 'video', youtubeVideo);
+    const getState = () => getYoutubeState(page);
+    await controls.playOrPause.click();
+    await expectPlaying(getState);
+    await choosePlaybackRate(section, controls, '1.5');
+    await expect.poll(async () => (await getState()).playbackRate).toBe(1.5);
+    await controls.mute.click();
+    await expect.poll(async () => (await getState()).volume).toBe(0);
+  });
+});
+
+test.describe('Multitrack player (default)', () => {
+  const expectInSync = async section => {
+    const [first, second] = await getMediaStates(section);
+    expect(Math.abs(first.currentTime - second.currentTime)).toBeLessThan(0.3);
+  };
+
+  test('plays, seeks and pauses all tracks together', async ({ page }) => {
+    const { section, controls } = await openPlayer(page, 'multitrack-media');
+    const getTrack = index => async () => (await getMediaStates(section))[index];
+    await expect(section.locator('video, audio')).toHaveCount(2);
+
+    await controls.playOrPause.click();
+    await expectPlaying(getTrack(0));
+    await expectPlaying(getTrack(1));
+    await expectInSync(section);
+
+    await controls.seekTo(0.5);
+    await expect.poll(async () => (await getTrack(1)()).currentTime).toBeGreaterThan(3.5);
+    await expectPlaying(getTrack(0));
+    await expectPlaying(getTrack(1));
+    await expectInSync(section);
+
+    await controls.playOrPause.click();
+    await expectPaused(getTrack(0));
+    await expectPaused(getTrack(1));
+    await expectInSync(section);
+  });
+
+  test('a volume preset and the solo button change the volume of the tracks', async ({ page }) => {
+    const { section, controls } = await openPlayer(page, 'multitrack-media', content => ({
+      ...content,
+      volumePresets: [
+        { name: 'E2E Both', tracks: [1, 1] },
+        { name: 'E2E Second quieter', tracks: [1, 0.25] }
+      ]
+    }));
+    const getVolumes = async () => (await getMediaStates(section)).map(state => Number(state.volume.toFixed(2)));
+    await controls.playOrPause.click();
+    await expect.poll(getVolumes).toEqual([1, 1]);
+
+    await section.locator('.TrackMixerDisplay-volumePresetSelector').click();
+    await page.locator('.ant-select-item-option').filter({ hasText: 'E2E Second quieter' }).click();
+    await expect.poll(getVolumes).toEqual([1, 0.25]);
+
+    await section.locator('.TrackMixerDisplay-trackSolo button').first().click();
+    await expect.poll(getVolumes).toEqual([1, 0]);
+  });
+});
+
+test.describe('Multitrack player (precise)', () => {
+  // This player decodes the files itself and plays them through the Web Audio API
+  function recordAudioSources() {
+    window.e2eAudioStarts = [];
+    const { start: originalStart } = AudioBufferSourceNode.prototype;
+    AudioBufferSourceNode.prototype.start = function start(when = 0, offset = 0, ...rest) {
+      if (this.buffer && this.buffer.duration > 1) {
+        window.e2eAudioStarts.push({ when, offset });
+      }
+      return originalStart.call(this, when, offset, ...rest);
+    };
+  }
+
+  // Every track reads the audio clock itself, so the starts can be one audio buffer (about 11 ms) apart
+  const expectSameStart = ([first, second]) => {
+    expect(Math.abs(first.when - first.offset - (second.when - second.offset))).toBeLessThan(0.03);
+  };
+
+  test('loads the tracks, starts them at the same moment, seeks and pauses', async ({ page }) => {
+    await page.addInitScript(recordAudioSources);
+    const section = await openPluginDocument(page, 'multitrack-media', media, content => ({
+      ...content,
+      multitrackPlayerType: 'precise'
+    }));
+    const controls = playerControls(section);
+    const getStarts = () => page.evaluate(() => window.e2eAudioStarts);
+
+    await section.locator('.MultitrackMediaPlayer-overlay button').click();
+    await expect(section.locator('.MultitrackMediaPlayer-overlay')).toBeHidden();
+    await expect(controls.time).toHaveText(/00:00\s*\/\s*00:08/);
+
+    await controls.playOrPause.click();
+    await expect(controls.time).toHaveText(/00:01\s*\/\s*00:08/);
+    const starts = await getStarts();
+    expect(starts).toHaveLength(2);
+    expectSameStart(starts);
+
+    await controls.seekTo(0.5);
+    await expect(controls.time).toHaveText(/00:0[45]\s*\/\s*00:08/);
+    const startsAfterSeeking = (await getStarts()).slice(-2);
+    expectSameStart(startsAfterSeeking);
+    expect(startsAfterSeeking[0].offset).toBeCloseTo(4, 0);
+
+    await controls.playOrPause.click();
+    const pausedTime = await controls.time.textContent();
+    await page.waitForTimeout(1200);
+    await expect(controls.time).toHaveText(pausedTime);
+  });
+});
+
+test.describe('Plugins with a media player', () => {
+  test('a slideshow changes the chapter while the audio plays', async ({ page }) => {
+    const { section, controls, getState } = await openPlayer(page, 'media-slideshow');
+    await expect(section.getByText('E2E slideshow chapter text')).toBeHidden();
+    await controls.seekTo(0.4);
+    await controls.playOrPause.click();
+    await expectPlaying(getState);
+    await expect(section.getByText('E2E slideshow chapter text')).toBeVisible();
+    expect((await getState()).currentTime).toBeGreaterThan(3.9);
+  });
+
+  test('an interactive medium stops at the end of a chapter', async ({ page }) => {
+    const { controls, getState } = await openPlayer(page, 'interactive-media');
+    await controls.seekTo(0.4);
+    await controls.playOrPause.click();
+    await expectPlaying(getState);
+    await expectPaused(getState);
+    expect((await getState()).currentTime).toBeCloseTo(MEDIA_DURATION_IN_S / 2, 0);
+  });
+
+  test('a media analysis starts playing at the clicked chapter', async ({ page }) => {
+    const { section, getState } = await openPlayer(page, 'media-analysis');
+    await section.locator('.MediaAnalysisDisplay-chapterSegment').last().click();
+    await expectPlaying(getState);
+    expect((await getState()).currentTime).toBeGreaterThanOrEqual(3.9);
+  });
+
+  test('an ear training test plays its sound', async ({ page }) => {
+    const { controls, getState } = await openPlayer(page, 'ear-training', content => ({
+      ...content,
+      tests: content.tests.filter(({ soundMode }) => soundMode === 'source')
+    }));
+    await controls.playOrPause.click();
+    await expectPlaying(getState);
+    await controls.playOrPause.click();
+    await expectPaused(getState);
+  });
+
+  test('the two players of a combined multitrack medium work independently', async ({ page }) => {
+    const { section, controls } = await openPlayer(page, 'combined-multitrack-media');
+    const secondPlayer = section.locator('.CombinedMultitrackMediaDisplay-player2');
+    const getVideo = firstMediaState(section.locator('.CombinedMultitrackMediaDisplay-player1, .Html5Player').first());
+    const getTrack = firstMediaState(secondPlayer);
+    await controls.playOrPause.click();
+    await expectPlaying(getVideo);
+    await expectPaused(getTrack);
+    await playerControls(secondPlayer).playOrPause.click();
+    await expectPlaying(getTrack);
+  });
+});

@@ -94,6 +94,13 @@ external websites.
 - `fixture/rooms.js`: a private and a collaborative room with published, draft and homework
   documents.
 - `fixture/media/`: small generated test files (`generate.js`) for the media library and rooms.
+  `e2e-playback.webm` (8 seconds, test picture and tone) is for the playback tests and was made with ffmpeg:
+
+  ```bash
+  ffmpeg -f lavfi -i "testsrc=size=320x180:rate=10:duration=8" \
+    -f lavfi -i "sine=frequency=440:duration=8:sample_rate=48000" \
+    -c:v libvpx -b:v 60k -g 5 -c:a libopus -b:a 24k e2e-playback.webm
+  ```
 
 The hand-written documents and all media carry the tag `e2e-fixture`, so searches can find exactly them.
 
@@ -130,6 +137,11 @@ The hand-written documents and all media carry the tag `e2e-fixture`, so searche
   start. It has the users `student1` to `student40`; every test needs its own. It is not started for the
   screenshot comparison (the login page would show one more button) and for the target `oma-web`; for
   `pnpm e2e:gallery --external`, start the environment with `E2E_GALLERY=1 pnpm e2e:serve`.
+- **Media players.** `support/playback.js` uploads longer media, opens a document with one plugin and presses
+  the buttons of its player. Check what the browser's media elements do (`getMediaStates`, `expectPlaying`,
+  `expectPaused`), not only what the player displays. `simulateYoutube` (`support/youtube.js`) replaces
+  YouTube's IFrame API with a silent player that has a clock, so plyr and the app's YouTube code run
+  without the real site. Whether YouTube itself still behaves like that has to be checked by hand.
 - **Background jobs.** Events become notifications through a job; wait for the `events`
   collection instead of sleeping (see `tests/notifications/notifications.spec.js`).
 - **Known bugs.** A test that hits a known app bug is marked `test.fail()` with a comment and listed
@@ -144,7 +156,7 @@ The hand-written documents and all media carry the tag `e2e-fixture`, so searche
 | `tests/auth` | Login, logout, redirect after login, registration with email code, password reset, profile, notification settings, role change by an admin. SAML login (`saml.spec.js`): connecting a university login to an account, logging in with it, rejected responses. |
 | `tests/documents` | Creating and editing sections, metadata, revisions (history, comparison, restore), archiving, duplicating, comments, ratings, favorites. |
 | `tests/categories` | Creating, editing, deleting categories, assigning documents, permissions. |
-| `tests/media` | Media library upload (single, multiple, licenses), editing, filters, usage, trash, picking media in the editor. |
+| `tests/media` | Media library upload (single, multiple, licenses), editing, filters, usage, trash, picking media in the editor. Playback (`playback.spec.js`): play, pause, seek, end, repeat, playback range, volume, speed and fullscreen of the audio, video and YouTube players, both multitrack players, and the plugins that control a player. |
 | `tests/search` | Search by tags, filters by type and tag, sorting, media search. |
 | `tests/rooms` | Rooms, invitations, members, room media through the CDN proxy, drafts, collaborative editing, message board, homework submissions with all input plugins, comments on submissions, closed homework. |
 | `tests/plugins` | All 39 plugins: rendering for anonymous visitors, then one edit in the section editor that is saved and shown. |
@@ -153,7 +165,7 @@ The hand-written documents and all media carry the tag `e2e-fixture`, so searche
 | `tests/i18n` | Switching the interface to German and back. |
 | `tests/site` | The parts oma-web adds to educandu: homepage template (document cards, presentations, trust logos, hero images, scroll indicator), header logo and sticky header, mobile navigation, favicons and web manifest, Lato font, OMA texts in German, response headers, AMB metadata endpoint. |
 
-Not covered: sending of notification emails (cron job).
+Not covered: sending of notification emails (cron job), the real YouTube, the sound of synthesized notes (abc-notation, piano, ear training).
 
 ## Screenshot comparison
 

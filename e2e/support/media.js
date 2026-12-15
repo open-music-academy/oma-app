@@ -8,15 +8,15 @@ export function mediaFile(fileName) {
   return path.resolve(mediaDir, fileName);
 }
 
-// Uploads a file of e2e/fixture/media into the media library through the API.
+// Uploads a file of e2e/fixture/media, or the given content, into the media library through the API.
 export async function uploadMediaLibraryItem(
   client,
   fileName,
-  { contentType, description, tags, licenses = ['CC0-1.0'], uploadName = fileName }
+  { contentType, description, tags, licenses = ['CC0-1.0'], uploadName = fileName, content = null }
 ) {
   const form = new FormData();
-  const content = await fs.readFile(mediaFile(fileName));
-  form.append('file', new Blob([content], { type: contentType }), uploadName);
+  const fileContent = content ?? (await fs.readFile(mediaFile(fileName)));
+  form.append('file', new Blob([fileContent], { type: contentType }), uploadName);
   form.append(
     'metadata',
     JSON.stringify({
