@@ -14,7 +14,7 @@ export default defineConfig({
     execArgv: ['--no-experimental-global-navigator'],
     coverage: {
       reporter: ['text', 'json', 'html'],
-      include: ['src/**'],
+      include: ['src/**/*.{js,jsx,ts,tsx}'],
       exclude: [
         'src/api-clients/**',
         'src/components/**',
