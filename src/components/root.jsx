@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { ConfigProvider } from 'antd';
-import { Container } from '../common/di.js';
+import { Container } from '../common/di.ts';
 import { UserProvider } from './user-context.jsx';
 import { DialogProvider } from './dialog-context.jsx';
 import { LocaleProvider } from './locale-context.jsx';

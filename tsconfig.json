@@ -1,0 +1,32 @@
+{
+  // Type checking only ("pnpm typecheck"); esbuild, tsx and vitest compile. They also read this file: "jsx" must stay
+  // "react" (classic runtime) as long as the files import React, otherwise the bundle changes.
+  "compilerOptions": {
+    "noEmit": true,
+    "target": "esnext",
+    "lib": ["esnext", "dom", "dom.iterable"],
+    "types": ["node"],
+    "jsx": "react",
+
+    // Modules as Node resolves them. Imports name the real file ("./di.ts"), which Node, tsx, esbuild, vitest and
+    // Playwright all understand; the server build rewrites the extensions to .js
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    // No enums, namespaces or parameter properties, so plain Node can run .ts files (dev-tools, migrations)
+    "erasableSyntaxOnly": true,
+
+    // JavaScript and TypeScript side by side (D-009, D-039): .ts and .tsx files are checked strictly, JavaScript files
+    // only supply the types inferred from them; one opts in with "// @ts-check"
+    "allowJs": true,
+    "checkJs": false,
+    "strict": true,
+    "noImplicitOverride": true,
+    "skipLibCheck": true
+  },
+  "include": ["src", "migrations", "dev-tools", "tools", "e2e", "*.js", "*.ts"],
+  "exclude": ["node_modules", "dist", "coverage", "migrations/archived", "e2e/.state", "e2e/.baseline"]
+}

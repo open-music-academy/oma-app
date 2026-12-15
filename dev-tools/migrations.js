@@ -10,12 +10,14 @@ export async function runInteractiveMigrations({ migrationsDirectory, migrationF
   let mongoClient;
 
   try {
-    const migrationFiles = await normalizedGlob(path.join(migrationsDirectory, recursive ? './**/*.js' : './*.js'));
+    const migrationFiles = await normalizedGlob(
+      path.join(migrationsDirectory, recursive ? './**/*.{js,ts}' : './*.{js,ts}')
+    );
     const migrationInfos = migrationFiles
       .filter(fileName => migrationFileNamePattern.test(path.basename(fileName)))
       .sort()
       .map(fileName => ({
-        name: path.basename(fileName, '.js'),
+        name: path.parse(fileName).name,
         filePath: path.resolve(fileName)
       }));
 

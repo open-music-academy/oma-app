@@ -9,6 +9,8 @@
     "includes": [
       "**/*.js",
       "**/*.jsx",
+      "**/*.ts",
+      "**/*.tsx",
       "!!**/dist",
       "!!**/coverage",
       "!!e2e/.state",
@@ -310,7 +312,17 @@
   },
   "overrides": [
     {
-      "includes": ["e2e/**/*.js"],
+      "includes": ["**/*.ts", "**/*.tsx"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noExplicitAny": "error"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["e2e/**/*.js", "e2e/**/*.ts"],
       "linter": {
         "rules": {
           "suspicious": {
@@ -320,7 +332,7 @@
       }
     },
     {
-      "includes": ["dev-tools/**/*.js", "tools/**/*.js"],
+      "includes": ["dev-tools/**/*.js", "dev-tools/**/*.ts", "tools/**/*.js", "tools/**/*.ts"],
       "linter": {
         "rules": {
           "suspicious": {
@@ -330,7 +342,7 @@
       }
     },
     {
-      "includes": ["migrations/**/*.js"],
+      "includes": ["migrations/**/*.js", "migrations/**/*.ts"],
       "linter": {
         "rules": {
           "style": {

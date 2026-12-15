@@ -1,11 +1,11 @@
 # Architektur – Detailanalyse
 
-Stand: 2026-12-14
+Stand: 2026-12-15
 Commit: HEAD
 
 Ergänzt die Übersicht in [../../CLAUDE.md](../../CLAUDE.md) um Details, die aus der Kurzbeschreibung nicht hervorgehen.
 
-## Dependency Injection (`src/common/di.js`)
+## Dependency Injection (`src/common/di.ts`)
 
 Eigenbau, nur Singletons. Zwei Resolver-Typen:
 

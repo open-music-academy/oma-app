@@ -1,20 +1,25 @@
 import { assert, createSandbox } from 'sinon';
 import { afterEach, describe, expect, it } from 'vitest';
-import { Container, getDisposalInfo, DISPOSAL_PRIORITY } from './di.js';
+import { Container, getDisposalInfo, DISPOSAL_PRIORITY, type ServiceClass } from './di.ts';
 
-class A {}
+class A {
+  disposedCalled?: number;
+}
 
 class B {}
 
 class C {
   static dependencies = [B];
+  b: B;
 
-  constructor(b) {
+  constructor(b: B) {
     this.b = b;
   }
 }
 
 class D {
+  disposedCalled: number;
+
   constructor() {
     this.disposedCalled = 0;
   }
@@ -31,9 +36,15 @@ class D {
 }
 
 // Circular dependencies:
-class E {}
-class F {}
-class G {}
+class E {
+  static dependencies: ServiceClass[];
+}
+class F {
+  static dependencies: ServiceClass[];
+}
+class G {
+  static dependencies: ServiceClass[];
+}
 E.dependencies = [F];
 F.dependencies = [G];
 G.dependencies = [E];
@@ -103,7 +114,7 @@ describe('di', () => {
         await container.dispose();
 
         expect(resultA).toBe(resultB);
-        expect(resultA.disposedCalled).toBe(previousDisposedCalled + 1);
+        expect(resultA.disposedCalled).toBe(previousDisposedCalled! + 1);
       });
 
       it('should call the dispose functions in the right priority order', async () => {
@@ -126,8 +137,8 @@ describe('di', () => {
         };
         const container = new Container();
 
-        container.registerInstance(B, b);
-        container.registerInstance(A, a);
+        container.registerInstance<object>(B, b);
+        container.registerInstance<object>(A, a);
 
         await container.dispose();
         assert.callOrder(disposalInfoA.dispose, disposalInfoB.dispose);

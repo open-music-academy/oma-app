@@ -1,7 +1,7 @@
 import Logger from '../../common/logger.js';
 import { isBrowser } from '../../ui/browser-helper.js';
 import { AudioContext } from 'standardized-audio-context';
-import { DISPOSAL_PRIORITY, getDisposalInfo } from '../../common/di.js';
+import { DISPOSAL_PRIORITY, getDisposalInfo } from '../../common/di.ts';
 
 const logger = new Logger(import.meta.url);
 

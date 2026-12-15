@@ -16,6 +16,7 @@ import { biome } from './biome.js';
 import { vitest } from './vitest.js';
 import { esbuild } from './esbuild.js';
 import { getEnvAsString } from './env.js';
+import { typescript } from './typescript.js';
 import { compressFiles } from './compression.js';
 import { mergeYamlFilesToJson } from './helpers.js';
 import { MongoContainer } from './mongo-container.js';
@@ -119,13 +120,18 @@ export async function cleanJs() {
   await deleteAsync(['dist/client/**/*.{js,js.br,js.gz,js.map,js.map.br,js.map.gz}']);
 }
 
-// Biome: lint rules and formatting of the JavaScript files (biome.json)
+// Biome: lint rules and formatting of the JavaScript and TypeScript files (biome.json)
 export async function lint() {
   await biome.check();
 }
 
 export async function fix() {
   await biome.fix();
+}
+
+// TypeScript: checks the .ts and .tsx files (tsconfig.json)
+export async function typecheck() {
+  await typescript.check();
 }
 
 export async function test() {
@@ -186,7 +192,7 @@ export async function buildServer() {
   const { fileCount } = await esbuild.transpileDir({
     inputDir: 'src',
     outputDir: 'dist/server',
-    ignore: ['src/**/*.spec.js', 'src/test-helper.js', 'src/test-setup.js']
+    ignore: ['src/**/*.spec.{js,ts,tsx}', 'src/test-helper.js', 'src/test-setup.js']
   });
   console.log(`Compiled the server: ${fileCount} files into dist/server/`);
 }
@@ -426,7 +432,7 @@ export async function restartServer() {
 export async function migrate() {
   await runInteractiveMigrations({
     migrationsDirectory: 'migrations',
-    migrationFileNamePattern: /^educandu-\d{4}-\d{2}-\d{2}-.*(?<!\.spec)(?<!\.specs)(?<!\.test)\.js$/
+    migrationFileNamePattern: /^educandu-\d{4}-\d{2}-\d{2}-.*(?<!\.spec)(?<!\.specs)(?<!\.test)\.(js|ts)$/
   });
 }
 
@@ -475,7 +481,7 @@ export async function verifyWorkflows() {
   }
 }
 
-export const verify = series(verifyWorkflows, lint, test, build);
+export const verify = series(verifyWorkflows, lint, typecheck, test, build);
 
 // End-to-end tests (Playwright), see e2e/README.md. Arguments for all e2e tasks:
 //   --spec <path>   only test files whose path matches (e.g. --spec rooms), can be repeated
@@ -590,7 +596,7 @@ function watchSources(extensions, task) {
 export async function dev() {
   isInWatchMode = true;
   await serve();
-  watchSources(['.js', '.jsx', '.json'], series(cleanJs, buildJs, restartServer));
+  watchSources(['.js', '.jsx', '.ts', '.tsx', '.json'], series(cleanJs, buildJs, restartServer));
   watchSources(['.less'], series(cleanCss, buildCss, restartServer));
   watchSources(['.yml'], series(buildTranslations, restartServer));
 }
