@@ -56,7 +56,7 @@ baseline is kept separately in `e2e/.baseline/` (git-ignored).
 ## CI
 
 The `Verify` workflow ([.github/workflows/verify.yml](../.github/workflows/verify.yml)) runs on
-every push to any branch, with four parallel jobs: lint, unit tests, build and e2e. The e2e job
+every push to any branch, with parallel jobs: lint, unit tests, build, Docker image and e2e. The e2e job
 installs Chromium and tests `oma-app`; `pnpm e2e` starts MongoDB, MinIO and Maildev itself
 (`MongoContainer` in `dev-tools/` gives MongoDB a higher open-files limit); the shared steps are in `.github/actions/`. The HTML report of every run is attached to the workflow run as the
 `e2e-report` artifact (kept 14 days). The screenshot comparison does not run in CI, because its
