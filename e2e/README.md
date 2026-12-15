@@ -46,7 +46,7 @@ Environment variables (the scripts set them from the arguments; Playwright reads
 | --- | --- |
 | `E2E_EXTERNAL_SERVER=1` | Set by `--external`. |
 | `E2E_WORKERS=<n>` | Default number of workers if `--workers` is not given. |
-| `E2E_TARGET=<name>` | Application under test: `oma-app` (default, this repository) or `oma-web` (the frozen checkout next to it, for the screenshot baseline), see `harness/targets.js`. |
+| `E2E_TARGET=<name>` | Application under test: `oma-app` (default, this repository), `oma-app-image` (its Docker image, built from the `Dockerfile` on every run) or `oma-web` (the frozen checkout next to it, for the screenshot baseline), see `harness/targets.js`. |
 | `E2E_GALLERY=1` | Run the screenshot gallery instead of the tests (set by `pnpm e2e:gallery`). |
 
 Everything the suite produces goes to `e2e/.state/` (git-ignored): the fixture summary, login
