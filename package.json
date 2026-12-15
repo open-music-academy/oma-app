@@ -118,7 +118,7 @@
     "passport": "^0.7.0",
     "passport-local": "^1.0.0",
     "pdfjs-dist": "5.4.296",
-    "plyr": "^3.7.8",
+    "plyr": "3.7.8",
     "pretty-bytes": "^6.1.1",
     "prop-types": "^15.8.1",
     "react": "~18.2.0",

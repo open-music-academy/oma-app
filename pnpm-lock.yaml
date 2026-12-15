@@ -414,7 +414,7 @@ importers:
         specifier: 5.4.296
         version: 5.4.296
       plyr:
-        specifier: ^3.7.8
+        specifier: 3.7.8
         version: 3.7.8
       pretty-bytes:
         specifier: ^6.1.1
