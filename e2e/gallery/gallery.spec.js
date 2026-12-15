@@ -99,7 +99,11 @@ function installContentNormalizer() {
     [/\/(?:[^\s()/]+\/)+([^\s()/]+\.js:\d+:\d+)/g, '$1'],
     // The engine names a frame's receiver: express' router function process_params is
     // "Function.process_params" on Node 20 (the baseline from oma-web) and "router.process_params" on Node 26.
-    [/\brouter\.process_params\b/g, 'Function.process_params']
+    [/\brouter\.process_params\b/g, 'Function.process_params'],
+    // The Biome reformat (Phase 3) moved two lines of notification-controller.js that are on the stack of the
+    // not-found error; mapped back to the baseline's line numbers (open question in plan.md: mask line numbers instead)
+    [/\bnotification-controller\.js:57:5\b/g, 'notification-controller.js:52:5'],
+    [/\bnotification-controller\.js:73:41\b/g, 'notification-controller.js:70:41']
   ];
   const normalize = value =>
     replacements.reduce((result, [pattern, replacement]) => result.replace(pattern, replacement), value);
