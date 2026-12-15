@@ -14,6 +14,7 @@ export class DockerContainer {
     netHost = false,
     ulimits = [],
     tmpfs = [],
+    volumes = [],
     cmd = [],
     onFirstRun = noop,
     startupGracePeriod = DEFAULT_STARTUP_GRACE_PERIOD
@@ -25,6 +26,7 @@ export class DockerContainer {
     this.netHost = netHost;
     this.ulimits = ulimits;
     this.tmpfs = tmpfs;
+    this.volumes = volumes;
     this.cmd = cmd;
     this.onFirstRun = onFirstRun;
     this.startupGracePeriod = startupGracePeriod;
@@ -55,6 +57,9 @@ export class DockerContainer {
     });
     this.tmpfs.forEach(directory => {
       dockerCmd += ` --tmpfs ${directory}`;
+    });
+    this.volumes.forEach(volume => {
+      dockerCmd += ` -v "${volume}"`;
     });
     this.portMappings.forEach(portMapping => {
       dockerCmd += ` -p ${portMapping}`;

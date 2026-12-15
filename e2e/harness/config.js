@@ -40,6 +40,12 @@ export const S3_BUCKET_URL = `${S3.endpoint}/${S3.bucketName}`;
 export const MAILDEV_URL = 'http://localhost:8000';
 export const SMTP_URL = 'smtp://127.0.0.1:8025/?ignoreTLS=true';
 
+// The SAML identity provider (saml-idp.js). 127.0.0.1 and not localhost: to the browser, it is then another
+// site than the app, like the identity providers of the universities.
+export const SAML_IDP_PORT = 8100;
+export const SAML_IDP_URL = `http://127.0.0.1:${SAML_IDP_PORT}`;
+export const SAML_IDP_KEY = 'localtest';
+
 export const AMB_API_KEY = 'E2EAMB0000000000000000000000000A';
 export const SESSION_COOKIE_NAME = 'SESSION_ID_OMA_E2E';
 export const CONSENT_COOKIE_NAME_PREFIX = 'CONSENT_OMA_E2E';

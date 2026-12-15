@@ -41,6 +41,16 @@ const samlIdentityProviders = {
       url: 'https://samltest.id/saml/idp',
       entityId: 'https://samltest.id/saml/idp'
     }
+  },
+  // The identity provider of the e2e tests (e2e/harness/saml-idp.js); it only exists while they run
+  localtest: {
+    key: 'localtest',
+    displayName: 'Local test identity provider',
+    expiryTimeoutInDays: 6 * 30,
+    metadata: {
+      url: 'http://127.0.0.1:8100/simplesaml/module.php/saml/idp/metadata',
+      entityId: 'http://127.0.0.1:8100/idp'
+    }
   }
 };
 
