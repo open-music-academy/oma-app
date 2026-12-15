@@ -1,12 +1,14 @@
 import path from 'node:path';
 import { promises as fs } from 'node:fs';
 import { runToCompletion } from './processes.js';
-import { repoDir, workspaceDir } from './config.js';
+import { getAppEnv, repoDir, workspaceDir } from './config.js';
 import { SERVER_NODE_ARGS } from '../../dev-tools/node-process.js';
 
 const BUILD_MARKER_FILE = '.e2e-production-build';
+const IMAGE_NAME = 'oma-app:e2e';
 
 // The application under test, selected with E2E_TARGET. The default is this repository ('oma-app').
+// 'oma-app-image' is the same code as a Docker image, built from the Dockerfile.
 // 'oma-web' is the frozen production code next to this repository; it is still needed to take the
 // screenshot baseline (decision D-020).
 const targets = {
@@ -49,6 +51,31 @@ const targets = {
         args: ['node_modules/@educandu/rooms-auth-lambda/src/dev-server/run.js'],
         cwd: this.dir
       };
+    }
+  },
+
+  'oma-app-image': {
+    dir: repoDir,
+
+    async ensureBuild({ log }) {
+      log('oma-app-image: building the Docker image');
+      await runToCompletion({ command: 'docker', args: ['build', '--tag', IMAGE_NAME, '.'], cwd: this.dir });
+    },
+
+    // On the host's network, so the app and its services have the same addresses as without a container.
+    // "-e NAME" passes the variable on from the environment of the docker command.
+    getAppProcess() {
+      const envArgs = Object.keys(getAppEnv()).flatMap(name => ['-e', name]);
+      return {
+        name: 'app',
+        command: 'docker',
+        args: ['run', '--rm', '--network', 'host', ...envArgs, IMAGE_NAME],
+        cwd: this.dir
+      };
+    },
+
+    getCdnProxyProcess() {
+      return targets['oma-app'].getCdnProxyProcess();
     }
   },
 

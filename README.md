@@ -45,6 +45,10 @@ The `package.json` scripts call the tasks in `dev-tools/tasks.js` through `node 
 
 Local ports: 3000 app (400x for single instances with `--instances`), 10000 CDN proxy for room media, 9000 MinIO (UI at <http://localhost:9000>), 8000 Maildev UI (<http://localhost:8000>), 8025 Maildev SMTP, 27017 MongoDB, 27018 MongoDB of the unit tests.
 
+## Docker image
+
+`docker build -t openmusicacademy/oma-app .` builds the whole application inside the image (BuildKit; nothing from the host's `dist/` or `node_modules/` is used). The final stage holds only what the server reads at runtime: the compiled server, the pre-compressed client and static files, the migrations and the production dependencies. A file the server newly reads from `src/` at runtime (`src/utils/app-paths.js`) has to be added to the `Dockerfile`. `E2E_TARGET=oma-app-image pnpm e2e` runs the e2e suite against the image.
+
 ## Configuration
 
 Everything that differs between environments comes from `OMA_*` environment variables (`src/bootstrap/environment-config.js`); the fixed values of the application, such as the enabled plugins, are in `src/bootstrap/app-config.js`. [docs/configuration.md](docs/configuration.md) describes both.

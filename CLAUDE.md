@@ -177,6 +177,7 @@ Workflows may only lint, test and build. Nothing is published or deployed from t
 - Styles: LESS compilation of `src/main.less`, which imports all styles below `src/` with two globs (base styles and components, then plugins)
 - Translations: the YAML files merged into `dist/resources.json`
 - Server: `src/` compiled file by file into `dist/server/` (`.jsx`, `.ts` and `.tsx` become `.js`), run with plain node and `SERVER_NODE_ARGS` (`dev-tools/node-process.js`); in development tsx runs `src/index.js` directly. Files the server reads at runtime (client build, static files, favicon data, migrations) are resolved from the application root in `src/utils/app-paths.js`, so both work
+- Docker image: the multi-stage `Dockerfile` builds the application inside the image and copies only runtime files into the final stage. Whatever the server reads at runtime outside `dist/` (`src/utils/app-paths.js`) must be copied there; check with `E2E_TARGET=oma-app-image pnpm e2e`
 - Served at `/`: `dist/client/` and the static files of `src/static/` (which include the images in `src/static/images/`); `dist/server/` is not served
 
 ### Local Development Environment

@@ -1,4 +1,16 @@
+# The image builds the application itself; nothing built or installed on the host goes in
 node_modules/
+dist/
+coverage/
 .git/
+.github/
+.claude/
 .tmp/
 *.log
+.env*
+docs/
+e2e/
+tools/
+**/*.spec.js
+**/*.spec.ts
+**/*.spec.tsx
