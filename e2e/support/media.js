@@ -12,11 +12,11 @@ export function mediaFile(fileName) {
 export async function uploadMediaLibraryItem(
   client,
   fileName,
-  { contentType, description, tags, licenses = ['CC0-1.0'] }
+  { contentType, description, tags, licenses = ['CC0-1.0'], uploadName = fileName }
 ) {
   const form = new FormData();
   const content = await fs.readFile(mediaFile(fileName));
-  form.append('file', new Blob([content], { type: contentType }), fileName);
+  form.append('file', new Blob([content], { type: contentType }), uploadName);
   form.append(
     'metadata',
     JSON.stringify({

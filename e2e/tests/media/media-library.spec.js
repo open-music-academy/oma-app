@@ -90,6 +90,19 @@ test.describe('Media library uploads', () => {
     expect(file.headers()['content-type']).toBe('image/png');
   });
 
+  test('umlauts in a file name are kept readable', async () => {
+    const tag = `umlaut${uniqueSuffix()}`;
+    await uploadMediaLibraryItem(await apiClientFor(users.editor), 'e2e-image.png', {
+      contentType: 'image/png',
+      description: `E2E umlauts ${tag}`,
+      tags: [tag],
+      uploadName: 'Übung größer.png'
+    });
+
+    const [item] = await findMediaLibraryItems({ tags: tag });
+    expect(item.name).toMatch(/^uebung-groesser-\w+\.png$/);
+  });
+
   test('an editor uploads several file types at once with all rights reserved', async ({ page }) => {
     const tag = `multi${uniqueSuffix()}`;
 
