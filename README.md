@@ -19,7 +19,7 @@ The application behind [openmusic.academy](https://openmusic.academy): the Open 
 ## Prerequisites
 
 - Node.js in the version of `.node-version` (for example with fnm: `fnm use`)
-- Yarn 1 through corepack (`corepack yarn install`; the version is pinned in `package.json`)
+- pnpm through corepack, in the version pinned in `package.json` (`packageManager`): `corepack pnpm install`. The corepack bundled with Node 20.17 cannot verify current pnpm releases; use a newer one without installing it: `npx corepack@0.37.0 pnpm install`. Build scripts of dependencies run only when listed under `allowBuilds` in `pnpm-workspace.yaml`
 - Docker, for MongoDB, MinIO and Maildev
 - gulp: the project uses gulp tasks only, no `package.json` scripts (`npx gulp <task>` works without a global install)
 
