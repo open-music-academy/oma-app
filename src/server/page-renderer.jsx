@@ -2,7 +2,7 @@ import React from 'react';
 import { globSync } from 'glob';
 import { EOL } from 'node:os';
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { appPaths } from '../utils/app-paths.js';
 import htmlescape from 'htmlescape';
 import Root from '../components/root.jsx';
 import { Container } from '../common/di.js';
@@ -21,16 +21,15 @@ import HtmlDocument from '../components/html-document.jsx';
 import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
 
-// The build writes the client entry and the styles with hashed file names into dist/ (one of each)
-const distDir = fileURLToPath(new URL('../../dist', import.meta.url));
+// The build writes the client entry and the styles with hashed file names into dist/client/ (one of each)
+const clientDir = appPaths.clientDir;
 const entryPoints = {
-  scripts: globSync(`main-${'[A-Z0-9]'.repeat(8)}.js`, { cwd: distDir }).map(fileName => `/${fileName}`),
-  styles: globSync(`main-${'[A-Z0-9]'.repeat(8)}.css`, { cwd: distDir }).map(fileName => `/${fileName}`)
+  scripts: globSync(`main-${'[A-Z0-9]'.repeat(8)}.js`, { cwd: clientDir }).map(fileName => `/${fileName}`),
+  styles: globSync(`main-${'[A-Z0-9]'.repeat(8)}.css`, { cwd: clientDir }).map(fileName => `/${fileName}`)
 };
 
-// Favicon and web manifest links, generated with the favicon tasks of the gulpfile
-const faviconDataUrl = new URL('../favicon/favicon-data.json', import.meta.url);
-const faviconHeadHtml = JSON.parse(readFileSync(faviconDataUrl, 'utf8')).favicon.html_code;
+// Favicon and web manifest links, generated with "pnpm favicon:generate"
+const faviconHeadHtml = JSON.parse(readFileSync(appPaths.faviconDataFile, 'utf8')).favicon.html_code;
 
 class PageRenderer {
   static dependencies = [Container, ServerConfig, ClientConfig, ClientDataMappingService, ResourceManager, ThemeManager, LicenseManager, PageResolver];

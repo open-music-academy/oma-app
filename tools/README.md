@@ -8,7 +8,6 @@ Tools for educandu development and maintenance.
 
 * node.js ^18.0.0
 * Docker
-* optional: globally installed gulp: `npm i -g gulp-cli`
 
 This repository contains scripts for local usage, it does not create any build output.
 

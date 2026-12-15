@@ -53,7 +53,7 @@ export const INITIAL_ADMIN = {
   password: 'e2e-initial-admin-password'
 };
 
-// Environment of the application under test. Mirrors the development setup of oma-web (gulpfile.js),
+// Environment of the application under test. Mirrors the development setup of oma-web (now dev-tools/tasks.js),
 // but with its own database, bucket, ports and cookie names, so tests never touch local development data.
 export function getAppEnv() {
   return {

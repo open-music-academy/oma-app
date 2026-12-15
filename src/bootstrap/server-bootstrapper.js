@@ -1,5 +1,3 @@
-import url from 'node:url';
-import path from 'node:path';
 import Cdn from '../stores/cdn.js';
 import Logger from '../common/logger.js';
 import { promises as fs } from 'node:fs';
@@ -14,12 +12,11 @@ import ThemeManager from '../resources/theme-manager.js';
 import lessVariablesToJson from 'less-variables-to-json';
 import PluginRegistry from '../plugins/plugin-registry.js';
 import LicenseManager from '../resources/license-manager.js';
+import { appPaths } from '../utils/app-paths.js';
 import ResourceManager from '../resources/resource-manager.js';
 import { ensurePreResolvedModulesAreLoaded } from '../utils/pre-resolved-modules.js';
 
 const logger = new Logger(import.meta.url);
-
-const thisDir = path.dirname(url.fileURLToPath(import.meta.url));
 
 export async function createContainer(environmentValues = {}, appConfig = APP_CONFIG) {
   logger.info('Creating container');
@@ -53,14 +50,14 @@ export async function createContainer(environmentValues = {}, appConfig = APP_CO
   container.registerInstance(Cdn, cdn);
 
   logger.info('Registering resource manager');
-  const builtInResources = await fs.readFile(path.resolve(thisDir, '../resources/resources.json'), 'utf8').then(JSON.parse);
+  const builtInResources = await fs.readFile(appPaths.resourcesFile, 'utf8').then(JSON.parse);
   const resourceManager = new ResourceManager();
   resourceManager.setResourcesFromTranslations([builtInResources]);
   container.registerInstance(ResourceManager, resourceManager);
 
   logger.info('Registering theme manager');
   const themeManager = new ThemeManager();
-  const globalVariables = await fs.readFile(path.resolve(thisDir, '../styles/global-variables.less'), 'utf8').then(lessVariablesToJson);
+  const globalVariables = await fs.readFile(appPaths.globalVariablesFile, 'utf8').then(lessVariablesToJson);
   themeManager.setThemeFromLessVariables(globalVariables);
   container.registerInstance(ThemeManager, themeManager);
 

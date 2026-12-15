@@ -59,6 +59,6 @@ Controller rufen `cloneDeep()` auf Request-Daten, bevor sie in React-Props flie√
 ## Ressourcen / i18n
 
 - YAML-Dateien liegen neben den Komponenten, die sie nutzen.
-- Build mergt sie via `@educandu/dev-tools` nach `src/resources/resources.json`.
+- Der Build (`buildTranslations` in [dev-tools/tasks.js](../../dev-tools/tasks.js)) mergt sie nach `dist/resources.json`, das der Server beim Start liest.
 - Geteilte Keys in [src/resources/common.yml](../../src/resources/common.yml).
 - `i18next` + `i18next-icu` (ICU-Format f√ºr Pluralisierung, Zahlen etc.).

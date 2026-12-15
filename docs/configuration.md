@@ -7,7 +7,7 @@ The server is configured in two places:
 
 [src/bootstrap/server-config.js](../src/bootstrap/server-config.js) (`ServerConfig`) combines both and validates the result with Joi; the server does not start if a value is missing or invalid. A few values go to the browser as well (`exportClientConfigValues`): the application name, the CDN root URL, the disabled features, the admin e-mail address, the cookie names and the plugins.
 
-`gulpfile.js` (`omaEnv`) sets the variables for local development, `e2e/harness/config.js` (`getAppEnv`) for the e2e tests. Staging and production set them in their deployment.
+`dev-tools/tasks.js` (`omaEnv`) sets the variables for local development, `e2e/harness/config.js` (`getAppEnv`) for the e2e tests. Staging and production set them in their deployment.
 
 History: until Phase 2 this was the option reference of the npm package educandu, which the application `oma-web` called with its options. The options through which a host application extended educandu were removed in Phase 2b (D-036); the fixed values moved from the options to `app-config.js` in Phase 2c.
 

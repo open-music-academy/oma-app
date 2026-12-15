@@ -2,6 +2,7 @@ import path from 'node:path';
 import { promises as fs } from 'node:fs';
 import { runToCompletion } from './processes.js';
 import { repoDir, workspaceDir } from './config.js';
+import { SERVER_NODE_ARGS } from '../../dev-tools/node-process.js';
 
 const BUILD_MARKER_FILE = '.e2e-production-build';
 
@@ -12,21 +13,21 @@ const targets = {
   'oma-app': {
     dir: repoDir,
 
-    // Builds JS, CSS and translations on every run: a build reused from an earlier run would test
-    // stale code. With --external, the running environment of "gulp e2eServe" is used instead.
+    // Builds client, translations and server on every run: a build reused from an earlier run would test
+    // stale code. With --external, the running environment of "pnpm e2e:serve" is used instead.
     async ensureBuild({ log }) {
       log('oma-app: creating production build');
-      const gulp = path.resolve(this.dir, 'node_modules/gulp/bin/gulp.js');
-      await runToCompletion({ command: process.execPath, args: [gulp, 'clean'], cwd: this.dir, env: { NODE_ENV: 'production' } });
-      await runToCompletion({ command: process.execPath, args: [gulp, 'build'], cwd: this.dir, env: { NODE_ENV: 'production' } });
+      const run = path.resolve(this.dir, 'dev-tools/run.js');
+      await runToCompletion({ command: process.execPath, args: [run, 'clean'], cwd: this.dir, env: { NODE_ENV: 'production' } });
+      await runToCompletion({ command: process.execPath, args: [run, 'build'], cwd: this.dir, env: { NODE_ENV: 'production' } });
     },
 
+    // The compiled server with plain node, as in the Docker image ("pnpm start")
     getAppProcess() {
       return {
         name: 'app',
         command: process.execPath,
-        // Without Node's global "navigator", as in dev-tools/node-process.js (D-039)
-        args: ['--no-experimental-global-navigator', '--experimental-json-modules', '--experimental-loader', '@educandu/node-jsx-loader', '--enable-source-maps', 'src/index.js'],
+        args: [...SERVER_NODE_ARGS, 'dist/server/index.js'],
         cwd: this.dir
       };
     },

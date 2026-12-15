@@ -35,20 +35,38 @@ function printMetafileTable(metafile) {
 }
 
 export const esbuild = {
-  async transpileDir({ inputDir, outputDir, ignore = [], ...rest }) {
-    const inputPattern = path.join(inputDir, './**/*.{js,jsx}');
-    const files = await normalizedGlob(inputPattern, { ignore });
-    await Promise.all(files.map(file => {
-      return esbuildModule.build({
-        entryPoints: [file],
-        target: ['esnext'],
-        format: 'esm',
-        sourcemap: true,
-        sourcesContent: true,
-        outfile: path.resolve(outputDir, path.relative(inputDir, file)),
-        ...rest
-      });
+  // Compiles every .js and .jsx file below inputDir one to one into outputDir (same folder structure, .jsx
+  // becomes .js), for running the server with plain node; copies .cjs files unchanged. esbuild does not
+  // rewrite import paths when it does not bundle, so relative imports of .jsx files are rewritten to .js.
+  async transpileDir({ inputDir, outputDir, ignore = [] }) {
+    const files = await normalizedGlob(path.join(inputDir, './**/*.{js,jsx}'), { ignore });
+    const result = await esbuildModule.build({
+      entryPoints: files,
+      outbase: inputDir,
+      outdir: outputDir,
+      bundle: false,
+      platform: 'node',
+      format: 'esm',
+      target: ['esnext'],
+      sourcemap: true,
+      sourcesContent: true,
+      write: false,
+      logLevel: 'warning'
+    });
+    await Promise.all(result.outputFiles.map(async outputFile => {
+      const content = outputFile.path.endsWith('.js')
+        ? outputFile.text.replace(/(["'])(\.{1,2}\/[^"'\n]*?)\.jsx\1/g, '$1$2.js$1')
+        : outputFile.text;
+      await fs.mkdir(path.dirname(outputFile.path), { recursive: true });
+      await fs.writeFile(outputFile.path, content, 'utf8');
     }));
+    const cjsFiles = await normalizedGlob(path.join(inputDir, './**/*.cjs'), { ignore });
+    await Promise.all(cjsFiles.map(async file => {
+      const target = path.resolve(outputDir, path.relative(inputDir, file));
+      await fs.mkdir(path.dirname(target), { recursive: true });
+      await fs.copyFile(file, target);
+    }));
+    return { fileCount: files.length + cjsFiles.length };
   },
   async bundle({ entryPoints, outdir, environment = process.env.NODE_ENV || 'development', minify = false, incremental = false, inject = [], metaFilePath = null, ...rest }) {
     const options = {

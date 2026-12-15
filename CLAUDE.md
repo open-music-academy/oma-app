@@ -28,18 +28,20 @@ Nothing is an npm package any more: there is no package build, no `exports`, and
 
 ## Common Commands
 
+The `package.json` scripts call the tasks in `dev-tools/tasks.js` (`node dev-tools/run.js <task>`); arguments follow the script name. Run pnpm as `npx corepack@0.37.0 pnpm …` (Node 26 ships no corepack) with the Node of `.node-version` (fnm).
+
 ### Development
-- `gulp` - Build and start the app in watch mode on port 3000 (default task; `--instances <n>`, `--tunnel`)
-- `gulp test` - Run all tests with coverage
-- `gulp lint` - Run eslint
-- `gulp fix` - Run eslint in fixing mode
+- `pnpm dev` - Build the client, start the Docker services and run the server from the sources with tsx on port 3000; rebuilds and restarts on changes (`--instances <n>`, `--tunnel`)
+- `pnpm test` - Run all unit tests with coverage
+- `pnpm lint` / `pnpm lint:fix` - Run ESLint, checking or fixing
+- `pnpm services:up` / `pnpm services:down` - MongoDB, MinIO and Maildev in Docker
 
 ### Build
-- `gulp build` - Build the app into `dist/` (JS bundle, CSS) and the translations, without pre-compression
-- `gulp compressAssets` - Pre-compress `dist/` and `src/static/` (for the Docker image)
-- `gulp clean` - Remove `dist/` and coverage
-
-Node comes from `.node-version` (fnm), pnpm from corepack (`npx corepack@0.37.0 pnpm install`: Node 26 no longer ships corepack); the MongoDB, MinIO and Maildev services run in Docker (`gulp up`). The project uses gulp tasks only, no `package.json` scripts.
+- `pnpm build` - Build `dist/`: client bundle and CSS in `dist/client/`, translations in `dist/resources.json`, the server compiled file by file into `dist/server/`; no pre-compression
+- `pnpm start` - Run the compiled server with plain node (as the Docker image does)
+- `pnpm compress` - Pre-compress `dist/client/` and `src/static/` (for the Docker image)
+- `pnpm clean` - Remove `dist/` and coverage
+- `pnpm verify` - Workflow check, lint, unit tests and build, as in CI
 
 ### Testing Individual Files
 Use vitest directly:
@@ -101,7 +103,7 @@ pnpm exec vitest watch path/to/file.spec.js
   - `{name}.less` - Plugin-specific styles (optional)
   - `{name}.yml` - Plugin-specific translations (optional)
 - `plugin-registry.js` - Lists all plugins (`builtInPluginInfos`): educandu's (markdown, image, video, audio, abc-notation, ear-training, interactive-media, etc.) and the 11 OMA plugins
-- The `plugins` list in `src/bootstrap/app-config.js` enables plugins and sets the order in which they are offered (`annotation` is not enabled; `OMA_DISABLED_PLUGINS` disables more); styles and translations in a plugin folder are picked up by the globs of `src/main.less` and `gulp buildTranslations`
+- The `plugins` list in `src/bootstrap/app-config.js` enables plugins and sets the order in which they are offered (`annotation` is not enabled; `OMA_DISABLED_PLUGINS` disables more); styles and translations in a plugin folder are picked up by the globs of `src/main.less` and the translation build (`buildTranslations` in `dev-tools/tasks.js`)
 - Plugin type names (for example `musikisum/educandu-plugin-charts`), CSS class names and translation namespaces are stored in documents or used by existing content: never change them
 
 **UI/API Layer**
@@ -120,7 +122,7 @@ pnpm exec vitest watch path/to/file.spec.js
    - Detects circular dependencies automatically
 3. **Client Hydration**: Server renders initial HTML with data in `window.__*__` globals (user, settings, resources, theme, etc.), then `client-bootstrapper.js` hydrates React app using `ReactDOMClient.hydrateRoot()`
 4. **Migrations**: Database migrations in `migrations/` directory, managed by umzug
-5. **Resources**: i18n translations in YAML files (`src/**/*.yml`), compiled to `src/resources/resources.json`
+5. **Resources**: i18n translations in YAML files (`src/**/*.yml`), merged by the build into `dist/resources.json`, which the server reads at startup
    - Translations use namespaced structure (namespace as top-level key)
    - Translation files placed next to the components that use them
    - `src/resources/common.yml` contains shared translations
@@ -144,6 +146,7 @@ See [docs/configuration.md](docs/configuration.md) for all configuration options
 - Test files: `*.spec.js` alongside source files
 - Files that contain JSX end in `.jsx` (since Phase 3); all other JavaScript files end in `.js`
 - Test framework: Vitest with coverage via `@vitest/coverage-v8`
+- `vitest.global-setup.js` builds `dist/resources.json` before the specs run: specs that bootstrap the server container read the translations from it
 - Mocking: Sinon for stubs/spies, `node-mocks-http` for HTTP mocking
 - Run specific tests: `pnpm exec vitest run path/to/file.spec.js`
 - The specs run without Node's global `navigator` (`--no-experimental-global-navigator` in `vitest.config.js`), like the server: libraries such as plyr take it as the sign of a browser
@@ -152,25 +155,26 @@ See [docs/configuration.md](docs/configuration.md) for all configuration options
 
 The suite in `e2e/` is the safety net for the modernization; read [e2e/README.md](e2e/README.md) before changing it.
 
-- Run from the repo root with the pinned Node: `gulp e2e [--spec path] [--grep title]`. It starts the Docker services and its own environment (ports 3100/10100, database `e2e-educandu-db`, bucket `e2e-educandu-cdn`). Other tasks: `e2eUi` (Playwright UI mode), `e2eDebug` (Inspector), `e2eServe`, `e2eReport`, and `e2eGallery` / `e2eGalleryUpdate` (screenshot comparison with a local baseline taken from `oma-web`; run it after changes that can affect rendering).
-- While iterating: `gulp e2eServe` in one terminal, `gulp e2e --external …` in another.
-- The project uses gulp tasks only, no `package.json` scripts.
-- CI (`.github/workflows/verify.yml`) runs lint, unit tests, build and `gulp e2e` as parallel jobs on every push.
+- Run from the repo root with the pinned Node: `pnpm e2e [--spec path] [--grep title]`. It starts the Docker services and its own environment (ports 3100/10100, database `e2e-educandu-db`, bucket `e2e-educandu-cdn`). Other scripts: `e2e:ui` (Playwright UI mode), `e2e:debug` (Inspector), `e2e:serve`, `e2e:report`, and `e2e:gallery` / `e2e:gallery:update` (screenshot comparison with a local baseline taken from `oma-web`; run it after changes that can affect rendering).
+- While iterating: `pnpm e2e:serve` in one terminal, `pnpm e2e --external …` in another.
+- The e2e environment runs the production build: the compiled server with plain node.
+- CI (`.github/workflows/verify.yml`) runs lint, unit tests, build and `pnpm e2e` as parallel jobs on every push.
 - The suite tests this repository (`E2E_TARGET=oma-app`, the default; see `e2e/harness/targets.js`). The `oma-web` target (the frozen checkout next to this repo) is only needed to take the screenshot baseline.
 - Tests create their own data with the helpers in `e2e/support/`; the fixture is read-only. Selectors use roles, labels and text.
 - A behavior change in the app that breaks a test needs a deliberate decision: fix the app, or change the test and say why in the commit.
 
 ### GitHub workflows
 
-Workflows may only lint, test and build. Nothing is published or deployed from this repository until the cutover: no npm publish, Docker push, releases or deployments, also not when workflows come in with imported repositories (decision D-021). `gulp verifyWorkflows` enforces this in CI for all workflows and local actions in `.github/`. The package is marked `private`.
+Workflows may only lint, test and build. Nothing is published or deployed from this repository until the cutover: no npm publish, Docker push, releases or deployments, also not when workflows come in with imported repositories (decision D-021). `pnpm verify:workflows` enforces this in CI for all workflows and local actions in `.github/`. The package is marked `private`.
 
 ### Build System
 
-- Build tool: Gulp with tasks defined in `gulpfile.js`
-- Bundling: esbuild bundles `src/main.js`
+- Tasks: `dev-tools/tasks.js` (plain async functions), run by `dev-tools/run.js` from the `package.json` scripts; the helpers next to them (esbuild, LESS, Docker containers, processes, migrations) were `@educandu/dev-tools`
+- Client: esbuild bundles `src/main.js` into `dist/client/` (metafile in `dist/.meta.json`)
 - Styles: LESS compilation of `src/main.less`, which imports all styles below `src/` with two globs (base styles and components, then plugins)
-- Translations: YAML → JSON merging via `dev-tools/` (the build, Docker service, lint and migration helpers used by the gulpfile; formerly `@educandu/dev-tools`)
-- Output: `dist/` (served at `/` together with the static files of `src/static/`, which include the images in `src/static/images/`)
+- Translations: the YAML files merged into `dist/resources.json`
+- Server: `src/` compiled file by file into `dist/server/` (`.jsx` becomes `.js`), run with plain node and `SERVER_NODE_ARGS` (`dev-tools/node-process.js`); in development tsx runs `src/index.js` directly. Files the server reads at runtime (client build, static files, favicon data, migrations) are resolved from the application root in `src/utils/app-paths.js`, so both work
+- Served at `/`: `dist/client/` and the static files of `src/static/` (which include the images in `src/static/images/`); `dist/server/` is not served
 
 ### Local Development Environment
 

@@ -1,32 +1,32 @@
-import gulp from 'gulp';
+// The development tasks of oma-app (formerly the gulpfile): build, development server, lint, tests, e2e,
+// Docker services. "node dev-tools/run.js <task> [--args]" runs one; the package.json scripts name them.
+import path from 'node:path';
 import { glob } from 'glob';
 import { mkdirp } from 'mkdirp';
 import { deleteAsync } from 'del';
 import selfsigned from 'selfsigned';
 import Graceful from 'node-graceful';
 import { promisify } from 'node:util';
-import { promises as fs } from 'node:fs';
+import { promises as fs, watch } from 'node:fs';
 import { spawn } from 'node:child_process';
 import realFavicon from 'gulp-real-favicon';
-import {
-  cliArgs,
-  esbuild,
-  eslint,
-  getEnvAsString,
-  vitest,
-  less,
-  LoadBalancedNodeProcessGroup,
-  MaildevContainer,
-  mergeYamlFilesToJson,
-  MinioContainer,
-  MongoContainer,
-  NodeProcess,
-  runInteractiveMigrations,
-  TunnelProxyContainer,
-  compressFiles,
-  packageRedirectPlugin,
-  verovioNodeModuleImportPlugin
-} from './dev-tools/index.js';
+import { cliArgs } from './cli.js';
+import { less } from './less.js';
+import { eslint } from './eslint.js';
+import { vitest } from './vitest.js';
+import { esbuild } from './esbuild.js';
+import { getEnvAsString } from './env.js';
+import { compressFiles } from './compression.js';
+import { mergeYamlFilesToJson } from './helpers.js';
+import { MongoContainer } from './mongo-container.js';
+import { MinioContainer } from './minio-container.js';
+import { MaildevContainer } from './maildev-container.js';
+import { runInteractiveMigrations } from './migrations.js';
+import { TunnelProxyContainer } from './tunnel-proxy-container.js';
+import { verovioNodeModuleImportPlugin } from './esbuild-plugin-verovio.js';
+import { packageRedirectPlugin } from './esbuild-plugin-package-redirect.js';
+import { LoadBalancedNodeProcessGroup } from './load-balanced-node-process-group.js';
+import { NodeProcess, SERVER_SOURCE_NODE_ARGS } from './node-process.js';
 
 let currentApp = null;
 let isInWatchMode = false;
@@ -93,16 +93,24 @@ Graceful.on('exit', async () => {
   await currentE2eEnvironment?.stop();
 });
 
+// Runs tasks one after the other, or all at the same time
+const series = (...tasks) => async () => {
+  for (const task of tasks) {
+    await task();
+  }
+};
+const parallel = (...tasks) => () => Promise.all(tasks.map(task => task()));
+
 export async function clean() {
   await deleteAsync(['dist', 'coverage']);
 }
 
 export async function cleanCss() {
-  await deleteAsync(['dist/**/*.{css,css.br,css.gz,css.map,css.map.br,css.map.gz}']);
+  await deleteAsync(['dist/client/**/*.{css,css.br,css.gz,css.map,css.map.br,css.map.gz}']);
 }
 
 export async function cleanJs() {
-  await deleteAsync(['dist/**/*.{js,js.br,js.gz,js.map,js.map.br,js.map.gz}']);
+  await deleteAsync(['dist/client/**/*.{js,js.br,js.gz,js.map,js.map.br,js.map.gz}']);
 }
 
 export async function lint() {
@@ -121,18 +129,21 @@ export async function testWatch() {
   await vitest.watch();
 }
 
+// The translations of all src/**/*.yml files, merged into one file that the server reads at startup
 export async function buildTranslations() {
-  await mergeYamlFilesToJson({ inputFilesPattern: './src/**/*.yml', outputFile: './src/resources/resources.json' });
+  await mkdirp('dist');
+  await mergeYamlFilesToJson({ inputFilesPattern: './src/**/*.yml', outputFile: './dist/resources.json' });
 }
 
 export async function buildCss() {
   await less.compile({
     inputFile: './src/main.less',
-    outputFile: './dist/[name]-[hash].css',
+    outputFile: './dist/client/[name]-[hash].css',
     optimize: true
   });
 }
 
+// The client bundle; the metafile (bundle contents, for comparisons) goes next to dist/client/, not into it
 export async function buildJs() {
   if (currentAppBuildContext) {
     await currentAppBuildContext.rebuild();
@@ -140,7 +151,7 @@ export async function buildJs() {
     // eslint-disable-next-line require-atomic-updates
     currentAppBuildContext = await esbuild.bundle({
       entryPoints: ['./src/main.js'],
-      outdir: './dist',
+      outdir: './dist/client',
       minify: true,
       incremental: isInWatchMode,
       inject: ['./src/polyfills.js'],
@@ -158,99 +169,115 @@ export async function buildJs() {
   }
 }
 
-// Builds the application (JS, CSS, translations). Pre-compressing the files is a separate task for the
-// Docker image (decision D-027).
-export const build = gulp.parallel(buildJs, buildCss, buildTranslations);
-
-// Pre-compresses the build output and the static files (brotli and gzip), for the Docker image;
-// files that already have compressed variants (some are committed in src/static) are skipped
-export async function compressAssets() {
-  await compressFiles({ sourceDir: ['./dist', './src/static'] });
+// The server, compiled file by file into dist/server/ for running it with plain node ("pnpm start", Docker
+// image, e2e tests); the development server runs the sources with tsx instead
+export async function buildServer() {
+  await deleteAsync(['dist/server']);
+  const { fileCount } = await esbuild.transpileDir({
+    inputDir: 'src',
+    outputDir: 'dist/server',
+    ignore: ['src/**/*.spec.js', 'src/test-helper.js', 'src/test-setup.js']
+  });
+  console.log(`Compiled the server: ${fileCount} files into dist/server/`);
 }
 
-export function faviconGenerate(done) {
-  realFavicon.generateFavicon({
-    masterPicture: 'src/favicon/favicon.png',
-    dest: 'src/static',
-    iconsPath: '/',
-    design: {
-      ios: {
-        pictureAspect: 'backgroundAndMargin',
-        backgroundColor: '#ffffff',
-        margin: '14%',
-        assets: {
-          ios6AndPriorIcons: false,
-          ios7AndLaterIcons: false,
-          precomposedIcons: false,
-          declareOnlyDefaultIcon: true
+// Builds the application: client bundle and CSS (dist/client/), translations (dist/resources.json) and the
+// server (dist/server/). Pre-compressing the files is a separate task for the Docker image (decision D-027).
+export const build = parallel(buildJs, buildCss, buildTranslations, buildServer);
+
+// Pre-compresses the client build and the static files (brotli and gzip), for the Docker image;
+// files that already have compressed variants (some are committed in src/static) are skipped
+export async function compress() {
+  await compressFiles({ sourceDir: ['./dist/client', './src/static'] });
+}
+
+export function faviconGenerate() {
+  return new Promise(resolve => {
+    realFavicon.generateFavicon({
+      masterPicture: 'src/favicon/favicon.png',
+      dest: 'src/static',
+      iconsPath: '/',
+      design: {
+        ios: {
+          pictureAspect: 'backgroundAndMargin',
+          backgroundColor: '#ffffff',
+          margin: '14%',
+          assets: {
+            ios6AndPriorIcons: false,
+            ios7AndLaterIcons: false,
+            precomposedIcons: false,
+            declareOnlyDefaultIcon: true
+          },
+          appName: 'Open Music Academy'
         },
-        appName: 'Open Music Academy'
-      },
-      desktopBrowser: {},
-      windows: {
-        pictureAspect: 'noChange',
-        backgroundColor: '#2b5797',
-        onConflict: 'override',
-        assets: {
-          windows80Ie10Tile: false,
-          windows10Ie11EdgeTiles: {
-            small: false,
-            medium: true,
-            big: false,
-            rectangle: false
+        desktopBrowser: {},
+        windows: {
+          pictureAspect: 'noChange',
+          backgroundColor: '#2b5797',
+          onConflict: 'override',
+          assets: {
+            windows80Ie10Tile: false,
+            windows10Ie11EdgeTiles: {
+              small: false,
+              medium: true,
+              big: false,
+              rectangle: false
+            }
+          },
+          appName: 'Open Music Academy'
+        },
+        androidChrome: {
+          pictureAspect: 'backgroundAndMargin',
+          margin: '17%',
+          backgroundColor: '#ffffff',
+          themeColor: '#ffffff',
+          manifest: {
+            name: 'Open Music Academy',
+            display: 'standalone',
+            orientation: 'notSet',
+            onConflict: 'override',
+            declared: true
+          },
+          assets: {
+            legacyIcon: false,
+            lowResolutionIcons: false
           }
         },
-        appName: 'Open Music Academy'
-      },
-      androidChrome: {
-        pictureAspect: 'backgroundAndMargin',
-        margin: '17%',
-        backgroundColor: '#ffffff',
-        themeColor: '#ffffff',
-        manifest: {
-          name: 'Open Music Academy',
-          display: 'standalone',
-          orientation: 'notSet',
-          onConflict: 'override',
-          declared: true
-        },
-        assets: {
-          legacyIcon: false,
-          lowResolutionIcons: false
+        safariPinnedTab: {
+          pictureAspect: 'blackAndWhite',
+          threshold: 71.09375,
+          themeColor: '#5bbad5'
         }
       },
-      safariPinnedTab: {
-        pictureAspect: 'blackAndWhite',
-        threshold: 71.09375,
-        themeColor: '#5bbad5'
-      }
-    },
-    settings: {
-      scalingAlgorithm: 'Mitchell',
-      errorOnImageTooSmall: true,
-      readmeFile: false,
-      htmlCodeFile: false,
-      usePathAsIs: false
-    },
-    versioning: {
-      paramName: 'v',
-      paramValue: 'cakfaagbe'
-    },
-    markupFile: 'src/favicon/favicon-data.json'
-  }, async () => {
-    const faviconData = await fs.readFile('src/favicon/favicon-data.json', 'utf8');
-    const faviconDataPrettified = JSON.stringify(JSON.parse(faviconData), null, 2);
-    await fs.writeFile('src/favicon/favicon-data.json', faviconDataPrettified, 'utf8');
-    done();
+      settings: {
+        scalingAlgorithm: 'Mitchell',
+        errorOnImageTooSmall: true,
+        readmeFile: false,
+        htmlCodeFile: false,
+        usePathAsIs: false
+      },
+      versioning: {
+        paramName: 'v',
+        paramValue: 'cakfaagbe'
+      },
+      markupFile: 'src/favicon/favicon-data.json'
+    }, async () => {
+      const faviconData = await fs.readFile('src/favicon/favicon-data.json', 'utf8');
+      const faviconDataPrettified = JSON.stringify(JSON.parse(faviconData), null, 2);
+      await fs.writeFile('src/favicon/favicon-data.json', faviconDataPrettified, 'utf8');
+      resolve();
+    });
   });
 }
 
 // Known bug B-007 (issues.md): the comma operator makes faviconData the string 'utf8', so this task
 // cannot work. Kept as in oma-web until the bugs are re-assessed (decision D-018).
-export async function faviconCheckUpdate(done) {
+export async function faviconCheckUpdate() {
   const faviconData = await ('src/favicon/favicon-data.json', 'utf8');
   const currentVersion = JSON.parse(faviconData).version;
-  realFavicon.checkForUpdates(currentVersion, done);
+  await new Promise(resolve => {
+    realFavicon.checkForUpdates(currentVersion, resolve);
+  });
 }
 
 export async function maildevUp() {
@@ -362,7 +389,7 @@ export async function startServer() {
   if (instances > 1) {
     currentApp = new LoadBalancedNodeProcessGroup({
       script: 'src/index.js',
-      jsx: true,
+      nodeArgs: SERVER_SOURCE_NODE_ARGS,
       loadBalancerPort: 3000,
       getNodeProcessPort: index => 4000 + index,
       instanceCount: cliArgs.instances,
@@ -374,7 +401,7 @@ export async function startServer() {
   } else {
     currentApp = new NodeProcess({
       script: 'src/index.js',
-      jsx: true,
+      nodeArgs: SERVER_SOURCE_NODE_ARGS,
       env: {
         ...finalOmaEnv,
         OMA_PORT: (3000).toString()
@@ -401,11 +428,14 @@ export async function migrate() {
   });
 }
 
-export const up = gulp.parallel(mongoUp, minioUp, maildevUp);
+export const up = parallel(mongoUp, minioUp, maildevUp);
 
-export const down = gulp.parallel(mongoDown, minioDown, maildevDown);
+export const down = parallel(mongoDown, minioDown, maildevDown);
 
-export const serve = gulp.series(clean, gulp.parallel(up, build), startServer);
+// Client, CSS and translations; the development server runs the sources, so it needs no compiled server
+const buildForDevelopment = parallel(buildJs, buildCss, buildTranslations);
+
+export const serve = series(clean, parallel(up, buildForDevelopment), startServer);
 
 // Nothing gets published or deployed before the cutover: GitHub workflows may only lint, test and build.
 // This check scans all workflows and local actions in .github/ and catches publishing steps that come in
@@ -440,13 +470,13 @@ export async function verifyWorkflows() {
   }
 }
 
-export const verify = gulp.series(verifyWorkflows, lint, test, build);
+export const verify = series(verifyWorkflows, lint, test, build);
 
 // End-to-end tests (Playwright), see e2e/README.md. Arguments for all e2e tasks:
 //   --spec <path>   only test files whose path matches (e.g. --spec rooms), can be repeated
 //   --grep <text>   only tests whose title matches
 //   --workers <n>   number of parallel workers
-//   --external      use the environment started by "gulp e2eServe" instead of starting one
+//   --external      use the environment started by "pnpm e2e:serve" instead of starting one
 async function runPlaywright({ args, env = {} }) {
   const { spec, grep, workers, external } = cliArgs;
   const grepArgs = grep ? ['--grep', String(grep)] : [];
@@ -477,7 +507,7 @@ async function runPlaywright({ args, env = {} }) {
 
 const e2eConfigArgs = ['test', '-c', 'e2e/playwright.config.js'];
 
-function runE2eTests() {
+export function runE2eTests() {
   return runPlaywright({ args: e2eConfigArgs });
 }
 
@@ -498,7 +528,7 @@ function runE2eGalleryUpdate() {
 }
 
 async function startE2eEnvironment() {
-  const { startEnvironment } = await import('./e2e/harness/environment.js');
+  const { startEnvironment } = await import('../e2e/harness/environment.js');
   // eslint-disable-next-line no-console
   const stop = await startEnvironment({ log: message => console.log(`[e2e] ${message}`) });
   currentE2eEnvironment = { stop };
@@ -507,40 +537,50 @@ async function startE2eEnvironment() {
 }
 
 // Headless run of the whole suite (or a part of it), also used in CI (CI=1 enables retries)
-export const e2e = gulp.series(up, runE2eTests);
+export const e2e = series(up, runE2eTests);
 
 // Playwright UI mode: test tree, watch mode, step-by-step snapshots of every action
-export const e2eUi = gulp.series(up, runE2eUi);
+export const e2eUi = series(up, runE2eUi);
 
 // Visible browser with the Playwright Inspector, pauses before every action; best with --grep or --spec
-export const e2eDebug = gulp.series(up, runE2eDebug);
+export const e2eDebug = series(up, runE2eDebug);
 
 // Starts the test environment and keeps it running until Ctrl+C
-export const e2eServe = gulp.series(up, startE2eEnvironment);
+export const e2eServe = series(up, startE2eEnvironment);
 
 // Screenshots of all pages and plugins, compared with the baseline in e2e/.baseline/gallery/
-export const e2eGallery = gulp.series(up, runE2eGallery);
+export const e2eGallery = series(up, runE2eGallery);
 
 // Takes the screenshots as the new baseline
-export const e2eGalleryUpdate = gulp.series(up, runE2eGalleryUpdate);
+export const e2eGalleryUpdate = series(up, runE2eGalleryUpdate);
 
 // HTML report of the last run, including traces of failed tests
 export function e2eReport() {
   return runPlaywright({ args: ['show-report', 'e2e/.state/report'] });
 }
 
-export function setupWatchMode(done) {
+// Watches src/ (Node's recursive fs.watch) and runs a task when files with one of the extensions change;
+// changes within a short time are collected into one run, and a run never overlaps the previous one
+function watchSources(extensions, task) {
+  let timer = null;
+  let running = Promise.resolve();
+  watch('src', { recursive: true }, (eventType, fileName) => {
+    if (!fileName || !extensions.includes(path.extname(fileName))) {
+      return;
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      running = running.then(task).catch(error => console.error(error));
+    }, 200);
+  });
+}
+
+// Development: builds, starts the services and the server, then rebuilds and restarts on changes. The
+// server reads the translations at startup, so it restarts after they change as well.
+export async function dev() {
   isInWatchMode = true;
-  done();
+  await serve();
+  watchSources(['.js', '.jsx', '.json'], series(cleanJs, buildJs, restartServer));
+  watchSources(['.less'], series(cleanCss, buildCss, restartServer));
+  watchSources(['.yml'], series(buildTranslations, restartServer));
 }
-
-export function startWatchers(done) {
-  gulp.watch(['src/**/*.{js,jsx,json}'], gulp.series(cleanJs, buildJs, restartServer));
-  gulp.watch(['src/**/*.less'], gulp.series(cleanCss, buildCss, restartServer));
-  gulp.watch(['src/**/*.yml'], buildTranslations);
-  done();
-}
-
-export const watch = gulp.series(setupWatchMode, serve, startWatchers);
-
-export default watch;

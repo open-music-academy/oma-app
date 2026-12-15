@@ -7,7 +7,7 @@ export { verovioNodeModuleImportPlugin } from './esbuild-plugin-verovio.js';
 export { packageRedirectPlugin } from './esbuild-plugin-package-redirect.js';
 export { Process } from './process.js';
 export { getEnvAsString } from './env.js';
-export { NodeProcess } from './node-process.js';
+export { NodeProcess, SERVER_NODE_ARGS, SERVER_SOURCE_NODE_ARGS } from './node-process.js';
 export { compressFiles } from './compression.js';
 export { LoadBalancer } from './load-balancer.js';
 export { MongoContainer } from './mongo-container.js';

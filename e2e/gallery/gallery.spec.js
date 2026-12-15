@@ -13,7 +13,7 @@ import {
 } from '../support/urls.js';
 
 // Screenshots of every page type and every plugin, compared with a baseline (see e2e/README.md,
-// "Screenshot comparison"). `gulp e2eGalleryUpdate` takes the baseline, `gulp e2eGallery` compares.
+// "Screenshot comparison"). `pnpm e2e:gallery:update` takes the baseline, `pnpm e2e:gallery` compares.
 // Content that changes between runs (dates, random IDs, the order of the homepage cards) is made
 // fixed before each screenshot, so a difference means the rendering changed.
 

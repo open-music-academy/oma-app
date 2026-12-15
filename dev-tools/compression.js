@@ -1,13 +1,11 @@
-import fse from 'fs-extra';
+import os from 'node:os';
 import { glob } from 'glob';
 import path from 'node:path';
-import zlib from 'node:zlib';
-import { promisify } from 'node:util';
+import { Worker } from 'node:worker_threads';
 
-const gzipAsync = promisify(zlib.gzip);
-const brotliAsync = promisify(zlib.brotliCompress);
-
-export async function compressFiles({ sourceDir, minSize = 1024, patterns = '**/*.{js,css,html,svg,json,xml,txt,map}', override = false }) {
+// Pre-compresses files for express-static-gzip (brotli quality 11 and gzip level 9), in one worker thread per
+// CPU core. Source maps are left out: only developer tools load them, and they took most of the time.
+export async function compressFiles({ sourceDir, minSize = 1024, patterns = '**/*.{js,css,html,svg,json,xml,txt}', override = false }) {
   const directories = Array.isArray(sourceDir) ? sourceDir : [sourceDir];
   const files = [];
   for (const directory of directories) {
@@ -15,94 +13,56 @@ export async function compressFiles({ sourceDir, minSize = 1024, patterns = '**/
     files.push(...results.map(result => path.resolve(result)));
   }
 
-  console.log(`\nCompressing ${files.length} files`);
-  console.log('='.repeat(60));
+  const workerCount = Math.max(1, Math.min(os.availableParallelism(), files.length));
+  console.log(`\nCompressing ${files.length} files with ${workerCount} worker threads`);
 
-  const stats = {
-    processed: 0,
-    skipped: 0,
-    gzipCreated: 0,
-    gzipSkipped: 0,
-    brotliCreated: 0,
-    brotliSkipped: 0,
-    originalSize: 0,
-    gzipSize: 0,
-    brotliSize: 0
+  const stats = { processed: 0, skipped: 0, gzipCreated: 0, gzipSkipped: 0, brotliCreated: 0, brotliSkipped: 0, originalSize: 0, gzipSize: 0, brotliSize: 0 };
+  const record = result => {
+    stats.originalSize += result.originalSize;
+    if (result.skipped) {
+      stats.skipped += 1;
+      return;
+    }
+    stats.processed += 1;
+    for (const name of ['gzip', 'brotli']) {
+      if (result[name] === 'exists') {
+        stats[`${name}Skipped`] += 1;
+      } else if (typeof result[name] === 'number') {
+        stats[`${name}Created`] += 1;
+        stats[`${name}Size`] += result[name];
+      }
+    }
   };
 
-  for (const filePath of files) {
-    try {
-      const content = await fse.readFile(filePath);
-      stats.originalSize += content.length;
-
-      if (content.length < minSize) {
-        stats.skipped += 1;
+  const queue = [...files];
+  const workerUrl = new URL('./compression-worker.js', import.meta.url);
+  await Promise.all(Array.from({ length: workerCount }, () => new Promise((resolve, reject) => {
+    const worker = new Worker(workerUrl);
+    const next = () => {
+      const filePath = queue.shift();
+      if (filePath) {
+        worker.postMessage({ filePath, minSize, override });
       } else {
-        const filename = path.basename(filePath);
-        const gzipPath = `${filePath}.gz`;
-        const brotliPath = `${filePath}.br`;
-
-        // Check if compressed files already exist
-        const gzipExists = !override && await fse.pathExists(gzipPath);
-        const brotliExists = !override && await fse.pathExists(brotliPath);
-
-        // Gzip
-        if (gzipExists) {
-          stats.gzipSkipped += 1;
-          console.log(`⊘ ${filename}.gz (already exists)`);
-        } else {
-          const gzipped = await gzipAsync(content, { level: 9 });
-          if (gzipped.length < content.length) {
-            await fse.writeFile(gzipPath, gzipped);
-            stats.gzipCreated += 1;
-            stats.gzipSize += gzipped.length;
-            const ratio = ((1 - gzipped.length / content.length) * 100).toFixed(1);
-            console.log(`✓ ${filename}.gz (${ratio}% smaller)`);
-          }
-        }
-
-        // Brotli
-        if (brotliExists) {
-          stats.brotliSkipped += 1;
-          console.log(`⊘ ${filename}.br (already exists)`);
-        } else {
-          const brotlied = await brotliAsync(content, {
-            params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 }
-          });
-          if (brotlied.length < content.length) {
-            await fse.writeFile(brotliPath, brotlied);
-            stats.brotliCreated += 1;
-            stats.brotliSize += brotlied.length;
-            const ratio = ((1 - brotlied.length / content.length) * 100).toFixed(1);
-            console.log(`✓ ${filename}.br (${ratio}% smaller)`);
-          }
-        }
-
-        stats.processed += 1;
-
+        worker.terminate().then(resolve, reject);
       }
-    } catch (error) {
-      console.error(`✗ Error: ${filePath} - ${error.message}`);
-      throw error;
-    }
-  }
+    };
+    worker.on('message', result => {
+      record(result);
+      next();
+    });
+    worker.on('error', reject);
+    next();
+  })));
 
-  // Summary
-  console.log('='.repeat(60));
-  console.log(`Processed: ${stats.processed} files`);
-  console.log(`Skipped: ${stats.skipped} files (too small)`);
+  console.log(`Processed: ${stats.processed} files, skipped: ${stats.skipped} files (smaller than ${minSize} bytes)`);
   console.log(`Created: ${stats.gzipCreated} .gz files, ${stats.brotliCreated} .br files`);
   if (stats.gzipSkipped > 0 || stats.brotliSkipped > 0) {
-    console.log(`Skipped: ${stats.gzipSkipped} .gz files, ${stats.brotliSkipped} .br files (already exist)`);
+    console.log(`Already there: ${stats.gzipSkipped} .gz files, ${stats.brotliSkipped} .br files`);
   }
-
   if (stats.gzipSize > 0) {
-    const gzipRatio = ((1 - stats.gzipSize / stats.originalSize) * 100).toFixed(1);
-    console.log(`Gzip savings: ${gzipRatio}%`);
+    console.log(`Gzip savings: ${((1 - stats.gzipSize / stats.originalSize) * 100).toFixed(1)}%`);
   }
   if (stats.brotliSize > 0) {
-    const brotliRatio = ((1 - stats.brotliSize / stats.originalSize) * 100).toFixed(1);
-    console.log(`Brotli savings: ${brotliRatio}%`);
+    console.log(`Brotli savings: ${((1 - stats.brotliSize / stats.originalSize) * 100).toFixed(1)}%`);
   }
-  console.log('');
 }
