@@ -34,6 +34,7 @@ The `package.json` scripts call the tasks in `dev-tools/tasks.js` (`node dev-too
 - `pnpm dev` - Build the client, start the Docker services and run the server from the sources with tsx on port 3000; rebuilds and restarts on changes (`--instances <n>`, `--tunnel`)
 - `pnpm test` - Run all unit tests with coverage
 - `pnpm lint` / `pnpm lint:fix` - Run Biome (lint rules and formatting, `biome.json`), checking or fixing
+- `pnpm typecheck` - Run the TypeScript compiler over the `.ts` and `.tsx` files (no output files, under a second)
 - `pnpm services:up` / `pnpm services:down` - MongoDB, MinIO and Maildev in Docker
 
 ### Build
@@ -41,7 +42,7 @@ The `package.json` scripts call the tasks in `dev-tools/tasks.js` (`node dev-too
 - `pnpm start` - Run the compiled server with plain node (as the Docker image does)
 - `pnpm compress` - Pre-compress `dist/client/` and `src/static/` (for the Docker image)
 - `pnpm clean` - Remove `dist/` and coverage
-- `pnpm verify` - Workflow check, lint, unit tests and build, as in CI
+- `pnpm verify` - Workflow check, lint, type check, unit tests and build, as in CI
 
 ### Testing Individual Files
 Use vitest directly:
@@ -114,7 +115,7 @@ pnpm exec vitest watch path/to/file.spec.js
 ### Data Flow
 
 1. **Request Flow**: HTTP → Controller → Service → Store → Database/CDN
-2. **DI Container** (`src/common/di.js`): Custom singleton-only dependency injection
+2. **DI Container** (`src/common/di.ts`): Custom singleton-only dependency injection
    - Retrieve instances via `container.get(MyService)`
    - Most classes auto-instantiated with dependencies injected into constructor
    - Dependencies declared via static `dependencies` property on class
@@ -143,8 +144,7 @@ See [docs/configuration.md](docs/configuration.md) for all configuration options
 
 ### Testing
 
-- Test files: `*.spec.js` alongside source files
-- Files that contain JSX end in `.jsx` (since Phase 3); all other JavaScript files end in `.js`
+- Test files: `*.spec.js` (new ones `*.spec.ts`) alongside source files
 - Test framework: Vitest with coverage via `@vitest/coverage-v8`
 - `vitest.global-setup.js` builds `dist/resources.json` before the specs run: specs that bootstrap the server container read the translations from it
 - Mocking: Sinon for stubs/spies, `node-mocks-http` for HTTP mocking
@@ -158,7 +158,7 @@ The suite in `e2e/` is the safety net for the modernization; read [e2e/README.md
 - Run from the repo root with the pinned Node: `pnpm e2e [--spec path] [--grep title]`. It starts the Docker services and its own environment (ports 3100/10100, database `e2e-educandu-db`, bucket `e2e-educandu-cdn`). Other scripts: `e2e:ui` (Playwright UI mode), `e2e:debug` (Inspector), `e2e:serve`, `e2e:report`, and `e2e:gallery` / `e2e:gallery:update` (screenshot comparison with a local baseline taken from `oma-web`; run it after changes that can affect rendering).
 - While iterating: `pnpm e2e:serve` in one terminal, `pnpm e2e --external …` in another.
 - The e2e environment runs the production build: the compiled server with plain node.
-- CI (`.github/workflows/verify.yml`) runs lint, unit tests, build and `pnpm e2e` as parallel jobs on every push.
+- CI (`.github/workflows/verify.yml`) runs lint with type check, unit tests, build and `pnpm e2e` as parallel jobs on every push.
 - The suite tests this repository (`E2E_TARGET=oma-app`, the default; see `e2e/harness/targets.js`). The `oma-web` target (the frozen checkout next to this repo) is only needed to take the screenshot baseline.
 - Tests create their own data with the helpers in `e2e/support/`; the fixture is read-only. Selectors use roles, labels and text.
 - A behavior change in the app that breaks a test needs a deliberate decision: fix the app, or change the test and say why in the commit.
@@ -173,7 +173,7 @@ Workflows may only lint, test and build. Nothing is published or deployed from t
 - Client: esbuild bundles `src/main.js` into `dist/client/` (metafile in `dist/.meta.json`)
 - Styles: LESS compilation of `src/main.less`, which imports all styles below `src/` with two globs (base styles and components, then plugins)
 - Translations: the YAML files merged into `dist/resources.json`
-- Server: `src/` compiled file by file into `dist/server/` (`.jsx` becomes `.js`), run with plain node and `SERVER_NODE_ARGS` (`dev-tools/node-process.js`); in development tsx runs `src/index.js` directly. Files the server reads at runtime (client build, static files, favicon data, migrations) are resolved from the application root in `src/utils/app-paths.js`, so both work
+- Server: `src/` compiled file by file into `dist/server/` (`.jsx`, `.ts` and `.tsx` become `.js`), run with plain node and `SERVER_NODE_ARGS` (`dev-tools/node-process.js`); in development tsx runs `src/index.js` directly. Files the server reads at runtime (client build, static files, favicon data, migrations) are resolved from the application root in `src/utils/app-paths.js`, so both work
 - Served at `/`: `dist/client/` and the static files of `src/static/` (which include the images in `src/static/images/`); `dist/server/` is not served
 
 ### Local Development Environment
@@ -199,5 +199,11 @@ Required services (Docker containers):
   - Translation YAML files co-located with components
   - Namespaced translation structure
 - **Module system**: ES modules (type: "module")
+- **TypeScript**: the code base moves from JavaScript to TypeScript step by step (`tsconfig.json`)
+  - New files are TypeScript: `.ts`, or `.tsx` if they contain JSX. Existing `.js` and `.jsx` (files with JSX) are converted when their layer is worked on
+  - `.ts` and `.tsx` files are checked with `strict`; JavaScript files are not checked (`// @ts-check` at the top opts one in), they only supply inferred types. Where those are too narrow or too loose for a TypeScript importer, convert the imported file first
+  - Imports name the real file with its extension (`./di.ts`, `./icons.jsx`); converting a file means `git mv` and changing the imports of it
+  - Types instead of `propTypes`, default parameters instead of `defaultProps`; `import type` for types; no enums, namespaces or parameter properties (`erasableSyntaxOnly`), so plain Node can run `.ts` files in `dev-tools/` and `migrations/`. `any` is a lint error
+  - A package without its own types needs its `@types/…` package (dev dependency) once a TypeScript file imports it
 - **Lint and format**: Biome (`biome.json`), the replacement of an ESLint config with `eslint:all` and `react/all` (Phase 3). Single quotes, semicolons, 2 spaces, no trailing commas, line width 120. A rule is suppressed for the next line with `// biome-ignore lint/<group>/<rule>: <reason>` (in JSX children `{/* … */}`); the reason is required. `.git-blame-ignore-revs` lists the one-time reformat commit
 - **Package manager**: pnpm (through corepack, pinned in `package.json`), strict layout: code can only import packages declared in `package.json`. Version overrides and the dependencies allowed to run build scripts (`allowBuilds`) are in `pnpm-workspace.yaml`

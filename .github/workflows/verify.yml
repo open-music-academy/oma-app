@@ -28,6 +28,8 @@ jobs:
         run: pnpm verify:workflows
       - name: Lint
         run: pnpm lint
+      - name: Type check
+        run: pnpm typecheck
 
   test:
     runs-on: ubuntu-24.04

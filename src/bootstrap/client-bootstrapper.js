@@ -1,7 +1,7 @@
 import React from 'react';
 import Root from '../components/root.jsx';
 import Logger from '../common/logger.js';
-import { Container } from '../common/di.js';
+import { Container } from '../common/di.ts';
 import ClientConfig from './client-config.js';
 import ReactDOMClient from 'react-dom/client';
 import PageResolver from '../domain/page-resolver.js';

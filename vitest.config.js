@@ -2,7 +2,7 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
-    include: ['src/**/*.spec.js', 'migrations/**/*.spec.js'],
+    include: ['src/**/*.spec.{js,ts,tsx}', 'migrations/**/*.spec.{js,ts}'],
     exclude: ['migrations/archived/**/*.spec.js'],
     setupFiles: ['src/test-setup.js'],
     globalSetup: ['vitest.global-setup.js'],

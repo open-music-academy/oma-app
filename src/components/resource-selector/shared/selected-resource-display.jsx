@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import Logger from '../../../common/logger.js';
 import { LinkOutlined } from '@ant-design/icons';
 import ResourcePreview from './resource-preview.jsx';
-import BreakIntoWords from '../../break-into-words.jsx';
+import BreakIntoWords from '../../break-into-words.tsx';
 import { useService } from '../../container-context.js';
 import { handleError } from '../../../ui/error-helper.js';
 import ClientConfig from '../../../bootstrap/client-config.js';

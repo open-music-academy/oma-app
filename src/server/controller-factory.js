@@ -1,4 +1,4 @@
-import { Container } from '../common/di.js';
+import { Container } from '../common/di.ts';
 import AmbController from './amb-controller.js';
 import RoomController from './room-controller.js';
 import I18nController from './i18n-controller.js';

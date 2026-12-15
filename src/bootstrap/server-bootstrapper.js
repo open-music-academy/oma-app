@@ -1,7 +1,7 @@
 import Cdn from '../stores/cdn.js';
 import Logger from '../common/logger.js';
 import { promises as fs } from 'node:fs';
-import { Container } from '../common/di.js';
+import { Container } from '../common/di.ts';
 import Database from '../stores/database.js';
 import ServerConfig from './server-config.js';
 import { APP_CONFIG } from './app-config.js';

@@ -17,7 +17,7 @@ import sessionsSpec from './collection-specs/sessions.js';
 import documentsSpec from './collection-specs/documents.js';
 import storagePlansSpec from './collection-specs/storage-plans.js';
 import notificationsSpec from './collection-specs/notifications.js';
-import { DISPOSAL_PRIORITY, getDisposalInfo } from '../common/di.js';
+import { DISPOSAL_PRIORITY, getDisposalInfo } from '../common/di.ts';
 import documentInputsSpec from './collection-specs/document-inputs.js';
 import documentOrdersSpec from './collection-specs/document-orders.js';
 import searchRequestsSpec from './collection-specs/search-requests.js';
@@ -37,7 +37,7 @@ import passwordResetRequestsSpec from './collection-specs/password-reset-request
 import documentInputMediaItemsSpec from './collection-specs/document-input-media-items.js';
 
 const MONGO_ERROR_CODE_INDEX_KEY_SPECS_CONFLICT = 86;
-const MIGRATION_FILE_NAME_PATTERN = /^educandu-\d{4}-\d{2}-\d{2}-.*(?<!\.spec)(?<!\.specs)(?<!\.test)\.js$/;
+const MIGRATION_FILE_NAME_PATTERN = /^educandu-\d{4}-\d{2}-\d{2}-.*(?<!\.spec)(?<!\.specs)(?<!\.test)\.(js|ts)$/;
 
 const logger = new Logger(import.meta.url);
 
@@ -163,7 +163,7 @@ class Database {
       migrationFileNames.map(async fileName => {
         const Migration = (await import(url.pathToFileURL(fileName).href)).default;
         const instance = new Migration(this._db, this._mongoClient);
-        instance.name = path.basename(fileName, '.js');
+        instance.name = path.parse(fileName).name;
         return instance;
       })
     );

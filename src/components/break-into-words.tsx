@@ -1,8 +1,11 @@
-import PropTypes from 'prop-types';
 import React, { Fragment } from 'react';
 import { ZERO_WIDTH_SPACE } from '../utils/string-utils.js';
 
-function BreakIntoWords({ children }) {
+interface BreakIntoWordsProps {
+  children?: string | null;
+}
+
+function BreakIntoWords({ children }: BreakIntoWordsProps) {
   const parts = (children || '').replace(/[^\w]\b/g, c => `${c}${ZERO_WIDTH_SPACE}`).split(ZERO_WIDTH_SPACE);
 
   return (
@@ -16,13 +19,5 @@ function BreakIntoWords({ children }) {
     </Fragment>
   );
 }
-
-BreakIntoWords.propTypes = {
-  children: PropTypes.string
-};
-
-BreakIntoWords.defaultProps = {
-  children: ''
-};
 
 export default BreakIntoWords;

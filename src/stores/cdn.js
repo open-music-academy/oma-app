@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import S3Client from './s3-client.js';
 import Logger from '../common/logger.js';
 import urlUtils from '../utils/url-utils.js';
-import { getDisposalInfo, DISPOSAL_PRIORITY } from '../common/di.js';
+import { getDisposalInfo, DISPOSAL_PRIORITY } from '../common/di.ts';
 import { DEFAULT_CONTENT_TYPE, STORAGE_DIRECTORY_MARKER_NAME } from '../domain/constants.js';
 
 const logger = new Logger(import.meta.url);

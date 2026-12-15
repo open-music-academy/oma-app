@@ -5,7 +5,7 @@ import Database from './stores/database.js';
 import uniqueId from './utils/unique-id.js';
 import urlUtils from './utils/url-utils.js';
 import UserStore from './stores/user-store.js';
-import { DISPOSAL_PRIORITY } from './common/di.js';
+import { DISPOSAL_PRIORITY } from './common/di.ts';
 import UserService from './services/user-service.js';
 import SettingService from './services/setting-service.js';
 import { getResourceType } from './utils/resource-utils.js';

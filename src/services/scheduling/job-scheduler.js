@@ -7,7 +7,7 @@ import CleanupMediaTrashJob from './jobs/cleanup-media-trash-job.js';
 import AlwaysRunningJobScheduler from './always-running-job-scheduler.js';
 import IntervalBasedJobScheduler from './interval-based-job-scheduler.js';
 import SendNotificationEmailsJob from './jobs/send-notification-emails-job.js';
-import { getDisposalInfo, DISPOSAL_PRIORITY, Container } from '../../common/di.js';
+import { getDisposalInfo, DISPOSAL_PRIORITY, Container } from '../../common/di.ts';
 
 const logger = new Logger(import.meta.url);
 

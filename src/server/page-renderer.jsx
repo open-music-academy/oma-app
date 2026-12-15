@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { appPaths } from '../utils/app-paths.js';
 import htmlescape from 'htmlescape';
 import Root from '../components/root.jsx';
-import { Container } from '../common/di.js';
+import { Container } from '../common/di.ts';
 import ReactDOMServer from 'react-dom/server';
 import cloneDeep from '../utils/clone-deep.js';
 import requestUtils from '../utils/request-utils.js';

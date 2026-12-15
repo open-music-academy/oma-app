@@ -1,6 +1,6 @@
 import Logger from '../../common/logger.js';
 import { isBrowser } from '../../ui/browser-helper.js';
-import { getDisposalInfo, DISPOSAL_PRIORITY } from '../../common/di.js';
+import { getDisposalInfo, DISPOSAL_PRIORITY } from '../../common/di.ts';
 import { analyzeMediaUrl, verifyMediaThumbnailUrl } from '../../utils/media-utils.js';
 
 const logger = new Logger(import.meta.url);

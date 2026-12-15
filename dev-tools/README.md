@@ -11,7 +11,7 @@ repository, run by the `package.json` scripts (see the Commands section of the r
 | `esbuild.js`, `esbuild-plugin-*.js` | Client bundle, server transpilation into `dist/server/`, the verovio and package-redirect plugins (D-033) |
 | `less.js`, `less-plugin-fixed-file-import.js` | LESS compilation of `src/main.less` |
 | `compression.js`, `compression-worker.js` | Pre-compression (brotli, gzip) in worker threads |
-| `biome.js`, `vitest.js` | Run Biome and Vitest with the current Node |
+| `biome.js`, `typescript.js`, `vitest.js` | Run Biome, the TypeScript compiler (type check only) and Vitest with the current Node |
 | `docker-container.js`, `mongo-container.js`, `minio-container.js`, `minio-helper.js`, `maildev-container.js`, `tunnel-proxy-container.js` | The Docker services of the development environment |
 | `node-process.js`, `process.js`, `load-balanced-node-process-group.js`, `load-balancer.js` | Starting and restarting the server, also as several instances behind a load balancer |
 | `migrations.js` | Interactive database migrations (`pnpm migrate`) |
