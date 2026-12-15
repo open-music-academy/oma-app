@@ -87,7 +87,12 @@ test.describe('Ratings and favorites', () => {
     await signIn(page, await createUser());
 
     await page.goto(docUrl(doc));
+    // Leaving the page before the request is done would show the dashboard without the favorite
+    const favoriteSaved = page.waitForResponse(
+      response => response.request().method() === 'POST' && response.url().endsWith('/api/v1/users/favorites')
+    );
     await clickDocumentAction(page, 'Add to favorites');
+    await favoriteSaved;
 
     await page.goto(dashboardUrl('favorites'));
     await expect(page.getByText(doc.title)).toBeVisible();
