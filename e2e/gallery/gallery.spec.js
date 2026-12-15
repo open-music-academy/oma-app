@@ -85,7 +85,10 @@ function installContentNormalizer() {
     // Stack traces in the error details (OMA_EXPOSE_ERROR_DETAILS) contain absolute file paths, which
     // depend on the machine and on where the code lives (oma-web took educandu from node_modules,
     // oma-app has it in src/). Only file name, line and column are kept.
-    [/\/(?:[^\s()/]+\/)+([^\s()/]+\.js:\d+:\d+)/g, '$1']
+    [/\/(?:[^\s()/]+\/)+([^\s()/]+\.js:\d+:\d+)/g, '$1'],
+    // The engine names a frame's receiver: express' router function process_params is
+    // "Function.process_params" on Node 20 (the baseline from oma-web) and "router.process_params" on Node 26.
+    [/\brouter\.process_params\b/g, 'Function.process_params']
   ];
   const normalize = value => replacements.reduce((result, [pattern, replacement]) => result.replace(pattern, replacement), value);
 

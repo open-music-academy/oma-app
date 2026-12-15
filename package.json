@@ -5,7 +5,7 @@
   "description": "The Open Music Academy application",
   "type": "module",
   "engines": {
-    "node": "^20.0.0"
+    "node": "^26.0.0"
   },
   "license": "MIT",
   "author": "Educandu Team",

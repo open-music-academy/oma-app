@@ -39,7 +39,7 @@ Nothing is an npm package any more: there is no package build, no `exports`, and
 - `gulp compressAssets` - Pre-compress `dist/` and `src/static/` (for the Docker image)
 - `gulp clean` - Remove `dist/` and coverage
 
-Node comes from `.node-version` (fnm), pnpm from corepack (`npx corepack@0.37.0 pnpm install`: the corepack bundled with Node 20.17 cannot verify current pnpm releases); the MongoDB, MinIO and Maildev services run in Docker (`gulp up`). The project uses gulp tasks only, no `package.json` scripts.
+Node comes from `.node-version` (fnm), pnpm from corepack (`npx corepack@0.37.0 pnpm install`: Node 26 no longer ships corepack); the MongoDB, MinIO and Maildev services run in Docker (`gulp up`). The project uses gulp tasks only, no `package.json` scripts.
 
 ### Testing Individual Files
 Use vitest directly:
@@ -145,7 +145,7 @@ See [docs/configuration.md](docs/configuration.md) for all configuration options
 - Test framework: Vitest with coverage via `@vitest/coverage-v8`
 - Mocking: Sinon for stubs/spies, `node-mocks-http` for HTTP mocking
 - Run specific tests: `pnpm exec vitest run path/to/file.spec.js`
-- Specs that use the jsdom environment load the native `canvas` addon, which works only once per process; `vitest.config.js` runs them (today the mei-studio specs) in the `forks` pool
+- The specs run without Node's global `navigator` (`--no-experimental-global-navigator` in `vitest.config.js`), like the server: libraries such as plyr take it as the sign of a browser
 
 ### End-to-end tests (Playwright)
 
@@ -181,7 +181,7 @@ Required services (Docker containers):
 
 ### Key Technical Details
 
-- **Node.js version**: ^20.0.0
+- **Node.js version**: 26 (`.node-version`). The server runs with `--no-experimental-global-navigator` (see `dev-tools/node-process.js`). The native addons `canvas` and `gl`, which only optional dependencies wanted for running fabric, pdf.js and OpenSheetMusicDisplay in Node, are not installed (`overrides` in `pnpm-workspace.yaml`)
 - **React**: ~18.2.0 (server-side and client-side rendering)
 - **Database**: MongoDB with replica set required
 - **Authentication**: Passport.js with local and SAML strategies

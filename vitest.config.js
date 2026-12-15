@@ -11,9 +11,12 @@ export default defineConfig({
     exclude: ['migrations/archived/**/*.spec.js'],
     setupFiles: ['src/test-setup.js'],
     hookTimeout: 25000,
-    // jsdom loads the native canvas addon, which can only be loaded once per process,
-    // so specs that use the jsdom environment must not share a worker thread's process
-    poolMatchGlobs: [['**/src/plugins/mei-studio/**/*.spec.js', 'forks']],
+    // Without Node's global "navigator", as the server runs (see dev-tools/node-process.js): libraries
+    // that take it as the sign of a browser, such as plyr, would fail when a spec imports them (D-039)
+    poolOptions: {
+      threads: { execArgv: ['--no-experimental-global-navigator'] },
+      forks: { execArgv: ['--no-experimental-global-navigator'] }
+    },
     coverage: {
       reporter: ['text', 'json', 'html'],
       include: ['src/**'],
