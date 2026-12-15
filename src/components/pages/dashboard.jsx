@@ -110,7 +110,9 @@ function Dashboard({ initialState }) {
   const fetchDocuments = useCallback(async () => {
     try {
       setFetchingDocuments(true);
-      const documentApiClientResponse = await documentApiClient.getPublicNonArchivedDocumentsByContributingUser({ userId: user._id });
+      const documentApiClientResponse = await documentApiClient.getPublicNonArchivedDocumentsByContributingUser({
+        userId: user._id
+      });
       setDocuments(documentApiClientResponse.documents);
     } finally {
       setFetchingDocuments(false);
@@ -221,9 +223,7 @@ function Dashboard({ initialState }) {
               </Fragment>
             )}
           </div>
-          <div className="Tabs-tabPane">
-            {content}
-          </div>
+          <div className="Tabs-tabPane">{content}</div>
         </div>
       )
     };
@@ -233,30 +233,22 @@ function Dashboard({ initialState }) {
     createTabItem({
       tabKey: DASHBOARD_TAB_KEY.activities,
       icon: <HistoryIcon />,
-      content: (
-        <ActivitiesTab activities={activities} loading={fetchingActivities} />
-      )
+      content: <ActivitiesTab activities={activities} loading={fetchingActivities} />
     }),
     createTabItem({
       tabKey: DASHBOARD_TAB_KEY.favorites,
       icon: <FavoriteIcon />,
-      content: (
-        <FavoritesTab favorites={favorites} loading={fetchingFavorites} />
-      )
+      content: <FavoritesTab favorites={favorites} loading={fetchingFavorites} />
     }),
     createTabItem({
       tabKey: DASHBOARD_TAB_KEY.rooms,
       icon: <RoomIcon />,
-      content: (
-        <RoomsTab rooms={rooms} roomInvitations={roomInvitations} loading={fetchingRoomsAndInvitations} />
-      )
+      content: <RoomsTab rooms={rooms} roomInvitations={roomInvitations} loading={fetchingRoomsAndInvitations} />
     }),
     createTabItem({
       tabKey: DASHBOARD_TAB_KEY.documents,
       icon: <FileIcon />,
-      content: (
-        <DocumentsTab documents={documents} loading={fetchingDocuments} />
-      )
+      content: <DocumentsTab documents={documents} loading={fetchingDocuments} />
     }),
     createTabItem({
       tabKey: DASHBOARD_TAB_KEY.documentInputs,
@@ -266,7 +258,7 @@ function Dashboard({ initialState }) {
           documentInputs={documentInputs}
           loading={fetchingDocumentInputs}
           onDeleteDocumentInput={handleDeleteDocumentInput}
-          />
+        />
       )
     }),
     createTabItem({
@@ -285,7 +277,7 @@ function Dashboard({ initialState }) {
           notificationGroups={notificationGroups}
           onRemoveNotificationGroup={handleRemoveNotificationGroup}
           onRemoveNotifications={handleRemoveNotifications}
-          />
+        />
       )
     }),
     createTabItem({
@@ -296,15 +288,13 @@ function Dashboard({ initialState }) {
           loading={fetchingAllRoomMediaOverview}
           allRoomMediaOverview={allRoomMediaOverview}
           onAllRoomMediaOverviewChange={handleAllRoomMediaOverviewChange}
-          />
+        />
       )
     }),
     createTabItem({
       tabKey: DASHBOARD_TAB_KEY.settings,
       icon: <SettingsIcon />,
-      content: (
-        <SettingsTab />
-      )
+      content: <SettingsTab />
     })
   ];
 
@@ -313,12 +303,20 @@ function Dashboard({ initialState }) {
       <div className="DashboardPage">
         <section className="DashboardPage-profile">
           <div className="DashboardPage-profileAvatar">
-            <Avatar className="u-avatar" shape="circle" size={AVATAR_SIZE_BIG} src={gravatarUrl} alt={user.displayName} />
+            <Avatar
+              className="u-avatar"
+              shape="circle"
+              size={AVATAR_SIZE_BIG}
+              src={gravatarUrl}
+              alt={user.displayName}
+            />
           </div>
           <div className="DashboardPage-profileInfo">
             <div className="u-page-title">{user.displayName}</div>
             <div className="u-page-subtitle">
-              <div>{t('rolePrefix')} {t(`common:role_${user.role}`)}</div>
+              <div>
+                {t('rolePrefix')} {t(`common:role_${user.role}`)}
+              </div>
               <UserRoleInfo />
             </div>
           </div>
@@ -331,7 +329,7 @@ function Dashboard({ initialState }) {
           destroyInactiveTabPane
           onChange={handleTabChange}
           defaultActiveKey={initialState.initialTab}
-          />
+        />
       </div>
     </PageTemplate>
   );

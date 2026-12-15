@@ -62,9 +62,8 @@ class AbcNotationInfo {
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
 
-    redactedContent.copyrightNotice = this.gfm.redactCdnResources(
-      redactedContent.copyrightNotice,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.copyrightNotice = this.gfm.redactCdnResources(redactedContent.copyrightNotice, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
     return redactedContent;

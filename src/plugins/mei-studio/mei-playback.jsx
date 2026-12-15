@@ -9,7 +9,9 @@ import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { useIsMounted, useOnComponentUnmount } from '../../ui/hooks.js';
 import MediaPlayerProgressBar from '../../components/media-player/media-player-progress-bar.jsx';
-import MediaPlayerControls, { MEDIA_PLAYER_CONTROLS_STATE } from '../../components/media-player/media-player-controls.jsx';
+import MediaPlayerControls, {
+  MEDIA_PLAYER_CONTROLS_STATE
+} from '../../components/media-player/media-player-controls.jsx';
 
 const logger = new Logger(import.meta.url);
 
@@ -53,39 +55,42 @@ function MeiPlayback({ noteEvents, voiceVolumes }) {
         const { renderOffline, SplendidGrandPiano, Scheduler } = await import('smplr');
 
         const lastNoteEndMs = Math.max(...noteEvents.map(event => event.startMs + event.durationMs));
-        const durationInSeconds = (lastNoteEndMs / 1000) + 1;
+        const durationInSeconds = lastNoteEndMs / 1000 + 1;
         const uniqueMidiNumbers = [...new Set(noteEvents.map(event => event.midiNumber))];
 
-        const result = await renderOffline(async context => {
-          // smplr's default scheduler only dispatches note-on events that fall within a short
-          // (200ms) real-time lookahead window; anything further out is queued and dispatched
-          // later by polling context.currentTime on a real-time setInterval. Inside an
-          // OfflineAudioContext that polling never catches up (rendering isn't tied to wall-clock
-          // time), so only the very first note(s) would ever actually sound. Widening the
-          // lookahead to cover the whole piece makes every note dispatch synchronously up front,
-          // which is what offline rendering needs.
-          // eslint-disable-next-line new-cap
-          const scheduler = Scheduler(context, { lookaheadMs: (durationInSeconds * 1000) + 1000 });
-          // Only fetch the piano samples actually needed (pitches used in the piece, and only the
-          // velocity layers our MIN_VELOCITY..MAX_VELOCITY range ever plays at) instead of the
-          // full multi-octave, multi-velocity sample set - for large, long pieces this cuts the
-          // number of sample files fetched (and thus the time until playback is ready) considerably.
-          const piano = await new SplendidGrandPiano(context, {
-            scheduler,
-            notesToLoad: { notes: uniqueMidiNumbers, velocityRange: [MIN_VELOCITY, MAX_VELOCITY] }
-          }).load;
-          for (const event of noteEvents) {
-            const volume = voiceVolumes[event.voiceKey] ?? DEFAULT_VOICE_VOLUME_VALUE;
-            if (volume > 0) {
-              piano.start({
-                note: event.midiNumber,
-                time: event.startMs / 1000,
-                duration: event.durationMs / 1000,
-                velocity: Math.round(MIN_VELOCITY + ((MAX_VELOCITY - MIN_VELOCITY) * Math.min(1, volume)))
-              });
+        const result = await renderOffline(
+          async context => {
+            // smplr's default scheduler only dispatches note-on events that fall within a short
+            // (200ms) real-time lookahead window; anything further out is queued and dispatched
+            // later by polling context.currentTime on a real-time setInterval. Inside an
+            // OfflineAudioContext that polling never catches up (rendering isn't tied to wall-clock
+            // time), so only the very first note(s) would ever actually sound. Widening the
+            // lookahead to cover the whole piece makes every note dispatch synchronously up front,
+            // which is what offline rendering needs.
+            // biome-ignore lint/nursery/useCapitalizedConstructors: carried over from an eslint-disable comment
+            const scheduler = Scheduler(context, { lookaheadMs: durationInSeconds * 1000 + 1000 });
+            // Only fetch the piano samples actually needed (pitches used in the piece, and only the
+            // velocity layers our MIN_VELOCITY..MAX_VELOCITY range ever plays at) instead of the
+            // full multi-octave, multi-velocity sample set - for large, long pieces this cuts the
+            // number of sample files fetched (and thus the time until playback is ready) considerably.
+            const piano = await new SplendidGrandPiano(context, {
+              scheduler,
+              notesToLoad: { notes: uniqueMidiNumbers, velocityRange: [MIN_VELOCITY, MAX_VELOCITY] }
+            }).load;
+            for (const event of noteEvents) {
+              const volume = voiceVolumes[event.voiceKey] ?? DEFAULT_VOICE_VOLUME_VALUE;
+              if (volume > 0) {
+                piano.start({
+                  note: event.midiNumber,
+                  time: event.startMs / 1000,
+                  duration: event.durationMs / 1000,
+                  velocity: Math.round(MIN_VELOCITY + (MAX_VELOCITY - MIN_VELOCITY) * Math.min(1, volume))
+                });
+              }
             }
-          }
-        }, { duration: durationInSeconds });
+          },
+          { duration: durationInSeconds }
+        );
 
         if (noteEvents === lastNoteEvents.current && isMounted.current) {
           setSoundUrl(oldValue => {
@@ -141,7 +146,7 @@ function MeiPlayback({ noteEvents, voiceVolumes }) {
             allowPlaybackRate
             state={controlsState}
             onPlayClick={handlePlayClick}
-            />
+          />
         </div>
       </div>
     );
@@ -158,18 +163,20 @@ function MeiPlayback({ noteEvents, voiceVolumes }) {
         screenMode={MEDIA_SCREEN_MODE.none}
         downloadFileName={DOWNLOAD_FILE_NAME}
         onDuration={handleMediaPlayerDuration}
-        />
+      />
     </div>
   );
 }
 
 MeiPlayback.propTypes = {
-  noteEvents: PropTypes.arrayOf(PropTypes.shape({
-    midiNumber: PropTypes.number.isRequired,
-    voiceKey: PropTypes.string.isRequired,
-    startMs: PropTypes.number.isRequired,
-    durationMs: PropTypes.number.isRequired
-  })),
+  noteEvents: PropTypes.arrayOf(
+    PropTypes.shape({
+      midiNumber: PropTypes.number.isRequired,
+      voiceKey: PropTypes.string.isRequired,
+      startMs: PropTypes.number.isRequired,
+      durationMs: PropTypes.number.isRequired
+    })
+  ),
   voiceVolumes: PropTypes.objectOf(PropTypes.number)
 };
 

@@ -25,7 +25,6 @@ import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
 import { swapItemsAt, removeItemAt, moveItem } from '../../utils/array-utils.js';
 
 export default function OrchestrationAssistantEditor({ content, onContentChanged }) {
-
   const { width, instrumentsSelection, customInstrumentsCache } = updateValidation.checkContentAfterUpdate(content);
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
   const updateContent = newContentValues => {
@@ -45,7 +44,7 @@ export default function OrchestrationAssistantEditor({ content, onContentChanged
   const [loading, setLoading] = useState(false);
 
   // Drag & Drop
-  const droppableIdRef = useRef(nanoid(10)); 
+  const droppableIdRef = useRef(nanoid(10));
   const handleItemMove = (fromIndex, toIndex) => {
     const newSelection = moveItem(instrumentsSelection, fromIndex, toIndex);
     updateContent({ instrumentsSelection: newSelection });
@@ -129,8 +128,8 @@ export default function OrchestrationAssistantEditor({ content, onContentChanged
     setSelectedInstrument(id);
     setShowInstrumentEditor(true);
   };
-  
-  // Select instrument 
+
+  // Select instrument
   const handleInstrumentNameButtonClick = (_event, id, instrument) => {
     saveInstrumentInContent(null, id, instrument);
   };
@@ -138,26 +137,28 @@ export default function OrchestrationAssistantEditor({ content, onContentChanged
   // Helper function for tutti and tacet buttons
   const applySelection = ids => {
     const uniqueIds = Array.from(new Set(ids)).filter(Boolean);
-    const resolved = uniqueIds.map(id => {
-      // 1. from current instrument selection
-      const fromSel = instrumentsSelection.find(it => it.id === id);
-      if (fromSel) {
-        return cloneDeep(fromSel);
-      }
-      // 2) from provider defaults
-      const fromDefault = instrumentsProvider.loadInstrumentsFromIds([id]);
-      if (fromDefault.length && fromDefault[0]) {
-        return fromDefault[0];
-      }
-      // 3) from custom cache
-      return customInstrumentsCache.find(ci => ci.id === id) || null;
-    }).filter(Boolean);
+    const resolved = uniqueIds
+      .map(id => {
+        // 1. from current instrument selection
+        const fromSel = instrumentsSelection.find(it => it.id === id);
+        if (fromSel) {
+          return cloneDeep(fromSel);
+        }
+        // 2) from provider defaults
+        const fromDefault = instrumentsProvider.loadInstrumentsFromIds([id]);
+        if (fromDefault.length && fromDefault[0]) {
+          return fromDefault[0];
+        }
+        // 3) from custom cache
+        return customInstrumentsCache.find(ci => ci.id === id) || null;
+      })
+      .filter(Boolean);
     const next = instrumentsProvider.uniqueById(resolved);
     updateContent({ instrumentsSelection: next });
     setModalSelections(next.map(i => i.id));
   };
 
-  // Set tutti instruments from instrument provider (default) 
+  // Set tutti instruments from instrument provider (default)
   const handleSetTuttiClick = () => {
     resetInstrumentSelectionInSplitter();
     const tutti = instrumentsProvider.loadInstrumentsFromNames(['tutti']);
@@ -219,7 +220,7 @@ export default function OrchestrationAssistantEditor({ content, onContentChanged
     resetInstrumentSelectionInSplitter();
   };
 
-  // Modal dialog for instrument selection 
+  // Modal dialog for instrument selection
   const handleModalOk = () => {
     setLoading(true);
     setTimeout(() => {
@@ -259,78 +260,71 @@ export default function OrchestrationAssistantEditor({ content, onContentChanged
         content={content}
         updateContent={updateContent}
         className={instrument.id === selectedInstrumentClass ? 'selected-item' : ''}
-        />
+      />
     )
   }));
   const dragAndDropContainer = (
     <div className="instruments-list">
-      <DragAndDropContainer
-        droppableId={droppableIdRef.current}
-        items={dragAndDropItems}
-        onItemMove={handleItemMove}
-        />
+      <DragAndDropContainer droppableId={droppableIdRef.current} items={dragAndDropItems} onItemMove={handleItemMove} />
     </div>
   );
 
   // Property section (right plugin side)
   const propContainer = (
     <div className="prop-container">
-      <div className='prop-container-header'>
-        <div className='editor-top-info'><Info tooltip={t('selectionInfo')} /></div>
+      <div className="prop-container-header">
+        <div className="editor-top-info">
+          <Info tooltip={t('selectionInfo')} />
+        </div>
         <Button type="primary" icon={<UnorderedListOutlined />} onClick={() => setOpen(true)}>
           {t('addButton')}
         </Button>
-        <Button type="primary" color='#dee9bf' icon={<PlusOutlined />} onClick={handleSetTuttiClick}>
+        <Button type="primary" color="#dee9bf" icon={<PlusOutlined />} onClick={handleSetTuttiClick}>
           {t('tuttiButton')}
         </Button>
-        <Button type="primary" color='' icon={<MinusOutlined />} onClick={handleSetTactetClick}>
+        <Button type="primary" color="" icon={<MinusOutlined />} onClick={handleSetTactetClick}>
           {t('tacetButton')}
         </Button>
-        <EditSetSelect 
-          modalSelections={modalSelections} 
-          handleInstrumentSetSelect={handleInstrumentSetSelect} 
-          />
-        <Button type="primary" color='' icon={<PlusOutlined />} onClick={handleNewCustomInstrumentClick}>
+        <EditSetSelect modalSelections={modalSelections} handleInstrumentSetSelect={handleInstrumentSetSelect} />
+        <Button type="primary" color="" icon={<PlusOutlined />} onClick={handleNewCustomInstrumentClick}>
           {t('newInstrumentButton')}
         </Button>
       </div>
-      {showInstrumentEditor && selectedInstrument
-        ? (
-          <React.Fragment>
-            <div className='prop-container-inspector'>
-              <EditName 
-                instrument={getInstrumentByIdFromInstrumentsSelection(selectedInstrument)}
-                saveInstrumentInContent={saveInstrumentInContent} 
-                />
-              <EditColor
-                instrument={getInstrumentByIdFromInstrumentsSelection(selectedInstrument)}
-                saveInstrumentInContent={saveInstrumentInContent}
-                />
-              <BeforeAfter 
-                instrument={getInstrumentByIdFromInstrumentsSelection(selectedInstrument)} 
-                saveInstrumentInContent={saveInstrumentInContent} 
-                />
-              { selectedInstrument.startsWith('custom')
-                ? <DeleteCustomInstrumentButton
-                    instrument={getInstrumentByIdFromInstrumentsSelection(selectedInstrument)}
-                    deleteCustomInstrument={handleCustomInstrumentDelete}
-                    />
-                : null}
-            </div>
-            <div className='prop-container-slider'>
-              <EditRangeSliders
-                instrument={getInstrumentByIdFromInstrumentsSelection(selectedInstrument)} 
-                saveSliderData={handleEditRangeSlider}
-                />
-            </div>
-            <InstrumentMarkdownEditor
+      {showInstrumentEditor && selectedInstrument ? (
+        <React.Fragment>
+          <div className="prop-container-inspector">
+            <EditName
               instrument={getInstrumentByIdFromInstrumentsSelection(selectedInstrument)}
               saveInstrumentInContent={saveInstrumentInContent}
-              language={t('language')}
+            />
+            <EditColor
+              instrument={getInstrumentByIdFromInstrumentsSelection(selectedInstrument)}
+              saveInstrumentInContent={saveInstrumentInContent}
+            />
+            <BeforeAfter
+              instrument={getInstrumentByIdFromInstrumentsSelection(selectedInstrument)}
+              saveInstrumentInContent={saveInstrumentInContent}
+            />
+            {selectedInstrument.startsWith('custom') ? (
+              <DeleteCustomInstrumentButton
+                instrument={getInstrumentByIdFromInstrumentsSelection(selectedInstrument)}
+                deleteCustomInstrument={handleCustomInstrumentDelete}
               />
-          </React.Fragment>
-        )
-        : null}
+            ) : null}
+          </div>
+          <div className="prop-container-slider">
+            <EditRangeSliders
+              instrument={getInstrumentByIdFromInstrumentsSelection(selectedInstrument)}
+              saveSliderData={handleEditRangeSlider}
+            />
+          </div>
+          <InstrumentMarkdownEditor
+            instrument={getInstrumentByIdFromInstrumentsSelection(selectedInstrument)}
+            saveInstrumentInContent={saveInstrumentInContent}
+            language={t('language')}
+          />
+        </React.Fragment>
+      ) : null}
     </div>
   );
 
@@ -341,16 +335,10 @@ export default function OrchestrationAssistantEditor({ content, onContentChanged
           <EditSplitter panelA={dragAndDropContainer} panelB={propContainer} />
         </div>
         <Form labelAlign="left">
-          <Form.Item  
-            label={<Info tooltip={t('rangeTt')}>{t('range')}</Info>} 
-            {...FORM_ITEM_LAYOUT}
-            >               
+          <Form.Item label={<Info tooltip={t('rangeTt')}>{t('range')}</Info>} {...FORM_ITEM_LAYOUT}>
             <ToneSlider content={content} updateContent={updateContent} />
           </Form.Item>
-          <Form.Item
-            label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-            {...FORM_ITEM_LAYOUT}
-            >
+          <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
             <ObjectWidthSlider value={width} onChange={handleWidthChange} />
           </Form.Item>
         </Form>
@@ -365,7 +353,7 @@ export default function OrchestrationAssistantEditor({ content, onContentChanged
         instrumentsSelection={instrumentsSelection}
         customInstrumentsCache={customInstrumentsCache}
         onSelectionsChange={handleModalSelectionsChange}
-        />
+      />
     </div>
   );
 }

@@ -24,10 +24,7 @@ function MarkdownHelp({ inline, small, disabled }) {
     }
 
     const inlineTooltipContent = (
-      <div
-        className="MarkdownHelp-inlineTooltip"
-        dangerouslySetInnerHTML={{ __html: t('inlineTooltipHtml') }}
-        />
+      <div className="MarkdownHelp-inlineTooltip" dangerouslySetInnerHTML={{ __html: t('inlineTooltipHtml') }} />
     );
 
     return <Tooltip title={inlineTooltipContent}>{inlineHelp}</Tooltip>;
@@ -35,9 +32,12 @@ function MarkdownHelp({ inline, small, disabled }) {
 
   const blockHelp = (
     <div
-      className={classNames('MarkdownHelp', 'MarkdownHelp--block', { 'MarkdownHelp--small': small, 'is-disabled': disabled })}
+      className={classNames('MarkdownHelp', 'MarkdownHelp--block', {
+        'MarkdownHelp--small': small,
+        'is-disabled': disabled
+      })}
       onClick={toggleModal}
-      >
+    >
       <MarkdownIcon />
     </div>
   );
@@ -46,11 +46,7 @@ function MarkdownHelp({ inline, small, disabled }) {
     return blockHelp;
   }
 
-  const blockTooltipContent = (
-    <div className="MarkdownHelp-blockTooltip">
-      {t('blockTooltipText')}
-    </div>
-  );
+  const blockTooltipContent = <div className="MarkdownHelp-blockTooltip">{t('blockTooltipText')}</div>;
 
   const renderMarkdownCode = code => {
     return (
@@ -93,7 +89,7 @@ function MarkdownHelp({ inline, small, disabled }) {
                     t={t}
                     i18nKey="blockHelpTableHeaderAnnotation"
                     components={[<span key="space-indicator" className="MarkdownHelp-spaceIndicator" />]}
-                    />
+                  />
                 </p>
               </th>
               <th className="MarkdownHelp-blockHelpTableHeaderCell">
@@ -104,9 +100,7 @@ function MarkdownHelp({ inline, small, disabled }) {
           <tbody>
             {parts.map((part, index) => (
               <tr key={index.toString()}>
-                <td className="MarkdownHelp-blockHelpTableCell">
-                  {renderMarkdownCode(part)}
-                </td>
+                <td className="MarkdownHelp-blockHelpTableCell">{renderMarkdownCode(part)}</td>
                 <td className="MarkdownHelp-blockHelpTableCell">
                   <Markdown>{part}</Markdown>
                 </td>
@@ -127,15 +121,17 @@ function MarkdownHelp({ inline, small, disabled }) {
 
   return (
     <Fragment>
-      <Tooltip title={blockTooltipContent} placement="topRight">{blockHelp}</Tooltip>
+      <Tooltip title={blockTooltipContent} placement="topRight">
+        {blockHelp}
+      </Tooltip>
       <Modal
         width="80%"
         footer={null}
-        className='u-modal'
+        className="u-modal"
         open={isBlockHelpModalOpen}
         onCancel={toggleModal}
         destroyOnClose
-        >
+      >
         {renderBlockHelp()}
       </Modal>
     </Fragment>

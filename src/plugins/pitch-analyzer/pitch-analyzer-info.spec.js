@@ -103,8 +103,12 @@ describe('pitch-analyzer-info', () => {
 
     it('accepts every TASK_AUDIO_TYPE value for taskAudioType', () => {
       expect(() => sut.validateContent({ ...makeDefaultContent(), taskAudioType: TASK_AUDIO_TYPE.none })).not.toThrow();
-      expect(() => sut.validateContent({ ...makeDefaultContent(), taskAudioType: TASK_AUDIO_TYPE.abcPlayer })).not.toThrow();
-      expect(() => sut.validateContent({ ...makeDefaultContent(), taskAudioType: TASK_AUDIO_TYPE.urlAudio })).not.toThrow();
+      expect(() =>
+        sut.validateContent({ ...makeDefaultContent(), taskAudioType: TASK_AUDIO_TYPE.abcPlayer })
+      ).not.toThrow();
+      expect(() =>
+        sut.validateContent({ ...makeDefaultContent(), taskAudioType: TASK_AUDIO_TYPE.urlAudio })
+      ).not.toThrow();
     });
 
     it('throws for an invalid taskAudioType value', () => {
@@ -219,13 +223,19 @@ describe('pitch-analyzer-info', () => {
     });
 
     it('preserves taskAudioSourceUrl when it is accessible from the target room', () => {
-      const content = { ...makeDefaultContent(), taskAudioSourceUrl: 'cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/audio.mp3' };
+      const content = {
+        ...makeDefaultContent(),
+        taskAudioSourceUrl: 'cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/audio.mp3'
+      };
       const result = sut.redactContent(content, '63cHjt3BAhGnNxzJGrTsN1');
       expect(result.taskAudioSourceUrl).toBe('cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/audio.mp3');
     });
 
     it('preserves taskAudioSourceUrl when it is a media-library URL (accessible from any room)', () => {
-      const content = { ...makeDefaultContent(), taskAudioSourceUrl: 'cdn://media-library/JgTaqob5vqosBiHsZZoh1/audio.mp3' };
+      const content = {
+        ...makeDefaultContent(),
+        taskAudioSourceUrl: 'cdn://media-library/JgTaqob5vqosBiHsZZoh1/audio.mp3'
+      };
       const result = sut.redactContent(content, 'any-room-id');
       expect(result.taskAudioSourceUrl).toBe('cdn://media-library/JgTaqob5vqosBiHsZZoh1/audio.mp3');
     });
@@ -316,7 +326,10 @@ describe('pitch-analyzer-info', () => {
     });
 
     it('includes taskAudioSourceUrl when it is an internal CDN resource', () => {
-      const content = { ...makeDefaultContent(), taskAudioSourceUrl: 'cdn://media-library/JgTaqob5vqosBiHsZZoh1/audio.mp3' };
+      const content = {
+        ...makeDefaultContent(),
+        taskAudioSourceUrl: 'cdn://media-library/JgTaqob5vqosBiHsZZoh1/audio.mp3'
+      };
       expect(sut.getCdnResources(content)).toContain('cdn://media-library/JgTaqob5vqosBiHsZZoh1/audio.mp3');
     });
 
@@ -325,5 +338,4 @@ describe('pitch-analyzer-info', () => {
       expect(sut.getCdnResources(content)).not.toContain('https://external.example.com/audio.mp3');
     });
   });
-
 });

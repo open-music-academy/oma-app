@@ -12,9 +12,25 @@ import ClientDataMappingService from '../services/client-data-mapping-service.js
 import { getDashboardPageQuerySchema } from '../domain/schemas/dashboard-schemas.js';
 
 class DashboardController {
-  static dependencies = [UserService, RoomService, DocumentService, DocumentInputService, NotificationService, ClientDataMappingService, PageRenderer];
+  static dependencies = [
+    UserService,
+    RoomService,
+    DocumentService,
+    DocumentInputService,
+    NotificationService,
+    ClientDataMappingService,
+    PageRenderer
+  ];
 
-  constructor(userService, roomService, documentService, documentInputService, notificationService, clientDataMappingService, pageRenderer) {
+  constructor(
+    userService,
+    roomService,
+    documentService,
+    documentInputService,
+    notificationService,
+    clientDataMappingService,
+    pageRenderer
+  ) {
     this.userService = userService;
     this.roomService = roomService;
     this.pageRenderer = pageRenderer;
@@ -56,23 +72,36 @@ class DashboardController {
     } else if (initialTab === DASHBOARD_TAB_KEY.rooms) {
       const rooms = await this.roomService.getRoomsOwnedOrJoinedByUser(user._id);
       const invitations = await this.roomService.getRoomInvitationsByEmail(user.email);
-      const mappedRooms = await Promise.all(rooms.map(room => this.clientDataMappingService.mapRoom({ room, viewingUser: user })));
-      const mappedInvitations = await Promise.all(invitations.map(invitation => this.clientDataMappingService.mapUserOwnRoomInvitations(invitation)));
+      const mappedRooms = await Promise.all(
+        rooms.map(room => this.clientDataMappingService.mapRoom({ room, viewingUser: user }))
+      );
+      const mappedInvitations = await Promise.all(
+        invitations.map(invitation => this.clientDataMappingService.mapUserOwnRoomInvitations(invitation))
+      );
       initialState.rooms = mappedRooms;
       initialState.roomInvitations = mappedInvitations;
     } else if (initialTab === DASHBOARD_TAB_KEY.documentInputs) {
       const documentInputs = await this.documentInputService.getAllDocumentInputsCreatedByUser(user._id);
       const documentIds = documentInputs.map(input => input.documentId);
       const documents2 = await this.documentService.getDocumentsMetadataByIds(documentIds);
-      const mappedDocumentInputs = await this.clientDataMappingService.mapDocumentInputs({ documentInputs, documents: documents2 });
+      const mappedDocumentInputs = await this.clientDataMappingService.mapDocumentInputs({
+        documentInputs,
+        documents: documents2
+      });
       initialState.documentInputs = mappedDocumentInputs;
     } else if (initialTab === DASHBOARD_TAB_KEY.notifications) {
       const notificationGroups = await this.notificationService.getNotificationGroups({ user });
-      const mappedNotificationGroups = await this.clientDataMappingService.mapUserNotificationGroups(notificationGroups, user);
+      const mappedNotificationGroups = await this.clientDataMappingService.mapUserNotificationGroups(
+        notificationGroups,
+        user
+      );
       initialState.notificationGroups = mappedNotificationGroups;
     } else if (initialTab === DASHBOARD_TAB_KEY.storage) {
       const allRoomMediaOverview = await this.roomService.getAllRoomMediaOverview({ user });
-      const mappedAllRoomMediaOverview = await this.clientDataMappingService.mapAllRoomMediaOverview(allRoomMediaOverview, user);
+      const mappedAllRoomMediaOverview = await this.clientDataMappingService.mapAllRoomMediaOverview(
+        allRoomMediaOverview,
+        user
+      );
       initialState.allRoomMediaOverview = mappedAllRoomMediaOverview;
     } else if (initialTab === DASHBOARD_TAB_KEY.settings) {
       // No data loading needed for settings tab
@@ -84,11 +113,8 @@ class DashboardController {
   }
 
   registerPages(router) {
-    router.get(
-      '/dashboard',
-      needsAuthentication(),
-      validateQuery(getDashboardPageQuerySchema),
-      (req, res) => this.handleGetDashboardPage(req, res)
+    router.get('/dashboard', needsAuthentication(), validateQuery(getDashboardPageQuerySchema), (req, res) =>
+      this.handleGetDashboardPage(req, res)
     );
   }
 }

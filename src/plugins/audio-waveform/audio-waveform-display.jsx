@@ -57,7 +57,7 @@ function AudioWaveformDisplay({ content }) {
                   penColor={penColor}
                   baselineColor={baselineColor}
                   backgroundColor={backgroundColor}
-                  />
+                />
               </div>
             </Fragment>
           )}
@@ -65,12 +65,8 @@ function AudioWaveformDisplay({ content }) {
       </div>
       {displayMode === DISPLAY_MODE.interactive && (
         <div className={`AudioWaveformDisplay-controls u-width-${width}`}>
-          <Button onClick={handleResetClick}>
-            {t('common:reset')}
-          </Button>
-          <Button onClick={handleToggleResolutionClick}>
-            {t(isResolved ? 'hideResolution' : 'showResolution')}
-          </Button>
+          <Button onClick={handleResetClick}>{t('common:reset')}</Button>
+          <Button onClick={handleToggleResolutionClick}>{t(isResolved ? 'hideResolution' : 'showResolution')}</Button>
         </div>
       )}
     </div>

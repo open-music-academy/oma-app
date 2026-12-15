@@ -3,7 +3,7 @@ import ModelTemplates from '../model-templates.js';
 
 const getOptions = change => {
   const modelTemplate = ModelTemplates.getModelTemplate('circleOfFifths');
-  if(change) {
+  if (change) {
     modelTemplate.modelKey = change;
   }
   return modelTemplate;
@@ -27,7 +27,7 @@ const getVoices = circleOfFifthsOptions => {
     ];
   }
   if (options.addProps.bassReverse[0]) {
-    voices[2] = !isMinor 
+    voices[2] = !isMinor
       ? ['=C32', '=F22', '=B22', '=E22', '=A22', '=D22', '=G22', '=C22']
       : ['=A22', '=D22', '=G22', '=C22', '=F22', '=B12', '=E22', '=A12'];
   }
@@ -67,13 +67,13 @@ const getVoices = circleOfFifthsOptions => {
     decreasedVoices = voices.map(arr => arr.slice((partToBeginValues - 1) * 2));
   }
   voices = decreasedVoices.length ? decreasedVoices : voices;
-  
+
   return ModelUtilities.getVoices(options, voices);
 };
 
 const CircleOfFifths = {
   getDefaultOptions: getOptions,
-  getVoices,
+  getVoices
 };
 
 export default CircleOfFifths;

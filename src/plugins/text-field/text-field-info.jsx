@@ -49,7 +49,10 @@ class TextFieldInfo {
 
   validateContent(content) {
     const schema = joi.object({
-      mode: joi.string().valid(...Object.values(TEXT_FIELD_MODE)).required(),
+      mode: joi
+        .string()
+        .valid(...Object.values(TEXT_FIELD_MODE))
+        .required(),
       label: joi.string().allow('').required(),
       maxLength: joi.number().integer().min(0).max(Number.MAX_SAFE_INTEGER).required(),
       width: joi.number().integer().min(0).max(100).required()
@@ -65,9 +68,8 @@ class TextFieldInfo {
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
 
-    redactedContent.label = this.gfm.redactCdnResources(
-      redactedContent.label,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.label = this.gfm.redactCdnResources(redactedContent.label, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
     return redactedContent;

@@ -31,7 +31,7 @@ export default function BlockedLoginError({ type }) {
           t={t}
           i18nKey="contactAdminWithEmail"
           components={[<a key="email-link" href={`mailto:${encodeURIComponent(clientConfig.adminEmailAddress)}`} />]}
-          />
+        />
       );
     } else {
       contactAdminMessage = t('contactAdminWithoutEmail');
@@ -42,12 +42,8 @@ export default function BlockedLoginError({ type }) {
 
   return (
     <div className="BlockedLoginError">
-      {!!mainMessage && (
-        <div className="BlockedLoginError-mainMessage">{mainMessage}</div>
-      )}
-      {!!contactAdminMessage && (
-        <div className="BlockedLoginError-contactAdminMessage">{contactAdminMessage}</div>
-      )}
+      {!!mainMessage && <div className="BlockedLoginError-mainMessage">{mainMessage}</div>}
+      {!!contactAdminMessage && <div className="BlockedLoginError-contactAdminMessage">{contactAdminMessage}</div>}
     </div>
   );
 }

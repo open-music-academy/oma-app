@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { getNumberFromString } from './number-utils.js';
 
 describe('number-utils', () => {
-
   describe('getNumberFromString', () => {
     describe('when called with a string not containing a number', () => {
       it('returns null', () => {

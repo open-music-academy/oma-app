@@ -1,6 +1,6 @@
 import colors from '../colors.js';
 
-const harp = { 
+const harp = {
   id: 'oap-default-harp',
   name: 'harp',
   begin: 1,
@@ -88,7 +88,6 @@ A pedal movement affects one pitch and all its octave equivalents.
 - Cl. Debussy, *Prélude à l'après-midi d'un faune*  
 - G. Mahler, *Symphony No. 5 in C♯ minor*, 4th movement: *Adagietto*  
 - A. Webern, *Six Pieces for Orchestra*, Op. 6`
-
 };
 
 export default harp;

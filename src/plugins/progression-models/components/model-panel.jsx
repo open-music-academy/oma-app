@@ -1,4 +1,3 @@
-/* eslint-disable react/jsx-closing-tag-location */
 import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
@@ -29,7 +28,6 @@ function ModelPanel({
   content,
   updateContent
 }) {
-
   const { t } = useTranslation('musikisum/educandu-plugin-progression-models');
   const { modelTemplates } = content;
   const modelTemplate = modelTemplates[index];
@@ -101,7 +99,7 @@ function ModelPanel({
                 disabled={actionButton.disabled}
                 className={classNames('u-action-button', { 'u-danger-action-button': actionButton.danger })}
                 onClick={event => handleActionButtonClick(event, actionButton)}
-                />
+              />
             </Tooltip>
           </div>
         ))}
@@ -113,8 +111,12 @@ function ModelPanel({
     const oldModelTemplate = modelTemplates[index];
     modelTemplates.splice(index, 1);
     const newModelTemplate = cloneDeep(ModelTemplates.getModelTemplate(model));
-    newModelTemplate.key = oldModelTemplate.key; 
-    if (model !== 'lamento' && newModelTemplate.availableKeys && newModelTemplate.availableKeys.includes(oldModelTemplate.modelKey)) {
+    newModelTemplate.key = oldModelTemplate.key;
+    if (
+      model !== 'lamento'
+      && newModelTemplate.availableKeys
+      && newModelTemplate.availableKeys.includes(oldModelTemplate.modelKey)
+    ) {
       newModelTemplate.modelKey = oldModelTemplate.modelKey;
     }
     modelTemplates.splice(index, 0, newModelTemplate);
@@ -126,7 +128,7 @@ function ModelPanel({
       const so = {
         value: modelName,
         label: t(modelName)
-      }; 
+      };
       akku.push(so);
       return akku;
     }, []);
@@ -134,16 +136,18 @@ function ModelPanel({
   };
 
   const createHaeder = () => {
-    return (<div className='modelSelector'>
-      <Text className='iu-first'>{t('selectModel')}</Text>
-      <Select 
-        className='inspectorElement'
-        style={{ width: 240, marginLeft: '15px' }}
-        value={header}
-        onChange={onModelSelectionChange}
-        options={getOptionsForModelSelect()}
+    return (
+      <div className="modelSelector">
+        <Text className="iu-first">{t('selectModel')}</Text>
+        <Select
+          className="inspectorElement"
+          style={{ width: 240, marginLeft: '15px' }}
+          value={header}
+          onChange={onModelSelectionChange}
+          options={getOptionsForModelSelect()}
         />
-    </div>);
+      </div>
+    );
   };
 
   return (
@@ -151,25 +155,37 @@ function ModelPanel({
       collapsible="icon"
       defaultActiveKey="panel"
       className={classNames('ItemPanel', { 'is-dragged': isDragged, 'is-other-dragged': isOtherDragged })}
-      items={[{
-        key: 'panel',
-        label: (<div {...dragHandleProps} className="ItemPanel-header">{createHaeder(header)}</div>),
-        extra: renderActionButtons(),
-        children: (<div className="ItemPanel-contentWrapper"><ModelRenderFactory index={index} content={content} updateContent={updateContent} /></div>)
-      }]}
-      />
+      items={[
+        {
+          key: 'panel',
+          label: (
+            <div {...dragHandleProps} className="ItemPanel-header">
+              {createHaeder(header)}
+            </div>
+          ),
+          extra: renderActionButtons(),
+          children: (
+            <div className="ItemPanel-contentWrapper">
+              <ModelRenderFactory index={index} content={content} updateContent={updateContent} />
+            </div>
+          )
+        }
+      ]}
+    />
   );
 }
 
 ModelPanel.propTypes = {
   canDeleteLastItem: PropTypes.bool,
-  extraActionButtons: PropTypes.arrayOf(PropTypes.shape({
-    key: PropTypes.string.isRequired,
-    title: PropTypes.string.isRequired,
-    icon: PropTypes.node,
-    danger: PropTypes.bool,
-    disabled: PropTypes.bool,
-  })),
+  extraActionButtons: PropTypes.arrayOf(
+    PropTypes.shape({
+      key: PropTypes.string.isRequired,
+      title: PropTypes.string.isRequired,
+      icon: PropTypes.node,
+      danger: PropTypes.bool,
+      disabled: PropTypes.bool
+    })
+  ),
   index: PropTypes.number,
   dragHandleProps: PropTypes.object,
   isDragged: PropTypes.bool,

@@ -34,13 +34,17 @@ export default class Educandu_2022_02_08_01_add_quick_tester_tests_order {
   }
 
   async up() {
-    await this.updateCollection(this.db.collection('documentRevisions'), 'document revision', doc => this.addTestsOrder(doc));
+    await this.updateCollection(this.db.collection('documentRevisions'), 'document revision', doc =>
+      this.addTestsOrder(doc)
+    );
     await this.updateCollection(this.db.collection('documents'), 'document', doc => this.addTestsOrder(doc));
     await this.updateCollection(this.db.collection('lessons'), 'lesson', doc => this.addTestsOrder(doc));
   }
 
   async down() {
-    await this.updateCollection(this.db.collection('documentRevisions'), 'documentRevision', doc => this.removeTestsOrder(doc));
+    await this.updateCollection(this.db.collection('documentRevisions'), 'documentRevision', doc =>
+      this.removeTestsOrder(doc)
+    );
     await this.updateCollection(this.db.collection('documents'), 'document', doc => this.removeTestsOrder(doc));
     await this.updateCollection(this.db.collection('lessons'), 'lesson', doc => this.removeTestsOrder(doc));
   }

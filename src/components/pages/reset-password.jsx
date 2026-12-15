@@ -52,16 +52,18 @@ function ResetPassword() {
           <UserStepsForm
             title={t('formTitle')}
             enterDataForm={enterDataForm}
-            enterDataFormContent={(
+            enterDataFormContent={
               <Fragment>
                 <EmailFormItem name="email" email={user?.email} />
                 <PasswordFormItem name="password" label={t('newPassword')} />
               </Fragment>
-            )}
+            }
             enterDataFormButtonText={t('requestPasswordReset')}
             verificationMessageDisclaimer={
               <div className="ResetPasswordPage-disclaimer">
-                <div className="ResetPasswordPage-disclaimerIcon"><WarningIcon /></div>
+                <div className="ResetPasswordPage-disclaimerIcon">
+                  <WarningIcon />
+                </div>
                 <div className="ResetPasswordPage-disclaimerText">{t('requestDisclaimer')}</div>
               </div>
             }
@@ -71,7 +73,7 @@ function ResetPassword() {
             onEnterDataStart={handleEnterDataStart}
             onEnterDataFinish={handleEnterDataFinish}
             onEnterCodeFinish={handleEnterCodeFinish}
-            />
+          />
         </div>
       </div>
     </PageTemplate>

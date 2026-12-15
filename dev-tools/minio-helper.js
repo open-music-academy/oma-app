@@ -3,15 +3,7 @@ import { delay } from './helpers.js';
 
 const bucketMaxCreationAttemptCount = 3;
 
-export async function ensureMinioBucketExists({
-  bucketName,
-  endPoint,
-  port,
-  useSSL,
-  region,
-  accessKey,
-  secretKey
-}) {
+export async function ensureMinioBucketExists({ bucketName, endPoint, port, useSSL, region, accessKey, secretKey }) {
   const bucketPolicy = {
     Version: '2012-10-17',
     Statement: [
@@ -29,7 +21,6 @@ export async function ensureMinioBucketExists({
   let bucketCreationAttempt = 0;
 
   do {
-
     try {
       error = null;
       bucketCreationAttempt += 1;
@@ -47,7 +38,6 @@ export async function ensureMinioBucketExists({
       error = err;
       await delay(bucketCreationAttempt * 1000);
     }
-
   } while (error && bucketCreationAttempt < bucketMaxCreationAttemptCount);
 
   if (error) {

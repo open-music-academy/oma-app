@@ -35,7 +35,9 @@ class MediaLibraryController {
     const { mediaLibraryItemId } = req.params;
 
     const mediaLibraryItem = await this.mediaLibraryService.getMediaLibraryItemById(mediaLibraryItemId);
-    const mappedMediaLibraryItem = mediaLibraryItem ? await this.clientDataMappingService.mapMediaLibraryItem(mediaLibraryItem, user) : null;
+    const mappedMediaLibraryItem = mediaLibraryItem
+      ? await this.clientDataMappingService.mapMediaLibraryItem(mediaLibraryItem, user)
+      : null;
 
     const initialState = { mediaLibraryItem: mappedMediaLibraryItem };
     return this.pageRenderer.sendPage(req, res, PAGE_NAME.mediaLibraryItem, initialState);
@@ -47,7 +49,10 @@ class MediaLibraryController {
 
     const splittedResourceTypes = resourceTypes.split(',');
 
-    const mediaLibraryItems = await this.mediaLibraryService.getSearchableMediaLibraryItems({ query, resourceTypes: splittedResourceTypes });
+    const mediaLibraryItems = await this.mediaLibraryService.getSearchableMediaLibraryItems({
+      query,
+      resourceTypes: splittedResourceTypes
+    });
     const mappedMediaLibraryItems = await this.clientDataMappingService.mapMediaLibraryItems(mediaLibraryItems, user);
 
     return res.send(mappedMediaLibraryItems);
@@ -85,7 +90,9 @@ class MediaLibraryController {
     const { url } = req.params;
 
     const mediaLibraryItem = await this.mediaLibraryService.getMediaLibraryItemByUrl({ url });
-    const mappedMediaLibraryItem = mediaLibraryItem ? await this.clientDataMappingService.mapMediaLibraryItem(mediaLibraryItem, user) : null;
+    const mappedMediaLibraryItem = mediaLibraryItem
+      ? await this.clientDataMappingService.mapMediaLibraryItem(mediaLibraryItem, user)
+      : null;
 
     return res.send(mappedMediaLibraryItem);
   }
@@ -94,8 +101,12 @@ class MediaLibraryController {
     const { user } = req;
     const { mediaLibraryItemName } = req.params;
 
-    const mediaLibraryItemUsage = await this.mediaLibraryService.getMediaLibraryItemUsageByName({ mediaLibraryItemName });
-    const mappedMediaLibraryItemUsage = mediaLibraryItemUsage ? await this.clientDataMappingService.mapMediaLibraryItemUsage(mediaLibraryItemUsage, user) : null;
+    const mediaLibraryItemUsage = await this.mediaLibraryService.getMediaLibraryItemUsageByName({
+      mediaLibraryItemName
+    });
+    const mappedMediaLibraryItemUsage = mediaLibraryItemUsage
+      ? await this.clientDataMappingService.mapMediaLibraryItemUsage(mediaLibraryItemUsage, user)
+      : null;
 
     return res.send(mappedMediaLibraryItemUsage);
   }
@@ -139,10 +150,8 @@ class MediaLibraryController {
   }
 
   registerPages(router) {
-    router.get(
-      '/media-library/:mediaLibraryItemId',
-      validateParams(mediaLibraryItemIdParamsSchema),
-      (req, res) => this.handleGetMediaLibraryItemPage(req, res)
+    router.get('/media-library/:mediaLibraryItemId', validateParams(mediaLibraryItemIdParamsSchema), (req, res) =>
+      this.handleGetMediaLibraryItemPage(req, res)
     );
   }
 
@@ -161,10 +170,8 @@ class MediaLibraryController {
       (req, res) => this.handleGetMediaLibraryItemsForContentManagement(req, res)
     );
 
-    router.get(
-      '/api/v1/media-library/items/statistics',
-      needsPermission(permissions.VIEW_STATISTICS),
-      (req, res) => this.handleGetMediaLibraryItemsForStatistics(req, res)
+    router.get('/api/v1/media-library/items/statistics', needsPermission(permissions.VIEW_STATISTICS), (req, res) =>
+      this.handleGetMediaLibraryItemsForStatistics(req, res)
     );
 
     router.get(
@@ -174,16 +181,19 @@ class MediaLibraryController {
       (req, res) => this.handleGetMediaLibraryUsageItemByName(req, res)
     );
 
-    router.get(
-      '/api/v1/media-library/items/:url',
-      validateParams(mediaLibraryFindParamsSchema),
-      (req, res) => this.handleFindMediaLibraryItemByUrl(req, res)
+    router.get('/api/v1/media-library/items/:url', validateParams(mediaLibraryFindParamsSchema), (req, res) =>
+      this.handleFindMediaLibraryItemByUrl(req, res)
     );
 
     router.post(
       '/api/v1/media-library/items',
       needsPermission(permissions.CREATE_CONTENT),
-      multipartMiddleware({ cdn: this.cdn, fileField: 'file', bodyField: 'metadata', allowUnlimitedUploadForElevatedRoles: true }),
+      multipartMiddleware({
+        cdn: this.cdn,
+        fileField: 'file',
+        bodyField: 'metadata',
+        allowUnlimitedUploadForElevatedRoles: true
+      }),
       validateBody(mediaLibraryItemMetadataBodySchema),
       (req, res) => this.handleCreateMediaLibraryItem(req, res)
     );

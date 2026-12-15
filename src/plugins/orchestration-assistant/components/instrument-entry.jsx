@@ -22,7 +22,6 @@ export default function InstrumentEntry({
   content,
   className
 }) {
-
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
   const instrumentsSelection = content.instrumentsSelection;
   const item = instrumentsSelection[index];
@@ -80,26 +79,25 @@ export default function InstrumentEntry({
 
   return (
     <div
-      className={classNames('instrument-entry', className, { 'is-dragged': isDragged, 'is-other-dragged': isOtherDragged }
-      )}
+      className={classNames('instrument-entry', className, {
+        'is-dragged': isDragged,
+        'is-other-dragged': isOtherDragged
+      })}
       {...dragHandleProps}
-      >
-      <div 
-        className='instrument-name' 
+    >
+      <div
+        className="instrument-name"
         onClick={e => {
           if (item) {
             onInstrumentName(e, item.id);
           }
         }}
-        >
+      >
         {item ? t(item.name) : ''}
       </div>
       <div className="dadActionButtons">
         {actionButtons.map(actionButton => (
-          <div
-            key={actionButton.key}
-            onClick={event => handleActionButtonWrapperClick(event, actionButton)}
-            >
+          <div key={actionButton.key} onClick={event => handleActionButtonWrapperClick(event, actionButton)}>
             <Tooltip title={actionButton.title}>
               <Button
                 type="text"
@@ -110,7 +108,7 @@ export default function InstrumentEntry({
                   'u-danger-action-button': actionButton.danger
                 })}
                 onClick={event => handleActionButtonClick(event, actionButton)}
-                />
+              />
             </Tooltip>
           </div>
         ))}
@@ -121,13 +119,15 @@ export default function InstrumentEntry({
 
 InstrumentEntry.propTypes = {
   canDeleteLastItem: PropTypes.bool,
-  extraActionButtons: PropTypes.arrayOf(PropTypes.shape({
-    key: PropTypes.string.isRequired,
-    title: PropTypes.string.isRequired,
-    icon: PropTypes.node,
-    danger: PropTypes.bool,
-    disabled: PropTypes.bool,
-  })),
+  extraActionButtons: PropTypes.arrayOf(
+    PropTypes.shape({
+      key: PropTypes.string.isRequired,
+      title: PropTypes.string.isRequired,
+      icon: PropTypes.node,
+      danger: PropTypes.bool,
+      disabled: PropTypes.bool
+    })
+  ),
   index: PropTypes.number,
   dragHandleProps: PropTypes.object,
   isDragged: PropTypes.bool,

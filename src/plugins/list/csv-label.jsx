@@ -91,7 +91,7 @@ function CustomCSVLabel({
                 disabled={actionButton.disabled}
                 className={classNames('u-action-button', { 'u-danger-action-button': actionButton.danger })}
                 onClick={event => handleActionButtonClick(event, actionButton)}
-                />
+              />
             </Tooltip>
           </div>
         ))}
@@ -103,8 +103,11 @@ function CustomCSVLabel({
     <div
       style={{ marginBottom: index < arrayLength - 1 ? '-0.3rem' : '1rem' }}
       {...dragHandleProps}
-      className={classNames('ItemPanel', 'List-TemplateItem', { 'is-dragged': isDragged, 'is-other-dragged': isOtherDragged })}
-      >
+      className={classNames('ItemPanel', 'List-TemplateItem', {
+        'is-dragged': isDragged,
+        'is-other-dragged': isOtherDragged
+      })}
+    >
       {children}
       <div>{renderActionButtons()}</div>
     </div>
@@ -115,13 +118,15 @@ CustomCSVLabel.propTypes = {
   arrayLength: PropTypes.number.isRequired,
   canDeleteLastItem: PropTypes.bool,
   children: PropTypes.node.isRequired,
-  extraActionButtons: PropTypes.arrayOf(PropTypes.shape({
-    key: PropTypes.string.isRequired,
-    title: PropTypes.string.isRequired,
-    icon: PropTypes.node,
-    danger: PropTypes.bool,
-    disabled: PropTypes.bool
-  })),
+  extraActionButtons: PropTypes.arrayOf(
+    PropTypes.shape({
+      key: PropTypes.string.isRequired,
+      title: PropTypes.string.isRequired,
+      icon: PropTypes.node,
+      danger: PropTypes.bool,
+      disabled: PropTypes.bool
+    })
+  ),
   header: PropTypes.string,
   index: PropTypes.number,
   dragHandleProps: PropTypes.object,
@@ -144,7 +149,7 @@ CustomCSVLabel.defaultProps = {
   isOtherDragged: false,
   itemsCount: 1,
   onDelete: null,
-  onExtraActionButtonClick: () => { },
+  onExtraActionButtonClick: () => {},
   onMoveDown: null,
   onMoveUp: null
 };

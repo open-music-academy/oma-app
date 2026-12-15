@@ -26,7 +26,6 @@ export default class Educandu_2022_07_18_02_migrate_documents_models {
         key: { access: 1, archived: 1 }
       }
     ]);
-
   }
 
   async down() {

@@ -58,11 +58,16 @@ class WhiteboardInfo {
       label: joi.string().allow('').required(),
       width: joi.number().integer().min(0).max(100).required(),
       viewportWidth: joi.number().min(0).max(1000).required(),
-      aspectRatio: joi.string().valid(...Object.values(EXTENDED_ASPECT_RATIO)).required(),
-      image: joi.object({
-        sourceUrl: joi.string().allow('').required(),
-        copyrightNotice: joi.string().allow('').required()
-      }).required(),
+      aspectRatio: joi
+        .string()
+        .valid(...Object.values(EXTENDED_ASPECT_RATIO))
+        .required(),
+      image: joi
+        .object({
+          sourceUrl: joi.string().allow('').required(),
+          copyrightNotice: joi.string().allow('').required()
+        })
+        .required(),
       isBorderVisible: joi.boolean().required()
     });
 
@@ -76,14 +81,12 @@ class WhiteboardInfo {
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
 
-    redactedContent.label = this.gfm.redactCdnResources(
-      redactedContent.label,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.label = this.gfm.redactCdnResources(redactedContent.label, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
-    redactedContent.image.copyrightNotice = this.gfm.redactCdnResources(
-      redactedContent.image.copyrightNotice,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.image.copyrightNotice = this.gfm.redactCdnResources(redactedContent.image.copyrightNotice, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
     if (!couldAccessUrlFromRoom(redactedContent.image.sourceUrl, targetRoomId)) {

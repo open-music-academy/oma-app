@@ -34,7 +34,12 @@ const getCurrentViewFromItem = item => {
 };
 
 const DEFAULT_RESOLVABLE_MEDIA_LIBRARY_ITEM = { canResolve: true, isResolving: true, resolvedItem: null, error: null };
-const DEFAULT_UNRESOLVABLE_MEDIA_LIBRARY_ITEM = { canResolve: false, isResolving: false, resolvedItem: null, error: null };
+const DEFAULT_UNRESOLVABLE_MEDIA_LIBRARY_ITEM = {
+  canResolve: false,
+  isResolving: false,
+  resolvedItem: null,
+  error: null
+};
 
 export default function MediaInfoDialog({ sourceUrl, isOpen, onClose }) {
   const isMountedRef = useIsMounted();
@@ -84,9 +89,13 @@ export default function MediaInfoDialog({ sourceUrl, isOpen, onClose }) {
       const licenseKey = licenses[i];
       const foundLicense = licenseManager.getLicenseByKey(licenseKey);
 
-      const licenseElement = foundLicense
-        ? <a key={licenseKey} href={foundLicense.url} target='_blank' rel="noreferrer">{licenseKey}</a>
-        : <span key={licenseKey}>{licenseKey}</span>;
+      const licenseElement = foundLicense ? (
+        <a key={licenseKey} href={foundLicense.url} target="_blank" rel="noreferrer">
+          {licenseKey}
+        </a>
+      ) : (
+        <span key={licenseKey}>{licenseKey}</span>
+      );
 
       elements.push(licenseElement);
 
@@ -111,27 +120,21 @@ export default function MediaInfoDialog({ sourceUrl, isOpen, onClose }) {
       open={isOpen}
       onCancel={onClose}
       title={t('title')}
-      className='u-modal'
+      className="u-modal"
       onClose={handleClose}
-      >
+    >
       <div className="u-modal-body">
         <div className="MediaInfoDialog-body">
           {currentView === VIEW.error && (
-            <EmptyState
-              title={t('common:error')}
-              subtitle={t('errorSubtitle')}
-              status={EMPTY_STATE_STATUS.error}
-              />
+            <EmptyState title={t('common:error')} subtitle={t('errorSubtitle')} status={EMPTY_STATE_STATUS.error} />
           )}
-          {currentView === VIEW.loading && (
-            <Spinner tip={t('loadingTip')} />
-          )}
+          {currentView === VIEW.loading && <Spinner tip={t('loadingTip')} />}
           {currentView === VIEW.notAvailable && (
             <EmptyState
               title={t('notAvailableTitle')}
               subtitle={t('notAvailableSubtitle')}
               status={EMPTY_STATE_STATUS.warning}
-              />
+            />
           )}
           {currentView === VIEW.item && (
             <Fragment>
@@ -146,7 +149,11 @@ export default function MediaInfoDialog({ sourceUrl, isOpen, onClose }) {
                 </div>
                 <div>
                   <b>{t('common:licenses')}</b>
-                  <div>{currentItem.resolvedItem.allRightsReserved ? renderAllRightsReserved() : renderLicenses(currentItem.resolvedItem.licenses)}</div>
+                  <div>
+                    {currentItem.resolvedItem.allRightsReserved
+                      ? renderAllRightsReserved()
+                      : renderLicenses(currentItem.resolvedItem.licenses)}
+                  </div>
                 </div>
               </div>
               <div className="MediaInfoDialog-itemUrl">

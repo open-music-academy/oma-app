@@ -12,56 +12,58 @@ import ContentManagementDocumentsTab from '../content-management/content-managem
 import ContentManagementMediaItemsTab from '../content-management/content-management-media-items-tab.jsx';
 import ContentManagementDocumentCategoriesTab from '../content-management/content-management-document-categories-tab.jsx';
 
-const determineTab = query => Object.values(TAB)
-  .find(val => val === query) || Object.keys(TAB)[0];
+const determineTab = query => Object.values(TAB).find(val => val === query) || Object.keys(TAB)[0];
 
 function ContentManagement() {
   const request = useRequest();
   const { t } = useTranslation('contentManagement');
   const [currentTab, setCurrentTab] = useState(determineTab(request.query.tab));
 
-  const tabItems = useMemo(() => [
-    {
-      key: TAB.documents,
-      icon: <FileIcon />,
-      label: t('documentsTabTitle'),
-      children: (
-        <div className="Tabs-tabPane">
-          <ContentManagementDocumentsTab />
-        </div>
-      )
-    },
-    {
-      key: TAB.documentCategories,
-      icon: <CategoryIcon />,
-      label: t('documentCategoriesTabTitle'),
-      children: (
-        <div className="Tabs-tabPane">
-          <ContentManagementDocumentCategoriesTab />
-        </div>
-      )
-    },
-    {
-      key: TAB.mediaLibrary,
-      icon: <MediaLibraryIcon />,
-      label: t('mediaLibraryTabTitle'),
-      children: (
-        <div className="Tabs-tabPane">
-          <ContentManagementMediaItemsTab tab={TAB.mediaLibrary} />
-        </div>
-      )
-    },
-    {
-      key: TAB.mediaTrash,
-      icon: <DeleteIcon />,
-      label: t('mediaTrashTabTitle'),
-      children: (
-        <div className="Tabs-tabPane">
-          <ContentManagementMediaItemsTab tab={TAB.mediaTrash} />
-        </div>
-      )
-    }
-  ], [t]);
+  const tabItems = useMemo(
+    () => [
+      {
+        key: TAB.documents,
+        icon: <FileIcon />,
+        label: t('documentsTabTitle'),
+        children: (
+          <div className="Tabs-tabPane">
+            <ContentManagementDocumentsTab />
+          </div>
+        )
+      },
+      {
+        key: TAB.documentCategories,
+        icon: <CategoryIcon />,
+        label: t('documentCategoriesTabTitle'),
+        children: (
+          <div className="Tabs-tabPane">
+            <ContentManagementDocumentCategoriesTab />
+          </div>
+        )
+      },
+      {
+        key: TAB.mediaLibrary,
+        icon: <MediaLibraryIcon />,
+        label: t('mediaLibraryTabTitle'),
+        children: (
+          <div className="Tabs-tabPane">
+            <ContentManagementMediaItemsTab tab={TAB.mediaLibrary} />
+          </div>
+        )
+      },
+      {
+        key: TAB.mediaTrash,
+        icon: <DeleteIcon />,
+        label: t('mediaTrashTabTitle'),
+        children: (
+          <div className="Tabs-tabPane">
+            <ContentManagementMediaItemsTab tab={TAB.mediaTrash} />
+          </div>
+        )
+      }
+    ],
+    [t]
+  );
 
   return (
     <PageTemplate>
@@ -79,7 +81,7 @@ function ContentManagement() {
           activeKey={currentTab}
           destroyInactiveTabPane
           onChange={setCurrentTab}
-          />
+        />
       </div>
     </PageTemplate>
   );

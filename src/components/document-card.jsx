@@ -26,20 +26,23 @@ function DocumentCard({ doc, favoriteDocument, onToggleFavorite }) {
   const renderTitle = () => {
     const title = userAccessibleDocument?.title || t('common:documentNotAvailable');
 
-    const classes = classNames(
-      'DocumentCard-title',
-      { 'DocumentCard-title--deletedDocument': !userAccessibleDocument }
-    );
+    const classes = classNames('DocumentCard-title', {
+      'DocumentCard-title--deletedDocument': !userAccessibleDocument
+    });
 
     return (
-      <div className={classes} onClick={handleCardClick}>{title}</div>
+      <div className={classes} onClick={handleCardClick}>
+        {title}
+      </div>
     );
   };
 
   const renderUserAction = tooltip => {
     return (
       <Tooltip title={tooltip}>
-        <div className="DocumentCard-helpAction"><UserOutlined /></div>
+        <div className="DocumentCard-helpAction">
+          <UserOutlined />
+        </div>
       </Tooltip>
     );
   };
@@ -47,52 +50,59 @@ function DocumentCard({ doc, favoriteDocument, onToggleFavorite }) {
   const renderInfoAction = tooltip => {
     return (
       <Tooltip title={tooltip}>
-        <div className="DocumentCard-helpAction"><InfoCircleOutlined /></div>
+        <div className="DocumentCard-helpAction">
+          <InfoCircleOutlined />
+        </div>
       </Tooltip>
     );
   };
 
   const actions = [];
 
-  actions.push((
+  actions.push(
     <div key="favorite">
       <FavoriteToggle
         id={documentId}
         type={FAVORITE_TYPE.document}
         onToggle={isFavorite => onToggleFavorite(documentId, isFavorite)}
-        />
+      />
     </div>
-  ));
+  );
 
   if (userAccessibleDocument) {
     const contributors = userAccessibleDocument.contributors?.map(c => c.displayName).join(', ');
 
-    actions.push(renderUserAction((
-      <div className="DocumentCard-infoTooltip">
-        <div>{t('common:contributionsBy')} {contributors}.</div>
-      </div>
-    )));
+    actions.push(
+      renderUserAction(
+        <div className="DocumentCard-infoTooltip">
+          <div>
+            {t('common:contributionsBy')} {contributors}.
+          </div>
+        </div>
+      )
+    );
 
     const createdOn = formatDate(userAccessibleDocument.createdOn);
     const updatedOn = formatDate(userAccessibleDocument.updatedOn);
     const createdBy = userAccessibleDocument.createdBy.displayName;
     const updatedBy = userAccessibleDocument.updatedBy.displayName;
 
-    actions.push(renderInfoAction((
-      <div className="DocumentCard-infoTooltip">
-        {!!favoriteDocument && (
-          <div>{t('common:favoritedByTooltip', { count: favoriteDocument.favoritedByCount })}</div>
-        )}
-        <div>{t('createdOnDateByUser', { date: createdOn, user: createdBy })}</div>
-        <div>{t('updatedOnDateByUser', { date: updatedOn, user: updatedBy })}</div>
-      </div>
-    )));
+    actions.push(
+      renderInfoAction(
+        <div className="DocumentCard-infoTooltip">
+          {!!favoriteDocument && (
+            <div>{t('common:favoritedByTooltip', { count: favoriteDocument.favoritedByCount })}</div>
+          )}
+          <div>{t('createdOnDateByUser', { date: createdOn, user: createdBy })}</div>
+          <div>{t('updatedOnDateByUser', { date: updatedOn, user: updatedBy })}</div>
+        </div>
+      )
+    );
   }
 
-  const contentClasses = classNames(
-    'DocumentCard-content',
-    { 'DocumentCard-content--deletedDocument': !userAccessibleDocument }
-  );
+  const contentClasses = classNames('DocumentCard-content', {
+    'DocumentCard-content--deletedDocument': !userAccessibleDocument
+  });
 
   return (
     <Card className="DocumentCard" actions={actions} title={renderTitle()}>

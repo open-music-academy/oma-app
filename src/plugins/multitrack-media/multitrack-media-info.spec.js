@@ -111,10 +111,7 @@ describe('multitrack-media-info', () => {
         }
       };
       result = sut.getCdnResources(content);
-      expect(result).toStrictEqual([
-        'cdn://media-library/my-file-1.pdf',
-        'cdn://media-library/my-file-2.pdf'
-      ]);
+      expect(result).toStrictEqual(['cdn://media-library/my-file-1.pdf', 'cdn://media-library/my-file-2.pdf']);
     });
 
     it('returns empty list for a YouTube resource', () => {

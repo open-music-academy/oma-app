@@ -59,7 +59,13 @@ async function uploadFile(client, apiPath, { file, contentType, metadata }) {
 }
 
 function summarizeDocument(doc) {
-  return { _id: doc._id, slug: doc.slug, title: doc.title, roomId: doc.roomId || null, sections: doc.sections.map(s => ({ key: s.key, type: s.type })) };
+  return {
+    _id: doc._id,
+    slug: doc.slug,
+    title: doc.title,
+    roomId: doc.roomId || null,
+    sections: doc.sections.map(s => ({ key: s.key, type: s.type }))
+  };
 }
 
 // Creates all fixture data, mostly through the app's API so the app validates and stores it the
@@ -74,7 +80,9 @@ export async function seed({ log }) {
 
   // Users: inserted directly, because registration needs an email confirmation per user.
   const users = Object.values(USERS);
-  const userRecords = await Promise.all(users.map(async user => buildUserRecord(user, await bcrypt.hash(user.password, 10))));
+  const userRecords = await Promise.all(
+    users.map(async user => buildUserRecord(user, await bcrypt.hash(user.password, 10)))
+  );
   await withDatabase(db => db.collection('users').insertMany(userRecords));
 
   const clients = {};
@@ -86,7 +94,11 @@ export async function seed({ log }) {
   }
   log(`Created ${users.length} users`);
 
-  const storagePlan = await initialAdmin.post('/api/v1/storage-plans', { name: 'E2E Storage Plan', maxBytes: 100 * 1024 * 1024 }, { expectedStatus: [200, 201] });
+  const storagePlan = await initialAdmin.post(
+    '/api/v1/storage-plans',
+    { name: 'E2E Storage Plan', maxBytes: 100 * 1024 * 1024 },
+    { expectedStatus: [200, 201] }
+  );
   for (const key of USERS_WITH_STORAGE_PLAN) {
     await initialAdmin.post(`/api/v1/users/${USERS[key]._id}/storagePlan`, { storagePlanId: storagePlan._id });
   }
@@ -122,19 +134,29 @@ export async function seed({ log }) {
   for (const definition of publicDocuments) {
     // Later definitions may refer to earlier documents, so the factories are re-evaluated per step.
     const current = [...getPublicDocuments(ctx), ...getPluginDocuments(ctx)].find(d => d.key === definition.key);
-    const created = await clients[current.createdBy].post('/api/v1/docs', {
-      ...current.data,
-      roomId: null,
-      publicContext: { ...DEFAULT_PUBLIC_CONTEXT, ...current.publicContext },
-      roomContext: null
-    }, { expectedStatus: [200, 201] });
+    const created = await clients[current.createdBy].post(
+      '/api/v1/docs',
+      {
+        ...current.data,
+        roomId: null,
+        publicContext: { ...DEFAULT_PUBLIC_CONTEXT, ...current.publicContext },
+        roomContext: null
+      },
+      { expectedStatus: [200, 201] }
+    );
     Object.assign(ctx.documents, { [current.key]: summarizeDocument(created) });
   }
   log(`Created ${publicDocuments.length} public documents`);
 
   for (const category of CATEGORIES) {
-    const { documentCategory: created } = await clients.editor.post('/api/v1/document-categories', { name: category.name, iconUrl: '', description: category.description }, { expectedStatus: [200, 201] });
-    await clients.editor.patch(`/api/v1/document-categories/${created._id}/documents`, { documentIds: category.documents.map(key => ctx.documents[key]._id) });
+    const { documentCategory: created } = await clients.editor.post(
+      '/api/v1/document-categories',
+      { name: category.name, iconUrl: '', description: category.description },
+      { expectedStatus: [200, 201] }
+    );
+    await clients.editor.patch(`/api/v1/document-categories/${created._id}/documents`, {
+      documentIds: category.documents.map(key => ctx.documents[key]._id)
+    });
     ctx.categories[category.key] = { _id: created._id, name: category.name, documents: category.documents };
   }
 
@@ -148,11 +170,22 @@ export async function seed({ log }) {
     if (room.overview) {
       await owner.patch(`/api/v1/rooms/${created._id}/content`, { overview: room.overview });
     }
-    await withDatabase(db => db.collection('rooms').updateOne(
-      { _id: created._id },
-      { $set: { members: room.members.map(key => ({ userId: USERS[key]._id, joinedOn: new Date() })) } }
-    ));
-    ctx.rooms[room.key] = { _id: created._id, slug: created.slug, name: created.name, owner: room.owner, members: room.members, isCollaborative: room.data.isCollaborative };
+    await withDatabase(db =>
+      db
+        .collection('rooms')
+        .updateOne(
+          { _id: created._id },
+          { $set: { members: room.members.map(key => ({ userId: USERS[key]._id, joinedOn: new Date() })) } }
+        )
+    );
+    ctx.rooms[room.key] = {
+      _id: created._id,
+      slug: created.slug,
+      name: created.name,
+      owner: room.owner,
+      members: room.members,
+      isCollaborative: room.data.isCollaborative
+    };
 
     if (room.key === 'private') {
       ctx.roomMedia.private = {};
@@ -161,19 +194,28 @@ export async function seed({ log }) {
         const overview = await uploadFile(owner, `/api/v1/room-media/${created._id}`, item);
         const baseName = path.parse(item.file).name;
         const uploaded = overview.roomStorage.roomMediaItems.find(mediaItem => mediaItem.name.startsWith(baseName));
-        ctx.roomMedia.private[item.key] = { _id: uploaded._id, name: uploaded.name, url: uploaded.url, portableUrl: `cdn://room-media/${created._id}/${uploaded.name}` };
+        ctx.roomMedia.private[item.key] = {
+          _id: uploaded._id,
+          name: uploaded.name,
+          url: uploaded.url,
+          portableUrl: `cdn://room-media/${created._id}/${uploaded.name}`
+        };
       }
     }
   }
 
   const roomDocuments = getRoomDocuments(ctx);
   for (const definition of roomDocuments) {
-    const created = await clients[definition.createdBy].post('/api/v1/docs', {
-      ...definition.data,
-      roomId: ctx.rooms[definition.room]._id,
-      publicContext: null,
-      roomContext: definition.roomContext
-    }, { expectedStatus: [200, 201] });
+    const created = await clients[definition.createdBy].post(
+      '/api/v1/docs',
+      {
+        ...definition.data,
+        roomId: ctx.rooms[definition.room]._id,
+        publicContext: null,
+        roomContext: definition.roomContext
+      },
+      { expectedStatus: [200, 201] }
+    );
     Object.assign(ctx.documents, { [definition.key]: summarizeDocument(created) });
   }
   log(`Created ${ROOMS.length} rooms with ${roomDocuments.length} documents`);

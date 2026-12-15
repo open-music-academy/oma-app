@@ -108,10 +108,7 @@ describe('video-info', () => {
         },
         copyrightNotice: ''
       });
-      expect(result).toEqual([
-        'cdn://media-library/some-video.mp4',
-        'cdn://media-library/some-image.jpeg'
-      ]);
+      expect(result).toEqual(['cdn://media-library/some-video.mp4', 'cdn://media-library/some-image.jpeg']);
     });
   });
 });

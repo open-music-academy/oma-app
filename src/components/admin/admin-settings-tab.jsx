@@ -52,68 +52,113 @@ function AdminSettingsTab({ onDirtyStateChange }) {
     onDirtyStateChange(isDirty);
   }, [isDirty, onDirtyStateChange]);
 
-  const handleChange = useCallback((key, value) => {
-    setIsDirty(true);
-    setSettings(prev => ({ ...prev, [key]: value }));
-  }, [setSettings, setIsDirty]);
+  const handleChange = useCallback(
+    (key, value) => {
+      setIsDirty(true);
+      setSettings(prev => ({ ...prev, [key]: value }));
+    },
+    [setSettings, setIsDirty]
+  );
 
-  const handleAnnouncementChange = useCallback(value => {
-    handleChange('announcement', value);
-  }, [handleChange]);
+  const handleAnnouncementChange = useCallback(
+    value => {
+      handleChange('announcement', value);
+    },
+    [handleChange]
+  );
 
-  const handleConsentTextChange = useCallback(value => {
-    handleChange('consentText', value);
-  }, [handleChange]);
+  const handleConsentTextChange = useCallback(
+    value => {
+      handleChange('consentText', value);
+    },
+    [handleChange]
+  );
 
-  const handleHomepageTagsChange = useCallback(value => {
-    handleChange('homepageTags', value);
-  }, [handleChange]);
+  const handleHomepageTagsChange = useCallback(
+    value => {
+      handleChange('homepageTags', value);
+    },
+    [handleChange]
+  );
 
-  const handleHomepageDocumentsChange = useCallback(value => {
-    handleChange('homepageDocuments', value);
-  }, [handleChange]);
+  const handleHomepageDocumentsChange = useCallback(
+    value => {
+      handleChange('homepageDocuments', value);
+    },
+    [handleChange]
+  );
 
-  const handleHomepagePresentationChange = useCallback(value => {
-    handleChange('homepagePresentation', value);
-  }, [handleChange]);
+  const handleHomepagePresentationChange = useCallback(
+    value => {
+      handleChange('homepagePresentation', value);
+    },
+    [handleChange]
+  );
 
-  const handleHomepageTrustLogosChange = useCallback(value => {
-    handleChange('homepageTrustLogos', value);
-  }, [handleChange]);
+  const handleHomepageTrustLogosChange = useCallback(
+    value => {
+      handleChange('homepageTrustLogos', value);
+    },
+    [handleChange]
+  );
 
-  const handleTemplateDocumentChange = useCallback(documentId => {
-    handleChange('templateDocument', { documentId });
-  }, [handleChange]);
+  const handleTemplateDocumentChange = useCallback(
+    documentId => {
+      handleChange('templateDocument', { documentId });
+    },
+    [handleChange]
+  );
 
-  const handleDocumentCategoriesPageChange = useCallback(value => {
-    handleChange('documentCategoriesPage', value);
-  }, [handleChange]);
+  const handleDocumentCategoriesPageChange = useCallback(
+    value => {
+      handleChange('documentCategoriesPage', value);
+    },
+    [handleChange]
+  );
 
-  const handleHelpPageChange = useCallback(value => {
-    handleChange('helpPage', value);
-  }, [handleChange]);
+  const handleHelpPageChange = useCallback(
+    value => {
+      handleChange('helpPage', value);
+    },
+    [handleChange]
+  );
 
-  const handleTermsPageChange = useCallback(value => {
-    handleChange('termsPage', value);
-  }, [handleChange]);
+  const handleTermsPageChange = useCallback(
+    value => {
+      handleChange('termsPage', value);
+    },
+    [handleChange]
+  );
 
-  const handleFooterLinksChange = useCallback(value => {
-    handleChange('footerLinks', value);
-  }, [handleChange]);
+  const handleFooterLinksChange = useCallback(
+    value => {
+      handleChange('footerLinks', value);
+    },
+    [handleChange]
+  );
 
-  const handlePluginHelpTextChange = useCallback((pluginType, value) => {
-    const newPluginsHelpTexts = { ...cloneDeep(settings.pluginsHelpTexts), [pluginType]: value };
-    handleChange('pluginsHelpTexts', newPluginsHelpTexts);
-  }, [settings, handleChange]);
+  const handlePluginHelpTextChange = useCallback(
+    (pluginType, value) => {
+      const newPluginsHelpTexts = { ...cloneDeep(settings.pluginsHelpTexts), [pluginType]: value };
+      handleChange('pluginsHelpTexts', newPluginsHelpTexts);
+    },
+    [settings, handleChange]
+  );
 
-  const handleLicenseChange = useCallback(value => {
-    handleChange('license', value);
-  }, [handleChange]);
+  const handleLicenseChange = useCallback(
+    value => {
+      handleChange('license', value);
+    },
+    [handleChange]
+  );
 
-  const handleDashboardHelpLinksChange = useCallback((tabKey, value) => {
-    const newHelpLinks = { ...cloneDeep(settings.dashboardHelpLinks), [tabKey]: value };
-    handleChange('dashboardHelpLinks', newHelpLinks);
-  }, [settings, handleChange]);
+  const handleDashboardHelpLinksChange = useCallback(
+    (tabKey, value) => {
+      const newHelpLinks = { ...cloneDeep(settings.dashboardHelpLinks), [tabKey]: value };
+      handleChange('dashboardHelpLinks', newHelpLinks);
+    },
+    [settings, handleChange]
+  );
 
   const cleanUpSettings = () => {
     if (settings.announcement) {
@@ -127,7 +172,9 @@ function AdminSettingsTab({ onDirtyStateChange }) {
     }
     if (settings.footerLinks) {
       for (const language of Object.keys(settings.footerLinks)) {
-        settings.footerLinks[language] = settings.footerLinks[language].filter(item => item.linkTitle.trim().length && item.documentId);
+        settings.footerLinks[language] = settings.footerLinks[language].filter(
+          item => item.linkTitle.trim().length && item.documentId
+        );
       }
     }
 
@@ -154,258 +201,271 @@ function AdminSettingsTab({ onDirtyStateChange }) {
       <Spin size="large" spinning={isLoading} delay={500}>
         <Collapse
           className="AdminSettingsTab-collapse"
-          items={[{
-            key: 'panel',
-            label: t('announcementHeader'),
-            children: (
-              <Fragment>
-                <div className="AdminSettingsTab-collapseInfo">{t('announcementInfo')}</div>
-                <AnnouncementSettings
-                  announcement={settings.announcement}
-                  onChange={handleAnnouncementChange}
-                  />
-              </Fragment>
-            )
-          }]}
-          />
+          items={[
+            {
+              key: 'panel',
+              label: t('announcementHeader'),
+              children: (
+                <Fragment>
+                  <div className="AdminSettingsTab-collapseInfo">{t('announcementInfo')}</div>
+                  <AnnouncementSettings announcement={settings.announcement} onChange={handleAnnouncementChange} />
+                </Fragment>
+              )
+            }
+          ]}
+        />
         <Collapse
           className="AdminSettingsTab-collapse"
-          items={[{
-            key: 'consent',
-            label: t('consentHeader'),
-            children: (
-              <Fragment>
-                <div className="AdminSettingsTab-collapseInfo">{t('consentInfo')}</div>
-                <MarkdownSettingInSupportedLanguages
-                  settingValue={settings.consentText}
-                  onChange={handleConsentTextChange}
+          items={[
+            {
+              key: 'consent',
+              label: t('consentHeader'),
+              children: (
+                <Fragment>
+                  <div className="AdminSettingsTab-collapseInfo">{t('consentInfo')}</div>
+                  <MarkdownSettingInSupportedLanguages
+                    settingValue={settings.consentText}
+                    onChange={handleConsentTextChange}
                   />
-              </Fragment>
-            )
-          }]}
-          />
+                </Fragment>
+              )
+            }
+          ]}
+        />
         <Collapse
           className="AdminSettingsTab-collapse"
-          items={[{
-            key: 'documentCategories',
-            label: t('documentCategoriesPageHeader'),
-            children: (
-              <Fragment>
-                <div className="AdminSettingsTab-collapseInfo">{t('documentCategoriesPageInfo')}</div>
-                <SpecialPageSettings
-                  settings={settings.documentCategoriesPage}
-                  onChange={handleDocumentCategoriesPageChange}
+          items={[
+            {
+              key: 'documentCategories',
+              label: t('documentCategoriesPageHeader'),
+              children: (
+                <Fragment>
+                  <div className="AdminSettingsTab-collapseInfo">{t('documentCategoriesPageInfo')}</div>
+                  <SpecialPageSettings
+                    settings={settings.documentCategoriesPage}
+                    onChange={handleDocumentCategoriesPageChange}
                   />
-              </Fragment>
-            )
-          }]}
-          />
+                </Fragment>
+              )
+            }
+          ]}
+        />
         <Collapse
           className="AdminSettingsTab-collapse"
-          items={[{
-            key: 'helpPage',
-            label: t('helpPageHeader'),
-            children: (
-              <Fragment>
-                <div className="AdminSettingsTab-collapseInfo">{t('helpPageInfo')}</div>
-                <SpecialPageSettings
-                  settings={settings.helpPage}
-                  onChange={handleHelpPageChange}
-                  />
-              </Fragment>
-            )
-          }]}
-          />
+          items={[
+            {
+              key: 'helpPage',
+              label: t('helpPageHeader'),
+              children: (
+                <Fragment>
+                  <div className="AdminSettingsTab-collapseInfo">{t('helpPageInfo')}</div>
+                  <SpecialPageSettings settings={settings.helpPage} onChange={handleHelpPageChange} />
+                </Fragment>
+              )
+            }
+          ]}
+        />
         <Collapse
           className="AdminSettingsTab-collapse"
-          items={[{
-            key: 'termsPage',
-            label: t('termsPageHeader'),
-            children: (
-              <Fragment>
-                <div className="AdminSettingsTab-collapseInfo">{t('termsPageInfo')}</div>
-                <SpecialPageSettings
-                  settings={settings.termsPage}
-                  onChange={handleTermsPageChange}
-                  />
-              </Fragment>
-            )
-          }]}
-          />
+          items={[
+            {
+              key: 'termsPage',
+              label: t('termsPageHeader'),
+              children: (
+                <Fragment>
+                  <div className="AdminSettingsTab-collapseInfo">{t('termsPageInfo')}</div>
+                  <SpecialPageSettings settings={settings.termsPage} onChange={handleTermsPageChange} />
+                </Fragment>
+              )
+            }
+          ]}
+        />
         <Collapse
           className="AdminSettingsTab-collapse"
-          items={[{
-            key: 'footerLinks',
-            label: t('footerLinksHeader'),
-            children: (
-              <Fragment>
-                <div className="AdminSettingsTab-collapseInfo">{t('footerLinksInfo')}</div>
-                <FooterLinksSettings
-                  footerLinks={settings.footerLinks}
-                  onChange={handleFooterLinksChange}
-                  />
-              </Fragment>
-            )
-          }]}
-          />
+          items={[
+            {
+              key: 'footerLinks',
+              label: t('footerLinksHeader'),
+              children: (
+                <Fragment>
+                  <div className="AdminSettingsTab-collapseInfo">{t('footerLinksInfo')}</div>
+                  <FooterLinksSettings footerLinks={settings.footerLinks} onChange={handleFooterLinksChange} />
+                </Fragment>
+              )
+            }
+          ]}
+        />
         <Collapse
           className="AdminSettingsTab-collapse"
-          items={[{
-            key: 'homepageTags',
-            label: t('homepageTagsHeader'),
-            children: (
-              <Fragment>
-                <div className="AdminSettingsTab-collapseInfo">{t('homepageTagsInfo')}</div>
-                <HomepageTagsSettings
-                  tags={settings.homepageTags}
-                  onChange={handleHomepageTagsChange}
-                  />
-              </Fragment>
-            )
-          }]}
-          />
+          items={[
+            {
+              key: 'homepageTags',
+              label: t('homepageTagsHeader'),
+              children: (
+                <Fragment>
+                  <div className="AdminSettingsTab-collapseInfo">{t('homepageTagsInfo')}</div>
+                  <HomepageTagsSettings tags={settings.homepageTags} onChange={handleHomepageTagsChange} />
+                </Fragment>
+              )
+            }
+          ]}
+        />
         <Collapse
           className="AdminSettingsTab-collapse"
-          items={[{
-            key: 'homepageDocuments',
-            label: t('homepageDocumentsHeader'),
-            children: (
-              <Fragment>
-                <div className="AdminSettingsTab-collapseInfo">{t('homepageDocumentsInfo')}</div>
-                <HomepageDocumentsSettings
-                  documentIds={settings.homepageDocuments}
-                  onChange={handleHomepageDocumentsChange}
+          items={[
+            {
+              key: 'homepageDocuments',
+              label: t('homepageDocumentsHeader'),
+              children: (
+                <Fragment>
+                  <div className="AdminSettingsTab-collapseInfo">{t('homepageDocumentsInfo')}</div>
+                  <HomepageDocumentsSettings
+                    documentIds={settings.homepageDocuments}
+                    onChange={handleHomepageDocumentsChange}
                   />
-              </Fragment>
-            )
-          }]}
-          />
+                </Fragment>
+              )
+            }
+          ]}
+        />
         <Collapse
           className="AdminSettingsTab-collapse"
-          items={[{
-            key: 'homepagePresentation',
-            label: t('homepagePresentationHeader'),
-            children: (
-              <Fragment>
-                <div className="AdminSettingsTab-collapseInfo">{t('homepagePresentationInfo')}</div>
-                <HomepagePresentationSettings
-                  settings={settings.homepagePresentation}
-                  onChange={handleHomepagePresentationChange}
+          items={[
+            {
+              key: 'homepagePresentation',
+              label: t('homepagePresentationHeader'),
+              children: (
+                <Fragment>
+                  <div className="AdminSettingsTab-collapseInfo">{t('homepagePresentationInfo')}</div>
+                  <HomepagePresentationSettings
+                    settings={settings.homepagePresentation}
+                    onChange={handleHomepagePresentationChange}
                   />
-              </Fragment>
-            )
-          }]}
-          />
+                </Fragment>
+              )
+            }
+          ]}
+        />
         <Collapse
           className="AdminSettingsTab-collapse"
-          items={[{
-            key: 'homepageTrustLogos',
-            label: t('homepageTrustLogosHeader'),
-            children: (
-              <Fragment>
-                <div className="AdminSettingsTab-collapseInfo">{t('homepageTrustLogosInfo')}</div>
-                <HomepageTrustLogosSettings
-                  settings={settings.homepageTrustLogos}
-                  onChange={handleHomepageTrustLogosChange}
+          items={[
+            {
+              key: 'homepageTrustLogos',
+              label: t('homepageTrustLogosHeader'),
+              children: (
+                <Fragment>
+                  <div className="AdminSettingsTab-collapseInfo">{t('homepageTrustLogosInfo')}</div>
+                  <HomepageTrustLogosSettings
+                    settings={settings.homepageTrustLogos}
+                    onChange={handleHomepageTrustLogosChange}
                   />
-              </Fragment>
-            )
-          }]}
-          />
+                </Fragment>
+              )
+            }
+          ]}
+        />
         <Collapse
           className="AdminSettingsTab-collapse"
-          items={[{
-            key: 'dashboardHelpLinks',
-            label: t('dashboardHelpLinksHeader'),
-            children: (
-              <Fragment>
-                <div className="AdminSettingsTab-collapseInfo">{t('dashboardHelpLinksInfo')}</div>
-                <Tabs
-                  type="line"
-                  size="small"
-                  items={Object.values(DASHBOARD_TAB_KEY).map(tabKey => ({
-                    key: tabKey,
-                    label: t(`common:dashboardTab_${tabKey}`),
-                    children: (
-                      <div className="AdminSettingsTab-collapseTabPane">
-                        <DashboardHelpLinksSettings
-                          settings={settings.dashboardHelpLinks?.[tabKey]}
-                          onChange={value => handleDashboardHelpLinksChange(tabKey, value)}
+          items={[
+            {
+              key: 'dashboardHelpLinks',
+              label: t('dashboardHelpLinksHeader'),
+              children: (
+                <Fragment>
+                  <div className="AdminSettingsTab-collapseInfo">{t('dashboardHelpLinksInfo')}</div>
+                  <Tabs
+                    type="line"
+                    size="small"
+                    items={Object.values(DASHBOARD_TAB_KEY).map(tabKey => ({
+                      key: tabKey,
+                      label: t(`common:dashboardTab_${tabKey}`),
+                      children: (
+                        <div className="AdminSettingsTab-collapseTabPane">
+                          <DashboardHelpLinksSettings
+                            settings={settings.dashboardHelpLinks?.[tabKey]}
+                            onChange={value => handleDashboardHelpLinksChange(tabKey, value)}
                           />
-                      </div>
-                    )
-                  }))}
+                        </div>
+                      )
+                    }))}
                   />
-              </Fragment>
-            )
-          }]}
-          />
+                </Fragment>
+              )
+            }
+          ]}
+        />
         <Collapse
           className="AdminSettingsTab-collapse"
-          items={[{
-            key: 'templateDocument',
-            label: t('templateDocumentHeader'),
-            children: (
-              <Fragment>
-                <div className="AdminSettingsTab-collapseInfo">{t('templateDocumentInfo')}</div>
-                <div className="AdminSettingsTab-templateDocument" >
-                  <DocumentSelector
-                    documentId={settings.templateDocument?.documentId}
-                    onChange={handleTemplateDocumentChange}
+          items={[
+            {
+              key: 'templateDocument',
+              label: t('templateDocumentHeader'),
+              children: (
+                <Fragment>
+                  <div className="AdminSettingsTab-collapseInfo">{t('templateDocumentInfo')}</div>
+                  <div className="AdminSettingsTab-templateDocument">
+                    <DocumentSelector
+                      documentId={settings.templateDocument?.documentId}
+                      onChange={handleTemplateDocumentChange}
                     />
-                </div>
-              </Fragment>
-            )
-          }]}
-          />
+                  </div>
+                </Fragment>
+              )
+            }
+          ]}
+        />
         <Collapse
           className="AdminSettingsTab-collapse"
-          items={[{
-            key: 'plugisHelpTexts',
-            label: t('pluginsHelpTextsHeader'),
-            children: (
-              <Fragment>
-                <div className="AdminSettingsTab-collapseInfo">{t('pluginsHelpTextsInfo')}</div>
-                <Tabs
-                  type="line"
-                  size="small"
-                  items={pluginRegistry.getAllRegisteredPlugins().map(plugin => ({
-                    key: plugin.name,
-                    label: plugin.info.getDisplayName(t),
-                    children: (
-                      <div className="AdminSettingsTab-collapseTabPane">
-                        <MarkdownSettingInSupportedLanguages
-                          settingValue={settings.pluginsHelpTexts?.[plugin.name]}
-                          onChange={value => handlePluginHelpTextChange(plugin.name, value)}
+          items={[
+            {
+              key: 'plugisHelpTexts',
+              label: t('pluginsHelpTextsHeader'),
+              children: (
+                <Fragment>
+                  <div className="AdminSettingsTab-collapseInfo">{t('pluginsHelpTextsInfo')}</div>
+                  <Tabs
+                    type="line"
+                    size="small"
+                    items={pluginRegistry.getAllRegisteredPlugins().map(plugin => ({
+                      key: plugin.name,
+                      label: plugin.info.getDisplayName(t),
+                      children: (
+                        <div className="AdminSettingsTab-collapseTabPane">
+                          <MarkdownSettingInSupportedLanguages
+                            settingValue={settings.pluginsHelpTexts?.[plugin.name]}
+                            onChange={value => handlePluginHelpTextChange(plugin.name, value)}
                           />
-                      </div>
-                    )
-                  }))}
+                        </div>
+                      )
+                    }))}
                   />
-              </Fragment>
-            )
-          }]}
-          />
+                </Fragment>
+              )
+            }
+          ]}
+        />
         <Collapse
           className="AdminSettingsTab-collapse"
-          items={[{
-            key: 'license',
-            label: t('licenseHeader'),
-            children: (
-              <Fragment>
-                <div className="AdminSettingsTab-collapseInfo">{t('licenseInfo')}</div>
-                <LicenseSettings license={settings.license} onChange={handleLicenseChange} />
-              </Fragment>
-            )
-          }]}
-          />
+          items={[
+            {
+              key: 'license',
+              label: t('licenseHeader'),
+              children: (
+                <Fragment>
+                  <div className="AdminSettingsTab-collapseInfo">{t('licenseInfo')}</div>
+                  <LicenseSettings license={settings.license} onChange={handleLicenseChange} />
+                </Fragment>
+              )
+            }
+          ]}
+        />
         <Button
           type="primary"
           loading={isSaving}
           onClick={handleSaveButtonClick}
           className="AdminSettingsTab-saveButton"
           disabled={isLoading || !isDirty}
-          >
+        >
           {t('common:save')}
         </Button>
       </Spin>

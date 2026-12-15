@@ -43,10 +43,7 @@ class ComparisonController {
   }
 
   registerPages(router) {
-    router.get(
-      '/comparison/:documentId',
-      (req, res) => this.handleGetRevisionComparisonPage(req, res)
-    );
+    router.get('/comparison/:documentId', (req, res) => this.handleGetRevisionComparisonPage(req, res));
   }
 }
 

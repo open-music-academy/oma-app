@@ -104,17 +104,15 @@ describe('media-slideshow-info', () => {
             type: CHAPTER_TYPE.image,
             image: {
               sourceUrl: '',
-              copyrightNotice: 'This [hyperlink](cdn://media-library/my-file-2.pdf) and [another one](https://google.com)'
+              copyrightNotice:
+                'This [hyperlink](cdn://media-library/my-file-2.pdf) and [another one](https://google.com)'
             },
             text: ''
           }
         ]
       };
       result = sut.getCdnResources(content);
-      expect(result).toStrictEqual([
-        'cdn://media-library/my-file-1.pdf',
-        'cdn://media-library/my-file-2.pdf'
-      ]);
+      expect(result).toStrictEqual(['cdn://media-library/my-file-1.pdf', 'cdn://media-library/my-file-2.pdf']);
     });
 
     it('returns CDN resources from chapter text', () => {
@@ -133,9 +131,7 @@ describe('media-slideshow-info', () => {
         ]
       };
       result = sut.getCdnResources(content);
-      expect(result).toStrictEqual([
-        'cdn://media-library/my-file-1.pdf'
-      ]);
+      expect(result).toStrictEqual(['cdn://media-library/my-file-1.pdf']);
     });
 
     it('returns empty list for a YouTube resource', () => {
@@ -211,10 +207,7 @@ describe('media-slideshow-info', () => {
         ]
       };
       result = sut.getCdnResources(content);
-      expect(result).toEqual([
-        'cdn://media-library/some-video-1.mp4',
-        'cdn://media-library/some-video-2.mp4'
-      ]);
+      expect(result).toEqual(['cdn://media-library/some-video-1.mp4', 'cdn://media-library/some-video-2.mp4']);
     });
 
     it('returns a list with the url for an internal room-media resource', () => {
@@ -233,10 +226,7 @@ describe('media-slideshow-info', () => {
         ]
       };
       result = sut.getCdnResources(content);
-      expect(result).toEqual([
-        'cdn://room-media/12345/some-video-1.mp4',
-        'cdn://room-media/12345/some-video-2.mp4'
-      ]);
+      expect(result).toEqual(['cdn://room-media/12345/some-video-1.mp4', 'cdn://room-media/12345/some-video-2.mp4']);
     });
   });
 });

@@ -2,12 +2,7 @@ import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 
-function DragAndDropContainer({
-  items,
-  droppableId,
-  onItemMove
-}) {
-
+function DragAndDropContainer({ items, droppableId, onItemMove }) {
   const [isDragging, setIsDragging] = useState(false);
 
   const handleDragStart = () => {
@@ -18,7 +13,7 @@ function DragAndDropContainer({
     setIsDragging(false);
     const fromIndex = source?.index;
     const toIndex = destination?.index;
-    if (!!source && !!destination && fromIndex !== toIndex && toIndex >= 0 && toIndex <= (items.length - 1)) {
+    if (!!source && !!destination && fromIndex !== toIndex && toIndex >= 0 && toIndex <= items.length - 1) {
       await onItemMove(fromIndex, toIndex);
     }
   };
@@ -39,7 +34,7 @@ function DragAndDropContainer({
                       userSelect: draggableState.isDragging ? 'none' : null,
                       ...draggableProvided.draggableProps.style
                     }}
-                    >
+                  >
                     {item.render({
                       dragHandleProps: draggableProvided.dragHandleProps,
                       isDragged: draggableState.isDragging,
@@ -59,10 +54,12 @@ function DragAndDropContainer({
 
 DragAndDropContainer.propTypes = {
   droppableId: PropTypes.string.isRequired,
-  items: PropTypes.arrayOf(PropTypes.shape({
-    key: PropTypes.string.isRequired,
-    render: PropTypes.func.isRequired
-  })).isRequired,
+  items: PropTypes.arrayOf(
+    PropTypes.shape({
+      key: PropTypes.string.isRequired,
+      render: PropTypes.func.isRequired
+    })
+  ).isRequired,
   onItemMove: PropTypes.func
 };
 

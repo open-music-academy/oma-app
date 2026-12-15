@@ -7,15 +7,30 @@ import { useIsMounted } from '../../ui/hooks.js';
 import { applyMeasuresPerLine } from './mei-layout-utils.js';
 import HttpClient from '../../api-clients/http-client.js';
 import { useService } from '../../components/container-context.js';
-import { applyVoiceStyling, buildNoteOpacitiesById, buildVoiceKeyByNoteId, collapseLongSilences, countNotes, findVoiceHiddenElementIds, sanitizeNotationSvg } from './mei-voice-utils.js';
-import { DEFAULT_HIGHLIGHT_COLOR_VALUE, DEFAULT_MEASURES_PER_LINE_VALUE, DEFAULT_SPACING_SYSTEM_VALUE, DEFAULT_VOICE_VOLUME_VALUE, MAX_NOTE_COUNT_FOR_DISPLAY, MAX_SILENCE_MS } from './constants.js';
+import {
+  applyVoiceStyling,
+  buildNoteOpacitiesById,
+  buildVoiceKeyByNoteId,
+  collapseLongSilences,
+  countNotes,
+  findVoiceHiddenElementIds,
+  sanitizeNotationSvg
+} from './mei-voice-utils.js';
+import {
+  DEFAULT_HIGHLIGHT_COLOR_VALUE,
+  DEFAULT_MEASURES_PER_LINE_VALUE,
+  DEFAULT_SPACING_SYSTEM_VALUE,
+  DEFAULT_VOICE_VOLUME_VALUE,
+  MAX_NOTE_COUNT_FOR_DISPLAY,
+  MAX_SILENCE_MS
+} from './constants.js';
 
 // Verovio reports the specific reason a file failed to load (e.g. "No <body> element found in
 // the MEI data") only via console.error/console.warn, not via a return value or thrown error.
 // Capturing those messages lets the UI show that specific reason instead of a generic
 // "not a valid MEI file" message, which is misleading for files that are well-formed XML/MEI but
 // simply contain no notation (e.g. metadata-only exports).
-/* eslint-disable no-console */
+// biome-ignore-start lint/suspicious/noConsole: carried over from an eslint-disable comment
 function captureVerovioMessages(callback) {
   const messages = [];
   const originalError = console.error;
@@ -28,24 +43,37 @@ function captureVerovioMessages(callback) {
     console.error = originalError;
     console.warn = originalWarn;
   }
-  /* eslint-enable no-console */
+  // biome-ignore-end lint/suspicious/noConsole: carried over from an eslint-disable comment
 }
 
 let verovioToolkitPromise = null;
 
 function loadVerovioToolkit() {
-  verovioToolkitPromise ??= Promise.all([
-    import('verovio/wasm'),
-    import('verovio/esm')
-  ]).then(async ([{ default: createVerovioModule }, { VerovioToolkit }]) => {
-    const verovioModule = await createVerovioModule();
-    return new VerovioToolkit(verovioModule);
-  });
+  verovioToolkitPromise ??= Promise.all([import('verovio/wasm'), import('verovio/esm')]).then(
+    async ([{ default: createVerovioModule }, { VerovioToolkit }]) => {
+      const verovioModule = await createVerovioModule();
+      return new VerovioToolkit(verovioModule);
+    }
+  );
 
   return verovioToolkitPromise;
 }
 
-function MeiDocument({ url, withCredentials, zoom, width, spacingSystem, measuresPerLine, soundEnabled, playbackEnabled, tempo, removeSilence, voiceVolumes, highlightColor, hiddenVoices }) {
+function MeiDocument({
+  url,
+  withCredentials,
+  zoom,
+  width,
+  spacingSystem,
+  measuresPerLine,
+  soundEnabled,
+  playbackEnabled,
+  tempo,
+  removeSilence,
+  voiceVolumes,
+  highlightColor,
+  hiddenVoices
+}) {
   const divRef = useRef(null);
   const isMounted = useIsMounted();
   const lastLoadedUrl = useRef(null);
@@ -136,7 +164,7 @@ function MeiDocument({ url, withCredentials, zoom, width, spacingSystem, measure
         toolkit.setOptions({
           scale,
           adjustPageHeight: true,
-          pageWidth: Math.floor(containerWidth * 100 / scale),
+          pageWidth: Math.floor((containerWidth * 100) / scale),
           pageHeight: 60000,
           spacingSystem,
           breaks: measuresPerLine > 0 ? 'encoded' : 'auto',
@@ -149,9 +177,7 @@ function MeiDocument({ url, withCredentials, zoom, width, spacingSystem, measure
             if (isStale || !isMounted.current) {
               return;
             }
-            // eslint-disable-next-line require-atomic-updates
             lastRawMeiData.current = res.data;
-            // eslint-disable-next-line require-atomic-updates
             lastLoadedUrl.current = url;
           }
 
@@ -168,7 +194,6 @@ function MeiDocument({ url, withCredentials, zoom, width, spacingSystem, measure
           if (!isLoaded) {
             throw new Error(messages.join(' ') || 'Verovio could not load the given file as MEI data');
           }
-          // eslint-disable-next-line require-atomic-updates
           lastLoadedMeasuresPerLine.current = measuresPerLine;
         } else {
           toolkit.redoLayout();
@@ -231,11 +256,8 @@ function MeiDocument({ url, withCredentials, zoom, width, spacingSystem, measure
         setHasError(false);
         setErrorDetails('');
       } catch (error) {
-        // eslint-disable-next-line require-atomic-updates
         lastLoadedUrl.current = null;
-        // eslint-disable-next-line require-atomic-updates
         lastRawMeiData.current = null;
-        // eslint-disable-next-line require-atomic-updates
         lastLoadedMeasuresPerLine.current = null;
         if (!isStale && isMounted.current) {
           setHasError(true);
@@ -255,7 +277,24 @@ function MeiDocument({ url, withCredentials, zoom, width, spacingSystem, measure
     return () => {
       isStale = true;
     };
-  }, [url, withCredentials, zoom, width, spacingSystem, measuresPerLine, soundEnabled, playbackEnabled, tempo, removeSilence, voiceVolumes, highlightColor, hiddenVoices, httpClient, isMounted, t]);
+  }, [
+    url,
+    withCredentials,
+    zoom,
+    width,
+    spacingSystem,
+    measuresPerLine,
+    soundEnabled,
+    playbackEnabled,
+    tempo,
+    removeSilence,
+    voiceVolumes,
+    highlightColor,
+    hiddenVoices,
+    httpClient,
+    isMounted,
+    t
+  ]);
 
   return (
     <div className="EP_Musikisum_MeiStudio_Document">
@@ -267,7 +306,7 @@ function MeiDocument({ url, withCredentials, zoom, width, spacingSystem, measure
           message={t('resizeHint')}
           onClose={() => setShowResizeHint(false)}
           className="EP_Musikisum_MeiStudio_Document-resizeHint"
-          />
+        />
       )}
       {!!isLoading && (
         <div className="EP_Musikisum_MeiStudio_Document-spinner">
@@ -277,9 +316,7 @@ function MeiDocument({ url, withCredentials, zoom, width, spacingSystem, measure
       {!!hasError && (
         <div className="EP_Musikisum_MeiStudio_Document-error">
           <div>{t('renderError')}</div>
-          {!!errorDetails && (
-            <div className="EP_Musikisum_MeiStudio_Document-errorDetails">{errorDetails}</div>
-          )}
+          {!!errorDetails && <div className="EP_Musikisum_MeiStudio_Document-errorDetails">{errorDetails}</div>}
         </div>
       )}
       <div ref={divRef} />

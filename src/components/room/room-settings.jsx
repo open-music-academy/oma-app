@@ -70,7 +70,13 @@ export default function RoomSettings({ room, onChange }) {
 
   const handleRoomMetadataFormSubmitted = async ({ name, slug, isCollaborative, shortDescription }) => {
     try {
-      const response = await roomApiClient.updateRoomMetadata({ roomId: room._id, name, slug, isCollaborative, shortDescription });
+      const response = await roomApiClient.updateRoomMetadata({
+        roomId: room._id,
+        name,
+        slug,
+        isCollaborative,
+        shortDescription
+      });
 
       onChange(response.room);
       setIsRoomMetadataUpdateButtonDisabled(true);
@@ -85,7 +91,7 @@ export default function RoomSettings({ room, onChange }) {
   };
 
   return (
-    <div className="RoomSettings" >
+    <div className="RoomSettings">
       <div className="RoomSettings-headline">{t('contentHeadline')}</div>
       <section className="RoomSettings-section">
         <Form
@@ -94,16 +100,12 @@ export default function RoomSettings({ room, onChange }) {
           name="room-content-form"
           onFinish={handleRoomContentFormSubmitted}
           onFieldsChange={handleRoomContentFormFieldsChanged}
-          >
+        >
           <FormItem label={t('overview')} name="overview" initialValue={room.overview}>
             <MarkdownInput preview />
           </FormItem>
         </Form>
-        <Button
-          type="primary"
-          disabled={isRoomContentUpdateButtonDisabled}
-          onClick={handleUpdateRoomContentClick}
-          >
+        <Button type="primary" disabled={isRoomContentUpdateButtonDisabled} onClick={handleUpdateRoomContentClick}>
           {t('common:update')}
         </Button>
       </section>
@@ -115,12 +117,8 @@ export default function RoomSettings({ room, onChange }) {
           formRef={metadataFormRef}
           onSubmit={handleRoomMetadataFormSubmitted}
           onFieldsChange={handleRoomMetadataFormFieldsChanged}
-          />
-        <Button
-          type="primary"
-          disabled={isRoomMetadataUpdateButtonDisabled}
-          onClick={handleUpdateRoomMetadataClick}
-          >
+        />
+        <Button type="primary" disabled={isRoomMetadataUpdateButtonDisabled} onClick={handleUpdateRoomMetadataClick}>
           {t('common:update')}
         </Button>
       </section>
@@ -137,7 +135,7 @@ export default function RoomSettings({ room, onChange }) {
             }
           }
         ]}
-        />
+      />
     </div>
   );
 }

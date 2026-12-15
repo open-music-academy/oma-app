@@ -4,9 +4,8 @@ import { useTranslation } from 'react-i18next';
 import Markdown from '../../../components/markdown.jsx';
 
 export default function Three({ toneName }) {
-
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
-  
+
   const de = `***Das ${toneName[0]}''' liegt in der dreigestrichenen Oktave (${toneName[0]}³).***
 
 # Die dreigestrichene Oktave
@@ -84,9 +83,11 @@ For the following instruments, notes in the 6th octave are unplayable or used in
 `;
 
   return (
-    <Markdown className='instrumentDescription' renderAnchors>{t('language') === 'de' ? de : en}</Markdown>
+    <Markdown className="instrumentDescription" renderAnchors>
+      {t('language') === 'de' ? de : en}
+    </Markdown>
   );
-};
+}
 
 Three.propTypes = {
   toneName: PropTypes.string

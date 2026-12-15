@@ -43,9 +43,7 @@ describe('pdf-viewer-info', () => {
         sourceUrl: null,
         caption: 'This [hyperlink](cdn://room-media/12345/my-file.pdf) and [another one](https://google.com)'
       });
-      expect(result).toEqual([
-        'cdn://room-media/12345/my-file.pdf'
-      ]);
+      expect(result).toEqual(['cdn://room-media/12345/my-file.pdf']);
     });
 
     it('returns empty list for an internal resource without url', () => {

@@ -3,7 +3,12 @@ import React, { useMemo } from 'react';
 import Markdown from '../../components/markdown.jsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import { HORIZONTAL_ALIGNMENT, VERTICAL_ALIGNMENT } from '../../domain/constants.js';
-import { calculateEvenColumnWidthsInPercent, CELL_TYPE, COLUMN_DISTRIBUTION, createTableCellsInRows } from './table-utils.js';
+import {
+  calculateEvenColumnWidthsInPercent,
+  CELL_TYPE,
+  COLUMN_DISTRIBUTION,
+  createTableCellsInRows
+} from './table-utils.js';
 
 function TableDisplay({ content }) {
   const { rowCount, columnCount, cells, columnDistribution, width } = content;
@@ -49,9 +54,7 @@ function TableDisplay({ content }) {
       })
     };
 
-    const children = cell.text
-      ? <Markdown>{cell.text}</Markdown>
-      : <span>&nbsp;</span>;
+    const children = cell.text ? <Markdown>{cell.text}</Markdown> : <span>&nbsp;</span>;
 
     switch (cell.cellType) {
       case CELL_TYPE.header:
@@ -66,14 +69,10 @@ function TableDisplay({ content }) {
   return (
     <div className="TableDisplay">
       <table className={`TableDisplay-table u-width-${width || 100}`}>
-        {!!columnWidths && columnWidths.map((value, index) => (
-          <colgroup key={index.toString()} width={`${value}%`} />
-        ))}
+        {!!columnWidths && columnWidths.map((value, index) => <colgroup key={index.toString()} width={`${value}%`} />)}
         <tbody>
           {rows.map((row, index) => (
-            <tr key={index.toString()}>
-              {row.map(renderCell)}
-            </tr>
+            <tr key={index.toString()}>{row.map(renderCell)}</tr>
           ))}
         </tbody>
       </table>

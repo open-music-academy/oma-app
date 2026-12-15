@@ -132,9 +132,13 @@ function Card({ elem, mediaNumber, onClick, isSelected }) {
     }
     return (
       <Popover
-        content={<div className="MusicMapping-card-copyrightPopover"><Markdown inline>{copyrightNotice}</Markdown></div>}
+        content={
+          <div className="MusicMapping-card-copyrightPopover">
+            <Markdown inline>{copyrightNotice}</Markdown>
+          </div>
+        }
         trigger="click"
-        >
+      >
         <button type="button" className="MusicMapping-card-infoBtn" onClick={stopPropagation}>
           <InfoCircleOutlined />
         </button>
@@ -146,11 +150,7 @@ function Card({ elem, mediaNumber, onClick, isSelected }) {
     <div id={cardId} className={cardClassName} style={cardStyle} onClick={onClick} {...ariaProps}>
       <div className="MusicMapping-card-content" style={contentStyle}>
         <div className="MusicMapping-card-mediaWrapper">
-          {!!mediaNumber && (
-            <div className="MusicMapping-card-mediaPreview">
-              Audio {mediaNumber}
-            </div>
-          )}
+          {!!mediaNumber && <div className="MusicMapping-card-mediaPreview">Audio {mediaNumber}</div>}
           {renderInfoButton()}
         </div>
         <div className="MusicMapping-card-controls" onClick={stopPropagation}>
@@ -163,7 +163,7 @@ function Card({ elem, mediaNumber, onClick, isSelected }) {
               allowLoop={false}
               allowPlaybackRate={false}
               canDownload={allowDownload}
-              />
+            />
           )}
         </div>
         {text !== '' ? <p style={{ margin: '0.5rem 0 0 0' }}>{text}</p> : null}
@@ -176,7 +176,11 @@ function Card({ elem, mediaNumber, onClick, isSelected }) {
     <div id={cardId} className={cardClassName} style={cardStyle} onClick={onClick} {...ariaProps}>
       <div className="MusicMapping-card-content" style={contentStyle}>
         <div className="MusicMapping-card-mediaWrapper">
-          {text !== '' ? <div ref={textWrapperRef} style={textWrapperStyle}>{text}</div> : null}
+          {text !== '' ? (
+            <div ref={textWrapperRef} style={textWrapperStyle}>
+              {text}
+            </div>
+          ) : null}
           {isTextOverflowing ? renderEnlargeButton() : null}
         </div>
       </div>
@@ -188,10 +192,8 @@ function Card({ elem, mediaNumber, onClick, isSelected }) {
         centered
         width={600}
         className="MusicMapping-previewModal"
-        >
-        <div style={{ maxHeight: '85vh', overflow: 'auto', paddingRight: '1.5rem' }}>
-          {text}
-        </div>
+      >
+        <div style={{ maxHeight: '85vh', overflow: 'auto', paddingRight: '1.5rem' }}>{text}</div>
       </Modal>
     </div>
   );
@@ -204,7 +206,7 @@ function Card({ elem, mediaNumber, onClick, isSelected }) {
             src={accessibleUrl}
             alt={text || ''}
             style={{ maxWidth: '100%', maxHeight: '200px', objectFit: 'contain', display: 'block', margin: '0 auto' }}
-            />
+          />
           {renderEnlargeButton()}
           {renderInfoButton()}
         </div>
@@ -218,18 +220,20 @@ function Card({ elem, mediaNumber, onClick, isSelected }) {
         centered
         width="auto"
         className="MusicMapping-previewModal"
-        >
-        <img
-          src={accessibleUrl}
-          alt={text || ''}
-          className="MusicMapping-previewModal-image"
-          />
+      >
+        <img src={accessibleUrl} alt={text || ''} className="MusicMapping-previewModal-image" />
       </Modal>
     </div>
   );
 
   const renderVideoCard = () => (
-    <div id={cardId} className={`${cardClassName} MusicMapping-card--video`} style={cardStyle} onClick={onClick} {...ariaProps}>
+    <div
+      id={cardId}
+      className={`${cardClassName} MusicMapping-card--video`}
+      style={cardStyle}
+      onClick={onClick}
+      {...ariaProps}
+    >
       <div className="MusicMapping-card-content" style={contentStyle}>
         <div className="MusicMapping-card-mediaWrapper" onClick={stopPropagation}>
           {!!accessibleUrl && !previewVisible && (
@@ -242,7 +246,7 @@ function Card({ elem, mediaNumber, onClick, isSelected }) {
               allowPlaybackRate={false}
               allowFullscreen={false}
               canDownload={allowDownload}
-              />
+            />
           )}
           {renderEnlargeButton()}
           {renderInfoButton()}
@@ -258,7 +262,7 @@ function Card({ elem, mediaNumber, onClick, isSelected }) {
         destroyOnClose
         width="80vw"
         className="MusicMapping-previewModal MusicMapping-previewModal--video"
-        >
+      >
         {!!accessibleUrl && !!previewVisible && (
           <MediaPlayer
             sourceUrl={accessibleUrl}
@@ -269,14 +273,20 @@ function Card({ elem, mediaNumber, onClick, isSelected }) {
             allowPlaybackRate={false}
             allowFullscreen
             canDownload={allowDownload}
-            />
+          />
         )}
       </Modal>
     </div>
   );
 
   const renderAbcCard = () => (
-    <div id={cardId} className={`${cardClassName} MusicMapping-card--abc`} style={cardStyle} onClick={onClick} {...ariaProps}>
+    <div
+      id={cardId}
+      className={`${cardClassName} MusicMapping-card--abc`}
+      style={cardStyle}
+      onClick={onClick}
+      {...ariaProps}
+    >
       <div className="MusicMapping-card-content" style={contentStyle}>
         <div onClick={stopPropagation}>
           {!!abcCode && <AbcNotation abcCode={abcCode} onRender={setAbcRenderResult} />}

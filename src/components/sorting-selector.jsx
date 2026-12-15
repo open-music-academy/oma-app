@@ -58,11 +58,13 @@ function SortingSelector({ sorting, options, size, onChange }) {
 
 SortingSelector.propTypes = {
   onChange: PropTypes.func.isRequired,
-  options: PropTypes.arrayOf(PropTypes.shape({
-    appliedLabel: PropTypes.string,
-    label: PropTypes.string.isRequired,
-    value: PropTypes.string.isRequired
-  })).isRequired,
+  options: PropTypes.arrayOf(
+    PropTypes.shape({
+      appliedLabel: PropTypes.string,
+      label: PropTypes.string.isRequired,
+      value: PropTypes.string.isRequired
+    })
+  ).isRequired,
   size: PropTypes.oneOf(['small', 'middle', 'large']),
   sorting: PropTypes.shape({
     value: PropTypes.string.isRequired,

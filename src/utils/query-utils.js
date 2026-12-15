@@ -28,9 +28,9 @@ export function createTextSearchQuery(searchExpression, key) {
 
   const queryConditions = positiveTokens.size
     ? [
-      ...[...positiveTokens].map(token => ({ [key]: createTokenSearchRegex(token) })),
-      ...[...negativeTokens].map(token => ({ [key]: { $not: createTokenSearchRegex(token) } }))
-    ]
+        ...[...positiveTokens].map(token => ({ [key]: createTokenSearchRegex(token) })),
+        ...[...negativeTokens].map(token => ({ [key]: { $not: createTokenSearchRegex(token) } }))
+      ]
     : [];
 
   const query = combineQueryConditions('$and', queryConditions, true);
@@ -57,21 +57,23 @@ export function createTagsPipelineQuery(searchString = '', tagsKey = 'tags') {
       { $unwind: `$${tagsKey}` },
       { $match: { [tagsKey]: { $regex: `.*${escapeStringRegexp(searchString)}.*`, $options: 'i' } } },
       { $group: { _id: null, uniqueTags: { $push: `$${tagsKey}` } } },
-      { $project: {
-        _id: 0,
-        uniqueTags: {
-          $reduce: {
-            input: '$uniqueTags',
-            initialValue: [],
-            in: {
-              $let: {
-                vars: { elem: { $concatArrays: [['$$this'], '$$value'] } },
-                in: { $setUnion: '$$elem' }
+      {
+        $project: {
+          _id: 0,
+          uniqueTags: {
+            $reduce: {
+              input: '$uniqueTags',
+              initialValue: [],
+              in: {
+                $let: {
+                  vars: { elem: { $concatArrays: [['$$this'], '$$value'] } },
+                  in: { $setUnion: '$$elem' }
+                }
               }
             }
           }
         }
-      } }
+      }
     ]
   };
 }

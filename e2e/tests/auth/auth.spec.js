@@ -171,7 +171,10 @@ test.describe('User administration', () => {
     const row = page.getByRole('row').filter({ hasText: user.email });
     await expect(row).toBeVisible();
     await row.locator('.ant-select').first().click();
-    await page.locator('.ant-select-item-option').filter({ hasText: /^Editor$/ }).click();
+    await page
+      .locator('.ant-select-item-option')
+      .filter({ hasText: /^Editor$/ })
+      .click();
     await expect.poll(async () => (await findUserRecord(user._id)).role).toBe('editor');
 
     const userContext = await browser.newContext();

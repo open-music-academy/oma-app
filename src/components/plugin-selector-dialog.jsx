@@ -15,10 +15,12 @@ function isPluginInGroup(plugin, groupKey) {
 }
 
 function groupPlugins(plugins) {
-  return Object.values(PLUGIN_GROUP).map(groupKey => ({
-    key: groupKey,
-    plugins: plugins.filter(plugin => isPluginInGroup(plugin, groupKey))
-  })).filter(group => !!group.plugins.length);
+  return Object.values(PLUGIN_GROUP)
+    .map(groupKey => ({
+      key: groupKey,
+      plugins: plugins.filter(plugin => isPluginInGroup(plugin, groupKey))
+    }))
+    .filter(group => !!group.plugins.length);
 }
 
 function PluginSelectorDialog({ isOpen, onSelect, onCancel, onPasteFromClipboard }) {
@@ -67,7 +69,7 @@ function PluginSelectorDialog({ isOpen, onSelect, onCancel, onPasteFromClipboard
           items={gridSelectorItems}
           selectedItemKey={selectedPluginType}
           onSelectionChange={handleSelectionChange}
-          />
+        />
       )
     };
   });
@@ -79,21 +81,13 @@ function PluginSelectorDialog({ isOpen, onSelect, onCancel, onPasteFromClipboard
           icon={<PasteFromClipboardIcon />}
           onClick={onPasteFromClipboard}
           className="PluginSelectorDialog-pasteButton"
-          >
+        >
           {t('common:pasteFromClipboard')}
         </Button>
       </div>
       <div className="PluginSelectorDialog-footerButtonGroup">
-        <Button
-          onClick={onCancel}
-          >
-          {t('common:cancel')}
-        </Button>
-        <Button
-          type="primary"
-          disabled={!selectedPluginType}
-          onClick={handleOk}
-          >
+        <Button onClick={onCancel}>{t('common:cancel')}</Button>
+        <Button type="primary" disabled={!selectedPluginType} onClick={handleOk}>
           {t('common:ok')}
         </Button>
       </div>
@@ -108,14 +102,9 @@ function PluginSelectorDialog({ isOpen, onSelect, onCancel, onPasteFromClipboard
       footer={renderFooter()}
       onCancel={onCancel}
       className="PluginSelectorDialog"
-      >
+    >
       <div className="u-modal-body">
-        <Collapse
-          accordion
-          items={collapseItems}
-          activeKey={activeGroupKey}
-          onChange={handleCollapseChange}
-          />
+        <Collapse accordion items={collapseItems} activeKey={activeGroupKey} onChange={handleCollapseChange} />
       </div>
     </Modal>
   );

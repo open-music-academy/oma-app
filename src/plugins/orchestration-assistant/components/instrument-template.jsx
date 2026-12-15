@@ -1,4 +1,3 @@
-/* eslint-disable react/jsx-indent */
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -7,7 +6,6 @@ import OrchestrationUtilities from '../orchestration-utilities.jsx';
 import { getContrastColor } from '../../../ui/color-helper.js';
 
 export default function InstrumentTemplate({ from, to, instrument, row }) {
-
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
   const [isVisible, setIsVisible] = useState(false);
 
@@ -15,33 +13,41 @@ export default function InstrumentTemplate({ from, to, instrument, row }) {
     setIsVisible(!isVisible);
   };
 
-  const [begin, end] = OrchestrationUtilities.calculateGridColumnsForInstruments(instrument.begin, instrument.end, from, to);
+  const [begin, end] = OrchestrationUtilities.calculateGridColumnsForInstruments(
+    instrument.begin,
+    instrument.end,
+    from,
+    to
+  );
   const bgColor = instrument.color;
   const color = getContrastColor(instrument.color);
   const calculation = `${begin}/${end}`;
 
   const gridElemStyle = {
-    gridColumn: calculation, 
-    gridRow: row, 
+    gridColumn: calculation,
+    gridRow: row,
     cursor: 'pointer',
     backgroundColor: bgColor,
     color
   };
 
   return (
-    <div key={instrument.id} className='instrument' style={gridElemStyle}>
-      <div className='instrument-beam' onClick={onInstrumentClick}>
+    <div key={instrument.id} className="instrument" style={gridElemStyle}>
+      <div className="instrument-beam" onClick={onInstrumentClick}>
         {t(instrument.name)}
       </div>
-      {isVisible
-        ? <Markdown className='instrumentDescription' renderAnchors>{instrument[t('language')]}</Markdown>
-        : null}
-    </div>);
+      {isVisible ? (
+        <Markdown className="instrumentDescription" renderAnchors>
+          {instrument[t('language')]}
+        </Markdown>
+      ) : null}
+    </div>
+  );
 }
 
 InstrumentTemplate.propTypes = {
   from: PropTypes.number,
-  to: PropTypes.number, 
+  to: PropTypes.number,
   instrument: PropTypes.object,
   row: PropTypes.number
 };

@@ -25,13 +25,11 @@ function HomepageTemplate({ children }) {
           </div>
           <div className="HomepageTemplate-aboveFoldContentWrapper">
             <div className="HomepageTemplate-aboveFoldContent">
-              <div className="HomepageTemplate-logo" >
+              <div className="HomepageTemplate-logo">
                 <SiteLogo inverted />
                 <div className="HomepageTemplate-subtitle">{t('homepageSubtitle')}</div>
               </div>
-              <div className="HomepageTemplate-children">
-                {children}
-              </div>
+              <div className="HomepageTemplate-children">{children}</div>
             </div>
           </div>
           <div className="HomepageTemplate-readMoreButton">

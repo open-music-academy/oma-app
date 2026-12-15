@@ -20,18 +20,12 @@ class AdminController {
   }
 
   registerPages(router) {
-    router.get(
-      '/admin',
-      needsPermission(permissions.MANAGE_SETUP),
-      (req, res) => this.handleGetAdminPage(req, res)
-    );
+    router.get('/admin', needsPermission(permissions.MANAGE_SETUP), (req, res) => this.handleGetAdminPage(req, res));
   }
 
   registerApi(router) {
-    router.get(
-      '/api/v1/admin/request-info',
-      needsPermission(permissions.MANAGE_SETUP),
-      (req, res) => this.handleGetRequestInfoRequest(req, res)
+    router.get('/api/v1/admin/request-info', needsPermission(permissions.MANAGE_SETUP), (req, res) =>
+      this.handleGetRequestInfoRequest(req, res)
     );
   }
 }

@@ -8,28 +8,20 @@ function MediaLibraryOptions({ option1, option2 }) {
 
   return (
     <div className="MediaLibraryOptions">
-      <div className="MediaLibraryOptions-column">
-        {option1}
-      </div>
+      <div className="MediaLibraryOptions-column">{option1}</div>
       {!!option2 && (
         <Fragment>
-          <div className="MediaLibraryOptions-divider MediaLibraryOptions-divider--vertical" >
+          <div className="MediaLibraryOptions-divider MediaLibraryOptions-divider--vertical">
             <div className="MediaLibraryOptions-dividerVerticalSegment" />
             {t('common:or')}
             <div className="MediaLibraryOptions-dividerVerticalSegment" />
           </div>
-          <div className="MediaLibraryOptions-divider MediaLibraryOptions-divider--horizontal" >
-            <Divider plain>
-              {t('common:or')}
-            </Divider>
+          <div className="MediaLibraryOptions-divider MediaLibraryOptions-divider--horizontal">
+            <Divider plain>{t('common:or')}</Divider>
           </div>
         </Fragment>
       )}
-      {!!option2 && (
-        <div className="MediaLibraryOptions-column">
-          {option2}
-        </div>
-      )}
+      {!!option2 && <div className="MediaLibraryOptions-column">{option2}</div>}
     </div>
   );
 }

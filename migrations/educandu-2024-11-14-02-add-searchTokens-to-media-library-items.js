@@ -26,7 +26,7 @@ export default class Educandu_2024_11_14_02_add_searchTokens_to_media_library_it
       {
         name: '_idx_searchTokens_',
         key: { searchTokens: 1 }
-      },
+      }
     ]);
 
     console.log(`Updated ${count} mediaLibraryItems`);

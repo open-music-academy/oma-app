@@ -4,15 +4,13 @@ export default class Educandu_2022_09_22_01_reset_allowedOpenContribution_on_pri
   }
 
   async up() {
-    await this.db.collection('documentRevisions').updateMany(
-      { roomId: { $ne: null } },
-      { $set: { allowedOpenContribution: 'metadataAndContent' } }
-    );
+    await this.db
+      .collection('documentRevisions')
+      .updateMany({ roomId: { $ne: null } }, { $set: { allowedOpenContribution: 'metadataAndContent' } });
 
-    await this.db.collection('documents').updateMany(
-      { roomId: { $ne: null } },
-      { $set: { allowedOpenContribution: 'metadataAndContent' } }
-    );
+    await this.db
+      .collection('documents')
+      .updateMany({ roomId: { $ne: null } }, { $set: { allowedOpenContribution: 'metadataAndContent' } });
   }
 
   down() {

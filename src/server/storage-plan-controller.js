@@ -21,9 +21,10 @@ class StoragePlanController {
 
   async handleGetStoragePlans(req, res) {
     const { includeAssignedUserCount } = req.query;
-    const storagePlans = includeAssignedUserCount === true.toString()
-      ? await this.storagePlanService.getAllStoragePlansWithAssignedUserCount()
-      : await this.storagePlanService.getAllStoragePlans();
+    const storagePlans =
+      includeAssignedUserCount === true.toString()
+        ? await this.storagePlanService.getAllStoragePlansWithAssignedUserCount()
+        : await this.storagePlanService.getAllStoragePlans();
     return res.send(storagePlans);
   }
 

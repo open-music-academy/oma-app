@@ -35,18 +35,21 @@ export class MinioContainer extends DockerContainer {
       },
       netHost,
       cmd,
-      onFirstRun: () => Promise.all([
-        ...initialBuckets.map(bucketName => ensureMinioBucketExists({
-          bucketName,
-          endPoint,
-          port,
-          useSSL,
-          region,
-          accessKey,
-          secretKey
-        })),
-        onFirstRun
-      ])
+      onFirstRun: () =>
+        Promise.all([
+          ...initialBuckets.map(bucketName =>
+            ensureMinioBucketExists({
+              bucketName,
+              endPoint,
+              port,
+              useSSL,
+              region,
+              accessKey,
+              secretKey
+            })
+          ),
+          onFirstRun
+        ])
     });
   }
 }

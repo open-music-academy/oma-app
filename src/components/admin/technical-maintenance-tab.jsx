@@ -54,7 +54,9 @@ function TechnicalMaintenanceTab() {
               </span>
               {t(`batchSectionInfo_${batchType}`)}
             </div>
-            <div className="TechnicalMaintenanceTab-sectionDescription">{t(`batchSectionDescription_${batchType}`)}</div>
+            <div className="TechnicalMaintenanceTab-sectionDescription">
+              {t(`batchSectionDescription_${batchType}`)}
+            </div>
             <div className="TechnicalMaintenanceTab-button">
               <Button onClick={() => handleStartBatchClick(batchType)} type="primary">
                 {t('start')}
@@ -62,7 +64,9 @@ function TechnicalMaintenanceTab() {
               {!!latestBatches[batchType] && (
                 <div className="TechnicalMaintenanceTab-buttonSubtext">
                   {t('lastExecution')}:&nbsp;
-                  <a href={routes.getBatchUrl(latestBatches[batchType]._id)}>{formatDate(latestBatches[batchType].createdOn)}</a>
+                  <a href={routes.getBatchUrl(latestBatches[batchType]._id)}>
+                    {formatDate(latestBatches[batchType].createdOn)}
+                  </a>
                 </div>
               )}
             </div>

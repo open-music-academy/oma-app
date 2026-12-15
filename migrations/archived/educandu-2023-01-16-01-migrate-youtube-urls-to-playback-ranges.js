@@ -431,9 +431,10 @@ const parseTimeInSeconds = timeText => {
   const minutes = Number.parseInt(minutesText, 10);
   const seconds = Number.parseInt(secondsText, 10);
 
-  const timeInSeconds = (Number.isInteger(hours) ? hours * 60 * 60 : 0)
-  + (Number.isInteger(minutes) ? minutes * 60 : 0)
-  + (Number.isInteger(seconds) ? seconds : 0);
+  const timeInSeconds =
+    (Number.isInteger(hours) ? hours * 60 * 60 : 0)
+    + (Number.isInteger(minutes) ? minutes * 60 : 0)
+    + (Number.isInteger(seconds) ? seconds : 0);
 
   return timeInSeconds;
 };
@@ -447,7 +448,11 @@ const tryGetYoutubeVideoInfo = url => {
     parsedUrl = null;
   }
 
-  if (parsedUrl?.origin === 'https://www.youtube.com' && parsedUrl?.pathname === '/watch' && parsedUrl?.searchParams.has('v')) {
+  if (
+    parsedUrl?.origin === 'https://www.youtube.com'
+    && parsedUrl?.pathname === '/watch'
+    && parsedUrl?.searchParams.has('v')
+  ) {
     const videoId = parsedUrl.searchParams.get('v');
     const startSecond = parseTimeInSeconds(parsedUrl.searchParams.get('start'));
     const endSecond = parseTimeInSeconds(parsedUrl.searchParams.get('end'));
@@ -491,7 +496,9 @@ const updateIfApplicable = (collectionName, docId, contentObject) => {
     durationInSeconds && youtubeVideoInfo.endSecond ? youtubeVideoInfo.endSecond / durationInSeconds : 1
   ];
 
-  console.log(`Updated ${collectionName}, _id '${docId}', sourceUrl '${originalUrl}', start ${youtubeVideoInfo.startSecond}, end ${youtubeVideoInfo.endSecond}, duration ${durationInSeconds} -> range '${JSON.stringify(contentObject.playbackRange)}'`);
+  console.log(
+    `Updated ${collectionName}, _id '${docId}', sourceUrl '${originalUrl}', start ${youtubeVideoInfo.startSecond}, end ${youtubeVideoInfo.endSecond}, duration ${durationInSeconds} -> range '${JSON.stringify(contentObject.playbackRange)}'`
+  );
   return true;
 };
 
@@ -501,7 +508,8 @@ export default class Educandu_2023_01_16_01_migrate_youtube_urls_to_playback_ran
   }
 
   async processCollection(collectionName) {
-    const targetedDocs = await this.db.collection(collectionName)
+    const targetedDocs = await this.db
+      .collection(collectionName)
       .find({ 'sections.type': { $in: ['audio', 'video', 'ear-training', 'matching-cards'] } })
       .toArray();
 
@@ -510,7 +518,8 @@ export default class Educandu_2023_01_16_01_migrate_youtube_urls_to_playback_ran
       let docWasUpdated = false;
 
       for (const section of doc.sections) {
-        const isTargetedSection = ['audio', 'video', 'ear-training', 'matching-cards'].includes(section.type) && !!section.content;
+        const isTargetedSection =
+          ['audio', 'video', 'ear-training', 'matching-cards'].includes(section.type) && !!section.content;
         if (isTargetedSection && updateIfApplicable(collectionName, doc._id, section.content)) {
           docWasUpdated = true;
         }
@@ -539,7 +548,9 @@ export default class Educandu_2023_01_16_01_migrate_youtube_urls_to_playback_ran
     const affectedDocumentsCount = await this.processCollection('documents');
     const affectedDocumentRevisionsCount = await this.processCollection('documentRevisions');
 
-    console.log(`Finished updating ${affectedDocumentsCount} documents and ${affectedDocumentRevisionsCount} documentRevisions.`);
+    console.log(
+      `Finished updating ${affectedDocumentsCount} documents and ${affectedDocumentRevisionsCount} documentRevisions.`
+    );
   }
 
   down() {

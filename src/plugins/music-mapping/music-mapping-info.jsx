@@ -73,10 +73,7 @@ class MusicMappingInfo {
       answers: joi.array().items(joi.string()).optional()
     });
 
-    const answerMappingSchema = joi.array().ordered(
-      joi.string().required(),
-      joi.string().allow('').required()
-    );
+    const answerMappingSchema = joi.array().ordered(joi.string().required(), joi.string().allow('').required());
 
     const schema = joi.object({
       elements: joi.array().items(elementSchema).required(),
@@ -93,7 +90,7 @@ class MusicMappingInfo {
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
 
-    const redactUrl = url => couldAccessUrlFromRoom(url, targetRoomId) ? url : '';
+    const redactUrl = url => (couldAccessUrlFromRoom(url, targetRoomId) ? url : '');
 
     redactedContent.elements = (redactedContent.elements ?? []).map(element => ({
       ...element,

@@ -1,6 +1,6 @@
 import colors from '../colors.js';
 
-const piccoloflute = { 
+const piccoloflute = {
   id: 'oap-default-piccoloflute',
   name: 'piccoloflute',
   begin: 30,
@@ -46,7 +46,6 @@ The piccolo is a woodwind instrument, commonly made of wood (or metal/composite)
 - Cl. Debussy, *Ibéria* (especially rehearsal 33, bars 1–6)  
 - D. Shostakovich, *Symphony No. 6*, 2nd movement  
 - I. Stravinsky, *Petrushka*, *Russian Dance*`
-
 };
 
 export default piccoloflute;

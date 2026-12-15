@@ -67,15 +67,21 @@ function ConnectExternalAccount() {
               {t('choicesDescription', { appName: appNameCompound })}
             </div>
             <div className="ConnectExternalAccountPage-choices">
-              <Button type="primary" size="large" block onClick={handleLoginChoiceClick}>{t('choicesLogin')}</Button>
-              <Button type="primary" size="large" block onClick={handleRegisterChoiceClick}>{t('choicesRegister')}</Button>
-              <Button size="large" block onClick={handleAbortChoiceClick}>{t('choicesAbort')}</Button>
+              <Button type="primary" size="large" block onClick={handleLoginChoiceClick}>
+                {t('choicesLogin')}
+              </Button>
+              <Button type="primary" size="large" block onClick={handleRegisterChoiceClick}>
+                {t('choicesRegister')}
+              </Button>
+              <Button size="large" block onClick={handleAbortChoiceClick}>
+                {t('choicesAbort')}
+              </Button>
             </div>
             <div className="ConnectExternalAccountPage-infoBox">
               <CustomAlert
                 message={t('infoBoxTitle')}
                 description={t('infoBoxDescription', { appName: appNameCompound })}
-                />
+              />
             </div>
           </div>
         )}
@@ -88,7 +94,7 @@ function ConnectExternalAccount() {
               showInPanel
               showPasswordReset
               showLoginButtons
-              />
+            />
             <div className="ConnectExternalAccountPage-backButton">
               <Button size="large" onClick={handleBackButtonClick} block>
                 {t('common:back')}

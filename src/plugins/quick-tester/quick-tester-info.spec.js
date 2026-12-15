@@ -91,7 +91,12 @@ describe('quick-tester-info', () => {
       const result = sut.getCdnResources({
         title: '[Title]',
         teaser: '[Teaser]',
-        tests: [{ question: 'This [hyperlink](cdn://media-library/my-file.pdf) and [another one](https://google.com)', answer: '[Answer]' }],
+        tests: [
+          {
+            question: 'This [hyperlink](cdn://media-library/my-file.pdf) and [another one](https://google.com)',
+            answer: '[Answer]'
+          }
+        ],
         testsOrder: TESTS_ORDER.given
       });
       expect(result).toStrictEqual(['cdn://media-library/my-file.pdf']);
@@ -101,7 +106,12 @@ describe('quick-tester-info', () => {
       const result = sut.getCdnResources({
         title: '[Title]',
         teaser: '[Teaser]',
-        tests: [{ question: '[Question]', answer: 'This [hyperlink](cdn://media-library/my-file.pdf) and [another one](https://google.com)' }],
+        tests: [
+          {
+            question: '[Question]',
+            answer: 'This [hyperlink](cdn://media-library/my-file.pdf) and [another one](https://google.com)'
+          }
+        ],
         testsOrder: TESTS_ORDER.given
       });
       expect(result).toStrictEqual(['cdn://media-library/my-file.pdf']);

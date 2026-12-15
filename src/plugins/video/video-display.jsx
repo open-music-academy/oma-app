@@ -28,7 +28,7 @@ function VideoDisplay({ content }) {
             playbackRange={content.playbackRange}
             posterImageUrl={posterImageUrl}
             sourceUrl={url}
-            />
+          />
         )}
         <CopyrightNotice value={content.copyrightNotice} />
       </div>

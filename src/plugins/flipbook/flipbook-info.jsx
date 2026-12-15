@@ -89,7 +89,7 @@ class FlipbookInfo {
 
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
-    const redact = url => couldAccessUrlFromRoom(url, targetRoomId) ? url : '';
+    const redact = url => (couldAccessUrlFromRoom(url, targetRoomId) ? url : '');
 
     redactedContent.pages = redactedContent.pages.map(page => ({
       ...page,

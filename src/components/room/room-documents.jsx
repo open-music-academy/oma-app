@@ -25,9 +25,7 @@ import { DOCUMENT_METADATA_MODAL_MODE } from '../document-metadata-modal-utils.j
 import { ensureIsExcluded, moveItem, swapItemsAt } from '../../utils/array-utils.js';
 
 function getDocumentsByRoomDictatedOrder(roomDocumentIds, documents) {
-  return roomDocumentIds
-    .map(documentId => documents.find(doc => doc._id === documentId))
-    .filter(doc => doc);
+  return roomDocumentIds.map(documentId => documents.find(doc => doc._id === documentId)).filter(doc => doc);
 }
 
 export default function RoomDocuments({
@@ -51,13 +49,17 @@ export default function RoomDocuments({
       mode: DOCUMENT_METADATA_MODAL_MODE.create,
       allowMultipleInCreateMode: true,
       allowDraftInRoomContext: !!canManageDraftDocuments,
-      initialDocumentMetadata: { roomId },
+      initialDocumentMetadata: { roomId }
     };
   }, [roomId, canManageDraftDocuments]);
 
   const [roomDocumentIds, setRoomDocumentIds] = useState(initialRoomDocumentIds);
-  const [roomDocuments, setRoomDocuments] = useState(getDocumentsByRoomDictatedOrder(initialRoomDocumentIds, initialRoomDocuments));
-  const [documentMetadataModalState, setDocumentMetadataModalState] = useState(getDocumentMetadataModalStateForCreateMode());
+  const [roomDocuments, setRoomDocuments] = useState(
+    getDocumentsByRoomDictatedOrder(initialRoomDocumentIds, initialRoomDocuments)
+  );
+  const [documentMetadataModalState, setDocumentMetadataModalState] = useState(
+    getDocumentMetadataModalStateForCreateMode()
+  );
 
   const handleNewDocumentClick = () => {
     setDocumentMetadataModalState({
@@ -137,15 +139,14 @@ export default function RoomDocuments({
   };
 
   const handleDocumentMoveUp = async movedDocIndex => {
-    const idsOfVisibleDocumentsAbove = roomDocumentIds
-      .filter((docId, docIndex) => {
-        if (docIndex >= movedDocIndex) {
-          return false;
-        }
+    const idsOfVisibleDocumentsAbove = roomDocumentIds.filter((docId, docIndex) => {
+      if (docIndex >= movedDocIndex) {
+        return false;
+      }
 
-        const documentIsNotDraft = !roomDocuments.find(d => d._id === docId).roomContext.draft;
-        return canManageDraftDocuments || documentIsNotDraft;
-      });
+      const documentIsNotDraft = !roomDocuments.find(d => d._id === docId).roomContext.draft;
+      return canManageDraftDocuments || documentIsNotDraft;
+    });
 
     const indexOfClosestVisibleDocumentAbove = roomDocumentIds.indexOf(idsOfVisibleDocumentsAbove.slice(-1)[0]);
     const reorderedDocumentIds = swapItemsAt(roomDocumentIds, movedDocIndex, indexOfClosestVisibleDocumentAbove);
@@ -217,7 +218,7 @@ export default function RoomDocuments({
         icon={<PlusOutlined />}
         className="RoomDocuments-createDocumentButton"
         onClick={() => handleNewDocumentClick()}
-        >
+      >
         {t('common:createDocument')}
       </Button>
     );
@@ -225,7 +226,9 @@ export default function RoomDocuments({
 
   const renderDocumentActionButtons = ({ doc, docIndex, docs }) => {
     const firstVisibleDocument = canManageDraftDocuments ? docs[0] : docs.filter(d => !d.roomContext.draft)[0];
-    const lastVisibleDocument = canManageDraftDocuments ? docs.slice(-1)[0] : docs.filter(d => !d.roomContext.draft).slice(-1)[0];
+    const lastVisibleDocument = canManageDraftDocuments
+      ? docs.slice(-1)[0]
+      : docs.filter(d => !d.roomContext.draft).slice(-1)[0];
 
     const actionButtons = [
       {
@@ -277,15 +280,16 @@ export default function RoomDocuments({
             disabled={actionButton.disabled}
             className={classNames('u-action-button', { 'u-danger-action-button': actionButton.danger })}
             onClick={() => handleActionButtonClick(doc, docIndex, actionButton)}
-            />
+          />
         </Tooltip>
       </div>
     ));
   };
 
   const renderNonDraftDocumentsAsReadOnly = () => {
-    const sortedNonDraftDocuments = getDocumentsByRoomDictatedOrder(roomDocumentIds, roomDocuments)
-      .filter(doc => !doc.roomContext.draft);
+    const sortedNonDraftDocuments = getDocumentsByRoomDictatedOrder(roomDocumentIds, roomDocuments).filter(
+      doc => !doc.roomContext.draft
+    );
 
     if (!sortedNonDraftDocuments.length) {
       return null;
@@ -327,7 +331,7 @@ export default function RoomDocuments({
           <a href={url}>{doc.title}</a>
         </div>
         <div className="RoomDocuments-documentActionButtons">
-          {!!doc.roomContext.draft && (<div className="RoomDocuments-documentDraftLabel">{t('common:draft')}</div>)}
+          {!!doc.roomContext.draft && <div className="RoomDocuments-documentDraftLabel">{t('common:draft')}</div>}
           {actionButtons}
         </div>
       </div>
@@ -347,7 +351,7 @@ export default function RoomDocuments({
         droppableId={droppableIdRef.current}
         items={draggableItems}
         onItemMove={handleDocumentMove}
-        />
+      />
     );
   };
 
@@ -372,7 +376,7 @@ export default function RoomDocuments({
                 icon: <PlusOutlined />,
                 onClick: () => handleNewDocumentClick()
               }}
-              />
+            />
           )}
 
           {!showEmptyState && (
@@ -386,7 +390,7 @@ export default function RoomDocuments({
             {...documentMetadataModalState}
             onSave={handleDocumentMetadataModalSave}
             onClose={handleDocumentMetadataModalCancel}
-            />
+          />
         </Fragment>
       )}
     </section>

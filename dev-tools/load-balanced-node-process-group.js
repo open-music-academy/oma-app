@@ -7,13 +7,7 @@ import { chunksToLinesAsync, chomp } from '@rauschma/stringio';
 const DEFAULT_INSTANCE_COUNT = 3;
 const DEFAULT_GET_INSTANCE_ENV = () => DEFAULT_ENV;
 
-const colors = [
-  chalk.bgBlue,
-  chalk.bgGreen,
-  chalk.bgMagenta,
-  chalk.bgCyan,
-  chalk.bgYellow
-];
+const colors = [chalk.bgBlue, chalk.bgGreen, chalk.bgMagenta, chalk.bgCyan, chalk.bgYellow];
 
 export class LoadBalancedNodeProcessGroup {
   constructor({
@@ -28,12 +22,14 @@ export class LoadBalancedNodeProcessGroup {
     this._processes = [];
     for (let index = 0; index < instanceCount; index += 1) {
       downStreamPorts.push(getNodeProcessPort(index));
-      this._processes.push(new NodeProcess({
-        script,
-        nodeArgs,
-        env: getInstanceEnv(index),
-        stdio: ['ignore', 'pipe', process.stderr]
-      }));
+      this._processes.push(
+        new NodeProcess({
+          script,
+          nodeArgs,
+          env: getInstanceEnv(index),
+          stdio: ['ignore', 'pipe', process.stderr]
+        })
+      );
     }
     this._loadBalancer = new LoadBalancer({
       port: loadBalancerPort,
@@ -47,13 +43,9 @@ export class LoadBalancedNodeProcessGroup {
   }
 
   _log(message, index = -1) {
-    const colorize = index !== -1
-      ? colors[index % colors.length]
-      : chalk.black.bgWhite;
+    const colorize = index !== -1 ? colors[index % colors.length] : chalk.black.bgWhite;
 
-    const prefix = index !== -1
-      ? ` #${index} `
-      : ' LB ';
+    const prefix = index !== -1 ? ` #${index} ` : ' LB ';
 
     console.log(`${colorize(prefix)} ${message}`);
   }
@@ -65,19 +57,23 @@ export class LoadBalancedNodeProcessGroup {
   }
 
   async start(env = {}) {
-    await Promise.all(this._processes.map(async (proc, index) => {
-      const child = await proc.start(env);
-      this._echoReadable(child.stdout, index);
-    }));
+    await Promise.all(
+      this._processes.map(async (proc, index) => {
+        const child = await proc.start(env);
+        this._echoReadable(child.stdout, index);
+      })
+    );
     await this._loadBalancer.start();
   }
 
   async restart(env = {}) {
     await this._loadBalancer.stop();
-    await Promise.all(this._processes.map(async (proc, index) => {
-      const child = await proc.restart(env);
-      this._echoReadable(child.stdout, index);
-    }));
+    await Promise.all(
+      this._processes.map(async (proc, index) => {
+        const child = await proc.restart(env);
+        this._echoReadable(child.stdout, index);
+      })
+    );
     await this._loadBalancer.start();
   }
 

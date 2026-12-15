@@ -6,7 +6,13 @@ import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
 import { HTTP_STATUS } from '../../domain/constants.js';
 import EmptyState, { EMPTY_STATE_STATUS } from '../empty-state.jsx';
-import { ArrowLeftOutlined, ExclamationCircleFilled, FileSearchOutlined, HomeOutlined, StopFilled } from '@ant-design/icons';
+import {
+  ArrowLeftOutlined,
+  ExclamationCircleFilled,
+  FileSearchOutlined,
+  HomeOutlined,
+  StopFilled
+} from '@ant-design/icons';
 
 function ErrorPage({ initialState }) {
   const { t } = useTranslation('error');

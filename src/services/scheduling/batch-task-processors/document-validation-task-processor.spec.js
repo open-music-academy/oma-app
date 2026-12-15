@@ -42,7 +42,9 @@ describe('DocumentValidationTaskProcessor', () => {
     it('should throw an error if a cancellation was requested', async () => {
       const documentId = uniqueId.create();
 
-      await expect(() => sut.process({ taskParams: { documentId } }, { cancellationRequested: true })).rejects.toThrow(Error);
+      await expect(() => sut.process({ taskParams: { documentId } }, { cancellationRequested: true })).rejects.toThrow(
+        Error
+      );
     });
 
     it('should not call validate document if a cancellation was requested', async () => {

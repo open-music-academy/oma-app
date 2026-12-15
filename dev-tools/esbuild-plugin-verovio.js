@@ -22,7 +22,9 @@ export function verovioNodeModuleImportPlugin() {
         if (contents.includes(PATCHED_SNIPPET)) {
           return { contents, loader: 'js' };
         }
-        throw new Error(`verovio-node-module-import: '${ORIGINAL_SNIPPET}' not found in ${args.path}; verovio has changed, check the patch (D-025)`);
+        throw new Error(
+          `verovio-node-module-import: '${ORIGINAL_SNIPPET}' not found in ${args.path}; verovio has changed, check the patch (D-025)`
+        );
       });
     }
   };

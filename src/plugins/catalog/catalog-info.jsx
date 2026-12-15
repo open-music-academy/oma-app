@@ -51,19 +51,16 @@ export default class Catalog {
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
 
-    redactedContent.title = this.gfm.redactCdnResources(
-      redactedContent.title,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.title = this.gfm.redactCdnResources(redactedContent.title, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
     for (const item of redactedContent.items) {
-      item.title = this.gfm.redactCdnResources(
-        item.title,
-        url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+      item.title = this.gfm.redactCdnResources(item.title, url =>
+        couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
       );
-      item.link.description = this.gfm.redactCdnResources(
-        item.link.description,
-        url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+      item.link.description = this.gfm.redactCdnResources(item.link.description, url =>
+        couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
       );
 
       if (!couldAccessUrlFromRoom(item.image.sourceUrl, targetRoomId)) {

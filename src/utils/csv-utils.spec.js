@@ -2,9 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { csvToObjects, objectsToCsv } from './csv-utils.js';
 
 describe('csv-utils', () => {
-
   describe('objectsToCsv', () => {
-
     it('stringifies the objects correctly', () => {
       const objects = [
         {
@@ -23,19 +21,19 @@ describe('csv-utils', () => {
 
       const csv = objectsToCsv(objects, ['numberValue', 'stringValue']);
 
-      expect(csv).toBe([
-        '"numberValue","stringValue"',
-        '0,"Some text\n\nwith line breaks"',
-        '0.3,"Some text with ""QUOTES"" inside"',
-        '0.6,"Some other text"',
-        ''
-      ].join('\n'));
+      expect(csv).toBe(
+        [
+          '"numberValue","stringValue"',
+          '0,"Some text\n\nwith line breaks"',
+          '0.3,"Some text with ""QUOTES"" inside"',
+          '0.6,"Some other text"',
+          ''
+        ].join('\n')
+      );
     });
-
   });
 
   describe('csvToObjects', () => {
-
     it('parses the objects correctly', async () => {
       const csv = [
         '"numberValue","stringValue"',
@@ -62,7 +60,5 @@ describe('csv-utils', () => {
         }
       ]);
     });
-
   });
-
 });

@@ -45,7 +45,8 @@ class NotificationService {
           return [];
         }
 
-        const isDueDayForUser = user.emailNotificationFrequency === EMAIL_NOTIFICATION_FREQUENCY.daily
+        const isDueDayForUser =
+          user.emailNotificationFrequency === EMAIL_NOTIFICATION_FREQUENCY.daily
           || (isDueDayOfWeek && user.emailNotificationFrequency === EMAIL_NOTIFICATION_FREQUENCY.weekly)
           || (isDueDayOfMonth && user.emailNotificationFrequency === EMAIL_NOTIFICATION_FREQUENCY.monthly);
 

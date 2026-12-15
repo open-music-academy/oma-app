@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { isRoomOwner, isRoomOwnerOrInvitedCollaborator, isRoomOwnerOrInvitedMember } from './room-utils.js';
 
 describe('room-utils', () => {
-
   describe('isRoomOwner', () => {
     const testCases = [
       {

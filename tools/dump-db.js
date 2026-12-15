@@ -10,7 +10,7 @@ const getConfigFromParsingArguments = () => {
   const env = args[from + 1];
 
   if (from === -1 || !env) {
-    throw new Error('Expected arguments: -from \'environment\'');
+    throw new Error("Expected arguments: -from 'environment'");
   }
 
   const sanitizedEnv = (env || '').trim().toUpperCase();
@@ -21,7 +21,6 @@ const getConfigFromParsingArguments = () => {
       dbName: ensureEnv(`DB_NAME_${sanitizedEnv}`)
     }
   };
-
 };
 
 (async () => {
@@ -32,5 +31,4 @@ const getConfigFromParsingArguments = () => {
     directory: dumpDir,
     db: dumpEnv.dbName
   });
-
 })();

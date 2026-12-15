@@ -28,10 +28,14 @@ describe('matching-cards-utils', () => {
 
       it('copies over the existing content', () => {
         expect(result).toStrictEqual([
-          [createTile({ text: '1a' }), createTile({ text: '1b' })], [createTile({ text: '2a' }), createTile({ text: '2b' })],
-          [createTile({ text: '3a' }), createTile({ text: '3b' })], [createTile({ text: '4a' }), createTile({ text: '4b' })],
-          [createTile(), createTile()], [createTile(), createTile()],
-          [createTile(), createTile()], [createTile(), createTile()]
+          [createTile({ text: '1a' }), createTile({ text: '1b' })],
+          [createTile({ text: '2a' }), createTile({ text: '2b' })],
+          [createTile({ text: '3a' }), createTile({ text: '3b' })],
+          [createTile({ text: '4a' }), createTile({ text: '4b' })],
+          [createTile(), createTile()],
+          [createTile(), createTile()],
+          [createTile(), createTile()],
+          [createTile(), createTile()]
         ]);
       });
     });
@@ -39,10 +43,14 @@ describe('matching-cards-utils', () => {
     describe('when resizing to a smaller count', () => {
       beforeEach(() => {
         tilePairs = [
-          [createTile({ text: '1a' }), createTile({ text: '1b' })], [createTile({ text: '2a' }), createTile({ text: '2b' })],
-          [createTile({ text: '3a' }), createTile({ text: '3b' })], [createTile({ text: '4a' }), createTile({ text: '4b' })],
-          [createTile({ text: '5a' }), createTile({ text: '5b' })], [createTile({ text: '6a' }), createTile({ text: '6b' })],
-          [createTile({ text: '7a' }), createTile({ text: '7b' })], [createTile({ text: '8a' }), createTile({ text: '8b' })]
+          [createTile({ text: '1a' }), createTile({ text: '1b' })],
+          [createTile({ text: '2a' }), createTile({ text: '2b' })],
+          [createTile({ text: '3a' }), createTile({ text: '3b' })],
+          [createTile({ text: '4a' }), createTile({ text: '4b' })],
+          [createTile({ text: '5a' }), createTile({ text: '5b' })],
+          [createTile({ text: '6a' }), createTile({ text: '6b' })],
+          [createTile({ text: '7a' }), createTile({ text: '7b' })],
+          [createTile({ text: '8a' }), createTile({ text: '8b' })]
         ];
         result = resizeTilePairs(tilePairs, SIZE.threeByThree);
       });
@@ -76,10 +84,12 @@ describe('matching-cards-utils', () => {
     });
 
     it('returns an array out of all tiles in the tile pairs', () => {
-      expect(getSymmetricalDifference(
-        result.map(tile => tile.text),
-        tilePairs.flat().map(tile => tile.text)
-      )).toEqual([]);
+      expect(
+        getSymmetricalDifference(
+          result.map(tile => tile.text),
+          tilePairs.flat().map(tile => tile.text)
+        )
+      ).toEqual([]);
     });
 
     it('returns an array with unique pair keys', () => {

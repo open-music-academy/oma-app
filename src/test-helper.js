@@ -33,54 +33,57 @@ export async function setupTestEnvironment() {
 
   // The values of the environment, then the application configuration of the tests: their own name, the plugins
   // the specs need, mails to all addresses, no AMB metadata
-  const container = await createContainer({
-    appRootUrl: 'http://localhost:3000',
-    mongoConnectionString: `mongodb://root:rootpw@localhost:27017/test-educandu-db-${randomId}?replicaSet=educandurs&authSource=admin`,
-    cdnEndpoint: 'http://localhost:9000',
-    cdnRegion: region,
-    cdnAccessKey: 'UVDXF41PYEAX0PXD8826',
-    cdnSecretKey: 'SXtajmM3uahrQ1ALECh3Z3iKT76s2s5GBJlbQMZx',
-    cdnBucketName: bucketName,
-    cdnRootUrl: `http://localhost:9000/${bucketName}`,
-    sessionSecret: 'd4340515fa834498b3ab1aba1e4d9013',
-    sessionCookieName: 'SESSION_ID',
-    consentCookieNamePrefix: 'CONSENT',
-    uploadLiabilityCookieName: 'LIABILITY',
-    announcementCookieNamePrefix: 'ANNOUNCEMENT',
-    emailSenderAddress: 'educandu-test-app@test.com',
-    smtpOptions: 'smtp://localhost:8025/?ignoreTLS=true',
-    disableScheduling: true,
-    ambApiKey: 'test'
-  }, {
-    ...APP_CONFIG,
-    appName: 'test',
-    emailAddressIgnorePattern: null,
-    ambMetadata: {},
-    plugins: [
-      'markdown',
-      'markdown-with-image',
-      'image',
-      'catalog',
-      'annotation',
-      'audio',
-      'video',
-      'table',
-      'pdf-viewer',
-      'table-of-contents',
-      'matching-cards',
-      'diagram-net',
-      'iframe',
-      'abc-notation',
-      'music-xml-viewer',
-      'quick-tester',
-      'ear-training',
-      'audio-waveform',
-      'media-slideshow',
-      'interactive-media',
-      'multitrack-media',
-      'media-analysis'
-    ]
-  });
+  const container = await createContainer(
+    {
+      appRootUrl: 'http://localhost:3000',
+      mongoConnectionString: `mongodb://root:rootpw@localhost:27017/test-educandu-db-${randomId}?replicaSet=educandurs&authSource=admin`,
+      cdnEndpoint: 'http://localhost:9000',
+      cdnRegion: region,
+      cdnAccessKey: 'UVDXF41PYEAX0PXD8826',
+      cdnSecretKey: 'SXtajmM3uahrQ1ALECh3Z3iKT76s2s5GBJlbQMZx',
+      cdnBucketName: bucketName,
+      cdnRootUrl: `http://localhost:9000/${bucketName}`,
+      sessionSecret: 'd4340515fa834498b3ab1aba1e4d9013',
+      sessionCookieName: 'SESSION_ID',
+      consentCookieNamePrefix: 'CONSENT',
+      uploadLiabilityCookieName: 'LIABILITY',
+      announcementCookieNamePrefix: 'ANNOUNCEMENT',
+      emailSenderAddress: 'educandu-test-app@test.com',
+      smtpOptions: 'smtp://localhost:8025/?ignoreTLS=true',
+      disableScheduling: true,
+      ambApiKey: 'test'
+    },
+    {
+      ...APP_CONFIG,
+      appName: 'test',
+      emailAddressIgnorePattern: null,
+      ambMetadata: {},
+      plugins: [
+        'markdown',
+        'markdown-with-image',
+        'image',
+        'catalog',
+        'annotation',
+        'audio',
+        'video',
+        'table',
+        'pdf-viewer',
+        'table-of-contents',
+        'matching-cards',
+        'diagram-net',
+        'iframe',
+        'abc-notation',
+        'music-xml-viewer',
+        'quick-tester',
+        'ear-training',
+        'audio-waveform',
+        'media-slideshow',
+        'interactive-media',
+        'multitrack-media',
+        'media-analysis'
+      ]
+    }
+  );
 
   // Fake the whole CDN for tests:
   container.registerInstance(Cdn, {
@@ -103,9 +106,7 @@ export async function setupTestEnvironment() {
 }
 
 export async function pruneTestEnvironment(container) {
-  return Promise.all([
-    await purgeDatabase(container.get(Database))
-  ]);
+  return Promise.all([await purgeDatabase(container.get(Database))]);
 }
 
 export async function destroyTestEnvironment(container) {
@@ -202,12 +203,13 @@ export function createTestDocumentCategory(container, user, data) {
 export function createTestDocumentInput(container, user, data) {
   const documentInputService = container.get(DocumentInputService);
 
-  const files = Object.entries(data.sections)
-    .flatMap(([sectionKey, section]) => section.files.map(sectionFile => ({
+  const files = Object.entries(data.sections).flatMap(([sectionKey, section]) =>
+    section.files.map(sectionFile => ({
       originalname: createDocumentInputUploadedFileName(sectionKey, sectionFile.key),
       size: 1024,
       path: '/test.jpg'
-    })));
+    }))
+  );
 
   return documentInputService.createDocumentInput({
     documentId: data.documentId,
@@ -225,7 +227,9 @@ export async function createTestDocumentInputMediaItem(container, user, data) {
 
   const roomId = data.roomId || uniqueId.create();
   const documentInputId = data.documentInputId || uniqueId.create();
-  const url = data.url || `${CDN_URL_PREFIX}${urlUtils.concatParts(getDocumentInputMediaPath({ roomId, documentInputId }), `${uniqueId.create()}.txt`)}`;
+  const url =
+    data.url
+    || `${CDN_URL_PREFIX}${urlUtils.concatParts(getDocumentInputMediaPath({ roomId, documentInputId }), `${uniqueId.create()}.txt`)}`;
   const newItem = {
     _id: uniqueId.create(),
     roomId,
@@ -256,19 +260,19 @@ export function createTestDocument(container, user, data) {
       publicContext: data.roomId
         ? null
         : {
-          allowedEditors: [],
-          protected: false,
-          archived: false,
-          verified: false,
-          review: '',
-          ...data.publicContext
-        },
+            allowedEditors: [],
+            protected: false,
+            archived: false,
+            verified: false,
+            review: '',
+            ...data.publicContext
+          },
       roomContext: data.roomId
         ? {
-          draft: false,
-          inputSubmittingDisabled: false,
-          ...data.roomContext
-        }
+            draft: false,
+            inputSubmittingDisabled: false,
+            ...data.roomContext
+          }
         : null
     },
     user,
@@ -305,18 +309,18 @@ export async function createTestRevisions(container, user, revisions) {
       publicContext: revision.roomId
         ? null
         : {
-          allowedEditors: [],
-          protected: false,
-          archived: false,
-          verified: false,
-          review: '',
-          ...revision.publicContext
-        },
+            allowedEditors: [],
+            protected: false,
+            archived: false,
+            verified: false,
+            review: '',
+            ...revision.publicContext
+          },
       roomContext: revision.roomId
         ? {
-          draft: false,
-          ...revision.roomContext
-        }
+            draft: false,
+            ...revision.roomContext
+          }
         : null
     };
 
@@ -325,9 +329,7 @@ export async function createTestRevisions(container, user, revisions) {
       : await documentService.createDocument({ data, user, silentCreation: true });
   }
 
-  return lastCreatedDocument
-    ? documentService.getAllDocumentRevisionsByDocumentId(lastCreatedDocument._id)
-    : [];
+  return lastCreatedDocument ? documentService.getAllDocumentRevisionsByDocumentId(lastCreatedDocument._id) : [];
 }
 
 export function createTestSection(data = {}) {

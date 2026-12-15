@@ -39,27 +39,31 @@ export async function resetBucket() {
 
   if (!Buckets.some(bucket => bucket.Name === S3.bucketName)) {
     await s3.send(new CreateBucketCommand({ Bucket: S3.bucketName }));
-    await s3.send(new PutBucketPolicyCommand({
-      Bucket: S3.bucketName,
-      Policy: JSON.stringify({
-        Version: '2012-10-17',
-        Statement: [
-          {
-            Sid: 'PublicReadGetObject',
-            Effect: 'Allow',
-            Principal: '*',
-            Action: 's3:GetObject',
-            Resource: `arn:aws:s3:::${S3.bucketName}/*`
-          }
-        ]
+    await s3.send(
+      new PutBucketPolicyCommand({
+        Bucket: S3.bucketName,
+        Policy: JSON.stringify({
+          Version: '2012-10-17',
+          Statement: [
+            {
+              Sid: 'PublicReadGetObject',
+              Effect: 'Allow',
+              Principal: '*',
+              Action: 's3:GetObject',
+              Resource: `arn:aws:s3:::${S3.bucketName}/*`
+            }
+          ]
+        })
       })
-    }));
+    );
     return;
   }
 
   let continuationToken = null;
   do {
-    const listParams = continuationToken ? { Bucket: S3.bucketName, ContinuationToken: continuationToken } : { Bucket: S3.bucketName };
+    const listParams = continuationToken
+      ? { Bucket: S3.bucketName, ContinuationToken: continuationToken }
+      : { Bucket: S3.bucketName };
     const page = await s3.send(new ListObjectsV2Command(listParams));
     const keys = (page.Contents || []).map(obj => ({ Key: obj.Key }));
     if (keys.length) {
@@ -72,5 +76,7 @@ export async function resetBucket() {
 // The app allows 60 logins per hour and IP address, and all test logins come from 127.0.0.1.
 // Clearing the counter before each API login keeps the suite (and repeated runs) below that limit.
 export async function resetLoginRateLimit() {
-  await withDatabase(db => db.collection('requestLimitRecords').deleteMany({ _id: { $regex: '^/api/v1/users/login\\|' } }));
+  await withDatabase(db =>
+    db.collection('requestLimitRecords').deleteMany({ _id: { $regex: '^/api/v1/users/login\\|' } })
+  );
 }

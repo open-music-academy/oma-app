@@ -30,12 +30,13 @@ class TestsController {
     let roomMediaContext;
     if (room) {
       const singleRoomMediaOverview = await this.roomService.getSingleRoomMediaOverview({ user, roomId: room._id });
-      roomMediaContext = singleRoomMediaOverview.storagePlan || singleRoomMediaOverview.usedBytes
-        ? {
-          singleRoomMediaOverview,
-          isDeletionEnabled: true
-        }
-        : null;
+      roomMediaContext =
+        singleRoomMediaOverview.storagePlan || singleRoomMediaOverview.usedBytes
+          ? {
+              singleRoomMediaOverview,
+              isDeletionEnabled: true
+            }
+          : null;
     } else {
       roomMediaContext = null;
     }
@@ -52,14 +53,16 @@ class TestsController {
     return res.send({});
   }
 
-  /* eslint-disable no-unreachable, no-console, no-promise-executor-return */
+  // biome-ignore-start lint/correctness/noUnreachable lint/suspicious/noConsole: carried over from an eslint-disable comment
   async createTestDocumentRequests(year) {
     const getRandomInt = (min, max) => Math.floor(Math.random() * (max - min + 1) + min);
 
     const ENTRIES_PER_DAY = 10000;
     const TEN_HOURS_IN_MS = 10 * 60 * 60 * 1000;
 
-    const documents = await this.database.documents.find({ roomContext: null }, { projection: { _id: 1, revision: 1 } }).toArray();
+    const documents = await this.database.documents
+      .find({ roomContext: null }, { projection: { _id: 1, revision: 1 } })
+      .toArray();
 
     let dayCounter = 1;
     let eightOClock = moment({ year, hour: 8 });
@@ -90,21 +93,15 @@ class TestsController {
       dayCounter += 1;
     }
   }
-  /* eslint-enable no-unreachable, no-console, no-promise-executor-return */
+  // biome-ignore-end lint/correctness/noUnreachable lint/suspicious/noConsole: carried over from an eslint-disable comment
 
   registerPages(router) {
-    router.get(
-      '/tests',
-      needsPermission(permissions.MANAGE_SETUP),
-      (req, res) => this.handleGetTestsPage(req, res)
-    );
+    router.get('/tests', needsPermission(permissions.MANAGE_SETUP), (req, res) => this.handleGetTestsPage(req, res));
   }
 
   registerApi(router) {
-    router.post(
-      '/api/v1/tests/create-document-requests/:year',
-      needsPermission(permissions.MANAGE_SETUP),
-      (req, res) => this.handlePostCreateDocumentRequests(req, res)
+    router.post('/api/v1/tests/create-document-requests/:year', needsPermission(permissions.MANAGE_SETUP), (req, res) =>
+      this.handlePostCreateDocumentRequests(req, res)
     );
   }
 }

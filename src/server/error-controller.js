@@ -22,7 +22,6 @@ class ErrorController {
   registerErrorHandler(router) {
     router.use((_req, _res, next) => next(createError(HTTP_STATUS.notFound)));
 
-    // eslint-disable-next-line no-unused-vars
     router.use((err, req, res, _next) => {
       const isApiCall = this.acceptsJson(req);
       const consolidatedErr = this.consolidateError(err, req);
@@ -89,7 +88,11 @@ class ErrorController {
       return true;
     }
 
-    if (err.status === HTTP_STATUS.unauthorized && !req.isAuthenticated() && req.cookies[this.serverConfig.sessionCookieName]) {
+    if (
+      err.status === HTTP_STATUS.unauthorized
+      && !req.isAuthenticated()
+      && req.cookies[this.serverConfig.sessionCookieName]
+    ) {
       err.code = ERROR_CODES.sessionExpired;
       res.status(HTTP_STATUS.unauthorized).json(err);
       return true;
@@ -99,7 +102,11 @@ class ErrorController {
   }
 
   tryRespondToPageError(req, res, err) {
-    if (err.status === HTTP_STATUS.unauthorized && err.code !== ERROR_CODES.userAccountLocked && !req.isAuthenticated()) {
+    if (
+      err.status === HTTP_STATUS.unauthorized
+      && err.code !== ERROR_CODES.userAccountLocked
+      && !req.isAuthenticated()
+    ) {
       const url = routes.getLoginUrl({ currentUrl: req.originalUrl });
       res.redirect(url);
       return true;
@@ -125,7 +132,7 @@ class ErrorController {
     }
 
     return keysToExpose
-      .filter(key => !['expose', 'statusCode'].includes(key) && (key in err) && (typeof err[key] !== 'function'))
+      .filter(key => !['expose', 'statusCode'].includes(key) && key in err && typeof err[key] !== 'function')
       .reduce((obj, key) => {
         obj[key] = err[key];
         return obj;

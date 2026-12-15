@@ -6,7 +6,11 @@ import { docUrl, searchUrl } from '../../support/urls.js';
 const { documents, media, users } = getFixture();
 
 const resultRows = page => page.getByRole('table').getByRole('rowgroup').last().getByRole('row');
-const resultTitles = page => resultRows(page).getByRole('link').filter({ hasNotText: /^E2E (Editor|Maintainer|User)$/ }).allInnerTexts();
+const resultTitles = page =>
+  resultRows(page)
+    .getByRole('link')
+    .filter({ hasNotText: /^E2E (Editor|Maintainer|User)$/ })
+    .allInnerTexts();
 const nothingFound = page => page.getByText('Nothing found. Typo?');
 
 test.describe('Document search', () => {
@@ -31,8 +35,16 @@ test.describe('Document search', () => {
   test('documents are found by tag and filtered by text and tag', async ({ page }) => {
     const tag = `tag${uniqueSuffix()}`;
     const editor = await apiClientFor(users.editor);
-    await createPublicDocument(editor, { title: `E2E Tagged Alpha ${tag}`, tags: [tag, 'alpha'], shortDescription: 'First tagged document' });
-    await createPublicDocument(editor, { title: `E2E Tagged Beta ${tag}`, tags: [tag, 'beta'], shortDescription: 'Second tagged document' });
+    await createPublicDocument(editor, {
+      title: `E2E Tagged Alpha ${tag}`,
+      tags: [tag, 'alpha'],
+      shortDescription: 'First tagged document'
+    });
+    await createPublicDocument(editor, {
+      title: `E2E Tagged Beta ${tag}`,
+      tags: [tag, 'beta'],
+      shortDescription: 'Second tagged document'
+    });
 
     await page.goto(searchUrl(tag));
     await expect(page.getByText('2 results found')).toBeVisible();
@@ -43,7 +55,10 @@ test.describe('Document search', () => {
     await page.getByRole('textbox', { name: 'Filter by title or description' }).fill('');
 
     await page.getByText('+ Add tag filter').click();
-    await page.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option').filter({ hasText: /^alpha$/ }).click();
+    await page
+      .locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option')
+      .filter({ hasText: /^alpha$/ })
+      .click();
     await expect(page.getByText('1 result found')).toBeVisible();
     await expect(page.getByRole('link', { name: `E2E Tagged Alpha ${tag}` })).toBeVisible();
   });
@@ -61,9 +76,13 @@ test.describe('Document search', () => {
     await page.getByRole('menuitem', { name: 'Title' }).click();
     await expect(page.getByText('Sorted by title')).toBeVisible();
 
-    await expect.poll(() => resultTitles(page)).toEqual([`E2E Sort C ${tag}`, `E2E Sort B ${tag}`, `E2E Sort A ${tag}`]);
+    await expect
+      .poll(() => resultTitles(page))
+      .toEqual([`E2E Sort C ${tag}`, `E2E Sort B ${tag}`, `E2E Sort A ${tag}`]);
     await page.locator('.SortingSelector-direction').click();
-    await expect.poll(() => resultTitles(page)).toEqual([`E2E Sort A ${tag}`, `E2E Sort B ${tag}`, `E2E Sort C ${tag}`]);
+    await expect
+      .poll(() => resultTitles(page))
+      .toEqual([`E2E Sort A ${tag}`, `E2E Sort B ${tag}`, `E2E Sort C ${tag}`]);
     await expect(page).toHaveURL(/sorting=title&direction=asc/);
   });
 

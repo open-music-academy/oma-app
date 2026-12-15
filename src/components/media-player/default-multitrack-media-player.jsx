@@ -15,14 +15,18 @@ const sourcesCanBeConsideredEqual = (sources1, sources2) => {
     return sources1 === sources2;
   }
 
-  return sources1.length === sources2.length
+  return (
+    sources1.length === sources2.length
     && sources1.every((track1, index) => {
       const track2 = sources2[index];
-      return track1.key === track2.key
+      return (
+        track1.key === track2.key
         && track1.sourceUrl === track2.sourceUrl
         && track1.playbackRange[0] === track2.playbackRange[0]
-        && track1.playbackRange[1] === track2.playbackRange[1];
-    });
+        && track1.playbackRange[1] === track2.playbackRange[1]
+      );
+    })
+  );
 };
 
 function DefaultMultitrackMediaPlayer({
@@ -107,7 +111,9 @@ function DefaultMultitrackMediaPlayer({
 
   useEffect(() => {
     const currentKeys = trackStates.map(trackState => trackState.key);
-    trackRefs.current = Object.fromEntries(Object.entries(trackRefs.current).filter(([key]) => currentKeys.includes(key)));
+    trackRefs.current = Object.fromEntries(
+      Object.entries(trackRefs.current).filter(([key]) => currentKeys.includes(key))
+    );
   }, [trackStates]);
 
   useEffect(() => {
@@ -244,7 +250,7 @@ function DefaultMultitrackMediaPlayer({
           onPlaybackRateChange={setPlaybackRate}
           onLoopMediaChange={setLoopMedia}
           onFullscreenChange={canEnterFullscreen ? handleFullscreenChange : null}
-          />
+        />
         {!!showTrackMixer && trackStates.length > 1 && (
           <div className="MultitrackMediaPlayer-trackMixerDisplay">
             <TrackMixerDisplay
@@ -254,7 +260,7 @@ function DefaultMultitrackMediaPlayer({
               selectedVolumePresetIndex={appliedSelectedVolumePresetIndex}
               onVolumesChange={setTrackVolumes}
               onSelectedVolumePresetIndexChange={setInternalSelectedVolumePresetIndex}
-              />
+            />
           </div>
         )}
         {!isReady && (
@@ -275,7 +281,7 @@ function DefaultMultitrackMediaPlayer({
           title={t('playerNotSupportedTitle')}
           subtitle={t('common:playerNotSupportedOnIOS')}
           status={EMPTY_STATE_STATUS.error}
-          />
+        />
       </div>
     );
   }
@@ -287,7 +293,7 @@ function DefaultMultitrackMediaPlayer({
           title={t('common:cannotPlayMediaEmptyStateTitle')}
           subtitle={t('emptyStateSubtitle')}
           status={EMPTY_STATE_STATUS.error}
-          />
+        />
       </div>
     );
   }
@@ -311,16 +317,16 @@ function DefaultMultitrackMediaPlayer({
           sourceUrl={trackState.sourceUrl}
           volume={mixVolume * trackVolumes[trackIndex]}
           onDuration={value => handleDuration(value, trackState.key)}
-          onEnded={() => trackState.isMainTrack ? handleMainTrackEnded() : null}
-          onEnterFullscreen={() => trackState.isMainTrack ? handleEnterFullscreen() : null}
-          onExitFullscreen={() => trackState.isMainTrack ? handleExitFullscreen() : null}
-          onPause={() => trackState.isMainTrack ? handleMainTrackPause() : null}
-          onPlay={() => trackState.isMainTrack ? handleMainTrackPlay() : null}
-          onProgress={value => trackState.isMainTrack ? handleMainTrackProgress(value) : null}
+          onEnded={() => (trackState.isMainTrack ? handleMainTrackEnded() : null)}
+          onEnterFullscreen={() => (trackState.isMainTrack ? handleEnterFullscreen() : null)}
+          onExitFullscreen={() => (trackState.isMainTrack ? handleExitFullscreen() : null)}
+          onPause={() => (trackState.isMainTrack ? handleMainTrackPause() : null)}
+          onPlay={() => (trackState.isMainTrack ? handleMainTrackPlay() : null)}
+          onProgress={value => (trackState.isMainTrack ? handleMainTrackProgress(value) : null)}
           onReady={() => handleReady(trackState.key)}
-          onSeekEnd={() => trackState.isMainTrack ? handleMainTrackSeekEnd() : null}
-          onSeekStart={() => trackState.isMainTrack ? handleMainTrackSeekStart() : null}
-          />
+          onSeekEnd={() => (trackState.isMainTrack ? handleMainTrackSeekEnd() : null)}
+          onSeekStart={() => (trackState.isMainTrack ? handleMainTrackSeekStart() : null)}
+        />
       ))}
     </div>
   );
@@ -337,16 +343,20 @@ DefaultMultitrackMediaPlayer.propTypes = {
   selectedVolumePresetIndex: PropTypes.number,
   showTrackMixer: PropTypes.bool,
   showVideo: PropTypes.bool,
-  sources: PropTypes.arrayOf(PropTypes.shape({
-    key: PropTypes.string,
-    name: PropTypes.string,
-    sourceUrl: PropTypes.string,
-    playbackRange: PropTypes.arrayOf(PropTypes.number)
-  })).isRequired,
-  volumePresets: PropTypes.arrayOf(PropTypes.shape({
-    name: PropTypes.string,
-    tracks: PropTypes.arrayOf(PropTypes.number)
-  })).isRequired,
+  sources: PropTypes.arrayOf(
+    PropTypes.shape({
+      key: PropTypes.string,
+      name: PropTypes.string,
+      sourceUrl: PropTypes.string,
+      playbackRange: PropTypes.arrayOf(PropTypes.number)
+    })
+  ).isRequired,
+  volumePresets: PropTypes.arrayOf(
+    PropTypes.shape({
+      name: PropTypes.string,
+      tracks: PropTypes.arrayOf(PropTypes.number)
+    })
+  ).isRequired,
   onEnded: PropTypes.func,
   onPause: PropTypes.func,
   onPlay: PropTypes.func

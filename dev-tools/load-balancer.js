@@ -30,13 +30,13 @@ export class LoadBalancer {
         this.onProxy({ index, target, req });
         this._proxy.web(req, res, { target });
       });
-      this._server.listen(this.port, err => err ? reject(err) : resolve());
+      this._server.listen(this.port, err => (err ? reject(err) : resolve()));
     });
   }
 
   async stop() {
     await new Promise((resolve, reject) => {
-      this._server.close(err => err ? reject(err) : resolve());
+      this._server.close(err => (err ? reject(err) : resolve()));
     });
     this._proxy = null;
     this._server = null;

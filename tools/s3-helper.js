@@ -4,12 +4,15 @@ import { PassThrough } from 'node:stream';
 import { Upload } from '@aws-sdk/lib-storage';
 
 function retryPromise(func, description = '', maxRetries = 5) {
-  return promiseRetry((retry, attempt) => {
-    if (attempt > 1 && description) {
-      console.warn(`[${attempt}/${maxRetries}] ${description}`);
-    }
-    return func().catch(retry);
-  }, { retries: maxRetries });
+  return promiseRetry(
+    (retry, attempt) => {
+      if (attempt > 1 && description) {
+        console.warn(`[${attempt}/${maxRetries}] ${description}`);
+      }
+      return func().catch(retry);
+    },
+    { retries: maxRetries }
+  );
 }
 
 export function createS3({ s3Endpoint, s3Region, s3AccessKey, s3SecretKey }) {
@@ -20,18 +23,18 @@ export function createS3({ s3Endpoint, s3Region, s3AccessKey, s3SecretKey }) {
 
   return s3Endpoint.includes('amazonaws')
     ? new S3({
-      apiVersion: '2006-03-01',
-      endpoint: s3Endpoint,
-      region: s3Region,
-      credentials
-    })
+        apiVersion: '2006-03-01',
+        endpoint: s3Endpoint,
+        region: s3Region,
+        credentials
+      })
     : new S3({
-      endpoint: s3Endpoint,
-      region: s3Region,
-      credentials,
-      forcePathStyle: true,
-      signatureVersion: 'v4'
-    });
+        endpoint: s3Endpoint,
+        region: s3Region,
+        credentials,
+        forcePathStyle: true,
+        signatureVersion: 'v4'
+      });
 }
 
 function listNext1000Objects(s3, bucketName, prefix, continuationToken) {
@@ -101,7 +104,13 @@ export function copyObjectWithinSameS3Account({ s3, sourceBucketName, destinatio
   }, `COPY ${objectKey}`);
 }
 
-export async function copyObjectBetweenDifferentS3Accounts({ sourceS3, destinationS3, sourceBucketName, destinationBucketName, objectKey }) {
+export async function copyObjectBetweenDifferentS3Accounts({
+  sourceS3,
+  destinationS3,
+  sourceBucketName,
+  destinationBucketName,
+  objectKey
+}) {
   const { ContentType: contentType, Metadata: metadata } = await headObject({
     s3: sourceS3,
     bucketName: sourceBucketName,

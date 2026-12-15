@@ -30,11 +30,9 @@ describe('url-utils', () => {
         });
       });
     });
-
   });
 
   describe('removeLeadingSlashes', () => {
-
     const testCases = [
       {
         path: 'some-path/some-other-path/',
@@ -73,7 +71,6 @@ describe('url-utils', () => {
         expectedResult: ''
       },
       {
-        // eslint-disable-next-line no-undefined
         input: { a: undefined },
         expectedResult: ''
       },
@@ -295,5 +292,4 @@ describe('url-utils', () => {
       });
     });
   });
-
 });

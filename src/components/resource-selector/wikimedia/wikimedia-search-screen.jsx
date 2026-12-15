@@ -74,36 +74,36 @@ function WikimediaSearchScreen({
       <div className="u-resource-selector-screen">
         <ResourceSearchBar isLoading={isLoading} initialSearchParams={searchParams} onSearch={handleSearch} />
         {currentScreen === SCREEN.search && (
-        <div className="WikimediaSearchScreen-filesViewer">
-          <div className="WikimediaSearchScreen-filesViewerContent">
-            <WikimediaFilesViewer
-              files={files}
-              isLoading={isLoading}
-              searchTerm={searchParams.searchTerm}
-              onLoadMore={onLoadMore}
-              canLoadMore={canLoadMore}
-              onFileClick={onFileClick}
-              onFileDoubleClick={onFileDoubleClick}
-              selectedFileUrl={highlightedFile?.url}
-              onPreviewFileClick={onPreviewFileClick}
-              onOpenWikimediaPageClick={onOpenWikimediaPageClick}
+          <div className="WikimediaSearchScreen-filesViewer">
+            <div className="WikimediaSearchScreen-filesViewerContent">
+              <WikimediaFilesViewer
+                files={files}
+                isLoading={isLoading}
+                searchTerm={searchParams.searchTerm}
+                onLoadMore={onLoadMore}
+                canLoadMore={canLoadMore}
+                onFileClick={onFileClick}
+                onFileDoubleClick={onFileDoubleClick}
+                selectedFileUrl={highlightedFile?.url}
+                onPreviewFileClick={onPreviewFileClick}
+                onOpenWikimediaPageClick={onOpenWikimediaPageClick}
               />
+            </div>
           </div>
-        </div>
         )}
         {currentScreen !== SCREEN.search && (
-        <div className="WikimediaSearchScreen-noSearch">
-          {!!showEmptyState && (
-            <EmptyState
-              icon={<SearchOutlined />}
-              title={t('emptyStateTitle')}
-              subtitle={t('common:mediaLibraryEmptyStateSubtitle')}
+          <div className="WikimediaSearchScreen-noSearch">
+            {!!showEmptyState && (
+              <EmptyState
+                icon={<SearchOutlined />}
+                title={t('emptyStateTitle')}
+                subtitle={t('common:mediaLibraryEmptyStateSubtitle')}
               />
-          )}
-          {!showEmptyState && (
-            <SelectedResourceDisplay urlOrFile={initialUrl} footer={t('common:useSearchToChangeFile')} />
-          )}
-        </div>
+            )}
+            {!showEmptyState && (
+              <SelectedResourceDisplay urlOrFile={initialUrl} footer={t('common:useSearchToChangeFile')} />
+            )}
+          </div>
         )}
         <div className="u-resource-selector-screen-footer-right-aligned">
           <div className="u-resource-selector-screen-footer-buttons">

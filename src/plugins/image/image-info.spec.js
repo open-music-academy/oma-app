@@ -10,12 +10,15 @@ describe('image-info', () => {
 
   describe('redactContent', () => {
     it('redacts inaccessible resources', () => {
-      const result = sut.redactContent({
-        sourceUrl: 'cdn://room-media/12345/some-image.jpeg',
-        copyrightNotice: '[Click here](cdn://room-media/12345/some-doc.pdf)',
-        hoverEffect: { copyrightNotice: '[Click here](cdn://room-media/12345/hover-effect-doc.pdf)' },
-        revealEffect: { copyrightNotice: '[Click here](cdn://room-media/12345/reveal-effect-doc.pdf)' }
-      }, '67890');
+      const result = sut.redactContent(
+        {
+          sourceUrl: 'cdn://room-media/12345/some-image.jpeg',
+          copyrightNotice: '[Click here](cdn://room-media/12345/some-doc.pdf)',
+          hoverEffect: { copyrightNotice: '[Click here](cdn://room-media/12345/hover-effect-doc.pdf)' },
+          revealEffect: { copyrightNotice: '[Click here](cdn://room-media/12345/reveal-effect-doc.pdf)' }
+        },
+        '67890'
+      );
       expect(result).toStrictEqual({
         sourceUrl: '',
         copyrightNotice: '[Click here]()',
@@ -24,12 +27,15 @@ describe('image-info', () => {
       });
     });
     it('leaves accessible resources intact', () => {
-      const result = sut.redactContent({
-        sourceUrl: 'cdn://room-media/12345/some-image.jpeg',
-        copyrightNotice: '[Click here](cdn://room-media/12345/some-doc.pdf)',
-        hoverEffect: { copyrightNotice: '[Click here](cdn://room-media/12345/hover-effect-doc.pdf)' },
-        revealEffect: { copyrightNotice: '[Click here](cdn://room-media/12345/reveal-effect-doc.pdf)' }
-      }, '12345');
+      const result = sut.redactContent(
+        {
+          sourceUrl: 'cdn://room-media/12345/some-image.jpeg',
+          copyrightNotice: '[Click here](cdn://room-media/12345/some-doc.pdf)',
+          hoverEffect: { copyrightNotice: '[Click here](cdn://room-media/12345/hover-effect-doc.pdf)' },
+          revealEffect: { copyrightNotice: '[Click here](cdn://room-media/12345/reveal-effect-doc.pdf)' }
+        },
+        '12345'
+      );
       expect(result).toStrictEqual({
         sourceUrl: 'cdn://room-media/12345/some-image.jpeg',
         copyrightNotice: '[Click here](cdn://room-media/12345/some-doc.pdf)',

@@ -35,7 +35,9 @@ export default class Educandu_2025_10_14_01_consolidate_tags_and_search_tokens {
 
         const tagsPath = subObjectKey ? `${subObjectKey}.tags` : 'tags';
         const searchTokensPath = subObjectKey ? `${subObjectKey}.searchTokens` : 'searchTokens';
-        await this.db.collection(collectionName).updateOne({ _id: doc._id }, { $set: { [tagsPath]: newTags, [searchTokensPath]: newSearchTokens } });
+        await this.db
+          .collection(collectionName)
+          .updateOne({ _id: doc._id }, { $set: { [tagsPath]: newTags, [searchTokensPath]: newSearchTokens } });
 
         updatedDocCount += 1;
       }

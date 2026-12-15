@@ -137,14 +137,18 @@ class DocumentController {
       }
 
       const singleRoomMediaOverview = await this.roomService.getSingleRoomMediaOverview({ user, roomId: room._id });
-      const mappedSingleRoomMediaOverview = await this.clientDataMappingService.mapSingleRoomMediaOverview(singleRoomMediaOverview, user);
+      const mappedSingleRoomMediaOverview = await this.clientDataMappingService.mapSingleRoomMediaOverview(
+        singleRoomMediaOverview,
+        user
+      );
 
-      roomMediaContext = singleRoomMediaOverview.storagePlan || singleRoomMediaOverview.usedBytes
-        ? {
-          singleRoomMediaOverview: mappedSingleRoomMediaOverview,
-          isDeletionEnabled: isRoomOwner({ room: room || null, userId: user._id })
-        }
-        : null;
+      roomMediaContext =
+        singleRoomMediaOverview.storagePlan || singleRoomMediaOverview.usedBytes
+          ? {
+              singleRoomMediaOverview: mappedSingleRoomMediaOverview,
+              isDeletionEnabled: isRoomOwner({ room: room || null, userId: user._id })
+            }
+          : null;
     } else {
       room = null;
       roomMediaContext = null;
@@ -168,8 +172,13 @@ class DocumentController {
     }
 
     const mappedRoom = room ? await this.clientDataMappingService.mapRoom({ room, viewingUser: user }) : null;
-    const [mappedDocument, mappedTemplateDocument] = await this.clientDataMappingService.mapDocsOrRevisions([doc, templateDocument], user);
-    const templateSections = mappedTemplateDocument ? this.clientDataMappingService.createProposedSections(mappedTemplateDocument, doc.roomId) : [];
+    const [mappedDocument, mappedTemplateDocument] = await this.clientDataMappingService.mapDocsOrRevisions(
+      [doc, templateDocument],
+      user
+    );
+    const templateSections = mappedTemplateDocument
+      ? this.clientDataMappingService.createProposedSections(mappedTemplateDocument, doc.roomId)
+      : [];
 
     const initialState = {
       doc: mappedDocument,
@@ -272,7 +281,12 @@ class DocumentController {
     const { documentId } = req.params;
     const { metadata, revisionCreatedBecause } = req.body;
 
-    const updatedDocument = await this.documentService.updateDocumentMetadata({ documentId, metadata, revisionCreatedBecause, user });
+    const updatedDocument = await this.documentService.updateDocumentMetadata({
+      documentId,
+      metadata,
+      revisionCreatedBecause,
+      user
+    });
     const mappedUpdatedDocument = await this.clientDataMappingService.mapDocOrRevision(updatedDocument, user);
 
     await this.documentRequestService.tryRegisterDocumentWriteRequest({ document: updatedDocument, user });
@@ -285,7 +299,12 @@ class DocumentController {
     const { documentId } = req.params;
     const { sections, revisionCreatedBecause } = req.body;
 
-    const updatedDocument = await this.documentService.updateDocumentSections({ documentId, sections, revisionCreatedBecause, user });
+    const updatedDocument = await this.documentService.updateDocumentSections({
+      documentId,
+      sections,
+      revisionCreatedBecause,
+      user
+    });
     const mappedUpdatedDocument = await this.clientDataMappingService.mapDocOrRevision(updatedDocument, user);
 
     await this.documentRequestService.tryRegisterDocumentWriteRequest({ document: updatedDocument, user });
@@ -298,7 +317,12 @@ class DocumentController {
     const { documentId } = req.params;
     const { revisionId, revisionRestoredBecause } = req.body;
 
-    const documentRevisions = await this.documentService.restoreDocumentRevision({ documentId, revisionId, revisionRestoredBecause, user });
+    const documentRevisions = await this.documentService.restoreDocumentRevision({
+      documentId,
+      revisionId,
+      revisionRestoredBecause,
+      user
+    });
     if (!documentRevisions.length) {
       throw new NotFound();
     }
@@ -345,7 +369,14 @@ class DocumentController {
   async handleDeleteDocSection(req, res) {
     const { user } = req;
     const { documentId, sectionKey, sectionRevision, reason, deleteAllRevisions } = req.body;
-    const document = await this.documentService.hardDeleteSection({ documentId, sectionKey, sectionRevision, reason, deleteAllRevisions, user });
+    const document = await this.documentService.hardDeleteSection({
+      documentId,
+      sectionKey,
+      sectionRevision,
+      reason,
+      deleteAllRevisions,
+      user
+    });
     const mappedDocument = await this.clientDataMappingService.mapDocOrRevision(document, req.user);
 
     await this.documentRequestService.tryRegisterDocumentWriteRequest({ document, user });
@@ -381,27 +412,18 @@ class DocumentController {
   }
 
   registerApi(router) {
-    router.get(
-      '/api/v1/docs/titles',
-      validateQuery(getSearchableDocumentsTitlesQuerySchema),
-      (req, res) => this.handleGetSearchableDocsTitles(req, res)
+    router.get('/api/v1/docs/titles', validateQuery(getSearchableDocumentsTitlesQuerySchema), (req, res) =>
+      this.handleGetSearchableDocsTitles(req, res)
     );
 
-    router.get(
-      '/api/v1/docs/homepage',
-      (req, res) => this.handleGetDocsForHomepage(req, res)
+    router.get('/api/v1/docs/homepage', (req, res) => this.handleGetDocsForHomepage(req, res));
+
+    router.get('/api/v1/docs/content-management', needsPermission(permissions.MANAGE_PUBLIC_CONTENT), (req, res) =>
+      this.handleGetDocsForContentManagementOrStatistics(req, res)
     );
 
-    router.get(
-      '/api/v1/docs/content-management',
-      needsPermission(permissions.MANAGE_PUBLIC_CONTENT),
-      (req, res) => this.handleGetDocsForContentManagementOrStatistics(req, res)
-    );
-
-    router.get(
-      '/api/v1/docs/statistics',
-      needsPermission(permissions.VIEW_STATISTICS),
-      (req, res) => this.handleGetDocsForContentManagementOrStatistics(req, res)
+    router.get('/api/v1/docs/statistics', needsPermission(permissions.VIEW_STATISTICS), (req, res) =>
+      this.handleGetDocsForContentManagementOrStatistics(req, res)
     );
 
     router.get(
@@ -411,21 +433,14 @@ class DocumentController {
       (req, res) => this.handleGetDocumentsByContributingUser(req, res)
     );
 
-    router.get(
-      '/api/v1/docs/tags/*',
-      (req, res) => this.handleGetDocTags(req, res)
+    router.get('/api/v1/docs/tags/*', (req, res) => this.handleGetDocTags(req, res));
+
+    router.get('/api/v1/docs/:documentId/revisions', validateParams(documentIdParamsOrQuerySchema), (req, res) =>
+      this.handleGetDocumentRevisions(req, res)
     );
 
-    router.get(
-      '/api/v1/docs/:documentId/revisions',
-      validateParams(documentIdParamsOrQuerySchema),
-      (req, res) => this.handleGetDocumentRevisions(req, res)
-    );
-
-    router.get(
-      '/api/v1/docs/:documentId',
-      validateParams(documentIdParamsOrQuerySchema),
-      (req, res) => this.handleGetDoc(req, res)
+    router.get('/api/v1/docs/:documentId', validateParams(documentIdParamsOrQuerySchema), (req, res) =>
+      this.handleGetDoc(req, res)
     );
 
     router.post(

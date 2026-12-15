@@ -1,7 +1,10 @@
 import Database from './database.js';
 import { validate } from '../domain/validation.js';
 import { combineQueryConditions, createTagsPipelineQuery } from '../utils/query-utils.js';
-import { mediaLibraryItemDbSchema, mediaLibraryItemMetadataUpdateDbSchema } from '../domain/schemas/media-library-item-schemas.js';
+import {
+  mediaLibraryItemDbSchema,
+  mediaLibraryItemMetadataUpdateDbSchema
+} from '../domain/schemas/media-library-item-schemas.js';
 
 const mediaLibraryItemProjection = {
   searchTokens: 0
@@ -46,49 +49,55 @@ class MediaLibraryItemStore {
 
   getMediaLibraryItemTagsMatchingText(text) {
     const { isValid, query } = createTagsPipelineQuery(text);
-    return isValid
-      ? this.collection.aggregate(query).toArray()
-      : Promise.resolve([]);
+    return isValid ? this.collection.aggregate(query).toArray() : Promise.resolve([]);
   }
 
   getMediaLibraryItemTagsWithCountsCursor({ session } = {}) {
-    return this.collection.aggregate([
-      {
-        $unwind: '$tags'
-      },
-      {
-        $group: {
-          _id: '$tags',
-          count: { $sum: 1 }
+    return this.collection.aggregate(
+      [
+        {
+          $unwind: '$tags'
+        },
+        {
+          $group: {
+            _id: '$tags',
+            count: { $sum: 1 }
+          }
         }
-      }
-    ], { session });
+      ],
+      { session }
+    );
   }
 
   getMediaLibraryItemsNameAndTagsCursorByTag(tag, { session } = {}) {
-    return this.collection.find({
-      tags: tag
-    }, { projection: mediaLibraryItemNameAndTagsProjection, session });
+    return this.collection.find(
+      {
+        tags: tag
+      },
+      { projection: mediaLibraryItemNameAndTagsProjection, session }
+    );
   }
 
   async getMediaLibraryItemsPageByConditions(conditions, { page, pageSize }, { session } = {}) {
     const aggregatedArray = await this.collection
-      .aggregate([
-        {
-          $match: { $and: conditions }
-        }, {
-          $sort: { updatedOn: -1 }
-        }, {
-          $facet: {
-            metadata: [{ $count: 'totalCount' }],
-            data: [
-              { $skip: (page - 1) * pageSize },
-              { $limit: pageSize },
-              { $project: mediaLibraryItemProjection }
-            ]
+      .aggregate(
+        [
+          {
+            $match: { $and: conditions }
+          },
+          {
+            $sort: { updatedOn: -1 }
+          },
+          {
+            $facet: {
+              metadata: [{ $count: 'totalCount' }],
+              data: [{ $skip: (page - 1) * pageSize }, { $limit: pageSize }, { $project: mediaLibraryItemProjection }]
+            }
           }
-        }
-      ], { session }).toArray();
+        ],
+        { session }
+      )
+      .toArray();
 
     return {
       mediaLibraryItems: aggregatedArray[0]?.data || [],
@@ -100,7 +109,10 @@ class MediaLibraryItemStore {
     validate(mediaLibraryItem, mediaLibraryItemDbSchema);
 
     await this.collection.insertOne(mediaLibraryItem, { session });
-    const insertedMediaLibraryItem = await this.collection.findOne({ _id: mediaLibraryItem._id }, { projection: mediaLibraryItemProjection, session });
+    const insertedMediaLibraryItem = await this.collection.findOne(
+      { _id: mediaLibraryItem._id },
+      { projection: mediaLibraryItemProjection, session }
+    );
 
     return insertedMediaLibraryItem;
   }

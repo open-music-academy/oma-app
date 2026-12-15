@@ -34,9 +34,12 @@ function createI18n(resourceManager, uiLanguage) {
 
 function determineAntdLocale(uiLanguage) {
   switch (uiLanguage) {
-    case UI_LANGUAGE_EN: return antLocales.enUS;
-    case UI_LANGUAGE_DE: return antLocales.deDE;
-    default: throw new Error(`No locale data for language ${uiLanguage}!`);
+    case UI_LANGUAGE_EN:
+      return antLocales.enUS;
+    case UI_LANGUAGE_DE:
+      return antLocales.deDE;
+    default:
+      throw new Error(`No locale data for language ${uiLanguage}!`);
   }
 }
 
@@ -75,9 +78,7 @@ export function LocaleProvider({ value, children }) {
   return (
     <ActualLocaleProvider value={i18n.language}>
       <I18nextProvider i18n={i18n}>
-        <ConfigProvider locale={antdLocale}>
-          { children }
-        </ConfigProvider>
+        <ConfigProvider locale={antdLocale}>{children}</ConfigProvider>
       </I18nextProvider>
     </ActualLocaleProvider>
   );
@@ -103,8 +104,15 @@ export function useDateFormat() {
     const dateFormat = uiLocale === 'de-DE' ? 'DD.MM.YYYY' : 'MM/DD/YYYY';
     const dateTimeFormat = `${dateFormat}, HH:mm`;
 
-    const formatDate = (date, localePattern = 'L, LT') => date ? moment(date).locale(uiLocale).format(localePattern) : '';
-    const formatDuration = (...args) => args.length ? moment.duration(...args).locale(uiLocale).humanize() : '';
+    const formatDate = (date, localePattern = 'L, LT') =>
+      date ? moment(date).locale(uiLocale).format(localePattern) : '';
+    const formatDuration = (...args) =>
+      args.length
+        ? moment
+            .duration(...args)
+            .locale(uiLocale)
+            .humanize()
+        : '';
 
     return {
       formatDate,
@@ -115,7 +123,9 @@ export function useDateFormat() {
   }, [uiLocale]);
 }
 
-export function useNumberFormat({ minDecimalPlaces = 0, maxDecimalPlaces = 10 } = { minDecimalPlaces: 0, maxDecimalPlaces: 10 }) {
+export function useNumberFormat(
+  { minDecimalPlaces = 0, maxDecimalPlaces = 10 } = { minDecimalPlaces: 0, maxDecimalPlaces: 10 }
+) {
   const { uiLocale } = useLocale();
   return useMemo(() => {
     const numberFormatter = new Intl.NumberFormat(uiLocale, {
@@ -136,7 +146,9 @@ export function useNumberWithUnitFormat({ unit, useGrouping = true }) {
   }, [uiLocale, unit, useGrouping]);
 }
 
-export function usePercentageFormat({ decimalPlaces = 0, integerMode = false } = { decimalPlaces: 0, integerMode: false }) {
+export function usePercentageFormat(
+  { decimalPlaces = 0, integerMode = false } = { decimalPlaces: 0, integerMode: false }
+) {
   const { uiLocale } = useLocale();
   return useMemo(() => {
     const formatter = new Intl.NumberFormat(uiLocale, {

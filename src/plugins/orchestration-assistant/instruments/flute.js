@@ -1,6 +1,6 @@
 import colors from '../colors.js';
 
-const flute = { 
+const flute = {
   id: 'oap-default-flute',
   name: 'flute',
   begin: 22,
@@ -48,7 +48,6 @@ Although usually made of metal and without a reed, the flute is classified as a 
 - Cl. Debussy, *Prélude à l'après-midi d'un faune*  
 - A. Schönberg, *Pierrot Lunaire*, Op. 21, No. 7 *Der kranke Mond*  
 - Jethro Tull, *Bourée*`
-
 };
 
 export default flute;

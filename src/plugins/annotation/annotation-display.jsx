@@ -13,23 +13,33 @@ export default function AnnotationDisplay({ content }) {
 
   const getIcon = () => {
     switch (intent) {
-      case INTENT.confirm: return <ConfirmationIcon />;
-      case INTENT.inform: return <InformationIcon />;
-      case INTENT.warn: return <WarningIcon />;
-      case INTENT.discourage: return <AlertIcon />;
+      case INTENT.confirm:
+        return <ConfirmationIcon />;
+      case INTENT.inform:
+        return <InformationIcon />;
+      case INTENT.warn:
+        return <WarningIcon />;
+      case INTENT.discourage:
+        return <AlertIcon />;
       case INTENT.neutral:
-      default: return null;
+      default:
+        return null;
     }
   };
 
   const getColor = () => {
     switch (intent) {
-      case INTENT.confirm: return COLLAPSIBLE_COLOR.green;
-      case INTENT.inform: return COLLAPSIBLE_COLOR.blue;
-      case INTENT.warn: return COLLAPSIBLE_COLOR.orange;
-      case INTENT.discourage: return COLLAPSIBLE_COLOR.red;
+      case INTENT.confirm:
+        return COLLAPSIBLE_COLOR.green;
+      case INTENT.inform:
+        return COLLAPSIBLE_COLOR.blue;
+      case INTENT.warn:
+        return COLLAPSIBLE_COLOR.orange;
+      case INTENT.discourage:
+        return COLLAPSIBLE_COLOR.red;
       case INTENT.neutral:
-      default: return null;
+      default:
+        return null;
     }
   };
 
@@ -41,7 +51,7 @@ export default function AnnotationDisplay({ content }) {
       width={width}
       isCollapsible={behavior !== BEHAVIOR.static}
       isCollapsed={behavior === BEHAVIOR.expandable}
-      >
+    >
       <Markdown>{content.text}</Markdown>
     </Collapsible>
   );

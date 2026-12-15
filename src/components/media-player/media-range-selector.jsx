@@ -23,8 +23,14 @@ function MediaRangeSelector({ sourceUrl, range, onRangeChange }) {
   const [currentMediaInfo, setCurrentMediaInfo] = useState(null);
   const [isRetrievingMediaInfo, setIsRetrievingMediaInfo] = useState(false);
 
-  const currentStartTime = useMemo(() => Math.trunc(currentRange[0] * currentMediaInfo?.duration), [currentRange, currentMediaInfo]);
-  const currentEndTime = useMemo(() => Math.trunc(currentRange[1] * currentMediaInfo?.duration), [currentRange, currentMediaInfo]);
+  const currentStartTime = useMemo(
+    () => Math.trunc(currentRange[0] * currentMediaInfo?.duration),
+    [currentRange, currentMediaInfo]
+  );
+  const currentEndTime = useMemo(
+    () => Math.trunc(currentRange[1] * currentMediaInfo?.duration),
+    [currentRange, currentMediaInfo]
+  );
 
   useEffect(() => setCurrentRange(range), [range]);
 
@@ -42,7 +48,7 @@ function MediaRangeSelector({ sourceUrl, range, onRangeChange }) {
       const duration = await getSourceDuration({ url: sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl });
 
       setCurrentMediaInfo({ resourceType, sanitizedUrl, duration });
-    } catch (error) {
+    } catch {
       setCurrentMediaInfo(null);
     } finally {
       setIsRetrievingMediaInfo(false);
@@ -101,13 +107,9 @@ function MediaRangeSelector({ sourceUrl, range, onRangeChange }) {
 
   const renderFooter = () => (
     <div className="MediaRangeSelector-footer">
-      <Button onClick={handleSetMaxRange}>
-        {t('clearRange')}
-      </Button>
+      <Button onClick={handleSetMaxRange}>{t('clearRange')}</Button>
       <div className="MediaRangeSelector-footerGroup">
-        <Button onClick={handleCancel}>
-          {t('common:cancel')}
-        </Button>
+        <Button onClick={handleCancel}>{t('common:cancel')}</Button>
         <Button type="primary" onClick={handleApply}>
           {t('common:apply')}
         </Button>
@@ -121,11 +123,13 @@ function MediaRangeSelector({ sourceUrl, range, onRangeChange }) {
 
   return (
     <div className="MediaRangeSelector">
-      <Button type="primary" onClick={handleSelectButtonClick}>{t('common:select')}</Button>
+      <Button type="primary" onClick={handleSelectButtonClick}>
+        {t('common:select')}
+      </Button>
       <Modal
         width="70%"
         open={isModalOpen}
-        className='u-modal'
+        className="u-modal"
         title={t('modalTitle')}
         onOk={handleApply}
         okText={t('common:apply')}
@@ -136,7 +140,7 @@ function MediaRangeSelector({ sourceUrl, range, onRangeChange }) {
         footer={renderFooter()}
         destroyOnClose
         centered
-        >
+      >
         <div className="u-modal-body">
           {!!isRetrievingMediaInfo && (
             <div className="MediaRangeSelector-noMedia">
@@ -144,9 +148,7 @@ function MediaRangeSelector({ sourceUrl, range, onRangeChange }) {
             </div>
           )}
           {!isRetrievingMediaInfo && !currentMediaInfo && (
-            <div className="MediaRangeSelector-noMedia">
-              {t('errorMessage')}
-            </div>
+            <div className="MediaRangeSelector-noMedia">{t('errorMessage')}</div>
           )}
           {!isRetrievingMediaInfo && !!currentMediaInfo && (
             <Fragment>
@@ -161,46 +163,42 @@ function MediaRangeSelector({ sourceUrl, range, onRangeChange }) {
                   screenWidth={70}
                   sourceUrl={currentMediaInfo.sanitizedUrl}
                   onProgress={handleProgress}
-                  />
+                />
               </div>
               <div className="MediaRangeSelector-selector">
                 <div className="MediaRangeSelector-selectorQuickSelect">
-                  <span>
-                    {t('selectRangeLabel')}
-                  </span>
+                  <span>{t('selectRangeLabel')}</span>
                   <div className="MediaRangeSelector-selectorQuickSelectButtons">
-                    <Button
-                      onClick={handleSetAsStartClick}
-                      disabled={currentRange[1] <= currentPosition}
-                      >
+                    <Button onClick={handleSetAsStartClick} disabled={currentRange[1] <= currentPosition}>
                       {`${t('as')} ${t('startTime')}`}
                     </Button>
-                    <Button
-                      onClick={handleSetAsEndClick}
-                      disabled={currentPosition <= currentRange[0]}
-                      >
+                    <Button onClick={handleSetAsEndClick} disabled={currentPosition <= currentRange[0]}>
                       {`${t('as')} ${t('endTime')}`}
                     </Button>
                   </div>
                 </div>
                 <div className="MediaRangeSelector-selectorFineTunning">
                   <div className="MediaRangeSelector-selectorFineTunningInput">
-                    <span><b>{t('startTime')}:</b></span>
+                    <span>
+                      <b>{t('startTime')}:</b>
+                    </span>
                     <TimecodeFineTunningInput
                       lowerLimit={0}
                       upperLimit={currentEndTime - MINIMUM_LENGTH_IN_MILLISECONDS}
                       value={currentStartTime}
                       onValueChange={handleStartFineTunningValueChange}
-                      />
+                    />
                   </div>
                   <div className="MediaRangeSelector-selectorFineTunningInput">
-                    <span><b>{t('endTime')}:</b></span>
+                    <span>
+                      <b>{t('endTime')}:</b>
+                    </span>
                     <TimecodeFineTunningInput
                       lowerLimit={currentStartTime + MINIMUM_LENGTH_IN_MILLISECONDS}
                       upperLimit={currentMediaInfo?.duration || 0}
                       value={currentEndTime}
                       onValueChange={handleEndFineTunningValueChange}
-                      />
+                    />
                   </div>
                 </div>
               </div>

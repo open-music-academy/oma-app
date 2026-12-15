@@ -69,7 +69,12 @@ describe('instrumentsProvider constants', () => {
 
 describe('instrumentsProvider – helper functions', () => {
   it('uniqueById remove duplicates (first-wins) and observe order', () => {
-    const input = [{ id: 'a', n: 1 }, { id: 'b', n: 2 }, { id: 'a', n: 3 }, { id: 'c', n: 4 }];
+    const input = [
+      { id: 'a', n: 1 },
+      { id: 'b', n: 2 },
+      { id: 'a', n: 3 },
+      { id: 'c', n: 4 }
+    ];
     const out = uniqueById(input);
     expect(out.map(o => o.id)).toEqual(['a', 'b', 'c']);
     // first-wins: die erste Variante von "a" bleibt

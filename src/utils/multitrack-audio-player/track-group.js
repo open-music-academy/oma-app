@@ -45,15 +45,18 @@ export class TrackGroup {
     this.#onStateChanged = onStateChanged;
     this.#onPlayStateChanged = onPlayStateChanged;
 
-    this.#tracks = trackConfiguration.tracks.map(config => new Track({
-      ...config,
-      autoRewind: false,
-      mediaDecoder,
-      mediaDownloader,
-      audioContextProvider,
-      onStateChanged: () => this.#handleTrackStateChanged(),
-      onPlayStateChanged: () => this.#handleTrackPlayStateChanged(),
-    }));
+    this.#tracks = trackConfiguration.tracks.map(
+      config =>
+        new Track({
+          ...config,
+          autoRewind: false,
+          mediaDecoder,
+          mediaDownloader,
+          audioContextProvider,
+          onStateChanged: () => this.#handleTrackStateChanged(),
+          onPlayStateChanged: () => this.#handleTrackPlayStateChanged()
+        })
+    );
 
     this.#masterTrack = this.#tracks[0] ?? null;
 
@@ -83,9 +86,7 @@ export class TrackGroup {
   }
 
   get duration() {
-    return this.#state === STATE.ready
-      ? this.#masterTrack?.duration
-      : null;
+    return this.#state === STATE.ready ? this.#masterTrack?.duration : null;
   }
 
   get position() {
@@ -135,9 +136,7 @@ export class TrackGroup {
   #applyGainParams() {
     const masterGain = this.#gainParams.mute ? 0 : this.#gainParams.gain;
     for (let i = 0; i < this.#tracks.length; i += 1) {
-      this.#tracks[i].masterGain = this.#soloTrackIndex !== -1 && i !== this.#soloTrackIndex
-        ? 0
-        : masterGain;
+      this.#tracks[i].masterGain = this.#soloTrackIndex !== -1 && i !== this.#soloTrackIndex ? 0 : masterGain;
     }
   }
 
@@ -163,7 +162,8 @@ export class TrackGroup {
   }
 
   #handleTrackPlayStateChanged() {
-    const masterTrackEnded = this.#playState === PLAY_STATE.started
+    const masterTrackEnded =
+      this.#playState === PLAY_STATE.started
       && this.#masterTrack.playState === PLAY_STATE.stopped
       && this.#masterTrack.position === this.#masterTrack?.duration;
 
@@ -202,10 +202,8 @@ export class TrackGroup {
   }
 
   start(position = null) {
-    const playFromBeginning
-      = this.#playState === PLAY_STATE.stopped
-      && this.#autoRewind
-      && (position ?? this.position) >= this.duration;
+    const playFromBeginning =
+      this.#playState === PLAY_STATE.stopped && this.#autoRewind && (position ?? this.position) >= this.duration;
 
     for (const track of this.#tracks) {
       track.start(playFromBeginning ? 0 : position);

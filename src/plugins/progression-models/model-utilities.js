@@ -30,7 +30,7 @@ const _transposeUp = (fifthsValue, transposeFifthsValue) => {
   const values = [0, 4, 1, 5, 2, 6, 3];
   const val1 = values[((fifthsValue % 7) + 7) % 7];
   const val2 = values[((transposeFifthsValue % 7) + 7) % 7];
-  return (val1 + val2) > 6 ? 1 : 0;
+  return val1 + val2 > 6 ? 1 : 0;
 };
 
 //
@@ -84,7 +84,7 @@ const _createToneObject = toneSymbol => {
 // Modifies voices of a model in according to the modeltemplate properties
 const getVoices = (options, modelVoices) => {
   let modelToneObjects = [[], [], []];
-  // set model key 
+  // set model key
   const fifthsValueToTranspose = _getModelKeyValue(options.modelKey);
   // Modify toneObjects
   for (let voicesIndex = 0; voicesIndex < modelVoices.length; voicesIndex += 1) {
@@ -95,9 +95,9 @@ const getVoices = (options, modelVoices) => {
       toneObj.octave += transposeUpValue;
       toneObj.fifthsValue += fifthsValueToTranspose;
       modelToneObjects[voicesIndex].push(toneObj);
-    }    
+    }
   }
-  // voice change 
+  // voice change
   modelToneObjects = options.voiceArrangement.map(index => modelToneObjects[index - 1]);
   // octave transpositions
   for (let index = 0; index < modelToneObjects.length; index += 1) {
@@ -109,12 +109,12 @@ const getVoices = (options, modelVoices) => {
   return modelToneObjects;
 };
 
-// Convert MeasureSign to defaultLength 
+// Convert MeasureSign to defaultLength
 function convertMeasureSignToDefaultLength(measureSign) {
-  switch (measureSign) {      
+  switch (measureSign) {
     case '2/4':
     case '3/4':
-    case 'C':   
+    case 'C':
       return '1/8';
     case '3/8':
     case '6/8':
@@ -133,9 +133,9 @@ const divideVoices = (abcVoices, barsPerLine) => {
   const result = [[], [], []];
   const newAbcVoices = [[], [], []];
   abcVoices.forEach((voice, index) => {
-    const parts = voice.split(' | '); 
+    const parts = voice.split(' | ');
     for (let i = 0; i < parts.length; i += barsPerLine) {
-      result[index].push(parts.slice(i, i + barsPerLine));    
+      result[index].push(parts.slice(i, i + barsPerLine));
     }
   });
   result.forEach((voiceArr, index) => {
@@ -177,16 +177,16 @@ const _addSafetySigns = (abcTones, matchTone, hasSign) => {
   for (let i = 1; i < abcTones.length; i += 1) {
     if (abcTones[i].startsWith(matchTone) && hasSign) {
       abcTones[i] = `=${abcTones[i]}`;
-    } 
+    }
   }
 };
 
 // Set an safty natural sign ('=') between corresponding abc signs between upper voices
 const addCrossVoicesSaftySigns = (voice1Measures, voice2Measures) => {
   const abcTones = /[ABCDEFG]/;
-  if (voice1Measures.length !== voice2Measures.length) { 
+  if (voice1Measures.length !== voice2Measures.length) {
     return [voice1Measures, voice2Measures];
-  };
+  }
   voice1Measures.forEach((abcToneArr1, index) => {
     const abcToneArr2 = voice2Measures[index];
     if (abcToneArr1.length > 1 && abcToneArr2.length > 1) {
@@ -204,9 +204,9 @@ const addCrossVoicesSaftySigns = (voice1Measures, voice2Measures) => {
 // Recognizes two identical pitches despite the omission of a redundant sign.
 const _comparewithoutRedundantSigns = (str1, str2) => {
   const sign = str1.match(/^[_^=]+/);
-  if(sign) {
+  if (sign) {
     return str1 === `${sign}${str2}`;
-  } 
+  }
   return false;
 };
 
@@ -215,7 +215,7 @@ function _getSymbolUpToLength(input) {
   return lastNumberIndex !== -1 ? input.slice(0, lastNumberIndex) : input;
 }
 
-// Remove redundant signs (i.e. _ or ^ or =) in a abc measure 
+// Remove redundant signs (i.e. _ or ^ or =) in a abc measure
 const removeRedundantSigns = measures => {
   const cleanedMeasures = measures.map(measureAbcToneObjects => {
     const seen = [];
@@ -225,10 +225,10 @@ const removeRedundantSigns = measures => {
       toneObj = measureAbcToneObjects[index];
       const signs = toneObj.match(/^[=_^]/g) || [];
       const base = _getSymbolUpToLength(toneObj.slice(signs.length - 1, -1));
-      if(index === 0) {
+      if (index === 0) {
         seen.push(base);
         returnValue.push(toneObj);
-      } else if(seen.includes(base) && signs.length) {
+      } else if (seen.includes(base) && signs.length) {
         returnValue.push(toneObj.slice(1));
       } else {
         seen.push(base);
@@ -245,7 +245,7 @@ const replaceDoubleValues = measures => {
   for (let index = 1; index < measures.length; index += 1) {
     const lastMeasure = measures[index - 1];
     const currentMeasure = measures[index];
-    const lastNote = lastMeasure.at(-1); 
+    const lastNote = lastMeasure.at(-1);
     const firstNote = currentMeasure[0];
     if (lastNote === firstNote || lastNote === `=${firstNote}`) {
       lastMeasure[lastMeasure.length - 1] += '-';
@@ -271,7 +271,7 @@ const replaceDoubleValues = measures => {
   });
   return measures;
 };
- 
+
 const ModelUtilities = {
   convertMeasureSignToDefaultLength,
   combineAbcMeasuresToVoice,

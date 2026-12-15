@@ -59,12 +59,21 @@ class QuickTesterInfo {
     const schema = joi.object({
       title: joi.string().allow('').required(),
       teaser: joi.string().allow('').required(),
-      tests: joi.array().items(joi.object({
-        key: joi.string().required(),
-        question: joi.string().allow('').required(),
-        answer: joi.string().allow('').required()
-      })).unique('key').required(),
-      testsOrder: joi.string().valid(...Object.values(TESTS_ORDER)).required(),
+      tests: joi
+        .array()
+        .items(
+          joi.object({
+            key: joi.string().required(),
+            question: joi.string().allow('').required(),
+            answer: joi.string().allow('').required()
+          })
+        )
+        .unique('key')
+        .required(),
+      testsOrder: joi
+        .string()
+        .valid(...Object.values(TESTS_ORDER))
+        .required(),
       width: joi.number().min(0).max(100).required()
     });
 
@@ -78,24 +87,20 @@ class QuickTesterInfo {
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
 
-    redactedContent.title = this.gfm.redactCdnResources(
-      redactedContent.title,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.title = this.gfm.redactCdnResources(redactedContent.title, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
-    redactedContent.teaser = this.gfm.redactCdnResources(
-      redactedContent.teaser,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.teaser = this.gfm.redactCdnResources(redactedContent.teaser, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
     for (const test of redactedContent.tests) {
-      test.question = this.gfm.redactCdnResources(
-        test.question,
-        url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+      test.question = this.gfm.redactCdnResources(test.question, url =>
+        couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
       );
-      test.answer = this.gfm.redactCdnResources(
-        test.answer,
-        url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+      test.answer = this.gfm.redactCdnResources(test.answer, url =>
+        couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
       );
     }
 

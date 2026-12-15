@@ -10,7 +10,6 @@ export default class Educandu_2022_09_20_01_rework_effects_in_image_plugin {
     for (const doc of toUpdate) {
       let docWasUpdated = false;
       for (const section of doc.sections) {
-
         if (section.type === 'image' && section.content && !section.content.effectType) {
           section.content.hoverEffect = {
             sourceType: 'internal',

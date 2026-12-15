@@ -2,7 +2,8 @@ import gravatar from 'gravatar';
 import { AVATAR_SIZE } from '../domain/constants.js';
 
 // Copied from: https://urlregex.com/
-const URL_REGEX = /((([A-Za-z]{3,9}:(?:\/\/)?)(?:[-;:&=+$,\w]+@)?[A-Za-z0-9.-]+|(?:www\.|[-;:&=+$,\w]+@)[A-Za-z0-9.-]+)((?:\/[+~%/.\w\-_]*)?\??(?:[-+=&;%@.\w_]*)#?(?:[.!/\\\w]*))?)/;
+const URL_REGEX =
+  /((([A-Za-z]{3,9}:(?:\/\/)?)(?:[-;:&=+$,\w]+@)?[A-Za-z0-9.-]+|(?:www\.|[-;:&=+$,\w]+@)[A-Za-z0-9.-]+)((?:\/[+~%/.\w\-_]*)?\??(?:[-+=&;%@.\w_]*)#?(?:[.!/\\\w]*))?)/;
 
 function ensureTrailingSlash(path) {
   const basePath = String(path).replace(/\/*$/, '');
@@ -18,7 +19,10 @@ function removeLeadingSlashes(path) {
 }
 
 function encodeURIParts(path) {
-  return (path || '').split('/').map(x => encodeURIComponent(x)).join('/');
+  return (path || '')
+    .split('/')
+    .map(x => encodeURIComponent(x))
+    .join('/');
 }
 
 function composeQueryString(keyValueMap) {
@@ -46,9 +50,7 @@ function concatParts(...parts) {
 function splitAtExtension(pathOrUrl) {
   const sanitizedUrl = (pathOrUrl || '').trim();
   const matches = sanitizedUrl.match(/^(.*[^/])(\.[^./]+)$/i);
-  return matches
-    ? { baseName: matches[1], extension: matches[2] }
-    : { baseName: sanitizedUrl, extension: '' };
+  return matches ? { baseName: matches[1], extension: matches[2] } : { baseName: sanitizedUrl, extension: '' };
 }
 
 function getFileName(pathOrUrl) {
@@ -61,7 +63,7 @@ function createRedirectUrl(path, redirect) {
 }
 
 function isFullyQualifiedUrl(pathOrUrl) {
-  return (/^\w+?:\//).test(pathOrUrl);
+  return /^\w+?:\//.test(pathOrUrl);
 }
 
 function isValidUrl(url) {

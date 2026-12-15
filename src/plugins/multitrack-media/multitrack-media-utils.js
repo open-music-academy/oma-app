@@ -35,23 +35,44 @@ export function createDefaultContent(t) {
 
 export function validateContent(content) {
   const schema = joi.object({
-    tracks: joi.array().items(joi.object({
-      key: joi.string().required(),
-      name: joi.string().allow('').required(),
-      sourceUrl: joi.string().allow('').required(),
-      copyrightNotice: joi.string().allow('').required(),
-      playbackRange: joi.array().items(joi.number().min(0).max(1)).required()
-    })).unique('key').min(1).required(),
-    volumePresets: joi.array().items(joi.object({
-      name: joi.string().required(),
-      tracks: joi.array().items(joi.number().min(0).max(1)).min(1).required()
-    })).min(1).required(),
-    multitrackPlayerType: joi.string().valid(...Object.values(MULTITRACK_PLAYER_TYPE)).required(),
+    tracks: joi
+      .array()
+      .items(
+        joi.object({
+          key: joi.string().required(),
+          name: joi.string().allow('').required(),
+          sourceUrl: joi.string().allow('').required(),
+          copyrightNotice: joi.string().allow('').required(),
+          playbackRange: joi.array().items(joi.number().min(0).max(1)).required()
+        })
+      )
+      .unique('key')
+      .min(1)
+      .required(),
+    volumePresets: joi
+      .array()
+      .items(
+        joi.object({
+          name: joi.string().required(),
+          tracks: joi.array().items(joi.number().min(0).max(1)).min(1).required()
+        })
+      )
+      .min(1)
+      .required(),
+    multitrackPlayerType: joi
+      .string()
+      .valid(...Object.values(MULTITRACK_PLAYER_TYPE))
+      .required(),
     showVideo: joi.boolean().required(),
-    aspectRatio: joi.string().valid(...Object.values(MEDIA_ASPECT_RATIO)).required(),
-    posterImage: joi.object({
-      sourceUrl: joi.string().allow('').required()
-    }).required(),
+    aspectRatio: joi
+      .string()
+      .valid(...Object.values(MEDIA_ASPECT_RATIO))
+      .required(),
+    posterImage: joi
+      .object({
+        sourceUrl: joi.string().allow('').required()
+      })
+      .required(),
     width: joi.number().min(0).max(100).required(),
     initialVolume: joi.number().min(0).max(1).required()
   });

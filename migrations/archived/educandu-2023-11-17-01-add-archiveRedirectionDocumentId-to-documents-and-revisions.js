@@ -4,11 +4,17 @@ export default class Educandu_2023_11_17_01_add_archiveRedirectionDocumentId_to_
   }
 
   async collectionUp(collection) {
-    await collection.updateMany({ publicContext: { $ne: null } }, { $set: { 'publicContext.archiveRedirectionDocumentId': null } });
+    await collection.updateMany(
+      { publicContext: { $ne: null } },
+      { $set: { 'publicContext.archiveRedirectionDocumentId': null } }
+    );
   }
 
   async collectionDown(collection) {
-    await collection.updateMany({ publicContext: { $ne: null } }, { $unset: { 'publicContext.archiveRedirectionDocumentId': null } });
+    await collection.updateMany(
+      { publicContext: { $ne: null } },
+      { $unset: { 'publicContext.archiveRedirectionDocumentId': null } }
+    );
   }
 
   async up() {

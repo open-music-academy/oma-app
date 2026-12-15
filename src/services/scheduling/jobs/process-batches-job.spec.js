@@ -7,7 +7,6 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from
 import { destroyTestEnvironment, pruneTestEnvironment, setupTestEnvironment } from '../../../test-helper.js';
 
 describe('process-batches-job', () => {
-
   const now = new Date();
   const sandbox = createSandbox();
 
@@ -162,6 +161,5 @@ describe('process-batches-job', () => {
         expect(result).toBe(true);
       });
     });
-
   });
 });

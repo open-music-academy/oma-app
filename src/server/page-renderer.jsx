@@ -32,9 +32,27 @@ const entryPoints = {
 const faviconHeadHtml = JSON.parse(readFileSync(appPaths.faviconDataFile, 'utf8')).favicon.html_code;
 
 class PageRenderer {
-  static dependencies = [Container, ServerConfig, ClientConfig, ClientDataMappingService, ResourceManager, ThemeManager, LicenseManager, PageResolver];
+  static dependencies = [
+    Container,
+    ServerConfig,
+    ClientConfig,
+    ClientDataMappingService,
+    ResourceManager,
+    ThemeManager,
+    LicenseManager,
+    PageResolver
+  ];
 
-  constructor(container, serverConfig, clientConfig, clientDataMappingService, resourceManager, themeManager, licenseManager, pageResolver) {
+  constructor(
+    container,
+    serverConfig,
+    clientConfig,
+    clientDataMappingService,
+    resourceManager,
+    themeManager,
+    licenseManager,
+    pageResolver
+  ) {
     this.container = container;
     this.serverConfig = serverConfig;
     this.clientConfig = clientConfig;
@@ -49,8 +67,11 @@ class PageRenderer {
     resetServerContext();
     const cache = createCache();
 
-    const content = ReactDOMServer
-      .renderToString(<StyleProvider cache={cache}><ContentRoot {...contentProps} /></StyleProvider>);
+    const content = ReactDOMServer.renderToString(
+      <StyleProvider cache={cache}>
+        <ContentRoot {...contentProps} />
+      </StyleProvider>
+    );
 
     const themeText = extractStyle(cache);
     const themeStylesData = pageRendererUtils.parseThemeText(themeText);
@@ -133,10 +154,7 @@ class PageRenderer {
 
     const headers = this.getHeaders({ xFrameOptions: this.serverConfig.xFrameOptions });
 
-    return res
-      .type('html')
-      .set(headers)
-      .send(html);
+    return res.type('html').set(headers).send(html);
   }
 }
 

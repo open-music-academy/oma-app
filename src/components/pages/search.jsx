@@ -74,19 +74,35 @@ function Search() {
 
   const sortingOptions = [
     { label: t('common:relevance'), appliedLabel: t('common:sortedByRelevance'), value: SORTING_VALUE.relevance },
-    { label: t('common:averageRatingValue'), appliedLabel: t('common:sortedByAverageRatingValue'), value: SORTING_VALUE.averageRatingValue },
+    {
+      label: t('common:averageRatingValue'),
+      appliedLabel: t('common:sortedByAverageRatingValue'),
+      value: SORTING_VALUE.averageRatingValue
+    },
     { label: t('common:title'), appliedLabel: t('common:sortedByTitle'), value: SORTING_VALUE.title },
     { label: t('common:creationDate'), appliedLabel: t('common:sortedByCreatedOn'), value: SORTING_VALUE.createdOn },
     { label: t('common:updateDate'), appliedLabel: t('common:sortedByUpdatedOn'), value: SORTING_VALUE.updatedOn }
   ];
 
-  const sorters = useMemo(() => ({
-    relevance: rowsToSort => rowsToSort.sort(by(row => row.relevance, sorting.direction).thenBy(row => row.updatedOn, SORTING_DIRECTION.desc)),
-    averageRatingValue: rowsToSort => rowsToSort.sort(by(row => row.rating ? row.rating.averageRatingValue : -1, sorting.direction).thenBy(row => row.rating ? row.rating.ratingsCount : 0, SORTING_DIRECTION.desc)),
-    title: rowsToSort => rowsToSort.sort(by(row => row.title, { direction: sorting.direction, ignoreCase: true })),
-    createdOn: rowsToSort => rowsToSort.sort(by(row => row.createdOn, sorting.direction)),
-    updatedOn: rowsToSort => rowsToSort.sort(by(row => row.updatedOn, sorting.direction))
-  }), [sorting.direction]);
+  const sorters = useMemo(
+    () => ({
+      relevance: rowsToSort =>
+        rowsToSort.sort(
+          by(row => row.relevance, sorting.direction).thenBy(row => row.updatedOn, SORTING_DIRECTION.desc)
+        ),
+      averageRatingValue: rowsToSort =>
+        rowsToSort.sort(
+          by(row => (row.rating ? row.rating.averageRatingValue : -1), sorting.direction).thenBy(
+            row => (row.rating ? row.rating.ratingsCount : 0),
+            SORTING_DIRECTION.desc
+          )
+        ),
+      title: rowsToSort => rowsToSort.sort(by(row => row.title, { direction: sorting.direction, ignoreCase: true })),
+      createdOn: rowsToSort => rowsToSort.sort(by(row => row.createdOn, sorting.direction)),
+      updatedOn: rowsToSort => rowsToSort.sort(by(row => row.updatedOn, sorting.direction))
+    }),
+    [sorting.direction]
+  );
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
@@ -122,7 +138,10 @@ function Search() {
   }, [searchText, searchApiClient, t]);
 
   useEffect(() => {
-    const documentTags = searchResults.map(doc => doc.tags).flat().map(tag => tag.toLowerCase());
+    const documentTags = searchResults
+      .map(doc => doc.tags)
+      .flat()
+      .map(tag => tag.toLowerCase());
     setAllTags([...new Set(documentTags)]);
   }, [searchResults]);
 
@@ -139,15 +158,16 @@ function Search() {
     const sorter = sorters[sorting.value];
 
     const doesRowMatchResourceType = row => {
-      return searchResourceType === SEARCH_RESOURCE_TYPE.any
-        || row.searchResourceType === searchResourceType;
+      return searchResourceType === SEARCH_RESOURCE_TYPE.any || row.searchResourceType === searchResourceType;
     };
 
     const doesRowMatchTextFilter = row => {
       const sanitizedTextFilter = textFilter.trim().toLowerCase();
-      return !sanitizedTextFilter
+      return (
+        !sanitizedTextFilter
         || row.title.toLowerCase().includes(sanitizedTextFilter)
-        || row.shortDescription.toLowerCase().includes(sanitizedTextFilter);
+        || row.shortDescription.toLowerCase().includes(sanitizedTextFilter)
+      );
     };
 
     const doesRowMatchSelectedTags = row => {
@@ -172,9 +192,7 @@ function Search() {
   const handleResultTableChange = ({ current, pageSize }) => setPagination({ page: current, pageSize });
   const handleSearcheResourceTypeChange = event => setSearchResourceType(event.target.value);
 
-  const renderType = (_, row) => (
-    <ResourceTypeCell searchResourceType={row.searchResourceType} />
-  );
+  const renderType = (_, row) => <ResourceTypeCell searchResourceType={row.searchResourceType} />;
 
   const renderTitle = (_, row) => {
     const subtext = [
@@ -182,9 +200,10 @@ function Search() {
       `${t('lastUpdate')}: ${formatDate(row.updatedOn)}`
     ].join(' | ');
 
-    const url = row.searchResourceType === SEARCH_RESOURCE_TYPE.document
-      ? routes.getDocUrl({ id: row._id, slug: row.slug })
-      : routes.getMediaLibraryItemUrl(row._id);
+    const url =
+      row.searchResourceType === SEARCH_RESOURCE_TYPE.document
+        ? routes.getDocUrl({ id: row._id, slug: row.slug })
+        : routes.getMediaLibraryItemUrl(row._id);
 
     return (
       <ResourceInfoCell
@@ -194,31 +213,30 @@ function Search() {
         shortDescription={row.shortDescription}
         subtext={subtext}
         url={url}
-        />
+      />
     );
   };
 
-  const renderCellTags = (_, row) => (
-    <TagsExpander tags={row.tags} />
-  );
+  const renderCellTags = (_, row) => <TagsExpander tags={row.tags} />;
 
-  const renderSelectedTags = () => selectedTags.map(tag => (
-    <Tag
-      key={tag}
-      closable
-      closeIcon={<CloseIcon />}
-      className="Tag Tag--selected"
-      onClose={() => handleDeselectTag(tag)}
+  const renderSelectedTags = () =>
+    selectedTags.map(tag => (
+      <Tag
+        key={tag}
+        closable
+        closeIcon={<CloseIcon />}
+        className="Tag Tag--selected"
+        onClose={() => handleDeselectTag(tag)}
       >
-      {tag}
-    </Tag>
-  ));
+        {tag}
+      </Tag>
+    ));
 
   const renderEmptyState = () => (
     <Empty
       image={Empty.PRESENTED_IMAGE_SIMPLE}
       description={isSearching ? t('emptyStateSearchingText') : t('emptyStateNoDataText')}
-      />
+    />
   );
 
   const columns = [
@@ -258,15 +276,21 @@ function Search() {
         <div className="SearchPage-filters">
           <Collapse
             defaultActiveKey="filters"
-            items={
-              [{
+            items={[
+              {
                 key: 'filters',
                 label: t('filtersLabel'),
                 children: (
                   <div className="SearchPage-filtersContainer">
                     <div className="SearchPage-filtersRow">
-                      <RadioGroup value={searchResourceType} disabled={isSearching} onChange={handleSearcheResourceTypeChange}>
-                        <RadioButton value={SEARCH_RESOURCE_TYPE.document}>{t('common:searchResourceType_document')}</RadioButton>
+                      <RadioGroup
+                        value={searchResourceType}
+                        disabled={isSearching}
+                        onChange={handleSearcheResourceTypeChange}
+                      >
+                        <RadioButton value={SEARCH_RESOURCE_TYPE.document}>
+                          {t('common:searchResourceType_document')}
+                        </RadioButton>
                         <RadioButton value={SEARCH_RESOURCE_TYPE.audio}>{t('common:resourceType_audio')}</RadioButton>
                         <RadioButton value={SEARCH_RESOURCE_TYPE.video}>{t('common:resourceType_video')}</RadioButton>
                         <RadioButton value={SEARCH_RESOURCE_TYPE.image}>{t('common:resourceType_image')}</RadioButton>
@@ -278,23 +302,23 @@ function Search() {
                         value={textFilter}
                         onChange={handleTextFilterChange}
                         placeholder={t('textFilterPlaceholder')}
-                        />
+                      />
                     </div>
                     <div className="SearchPage-selectedTags">
                       {renderSelectedTags()}
                       <TagSelector tags={unselectedTags} onSelect={handleSelectTag} />
                       {selectedTags.length > 1 && (
-                      <a className="SearchPage-deselectTagsLink" onClick={handleDeselectTagsClick}>
-                        <CloseIcon />
-                        {t('common:removeAll')}
-                      </a>
+                        <a className="SearchPage-deselectTagsLink" onClick={handleDeselectTagsClick}>
+                          <CloseIcon />
+                          {t('common:removeAll')}
+                        </a>
                       )}
                     </div>
                   </div>
                 )
-              }]
-            }
-            />
+              }
+            ]}
+          />
         </div>
 
         <Table
@@ -312,7 +336,7 @@ function Search() {
             showTotal: count => t('totalItems', { count })
           }}
           onChange={handleResultTableChange}
-          />
+        />
       </div>
     </PageTemplate>
   );

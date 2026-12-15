@@ -12,56 +12,58 @@ import StatisticsSearchRequestsTab from '../statistics/statistics-search-request
 import StatisticsDocumentRequestsTab from '../statistics/statistics-document-requests-tab.jsx';
 import StatisticsUserContributionsTab from '../statistics/statistics-user-contributions-tab.jsx';
 
-const determineTab = query => Object.values(TAB)
-  .find(val => val === query) || Object.keys(TAB)[0];
+const determineTab = query => Object.values(TAB).find(val => val === query) || Object.keys(TAB)[0];
 
 function Statistics() {
   const request = useRequest();
   const { t } = useTranslation('statistics');
   const [currentTab, setCurrentTab] = useState(determineTab(request.query.tab));
 
-  const tabItems = useMemo(() => [
-    {
-      key: TAB.tags,
-      icon: <TagIcon />,
-      label: t('tagsTabTitle'),
-      children: (
-        <div className="Tabs-tabPane">
-          <StatisticsTagsTab />
-        </div>
-      )
-    },
-    {
-      key: TAB.documentRequests,
-      icon: <ClickIcon />,
-      label: t('documentRequestsTabTitle'),
-      children: (
-        <div className="Tabs-tabPane">
-          <StatisticsDocumentRequestsTab />
-        </div>
-      )
-    },
-    {
-      key: TAB.searchRequests,
-      icon: <SearchOutlined />,
-      label: t('searchRequestsTabTitle'),
-      children: (
-        <div className="Tabs-tabPane">
-          <StatisticsSearchRequestsTab />
-        </div>
-      )
-    },
-    {
-      key: TAB.userContributions,
-      icon: <UserContributionsIcon />,
-      label: t('userContributionsTabTitle'),
-      children: (
-        <div className="Tabs-tabPane">
-          <StatisticsUserContributionsTab />
-        </div>
-      )
-    }
-  ], [t]);
+  const tabItems = useMemo(
+    () => [
+      {
+        key: TAB.tags,
+        icon: <TagIcon />,
+        label: t('tagsTabTitle'),
+        children: (
+          <div className="Tabs-tabPane">
+            <StatisticsTagsTab />
+          </div>
+        )
+      },
+      {
+        key: TAB.documentRequests,
+        icon: <ClickIcon />,
+        label: t('documentRequestsTabTitle'),
+        children: (
+          <div className="Tabs-tabPane">
+            <StatisticsDocumentRequestsTab />
+          </div>
+        )
+      },
+      {
+        key: TAB.searchRequests,
+        icon: <SearchOutlined />,
+        label: t('searchRequestsTabTitle'),
+        children: (
+          <div className="Tabs-tabPane">
+            <StatisticsSearchRequestsTab />
+          </div>
+        )
+      },
+      {
+        key: TAB.userContributions,
+        icon: <UserContributionsIcon />,
+        label: t('userContributionsTabTitle'),
+        children: (
+          <div className="Tabs-tabPane">
+            <StatisticsUserContributionsTab />
+          </div>
+        )
+      }
+    ],
+    [t]
+  );
 
   return (
     <PageTemplate>
@@ -79,7 +81,7 @@ function Statistics() {
           activeKey={currentTab}
           destroyInactiveTabPane
           onChange={setCurrentTab}
-          />
+        />
       </div>
     </PageTemplate>
   );

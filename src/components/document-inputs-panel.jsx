@@ -80,7 +80,7 @@ function DocumentInputsPanel({
     try {
       await window.navigator.clipboard.writeText(entry.permalinkUrl);
       message.success(t('common:permalinkCopied'));
-    } catch (error) {
+    } catch {
       const msg = (
         <span>
           <span>{t('common:permalinkCouldNotBeCopied')}:</span>
@@ -93,11 +93,7 @@ function DocumentInputsPanel({
   };
 
   const handleDocumentInputDeleteClick = documentInput => {
-    confirmDocumentInputDelete(
-      t,
-      formatDate(documentInput.createdOn),
-      () => onDeleteClick(documentInput._id)
-    );
+    confirmDocumentInputDelete(t, formatDate(documentInput.createdOn), () => onDeleteClick(documentInput._id));
   };
 
   const renderTimelineItemDot = entry => {
@@ -117,9 +113,7 @@ function DocumentInputsPanel({
       );
     }
 
-    return (
-      <div className="HistoryPanel-itemDot HistoryPanel-itemDot--circle" />
-    );
+    return <div className="HistoryPanel-itemDot HistoryPanel-itemDot--circle" />;
   };
 
   const renderTimelineItemHeader = entry => {
@@ -132,12 +126,13 @@ function DocumentInputsPanel({
 
     return (
       <span className="HistoryPanel-itemHeader">
-        <div className={classNames('HistoryPanel-itemHeaderText', { 'is-open-panel': isOpenPanel })}>
-          {headerText}
-        </div>
+        <div className={classNames('HistoryPanel-itemHeaderText', { 'is-open-panel': isOpenPanel })}>{headerText}</div>
         {!!showUsers && (
           <div className="HistoryPanel-itemHeaderSubtext">
-            <a className="HistoryPanel-itemContentRowValue HistoryPanel-itemContentRowValue--withoutLabel" href={userProfileUrl}>
+            <a
+              className="HistoryPanel-itemContentRowValue HistoryPanel-itemContentRowValue--withoutLabel"
+              href={userProfileUrl}
+            >
               {entry.createdBy.displayName}
             </a>
           </div>
@@ -148,32 +143,23 @@ function DocumentInputsPanel({
 
   const renderTimelineItemActions = entry => {
     if (entry.isPending) {
-      return (
-        <div className="HistoryPanel-itemInfo">{t('pendingInfoText')}</div>
-      );
+      return <div className="HistoryPanel-itemInfo">{t('pendingInfoText')}</div>;
     }
 
     return (
       <div className="HistoryPanel-itemActions">
         <Tooltip title={t('common:permalinkButtonTooltip')}>
-          <Button
-            icon={<LinkOutlined />}
-            onClick={() => handlePermalinkButtonClick(entry)}
-            />
+          <Button icon={<LinkOutlined />} onClick={() => handlePermalinkButtonClick(entry)} />
         </Tooltip>
         <Tooltip title={t('viewButtonTooltip')}>
-          <Button
-            icon={<EyeOutlined />}
-            disabled={hasPendingInputChanges}
-            onClick={() => onViewClick(entry._id)}
-            />
+          <Button icon={<EyeOutlined />} disabled={hasPendingInputChanges} onClick={() => onViewClick(entry._id)} />
         </Tooltip>
         <Tooltip title={t('common:delete')}>
           <Button
             icon={<DeleteIcon />}
             className="u-danger-action-button-fullsize"
             onClick={() => handleDocumentInputDeleteClick(entry)}
-            />
+          />
         </Tooltip>
       </div>
     );
@@ -205,14 +191,16 @@ function DocumentInputsPanel({
             expandIconPosition="end"
             activeKey={expandedKeys}
             onChange={setExpandedKeys}
-            items={[{
-              key: entry.key,
-              label: renderTimelineItemHeader(entry),
-              showArrow: !entry.isPending,
-              collapsible: entry.isPending ? 'icon' : 'header',
-              children: renderTimelineItemContent(entry)
-            }]}
-            />
+            items={[
+              {
+                key: entry.key,
+                label: renderTimelineItemHeader(entry),
+                showArrow: !entry.isPending,
+                collapsible: entry.isPending ? 'icon' : 'header',
+                children: renderTimelineItemContent(entry)
+              }
+            ]}
+          />
         </div>
       )
     };
@@ -220,9 +208,7 @@ function DocumentInputsPanel({
 
   return (
     <div className="HistoryPanel">
-      {!!inputSubmittingDisabled && (
-        <CustomAlert message={t('inputSubmittingDisabledAlert')} type="error" />
-      )}
+      {!!inputSubmittingDisabled && <CustomAlert message={t('inputSubmittingDisabledAlert')} type="error" />}
       {pendingFilesSize > STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES && (
         <CustomAlert
           message={t('uploadLimitExceededAlert', {
@@ -230,7 +216,7 @@ function DocumentInputsPanel({
             maxSize: prettyBytes(STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES)
           })}
           type="error"
-          />
+        />
       )}
       {!!loading && <Spinner />}
       {!loading && !timelineEntries.length && (
@@ -238,11 +224,9 @@ function DocumentInputsPanel({
           icon={<InputsIcon />}
           title={t('emptyStateTitle')}
           subtitle={t(inputSubmittingDisabled ? 'emptyStateSubtitleDisabled' : 'emptyStateSubtitle')}
-          />
+        />
       )}
-      {!loading && !!timelineEntries.length && (
-        <Timeline mode="left" items={timelineEntries.map(getActivityItem)} />
-      )}
+      {!loading && !!timelineEntries.length && <Timeline mode="left" items={timelineEntries.map(getActivityItem)} />}
     </div>
   );
 }

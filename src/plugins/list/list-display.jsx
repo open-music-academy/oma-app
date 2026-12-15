@@ -9,7 +9,6 @@ import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 const { CheckableTag } = Tag;
 
 export default function ListDisplay({ content }) {
-
   const inputRef = useRef(null);
   const { t } = useTranslation('benewagner/educandu-plugin-list');
   const archivedByBSB = t('archivedByBSB');
@@ -87,20 +86,20 @@ export default function ListDisplay({ content }) {
   };
 
   const handleChange = (tag, checked) => {
-
     if (tag === t('trackTitle')) {
       const trackTitleTags = tagsData.filter(elem => elem.includes('track-title-'));
       let nextSelectedTags = checked
         ? [...selectedTags, ...trackTitleTags]
         : selectedTags.filter(tagElem => !trackTitleTags.includes(tagElem));
-      checked ? nextSelectedTags.push(t('trackTitle')) : nextSelectedTags = nextSelectedTags.filter(elem => elem !== t('trackTitle'));
+      checked
+        ? nextSelectedTags.push(t('trackTitle'))
+        : // biome-ignore lint/suspicious/noAssignInExpressions: kept as accepted by ESLint
+          (nextSelectedTags = nextSelectedTags.filter(elem => elem !== t('trackTitle')));
       setSelectedTags(nextSelectedTags);
       return;
     }
 
-    const nextSelectedTags = checked
-      ? [...selectedTags, tag]
-      : selectedTags.filter(tagElem => tagElem !== tag);
+    const nextSelectedTags = checked ? [...selectedTags, tag] : selectedTags.filter(tagElem => tagElem !== tag);
     setSelectedTags(nextSelectedTags);
   };
 
@@ -108,20 +107,22 @@ export default function ListDisplay({ content }) {
     <React.Fragment>
       <div>{`${t('searchWithin')}:`}</div>
       <div className="List-checkableTags">
-        {tagsData.filter(tag => !tag.includes('track-title-')).map((tag, index) => (
-          <CheckableTag
-            key={tag + index}
-            checked={selectedTags.includes(tag)}
-            onChange={checked => handleChange(tag, checked)}
+        {tagsData
+          .filter(tag => !tag.includes('track-title-'))
+          .map((tag, index) => (
+            <CheckableTag
+              key={tag + index}
+              checked={selectedTags.includes(tag)}
+              onChange={checked => handleChange(tag, checked)}
             >
-            {tag}
-          </CheckableTag>
-        ))}
+              {tag}
+            </CheckableTag>
+          ))}
         {tagsData.some(tag => tag.includes('track-title-')) && (
           <CheckableTag
             checked={selectedTags.includes(t('trackTitle'))}
             onChange={checked => handleChange(t('trackTitle'), checked)}
-            >
+          >
             {t('trackTitle')}
           </CheckableTag>
         )}
@@ -130,12 +131,12 @@ export default function ListDisplay({ content }) {
     </React.Fragment>
   );
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: carried over from an eslint-disable comment
   useEffect(() => {
     if (!inputRef.current) {
       return;
     }
     filterData(inputRef.current.input.value);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedTags]);
 
   return (
@@ -143,7 +144,17 @@ export default function ListDisplay({ content }) {
       {listName !== '' ? <h1>{listName}</h1> : null}
       {renderSearch ? renderSearchBar() : null}
       <div>
-        {displayCsvData.map((arr, index) => <ListItem key={uniqueId.create()} itemArray={arr} customLabels={customLabels} isCC0Music={isCC0Music} firstTrackDataIndex={firstTrackDataIndex} archivedByBSB={archivedByBSB} index={isFiltered ? filteredDataElemIndices.current[index] : index} />)}
+        {displayCsvData.map((arr, index) => (
+          <ListItem
+            key={uniqueId.create()}
+            itemArray={arr}
+            customLabels={customLabels}
+            isCC0Music={isCC0Music}
+            firstTrackDataIndex={firstTrackDataIndex}
+            archivedByBSB={archivedByBSB}
+            index={isFiltered ? filteredDataElemIndices.current[index] : index}
+          />
+        ))}
       </div>
     </div>
   );

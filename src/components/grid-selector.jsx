@@ -10,7 +10,9 @@ function GridSelector({ items, selectedItemKey, onSelectionChange }) {
       return;
     }
 
-    const selectedElement = listRef.current?.querySelector(`[data-item-key="${selectedItemKey.replaceAll('"', '\\"')}"]`);
+    const selectedElement = listRef.current?.querySelector(
+      `[data-item-key="${selectedItemKey.replaceAll('"', '\\"')}"]`
+    );
     if (selectedElement && selectedElement !== document.activeElement) {
       selectedElement.focus();
     }
@@ -33,11 +35,7 @@ function GridSelector({ items, selectedItemKey, onSelectionChange }) {
   };
 
   return (
-    <ul
-      ref={listRef}
-      className="GridSelector"
-      onKeyUp={handleKeyUp}
-      >
+    <ul ref={listRef} className="GridSelector" onKeyUp={handleKeyUp}>
       {items.map((item, index) => (
         <li
           key={item.key}
@@ -46,7 +44,7 @@ function GridSelector({ items, selectedItemKey, onSelectionChange }) {
           onFocus={() => handleItemFocus(item.key)}
           className={classNames('GridSelector-item', { 'is-selected': item.key === selectedItemKey })}
           onDoubleClick={() => handleItemDoubleClick(item.key)}
-          >
+        >
           <div className="GridSelector-itemIcon">{item.icon}</div>
           <div className="GridSelector-itemLabel">{item.label}</div>
         </li>
@@ -56,11 +54,13 @@ function GridSelector({ items, selectedItemKey, onSelectionChange }) {
 }
 
 GridSelector.propTypes = {
-  items: PropTypes.arrayOf(PropTypes.shape({
-    key: PropTypes.string.isRequired,
-    icon: PropTypes.node,
-    label: PropTypes.node
-  })),
+  items: PropTypes.arrayOf(
+    PropTypes.shape({
+      key: PropTypes.string.isRequired,
+      icon: PropTypes.node,
+      label: PropTypes.node
+    })
+  ),
   onSelectionChange: PropTypes.func,
   selectedItemKey: PropTypes.string
 };

@@ -13,7 +13,7 @@ const MAX_DOCUMENTS_COUNT = 10;
 
 const hasValue = value => value && String(value).trim();
 
-const getRequiredValidateStatus = value => hasValue(value) ? 'success' : 'error';
+const getRequiredValidateStatus = value => (hasValue(value) ? 'success' : 'error');
 
 function HomepageDocumentsSettings({ documentIds, onChange }) {
   const { t } = useTranslation('homepageDocumentsSettings');
@@ -48,7 +48,7 @@ function HomepageDocumentsSettings({ documentIds, onChange }) {
             icon={<PlusOutlined />}
             disabled={documentIds.length === MAX_DOCUMENTS_COUNT}
             onClick={() => handleAddClick()}
-            >
+          >
             {t('common:addDocument')}
           </Button>
         </div>

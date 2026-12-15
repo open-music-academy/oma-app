@@ -4,23 +4,17 @@ export default class Educandu_2022_11_26_01_add_publicContext_to_documents {
   }
 
   async collectionUp(collectionName) {
-    await this.db.collection(collectionName).updateMany(
-      { roomId: null },
-      [
-        {
-          $set: {
-            'publicContext.archived': '$archived',
-            'publicContext.verified': '$verified',
-            'publicContext.review': '$review',
-            'publicContext.allowedOpenContribution': '$allowedOpenContribution'
-          }
+    await this.db.collection(collectionName).updateMany({ roomId: null }, [
+      {
+        $set: {
+          'publicContext.archived': '$archived',
+          'publicContext.verified': '$verified',
+          'publicContext.review': '$review',
+          'publicContext.allowedOpenContribution': '$allowedOpenContribution'
         }
-      ]
-    );
-    await this.db.collection(collectionName).updateMany(
-      { roomId: { $ne: null } },
-      { $set: { publicContext: null } }
-    );
+      }
+    ]);
+    await this.db.collection(collectionName).updateMany({ roomId: { $ne: null } }, { $set: { publicContext: null } });
 
     await this.db.collection(collectionName).updateMany(
       {},
@@ -36,32 +30,26 @@ export default class Educandu_2022_11_26_01_add_publicContext_to_documents {
   }
 
   async collectionDown(collectionName) {
-    await this.db.collection(collectionName).updateMany(
-      { roomId: null },
-      [
-        {
-          $set: {
-            archived: '$publicContext.archived',
-            verified: '$publicContext.verified',
-            review: '$publicContext.review',
-            allowedOpenContribution: '$publicContext.allowedOpenContribution'
-          }
+    await this.db.collection(collectionName).updateMany({ roomId: null }, [
+      {
+        $set: {
+          archived: '$publicContext.archived',
+          verified: '$publicContext.verified',
+          review: '$publicContext.review',
+          allowedOpenContribution: '$publicContext.allowedOpenContribution'
         }
-      ]
-    );
-    await this.db.collection(collectionName).updateMany(
-      { roomId: { $ne: null } },
-      [
-        {
-          $set: {
-            archived: false,
-            verified: false,
-            review: '',
-            allowedOpenContribution: 'metadataAndContent'
-          }
+      }
+    ]);
+    await this.db.collection(collectionName).updateMany({ roomId: { $ne: null } }, [
+      {
+        $set: {
+          archived: false,
+          verified: false,
+          review: '',
+          allowedOpenContribution: 'metadataAndContent'
         }
-      ]
-    );
+      }
+    ]);
     await this.db.collection(collectionName).updateMany(
       {},
       {

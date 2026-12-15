@@ -48,7 +48,6 @@ describe('CdnResourcesConsolidationTaskProcessor', () => {
   });
 
   describe('process', () => {
-
     describe('when the entity type is document', () => {
       it('should call consolidateCdnResources on documentService', async () => {
         const entityId = uniqueId.create();
@@ -93,7 +92,9 @@ describe('CdnResourcesConsolidationTaskProcessor', () => {
       const entityId = uniqueId.create();
 
       it('should throw an error', async () => {
-        await expect(() => sut.process({ taskParams: { entityId } }, { cancellationRequested: true })).rejects.toThrow(Error);
+        await expect(() => sut.process({ taskParams: { entityId } }, { cancellationRequested: true })).rejects.toThrow(
+          Error
+        );
       });
 
       it('should not call consolidateCdnResources', async () => {
@@ -105,6 +106,5 @@ describe('CdnResourcesConsolidationTaskProcessor', () => {
         }
       });
     });
-
   });
 });

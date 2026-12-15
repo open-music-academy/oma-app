@@ -5,25 +5,39 @@ import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 
 export default function FlipbookDisplay({ content }) {
   const { t } = useTranslation('musikisum/educandu-plugin-flipbook');
-  const { pages = [], width, height = 550, showCover = false, coverTitle = '', coverSubtitle = '', coverEdition = '', audioUrl = '', audioPlaybackRange = [0, 1], audioWidth = 100, audioTimecodes = [] } = content;
+  const {
+    pages = [],
+    width,
+    height = 550,
+    showCover = false,
+    coverTitle = '',
+    coverSubtitle = '',
+    coverEdition = '',
+    audioUrl = '',
+    audioPlaybackRange = [0, 1],
+    audioWidth = 100,
+    audioTimecodes = []
+  } = content;
 
   return (
     <div className="EP_Musikisum_Flipbook_Display">
       <div className={`u-horizontally-centered u-width-${width}`}>
-        {pages.length || showCover
-          ? <FlipbookPageFlip
-              pages={pages}
-              height={height}
-              showCover={showCover}
-              coverTitle={coverTitle}
-              coverSubtitle={coverSubtitle}
-              coverEdition={coverEdition}
-              audioUrl={audioUrl}
-              audioPlaybackRange={audioPlaybackRange}
-              audioWidth={audioWidth}
-              audioTimecodes={audioTimecodes}
-              />
-          : <p className="EP_Musikisum_Flipbook_Empty">{t('noPages')}</p>}
+        {pages.length || showCover ? (
+          <FlipbookPageFlip
+            pages={pages}
+            height={height}
+            showCover={showCover}
+            coverTitle={coverTitle}
+            coverSubtitle={coverSubtitle}
+            coverEdition={coverEdition}
+            audioUrl={audioUrl}
+            audioPlaybackRange={audioPlaybackRange}
+            audioWidth={audioWidth}
+            audioTimecodes={audioTimecodes}
+          />
+        ) : (
+          <p className="EP_Musikisum_Flipbook_Empty">{t('noPages')}</p>
+        )}
       </div>
     </div>
   );

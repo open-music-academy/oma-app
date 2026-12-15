@@ -11,13 +11,7 @@ const getDuration = milliseconds => {
   return formatMillisecondsAsDuration(milliseconds, { millisecondsLength: 3 });
 };
 
-function TimecodeFineTunningInput({
-  value,
-  lowerLimit,
-  upperLimit,
-  disabled,
-  onValueChange
-}) {
+function TimecodeFineTunningInput({ value, lowerLimit, upperLimit, disabled, onValueChange }) {
   const { t } = useTranslation('timecodeFineTunningInput');
 
   const [isEditing, setIsEditing] = useState(false);
@@ -68,20 +62,12 @@ function TimecodeFineTunningInput({
   return (
     <div className="TimecodeFineTunningInput">
       <div className="TimecodeFineTunningInput-value">
-        {!isEditing && (
-          <div>{valueAsDuration}</div>
-        )}
-        {!!isEditing && (
-          <Input value={valueAsDuration} onChange={handleInputChange} onPressEnter={handleSaveClick} />
-        )}
-        {!!isInvalid && (
-          <div className="TimecodeFineTunningInput-valueInvalidMessage">{t('invalidValue')}</div>
-        )}
+        {!isEditing && <div>{valueAsDuration}</div>}
+        {!!isEditing && <Input value={valueAsDuration} onChange={handleInputChange} onPressEnter={handleSaveClick} />}
+        {!!isInvalid && <div className="TimecodeFineTunningInput-valueInvalidMessage">{t('invalidValue')}</div>}
       </div>
       <div className="TimecodeFineTunningInput-controls">
-        {!isEditing && (
-          <Button icon={<EditIcon />} disabled={disabled} onClick={handleEditClick} />
-        )}
+        {!isEditing && <Button icon={<EditIcon />} disabled={disabled} onClick={handleEditClick} />}
         {!!isEditing && (
           <Fragment>
             <Button icon={<SaveIcon />} onClick={handleSaveClick} />

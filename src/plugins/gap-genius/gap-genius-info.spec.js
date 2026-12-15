@@ -12,10 +12,13 @@ describe('gap-genius-info', () => {
 
   describe('redactContent', () => {
     it('redacts room-media resources from different rooms', () => {
-      const result = sut.redactContent({
-        text: '![Some image](cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png)',
-        cacheText: ''
-      }, 'rebhjf4MLq7yjeoCnYfn7E');
+      const result = sut.redactContent(
+        {
+          text: '![Some image](cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png)',
+          cacheText: ''
+        },
+        'rebhjf4MLq7yjeoCnYfn7E'
+      );
       expect(result).toStrictEqual({
         text: '![Some image]()',
         cacheText: ''
@@ -23,10 +26,13 @@ describe('gap-genius-info', () => {
     });
 
     it('leaves room-media resources from the same room intact', () => {
-      const result = sut.redactContent({
-        text: '![Some image](cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png)',
-        cacheText: ''
-      }, '63cHjt3BAhGnNxzJGrTsN1');
+      const result = sut.redactContent(
+        {
+          text: '![Some image](cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png)',
+          cacheText: ''
+        },
+        '63cHjt3BAhGnNxzJGrTsN1'
+      );
       expect(result).toStrictEqual({
         text: '![Some image](cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png)',
         cacheText: ''
@@ -34,10 +40,13 @@ describe('gap-genius-info', () => {
     });
 
     it('leaves non room-media resources intact', () => {
-      const result = sut.redactContent({
-        text: '![Some image](cdn://media-library/JgTaqob5vqosBiHsZZoh1/some-image.png)',
-        cacheText: ''
-      }, 'rebhjf4MLq7yjeoCnYfn7E');
+      const result = sut.redactContent(
+        {
+          text: '![Some image](cdn://media-library/JgTaqob5vqosBiHsZZoh1/some-image.png)',
+          cacheText: ''
+        },
+        'rebhjf4MLq7yjeoCnYfn7E'
+      );
       expect(result).toStrictEqual({
         text: '![Some image](cdn://media-library/JgTaqob5vqosBiHsZZoh1/some-image.png)',
         cacheText: ''
@@ -63,11 +72,10 @@ describe('gap-genius-info', () => {
   });
 
   describe('GapGeniusInfo - validateContent', () => {
-
     beforeEach(() => {
       sut = new GapGeniusInfo(new GithubFlavoredMarkdown());
     });
-  
+
     it('should validate correct content without throwing an error', () => {
       const validContent = {
         width: 60,
@@ -78,10 +86,10 @@ describe('gap-genius-info', () => {
         showFillIns: false,
         replacements: [{ index: 0, expression: 'Akkord', list: ['dur', 'moll'] }]
       };
-  
+
       expect(() => sut.validateContent(validContent)).not.toThrow();
     });
-  
+
     it('should throw an error if list is not an array', () => {
       const invalidContent = {
         width: 60,
@@ -92,10 +100,10 @@ describe('gap-genius-info', () => {
         showFillIns: true,
         replacements: [{ index: 0, expression: 'Akkord', list: 3 }]
       };
-  
+
       expect(() => sut.validateContent(invalidContent)).toThrow(joi.ValidationError);
     });
-  
+
     it('should throw an error if text and cacheText are missing', () => {
       const invalidContent = {
         width: 60,
@@ -105,7 +113,7 @@ describe('gap-genius-info', () => {
         showFillIns: false,
         replacements: [{ index: 0, expression: 'Akkord', list: ['dur', 'moll'] }]
       };
-  
+
       expect(() => sut.validateContent(invalidContent)).toThrow(joi.ValidationError);
     });
   });

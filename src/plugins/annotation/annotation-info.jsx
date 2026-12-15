@@ -51,8 +51,14 @@ class AnnotationInfo {
     const schema = joi.object({
       title: joi.string().allow('').required(),
       text: joi.string().allow('').required(),
-      behavior: joi.string().valid(...Object.values(BEHAVIOR)).required(),
-      intent: joi.string().valid(...Object.values(INTENT)).required(),
+      behavior: joi
+        .string()
+        .valid(...Object.values(BEHAVIOR))
+        .required(),
+      intent: joi
+        .string()
+        .valid(...Object.values(INTENT))
+        .required(),
       width: joi.number().min(0).max(100).required()
     });
 
@@ -66,14 +72,12 @@ class AnnotationInfo {
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
 
-    redactedContent.title = this.gfm.redactCdnResources(
-      redactedContent.title,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.title = this.gfm.redactCdnResources(redactedContent.title, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
-    redactedContent.text = this.gfm.redactCdnResources(
-      redactedContent.text,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.text = this.gfm.redactCdnResources(redactedContent.text, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
     return redactedContent;

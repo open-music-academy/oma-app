@@ -17,11 +17,7 @@ export function NotificationProvider({ value, children }) {
   const [notificationsCount, setNotificationsCount] = useState(value);
   useEffect(() => setNotificationsCount(value), [value]);
   const contextValue = useMemo(() => ({ notificationsCount, setNotificationsCount }), [notificationsCount]);
-  return (
-    <NotificationContext.Provider value={contextValue}>
-      {children}
-    </NotificationContext.Provider>
-  );
+  return <NotificationContext.Provider value={contextValue}>{children}</NotificationContext.Provider>;
 }
 
 NotificationProvider.propTypes = {

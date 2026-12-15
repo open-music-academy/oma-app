@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { cssQuote, cssUrl } from './css-utils.js';
 
 describe('css-utils', () => {
-
   describe('cssQuote', () => {
     it('should properly quote the input', () => {
       expect(cssQuote('testing')).toEqual('"testing"');
@@ -17,5 +16,4 @@ describe('css-utils', () => {
       expect(cssUrl('/path.png')).toEqual('url("/path.png")');
     });
   });
-
 });

@@ -1,6 +1,6 @@
 import colors from '../colors.js';
 
-const bassclarinet = { 
+const bassclarinet = {
   id: 'oap-default-bassclarinet',
   name: 'bassclarinet',
   begin: 9,
@@ -42,7 +42,6 @@ The bass clarinet is a single-reed woodwind instrument, pitched in B♭.
 - R. Strauss, *Salome*, rehearsal number 320G. 
 - G. Mahler, Symphony No. 6 (Scherzo)
 - M. Ravel, Boléro (as part of the harmonic foundation)`
-
 };
 
 export default bassclarinet;

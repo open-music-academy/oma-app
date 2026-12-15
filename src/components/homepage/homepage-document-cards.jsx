@@ -27,7 +27,9 @@ function HomepageDocumentCards() {
     <div className="HomepageDocumentCards">
       <div className="HomepageDocumentCards-headline">{t('headline')}</div>
       <div className="HomepageDocumentCards-cards">
-        {documents.map(doc => <DocumentCard doc={doc} key={doc._id} />)}
+        {documents.map(doc => (
+          <DocumentCard doc={doc} key={doc._id} />
+        ))}
       </div>
     </div>
   );

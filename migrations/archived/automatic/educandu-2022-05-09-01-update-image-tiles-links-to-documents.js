@@ -4,10 +4,10 @@ export default class Educandu_2022_05_09_01_update_image_tiles_links_to_document
   }
 
   async collectionUp(collectionName) {
-    const toUpdate = await this.db.collection(collectionName).find({ $and: [
-      { 'sections.type': 'image-tiles' },
-      { 'sections.content.tiles.link.sourceType': 'document' }
-    ] }).toArray();
+    const toUpdate = await this.db
+      .collection(collectionName)
+      .find({ $and: [{ 'sections.type': 'image-tiles' }, { 'sections.content.tiles.link.sourceType': 'document' }] })
+      .toArray();
 
     let updateCount = 0;
 
@@ -16,16 +16,18 @@ export default class Educandu_2022_05_09_01_update_image_tiles_links_to_document
 
       for (const section of doc.sections) {
         if (section.type === 'image-tiles' && section.content) {
-
           for (const tile of section.content.tiles) {
             if (tile.link.sourceType === 'document' && tile.link.documentId && tile.link.documentId.includes('/')) {
-
               const documentId = tile.link.documentId.match(/\/?(?:docs|articles)?\/?([a-zA-Z0-9]+)\b/)?.[1];
               if (!documentId) {
-                throw new Error(`Could not extract document ID from '${tile.link.documentId}' in section ${section._id} of ${collectionName} ${doc._id}`);
+                throw new Error(
+                  `Could not extract document ID from '${tile.link.documentId}' in section ${section._id} of ${collectionName} ${doc._id}`
+                );
               }
 
-              console.log(`Updating ${collectionName} ${doc._id} - section ${section.key} - setting '${documentId}' from '${tile.link.documentId}'`);
+              console.log(
+                `Updating ${collectionName} ${doc._id} - section ${section.key} - setting '${documentId}' from '${tile.link.documentId}'`
+              );
 
               tile.link.documentId = documentId;
               docWasUpdated = true;
@@ -48,7 +50,9 @@ export default class Educandu_2022_05_09_01_update_image_tiles_links_to_document
     const documentsCount = await this.collectionUp('documents');
     const documentRevisionsCount = await this.collectionUp('documentRevisions');
 
-    console.log(`Updated ${lessonsCount} lessons, ${documentsCount} documents, ${documentRevisionsCount} documentRevisions`);
+    console.log(
+      `Updated ${lessonsCount} lessons, ${documentsCount} documents, ${documentRevisionsCount} documentRevisions`
+    );
   }
 
   down() {

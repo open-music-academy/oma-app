@@ -16,7 +16,16 @@ const FormItem = Form.Item;
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
 
-function PlayerSettingsEditor({ content, useMultitrackPlayerType, useShowVideo, useAspectRatio, usePosterImage, useWidth, disableVideo, onContentChange }) {
+function PlayerSettingsEditor({
+  content,
+  useMultitrackPlayerType,
+  useShowVideo,
+  useAspectRatio,
+  usePosterImage,
+  useWidth,
+  disableVideo,
+  onContentChange
+}) {
   const { t } = useTranslation('playerSettingsEditor');
 
   const { multitrackPlayerType, showVideo, aspectRatio, posterImage, width, initialVolume } = content;
@@ -80,12 +89,12 @@ function PlayerSettingsEditor({ content, useMultitrackPlayerType, useShowVideo, 
     <Fragment>
       {!!useMultitrackPlayerType && (
         <FormItem label={t('multitrackPlayerType')} {...FORM_ITEM_LAYOUT}>
-          <div className='PlayerSettingsEditor-playerTypeValue'>
+          <div className="PlayerSettingsEditor-playerTypeValue">
             <RadioGroup
               defaultValue={MULTITRACK_PLAYER_TYPE.default}
               value={multitrackPlayerType}
               onChange={handleMultitrackPlayerTypeChanged}
-              >
+            >
               <RadioButton value={MULTITRACK_PLAYER_TYPE.default}>{t('multitrackPlayerType_default')}</RadioButton>
               <RadioButton value={MULTITRACK_PLAYER_TYPE.precise}>{t('multitrackPlayerType_precise')}</RadioButton>
             </RadioGroup>
@@ -119,8 +128,10 @@ function PlayerSettingsEditor({ content, useMultitrackPlayerType, useShowVideo, 
             size="small"
             checked={showVideo}
             onChange={handleShowVideoChanged}
-            disabled={disableVideo || (useMultitrackPlayerType && multitrackPlayerType === MULTITRACK_PLAYER_TYPE.precise)}
-            />
+            disabled={
+              disableVideo || (useMultitrackPlayerType && multitrackPlayerType === MULTITRACK_PLAYER_TYPE.precise)
+            }
+          />
         </FormItem>
       )}
       {!!useAspectRatio && (
@@ -130,9 +141,11 @@ function PlayerSettingsEditor({ content, useMultitrackPlayerType, useShowVideo, 
             value={aspectRatio}
             disabled={disableVideo || (useShowVideo && !showVideo)}
             onChange={handleAspectRatioChanged}
-            >
+          >
             {Object.values(MEDIA_ASPECT_RATIO).map(ratio => (
-              <RadioButton key={ratio} value={ratio}>{ratio}</RadioButton>
+              <RadioButton key={ratio} value={ratio}>
+                {ratio}
+              </RadioButton>
             ))}
           </RadioGroup>
         </FormItem>
@@ -144,28 +157,25 @@ function PlayerSettingsEditor({ content, useMultitrackPlayerType, useShowVideo, 
             onChange={handlePosterImageSourceUrlChange}
             allowedSourceTypes={ensureIsExcluded(Object.values(SOURCE_TYPE), SOURCE_TYPE.youtube)}
             disabled={disableVideo || (useShowVideo && !showVideo)}
-            />
+          />
         </FormItem>
       )}
       {!!useWidth && (
-        <FormItem
-          label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
           <ObjectWidthSlider value={width} onChange={handleWidthChanged} />
         </FormItem>
       )}
       <FormItem
         label={<Info tooltip={t('multitrackInitialVolumeInfo')}>{t('common:initialVolume')}</Info>}
         {...FORM_ITEM_LAYOUT}
-        >
+      >
         <MediaVolumeSlider
           value={initialVolume}
           useValueLabel
           useButton={false}
           showIOSWarning={multitrackPlayerType === MULTITRACK_PLAYER_TYPE.default}
           onChange={handleInitialVolumeChange}
-          />
+        />
       </FormItem>
     </Fragment>
   );
@@ -200,10 +210,7 @@ PlayerSettingsEditor.defaultProps = {
   disableVideo: false
 };
 
-export default memoAndTransformProps(PlayerSettingsEditor, ({
-  onContentChange,
-  ...rest
-}) => ({
+export default memoAndTransformProps(PlayerSettingsEditor, ({ onContentChange, ...rest }) => ({
   onContentChange: useStableCallback(onContentChange),
   ...rest
 }));

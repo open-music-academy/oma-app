@@ -44,12 +44,12 @@ function QuickTesterEditor({ content, onContentChanged }) {
   };
 
   const handleInputQuestionChanged = (key, newValue) => {
-    const newTests = tests.map(test => test.key === key ? { ...test, question: newValue } : test);
+    const newTests = tests.map(test => (test.key === key ? { ...test, question: newValue } : test));
     changeContent({ tests: newTests });
   };
 
   const handleInputAnswerChanged = (key, newValue) => {
-    const newTests = tests.map(test => test.key === key ? { ...test, answer: newValue } : test);
+    const newTests = tests.map(test => (test.key === key ? { ...test, answer: newValue } : test));
     changeContent({ tests: newTests });
   };
 
@@ -97,7 +97,7 @@ function QuickTesterEditor({ content, onContentChanged }) {
           onMoveUp={handleMoveTestUp}
           onMoveDown={handleMoveTestDown}
           onDelete={handleDeleteTest}
-          >
+        >
           <div className="QuickTesterEditor-testContent">
             <div>
               <span className="QuickTesterEditor-testContentLabel">{t('common:question')}</span>
@@ -106,7 +106,7 @@ function QuickTesterEditor({ content, onContentChanged }) {
                 debounced
                 value={test.question}
                 onChange={event => handleInputQuestionChanged(test.key, event.target.value)}
-                />
+              />
             </div>
             <div>
               <span className="QuickTesterEditor-testContentLabel">{t('common:answer')}</span>
@@ -115,7 +115,7 @@ function QuickTesterEditor({ content, onContentChanged }) {
                 debounced
                 value={test.answer}
                 onChange={event => handleInputAnswerChanged(test.key, event.target.value)}
-                />
+              />
             </div>
           </div>
         </ItemPanel>
@@ -138,14 +138,15 @@ function QuickTesterEditor({ content, onContentChanged }) {
             <RadioButton value={TESTS_ORDER.random}>{t('testsOrderRandom')}</RadioButton>
           </RadioGroup>
         </FormItem>
-        <FormItem
-          label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
           <ObjectWidthSlider value={width} onChange={handleWidthChanged} />
         </FormItem>
       </Form>
-      <DragAndDropContainer droppableId={droppableIdRef.current} items={dragAndDropPanelItems} onItemMove={handleMoveTest} />
+      <DragAndDropContainer
+        droppableId={droppableIdRef.current}
+        items={dragAndDropPanelItems}
+        onItemMove={handleMoveTest}
+      />
       <Button type="primary" icon={<PlusOutlined />} onClick={handleAddButtonClick}>
         {t('addTest')}
       </Button>

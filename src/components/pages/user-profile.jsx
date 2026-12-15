@@ -53,7 +53,10 @@ export default function UserProfile({ initialState }) {
   useEffect(() => {
     (async () => {
       setFetchingDocuments(true);
-      const documentApiClientResponse = await documentApiClient.getPublicNonArchivedDocumentsByContributingUser({ userId: user._id, createdOnly: true });
+      const documentApiClientResponse = await documentApiClient.getPublicNonArchivedDocumentsByContributingUser({
+        userId: user._id,
+        createdOnly: true
+      });
       setFetchingDocuments(false);
       setDocuments(documentApiClientResponse.documents);
     })();
@@ -95,9 +98,7 @@ export default function UserProfile({ initialState }) {
     if (index >= visibleDocumentsCount) {
       return null;
     }
-    return (
-      <DocumentCard doc={doc} key={doc._id} />
-    );
+    return <DocumentCard doc={doc} key={doc._id} />;
   };
 
   const getContactUserTooltip = () => {
@@ -105,11 +106,15 @@ export default function UserProfile({ initialState }) {
       return t('contactRequestNotAllowedTooltip', { displayName: user.displayName });
     }
     return contactRequestSentOn
-      ? t('contactRequestAlreadySentTooltip', { date: formatDate(contactRequestSentOn), retryInDays: CONTACT_REQUEST_EXPIRATION_IN_DAYS })
+      ? t('contactRequestAlreadySentTooltip', {
+          date: formatDate(contactRequestSentOn),
+          retryInDays: CONTACT_REQUEST_EXPIRATION_IN_DAYS
+        })
       : t('sendContactRequest');
   };
 
-  const getContactUserIcon = () => user.allowContactRequestEmails ? <ContactUserIcon /> : <ContactUserNotAllowedIcon />;
+  const getContactUserIcon = () =>
+    user.allowContactRequestEmails ? <ContactUserIcon /> : <ContactUserNotAllowedIcon />;
 
   const notShownDocumentsCount = Math.max(documents.length - visibleDocumentsCount, 0);
   const nextBatchSize = Math.min(DOCUMENTS_BATCH_SIZE, notShownDocumentsCount);
@@ -120,7 +125,13 @@ export default function UserProfile({ initialState }) {
         <div className="UserProfilePage">
           <div className="UserProfilePage-profile">
             <div className="UserProfilePage-profileAvatar">
-              <Avatar className="u-avatar" shape="circle" size={AVATAR_SIZE_BIG} src={user.avatarUrl} alt={user.displayName} />
+              <Avatar
+                className="u-avatar"
+                shape="circle"
+                size={AVATAR_SIZE_BIG}
+                src={user.avatarUrl}
+                alt={user.displayName}
+              />
             </div>
             <div className="UserProfilePage-profileButtons">
               {!user.accountClosedOn && (
@@ -129,7 +140,7 @@ export default function UserProfile({ initialState }) {
                     icon={getContactUserIcon()}
                     disabled={!user.allowContactRequestEmails || isSendingUserContactRequest || !!contactRequestSentOn}
                     onClick={handleContactUserClick}
-                    />
+                  />
                 </Tooltip>
               )}
               <FavoriteToggle type={FAVORITE_TYPE.user} id={user._id} showAsButton />
@@ -143,20 +154,16 @@ export default function UserProfile({ initialState }) {
             </section>
           </div>
 
-          {!!user.accountClosedOn && (
-            <div className="UserProfilePage-accountClosed">{t('common:accountClosed')}</div>
-          )}
+          {!!user.accountClosedOn && <div className="UserProfilePage-accountClosed">{t('common:accountClosed')}</div>}
 
           {!!fetchingDocuments && <Spinner />}
 
           {!fetchingDocuments && !!documents.length && (
             <section className="UserProfilePage-section">
               <div className="UserProfilePage-sectionHeadline">{t('documentsHeadline')}</div>
-              <div className="UserProfilePage-sectionCards">
-                {documents.map(renderDocumentCard)}
-              </div>
+              <div className="UserProfilePage-sectionCards">{documents.map(renderDocumentCard)}</div>
               {!!nextBatchSize && (
-                <div className="UserProfilePage-sectionMoreButton" >
+                <div className="UserProfilePage-sectionMoreButton">
                   <Button type="primary" icon={<PlusOutlined />} onClick={handleMoreDocumentsClick}>
                     {t('moreButton', { count: nextBatchSize })}
                   </Button>
@@ -170,7 +177,7 @@ export default function UserProfile({ initialState }) {
       {!!viewingUser && (
         <Modal
           centered
-          className='u-modal'
+          className="u-modal"
           title={t('sendContactRequest')}
           open={isContactRequestModalOpen}
           okText={t('contactRequestModalOkButton')}
@@ -180,19 +187,15 @@ export default function UserProfile({ initialState }) {
           onOk={handleContactRequestModalOk}
           onCancel={handleContactRequestModalCancel}
           destroyOnClose
-          >
-          <div className='u-modal-body UserProfilePage-contactRequestModalContent'>
+        >
+          <div className="u-modal-body UserProfilePage-contactRequestModalContent">
             <Markdown>{t('contactRequestModalInfoMarkdown', { displayName: user.displayName })}</Markdown>
-            <Form
-              validateTrigger="onSubmit"
-              ref={contactRequestFormRef}
-              onFinish={handleContactRequestFormFinish}
-              >
+            <Form validateTrigger="onSubmit" ref={contactRequestFormRef} onFinish={handleContactRequestFormFinish}>
               <Form.Item
                 name="contactEmailAddress"
                 label={t('contactEmailAddressLabel')}
                 rules={contactEmailAddressValidationRules}
-                >
+              >
                 <Input disabled={isSendingUserContactRequest} onPressEnter={handleContactRequestFormFinish} />
               </Form.Item>
             </Form>

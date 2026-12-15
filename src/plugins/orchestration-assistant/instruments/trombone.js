@@ -1,6 +1,6 @@
 import colors from '../colors.js';
 
-const trombone = { 
+const trombone = {
   id: 'oap-default-trombone',
   name: 'trombone',
   begin: 10,
@@ -57,7 +57,6 @@ The trombone is a brass instrument. Instruments of the trombone family are const
 - G. Rossini, *William Tell Overture*, letter C (from bar 92)  
 - P. Tchaikovsky, *Symphony No. 6 in B minor*, 1st movement, rehearsal figure 16
 `
-
 };
 
 export default trombone;

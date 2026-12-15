@@ -12,14 +12,13 @@ import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
 import { swapItemsAt, removeItemAt, moveItem } from '../../utils/array-utils.js';
 
 export default function ProgressionModelsEditor({ content, onContentChanged }) {
-
   const { t } = useTranslation('musikisum/educandu-plugin-progression-models');
 
   const validatedContent = updateValidation.validateContentAfterUpdates(content);
   const { modelTemplates, width } = validatedContent;
 
   const droppableIdRef = useRef(useId());
-  
+
   const updateContent = newContentValues => {
     onContentChanged({ ...validatedContent, ...newContentValues });
   };
@@ -50,12 +49,12 @@ export default function ProgressionModelsEditor({ content, onContentChanged }) {
 
   const dragAndDropItems = modelTemplates.map((modelTemplate, index, arr) => ({
     key: modelTemplate.key,
-    render: ({ dragHandleProps, isDragged, isOtherDragged }) => 
-      (<ModelPanel 
+    render: ({ dragHandleProps, isDragged, isOtherDragged }) => (
+      <ModelPanel
         index={index}
         dragHandleProps={dragHandleProps}
-        isDragged={isDragged} 
-        isOtherDragged={isOtherDragged} 
+        isDragged={isDragged}
+        isOtherDragged={isOtherDragged}
         itemsCount={arr.length}
         canDeleteLastItem
         onMoveUp={handleMoveModelUp}
@@ -63,31 +62,32 @@ export default function ProgressionModelsEditor({ content, onContentChanged }) {
         onDelete={handleDeleteModel}
         content={validatedContent}
         updateContent={updateContent}
-        />)
+      />
+    )
   }));
 
   return (
     <div className="EP_Educandu_Progression_Models_Editor">
-      <Form labelAlign="left" className='width100'>
+      <Form labelAlign="left" className="width100">
         <Form.Item>
-          {
-            modelTemplates.length === 0 
-              ? <div className='noModelContainer'>{t('noModel')}</div> 
-              : <DragAndDropContainer
-                  droppableId={droppableIdRef.current} 
-                  items={dragAndDropItems} 
-                  onItemMove={handleItemMove}
-                  />
-          }
+          {modelTemplates.length === 0 ? (
+            <div className="noModelContainer">{t('noModel')}</div>
+          ) : (
+            <DragAndDropContainer
+              droppableId={droppableIdRef.current}
+              items={dragAndDropItems}
+              onItemMove={handleItemMove}
+            />
+          )}
         </Form.Item>
         <Form.Item>
           <Inspector content={validatedContent} updateContent={updateContent} />
         </Form.Item>
         <Form.Item
-          className='formItemStyle'
+          className="formItemStyle"
           label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
           {...FORM_ITEM_LAYOUT}
-          >
+        >
           <ObjectWidthSlider value={width ?? 100} onChange={handleWidthChange} />
         </Form.Item>
       </Form>

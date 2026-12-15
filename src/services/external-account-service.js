@@ -46,7 +46,9 @@ export default class ExternalAccountService {
     const expiryTimeoutInMs = provider.expiryTimeoutInDays * 24 * 60 * 60 * 1000;
     const expiresOn = new Date(lastLoggedInOn.getTime() + expiryTimeoutInMs);
 
-    logger.info(`Creating or updating external account for provider ${providerKey} and external user ${externalUserId}`);
+    logger.info(
+      `Creating or updating external account for provider ${providerKey} and external user ${externalUserId}`
+    );
     return this.externalAccountStore.createOrUpdateExternalAccountByProviderKeyAndExternalUserId({
       providerKey,
       externalUserId,

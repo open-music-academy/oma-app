@@ -3,7 +3,6 @@ import lookupPcsetTable from './adapter-abc-pcset.js';
 
 describe('adapter-abc-pcset', () => {
   describe('lookupPcsetTable', () => {
-
     describe('empty and default input', () => {
       it('does not throw for an empty array', () => {
         expect(() => lookupPcsetTable([])).not.toThrow();
@@ -49,8 +48,8 @@ describe('adapter-abc-pcset', () => {
         expect(() => lookupPcsetTable(['=C'])).not.toThrow();
       });
 
-      it('does not throw for notes with octave markers (, and \')', () => {
-        expect(() => lookupPcsetTable(['C,', 'E\'', 'G'])).not.toThrow();
+      it("does not throw for notes with octave markers (, and ')", () => {
+        expect(() => lookupPcsetTable(['C,', "E'", 'G'])).not.toThrow();
       });
     });
 
@@ -124,11 +123,25 @@ describe('adapter-abc-pcset', () => {
       // Exact note strings emitted by piano.js (WHITE_KEYS.abcCode + BLACK_KEYS sharp/flat labels)
       const PIANO_NOTES = [
         // white keys
-        'C', 'D', 'E', 'F', 'G', 'A', 'B',
+        'C',
+        'D',
+        'E',
+        'F',
+        'G',
+        'A',
+        'B',
         // black keys – sharp side
-        '^C', '^D', '^F', '^G', '^A',
+        '^C',
+        '^D',
+        '^F',
+        '^G',
+        '^A',
         // black keys – flat side
-        '_D', '_E', '_G', '_A', '_B'
+        '_D',
+        '_E',
+        '_G',
+        '_A',
+        '_B'
       ];
 
       it.each(PIANO_NOTES)('single key "%s" resolves to a non-null pc set entry', note => {
@@ -149,7 +162,7 @@ describe('adapter-abc-pcset', () => {
         for (let mask = 1; mask < 4096; mask += 1) {
           const notes = [];
           for (let pc = 0; pc < 12; pc += 1) {
-            if (Math.trunc(mask / (2 ** pc)) % 2 !== 0) {
+            if (Math.trunc(mask / 2 ** pc) % 2 !== 0) {
               notes.push(PC_TO_ABC[pc]);
             }
           }
@@ -162,6 +175,5 @@ describe('adapter-abc-pcset', () => {
         expect(failed).toEqual([]);
       });
     });
-
   });
 });

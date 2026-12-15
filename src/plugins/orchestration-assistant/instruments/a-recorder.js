@@ -1,6 +1,6 @@
 import colors from '../colors.js';
 
-const altorecorder = { 
+const altorecorder = {
   id: 'oap-default-altorecorder',
   name: 'altorecorder',
   begin: 26,
@@ -46,7 +46,6 @@ The recorder is a vertical (duct) flute made of wood, available in various sizes
 **Repertoire example:**
 
 - J. S. Bach, *Brandenburg Concerto No. 4 in G major*, BWV 1049`
-
 };
 
 export default altorecorder;

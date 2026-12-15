@@ -33,11 +33,13 @@ function DocumentsTab({ documents, loading }) {
     const lowerCasedFilter = (filterText || '').toLowerCase();
     let filteredDocuments = filterText
       ? documents.filter(doc => {
-        return doc.title.toLowerCase().includes(lowerCasedFilter)
+          return (
+            doc.title.toLowerCase().includes(lowerCasedFilter)
             || doc.shortDescription.toLowerCase().includes(lowerCasedFilter)
             || doc.createdBy.displayName.toLowerCase().includes(lowerCasedFilter)
-            || doc.updatedBy.displayName.toLowerCase().includes(lowerCasedFilter);
-      })
+            || doc.updatedBy.displayName.toLowerCase().includes(lowerCasedFilter)
+          );
+        })
       : documents;
 
     filteredDocuments = ownDocumentsOnly
@@ -77,35 +79,35 @@ function DocumentsTab({ documents, loading }) {
           <EmptyState
             icon={<FileIcon />}
             title={t('emptyStateTitle')}
-            subtitle={
-              <Markdown>{t('emptyStateSubtitleMarkdown')}</Markdown>
-            }
-            />
+            subtitle={<Markdown>{t('emptyStateSubtitleMarkdown')}</Markdown>}
+          />
         )}
 
         {!loading && !showNoDataEmptyState && (
           <div className="DocumentsTab-documentsPanel">
             <div className="DocumentsTab-filters">
-              <FilterInput
-                value={filterText}
-                className="DocumentsTab-textFilter"
-                onChange={handleFilterChange}
-                />
-              <Checkbox checked={ownDocumentsOnly} onChange={handleOwnDocumentsOnlyChange}>{t('ownDocumentOnly')}</Checkbox>
+              <FilterInput value={filterText} className="DocumentsTab-textFilter" onChange={handleFilterChange} />
+              <Checkbox checked={ownDocumentsOnly} onChange={handleOwnDocumentsOnlyChange}>
+                {t('ownDocumentOnly')}
+              </Checkbox>
             </div>
             <div>
               {!!displayedDocuments.length && (
-                <span className="DocumentsTab-counter">{t('documentsCount', { count: displayedDocuments.length })}</span>
+                <span className="DocumentsTab-counter">
+                  {t('documentsCount', { count: displayedDocuments.length })}
+                </span>
               )}
               <div className="DocumentsTab-documents">
-                {pageDocuments.map(doc => (<DocumentCard key={doc._id} doc={doc} />))}
+                {pageDocuments.map(doc => (
+                  <DocumentCard key={doc._id} doc={doc} />
+                ))}
                 {!!showNoMatchingDataEmptyState && (
                   <div className="DocumentsTab-filterEmptyState">
                     <EmptyState
                       icon={<FilterIcon />}
                       title={t('common:filterResultEmptyStateTitle')}
                       subtitle={t('common:searchOrFilterResultEmptyStateSubtitle')}
-                      />
+                    />
                   </div>
                 )}
               </div>
@@ -117,7 +119,7 @@ function DocumentsTab({ documents, loading }) {
               onChange={handlePageChange}
               className="DocumentsTab-pagination"
               total={displayedDocuments.length}
-              />
+            />
           </div>
         )}
       </section>

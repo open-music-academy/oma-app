@@ -154,9 +154,10 @@ function Batches({ initialState }) {
     switch (overallBatchStatus) {
       case STATUS.pending:
         statusClasses = 'BatchesPage-status BatchesPage-status--pending';
-        statusMessage = batch.progress % 1 !== 0
-          ? t('progressMessage', { progress: batch.progress })
-          : localizeStatus(STATUS.pending, t);
+        statusMessage =
+          batch.progress % 1 !== 0
+            ? t('progressMessage', { progress: batch.progress })
+            : localizeStatus(STATUS.pending, t);
         break;
       case STATUS.warning:
         statusClasses = 'BatchesPage-status BatchesPage-status--warning';
@@ -211,9 +212,13 @@ function Batches({ initialState }) {
         throw new Error(`Invalid CDN resources consolidation type '${taskParams.type}`);
     }
 
-    return url
-      ? <a target="_blank" href={url} rel="noreferrer noopener">{taskParams.entityId}</a>
-      : <span>{taskParams.entityId}</span>;
+    return url ? (
+      <a target="_blank" href={url} rel="noreferrer noopener">
+        {taskParams.entityId}
+      </a>
+    ) : (
+      <span>{taskParams.entityId}</span>
+    );
   };
 
   const renderEntityType = (_, taskItem) => {
@@ -242,21 +247,30 @@ function Batches({ initialState }) {
   const renderTaskStatus = (_, taskItem) => {
     switch (taskItem.status) {
       case STATUS.warning:
-        return <span><WarningOutlined className="BatchesPage-warningIcon" /> {taskItem.localizedStatus}</span>;
+        return (
+          <span>
+            <WarningOutlined className="BatchesPage-warningIcon" /> {taskItem.localizedStatus}
+          </span>
+        );
       case STATUS.error:
-        return <span><ExclamationCircleOutlined className="BatchesPage-errorIcon" /> {taskItem.localizedStatus}</span>;
+        return (
+          <span>
+            <ExclamationCircleOutlined className="BatchesPage-errorIcon" /> {taskItem.localizedStatus}
+          </span>
+        );
       default:
         throw new Error(`Invalid status '${taskItem.status}'`);
     }
   };
 
-  const renderErrorCount = attempt => <span>{attempt.errors?.length || 0} {t('errors')}</span>;
+  const renderErrorCount = attempt => (
+    <span>
+      {attempt.errors?.length || 0} {t('errors')}
+    </span>
+  );
 
   const renderErrors = attempt => (
-    <List
-      dataSource={attempt.errors.map(JSON.stringify)}
-      renderItem={error => <List.Item>{error}</List.Item>}
-      />
+    <List dataSource={attempt.errors.map(JSON.stringify)} renderItem={error => <List.Item>{error}</List.Item>} />
   );
 
   const attemtpsTableColumns = [
@@ -276,7 +290,7 @@ function Batches({ initialState }) {
         rowExpandable: attempt => attempt.errors?.length,
         expandedRowRender: attempt => renderErrors(attempt)
       }}
-      />
+    />
   );
 
   const taskTableColumns = [
@@ -299,7 +313,11 @@ function Batches({ initialState }) {
     }
   ];
 
-  const batchInfos = [<span key="batch-type">{t('batchType')}: {renderBatchType(batch.batchType)}</span>];
+  const batchInfos = [
+    <span key="batch-type">
+      {t('batchType')}: {renderBatchType(batch.batchType)}
+    </span>
+  ];
 
   return (
     <PageTemplate>
@@ -315,10 +333,18 @@ function Batches({ initialState }) {
         </div>
         {!!isMounted.current && (
           <div className="BatchesPage-batchInfo">
-            <div>{t('common:status')}: {renderBatchStatus()}</div>
-            <div>{t('common:creationDate')}: {renderDate(batch.createdOn)}</div>
-            <div>{t('completedOn')}: {renderDate(batch.completedOn)}</div>
-            <div>{t('common:user')}: {batch.createdBy.displayName}</div>
+            <div>
+              {t('common:status')}: {renderBatchStatus()}
+            </div>
+            <div>
+              {t('common:creationDate')}: {renderDate(batch.createdOn)}
+            </div>
+            <div>
+              {t('completedOn')}: {renderDate(batch.completedOn)}
+            </div>
+            <div>
+              {t('common:user')}: {batch.createdBy.displayName}
+            </div>
           </div>
         )}
         {!!batch.errors.length && (
@@ -328,7 +354,7 @@ function Batches({ initialState }) {
             header={t('batchErrors')}
             dataSource={batch.errors}
             renderItem={error => <List.Item>{JSON.stringify(error)}</List.Item>}
-            />
+          />
         )}
         <h3>{t('taskErrorsAndWarnings')}</h3>
         {!!taskErrorAndWarningTableItems.length && (
@@ -344,13 +370,9 @@ function Batches({ initialState }) {
               expandedRowRender: renderAttemptsSubTable,
               rowExpandable: task => task.attempts?.length
             }}
-            />
+          />
         )}
-        {!taskErrorAndWarningTableItems.length && (
-          <div>
-            {t('noTaskErrorsOrWarnings')}
-          </div>
-        )}
+        {!taskErrorAndWarningTableItems.length && <div>{t('noTaskErrorsOrWarnings')}</div>}
       </div>
     </PageTemplate>
   );

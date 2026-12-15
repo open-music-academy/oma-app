@@ -18,9 +18,7 @@ export default class Educandu_2022_06_27_01_change_ear_training_plugin_data_mode
   }
 
   async updateDocumentsAndRevisions() {
-    const documentsToUpdate = await this.db.collection('documents')
-      .find({ 'sections.type': 'ear-training' })
-      .toArray();
+    const documentsToUpdate = await this.db.collection('documents').find({ 'sections.type': 'ear-training' }).toArray();
 
     for (const doc of documentsToUpdate) {
       for (const docSection of doc.sections) {
@@ -29,7 +27,8 @@ export default class Educandu_2022_06_27_01_change_ear_training_plugin_data_mode
 
           const sectionKeyToUpdate = docSection.key;
 
-          const revisionsToUpdate = await this.db.collection('documentRevisions')
+          const revisionsToUpdate = await this.db
+            .collection('documentRevisions')
             .find({ $and: [{ key: doc._id }, { 'sections.key': sectionKeyToUpdate }] })
             .toArray();
 
@@ -58,9 +57,7 @@ export default class Educandu_2022_06_27_01_change_ear_training_plugin_data_mode
   }
 
   async updateLessons() {
-    const lessonsToUpdate = await this.db.collection('lessons')
-      .find({ 'sections.type': 'ear-training' })
-      .toArray();
+    const lessonsToUpdate = await this.db.collection('lessons').find({ 'sections.type': 'ear-training' }).toArray();
 
     for (const lesson of lessonsToUpdate) {
       for (const lessonSection of lesson.sections) {

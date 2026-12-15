@@ -10,10 +10,14 @@ export function homeworkSections({ whiteboardImageUrl = '' } = {}) {
     textField(`hw-text-${suffix}`, 'Name the key of the piece'),
     textField(`hw-text-multi-${suffix}`, 'Describe the form of the piece', { mode: 'multiLine' }),
     selectField(`hw-select-${suffix}`, 'Which chord is a dominant seventh chord?', ['G7', 'Cmaj7', 'Am']),
-    selectField(`hw-multi-select-${suffix}`, 'Which intervals are perfect?', ['Fourth', 'Fifth', 'Third'], { mode: 'multiSelection' }),
+    selectField(`hw-multi-select-${suffix}`, 'Which intervals are perfect?', ['Fourth', 'Fifth', 'Third'], {
+      mode: 'multiSelection'
+    }),
     fileUploadField(`hw-upload-${suffix}`, 'Upload your analysis'),
     whiteboard(`hw-whiteboard-${suffix}`, 'Mark the cadence in the image', whiteboardImageUrl),
-    chartsVoting(`hw-voting-${suffix}`, 'Class vote', [{ text: 'Which era do you prefer?', options: ['Baroque', 'Classical', 'Romantic'] }])
+    chartsVoting(`hw-voting-${suffix}`, 'Class vote', [
+      { text: 'Which era do you prefer?', options: ['Baroque', 'Classical', 'Romantic'] }
+    ])
   ];
 }
 

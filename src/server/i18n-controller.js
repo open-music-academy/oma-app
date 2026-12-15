@@ -8,18 +8,18 @@ import { SUPPORTED_UI_LANGUAGES, DEFAULT_UI_LANGUAGE } from '../resources/ui-lan
 const logger = new Logger(import.meta.url);
 
 class I18nController {
-
   handleDetectUiLanguage(req, res, next) {
     const uiLanguage = this._detectLanguageFromRequest(req);
     req.uiLanguage = uiLanguage;
-    res.cookie(UI_LANGUAGE_COOKIE_NAME, uiLanguage, { expires: getLongLastingExpirationDateFromNow(), sameSite: 'lax' });
+    res.cookie(UI_LANGUAGE_COOKIE_NAME, uiLanguage, {
+      expires: getLongLastingExpirationDateFromNow(),
+      sameSite: 'lax'
+    });
     next();
   }
 
   _detectLanguageFromRequest(req) {
-    return this._detectLanguageFromCookie(req)
-      || this._detectLanguageFromAcceptHeader(req)
-      || DEFAULT_UI_LANGUAGE;
+    return this._detectLanguageFromCookie(req) || this._detectLanguageFromAcceptHeader(req) || DEFAULT_UI_LANGUAGE;
   }
 
   _detectLanguageFromCookie(req) {

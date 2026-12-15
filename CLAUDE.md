@@ -33,7 +33,7 @@ The `package.json` scripts call the tasks in `dev-tools/tasks.js` (`node dev-too
 ### Development
 - `pnpm dev` - Build the client, start the Docker services and run the server from the sources with tsx on port 3000; rebuilds and restarts on changes (`--instances <n>`, `--tunnel`)
 - `pnpm test` - Run all unit tests with coverage
-- `pnpm lint` / `pnpm lint:fix` - Run ESLint, checking or fixing
+- `pnpm lint` / `pnpm lint:fix` - Run Biome (lint rules and formatting, `biome.json`), checking or fixing
 - `pnpm services:up` / `pnpm services:down` - MongoDB, MinIO and Maildev in Docker
 
 ### Build
@@ -199,4 +199,5 @@ Required services (Docker containers):
   - Translation YAML files co-located with components
   - Namespaced translation structure
 - **Module system**: ES modules (type: "module")
+- **Lint and format**: Biome (`biome.json`), the replacement of an ESLint config with `eslint:all` and `react/all` (Phase 3). Single quotes, semicolons, 2 spaces, no trailing commas, line width 120. A rule is suppressed for the next line with `// biome-ignore lint/<group>/<rule>: <reason>` (in JSX children `{/* … */}`); the reason is required. `.git-blame-ignore-revs` lists the one-time reformat commit
 - **Package manager**: pnpm (through corepack, pinned in `package.json`), strict layout: code can only import packages declared in `package.json`. Version overrides and the dependencies allowed to run build scripts (`allowBuilds`) are in `pnpm-workspace.yaml`

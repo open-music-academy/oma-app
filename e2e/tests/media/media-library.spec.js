@@ -13,8 +13,11 @@ const TRASH_TAB_URL = '/content-management?tab=media-trash';
 async function chooseOption(page, combobox, searchText, optionText) {
   await combobox.click();
   await combobox.fill(searchText);
-  await page.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option')
-    .filter({ hasText: optionText }).first().click();
+  await page
+    .locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option')
+    .filter({ hasText: optionText })
+    .first()
+    .click();
   await combobox.press('Escape');
 }
 
@@ -69,7 +72,13 @@ test.describe('Media library uploads', () => {
     await expect(mediaRow(page, tag)).toContainText(/e2e-image-\w+\.png/);
 
     const [item] = await findMediaLibraryItems({ tags: tag });
-    expect(item).toMatchObject({ shortDescription: description, languages: ['en'], licenses: ['CC0-1.0'], allRightsReserved: false, contentType: 'image/png' });
+    expect(item).toMatchObject({
+      shortDescription: description,
+      languages: ['en'],
+      licenses: ['CC0-1.0'],
+      allRightsReserved: false,
+      contentType: 'image/png'
+    });
 
     await page.goto(mediaLibraryItemUrl(item));
     await expect(page.getByText(description)).toBeVisible();
@@ -87,11 +96,9 @@ test.describe('Media library uploads', () => {
     await page.goto(MEDIA_TAB_URL);
     await page.getByRole('button', { name: 'Create' }).click();
     const dialog = page.getByRole('dialog', { name: 'Create', exact: true });
-    await dialog.locator('input[type="file"]').setInputFiles([
-      mediaFile('e2e-document.pdf'),
-      mediaFile('e2e-audio.wav'),
-      mediaFile('e2e-video.webm')
-    ]);
+    await dialog
+      .locator('input[type="file"]')
+      .setInputFiles([mediaFile('e2e-document.pdf'), mediaFile('e2e-audio.wav'), mediaFile('e2e-video.webm')]);
     // The dialog previews the first file (the PDF). If the preview is unmounted while pdf.js is still
     // loading it, pdf.js reports an uncaught "Worker was terminated" error (issue B-009), so wait until
     // the page is rendered. react-pdf's class name is the only handle on the rendered page.
@@ -119,7 +126,11 @@ test.describe('Media library uploads', () => {
   test('an editor changes the metadata of a media item', async ({ page }) => {
     const tag = `edit${uniqueSuffix()}`;
     const editor = await apiClientFor(users.editor);
-    const item = await uploadMediaLibraryItem(editor, 'e2e-image.svg', { contentType: 'image/svg+xml', description: 'Before edit', tags: [tag] });
+    const item = await uploadMediaLibraryItem(editor, 'e2e-image.svg', {
+      contentType: 'image/svg+xml',
+      description: 'Before edit',
+      tags: [tag]
+    });
 
     await page.goto(MEDIA_TAB_URL);
     await filterMediaCenter(page, tag);
@@ -161,7 +172,11 @@ test.describe('Media trash', () => {
   test('a maintainer moves a media item to the trash and restores it', async ({ page }) => {
     const tag = `trash${uniqueSuffix()}`;
     const editor = await apiClientFor(users.editor);
-    const item = await uploadMediaLibraryItem(editor, 'e2e-list.csv', { contentType: 'text/csv', description: 'To be trashed', tags: [tag] });
+    const item = await uploadMediaLibraryItem(editor, 'e2e-list.csv', {
+      contentType: 'text/csv',
+      description: 'To be trashed',
+      tags: [tag]
+    });
 
     await page.goto(MEDIA_TAB_URL);
     await filterMediaCenter(page, tag);
@@ -182,7 +197,11 @@ test.describe('Media trash', () => {
   test('a maintainer deletes a media item from the trash for good', async ({ page }) => {
     const tag = `purge${uniqueSuffix()}`;
     const editor = await apiClientFor(users.editor);
-    await uploadMediaLibraryItem(editor, 'e2e-list.csv', { contentType: 'text/csv', description: 'To be purged', tags: [tag] });
+    await uploadMediaLibraryItem(editor, 'e2e-list.csv', {
+      contentType: 'text/csv',
+      description: 'To be purged',
+      tags: [tag]
+    });
 
     await page.goto(MEDIA_TAB_URL);
     await filterMediaCenter(page, tag);
@@ -238,7 +257,9 @@ test.describe('Media in the document editor', () => {
 
     await selector.locator('input[type="file"]').setInputFiles(mediaFile('e2e-image.svg'));
     // The first upload to the public storage in a session asks to confirm the liability notice.
-    const liabilityDialog = page.getByRole('dialog').filter({ hasText: 'You are about to save a file to the public storage.' });
+    const liabilityDialog = page
+      .getByRole('dialog')
+      .filter({ hasText: 'You are about to save a file to the public storage.' });
     await expect(liabilityDialog).toBeVisible();
     await liabilityDialog.getByRole('button', { name: 'OK' }).click();
     await selector.getByRole('textbox', { name: /Short description/ }).fill(`E2E inline upload ${tag}`);

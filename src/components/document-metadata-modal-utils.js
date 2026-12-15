@@ -1,5 +1,9 @@
 import inputValidators from '../utils/input-validators.js';
-import { maxDocumentShortDescriptionLength, maxDocumentTagLength, minDocumentTagLength } from '../domain/validation-constants.js';
+import {
+  maxDocumentShortDescriptionLength,
+  maxDocumentTagLength,
+  minDocumentTagLength
+} from '../domain/validation-constants.js';
 
 export const DOCUMENT_METADATA_MODAL_MODE = {
   create: 'create',
@@ -23,10 +27,12 @@ export function getCloningOptions({ mode, documentToClone, availableRooms, t }) 
     };
   }
 
-  const roomOptions = availableRooms.filter(room => room._id !== documentToClone.roomId).map(room => ({
-    label: room.name,
-    value: room._id
-  }));
+  const roomOptions = availableRooms
+    .filter(room => room._id !== documentToClone.roomId)
+    .map(room => ({
+      label: room.name,
+      value: room._id
+    }));
 
   const strategyOptions = [];
 
@@ -87,7 +93,12 @@ export function getValidationState({ cloningStrategy, cloningTargetRoomId, title
   };
 }
 
-export function determineActualTemplateDocumentId({ mode, documentToClone, useTemplateDocument, defaultTemplateDocumentId }) {
+export function determineActualTemplateDocumentId({
+  mode,
+  documentToClone,
+  useTemplateDocument,
+  defaultTemplateDocumentId
+}) {
   switch (mode) {
     case DOCUMENT_METADATA_MODAL_MODE.clone:
       return documentToClone._id;
@@ -101,7 +112,13 @@ export function determineActualTemplateDocumentId({ mode, documentToClone, useTe
   }
 }
 
-export function determineDocumentRoomId({ mode, initialDocumentMetadata, documentToClone, cloningStrategy, cloningTargetRoomId }) {
+export function determineDocumentRoomId({
+  mode,
+  initialDocumentMetadata,
+  documentToClone,
+  cloningStrategy,
+  cloningTargetRoomId
+}) {
   switch (mode) {
     case DOCUMENT_METADATA_MODAL_MODE.clone:
       switch (cloningStrategy) {
@@ -156,7 +173,9 @@ export function getDialogOkButtonText(mode, t) {
 
 export function getDefaultLanguageFromUiLanguage(uiLanguage) {
   switch (uiLanguage) {
-    case 'de': return 'de';
-    default: return 'en';
+    case 'de':
+      return 'de';
+    default:
+      return 'en';
   }
 }

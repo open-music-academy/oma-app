@@ -49,14 +49,16 @@ function MeiStudioVoiceTools({
     <Fragment>
       <div className={`${classNamePrefix}-columns`}>
         <div className={`${classNamePrefix}-column`}>
-          <Info tooltip={t('hiddenVoicesInfo')} iconAfterContent>{t('hiddenVoices')}</Info>
+          <Info tooltip={t('hiddenVoicesInfo')} iconAfterContent>
+            {t('hiddenVoices')}
+          </Info>
           <Space direction="vertical">
             {voices.map((voice, index) => (
               <Checkbox
                 key={voice.key}
                 checked={hiddenVoices.includes(voice.key)}
                 onChange={event => handleHiddenVoiceChange(voice.key, event.target.checked)}
-                >
+              >
                 {voice.label || t('voiceFallbackLabel', { voiceNumber: index + 1 })}
               </Checkbox>
             ))}
@@ -64,7 +66,9 @@ function MeiStudioVoiceTools({
         </div>
         {!!voiceMixerTracks.length && (
           <div className={`${classNamePrefix}-column`}>
-            <Info tooltip={t('voiceVolumesInfo')} iconAfterContent>{t('voiceVolumes')}</Info>
+            <Info tooltip={t('voiceVolumesInfo')} iconAfterContent>
+              {t('voiceVolumes')}
+            </Info>
             <TrackMixerDisplay
               tracks={voiceMixerTracks}
               volumes={voiceMixerVolumes}
@@ -72,7 +76,7 @@ function MeiStudioVoiceTools({
               selectedVolumePresetIndex={0}
               onVolumesChange={handleVoiceVolumesChange}
               onSelectedVolumePresetIndexChange={() => {}}
-              />
+            />
           </div>
         )}
       </div>
@@ -86,10 +90,12 @@ function MeiStudioVoiceTools({
 
 MeiStudioVoiceTools.propTypes = {
   classNamePrefix: PropTypes.string.isRequired,
-  voices: PropTypes.arrayOf(PropTypes.shape({
-    key: PropTypes.string.isRequired,
-    label: PropTypes.string
-  })).isRequired,
+  voices: PropTypes.arrayOf(
+    PropTypes.shape({
+      key: PropTypes.string.isRequired,
+      label: PropTypes.string
+    })
+  ).isRequired,
   hiddenVoices: PropTypes.arrayOf(PropTypes.string).isRequired,
   voiceVolumes: PropTypes.objectOf(PropTypes.number).isRequired,
   highlightColor: PropTypes.string.isRequired,

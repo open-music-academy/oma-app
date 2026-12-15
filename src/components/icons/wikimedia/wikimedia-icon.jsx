@@ -11,7 +11,7 @@ export function WikimediaIconComponent() {
       width="1em"
       height="1em"
       viewBox="0 0 1000 1000"
-      >
+    >
       <defs>
         <clipPath id="clippath">
           <circle cx="0" cy="0" r="298" />
@@ -28,8 +28,19 @@ export function WikimediaIconComponent() {
           <use width="100%" height="100%" transform="rotate(90 54.23 -54.23)" xlinkHref="#arrow" />
           <use width="100%" height="100%" transform="rotate(135 54.23 -22.463)" xlinkHref="#arrow" />
         </g>
-        <use width="100%" height="100%" fill="currentColor" transform="matrix(-1 0 0 1 216.919 0)" xlinkHref="#arrows3" />
-        <path fill="none" stroke="currentColor" strokeWidth="84" d="M-72.56-181.02a256 256 0 10362.039 0c-70.711-70.71-177.484-34.648-198.697-190.211" />
+        <use
+          width="100%"
+          height="100%"
+          fill="currentColor"
+          transform="matrix(-1 0 0 1 216.919 0)"
+          xlinkHref="#arrows3"
+        />
+        <path
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="84"
+          d="M-72.56-181.02a256 256 0 10362.039 0c-70.711-70.71-177.484-34.648-198.697-190.211"
+        />
         <path fill="currentColor" d="M85.46-515s-36 135-80 185 116-62 170-5-90-180-90-180z" />
       </g>
     </svg>
@@ -37,9 +48,7 @@ export function WikimediaIconComponent() {
 }
 
 function WikimediaIcon(props) {
-  return (
-    <Icon component={WikimediaIconComponent} {...props} />
-  );
+  return <Icon component={WikimediaIconComponent} {...props} />;
 }
 
 export default WikimediaIcon;

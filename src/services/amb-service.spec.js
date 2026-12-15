@@ -55,9 +55,21 @@ describe('amb-service', () => {
     let document2;
 
     beforeEach(async () => {
-      adminUser = await createTestUser(container, { email: 'admin@educandu.dev', displayName: 'Admin', role: ROLE.admin });
-      creatorUser = await createTestUser(container, { email: 'creator@educandu.dev', displayName: 'Document Creator', role: ROLE.user });
-      contributorUser = await createTestUser(container, { email: 'contributor@educandu.dev', displayName: 'Document Contributor', role: ROLE.user });
+      adminUser = await createTestUser(container, {
+        email: 'admin@educandu.dev',
+        displayName: 'Admin',
+        role: ROLE.admin
+      });
+      creatorUser = await createTestUser(container, {
+        email: 'creator@educandu.dev',
+        displayName: 'Document Creator',
+        role: ROLE.user
+      });
+      contributorUser = await createTestUser(container, {
+        email: 'contributor@educandu.dev',
+        displayName: 'Document Contributor',
+        role: ROLE.user
+      });
     });
 
     describe('when there are no unarchived public documents', () => {
@@ -67,7 +79,12 @@ describe('amb-service', () => {
           roomId: null
         });
 
-        await updateTestDocument({ container, documentId: document1._id, user: adminUser, data: { publicContext: { archived: true } } });
+        await updateTestDocument({
+          container,
+          documentId: document1._id,
+          user: adminUser,
+          data: { publicContext: { archived: true } }
+        });
 
         result = await sut.getDocumentsAmbMetadata({ origin });
       });
@@ -86,7 +103,12 @@ describe('amb-service', () => {
           language: 'en',
           publicContext: { archived: false }
         });
-        await updateTestDocument({ container, documentId: document1._id, user: contributorUser, data: { ...document1 } });
+        await updateTestDocument({
+          container,
+          documentId: document1._id,
+          user: contributorUser,
+          data: { ...document1 }
+        });
         document2 = await createTestDocument(container, creatorUser, {
           title: 'Beethoven concert',
           shortDescription: 'Draft document',
@@ -95,7 +117,12 @@ describe('amb-service', () => {
           roomId: null,
           publicContext: { archived: false }
         });
-        await updateTestDocument({ container, documentId: document2._id, user: contributorUser, data: { ...document2 } });
+        await updateTestDocument({
+          container,
+          documentId: document2._id,
+          user: contributorUser,
+          data: { ...document2 }
+        });
         const room = createTestRoom(container, { ownedBy: creatorUser._id });
         await createTestDocument(container, creatorUser, {
           title: 'Private closed-doors concert',
@@ -113,7 +140,7 @@ describe('amb-service', () => {
           result = await sut.getDocumentsAmbMetadata({ origin });
         });
 
-        it('should return the default data with the tagged document\'s metadata mapped into it', () => {
+        it("should return the default data with the tagged document's metadata mapped into it", () => {
           expect(result).toEqual([
             {
               '@context': [
@@ -122,11 +149,7 @@ describe('amb-service', () => {
                   '@language': 'de'
                 }
               ],
-              'type': [
-                'LearningResource',
-                'WebContent',
-                'Article'
-              ],
+              'type': ['LearningResource', 'WebContent', 'Article'],
               'isAccessibleForFree': true,
               'learningResourceType': [
                 {
@@ -155,7 +178,8 @@ describe('amb-service', () => {
                 {
                   name: 'Document Creator',
                   type: 'Person'
-                }, {
+                },
+                {
                   name: 'Document Contributor',
                   type: 'Person'
                 }
@@ -172,7 +196,10 @@ describe('amb-service', () => {
 
       describe('and there both settings or ambConfig', () => {
         beforeEach(async () => {
-          await db.settings.insertOne({ _id: 'license', value: { url: 'https://creativecommons.org/licenses/by-sa/4.0/deed.de' } });
+          await db.settings.insertOne({
+            _id: 'license',
+            value: { url: 'https://creativecommons.org/licenses/by-sa/4.0/deed.de' }
+          });
 
           sandbox.stub(serverConfig, 'ambConfig').value({
             publisher: [
@@ -192,7 +219,7 @@ describe('amb-service', () => {
           result = await sut.getDocumentsAmbMetadata({ origin });
         });
 
-        it('should return the default data with the tagged document\'s metadata, settings and serverConfig mapped into it', () => {
+        it("should return the default data with the tagged document's metadata, settings and serverConfig mapped into it", () => {
           expect(result).toEqual([
             {
               '@context': [
@@ -201,11 +228,7 @@ describe('amb-service', () => {
                   '@language': 'de'
                 }
               ],
-              'type': [
-                'LearningResource',
-                'WebContent',
-                'Article'
-              ],
+              'type': ['LearningResource', 'WebContent', 'Article'],
               'isAccessibleForFree': true,
               'learningResourceType': [
                 {
@@ -235,7 +258,8 @@ describe('amb-service', () => {
                 {
                   name: 'Document Creator',
                   type: 'Person'
-                }, {
+                },
+                {
                   name: 'Document Contributor',
                   type: 'Person'
                 }

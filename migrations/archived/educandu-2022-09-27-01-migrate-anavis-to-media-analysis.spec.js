@@ -17,11 +17,7 @@ const ANAVIS_SECTION = {
         name: 'Part A',
         color: '#aaaaaa',
         length: 100,
-        annotations: [
-          'Episode a',
-          '1. Section x 2.',
-          ''
-        ]
+        annotations: ['Episode a', '1. Section x 2.', '']
       },
       {
         name: 'Part B',

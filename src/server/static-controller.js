@@ -21,24 +21,29 @@ const publicFolders = [
 class StaticController {
   registerMiddleware(router) {
     publicFolders.forEach(({ publicPath, destination, setHeaders }) => {
-      router.use(publicPath, expressStaticGzip(destination, {
-        index: false,
-        enableBrotli: true,
-        orderPreference: ['br', 'gz'],
-        serveStatic: {
-          fallthrough: true,
-          setHeaders
-        }
-      }));
+      router.use(
+        publicPath,
+        expressStaticGzip(destination, {
+          index: false,
+          enableBrotli: true,
+          orderPreference: ['br', 'gz'],
+          serveStatic: {
+            fallthrough: true,
+            setHeaders
+          }
+        })
+      );
     });
   }
 
   registerAfterMiddleware(router) {
-    router.use(compression({
-      level: 6,
-      threshold: 1024,
-      filter: (req, res) => res.getHeader('Content-Encoding') ? false : compression.filter(req, res)
-    }));
+    router.use(
+      compression({
+        level: 6,
+        threshold: 1024,
+        filter: (req, res) => (res.getHeader('Content-Encoding') ? false : compression.filter(req, res))
+      })
+    );
   }
 }
 

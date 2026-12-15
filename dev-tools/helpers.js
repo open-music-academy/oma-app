@@ -35,18 +35,22 @@ export async function writeZipFile(fileName, fileMap) {
 }
 
 function sortObjectKeys(obj) {
-  return Object.keys(obj).sort().reduce((result, key) => {
-    result[key] = obj[key];
-    return result;
-  }, {});
+  return Object.keys(obj)
+    .sort()
+    .reduce((result, key) => {
+      result[key] = obj[key];
+      return result;
+    }, {});
 }
 
 export async function mergeYamlFilesToJson({ inputFilesPattern, outputFile }) {
   const filePaths = await normalizedGlob(inputFilesPattern);
-  const translations = await Promise.all(filePaths.map(async filePath => {
-    const fileContent = await fse.readFile(filePath, 'utf8');
-    return yaml.parse(fileContent);
-  }));
+  const translations = await Promise.all(
+    filePaths.map(async filePath => {
+      const fileContent = await fse.readFile(filePath, 'utf8');
+      return yaml.parse(fileContent);
+    })
+  );
 
   const mergedTranslations = extend({}, ...translations);
   const sortedTranslations = sortObjectKeys(mergedTranslations);

@@ -12,7 +12,7 @@ export default class Educandu_2025_03_27_01_remove_unused_properties_in_list_plu
           'sections.$[sectionElement].content.customLabels': null,
           'sections.$[sectionElement].content.items': null,
           'sections.$[sectionElement].content.searchTags': null,
-          'sections.$[sectionElement].content.isCC0Music': null,
+          'sections.$[sectionElement].content.isCC0Music': null
         }
       },
       {

@@ -4,14 +4,10 @@ import GapGeniusUtils from '../gap-genius-utils.js';
 import Markdown from '../../../components/markdown.jsx';
 
 function FootnoteText({ content }) {
-
   const { width, text, footnotes } = content;
   const mark = [',', ';', '.', '!', '?'];
 
-  const replacements = useMemo(
-    () => GapGeniusUtils.createNewReplacementObjects(text, footnotes),
-    [text, footnotes]
-  );
+  const replacements = useMemo(() => GapGeniusUtils.createNewReplacementObjects(text, footnotes), [text, footnotes]);
 
   const createFootnotesText = () => {
     let testText = text;
@@ -36,38 +32,29 @@ function FootnoteText({ content }) {
     return testText;
   };
 
-  /* eslint-disable react/jsx-indent */
   const area = (
     <React.Fragment>
-      <Markdown 
-        renderAnchors
-        className={`u-horizontally-centered u-width-${content.width}`}
-        >
+      <Markdown renderAnchors className={`u-horizontally-centered u-width-${content.width}`}>
         {createFootnotesText()}
       </Markdown>
-      <div style={{ width: `${width}%` }} className='footnote-line'>
-        <hr className='line' />
+      <div style={{ width: `${width}%` }} className="footnote-line">
+        <hr className="line" />
       </div>
-      <div className='footnote-content'>
+      <div className="footnote-content">
         {replacements.map(obj => (
-          <Markdown
-            key={obj.index}
-            renderAnchors
-            className={`u-horizontally-centered u-width-${content.width}`}
-            >
+          <Markdown key={obj.index} renderAnchors className={`u-horizontally-centered u-width-${content.width}`}>
             {`(${obj.index + 1}) ${obj.list.length === 0 ? '' : obj.list[0]}`}
           </Markdown>
         ))}
       </div>
     </React.Fragment>
   );
-  /* eslint-enable react/jsx-indent */
 
   return area;
-};
+}
 
 FootnoteText.propTypes = {
-  content: PropTypes.object,
+  content: PropTypes.object
 };
 
 FootnoteText.defaultProps = {

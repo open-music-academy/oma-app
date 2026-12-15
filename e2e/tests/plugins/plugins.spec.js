@@ -44,9 +44,10 @@ const moveSlider = (label, property, direction) => ({
     await slider.focus();
     await slider.press(direction === 'down' ? 'ArrowLeft' : 'ArrowRight');
   },
-  verifyContent: (content, original) => direction === 'down'
-    ? expect(content[property]).toBeLessThan(original[property])
-    : expect(content[property]).toBeGreaterThan(original[property]),
+  verifyContent: (content, original) =>
+    direction === 'down'
+      ? expect(content[property]).toBeLessThan(original[property])
+      : expect(content[property]).toBeGreaterThan(original[property]),
   visible: false
 });
 
@@ -85,7 +86,9 @@ const PLUGIN_CASES = {
   'abc-notation': {
     shows: 'E2E Scale',
     edit: custom(async (editor, marker) => {
-      await formItem(editor, exactLabel('ABC code')).getByRole('textbox').fill(`X:1\nT:${marker}\nL:1/4\nK:C\nC E G c |]`);
+      await formItem(editor, exactLabel('ABC code'))
+        .getByRole('textbox')
+        .fill(`X:1\nT:${marker}\nL:1/4\nK:C\nC E G c |]`);
     })
   },
   'music-xml-viewer': { shows: 'E2E Test Score', edit: fillText('Caption') },
@@ -98,7 +101,10 @@ const PLUGIN_CASES = {
   'multitrack-media': { shows: 'E2E Track Recorded', edit: fillText('Name') },
   'combined-multitrack-media': { shows: 'E2E combined player note', element: 'video', edit: fillText('Hint') },
   'media-analysis': { shows: 'E2E Outro', edit: fillText('Copyright') },
-  'benewagner/educandu-plugin-piano': { element: '.Piano-abcDisplayContainer', edit: fillText('Title', { visible: false }) },
+  'benewagner/educandu-plugin-piano': {
+    element: '.Piano-abcDisplayContainer',
+    edit: fillText('Title', { visible: false })
+  },
   'benewagner/educandu-plugin-music-mapping': {
     shows: 'E2E question for fast tempo',
     edit: custom(async (editor, marker) => {
@@ -115,7 +121,10 @@ const PLUGIN_CASES = {
   'musikisum/educandu-plugin-progression-models': { element: 'svg', edit: narrowWidth() },
   'musikisum/educandu-plugin-gap-genius': { shows: 'E2E gap text', edit: fillText('Text with variables') },
   'musikisum/educandu-plugin-orchestration-assistant': { shows: 'Violin', edit: narrowWidth() },
-  'musikisum/educandu-plugin-pitch-analyzer': { shows: 'Interval Vector', edit: fillText('Task description', { visible: false }) },
+  'musikisum/educandu-plugin-pitch-analyzer': {
+    shows: 'Interval Vector',
+    edit: fillText('Task description', { visible: false })
+  },
   'musikisum/educandu-plugin-embedded-html': { element: 'iframe', edit: setNumber('Height', 321) },
   'musikisum/educandu-plugin-flipbook': { shows: 'E2E Flipbook Cover', edit: fillText('Title') },
   'musikisum/educandu-plugin-charts': { shows: 'E2E Chart Title', element: 'canvas', edit: fillText('Title') },

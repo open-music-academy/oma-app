@@ -65,10 +65,7 @@ export default function AnnotationEditor({ content, onContentChanged }) {
             <RadioButton value={INTENT.discourage}>{t('intent_discourage')}</RadioButton>
           </RadioGroup>
         </FormItem>
-        <FormItem
-          label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </FormItem>
       </Form>

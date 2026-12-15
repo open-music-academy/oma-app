@@ -38,7 +38,12 @@ describe('request-limit-record-store', () => {
 
     describe('when called for the first time, while having maxRequests set to 3', () => {
       beforeEach(async () => {
-        result = await sut.createOrUpdateRequestLimitRecord({ ipAddress, requestKey, setExpiresOnOnInsert: new Date(), maxRequests });
+        result = await sut.createOrUpdateRequestLimitRecord({
+          ipAddress,
+          requestKey,
+          setExpiresOnOnInsert: new Date(),
+          maxRequests
+        });
       });
 
       it('should return 1', () => {
@@ -53,8 +58,18 @@ describe('request-limit-record-store', () => {
       beforeEach(async () => {
         initialExpiry = new Date();
         secondExpiry = new Date(sandbox.clock.tick(1000));
-        await sut.createOrUpdateRequestLimitRecord({ ipAddress, requestKey, setExpiresOnOnInsert: initialExpiry, maxRequests });
-        result = await sut.createOrUpdateRequestLimitRecord({ ipAddress, requestKey, setExpiresOnOnInsert: secondExpiry, maxRequests });
+        await sut.createOrUpdateRequestLimitRecord({
+          ipAddress,
+          requestKey,
+          setExpiresOnOnInsert: initialExpiry,
+          maxRequests
+        });
+        result = await sut.createOrUpdateRequestLimitRecord({
+          ipAddress,
+          requestKey,
+          setExpiresOnOnInsert: secondExpiry,
+          maxRequests
+        });
       });
 
       it('should return 2', () => {
@@ -68,9 +83,24 @@ describe('request-limit-record-store', () => {
 
     describe('when called 3 times, while having maxRequests set to 3', () => {
       beforeEach(async () => {
-        await sut.createOrUpdateRequestLimitRecord({ ipAddress, requestKey, setExpiresOnOnInsert: new Date(), maxRequests });
-        await sut.createOrUpdateRequestLimitRecord({ ipAddress, requestKey, setExpiresOnOnInsert: new Date(), maxRequests });
-        result = await sut.createOrUpdateRequestLimitRecord({ ipAddress, requestKey, setExpiresOnOnInsert: new Date(), maxRequests });
+        await sut.createOrUpdateRequestLimitRecord({
+          ipAddress,
+          requestKey,
+          setExpiresOnOnInsert: new Date(),
+          maxRequests
+        });
+        await sut.createOrUpdateRequestLimitRecord({
+          ipAddress,
+          requestKey,
+          setExpiresOnOnInsert: new Date(),
+          maxRequests
+        });
+        result = await sut.createOrUpdateRequestLimitRecord({
+          ipAddress,
+          requestKey,
+          setExpiresOnOnInsert: new Date(),
+          maxRequests
+        });
       });
 
       it('should return 3', () => {
@@ -80,10 +110,30 @@ describe('request-limit-record-store', () => {
 
     describe('when called 4 times, while having maxRequests set to 3', () => {
       beforeEach(async () => {
-        await sut.createOrUpdateRequestLimitRecord({ ipAddress, requestKey, setExpiresOnOnInsert: new Date(), maxRequests });
-        await sut.createOrUpdateRequestLimitRecord({ ipAddress, requestKey, setExpiresOnOnInsert: new Date(), maxRequests });
-        await sut.createOrUpdateRequestLimitRecord({ ipAddress, requestKey, setExpiresOnOnInsert: new Date(), maxRequests });
-        result = await sut.createOrUpdateRequestLimitRecord({ ipAddress, requestKey, setExpiresOnOnInsert: new Date(), maxRequests });
+        await sut.createOrUpdateRequestLimitRecord({
+          ipAddress,
+          requestKey,
+          setExpiresOnOnInsert: new Date(),
+          maxRequests
+        });
+        await sut.createOrUpdateRequestLimitRecord({
+          ipAddress,
+          requestKey,
+          setExpiresOnOnInsert: new Date(),
+          maxRequests
+        });
+        await sut.createOrUpdateRequestLimitRecord({
+          ipAddress,
+          requestKey,
+          setExpiresOnOnInsert: new Date(),
+          maxRequests
+        });
+        result = await sut.createOrUpdateRequestLimitRecord({
+          ipAddress,
+          requestKey,
+          setExpiresOnOnInsert: new Date(),
+          maxRequests
+        });
       });
 
       it('should return 3', () => {

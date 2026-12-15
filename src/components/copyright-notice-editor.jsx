@@ -37,10 +37,12 @@ function CopyrightNoticeEditor({ value, sourceUrl, debounced, onChange }) {
       newValue = t('wikimediaCopyrightNotice', { link: getWikimediaPageFromUrl(canonicalUrl) });
     } else if (canonicalUrl && sourceType === SOURCE_TYPE.mediaLibrary && mediaLibraryItem) {
       const licenseLabel = mediaLibraryItem.licenses.length > 1 ? t('common:licenses') : t('common:license');
-      const licensesValue = mediaLibraryItem.licenses.map(licenseKey => {
-        const foundLicense = licenseManager.getLicenseByKey(licenseKey);
-        return foundLicense ? `[${licenseKey}](${encodeURI(foundLicense.url)})` : licenseKey;
-      }).join(', ');
+      const licensesValue = mediaLibraryItem.licenses
+        .map(licenseKey => {
+          const foundLicense = licenseManager.getLicenseByKey(licenseKey);
+          return foundLicense ? `[${licenseKey}](${encodeURI(foundLicense.url)})` : licenseKey;
+        })
+        .join(', ');
       newValue = mediaLibraryItem.shortDescription
         ? `${mediaLibraryItem.shortDescription}\n\n${licenseLabel}: ${licensesValue}`
         : `${licenseLabel}: ${licensesValue}`;

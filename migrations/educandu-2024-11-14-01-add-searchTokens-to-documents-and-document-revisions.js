@@ -29,7 +29,7 @@ export default class Educandu_2024_11_14_01_add_searchTokens_to_documents_and_do
       {
         name: '_idx_searchTokens_',
         key: { searchTokens: 1 }
-      },
+      }
     ]);
 
     console.log(`Updated ${documentsCount} documents and ${documentRevisionsCount} documentRevisions`);

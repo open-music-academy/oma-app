@@ -57,10 +57,10 @@ export default function RoomDocumentInputs({ roomId }) {
 
     const newFilteredDocumentInputs = lowerCasedFilter
       ? documentInputs.filter(documentInput => {
-        const matchesDocumentTitle = documentInput.documentTitle.toLowerCase().includes(lowerCasedFilter);
-        const matchesUserDisplayName = documentInput.createdBy.displayName.toLowerCase().includes(lowerCasedFilter);
-        return matchesDocumentTitle || matchesUserDisplayName;
-      })
+          const matchesDocumentTitle = documentInput.documentTitle.toLowerCase().includes(lowerCasedFilter);
+          const matchesUserDisplayName = documentInput.createdBy.displayName.toLowerCase().includes(lowerCasedFilter);
+          return matchesDocumentTitle || matchesUserDisplayName;
+        })
       : documentInputs;
 
     setFilteredDocumentInputs(newFilteredDocumentInputs);
@@ -87,25 +87,20 @@ export default function RoomDocumentInputs({ roomId }) {
   };
 
   const handleDocumentInputDeleteClick = documentInput => {
-    confirmDocumentInputDelete(
-      t,
-      formatDate(documentInput.createdOn),
-      () => handleDeleteDocumentInput(documentInput)
-    );
+    confirmDocumentInputDelete(t, formatDate(documentInput.createdOn), () => handleDeleteDocumentInput(documentInput));
   };
 
   const renderDocumentInput = documentInput => {
     const url = routes.getDocumentInputUrl(documentInput._id);
     const userProfileUrl = routes.getUserProfileUrl(documentInput.createdBy._id);
     const commentsCount = Object.values(documentInput.sections).flatMap(sectionData => sectionData.comments).length;
-    const usedBytes = roomMediaContext?.singleRoomMediaOverview.roomStorage.usedBytesPerDocumentInput[documentInput._id] || 0;
+    const usedBytes =
+      roomMediaContext?.singleRoomMediaOverview.roomStorage.usedBytesPerDocumentInput[documentInput._id] || 0;
 
     return (
       <div key={documentInput._id} className="RoomDocumentInputs-input">
         <div className="RoomDocumentInputs-inputMetadata">
-          <div className="RoomDocumentInputs-inputDate">
-            {formatDate(documentInput.createdOn)}
-          </div>
+          <div className="RoomDocumentInputs-inputDate">{formatDate(documentInput.createdOn)}</div>
           <div className="RoomDocumentInputs-inputLinks">
             <a href={url} className="RoomDocumentInputs-inputLink">
               {documentInput.documentTitle}
@@ -117,9 +112,7 @@ export default function RoomDocumentInputs({ roomId }) {
         </div>
         <div className="RoomDocumentInputs-actions">
           <Tooltip title={t('storageSpaceTooltip')}>
-            <div className="RoomDocumentInputs-actionsStorage">
-              {prettyBytes(usedBytes, { locale: uiLocale })}
-            </div>
+            <div className="RoomDocumentInputs-actionsStorage">{prettyBytes(usedBytes, { locale: uiLocale })}</div>
           </Tooltip>
           <Tooltip title={t('common:totalCommentsNumberTooltip')}>
             <div className="RoomDocumentInputs-commentsGroup">
@@ -134,7 +127,7 @@ export default function RoomDocumentInputs({ roomId }) {
               icon={<DeleteIcon />}
               className="u-action-button u-danger-action-button"
               onClick={() => handleDocumentInputDeleteClick(documentInput)}
-              />
+            />
           </Tooltip>
         </div>
       </div>
@@ -147,11 +140,7 @@ export default function RoomDocumentInputs({ roomId }) {
     <div className="RoomDocumentInputs">
       <Spin spinning={isLoading || isSaving}>
         {!!showEmptyState && (
-          <EmptyState
-            icon={<InputsIcon />}
-            title={t('emptyStateTitle')}
-            subtitle={t('emptyStateSubtitle')}
-            />
+          <EmptyState icon={<InputsIcon />} title={t('emptyStateTitle')} subtitle={t('emptyStateSubtitle')} />
         )}
         {!showEmptyState && (
           <Fragment>
@@ -159,14 +148,14 @@ export default function RoomDocumentInputs({ roomId }) {
               className="RoomDocumentInputs-textFilter"
               value={filterText}
               onChange={handleFilterTextChange}
-              />
+            />
 
             {!filteredDocumentInputs.length && (
               <EmptyState
                 icon={<FilterIcon />}
                 title={t('common:filterResultEmptyStateTitle')}
                 subtitle={t('common:searchOrFilterResultEmptyStateSubtitle')}
-                />
+              />
             )}
 
             {filteredDocumentInputs.map(renderDocumentInput)}

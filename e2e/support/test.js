@@ -96,7 +96,8 @@ export const test = base.extend({
   page: async ({ page, allowedErrors }, use, testInfo) => {
     const problems = [];
     const allowList = [...KNOWN_CONSOLE_ERRORS, ...allowedErrors];
-    const isAllowed = message => allowList.some(entry => typeof entry === 'string' ? message.includes(entry) : entry.test(message));
+    const isAllowed = message =>
+      allowList.some(entry => (typeof entry === 'string' ? message.includes(entry) : entry.test(message)));
 
     page.on('pageerror', error => {
       const message = `Uncaught error: ${error.message}`;

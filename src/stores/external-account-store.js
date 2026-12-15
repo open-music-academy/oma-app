@@ -23,7 +23,10 @@ class ExternalAccountStore {
     return this.collection.deleteOne({ _id: externalAccountId }, { session });
   }
 
-  async createOrUpdateExternalAccountByProviderKeyAndExternalUserId({ providerKey, externalUserId, lastLoggedInOn, expiresOn }, { session } = {}) {
+  async createOrUpdateExternalAccountByProviderKeyAndExternalUserId(
+    { providerKey, externalUserId, lastLoggedInOn, expiresOn },
+    { session } = {}
+  ) {
     const filter = { providerKey, externalUserId };
 
     const update = {

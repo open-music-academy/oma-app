@@ -24,7 +24,12 @@ function CombinedMultitrackMediaDisplay({ content }) {
   useEffect(() => {
     const allTracks = [player1.track, ...player2.tracks];
     setCanRenderMediaPlayers(isMounted && allTracks.every(track => track.sourceUrl));
-    setCombinedCopyrightNotice(allTracks.map(track => track.copyrightNotice).filter(text => !!text).join('\n\n'));
+    setCombinedCopyrightNotice(
+      allTracks
+        .map(track => track.copyrightNotice)
+        .filter(text => !!text)
+        .join('\n\n')
+    );
   }, [player1, player2, isMounted]);
 
   const player1Source = getAccessibleUrl({ url: player1.track.sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl });
@@ -45,7 +50,7 @@ function CombinedMultitrackMediaDisplay({ content }) {
   const player1Classes = classNames(
     'CombinedMultitrackMediaDisplay-player1',
     { 'CombinedMultitrackMediaDisplay-player1--noScreen': !player1.showVideo },
-    { 'is-fullscreen': isFullscreen },
+    { 'is-fullscreen': isFullscreen }
   );
 
   return (
@@ -62,7 +67,7 @@ function CombinedMultitrackMediaDisplay({ content }) {
                 playbackRange={player1.track.playbackRange}
                 posterImageUrl={posterImageUrl}
                 sourceUrl={player1Source}
-                customUnderControlsContent={(
+                customUnderControlsContent={
                   <Fragment>
                     {!!note && (
                       <div className="CombinedMultitrackMediaDisplay-note">
@@ -76,7 +81,7 @@ function CombinedMultitrackMediaDisplay({ content }) {
                           showTrackMixer
                           sources={player2Sources}
                           volumePresets={player2.volumePresets}
-                          />
+                        />
                       )}
                       {player2.multitrackPlayerType === MULTITRACK_PLAYER_TYPE.precise && (
                         <PreciseMultitrackMediaPlayer
@@ -85,14 +90,14 @@ function CombinedMultitrackMediaDisplay({ content }) {
                           showTrackMixer
                           sources={player2Sources}
                           volumePresets={player2.volumePresets}
-                          />
+                        />
                       )}
                     </div>
                   </Fragment>
-                )}
+                }
                 onEnterFullscreen={handleEnterFullscreen}
                 onExitFullscreen={handleExitFullscreen}
-                />
+              />
             </div>
 
             <CopyrightNotice value={combinedCopyrightNotice} />

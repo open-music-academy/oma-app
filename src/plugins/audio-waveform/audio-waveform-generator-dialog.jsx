@@ -20,7 +20,11 @@ import MediaLibraryApiClient from '../../api-clients/media-library-api-client.js
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
 import ResourceSelectorDialog from '../../components/resource-selector/resource-selector-dialog.jsx';
 import MediaLibraryMetadataForm from '../../components/resource-selector/media-library/media-library-metadata-form.jsx';
-import { DEFAULT_WAVEFORM_BACKGROUND_COLOR, DEFAULT_WAVEFORM_BASELINE_COLOR, DEFAULT_WAVEFORM_PEN_COLOR } from './constants.js';
+import {
+  DEFAULT_WAVEFORM_BACKGROUND_COLOR,
+  DEFAULT_WAVEFORM_BASELINE_COLOR,
+  DEFAULT_WAVEFORM_PEN_COLOR
+} from './constants.js';
 
 const ReactDropzone = reactDropzoneNs.default || reactDropzoneNs;
 
@@ -158,11 +162,12 @@ function AudioWaveformGeneratorDialog({ isOpen, onSelect, onCancel }) {
     }
   };
 
-  const getDropzoneClasses = isDragActive => classNames(
-    'AudioWaveformGeneratorDialog-dropzone',
-    { 'is-dropping': isDragActive && !isGeneratingPeaks },
-    { 'is-drop-rejected': isDragActive && isGeneratingPeaks }
-  );
+  const getDropzoneClasses = isDragActive =>
+    classNames(
+      'AudioWaveformGeneratorDialog-dropzone',
+      { 'is-dropping': isDragActive && !isGeneratingPeaks },
+      { 'is-drop-rejected': isDragActive && isGeneratingPeaks }
+    );
 
   const renderDropzone = () => {
     return (
@@ -181,7 +186,7 @@ function AudioWaveformGeneratorDialog({ isOpen, onSelect, onCancel }) {
                   text: t('common:browse'),
                   onClick: handleSearchAudioFileButtonClick
                 }}
-                />
+              />
               <div className="AudioWaveformGeneratorDialog-dropzoneContentDivider">
                 <Divider plain>{t('common:or')}</Divider>
               </div>
@@ -195,7 +200,7 @@ function AudioWaveformGeneratorDialog({ isOpen, onSelect, onCancel }) {
                   text: t('common:browse'),
                   onClick: handleUploadAudioFileButtonClick
                 }}
-                />
+              />
             </div>
           </div>
         )}
@@ -217,7 +222,7 @@ function AudioWaveformGeneratorDialog({ isOpen, onSelect, onCancel }) {
         <div
           className="AudioWaveformGeneratorDialog-generatedWaveformImage"
           style={{ backgroundImage: cssUrl(imageUrl) }}
-          />
+        />
         <Button onClick={handleRegenerateImageButtonClick}>{t('dialogRegenerateButton')}</Button>
       </div>
     );
@@ -253,7 +258,7 @@ function AudioWaveformGeneratorDialog({ isOpen, onSelect, onCancel }) {
         okText={t('dialogOkText')}
         className="AudioWaveformGeneratorDialog"
         okButtonProps={{ disabled: !imageUrl || isGeneratingPeaks, loading: isUploadingFile }}
-        >
+      >
         <div className="AudioWaveformGeneratorDialog-body u-modal-body">
           <div className="AudioWaveformGeneratorDialog-bodyColumn">
             {!imageUrl && !isGeneratingPeaks && renderDropzone()}
@@ -261,14 +266,18 @@ function AudioWaveformGeneratorDialog({ isOpen, onSelect, onCancel }) {
             {!!imageUrl && renderGeneratedWafevorm()}
             {renderColorPickers()}
           </div>
-          <MediaLibraryMetadataForm form={metadataForm} useAllRightsReserved={false} onFinish={handleMetadataFormFinish} />
+          <MediaLibraryMetadataForm
+            form={metadataForm}
+            useAllRightsReserved={false}
+            onFinish={handleMetadataFormFinish}
+          />
         </div>
       </Modal>
       <ResourceSelectorDialog
         isOpen={isResourceSelectorDialogOpen}
         onSelect={handleResourceSelectorDialogSelect}
         onClose={handleResourceSelectorDialogClose}
-        />
+      />
     </Fragment>
   );
 }

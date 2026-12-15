@@ -3,7 +3,7 @@ import ModelTemplates from '../model-templates.js';
 
 const getOptions = change => {
   const modelTemplate = ModelTemplates.getModelTemplate('parallelismDiminuated');
-  if(change) {
+  if (change) {
     modelTemplate.modelKey = change;
   }
   return modelTemplate;
@@ -15,15 +15,117 @@ const getVoices = upperFifthModulationOptions => {
   let voices;
   if (!isMinor) {
     voices = [
-      ['=G42', '=F42', '=F42', '=E42', '=E42', '=D42', '=D42', '=C42', '=C42', '_B32:f', '_B32', '=A32', '=A32', '=G32', '=G32', '=F32'],
-      ['=E42', '=E42', '=D42', '=D42', '=C42', '=C42', '=B32', '=B32', '=A32', '=A32', '=G32', '=G32', '=F32', '=F32', '=E32', '=E32'],
-      ['=C42', '=A32', '=B32', '=C42', '=E32', '^F32', '^G32', '=A32', '=C32', '=D32', '=E32', '=F32', '=A22', '=B22:f', '^C32', '=D32']
+      [
+        '=G42',
+        '=F42',
+        '=F42',
+        '=E42',
+        '=E42',
+        '=D42',
+        '=D42',
+        '=C42',
+        '=C42',
+        '_B32:f',
+        '_B32',
+        '=A32',
+        '=A32',
+        '=G32',
+        '=G32',
+        '=F32'
+      ],
+      [
+        '=E42',
+        '=E42',
+        '=D42',
+        '=D42',
+        '=C42',
+        '=C42',
+        '=B32',
+        '=B32',
+        '=A32',
+        '=A32',
+        '=G32',
+        '=G32',
+        '=F32',
+        '=F32',
+        '=E32',
+        '=E32'
+      ],
+      [
+        '=C42',
+        '=A32',
+        '=B32',
+        '=C42',
+        '=E32',
+        '^F32',
+        '^G32',
+        '=A32',
+        '=C32',
+        '=D32',
+        '=E32',
+        '=F32',
+        '=A22',
+        '=B22:f',
+        '^C32',
+        '=D32'
+      ]
     ];
   } else {
     voices = [
-      ['=E52', '=D52', '=D52', '=C52', '=C52', '_B42:f', '_B42', '=A42', '=A42', '=G42', '=G42', '=F42', '=F42', '_E42:f', '_E42', '=D42'],
-      ['=C52', '=C52', '=B42', '=B42', '=A42', '=A42', '=G42', '=G42', '=F42', '=F42', '=E42', '=E42', '=D42', '=D42', '=C42', '=C42'],
-      ['=A32', '^F32', '^G32', '=A32', '=C32', '=D32', '=E32', '=F32', '=A22', '=B22:f', '^C32', '=D32', '=F22', '=G22', '=A22', '_B22']
+      [
+        '=E52',
+        '=D52',
+        '=D52',
+        '=C52',
+        '=C52',
+        '_B42:f',
+        '_B42',
+        '=A42',
+        '=A42',
+        '=G42',
+        '=G42',
+        '=F42',
+        '=F42',
+        '_E42:f',
+        '_E42',
+        '=D42'
+      ],
+      [
+        '=C52',
+        '=C52',
+        '=B42',
+        '=B42',
+        '=A42',
+        '=A42',
+        '=G42',
+        '=G42',
+        '=F42',
+        '=F42',
+        '=E42',
+        '=E42',
+        '=D42',
+        '=D42',
+        '=C42',
+        '=C42'
+      ],
+      [
+        '=A32',
+        '^F32',
+        '^G32',
+        '=A32',
+        '=C32',
+        '=D32',
+        '=E32',
+        '=F32',
+        '=A22',
+        '=B22:f',
+        '^C32',
+        '=D32',
+        '=F22',
+        '=G22',
+        '=A22',
+        '_B22'
+      ]
     ];
   }
   const numberOfSections = options.addProps.numberOfSections[0];
@@ -54,7 +156,7 @@ const getVoices = upperFifthModulationOptions => {
   if (!options.addProps.confirmation[0]) {
     voices = voices.map(arr => arr.slice(4));
   }
-  
+
   return ModelUtilities.getVoices(options, voices);
 };
 
@@ -62,5 +164,5 @@ const ParallelismDiminuated = {
   getDefaultOptions: getOptions,
   getVoices
 };
-  
+
 export default ParallelismDiminuated;

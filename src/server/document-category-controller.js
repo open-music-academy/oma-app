@@ -34,8 +34,12 @@ class DocumentCategoryController {
     const routeWildcardValue = urlUtils.removeLeadingSlashes(req.params[0]);
 
     const allDocumentCategories = await this.documentCategoryService.getAllDocumentCategories();
-    const currentDocumentCategory = allDocumentCategories.find(documentCategory => documentCategory._id === documentCategoryId);
-    const otherDocumentCategories = allDocumentCategories.filter(documentCategory => documentCategory._id !== documentCategoryId);
+    const currentDocumentCategory = allDocumentCategories.find(
+      documentCategory => documentCategory._id === documentCategoryId
+    );
+    const otherDocumentCategories = allDocumentCategories.filter(
+      documentCategory => documentCategory._id !== documentCategoryId
+    );
 
     if (!currentDocumentCategory) {
       throw new NotFound();
@@ -63,7 +67,9 @@ class DocumentCategoryController {
 
   async handleGetDocumentCategories(req, res) {
     const documentCategories = await this.documentCategoryService.getAllDocumentCategories();
-    const mappedDocumentCategories = await this.clientDataMappingService.mapDocumentCategories(documentCategories, { includeMappedDocuments: true });
+    const mappedDocumentCategories = await this.clientDataMappingService.mapDocumentCategories(documentCategories, {
+      includeMappedDocuments: true
+    });
 
     res.status(200).send({ documentCategories: mappedDocumentCategories });
   }
@@ -72,8 +78,15 @@ class DocumentCategoryController {
     const { user } = req;
     const { name, iconUrl, description } = req.body;
 
-    const { result, documentCategory } = await this.documentCategoryService.createDocumentCategory({ name, iconUrl, description, user });
-    const mappedDocumentCategory = await this.clientDataMappingService.mapDocumentCategory(documentCategory, { includeMappedDocuments: true });
+    const { result, documentCategory } = await this.documentCategoryService.createDocumentCategory({
+      name,
+      iconUrl,
+      description,
+      user
+    });
+    const mappedDocumentCategory = await this.clientDataMappingService.mapDocumentCategory(documentCategory, {
+      includeMappedDocuments: true
+    });
 
     res.status(201).send({ result, documentCategory: mappedDocumentCategory });
   }
@@ -89,8 +102,17 @@ class DocumentCategoryController {
       throw new NotFound();
     }
 
-    const serviceResponse = await this.documentCategoryService.updateDocumentCategory({ documentCategoryId, name, iconUrl, description, user });
-    const mappedDocumentCategory = await this.clientDataMappingService.mapDocumentCategory(serviceResponse.documentCategory, { includeMappedDocuments: true });
+    const serviceResponse = await this.documentCategoryService.updateDocumentCategory({
+      documentCategoryId,
+      name,
+      iconUrl,
+      description,
+      user
+    });
+    const mappedDocumentCategory = await this.clientDataMappingService.mapDocumentCategory(
+      serviceResponse.documentCategory,
+      { includeMappedDocuments: true }
+    );
 
     return res.status(201).send({ result: serviceResponse.result, documentCategory: mappedDocumentCategory });
   }
@@ -106,8 +128,14 @@ class DocumentCategoryController {
       throw new NotFound();
     }
 
-    const updatedDocumentCategory = await this.documentCategoryService.updateDocumentCategoryDocuments({ documentCategoryId, documentIds, user });
-    const mappedDocumentCategory = await this.clientDataMappingService.mapDocumentCategory(updatedDocumentCategory, { includeMappedDocuments: true });
+    const updatedDocumentCategory = await this.documentCategoryService.updateDocumentCategoryDocuments({
+      documentCategoryId,
+      documentIds,
+      user
+    });
+    const mappedDocumentCategory = await this.clientDataMappingService.mapDocumentCategory(updatedDocumentCategory, {
+      includeMappedDocuments: true
+    });
 
     return res.status(201).send({ documentCategory: mappedDocumentCategory });
   }
@@ -135,10 +163,8 @@ class DocumentCategoryController {
   }
 
   registerApi(router) {
-    router.get(
-      '/api/v1/document-categories',
-      needsPermission(permissions.MANAGE_PUBLIC_CONTENT),
-      (req, res) => this.handleGetDocumentCategories(req, res)
+    router.get('/api/v1/document-categories', needsPermission(permissions.MANAGE_PUBLIC_CONTENT), (req, res) =>
+      this.handleGetDocumentCategories(req, res)
     );
 
     router.post(

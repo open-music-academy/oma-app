@@ -6,14 +6,16 @@ export default class Educandu_2022_07_11_01_rename_text_to_copyrightNotice_in_al
   }
 
   async updateColection(collectionName, newProperty, oldProperty) {
-    const toUpdate = await this.db.collection(collectionName).find({ 'sections.type': { $in: pluginTypes } }).toArray();
+    const toUpdate = await this.db
+      .collection(collectionName)
+      .find({ 'sections.type': { $in: pluginTypes } })
+      .toArray();
     let updateCount = 0;
 
     for (const doc of toUpdate) {
       let docWasUpdated = false;
       for (const section of doc.sections) {
         if (section.content) {
-
           switch (section.type) {
             case 'anavis':
               section.content.media[newProperty] = section.content.media[oldProperty];
@@ -80,7 +82,9 @@ export default class Educandu_2022_07_11_01_rename_text_to_copyrightNotice_in_al
     const documentsCount = await this.collectionUp('documents');
     const documentRevisionsCount = await this.collectionUp('documentRevisions');
 
-    console.log(`Updated ${lessonsCount} lessons, ${documentsCount} documents, ${documentRevisionsCount} documentRevisions`);
+    console.log(
+      `Updated ${lessonsCount} lessons, ${documentsCount} documents, ${documentRevisionsCount} documentRevisions`
+    );
   }
 
   async down() {
@@ -88,6 +92,8 @@ export default class Educandu_2022_07_11_01_rename_text_to_copyrightNotice_in_al
     const documentsCount = await this.collectionDown('documents');
     const documentRevisionsCount = await this.collectionDown('documentRevisions');
 
-    console.log(`Updated ${lessonsCount} lessons, ${documentsCount} documents, ${documentRevisionsCount} documentRevisions`);
+    console.log(
+      `Updated ${lessonsCount} lessons, ${documentsCount} documents, ${documentRevisionsCount} documentRevisions`
+    );
   }
 }

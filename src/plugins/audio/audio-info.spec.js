@@ -11,10 +11,13 @@ describe('audio-info', () => {
 
   describe('redactContent', () => {
     it('redacts room-media resources from different rooms', () => {
-      const result = sut.redactContent({
-        sourceUrl: 'cdn://room-media/12345/some-sound.mp3',
-        copyrightNotice: '[Click here](cdn://room-media/12345/some-doc.pdf)'
-      }, '67890');
+      const result = sut.redactContent(
+        {
+          sourceUrl: 'cdn://room-media/12345/some-sound.mp3',
+          copyrightNotice: '[Click here](cdn://room-media/12345/some-doc.pdf)'
+        },
+        '67890'
+      );
       expect(result).toStrictEqual({
         sourceUrl: '',
         copyrightNotice: '[Click here]()'
@@ -22,10 +25,13 @@ describe('audio-info', () => {
     });
 
     it('leaves room-media resources from the same room intact', () => {
-      const result = sut.redactContent({
-        sourceUrl: 'cdn://room-media/12345/some-sound.mp3',
-        copyrightNotice: '[Click here](cdn://room-media/12345/some-doc.pdf)'
-      }, '12345');
+      const result = sut.redactContent(
+        {
+          sourceUrl: 'cdn://room-media/12345/some-sound.mp3',
+          copyrightNotice: '[Click here](cdn://room-media/12345/some-doc.pdf)'
+        },
+        '12345'
+      );
       expect(result).toStrictEqual({
         sourceUrl: 'cdn://room-media/12345/some-sound.mp3',
         copyrightNotice: '[Click here](cdn://room-media/12345/some-doc.pdf)'
@@ -33,10 +39,13 @@ describe('audio-info', () => {
     });
 
     it('leaves non room-media resources intact', () => {
-      const result = sut.redactContent({
-        sourceUrl: 'cdn://media-library/some-sound.mp3',
-        copyrightNotice: '[Click here](cdn://media-library/some-doc.pdf)'
-      }, '12345');
+      const result = sut.redactContent(
+        {
+          sourceUrl: 'cdn://media-library/some-sound.mp3',
+          copyrightNotice: '[Click here](cdn://media-library/some-doc.pdf)'
+        },
+        '12345'
+      );
       expect(result).toStrictEqual({
         sourceUrl: 'cdn://media-library/some-sound.mp3',
         copyrightNotice: '[Click here](cdn://media-library/some-doc.pdf)'
@@ -46,7 +55,10 @@ describe('audio-info', () => {
 
   describe('getCdnResources', () => {
     it('returns resources from the copyrightNotice', () => {
-      const result = sut.getCdnResources({ sourceUrl: null, copyrightNotice: '[Hyperlink](cdn://media-library/my-file.pdf)' });
+      const result = sut.getCdnResources({
+        sourceUrl: null,
+        copyrightNotice: '[Hyperlink](cdn://media-library/my-file.pdf)'
+      });
       expect(result).toStrictEqual(['cdn://media-library/my-file.pdf']);
     });
 

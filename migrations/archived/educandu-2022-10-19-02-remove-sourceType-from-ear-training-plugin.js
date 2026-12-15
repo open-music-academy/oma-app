@@ -1,5 +1,4 @@
 export default class Educandu_2022_10_19_02_remove_sourceType_from_ear_training_plugin {
-
   constructor(db) {
     this.db = db;
   }
@@ -11,7 +10,6 @@ export default class Educandu_2022_10_19_02_remove_sourceType_from_ear_training_
     for (const doc of toUpdate) {
       let docWasUpdated = false;
       for (const section of doc.sections) {
-
         if (section.type === 'ear-training' && section.content) {
           section.content.tests.forEach(test => {
             test.sound.useMidi = test.sound.sourceType === 'midi';

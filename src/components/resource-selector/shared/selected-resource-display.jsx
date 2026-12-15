@@ -52,7 +52,9 @@ function SelectedResourceDisplay({ urlOrFile, actions, footer }) {
                 <LinkOutlined onClick={handleCopyToClipboardClick} />
               </Tooltip>
             )}
-            <div className="SelectedResourceDisplay-subtitle"><BreakIntoWords>{subtitle}</BreakIntoWords></div>
+            <div className="SelectedResourceDisplay-subtitle">
+              <BreakIntoWords>{subtitle}</BreakIntoWords>
+            </div>
           </div>
         )}
       </div>
@@ -64,10 +66,7 @@ function SelectedResourceDisplay({ urlOrFile, actions, footer }) {
 }
 
 SelectedResourceDisplay.propTypes = {
-  urlOrFile: PropTypes.oneOfType([
-    PropTypes.string,
-    browserFileType
-  ]).isRequired,
+  urlOrFile: PropTypes.oneOfType([PropTypes.string, browserFileType]).isRequired,
   actions: PropTypes.node,
   footer: PropTypes.node
 };

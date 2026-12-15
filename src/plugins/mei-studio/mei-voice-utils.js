@@ -25,7 +25,11 @@ export function sanitizeNotationSvg(svg) {
     // which is the only form Verovio ever emits - anything else (e.g. a reference to an external
     // document) is stripped.
     DOMPurify.addHook('uponSanitizeAttribute', (node, data) => {
-      if (node.tagName?.toLowerCase() === 'use' && (data.attrName === 'href' || data.attrName === 'xlink:href') && !data.attrValue.startsWith('#')) {
+      if (
+        node.tagName?.toLowerCase() === 'use'
+        && (data.attrName === 'href' || data.attrName === 'xlink:href')
+        && !data.attrValue.startsWith('#')
+      ) {
         data.keepAttr = false;
       }
     });

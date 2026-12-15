@@ -72,7 +72,7 @@ function NavigationMobile() {
 
   const renderLanguageItem = () => {
     const languagesData = supportedUiLanguages.map(l => languageDataProvider.getLanguageData(l, l));
-    const renderExpandIcon = () => isLanguageMenuExpanded ? <UpOutlined /> : <DownOutlined />;
+    const renderExpandIcon = () => (isLanguageMenuExpanded ? <UpOutlined /> : <DownOutlined />);
 
     return (
       <Collapse
@@ -81,28 +81,33 @@ function NavigationMobile() {
         expandIcon={renderExpandIcon}
         onChange={handleLanguageCollapseChange}
         className="NavigationMobile-drawerLanguageItem"
-        items={[{
-          key: 'language-panel',
-          label: (
-            <div className="NavigationMobile-drawerContentItem">
-              <LanguageIcon />{t('common:language')}
-            </div>
-          ),
-          children: (
-            <div className="NavigationMobile-drawerContentItemChildren">
-              {languagesData.map(languageData => (
-                <div
-                  key={languageData.code}
-                  className={classNames('NavigationMobile-languageMenuItem', { 'is-selected': languageData.code === selectedLanguageCode })}
-                  onClick={() => handleLanguageChange(languageData.code)}
+        items={[
+          {
+            key: 'language-panel',
+            label: (
+              <div className="NavigationMobile-drawerContentItem">
+                <LanguageIcon />
+                {t('common:language')}
+              </div>
+            ),
+            children: (
+              <div className="NavigationMobile-drawerContentItemChildren">
+                {languagesData.map(languageData => (
+                  <div
+                    key={languageData.code}
+                    className={classNames('NavigationMobile-languageMenuItem', {
+                      'is-selected': languageData.code === selectedLanguageCode
+                    })}
+                    onClick={() => handleLanguageChange(languageData.code)}
                   >
-                  {languageData.name}
-                </div>
-              ))}
-            </div>
-          )
-        }]}
-        />
+                    {languageData.name}
+                  </div>
+                ))}
+              </div>
+            )
+          }
+        ]}
+      />
     );
   };
 
@@ -112,7 +117,9 @@ function NavigationMobile() {
       .map(({ key, label, icon, badge, onClick }) => {
         return (
           <div key={key} onClick={onClick} className="NavigationMobile-drawerContentItem">
-            {icon}{label}{badge}
+            {icon}
+            {label}
+            {badge}
           </div>
         );
       });
@@ -128,12 +135,16 @@ function NavigationMobile() {
   const renderDrawerFooter = () => {
     if (!user) {
       return (
-        <Button size="large" type="primary" onClick={handleLogInClick}>{t('common:logIn')}</Button>
+        <Button size="large" type="primary" onClick={handleLogInClick}>
+          {t('common:logIn')}
+        </Button>
       );
     }
 
     return (
-      <Button size="large" onClick={handleLogOutClick}>{t('common:logOut')}</Button>
+      <Button size="large" onClick={handleLogOutClick}>
+        {t('common:logOut')}
+      </Button>
     );
   };
 
@@ -146,7 +157,7 @@ function NavigationMobile() {
         open={isDrawerOpen}
         title={renderDrawerTitle()}
         onClose={handleDrawerClose}
-        >
+      >
         <div className="NavigationMobile-drawerContent">
           <div>
             <div className="NavigationMobile-drawerContentSearch">

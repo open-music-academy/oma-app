@@ -33,7 +33,7 @@ function MarkdownResourceSelector({ small, disabled, onUrlSelect }) {
         'MarkdownResourceSelector--small': small,
         'is-disabled': disabled
       })}
-      >
+    >
       <LinkOutlined />
     </div>
   );
@@ -49,7 +49,7 @@ function MarkdownResourceSelector({ small, disabled, onUrlSelect }) {
         isOpen={isResourceSelectorDialogOpen}
         onSelect={handleResourceSelectorDialogSelect}
         onClose={handleResourceSelectorDialogClose}
-        />
+      />
     </Fragment>
   );
 }

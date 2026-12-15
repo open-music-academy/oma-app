@@ -25,7 +25,7 @@ async function createTestMediaLibraryItem(sut, user, { tags, name }) {
   const file = {
     key: uniqueId.create(),
     size: 100,
-    originalname: name || `${uniqueId.create()}.mp3`,
+    originalname: name || `${uniqueId.create()}.mp3`
   };
 
   const metadata = {
@@ -193,13 +193,9 @@ describe('media-library-service', () => {
       describe('when an item is referenced from a document category', () => {
         beforeEach(async () => {
           createdMediaLibraryItem = await createTestMediaLibraryItem(sut, user, { name: 'category-item.txt' });
-          await createTestDocumentCategory(
-            container,
-            user,
-            {
-              description: `Download [this file](${createdMediaLibraryItem.url}), please!`
-            }
-          );
+          await createTestDocumentCategory(container, user, {
+            description: `Download [this file](${createdMediaLibraryItem.url}), please!`
+          });
           result = await sut.getAllMediaLibraryItemsWithUsage({ fromTrash: false });
         });
         it('has usage `C`', () => {
@@ -211,13 +207,11 @@ describe('media-library-service', () => {
       describe('when an item is referenced from a user', () => {
         beforeEach(async () => {
           createdMediaLibraryItem = await createTestMediaLibraryItem(sut, user, { name: 'user-profile-item.txt' });
-          await createTestUser(
-            container,
-            {
-              email: 'other-user@test.com',
-              role: ROLE.user,
-              profileOverview: `I [link this](${createdMediaLibraryItem.url})`
-            });
+          await createTestUser(container, {
+            email: 'other-user@test.com',
+            role: ROLE.user,
+            profileOverview: `I [link this](${createdMediaLibraryItem.url})`
+          });
           result = await sut.getAllMediaLibraryItemsWithUsage({ fromTrash: false });
         });
         it('has usage `U`', () => {
@@ -229,12 +223,10 @@ describe('media-library-service', () => {
       describe('when an item is referenced from a room', () => {
         beforeEach(async () => {
           createdMediaLibraryItem = await createTestMediaLibraryItem(sut, user, { name: 'room-item.txt' });
-          await createTestRoom(
-            container,
-            {
-              ownedBy: user._id,
-              overview: `I [link this](${createdMediaLibraryItem.url})`
-            });
+          await createTestRoom(container, {
+            ownedBy: user._id,
+            overview: `I [link this](${createdMediaLibraryItem.url})`
+          });
           result = await sut.getAllMediaLibraryItemsWithUsage({ fromTrash: false });
         });
         it('has usage `R`', () => {
@@ -246,14 +238,12 @@ describe('media-library-service', () => {
       describe('when an item is referenced from a consentText setting', () => {
         beforeEach(async () => {
           createdMediaLibraryItem = await createTestMediaLibraryItem(sut, user, { name: 'consent-item.txt' });
-          await createTestSetting(
-            container,
-            {
-              name: 'consentText',
-              value: {
-                en: `I [link this](${createdMediaLibraryItem.url})`
-              }
-            });
+          await createTestSetting(container, {
+            name: 'consentText',
+            value: {
+              en: `I [link this](${createdMediaLibraryItem.url})`
+            }
+          });
           result = await sut.getAllMediaLibraryItemsWithUsage({ fromTrash: false });
         });
         it('has usage `S`', () => {
@@ -265,16 +255,14 @@ describe('media-library-service', () => {
       describe('when an item is referenced from a pluginsHelpTexts setting', () => {
         beforeEach(async () => {
           createdMediaLibraryItem = await createTestMediaLibraryItem(sut, user, { name: 'help-item.txt' });
-          await createTestSetting(
-            container,
-            {
-              name: 'pluginsHelpTexts',
-              value: {
-                markdown: {
-                  en: `I [link this](${createdMediaLibraryItem.url})`
-                }
+          await createTestSetting(container, {
+            name: 'pluginsHelpTexts',
+            value: {
+              markdown: {
+                en: `I [link this](${createdMediaLibraryItem.url})`
               }
-            });
+            }
+          });
           result = await sut.getAllMediaLibraryItemsWithUsage({ fromTrash: false });
         });
         it('has usage `S`', () => {
@@ -295,20 +283,14 @@ describe('media-library-service', () => {
             }
           });
           await createTestDocument(container, user, { sections: [section] });
-          await createTestDocumentCategory(
-            container,
-            user,
-            {
-              description: `Download [this file](${createdMediaLibraryItem.url}), please!`
-            }
-          );
-          await createTestUser(
-            container,
-            {
-              email: 'other-user@test.com',
-              role: ROLE.user,
-              profileOverview: `I [link this](${createdMediaLibraryItem.url})`
-            });
+          await createTestDocumentCategory(container, user, {
+            description: `Download [this file](${createdMediaLibraryItem.url}), please!`
+          });
+          await createTestUser(container, {
+            email: 'other-user@test.com',
+            role: ROLE.user,
+            profileOverview: `I [link this](${createdMediaLibraryItem.url})`
+          });
           result = await sut.getAllMediaLibraryItemsWithUsage({ fromTrash: false });
         });
         it('has usage `DHCU`', () => {
@@ -381,12 +363,10 @@ describe('media-library-service', () => {
             }
           });
           await createTestDocument(container, user, { sections: [section] });
-          await createTestRoom(
-            container,
-            {
-              ownedBy: user._id,
-              overview: `I [link this](${createdMediaLibraryItem.url})`
-            });
+          await createTestRoom(container, {
+            ownedBy: user._id,
+            overview: `I [link this](${createdMediaLibraryItem.url})`
+          });
           await sut.deleteMediaLibraryItem({ mediaLibraryItemId: createdMediaLibraryItem._id, user });
           result = await sut.getAllMediaLibraryItemsWithUsage({ fromTrash: true });
         });
@@ -421,7 +401,10 @@ describe('media-library-service', () => {
 
     describe('when the query does not match any search token', () => {
       beforeEach(async () => {
-        result = await sut.getSearchableMediaLibraryItems({ query: 'fantastic', resourceTypes: Object.values(RESOURCE_TYPE) });
+        result = await sut.getSearchableMediaLibraryItems({
+          query: 'fantastic',
+          resourceTypes: Object.values(RESOURCE_TYPE)
+        });
       });
       it('should return the an empty result list', () => {
         expect(result.sort(by(x => x.name))).toEqual([]);
@@ -439,34 +422,57 @@ describe('media-library-service', () => {
 
     describe('when the query is longer than 3 characters and exactly or partially matches the search tokens of multiple items', () => {
       beforeEach(async () => {
-        result = await sut.getSearchableMediaLibraryItems({ query: 'part', resourceTypes: Object.values(RESOURCE_TYPE) });
+        result = await sut.getSearchableMediaLibraryItems({
+          query: 'part',
+          resourceTypes: Object.values(RESOURCE_TYPE)
+        });
       });
       it('should return items with exact and partial match, with exact matches having higher relevance', () => {
-        expect(result.sort(by(x => x.name))).toStrictEqual([{ ...item1, relevance: 1 }, { ...item2, relevance: 1 }, { ...item3, relevance: 0 }]);
+        expect(result.sort(by(x => x.name))).toStrictEqual([
+          { ...item1, relevance: 1 },
+          { ...item2, relevance: 1 },
+          { ...item3, relevance: 0 }
+        ]);
       });
     });
 
     describe('when the query contains 2 tokens longer than 3 characters and partially matches the search tokens of two items', () => {
       beforeEach(async () => {
-        result = await sut.getSearchableMediaLibraryItems({ query: 'ared ever', resourceTypes: Object.values(RESOURCE_TYPE) });
+        result = await sut.getSearchableMediaLibraryItems({
+          query: 'ared ever',
+          resourceTypes: Object.values(RESOURCE_TYPE)
+        });
       });
       it('should return only the the two items where each individual item matches all tokens', () => {
-        expect(result.sort(by(x => x.name))).toStrictEqual([{ ...item1, relevance: 0 }, { ...item2, relevance: 0 }]);
+        expect(result.sort(by(x => x.name))).toStrictEqual([
+          { ...item1, relevance: 0 },
+          { ...item2, relevance: 0 }
+        ]);
       });
     });
 
     describe('when the query partially matches a search token in each item', () => {
       beforeEach(async () => {
-        result = await sut.getSearchableMediaLibraryItems({ query: '.txt', resourceTypes: Object.values(RESOURCE_TYPE) });
+        result = await sut.getSearchableMediaLibraryItems({
+          query: '.txt',
+          resourceTypes: Object.values(RESOURCE_TYPE)
+        });
       });
       it('should return all items', () => {
-        expect(result.sort(by(x => x.name))).toStrictEqual([{ ...item1, relevance: 0 }, { ...item2, relevance: 0 }, { ...item3, relevance: 0 }]);
+        expect(result.sort(by(x => x.name))).toStrictEqual([
+          { ...item1, relevance: 0 },
+          { ...item2, relevance: 0 },
+          { ...item3, relevance: 0 }
+        ]);
       });
     });
 
     describe('when the query partially matches a search token in one item', () => {
       beforeEach(async () => {
-        result = await sut.getSearchableMediaLibraryItems({ query: 'item1', resourceTypes: Object.values(RESOURCE_TYPE) });
+        result = await sut.getSearchableMediaLibraryItems({
+          query: 'item1',
+          resourceTypes: Object.values(RESOURCE_TYPE)
+        });
       });
       it('should return the single item', () => {
         expect(result.sort(by(x => x.name))).toStrictEqual([{ ...item1, relevance: 0 }]);
@@ -475,16 +481,25 @@ describe('media-library-service', () => {
 
     describe('when the query partially matches different search tokens in two item', () => {
       beforeEach(async () => {
-        result = await sut.getSearchableMediaLibraryItems({ query: 'item2', resourceTypes: Object.values(RESOURCE_TYPE) });
+        result = await sut.getSearchableMediaLibraryItems({
+          query: 'item2',
+          resourceTypes: Object.values(RESOURCE_TYPE)
+        });
       });
       it('should return both items with same relevance', () => {
-        expect(result.sort(by(x => x.name))).toStrictEqual([{ ...item2, relevance: 0 }, { ...item3, relevance: 0 }]);
+        expect(result.sort(by(x => x.name))).toStrictEqual([
+          { ...item2, relevance: 0 },
+          { ...item3, relevance: 0 }
+        ]);
       });
     });
 
     describe('when the query contains 2 tokens where one is a full match and one is a partial match on one single item', () => {
       beforeEach(async () => {
-        result = await sut.getSearchableMediaLibraryItems({ query: 'item1 clever', resourceTypes: Object.values(RESOURCE_TYPE) });
+        result = await sut.getSearchableMediaLibraryItems({
+          query: 'item1 clever',
+          resourceTypes: Object.values(RESOURCE_TYPE)
+        });
       });
       it('should return the single item', () => {
         expect(result.sort(by(x => x.name))).toStrictEqual([{ ...item1, relevance: 1 }]);
@@ -514,7 +529,9 @@ describe('media-library-service', () => {
         mediaLibraryItemBeforeDeletion = await db.mediaLibraryItems.findOne({ _id: createdTestItem._id });
         await sut.deleteMediaLibraryItem({ mediaLibraryItemId: mediaLibraryItemBeforeDeletion._id, user });
         mediaLibraryItemAfterDeletion = await db.mediaLibraryItems.findOne({ _id: mediaLibraryItemBeforeDeletion._id });
-        createdMediaTrashItem = await db.mediaTrashItems.findOne({ 'originalItem._id': mediaLibraryItemBeforeDeletion._id });
+        createdMediaTrashItem = await db.mediaTrashItems.findOne({
+          'originalItem._id': mediaLibraryItemBeforeDeletion._id
+        });
       });
 
       it('should delete the media library item', () => {
@@ -547,7 +564,9 @@ describe('media-library-service', () => {
         mediaLibraryItemBeforeDeletion = await db.mediaLibraryItems.findOne({ _id: createdTestItem._id });
         await sut.deleteMediaLibraryItem({ mediaLibraryItemId: mediaLibraryItemBeforeDeletion._id, user });
         mediaLibraryItemAfterDeletion = await db.mediaLibraryItems.findOne({ _id: mediaLibraryItemBeforeDeletion._id });
-        createdMediaTrashItem = await db.mediaTrashItems.findOne({ 'originalItem._id': mediaLibraryItemBeforeDeletion._id });
+        createdMediaTrashItem = await db.mediaTrashItems.findOne({
+          'originalItem._id': mediaLibraryItemBeforeDeletion._id
+        });
       });
 
       it('should delete the media library item', () => {
@@ -566,6 +585,5 @@ describe('media-library-service', () => {
         );
       });
     });
-
   });
 });

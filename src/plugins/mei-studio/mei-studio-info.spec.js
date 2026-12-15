@@ -11,10 +11,13 @@ describe('mei-studio-info', () => {
 
   describe('redactContent', () => {
     it('redacts room-media resources from the copyright notice from different rooms', () => {
-      const result = sut.redactContent({
-        sourceUrl: '',
-        copyrightNotice: '![Some image](cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png)'
-      }, 'rebhjf4MLq7yjeoCnYfn7E');
+      const result = sut.redactContent(
+        {
+          sourceUrl: '',
+          copyrightNotice: '![Some image](cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png)'
+        },
+        'rebhjf4MLq7yjeoCnYfn7E'
+      );
       expect(result).toStrictEqual({
         sourceUrl: '',
         copyrightNotice: '![Some image]()'
@@ -22,10 +25,13 @@ describe('mei-studio-info', () => {
     });
 
     it('leaves room-media resources in the copyright notice from the same room intact', () => {
-      const result = sut.redactContent({
-        sourceUrl: '',
-        copyrightNotice: '![Some image](cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png)'
-      }, '63cHjt3BAhGnNxzJGrTsN1');
+      const result = sut.redactContent(
+        {
+          sourceUrl: '',
+          copyrightNotice: '![Some image](cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png)'
+        },
+        '63cHjt3BAhGnNxzJGrTsN1'
+      );
       expect(result).toStrictEqual({
         sourceUrl: '',
         copyrightNotice: '![Some image](cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png)'
@@ -33,10 +39,13 @@ describe('mei-studio-info', () => {
     });
 
     it('leaves non room-media resources in the copyright notice intact', () => {
-      const result = sut.redactContent({
-        sourceUrl: '',
-        copyrightNotice: '![Some image](cdn://media-library/JgTaqob5vqosBiHsZZoh1/some-image.png)'
-      }, 'rebhjf4MLq7yjeoCnYfn7E');
+      const result = sut.redactContent(
+        {
+          sourceUrl: '',
+          copyrightNotice: '![Some image](cdn://media-library/JgTaqob5vqosBiHsZZoh1/some-image.png)'
+        },
+        'rebhjf4MLq7yjeoCnYfn7E'
+      );
       expect(result).toStrictEqual({
         sourceUrl: '',
         copyrightNotice: '![Some image](cdn://media-library/JgTaqob5vqosBiHsZZoh1/some-image.png)'
@@ -44,10 +53,13 @@ describe('mei-studio-info', () => {
     });
 
     it('redacts a sourceUrl pointing to room-media from a different room', () => {
-      const result = sut.redactContent({
-        sourceUrl: 'cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-file.mei',
-        copyrightNotice: ''
-      }, 'rebhjf4MLq7yjeoCnYfn7E');
+      const result = sut.redactContent(
+        {
+          sourceUrl: 'cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-file.mei',
+          copyrightNotice: ''
+        },
+        'rebhjf4MLq7yjeoCnYfn7E'
+      );
       expect(result).toStrictEqual({
         sourceUrl: '',
         copyrightNotice: ''
@@ -55,10 +67,13 @@ describe('mei-studio-info', () => {
     });
 
     it('leaves a sourceUrl pointing to room-media from the same room intact', () => {
-      const result = sut.redactContent({
-        sourceUrl: 'cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-file.mei',
-        copyrightNotice: ''
-      }, '63cHjt3BAhGnNxzJGrTsN1');
+      const result = sut.redactContent(
+        {
+          sourceUrl: 'cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-file.mei',
+          copyrightNotice: ''
+        },
+        '63cHjt3BAhGnNxzJGrTsN1'
+      );
       expect(result).toStrictEqual({
         sourceUrl: 'cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-file.mei',
         copyrightNotice: ''

@@ -80,13 +80,15 @@ function StorageTab({ allRoomMediaOverview, loading, onAllRoomMediaOverviewChang
   }, [allRoomMediaOverview]);
 
   useEffect(() => {
-    const newFiles = allRoomMediaOverview?.roomStorageList.find(roomStorage => roomStorage.roomId === selectedRoomId)?.roomMediaItems || [];
+    const newFiles =
+      allRoomMediaOverview?.roomStorageList.find(roomStorage => roomStorage.roomId === selectedRoomId)?.roomMediaItems
+      || [];
     setFiles(newFiles);
     setHighlightedFile(oldFile => newFiles.find(file => file.url === oldFile?.url) || null);
   }, [selectedRoomId, allRoomMediaOverview]);
 
   const handleFileClick = newFile => {
-    setHighlightedFile(oldFile => oldFile?.url === newFile.url ? null : newFile);
+    setHighlightedFile(oldFile => (oldFile?.url === newFile.url ? null : newFile));
   };
 
   const handleFilesDropped = filesToUpload => {
@@ -143,7 +145,9 @@ function StorageTab({ allRoomMediaOverview, loading, onAllRoomMediaOverviewChang
   };
 
   const renderRoomSelect = () => {
-    const { usedBytesByDocumentInputMediaItems } = allRoomMediaOverview.roomStorageList.find(roomStorage => roomStorage.roomId === selectedRoomId);
+    const { usedBytesByDocumentInputMediaItems } = allRoomMediaOverview.roomStorageList.find(
+      roomStorage => roomStorage.roomId === selectedRoomId
+    );
 
     return (
       <div className="StorageTab-roomSelectContainer">
@@ -155,7 +159,7 @@ function StorageTab({ allRoomMediaOverview, loading, onAllRoomMediaOverviewChang
             onChange={setSelectedRoomId}
             popupMatchSelectWidth={false}
             className="StorageTab-roomSelect"
-            />
+          />
         </div>
         <Tooltip title={t('roomSelectDetailsTooltip')}>
           <div className="StorageTab-roomSelectDetails">
@@ -186,12 +190,19 @@ function StorageTab({ allRoomMediaOverview, loading, onAllRoomMediaOverviewChang
               <div className="StorageTab-planName">
                 {!allRoomMediaOverview?.storagePlan && t('noStoragePlan')}
                 {!!allRoomMediaOverview?.storagePlan && (
-                  <div>{t('storagePlanName')}: <b>{allRoomMediaOverview.storagePlan.name}</b></div>
+                  <div>
+                    {t('storagePlanName')}: <b>{allRoomMediaOverview.storagePlan.name}</b>
+                  </div>
                 )}
               </div>
+              {/* biome-ignore lint/complexity/noUselessFragments: kept as accepted by ESLint */}
               <Fragment>
                 <div className="StorageTab-usedStorage">
-                  <UsedStorage usedBytes={allRoomMediaOverview.usedBytes} maxBytes={allRoomMediaOverview.storagePlan?.maxBytes} showLabel />
+                  <UsedStorage
+                    usedBytes={allRoomMediaOverview.usedBytes}
+                    maxBytes={allRoomMediaOverview.storagePlan?.maxBytes}
+                    showLabel
+                  />
                 </div>
                 {!!selectedRoomId && (
                   <Fragment>
@@ -210,14 +221,14 @@ function StorageTab({ allRoomMediaOverview, loading, onAllRoomMediaOverviewChang
                         onFileDoubleClick={handleFileDoubleClick}
                         onPreviewFileClick={handlePreviewFileClick}
                         onFilesViewerDisplayChange={setFilesViewerDisplay}
-                        />
+                      />
                     </div>
                     <div>
                       <UploadButton
                         uploadLimit={STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES}
                         disabled={loading || isUpdating || !allRoomMediaOverview?.storagePlan}
                         onClick={handleUploadButtonClick}
-                        />
+                      />
                     </div>
                   </Fragment>
                 )}

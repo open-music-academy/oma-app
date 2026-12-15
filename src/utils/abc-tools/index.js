@@ -4,7 +4,7 @@ import { transposeABC } from 'abc-notation-transposition';
 export function convertMusicXmlToAbc(xmlString, options) {
   const xmlDocument = new window.DOMParser().parseFromString(xmlString, 'text/xml');
   const parserErrorElement = xmlDocument?.getElementsByTagName('parsererror')[0];
-  if (parserErrorElement ) {
+  if (parserErrorElement) {
     const errors = [...parserErrorElement.childNodes].map(el => el.textContent);
     throw new Error(`Parser errors:\n${errors.join('\n')}`);
   }

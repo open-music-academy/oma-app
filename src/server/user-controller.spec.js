@@ -11,7 +11,6 @@ import { FAVORITE_TYPE, SAVE_USER_RESULT } from '../domain/constants.js';
 const { NotFound, BadRequest } = httpErrors;
 
 describe('user-controller', () => {
-
   const now = new Date();
   const sandbox = createSandbox();
 
@@ -144,7 +143,9 @@ describe('user-controller', () => {
 
       describe('and a contact request does not exists', () => {
         beforeEach(() => {
-          contactRequestService.getContactRequestFromUserToUser.withArgs({ fromUserId: viewingUser._id, toUserId: viewedUser._id }).resolves(null);
+          contactRequestService.getContactRequestFromUserToUser
+            .withArgs({ fromUserId: viewingUser._id, toUserId: viewedUser._id })
+            .resolves(null);
 
           return sut.handleGetUserProfilePage(req, res);
         });
@@ -167,7 +168,9 @@ describe('user-controller', () => {
             createdOn: now
           };
 
-          contactRequestService.getContactRequestFromUserToUser.withArgs({ fromUserId: viewingUser._id, toUserId: viewedUser._id }).resolves(contactRequest);
+          contactRequestService.getContactRequestFromUserToUser
+            .withArgs({ fromUserId: viewingUser._id, toUserId: viewedUser._id })
+            .resolves(contactRequest);
 
           return sut.handleGetUserProfilePage(req, res);
         });
@@ -188,21 +191,27 @@ describe('user-controller', () => {
     const mappedUser = {};
 
     describe('with all data correctly provided', () => {
-      beforeEach(() => new Promise((resolve, reject) => {
-        req = httpMocks.createRequest({
-          protocol: 'https',
-          headers: { host: 'localhost' },
-          body: { email: 'test@test.com', password: 'abcd1234', displayName: 'Test 1234' }
-        });
-        res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            req = httpMocks.createRequest({
+              protocol: 'https',
+              headers: { host: 'localhost' },
+              body: { email: 'test@test.com', password: 'abcd1234', displayName: 'Test 1234' }
+            });
+            res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
 
-        res.on('end', resolve);
+            res.on('end', resolve);
 
-        userService.createUser.resolves({ result: SAVE_USER_RESULT.success, user: { verificationCode: 'je8ghFD7Gg88jkdhfjkh48' } });
-        clientDataMappingService.mapWebsiteUser.returns(mappedUser);
+            userService.createUser.resolves({
+              result: SAVE_USER_RESULT.success,
+              user: { verificationCode: 'je8ghFD7Gg88jkdhfjkh48' }
+            });
+            clientDataMappingService.mapWebsiteUser.returns(mappedUser);
 
-        sut.handlePostUserRegistrationRequest(req, res).catch(reject);
-      }));
+            sut.handlePostUserRegistrationRequest(req, res).catch(reject);
+          })
+      );
 
       it('should set the status code on the response to 201', () => {
         expect(res.statusCode).toBe(201);
@@ -224,20 +233,23 @@ describe('user-controller', () => {
     });
 
     describe('when user creation fails', () => {
-      beforeEach(() => new Promise((resolve, reject) => {
-        req = httpMocks.createRequest({
-          protocol: 'https',
-          headers: { host: 'localhost' },
-          body: { email: 'test@test.com', password: 'abcd1234', displayName: 'Test 1234' }
-        });
-        res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            req = httpMocks.createRequest({
+              protocol: 'https',
+              headers: { host: 'localhost' },
+              body: { email: 'test@test.com', password: 'abcd1234', displayName: 'Test 1234' }
+            });
+            res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
 
-        res.on('end', resolve);
+            res.on('end', resolve);
 
-        userService.createUser.resolves({ result: SAVE_USER_RESULT.duplicateEmail, user: null });
+            userService.createUser.resolves({ result: SAVE_USER_RESULT.duplicateEmail, user: null });
 
-        sut.handlePostUserRegistrationRequest(req, res).catch(reject);
-      }));
+            sut.handlePostUserRegistrationRequest(req, res).catch(reject);
+          })
+      );
 
       it('should set the status code on the response to 201', () => {
         expect(res.statusCode).toBe(201);
@@ -257,7 +269,6 @@ describe('user-controller', () => {
         expect(response.user).toBe(null);
       });
     });
-
   });
 
   describe('handlePostUserRegistrationCompletion', () => {
@@ -268,24 +279,27 @@ describe('user-controller', () => {
 
     describe('when a pending user with the specified verification code exists', () => {
       describe('and there is no external account in the session', () => {
-        beforeEach(() => new Promise((resolve, reject) => {
-          req = httpMocks.createRequest({
-            protocol: 'https',
-            headers: { host: 'localhost' },
-            session: { externalAccount: null },
-            body: { userId: 'cnztc5ztm41mx03z', verificationCode: '3xzrxzt43z0xtm1' },
-            login: sandbox.stub().callsArg(1)
-          });
-          res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
+        beforeEach(
+          () =>
+            new Promise((resolve, reject) => {
+              req = httpMocks.createRequest({
+                protocol: 'https',
+                headers: { host: 'localhost' },
+                session: { externalAccount: null },
+                body: { userId: 'cnztc5ztm41mx03z', verificationCode: '3xzrxzt43z0xtm1' },
+                login: sandbox.stub().callsArg(1)
+              });
+              res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
 
-          res.on('end', resolve);
+              res.on('end', resolve);
 
-          userService.verifyUser.withArgs(req.body.userId, req.body.verificationCode).resolves(dbUser);
-          userService.recordUserLogIn.withArgs(req.body.userId).resolves(dbUser);
-          clientDataMappingService.mapWebsiteUser.returns(mappedUser);
+              userService.verifyUser.withArgs(req.body.userId, req.body.verificationCode).resolves(dbUser);
+              userService.recordUserLogIn.withArgs(req.body.userId).resolves(dbUser);
+              clientDataMappingService.mapWebsiteUser.returns(mappedUser);
 
-          sut.handlePostUserRegistrationCompletion(req, res).catch(reject);
-        }));
+              sut.handlePostUserRegistrationCompletion(req, res).catch(reject);
+            })
+        );
 
         it('should set the status code on the response to 201', () => {
           expect(res.statusCode).toBe(201);
@@ -305,24 +319,27 @@ describe('user-controller', () => {
         });
       });
       describe('and there is an external account in the session', () => {
-        beforeEach(() => new Promise((resolve, reject) => {
-          req = httpMocks.createRequest({
-            protocol: 'https',
-            headers: { host: 'localhost' },
-            session: { externalAccount: { _id: '8nTNn043zm7y02743zcn' } },
-            body: { userId: 'cnztc5ztm41mx03z', verificationCode: '3xzrxzt43z0xtm1' },
-            login: sandbox.stub().callsArg(1)
-          });
-          res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
+        beforeEach(
+          () =>
+            new Promise((resolve, reject) => {
+              req = httpMocks.createRequest({
+                protocol: 'https',
+                headers: { host: 'localhost' },
+                session: { externalAccount: { _id: '8nTNn043zm7y02743zcn' } },
+                body: { userId: 'cnztc5ztm41mx03z', verificationCode: '3xzrxzt43z0xtm1' },
+                login: sandbox.stub().callsArg(1)
+              });
+              res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
 
-          res.on('end', resolve);
+              res.on('end', resolve);
 
-          userService.verifyUser.resolves(dbUser);
-          clientDataMappingService.mapWebsiteUser.returns(mappedUser);
-          userService.recordUserLogIn.withArgs(req.body.userId).resolves(dbUser);
+              userService.verifyUser.resolves(dbUser);
+              clientDataMappingService.mapWebsiteUser.returns(mappedUser);
+              userService.recordUserLogIn.withArgs(req.body.userId).resolves(dbUser);
 
-          sut.handlePostUserRegistrationCompletion(req, res).catch(reject);
-        }));
+              sut.handlePostUserRegistrationCompletion(req, res).catch(reject);
+            })
+        );
 
         it('should set the status code on the response to 201', () => {
           expect(res.statusCode).toBe(201);
@@ -372,7 +389,6 @@ describe('user-controller', () => {
         expect(() => sut.handlePostUserRegistrationCompletion(req, res)).rejects.toThrow(NotFound);
       });
     });
-
   });
 
   describe('handlePostUserAccount', () => {
@@ -381,22 +397,25 @@ describe('user-controller', () => {
     const mappedUser = {};
 
     describe('with all data correctly provided', () => {
-      beforeEach(() => new Promise((resolve, reject) => {
-        req = httpMocks.createRequest({
-          protocol: 'https',
-          headers: { host: 'localhost' },
-          user: { _id: 1234 },
-          body: { email: 'test@test.com' }
-        });
-        res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            req = httpMocks.createRequest({
+              protocol: 'https',
+              headers: { host: 'localhost' },
+              user: { _id: 1234 },
+              body: { email: 'test@test.com' }
+            });
+            res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
 
-        res.on('end', resolve);
+            res.on('end', resolve);
 
-        userService.updateUserAccount.resolves({ result: SAVE_USER_RESULT.success, user: {} });
-        clientDataMappingService.mapWebsiteUser.returns(mappedUser);
+            userService.updateUserAccount.resolves({ result: SAVE_USER_RESULT.success, user: {} });
+            clientDataMappingService.mapWebsiteUser.returns(mappedUser);
 
-        sut.handlePostUserAccount(req, res).catch(reject);
-      }));
+            sut.handlePostUserAccount(req, res).catch(reject);
+          })
+      );
 
       it('should call userService.updateUserAccount', () => {
         assert.calledWith(userService.updateUserAccount, { userId: 1234, email: 'test@test.com' });
@@ -414,21 +433,24 @@ describe('user-controller', () => {
     });
 
     describe('when user creation fails', () => {
-      beforeEach(() => new Promise((resolve, reject) => {
-        req = httpMocks.createRequest({
-          protocol: 'https',
-          headers: { host: 'localhost' },
-          user: { _id: 1234 },
-          body: { email: 'test@test.com' }
-        });
-        res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            req = httpMocks.createRequest({
+              protocol: 'https',
+              headers: { host: 'localhost' },
+              user: { _id: 1234 },
+              body: { email: 'test@test.com' }
+            });
+            res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
 
-        res.on('end', resolve);
+            res.on('end', resolve);
 
-        userService.updateUserAccount.resolves({ result: SAVE_USER_RESULT.duplicateEmail, user: null });
+            userService.updateUserAccount.resolves({ result: SAVE_USER_RESULT.duplicateEmail, user: null });
 
-        sut.handlePostUserAccount(req, res).catch(reject);
-      }));
+            sut.handlePostUserAccount(req, res).catch(reject);
+          })
+      );
 
       it('should set the status code on the response to 201', () => {
         expect(res.statusCode).toBe(201);
@@ -444,7 +466,6 @@ describe('user-controller', () => {
         expect(response.user).toBe(null);
       });
     });
-
   });
 
   describe('handlePostUserProfile', () => {
@@ -458,25 +479,34 @@ describe('user-controller', () => {
       const profileOverview = 'About Educandu test user';
       const shortDescription = 'Educandu test user';
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        req = httpMocks.createRequest({
-          protocol: 'https',
-          headers: { host: 'localhost' },
-          user: { _id: 1234 },
-          body: { displayName, organization, profileOverview, shortDescription }
-        });
-        res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            req = httpMocks.createRequest({
+              protocol: 'https',
+              headers: { host: 'localhost' },
+              user: { _id: 1234 },
+              body: { displayName, organization, profileOverview, shortDescription }
+            });
+            res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
 
-        res.on('end', resolve);
+            res.on('end', resolve);
 
-        userService.updateUserProfile.resolves({});
-        clientDataMappingService.mapWebsiteUser.returns(mappedUser);
+            userService.updateUserProfile.resolves({});
+            clientDataMappingService.mapWebsiteUser.returns(mappedUser);
 
-        sut.handlePostUserProfile(req, res).catch(reject);
-      }));
+            sut.handlePostUserProfile(req, res).catch(reject);
+          })
+      );
 
       it('should call userService.updateUserProfile', () => {
-        assert.calledWith(userService.updateUserProfile, { userId: 1234, displayName, organization, profileOverview, shortDescription });
+        assert.calledWith(userService.updateUserProfile, {
+          userId: 1234,
+          displayName,
+          organization,
+          profileOverview,
+          shortDescription
+        });
       });
 
       it('should set the status code on the response to 201', () => {
@@ -519,22 +549,28 @@ describe('user-controller', () => {
         email: 'john.doe@gmail.com'
       };
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        req = httpMocks.createRequest({
-          protocol: 'https',
-          headers: { host: 'localhost' },
-          user: { _id: 1234 },
-          body: { email: 'john.doe@gmail.com', password: 'hushhush' }
-        });
-        res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            req = httpMocks.createRequest({
+              protocol: 'https',
+              headers: { host: 'localhost' },
+              user: { _id: 1234 },
+              body: { email: 'john.doe@gmail.com', password: 'hushhush' }
+            });
+            res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
 
-        res.on('end', resolve);
+            res.on('end', resolve);
 
-        userService.getActiveConfirmedUserByEmail.resolves(user);
-        userService.createPasswordResetRequest.resolves({ _id: 'resetRequestId', verificationCode: 'je8ghFD7Gg88jkdhfjkh48' });
+            userService.getActiveConfirmedUserByEmail.resolves(user);
+            userService.createPasswordResetRequest.resolves({
+              _id: 'resetRequestId',
+              verificationCode: 'je8ghFD7Gg88jkdhfjkh48'
+            });
 
-        sut.handlePostUserPasswordResetRequest(req, res).catch(reject);
-      }));
+            sut.handlePostUserPasswordResetRequest(req, res).catch(reject);
+          })
+      );
 
       it('should call userService.createPasswordResetRequest', () => {
         assert.calledWith(userService.createPasswordResetRequest, user, 'hushhush');
@@ -559,22 +595,28 @@ describe('user-controller', () => {
     });
 
     describe('with known email of unconfirmed user', () => {
-      beforeEach(() => new Promise((resolve, reject) => {
-        req = httpMocks.createRequest({
-          protocol: 'https',
-          headers: { host: 'localhost' },
-          user: { _id: 1234 },
-          body: { email: 'john.doe@gmail.com', password: 'hushhush' }
-        });
-        res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            req = httpMocks.createRequest({
+              protocol: 'https',
+              headers: { host: 'localhost' },
+              user: { _id: 1234 },
+              body: { email: 'john.doe@gmail.com', password: 'hushhush' }
+            });
+            res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
 
-        res.on('end', resolve);
+            res.on('end', resolve);
 
-        userService.getActiveConfirmedUserByEmail.resolves(null);
-        userService.createPasswordResetRequest.resolves({ _id: 'resetRequestId', verificationCode: 'je8ghFD7Gg88jkdhfjkh48' });
+            userService.getActiveConfirmedUserByEmail.resolves(null);
+            userService.createPasswordResetRequest.resolves({
+              _id: 'resetRequestId',
+              verificationCode: 'je8ghFD7Gg88jkdhfjkh48'
+            });
 
-        sut.handlePostUserPasswordResetRequest(req, res).catch(reject);
-      }));
+            sut.handlePostUserPasswordResetRequest(req, res).catch(reject);
+          })
+      );
 
       it('should no call userService.createPasswordResetRequest', () => {
         assert.notCalled(userService.createPasswordResetRequest);
@@ -595,22 +637,24 @@ describe('user-controller', () => {
     });
 
     describe('with unknown email', () => {
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            req = httpMocks.createRequest({
+              protocol: 'https',
+              headers: { host: 'localhost' },
+              user: { _id: 1234 },
+              body: { email: 'john.doe@gmail.com' }
+            });
+            res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        req = httpMocks.createRequest({
-          protocol: 'https',
-          headers: { host: 'localhost' },
-          user: { _id: 1234 },
-          body: { email: 'john.doe@gmail.com' }
-        });
-        res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
+            res.on('end', resolve);
 
-        res.on('end', resolve);
+            userService.getActiveConfirmedUserByEmail.resolves(null);
 
-        userService.getActiveConfirmedUserByEmail.resolves(null);
-
-        sut.handlePostUserPasswordResetRequest(req, res).catch(reject);
-      }));
+            sut.handlePostUserPasswordResetRequest(req, res).catch(reject);
+          })
+      );
 
       it('should not call userService.createPasswordResetRequest', () => {
         assert.notCalled(userService.createPasswordResetRequest);
@@ -636,21 +680,24 @@ describe('user-controller', () => {
     let res;
     const serviceResponse = { reminders: [{ timestamp: new Date(), createdBy: '12345' }] };
 
-    beforeEach(() => new Promise((resolve, reject) => {
-      req = httpMocks.createRequest({
-        protocol: 'https',
-        headers: { host: 'localhost' },
-        user: { _id: '12345' },
-        params: { userId: 'abcde' }
-      });
-      res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
+    beforeEach(
+      () =>
+        new Promise((resolve, reject) => {
+          req = httpMocks.createRequest({
+            protocol: 'https',
+            headers: { host: 'localhost' },
+            user: { _id: '12345' },
+            params: { userId: 'abcde' }
+          });
+          res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
 
-      res.on('end', resolve);
+          res.on('end', resolve);
 
-      userService.addUserStorageReminder.resolves(serviceResponse);
+          userService.addUserStorageReminder.resolves(serviceResponse);
 
-      sut.handlePostUserStorageReminder(req, res).catch(reject);
-    }));
+          sut.handlePostUserStorageReminder(req, res).catch(reject);
+        })
+    );
 
     it('should call userService.addUserStorageReminder', () => {
       assert.calledWith(userService.addUserStorageReminder, 'abcde', { _id: '12345' });
@@ -671,21 +718,24 @@ describe('user-controller', () => {
     let res;
     const serviceResponse = { reminders: [{ timestamp: new Date(), createdBy: '12345' }] };
 
-    beforeEach(() => new Promise((resolve, reject) => {
-      req = httpMocks.createRequest({
-        protocol: 'https',
-        headers: { host: 'localhost' },
-        user: { _id: '12345' },
-        params: { userId: 'abcde' }
-      });
-      res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
+    beforeEach(
+      () =>
+        new Promise((resolve, reject) => {
+          req = httpMocks.createRequest({
+            protocol: 'https',
+            headers: { host: 'localhost' },
+            user: { _id: '12345' },
+            params: { userId: 'abcde' }
+          });
+          res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
 
-      res.on('end', resolve);
+          res.on('end', resolve);
 
-      userService.deleteAllUserStorageReminders.resolves(serviceResponse);
+          userService.deleteAllUserStorageReminders.resolves(serviceResponse);
 
-      sut.handleDeleteAllUserStorageReminders(req, res).catch(reject);
-    }));
+          sut.handleDeleteAllUserStorageReminders(req, res).catch(reject);
+        })
+    );
 
     it('should call userService.deleteAllUserStorageReminders', () => {
       assert.calledWith(userService.deleteAllUserStorageReminders, 'abcde');
@@ -719,25 +769,32 @@ describe('user-controller', () => {
       ]
     };
 
-    beforeEach(() => new Promise((resolve, reject) => {
-      req = httpMocks.createRequest({
-        protocol: 'https',
-        headers: { host: 'localhost' },
-        user: requestUser,
-        body: { type: FAVORITE_TYPE.document, id: '4589ct29nr76n4x9214' }
-      });
-      res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
+    beforeEach(
+      () =>
+        new Promise((resolve, reject) => {
+          req = httpMocks.createRequest({
+            protocol: 'https',
+            headers: { host: 'localhost' },
+            user: requestUser,
+            body: { type: FAVORITE_TYPE.document, id: '4589ct29nr76n4x9214' }
+          });
+          res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
 
-      res.on('end', resolve);
+          res.on('end', resolve);
 
-      userService.addFavorite.resolves();
-      clientDataMappingService.mapWebsiteUser.returns(mappedUser);
+          userService.addFavorite.resolves();
+          clientDataMappingService.mapWebsiteUser.returns(mappedUser);
 
-      sut.handlePostFavorite(req, res).catch(reject);
-    }));
+          sut.handlePostFavorite(req, res).catch(reject);
+        })
+    );
 
     it('should call userService.addFavorite', () => {
-      assert.calledWith(userService.addFavorite, { type: FAVORITE_TYPE.document, id: '4589ct29nr76n4x9214', user: requestUser });
+      assert.calledWith(userService.addFavorite, {
+        type: FAVORITE_TYPE.document,
+        id: '4589ct29nr76n4x9214',
+        user: requestUser
+      });
     });
 
     it('should set the status code on the response to 201', () => {
@@ -768,25 +825,32 @@ describe('user-controller', () => {
       favorites: []
     };
 
-    beforeEach(() => new Promise((resolve, reject) => {
-      req = httpMocks.createRequest({
-        protocol: 'https',
-        headers: { host: 'localhost' },
-        user: requestUser,
-        body: { type: FAVORITE_TYPE.document, id: '4589ct29nr76n4x9214' }
-      });
-      res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
+    beforeEach(
+      () =>
+        new Promise((resolve, reject) => {
+          req = httpMocks.createRequest({
+            protocol: 'https',
+            headers: { host: 'localhost' },
+            user: requestUser,
+            body: { type: FAVORITE_TYPE.document, id: '4589ct29nr76n4x9214' }
+          });
+          res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
 
-      res.on('end', resolve);
+          res.on('end', resolve);
 
-      userService.deleteFavorite.resolves();
-      clientDataMappingService.mapWebsiteUser.returns(mappedUser);
+          userService.deleteFavorite.resolves();
+          clientDataMappingService.mapWebsiteUser.returns(mappedUser);
 
-      sut.handleDeleteFavorite(req, res).catch(reject);
-    }));
+          sut.handleDeleteFavorite(req, res).catch(reject);
+        })
+    );
 
     it('should call userService.deleteFavorite', () => {
-      assert.calledWith(userService.deleteFavorite, { type: FAVORITE_TYPE.document, id: '4589ct29nr76n4x9214', user: requestUser });
+      assert.calledWith(userService.deleteFavorite, {
+        type: FAVORITE_TYPE.document,
+        id: '4589ct29nr76n4x9214',
+        user: requestUser
+      });
     });
 
     it('should set the status code on the response to 200', () => {
@@ -804,16 +868,19 @@ describe('user-controller', () => {
     let res;
 
     describe('when there is an externalAccount in the session', () => {
-      beforeEach(() => new Promise((resolve, reject) => {
-        req = httpMocks.createRequest({
-          protocol: 'https',
-          headers: { host: 'localhost' },
-          session: { externalAccount: {} }
-        });
-        res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
-        res.on('end', resolve);
-        sut.handleDeleteAbortExternalAccountConnection(req, res).catch(reject);
-      }));
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            req = httpMocks.createRequest({
+              protocol: 'https',
+              headers: { host: 'localhost' },
+              session: { externalAccount: {} }
+            });
+            res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
+            res.on('end', resolve);
+            sut.handleDeleteAbortExternalAccountConnection(req, res).catch(reject);
+          })
+      );
       it('should delete the externalAccount from the session', () => {
         expect(req.session).not.toHaveProperty('externalAccount');
       });
@@ -842,17 +909,20 @@ describe('user-controller', () => {
     const externalAccounts = [{ _id: 'original-account' }];
     const mappedExternalAccounts = [{ _id: 'mapped-account' }];
 
-    beforeEach(() => new Promise((resolve, reject) => {
-      req = httpMocks.createRequest({
-        protocol: 'https',
-        headers: { host: 'localhost' }
-      });
-      res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
-      res.on('end', resolve);
-      externalAccountService.getAllExternalAccounts.resolves(externalAccounts);
-      clientDataMappingService.mapExternalAccountsForAdminArea.returns(mappedExternalAccounts);
-      sut.handleGetExternalUserAccounts(req, res).catch(reject);
-    }));
+    beforeEach(
+      () =>
+        new Promise((resolve, reject) => {
+          req = httpMocks.createRequest({
+            protocol: 'https',
+            headers: { host: 'localhost' }
+          });
+          res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
+          res.on('end', resolve);
+          externalAccountService.getAllExternalAccounts.resolves(externalAccounts);
+          clientDataMappingService.mapExternalAccountsForAdminArea.returns(mappedExternalAccounts);
+          sut.handleGetExternalUserAccounts(req, res).catch(reject);
+        })
+    );
 
     it('should call externalAccountService.getAllExternalAccounts', () => {
       assert.calledOnce(externalAccountService.getAllExternalAccounts);
@@ -876,17 +946,20 @@ describe('user-controller', () => {
     let res;
     const externalAccountId = '23xjnzx7xtnxn8x1';
 
-    beforeEach(() => new Promise((resolve, reject) => {
-      req = httpMocks.createRequest({
-        protocol: 'https',
-        headers: { host: 'localhost' },
-        params: { externalAccountId }
-      });
-      res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
-      res.on('end', resolve);
-      externalAccountService.deleteExternalAccount.withArgs({ externalAccountId }).resolves();
-      sut.handleDeleteExternalUserAccount(req, res).catch(reject);
-    }));
+    beforeEach(
+      () =>
+        new Promise((resolve, reject) => {
+          req = httpMocks.createRequest({
+            protocol: 'https',
+            headers: { host: 'localhost' },
+            params: { externalAccountId }
+          });
+          res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
+          res.on('end', resolve);
+          externalAccountService.deleteExternalAccount.withArgs({ externalAccountId }).resolves();
+          sut.handleDeleteExternalUserAccount(req, res).catch(reject);
+        })
+    );
 
     it('should call externalAccountService.deleteExternalAccount with the external account ID', () => {
       assert.calledWith(externalAccountService.deleteExternalAccount, { externalAccountId });

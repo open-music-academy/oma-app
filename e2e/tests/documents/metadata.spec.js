@@ -97,25 +97,35 @@ test.describe('Protection, verification and review', () => {
     const userContext = await browser.newContext({ storageState: authStateOf('user') });
     const userPage = await newPageIn(userContext);
     await userPage.goto(docUrl(doc));
-    await expect(await findDocumentAction(userPage, 'This document cannot be edited because it is protected')).toBeDisabled();
+    await expect(
+      await findDocumentAction(userPage, 'This document cannot be edited because it is protected')
+    ).toBeDisabled();
     await userContext.close();
 
     const user = await apiClientFor(users.user);
-    await expect(user.patch(`/api/v1/docs/${doc._id}/sections`, { sections: [], revisionCreatedBecause: '' })).rejects.toThrow(/403/);
+    await expect(
+      user.patch(`/api/v1/docs/${doc._id}/sections`, { sections: [], revisionCreatedBecause: '' })
+    ).rejects.toThrow(/403/);
   });
 
   test('allowed editors may edit a protected document', async ({ browser }) => {
     const userContext = await browser.newContext({ storageState: authStateOf('user') });
     const userPage = await newPageIn(userContext);
     await userPage.goto(docUrl(documents.allowedEditors));
-    await clickButtonWithTooltip(userPage, userPage.locator('.DocumentPage-actionsPanelWrapper .ant-float-btn'), 'Edit document');
+    await clickButtonWithTooltip(
+      userPage,
+      userPage.locator('.DocumentPage-actionsPanelWrapper .ant-float-btn'),
+      'Edit document'
+    );
     await expect(editModeHeader(userPage).getByRole('button', { name: 'Save changes' })).toBeVisible();
     await userContext.close();
 
     const otherContext = await browser.newContext({ storageState: authStateOf('accreditedAuthor') });
     const otherPage = await newPageIn(otherContext);
     await otherPage.goto(docUrl(documents.allowedEditors));
-    await expect(await findDocumentAction(otherPage, 'This document cannot be edited because it is protected')).toBeDisabled();
+    await expect(
+      await findDocumentAction(otherPage, 'This document cannot be edited because it is protected')
+    ).toBeDisabled();
     await otherContext.close();
   });
 
@@ -139,12 +149,17 @@ test.describe('Archiving', () => {
     await dialog.getByRole('checkbox', { name: /Archived/ }).check();
     const redirectItem = formItem(dialog, 'Document for redirection');
     await redirectItem.getByRole('combobox').fill('E2E Basics of Harmony');
-    await page.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option')
-      .filter({ hasText: 'E2E Basics of Harmony' }).first().click();
+    await page
+      .locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option')
+      .filter({ hasText: 'E2E Basics of Harmony' })
+      .first()
+      .click();
     // Archiving saves and leaves the edit mode.
     await saveMetadataDialog(page, dialog);
 
-    await expect(page.getByText('This document is archived and accessible only by users with admin or maintainer role.')).toBeVisible();
+    await expect(
+      page.getByText('This document is archived and accessible only by users with admin or maintainer role.')
+    ).toBeVisible();
 
     // Contexts from browser.newContext() inherit the storage state of test.use(), so it is reset here.
     const anonymous = await browser.newContext({ storageState: { cookies: [], origins: [] } });

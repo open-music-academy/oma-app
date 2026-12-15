@@ -64,7 +64,6 @@ const expectedResourcesOverriden = [
 ];
 
 describe('resource-manager', () => {
-
   describe('when initialized without any translations', () => {
     it('should have no resources', () => {
       const sut = new ResourceManager();
@@ -90,5 +89,4 @@ describe('resource-manager', () => {
       expect(result).toEqual(expectedResourcesOverriden);
     });
   });
-
 });

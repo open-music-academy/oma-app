@@ -68,25 +68,16 @@ function RatingDialog({ documentRating, isOpen, onDocumentRatingChange, onClose 
   };
 
   return (
-    <Modal
-      open={isOpen}
-      footer={null}
-      destroyOnClose
-      title={t('title')}
-      className='u-modal'
-      onCancel={onClose}
-      >
+    <Modal open={isOpen} footer={null} destroyOnClose title={t('title')} className="u-modal" onCancel={onClose}>
       <div className="u-modal-body">
         <Spin spinning={isLoading || isSaving}>
-          <div className="RatingDialog-header">
-            {t('totalRatingHeader')}
-          </div>
+          <div className="RatingDialog-header">{t('totalRatingHeader')}</div>
           <div className="RatingDialog-documentRatingAverage">
             <DocumentRating
               oneLine
               value={documentRating.averageRatingValue}
               totalCount={documentRating.ratingsCount}
-              />
+            />
           </div>
           <div className="RatingDialog-documentRatingDrillDown">
             {documentRating.ratingsCountPerValue.map((value, index) => (
@@ -98,7 +89,7 @@ function RatingDialog({ documentRating, isOpen, onDocumentRatingChange, onClose 
                     showInfo={false}
                     strokeColor={STAR_STROKE_COLOR}
                     percent={documentRating.ratingsCount ? (value / documentRating.ratingsCount) * 100 : 0}
-                    />
+                  />
                 </div>
                 <div>{value}</div>
               </Fragment>
@@ -107,12 +98,8 @@ function RatingDialog({ documentRating, isOpen, onDocumentRatingChange, onClose 
           {!!user && (
             <Fragment>
               <Divider />
-              <div className="RatingDialog-header">
-                {t('userRatingHeader')}
-              </div>
-              <div className="RatingDialog-userRatingExplanation">
-                {t('userRatingExplanation')}
-              </div>
+              <div className="RatingDialog-header">{t('userRatingHeader')}</div>
+              <div className="RatingDialog-userRatingExplanation">{t('userRatingExplanation')}</div>
               <div className="RatingDialog-userRating">
                 <div>
                   <StarRating value={userRatingValue} onChange={handleUserRatingValueChange} />
@@ -136,7 +123,7 @@ RatingDialog.propTypes = {
   documentRating: documentRatingShape.isRequired,
   isOpen: PropTypes.bool.isRequired,
   onDocumentRatingChange: PropTypes.func.isRequired,
-  onClose: PropTypes.func.isRequired,
+  onClose: PropTypes.func.isRequired
 };
 
 export default RatingDialog;

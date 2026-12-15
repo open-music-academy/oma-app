@@ -26,9 +26,7 @@ export default function BrowserNotSupported() {
   return (
     <Fragment>
       <div className="BrowserNotSupported-headerContainer">
-        <h2>
-          {t('headerText')}
-        </h2>
+        <h2>{t('headerText')}</h2>
       </div>
 
       <div className="BrowserNotSupported-mainContainer">
@@ -38,9 +36,12 @@ export default function BrowserNotSupported() {
             dataSource={supportedBrowsers}
             renderItem={supportedBrowser => (
               <List.Item>
-                <a target="_blank" rel="noopener noreferrer" href={supportedBrowser.downloadLink} >{supportedBrowser.browserName}</a>
-              </List.Item>)}
-            />
+                <a target="_blank" rel="noopener noreferrer" href={supportedBrowser.downloadLink}>
+                  {supportedBrowser.browserName}
+                </a>
+              </List.Item>
+            )}
+          />
         </div>
       </div>
     </Fragment>

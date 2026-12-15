@@ -6,12 +6,7 @@ import { BackwardOutlined, CaretLeftOutlined, CaretRightOutlined, ForwardOutline
 function MiniPager({ currentPage, totalPages, onNavigate }) {
   return (
     <div className="MiniPager">
-      <Button
-        type="link"
-        className="MiniPager-item"
-        disabled={currentPage <= 1}
-        onClick={() => onNavigate(1)}
-        >
+      <Button type="link" className="MiniPager-item" disabled={currentPage <= 1} onClick={() => onNavigate(1)}>
         <BackwardOutlined />
       </Button>
       <Button
@@ -19,12 +14,10 @@ function MiniPager({ currentPage, totalPages, onNavigate }) {
         className="MiniPager-item"
         disabled={currentPage <= 1}
         onClick={() => onNavigate(currentPage - 1)}
-        >
+      >
         <CaretLeftOutlined />
       </Button>
-      <span
-        className="MiniPager-item"
-        >
+      <span className="MiniPager-item">
         {currentPage}&nbsp;/&nbsp;{totalPages}
       </span>
       <Button
@@ -32,7 +25,7 @@ function MiniPager({ currentPage, totalPages, onNavigate }) {
         className="MiniPager-item"
         disabled={currentPage >= totalPages}
         onClick={() => onNavigate(currentPage + 1)}
-        >
+      >
         <CaretRightOutlined />
       </Button>
       <Button
@@ -40,7 +33,7 @@ function MiniPager({ currentPage, totalPages, onNavigate }) {
         className="MiniPager-item"
         disabled={currentPage >= totalPages}
         onClick={() => onNavigate(totalPages)}
-        >
+      >
         <ForwardOutlined />
       </Button>
     </div>

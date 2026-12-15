@@ -53,29 +53,38 @@ function StoragePlanModal({ isOpen, isLoading, storagePlan, storagePlanNamesInUs
     maxBytes: storagePlan?.maxBytes ?? 100 * 1000 * 1000
   };
 
-  return !!isMounted.current && (
-    <Modal
-      title={storagePlan?._id ? t('editStoragePlan') : t('newStoragePlan')}
-      className='u-modal'
-      open={isOpen}
-      onOk={handleOk}
-      onCancel={onCancel}
-      maskClosable={false}
-      okButtonProps={{ loading: isLoading }}
-      forceRender
+  return (
+    !!isMounted.current && (
+      <Modal
+        title={storagePlan?._id ? t('editStoragePlan') : t('newStoragePlan')}
+        className="u-modal"
+        open={isOpen}
+        onOk={handleOk}
+        onCancel={onCancel}
+        maskClosable={false}
+        okButtonProps={{ loading: isLoading }}
+        forceRender
       >
-      <Form form={form} onFinish={onOk} name="storage-plan-form" layout="vertical" initialValues={initialValues} className="u-modal-body">
-        <FormItem name="_id" hidden>
-          <Input />
-        </FormItem>
-        <FormItem name="name" label={t('common:name')} rules={nameValidationRules}>
-          <Input />
-        </FormItem>
-        <FormItem name="maxBytes" label={t('common:capacity')} rules={maxBytesValidationRules}>
-          <ByteInput />
-        </FormItem>
-      </Form>
-    </Modal>
+        <Form
+          form={form}
+          onFinish={onOk}
+          name="storage-plan-form"
+          layout="vertical"
+          initialValues={initialValues}
+          className="u-modal-body"
+        >
+          <FormItem name="_id" hidden>
+            <Input />
+          </FormItem>
+          <FormItem name="name" label={t('common:name')} rules={nameValidationRules}>
+            <Input />
+          </FormItem>
+          <FormItem name="maxBytes" label={t('common:capacity')} rules={maxBytesValidationRules}>
+            <ByteInput />
+          </FormItem>
+        </Form>
+      </Modal>
+    )
   );
 }
 

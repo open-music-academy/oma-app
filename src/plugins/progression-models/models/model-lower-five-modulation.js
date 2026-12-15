@@ -3,7 +3,7 @@ import ModelTemplates from '../model-templates.js';
 
 const getOptions = change => {
   const modelTemplate = ModelTemplates.getModelTemplate('lowerFiveModulation');
-  if(change) {
+  if (change) {
     modelTemplate.modelKey = change;
   }
   return modelTemplate;
@@ -44,5 +44,5 @@ const LowerFiveModulation = {
   getDefaultOptions: getOptions,
   getVoices
 };
-  
+
 export default LowerFiveModulation;

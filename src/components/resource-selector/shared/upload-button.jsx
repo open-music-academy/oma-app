@@ -10,7 +10,9 @@ function UploadButton({ maxFiles, uploadLimit, ...buttonProps }) {
 
   return (
     <span className="UploadButton">
-      <Button icon={<UploadIcon />} {...buttonProps}>{t('common:upload')}</Button>
+      <Button icon={<UploadIcon />} {...buttonProps}>
+        {t('common:upload')}
+      </Button>
       <span className="UploadButton-uploadLimitInfo">
         {t('common:uploadLimitInfo', { limit: uploadLimit ? prettyBytes(uploadLimit) : 'none', maxFiles })}
       </span>

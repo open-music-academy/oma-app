@@ -24,9 +24,8 @@ function DocumentSelector({
   const [lastTitle, setLastTitle] = useState('');
   const [selectedOption, setSelectedOption] = useState(null);
 
-  const updateOptions = documents => setOptions(documents
-    .sort(by(d => d.title, { ignoreCase: true }))
-    .map(doc => ({ key: doc._id, value: doc.title })));
+  const updateOptions = documents =>
+    setOptions(documents.sort(by(d => d.title, { ignoreCase: true })).map(doc => ({ key: doc._id, value: doc.title })));
 
   const currentTitle = selectedOption?.value || '';
 
@@ -37,6 +36,7 @@ function DocumentSelector({
     }
   }, [lastTitle, currentTitle, onTitleChange]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: ESLint's exhaustive-deps counts functions without captured values as stable; Biome does not
   useEffect(() => {
     if (!documentId) {
       setOptions([]);
@@ -100,15 +100,13 @@ function DocumentSelector({
         onSelect={handleSelect}
         notFoundContent={null}
         placeholder={t('searchPlaceholder')}
-        >
-        {options.map(option => <Option key={option.key}>{option.value}</Option>)}
+      >
+        {options.map(option => (
+          <Option key={option.key}>{option.value}</Option>
+        ))}
       </Select>
       {!!useSelectButton && (
-        <Button
-          type='primary'
-          disabled={!selectedOption}
-          onClick={handleSelectButtonClick}
-          >
+        <Button type="primary" disabled={!selectedOption} onClick={handleSelectButtonClick}>
           {selectButtonText || t('common:select')}
         </Button>
       )}
@@ -122,7 +120,7 @@ DocumentSelector.propTypes = {
   selectButtonText: PropTypes.string,
   onChange: PropTypes.func,
   onTitleChange: PropTypes.func,
-  onSelectButtonClick: PropTypes.func,
+  onSelectButtonClick: PropTypes.func
 };
 
 DocumentSelector.defaultProps = {

@@ -51,7 +51,8 @@ export const DESIGNER_CELL_ACTION = {
 
 export function isCellAffected(cell, rowIndex, columnIndex) {
   const cellIsInRow = rowIndex === -1 || (cell.rowIndex <= rowIndex && cell.rowIndex + cell.rowSpan - 1 >= rowIndex);
-  const cellIsInColumn = columnIndex === -1 || (cell.columnIndex <= columnIndex && cell.columnIndex + cell.columnSpan - 1 >= columnIndex);
+  const cellIsInColumn =
+    columnIndex === -1 || (cell.columnIndex <= columnIndex && cell.columnIndex + cell.columnSpan - 1 >= columnIndex);
   return cellIsInRow && cellIsInColumn;
 }
 
@@ -64,7 +65,7 @@ export function calculateEvenColumnWidthsInPercent(columnCount) {
   const widths = Array.from({ length: columnCount }, () => roundedValuePerColumn);
 
   let index = 0;
-  let rest = 100 - (columnCount * roundedValuePerColumn);
+  let rest = 100 - columnCount * roundedValuePerColumn;
   while (rest > 0) {
     widths[index] += 1;
     rest -= 1;
@@ -98,7 +99,7 @@ export function visitAllCells(rowCount, columnCount, visitorCallback) {
 export function createTableCellsFlat(rowCount, columnCount, createCell) {
   const cells = Array.from({ length: rowCount * columnCount });
   visitAllCells(rowCount, columnCount, (rowIndex, columnIndex) => {
-    cells[(rowIndex * columnCount) + columnIndex] = createCell(rowIndex, columnIndex);
+    cells[rowIndex * columnCount + columnIndex] = createCell(rowIndex, columnIndex);
   });
   return cells;
 }
@@ -156,9 +157,7 @@ function changeCellProps(tableModel, rowIndex, columnIndex, changedCellProps) {
   return {
     ...tableModel,
     cells: tableModel.cells.map(cell => {
-      return isCellAffected(cell, rowIndex, columnIndex)
-        ? { ...cell, ...changedCellProps }
-        : cell;
+      return isCellAffected(cell, rowIndex, columnIndex) ? { ...cell, ...changedCellProps } : cell;
     })
   };
 }
@@ -244,7 +243,9 @@ function tableModelToMatrix(tableModel, ignoreEmptySlots) {
           throw new Error(`Index out of bounds: rowIndex=${rowIndex}, columnIndex=${columnIndex}`);
         }
         if (matrix[rowIndex][columnIndex] !== null) {
-          throw new Error(`There cannot be two cells in the same slot: rowIndex=${rowIndex}, columnIndex=${columnIndex}`);
+          throw new Error(
+            `There cannot be two cells in the same slot: rowIndex=${rowIndex}, columnIndex=${columnIndex}`
+          );
         }
         matrix[rowIndex][columnIndex] = cell;
       }
@@ -285,8 +286,12 @@ function matrixToTableModel(matrix) {
   visitAllCells(rowCount, columnCount, (rowIndex, columnIndex) => {
     const currentCell = matrix[rowIndex][columnIndex];
     if (!processedCells.has(currentCell)) {
-      const rowSpan = countCellsInMatrixVertically(matrix, rowIndex, columnIndex, cell => areMatrixCellsIdentical(cell, currentCell));
-      const columnSpan = countCellsInMatrixHorizontally(matrix, rowIndex, columnIndex, cell => areMatrixCellsIdentical(cell, currentCell));
+      const rowSpan = countCellsInMatrixVertically(matrix, rowIndex, columnIndex, cell =>
+        areMatrixCellsIdentical(cell, currentCell)
+      );
+      const columnSpan = countCellsInMatrixHorizontally(matrix, rowIndex, columnIndex, cell =>
+        areMatrixCellsIdentical(cell, currentCell)
+      );
       cells.push({ ...currentCell, rowIndex, columnIndex, rowSpan, columnSpan });
       processedCells.add(currentCell);
     }
@@ -355,7 +360,8 @@ export function deleteColumn(tableModel, columnIndex) {
 }
 
 function doAreasOverlap(area1, area2) {
-  const isArea1OutsideOfArea2 = area1.toRowIndex < area2.fromRowIndex
+  const isArea1OutsideOfArea2 =
+    area1.toRowIndex < area2.fromRowIndex
     || area1.fromRowIndex > area2.toRowIndex
     || area1.fromColumnIndex > area2.toColumnIndex
     || area1.toColumnIndex < area2.fromColumnIndex;
@@ -364,17 +370,22 @@ function doAreasOverlap(area1, area2) {
 }
 
 function getCellAt(tableModel, rowIndex, columnIndex) {
-  return tableModel.cells.find(cell => doAreasOverlap({
-    fromRowIndex: cell.rowIndex,
-    toRowIndex: cell.rowIndex + cell.rowSpan - 1,
-    fromColumnIndex: cell.columnIndex,
-    toColumnIndex: cell.columnIndex + cell.columnSpan - 1
-  }, {
-    fromRowIndex: rowIndex,
-    toRowIndex: rowIndex,
-    fromColumnIndex: columnIndex,
-    toColumnIndex: columnIndex
-  }));
+  return tableModel.cells.find(cell =>
+    doAreasOverlap(
+      {
+        fromRowIndex: cell.rowIndex,
+        toRowIndex: cell.rowIndex + cell.rowSpan - 1,
+        fromColumnIndex: cell.columnIndex,
+        toColumnIndex: cell.columnIndex + cell.columnSpan - 1
+      },
+      {
+        fromRowIndex: rowIndex,
+        toRowIndex: rowIndex,
+        fromColumnIndex: columnIndex,
+        toColumnIndex: columnIndex
+      }
+    )
+  );
 }
 
 function isCellInArea(cell, area) {
@@ -387,12 +398,18 @@ function isCellInArea(cell, area) {
 }
 
 function getNeededAreaForCells(cells) {
-  return cells.reduce((area, cell) => ({
-    fromRowIndex: Math.min(cell.rowIndex, area.fromRowIndex ?? cell.rowIndex),
-    toRowIndex: Math.max(cell.rowIndex + cell.rowSpan - 1, area.toRowIndex ?? cell.rowIndex + cell.rowSpan - 1),
-    fromColumnIndex: Math.min(cell.columnIndex, area.fromColumnIndex ?? cell.columnIndex),
-    toColumnIndex: Math.max(cell.columnIndex + cell.columnSpan - 1, area.toColumnIndex ?? cell.columnIndex + cell.columnSpan - 1)
-  }), {});
+  return cells.reduce(
+    (area, cell) => ({
+      fromRowIndex: Math.min(cell.rowIndex, area.fromRowIndex ?? cell.rowIndex),
+      toRowIndex: Math.max(cell.rowIndex + cell.rowSpan - 1, area.toRowIndex ?? cell.rowIndex + cell.rowSpan - 1),
+      fromColumnIndex: Math.min(cell.columnIndex, area.fromColumnIndex ?? cell.columnIndex),
+      toColumnIndex: Math.max(
+        cell.columnIndex + cell.columnSpan - 1,
+        area.toColumnIndex ?? cell.columnIndex + cell.columnSpan - 1
+      )
+    }),
+    {}
+  );
 }
 
 function createConnectedCell(cells, targetArea) {
@@ -402,9 +419,12 @@ function createConnectedCell(cells, targetArea) {
     ...firstCell,
     rowIndex: targetArea.fromRowIndex,
     columnIndex: targetArea.fromColumnIndex,
-    rowSpan: (targetArea.toRowIndex - targetArea.fromRowIndex) + 1,
-    columnSpan: (targetArea.toColumnIndex - targetArea.fromColumnIndex) + 1,
-    text: cells.map(cell => cell.text).filter(text => !!text.trim()).join('\n\n')
+    rowSpan: targetArea.toRowIndex - targetArea.fromRowIndex + 1,
+    columnSpan: targetArea.toColumnIndex - targetArea.fromColumnIndex + 1,
+    text: cells
+      .map(cell => cell.text)
+      .filter(text => !!text.trim())
+      .join('\n\n')
   };
 }
 
@@ -435,42 +455,50 @@ export function connectCells(tableModel, area) {
 
 export function connectToRowBefore(tableModel, rowIndex, columnIndex) {
   const startCell = getCellAt(tableModel, rowIndex, columnIndex);
-  return modifyTableAsMatrix(connectCells(tableModel, {
-    fromRowIndex: startCell.rowIndex - 1,
-    toRowIndex: startCell.rowIndex + startCell.rowSpan - 1,
-    fromColumnIndex: startCell.columnIndex,
-    toColumnIndex: startCell.columnIndex
-  }));
+  return modifyTableAsMatrix(
+    connectCells(tableModel, {
+      fromRowIndex: startCell.rowIndex - 1,
+      toRowIndex: startCell.rowIndex + startCell.rowSpan - 1,
+      fromColumnIndex: startCell.columnIndex,
+      toColumnIndex: startCell.columnIndex
+    })
+  );
 }
 
 export function connectToRowAfter(tableModel, rowIndex, columnIndex) {
   const startCell = getCellAt(tableModel, rowIndex, columnIndex);
-  return modifyTableAsMatrix(connectCells(tableModel, {
-    fromRowIndex: startCell.rowIndex,
-    toRowIndex: startCell.rowIndex + startCell.rowSpan,
-    fromColumnIndex: startCell.columnIndex,
-    toColumnIndex: startCell.columnIndex
-  }));
+  return modifyTableAsMatrix(
+    connectCells(tableModel, {
+      fromRowIndex: startCell.rowIndex,
+      toRowIndex: startCell.rowIndex + startCell.rowSpan,
+      fromColumnIndex: startCell.columnIndex,
+      toColumnIndex: startCell.columnIndex
+    })
+  );
 }
 
 export function connectToColumnBefore(tableModel, rowIndex, columnIndex) {
   const startCell = getCellAt(tableModel, rowIndex, columnIndex);
-  return modifyTableAsMatrix(connectCells(tableModel, {
-    fromRowIndex: startCell.rowIndex,
-    toRowIndex: startCell.rowIndex,
-    fromColumnIndex: startCell.columnIndex - 1,
-    toColumnIndex: startCell.columnIndex + startCell.columnSpan - 1
-  }));
+  return modifyTableAsMatrix(
+    connectCells(tableModel, {
+      fromRowIndex: startCell.rowIndex,
+      toRowIndex: startCell.rowIndex,
+      fromColumnIndex: startCell.columnIndex - 1,
+      toColumnIndex: startCell.columnIndex + startCell.columnSpan - 1
+    })
+  );
 }
 
 export function connectToColumnAfter(tableModel, rowIndex, columnIndex) {
   const startCell = getCellAt(tableModel, rowIndex, columnIndex);
-  return modifyTableAsMatrix(connectCells(tableModel, {
-    fromRowIndex: startCell.rowIndex,
-    toRowIndex: startCell.rowIndex,
-    fromColumnIndex: startCell.columnIndex,
-    toColumnIndex: startCell.columnIndex + startCell.columnSpan
-  }));
+  return modifyTableAsMatrix(
+    connectCells(tableModel, {
+      fromRowIndex: startCell.rowIndex,
+      toRowIndex: startCell.rowIndex,
+      fromColumnIndex: startCell.columnIndex,
+      toColumnIndex: startCell.columnIndex + startCell.columnSpan
+    })
+  );
 }
 
 export function disconnectCell(tableModel, rowIndex, columnIndex) {
@@ -478,13 +506,19 @@ export function disconnectCell(tableModel, rowIndex, columnIndex) {
   let shouldLookForMoreCombinedCells = true;
 
   while (shouldLookForMoreCombinedCells) {
-    const startCell = newTableModel.cells.find(cell => (cell.rowSpan !== 1 || cell.columnSpan !== 1) && isCellAffected(cell, rowIndex, columnIndex));
+    const startCell = newTableModel.cells.find(
+      cell => (cell.rowSpan !== 1 || cell.columnSpan !== 1) && isCellAffected(cell, rowIndex, columnIndex)
+    );
     if (startCell) {
       const newStartCell = { ...startCell, rowSpan: 1, columnSpan: 1 };
-      newTableModel = modifyTableAsMatrix({
-        ...newTableModel,
-        cells: newTableModel.cells.map(cell => cell === startCell ? newStartCell : cell)
-      }, matrix => matrix, true);
+      newTableModel = modifyTableAsMatrix(
+        {
+          ...newTableModel,
+          cells: newTableModel.cells.map(cell => (cell === startCell ? newStartCell : cell))
+        },
+        matrix => matrix,
+        true
+      );
     } else {
       shouldLookForMoreCombinedCells = false;
     }
@@ -494,9 +528,11 @@ export function disconnectCell(tableModel, rowIndex, columnIndex) {
 }
 
 const designerActionExecutors = {
-  [DESIGNER_CELL_ACTION.convertAllToHeaderCells]: (t, c) => changeCellType(t, c.rowIndex, c.columnIndex, CELL_TYPE.header),
+  [DESIGNER_CELL_ACTION.convertAllToHeaderCells]: (t, c) =>
+    changeCellType(t, c.rowIndex, c.columnIndex, CELL_TYPE.header),
   [DESIGNER_CELL_ACTION.convertToHeaderRow]: (t, c) => changeCellType(t, c.rowIndex, c.columnIndex, CELL_TYPE.header),
-  [DESIGNER_CELL_ACTION.convertToHeaderColumn]: (t, c) => changeCellType(t, c.rowIndex, c.columnIndex, CELL_TYPE.header),
+  [DESIGNER_CELL_ACTION.convertToHeaderColumn]: (t, c) =>
+    changeCellType(t, c.rowIndex, c.columnIndex, CELL_TYPE.header),
   [DESIGNER_CELL_ACTION.convertToHeaderCell]: (t, c) => changeCellType(t, c.rowIndex, c.columnIndex, CELL_TYPE.header),
   [DESIGNER_CELL_ACTION.convertAllToBodyCells]: (t, c) => changeCellType(t, c.rowIndex, c.columnIndex, CELL_TYPE.body),
   [DESIGNER_CELL_ACTION.convertToBodyRow]: (t, c) => changeCellType(t, c.rowIndex, c.columnIndex, CELL_TYPE.body),
@@ -514,12 +550,18 @@ const designerActionExecutors = {
   [DESIGNER_CELL_ACTION.connectToColumnAfter]: (t, c) => connectToColumnAfter(t, c.rowIndex, c.columnIndex),
   [DESIGNER_CELL_ACTION.disconnectAllCells]: (t, c) => disconnectCell(t, c.rowIndex, c.columnIndex),
   [DESIGNER_CELL_ACTION.disconnectCell]: (t, c) => disconnectCell(t, c.rowIndex, c.columnIndex),
-  [DESIGNER_CELL_ACTION.setVerticalAlignmentToTop]: (t, c) => changeVerticalAlignment(t, c.rowIndex, c.columnIndex, VERTICAL_ALIGNMENT.top),
-  [DESIGNER_CELL_ACTION.setVerticalAlignmentToMiddle]: (t, c) => changeVerticalAlignment(t, c.rowIndex, c.columnIndex, VERTICAL_ALIGNMENT.middle),
-  [DESIGNER_CELL_ACTION.setVerticalAlignmentToBottom]: (t, c) => changeVerticalAlignment(t, c.rowIndex, c.columnIndex, VERTICAL_ALIGNMENT.bottom),
-  [DESIGNER_CELL_ACTION.setHorizontalAlignmentToLeft]: (t, c) => changeHorizontalAlignment(t, c.rowIndex, c.columnIndex, HORIZONTAL_ALIGNMENT.left),
-  [DESIGNER_CELL_ACTION.setHorizontalAlignmentToCenter]: (t, c) => changeHorizontalAlignment(t, c.rowIndex, c.columnIndex, HORIZONTAL_ALIGNMENT.center),
-  [DESIGNER_CELL_ACTION.setHorizontalAlignmentToRight]: (t, c) => changeHorizontalAlignment(t, c.rowIndex, c.columnIndex, HORIZONTAL_ALIGNMENT.right)
+  [DESIGNER_CELL_ACTION.setVerticalAlignmentToTop]: (t, c) =>
+    changeVerticalAlignment(t, c.rowIndex, c.columnIndex, VERTICAL_ALIGNMENT.top),
+  [DESIGNER_CELL_ACTION.setVerticalAlignmentToMiddle]: (t, c) =>
+    changeVerticalAlignment(t, c.rowIndex, c.columnIndex, VERTICAL_ALIGNMENT.middle),
+  [DESIGNER_CELL_ACTION.setVerticalAlignmentToBottom]: (t, c) =>
+    changeVerticalAlignment(t, c.rowIndex, c.columnIndex, VERTICAL_ALIGNMENT.bottom),
+  [DESIGNER_CELL_ACTION.setHorizontalAlignmentToLeft]: (t, c) =>
+    changeHorizontalAlignment(t, c.rowIndex, c.columnIndex, HORIZONTAL_ALIGNMENT.left),
+  [DESIGNER_CELL_ACTION.setHorizontalAlignmentToCenter]: (t, c) =>
+    changeHorizontalAlignment(t, c.rowIndex, c.columnIndex, HORIZONTAL_ALIGNMENT.center),
+  [DESIGNER_CELL_ACTION.setHorizontalAlignmentToRight]: (t, c) =>
+    changeHorizontalAlignment(t, c.rowIndex, c.columnIndex, HORIZONTAL_ALIGNMENT.right)
 };
 
 export function executeDesignerAction(tableModel, designerCell, action) {

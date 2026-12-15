@@ -63,9 +63,8 @@ class MarkdownInfo {
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
 
-    redactedContent.text = this.gfm.redactCdnResources(
-      redactedContent.text,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.text = this.gfm.redactCdnResources(redactedContent.text, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
     return redactedContent;

@@ -10,7 +10,6 @@ import GapGameTextInput from './gap-game-text-input.jsx';
 import cloneDeep from '../../../utils/clone-deep.js';
 
 function GapGameText({ content }) {
-
   const { t } = useTranslation('musikisum/educandu-plugin-gap-genius');
 
   const { width, text, footnotes, showFillIns } = content;
@@ -20,8 +19,9 @@ function GapGameText({ content }) {
   const [evaluate, setEvaluate] = useState(false);
   const [results, setResults] = useState();
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: carried over from an eslint-disable comment
   useEffect(() => {
-    const repl = GapGeniusUtils.createNewReplacementObjects(text, footnotes); 
+    const repl = GapGeniusUtils.createNewReplacementObjects(text, footnotes);
     const obj = repl.reduce((akku, item) => {
       akku[item.index] = {
         expression: item.expression,
@@ -32,7 +32,6 @@ function GapGameText({ content }) {
       return akku;
     }, {});
     setTester(obj);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const onChange = (index, value) => {
@@ -51,7 +50,9 @@ function GapGameText({ content }) {
       const matchIndex = text.indexOf(rawMatch, lastIndex);
       if (matchIndex !== -1) {
         elements.push(text.substring(lastIndex, matchIndex));
-        elements.push(<GapGameTextInput key={index} index={index} onTextInputChange={onChange} showFillIns={showFillIns} />);
+        elements.push(
+          <GapGameTextInput key={index} index={index} onTextInputChange={onChange} showFillIns={showFillIns} />
+        );
         lastIndex = matchIndex + rawMatch.length;
         index += 1;
       }
@@ -60,7 +61,7 @@ function GapGameText({ content }) {
     return elements;
   };
 
-  const onEvaluateButtonClick = () => {    
+  const onEvaluateButtonClick = () => {
     setEvaluate(!evaluate);
     if (!evaluate) {
       setResults(GapManager.refreshResults(tester));
@@ -72,29 +73,44 @@ function GapGameText({ content }) {
     setResults(newResults);
   };
 
-  const table = <div className='left'><GapResultTable tester={tester} results={results} /></div>;
-  const pie = <div className='right'><GapResultPie tester={tester} results={results} /></div>;
+  const table = (
+    <div className="left">
+      <GapResultTable tester={tester} results={results} />
+    </div>
+  );
+  const pie = (
+    <div className="right">
+      <GapResultPie tester={tester} results={results} />
+    </div>
+  );
 
   return (
     <div className={`u-horizontally-centered u-width-${width}`}>
-      <div className='gaptext-content'> 
-        { createGapGameText() }
-      </div>
-      <div className='gaptext-button-area'>
+      <div className="gaptext-content">{createGapGameText()}</div>
+      <div className="gaptext-button-area">
         <Tooltip title={t('resultButton')}>
-          <Button type='primary' onClick={onEvaluateButtonClick}>{!evaluate ? t('checkResult') : t('hideResult')}</Button>
+          <Button type="primary" onClick={onEvaluateButtonClick}>
+            {!evaluate ? t('checkResult') : t('hideResult')}
+          </Button>
         </Tooltip>
         <Tooltip title={t('refreshButton')}>
-          <Button type='primary' onClick={onRefreshButtonClick} disabled={!evaluate}>{t('refreshResult')}</Button>
+          <Button type="primary" onClick={onRefreshButtonClick} disabled={!evaluate}>
+            {t('refreshResult')}
+          </Button>
         </Tooltip>
       </div>
-      { evaluate ? <div className='gaptext-evaluation-area'>{table}{pie}</div> : null }
+      {evaluate ? (
+        <div className="gaptext-evaluation-area">
+          {table}
+          {pie}
+        </div>
+      ) : null}
     </div>
   );
-};
+}
 
 GapGameText.propTypes = {
-  content: PropTypes.object,
+  content: PropTypes.object
 };
 
 GapGameText.defaultProps = {

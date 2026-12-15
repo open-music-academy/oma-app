@@ -1,7 +1,7 @@
 import joi from 'joi';
 import React from 'react';
 import version from './version.js';
-import IconComponent from './orchestration-assistant-icon.jsx'; 
+import IconComponent from './orchestration-assistant-icon.jsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
@@ -55,28 +55,32 @@ class OrchestrationAssitantInfo {
       to: joi.number().integer().min(1).max(50).required(),
       before: joi.bool(),
       after: joi.bool(),
-      instrumentsSelection: joi.array().items(joi.object({
-        id: joi.string().required(),
-        name: joi.string().allow(null, ''),
-        begin: joi.number().min(1).max(49),
-        end: joi.number().min(2).max(51),
-        before: joi.bool(),
-        after: joi.bool(),
-        color: joi.string().allow(null, ''),
-        de: joi.string().allow(null, ''),
-        en: joi.string().allow(null, '')
-      })),
-      customInstrumentsCache: joi.array().items(joi.object({
-        id: joi.string().required(),
-        name: joi.string().allow(null, ''),
-        begin: joi.number().min(1).max(49),
-        end: joi.number().min(2).max(51),
-        before: joi.bool(),
-        after: joi.bool(),
-        color: joi.string().allow(null, ''),
-        de: joi.string().allow(null, ''),
-        en: joi.string().allow(null, '')
-      })),
+      instrumentsSelection: joi.array().items(
+        joi.object({
+          id: joi.string().required(),
+          name: joi.string().allow(null, ''),
+          begin: joi.number().min(1).max(49),
+          end: joi.number().min(2).max(51),
+          before: joi.bool(),
+          after: joi.bool(),
+          color: joi.string().allow(null, ''),
+          de: joi.string().allow(null, ''),
+          en: joi.string().allow(null, '')
+        })
+      ),
+      customInstrumentsCache: joi.array().items(
+        joi.object({
+          id: joi.string().required(),
+          name: joi.string().allow(null, ''),
+          begin: joi.number().min(1).max(49),
+          end: joi.number().min(2).max(51),
+          before: joi.bool(),
+          after: joi.bool(),
+          color: joi.string().allow(null, ''),
+          de: joi.string().allow(null, ''),
+          en: joi.string().allow(null, '')
+        })
+      )
     });
     joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
   }
@@ -90,11 +94,11 @@ class OrchestrationAssitantInfo {
 
     const redactField = str => {
       if (typeof str === 'string') {
-        return this.gfm.redactCdnResources(str, url => { 
+        return this.gfm.redactCdnResources(str, url => {
           return couldAccessUrlFromRoom(url, targetRoomId) ? url : '';
         });
-      } 
-      return str;      
+      }
+      return str;
     };
 
     const redactArray = arr => {
@@ -109,9 +113,8 @@ class OrchestrationAssitantInfo {
             en: redactField(item.en)
           };
         });
-      } 
+      }
       return arr;
-      
     };
 
     redactedContent.instrumentsSelection = redactArray(redactedContent.instrumentsSelection);
@@ -126,16 +129,12 @@ class OrchestrationAssitantInfo {
           if (!item || typeof item !== 'object') {
             return [];
           }
-          const deRes = typeof item.de === 'string'
-            ? this.gfm.extractCdnResources(item.de)
-            : [];
-          const enRes = typeof item.en === 'string'
-            ? this.gfm.extractCdnResources(item.en)
-            : [];
+          const deRes = typeof item.de === 'string' ? this.gfm.extractCdnResources(item.de) : [];
+          const enRes = typeof item.en === 'string' ? this.gfm.extractCdnResources(item.en) : [];
           return [...deRes, ...enRes];
         });
-      } 
-      return [];      
+      }
+      return [];
     };
 
     const resources = [

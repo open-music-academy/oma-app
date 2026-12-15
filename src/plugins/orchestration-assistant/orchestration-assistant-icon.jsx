@@ -17,9 +17,9 @@ export function OrchestrationIconComponent() {
           style={{
             fill: '#666',
             fillOpacity: 1,
-            strokeWidth: 1.88976,
+            strokeWidth: 1.88976
           }}
-          />
+        />
         <rect
           width={36.364}
           height={218.182}
@@ -32,9 +32,9 @@ export function OrchestrationIconComponent() {
             fillOpacity: 1,
             stroke: '#666',
             strokeWidth: 3.39,
-            strokeDasharray: 'none',
+            strokeDasharray: 'none'
           }}
-          />
+        />
         <ellipse
           cx={696.254}
           cy={197.789}
@@ -45,9 +45,9 @@ export function OrchestrationIconComponent() {
             fillOpacity: 1,
             stroke: '#666',
             strokeWidth: 3.39,
-            strokeDasharray: 'none',
+            strokeDasharray: 'none'
           }}
-          />
+        />
         <ellipse
           cx={407.439}
           cy={194.789}
@@ -58,9 +58,9 @@ export function OrchestrationIconComponent() {
             fillOpacity: 1,
             stroke: '#666',
             strokeWidth: 3.39,
-            strokeDasharray: 'none',
+            strokeDasharray: 'none'
           }}
-          />
+        />
         <ellipse
           cx={182.948}
           cy={393.789}
@@ -71,9 +71,9 @@ export function OrchestrationIconComponent() {
             fillOpacity: 1,
             stroke: '#666',
             strokeWidth: 3.39,
-            strokeDasharray: 'none',
+            strokeDasharray: 'none'
           }}
-          />
+        />
         <ellipse
           cx={925.948}
           cy={399.789}
@@ -84,18 +84,16 @@ export function OrchestrationIconComponent() {
             fillOpacity: 1,
             stroke: '#666',
             strokeWidth: 3.39,
-            strokeDasharray: 'none',
+            strokeDasharray: 'none'
           }}
-          />
+        />
       </g>
     </svg>
   );
 }
 
 function IconComponent() {
-  return (
-    <Icon component={OrchestrationIconComponent} />
-  );
+  return <Icon component={OrchestrationIconComponent} />;
 }
 
 export default IconComponent;

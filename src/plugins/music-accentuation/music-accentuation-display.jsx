@@ -16,7 +16,7 @@ export default function MusicAccentuationDisplay({ content }) {
       isCollapsed={behavior === BEHAVIOR.expandable}
       icon={<MusicAccentuationIconRenderer icon={icon} />}
       customColorSchemeClassName={`MusicAccentuation-colorScheme MusicAccentuation-colorScheme--${colorScheme}`}
-      >
+    >
       <Markdown>{content.text}</Markdown>
     </Collapsible>
   );

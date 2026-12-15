@@ -34,7 +34,7 @@ export default function TableOfContentsEditor({ content, onContentChanged }) {
             labelsStep={1}
             value={[minLevel, maxLevel]}
             onChange={handleLevelRangeChange}
-            />
+          />
         </Form.Item>
         <Form.Item label={t('common:text')} {...FORM_ITEM_LAYOUT}>
           <MarkdownInput value={text} onChange={handleTextChange} />

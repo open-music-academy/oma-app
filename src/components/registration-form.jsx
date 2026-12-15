@@ -66,7 +66,8 @@ function RegistrationForm() {
     const agreementValidationRules = [
       {
         message: t('common:confirmationValidationMessage'),
-        validator: (_, value) => value ? Promise.resolve() : Promise.reject(new Error(t('common:confirmationValidationMessage')))
+        validator: (_, value) =>
+          value ? Promise.resolve() : Promise.reject(new Error(t('common:confirmationValidationMessage')))
       }
     ];
     return (
@@ -84,13 +85,15 @@ function RegistrationForm() {
                   key="terms-link"
                   title={termsPage?.linkTitle || null}
                   href={termsPage?.documentId ? routes.getDocUrl({ id: termsPage.documentId }) : '#'}
-                  />
+                />
               ]}
-              />
+            />
           </Checkbox>
         </FormItem>
         <div className="RegistrationForm-alternativeActionLink">
-          <a href={routes.getLoginUrl({ currentUrl: getCurrentUrl(), suppressRedirect: true })}>{t('common:logInAlternative')}</a>
+          <a href={routes.getLoginUrl({ currentUrl: getCurrentUrl(), suppressRedirect: true })}>
+            {t('common:logInAlternative')}
+          </a>
         </div>
       </Fragment>
     );
@@ -109,7 +112,7 @@ function RegistrationForm() {
         onEnterDataStart={handleEnterDataStart}
         onEnterDataFinish={handleEnterDataFinish}
         onEnterCodeFinish={handleEnterCodeFinish}
-        />
+      />
     </div>
   );
 }

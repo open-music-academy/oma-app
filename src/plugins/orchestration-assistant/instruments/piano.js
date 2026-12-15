@@ -1,6 +1,6 @@
 import colors from '../colors.js';
 
-const piano = { 
+const piano = {
   id: 'oap-default-piano',
   name: 'piano',
   begin: 1,
@@ -51,7 +51,6 @@ The celesta is the most common keyboard instrument in the orchestra.
 - B. Bartók, *Music for Strings, Percussion and Celesta*  
 - Chris de Burgh, *Crusader* (with harpsichord)  
 - Emerson, Lake & Palmer, *Pictures at an Exhibition* (with organ and synthesizer)`
-
 };
 
 export default piano;

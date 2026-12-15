@@ -10,12 +10,18 @@ export function runToCompletion({ command, args, cwd, env = {} }) {
   return new Promise((resolve, reject) => {
     const child = spawn(command, args, { cwd, env: { ...process.env, ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
     let output = '';
-    child.stdout.on('data', data => { output += data; });
-    child.stderr.on('data', data => { output += data; });
+    child.stdout.on('data', data => {
+      output += data;
+    });
+    child.stderr.on('data', data => {
+      output += data;
+    });
     child.on('error', reject);
-    child.on('exit', code => code === 0
-      ? resolve(output)
-      : reject(new Error(`'${[command, ...args].join(' ')}' exited with code ${code}\n${output}`)));
+    child.on('exit', code =>
+      code === 0
+        ? resolve(output)
+        : reject(new Error(`'${[command, ...args].join(' ')}' exited with code ${code}\n${output}`))
+    );
   });
 }
 
@@ -61,7 +67,7 @@ export function startProcess({ name, command, args, cwd, env = {} }) {
       const timeout = new Promise(resolve => {
         setTimeout(() => resolve('timeout'), 10000);
       });
-      if (await Promise.race([exited, timeout]) === 'timeout') {
+      if ((await Promise.race([exited, timeout])) === 'timeout') {
         try {
           process.kill(-child.pid, 'SIGKILL');
         } catch {
@@ -76,7 +82,9 @@ export async function waitForUrl(url, { process: proc, timeoutMs = 120000, isRea
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
     if (proc?.exitInfo) {
-      throw new Error(`Process '${proc.name}' exited (${JSON.stringify(proc.exitInfo)}) before ${url} was ready. See ${proc.logFile}`);
+      throw new Error(
+        `Process '${proc.name}' exited (${JSON.stringify(proc.exitInfo)}) before ${url} was ready. See ${proc.logFile}`
+      );
     }
     try {
       const res = await fetch(url, { redirect: 'manual' });
@@ -98,7 +106,9 @@ export async function waitForUrl(url, { process: proc, timeoutMs = 120000, isRea
 export function assertPortIsFree(port) {
   return new Promise((resolve, reject) => {
     const server = net.createServer();
-    server.once('error', () => reject(new Error(`Port ${port} is in use. Stop the process listening on it (e.g. a previous "pnpm e2eServe").`)));
+    server.once('error', () =>
+      reject(new Error(`Port ${port} is in use. Stop the process listening on it (e.g. a previous "pnpm e2eServe").`))
+    );
     server.once('listening', () => server.close(() => resolve()));
     server.listen(port, '127.0.0.1');
   });

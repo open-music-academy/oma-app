@@ -1,5 +1,4 @@
 export default class Educandu_2023_01_13_02_remove_midi_from_ear_training_plugin {
-
   constructor(db) {
     this.db = db;
   }
@@ -11,7 +10,6 @@ export default class Educandu_2023_01_13_02_remove_midi_from_ear_training_plugin
     for (const doc of toUpdate) {
       let docWasUpdated = false;
       for (const section of doc.sections) {
-
         if (section.type === 'ear-training' && section.content) {
           section.content.tests.forEach(test => {
             delete test.sound.useMidi;

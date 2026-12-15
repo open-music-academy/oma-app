@@ -3,7 +3,14 @@ import { Tooltip } from 'antd';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 
-function CardSelector({ cards, selectedCardIndex, visitedCardIndices, treatSelectedCardAsVisited, disabled, onCardSelected }) {
+function CardSelector({
+  cards,
+  selectedCardIndex,
+  visitedCardIndices,
+  treatSelectedCardAsVisited,
+  disabled,
+  onCardSelected
+}) {
   const renderCard = (card, index) => {
     const isSelected = selectedCardIndex === index;
     const isVisited = visitedCardIndices.includes(index);
@@ -23,16 +30,16 @@ function CardSelector({ cards, selectedCardIndex, visitedCardIndices, treatSelec
     );
   };
 
-  return (
-    <div className="CardSelector">{cards.map(renderCard)}</div>
-  );
+  return <div className="CardSelector">{cards.map(renderCard)}</div>;
 }
 
 CardSelector.propTypes = {
-  cards: PropTypes.arrayOf(PropTypes.shape({
-    label: PropTypes.string,
-    tooltip: PropTypes.string
-  })).isRequired,
+  cards: PropTypes.arrayOf(
+    PropTypes.shape({
+      label: PropTypes.string,
+      tooltip: PropTypes.string
+    })
+  ).isRequired,
   disabled: PropTypes.bool,
   onCardSelected: PropTypes.func.isRequired,
   selectedCardIndex: PropTypes.number.isRequired,

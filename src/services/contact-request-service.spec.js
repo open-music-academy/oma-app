@@ -2,12 +2,7 @@ import { createSandbox } from 'sinon';
 import ContactRequestService from './contact-request-service.js';
 import { CONTACT_REQUEST_EXPIRATION_IN_DAYS } from '../domain/constants.js';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import {
-  destroyTestEnvironment,
-  setupTestEnvironment,
-  pruneTestEnvironment,
-  createTestUser
-} from '../test-helper.js';
+import { destroyTestEnvironment, setupTestEnvironment, pruneTestEnvironment, createTestUser } from '../test-helper.js';
 
 describe('contact-request-service', () => {
   let sut;
@@ -32,8 +27,16 @@ describe('contact-request-service', () => {
   beforeEach(async () => {
     sandbox.useFakeTimers(now);
 
-    user1 = await createTestUser(container, { email: 'john-doe@test.com', password: 'john-doe-12345$$$', displayName: 'John Doe' });
-    user2 = await createTestUser(container, { email: 'jane-doe@test.com', password: 'jane-doe-12345$$$', displayName: 'Jane Doe' });
+    user1 = await createTestUser(container, {
+      email: 'john-doe@test.com',
+      password: 'john-doe-12345$$$',
+      displayName: 'John Doe'
+    });
+    user2 = await createTestUser(container, {
+      email: 'jane-doe@test.com',
+      password: 'jane-doe-12345$$$',
+      displayName: 'Jane Doe'
+    });
   });
 
   afterEach(async () => {
@@ -58,7 +61,9 @@ describe('contact-request-service', () => {
           contactEmailAddress: 'better-write-me-here-instead@john.com'
         };
 
-        await expect(() => sut.createContactRequest(contactRequestToCreate)).rejects.toThrow(`Contact request from user ${user1._id} to user ${user2._id} already exists!`);
+        await expect(() => sut.createContactRequest(contactRequestToCreate)).rejects.toThrow(
+          `Contact request from user ${user1._id} to user ${user2._id} already exists!`
+        );
       });
     });
 

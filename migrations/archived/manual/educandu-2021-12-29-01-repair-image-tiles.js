@@ -8,15 +8,22 @@ export default class Educandu_2021_12_29_01_repair_image_tiles {
   }
 
   async fixTile(collectionName, documentLinkInfo) {
-    const docsOrRevisions = await this.db.collection(collectionName).find({
-      'key': documentLinkInfo.documentKey,
-      'sections.key': documentLinkInfo.sectionKey,
-      'sections.revision': documentLinkInfo.sectionRevision
-    }).toArray();
+    const docsOrRevisions = await this.db
+      .collection(collectionName)
+      .find({
+        'key': documentLinkInfo.documentKey,
+        'sections.key': documentLinkInfo.sectionKey,
+        'sections.revision': documentLinkInfo.sectionRevision
+      })
+      .toArray();
 
     for (const docOrRevision of docsOrRevisions) {
-      const imageTilesSections = docOrRevision.sections.filter(section => section.type === IMAGE_TILE_SECTION_TYPE && Array.isArray(section.content?.tiles))
-        .filter(section => section.key === documentLinkInfo.sectionKey && section.revision === documentLinkInfo.sectionRevision);
+      const imageTilesSections = docOrRevision.sections
+        .filter(section => section.type === IMAGE_TILE_SECTION_TYPE && Array.isArray(section.content?.tiles))
+        .filter(
+          section =>
+            section.key === documentLinkInfo.sectionKey && section.revision === documentLinkInfo.sectionRevision
+        );
 
       if (imageTilesSections.length !== 1) {
         console.log(documentLinkInfo);
@@ -26,7 +33,14 @@ export default class Educandu_2021_12_29_01_repair_image_tiles {
 
       if (tiles.length < documentLinkInfo.tileIndex + 1) {
         console.log(documentLinkInfo);
-        console.log('Number of tile sections', tiles.length, 'tile index: ', documentLinkInfo.tileIndex, 'revision', docOrRevision._id);
+        console.log(
+          'Number of tile sections',
+          tiles.length,
+          'tile index: ',
+          documentLinkInfo.tileIndex,
+          'revision',
+          docOrRevision._id
+        );
       }
 
       const doc = await this.db.collection('documents').findOne({ slug: documentLinkInfo.url });
@@ -69,6 +83,5 @@ export default class Educandu_2021_12_29_01_repair_image_tiles {
     }
   }
 
-  async down() {
-  }
+  async down() {}
 }

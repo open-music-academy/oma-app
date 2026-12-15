@@ -81,9 +81,13 @@ export default function SelectFieldEditor({ content, onContentChanged }) {
           onMoveUp={handleItemMoveUp}
           onMoveDown={handleItemMoveDown}
           onDelete={handleItemDelete}
-          >
+        >
           <FormItem label={t('common:label')} {...FORM_ITEM_LAYOUT}>
-            <MarkdownInput inline value={item.text} onChange={event => handleItemChange(index, { text: event.target.value })} />
+            <MarkdownInput
+              inline
+              value={item.text}
+              onChange={event => handleItemChange(index, { text: event.target.value })}
+            />
           </FormItem>
         </ItemPanel>
       );
@@ -102,10 +106,7 @@ export default function SelectFieldEditor({ content, onContentChanged }) {
         <FormItem label={t('common:label')} {...FORM_ITEM_LAYOUT}>
           <MarkdownInput inline value={label} onChange={handleLabelChange} />
         </FormItem>
-        <FormItem
-          label={<Info tooltip={t('common:widthInfo')}>{t('maxColumns')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('maxColumns')}</Info>} {...FORM_ITEM_LAYOUT}>
           <StepSlider
             min={1}
             step={1}
@@ -113,15 +114,16 @@ export default function SelectFieldEditor({ content, onContentChanged }) {
             max={MAXIMUM_MAX_COLUMNS_VALUE}
             value={maxColumns}
             onChange={handleMaxColumnsChange}
-            />
+          />
         </FormItem>
-        <FormItem
-          label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </FormItem>
-        <DragAndDropContainer droppableId={droppableIdRef.current} items={dragAndDropPanelItems} onItemMove={handleItemMove} />
+        <DragAndDropContainer
+          droppableId={droppableIdRef.current}
+          items={dragAndDropPanelItems}
+          onItemMove={handleItemMove}
+        />
         <Button type="primary" icon={<PlusOutlined />} onClick={handleItemAdd}>
           {t('addItem')}
         </Button>

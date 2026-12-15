@@ -27,7 +27,7 @@ describe('user-store', () => {
   });
 
   describe('findUserByVerificationCode', () => {
-    describe('when verificationCode doesn\'t match', () => {
+    describe("when verificationCode doesn't match", () => {
       beforeEach(async () => {
         result = await sut.findUserByVerificationCode('unknown');
       });
@@ -47,7 +47,7 @@ describe('user-store', () => {
   });
 
   describe('findActiveUserByEmail', () => {
-    describe('when email doesn\'t match', () => {
+    describe("when email doesn't match", () => {
       beforeEach(async () => {
         result = await sut.findActiveUserByEmail('unknown');
       });
@@ -58,7 +58,11 @@ describe('user-store', () => {
 
     describe('when account is closed', () => {
       beforeEach(async () => {
-        const currentUser = await createTestUser(container, { email: 'jim@jameson.com', displayName: 'Jim', accountClosedOn: new Date() });
+        const currentUser = await createTestUser(container, {
+          email: 'jim@jameson.com',
+          displayName: 'Jim',
+          accountClosedOn: new Date()
+        });
         result = await sut.findActiveUserByEmail(currentUser.email);
       });
       it('should return null', () => {
@@ -92,7 +96,9 @@ describe('user-store', () => {
     });
 
     it('should add a new entry into the favorites array', () => {
-      expect(updatedUser.favorites).toStrictEqual([{ type: FAVORITE_TYPE.room, id: '4827ztc1487xmnm', setOn: favoriteSetOnDate }]);
+      expect(updatedUser.favorites).toStrictEqual([
+        { type: FAVORITE_TYPE.room, id: '4827ztc1487xmnm', setOn: favoriteSetOnDate }
+      ]);
     });
   });
 
@@ -119,8 +125,9 @@ describe('user-store', () => {
     });
 
     it('should remove only the entry with matching criteria from the favorites array', () => {
-      expect(updatedUser.favorites).toStrictEqual([{ type: FAVORITE_TYPE.document, id: 'm9vc9qmhc9qcwas', setOn: favoriteSetOnDate }]);
+      expect(updatedUser.favorites).toStrictEqual([
+        { type: FAVORITE_TYPE.document, id: 'm9vc9qmhc9qcwas', setOn: favoriteSetOnDate }
+      ]);
     });
   });
-
 });

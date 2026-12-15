@@ -18,9 +18,16 @@ export function parseChartWorkbook(workbook) {
   let hasTextCells = false;
 
   const toNum = cell => {
-    if (typeof cell === 'number') { return cell; }
-    if (typeof cell === 'string' && !isNaN(Number(cell))) { return Number(cell); }
-    if (typeof cell === 'undefined' || cell === null) { hasEmptyCells = true; return 0; }
+    if (typeof cell === 'number') {
+      return cell;
+    }
+    if (typeof cell === 'string' && !isNaN(Number(cell))) {
+      return Number(cell);
+    }
+    if (typeof cell === 'undefined' || cell === null) {
+      hasEmptyCells = true;
+      return 0;
+    }
     hasTextCells = true;
     return 0;
   };
@@ -60,8 +67,12 @@ export function parseChartWorkbook(workbook) {
   }
 
   const warnings = [];
-  if (hasTextCells) { warnings.push('parseWarningTextCells'); }
-  if (hasEmptyCells) { warnings.push('parseWarningEmptyCells'); }
+  if (hasTextCells) {
+    warnings.push('parseWarningTextCells');
+  }
+  if (hasEmptyCells) {
+    warnings.push('parseWarningEmptyCells');
+  }
 
   return { chartData: { labels, datasets }, error: null, warnings };
 }
@@ -104,20 +115,29 @@ export function parseVotingWorkbook(workbook) {
 }
 
 export function parseChartText(text) {
-  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const lines = text
+    .split(/\r?\n/)
+    .map(l => l.trim())
+    .filter(Boolean);
   const groups = [];
   let current = null;
 
   for (const line of lines) {
     if (line.startsWith('@@')) {
-      if (current) { groups.push(current); }
+      if (current) {
+        groups.push(current);
+      }
       current = { label: line.slice(2).trim(), values: [] };
     } else if (current) {
       const num = Number(line.replace(',', '.'));
-      if (!isNaN(num)) { current.values.push(num); }
+      if (!isNaN(num)) {
+        current.values.push(num);
+      }
     }
   }
-  if (current) { groups.push(current); }
+  if (current) {
+    groups.push(current);
+  }
 
   if (!groups.length) {
     return { chartData: null, error: 'parseErrorNoData', warnings: [] };
@@ -138,21 +158,30 @@ export function parseChartText(text) {
 }
 
 export function parseVotingText(text) {
-  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const lines = text
+    .split(/\r?\n/)
+    .map(l => l.trim())
+    .filter(Boolean);
   const questions = [];
   let current = null;
 
   for (const line of lines) {
     if (line.startsWith('@@')) {
-      if (current && current.options.length >= 1) { questions.push(current); }
+      if (current && current.options.length >= 1) {
+        questions.push(current);
+      }
       current = { key: uniqueId.create(), text: line.slice(2).trim(), options: [] };
     } else if (current) {
       current.options.push({ key: uniqueId.create(), text: line });
     }
   }
-  if (current && current.options.length >= 1) { questions.push(current); }
+  if (current && current.options.length >= 1) {
+    questions.push(current);
+  }
 
-  if (!questions.length) { return { questions: null, error: 'parseErrorNoData' }; }
+  if (!questions.length) {
+    return { questions: null, error: 'parseErrorNoData' };
+  }
   return { questions, error: null };
 }
 
@@ -166,7 +195,11 @@ export function readFile(file, onLoad, onError) {
     onLoad(workbook);
   };
   reader.onerror = () => onError?.();
-  if (isText) { reader.readAsText(file); } else { reader.readAsArrayBuffer(file); }
+  if (isText) {
+    reader.readAsText(file);
+  } else {
+    reader.readAsArrayBuffer(file);
+  }
 }
 
 export function collectLatestVotes(documentInputs, votingId) {
@@ -188,9 +221,11 @@ export function collectLatestVotes(documentInputs, votingId) {
 
 export function getDataRange(chartData) {
   const allValues = chartData.datasets.flatMap(ds => ds.data);
-  if (!allValues.length) { return null; }
+  if (!allValues.length) {
+    return null;
+  }
   return {
-    min: allValues.reduce((acc, v) => v < acc ? v : acc, allValues[0]),
-    max: allValues.reduce((acc, v) => v > acc ? v : acc, allValues[0])
+    min: allValues.reduce((acc, v) => (v < acc ? v : acc), allValues[0]),
+    max: allValues.reduce((acc, v) => (v > acc ? v : acc), allValues[0])
   };
 }

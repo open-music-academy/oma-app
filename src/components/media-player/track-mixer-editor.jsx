@@ -25,7 +25,8 @@ function TrackMixerEditor({
   const [isVolumePresetsModalOpen, setIsVolumePresetsModalOpen] = useState(false);
   const trackDurations = useMediaDurations(tracks.map(track => track.sourceUrl));
 
-  const mainTrackPlaybackDurationInMs = (tracks[0].playbackRange[1] - tracks[0].playbackRange[0]) * trackDurations[0].duration;
+  const mainTrackPlaybackDurationInMs =
+    (tracks[0].playbackRange[1] - tracks[0].playbackRange[0]) * trackDurations[0].duration;
 
   const calculateBarWidth = (containerWidth, trackIndex) => {
     const trackDuration = trackDurations[trackIndex].duration;
@@ -85,7 +86,7 @@ function TrackMixerEditor({
                 options={volumePresets.map((preset, index) => ({ label: preset.name, value: index }))}
                 onSelect={onSelectedVolumePresetIndexChange}
                 className="TrackMixerEditor-volumePresetSelector"
-                />
+              />
               <Tooltip title={t('common:edit')}>
                 <Button icon={<SettingOutlined />} type="primary" onClick={handleVolumePresetsSettingsClick} />
               </Tooltip>
@@ -104,25 +105,27 @@ function TrackMixerEditor({
         <div className="TrackMixerEditor-barsColumn">
           <div className="TrackMixerEditor-barsColumnLabel">{t('trackDurations')}</div>
           <DimensionsProvider>
-            {({ containerWidth }) => trackInfos.map(trackInfo => (
-              <div className="TrackMixerEditor-barRow" key={trackInfo.key}>
-                {!!trackInfo.trackDurationInMs && (
-                <div
-                  className={classNames({
-                    'TrackMixerEditor-bar': true,
-                    'TrackMixerEditor-bar--secondaryTrack': !trackInfo.isMainTrack
-                  })}
-                  style={{ width: `${trackInfo.getBarWidth(containerWidth)}px` }}
-                  >
-                  {formatMillisecondsAsDuration(trackInfo.trackDurationInMs, { millisecondsLength: 1 })}
+            {({ containerWidth }) =>
+              trackInfos.map(trackInfo => (
+                <div className="TrackMixerEditor-barRow" key={trackInfo.key}>
+                  {!!trackInfo.trackDurationInMs && (
+                    <div
+                      className={classNames({
+                        'TrackMixerEditor-bar': true,
+                        'TrackMixerEditor-bar--secondaryTrack': !trackInfo.isMainTrack
+                      })}
+                      style={{ width: `${trackInfo.getBarWidth(containerWidth)}px` }}
+                    >
+                      {formatMillisecondsAsDuration(trackInfo.trackDurationInMs, { millisecondsLength: 1 })}
+                    </div>
+                  )}
+                  {!trackInfo.trackDurationInMs && (
+                    <span className="TrackMixerEditor-barPlaceholderText">{t('noTrack')}</span>
+                  )}
+                  <div className="TrackMixerEditor-barOverflow" />
                 </div>
-                )}
-                {!trackInfo.trackDurationInMs && (
-                <span className="TrackMixerEditor-barPlaceholderText">{t('noTrack')}</span>
-                )}
-                <div className="TrackMixerEditor-barOverflow" />
-              </div>
-            ))}
+              ))
+            }
           </DimensionsProvider>
         </div>
       </div>
@@ -132,22 +135,26 @@ function TrackMixerEditor({
         onOk={handleVolumePresetsModalOk}
         onClose={handleVolumePresetsModalClose}
         isOpen={isVolumePresetsModalOpen}
-        />
+      />
     </div>
   );
 }
 
 TrackMixerEditor.propTypes = {
-  tracks: PropTypes.arrayOf(PropTypes.shape({
-    key: PropTypes.string,
-    name: PropTypes.string,
-    sourceUrl: PropTypes.string,
-    playbackRange: PropTypes.arrayOf(PropTypes.number).isRequired
-  })).isRequired,
-  volumePresets: PropTypes.arrayOf(PropTypes.shape({
-    name: PropTypes.string,
-    tracks: PropTypes.arrayOf(PropTypes.number)
-  })).isRequired,
+  tracks: PropTypes.arrayOf(
+    PropTypes.shape({
+      key: PropTypes.string,
+      name: PropTypes.string,
+      sourceUrl: PropTypes.string,
+      playbackRange: PropTypes.arrayOf(PropTypes.number).isRequired
+    })
+  ).isRequired,
+  volumePresets: PropTypes.arrayOf(
+    PropTypes.shape({
+      name: PropTypes.string,
+      tracks: PropTypes.arrayOf(PropTypes.number)
+    })
+  ).isRequired,
   onVolumePresetsChange: PropTypes.func.isRequired,
   selectedVolumePresetIndex: PropTypes.number.isRequired,
   onSelectedVolumePresetIndexChange: PropTypes.func.isRequired

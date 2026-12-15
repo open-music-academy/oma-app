@@ -5,7 +5,12 @@ import { Worker } from 'node:worker_threads';
 
 // Pre-compresses files for express-static-gzip (brotli quality 11 and gzip level 9), in one worker thread per
 // CPU core. Source maps are left out: only developer tools load them, and they took most of the time.
-export async function compressFiles({ sourceDir, minSize = 1024, patterns = '**/*.{js,css,html,svg,json,xml,txt}', override = false }) {
+export async function compressFiles({
+  sourceDir,
+  minSize = 1024,
+  patterns = '**/*.{js,css,html,svg,json,xml,txt}',
+  override = false
+}) {
   const directories = Array.isArray(sourceDir) ? sourceDir : [sourceDir];
   const files = [];
   for (const directory of directories) {
@@ -16,7 +21,17 @@ export async function compressFiles({ sourceDir, minSize = 1024, patterns = '**/
   const workerCount = Math.max(1, Math.min(os.availableParallelism(), files.length));
   console.log(`\nCompressing ${files.length} files with ${workerCount} worker threads`);
 
-  const stats = { processed: 0, skipped: 0, gzipCreated: 0, gzipSkipped: 0, brotliCreated: 0, brotliSkipped: 0, originalSize: 0, gzipSize: 0, brotliSize: 0 };
+  const stats = {
+    processed: 0,
+    skipped: 0,
+    gzipCreated: 0,
+    gzipSkipped: 0,
+    brotliCreated: 0,
+    brotliSkipped: 0,
+    originalSize: 0,
+    gzipSize: 0,
+    brotliSize: 0
+  };
   const record = result => {
     stats.originalSize += result.originalSize;
     if (result.skipped) {
@@ -36,23 +51,29 @@ export async function compressFiles({ sourceDir, minSize = 1024, patterns = '**/
 
   const queue = [...files];
   const workerUrl = new URL('./compression-worker.js', import.meta.url);
-  await Promise.all(Array.from({ length: workerCount }, () => new Promise((resolve, reject) => {
-    const worker = new Worker(workerUrl);
-    const next = () => {
-      const filePath = queue.shift();
-      if (filePath) {
-        worker.postMessage({ filePath, minSize, override });
-      } else {
-        worker.terminate().then(resolve, reject);
-      }
-    };
-    worker.on('message', result => {
-      record(result);
-      next();
-    });
-    worker.on('error', reject);
-    next();
-  })));
+  await Promise.all(
+    Array.from(
+      { length: workerCount },
+      () =>
+        new Promise((resolve, reject) => {
+          const worker = new Worker(workerUrl);
+          const next = () => {
+            const filePath = queue.shift();
+            if (filePath) {
+              worker.postMessage({ filePath, minSize, override });
+            } else {
+              worker.terminate().then(resolve, reject);
+            }
+          };
+          worker.on('message', result => {
+            record(result);
+            next();
+          });
+          worker.on('error', reject);
+          next();
+        })
+    )
+  );
 
   console.log(`Processed: ${stats.processed} files, skipped: ${stats.skipped} files (smaller than ${minSize} bytes)`);
   console.log(`Created: ${stats.gzipCreated} .gz files, ${stats.brotliCreated} .br files`);

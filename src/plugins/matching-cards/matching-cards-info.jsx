@@ -40,10 +40,7 @@ class MatchingCardsInfo {
   getDefaultContent() {
     const size = SIZE.threeByThree;
     const tilePairCount = getTilePairCountBySize(size);
-    const tilePairs = Array.from(
-      { length: tilePairCount },
-      () => [createDefaultTile(), createDefaultTile()]
-    );
+    const tilePairs = Array.from({ length: tilePairCount }, () => [createDefaultTile(), createDefaultTile()]);
 
     return {
       size,
@@ -62,7 +59,10 @@ class MatchingCardsInfo {
     const allowedTilePairs = getTilePairCountBySize(content.size);
 
     const schema = joi.object({
-      size: joi.string().valid(...Object.values(SIZE)).required(),
+      size: joi
+        .string()
+        .valid(...Object.values(SIZE))
+        .required(),
       tilePairs: joi.array().items(tilePairSchema).length(allowedTilePairs).required(),
       width: joi.number().min(0).max(100).required()
     });
@@ -94,29 +94,28 @@ class MatchingCardsInfo {
   }
 
   _redactTileText(text, targetRoomId) {
-    return this.gfm.redactCdnResources(
-      text,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
-    );
+    return this.gfm.redactCdnResources(text, url => (couldAccessUrlFromRoom(url, targetRoomId) ? url : ''));
   }
 
   getCdnResources(content) {
-    const cdnResources = content.tilePairs.map(tilePair => {
-      const pairResources = [
-        ...this.gfm.extractCdnResources(tilePair[0].text),
-        ...this.gfm.extractCdnResources(tilePair[1].text)
-      ];
+    const cdnResources = content.tilePairs
+      .map(tilePair => {
+        const pairResources = [
+          ...this.gfm.extractCdnResources(tilePair[0].text),
+          ...this.gfm.extractCdnResources(tilePair[1].text)
+        ];
 
-      if (isInternalSourceType({ url: tilePair[0].sourceUrl })) {
-        pairResources.push(tilePair[0].sourceUrl);
-      }
+        if (isInternalSourceType({ url: tilePair[0].sourceUrl })) {
+          pairResources.push(tilePair[0].sourceUrl);
+        }
 
-      if (isInternalSourceType({ url: tilePair[1].sourceUrl })) {
-        pairResources.push(tilePair[1].sourceUrl);
-      }
+        if (isInternalSourceType({ url: tilePair[1].sourceUrl })) {
+          pairResources.push(tilePair[1].sourceUrl);
+        }
 
-      return pairResources;
-    }).flat();
+        return pairResources;
+      })
+      .flat();
 
     return [...new Set(cdnResources)].filter(cdnResource => cdnResource);
   }

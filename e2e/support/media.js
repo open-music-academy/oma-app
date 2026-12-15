@@ -9,17 +9,24 @@ export function mediaFile(fileName) {
 }
 
 // Uploads a file of e2e/fixture/media into the media library through the API.
-export async function uploadMediaLibraryItem(client, fileName, { contentType, description, tags, licenses = ['CC0-1.0'] }) {
+export async function uploadMediaLibraryItem(
+  client,
+  fileName,
+  { contentType, description, tags, licenses = ['CC0-1.0'] }
+) {
   const form = new FormData();
   const content = await fs.readFile(mediaFile(fileName));
   form.append('file', new Blob([content], { type: contentType }), fileName);
-  form.append('metadata', JSON.stringify({
-    shortDescription: description,
-    languages: ['en'],
-    allRightsReserved: false,
-    licenses,
-    tags
-  }));
+  form.append(
+    'metadata',
+    JSON.stringify({
+      shortDescription: description,
+      languages: ['en'],
+      allRightsReserved: false,
+      licenses,
+      tags
+    })
+  );
   return client.request('POST', '/api/v1/media-library/items', { body: form });
 }
 

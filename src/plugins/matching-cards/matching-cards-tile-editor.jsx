@@ -11,7 +11,14 @@ import MediaRangeReadonlyInput from '../../components/media-player/media-range-r
 
 const FormItem = Form.Item;
 
-function MatchingCardsTileEditor({ text, sourceUrl, playbackRange, onTextChange, onSourceUrlChange, onPlaybackRangeChange }) {
+function MatchingCardsTileEditor({
+  text,
+  sourceUrl,
+  playbackRange,
+  onTextChange,
+  onSourceUrlChange,
+  onPlaybackRangeChange
+}) {
   const { t } = useTranslation('matchingCards');
 
   const { resourceType } = sourceUrl ? analyzeMediaUrl(sourceUrl) : { resourceType: RESOURCE_TYPE.none };

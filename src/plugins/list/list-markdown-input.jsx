@@ -51,7 +51,12 @@ function MarkdownInput({
     debouncedInputApiRef.current?.flush();
   };
 
-  const renderCount = () => !!maxLength && <div className="u-input-count">{value.length} / {maxLength}</div>;
+  const renderCount = () =>
+    !!maxLength && (
+      <div className="u-input-count">
+        {value.length} / {maxLength}
+      </div>
+    );
 
   const handleUrlSelect = url => {
     setTimeout(() => insertText({ text: `![](${url})`, focus: true }), 500);
@@ -99,13 +104,12 @@ function MarkdownInput({
         minRows={minRows}
         embeddable={embeddable}
         maxLength={maxLength || null}
-        />
+      />
       <div
-        className={classNames(
-          'MarkdownInput-blockHelpContainer List_MarkdownInput-blockHelpContainer',
-          { 'MarkdownInput-blockHelpContainer--embeddable': embeddable }
-        )}
-        >
+        className={classNames('MarkdownInput-blockHelpContainer List_MarkdownInput-blockHelpContainer', {
+          'MarkdownInput-blockHelpContainer--embeddable': embeddable
+        })}
+      >
         {!disableResourceSelector && (
           <MarkdownResourceSelector small={embeddable} disabled={disabled} onUrlSelect={handleUrlSelect} />
         )}
@@ -114,7 +118,7 @@ function MarkdownInput({
     </div>
   );
 
-  const renderInput = () => inline ? renderInlineInput() : renderBlockInput();
+  const renderInput = () => (inline ? renderInlineInput() : renderBlockInput());
 
   const renderPreview = () => (
     <div className="MarkdownInput-previewContainer">
@@ -122,7 +126,7 @@ function MarkdownInput({
         inline={inline}
         renderAnchors={renderAnchors}
         className={classNames('MarkdownInput-preview', { 'MarkdownInput-preview--inline': inline })}
-        >
+      >
         {value}
       </Markdown>
       <Tooltip title={t('common:previewArea')}>

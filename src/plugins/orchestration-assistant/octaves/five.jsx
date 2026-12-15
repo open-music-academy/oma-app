@@ -4,9 +4,8 @@ import { useTranslation } from 'react-i18next';
 import Markdown from '../../../components/markdown.jsx';
 
 export default function Five({ toneName }) {
-
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
-  
+
   const de = `***Das ${toneName[0]}''''' liegt in der fünfgestrichenen Oktave (${toneName[0]}⁵).***
 
 # Die fünfgestrichene Oktave
@@ -22,9 +21,11 @@ In the orchestral sound, the 8th octave is not relevant.
 `;
 
   return (
-    <Markdown className='instrumentDescription' renderAnchors>{t('language') === 'de' ? de : en}</Markdown>
+    <Markdown className="instrumentDescription" renderAnchors>
+      {t('language') === 'de' ? de : en}
+    </Markdown>
   );
-};
+}
 
 Five.propTypes = {
   toneName: PropTypes.string

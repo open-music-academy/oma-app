@@ -23,7 +23,8 @@ function MediaAnalysisDisplay({ content }) {
 
   const [areTextsExpanded, setAreTextsExpanded] = useState(false);
 
-  const { playbackRange, copyrightNotice, chapters, showVideo, aspectRatio, posterImage, width, initialVolume } = content;
+  const { playbackRange, copyrightNotice, chapters, showVideo, aspectRatio, posterImage, width, initialVolume } =
+    content;
 
   const sourceUrl = getAccessibleUrl({ url: content.sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl });
   const canRenderMediaPlayer = !!sourceUrl;
@@ -82,23 +83,26 @@ function MediaAnalysisDisplay({ content }) {
     const title = (
       <div
         key={chapter.key}
-        className={classNames(
-          'MediaAnalysisDisplay-chapterSegment',
-          { 'MediaAnalysisDisplay-chapterSegment--interactive': canRenderMediaPlayer }
-        )}
+        className={classNames('MediaAnalysisDisplay-chapterSegment', {
+          'MediaAnalysisDisplay-chapterSegment--interactive': canRenderMediaPlayer
+        })}
         style={{
           width: `${widthInPercentage}%`,
           backgroundColor: `${chapter.color}`,
           color: `${getContrastColor(chapter.color)}`
         }}
         onClick={canRenderMediaPlayer ? () => handleChapterSegmentClick(index) : null}
-        >
+      >
         {chapter.title}
       </div>
     );
-    return canRenderMediaPlayer
-      ? <Tooltip key={chapter.key} title={t('startPlaybackFromHere')}>{title}</Tooltip>
-      : title;
+    return canRenderMediaPlayer ? (
+      <Tooltip key={chapter.key} title={t('startPlaybackFromHere')}>
+        {title}
+      </Tooltip>
+    ) : (
+      title
+    );
   };
 
   const renderChapterPointerTop = (chapter, index) => {
@@ -108,9 +112,11 @@ function MediaAnalysisDisplay({ content }) {
       <Tooltip key={chapter.key} title={t('chapterPointerTooltip')} placement="bottom">
         <div
           style={{ width: `${widthInPercentage}%` }}
-          className={classNames('MediaAnalysisDisplay-chapterPointerTop', { 'is-visible': index === viewingChapterIndex })}
+          className={classNames('MediaAnalysisDisplay-chapterPointerTop', {
+            'is-visible': index === viewingChapterIndex
+          })}
           onClick={() => setViewingChapterIndex(index)}
-          />
+        />
       </Tooltip>
     );
   };
@@ -122,46 +128,46 @@ function MediaAnalysisDisplay({ content }) {
       <div
         key={chapter.key}
         style={{ width: `${widthInPercentage}%` }}
-        className={classNames('MediaAnalysisDisplay-chapterPointerBottom', { 'is-visible': index === viewingChapterIndex })}
-        />
+        className={classNames('MediaAnalysisDisplay-chapterPointerBottom', {
+          'is-visible': index === viewingChapterIndex
+        })}
+      />
     );
   };
 
   const renderChapters = () => {
     return (
       <div className="MediaAnalysisDisplay-chapters">
-        <div className="MediaAnalysisDisplay-chapterSegments">
-          {chapters.map(renderChapterSegment)}
-        </div>
+        <div className="MediaAnalysisDisplay-chapterSegments">{chapters.map(renderChapterSegment)}</div>
 
         {chapters.some(chapter => chapter.text) && (
           <Fragment>
-            <div className="MediaAnalysisDisplay-chapterPointersTop">
-              {chapters.map(renderChapterPointerTop)}
-            </div>
+            <div className="MediaAnalysisDisplay-chapterPointersTop">{chapters.map(renderChapterPointerTop)}</div>
             <div className="MediaAnalysisDisplay-viewedChapterInfoContainer">
               <div className="MediaAnalysisDisplay-viewedChapterInfoContent">
                 {chapters.map((chapter, index) => (
-                  <div key={chapter.key} className={classNames('MediaAnalysisDisplay-viewedChapterInfo', { 'is-visible': index === viewingChapterIndex })}>
-                    <div className="MediaAnalysisDisplay-viewedChapterInfoTitle">
-                      {chapter.title}
-                    </div>
-                    <Markdown className={classNames('MediaAnalysisDisplay-viewedChapterInfoText', { 'is-expanded': areTextsExpanded })}>
+                  <div
+                    key={chapter.key}
+                    className={classNames('MediaAnalysisDisplay-viewedChapterInfo', {
+                      'is-visible': index === viewingChapterIndex
+                    })}
+                  >
+                    <div className="MediaAnalysisDisplay-viewedChapterInfoTitle">{chapter.title}</div>
+                    <Markdown
+                      className={classNames('MediaAnalysisDisplay-viewedChapterInfoText', {
+                        'is-expanded': areTextsExpanded
+                      })}
+                    >
                       {chapter.text}
                     </Markdown>
                   </div>
                 ))}
               </div>
-              <a
-                onClick={handleChaptersTextsToggleClick}
-                className="MediaAnalysisDisplay-viewedChapterInfoExpand"
-                >
+              <a onClick={handleChaptersTextsToggleClick} className="MediaAnalysisDisplay-viewedChapterInfoExpand">
                 {areTextsExpanded ? t('common:less') : t('common:more')}
               </a>
             </div>
-            <div className="MediaAnalysisDisplay-chapterPointersBottom">
-              {chapters.map(renderChapterPointerBottom)}
-            </div>
+            <div className="MediaAnalysisDisplay-chapterPointersBottom">{chapters.map(renderChapterPointerBottom)}</div>
           </Fragment>
         )}
       </div>
@@ -194,7 +200,7 @@ function MediaAnalysisDisplay({ content }) {
               onPause={handlePause}
               onPlay={handlePlay}
               onPlayingPartIndexChange={handlePlayingPartIndexChange}
-              />
+            />
             <CopyrightNotice value={copyrightNotice} />
           </Fragment>
         )}

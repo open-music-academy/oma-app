@@ -25,7 +25,11 @@ export default class Educandu_2022_07_29_01_use_percentages_in_interactive_media
 
     content.chapters = chapters
       .map((chapter, index) => {
-        chapter.startPosition = this.timecodeToPercentage(chapter.startTimecode, playbackDuration, index / chapters.length);
+        chapter.startPosition = this.timecodeToPercentage(
+          chapter.startTimecode,
+          playbackDuration,
+          index / chapters.length
+        );
         delete chapter.startTimecode;
         return chapter;
       })

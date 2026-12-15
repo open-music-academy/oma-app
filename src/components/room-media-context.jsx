@@ -18,11 +18,7 @@ export function RoomMediaContextProvider({ context, children }) {
   const [roomMediaContext, setRoomMediaContext] = useState(context);
   useEffect(() => setRoomMediaContext(context), [context]);
   const memoizedValue = useMemo(() => ({ roomMediaContext, setRoomMediaContext }), [roomMediaContext]);
-  return (
-    <RoomMediaContextContext.Provider value={memoizedValue}>
-      {children}
-    </RoomMediaContextContext.Provider>
-  );
+  return <RoomMediaContextContext.Provider value={memoizedValue}>{children}</RoomMediaContextContext.Provider>;
 }
 
 RoomMediaContextProvider.propTypes = {

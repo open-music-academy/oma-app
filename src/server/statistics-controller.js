@@ -89,18 +89,14 @@ class StatisticsController {
   }
 
   registerPages(router) {
-    router.get(
-      '/statistics',
-      needsPermission(permissions.VIEW_STATISTICS),
-      (req, res) => this.handleGetStatisticsPage(req, res)
+    router.get('/statistics', needsPermission(permissions.VIEW_STATISTICS), (req, res) =>
+      this.handleGetStatisticsPage(req, res)
     );
   }
 
   registerApi(router) {
-    router.get(
-      '/api/v1/statistics/tags',
-      needsPermission(permissions.VIEW_STATISTICS),
-      (req, res) => this.handleGetTags(req, res)
+    router.get('/api/v1/statistics/tags', needsPermission(permissions.VIEW_STATISTICS), (req, res) =>
+      this.handleGetTags(req, res)
     );
 
     router.get(
@@ -117,10 +113,8 @@ class StatisticsController {
       (req, res) => this.handleGetDocumentRequests(req, res)
     );
 
-    router.get(
-      '/api/v1/statistics/search-requests',
-      needsPermission(permissions.VIEW_STATISTICS),
-      (req, res) => this.handleGetSearchRequests(req, res)
+    router.get('/api/v1/statistics/search-requests', needsPermission(permissions.VIEW_STATISTICS), (req, res) =>
+      this.handleGetSearchRequests(req, res)
     );
 
     router.get(

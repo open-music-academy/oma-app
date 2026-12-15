@@ -1,4 +1,3 @@
-/* eslint-disable max-lines */
 import * as ut from './custom/utils.js';
 import PianoInfo from './piano-info.jsx';
 import { useTranslation } from 'react-i18next';
@@ -19,7 +18,6 @@ import { swapItemsAt, removeItemAt } from '../../utils/array-utils.js';
 import { EXERCISE_TYPES, INTERVAL_NAMES, TRIADS, SEVENTH_CHORDS, INVERSIONS } from './custom/constants.js';
 
 export default function PianoEditor({ content, onContentChanged }) {
-
   const FormItem = Form.Item;
   const RadioGroup = Radio.Group;
   const RadioButton = Radio.Button;
@@ -275,17 +273,21 @@ export default function PianoEditor({ content, onContentChanged }) {
   const handleAbcCodeChanged = (string, testIndex, noteSequenceIndex) => {
     const abcString = string.length !== 0 ? string : 'C';
     const { abcNoteNameSequence, midiNoteNameSequence, midiValueSequence, filteredAbc } = ut.analyseABC(abcString);
-    const newCustomNoteSequences = tests[testIndex].customNoteSequences.map((nS, i) => i === noteSequenceIndex
-      ? {
-        ...nS,
-        abc: abcString,
-        abcNoteNameSequence,
-        midiNoteNameSequence,
-        midiValueSequence,
-        filteredAbc
-      }
-      : nS);
-    const newTests = tests.map((test, i) => i === testIndex ? { ...test, customNoteSequences: newCustomNoteSequences } : test);
+    const newCustomNoteSequences = tests[testIndex].customNoteSequences.map((nS, i) =>
+      i === noteSequenceIndex
+        ? {
+            ...nS,
+            abc: abcString,
+            abcNoteNameSequence,
+            midiNoteNameSequence,
+            midiValueSequence,
+            filteredAbc
+          }
+        : nS
+    );
+    const newTests = tests.map((test, i) =>
+      i === testIndex ? { ...test, customNoteSequences: newCustomNoteSequences } : test
+    );
     abcHasBeenInput.current = true;
     changeContent({ tests: newTests });
   };
@@ -333,9 +335,7 @@ export default function PianoEditor({ content, onContentChanged }) {
   const renderSelectorPiano = () => (
     <div className="Piano-selectorPianoContainer">
       <div className="Piano-selectorPianoWrapper">
-        <div>
-          {t('keyRangeSelectionText')}
-        </div>
+        <div>{t('keyRangeSelectionText')}</div>
         <div className="Piano-selectorPiano">
           {pianoLayout.map((elem, index) => {
             if (elem[0] === 0 && index < pianoLayout.length - 1) {
@@ -346,10 +346,18 @@ export default function PianoEditor({ content, onContentChanged }) {
                   midiValue={elem[1]}
                   index={index}
                   colors={selectorPianoColors}
-                  />
+                />
               );
             }
-            return <KeyWhite updateKeyRangeSelection={updateKeyRangeSelection} key={id.create()} midiValue={elem[1]} index={index} colors={selectorPianoColors} />;
+            return (
+              <KeyWhite
+                updateKeyRangeSelection={updateKeyRangeSelection}
+                key={id.create()}
+                midiValue={elem[1]}
+                index={index}
+                colors={selectorPianoColors}
+              />
+            );
           })}
         </div>
         <div>
@@ -362,7 +370,7 @@ export default function PianoEditor({ content, onContentChanged }) {
   const renderKeyRangeSelector = onClickHandler => (
     <React.Fragment>
       <FormItem label={t('pianoKeyRange')} {...FORM_ITEM_LAYOUT}>
-        <Button onClick={onClickHandler} >. . .</Button>
+        <Button onClick={onClickHandler}>. . .</Button>
       </FormItem>
       {!!canRenderSelectorPiano && renderSelectorPiano()}
     </React.Fragment>
@@ -373,13 +381,12 @@ export default function PianoEditor({ content, onContentChanged }) {
       className="Piano-whiteKeysCheckbox"
       defaultChecked={tests[index].whiteKeysOnly}
       onChange={event => handleWhiteKeysCheckboxStateChanged(event, index)}
-      >
+    >
       {t('whiteKeysOnly')}
     </Checkbox>
   );
 
   const renderNoteRangeSelector = (testIndex, onAfterChangeHandler, noteRange, index) => {
-
     return (
       <FormItem label={t('noteRange')} {...FORM_ITEM_LAYOUT}>
         <Slider
@@ -389,8 +396,17 @@ export default function PianoEditor({ content, onContentChanged }) {
           onAfterChange={event => onAfterChangeHandler(event, testIndex, index)}
           range
           tooltip={{ formatter }}
-          marks={{ 2: t('c1'), 9: t('c2'), 16: t('c3'), 23: t('c4'), 30: t('c5'), 37: t('c6'), 44: t('c7'), 51: t('c8') }}
-          />
+          marks={{
+            2: t('c1'),
+            9: t('c2'),
+            16: t('c3'),
+            23: t('c4'),
+            30: t('c5'),
+            37: t('c6'),
+            44: t('c7'),
+            51: t('c8')
+          }}
+        />
         {ut.isRandomNoteSequenceExercise(tests[testIndex]) && renderWhiteKeysCheckbox(testIndex)}
       </FormItem>
     );
@@ -399,8 +415,12 @@ export default function PianoEditor({ content, onContentChanged }) {
   const renderClefTypeSelector = (testIndex, clef, onChangeHandler, index) => (
     <FormItem label={t('clef')} {...FORM_ITEM_LAYOUT}>
       <RadioGroup value={clef}>
-        <RadioButton value="treble" onChange={event => onChangeHandler(event, testIndex, index)}>{t('trebleClef')}</RadioButton>
-        <RadioButton value="bass" onChange={event => onChangeHandler(event, testIndex, index)}>{t('bassClef')}</RadioButton>
+        <RadioButton value="treble" onChange={event => onChangeHandler(event, testIndex, index)}>
+          {t('trebleClef')}
+        </RadioButton>
+        <RadioButton value="bass" onChange={event => onChangeHandler(event, testIndex, index)}>
+          {t('bassClef')}
+        </RadioButton>
       </RadioGroup>
     </FormItem>
   );
@@ -413,18 +433,21 @@ export default function PianoEditor({ content, onContentChanged }) {
             defaultChecked={checkboxStates.all}
             interval="all"
             onChange={event => handleIntervalCheckboxStateChanged(event, exerciseType, checkboxStates, testIndex)}
-            >{t('all')}
+          >
+            {t('all')}
           </Checkbox>
         </div>
         {INTERVAL_NAMES.map((interval, index) => {
           return (
             <div key={id.create()}>
               <Checkbox
-                defaultChecked={checkboxStates[interval] === true || checkboxStates[interval].minor || checkboxStates[interval].major}
+                defaultChecked={
+                  checkboxStates[interval] === true || checkboxStates[interval].minor || checkboxStates[interval].major
+                }
                 className="Piano-checkbox"
                 interval={interval}
                 onChange={event => handleIntervalCheckboxStateChanged(event, exerciseType, checkboxStates, testIndex)}
-                >
+              >
                 {t(interval)}
               </Checkbox>
               {[1, 2, 6, 7].includes(index) && !tests[testIndex].whiteKeysOnly && (
@@ -433,16 +456,21 @@ export default function PianoEditor({ content, onContentChanged }) {
                     defaultChecked={checkboxStates[interval].minor}
                     interval={interval}
                     intervaltype="minor"
-                    onChange={event => handleIntervalCheckboxStateChanged(event, exerciseType, checkboxStates, testIndex)}
-                    >
+                    onChange={event =>
+                      handleIntervalCheckboxStateChanged(event, exerciseType, checkboxStates, testIndex)
+                    }
+                  >
                     {t('minor')}
                   </Checkbox>
                   <Checkbox
                     defaultChecked={checkboxStates[interval].major}
                     interval={interval}
                     intervaltype="major"
-                    onChange={event => handleIntervalCheckboxStateChanged(event, exerciseType, checkboxStates, testIndex)}
-                    >{t('major')}
+                    onChange={event =>
+                      handleIntervalCheckboxStateChanged(event, exerciseType, checkboxStates, testIndex)
+                    }
+                  >
+                    {t('major')}
                   </Checkbox>
                 </React.Fragment>
               )}
@@ -453,8 +481,10 @@ export default function PianoEditor({ content, onContentChanged }) {
       <FormItem label={t('largeIntervals')} {...FORM_ITEM_LAYOUT}>
         <Checkbox
           defaultChecked={tests[testIndex][`${exerciseType}AllowsLargeIntervals`]}
-          onChange={event => { handleLargeIntervalsCheckboxStateChanged(event, testIndex); }}
-          >
+          onChange={event => {
+            handleLargeIntervalsCheckboxStateChanged(event, testIndex);
+          }}
+        >
           {t('intervalsPlusOctave')}
         </Checkbox>
       </FormItem>
@@ -463,13 +493,13 @@ export default function PianoEditor({ content, onContentChanged }) {
           <Checkbox
             defaultChecked={tests[testIndex].directionCheckboxStates.up}
             onChange={event => handleDirectionCheckboxStateChanged(event, 'up', testIndex)}
-            >
+          >
             {t('upwards')}
           </Checkbox>
           <Checkbox
             defaultChecked={tests[testIndex].directionCheckboxStates.down}
             onChange={event => handleDirectionCheckboxStateChanged(event, 'down', testIndex)}
-            >
+          >
             {t('downwards')}
           </Checkbox>
         </FormItem>
@@ -484,7 +514,7 @@ export default function PianoEditor({ content, onContentChanged }) {
           key={id.create()}
           defaultChecked={tests[index].allChordOptions}
           onChange={event => handleAllChordOptionsStateChanged(event, index)}
-          >
+        >
           {t('all')}
         </Checkbox>
       </FormItem>
@@ -495,7 +525,7 @@ export default function PianoEditor({ content, onContentChanged }) {
               key={id.create()}
               defaultChecked={tests[index].triadCheckboxStates[triad]}
               onChange={event => handleTriadCheckboxStateChanged(event, index, triad)}
-              >
+            >
               {t(triad)}
             </Checkbox>
           ))}
@@ -507,7 +537,7 @@ export default function PianoEditor({ content, onContentChanged }) {
             <Checkbox
               defaultChecked={tests[index].seventhChordCheckboxStates[chord]}
               onChange={event => handleSeventhChordCheckboxStateChanged(event, index, chord)}
-              >
+            >
               {t(chord)}
             </Checkbox>
           </div>
@@ -520,7 +550,7 @@ export default function PianoEditor({ content, onContentChanged }) {
               key={id.create()}
               defaultChecked={tests[index].inversionCheckboxStates[inversion]}
               onChange={event => handleInversionCheckboxStateChanged(event, index, inversion)}
-              >
+            >
               {t(inversion)}
             </Checkbox>
           ))}
@@ -529,8 +559,10 @@ export default function PianoEditor({ content, onContentChanged }) {
       <FormItem label={t('largeIntervals')} {...FORM_ITEM_LAYOUT}>
         <Checkbox
           defaultChecked={tests[index][`${tests[index].exerciseType}AllowsLargeIntervals`]}
-          onChange={event => { handleLargeIntervalsCheckboxStateChanged(event, index); }}
-          >
+          onChange={event => {
+            handleLargeIntervalsCheckboxStateChanged(event, index);
+          }}
+        >
           {t('allowLargeIntervals')}
         </Checkbox>
       </FormItem>
@@ -540,8 +572,12 @@ export default function PianoEditor({ content, onContentChanged }) {
   const renderNoteSequenceTypeSelector = index => (
     <FormItem label={t('type')} {...FORM_ITEM_LAYOUT}>
       <RadioGroup value={tests[index].isCustomNoteSequence}>
-        <RadioButton value={false} onChange={event => handleNoteSequenceTypeChanged(event, index)}>{t('random')}</RadioButton>
-        <RadioButton value onChange={event => handleNoteSequenceTypeChanged(event, index)}>{t('predefined')}</RadioButton>
+        <RadioButton value={false} onChange={event => handleNoteSequenceTypeChanged(event, index)}>
+          {t('random')}
+        </RadioButton>
+        <RadioButton value onChange={event => handleNoteSequenceTypeChanged(event, index)}>
+          {t('predefined')}
+        </RadioButton>
       </RadioGroup>
     </FormItem>
   );
@@ -556,15 +592,20 @@ export default function PianoEditor({ content, onContentChanged }) {
         onMoveUp={() => handleMoveNoteSequenceUp(testIndex, index)}
         onMoveDown={() => handleMoveNoteSequenceDown(testIndex, index)}
         onDelete={() => handleDeleteNoteSequence(testIndex, index)}
-        >
-        {renderNoteRangeSelector(testIndex, handleCustomNoteSequenceNoteRangeChanged, tests[testIndex].customNoteSequences[index].noteRange, index)}
+      >
+        {renderNoteRangeSelector(
+          testIndex,
+          handleCustomNoteSequenceNoteRangeChanged,
+          tests[testIndex].customNoteSequences[index].noteRange,
+          index
+        )}
         {renderClefTypeSelector(testIndex, noteSequence.clef, handleCustomNoteSequenceClefTypeChanged, index)}
         <AbcEditorItem
           noteSequence={noteSequence}
           testIndex={testIndex}
           index={index}
           handleAbcCodeChanged={handleAbcCodeChanged}
-          />
+        />
       </ItemPanel>
     ));
   };
@@ -581,23 +622,23 @@ export default function PianoEditor({ content, onContentChanged }) {
               onAfterChange={event => handleNumberOfNotesValueChanged(event, index)}
               dots
               marks={{ 3: '3', 4: '4', 5: '5', 6: '6', 7: '7', 8: '8', 9: '9', 10: '10' }}
-              />
+            />
           </FormItem>
         )}
-        {!tests[index].isCustomNoteSequence && renderIntervalSelector(tests[index].noteSequenceCheckboxStates, EXERCISE_TYPES.noteSequence, index)}
+        {!tests[index].isCustomNoteSequence
+          && renderIntervalSelector(tests[index].noteSequenceCheckboxStates, EXERCISE_TYPES.noteSequence, index)}
         {!!tests[index].isCustomNoteSequence && renderCustomNoteSequencePanels(index)}
-        {!!tests[index].isCustomNoteSequence
-          && (
-            <Button type="primary" icon={<PlusOutlined />} onClick={() => handleAddCustomNoteSequenceButtonClick(index)}>
-              {t('addCustomNoteSequence')}
-            </Button>
-          )}
+        {!!tests[index].isCustomNoteSequence && (
+          <Button type="primary" icon={<PlusOutlined />} onClick={() => handleAddCustomNoteSequenceButtonClick(index)}>
+            {t('addCustomNoteSequence')}
+          </Button>
+        )}
       </React.Fragment>
     );
   };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: carried over from an eslint-disable comment
   useEffect(() => {
-
     if (!content.colors) {
       return;
     }
@@ -606,8 +647,6 @@ export default function PianoEditor({ content, onContentChanged }) {
     delete newContent.colors;
 
     onContentChanged({ ...newContent });
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -620,34 +659,33 @@ export default function PianoEditor({ content, onContentChanged }) {
           <UrlInput value={sourceUrl} onChange={handleSourceUrlChange} />
         </FormItem>
         <Divider plain>{t('earTraining')}</Divider>
-        {
-          tests.map((test, index) => (
-            <ItemPanel
-              index={index}
-              key={id.create()}
-              // Make it possible to delete first test
-              itemsCount={tests.length + 1}
-              header={t('testNumber', { number: index + 1 })}
-              onMoveUp={handleMoveTestUp}
-              onMoveDown={handleMoveTestDown}
-              onDelete={handleDeleteTest}
-              >
-              <FormItem label={t('exerciseType')} {...FORM_ITEM_LAYOUT}>
-                <RadioGroup onChange={event => handleExerciseTypeValueChanged(event, index)} value={test.exerciseType}>
-                  <RadioButton value={EXERCISE_TYPES.interval}>{t('interval')}</RadioButton>
-                  <RadioButton value={EXERCISE_TYPES.chord}>{t('chord')}</RadioButton>
-                  <RadioButton value={EXERCISE_TYPES.noteSequence}>{t('noteSequence')}</RadioButton>
-                </RadioGroup>
-              </FormItem>
-              {ut.isNoteSequenceExercise(test) && renderNoteSequenceTypeSelector(index)}
-              {ut.isRandomNoteSequenceExercise(test) && renderClefTypeSelector(index, test.clef, handleClefTypeChanged)}
-              {(ut.isIntervalOrChordExercise(test) || ut.isRandomNoteSequenceExercise(test)) && renderNoteRangeSelector(index, handleNoteRangeChanged, test[`${test.exerciseType}NoteRange`])}
-              {ut.isIntervalExercise(test) && renderIntervalSelector(test.intervalCheckboxStates, 'interval', index)}
-              {ut.isChordExercise(test) && renderChordSelector(index)}
-              {ut.isNoteSequenceExercise(test) && renderNoteSequenceSelector(test.numberOfNotes, index)}
-            </ItemPanel>
-          ))
-        }
+        {tests.map((test, index) => (
+          <ItemPanel
+            index={index}
+            key={id.create()}
+            // Make it possible to delete first test
+            itemsCount={tests.length + 1}
+            header={t('testNumber', { number: index + 1 })}
+            onMoveUp={handleMoveTestUp}
+            onMoveDown={handleMoveTestDown}
+            onDelete={handleDeleteTest}
+          >
+            <FormItem label={t('exerciseType')} {...FORM_ITEM_LAYOUT}>
+              <RadioGroup onChange={event => handleExerciseTypeValueChanged(event, index)} value={test.exerciseType}>
+                <RadioButton value={EXERCISE_TYPES.interval}>{t('interval')}</RadioButton>
+                <RadioButton value={EXERCISE_TYPES.chord}>{t('chord')}</RadioButton>
+                <RadioButton value={EXERCISE_TYPES.noteSequence}>{t('noteSequence')}</RadioButton>
+              </RadioGroup>
+            </FormItem>
+            {ut.isNoteSequenceExercise(test) && renderNoteSequenceTypeSelector(index)}
+            {ut.isRandomNoteSequenceExercise(test) && renderClefTypeSelector(index, test.clef, handleClefTypeChanged)}
+            {(ut.isIntervalOrChordExercise(test) || ut.isRandomNoteSequenceExercise(test))
+              && renderNoteRangeSelector(index, handleNoteRangeChanged, test[`${test.exerciseType}NoteRange`])}
+            {ut.isIntervalExercise(test) && renderIntervalSelector(test.intervalCheckboxStates, 'interval', index)}
+            {ut.isChordExercise(test) && renderChordSelector(index)}
+            {ut.isNoteSequenceExercise(test) && renderNoteSequenceSelector(test.numberOfNotes, index)}
+          </ItemPanel>
+        ))}
       </Form>
 
       <Button type="primary" icon={<PlusOutlined />} onClick={handleAddTestButtonClick}>

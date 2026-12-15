@@ -59,7 +59,7 @@ export async function extractPeaks(audioFile, audioContext, length) {
       const channelData = buffer.getChannelData(channelIndex);
       const samplesPerSlot = Math.ceil(channelData.length / length);
       for (let sampleIndex = 0; sampleIndex < samplesPerSlot; sampleIndex += 1) {
-        maxPeak = Math.max(maxPeak, channelData[(slotIndex * samplesPerSlot) + sampleIndex]);
+        maxPeak = Math.max(maxPeak, channelData[slotIndex * samplesPerSlot + sampleIndex]);
       }
     }
     return maxPeak;

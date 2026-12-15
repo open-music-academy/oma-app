@@ -2,18 +2,12 @@ import { createQueryParser } from './sorting-hooks.js';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 describe('sorting-hooks', () => {
-
   describe('createQueryParser', () => {
-
     describe('with simple sorter names', () => {
       let parser;
 
       beforeEach(() => {
-        const sorters = [
-          { name: 'tag' },
-          { name: 'createdOn' },
-          { name: 'createdBy' }
-        ];
+        const sorters = [{ name: 'tag' }, { name: 'createdOn' }, { name: 'createdBy' }];
         parser = createQueryParser(sorters);
       });
 
@@ -24,17 +18,27 @@ describe('sorting-hooks', () => {
 
       it('should parse multiple name-direction pairs', () => {
         const result = parser('tag~asc~createdOn~desc~createdBy~desc');
-        expect(result).toEqual([['tag', 'asc'], ['createdOn', 'desc'], ['createdBy', 'desc']]);
+        expect(result).toEqual([
+          ['tag', 'asc'],
+          ['createdOn', 'desc'],
+          ['createdBy', 'desc']
+        ]);
       });
 
       it('should parse with all ascending directions', () => {
         const result = parser('tag~asc~createdOn~asc');
-        expect(result).toEqual([['tag', 'asc'], ['createdOn', 'asc']]);
+        expect(result).toEqual([
+          ['tag', 'asc'],
+          ['createdOn', 'asc']
+        ]);
       });
 
       it('should parse with all descending directions', () => {
         const result = parser('tag~desc~createdOn~desc');
-        expect(result).toEqual([['tag', 'desc'], ['createdOn', 'desc']]);
+        expect(result).toEqual([
+          ['tag', 'desc'],
+          ['createdOn', 'desc']
+        ]);
       });
 
       it('should return null for empty string', () => {
@@ -48,7 +52,6 @@ describe('sorting-hooks', () => {
       });
 
       it('should return null for undefined input', () => {
-        // eslint-disable-next-line no-undefined
         const result = parser(undefined);
         expect(result).toBeNull();
       });
@@ -155,23 +158,26 @@ describe('sorting-hooks', () => {
 
       it('should parse multiple sorter names with special characters', () => {
         const result = parser('tag.name~asc~count+1~desc~range[0]~asc');
-        expect(result).toEqual([['tag.name', 'asc'], ['count+1', 'desc'], ['range[0]', 'asc']]);
+        expect(result).toEqual([
+          ['tag.name', 'asc'],
+          ['count+1', 'desc'],
+          ['range[0]', 'asc']
+        ]);
       });
     });
 
     describe('with edge cases', () => {
       it('should handle sorter names that are substrings of each other', () => {
-        const sorters = [
-          { name: 'tag' },
-          { name: 'tagName' },
-          { name: 'tagNameLong' }
-        ];
+        const sorters = [{ name: 'tag' }, { name: 'tagName' }, { name: 'tagNameLong' }];
         const parser = createQueryParser(sorters);
 
         expect(parser('tag~asc')).toEqual([['tag', 'asc']]);
         expect(parser('tagName~asc')).toEqual([['tagName', 'asc']]);
         expect(parser('tagNameLong~asc')).toEqual([['tagNameLong', 'asc']]);
-        expect(parser('tag~asc~tagName~desc')).toEqual([['tag', 'asc'], ['tagName', 'desc']]);
+        expect(parser('tag~asc~tagName~desc')).toEqual([
+          ['tag', 'asc'],
+          ['tagName', 'desc']
+        ]);
       });
 
       it('should return null for empty sorters array', () => {
@@ -190,11 +196,7 @@ describe('sorting-hooks', () => {
       });
 
       it('should handle very long query strings', () => {
-        const sorters = [
-          { name: 'a' },
-          { name: 'b' },
-          { name: 'c' }
-        ];
+        const sorters = [{ name: 'a' }, { name: 'b' }, { name: 'c' }];
         const parser = createQueryParser(sorters);
 
         const result = parser('a~asc~b~desc~c~asc~a~desc~b~asc');
@@ -217,7 +219,5 @@ describe('sorting-hooks', () => {
         expect(parser('tag~asc ')).toEqual([['tag', 'asc']]);
       });
     });
-
   });
-
 });

@@ -97,7 +97,13 @@ function collectRoomMembershipReasonsAfterDocumentInputEvent({ reasons, room, no
   }
 }
 
-function determineNotificationReasonsForDocumentRevisionCreatedEvent({ event, documentRevision, document, room, notifiedUser }) {
+function determineNotificationReasonsForDocumentRevisionCreatedEvent({
+  event,
+  documentRevision,
+  document,
+  room,
+  notifiedUser
+}) {
   if (!shouldProcessEvent({ event, documentRevision, document, room, notifiedUser })) {
     return [];
   }
@@ -105,7 +111,13 @@ function determineNotificationReasonsForDocumentRevisionCreatedEvent({ event, do
   const reasons = new Set();
 
   collectRoomMembershipReasonsAfterDocumentEvent({ reasons, room, notifiedUser });
-  collectFavoriteReasonsAfterDocumentEvent({ reasons, event, documentId: document._id, roomId: room?._id || null, notifiedUser });
+  collectFavoriteReasonsAfterDocumentEvent({
+    reasons,
+    event,
+    documentId: document._id,
+    roomId: room?._id || null,
+    notifiedUser
+  });
 
   return [...reasons];
 }
@@ -118,7 +130,13 @@ function determineNotificationReasonsForDocumentCommentCreatedEvent({ event, doc
   const reasons = new Set();
 
   collectRoomMembershipReasonsAfterDocumentEvent({ reasons, room, notifiedUser });
-  collectFavoriteReasonsAfterDocumentEvent({ reasons, event, documentId: document._id, roomId: room?._id || null, notifiedUser });
+  collectFavoriteReasonsAfterDocumentEvent({
+    reasons,
+    event,
+    documentId: document._id,
+    roomId: room?._id || null,
+    notifiedUser
+  });
 
   return [...reasons];
 }
@@ -136,7 +154,13 @@ function determineNotificationReasonsForRoomMessageCreatedEvent({ event, room, n
   return [...reasons];
 }
 
-function determineNotificationReasonsForDocumentInputCreatedEvent({ event, documentInput, document, room, notifiedUser }) {
+function determineNotificationReasonsForDocumentInputCreatedEvent({
+  event,
+  documentInput,
+  document,
+  room,
+  notifiedUser
+}) {
   if (!shouldProcessEvent({ event, documentInput, document, room, notifiedUser })) {
     return [];
   }
@@ -148,7 +172,13 @@ function determineNotificationReasonsForDocumentInputCreatedEvent({ event, docum
   return [...reasons];
 }
 
-function determineNotificationReasonsForDocumentInputCommentCreatedEvent({ event, documentInput, document, room, notifiedUser }) {
+function determineNotificationReasonsForDocumentInputCommentCreatedEvent({
+  event,
+  documentInput,
+  document,
+  room,
+  notifiedUser
+}) {
   if (!shouldProcessEvent({ event, documentInput, document, room, notifiedUser })) {
     return [];
   }
@@ -167,7 +197,9 @@ function _createGroupKey(notification) {
     case EVENT_TYPE.documentCommentCreated:
       return [notification.eventType, notification.eventParams.documentId].join('|');
     case EVENT_TYPE.roomMessageCreated:
-      return [notification.eventType, notification.eventParams.roomId, notification.eventParams.roomMessageKey].join('|');
+      return [notification.eventType, notification.eventParams.roomId, notification.eventParams.roomMessageKey].join(
+        '|'
+      );
     case EVENT_TYPE.documentInputCreated:
       return [notification.eventType, notification.eventParams.documentInputId].join('|');
     case EVENT_TYPE.documentInputCommentCreated:

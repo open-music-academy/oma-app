@@ -4,7 +4,8 @@ export default class Educandu_2023_03_15_01_delete_orphaned_comments {
   }
 
   async up() {
-    const orphanedComments = await this.db.collection('comments')
+    const orphanedComments = await this.db
+      .collection('comments')
       .aggregate([
         { $lookup: { from: 'documents', localField: 'documentId', foreignField: '_id', as: 'documents' } },
         { $match: { documents: { $size: 0 } } },

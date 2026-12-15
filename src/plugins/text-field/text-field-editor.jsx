@@ -48,10 +48,7 @@ export default function TextFieldEditor({ content, onContentChanged }) {
         <FormItem label={t('common:label')} {...FORM_ITEM_LAYOUT}>
           <MarkdownInput inline value={label} onChange={handleLabelChange} />
         </FormItem>
-        <FormItem
-          label={<Info tooltip={t('maxLengthInfo')}>{t('maxLength')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <FormItem label={<Info tooltip={t('maxLengthInfo')}>{t('maxLength')}</Info>} {...FORM_ITEM_LAYOUT}>
           <InputNumber
             min={0}
             max={Number.MAX_SAFE_INTEGER}
@@ -59,12 +56,9 @@ export default function TextFieldEditor({ content, onContentChanged }) {
             precision={0}
             value={maxLength}
             onChange={handleMaxLengthChange}
-            />
+          />
         </FormItem>
-        <FormItem
-          label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </FormItem>
       </Form>

@@ -78,7 +78,10 @@ function EarTrainingDisplay({ content }) {
   const renderSoundPlayer = () => {
     if (currentTest.soundMode === SOUND_MODE.source) {
       const url = getAccessibleUrl({ url: currentTest.sourceSound.sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl });
-      const allowDownload = isInternalSourceType({ url: currentTest.sourceSound.sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl });
+      const allowDownload = isInternalSourceType({
+        url: currentTest.sourceSound.sourceUrl,
+        cdnRootUrl: clientConfig.cdnRootUrl
+      });
 
       return (
         <div className="EarTrainingDisplay-soundPlayer">
@@ -92,7 +95,7 @@ function EarTrainingDisplay({ content }) {
               playbackRange={currentTest.sourceSound.playbackRange}
               screenMode={MEDIA_SCREEN_MODE.none}
               sourceUrl={url}
-              />
+            />
           )}
           <CopyrightNotice value={currentTest.sourceSound.copyrightNotice} />
         </div>
@@ -106,7 +109,10 @@ function EarTrainingDisplay({ content }) {
     );
   };
 
-  const testCards = tests.map((test, index) => ({ label: (index + 1).toString(), tooltip: t('testNumber', { number: index + 1 }) }));
+  const testCards = tests.map((test, index) => ({
+    label: (index + 1).toString(),
+    tooltip: t('testNumber', { number: index + 1 })
+  }));
 
   return (
     <div className="EarTrainingDisplay fa5">
@@ -124,15 +130,21 @@ function EarTrainingDisplay({ content }) {
                       'EarTrainingDisplay-image': true,
                       'EarTrainingDisplay-image--visible': isCurrentTestAnswerVisible
                     })}
-                    src={getAccessibleUrl({ url: currentTest.answerImage.sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl })}
-                    />
+                    src={getAccessibleUrl({
+                      url: currentTest.answerImage.sourceUrl,
+                      cdnRootUrl: clientConfig.cdnRootUrl
+                    })}
+                  />
                   <img
                     className={classNames({
                       'EarTrainingDisplay-image': true,
                       'EarTrainingDisplay-image--visible': !isCurrentTestAnswerVisible
                     })}
-                    src={getAccessibleUrl({ url: currentTest.questionImage.sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl })}
-                    />
+                    src={getAccessibleUrl({
+                      url: currentTest.questionImage.sourceUrl,
+                      cdnRootUrl: clientConfig.cdnRootUrl
+                    })}
+                  />
                 </div>
                 <CopyrightNotice
                   value={
@@ -140,28 +152,35 @@ function EarTrainingDisplay({ content }) {
                       ? currentTest.answerImage.copyrightNotice
                       : currentTest.questionImage.copyrightNotice
                   }
-                  />
+                />
               </Fragment>
             )}
             {currentTest.testMode === TEST_MODE.abcCode && (
               <div className="EarTrainingDisplay-testAbcWrapper">
-                <div className={classNames('EarTrainingDisplay-testAbc',  { 'is-visible': !isCurrentTestAnswerVisible })}>
-                  <AbcNotation
-                    abcCode={currentTest.questionAbcCode}
-                    />
+                <div
+                  className={classNames('EarTrainingDisplay-testAbc', { 'is-visible': !isCurrentTestAnswerVisible })}
+                >
+                  <AbcNotation abcCode={currentTest.questionAbcCode} />
                 </div>
-                <div className={classNames('EarTrainingDisplay-testAbc',  { 'is-visible': !!isCurrentTestAnswerVisible })}>
-                  <AbcNotation
-                    abcCode={currentTest.answerAbcCode}
-                    onRender={setRenderResultForAnswer}
-                    />
+                <div
+                  className={classNames('EarTrainingDisplay-testAbc', { 'is-visible': !!isCurrentTestAnswerVisible })}
+                >
+                  <AbcNotation abcCode={currentTest.answerAbcCode} onRender={setRenderResultForAnswer} />
                 </div>
               </div>
             )}
             {renderSoundPlayer()}
-            <RadioGroup className="EarTrainingDisplay-radioGroup" value={isCurrentTestAnswerVisible} onChange={handleAnswerVisibilityChange}>
-              <RadioButton className="EarTrainingDisplay-radioButton" value={false}>{t('common:question')}</RadioButton>
-              <RadioButton className="EarTrainingDisplay-radioButton" value>{t('common:answer')}</RadioButton>
+            <RadioGroup
+              className="EarTrainingDisplay-radioGroup"
+              value={isCurrentTestAnswerVisible}
+              onChange={handleAnswerVisibilityChange}
+            >
+              <RadioButton className="EarTrainingDisplay-radioButton" value={false}>
+                {t('common:question')}
+              </RadioButton>
+              <RadioButton className="EarTrainingDisplay-radioButton" value>
+                {t('common:answer')}
+              </RadioButton>
             </RadioGroup>
           </div>
         )}
@@ -174,11 +193,11 @@ function EarTrainingDisplay({ content }) {
                 selectedCardIndex={currentTestIndex}
                 visitedCardIndices={viewedTestIndices}
                 treatSelectedCardAsVisited
-                />
+              />
               {content.testsOrder === TESTS_ORDER.random && (
-              <Tooltip title={t('common:randomizedTests')}>
-                <SwapOutlined className="EarTrainingDisplay-randomTestsIcon" />
-              </Tooltip>
+                <Tooltip title={t('common:randomizedTests')}>
+                  <SwapOutlined className="EarTrainingDisplay-randomTestsIcon" />
+                </Tooltip>
               )}
             </div>
             <IterationPanel
@@ -187,7 +206,7 @@ function EarTrainingDisplay({ content }) {
               onNextClick={handleNextTestClick}
               onPreviousClick={handlePreviousTestClick}
               onResetClick={handleResetTestsClick}
-              />
+            />
           </div>
         )}
       </div>

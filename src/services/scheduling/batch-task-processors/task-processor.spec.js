@@ -9,7 +9,6 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from
 import { destroyTestEnvironment, pruneTestEnvironment, setupTestEnvironment } from '../../../test-helper.js';
 
 describe('task-processor', () => {
-
   const now = new Date();
   const sandbox = createSandbox();
 
@@ -261,7 +260,11 @@ describe('task-processor', () => {
         tick1 = new Date(sandbox.clock.tick(1000));
         tick2 = new Date(sandbox.clock.tick(1000));
         tick3 = new Date(sandbox.clock.tick(1000));
-        expectedErrors = [new Error('Processing failure 1'), new Error('Processing failure 2'), new Error('Processing failure 3')];
+        expectedErrors = [
+          new Error('Processing failure 1'),
+          new Error('Processing failure 2'),
+          new Error('Processing failure 3')
+        ];
 
         nextTask = {
           _id: taskId,

@@ -1,6 +1,6 @@
 import colors from '../colors.js';
 
-const tuba = { 
+const tuba = {
   id: 'oap-default-tuba',
   name: 'tuba',
   begin: 2,

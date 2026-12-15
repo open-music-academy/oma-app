@@ -88,12 +88,14 @@ describe('document-controller', () => {
         protected: false
       }
     };
-    documentCategories = [{
-      _id: uniqueId.create(),
-      name: 'Worth reading',
-      iconUrl: 'cdn://some-place/some-icon.svg',
-      description: 'Lorem ipsum'
-    }];
+    documentCategories = [
+      {
+        _id: uniqueId.create(),
+        name: 'Worth reading',
+        iconUrl: 'cdn://some-place/some-icon.svg',
+        description: 'Lorem ipsum'
+      }
+    ];
     documentRating = {
       _id: null,
       documentId: doc._id,
@@ -149,21 +151,24 @@ describe('document-controller', () => {
     });
 
     describe('when the document slug is different than the URL slug', () => {
-      beforeEach(() => new Promise((resolve, reject) => {
-        req = {
-          user,
-          params: { 0: '/other-slug', documentId: doc._id },
-          query: { view: 'edit', templateDocumentId: uniqueId.create() }
-        };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            req = {
+              user,
+              params: { 0: '/other-slug', documentId: doc._id },
+              query: { view: 'edit', templateDocumentId: uniqueId.create() }
+            };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        doc.slug = 'doc-slug';
+            doc.slug = 'doc-slug';
 
-        documentService.getDocumentById.withArgs(doc._id).resolves(doc);
+            documentService.getDocumentById.withArgs(doc._id).resolves(doc);
 
-        sut.handleGetDocPage(req, res).catch(reject);
-      }));
+            sut.handleGetDocPage(req, res).catch(reject);
+          })
+      );
 
       it('should not call documentRequestService.tryRegisterDocumentReadRequest', () => {
         assert.notCalled(documentRequestService.tryRegisterDocumentReadRequest);
@@ -171,8 +176,9 @@ describe('document-controller', () => {
 
       it('should redirect to the correct document url', () => {
         expect(res.statusCode).toBe(301);
-        expect(res._getRedirectUrl())
-          .toBe(`/docs/${doc._id}/${doc.slug}?view=${req.query.view}&templateDocumentId=${req.query.templateDocumentId}`);
+        expect(res._getRedirectUrl()).toBe(
+          `/docs/${doc._id}/${doc.slug}?view=${req.query.view}&templateDocumentId=${req.query.templateDocumentId}`
+        );
       });
     });
 
@@ -198,24 +204,27 @@ describe('document-controller', () => {
     });
 
     describe('when the template document exists but the document already contains sections', () => {
-      beforeEach(() => new Promise((resolve, reject) => {
-        templateDocument = { _id: uniqueId.create(), roomId: null };
-        req = {
-          user,
-          params: { 0: '/doc-slug', documentId: doc._id },
-          query: { templateDocumentId: templateDocument._id }
-        };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            templateDocument = { _id: uniqueId.create(), roomId: null };
+            req = {
+              user,
+              params: { 0: '/doc-slug', documentId: doc._id },
+              query: { templateDocumentId: templateDocument._id }
+            };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        doc.slug = 'doc-slug';
-        doc.sections = [{}];
+            doc.slug = 'doc-slug';
+            doc.sections = [{}];
 
-        documentService.getDocumentById.withArgs(doc._id).resolves(doc);
-        documentService.getDocumentById.withArgs(templateDocument._id).resolves(templateDocument);
+            documentService.getDocumentById.withArgs(doc._id).resolves(doc);
+            documentService.getDocumentById.withArgs(templateDocument._id).resolves(templateDocument);
 
-        sut.handleGetDocPage(req, res).catch(reject);
-      }));
+            sut.handleGetDocPage(req, res).catch(reject);
+          })
+      );
 
       it('should not call documentRequestService.tryRegisterDocumentReadRequest', () => {
         assert.notCalled(documentRequestService.tryRegisterDocumentReadRequest);
@@ -227,7 +236,7 @@ describe('document-controller', () => {
       });
     });
 
-    describe('when the view query param is not \'edit\'', () => {
+    describe("when the view query param is not 'edit'", () => {
       beforeEach(() => {
         templateDocument = { _id: uniqueId.create(), roomId: null };
         req = {
@@ -280,7 +289,14 @@ describe('document-controller', () => {
       });
 
       it('should call pageRenderer.sendPage', () => {
-        assert.calledWith(pageRenderer.sendPage, req, res, 'document', { doc: mappedDocument, documentCategories, documentRating, room: null, templateSections, roomMediaContext });
+        assert.calledWith(pageRenderer.sendPage, req, res, 'document', {
+          doc: mappedDocument,
+          documentCategories,
+          documentRating,
+          room: null,
+          templateSections,
+          roomMediaContext
+        });
       });
     });
 
@@ -417,7 +433,14 @@ describe('document-controller', () => {
       });
 
       it('should call pageRenderer.sendPage', () => {
-        assert.calledWith(pageRenderer.sendPage, req, res, 'document', { doc: mappedDocument, documentCategories, documentRating, room: null, templateSections, roomMediaContext: null });
+        assert.calledWith(pageRenderer.sendPage, req, res, 'document', {
+          doc: mappedDocument,
+          documentCategories,
+          documentRating,
+          room: null,
+          templateSections,
+          roomMediaContext: null
+        });
       });
     });
 
@@ -468,7 +491,14 @@ describe('document-controller', () => {
       });
 
       it('should call pageRenderer.sendPage', () => {
-        assert.calledWith(pageRenderer.sendPage, req, res, 'document', { doc: mappedDocument, documentCategories, documentRating, room: null, templateSections, roomMediaContext: null });
+        assert.calledWith(pageRenderer.sendPage, req, res, 'document', {
+          doc: mappedDocument,
+          documentCategories,
+          documentRating,
+          room: null,
+          templateSections,
+          roomMediaContext: null
+        });
       });
     });
 
@@ -661,7 +691,14 @@ describe('document-controller', () => {
       });
 
       it('should call pageRenderer.sendPage', () => {
-        assert.calledWith(pageRenderer.sendPage, req, res, 'document', { doc: mappedDocument, documentCategories: [], documentRating: null, room: mappedRoom, templateSections, roomMediaContext });
+        assert.calledWith(pageRenderer.sendPage, req, res, 'document', {
+          doc: mappedDocument,
+          documentCategories: [],
+          documentRating: null,
+          room: mappedRoom,
+          templateSections,
+          roomMediaContext
+        });
       });
     });
 
@@ -720,7 +757,14 @@ describe('document-controller', () => {
       });
 
       it('should call pageRenderer.sendPage', () => {
-        assert.calledWith(pageRenderer.sendPage, req, res, 'document', { doc: mappedDocument, documentCategories: [], documentRating: null, room: mappedRoom, templateSections, roomMediaContext });
+        assert.calledWith(pageRenderer.sendPage, req, res, 'document', {
+          doc: mappedDocument,
+          documentCategories: [],
+          documentRating: null,
+          room: mappedRoom,
+          templateSections,
+          roomMediaContext
+        });
       });
     });
 
@@ -779,11 +823,18 @@ describe('document-controller', () => {
       });
 
       it('should call pageRenderer.sendPage', () => {
-        assert.calledWith(pageRenderer.sendPage, req, res, 'document', { doc: mappedDocument, documentCategories: [], documentRating: null, room: mappedRoom, templateSections, roomMediaContext });
+        assert.calledWith(pageRenderer.sendPage, req, res, 'document', {
+          doc: mappedDocument,
+          documentCategories: [],
+          documentRating: null,
+          room: mappedRoom,
+          templateSections,
+          roomMediaContext
+        });
       });
     });
 
-    describe('when the view query param is \'edit\'', () => {
+    describe("when the view query param is 'edit'", () => {
       let documentRevision;
 
       beforeEach(() => {
@@ -836,30 +887,40 @@ describe('document-controller', () => {
       });
 
       it('should call pageRenderer.sendPage', () => {
-        assert.calledWith(pageRenderer.sendPage, req, res, 'document', { doc: mappedDocument, documentCategories, documentRating, room: null, templateSections, roomMediaContext: null });
+        assert.calledWith(pageRenderer.sendPage, req, res, 'document', {
+          doc: mappedDocument,
+          documentCategories,
+          documentRating,
+          room: null,
+          templateSections,
+          roomMediaContext: null
+        });
       });
     });
 
-    describe('when the view query param is \'edit\' but the doc is archived (thus non-editable) and the user has required permission', () => {
-      beforeEach(() => new Promise((resolve, reject) => {
-        req = {
-          user,
-          params: { 0: '/doc-slug', documentId: doc._id },
-          query: { view: 'edit' }
-        };
-        user.role = ROLE.maintainer;
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+    describe("when the view query param is 'edit' but the doc is archived (thus non-editable) and the user has required permission", () => {
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            req = {
+              user,
+              params: { 0: '/doc-slug', documentId: doc._id },
+              query: { view: 'edit' }
+            };
+            user.role = ROLE.maintainer;
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        doc.slug = 'doc-slug';
-        doc.publicContext.archived = true;
+            doc.slug = 'doc-slug';
+            doc.publicContext.archived = true;
 
-        documentService.getDocumentById.withArgs(doc._id).resolves(doc);
+            documentService.getDocumentById.withArgs(doc._id).resolves(doc);
 
-        pageRenderer.sendPage.resolves();
+            pageRenderer.sendPage.resolves();
 
-        sut.handleGetDocPage(req, res).catch(reject);
-      }));
+            sut.handleGetDocPage(req, res).catch(reject);
+          })
+      );
 
       it('should not call documentCategoryService.getDocumentCategoriesByDocumentId', () => {
         assert.notCalled(documentCategoryService.getDocumentCategoriesByDocumentId);
@@ -916,26 +977,29 @@ describe('document-controller', () => {
     describe('when the the doc is archived (thus non-editable) and the user does not have required permission but a redirect is specified', () => {
       const archiveRedirectionDocumentId = uniqueId.create();
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        req = {
-          user,
-          params: { 0: '/doc-slug', documentId: doc._id },
-          query: { view: 'view' }
-        };
-        user.role = ROLE.user;
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            req = {
+              user,
+              params: { 0: '/doc-slug', documentId: doc._id },
+              query: { view: 'view' }
+            };
+            user.role = ROLE.user;
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        doc.slug = 'doc-slug';
-        doc.publicContext.archived = true;
-        doc.publicContext.archiveRedirectionDocumentId = archiveRedirectionDocumentId;
+            doc.slug = 'doc-slug';
+            doc.publicContext.archived = true;
+            doc.publicContext.archiveRedirectionDocumentId = archiveRedirectionDocumentId;
 
-        documentService.getDocumentById.withArgs(doc._id).resolves(doc);
+            documentService.getDocumentById.withArgs(doc._id).resolves(doc);
 
-        pageRenderer.sendPage.resolves();
+            pageRenderer.sendPage.resolves();
 
-        sut.handleGetDocPage(req, res).catch(reject);
-      }));
+            sut.handleGetDocPage(req, res).catch(reject);
+          })
+      );
 
       it('should not call documentCategoryService.getDocumentCategoriesByDocumentId', () => {
         assert.notCalled(documentCategoryService.getDocumentCategoriesByDocumentId);
@@ -955,7 +1019,7 @@ describe('document-controller', () => {
       });
     });
 
-    describe('when the view query param is \'edit\' but no templateDocumentId is provided', () => {
+    describe("when the view query param is 'edit' but no templateDocumentId is provided", () => {
       let documentRevision;
 
       beforeEach(() => {
@@ -1005,7 +1069,14 @@ describe('document-controller', () => {
       });
 
       it('should call pageRenderer.sendPage', () => {
-        assert.calledWith(pageRenderer.sendPage, req, res, 'document', { doc: mappedDocument, documentCategories, documentRating, room: null, templateSections: [], roomMediaContext: null });
+        assert.calledWith(pageRenderer.sendPage, req, res, 'document', {
+          doc: mappedDocument,
+          documentCategories,
+          documentRating,
+          room: null,
+          templateSections: [],
+          roomMediaContext: null
+        });
       });
     });
   });
@@ -1015,26 +1086,29 @@ describe('document-controller', () => {
       let newDoc;
       let mappedDoc;
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        room.ownedBy = user._id;
-        room.isCollaborative = false;
-        room.members = [{ userId: uniqueId.create() }];
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            room.ownedBy = user._id;
+            room.isCollaborative = false;
+            room.members = [{ userId: uniqueId.create() }];
 
-        doc.roomId = room._id;
-        doc.roomContext = { draft: false, inputSubmittingDisabled: false };
-        newDoc = { ...doc };
-        mappedDoc = { ...doc };
+            doc.roomId = room._id;
+            doc.roomContext = { draft: false, inputSubmittingDisabled: false };
+            newDoc = { ...doc };
+            mappedDoc = { ...doc };
 
-        req = { user, body: doc };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            req = { user, body: doc };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        roomService.getRoomById.withArgs(room._id).resolves(room);
-        documentService.createDocument.resolves(newDoc);
-        clientDataMappingService.mapDocOrRevision.resolves(mappedDoc);
+            roomService.getRoomById.withArgs(room._id).resolves(room);
+            documentService.createDocument.resolves(newDoc);
+            clientDataMappingService.mapDocOrRevision.resolves(mappedDoc);
 
-        sut.handlePostDocument(req, res).catch(reject);
-      }));
+            sut.handlePostDocument(req, res).catch(reject);
+          })
+      );
 
       it('should create the document', () => {
         assert.calledWith(documentService.createDocument, { data: doc, user });
@@ -1054,26 +1128,29 @@ describe('document-controller', () => {
       let newDoc;
       let mappedDoc;
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        room.ownedBy = user._id;
-        room.isCollaborative = false;
-        room.members = [{ userId: uniqueId.create() }];
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            room.ownedBy = user._id;
+            room.isCollaborative = false;
+            room.members = [{ userId: uniqueId.create() }];
 
-        doc.roomId = room._id;
-        doc.roomContext = { draft: true, inputSubmittingDisabled: false };
-        newDoc = { ...doc };
-        mappedDoc = { ...doc };
+            doc.roomId = room._id;
+            doc.roomContext = { draft: true, inputSubmittingDisabled: false };
+            newDoc = { ...doc };
+            mappedDoc = { ...doc };
 
-        req = { user, body: doc };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            req = { user, body: doc };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        roomService.getRoomById.withArgs(room._id).resolves(room);
-        documentService.createDocument.resolves(newDoc);
-        clientDataMappingService.mapDocOrRevision.resolves(mappedDoc);
+            roomService.getRoomById.withArgs(room._id).resolves(room);
+            documentService.createDocument.resolves(newDoc);
+            clientDataMappingService.mapDocOrRevision.resolves(mappedDoc);
 
-        sut.handlePostDocument(req, res).catch(reject);
-      }));
+            sut.handlePostDocument(req, res).catch(reject);
+          })
+      );
 
       it('should create the document', () => {
         assert.calledWith(documentService.createDocument, { data: doc, user });
@@ -1093,26 +1170,29 @@ describe('document-controller', () => {
       let newDoc;
       let mappedDoc;
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        room.ownedBy = uniqueId.create();
-        room.isCollaborative = true;
-        room.members = [{ userId: user._id }];
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            room.ownedBy = uniqueId.create();
+            room.isCollaborative = true;
+            room.members = [{ userId: user._id }];
 
-        doc.roomId = room._id;
-        doc.roomContext = { draft: false, inputSubmittingDisabled: false };
-        newDoc = { ...doc };
-        mappedDoc = { ...doc };
+            doc.roomId = room._id;
+            doc.roomContext = { draft: false, inputSubmittingDisabled: false };
+            newDoc = { ...doc };
+            mappedDoc = { ...doc };
 
-        req = { user, body: doc };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            req = { user, body: doc };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        roomService.getRoomById.withArgs(room._id).resolves(room);
-        documentService.createDocument.resolves(newDoc);
-        clientDataMappingService.mapDocOrRevision.resolves(mappedDoc);
+            roomService.getRoomById.withArgs(room._id).resolves(room);
+            documentService.createDocument.resolves(newDoc);
+            clientDataMappingService.mapDocOrRevision.resolves(mappedDoc);
 
-        sut.handlePostDocument(req, res).catch(reject);
-      }));
+            sut.handlePostDocument(req, res).catch(reject);
+          })
+      );
 
       it('should create the document', () => {
         assert.calledWith(documentService.createDocument, { data: doc, user });
@@ -1132,20 +1212,23 @@ describe('document-controller', () => {
       let newDoc;
       let mappedDoc;
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        doc = { title: 'title', slug: 'slug', language: 'language' };
-        newDoc = { ...doc };
-        mappedDoc = { ...mappedDoc };
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            doc = { title: 'title', slug: 'slug', language: 'language' };
+            newDoc = { ...doc };
+            mappedDoc = { ...mappedDoc };
 
-        req = { user, body: doc };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            req = { user, body: doc };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        documentService.createDocument.resolves(newDoc);
-        clientDataMappingService.mapDocOrRevision.resolves(mappedDoc);
+            documentService.createDocument.resolves(newDoc);
+            clientDataMappingService.mapDocOrRevision.resolves(mappedDoc);
 
-        sut.handlePostDocument(req, res).catch(reject);
-      }));
+            sut.handlePostDocument(req, res).catch(reject);
+          })
+      );
 
       it('should create the document', () => {
         assert.calledWith(documentService.createDocument, { data: doc, user });
@@ -1164,27 +1247,29 @@ describe('document-controller', () => {
 
   describe('handleDeletePrivateDoc', () => {
     describe('when the document belongs to a room of which the user is owner', () => {
-      beforeEach(() => new Promise((resolve, reject) => {
-        req = { user, body: { documentId: doc._id } };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            req = { user, body: { documentId: doc._id } };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        doc.roomId = room._id;
+            doc.roomId = room._id;
 
-        room.ownedBy = user._id;
-        room.members = [{ userId: uniqueId.create() }];
+            room.ownedBy = user._id;
+            room.members = [{ userId: uniqueId.create() }];
 
-        roomService.getRoomById.withArgs(room._id).resolves(room);
-        documentService.getDocumentById.withArgs(doc._id).resolves(doc);
-        documentService.hardDeletePrivateDocument.resolves();
+            roomService.getRoomById.withArgs(room._id).resolves(room);
+            documentService.getDocumentById.withArgs(doc._id).resolves(doc);
+            documentService.hardDeletePrivateDocument.resolves();
 
-        sut.handleDeletePrivateDoc(req, res).catch(reject);
-      }));
+            sut.handleDeletePrivateDoc(req, res).catch(reject);
+          })
+      );
 
       it('should call documentService.hardDeletePrivateDocument', () => {
         assert.calledWith(documentService.hardDeletePrivateDocument, { documentId: doc._id, user });
       });
     });
   });
-
 });

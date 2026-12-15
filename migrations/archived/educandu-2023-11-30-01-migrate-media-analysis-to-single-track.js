@@ -4,15 +4,12 @@ export default class Educandu_2023_11_30_01_migrate_media_analysis_to_single_tra
   }
 
   async collectionUp(collectionName) {
-    const documents = await this.db.collection(collectionName)
-      .find({ 'sections.type': 'media-analysis' })
-      .toArray();
+    const documents = await this.db.collection(collectionName).find({ 'sections.type': 'media-analysis' }).toArray();
 
     let count = 0;
 
     for (const doc of documents) {
-      const sectionsToProcess = doc.sections
-        .filter(section => section.type === 'media-analysis' && !!section.content);
+      const sectionsToProcess = doc.sections.filter(section => section.type === 'media-analysis' && !!section.content);
 
       if (sectionsToProcess.length) {
         count += 1;
@@ -36,15 +33,12 @@ export default class Educandu_2023_11_30_01_migrate_media_analysis_to_single_tra
   }
 
   async collectionDown(collectionName) {
-    const documents = await this.db.collection(collectionName)
-      .find({ 'sections.type': 'media-analysis' })
-      .toArray();
+    const documents = await this.db.collection(collectionName).find({ 'sections.type': 'media-analysis' }).toArray();
 
     let count = 0;
 
     for (const doc of documents) {
-      const sectionsToProcess = doc.sections
-        .filter(section => section.type === 'media-analysis' && !!section.content);
+      const sectionsToProcess = doc.sections.filter(section => section.type === 'media-analysis' && !!section.content);
 
       if (sectionsToProcess.length) {
         count += 1;

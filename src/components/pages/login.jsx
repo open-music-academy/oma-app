@@ -30,7 +30,7 @@ function Login({ initialState }) {
             showRegistration
             showLoginButtons
             samlIdentityProviders={initialState.samlIdentityProviders}
-            />
+          />
         </div>
       </div>
     </PageTemplate>

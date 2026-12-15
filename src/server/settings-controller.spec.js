@@ -32,20 +32,23 @@ describe('settings-controller', () => {
 
   describe('handleGetSettings', () => {
     const settings = { settingsKey: 'some value' };
-    beforeEach(() => new Promise((resolve, reject) => {
-      settingsService.getAllSettings.resolves(settings);
+    beforeEach(
+      () =>
+        new Promise((resolve, reject) => {
+          settingsService.getAllSettings.resolves(settings);
 
-      req = httpMocks.createRequest({
-        user,
-        protocol: 'https',
-        headers: { host: 'educandu.dev' }
-      });
+          req = httpMocks.createRequest({
+            user,
+            protocol: 'https',
+            headers: { host: 'educandu.dev' }
+          });
 
-      res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-      res.on('end', resolve);
+          res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+          res.on('end', resolve);
 
-      sut.handleGetSettings(req, res).catch(reject);
-    }));
+          sut.handleGetSettings(req, res).catch(reject);
+        })
+    );
 
     it('should call getAllSettings', () => {
       assert.calledOnce(settingsService.getAllSettings);
@@ -58,21 +61,24 @@ describe('settings-controller', () => {
 
   describe('handlePostSettings', () => {
     const settings = { settingsKey: 'some value' };
-    beforeEach(() => new Promise((resolve, reject) => {
-      settingsService.getAllSettings.resolves(settings);
+    beforeEach(
+      () =>
+        new Promise((resolve, reject) => {
+          settingsService.getAllSettings.resolves(settings);
 
-      req = httpMocks.createRequest({
-        user,
-        protocol: 'https',
-        headers: { host: 'educandu.dev' },
-        body: { settings }
-      });
+          req = httpMocks.createRequest({
+            user,
+            protocol: 'https',
+            headers: { host: 'educandu.dev' },
+            body: { settings }
+          });
 
-      res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-      res.on('end', resolve);
+          res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+          res.on('end', resolve);
 
-      sut.handlePostSettings(req, res).catch(reject);
-    }));
+          sut.handlePostSettings(req, res).catch(reject);
+        })
+    );
 
     it('should call saveSettings', () => {
       assert.calledWith(settingsService.saveSettings, settings);
@@ -82,5 +88,4 @@ describe('settings-controller', () => {
       expect(res._getData()).toStrictEqual({ settings });
     });
   });
-
 });

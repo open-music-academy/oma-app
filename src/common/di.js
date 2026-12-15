@@ -104,9 +104,10 @@ export class Container {
 
     const uniqueObjects = [...new Set(allResolvedObjects)];
 
-    const disposalGroups = uniqueObjects.map(obj => obj[getDisposalInfo]())
+    const disposalGroups = uniqueObjects
+      .map(obj => obj[getDisposalInfo]())
       .reduce((acc, value) => {
-        acc.set(value.priority, [...acc.get(value.priority) || [], value.dispose]);
+        acc.set(value.priority, [...(acc.get(value.priority) || []), value.dispose]);
         return acc;
       }, new Map());
 
@@ -139,8 +140,6 @@ export class Container {
       throw new Error('key must not be null or undefined');
     }
 
-    return typeof key === 'function'
-      ? new ServiceResolver(this, key)
-      : new InstanceResolver(key);
+    return typeof key === 'function' ? new ServiceResolver(this, key) : new InstanceResolver(key);
   }
 }

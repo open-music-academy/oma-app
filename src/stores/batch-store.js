@@ -36,7 +36,11 @@ class BatchStore {
   }
 
   async getLastBatchByBatchType(batchType, { session } = {}) {
-    const lastBatches = await this.collection.find({ batchType }, { session }).sort({ createdOn: -1 }).limit(1).toArray();
+    const lastBatches = await this.collection
+      .find({ batchType }, { session })
+      .sort({ createdOn: -1 })
+      .limit(1)
+      .toArray();
     return lastBatches[0] || null;
   }
 }

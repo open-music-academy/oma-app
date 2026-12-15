@@ -1,4 +1,3 @@
-
 import urlUtils from './url-utils.js';
 import escapeStringRegexp from 'escape-string-regexp';
 import { determineMediaDuration } from './media-utils.js';
@@ -113,7 +112,7 @@ export async function getSourceDuration({ url, cdnRootUrl }) {
 
     const duration = await determineMediaDuration(accessibleUrl);
     return duration;
-  } catch (error) {
+  } catch {
     return 0;
   }
 }

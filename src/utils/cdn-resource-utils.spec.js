@@ -2,9 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { consolidateCdnResourcesForSaving } from './cdn-resource-utils.js';
 
 describe('cdn-resource-utils', () => {
-
   describe('consolidateCdnResourcesForSaving', () => {
-
     it('should return all unique items sorted', () => {
       const result = consolidateCdnResourcesForSaving([
         'cdn://media-library/def.png',
@@ -67,7 +65,5 @@ describe('cdn-resource-utils', () => {
         'cdn://media-library/ghi.mp3'
       ]);
     });
-
   });
-
 });

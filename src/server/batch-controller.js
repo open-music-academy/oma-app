@@ -45,11 +45,16 @@ class BatchController {
   async handleGetLatestBatches(req, res) {
     const { user } = req;
 
-    const latestBatchByType = Object.fromEntries(await Promise.all(Object.values(BATCH_TYPE).map(batchType => {
-      return this.batchService.getLastBatch(batchType)
-        .then(batch => batch ? this.clientDataMappingService.mapBatch(batch, user) : null)
-        .then(batch => [batchType, batch]);
-    })));
+    const latestBatchByType = Object.fromEntries(
+      await Promise.all(
+        Object.values(BATCH_TYPE).map(batchType => {
+          return this.batchService
+            .getLastBatch(batchType)
+            .then(batch => (batch ? this.clientDataMappingService.mapBatch(batch, user) : null))
+            .then(batch => [batchType, batch]);
+        })
+      )
+    );
 
     res.send({ batches: latestBatchByType });
   }
@@ -79,10 +84,8 @@ class BatchController {
       (req, res) => this.handleGetBatch(req, res)
     );
 
-    router.get(
-      '/api/v1/latest-batches',
-      needsPermission(permissions.BATCH_PROCESS_DATA),
-      (req, res) => this.handleGetLatestBatches(req, res)
+    router.get('/api/v1/latest-batches', needsPermission(permissions.BATCH_PROCESS_DATA), (req, res) =>
+      this.handleGetLatestBatches(req, res)
     );
 
     router.post(

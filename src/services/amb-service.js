@@ -14,11 +14,7 @@ const defaultMetadata = {
       '@language': 'de'
     }
   ],
-  'type': [
-    'LearningResource',
-    'WebContent',
-    'Article'
-  ],
+  'type': ['LearningResource', 'WebContent', 'Article'],
   'isAccessibleForFree': true,
   'learningResourceType': [
     {

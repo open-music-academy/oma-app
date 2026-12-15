@@ -9,19 +9,13 @@ class DocumentInputApiClient {
 
   getDocumentInput(documentInputId) {
     return this.httpClient
-      .get(
-        `/api/v1/doc-inputs/${encodeURIComponent(documentInputId)}`,
-        { responseType: 'json' }
-      )
+      .get(`/api/v1/doc-inputs/${encodeURIComponent(documentInputId)}`, { responseType: 'json' })
       .then(res => res.data);
   }
 
   getDocumentInputsByDocumentId(documentId) {
     return this.httpClient
-      .get(
-        `/api/v1/doc-inputs/documents/${encodeURIComponent(documentId)}`,
-        { responseType: 'json' }
-      )
+      .get(`/api/v1/doc-inputs/documents/${encodeURIComponent(documentId)}`, { responseType: 'json' })
       .then(res => res.data);
   }
 
@@ -36,19 +30,13 @@ class DocumentInputApiClient {
 
   getDocumentInputsByRoomId(roomId) {
     return this.httpClient
-      .get(
-        `/api/v1/doc-inputs/rooms/${encodeURIComponent(roomId)}`,
-        { responseType: 'json' }
-      )
+      .get(`/api/v1/doc-inputs/rooms/${encodeURIComponent(roomId)}`, { responseType: 'json' })
       .then(res => res.data);
   }
 
   getAllDocumentInputsCreatedByUser(userId) {
     return this.httpClient
-      .get(
-        `/api/v1/doc-inputs/users/${encodeURIComponent(userId)}`,
-        { responseType: 'json' }
-      )
+      .get(`/api/v1/doc-inputs/users/${encodeURIComponent(userId)}`, { responseType: 'json' })
       .then(res => res.data);
   }
 
@@ -58,14 +46,10 @@ class DocumentInputApiClient {
     Object.entries(pendingFileMap).forEach(([key, file]) => formData.append('files[]', file, key));
 
     return this.httpClient
-      .post(
-        '/api/v1/doc-inputs',
-        formData,
-        {
-          responseType: 'json',
-          headers: { 'Content-Type': 'multipart/form-data' }
-        }
-      )
+      .post('/api/v1/doc-inputs', formData, {
+        responseType: 'json',
+        headers: { 'Content-Type': 'multipart/form-data' }
+      })
       .then(res => res.data);
   }
 
@@ -93,13 +77,10 @@ class DocumentInputApiClient {
 
   hardDeleteDocumentInput(documentInputId) {
     return this.httpClient
-      .delete(
-        '/api/v1/doc-inputs',
-        {
-          data: { documentInputId },
-          responseType: 'json'
-        }
-      )
+      .delete('/api/v1/doc-inputs', {
+        data: { documentInputId },
+        responseType: 'json'
+      })
       .then(res => res.data);
   }
 }

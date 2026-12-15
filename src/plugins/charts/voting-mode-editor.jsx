@@ -28,7 +28,7 @@ export default function VotingModeEditor({ content, context, onContentChanged })
 
   const updateQuestion = (questionKey, changes) => {
     updateContent({
-      questions: content.questions.map(q => q.key === questionKey ? { ...q, ...changes } : q)
+      questions: content.questions.map(q => (q.key === questionKey ? { ...q, ...changes } : q))
     });
   };
 
@@ -71,7 +71,9 @@ export default function VotingModeEditor({ content, context, onContentChanged })
 
   const handleFetchSubmissionCount = async () => {
     const documentId = window.location.pathname.match(/^\/docs\/([a-zA-Z0-9]+)\b/i)?.[1];
-    if (!documentId) { return; }
+    if (!documentId) {
+      return;
+    }
     setIsFetchingCount(true);
     try {
       const { documentInputs } = await documentInputApiClient.getDocumentInputsByDocumentId(documentId);
@@ -84,7 +86,9 @@ export default function VotingModeEditor({ content, context, onContentChanged })
 
   const handleLockVoting = async () => {
     const documentId = window.location.pathname.match(/^\/docs\/([a-zA-Z0-9]+)\b/i)?.[1];
-    if (!documentId) { return; }
+    if (!documentId) {
+      return;
+    }
     setIsLocking(true);
     try {
       const { documentInputs } = await documentInputApiClient.getDocumentInputsByDocumentId(documentId);
@@ -114,10 +118,7 @@ export default function VotingModeEditor({ content, context, onContentChanged })
   return (
     <React.Fragment>
       <Form.Item label={t('ownerVotes')} {...FORM_ITEM_LAYOUT}>
-        <Radio.Group
-          value={content.ownerVotes}
-          onChange={e => updateContent({ ownerVotes: e.target.value })}
-          >
+        <Radio.Group value={content.ownerVotes} onChange={e => updateContent({ ownerVotes: e.target.value })}>
           <Radio.Button value>{t('ownerVotesYes')}</Radio.Button>
           <Radio.Button value={false}>{t('ownerVotesNo')}</Radio.Button>
         </Radio.Group>
@@ -127,11 +128,19 @@ export default function VotingModeEditor({ content, context, onContentChanged })
           <Upload accept=".xlsx,.xls,.ods,.csv,.txt" showUploadList={false} beforeUpload={handleFileUpload}>
             <Button icon={<UploadOutlined />}>{t('chooseFile')}</Button>
           </Upload>
-          {!!uploadResult && (
-            uploadResult.error
-              ? <Alert type="error" showIcon message={t(uploadResult.error)} />
-              : <Alert type="success" showIcon message={t('votingUploadSuccess', { fileName: uploadResult.fileName, questionCount: uploadResult.questionCount })} />
-          )}
+          {!!uploadResult
+            && (uploadResult.error ? (
+              <Alert type="error" showIcon message={t(uploadResult.error)} />
+            ) : (
+              <Alert
+                type="success"
+                showIcon
+                message={t('votingUploadSuccess', {
+                  fileName: uploadResult.fileName,
+                  questionCount: uploadResult.questionCount
+                })}
+              />
+            ))}
         </Space>
       </Form.Item>
       {content.questions.length > 0 && (
@@ -141,19 +150,37 @@ export default function VotingModeEditor({ content, context, onContentChanged })
               const isMultiple = question.multipleChoice ?? false;
               return (
                 <div key={question.key} style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
-                  <span style={{ flex: '1 1 0', minWidth: 120, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <span
+                    style={{
+                      flex: '1 1 0',
+                      minWidth: 120,
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      whiteSpace: 'nowrap'
+                    }}
+                  >
                     {question.text}
                   </span>
                   <Radio.Group
                     size="small"
                     value={isMultiple}
-                    onChange={e => updateQuestion(question.key, { multipleChoice: e.target.value, maxSelections: null })}
+                    onChange={e =>
+                      updateQuestion(question.key, { multipleChoice: e.target.value, maxSelections: null })
+                    }
                     style={{ flexShrink: 0 }}
-                    >
+                  >
                     <Radio.Button value={false}>{t('votingSingleChoice')}</Radio.Button>
                     <Radio.Button value>{t('votingMultipleChoice')}</Radio.Button>
                   </Radio.Group>
-                  <div style={{ flexShrink: 0, visibility: isMultiple ? 'visible' : 'hidden', display: 'flex', alignItems: 'center', gap: 4 }}>
+                  <div
+                    style={{
+                      flexShrink: 0,
+                      visibility: isMultiple ? 'visible' : 'hidden',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 4
+                    }}
+                  >
                     <span>{t('votingMaxSelections')}:</span>
                     <InputNumber
                       size="small"
@@ -163,7 +190,7 @@ export default function VotingModeEditor({ content, context, onContentChanged })
                       onChange={v => updateQuestion(question.key, { maxSelections: v ?? null })}
                       placeholder={t('votingNoLimit')}
                       style={{ width: 90 }}
-                      />
+                    />
                   </div>
                 </div>
               );
@@ -176,9 +203,7 @@ export default function VotingModeEditor({ content, context, onContentChanged })
           <Button loading={isFetchingCount} disabled={context.isPreview} onClick={handleFetchSubmissionCount}>
             {t('votingRefreshCount')}
           </Button>
-          {submissionCount !== null && (
-            <span>{t('votingSubmissionCount', { count: submissionCount })}</span>
-          )}
+          {submissionCount !== null && <span>{t('votingSubmissionCount', { count: submissionCount })}</span>}
         </Space>
       </Form.Item>
       <Form.Item {...FORM_ITEM_LAYOUT}>
@@ -190,7 +215,11 @@ export default function VotingModeEditor({ content, context, onContentChanged })
   );
 }
 
-const { content: contentPropType, context: contextPropType, onContentChanged: onContentChangedPropType } = sectionEditorProps;
+const {
+  content: contentPropType,
+  context: contextPropType,
+  onContentChanged: onContentChangedPropType
+} = sectionEditorProps;
 VotingModeEditor.propTypes = {
   content: contentPropType,
   context: contextPropType,

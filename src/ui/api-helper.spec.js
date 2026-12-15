@@ -42,8 +42,10 @@ describe('api-helper', () => {
         describe('and the second API call succeeds', () => {
           beforeEach(async () => {
             executeCall
-              .onFirstCall().rejects({ code: ERROR_CODES.sessionExpired })
-              .onSecondCall().resolves({ result: 'xyz' });
+              .onFirstCall()
+              .rejects({ code: ERROR_CODES.sessionExpired })
+              .onSecondCall()
+              .resolves({ result: 'xyz' });
             onLoginRequired.resolves(true);
             result = await tryApiCallWithLoginFallback({ executeCall, onLoginRequired });
           });
@@ -54,24 +56,32 @@ describe('api-helper', () => {
         describe('and the second API call fails out of other reasons', () => {
           beforeEach(() => {
             executeCall
-              .onFirstCall().rejects({ code: ERROR_CODES.sessionExpired })
-              .onSecondCall().rejects(new Error('random'));
+              .onFirstCall()
+              .rejects({ code: ERROR_CODES.sessionExpired })
+              .onSecondCall()
+              .rejects(new Error('random'));
             onLoginRequired.resolves(true);
           });
           it('rejects with the thrown error', async () => {
-            await expect(() => tryApiCallWithLoginFallback({ executeCall, onLoginRequired })).rejects.toThrowError('random');
+            await expect(() => tryApiCallWithLoginFallback({ executeCall, onLoginRequired })).rejects.toThrowError(
+              'random'
+            );
           });
         });
       });
       describe('and the re-login callback resolves to `false`', () => {
         beforeEach(() => {
           executeCall
-            .onFirstCall().rejects({ code: ERROR_CODES.sessionExpired })
-            .onSecondCall().resolves({ result: 'xyz' });
+            .onFirstCall()
+            .rejects({ code: ERROR_CODES.sessionExpired })
+            .onSecondCall()
+            .resolves({ result: 'xyz' });
           onLoginRequired.resolves(false);
         });
         it('rejects with a cancellation error', async () => {
-          await expect(() => tryApiCallWithLoginFallback({ executeCall, onLoginRequired })).rejects.toThrowError('cancelled');
+          await expect(() => tryApiCallWithLoginFallback({ executeCall, onLoginRequired })).rejects.toThrowError(
+            'cancelled'
+          );
         });
         it('does not execute the API call a second time', async () => {
           await tryApiCallWithLoginFallback({ executeCall, onLoginRequired }).catch(() => {});
@@ -85,7 +95,9 @@ describe('api-helper', () => {
         executeCall.rejects(new Error('random'));
       });
       it('rejects with the thrown error', async () => {
-        await expect(() => tryApiCallWithLoginFallback({ executeCall, onLoginRequired })).rejects.toThrowError('random');
+        await expect(() => tryApiCallWithLoginFallback({ executeCall, onLoginRequired })).rejects.toThrowError(
+          'random'
+        );
       });
       it('does not execute the API call a second time', async () => {
         await tryApiCallWithLoginFallback({ executeCall, onLoginRequired }).catch(() => {});

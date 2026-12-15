@@ -49,8 +49,14 @@ class SeparatorInfo {
   validateContent(content) {
     const schema = joi.object({
       title: joi.string().allow('').required(),
-      titlePosition: joi.string().valid(...Object.values(TITLE_POSITION)).required(),
-      colorIntensity: joi.string().valid(...Object.values(COLOR_INTENSITY)).required(),
+      titlePosition: joi
+        .string()
+        .valid(...Object.values(TITLE_POSITION))
+        .required(),
+      colorIntensity: joi
+        .string()
+        .valid(...Object.values(COLOR_INTENSITY))
+        .required(),
       width: joi.number().min(0).max(100).required()
     });
 
@@ -64,9 +70,8 @@ class SeparatorInfo {
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
 
-    redactedContent.title = this.gfm.redactCdnResources(
-      redactedContent.title,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.title = this.gfm.redactCdnResources(redactedContent.title, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
     return redactedContent;

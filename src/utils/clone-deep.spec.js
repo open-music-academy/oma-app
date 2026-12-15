@@ -2,10 +2,8 @@ import cloneDeep from './clone-deep.js';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 describe('clone-deep', () => {
-
   const original = {
     nullProp: null,
-    // eslint-disable-next-line no-undefined
     undefinedProp: undefined,
     stringProp: 'a',
     numberProp: 1,

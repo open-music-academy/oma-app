@@ -52,7 +52,9 @@ function TagSelector({ tags, onSelect }) {
 
   return (
     <div className="TagSelector" ref={relativeElemRef}>
-      <a className={linkClasses} onClick={handleClick}>{t('linkText')}</a>
+      <a className={linkClasses} onClick={handleClick}>
+        {t('linkText')}
+      </a>
       {!!isActive && (
         <div ref={absoluteElemRef} className="TagSelector-selectWrapper" style={{ left: selectLeftOffset }}>
           <Select
@@ -66,8 +68,9 @@ function TagSelector({ tags, onSelect }) {
             options={options}
             onChange={handleChange}
             placeholder={t('searchPlaceholder')}
-            />
-        </div>)}
+          />
+        </div>
+      )}
     </div>
   );
 }

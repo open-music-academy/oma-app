@@ -93,11 +93,7 @@ function NavigationDesktop() {
     <div className="NavigationDesktop-menuNotificationsIndicator">
       <Tooltip title={t('common:notificationsTooltip', { count: notificationsCount })}>
         <a href={routes.getDashboardUrl({ tab: 'notifications' })}>
-          <Badge
-            dot
-            offset={[-2, 2]}
-            count={notificationsCount}
-            >
+          <Badge dot offset={[-2, 2]} count={notificationsCount}>
             <BellOutlined />
           </Badge>
         </a>
@@ -123,12 +119,10 @@ function NavigationDesktop() {
         open={isLanguageMenuOpen}
         onBlur={handleLanguageMenuBlur}
         onOpenChange={handleLanguageMenuOpenChange}
-        >
+      >
         <div className="NavigationDesktop-menuButton">
           {selectedLanguageCode.toUpperCase()}
-          <div className="NavigationDesktop-menuChevron">
-            {isLanguageMenuOpen ? <UpOutlined /> : <DownOutlined />}
-          </div>
+          <div className="NavigationDesktop-menuChevron">{isLanguageMenuOpen ? <UpOutlined /> : <DownOutlined />}</div>
         </div>
       </Dropdown>
     );
@@ -138,7 +132,9 @@ function NavigationDesktop() {
     const gravatarUrl = gravatar.url(user.email, { d: 'mp' });
 
     const actionableMenuItems = [
-      ...getCommonNavigationMenuItems({ t, user, notificationsCount, helpPage, documentCategoriesPage }).filter(item => item.showWhen),
+      ...getCommonNavigationMenuItems({ t, user, notificationsCount, helpPage, documentCategoriesPage }).filter(
+        item => item.showWhen
+      ),
       {
         key: 'logout',
         label: t('common:logOut'),
@@ -176,33 +172,32 @@ function NavigationDesktop() {
         open={isMainMenuOpen}
         onBlur={handleMainMenuBlur}
         onOpenChange={handleMainMenuOpenChange}
-        >
+      >
         <div className="NavigationDesktop-menuButton">
-          <Avatar
-            size="large"
-            shape="circle"
-            src={gravatarUrl}
-            alt={user.displayName}
-            className="u-avatar"
-            />
+          <Avatar size="large" shape="circle" src={gravatarUrl} alt={user.displayName} className="u-avatar" />
           <div>{user.displayName}</div>
-          <div className="NavigationDesktop-menuChevron">
-            {isMainMenuOpen ? <UpOutlined /> : <DownOutlined />}
-          </div>
+          <div className="NavigationDesktop-menuChevron">{isMainMenuOpen ? <UpOutlined /> : <DownOutlined />}</div>
         </div>
       </Dropdown>
     );
   };
 
   const renderAnonymousUserComponent = () => (
-    <a className="NavigationDesktop-anonymousUserLink" onClick={handleLogInClick}>{t('common:logIn')}</a>
+    <a className="NavigationDesktop-anonymousUserLink" onClick={handleLogInClick}>
+      {t('common:logIn')}
+    </a>
   );
 
   return (
     <div className="NavigationDesktop">
-      <div className={classNames('NavigationDesktop-searchBar', { 'is-active': isSearchBarActive })} onClick={handleSearchClick}>
+      <div
+        className={classNames('NavigationDesktop-searchBar', { 'is-active': isSearchBarActive })}
+        onClick={handleSearchClick}
+      >
         <SearchBar onSearch={handleSearch} size="medium" onBlur={handleSearchBarBlur} />
-        <div className="NavigationDesktop-searchBarMask"><SearchOutlined /></div>
+        <div className="NavigationDesktop-searchBarMask">
+          <SearchOutlined />
+        </div>
       </div>
       <div className="NavigationDesktop-menu">
         {!!user && renderNotificationsIndicator()}

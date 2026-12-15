@@ -140,7 +140,6 @@ export class Track {
       }
       this.#audioContext = audioContext;
       this.#changeState(STATE.initialized);
-
     } catch (error) {
       if (this.#state !== STATE.disposed) {
         this.#changeState(STATE.faulted, error);
@@ -249,7 +248,7 @@ export class Track {
   #calculateCurrentPositionInTrack() {
     return this.#playState === PLAY_STATE.started
       ? this.#audioContext.currentTime - this.#startTime
-      : this.#lastStopPositionInTrack ?? this.#rangeStartPositionInTrack ?? 0;
+      : (this.#lastStopPositionInTrack ?? this.#rangeStartPositionInTrack ?? 0);
   }
 
   #onSoundEnded() {

@@ -20,11 +20,7 @@ function DocumentInputsTab({ loading, documentInputs, onDeleteDocumentInput }) {
   const showNoDataEmptyState = !documentInputs.length;
 
   const handleDocumentInputDeleteClick = documentInput => {
-    confirmDocumentInputDelete(
-      t,
-      formatDate(documentInput.createdOn),
-      () => onDeleteDocumentInput(documentInput)
-    );
+    confirmDocumentInputDelete(t, formatDate(documentInput.createdOn), () => onDeleteDocumentInput(documentInput));
   };
 
   return (
@@ -36,25 +32,22 @@ function DocumentInputsTab({ loading, documentInputs, onDeleteDocumentInput }) {
           <EmptyState
             icon={<InputsIcon />}
             title={t('emptyStateTitle')}
-            subtitle={
-              <Markdown>{t('emptyStateSubtitle')}</Markdown>
-            }
-            />
+            subtitle={<Markdown>{t('emptyStateSubtitle')}</Markdown>}
+          />
         )}
 
         {!loading && !showNoDataEmptyState && (
           <div>
             {documentInputs.map(documentInput => {
               const url = routes.getDocumentInputUrl(documentInput._id);
-              const commentsCount = Object.values(documentInput.sections)
-                .flatMap(sectionData => sectionData.comments).length;
+              const commentsCount = Object.values(documentInput.sections).flatMap(
+                sectionData => sectionData.comments
+              ).length;
 
               return (
                 <div key={documentInput._id} className="DocumentInputsTab-input">
                   <div className="DocumentInputsTab-inputMetadata">
-                    <div className="DocumentInputsTab-inputDate">
-                      {formatDate(documentInput.createdOn)}
-                    </div>
+                    <div className="DocumentInputsTab-inputDate">{formatDate(documentInput.createdOn)}</div>
                     <a href={url}>{documentInput.documentTitle}</a>
                   </div>
                   <div className="DocumentInputsTab-actions">
@@ -71,7 +64,7 @@ function DocumentInputsTab({ loading, documentInputs, onDeleteDocumentInput }) {
                         icon={<DeleteIcon />}
                         className="u-action-button u-danger-action-button"
                         onClick={() => handleDocumentInputDeleteClick(documentInput)}
-                        />
+                      />
                     </Tooltip>
                   </div>
                 </div>

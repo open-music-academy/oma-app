@@ -18,11 +18,16 @@ function FilesUploadViewer({
   showInvalidItems,
   previewedItemIndex,
   onEditItemClick,
-  onItemClick,
+  onItemClick
 }) {
   const { t } = useTranslation('filesUploadViewer');
   const editableFileStatuses = [FILE_UPLOAD_STATUS.pristine, FILE_UPLOAD_STATUS.processed];
-  const preUploadStatuses = [FILE_UPLOAD_STATUS.pristine, FILE_UPLOAD_STATUS.processed, FILE_UPLOAD_STATUS.failedValidation, FILE_UPLOAD_STATUS.uploading];
+  const preUploadStatuses = [
+    FILE_UPLOAD_STATUS.pristine,
+    FILE_UPLOAD_STATUS.processed,
+    FILE_UPLOAD_STATUS.failedValidation,
+    FILE_UPLOAD_STATUS.uploading
+  ];
 
   const handleItemEditClick = itemIndex => {
     onEditItemClick(itemIndex);
@@ -35,12 +40,11 @@ function FilesUploadViewer({
   const renderItemName = (item, itemIndex) => {
     return (
       <div
-        className={classNames(
-          'FilesUploadViewer-itemName',
-          { 'is-selected': items.length > 1 && previewedItemIndex === itemIndex }
-        )}
+        className={classNames('FilesUploadViewer-itemName', {
+          'is-selected': items.length > 1 && previewedItemIndex === itemIndex
+        })}
         onClick={() => handleItemClick(itemIndex)}
-        >
+      >
         {item.file.name}
       </div>
     );
@@ -61,17 +65,14 @@ function FilesUploadViewer({
     return (
       <div className="FilesUploadViewer-item">
         <div
-          className={classNames(
-            'FilesUploadViewer-itemRow',
-            { 'is-selected': items.length > 1 && previewedItemIndex === itemIndex }
-          )}
-          >
+          className={classNames('FilesUploadViewer-itemRow', {
+            'is-selected': items.length > 1 && previewedItemIndex === itemIndex
+          })}
+        >
           {(item.status === FILE_UPLOAD_STATUS.pristine || item.status === FILE_UPLOAD_STATUS.processed) && (
             <FileIcon className="FilesUploadViewer-itemIcon" />
           )}
-          {item.status === FILE_UPLOAD_STATUS.uploading && (
-            <LoadingOutlined className="FilesUploadViewer-itemIcon" />
-          )}
+          {item.status === FILE_UPLOAD_STATUS.uploading && <LoadingOutlined className="FilesUploadViewer-itemIcon" />}
           {item.status === FILE_UPLOAD_STATUS.succeededUpload && (
             <CheckOutlined className="FilesUploadViewer-itemIcon FilesUploadViewer-itemIcon--success" />
           )}
@@ -85,9 +86,13 @@ function FilesUploadViewer({
                 title={t('editImage')}
                 icon={<EditIcon />}
                 disabled={!canUseEditButton}
-                intent={item.status === FILE_UPLOAD_STATUS.processed ? ACTION_BUTTON_INTENT.warning : ACTION_BUTTON_INTENT.success}
+                intent={
+                  item.status === FILE_UPLOAD_STATUS.processed
+                    ? ACTION_BUTTON_INTENT.warning
+                    : ACTION_BUTTON_INTENT.success
+                }
                 onClick={() => handleItemEditClick(itemIndex)}
-                />
+              />
             </ActionButtonGroup>
           )}
         </div>
@@ -99,23 +104,16 @@ function FilesUploadViewer({
   };
 
   return (
-    <div
-      className={classNames(
-        'FilesUploadViewer',
-        { 'FilesUploadViewer--compact': compact }
-      )}
-      >
+    <div className={classNames('FilesUploadViewer', { 'FilesUploadViewer--compact': compact })}>
       <div
         className={classNames(
           'FilesUploadViewer-itemsContainer',
           { 'FilesUploadViewer-itemsContainer--compact': compact },
           { 'FilesUploadViewer-itemsContainer--singleItem': compact && items.length === 1 }
         )}
-        >
+      >
         {items.map((item, index) => (
-          <div key={index.toString()}>
-            {renderItem(item, index)}
-          </div>
+          <div key={index.toString()}>{renderItem(item, index)}</div>
         ))}
       </div>
       <div className="FilesUploadViewer-previewContainer">
@@ -124,9 +122,9 @@ function FilesUploadViewer({
             <ResourcePreviewWithMetadata
               urlOrFile={items[previewedItemIndex].file}
               size={items[previewedItemIndex].file.size}
-              />
+            />
             {!!items[previewedItemIndex].createdMediaLibraryItem && (
-              <div className='FilesUploadViewer-previewContainerMetadata'>
+              <div className="FilesUploadViewer-previewContainerMetadata">
                 <MediaLibraryMetadataDisplay mediaLibraryItem={items[previewedItemIndex].createdMediaLibraryItem} />
               </div>
             )}
@@ -142,15 +140,17 @@ FilesUploadViewer.propTypes = {
   previewedItemIndex: PropTypes.number.isRequired,
   canEdit: PropTypes.bool.isRequired,
   showInvalidItems: PropTypes.bool.isRequired,
-  items: PropTypes.arrayOf(PropTypes.shape({
-    file: PropTypes.object.isRequired,
-    status: PropTypes.oneOf(Object.values(FILE_UPLOAD_STATUS)).isRequired,
-    isEditable: PropTypes.bool,
-    errorMessage: PropTypes.string,
-    createdMediaLibraryItem: mediaLibraryItemShape
-  })).isRequired,
+  items: PropTypes.arrayOf(
+    PropTypes.shape({
+      file: PropTypes.object.isRequired,
+      status: PropTypes.oneOf(Object.values(FILE_UPLOAD_STATUS)).isRequired,
+      isEditable: PropTypes.bool,
+      errorMessage: PropTypes.string,
+      createdMediaLibraryItem: mediaLibraryItemShape
+    })
+  ).isRequired,
   onEditItemClick: PropTypes.func,
-  onItemClick: PropTypes.func.isRequired,
+  onItemClick: PropTypes.func.isRequired
 };
 
 FilesUploadViewer.defaultProps = {

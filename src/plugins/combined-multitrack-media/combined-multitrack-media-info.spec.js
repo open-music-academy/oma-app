@@ -104,8 +104,7 @@ describe('combined-multitrack-media-info', () => {
     it('redacts the poster image source url', () => {
       content = {
         player1: {
-          track:
-          {
+          track: {
             sourceUrl: '',
             copyrightNotice: ''
           },
@@ -179,9 +178,7 @@ describe('combined-multitrack-media-info', () => {
         note: 'This [hyperlink](cdn://media-library/my-file-1.pdf) and [another one](https://google.com)'
       };
       result = sut.getCdnResources(content);
-      expect(result).toStrictEqual([
-        'cdn://media-library/my-file-1.pdf'
-      ]);
+      expect(result).toStrictEqual(['cdn://media-library/my-file-1.pdf']);
     });
 
     it('returns CDN resources from copyrightNotice', () => {
@@ -199,11 +196,13 @@ describe('combined-multitrack-media-info', () => {
           tracks: [
             {
               sourceUrl: '',
-              copyrightNotice: 'This [hyperlink](cdn://media-library/my-file-2.pdf) and [another one](https://google.com)'
+              copyrightNotice:
+                'This [hyperlink](cdn://media-library/my-file-2.pdf) and [another one](https://google.com)'
             },
             {
               sourceUrl: '',
-              copyrightNotice: 'This [hyperlink](cdn://media-library/my-file-3.pdf) and [another one](https://google.com)'
+              copyrightNotice:
+                'This [hyperlink](cdn://media-library/my-file-3.pdf) and [another one](https://google.com)'
             }
           ]
         },

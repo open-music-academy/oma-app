@@ -155,12 +155,12 @@ function ContentManagementDocumentCategoriesTab() {
         </div>
         <Tooltip title={t('removeDocumentTooltip', { name: documentCategory.name })}>
           <Button
-            type='text'
+            type="text"
             size="small"
             icon={<DeleteIcon />}
-            className='u-action-button u-danger-action-button'
+            className="u-action-button u-danger-action-button"
             onClick={() => handleRemoveDocumentClick(documentCategory, doc._id)}
-            />
+          />
         </Tooltip>
       </div>
     );
@@ -175,16 +175,14 @@ function ContentManagementDocumentCategoriesTab() {
             useSelectButton
             selectButtonText={t('common:addDocument')}
             onSelectButtonClick={documentId => handleDocumentSelectorButtonClick(documentCategory, documentId)}
-            />
+          />
         </div>
       </div>
     );
   };
 
   const renderDocumentCategory = documentCategory => {
-    const label = (
-      <DocumentCategoryDisplay documentCategory={documentCategory} />
-    );
+    const label = <DocumentCategoryDisplay documentCategory={documentCategory} />;
 
     const extra = (
       <div className="ContentManagementDocumentCategoriesTab-categoryPanelButtonsGroup">
@@ -192,13 +190,13 @@ function ContentManagementDocumentCategoriesTab() {
           icon={<EditIcon />}
           title={t('common:edit')}
           onClick={event => handleDocumentCategoryEditClick(event, documentCategory)}
-          />
+        />
         <Button
           danger
           icon={<DeleteIcon />}
           title={t('common:delete')}
           onClick={event => handleDocumentCategoryDeleteClick(event, documentCategory)}
-          />
+        />
       </div>
     );
 
@@ -206,43 +204,47 @@ function ContentManagementDocumentCategoriesTab() {
       <Collapse
         key={documentCategory._id}
         className="ContentManagementDocumentCategoriesTab-categoryCollapse"
-        items={[{
-          label,
-          extra,
-          key: documentCategory._id,
-          className: 'ContentManagementDocumentCategoriesTab-categoryPanel',
-          children: (
-            <div className="ContentManagementDocumentCategoriesTab-categoryDetails">
-              {!!documentCategory.description && (
-              <div className="ContentManagementDocumentCategoriesTab-categoryDescription">
-                <Markdown>
-                  {documentCategory.description}
-                </Markdown>
-              </div>
-              )}
-
-              <div className="ContentManagementDocumentCategoriesTab-categoryDetailsHeader">
-                {t('common:documentCategoryDocumentListHeader')}
-              </div>
-              {renderDocuments(documentCategory)}
-
-              <div className="ContentManagementDocumentCategoriesTab-categoryDetailsFooter">
-                <div>
-                  <div>
-                    <span>{`${t('common:createdOnDateBy', { date: formatDate(documentCategory.createdOn) })} `}</span>
-                    <a href={routes.getUserProfileUrl(documentCategory.createdBy._id)}>{documentCategory.createdBy.displayName}</a>
+        items={[
+          {
+            label,
+            extra,
+            key: documentCategory._id,
+            className: 'ContentManagementDocumentCategoriesTab-categoryPanel',
+            children: (
+              <div className="ContentManagementDocumentCategoriesTab-categoryDetails">
+                {!!documentCategory.description && (
+                  <div className="ContentManagementDocumentCategoriesTab-categoryDescription">
+                    <Markdown>{documentCategory.description}</Markdown>
                   </div>
-                  <div>
-                    <span>{`${t('common:updatedOnDateBy', { date: formatDate(documentCategory.updatedOn) })} `}</span>
-                    <a href={routes.getUserProfileUrl(documentCategory.updatedBy._id)}>{documentCategory.updatedBy.displayName}</a>
-                  </div>
+                )}
+
+                <div className="ContentManagementDocumentCategoriesTab-categoryDetailsHeader">
+                  {t('common:documentCategoryDocumentListHeader')}
                 </div>
-                <DocumentCategoryDisplay bordered asLink documentCategory={documentCategory} />
+                {renderDocuments(documentCategory)}
+
+                <div className="ContentManagementDocumentCategoriesTab-categoryDetailsFooter">
+                  <div>
+                    <div>
+                      <span>{`${t('common:createdOnDateBy', { date: formatDate(documentCategory.createdOn) })} `}</span>
+                      <a href={routes.getUserProfileUrl(documentCategory.createdBy._id)}>
+                        {documentCategory.createdBy.displayName}
+                      </a>
+                    </div>
+                    <div>
+                      <span>{`${t('common:updatedOnDateBy', { date: formatDate(documentCategory.updatedOn) })} `}</span>
+                      <a href={routes.getUserProfileUrl(documentCategory.updatedBy._id)}>
+                        {documentCategory.updatedBy.displayName}
+                      </a>
+                    </div>
+                  </div>
+                  <DocumentCategoryDisplay bordered asLink documentCategory={documentCategory} />
+                </div>
               </div>
-            </div>
-          )
-        }]}
-        />
+            )
+          }
+        ]}
+      />
     );
   };
 
@@ -250,7 +252,7 @@ function ContentManagementDocumentCategoriesTab() {
 
   return (
     <div className="ContentManagementDocumentCategoriesTab">
-      {!!fetchingData && <Spinner /> }
+      {!!fetchingData && <Spinner />}
 
       {!fetchingData && !!showEmptyState && (
         <EmptyState
@@ -262,7 +264,7 @@ function ContentManagementDocumentCategoriesTab() {
             text: t('emptyStateButton'),
             onClick: handleCreateDocumentCategoryClick
           }}
-          />
+        />
       )}
 
       {!fetchingData && !showEmptyState && (
@@ -274,7 +276,7 @@ function ContentManagementDocumentCategoriesTab() {
               value={filter}
               onChange={handleFilterChange}
               placeholder={t('filterPlaceholder')}
-              />
+            />
             <div />
             <Button type="primary" icon={<PlusOutlined />} onClick={handleCreateDocumentCategoryClick}>
               {t('common:create')}
@@ -290,7 +292,7 @@ function ContentManagementDocumentCategoriesTab() {
         {...metadataModalState}
         onSave={handleMetadataModalSave}
         onClose={handleMetadataModalClose}
-        />
+      />
     </div>
   );
 }

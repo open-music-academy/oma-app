@@ -30,7 +30,7 @@ function EditRangeSliders({ instrument, saveSliderData }) {
     }
     if (!Array.isArray(value) || value.length !== 2) {
       return;
-    }    
+    }
     const [begin, end] = value;
     if (begin !== instrument.begin || end !== instrument.end) {
       saveSliderData({ ...instrument, begin, end });
@@ -50,7 +50,7 @@ function EditRangeSliders({ instrument, saveSliderData }) {
         tooltip={{ formatter: value => OrchestrationUtilities.tipFormatterList[value - 1] }}
         style={{ width: '100%' }}
         aria-label={t('range')}
-        />
+      />
     </div>
   );
 }

@@ -42,9 +42,7 @@ const resorceTypeByExtension = {
 export const getResourceType = url => {
   const { extension } = urlUtils.splitAtExtension(url);
   const lowercasedExtension = extension.toLowerCase();
-  return extension
-    ? resorceTypeByExtension[lowercasedExtension] || RESOURCE_TYPE.unknown
-    : RESOURCE_TYPE.none;
+  return extension ? resorceTypeByExtension[lowercasedExtension] || RESOURCE_TYPE.unknown : RESOURCE_TYPE.none;
 };
 
 export const getResourceIconByResourceType = ({ resourceType, filled }) => {

@@ -37,7 +37,9 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
       if (!notificationGroup.eventParams.document) {
         description = t('documentRevisionCreatedNotification');
       } else {
-        description = notificationGroup.eventParams.document.roomId ? t('roomDocumentRevisionCreatedNotification') : t('publicDocumentRevisionCreatedNotification');
+        description = notificationGroup.eventParams.document.roomId
+          ? t('roomDocumentRevisionCreatedNotification')
+          : t('publicDocumentRevisionCreatedNotification');
       }
     }
 
@@ -49,7 +51,9 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
       if (!notificationGroup.eventParams.document) {
         description = t('documentCommentCreatedNotification');
       } else {
-        description = notificationGroup.eventParams.document.roomId ? t('roomDocumentCommentCreatedNotification') : t('publicDocumentCommentCreatedNotification');
+        description = notificationGroup.eventParams.document.roomId
+          ? t('roomDocumentCommentCreatedNotification')
+          : t('publicDocumentCommentCreatedNotification');
       }
     }
 
@@ -64,7 +68,9 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
       icon = <InputsIcon />;
       const documentTitle = notificationGroup.eventParams.document?.title;
       title = documentInputNotAvailable ? t('documentInputNotAvailable') : documentTitle;
-      href = documentInputNotAvailable ? null : routes.getDocumentInputUrl(notificationGroup.eventParams.documentInput._id);
+      href = documentInputNotAvailable
+        ? null
+        : routes.getDocumentInputUrl(notificationGroup.eventParams.documentInput._id);
       description = t('documentInputCreatedNotification');
     }
 
@@ -72,21 +78,29 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
       icon = <CommentIcon />;
       const documentTitle = notificationGroup.eventParams.document?.title;
       title = documentInputNotAvailable ? t('documentInputNotAvailable') : documentTitle;
-      href = documentInputNotAvailable ? null : routes.getDocumentInputUrl(notificationGroup.eventParams.documentInput._id);
+      href = documentInputNotAvailable
+        ? null
+        : routes.getDocumentInputUrl(notificationGroup.eventParams.documentInput._id);
       description = t('documentInputCommentCreatedNotification');
     }
 
     return (
-      <div className="NotificationsTab-notification" key={notificationGroup.notificationIds[0]} >
+      <div className="NotificationsTab-notification" key={notificationGroup.notificationIds[0]}>
         <div className="NotificationsTab-notificationContent">
           <div className="NotificationsTab-notificationContentIcon">{icon}</div>
           <div className="NotificationsTab-notificationContentText">
             <div className="NotificationsTab-notificationContentTextMain">
               <span className="NotificationsTab-notificationDescription">{description}:</span>
               {!href && <span className="NotificationsTab-notificationMissingDataTitle">{title}</span>}
-              {!!href && <span className="NotificationsTab-notificationLink"><a href={href}>{title}</a></span>}
+              {!!href && (
+                <span className="NotificationsTab-notificationLink">
+                  <a href={href}>{title}</a>
+                </span>
+              )}
             </div>
-            <span className="NotificationsTab-notificationContentTextSecondary">{formatDate(notificationGroup.lastCreatedOn)}</span>
+            <span className="NotificationsTab-notificationContentTextSecondary">
+              {formatDate(notificationGroup.lastCreatedOn)}
+            </span>
           </div>
         </div>
         <Tooltip title={t('remove')}>
@@ -94,7 +108,7 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
             type="text"
             className="NotificationsTab-notificationRemoveButton"
             onClick={() => onRemoveNotificationGroup(notificationGroup)}
-            >
+          >
             <CloseIcon />
           </Button>
         </Tooltip>
@@ -103,11 +117,7 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
   };
 
   const renderNotificationGroups = () => {
-    return (
-      <div className="NotificationsTab-notifications">
-        {notificationGroups.map(renderNotificationGroup)}
-      </div>
-    );
+    return <div className="NotificationsTab-notifications">{notificationGroups.map(renderNotificationGroup)}</div>;
   };
 
   const showEmptyState = !notificationGroups.length;
@@ -127,7 +137,7 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
             disabled={!notificationGroups.length}
             className="NotificationsTab-removeAllNotificationsButton"
             onClick={onRemoveNotifications}
-            >
+          >
             {t('removeAll')}
           </Button>
           {renderNotificationGroups()}

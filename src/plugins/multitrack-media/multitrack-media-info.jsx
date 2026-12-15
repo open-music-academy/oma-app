@@ -51,9 +51,8 @@ class MultitrackMediaInfo {
     const redactedContent = cloneDeep(content);
 
     redactedContent.tracks.forEach(track => {
-      track.copyrightNotice = this.gfm.redactCdnResources(
-        track.copyrightNotice,
-        url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+      track.copyrightNotice = this.gfm.redactCdnResources(track.copyrightNotice, url =>
+        couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
       );
 
       if (!couldAccessUrlFromRoom(track.sourceUrl, targetRoomId)) {

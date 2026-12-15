@@ -31,7 +31,9 @@ class DocumentCategoryStore {
   }
 
   getAllDocumentCategoriesByReferencedCdnResourceName(cdnResourceName, { session } = {}) {
-    return this.collection.find({ cdnResources: cdnResourceName }, { projection: cdnResourceUsageMetadataProjection, session }).toArray();
+    return this.collection
+      .find({ cdnResources: cdnResourceName }, { projection: cdnResourceUsageMetadataProjection, session })
+      .toArray();
   }
 
   getDocumentCategoriesByDocumentId(documentId, { session } = {}) {

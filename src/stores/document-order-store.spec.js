@@ -22,7 +22,6 @@ describe('document-order-store', () => {
   });
 
   describe('getNextOrder', () => {
-
     describe('when there is no order entry', () => {
       let result;
       beforeEach(async () => {
@@ -67,7 +66,5 @@ describe('document-order-store', () => {
         expect(result.slice().sort()).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
       });
     });
-
   });
-
 });

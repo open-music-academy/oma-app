@@ -19,7 +19,9 @@ export const createQueryParser = sorters => {
 
   const separator = escapeStringRegexp(SEPARATOR);
   const name = sorters.map(sorter => escapeStringRegexp(sorter.name)).join('|');
-  const direction = Object.values(SORTING_DIRECTION).map(value => escapeStringRegexp(value)).join('|');
+  const direction = Object.values(SORTING_DIRECTION)
+    .map(value => escapeStringRegexp(value))
+    .join('|');
   const regExp = new RegExp(`(?<name>${name})${separator}(?<direction>${direction})`, 'g');
   return queryValue => {
     if (!queryValue) {
@@ -101,28 +103,45 @@ export function useSorting(initialQuery, sortingConfiguration) {
     return createSorting(sortingConfiguration, initialValues);
   });
 
-  const setSortingValues = useCallback(newValuesOrFunc => {
-    setSorting(oldSorting => {
-      const newValues = typeof newValuesOrFunc === 'function' ? newValuesOrFunc(oldSorting.values) : newValuesOrFunc;
-      return createSorting(sortingConfiguration, newValues);
-    });
-  }, [sortingConfiguration]);
+  const setSortingValues = useCallback(
+    newValuesOrFunc => {
+      setSorting(oldSorting => {
+        const newValues = typeof newValuesOrFunc === 'function' ? newValuesOrFunc(oldSorting.values) : newValuesOrFunc;
+        return createSorting(sortingConfiguration, newValues);
+      });
+    },
+    [sortingConfiguration]
+  );
 
-  const handleSortingSelectorChange = useCallback(valueDirectionPair => {
-    setSorting(createSorting(sortingConfiguration, [[valueDirectionPair.value, valueDirectionPair.direction]]));
-  }, [sortingConfiguration]);
+  const handleSortingSelectorChange = useCallback(
+    valueDirectionPair => {
+      setSorting(createSorting(sortingConfiguration, [[valueDirectionPair.value, valueDirectionPair.direction]]));
+    },
+    [sortingConfiguration]
+  );
 
-  const handleMultiSortingSelectorChange = useCallback(valueDirectionPairs => {
-    setSorting(createSorting(sortingConfiguration, valueDirectionPairs.map(valueDirectionPair => [valueDirectionPair.value, valueDirectionPair.direction])));
-  }, [sortingConfiguration]);
+  const handleMultiSortingSelectorChange = useCallback(
+    valueDirectionPairs => {
+      setSorting(
+        createSorting(
+          sortingConfiguration,
+          valueDirectionPairs.map(valueDirectionPair => [valueDirectionPair.value, valueDirectionPair.direction])
+        )
+      );
+    },
+    [sortingConfiguration]
+  );
 
-  const sortItems = useCallback(items => {
-    const aggregatedComparer = sorting.values.reduce((accu, [name, direction]) => {
-      const comparer = sortingConfiguration.sortersByName[name].comparer;
-      return accu ? accu.thenBy(comparer(direction)) : by(comparer(direction));
-    }, null);
-    return [...items].sort(aggregatedComparer);
-  }, [sorting, sortingConfiguration]);
+  const sortItems = useCallback(
+    items => {
+      const aggregatedComparer = sorting.values.reduce((accu, [name, direction]) => {
+        const comparer = sortingConfiguration.sortersByName[name].comparer;
+        return accu ? accu.thenBy(comparer(direction)) : by(comparer(direction));
+      }, null);
+      return [...items].sort(aggregatedComparer);
+    },
+    [sorting, sortingConfiguration]
+  );
 
   return { sorting, setSortingValues, handleSortingSelectorChange, handleMultiSortingSelectorChange, sortItems };
 }

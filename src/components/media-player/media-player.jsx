@@ -13,7 +13,13 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import MediaPlayerProgressBar from './media-player-progress-bar.jsx';
 import { getSourceType, isInternalSourceType } from '../../utils/source-utils.js';
 import MediaPlayerControls, { MEDIA_PLAYER_CONTROLS_STATE } from './media-player-controls.jsx';
-import { MEDIA_SCREEN_MODE, MEDIA_ASPECT_RATIO, MEDIA_PROGRESS_INTERVAL_IN_MILLISECONDS, DEFAULT_MEDIA_PLAYBACK_RATE, SOURCE_TYPE } from '../../domain/constants.js';
+import {
+  MEDIA_SCREEN_MODE,
+  MEDIA_ASPECT_RATIO,
+  MEDIA_PROGRESS_INTERVAL_IN_MILLISECONDS,
+  DEFAULT_MEDIA_PLAYBACK_RATE,
+  SOURCE_TYPE
+} from '../../domain/constants.js';
 
 const getCurrentPositionInfo = (parts, durationInMilliseconds, playedMilliseconds) => {
   const info = { currentPartIndex: -1, isPartEndReached: false };
@@ -218,7 +224,11 @@ function MediaPlayer({
       return;
     }
 
-    const { currentPartIndex, isPartEndReached } = getCurrentPositionInfo(parts, durationInMilliseconds, playedMilliseconds);
+    const { currentPartIndex, isPartEndReached } = getCurrentPositionInfo(
+      parts,
+      durationInMilliseconds,
+      playedMilliseconds
+    );
 
     if (currentPartIndex !== lastPlayedPartIndex) {
       onPlayingPartIndexChange(currentPartIndex);
@@ -229,18 +239,27 @@ function MediaPlayer({
       setLastReachedPartEndIndex(currentPartIndex);
       onPartEndReached(currentPartIndex);
     }
-  }, [isSeeking, parts, durationInMilliseconds, playedMilliseconds, lastPlayedPartIndex, lastReachedPartEndIndex, onPlayingPartIndexChange, onPartEndReached]);
+  }, [
+    isSeeking,
+    parts,
+    durationInMilliseconds,
+    playedMilliseconds,
+    lastPlayedPartIndex,
+    lastReachedPartEndIndex,
+    onPlayingPartIndexChange,
+    onPartEndReached
+  ]);
 
   mediaPlayerRef.current = playerRef.current
     ? {
-      play: playerRef.current.play,
-      pause: playerRef.current.pause,
-      stop: playerRef.current.stop,
-      fullscreen: playerRef.current.fullscreen,
-      reset: triggerReset,
-      seekToTimecode: triggerSeekToTimecode,
-      seekToPart: triggerSeekToPart
-    }
+        play: playerRef.current.play,
+        pause: playerRef.current.pause,
+        stop: playerRef.current.stop,
+        fullscreen: playerRef.current.fullscreen,
+        reset: triggerReset,
+        seekToTimecode: triggerSeekToTimecode,
+        seekToPart: triggerSeekToPart
+      }
     : null;
 
   const sourceType = getSourceType({ url: sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl });
@@ -265,10 +284,7 @@ function MediaPlayer({
     { 'MediaPlayer-player--fourToThree': aspectRatio === MEDIA_ASPECT_RATIO.fourToThree }
   );
 
-  const underPlayerContentClasses = classNames(
-    'MediaPlayer-underPlayerContent',
-    { 'is-fullscreen': !!isFullscreen }
-  );
+  const underPlayerContentClasses = classNames('MediaPlayer-underPlayerContent', { 'is-fullscreen': !!isFullscreen });
 
   return (
     <div className={mainClasses} id={mediaPlayerInstanceId} key={`${mediaPlayerInstanceId}_${screenMode}`}>
@@ -293,17 +309,13 @@ function MediaPlayer({
           onPlay={handlePlaying}
           onProgress={handleProgress}
           onReady={onReady}
-          />
+        />
         {screenMode === MEDIA_SCREEN_MODE.audio && (
           <div className="MediaPlayer-playerAudioScreenOverlay">
             <AudioIcon />
           </div>
         )}
-        {!!customScreenOverlay && (
-          <div className="MediaPlayer-playerCustomScreenOverlay">
-            {customScreenOverlay}
-          </div>
-        )}
+        {!!customScreenOverlay && <div className="MediaPlayer-playerCustomScreenOverlay">{customScreenOverlay}</div>}
       </div>
 
       <div className={underPlayerContentClasses}>
@@ -319,7 +331,7 @@ function MediaPlayer({
             onSeek={handleSeek}
             onSeekEnd={handleSeekEnd}
             onSeekStart={handleSeekStart}
-            />
+          />
         )}
 
         {!!renderControls && renderControls()}
@@ -347,14 +359,11 @@ function MediaPlayer({
             onFullscreenChange={canEnterFullscreen ? handleFullscreenChange : null}
             onPlayClick={handlePlayClick}
             onVolumeChange={setInternalVolume}
-            />
+          />
         )}
         {customUnderControlsContent}
       </div>
-      <MediaInfoDialog
-        {...mediaInfoDialogProps}
-        onClose={handleMediaInfoDialogClose}
-        />
+      <MediaInfoDialog {...mediaInfoDialogProps} onClose={handleMediaInfoDialogClose} />
     </div>
   );
 }
@@ -377,9 +386,11 @@ MediaPlayer.propTypes = {
   mediaPlayerRef: PropTypes.shape({
     current: PropTypes.any
   }),
-  parts: PropTypes.arrayOf(PropTypes.shape({
-    startPosition: PropTypes.number.isRequired
-  })),
+  parts: PropTypes.arrayOf(
+    PropTypes.shape({
+      startPosition: PropTypes.number.isRequired
+    })
+  ),
   playbackRange: PropTypes.arrayOf(PropTypes.number),
   playbackRate: PropTypes.number,
   posterImageUrl: PropTypes.string,

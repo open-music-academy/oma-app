@@ -35,50 +35,86 @@ const configSchema = joi.object({
   emailSenderAddress: joi.string().required(),
   adminEmailAddress: joi.string().allow(null).default(null),
   emailAddressIgnorePattern: joi.string().allow(null).required(),
-  initialUser: joi.object({
-    email: joi.string().required(),
-    password: joi.string().required(),
-    displayName: joi.string().required()
-  }).allow(null),
+  initialUser: joi
+    .object({
+      email: joi.string().required(),
+      password: joi.string().required(),
+      displayName: joi.string().required()
+    })
+    .allow(null),
   basicAuthUsers: joi.object().default({}),
   plugins: joi.array().items(joi.string().required()).required(),
-  allowedLicenses: joi.array().items(joi.string().valid(...Object.keys(spdxLicenseList))).default(Object.keys(spdxLicenseList)),
-  disabledFeatures: joi.array().items(joi.string().valid(...Object.values(FEATURE_TOGGLES))).default([]),
+  allowedLicenses: joi
+    .array()
+    .items(joi.string().valid(...Object.keys(spdxLicenseList)))
+    .default(Object.keys(spdxLicenseList)),
+  disabledFeatures: joi
+    .array()
+    .items(joi.string().valid(...Object.values(FEATURE_TOGGLES)))
+    .default([]),
   exposeErrorDetails: joi.boolean().default(false),
   disableScheduling: joi.boolean().default(false),
-  ambConfig: joi.object({
-    apiKey: joi.string().required(),
-    image: joi.string(),
-    publisher: joi.array().items(joi.object({
-      type: joi.string().valid('Organization', 'Person').required(),
-      name: joi.string().required()
-    })),
-    about: joi.array().items(joi.object({
-      id: joi.string().required()
-    }))
-  }).required(),
-  samlAuth: joi.object({
-    decryption: joi.object({
-      pvk: joi.string().required(),
-      cert: joi.string().required()
-    }).required(),
-    identityProviders: joi.array().items(joi.object({
-      key: joi.string().required(),
-      displayName: joi.string().required(),
-      logoUrl: joi.string().allow(null).default(null),
-      expiryTimeoutInDays: joi.number().integer().min(1).default(6 * 30),
-      metadata: joi.object({
-        url: joi.string().required(),
-        entityId: joi.string().required()
-      }).required()
-    })).default(null)
-  }).allow(null).default(null)
+  ambConfig: joi
+    .object({
+      apiKey: joi.string().required(),
+      image: joi.string(),
+      publisher: joi.array().items(
+        joi.object({
+          type: joi.string().valid('Organization', 'Person').required(),
+          name: joi.string().required()
+        })
+      ),
+      about: joi.array().items(
+        joi.object({
+          id: joi.string().required()
+        })
+      )
+    })
+    .required(),
+  samlAuth: joi
+    .object({
+      decryption: joi
+        .object({
+          pvk: joi.string().required(),
+          cert: joi.string().required()
+        })
+        .required(),
+      identityProviders: joi
+        .array()
+        .items(
+          joi.object({
+            key: joi.string().required(),
+            displayName: joi.string().required(),
+            logoUrl: joi.string().allow(null).default(null),
+            expiryTimeoutInDays: joi
+              .number()
+              .integer()
+              .min(1)
+              .default(6 * 30),
+            metadata: joi
+              .object({
+                url: joi.string().required(),
+                entityId: joi.string().required()
+              })
+              .required()
+          })
+        )
+        .default(null)
+    })
+    .allow(null)
+    .default(null)
 });
 
 // Combines the values from the environment (environment-config.js) with the fixed configuration of the
 // application (app-config.js); tests pass their own application configuration
 function combineConfigValues(environmentValues, appConfig) {
-  const { disabledPlugins = [], ambApiKey, samlAuthDecryption = null, samlIdentityProviderKeys = [], ...otherValues } = environmentValues;
+  const {
+    disabledPlugins = [],
+    ambApiKey,
+    samlAuthDecryption = null,
+    samlIdentityProviderKeys = [],
+    ...otherValues
+  } = environmentValues;
 
   return {
     ...otherValues,
@@ -91,11 +127,11 @@ function combineConfigValues(environmentValues, appConfig) {
     },
     samlAuth: samlAuthDecryption
       ? {
-        decryption: samlAuthDecryption,
-        identityProviders: samlIdentityProviderKeys
-          .map(key => appConfig.samlIdentityProviders[key])
-          .filter(provider => !!provider)
-      }
+          decryption: samlAuthDecryption,
+          identityProviders: samlIdentityProviderKeys
+            .map(key => appConfig.samlIdentityProviders[key])
+            .filter(provider => !!provider)
+        }
       : null
   };
 }

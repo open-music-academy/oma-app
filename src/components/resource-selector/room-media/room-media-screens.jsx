@@ -40,8 +40,9 @@ function RoomMediaScreens({ initialUrl, onSelect, onCancel }) {
   const roomId = roomMediaContext?.singleRoomMediaOverview.roomStorage.roomId || null;
 
   const screen = screenStack[screenStack.length - 1];
-  const pushScreen = newScreen => setScreenStack(oldVal => oldVal[oldVal.length - 1] !== newScreen ? [...oldVal, newScreen] : oldVal);
-  const popScreen = () => setScreenStack(oldVal => oldVal.length > 1 ? oldVal.slice(0, -1) : oldVal);
+  const pushScreen = newScreen =>
+    setScreenStack(oldVal => (oldVal[oldVal.length - 1] !== newScreen ? [...oldVal, newScreen] : oldVal));
+  const popScreen = () => setScreenStack(oldVal => (oldVal.length > 1 ? oldVal.slice(0, -1) : oldVal));
 
   const displayedFiles = useMemo(() => {
     return files.filter(file => file.name.toLowerCase().includes(filterText.toLowerCase()));
@@ -56,12 +57,10 @@ function RoomMediaScreens({ initialUrl, onSelect, onCancel }) {
       setIsLoading(true);
       const newSingleRoomMediaOverview = await roomApiClient.getSingleRoomMediaOverview({ roomId });
       setFiles(newSingleRoomMediaOverview.roomStorage.roomMediaItems);
-      setRoomMediaContext(oldContext => (
-        {
-          ...oldContext,
-          singleRoomMediaOverview: newSingleRoomMediaOverview
-        }
-      ));
+      setRoomMediaContext(oldContext => ({
+        ...oldContext,
+        singleRoomMediaOverview: newSingleRoomMediaOverview
+      }));
     } catch (err) {
       message.error(err.message);
     } finally {
@@ -71,7 +70,7 @@ function RoomMediaScreens({ initialUrl, onSelect, onCancel }) {
 
   const handleDefaultScreenFileClick = newFile => {
     setShowInitialFileHighlighting(false);
-    setHighlightedFile(oldFile => oldFile?.url === newFile.url ? null : newFile);
+    setHighlightedFile(oldFile => (oldFile?.url === newFile.url ? null : newFile));
   };
 
   const handleDefaultScreenFileDoubleClick = newFile => {
@@ -88,7 +87,10 @@ function RoomMediaScreens({ initialUrl, onSelect, onCancel }) {
 
   const handleDefaultScreenDeleteFileClick = file => {
     confirmMediaFileHardDelete(t, file.name, async () => {
-      const { storagePlan, usedBytes, roomStorage } = await roomApiClient.deleteRoomMedia({ roomId, roomMediaItemId: file._id });
+      const { storagePlan, usedBytes, roomStorage } = await roomApiClient.deleteRoomMedia({
+        roomId,
+        roomMediaItemId: file._id
+      });
       setFiles(roomStorage.roomMediaItems);
       setRoomMediaContext(oldContext => ({ ...oldContext, maxBytes: storagePlan.maxBytes, usedBytes }));
     });
@@ -133,10 +135,13 @@ function RoomMediaScreens({ initialUrl, onSelect, onCancel }) {
   };
 
   const handleFileEditorScreenApplyClick = newFile => {
-    setUploadQueue(queue => queue.map((item, index) => index !== currentEditedFileIndex ? item : { file: newFile, isPristine: false }));
+    setUploadQueue(queue =>
+      queue.map((item, index) => (index !== currentEditedFileIndex ? item : { file: newFile, isPristine: false }))
+    );
     popScreen();
   };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: ESLint's exhaustive-deps counts functions without captured values as stable; Biome does not
   useEffect(() => {
     if (uploadQueue.length) {
       pushScreen(SCREEN.upload);
@@ -148,7 +153,9 @@ function RoomMediaScreens({ initialUrl, onSelect, onCancel }) {
       return;
     }
 
-    const previouslyHighlightedFileStillExists = displayedFiles.some(file => file.portableUrl === highlightedFile.portableUrl);
+    const previouslyHighlightedFileStillExists = displayedFiles.some(
+      file => file.portableUrl === highlightedFile.portableUrl
+    );
     if (!previouslyHighlightedFileStillExists) {
       setHighlightedFile(null);
     }
@@ -193,7 +200,7 @@ function RoomMediaScreens({ initialUrl, onSelect, onCancel }) {
           onFilesViewerDisplayChange={handleDefaultScreenFilesViewerDisplayChange}
           onFilesDropped={handleDefaultScreenFilesDropped}
           onFileDoubleClick={handleDefaultScreenFileDoubleClick}
-          />
+        />
       )}
 
       {screen === SCREEN.preview && (
@@ -202,7 +209,7 @@ function RoomMediaScreens({ initialUrl, onSelect, onCancel }) {
           onCancelClick={onCancel}
           onBackClick={handleScreenBackClick}
           onSelectClick={handleSelectHighlightedFileClick}
-          />
+        />
       )}
 
       {screen === SCREEN.upload && (
@@ -214,7 +221,7 @@ function RoomMediaScreens({ initialUrl, onSelect, onCancel }) {
           onEditFileClick={handleUpoadScreenEditFileClick}
           onBackClick={handleUploadScreenBackClick}
           onSelectUrl={handleUploadScreenSelectUrl}
-          />
+        />
       )}
 
       {screen === SCREEN.editor && (
@@ -223,7 +230,7 @@ function RoomMediaScreens({ initialUrl, onSelect, onCancel }) {
           onCancelClick={onCancel}
           onBackClick={handleScreenBackClick}
           onApplyClick={handleFileEditorScreenApplyClick}
-          />
+        />
       )}
     </Fragment>
   );

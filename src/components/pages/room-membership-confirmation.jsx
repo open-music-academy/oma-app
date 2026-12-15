@@ -50,7 +50,9 @@ function RoomMembershipConfirmation({ initialState }) {
         <Countdown isRunning seconds={10} onComplete={redirectToRoom}>
           {seconds => t('redirectMessage', { roomName, seconds })}
         </Countdown>
-        <Button type="primary" onClick={redirectToRoom}>{t('common:enterRoom')}</Button>
+        <Button type="primary" onClick={redirectToRoom}>
+          {t('common:enterRoom')}
+        </Button>
       </Fragment>
     );
   };
@@ -73,8 +75,10 @@ function RoomMembershipConfirmation({ initialState }) {
           {!invalidInvitationReason && !fetchingConfirmation && renderSuccessMessage()}
           {invalidInvitationReason === INVALID_ROOM_INVITATION_REASON.token && renderInvalidMessage(t('invalidToken'))}
           {invalidInvitationReason === INVALID_ROOM_INVITATION_REASON.room && renderInvalidMessage(t('invalidRoom'))}
-          {invalidInvitationReason === INVALID_ROOM_INVITATION_REASON.differenUser && renderInvalidMessage(t('differentUser'))}
-          {invalidInvitationReason === INVALID_ROOM_INVITATION_REASON.unconfirmedUser && renderInvalidMessage(t('unconfirmedUser'))}
+          {invalidInvitationReason === INVALID_ROOM_INVITATION_REASON.differenUser
+            && renderInvalidMessage(t('differentUser'))}
+          {invalidInvitationReason === INVALID_ROOM_INVITATION_REASON.unconfirmedUser
+            && renderInvalidMessage(t('unconfirmedUser'))}
         </div>
       </div>
     </PageTemplate>

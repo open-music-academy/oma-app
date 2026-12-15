@@ -6,7 +6,7 @@ export default class Educandu_2022_12_19_01_make_userId_unique_in_passwordResetR
   async up() {
     const collection = this.db.collection('passwordResetRequests');
 
-    const groups = await collection.aggregate([{ $group: { _id: '$userId', count: { $count: { } } } }]).toArray();
+    const groups = await collection.aggregate([{ $group: { _id: '$userId', count: { $count: {} } } }]).toArray();
     const userIdsWithMultipleRequests = groups.filter(g => g.count > 1).map(g => g._id);
 
     console.log(`Found ${userIdsWithMultipleRequests.length} users with multiple password reset requests.`);

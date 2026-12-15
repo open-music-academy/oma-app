@@ -7,13 +7,18 @@ const { categories, users } = getFixture();
 
 const CATEGORIES_TAB_URL = '/content-management?tab=document-categories';
 
-function createCategory(client, { name = `E2E Cat ${uniqueSuffix()}`, description = 'Created by an end-to-end test.' } = {}) {
-  return client.post('/api/v1/document-categories', { name, iconUrl: '', description }, { expectedStatus: [200, 201] })
+function createCategory(
+  client,
+  { name = `E2E Cat ${uniqueSuffix()}`, description = 'Created by an end-to-end test.' } = {}
+) {
+  return client
+    .post('/api/v1/document-categories', { name, iconUrl: '', description }, { expectedStatus: [200, 201] })
     .then(result => result.documentCategory);
 }
 
 function categoryPanel(page, name) {
-  return page.getByRole('tabpanel', { name: 'Document categories' })
+  return page
+    .getByRole('tabpanel', { name: 'Document categories' })
     .locator('.ant-collapse-item')
     .filter({ has: page.getByRole('button', { name: new RegExp(name) }) });
 }
@@ -22,7 +27,7 @@ async function expandCategory(page, name) {
   await page.getByRole('textbox', { name: 'Filter by name' }).fill(name);
   const panel = categoryPanel(page, name);
   const header = panel.locator('.ant-collapse-header');
-  if (await header.getAttribute('aria-expanded') !== 'true') {
+  if ((await header.getAttribute('aria-expanded')) !== 'true') {
     await header.click();
   }
   await expect(panel.getByText('Documents in this category')).toBeVisible();
@@ -31,7 +36,11 @@ async function expandCategory(page, name) {
 
 async function addDocumentToCategory(page, panel, title) {
   await panel.getByRole('combobox').fill(title);
-  await page.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option').filter({ hasText: title }).first().click();
+  await page
+    .locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option')
+    .filter({ hasText: title })
+    .first()
+    .click();
   await panel.getByRole('button', { name: 'Add document' }).click();
   await expect(panel.getByRole('link', { name: title })).toBeVisible();
 }
@@ -87,7 +96,8 @@ test.describe('Document categories', () => {
     await expect(dialog).toBeHidden();
 
     const renamedPanel = await expandCategory(page, newName);
-    await renamedPanel.locator('.ContentManagementDocumentCategoriesTab-categoryDocument')
+    await renamedPanel
+      .locator('.ContentManagementDocumentCategoriesTab-categoryDocument')
       .filter({ has: page.getByRole('link', { name: doc.title }) })
       .getByRole('button')
       .click();

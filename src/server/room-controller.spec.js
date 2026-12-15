@@ -76,7 +76,16 @@ describe('room-controller', () => {
     };
     cdn = {};
 
-    sut = new RoomController(serverConfig, roomService, documentService, userService, mailService, clientDataMappingService, pageRenderer, cdn);
+    sut = new RoomController(
+      serverConfig,
+      roomService,
+      documentService,
+      userService,
+      mailService,
+      clientDataMappingService,
+      pageRenderer,
+      cdn
+    );
   });
 
   afterEach(() => {
@@ -84,23 +93,25 @@ describe('room-controller', () => {
   });
 
   describe('handleGetRooms', () => {
-
     describe('when called with user role "owner"', () => {
       let mappedRoom;
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        const room = { _id: uniqueId.create() };
-        mappedRoom = cloneDeep(room);
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            const room = { _id: uniqueId.create() };
+            mappedRoom = cloneDeep(room);
 
-        roomService.getRoomsOwnedByUser.resolves([room]);
-        clientDataMappingService.mapRoom.resolves(mappedRoom);
+            roomService.getRoomsOwnedByUser.resolves([room]);
+            clientDataMappingService.mapRoom.resolves(mappedRoom);
 
-        req = { user, query: { userRole: ROOM_USER_ROLE.owner } };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            req = { user, query: { userRole: ROOM_USER_ROLE.owner } };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        sut.handleGetRooms(req, res).catch(reject);
-      }));
+            sut.handleGetRooms(req, res).catch(reject);
+          })
+      );
 
       it('should respond with status code 200', () => {
         expect(res.statusCode).toBe(200);
@@ -114,19 +125,22 @@ describe('room-controller', () => {
     describe('when called with user role "ownerOrMember"', () => {
       let mappedRoom;
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        const room = { _id: uniqueId.create() };
-        mappedRoom = cloneDeep(room);
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            const room = { _id: uniqueId.create() };
+            mappedRoom = cloneDeep(room);
 
-        roomService.getRoomsOwnedOrJoinedByUser.resolves([room]);
-        clientDataMappingService.mapRoom.resolves(mappedRoom);
+            roomService.getRoomsOwnedOrJoinedByUser.resolves([room]);
+            clientDataMappingService.mapRoom.resolves(mappedRoom);
 
-        req = { user, query: { userRole: ROOM_USER_ROLE.ownerOrMember } };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            req = { user, query: { userRole: ROOM_USER_ROLE.ownerOrMember } };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        sut.handleGetRooms(req, res).catch(reject);
-      }));
+            sut.handleGetRooms(req, res).catch(reject);
+          })
+      );
 
       it('should respond with status code 200', () => {
         expect(res.statusCode).toBe(200);
@@ -140,19 +154,22 @@ describe('room-controller', () => {
     describe('when called with user role "ownerOrCollaborator"', () => {
       let mappedRoom;
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        const room = { _id: uniqueId.create() };
-        mappedRoom = cloneDeep(room);
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            const room = { _id: uniqueId.create() };
+            mappedRoom = cloneDeep(room);
 
-        roomService.getRoomsByOwnerOrCollaboratorUser.resolves([room]);
-        clientDataMappingService.mapRoom.resolves(mappedRoom);
+            roomService.getRoomsByOwnerOrCollaboratorUser.resolves([room]);
+            clientDataMappingService.mapRoom.resolves(mappedRoom);
 
-        req = { user, query: { userRole: ROOM_USER_ROLE.ownerOrCollaborator } };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            req = { user, query: { userRole: ROOM_USER_ROLE.ownerOrCollaborator } };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        sut.handleGetRooms(req, res).catch(reject);
-      }));
+            sut.handleGetRooms(req, res).catch(reject);
+          })
+      );
 
       it('should respond with status code 200', () => {
         expect(res.statusCode).toBe(200);
@@ -173,29 +190,30 @@ describe('room-controller', () => {
         await expect(() => sut.handleGetRooms(req, res)).rejects.toThrow(BadRequest);
       });
     });
-
   });
 
   describe('handleGetRoom', () => {
-
     describe('when called as an owner', () => {
       let roomId;
       let mappedRoom;
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        roomId = uniqueId.create();
-        const room = { _id: roomId, isCollaborative: true, ownedBy: user._id, members: [] };
-        mappedRoom = cloneDeep(room);
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            roomId = uniqueId.create();
+            const room = { _id: roomId, isCollaborative: true, ownedBy: user._id, members: [] };
+            mappedRoom = cloneDeep(room);
 
-        roomService.getRoomById.withArgs(roomId).resolves(room);
-        clientDataMappingService.mapRoom.withArgs({ room, viewingUser: user }).resolves(mappedRoom);
+            roomService.getRoomById.withArgs(roomId).resolves(room);
+            clientDataMappingService.mapRoom.withArgs({ room, viewingUser: user }).resolves(mappedRoom);
 
-        req = { user, params: { roomId } };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            req = { user, params: { roomId } };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        sut.handleGetRoom(req, res).catch(reject);
-      }));
+            sut.handleGetRoom(req, res).catch(reject);
+          })
+      );
 
       it('should respond with status code 200', () => {
         expect(res.statusCode).toBe(200);
@@ -210,20 +228,28 @@ describe('room-controller', () => {
       let roomId;
       let mappedRoom;
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        roomId = uniqueId.create();
-        const room = { _id: roomId, isCollaborative: true, ownedBy: 'some-other-user', members: [{ userId: user._id }] };
-        mappedRoom = cloneDeep(room);
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            roomId = uniqueId.create();
+            const room = {
+              _id: roomId,
+              isCollaborative: true,
+              ownedBy: 'some-other-user',
+              members: [{ userId: user._id }]
+            };
+            mappedRoom = cloneDeep(room);
 
-        roomService.getRoomById.withArgs(roomId).resolves(room);
-        clientDataMappingService.mapRoom.withArgs({ room, viewingUser: user }).resolves(mappedRoom);
+            roomService.getRoomById.withArgs(roomId).resolves(room);
+            clientDataMappingService.mapRoom.withArgs({ room, viewingUser: user }).resolves(mappedRoom);
 
-        req = { user, params: { roomId } };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            req = { user, params: { roomId } };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        sut.handleGetRoom(req, res).catch(reject);
-      }));
+            sut.handleGetRoom(req, res).catch(reject);
+          })
+      );
 
       it('should respond with status code 200', () => {
         expect(res.statusCode).toBe(200);
@@ -238,20 +264,28 @@ describe('room-controller', () => {
       let roomId;
       let mappedRoom;
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        roomId = uniqueId.create();
-        const room = { _id: roomId, isCollaborative: false, ownedBy: 'some-other-user', members: [{ userId: user._id }] };
-        mappedRoom = cloneDeep(room);
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            roomId = uniqueId.create();
+            const room = {
+              _id: roomId,
+              isCollaborative: false,
+              ownedBy: 'some-other-user',
+              members: [{ userId: user._id }]
+            };
+            mappedRoom = cloneDeep(room);
 
-        roomService.getRoomById.withArgs(roomId).resolves(room);
-        clientDataMappingService.mapRoom.withArgs({ room, viewingUser: user }).resolves(mappedRoom);
+            roomService.getRoomById.withArgs(roomId).resolves(room);
+            clientDataMappingService.mapRoom.withArgs({ room, viewingUser: user }).resolves(mappedRoom);
 
-        req = { user, params: { roomId } };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            req = { user, params: { roomId } };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        sut.handleGetRoom(req, res).catch(reject);
-      }));
+            sut.handleGetRoom(req, res).catch(reject);
+          })
+      );
 
       it('should respond with status code 200', () => {
         expect(res.statusCode).toBe(200);
@@ -275,26 +309,27 @@ describe('room-controller', () => {
         await expect(() => sut.handleGetRoom(req, res)).rejects.toThrow(NotFound);
       });
     });
-
   });
 
   describe('handlePostRoom', () => {
-
     describe('when the request data is valid', () => {
       const createdRoom = {};
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        roomService.createRoom.resolves(createdRoom);
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            roomService.createRoom.resolves(createdRoom);
 
-        req = {
-          user,
-          body: { name: 'name', slug: 'slug', isCollaborative: false }
-        };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            req = {
+              user,
+              body: { name: 'name', slug: 'slug', isCollaborative: false }
+            };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        sut.handlePostRoom(req, res).catch(reject);
-      }));
+            sut.handlePostRoom(req, res).catch(reject);
+          })
+      );
 
       it('should respond with status code 201', () => {
         expect(res.statusCode).toBe(201);
@@ -307,44 +342,46 @@ describe('room-controller', () => {
   });
 
   describe('handlePatchRoomMetadata', () => {
-
     describe('when the request data is valid', () => {
       let room;
       let mappedRoom;
       let requestBody;
       let updatedRoom;
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        room = {
-          _id: uniqueId.create(),
-          ownedBy: user._id,
-          name: 'name',
-          slug: 'slug',
-          isCollaborative: false,
-          shortDescription: 'shortDescription'
-        };
-        requestBody = {
-          name: 'new name',
-          slug: 'new-slug',
-          shortDescription: 'new shortDescription',
-          isCollaborative: true
-        };
-        updatedRoom = {
-          ...room,
-          ...requestBody
-        };
-        mappedRoom = cloneDeep(updatedRoom);
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            room = {
+              _id: uniqueId.create(),
+              ownedBy: user._id,
+              name: 'name',
+              slug: 'slug',
+              isCollaborative: false,
+              shortDescription: 'shortDescription'
+            };
+            requestBody = {
+              name: 'new name',
+              slug: 'new-slug',
+              shortDescription: 'new shortDescription',
+              isCollaborative: true
+            };
+            updatedRoom = {
+              ...room,
+              ...requestBody
+            };
+            mappedRoom = cloneDeep(updatedRoom);
 
-        roomService.getRoomById.withArgs(room._id).resolves(room);
-        roomService.updateRoomMetadata.resolves(updatedRoom);
-        clientDataMappingService.mapRoom.resolves(mappedRoom);
+            roomService.getRoomById.withArgs(room._id).resolves(room);
+            roomService.updateRoomMetadata.resolves(updatedRoom);
+            clientDataMappingService.mapRoom.resolves(mappedRoom);
 
-        req = { user, params: { roomId: room._id }, body: { ...requestBody } };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            req = { user, params: { roomId: room._id }, body: { ...requestBody } };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        sut.handlePatchRoomMetadata(req, res).catch(reject);
-      }));
+            sut.handlePatchRoomMetadata(req, res).catch(reject);
+          })
+      );
 
       it('should respond with status code 201', () => {
         expect(res.statusCode).toBe(201);
@@ -401,43 +438,45 @@ describe('room-controller', () => {
   });
 
   describe('handlePatchRoomDocuments', () => {
-
     describe('when the request data is valid, posted by a room collaborator', () => {
       let room;
       let mappedRoom;
       let requestBody;
       let updatedRoom;
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        room = {
-          _id: uniqueId.create(),
-          ownedBy: uniqueId.create(),
-          name: 'name',
-          slug: 'slug',
-          isCollaborative: true,
-          shortDescription: 'shortDescription',
-          members: [{ userId: user._id }],
-          documents: []
-        };
-        requestBody = {
-          documentIds: [uniqueId.create()]
-        };
-        updatedRoom = {
-          ...room,
-          ...requestBody
-        };
-        mappedRoom = cloneDeep(updatedRoom);
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            room = {
+              _id: uniqueId.create(),
+              ownedBy: uniqueId.create(),
+              name: 'name',
+              slug: 'slug',
+              isCollaborative: true,
+              shortDescription: 'shortDescription',
+              members: [{ userId: user._id }],
+              documents: []
+            };
+            requestBody = {
+              documentIds: [uniqueId.create()]
+            };
+            updatedRoom = {
+              ...room,
+              ...requestBody
+            };
+            mappedRoom = cloneDeep(updatedRoom);
 
-        roomService.getRoomById.withArgs(room._id).resolves(room);
-        roomService.updateRoomDocumentsOrder.resolves(updatedRoom);
-        clientDataMappingService.mapRoom.resolves(mappedRoom);
+            roomService.getRoomById.withArgs(room._id).resolves(room);
+            roomService.updateRoomDocumentsOrder.resolves(updatedRoom);
+            clientDataMappingService.mapRoom.resolves(mappedRoom);
 
-        req = { user, params: { roomId: room._id }, body: { ...requestBody } };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            req = { user, params: { roomId: room._id }, body: { ...requestBody } };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        sut.handlePatchRoomDocuments(req, res).catch(reject);
-      }));
+            sut.handlePatchRoomDocuments(req, res).catch(reject);
+          })
+      );
 
       it('should respond with status code 201', () => {
         expect(res.statusCode).toBe(201);
@@ -517,32 +556,34 @@ describe('room-controller', () => {
   });
 
   describe('handlePostRoomInvitations', () => {
-
     describe('when the request data has two valid email addresses', () => {
       const room = { roomId: uniqueId.create(), name: 'Mein schöner Raum' };
       const invitation1 = { email: 'invited-1@user.com', token: '94zv87nt2zztc8m3zt2z3845z8txc' };
       const invitation2 = { email: 'invited-2@user.com', token: '483ztn72c837nco47n7to484878dh' };
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        roomService.createOrUpdateInvitations.resolves({
-          room,
-          ownerUser: user,
-          invitations: [invitation1, invitation2]
-        });
-        mailService.sendRoomInvitationEmails.resolves();
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            roomService.createOrUpdateInvitations.resolves({
+              room,
+              ownerUser: user,
+              invitations: [invitation1, invitation2]
+            });
+            mailService.sendRoomInvitationEmails.resolves();
 
-        req = httpMocks.createRequest({
-          protocol: 'https',
-          headers: { host: 'educandu.dev' },
-          body: { roomId: '843zvnzn2vw', emails: ['invited-1@user.com', 'invited-2@user.com'] }
-        });
-        req.user = user;
+            req = httpMocks.createRequest({
+              protocol: 'https',
+              headers: { host: 'educandu.dev' },
+              body: { roomId: '843zvnzn2vw', emails: ['invited-1@user.com', 'invited-2@user.com'] }
+            });
+            req.user = user;
 
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        sut.handlePostRoomInvitations(req, res).catch(reject);
-      }));
+            sut.handlePostRoomInvitations(req, res).catch(reject);
+          })
+      );
 
       it('should respond with status code 201', () => {
         expect(res.statusCode).toBe(201);
@@ -587,27 +628,29 @@ describe('room-controller', () => {
         await expect(() => sut.handlePostRoomInvitations(req, res)).rejects.toThrow(BadRequest);
       });
     });
-
   });
 
   describe('handlePostRoomInvitationConfirm', () => {
     const room = { roomId: uniqueId.create(), name: 'Mein schöner Raum' };
     const invitation = { token: '94zv87nt2zztc8m3zt2z3845z8txc' };
 
-    beforeEach(() => new Promise((resolve, reject) => {
-      roomService.createOrUpdateInvitations.resolves({
-        room,
-        ownerUser: user,
-        invitations: [invitation]
-      });
-      mailService.sendRoomInvitationEmails.resolves();
+    beforeEach(
+      () =>
+        new Promise((resolve, reject) => {
+          roomService.createOrUpdateInvitations.resolves({
+            room,
+            ownerUser: user,
+            invitations: [invitation]
+          });
+          mailService.sendRoomInvitationEmails.resolves();
 
-      req = { user, body: { token: invitation.token } };
-      res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-      res.on('end', resolve);
+          req = { user, body: { token: invitation.token } };
+          res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+          res.on('end', resolve);
 
-      sut.handlePostRoomInvitationConfirm(req, res).catch(reject);
-    }));
+          sut.handlePostRoomInvitationConfirm(req, res).catch(reject);
+        })
+    );
 
     it('should respond with status code 201', () => {
       expect(res.statusCode).toBe(201);
@@ -695,18 +738,12 @@ describe('room-controller', () => {
       });
 
       it('should call pageRenderer with the right parameters', () => {
-        assert.calledWith(
-          pageRenderer.sendPage,
-          request,
-          {},
-          PAGE_NAME.room,
-          {
-            room: mappedRoom,
-            documents: mappedDocuments,
-            invitations: mappedInvitations,
-            roomMediaContext: null
-          }
-        );
+        assert.calledWith(pageRenderer.sendPage, request, {}, PAGE_NAME.room, {
+          room: mappedRoom,
+          documents: mappedDocuments,
+          invitations: mappedInvitations,
+          roomMediaContext: null
+        });
       });
     });
 
@@ -766,18 +803,12 @@ describe('room-controller', () => {
       });
 
       it('should call pageRenderer with the right parameters', () => {
-        assert.calledWith(
-          pageRenderer.sendPage,
-          request,
-          {},
-          PAGE_NAME.room,
-          {
-            room: mappedRoom,
-            documents: mappedDocuments,
-            invitations: mappedInvitations,
-            roomMediaContext: null
-          }
-        );
+        assert.calledWith(pageRenderer.sendPage, request, {}, PAGE_NAME.room, {
+          room: mappedRoom,
+          documents: mappedDocuments,
+          invitations: mappedInvitations,
+          roomMediaContext: null
+        });
       });
     });
 
@@ -803,23 +834,26 @@ describe('room-controller', () => {
     });
 
     describe('when the room slug is different than the URL slug', () => {
-      beforeEach(() => new Promise((resolve, reject) => {
-        room = {
-          _id: uniqueId.create(),
-          name: 'Mein schöner Raum',
-          slug: 'room-slug',
-          ownedBy: user._id,
-          members: []
-        };
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            room = {
+              _id: uniqueId.create(),
+              name: 'Mein schöner Raum',
+              slug: 'room-slug',
+              ownedBy: user._id,
+              members: []
+            };
 
-        req = { user, params: { 0: '/url-slug', roomId: room._id } };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            req = { user, params: { 0: '/url-slug', roomId: room._id } };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        roomService.getRoomById.withArgs(room._id).resolves(room);
+            roomService.getRoomById.withArgs(room._id).resolves(room);
 
-        sut.handleGetRoomPage(req, res).catch(reject);
-      }));
+            sut.handleGetRoomPage(req, res).catch(reject);
+          })
+      );
 
       it('should redirect to the correct room url', () => {
         expect(res.statusCode).toBe(301);
@@ -830,20 +864,23 @@ describe('room-controller', () => {
 
   describe('handleAuthorizeResourcesAccess', () => {
     describe('when there is no authenticated user', () => {
-      beforeEach(() => new Promise((resolve, reject) => {
-        req = httpMocks.createRequest({
-          protocol: 'https',
-          headers: { host: 'educandu.dev' },
-          params: { roomId: 'abcd' }
-        });
-        req.user = null;
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            req = httpMocks.createRequest({
+              protocol: 'https',
+              headers: { host: 'educandu.dev' },
+              params: { roomId: 'abcd' }
+            });
+            req.user = null;
 
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        roomService.getRoomById.resolves({ _id: uniqueId.create() });
-        sut.handleAuthorizeResourcesAccess(req, res).catch(reject);
-      }));
+            roomService.getRoomById.resolves({ _id: uniqueId.create() });
+            sut.handleAuthorizeResourcesAccess(req, res).catch(reject);
+          })
+      );
 
       it('should return status 401', () => {
         expect(res.statusCode).toBe(401);
@@ -853,21 +890,24 @@ describe('room-controller', () => {
     describe('when the user is authenticated but not authorized', () => {
       const roomId = '843zvnzn2vw';
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        req = httpMocks.createRequest({
-          protocol: 'https',
-          headers: { host: 'educandu.dev' },
-          params: { roomId }
-        });
-        req.user = user;
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            req = httpMocks.createRequest({
+              protocol: 'https',
+              headers: { host: 'educandu.dev' },
+              params: { roomId }
+            });
+            req.user = user;
 
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        roomService.getRoomById.resolves({ _id: roomId, owner: 'Goofy', members: [{ userId: 'Donald' }] });
+            roomService.getRoomById.resolves({ _id: roomId, owner: 'Goofy', members: [{ userId: 'Donald' }] });
 
-        sut.handleAuthorizeResourcesAccess(req, res).catch(reject);
-      }));
+            sut.handleAuthorizeResourcesAccess(req, res).catch(reject);
+          })
+      );
 
       it('should call the room service with the correct roomId', () => {
         assert.calledWith(roomService.getRoomById, roomId);
@@ -881,20 +921,27 @@ describe('room-controller', () => {
     describe('when the user is authenticated and authorized', () => {
       const roomId = '843zvnzn2vw';
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        req = httpMocks.createRequest({
-          protocol: 'https',
-          headers: { host: 'educandu.dev' },
-          params: { roomId }
-        });
-        req.user = user;
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            req = httpMocks.createRequest({
+              protocol: 'https',
+              headers: { host: 'educandu.dev' },
+              params: { roomId }
+            });
+            req.user = user;
 
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        roomService.getRoomById.resolves({ _id: roomId, ownedBy: 'Goofy', members: [{ userId: 'Donald' }, { userId: user._id }] });
-        sut.handleAuthorizeResourcesAccess(req, res).catch(reject);
-      }));
+            roomService.getRoomById.resolves({
+              _id: roomId,
+              ownedBy: 'Goofy',
+              members: [{ userId: 'Donald' }, { userId: user._id }]
+            });
+            sut.handleAuthorizeResourcesAccess(req, res).catch(reject);
+          })
+      );
 
       it('should call the room service with the correct roomId', () => {
         assert.calledWith(roomService.getRoomById, roomId);
@@ -911,21 +958,32 @@ describe('room-controller', () => {
       const userJacky = [{ _id: uniqueId.create(), email: 'jacky@test.com' }];
       const userClare = [{ _id: uniqueId.create(), email: 'clare@test.com' }];
       const userDrake = [{ _id: uniqueId.create(), email: 'drake@test.com' }];
-      const roomA = { _id: uniqueId.create(), name: 'Room A', members: [{ userId: userJacky._id }, { userId: userClare._id }] };
-      const roomB = { _id: uniqueId.create(), name: 'Room B', members: [{ userId: userClare._id }, { userId: userDrake._id }] };
+      const roomA = {
+        _id: uniqueId.create(),
+        name: 'Room A',
+        members: [{ userId: userJacky._id }, { userId: userClare._id }]
+      };
+      const roomB = {
+        _id: uniqueId.create(),
+        name: 'Room B',
+        members: [{ userId: userClare._id }, { userId: userDrake._id }]
+      };
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        req = { user, query: { userId: user._id } };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            req = { user, query: { userId: user._id } };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        userService.getUserById.withArgs(user._id).resolves(user);
-        roomService.getRoomsOwnedByUser.withArgs(user._id).resolves([roomA, roomB]);
-        roomService.deleteRoom.resolves();
-        mailService.sendRoomDeletionNotificationEmails.resolves();
+            userService.getUserById.withArgs(user._id).resolves(user);
+            roomService.getRoomsOwnedByUser.withArgs(user._id).resolves([roomA, roomB]);
+            roomService.deleteRoom.resolves();
+            mailService.sendRoomDeletionNotificationEmails.resolves();
 
-        sut.handleDeleteRoomsOwnedByUser(req, res).catch(reject);
-      }));
+            sut.handleDeleteRoomsOwnedByUser(req, res).catch(reject);
+          })
+      );
 
       it('should call roomService.deleteRoom for each room', () => {
         assert.calledWith(roomService.deleteRoom, { room: roomA, roomOwner: user });
@@ -933,14 +991,16 @@ describe('room-controller', () => {
       });
 
       it('should call mailService.sendRoomDeletionNotificationEmails for each room', () => {
-        assert.calledWith(
-          mailService.sendRoomDeletionNotificationEmails,
-          { roomName: roomA.name, ownerName: user.displayName, roomMembers: roomA.members }
-        );
-        assert.calledWith(
-          mailService.sendRoomDeletionNotificationEmails,
-          { roomName: roomB.name, ownerName: user.displayName, roomMembers: roomB.members }
-        );
+        assert.calledWith(mailService.sendRoomDeletionNotificationEmails, {
+          roomName: roomA.name,
+          ownerName: user.displayName,
+          roomMembers: roomA.members
+        });
+        assert.calledWith(mailService.sendRoomDeletionNotificationEmails, {
+          roomName: roomB.name,
+          ownerName: user.displayName,
+          roomMembers: roomB.members
+        });
       });
 
       it('should return status 200', () => {
@@ -949,18 +1009,21 @@ describe('room-controller', () => {
     });
 
     describe('when user has no rooms', () => {
-      beforeEach(() => new Promise((resolve, reject) => {
-        req = { user, query: { userId: user._id } };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            req = { user, query: { userId: user._id } };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        userService.getUserById.withArgs(user._id).resolves(user);
-        roomService.getRoomsOwnedByUser.withArgs(user._id).resolves([]);
-        roomService.deleteRoom.resolves();
-        mailService.sendRoomDeletionNotificationEmails.resolves();
+            userService.getUserById.withArgs(user._id).resolves(user);
+            roomService.getRoomsOwnedByUser.withArgs(user._id).resolves([]);
+            roomService.deleteRoom.resolves();
+            mailService.sendRoomDeletionNotificationEmails.resolves();
 
-        sut.handleDeleteRoomsOwnedByUser(req, res).catch(reject);
-      }));
+            sut.handleDeleteRoomsOwnedByUser(req, res).catch(reject);
+          })
+      );
 
       it('should not call roomService.deleteRoom', () => {
         assert.notCalled(roomService.deleteRoom);
@@ -1020,34 +1083,38 @@ describe('room-controller', () => {
     describe('when the request is valid', () => {
       let room;
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        room = {
-          name: 'my room',
-          _id: uniqueId.create(),
-          ownedBy: user._id,
-          members: [{ userId: uniqueId.create() }, { userId: uniqueId.create() }]
-        };
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            room = {
+              name: 'my room',
+              _id: uniqueId.create(),
+              ownedBy: user._id,
+              members: [{ userId: uniqueId.create() }, { userId: uniqueId.create() }]
+            };
 
-        roomService.deleteRoom.resolves();
-        roomService.getRoomById.withArgs(room._id).resolves(room);
-        mailService.sendRoomDeletionNotificationEmails.resolves();
+            roomService.deleteRoom.resolves();
+            roomService.getRoomById.withArgs(room._id).resolves(room);
+            mailService.sendRoomDeletionNotificationEmails.resolves();
 
-        req = { user, params: { roomId: room._id } };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            req = { user, params: { roomId: room._id } };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        sut.handleDeleteOwnRoom(req, res).catch(reject);
-      }));
+            sut.handleDeleteOwnRoom(req, res).catch(reject);
+          })
+      );
 
       it('should call roomService.deleteRoom', () => {
         assert.calledWith(roomService.deleteRoom, { room, roomOwner: user });
       });
 
       it('should call mailService.sendRoomDeletionNotificationEmails with the right emails', () => {
-        assert.calledWith(
-          mailService.sendRoomDeletionNotificationEmails,
-          { roomMembers: room.members, roomName: room.name, ownerName: user.displayName }
-        );
+        assert.calledWith(mailService.sendRoomDeletionNotificationEmails, {
+          roomMembers: room.members,
+          roomName: room.name,
+          ownerName: user.displayName
+        });
       });
 
       it('should return status 200', () => {
@@ -1126,28 +1193,31 @@ describe('room-controller', () => {
     describe('when the user is the room owner', () => {
       let mappedRoom;
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        room = {
-          name: 'my room',
-          _id: uniqueId.create(),
-          ownedBy: user._id,
-          members: [{ userId: memberUser._id }, { userId: uniqueId.create() }]
-        };
-        const updatedRoom = { ...room, members: [room.members[1]] };
-        mappedRoom = { ...updatedRoom };
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            room = {
+              name: 'my room',
+              _id: uniqueId.create(),
+              ownedBy: user._id,
+              members: [{ userId: memberUser._id }, { userId: uniqueId.create() }]
+            };
+            const updatedRoom = { ...room, members: [room.members[1]] };
+            mappedRoom = { ...updatedRoom };
 
-        roomService.getRoomById.withArgs(room._id).resolves(room);
-        userService.getUserById.withArgs(memberUser._id).resolves(memberUser);
-        roomService.removeRoomMember.withArgs({ room, memberUserId: memberUser._id }).resolves(updatedRoom);
-        clientDataMappingService.mapRoom.withArgs({ room: updatedRoom, viewingUser: user }).resolves(mappedRoom);
-        mailService.sendRoomMemberRemovalNotificationEmail.resolves();
+            roomService.getRoomById.withArgs(room._id).resolves(room);
+            userService.getUserById.withArgs(memberUser._id).resolves(memberUser);
+            roomService.removeRoomMember.withArgs({ room, memberUserId: memberUser._id }).resolves(updatedRoom);
+            clientDataMappingService.mapRoom.withArgs({ room: updatedRoom, viewingUser: user }).resolves(mappedRoom);
+            mailService.sendRoomMemberRemovalNotificationEmail.resolves();
 
-        req = { user, params: { roomId: room._id, memberUserId: memberUser._id } };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            req = { user, params: { roomId: room._id, memberUserId: memberUser._id } };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        sut.handleDeleteRoomMember(req, res).catch(reject);
-      }));
+            sut.handleDeleteRoomMember(req, res).catch(reject);
+          })
+      );
 
       it('should return status 200', () => {
         expect(res.statusCode).toBe(200);
@@ -1169,28 +1239,33 @@ describe('room-controller', () => {
     describe('when the user is a room member (and is leaving the room)', () => {
       let mappedRoom;
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        room = {
-          name: 'my room',
-          _id: uniqueId.create(),
-          ownedBy: uniqueId.create(),
-          members: [{ userId: memberUser._id }, { userId: uniqueId.create() }]
-        };
-        const updatedRoom = { ...room, members: [room.members[1]] };
-        mappedRoom = { ...updatedRoom };
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            room = {
+              name: 'my room',
+              _id: uniqueId.create(),
+              ownedBy: uniqueId.create(),
+              members: [{ userId: memberUser._id }, { userId: uniqueId.create() }]
+            };
+            const updatedRoom = { ...room, members: [room.members[1]] };
+            mappedRoom = { ...updatedRoom };
 
-        roomService.getRoomById.withArgs(room._id).resolves(room);
-        userService.getUserById.withArgs(memberUser._id).resolves(memberUser);
-        roomService.removeRoomMember.withArgs({ room, memberUserId: memberUser._id }).resolves(updatedRoom);
-        clientDataMappingService.mapRoom.withArgs({ room: updatedRoom, viewingUser: memberUser }).resolves(mappedRoom);
-        mailService.sendRoomMemberRemovalNotificationEmail.resolves();
+            roomService.getRoomById.withArgs(room._id).resolves(room);
+            userService.getUserById.withArgs(memberUser._id).resolves(memberUser);
+            roomService.removeRoomMember.withArgs({ room, memberUserId: memberUser._id }).resolves(updatedRoom);
+            clientDataMappingService.mapRoom
+              .withArgs({ room: updatedRoom, viewingUser: memberUser })
+              .resolves(mappedRoom);
+            mailService.sendRoomMemberRemovalNotificationEmail.resolves();
 
-        req = { user: memberUser, params: { roomId: room._id, memberUserId: memberUser._id } };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            req = { user: memberUser, params: { roomId: room._id, memberUserId: memberUser._id } };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        sut.handleDeleteRoomMember(req, res).catch(reject);
-      }));
+            sut.handleDeleteRoomMember(req, res).catch(reject);
+          })
+      );
 
       it('should return status 200', () => {
         expect(res.statusCode).toBe(200);
@@ -1250,33 +1325,36 @@ describe('room-controller', () => {
     describe('when the request is valid', () => {
       let mappedInvitations;
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        const room = {
-          name: 'my room',
-          _id: uniqueId.create(),
-          ownedBy: user._id
-        };
-        const invitation = {
-          _id: invitationId,
-          roomId: room._id,
-          email: 'max.mustermann@gtest.com'
-        };
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            const room = {
+              name: 'my room',
+              _id: uniqueId.create(),
+              ownedBy: user._id
+            };
+            const invitation = {
+              _id: invitationId,
+              roomId: room._id,
+              email: 'max.mustermann@gtest.com'
+            };
 
-        const remainingInvitations = [{ _id: uniqueId.create(), roomId: room._id }];
-        mappedInvitations = [...remainingInvitations];
+            const remainingInvitations = [{ _id: uniqueId.create(), roomId: room._id }];
+            mappedInvitations = [...remainingInvitations];
 
-        roomService.getRoomById.withArgs(room._id).resolves(room);
-        roomService.getRoomInvitationById.withArgs(invitationId).resolves(invitation);
-        roomService.deleteRoomInvitation.withArgs({ room, invitation }).resolves(remainingInvitations);
-        clientDataMappingService.mapRoomInvitations.withArgs(remainingInvitations).returns(mappedInvitations);
-        mailService.sendRoomInvitationDeletionNotificationEmail.resolves();
+            roomService.getRoomById.withArgs(room._id).resolves(room);
+            roomService.getRoomInvitationById.withArgs(invitationId).resolves(invitation);
+            roomService.deleteRoomInvitation.withArgs({ room, invitation }).resolves(remainingInvitations);
+            clientDataMappingService.mapRoomInvitations.withArgs(remainingInvitations).returns(mappedInvitations);
+            mailService.sendRoomInvitationDeletionNotificationEmail.resolves();
 
-        req = { user, params: { invitationId } };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            req = { user, params: { invitationId } };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        sut.handleDeleteRoomInvitation(req, res).catch(reject);
-      }));
+            sut.handleDeleteRoomInvitation(req, res).catch(reject);
+          })
+      );
 
       it('should return status 200', () => {
         expect(res.statusCode).toBe(200);
@@ -1331,35 +1409,38 @@ describe('room-controller', () => {
       let updatedRoom;
       let mappedRoom;
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        room = {
-          _id: uniqueId.create(),
-          name: 'Raum',
-          slug: 'room-slug',
-          ownedBy: user._id,
-          isCollaborative: false,
-          members: [],
-          messages: [],
-          documents: []
-        };
-        updatedRoom = cloneDeep(room);
-        mappedRoom = cloneDeep(updatedRoom);
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            room = {
+              _id: uniqueId.create(),
+              name: 'Raum',
+              slug: 'room-slug',
+              ownedBy: user._id,
+              isCollaborative: false,
+              members: [],
+              messages: [],
+              documents: []
+            };
+            updatedRoom = cloneDeep(room);
+            mappedRoom = cloneDeep(updatedRoom);
 
-        roomService.getRoomById.resolves(room);
-        roomService.createRoomMessage.resolves(updatedRoom);
-        clientDataMappingService.mapRoom.resolves(mappedRoom);
-        mailService.sendRoomMessageEmailsToMembers.resolves();
+            roomService.getRoomById.resolves(room);
+            roomService.createRoomMessage.resolves(updatedRoom);
+            clientDataMappingService.mapRoom.resolves(mappedRoom);
+            mailService.sendRoomMessageEmailsToMembers.resolves();
 
-        req = {
-          user,
-          params: { roomId: room._id },
-          body: { text: 'message text', emailNotification: false }
-        };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            req = {
+              user,
+              params: { roomId: room._id },
+              body: { text: 'message text', emailNotification: false }
+            };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        sut.handlePostRoomMessage(req, res).catch(reject);
-      }));
+            sut.handlePostRoomMessage(req, res).catch(reject);
+          })
+      );
 
       it('should call roomService.createRoomMessage', () => {
         assert.calledWith(roomService.createRoomMessage, { room, ...req.body });
@@ -1386,35 +1467,38 @@ describe('room-controller', () => {
       let updatedRoom;
       let mappedRoom;
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        room = {
-          _id: uniqueId.create(),
-          name: 'Raum',
-          slug: 'room-slug',
-          ownedBy: user._id,
-          isCollaborative: false,
-          members: [],
-          messages: [],
-          documents: []
-        };
-        updatedRoom = cloneDeep(room);
-        mappedRoom = cloneDeep(updatedRoom);
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            room = {
+              _id: uniqueId.create(),
+              name: 'Raum',
+              slug: 'room-slug',
+              ownedBy: user._id,
+              isCollaborative: false,
+              members: [],
+              messages: [],
+              documents: []
+            };
+            updatedRoom = cloneDeep(room);
+            mappedRoom = cloneDeep(updatedRoom);
 
-        roomService.getRoomById.resolves(room);
-        roomService.createRoomMessage.resolves(updatedRoom);
-        clientDataMappingService.mapRoom.resolves(mappedRoom);
-        mailService.sendRoomMessageEmailsToMembers.resolves();
+            roomService.getRoomById.resolves(room);
+            roomService.createRoomMessage.resolves(updatedRoom);
+            clientDataMappingService.mapRoom.resolves(mappedRoom);
+            mailService.sendRoomMessageEmailsToMembers.resolves();
 
-        req = {
-          user,
-          params: { roomId: room._id },
-          body: { text: 'message text', emailNotification: true }
-        };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            req = {
+              user,
+              params: { roomId: room._id },
+              body: { text: 'message text', emailNotification: true }
+            };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        sut.handlePostRoomMessage(req, res).catch(reject);
-      }));
+            sut.handlePostRoomMessage(req, res).catch(reject);
+          })
+      );
 
       it('should call roomService.createRoomMessage', () => {
         assert.calledWith(roomService.createRoomMessage, { room, ...req.body });
@@ -1476,37 +1560,40 @@ describe('room-controller', () => {
       let updatedRoom;
       let mappedRoom;
 
-      beforeEach(() => new Promise((resolve, reject) => {
-        room = {
-          _id: uniqueId.create(),
-          name: 'Raum',
-          slug: 'room-slug',
-          ownedBy: user._id,
-          isCollaborative: false,
-          members: [],
-          messages: [
-            {
-              key: uniqueId.create()
-            }
-          ],
-          documents: []
-        };
-        updatedRoom = cloneDeep(room);
-        mappedRoom = cloneDeep(updatedRoom);
+      beforeEach(
+        () =>
+          new Promise((resolve, reject) => {
+            room = {
+              _id: uniqueId.create(),
+              name: 'Raum',
+              slug: 'room-slug',
+              ownedBy: user._id,
+              isCollaborative: false,
+              members: [],
+              messages: [
+                {
+                  key: uniqueId.create()
+                }
+              ],
+              documents: []
+            };
+            updatedRoom = cloneDeep(room);
+            mappedRoom = cloneDeep(updatedRoom);
 
-        roomService.getRoomById.resolves(room);
-        roomService.deleteRoomMessage.resolves(updatedRoom);
-        clientDataMappingService.mapRoom.resolves(mappedRoom);
+            roomService.getRoomById.resolves(room);
+            roomService.deleteRoomMessage.resolves(updatedRoom);
+            clientDataMappingService.mapRoom.resolves(mappedRoom);
 
-        req = {
-          user,
-          params: { roomId: room._id, messageKey: room.messages[0].key }
-        };
-        res = httpMocks.createResponse({ eventEmitter: EventEmitter });
-        res.on('end', resolve);
+            req = {
+              user,
+              params: { roomId: room._id, messageKey: room.messages[0].key }
+            };
+            res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+            res.on('end', resolve);
 
-        sut.handleDeleteRoomMessage(req, res).catch(reject);
-      }));
+            sut.handleDeleteRoomMessage(req, res).catch(reject);
+          })
+      );
 
       it('should call roomService.deleteRoomMessage', () => {
         assert.calledWith(roomService.deleteRoomMessage, { room, messageKey: req.params.messageKey });

@@ -36,17 +36,18 @@ class RecentContributionsController {
     const page = Number(req.query.page);
     const pageSize = Number(req.query.pageSize);
 
-    const { mediaLibraryItems, totalCount } = await this.recentContributionsService.getRecentMediaLibraryItems({ page, pageSize });
+    const { mediaLibraryItems, totalCount } = await this.recentContributionsService.getRecentMediaLibraryItems({
+      page,
+      pageSize
+    });
     const mappedMediaLibraryItems = await this.clientDataMappingService.mapMediaLibraryItems(mediaLibraryItems, user);
 
     return res.send({ mediaLibraryItems: mappedMediaLibraryItems, mediaLibraryItemsTotalCount: totalCount });
   }
 
   registerPages(router) {
-    router.get(
-      '/recent-contributions',
-      needsPermission(permissions.CREATE_CONTENT),
-      (req, res) => this.handleGetRecentContributionsPage(req, res)
+    router.get('/recent-contributions', needsPermission(permissions.CREATE_CONTENT), (req, res) =>
+      this.handleGetRecentContributionsPage(req, res)
     );
   }
 

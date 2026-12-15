@@ -10,12 +10,7 @@ import { getAccessibleUrl } from '../../../utils/source-utils.js';
 import MediaLibraryMetadataForm from './media-library-metadata-form.jsx';
 import ResourcePreviewWithMetadata from '../shared/resource-preview-with-metadata.jsx';
 
-function MediaLibraryEditScreen({
-  file,
-  onBackClick,
-  onCancelClick,
-  onSaveClick
-}) {
+function MediaLibraryEditScreen({ file, onBackClick, onCancelClick, onSaveClick }) {
   const [form] = Form.useForm();
   const clientConfig = useService(ClientConfig);
   const { t } = useTranslation('mediaLibraryEditScreen');
@@ -42,10 +37,14 @@ function MediaLibraryEditScreen({
         </div>
       </div>
       <div className="u-resource-selector-screen-footer">
-        <Button onClick={onBackClick} icon={<ArrowLeftOutlined />}>{t('common:back')}</Button>
+        <Button onClick={onBackClick} icon={<ArrowLeftOutlined />}>
+          {t('common:back')}
+        </Button>
         <div className="u-resource-selector-screen-footer-buttons">
-          <Button onClick={onCancelClick} >{t('common:cancel')}</Button>
-          <Button type="primary" onClick={handleSaveClick}>{t('common:save')}</Button>
+          <Button onClick={onCancelClick}>{t('common:cancel')}</Button>
+          <Button type="primary" onClick={handleSaveClick}>
+            {t('common:save')}
+          </Button>
         </div>
       </div>
     </div>

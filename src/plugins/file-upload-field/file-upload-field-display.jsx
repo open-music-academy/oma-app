@@ -32,12 +32,16 @@ export default function FileUploadFieldDisplay({ context, content, input, canMod
   const maximumAddableFiles = Math.max(0, maxCount - files.length);
   const canAcceptFiles = !isPreview && canModifyInput && maximumAddableFiles > 0;
 
-  const fileList = useMemo(() => files.map(file => ({
-    uid: file.key,
-    name: file.name,
-    status: 'done',
-    url: getAccessibleUrl({ url: file.url, cdnRootUrl: clientConfig.cdnRootUrl })
-  })), [files, clientConfig]);
+  const fileList = useMemo(
+    () =>
+      files.map(file => ({
+        uid: file.key,
+        name: file.name,
+        status: 'done',
+        url: getAccessibleUrl({ url: file.url, cdnRootUrl: clientConfig.cdnRootUrl })
+      })),
+    [files, clientConfig]
+  );
 
   const handleChange = ({ file }) => {
     if (file.status === 'removed') {
@@ -46,10 +50,12 @@ export default function FileUploadFieldDisplay({ context, content, input, canMod
   };
 
   const handleFileDrop = newFiles => {
-    const filesToAdd = newFiles.filter((_file, index) => index < maximumAddableFiles).map(file => {
-      file.uid = uniqueId.create();
-      return [file.uid, file];
-    });
+    const filesToAdd = newFiles
+      .filter((_file, index) => index < maximumAddableFiles)
+      .map(file => {
+        file.uid = uniqueId.create();
+        return [file.uid, file];
+      });
     onInputChanged(data, { addFiles: filesToAdd });
   };
 
@@ -57,12 +63,13 @@ export default function FileUploadFieldDisplay({ context, content, input, canMod
     dropzoneRef.current.open();
   };
 
-  const getDropzoneClasses = isDragActive => classNames(
-    'FileUploadFieldDisplay-dropzone',
-    { 'is-hidden': !allowDragAndDrop },
-    { 'is-dropping': allowDragAndDrop && isDragActive && canAcceptFiles },
-    { 'is-drop-rejected': allowDragAndDrop && isDragActive && !canAcceptFiles }
-  );
+  const getDropzoneClasses = isDragActive =>
+    classNames(
+      'FileUploadFieldDisplay-dropzone',
+      { 'is-hidden': !allowDragAndDrop },
+      { 'is-dropping': allowDragAndDrop && isDragActive && canAcceptFiles },
+      { 'is-drop-rejected': allowDragAndDrop && isDragActive && !canAcceptFiles }
+    );
 
   return (
     <div className={`FileUploadFieldDisplay u-horizontally-centered u-width-${width}`}>
@@ -75,16 +82,27 @@ export default function FileUploadFieldDisplay({ context, content, input, canMod
                   <input {...getInputProps()} hidden />
                   <EmptyState
                     icon={<CloudUploadOutlined />}
-                    title={maxCount === 1 ? t('common:mediaUploadEmptyStateTitle') : t('common:mediaUploadMultipleEmptyStateTitle')}
-                    subtitle={maxCount === 1 ? t('common:mediaUploadEmptyStateSubtitle') : t('common:mediaUploadMultipleEmptyStateSubtitle')}
+                    title={
+                      maxCount === 1
+                        ? t('common:mediaUploadEmptyStateTitle')
+                        : t('common:mediaUploadMultipleEmptyStateTitle')
+                    }
+                    subtitle={
+                      maxCount === 1
+                        ? t('common:mediaUploadEmptyStateSubtitle')
+                        : t('common:mediaUploadMultipleEmptyStateSubtitle')
+                    }
                     button={{
                       isDefaultType: true,
                       isDisabled: !canAcceptFiles,
                       text: t('common:browse'),
-                      subtext: t('common:uploadLimitInfo', { limit: prettyBytes(STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES), maxFiles: maxCount }),
+                      subtext: t('common:uploadLimitInfo', {
+                        limit: prettyBytes(STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES),
+                        maxFiles: maxCount
+                      }),
                       onClick: handleUploadButtonClick
                     }}
-                    />
+                  />
                 </div>
               )}
             </ReactDropzone>
@@ -97,11 +115,18 @@ export default function FileUploadFieldDisplay({ context, content, input, canMod
             onChange={handleChange}
             isImageUrl={isImageUrl}
             disabled={!canModifyInput}
-            />
+          />
           {!!canModifyInput && !allowDragAndDrop && (
             <div className="FileUploadFieldDisplay-noDragAndDropControls">
-              <Button disabled={!canAcceptFiles} icon={<CloudUploadOutlined />} onClick={handleUploadButtonClick}>{t('addFile')}</Button>
-              <div className="FileUploadFieldDisplay-uploadLimitInfo">{t('common:uploadLimitInfo', { limit: prettyBytes(STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES), maxFiles: maxCount })}</div>
+              <Button disabled={!canAcceptFiles} icon={<CloudUploadOutlined />} onClick={handleUploadButtonClick}>
+                {t('addFile')}
+              </Button>
+              <div className="FileUploadFieldDisplay-uploadLimitInfo">
+                {t('common:uploadLimitInfo', {
+                  limit: prettyBytes(STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES),
+                  maxFiles: maxCount
+                })}
+              </div>
             </div>
           )}
         </FormItem>

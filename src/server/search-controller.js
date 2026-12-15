@@ -12,9 +12,23 @@ import ClientDataMappingService from '../services/client-data-mapping-service.js
 const logger = new Logger(import.meta.url);
 
 export default class SearchController {
-  static dependencies = [DocumentService, MediaLibraryService, DocumentRatingService, SearchRequestService, ClientDataMappingService, PageRenderer];
+  static dependencies = [
+    DocumentService,
+    MediaLibraryService,
+    DocumentRatingService,
+    SearchRequestService,
+    ClientDataMappingService,
+    PageRenderer
+  ];
 
-  constructor(documentService, mediaLibraryService, documentRatingService, searchRequestService, clientDataMappingService, pageRenderer) {
+  constructor(
+    documentService,
+    mediaLibraryService,
+    documentRatingService,
+    searchRequestService,
+    clientDataMappingService,
+    pageRenderer
+  ) {
     this.pageRenderer = pageRenderer;
     this.documentService = documentService;
     this.mediaLibraryService = mediaLibraryService;
@@ -38,7 +52,11 @@ export default class SearchController {
     const documentIds = documents.map(document => document._id);
     const documentRatings = await this.documentRatingService.getDocumentRatingsByDocumentIds(documentIds);
 
-    const searchableResults = await this.clientDataMappingService.mapSearchableResults({ documents, documentRatings, mediaLibraryItems });
+    const searchableResults = await this.clientDataMappingService.mapSearchableResults({
+      documents,
+      documentRatings,
+      mediaLibraryItems
+    });
 
     try {
       await this.searchRequestService.createSearchRequest({
@@ -54,18 +72,12 @@ export default class SearchController {
   }
 
   registerPages(router) {
-    router.get(
-      '/search',
-      validateQuery(getSearchQuerySchema),
-      (req, res) => this.handleGetSearchPage(req, res)
-    );
+    router.get('/search', validateQuery(getSearchQuerySchema), (req, res) => this.handleGetSearchPage(req, res));
   }
 
   registerApi(router) {
-    router.get(
-      '/api/v1/search',
-      validateQuery(getSearchQuerySchema),
-      (req, res) => this.handleGetSearchResult(req, res)
+    router.get('/api/v1/search', validateQuery(getSearchQuerySchema), (req, res) =>
+      this.handleGetSearchResult(req, res)
     );
   }
 }

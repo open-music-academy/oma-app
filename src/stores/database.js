@@ -152,19 +152,21 @@ class Database {
     let allPossibleMigrationFiles = await readdir(path.resolve(migrationsDirectory), { withFileTypes: true });
 
     allPossibleMigrationFiles = allPossibleMigrationFiles
-      .filter(obj=> obj.isFile())
+      .filter(obj => obj.isFile())
       .map(file => path.resolve(migrationsDirectory, file.name));
 
     const migrationFileNames = allPossibleMigrationFiles
       .filter(fileName => MIGRATION_FILE_NAME_PATTERN.test(path.basename(fileName)))
       .sort(by(fileName => path.basename(fileName)));
 
-    const migrations = await Promise.all(migrationFileNames.map(async fileName => {
-      const Migration = (await import(url.pathToFileURL(fileName).href)).default;
-      const instance = new Migration(this._db, this._mongoClient);
-      instance.name = path.basename(fileName, '.js');
-      return instance;
-    }));
+    const migrations = await Promise.all(
+      migrationFileNames.map(async fileName => {
+        const Migration = (await import(url.pathToFileURL(fileName).href)).default;
+        const instance = new Migration(this._db, this._mongoClient);
+        instance.name = path.basename(fileName, '.js');
+        return instance;
+      })
+    );
 
     const umzug = new Umzug({
       migrations,

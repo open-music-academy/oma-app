@@ -1,6 +1,6 @@
 import colors from '../colors.js';
 
-const oboe = { 
+const oboe = {
   id: 'oap-default-oboe',
   name: 'oboe',
   begin: 21,
@@ -64,7 +64,6 @@ As baritone and bass oboes are rarely available in orchestras, the bassoon is of
 - J. S. Bach, *Christmas Oratorio*, opening of Part II, *Sinfonia*  
   (four-part oboe ensemble with two oboes d’amore and two oboes da caccia)  
 - For English horn excerpts, see section on *English horn*`
-
 };
 
 export default oboe;

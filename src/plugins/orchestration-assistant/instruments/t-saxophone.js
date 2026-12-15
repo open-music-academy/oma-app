@@ -1,6 +1,6 @@
 import colors from '../colors.js';
 
-const tenorsaxophone = { 
+const tenorsaxophone = {
   id: 'oap-default-tenorsaxophone',
   name: 'tenorsaxophone',
   begin: 14,
@@ -58,7 +58,6 @@ The tenor saxophone is part of the saxophone family, which includes:
 - D. Milhaud, *Suite Scaramouche*  
 - M. Mussorgsky / M. Ravel, *Pictures at an Exhibition*, orchestrated version, 2nd movement: *Il Vecchio Castello* (alto saxophone)  
 - A. K. Glazunov, *Concerto for Alto Saxophone in E♭ major*, Op. 109`
-
 };
 
 export default tenorsaxophone;

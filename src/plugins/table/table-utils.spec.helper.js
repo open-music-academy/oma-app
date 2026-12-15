@@ -74,7 +74,10 @@ export function asciiTableToTableValues(asciiTable) {
           cellMatrix[rowIndex][columnIndex] = mergeMarkerTop;
           break;
         default:
-          cellMatrix[rowIndex][columnIndex] = { ...createEmptyCell(rowIndex, columnIndex), text: rawCellContent.replace(/\//g, '\n\n') };
+          cellMatrix[rowIndex][columnIndex] = {
+            ...createEmptyCell(rowIndex, columnIndex),
+            text: rawCellContent.replace(/\//g, '\n\n')
+          };
           break;
       }
     }

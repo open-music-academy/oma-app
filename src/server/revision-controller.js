@@ -48,10 +48,7 @@ class RevisionController {
   }
 
   registerPages(router) {
-    router.get(
-      '/revs/:id',
-      (req, res) => this.handleGetRevisionPage(req, res)
-    );
+    router.get('/revs/:id', (req, res) => this.handleGetRevisionPage(req, res));
   }
 }
 

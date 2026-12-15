@@ -36,7 +36,7 @@ function TagSelect({ initialValue, minSearchTextLength, onSuggestionsNeeded, ...
       tokenSeparators={DEFAULT_TOKEN_SEPARATORS}
       onSearch={handleTagSearch}
       {...rest}
-      />
+    />
   );
 }
 

@@ -34,7 +34,12 @@ const SORTING_VALUE = {
   averageRatingValue: 'averageRatingValue'
 };
 
-function getDocumentMetadataModalState({ t, mode = DOCUMENT_METADATA_MODAL_MODE.create, document = null, isOpen = false }) {
+function getDocumentMetadataModalState({
+  t,
+  mode = DOCUMENT_METADATA_MODAL_MODE.create,
+  document = null,
+  isOpen = false
+}) {
   let initialDocumentMetadata;
   switch (mode) {
     case DOCUMENT_METADATA_MODAL_MODE.create:
@@ -168,38 +173,55 @@ function ContentManagementDocumentsTab() {
     history.replaceState(null, '', routes.getContentManagementUrl(TAB.documents, queryParams));
   }, [filter, sorting, pagination]);
 
-  const sortingOptions = useMemo(() => [
-    { label: t('common:title'), appliedLabel: t('common:sortedByTitle'), value: SORTING_VALUE.title },
-    { label: t('common:creationDate'), appliedLabel: t('common:sortedByCreatedOn'), value: SORTING_VALUE.createdOn },
-    { label: t('common:updateDate'), appliedLabel: t('common:sortedByUpdatedOn'), value: SORTING_VALUE.updatedOn },
-    { label: t('common:creator'), appliedLabel: t('common:sortedByCreator'), value: SORTING_VALUE.creator },
-    { label: t('common:archived'), appliedLabel: t('common:sortedByArchived'), value: SORTING_VALUE.archived },
-    { label: t('common:protected'), appliedLabel: t('common:sortedByProtected'), value: SORTING_VALUE.protected },
-    { label: t('common:verified'), appliedLabel: t('common:sortedByVerified'), value: SORTING_VALUE.verified },
-    { label: t('common:ratingsCount'), appliedLabel: t('common:sortedByRatingsCount'), value: SORTING_VALUE.ratingsCount },
-    { label: t('common:averageRatingValue'), appliedLabel: t('common:sortedByAverageRatingValue'), value: SORTING_VALUE.averageRatingValue }
-  ], [t]);
+  const sortingOptions = useMemo(
+    () => [
+      { label: t('common:title'), appliedLabel: t('common:sortedByTitle'), value: SORTING_VALUE.title },
+      { label: t('common:creationDate'), appliedLabel: t('common:sortedByCreatedOn'), value: SORTING_VALUE.createdOn },
+      { label: t('common:updateDate'), appliedLabel: t('common:sortedByUpdatedOn'), value: SORTING_VALUE.updatedOn },
+      { label: t('common:creator'), appliedLabel: t('common:sortedByCreator'), value: SORTING_VALUE.creator },
+      { label: t('common:archived'), appliedLabel: t('common:sortedByArchived'), value: SORTING_VALUE.archived },
+      { label: t('common:protected'), appliedLabel: t('common:sortedByProtected'), value: SORTING_VALUE.protected },
+      { label: t('common:verified'), appliedLabel: t('common:sortedByVerified'), value: SORTING_VALUE.verified },
+      {
+        label: t('common:ratingsCount'),
+        appliedLabel: t('common:sortedByRatingsCount'),
+        value: SORTING_VALUE.ratingsCount
+      },
+      {
+        label: t('common:averageRatingValue'),
+        appliedLabel: t('common:sortedByAverageRatingValue'),
+        value: SORTING_VALUE.averageRatingValue
+      }
+    ],
+    [t]
+  );
 
-  const tableSorters = useMemo(() => ({
-    title: (rowsToSort, direction) => [...rowsToSort].sort(by(row => row.title, { direction, ignoreCase: true })),
-    createdOn: (rowsToSort, direction) => [...rowsToSort].sort(by(row => row.createdOn, direction)),
-    updatedOn: (rowsToSort, direction) => [...rowsToSort].sort(by(row => row.updatedOn, direction)),
-    creator: (rowsToSort, direction) => [...rowsToSort].sort(by(row => row.createdBy.displayName, { direction, ignoreCase: true })),
-    archived: (rowsToSort, direction) => [...rowsToSort].sort(by(row => row.archived, direction)),
-    protected: (rowsToSort, direction) => [...rowsToSort].sort(by(row => row.protected, direction)),
-    verified: (rowsToSort, direction) => [...rowsToSort].sort(by(row => row.verified, direction)),
-    ratingsCount: (rowsToSort, direction) => [...rowsToSort].sort(by(row => row.rating.ratingsCount, direction)),
-    averageRatingValue: (rowsToSort, direction) => [...rowsToSort].sort(by(row => row.rating.averageRatingValue, direction))
-  }), []);
+  const tableSorters = useMemo(
+    () => ({
+      title: (rowsToSort, direction) => [...rowsToSort].sort(by(row => row.title, { direction, ignoreCase: true })),
+      createdOn: (rowsToSort, direction) => [...rowsToSort].sort(by(row => row.createdOn, direction)),
+      updatedOn: (rowsToSort, direction) => [...rowsToSort].sort(by(row => row.updatedOn, direction)),
+      creator: (rowsToSort, direction) =>
+        [...rowsToSort].sort(by(row => row.createdBy.displayName, { direction, ignoreCase: true })),
+      archived: (rowsToSort, direction) => [...rowsToSort].sort(by(row => row.archived, direction)),
+      protected: (rowsToSort, direction) => [...rowsToSort].sort(by(row => row.protected, direction)),
+      verified: (rowsToSort, direction) => [...rowsToSort].sort(by(row => row.verified, direction)),
+      ratingsCount: (rowsToSort, direction) => [...rowsToSort].sort(by(row => row.rating.ratingsCount, direction)),
+      averageRatingValue: (rowsToSort, direction) =>
+        [...rowsToSort].sort(by(row => row.rating.averageRatingValue, direction))
+    }),
+    []
+  );
 
   useEffect(() => {
     const lowerCasedFilter = filter.toLowerCase();
 
     const filteredRows = lowerCasedFilter
-      ? allRows.filter(row =>
-        row.title.toLowerCase().includes(lowerCasedFilter)
-        || row.contributors.some(contributor => contributor.displayName.toLowerCase().includes(lowerCasedFilter))
-      )
+      ? allRows.filter(
+          row =>
+            row.title.toLowerCase().includes(lowerCasedFilter)
+            || row.contributors.some(contributor => contributor.displayName.toLowerCase().includes(lowerCasedFilter))
+        )
       : allRows;
 
     const sorter = tableSorters[sorting.value];
@@ -223,29 +245,35 @@ function ContentManagementDocumentsTab() {
 
   const handleDocumentEditClick = row => {
     const document = documents.find(d => d._id === row.documentId);
-    setDocumentMetadataModalState(getDocumentMetadataModalState({
-      t,
-      mode: DOCUMENT_METADATA_MODAL_MODE.update,
-      document,
-      isOpen: true
-    }));
+    setDocumentMetadataModalState(
+      getDocumentMetadataModalState({
+        t,
+        mode: DOCUMENT_METADATA_MODAL_MODE.update,
+        document,
+        isOpen: true
+      })
+    );
   };
 
   const handleDocumentCloneClick = row => {
     const document = documents.find(d => d._id === row.documentId);
-    setDocumentMetadataModalState(getDocumentMetadataModalState({
-      t,
-      mode: DOCUMENT_METADATA_MODAL_MODE.clone,
-      document,
-      isOpen: true
-    }));
+    setDocumentMetadataModalState(
+      getDocumentMetadataModalState({
+        t,
+        mode: DOCUMENT_METADATA_MODAL_MODE.clone,
+        document,
+        isOpen: true
+      })
+    );
   };
 
   const handleCreateDocumentClick = () => {
-    setDocumentMetadataModalState(getDocumentMetadataModalState({
-      mode: DOCUMENT_METADATA_MODAL_MODE.create,
-      isOpen: true
-    }));
+    setDocumentMetadataModalState(
+      getDocumentMetadataModalState({
+        mode: DOCUMENT_METADATA_MODAL_MODE.create,
+        isOpen: true
+      })
+    );
   };
 
   const handleDocumentMetadataModalSave = (savedDocuments, templateDocumentId) => {
@@ -285,13 +313,11 @@ function ContentManagementDocumentsTab() {
         createdBy={row.createdBy}
         updatedOn={row.updatedOn}
         updatedBy={row.updatedBy}
-        />
+      />
     );
   };
 
-  const renderCellTags = (_, row) => (
-    <TagsExpander tags={row.tags} />
-  );
+  const renderCellTags = (_, row) => <TagsExpander tags={row.tags} />;
 
   const renderDocumentActions = (_actions, row) => {
     return (
@@ -302,13 +328,13 @@ function ContentManagementDocumentsTab() {
             icon={<EditIcon />}
             intent={ACTION_BUTTON_INTENT.default}
             onClick={() => handleDocumentEditClick(row)}
-            />
+          />
           <ActionButton
             title={t('common:duplicate')}
             icon={<DuplicateIcon />}
             intent={ACTION_BUTTON_INTENT.default}
             onClick={() => handleDocumentCloneClick(row)}
-            />
+          />
         </ActionButtonGroup>
       </div>
     );
@@ -358,13 +384,8 @@ function ContentManagementDocumentsTab() {
           value={filter}
           onChange={handleFilterChange}
           placeholder={t('filterPlaceholder')}
-          />
-        <SortingSelector
-          size="large"
-          sorting={sorting}
-          options={sortingOptions}
-          onChange={handleSortingChange}
-          />
+        />
+        <SortingSelector size="large" sorting={sorting} options={sortingOptions} onChange={handleSortingChange} />
         <Button type="primary" onClick={handleCreateDocumentClick}>
           {t('common:create')}
         </Button>
@@ -380,12 +401,12 @@ function ContentManagementDocumentsTab() {
         }}
         loading={fetchingData}
         onChange={handleTableChange}
-        />
+      />
       <DocumentMetadataModal
         {...documentMetadataModalState}
         onSave={handleDocumentMetadataModalSave}
         onClose={handleDocumentMetadataModalClose}
-        />
+      />
     </div>
   );
 }

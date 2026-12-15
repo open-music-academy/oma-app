@@ -26,10 +26,10 @@ export class MongoContainer extends DockerContainer {
   }) {
     const replicaSetEnvParams = replicaSetName
       ? {
-        MONGODB_REPLICA_SET_KEY: replicaSetName,
-        MONGODB_REPLICA_SET_NAME: replicaSetName,
-        MONGODB_REPLICA_SET_MODE: replicaSetMode
-      }
+          MONGODB_REPLICA_SET_KEY: replicaSetName,
+          MONGODB_REPLICA_SET_NAME: replicaSetName,
+          MONGODB_REPLICA_SET_MODE: replicaSetMode
+        }
       : {};
 
     super({

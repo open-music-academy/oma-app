@@ -3,7 +3,7 @@ import ModelTemplates from '../model-templates.js';
 
 const getOptions = change => {
   const modelTemplate = ModelTemplates.getModelTemplate('regola');
-  if(change) {
+  if (change) {
     modelTemplate.modelKey = change;
   }
   return modelTemplate;
@@ -22,7 +22,7 @@ const voicesFactory = (isupwards, isMinor, isVariation) => {
       voices[1] = ['=E42', '=F42', '=G42', '=A42', '=G42', '^F42', '=F42', '=E42'];
     }
   }
-  if (isupwards && isMinor) {  
+  if (isupwards && isMinor) {
     voices = [
       ['=C52', '=D52', '=E52', '=F52', '=E52', '=D52', '=E52', '=C52'],
       ['=A42', '^G42', '=A42', '=A42', '^G42', '=A42', '=B42', '=A42'],
@@ -43,8 +43,8 @@ const voicesFactory = (isupwards, isMinor, isVariation) => {
       voices[0] = ['=E52', '=D52', '=C52', '=B42', '=C52', '=C52', '=B42', '=C52'];
       voices[1] = ['=G42', '=G42', '^F42', '=G42', '=A42', '=G42', '=F42', '=E42'];
     }
-  } 
-  if (!isupwards && isMinor) {    
+  }
+  if (!isupwards && isMinor) {
     voices = [
       ['=C52', '=E52', '=D52', '=E52', '=E52', '=E52', '=D52', '=C52'],
       ['=A42', '=B42', '=A42', '^G42', '^G42', '=A42', '^G42', '=A42'],
@@ -85,16 +85,16 @@ const getVoices = regolaOptions => {
     options.addProps.isVariation[1] = true;
   } else {
     options.addProps.isVariation[1] = false;
-  }  
+  }
 
   voices = decreasedVoices.length ? decreasedVoices : voices;
-  
+
   return ModelUtilities.getVoices(options, voices);
 };
 
 const Regola = {
   getDefaultOptions: getOptions,
-  getVoices,
+  getVoices
 };
 
 export default Regola;

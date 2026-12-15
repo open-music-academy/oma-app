@@ -2,9 +2,7 @@ import { describe, expect, it } from 'vitest';
 import pcsetToAbcNotes, { sortAbcNotesByPitch } from './adapter-pcset-abc.js';
 
 describe('adapter-pcset-abc', () => {
-
   describe('pcsetToAbcNotes', () => {
-
     describe('null / undefined safety', () => {
       it('returns empty array for null input', () => {
         expect(pcsetToAbcNotes(null)).toStrictEqual([]);
@@ -49,8 +47,7 @@ describe('adapter-pcset-abc', () => {
       });
 
       it('converts a lowercase hex prime form the same as uppercase', () => {
-        expect(pcsetToAbcNotes({ fortePrimeForm: '047' }))
-          .toStrictEqual(pcsetToAbcNotes({ fortePrimeForm: '047' }));
+        expect(pcsetToAbcNotes({ fortePrimeForm: '047' })).toStrictEqual(pcsetToAbcNotes({ fortePrimeForm: '047' }));
       });
 
       it('converts the full 12-tone chromatic scale prime form to 12 entries', () => {
@@ -59,11 +56,9 @@ describe('adapter-pcset-abc', () => {
         expect(result.every(n => typeof n === 'string')).toBe(true);
       });
     });
-
   });
 
   describe('sortAbcNotesByPitch', () => {
-
     it('sorts notes by ascending pitch class', () => {
       // G=7, C=0, E=4 → C=0, E=4, G=7
       expect(sortAbcNotesByPitch(['G', 'C', 'E'])).toStrictEqual(['C', 'E', 'G']);
@@ -94,7 +89,5 @@ describe('adapter-pcset-abc', () => {
     it('does not throw for notes with unrecognised letters (falls back to pitch class 0)', () => {
       expect(() => sortAbcNotesByPitch(['X', 'C'])).not.toThrow();
     });
-
   });
-
 });

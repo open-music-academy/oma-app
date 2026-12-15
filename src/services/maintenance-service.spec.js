@@ -38,7 +38,6 @@ describe('maintenance-service', () => {
   });
 
   describe('runMaintenance', () => {
-
     describe('when no lock is taken', () => {
       beforeEach(async () => {
         lockStore.takeMaintenanceLock.resolves({});
@@ -74,9 +73,7 @@ describe('maintenance-service', () => {
     describe('when the lock is already taken on first try', () => {
       beforeEach(async () => {
         sandbox.stub(MaintenanceService, 'MAINTENANCE_LOCK_INTERVAL_IN_SEC').value(0);
-        lockStore.takeMaintenanceLock
-          .onFirstCall().rejects({ code: 11000 })
-          .onSecondCall().resolves({});
+        lockStore.takeMaintenanceLock.onFirstCall().rejects({ code: 11000 }).onSecondCall().resolves({});
 
         lockStore.releaseLock.resolves({});
         database.runMigrationScripts.resolves();
@@ -145,7 +142,5 @@ describe('maintenance-service', () => {
         assert.notCalled(cdn.ensureDirectory);
       });
     });
-
   });
-
 });

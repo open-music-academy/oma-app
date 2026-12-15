@@ -6,7 +6,6 @@ describe('session-utils', () => {
   const sandbox = createSandbox();
 
   describe('isSessionValid', () => {
-
     it('returns true when there is no session', () => {
       const req = { ip: '127.0.0.1', get: sandbox.stub() };
       expect(isSessionValid(req)).equals(true);
@@ -48,7 +47,5 @@ describe('session-utils', () => {
       };
       expect(isSessionValid(req)).equals(false);
     });
-
   });
-
 });

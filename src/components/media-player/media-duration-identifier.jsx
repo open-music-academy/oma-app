@@ -64,10 +64,7 @@ MediaDurationIdentifier.defaultProps = {
   sourceUrl: ''
 };
 
-export default memoAndTransformProps(MediaDurationIdentifier, ({
-  onReady,
-  ...rest
-}) => ({
+export default memoAndTransformProps(MediaDurationIdentifier, ({ onReady, ...rest }) => ({
   onReady: useStableCallback(onReady),
   ...rest
 }));

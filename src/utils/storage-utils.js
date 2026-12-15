@@ -48,11 +48,16 @@ const getScaledDownDimensions = img => {
   }
 
   const ratio = img.naturalWidth / IMAGE_OPTIMIZATION_THRESHOLD_WIDTH;
-  return { width: IMAGE_OPTIMIZATION_THRESHOLD_WIDTH, height: Math.round(((img.naturalHeight / ratio) + Number.EPSILON) * 100) / 100 };
+  return {
+    width: IMAGE_OPTIMIZATION_THRESHOLD_WIDTH,
+    height: Math.round((img.naturalHeight / ratio + Number.EPSILON) * 100) / 100
+  };
 };
 
 const imageCanBeOptimized = ({ naturalSize, naturalWidth }) => {
-  const widthIsTooBig = naturalWidth > IMAGE_OPTIMIZATION_THRESHOLD_WIDTH && naturalSize > IMAGE_OPTIMIZATION_MAX_SIZE_OVER_THRESHOLD_WIDTH_IN_BYTES;
+  const widthIsTooBig =
+    naturalWidth > IMAGE_OPTIMIZATION_THRESHOLD_WIDTH
+    && naturalSize > IMAGE_OPTIMIZATION_MAX_SIZE_OVER_THRESHOLD_WIDTH_IN_BYTES;
   const sizeIsTooBig = naturalSize > IMAGE_OPTIMIZATION_MAX_SIZE_UNDER_THRESHOLD_WIDTH_IN_BYTES;
 
   return widthIsTooBig || sizeIsTooBig;
@@ -79,10 +84,14 @@ const convertImageToBlob = ({ file, optimize }) => {
         canvas.height = size.height;
         context.drawImage(img, 0, 0, size.width, size.height);
 
-        canvas.toBlob(blob => {
-          const processedFile = new File([blob], file.name);
-          resolve(processedFile);
-        }, file.type, IMAGE_OPTIMIZATION_QUALITY);
+        canvas.toBlob(
+          blob => {
+            const processedFile = new File([blob], file.name);
+            resolve(processedFile);
+          },
+          file.type,
+          IMAGE_OPTIMIZATION_QUALITY
+        );
       };
     };
   });
@@ -93,9 +102,7 @@ export function isEditableImageFile(file) {
 }
 
 export function processFileBeforeUpload({ file, optimizeImages }) {
-  return rasterImageFileTypes.includes(file.type)
-    ? convertImageToBlob({ file, optimize: optimizeImages })
-    : file;
+  return rasterImageFileTypes.includes(file.type) ? convertImageToBlob({ file, optimize: optimizeImages }) : file;
 }
 
 export function processFilesBeforeUpload({ files, optimizeImages }) {
@@ -123,34 +130,40 @@ export function createUniqueStorageFileName(fileName, generateId = uniqueId.crea
   return `${basenameWithId}${extension.toLowerCase()}`;
 }
 
-export async function getPrivateStorageOverview({ user, roomStore, storagePlanStore, roomMediaItemStore, documentInputMediaItemStore }) {
-  const storagePlan = user.storage.planId
-    ? await storagePlanStore.getStoragePlanById(user.storage.planId)
-    : null;
+export async function getPrivateStorageOverview({
+  user,
+  roomStore,
+  storagePlanStore,
+  roomMediaItemStore,
+  documentInputMediaItemStore
+}) {
+  const storagePlan = user.storage.planId ? await storagePlanStore.getStoragePlanById(user.storage.planId) : null;
 
   const rooms = await roomStore.getRoomsByOwnerUserId(user._id);
 
-  const mediaItemsPerRoom = await Promise.all(rooms.map(async room => {
-    const roomMediaItems = await roomMediaItemStore.getAllRoomMediaItemsByRoomId(room._id);
-    const documentInputMediaItems = await documentInputMediaItemStore.getAllDocumentInputMediaItemByRoomId(room._id);
+  const mediaItemsPerRoom = await Promise.all(
+    rooms.map(async room => {
+      const roomMediaItems = await roomMediaItemStore.getAllRoomMediaItemsByRoomId(room._id);
+      const documentInputMediaItems = await documentInputMediaItemStore.getAllDocumentInputMediaItemByRoomId(room._id);
 
-    const usedBytesByRoomMediaItems = roomMediaItems.reduce((accu, item) => accu + item.size, 0);
-    const usedBytesByDocumentInputMediaItems = documentInputMediaItems.reduce((accu, item) => accu + item.size, 0);
+      const usedBytesByRoomMediaItems = roomMediaItems.reduce((accu, item) => accu + item.size, 0);
+      const usedBytesByDocumentInputMediaItems = documentInputMediaItems.reduce((accu, item) => accu + item.size, 0);
 
-    const usedBytesPerDocumentInput = documentInputMediaItems.reduce((accu, mediaItem) => {
-      accu[mediaItem.documentInputId] = (accu[mediaItem.documentInputId] || 0) + mediaItem.size;
-      return accu;
-    }, {});
+      const usedBytesPerDocumentInput = documentInputMediaItems.reduce((accu, mediaItem) => {
+        accu[mediaItem.documentInputId] = (accu[mediaItem.documentInputId] || 0) + mediaItem.size;
+        return accu;
+      }, {});
 
-    return {
-      room,
-      roomMediaItems,
-      usedBytesPerDocumentInput,
-      usedBytesByRoomMediaItems,
-      usedBytesByDocumentInputMediaItems,
-      totalUsedBytes: usedBytesByRoomMediaItems + usedBytesByDocumentInputMediaItems
-    };
-  }));
+      return {
+        room,
+        roomMediaItems,
+        usedBytesPerDocumentInput,
+        usedBytesByRoomMediaItems,
+        usedBytesByDocumentInputMediaItems,
+        totalUsedBytes: usedBytesByRoomMediaItems + usedBytesByDocumentInputMediaItems
+      };
+    })
+  );
 
   const usedBytesInAllRooms = mediaItemsPerRoom.reduce((accu, { totalUsedBytes }) => accu + totalUsedBytes, 0);
 

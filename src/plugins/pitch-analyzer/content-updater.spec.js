@@ -7,7 +7,6 @@ const CURRENT_VERSION = version.toString();
 
 describe('content-updater', () => {
   describe('upgradeContent', () => {
-
     describe('no migration needed', () => {
       it('returns the same reference when version matches', () => {
         const content = { ...getDefaultContent() };
@@ -123,6 +122,5 @@ describe('content-updater', () => {
         expect(result.version).toBe(CURRENT_VERSION);
       });
     });
-
   });
 });

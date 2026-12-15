@@ -118,7 +118,9 @@ describe('patchRoomMetadataBodySchema', () => {
 describe('postRoomInvitationBodySchema', () => {
   describe('when the body contains the required data', () => {
     it('should pass validation', () => {
-      expect(() => validate({ roomId: '29c29c78n8uih9cqh9huhf324', emails: ['x@y.com'] }, postRoomInvitationsBodySchema)).not.toThrow();
+      expect(() =>
+        validate({ roomId: '29c29c78n8uih9cqh9huhf324', emails: ['x@y.com'] }, postRoomInvitationsBodySchema)
+      ).not.toThrow();
     });
   });
 
@@ -136,7 +138,9 @@ describe('postRoomInvitationBodySchema', () => {
 
   describe('when the body contains an invalid email', () => {
     it('should throw', () => {
-      expect(() => validate({ emails: ['x@y.com', 'not@valid'], roomId: '29c29c78n8uih9cqh9huhf324' }, postRoomBodySchema)).toThrow();
+      expect(() =>
+        validate({ emails: ['x@y.com', 'not@valid'], roomId: '29c29c78n8uih9cqh9huhf324' }, postRoomBodySchema)
+      ).toThrow();
     });
   });
 });

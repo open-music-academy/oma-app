@@ -121,14 +121,14 @@ function StoragePlansTab() {
           icon={<EditIcon />}
           intent={ACTION_BUTTON_INTENT.default}
           onClick={() => handleEditClick(storagePlan)}
-          />
+        />
         {!storagePlan.assignedUserCount && (
           <ActionButton
             title={t('common:delete')}
             icon={<DeleteIcon />}
             intent={ACTION_BUTTON_INTENT.error}
             onClick={() => handleDeleteClick(storagePlan)}
-            />
+          />
         )}
       </ActionButtonGroup>
     );
@@ -140,11 +140,15 @@ function StoragePlansTab() {
     { label: t('assignedUserCount'), appliedLabel: t('sortedByAssignedUserCount'), value: 'assignedUserCount' }
   ];
 
-  const sorters = useMemo(() => ({
-    name: documentsToSort => documentsToSort.sort(by(doc => doc.name, { direction: sorting.direction, ignoreCase: true })),
-    capacity: documentsToSort => documentsToSort.sort(by(doc => doc.maxBytes, sorting.direction)),
-    assignedUserCount: documentsToSort => documentsToSort.sort(by(doc => doc.assignedUserCount, sorting.direction))
-  }), [sorting.direction]);
+  const sorters = useMemo(
+    () => ({
+      name: documentsToSort =>
+        documentsToSort.sort(by(doc => doc.name, { direction: sorting.direction, ignoreCase: true })),
+      capacity: documentsToSort => documentsToSort.sort(by(doc => doc.maxBytes, sorting.direction)),
+      assignedUserCount: documentsToSort => documentsToSort.sort(by(doc => doc.assignedUserCount, sorting.direction))
+    }),
+    [sorting.direction]
+  );
 
   useEffect(() => {
     const newPlans = [...storagePlans];
@@ -182,12 +186,7 @@ function StoragePlansTab() {
 
   return (
     <div className="StoragePlansTab">
-      <SortingSelector
-        size="large"
-        sorting={sorting}
-        options={sortingOptions}
-        onChange={handleSortingChange}
-        />
+      <SortingSelector size="large" sorting={sorting} options={sortingOptions} onChange={handleSortingChange} />
       <Table
         rowKey="_id"
         columns={columns}
@@ -195,7 +194,7 @@ function StoragePlansTab() {
         bordered
         pagination={false}
         loading={{ size: 'large', spinning: isLoading, delay: 500 }}
-        />
+      />
       <Button
         className="StoragePlansTab-newStoragePlanButton"
         type="primary"
@@ -203,7 +202,7 @@ function StoragePlansTab() {
         size="large"
         icon={<PlusOutlined />}
         onClick={handleNewStoragePlanClick}
-        />
+      />
       <StoragePlanModal
         isLoading={isSaving}
         isOpen={isStoragePlanModalOpen}
@@ -211,7 +210,7 @@ function StoragePlansTab() {
         storagePlanNamesInUse={storagePlanNamesInUse}
         onOk={handleModalOk}
         onCancel={handleModalCancel}
-        />
+      />
     </div>
   );
 }

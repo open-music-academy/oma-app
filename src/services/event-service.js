@@ -270,7 +270,7 @@ class EventService {
     let lock;
     try {
       lock = await this.lockStore.takeEventLock(eventId);
-    } catch (err) {
+    } catch {
       logger.debug(`Failed to take lock for event ${eventId}, will return`);
       return;
     }

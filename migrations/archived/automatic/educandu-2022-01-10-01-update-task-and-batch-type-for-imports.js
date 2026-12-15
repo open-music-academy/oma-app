@@ -4,12 +4,20 @@ export default class Educandu_2022_01_10_01_update_task_and_batch_type_for_impor
   }
 
   async up() {
-    await this.db.collection('batches').updateMany({ batchType: 'import-documents' }, { $set: { batchType: 'document-import' } });
-    await this.db.collection('tasks').updateMany({ taskType: 'import-document' }, { $set: { taskType: 'document-import' } });
+    await this.db
+      .collection('batches')
+      .updateMany({ batchType: 'import-documents' }, { $set: { batchType: 'document-import' } });
+    await this.db
+      .collection('tasks')
+      .updateMany({ taskType: 'import-document' }, { $set: { taskType: 'document-import' } });
   }
 
   async down() {
-    await this.db.collection('batches').updateMany({ batchType: 'document-import' }, { $set: { batchType: 'import-documents' } });
-    await this.db.collection('tasks').updateMany({ taskType: 'document-import' }, { $set: { taskType: 'import-document' } });
+    await this.db
+      .collection('batches')
+      .updateMany({ batchType: 'document-import' }, { $set: { batchType: 'import-documents' } });
+    await this.db
+      .collection('tasks')
+      .updateMany({ taskType: 'document-import' }, { $set: { taskType: 'import-document' } });
   }
 }

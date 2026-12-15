@@ -21,23 +21,12 @@ export const MEDIA_LIBRARY_ITEMS_MODAL_MODE = {
   create: 'create',
   update: 'update',
   preview: 'preview',
-  trashPreview: 'trashPreview',
+  trashPreview: 'trashPreview'
 };
 
-const modesRequiringMediaLibraryItem = [
-  MEDIA_LIBRARY_ITEMS_MODAL_MODE.preview,
-  MEDIA_LIBRARY_ITEMS_MODAL_MODE.update
-];
+const modesRequiringMediaLibraryItem = [MEDIA_LIBRARY_ITEMS_MODAL_MODE.preview, MEDIA_LIBRARY_ITEMS_MODAL_MODE.update];
 
-function MediaLibaryItemsModal({
-  mode,
-  isOpen,
-  mediaTrashItem,
-  mediaLibraryItem,
-  onCreated,
-  onUpdated,
-  onClose
-}) {
+function MediaLibaryItemsModal({ mode, isOpen, mediaTrashItem, mediaLibraryItem, onCreated, onUpdated, onClose }) {
   const { t } = useTranslation();
   const isMounted = useIsMounted();
   const [updateForm] = Form.useForm();
@@ -132,7 +121,7 @@ function MediaLibaryItemsModal({
             uploadButtonText={t('common:create')}
             onCancelClick={handleCancelUploadClick}
             onUploadFinish={handleUploadFinish}
-            />
+          />
         </div>
       );
     }
@@ -140,9 +129,7 @@ function MediaLibaryItemsModal({
     if (isVisible && mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.preview) {
       return (
         <div className="MediaLibaryItemsModal">
-          <div className="MediaLibaryItemsModal-name">
-            {mediaLibraryItem.name}
-          </div>
+          <div className="MediaLibaryItemsModal-name">{mediaLibraryItem.name}</div>
           <div className="MediaLibaryItemsModal-splitView">
             <ResourcePreviewWithMetadata urlOrFile={mediaLibraryItem.url} size={mediaLibraryItem.size} />
             <MediaLibraryMetadataDisplay mediaLibraryItem={mediaLibraryItem} />
@@ -157,9 +144,7 @@ function MediaLibaryItemsModal({
     if (isVisible && mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.trashPreview) {
       return (
         <div className="MediaLibaryItemsModal">
-          <div className="MediaLibaryItemsModal-name">
-            {mediaLibraryItem.name}
-          </div>
+          <div className="MediaLibaryItemsModal-name">{mediaLibraryItem.name}</div>
           <div className="MediaLibaryItemsModal-splitView">
             <ResourcePreviewWithMetadata urlOrFile={mediaTrashItem.url} size={mediaTrashItem.size} />
             <MediaLibraryMetadataDisplay mediaLibraryItem={mediaLibraryItem} />
@@ -174,12 +159,15 @@ function MediaLibaryItemsModal({
     if (isVisible && mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.update) {
       return (
         <div className="MediaLibaryItemsModal">
-          <div className="MediaLibaryItemsModal-name">
-            {mediaLibraryItem.name}
-          </div>
+          <div className="MediaLibaryItemsModal-name">{mediaLibraryItem.name}</div>
           <div className="MediaLibaryItemsModal-splitView">
             <ResourcePreviewWithMetadata urlOrFile={mediaLibraryItem.url} size={mediaLibraryItem.size} />
-            <MediaLibraryMetadataForm form={updateForm} file={mediaLibraryItem} useOptimizeImage={false} onFinish={handleFormUpdateFinish} />
+            <MediaLibraryMetadataForm
+              form={updateForm}
+              file={mediaLibraryItem}
+              useOptimizeImage={false}
+              onFinish={handleFormUpdateFinish}
+            />
           </div>
         </div>
       );
@@ -192,14 +180,21 @@ function MediaLibaryItemsModal({
     if (isVisible && mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.create && isFinishedUploading) {
       return (
         <div className="MediaLibaryItemsModal-footer">
-          <Button type="primary" onClick={onClose}>{t('common:ok')}</Button>
+          <Button type="primary" onClick={onClose}>
+            {t('common:ok')}
+          </Button>
         </div>
       );
     }
-    if (isVisible && (mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.preview || mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.trashPreview)) {
+    if (
+      isVisible
+      && (mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.preview || mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.trashPreview)
+    ) {
       return (
         <div className="MediaLibaryItemsModal-footer">
-          <Button type="primary" onClick={onClose}>{t('common:ok')}</Button>
+          <Button type="primary" onClick={onClose}>
+            {t('common:ok')}
+          </Button>
         </div>
       );
     }
@@ -207,31 +202,37 @@ function MediaLibaryItemsModal({
       return (
         <div className="MediaLibaryItemsModal-footer">
           <Button onClick={onClose}>{t('common:cancel')}</Button>
-          <Button type="primary" loading={isUpdating} onClick={handleUpdateSaveClick}>{t('common:save')}</Button>
+          <Button type="primary" loading={isUpdating} onClick={handleUpdateSaveClick}>
+            {t('common:save')}
+          </Button>
         </div>
       );
     }
     return null;
   };
 
-  const isDialogClosable = isVisible && (mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.preview || mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.trashPreview);
+  const isDialogClosable =
+    isVisible
+    && (mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.preview || mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.trashPreview);
 
-  return !!isMounted.current && (
-    <Modal
-      width="80%"
-      centered
-      forceRender
-      open={isOpen}
-      className='u-modal'
-      title={getDialogTitle()}
-      footer={getDialogFooter()}
-      closable={isDialogClosable}
-      maskClosable={isDialogClosable}
-      onCancel={onClose}
-      afterOpenChange={handleAfterOpenChange}
+  return (
+    !!isMounted.current && (
+      <Modal
+        width="80%"
+        centered
+        forceRender
+        open={isOpen}
+        className="u-modal"
+        title={getDialogTitle()}
+        footer={getDialogFooter()}
+        closable={isDialogClosable}
+        maskClosable={isDialogClosable}
+        onCancel={onClose}
+        afterOpenChange={handleAfterOpenChange}
       >
-      {getDialogContent()}
-    </Modal>
+        {getDialogContent()}
+      </Modal>
+    )
   );
 }
 
@@ -242,7 +243,7 @@ MediaLibaryItemsModal.propTypes = {
   mediaLibraryItem: mediaLibraryItemShape,
   onClose: PropTypes.func.isRequired,
   onCreated: PropTypes.func,
-  onUpdated: PropTypes.func,
+  onUpdated: PropTypes.func
 };
 
 MediaLibaryItemsModal.defaultProps = {

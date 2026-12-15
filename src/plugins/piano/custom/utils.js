@@ -1,4 +1,11 @@
-import { WHITE_KEYS_MIDI_VALUES, EXERCISE_TYPES, NOTE_CONVERSION_MAP, MIDI_NOTE_NAMES, INVERSIONS, TRIADS } from './constants.js';
+import {
+  WHITE_KEYS_MIDI_VALUES,
+  EXERCISE_TYPES,
+  NOTE_CONVERSION_MAP,
+  MIDI_NOTE_NAMES,
+  INVERSIONS,
+  TRIADS
+} from './constants.js';
 
 export const hallo = 'Hallo';
 
@@ -22,15 +29,21 @@ export const getNoteNameFromMidiValue = midiValue => MIDI_NOTE_NAMES[midiValue];
 export const isIntervalExercise = test => test.exerciseType === EXERCISE_TYPES.interval;
 export const isChordExercise = test => test.exerciseType === EXERCISE_TYPES.chord;
 export const isNoteSequenceExercise = test => test.exerciseType === EXERCISE_TYPES.noteSequence;
-export const isRandomNoteSequenceExercise = test => test.exerciseType === EXERCISE_TYPES.noteSequence && !test.isCustomNoteSequence;
-export const isCustomNoteSequenceExercise = test => test.exerciseType === EXERCISE_TYPES.noteSequence && test.isCustomNoteSequence;
+export const isRandomNoteSequenceExercise = test =>
+  test.exerciseType === EXERCISE_TYPES.noteSequence && !test.isCustomNoteSequence;
+export const isCustomNoteSequenceExercise = test =>
+  test.exerciseType === EXERCISE_TYPES.noteSequence && test.isCustomNoteSequence;
 export const isIntervalOrChordExercise = test => isIntervalExercise(test) || isChordExercise(test);
 export const allowsLargeIntervals = test => test[`${test.exerciseType}AllowsLargeIntervals`];
 
-export const getBorderKeyRangeMidiValues = noteRange => [getMidiValueFromWhiteKeyIndex(noteRange.first), getMidiValueFromWhiteKeyIndex(noteRange.last)];
+export const getBorderKeyRangeMidiValues = noteRange => [
+  getMidiValueFromWhiteKeyIndex(noteRange.first),
+  getMidiValueFromWhiteKeyIndex(noteRange.last)
+];
 
 export const isAnswerComplete = params => {
-  const { test, answerMidiValueSequence, midiValueSequence, answerAbcNoteNameSequenceRef, abcNoteNameSequence } = params;
+  const { test, answerMidiValueSequence, midiValueSequence, answerAbcNoteNameSequenceRef, abcNoteNameSequence } =
+    params;
   if (isNoteSequenceExercise(test)) {
     return answerAbcNoteNameSequenceRef.current.length >= abcNoteNameSequence.length - 1;
   }
@@ -39,7 +52,7 @@ export const isAnswerComplete = params => {
 
 export function filterAbcString(string) {
   let newString = string;
-  const validChars = ['^', '_', 'c', 'd', 'e', 'f', 'g', 'a', 'b', 'C', 'D', 'E', 'F', 'G', 'A', 'B', '\'', ','];
+  const validChars = ['^', '_', 'c', 'd', 'e', 'f', 'g', 'a', 'b', 'C', 'D', 'E', 'F', 'G', 'A', 'B', "'", ','];
 
   const charsToDelete = [];
   for (let i = 0; i < newString.length; i += 1) {
@@ -56,10 +69,7 @@ export function filterAbcString(string) {
 
 export function analyseABC(string) {
   if (string.length === 0) {
-    return { abcNoteNameSequence: null,
-      midiNoteNameSequence: null,
-      midiValueSequence: null,
-      filteredAbc: null };
+    return { abcNoteNameSequence: null, midiNoteNameSequence: null, midiValueSequence: null, filteredAbc: null };
   }
 
   const noteNameLetters = ['c', 'd', 'e', 'f', 'g', 'a', 'b', 'z', 'x', 'C', 'D', 'E', 'F', 'G', 'A', 'B'];
@@ -71,7 +81,6 @@ export function analyseABC(string) {
   const filteredAbc = newString;
 
   while (newString.length > 0 || typeof newString !== 'undefined') {
-
     let index = 0;
     let noteNameLetterIndex;
     let isNoteNameLetterFound = false;
@@ -148,14 +157,19 @@ export const playNotesSimultaneously = async (sampler, midiNoteNameSequence, not
   });
 };
 
-export const playNotesSuccessively = async (sampler, midiNoteNameSequence, noteDurationRef, isExercisePlayingRef, playExerciseStartIndex) => {
+export const playNotesSuccessively = async (
+  sampler,
+  midiNoteNameSequence,
+  noteDurationRef,
+  isExercisePlayingRef,
+  playExerciseStartIndex
+) => {
   for (let i = playExerciseStartIndex; i < midiNoteNameSequence.length; i += 1) {
     // Check if stop button has been clicked
     if (!isExercisePlayingRef.current) {
       return;
     }
     sampler.triggerAttackRelease(midiNoteNameSequence[i], noteDurationRef.current / 1000);
-    // eslint-disable-next-line no-await-in-loop
     await new Promise(res => {
       setTimeout(() => {
         res();
@@ -173,9 +187,7 @@ export const isKeyOutOfRange = (keyRange, midiValue) => {
 };
 
 export const usesWhiteKeysOnly = test => {
-  return test.exerciseType === EXERCISE_TYPES.noteSequence
-    && !test.isCustomNoteSequence
-    && test.whiteKeysOnly;
+  return test.exerciseType === EXERCISE_TYPES.noteSequence && !test.isCustomNoteSequence && test.whiteKeysOnly;
 };
 
 export const isInRange = (keyRange, midiValue) => {
@@ -190,11 +202,19 @@ export const getIndicationMidiValueAndFirstVector = (test, keyRange, intervalVec
   let indicationMidiValue = randomIntBetween(firstKeyRangeMidiValue, lastKeyRangeMidiValue);
   const firstVector = randomArrayElem(intervalVectors);
   if (usesWhiteKeysOnly(test) && !isWhiteKey(indicationMidiValue)) {
-    indicationMidiValue = indicationMidiValue + 1 <= lastKeyRangeMidiValue ? indicationMidiValue + 1 : indicationMidiValue - 1;
-    if ((!isWhiteKey(indicationMidiValue + firstVector) || !isInRange(keyRange, indicationMidiValue + firstVector)) && [5, 7].includes(firstVector)) {
+    indicationMidiValue =
+      indicationMidiValue + 1 <= lastKeyRangeMidiValue ? indicationMidiValue + 1 : indicationMidiValue - 1;
+    if (
+      (!isWhiteKey(indicationMidiValue + firstVector) || !isInRange(keyRange, indicationMidiValue + firstVector))
+      && [5, 7].includes(firstVector)
+    ) {
       for (let i = firstKeyRangeMidiValue; i <= lastKeyRangeMidiValue; i += 1) {
         indicationMidiValue = i;
-        if (isWhiteKey(indicationMidiValue) && isInRange(keyRange, indicationMidiValue + firstVector) && isWhiteKey(indicationMidiValue + firstVector)) {
+        if (
+          isWhiteKey(indicationMidiValue)
+          && isInRange(keyRange, indicationMidiValue + firstVector)
+          && isWhiteKey(indicationMidiValue + firstVector)
+        ) {
           break;
         }
       }
@@ -213,7 +233,14 @@ export const getWhiteKey = (midiValue, vector) => {
   return vector < 0 ? midiValue + vector - 1 : midiValue + vector + 1;
 };
 
-export const getNextNoteSequenceVectorAndMidiValue = (test, currentMidiValue, keyRange, intervalVectors, firstVector, i) => {
+export const getNextNoteSequenceVectorAndMidiValue = (
+  test,
+  currentMidiValue,
+  keyRange,
+  intervalVectors,
+  firstVector,
+  i
+) => {
   const [firstKeyRangeMidiValue, lastKeyRangeMidiValue] = getBorderKeyRangeMidiValues(keyRange);
   let newVector = i === 0 ? firstVector : randomArrayElem(intervalVectors) * randomArrayElem([-1, 1]);
   let nextMidiValue = currentMidiValue + newVector;
@@ -316,13 +343,13 @@ export const getPossibleNextMidiValues = (indicationMidiValue, vectorWithDirecti
   const arr = [];
   let modifiedVector = vectorWithDirection;
   if (modifiedVector < 0) {
-    while ((indicationMidiValue + modifiedVector) > firstKeyRangeMidiValue) {
+    while (indicationMidiValue + modifiedVector > firstKeyRangeMidiValue) {
       arr.push(indicationMidiValue + modifiedVector);
       modifiedVector -= 12;
     }
   }
   if (modifiedVector > 0) {
-    while ((indicationMidiValue + modifiedVector) < lastKeyRangeMidiValue) {
+    while (indicationMidiValue + modifiedVector < lastKeyRangeMidiValue) {
       arr.push(indicationMidiValue + modifiedVector);
       modifiedVector += 12;
     }
@@ -409,7 +436,10 @@ export const ensureOneIntervalIsChecked = (index, newTests, exerciseType) => {
         areAllIntervalsUnchecked = false;
       }
     } else if (typeof newTests[index][`${exerciseType}CheckboxStates`][key].minor !== 'undefined') {
-      if (newTests[index][`${exerciseType}CheckboxStates`][key].minor || newTests[index][`${exerciseType}CheckboxStates`][key].major) {
+      if (
+        newTests[index][`${exerciseType}CheckboxStates`][key].minor
+        || newTests[index][`${exerciseType}CheckboxStates`][key].major
+      ) {
         areAllIntervalsUnchecked = false;
       }
     }

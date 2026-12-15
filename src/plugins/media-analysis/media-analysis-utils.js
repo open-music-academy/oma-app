@@ -84,10 +84,15 @@ export function validateContent(content) {
     playbackRange: joi.array().items(joi.number().min(0).max(1)).required(),
     chapters: joi.array().items(chapterSchema).unique('key').required(),
     showVideo: joi.boolean().required(),
-    aspectRatio: joi.string().valid(...Object.values(MEDIA_ASPECT_RATIO)).required(),
-    posterImage: joi.object({
-      sourceUrl: joi.string().allow('').required()
-    }).required(),
+    aspectRatio: joi
+      .string()
+      .valid(...Object.values(MEDIA_ASPECT_RATIO))
+      .required(),
+    posterImage: joi
+      .object({
+        sourceUrl: joi.string().allow('').required()
+      })
+      .required(),
     width: joi.number().min(0).max(100).required(),
     initialVolume: joi.number().min(0).max(1).required()
   });

@@ -19,7 +19,6 @@ import MediaPlayer from '../../components/media-player/media-player.jsx';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
 
 export default function PitchAnalyzerDisplay({ content }) {
-
   const { t, i18n } = useTranslation('musikisum/educandu-plugin-pitch-analyzer');
   const clientConfig = useService(ClientConfig);
   const upgradedContent = upgradeContent(content);
@@ -56,7 +55,8 @@ export default function PitchAnalyzerDisplay({ content }) {
   const chordValueText = Array.isArray(chordValueRaw) ? chordValueRaw.join(', ') : chordValueRaw || null;
 
   const hasTaskContent = taskMode !== TASK_MODE.none || !!taskDescription;
-  const hasDescriptionOrAudio = !!taskDescription
+  const hasDescriptionOrAudio =
+    !!taskDescription
     || (taskAudioType === TASK_AUDIO_TYPE.abcPlayer && taskMode === TASK_MODE.abcCode)
     || (taskAudioType === TASK_AUDIO_TYPE.urlAudio && !!taskAudioSourceUrl);
 
@@ -64,9 +64,10 @@ export default function PitchAnalyzerDisplay({ content }) {
     <div className="EP_Educandu_PitchAnalyzer_Display">
       <div className={`u-horizontally-centered u-width-${width}`}>
         <div className="EP_Educandu_PitchAnalyzer_Display-content">
-
           {!!hasTaskContent && (
-            <div className={`EP_Educandu_PitchAnalyzer_Display-taskSection u-horizontally-centered u-width-${taskWidth}`}>
+            <div
+              className={`EP_Educandu_PitchAnalyzer_Display-taskSection u-horizontally-centered u-width-${taskWidth}`}
+            >
               {taskMode === TASK_MODE.abcCode && !!taskAbcCode && (
                 <div className="EP_Educandu_PitchAnalyzer_Display-taskNotation">
                   <AbcNotation abcCode={taskAbcCode} onRender={setTaskRenderResult} />
@@ -77,10 +78,8 @@ export default function PitchAnalyzerDisplay({ content }) {
                   <img
                     src={getAccessibleUrl({ url: taskImage.sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl })}
                     alt=""
-                    />
-                  {!!taskImage.copyrightNotice && (
-                    <CopyrightNotice value={taskImage.copyrightNotice} />
-                  )}
+                  />
+                  {!!taskImage.copyrightNotice && <CopyrightNotice value={taskImage.copyrightNotice} />}
                 </div>
               )}
               {!!hasDescriptionOrAudio && (
@@ -95,10 +94,13 @@ export default function PitchAnalyzerDisplay({ content }) {
                       <MediaPlayer
                         sourceUrl={getAccessibleUrl({ url: taskAudioSourceUrl, cdnRootUrl: clientConfig.cdnRootUrl })}
                         screenMode={MEDIA_SCREEN_MODE.none}
-                        allowDownload={isInternalSourceType({ url: taskAudioSourceUrl, cdnRootUrl: clientConfig.cdnRootUrl })}
+                        allowDownload={isInternalSourceType({
+                          url: taskAudioSourceUrl,
+                          cdnRootUrl: clientConfig.cdnRootUrl
+                        })}
                         allowLoop
                         allowPlaybackRate
-                        />
+                      />
                     </div>
                   )}
                   {!!taskDescription && (
@@ -116,17 +118,13 @@ export default function PitchAnalyzerDisplay({ content }) {
               <div className="EP_Educandu_PitchAnalyzer_Display-preview">
                 <AbcNotation abcCode={getFullAbcCode()} onRender={setLastRenderResult} />
               </div>
-              <div className="EP_Educandu_PitchAnalyzer_Display-previewLabel">
-                {t('preview')}
-              </div>
+              <div className="EP_Educandu_PitchAnalyzer_Display-previewLabel">{t('preview')}</div>
             </div>
           </div>
 
           <InputSection abcNotes={abcNotes} onNotesChange={setAbcNotes} />
 
-          {!!parsedScore && (
-            <MusicXmlAnalyzer parsedScore={parsedScore} onNotesChange={setAbcNotes} />
-          )}
+          {!!parsedScore && <MusicXmlAnalyzer parsedScore={parsedScore} onNotesChange={setAbcNotes} />}
 
           <div className="AbcNotation-player">
             <AbcPlayer renderResult={lastRenderResult} />
@@ -136,13 +134,9 @@ export default function PitchAnalyzerDisplay({ content }) {
 
           {!!chordMatch && (
             <div className="EP_Educandu_PitchAnalyzer_Display-chordMatch">
-              <span className="EP_Educandu_PitchAnalyzer_Display-chordMatchLabel">
-                {t('chordMatchLabel')}:
-              </span>
+              <span className="EP_Educandu_PitchAnalyzer_Display-chordMatchLabel">{t('chordMatchLabel')}:</span>
               {!!chordLabelText && (
-                <span className="EP_Educandu_PitchAnalyzer_Display-chordMatchValue">
-                  {chordLabelText}
-                </span>
+                <span className="EP_Educandu_PitchAnalyzer_Display-chordMatchValue">{chordLabelText}</span>
               )}
               {!!chordValueText && (
                 <span className="EP_Educandu_PitchAnalyzer_Display-chordMatchValue EP_Educandu_PitchAnalyzer_Display-chordMatchValue--secondary">
@@ -158,7 +152,7 @@ export default function PitchAnalyzerDisplay({ content }) {
             onSelect={setAbcNotes}
             chordLabel={chordLabelText}
             chordValue={chordValueText}
-            />
+          />
         </div>
       </div>
     </div>

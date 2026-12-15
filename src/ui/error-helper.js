@@ -24,7 +24,7 @@ export function handleApiError({ error, logger, t }) {
   try {
     logger.error(err);
   } catch {
-    // eslint-disable-next-line no-console
+    // biome-ignore lint/suspicious/noConsole: carried over from an eslint-disable comment
     console.error(err);
   }
 }
@@ -43,7 +43,7 @@ export function handleError({ message, error, logger, t, duration = 10 }) {
   try {
     logger.error(err);
   } catch {
-    // eslint-disable-next-line no-console
+    // biome-ignore lint/suspicious/noConsole: carried over from an eslint-disable comment
     console.error(err);
   }
 }
@@ -58,7 +58,7 @@ export function handleWarning({ message, logger, t, duration = 10 }) {
   try {
     logger.warn(message);
   } catch {
-    // eslint-disable-next-line no-console
+    // biome-ignore lint/suspicious/noConsole: carried over from an eslint-disable comment
     console.warn(message);
   }
 }

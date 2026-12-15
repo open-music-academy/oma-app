@@ -8,14 +8,7 @@ import { DEFAULT_COLOR_PICKER_WIDTH, DEFAULT_COLOR_SWATCHES } from '../domain/co
 const SwatchesPicker = SwatchesPickerNs.default || SwatchesPickerNs;
 
 function ColorPicker({ color, colors, onChange, placement, width, inline }) {
-  const picker = (
-    <SwatchesPicker
-      width={width}
-      colors={colors}
-      color={color}
-      onChange={({ hex }) => onChange(hex)}
-      />
-  );
+  const picker = <SwatchesPicker width={width} colors={colors} color={color} onChange={({ hex }) => onChange(hex)} />;
 
   const pickerClasses = classNames({
     'ColorPicker': true,

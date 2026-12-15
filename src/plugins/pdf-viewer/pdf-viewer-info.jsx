@@ -64,9 +64,8 @@ class PdfViewerInfo {
   redactContent(content, targetRoomId) {
     const redactedContent = cloneDeep(content);
 
-    redactedContent.caption = this.gfm.redactCdnResources(
-      redactedContent.caption,
-      url => couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
+    redactedContent.caption = this.gfm.redactCdnResources(redactedContent.caption, url =>
+      couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
     if (!couldAccessUrlFromRoom(redactedContent.sourceUrl, targetRoomId)) {

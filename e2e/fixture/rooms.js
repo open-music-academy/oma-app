@@ -1,12 +1,4 @@
-import {
-  chartsVoting,
-  fileUploadField,
-  image,
-  markdown,
-  selectField,
-  textField,
-  whiteboard
-} from './sections.js';
+import { chartsVoting, fileUploadField, image, markdown, selectField, textField, whiteboard } from './sections.js';
 
 // Rooms are created by their owner through the API; members are added directly in the database,
 // because the API only knows the invitation flow (which is covered by the room tests).
@@ -53,7 +45,9 @@ export function getRoomDocuments(ctx) {
         tags: ['e2e', 'e2e-fixture', 'room'],
         sections: [
           markdown('room-lesson-intro', '# Room lesson\n\nOnly members of the room can read this.'),
-          image('room-lesson-image', ctx.roomMedia.private.image.portableUrl, { copyrightNotice: 'E2E room image, CC0' })
+          image('room-lesson-image', ctx.roomMedia.private.image.portableUrl, {
+            copyrightNotice: 'E2E room image, CC0'
+          })
         ]
       }
     },
@@ -87,10 +81,14 @@ export function getRoomDocuments(ctx) {
           textField('homework-text', 'Name the key of the piece'),
           textField('homework-text-multi', 'Describe the form of the piece', { mode: 'multiLine' }),
           selectField('homework-select', 'Which chord is a dominant seventh chord?', ['G7', 'Cmaj7', 'Am']),
-          selectField('homework-multi-select', 'Which intervals are perfect?', ['Fourth', 'Fifth', 'Third'], { mode: 'multiSelection' }),
+          selectField('homework-multi-select', 'Which intervals are perfect?', ['Fourth', 'Fifth', 'Third'], {
+            mode: 'multiSelection'
+          }),
           fileUploadField('homework-upload', 'Upload your analysis'),
           whiteboard('homework-whiteboard', 'Mark the cadence in the image', ctx.roomMedia.private.image.portableUrl),
-          chartsVoting('homework-voting', 'Class vote', [{ text: 'Which era do you prefer?', options: ['Baroque', 'Classical', 'Romantic'] }])
+          chartsVoting('homework-voting', 'Class vote', [
+            { text: 'Which era do you prefer?', options: ['Baroque', 'Classical', 'Romantic'] }
+          ])
         ]
       }
     },

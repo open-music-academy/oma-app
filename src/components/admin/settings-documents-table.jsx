@@ -14,7 +14,7 @@ const FormItem = Form.Item;
 
 const hasValue = value => value && String(value).trim();
 
-const getRequiredValidateStatus = value => hasValue(value) ? 'success' : 'error';
+const getRequiredValidateStatus = value => (hasValue(value) ? 'success' : 'error');
 
 const newLinkListItem = { linkTitle: '', documentId: '' };
 
@@ -46,14 +46,19 @@ function SettingsDocumentsTable({ settingsDocuments, onChange }) {
 
   const handleChange = (index, key, value) => {
     const linkList = settingsDocumentsToLinkList(settingsDocuments);
-    const updatedLinkList = linkList.map((item, idx) => idx !== index ? item : { ...item, [key]: value });
+    const updatedLinkList = linkList.map((item, idx) => (idx !== index ? item : { ...item, [key]: value }));
     onChange(updatedLinkList);
   };
 
   const renderRank = (text, record, index) => (
     <span className="u-small-button-group">
       <Button size="small" icon={<MoveUpIcon />} disabled={index === 0} onClick={() => handleMoveClick(index, -1)} />
-      <Button size="small" icon={<MoveDownIcon />} disabled={index === settingsDocuments.length - 1} onClick={() => handleMoveClick(index, +1)} />
+      <Button
+        size="small"
+        icon={<MoveDownIcon />}
+        disabled={index === settingsDocuments.length - 1}
+        onClick={() => handleMoveClick(index, +1)}
+      />
     </span>
   );
 
@@ -69,9 +74,7 @@ function SettingsDocumentsTable({ settingsDocuments, onChange }) {
     </FormItem>
   );
 
-  const renderActions = (text, record, index) => (
-    <DeleteButton onClick={() => handleDeleteClick(index)} />
-  );
+  const renderActions = (text, record, index) => <DeleteButton onClick={() => handleDeleteClick(index)} />;
 
   const renderActionsTitle = () => (
     <Button size="small" type="primary" icon={<PlusOutlined />} onClick={() => handleAddClick()} />
@@ -80,7 +83,13 @@ function SettingsDocumentsTable({ settingsDocuments, onChange }) {
   const columns = [
     { title: t('common:rank'), key: 'rank', width: '75px', render: renderRank },
     { title: t('linkTitle'), key: 'linkTitle', dataIndex: 'linkTitle', render: renderLinkTitle },
-    { title: t('common:documentTitle'), key: 'documentId', dataIndex: 'documentId', ellipsis: true, render: renderDocumentId },
+    {
+      title: t('common:documentTitle'),
+      key: 'documentId',
+      dataIndex: 'documentId',
+      ellipsis: true,
+      render: renderDocumentId
+    },
     { title: renderActionsTitle, key: 'actions', width: '40px', render: renderActions }
   ];
 
@@ -88,13 +97,7 @@ function SettingsDocumentsTable({ settingsDocuments, onChange }) {
 
   return (
     <Form>
-      <Table
-        size="small"
-        columns={columns}
-        dataSource={data}
-        pagination={false}
-        bordered
-        />
+      <Table size="small" columns={columns} dataSource={data} pagination={false} bordered />
     </Form>
   );
 }

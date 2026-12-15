@@ -18,7 +18,12 @@ import FlipbookPageFlip from './flipbook-page-flip.jsx';
 import MediaRangeSelector from '../../components/media-player/media-range-selector.jsx';
 
 const PAGE_TYPES = ['image', 'text', 'image+text', 'abc'];
-const IMAGE_SOURCE_TYPES = [SOURCE_TYPE.mediaLibrary, SOURCE_TYPE.roomMedia, SOURCE_TYPE.external, SOURCE_TYPE.wikimedia];
+const IMAGE_SOURCE_TYPES = [
+  SOURCE_TYPE.mediaLibrary,
+  SOURCE_TYPE.roomMedia,
+  SOURCE_TYPE.external,
+  SOURCE_TYPE.wikimedia
+];
 const AUDIO_SOURCE_TYPES = [SOURCE_TYPE.mediaLibrary, SOURCE_TYPE.roomMedia, SOURCE_TYPE.external, SOURCE_TYPE.youtube];
 
 function secondsToTimecode(secs) {
@@ -65,7 +70,19 @@ export default function FlipbookEditor({ content, onContentChanged }) {
   const percentFormatter = useNumberWithUnitFormat({ unit: '%', useGrouping: false });
   const [timecodeModalOpen, setTimecodeModalOpen] = useState(false);
   const [editingTimecodes, setEditingTimecodes] = useState([]);
-  const { pages, width, height = 550, showCover = false, coverTitle = '', coverSubtitle = '', coverEdition = '', audioUrl = '', audioPlaybackRange = [0, 1], audioWidth = 100, audioTimecodes = [] } = content;
+  const {
+    pages,
+    width,
+    height = 550,
+    showCover = false,
+    coverTitle = '',
+    coverSubtitle = '',
+    coverEdition = '',
+    audioUrl = '',
+    audioPlaybackRange = [0, 1],
+    audioWidth = 100,
+    audioTimecodes = []
+  } = content;
 
   const updateContent = updates => onContentChanged({ ...content, ...updates });
 
@@ -80,7 +97,7 @@ export default function FlipbookEditor({ content, onContentChanged }) {
   };
 
   const handlePageChange = (key, changes) => {
-    updateContent({ pages: pages.map(p => p.key === key ? { ...p, ...changes } : p) });
+    updateContent({ pages: pages.map(p => (p.key === key ? { ...p, ...changes } : p)) });
   };
 
   const handleAddPage = type => {
@@ -115,13 +132,13 @@ export default function FlipbookEditor({ content, onContentChanged }) {
       onMoveUp={handleMoveUp}
       onMoveDown={handleMoveDown}
       onDelete={handleDeletePage}
-      >
+    >
       <Form.Item label={t('pageType')} {...FORM_ITEM_LAYOUT}>
         <Select
           value={page.type}
           options={PAGE_TYPES.map(pt => ({ value: pt, label: t(`pageType_${pt}`) }))}
           onChange={type => handlePageChange(page.key, { type })}
-          />
+        />
       </Form.Item>
 
       {(page.type === 'image' || page.type === 'image+text') && (
@@ -130,7 +147,7 @@ export default function FlipbookEditor({ content, onContentChanged }) {
             value={page.image}
             allowedSourceTypes={IMAGE_SOURCE_TYPES}
             onChange={url => handlePageChange(page.key, { image: url })}
-            />
+          />
         </Form.Item>
       )}
 
@@ -141,7 +158,7 @@ export default function FlipbookEditor({ content, onContentChanged }) {
               value={page.imagePosition ?? 'none'}
               options={['none', 'left', 'right'].map(pos => ({ value: pos, label: t(`imagePosition_${pos}`) }))}
               onChange={imagePosition => handlePageChange(page.key, { imagePosition })}
-              />
+            />
           </Form.Item>
           <Form.Item label={t('imageSize')} {...FORM_ITEM_LAYOUT}>
             <StepSlider
@@ -153,7 +170,7 @@ export default function FlipbookEditor({ content, onContentChanged }) {
               value={page.imageSize ?? 40}
               formatter={percentFormatter}
               onChange={value => handlePageChange(page.key, { imageSize: value })}
-              />
+            />
           </Form.Item>
         </React.Fragment>
       )}
@@ -164,7 +181,7 @@ export default function FlipbookEditor({ content, onContentChanged }) {
             value={page.text}
             renderAnchors
             onChange={e => handlePageChange(page.key, { text: e.target.value })}
-            />
+          />
         </Form.Item>
       )}
 
@@ -174,7 +191,7 @@ export default function FlipbookEditor({ content, onContentChanged }) {
             value={page.text}
             renderAnchors
             onChange={e => handlePageChange(page.key, { text: e.target.value })}
-            />
+          />
         </Form.Item>
       )}
 
@@ -185,14 +202,14 @@ export default function FlipbookEditor({ content, onContentChanged }) {
               value={page.text}
               debounced
               onChange={e => handlePageChange(page.key, { text: e.target.value })}
-              />
+            />
           </Form.Item>
           <Form.Item label={<Info tooltip={t('abcTextInfo')}>{t('text')}</Info>} {...FORM_ITEM_LAYOUT}>
             <MarkdownInput
               value={page.markdown ?? ''}
               renderAnchors
               onChange={e => handlePageChange(page.key, { markdown: e.target.value })}
-              />
+            />
           </Form.Item>
         </React.Fragment>
       )}
@@ -208,10 +225,7 @@ export default function FlipbookEditor({ content, onContentChanged }) {
   return (
     <div className="EP_Musikisum_Flipbook_Editor">
       <Form labelAlign="left">
-        <Form.Item
-          label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
           <ObjectWidthSlider value={width} onChange={value => updateContent({ width: value })} />
         </Form.Item>
         <Form.Item label={t('height')} {...FORM_ITEM_LAYOUT}>
@@ -224,50 +238,45 @@ export default function FlipbookEditor({ content, onContentChanged }) {
             value={height}
             formatter={pxFormatter}
             onChange={value => updateContent({ height: value })}
-            />
+          />
         </Form.Item>
         <Form.Item label={t('showCover')} {...FORM_ITEM_LAYOUT}>
           <Checkbox checked={showCover} onChange={e => updateContent({ showCover: e.target.checked })} />
         </Form.Item>
-        {showCover
-          ? (
-            <React.Fragment>
-              <Form.Item label={t('coverTitle')} {...FORM_ITEM_LAYOUT}>
-                <MarkdownInput
-                  value={coverTitle}
-                  renderAnchors
-                  onChange={e => updateContent({ coverTitle: e.target.value })}
-                  />
-              </Form.Item>
-              <Form.Item label={t('coverSubtitle')} {...FORM_ITEM_LAYOUT}>
-                <MarkdownInput
-                  value={coverSubtitle}
-                  renderAnchors
-                  onChange={e => updateContent({ coverSubtitle: e.target.value })}
-                  />
-              </Form.Item>
-              <Form.Item label={t('coverEdition')} {...FORM_ITEM_LAYOUT}>
-                <MarkdownInput
-                  inline
-                  value={coverEdition}
-                  onChange={e => updateContent({ coverEdition: e.target.value })}
-                  />
-              </Form.Item>
-            </React.Fragment>
-          )
-          : null}
+        {showCover ? (
+          <React.Fragment>
+            <Form.Item label={t('coverTitle')} {...FORM_ITEM_LAYOUT}>
+              <MarkdownInput
+                value={coverTitle}
+                renderAnchors
+                onChange={e => updateContent({ coverTitle: e.target.value })}
+              />
+            </Form.Item>
+            <Form.Item label={t('coverSubtitle')} {...FORM_ITEM_LAYOUT}>
+              <MarkdownInput
+                value={coverSubtitle}
+                renderAnchors
+                onChange={e => updateContent({ coverSubtitle: e.target.value })}
+              />
+            </Form.Item>
+            <Form.Item label={t('coverEdition')} {...FORM_ITEM_LAYOUT}>
+              <MarkdownInput
+                inline
+                value={coverEdition}
+                onChange={e => updateContent({ coverEdition: e.target.value })}
+              />
+            </Form.Item>
+          </React.Fragment>
+        ) : null}
         <Form.Item label={t('audioUrl')} {...FORM_ITEM_LAYOUT}>
           <UrlInput
             value={audioUrl}
             allowedSourceTypes={AUDIO_SOURCE_TYPES}
             onChange={url => updateContent({ audioUrl: url, audioPlaybackRange: [0, 1] })}
-            />
+          />
         </Form.Item>
         {!!audioUrl && (
-          <Form.Item
-            label={<Info tooltip={t('common:widthInfo')}>{t('audioWidth')}</Info>}
-            {...FORM_ITEM_LAYOUT}
-            >
+          <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('audioWidth')}</Info>} {...FORM_ITEM_LAYOUT}>
             <ObjectWidthSlider value={audioWidth} onChange={value => updateContent({ audioWidth: value })} />
           </Form.Item>
         )}
@@ -277,7 +286,7 @@ export default function FlipbookEditor({ content, onContentChanged }) {
               sourceUrl={audioUrl}
               range={audioPlaybackRange}
               onRangeChange={range => updateContent({ audioPlaybackRange: range })}
-              />
+            />
           </Form.Item>
         )}
         {!!(audioUrl && pages.length) && (
@@ -292,20 +301,24 @@ export default function FlipbookEditor({ content, onContentChanged }) {
         open={timecodeModalOpen}
         onOk={handleSaveTimecodes}
         onCancel={() => setTimecodeModalOpen(false)}
-        >
+      >
         <div className="EP_Musikisum_Flipbook_TimecodeModal">
           {pages.map((page, index) => (
             <div key={page.key} className="EP_Musikisum_Flipbook_TimecodeRow">
-              <span className="EP_Musikisum_Flipbook_TimecodeLabel">{t('page')} {index + 1}</span>
+              <span className="EP_Musikisum_Flipbook_TimecodeLabel">
+                {t('page')} {index + 1}
+              </span>
               <Input
                 value={editingTimecodes[index] ?? ''}
                 placeholder="0:00"
-                onChange={e => setEditingTimecodes(prev => {
-                  const next = [...prev];
-                  next[index] = e.target.value;
-                  return next;
-                })}
-                />
+                onChange={e =>
+                  setEditingTimecodes(prev => {
+                    const next = [...prev];
+                    next[index] = e.target.value;
+                    return next;
+                  })
+                }
+              />
             </div>
           ))}
         </div>
@@ -322,11 +335,15 @@ export default function FlipbookEditor({ content, onContentChanged }) {
             coverTitle={coverTitle}
             coverSubtitle={coverSubtitle}
             coverEdition={coverEdition}
-            />
+          />
         </div>
       </div>
 
-      <DragAndDropContainer droppableId={droppableIdRef.current} items={dragAndDropPanelItems} onItemMove={handleMovePage} />
+      <DragAndDropContainer
+        droppableId={droppableIdRef.current}
+        items={dragAndDropPanelItems}
+        onItemMove={handleMovePage}
+      />
 
       <div className="EP_Musikisum_Flipbook_AddButtons">
         {PAGE_TYPES.map(type => (

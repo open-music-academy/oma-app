@@ -13,7 +13,14 @@ import RoomApiClient from '../api-clients/room-api-client.js';
 import UserApiClient from '../api-clients/user-api-client.js';
 import { useSessionAwareApiClient } from '../ui/api-helper.js';
 import { favoriteRoomShape, roomInvitationBasicShape, roomShape } from '../ui/default-prop-types.js';
-import { EyeInvisibleOutlined, EyeOutlined, InfoCircleOutlined, MailOutlined, TeamOutlined, UserOutlined } from '@ant-design/icons';
+import {
+  EyeInvisibleOutlined,
+  EyeOutlined,
+  InfoCircleOutlined,
+  MailOutlined,
+  TeamOutlined,
+  UserOutlined
+} from '@ant-design/icons';
 
 function RoomCard({ room, favoriteRoom, roomInvitation, onToggleFavorite, useHidden }) {
   const user = useUser();
@@ -57,16 +64,16 @@ function RoomCard({ room, favoriteRoom, roomInvitation, onToggleFavorite, useHid
     );
 
     return (
-      <div className={classes} onClick={handleCardClick}>{title}</div>
+      <div className={classes} onClick={handleCardClick}>
+        {title}
+      </div>
     );
   };
 
   const renderUserAction = (isCollaborative, tooltip) => {
     return (
       <Tooltip title={tooltip}>
-        <div className="RoomCard-helpAction">
-          {isCollaborative ? <TeamOutlined /> : <UserOutlined />}
-        </div>
+        <div className="RoomCard-helpAction">{isCollaborative ? <TeamOutlined /> : <UserOutlined />}</div>
       </Tooltip>
     );
   };
@@ -74,7 +81,9 @@ function RoomCard({ room, favoriteRoom, roomInvitation, onToggleFavorite, useHid
   const renderInfoAction = tooltip => {
     return (
       <Tooltip title={tooltip}>
-        <div className="RoomCard-helpAction"><InfoCircleOutlined /></div>
+        <div className="RoomCard-helpAction">
+          <InfoCircleOutlined />
+        </div>
       </Tooltip>
     );
   };
@@ -82,24 +91,24 @@ function RoomCard({ room, favoriteRoom, roomInvitation, onToggleFavorite, useHid
   const actions = [];
 
   if (userAccessibleRoom || isDeletedRoom) {
-    actions.push((
+    actions.push(
       <div key="favorite">
         <FavoriteToggle
           id={roomId}
           type={FAVORITE_TYPE.room}
           onToggle={isFavorite => onToggleFavorite(roomId, isFavorite)}
-          />
+        />
       </div>
-    ));
+    );
   }
 
   if (userAccessibleRoom) {
     const userAsMember = userAccessibleRoom.members?.find(member => member.userId === user?._id);
     const membersCount = userAccessibleRoom.members?.length || 0;
 
-    actions.push(renderUserAction(
-      userAccessibleRoom.isCollaborative,
-      (
+    actions.push(
+      renderUserAction(
+        userAccessibleRoom.isCollaborative,
         <div className="RoomCard-infoTooltip">
           {!!userAccessibleRoom.isCollaborative && <div>{t('collaborativeRoom')}</div>}
           <div>{t('createdByUser', { user: userAccessibleRoom.owner?.displayName })}</div>
@@ -107,57 +116,57 @@ function RoomCard({ room, favoriteRoom, roomInvitation, onToggleFavorite, useHid
           <div>{!!userAccessibleRoom.isCollaborative && t('hasCountCollaborators', { count: membersCount })}</div>
         </div>
       )
-    ));
+    );
 
-    actions.push(renderInfoAction((
-      <div className="RoomCard-infoTooltip">
-        {!!favoriteRoom && (
-          <div>{t('common:favoritedByTooltip', { count: favoriteRoom.favoritedByCount })}</div>
-        )}
-        <div>{t('createdOnDate', { date: formatDate(userAccessibleRoom.createdOn) })}</div>
-        <div>{t('updatedOnDate', { date: formatDate(userAccessibleRoom.updatedOn) })}</div>
-        {!!userAsMember && (
-          <div>{t('common:joinedOnDate', { date: formatDate(userAsMember.joinedOn) })}</div>
-        )}
-      </div>
-    )));
+    actions.push(
+      renderInfoAction(
+        <div className="RoomCard-infoTooltip">
+          {!!favoriteRoom && <div>{t('common:favoritedByTooltip', { count: favoriteRoom.favoritedByCount })}</div>}
+          <div>{t('createdOnDate', { date: formatDate(userAccessibleRoom.createdOn) })}</div>
+          <div>{t('updatedOnDate', { date: formatDate(userAccessibleRoom.updatedOn) })}</div>
+          {!!userAsMember && <div>{t('common:joinedOnDate', { date: formatDate(userAsMember.joinedOn) })}</div>}
+        </div>
+      )
+    );
   }
 
   if (roomInvitation) {
-    actions.push(renderUserAction(
-      roomInvitation.room?.isCollaborative,
-      (
+    actions.push(
+      renderUserAction(
+        roomInvitation.room?.isCollaborative,
         <div className="RoomCard-infoTooltip">
           {!!roomInvitation.room?.isCollaborative && <div>{t('collaborativeRoom')}</div>}
           <div>{t('createdByUser', { user: roomInvitation.room?.owner?.displayName })}</div>
         </div>
       )
-    ));
+    );
 
-    actions.push(renderInfoAction((
-      <div className="RoomCard-infoTooltip">
-        <div>{t('common:invitedOnDate', { date: formatDate(roomInvitation.sentOn) })}</div>
-        <div><Markdown>{t('invitationValidUntilDate', { date: formatDate(roomInvitation.expiresOn) })}</Markdown></div>
-      </div>
-    )));
+    actions.push(
+      renderInfoAction(
+        <div className="RoomCard-infoTooltip">
+          <div>{t('common:invitedOnDate', { date: formatDate(roomInvitation.sentOn) })}</div>
+          <div>
+            <Markdown>{t('invitationValidUntilDate', { date: formatDate(roomInvitation.expiresOn) })}</Markdown>
+          </div>
+        </div>
+      )
+    );
 
-    actions.push((
+    actions.push(
       <Tooltip title={t('acceptRoomInvitation')}>
         <div onClick={handleAcceptInvitationClick}>
           <MailOutlined />
         </div>
       </Tooltip>
-    ));
+    );
   }
 
   if (useHidden) {
-    actions.push((
+    actions.push(
       <Tooltip title={isHiddenRoom ? t('showRoomTooltip') : t('hideRoomTooltip')}>
-        <div onClick={handleHiddenRoomToggle}>
-          {isHiddenRoom ? <EyeInvisibleOutlined /> : <EyeOutlined />}
-        </div>
+        <div onClick={handleHiddenRoomToggle}>{isHiddenRoom ? <EyeInvisibleOutlined /> : <EyeOutlined />}</div>
       </Tooltip>
-    ));
+    );
   }
 
   const contentClasses = classNames(

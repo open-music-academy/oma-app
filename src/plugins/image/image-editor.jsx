@@ -167,11 +167,7 @@ function ImageEditor({ content, onContentChanged }) {
     <div className="ImageEditor">
       <Form layout="horizontal" labelAlign="left">
         <FormItem {...FORM_ITEM_LAYOUT} label={t('common:url')}>
-          <UrlInput
-            value={sourceUrl}
-            allowedSourceTypes={allowedSourceTypes}
-            onChange={handleSourceUrlChange}
-            />
+          <UrlInput value={sourceUrl} allowedSourceTypes={allowedSourceTypes} onChange={handleSourceUrlChange} />
         </FormItem>
         {renderCopyrightNoticeInput(copyrightNotice, sourceUrl, handleCopyrightNoticeChange)}
 
@@ -187,57 +183,73 @@ function ImageEditor({ content, onContentChanged }) {
         {effectType !== EFFECT_TYPE.none && (
           <div className="u-panel">
             {effectType === EFFECT_TYPE.hover && (
-            <Fragment>
-              <FormItem {...FORM_ITEM_LAYOUT} label={t('common:url')}>
-                <UrlInput
-                  value={hoverEffect.sourceUrl}
-                  allowedSourceTypes={allowedSourceTypes}
-                  onChange={handleHoverEffectSourceUrlChange}
+              <Fragment>
+                <FormItem {...FORM_ITEM_LAYOUT} label={t('common:url')}>
+                  <UrlInput
+                    value={hoverEffect.sourceUrl}
+                    allowedSourceTypes={allowedSourceTypes}
+                    onChange={handleHoverEffectSourceUrlChange}
                   />
-              </FormItem>
-              {renderCopyrightNoticeInput(hoverEffect.copyrightNotice, hoverEffect.sourceUrl, handleHoverEffectCopyrightNoticeChange)}
-              <Form.Item label={t('hoverActionLabel')} {...FORM_ITEM_LAYOUT}>
-                <RadioGroup value={hoverEffect.hoverAction} onChange={handleHoverEffectHoverActionChange}>
-                  <RadioButton value={HOVER_OR_REVEAL_ACTION.switch}>{t('hoverOrRevealActionOptionSwitch')}</RadioButton>
-                  <RadioButton value={HOVER_OR_REVEAL_ACTION.overlay}>{t('hoverOrRevealActionOptionOverlay')}</RadioButton>
-                </RadioGroup>
-              </Form.Item>
-            </Fragment>
+                </FormItem>
+                {renderCopyrightNoticeInput(
+                  hoverEffect.copyrightNotice,
+                  hoverEffect.sourceUrl,
+                  handleHoverEffectCopyrightNoticeChange
+                )}
+                <Form.Item label={t('hoverActionLabel')} {...FORM_ITEM_LAYOUT}>
+                  <RadioGroup value={hoverEffect.hoverAction} onChange={handleHoverEffectHoverActionChange}>
+                    <RadioButton value={HOVER_OR_REVEAL_ACTION.switch}>
+                      {t('hoverOrRevealActionOptionSwitch')}
+                    </RadioButton>
+                    <RadioButton value={HOVER_OR_REVEAL_ACTION.overlay}>
+                      {t('hoverOrRevealActionOptionOverlay')}
+                    </RadioButton>
+                  </RadioGroup>
+                </Form.Item>
+              </Fragment>
             )}
 
             {effectType === EFFECT_TYPE.reveal && (
-            <Fragment>
-              <FormItem {...FORM_ITEM_LAYOUT} label={t('common:url')}>
-                <UrlInput
-                  value={revealEffect.sourceUrl}
-                  allowedSourceTypes={allowedSourceTypes}
-                  onChange={handleRevealEffectSourceUrlChange}
+              <Fragment>
+                <FormItem {...FORM_ITEM_LAYOUT} label={t('common:url')}>
+                  <UrlInput
+                    value={revealEffect.sourceUrl}
+                    allowedSourceTypes={allowedSourceTypes}
+                    onChange={handleRevealEffectSourceUrlChange}
                   />
-              </FormItem>
-              {renderCopyrightNoticeInput(revealEffect.copyrightNotice, revealEffect.sourceUrl, handleRevealEffectCopyrightNoticeChange)}
-              <Form.Item label={t('revealActionLabel')} {...FORM_ITEM_LAYOUT}>
-                <RadioGroup value={revealEffect.revealAction} onChange={handleRevealEffectRevealActionChange}>
-                  <RadioButton value={HOVER_OR_REVEAL_ACTION.switch}>{t('hoverOrRevealActionOptionSwitch')}</RadioButton>
-                  <RadioButton value={HOVER_OR_REVEAL_ACTION.overlay}>{t('hoverOrRevealActionOptionOverlay')}</RadioButton>
-                </RadioGroup>
-              </Form.Item>
-              <FormItem label={t('startPosition')} {...FORM_ITEM_LAYOUT}>
-                <InputNumber
-                  defaultValue={revealEffect.startPosition}
-                  min={0}
-                  max={100}
-                  formatter={value => `${value}%`}
-                  parser={value => value.replace('%', '')}
-                  onChange={handleRevealEffectStartPositionChange}
+                </FormItem>
+                {renderCopyrightNoticeInput(
+                  revealEffect.copyrightNotice,
+                  revealEffect.sourceUrl,
+                  handleRevealEffectCopyrightNoticeChange
+                )}
+                <Form.Item label={t('revealActionLabel')} {...FORM_ITEM_LAYOUT}>
+                  <RadioGroup value={revealEffect.revealAction} onChange={handleRevealEffectRevealActionChange}>
+                    <RadioButton value={HOVER_OR_REVEAL_ACTION.switch}>
+                      {t('hoverOrRevealActionOptionSwitch')}
+                    </RadioButton>
+                    <RadioButton value={HOVER_OR_REVEAL_ACTION.overlay}>
+                      {t('hoverOrRevealActionOptionOverlay')}
+                    </RadioButton>
+                  </RadioGroup>
+                </Form.Item>
+                <FormItem label={t('startPosition')} {...FORM_ITEM_LAYOUT}>
+                  <InputNumber
+                    defaultValue={revealEffect.startPosition}
+                    min={0}
+                    max={100}
+                    formatter={value => `${value}%`}
+                    parser={value => value.replace('%', '')}
+                    onChange={handleRevealEffectStartPositionChange}
                   />
-              </FormItem>
-              <FormItem label={t('orientationLabel')} {...FORM_ITEM_LAYOUT}>
-                <RadioGroup value={revealEffect.orientation} onChange={handleRevealEffectOrientationChange}>
-                  <RadioButton value={ORIENTATION.horizontal}>{t('orientationOptionHorizontal')}</RadioButton>
-                  <RadioButton value={ORIENTATION.vertical}>{t('orientationOptionVertical')}</RadioButton>
-                </RadioGroup>
-              </FormItem>
-            </Fragment>
+                </FormItem>
+                <FormItem label={t('orientationLabel')} {...FORM_ITEM_LAYOUT}>
+                  <RadioGroup value={revealEffect.orientation} onChange={handleRevealEffectOrientationChange}>
+                    <RadioButton value={ORIENTATION.horizontal}>{t('orientationOptionHorizontal')}</RadioButton>
+                    <RadioButton value={ORIENTATION.vertical}>{t('orientationOptionVertical')}</RadioButton>
+                  </RadioGroup>
+                </FormItem>
+              </Fragment>
             )}
 
             {effectType === EFFECT_TYPE.clip && (
@@ -251,14 +263,23 @@ function ImageEditor({ content, onContentChanged }) {
                       regions={[{ ...clipEffect.region, data: {} }]}
                       onChange={handleClipRegionsChanged}
                       regionStyle={{ outlineWidth: '2px', borderWidth: '2px' }}
-                      >
-                      <img src={currentImageSource} className="ImageEditor-clipEffectImage" id="clipEffectImage" onLoad={handleClipEffectImageLoad} />
+                    >
+                      <img
+                        src={currentImageSource}
+                        className="ImageEditor-clipEffectImage"
+                        id="clipEffectImage"
+                        onLoad={handleClipEffectImageLoad}
+                      />
                     </RegionSelect>
                   </Fragment>
                 )}
                 <div className="ImageEditor-clipEffectRegion">
-                  <div>{t('clippedWidth')}: {`${clipSizeInPx.width} px`}</div>
-                  <div>{t('clippedHeight')}: {`${clipSizeInPx.height} px`}</div>
+                  <div>
+                    {t('clippedWidth')}: {`${clipSizeInPx.width} px`}
+                  </div>
+                  <div>
+                    {t('clippedHeight')}: {`${clipSizeInPx.height} px`}
+                  </div>
                 </div>
               </div>
             )}
@@ -269,7 +290,7 @@ function ImageEditor({ content, onContentChanged }) {
           className="ImageEditor-widthInput"
           label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
           {...FORM_ITEM_LAYOUT}
-          >
+        >
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </Form.Item>
       </Form>
@@ -282,4 +303,3 @@ ImageEditor.propTypes = {
 };
 
 export default ImageEditor;
-

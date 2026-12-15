@@ -3,7 +3,6 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import permissions, { hasUserPermission, getUserPermissions } from './permissions.js';
 
 describe('permissions', () => {
-
   describe('hasUserPermission', () => {
     let result;
     let expected;
@@ -35,7 +34,7 @@ describe('permissions', () => {
       });
     });
 
-    describe('when user has role \'user\'', () => {
+    describe("when user has role 'user'", () => {
       beforeEach(() => {
         const user = { role: ROLE.user };
         result = getUserPermissions(user);
@@ -49,7 +48,7 @@ describe('permissions', () => {
       });
     });
 
-    describe('when user has role \'accreditedAuthor\'', () => {
+    describe("when user has role 'accreditedAuthor'", () => {
       beforeEach(() => {
         const user = { role: ROLE.accreditedAuthor };
         result = getUserPermissions(user);
@@ -64,7 +63,7 @@ describe('permissions', () => {
       });
     });
 
-    describe('when user has role \'editor\'', () => {
+    describe("when user has role 'editor'", () => {
       beforeEach(() => {
         const user = { role: ROLE.editor };
         result = getUserPermissions(user);
@@ -81,7 +80,7 @@ describe('permissions', () => {
       });
     });
 
-    describe('when user has role \'maintainer\'', () => {
+    describe("when user has role 'maintainer'", () => {
       beforeEach(() => {
         const user = { role: ROLE.maintainer };
         result = getUserPermissions(user);
@@ -105,7 +104,7 @@ describe('permissions', () => {
       });
     });
 
-    describe('when user has role \'admin\'', () => {
+    describe("when user has role 'admin'", () => {
       beforeEach(() => {
         const user = { role: ROLE.admin };
         result = getUserPermissions(user);
@@ -133,5 +132,4 @@ describe('permissions', () => {
       });
     });
   });
-
 });

@@ -11,7 +11,7 @@ class DocumentRequestService {
   }
 
   async registerDocumentRequest({ document, documentRevision, user, isWriteRequest }) {
-    if (document && documentRevision || (!document && !documentRevision)) {
+    if ((document && documentRevision) || (!document && !documentRevision)) {
       throw new Error('Either document or document revision must be provided');
     }
 

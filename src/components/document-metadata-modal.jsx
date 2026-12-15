@@ -29,7 +29,10 @@ import { ensureIsExcluded, ensureIsIncluded } from '../utils/array-utils.js';
 import React, { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { documentExtendedMetadataShape, documentMetadataEditShape } from '../ui/default-prop-types.js';
 import { Form, Input, Modal, Checkbox, Select, InputNumber, Empty, Collapse, Radio, Button, Tooltip } from 'antd';
-import { maxDocumentRevisionCreatedBecauseLength, maxDocumentShortDescriptionLength } from '../domain/validation-constants.js';
+import {
+  maxDocumentRevisionCreatedBecauseLength,
+  maxDocumentShortDescriptionLength
+} from '../domain/validation-constants.js';
 import {
   CLONING_STRATEGY,
   determineActualTemplateDocumentId,
@@ -48,22 +51,18 @@ const RadioButton = Radio.Button;
 
 const logger = new Logger(import.meta.url);
 
-const getDefaultPublicContext = () => (
-  {
-    allowedEditors: [],
-    protected: false,
-    archived: false,
-    verified: false,
-    review: ''
-  }
-);
+const getDefaultPublicContext = () => ({
+  allowedEditors: [],
+  protected: false,
+  archived: false,
+  verified: false,
+  review: ''
+});
 
-const getDefaultRoomContext = () => (
-  {
-    draft: false,
-    inputSubmittingDisabled: false
-  }
-);
+const getDefaultRoomContext = () => ({
+  draft: false,
+  inputSubmittingDisabled: false
+});
 
 function DocumentMetadataModal({
   isOpen,
@@ -105,13 +104,17 @@ function DocumentMetadataModal({
   const [showExtendedSaveScreen, setShowExtendedSaveScreen] = useState(false);
   const [cloningStrategy, setCloningStrategy] = useState(CLONING_STRATEGY.none);
 
-  const documentRoomId = useMemo(() => determineDocumentRoomId({
-    mode,
-    initialDocumentMetadata,
-    documentToClone,
-    cloningStrategy,
-    cloningTargetRoomId
-  }), [mode, initialDocumentMetadata, documentToClone, cloningStrategy, cloningTargetRoomId]);
+  const documentRoomId = useMemo(
+    () =>
+      determineDocumentRoomId({
+        mode,
+        initialDocumentMetadata,
+        documentToClone,
+        cloningStrategy,
+        cloningTargetRoomId
+      }),
+    [mode, initialDocumentMetadata, documentToClone, cloningStrategy, cloningTargetRoomId]
+  );
 
   const publicContextPermissions = {
     canManagePublicContent: hasUserPermission(user, permissions.MANAGE_PUBLIC_CONTENT),
@@ -126,7 +129,8 @@ function DocumentMetadataModal({
   const defaultTemplateDocumentId = settings.templateDocument?.documentId || null;
   const canUseTemplateDocument = mode === DOCUMENT_METADATA_MODAL_MODE.create && !!defaultTemplateDocumentId;
   const canCreateSequence = mode === DOCUMENT_METADATA_MODAL_MODE.create && allowMultipleInCreateMode;
-  const canSelectCloningStrategy = mode === DOCUMENT_METADATA_MODAL_MODE.clone && cloningOptions.strategyOptions.length > 1;
+  const canSelectCloningStrategy =
+    mode === DOCUMENT_METADATA_MODAL_MODE.clone && cloningOptions.strategyOptions.length > 1;
   const canSaveThroughExtendedSaveScreen = mode === DOCUMENT_METADATA_MODAL_MODE.update;
 
   const validationState = useMemo(
@@ -151,9 +155,10 @@ function DocumentMetadataModal({
     setGenerateSequence(false);
     setSequenceCount(2);
     setUseTemplateDocument(false);
-    setCloningStrategy(mode === DOCUMENT_METADATA_MODAL_MODE.clone && !documentToClone?.roomId
-      ? CLONING_STRATEGY.crossCloneIntoRoom
-      : CLONING_STRATEGY.cloneWithinArea
+    setCloningStrategy(
+      mode === DOCUMENT_METADATA_MODAL_MODE.clone && !documentToClone?.roomId
+        ? CLONING_STRATEGY.crossCloneIntoRoom
+        : CLONING_STRATEGY.cloneWithinArea
     );
     setCloningTargetRoomId('');
     setShowExtendedSaveScreen(false);
@@ -277,7 +282,8 @@ function DocumentMetadataModal({
       const newProtected = event.target.checked;
 
       let newAllowedEditors = prevState.allowedEditors;
-      if (!publicContextPermissions.canManageAssignedEditors
+      if (
+        !publicContextPermissions.canManageAssignedEditors
         && publicContextPermissions.canProtectOwnDocWhenCreating
         && mode !== DOCUMENT_METADATA_MODAL_MODE.update
       ) {
@@ -292,20 +298,18 @@ function DocumentMetadataModal({
 
   const handleArchivedChange = event => {
     const { checked } = event.target;
-    setPublicContext(prevState => (
-      {
-        ...prevState,
-        archived: checked,
-        archiveRedirectionDocumentId: null
-      }));
+    setPublicContext(prevState => ({
+      ...prevState,
+      archived: checked,
+      archiveRedirectionDocumentId: null
+    }));
   };
 
   const handleArchiveRedirectionDocumentIdChange = documentId => {
-    setPublicContext(prevState => (
-      {
-        ...prevState,
-        archiveRedirectionDocumentId: documentId
-      }));
+    setPublicContext(prevState => ({
+      ...prevState,
+      archiveRedirectionDocumentId: documentId
+    }));
   };
 
   const handleVerifiedChange = event => {
@@ -378,17 +382,21 @@ function DocumentMetadataModal({
           }
           break;
         case DOCUMENT_METADATA_MODAL_MODE.publish:
-          savedDocuments.push(await documentApiClient.publishDocument({
-            documentId: initialDocumentMetadata._id,
-            metadata: mappedDocument
-          }));
+          savedDocuments.push(
+            await documentApiClient.publishDocument({
+              documentId: initialDocumentMetadata._id,
+              metadata: mappedDocument
+            })
+          );
           break;
         case DOCUMENT_METADATA_MODAL_MODE.update:
-          savedDocuments.push(await documentApiClient.updateDocumentMetadata({
-            documentId: initialDocumentMetadata._id,
-            metadata: mappedDocument,
-            revisionCreatedBecause: showExtendedSaveScreen ? revisionCreatedBecause.trim() : ''
-          }));
+          savedDocuments.push(
+            await documentApiClient.updateDocumentMetadata({
+              documentId: initialDocumentMetadata._id,
+              metadata: mappedDocument,
+              revisionCreatedBecause: showExtendedSaveScreen ? revisionCreatedBecause.trim() : ''
+            })
+          );
           break;
         default:
           throw new Error(`Invalid document metadata modal mode: '${mode}'`);
@@ -402,16 +410,22 @@ function DocumentMetadataModal({
     }
   };
 
-  const isDocInPublicContext = !documentRoomId && cloningStrategy !== CLONING_STRATEGY.crossCloneIntoRoom
-    && hasPublicContextPermissions && !!publicContext;
+  const isDocInPublicContext =
+    !documentRoomId
+    && cloningStrategy !== CLONING_STRATEGY.crossCloneIntoRoom
+    && hasPublicContextPermissions
+    && !!publicContext;
   const isDocInRoomContext = !!documentRoomId && !!roomContext;
-  const showDraftInput = isDocInRoomContext && allowDraftInRoomContext && cloningStrategy !== CLONING_STRATEGY.crossCloneIntoRoom;
-  const internalCdnResourcesCount = (initialDocumentMetadata.cdnResources || []).filter(url => isRoomMediaSourceType({ url, cdnRootUrl: clientConfig.cdnRootUrl })).length;
+  const showDraftInput =
+    isDocInRoomContext && allowDraftInRoomContext && cloningStrategy !== CLONING_STRATEGY.crossCloneIntoRoom;
+  const internalCdnResourcesCount = (initialDocumentMetadata.cdnResources || []).filter(url =>
+    isRoomMediaSourceType({ url, cdnRootUrl: clientConfig.cdnRootUrl })
+  ).length;
 
   return (
     <Modal
       title={getDialogTitle(mode, t)}
-      className='u-modal'
+      className="u-modal"
       open={isOpen}
       maskClosable={false}
       onCancel={handleModalCancelClick}
@@ -430,12 +444,12 @@ function DocumentMetadataModal({
           key="save"
           type="primary"
           loading={isSaving}
-          className={classNames(
-            'DocumentMetadataModal-saveButton',
-            { 'DocumentMetadataModal-saveButton--withExtension': !!canSaveThroughExtendedSaveScreen && !showExtendedSaveScreen }
-          )}
+          className={classNames('DocumentMetadataModal-saveButton', {
+            'DocumentMetadataModal-saveButton--withExtension':
+              !!canSaveThroughExtendedSaveScreen && !showExtendedSaveScreen
+          })}
           onClick={handleModalSaveClick}
-          >
+        >
           {getDialogOkButtonText(mode, t)}
         </Button>,
         !!canSaveThroughExtendedSaveScreen && !showExtendedSaveScreen && (
@@ -443,15 +457,15 @@ function DocumentMetadataModal({
             <Button
               type="primary"
               icon={<SettingsIcon />}
-              className='DocumentMetadataModal-extendedSaveButton'
+              className="DocumentMetadataModal-extendedSaveButton"
               onClick={handleModalExtendedSaveClick}
-              />
+            />
           </Tooltip>
         )
       ]}
-      >
+    >
       {mode === DOCUMENT_METADATA_MODAL_MODE.publish && (
-        <div className='DocumentMetadataModal-infoContent'>
+        <div className="DocumentMetadataModal-infoContent">
           <Markdown>{t('publishingInfoMarkdown')}</Markdown>
           {!!internalCdnResourcesCount && (
             <div className="DocumentMetadataModal-infoContentWarning">
@@ -462,10 +476,14 @@ function DocumentMetadataModal({
         </div>
       )}
       <Form ref={formRef} layout="vertical" onFinish={handleFinish} className="u-modal-body">
-        <div className={classNames('DocumentMetadataModal-formContent', { 'is-hidden' : !!showExtendedSaveScreen })}>
+        <div className={classNames('DocumentMetadataModal-formContent', { 'is-hidden': !!showExtendedSaveScreen })}>
           {!!canSelectCloningStrategy && (
-            <FormItem label={t('cloningStrategy')} >
-              <Select value={cloningStrategy} options={cloningOptions.strategyOptions} onChange={handleCloningStrategyChange} />
+            <FormItem label={t('cloningStrategy')}>
+              <Select
+                value={cloningStrategy}
+                options={cloningOptions.strategyOptions}
+                onChange={handleCloningStrategyChange}
+              />
             </FormItem>
           )}
           {mode === DOCUMENT_METADATA_MODAL_MODE.clone && cloningStrategy === CLONING_STRATEGY.crossCloneIntoRoom && (
@@ -476,7 +494,7 @@ function DocumentMetadataModal({
                 onChange={handleCloningTargetRoomIdChange}
                 options={cloningOptions.roomOptions}
                 notFoundContent={<Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={t('noAvailableRooms')} />}
-                />
+              />
             </FormItem>
           )}
           <FormItem label={t('common:title')} {...validationState.title}>
@@ -485,14 +503,16 @@ function DocumentMetadataModal({
           <FormItem
             {...validationState.shortDescription}
             label={
-              <Info tooltip={t('common:shortDescriptionInfo')} iconAfterContent>{t('common:shortDescription')}</Info>
+              <Info tooltip={t('common:shortDescriptionInfo')} iconAfterContent>
+                {t('common:shortDescription')}
+              </Info>
             }
-            >
+          >
             <NeverScrollingTextArea
               value={shortDescription}
               maxLength={maxDocumentShortDescriptionLength}
               onChange={handleShortDescriptionChange}
-              />
+            />
           </FormItem>
           <FormItem label={t('common:language')}>
             <LanguageSelect value={language} onChange={handleLanguageChange} />
@@ -500,24 +520,28 @@ function DocumentMetadataModal({
           <FormItem
             {...validationState.slug}
             label={
-              <Info tooltip={t('common:slugInfo')} iconAfterContent>{t('common:slug')}</Info>
+              <Info tooltip={t('common:slugInfo')} iconAfterContent>
+                {t('common:slug')}
+              </Info>
             }
-            >
+          >
             <Input value={slug} onChange={handleSlugChange} />
           </FormItem>
           <FormItem
             {...validationState.tags}
             label={
-              <Info tooltip={t('tagsInfo')} iconAfterContent>{t('common:tags')}</Info>
+              <Info tooltip={t('tagsInfo')} iconAfterContent>
+                {t('common:tags')}
+              </Info>
             }
-            >
+          >
             <TagSelect
               value={tags}
               placeholder={t('common:tagsPlaceholder')}
               initialValue={initialDocumentMetadata.tags || []}
               onChange={setTags}
               onSuggestionsNeeded={handleTagSuggestionsNeeded}
-              />
+            />
           </FormItem>
           {!!canCreateSequence && (
             <FormItem>
@@ -530,16 +554,28 @@ function DocumentMetadataModal({
           )}
           {!!canCreateSequence && !!generateSequence && (
             <FormItem label={t('sequenceCount')} rules={[{ type: 'integer', min: 2, max: 100 }]}>
-              <InputNumber value={sequenceCount} onChange={handleSequenceCountChange} className="DocumentMetadataModal-sequenceInput" min={2} max={100} />
+              <InputNumber
+                value={sequenceCount}
+                onChange={handleSequenceCountChange}
+                className="DocumentMetadataModal-sequenceInput"
+                min={2}
+                max={100}
+              />
             </FormItem>
           )}
           {!!canUseTemplateDocument && (
             <FormItem
               label={
-                <Info tooltip={t('contentInfo')} iconAfterContent>{t('content')}</Info>
+                <Info tooltip={t('contentInfo')} iconAfterContent>
+                  {t('content')}
+                </Info>
               }
+            >
+              <RadioGroup
+                value={useTemplateDocument}
+                disabled={!!generateSequence}
+                onChange={handleUseTemplateDocumentChange}
               >
-              <RadioGroup value={useTemplateDocument} disabled={!!generateSequence} onChange={handleUseTemplateDocumentChange}>
                 <RadioButton value={false}>{t('contentEmpty')}</RadioButton>
                 <RadioButton value={Boolean('true')}>{t('contentFromTemplate')}</RadioButton>
               </RadioGroup>
@@ -547,62 +583,100 @@ function DocumentMetadataModal({
           )}
           {!!isDocInPublicContext && (
             <Collapse
-              items={[{
-                key: 'extendedSettingsHeader',
-                label: t('extendedSettingsHeader'),
-                children: (
-                  <Fragment>
-                    {!!publicContextPermissions.canManageAssignedEditors && (
-                    <FormItem label={<Info tooltip={t('allowedEditorsInfo')} iconAfterContent>{t('allowedEditors')}</Info>}>
-                      <UserSelect value={publicContext.allowedEditors} onChange={handleAllowedEditorsChange} onSuggestionsNeeded={handleUserSuggestionsNeeded} />
-                    </FormItem>
-                    )}
-                    {(!!publicContextPermissions.canManageProtectedContent || !!publicContextPermissions.canProtectOwnDocWhenCreating) && (
-                    <FormItem>
-                      <Checkbox
-                        checked={publicContext.protected}
-                        onChange={handleProtectedChange}
-                        disabled={
-                          !publicContextPermissions.canManageProtectedContent && mode === DOCUMENT_METADATA_MODAL_MODE.update
-                        }
-                        >
-                        <Info tooltip={t('protectedInfo')} iconAfterContent><span className="u-label">{t('common:protected')}</span></Info>
-                      </Checkbox>
-                    </FormItem>
-                    )}
-                    {!!publicContextPermissions.canManagePublicContent && (
+              items={[
+                {
+                  key: 'extendedSettingsHeader',
+                  label: t('extendedSettingsHeader'),
+                  children: (
                     <Fragment>
-                      <FormItem>
-                        <Checkbox checked={publicContext.archived} onChange={handleArchivedChange}>
-                          <Info tooltip={t('archivedInfo')} iconAfterContent><span className="u-label">{t('common:archived')}</span></Info>
-                        </Checkbox>
-                      </FormItem>
-                      {!!publicContext.archived && (
-                      <FormItem label={<Info tooltip={t('archiveRedirectionInfo')} iconAfterContent>{t('archiveRedirectionLabel')}</Info>}>
-                        <DocumentSelector documentId={publicContext.archiveRedirectionDocumentId} onChange={handleArchiveRedirectionDocumentIdChange} />
-                      </FormItem>
+                      {!!publicContextPermissions.canManageAssignedEditors && (
+                        <FormItem
+                          label={
+                            <Info tooltip={t('allowedEditorsInfo')} iconAfterContent>
+                              {t('allowedEditors')}
+                            </Info>
+                          }
+                        >
+                          <UserSelect
+                            value={publicContext.allowedEditors}
+                            onChange={handleAllowedEditorsChange}
+                            onSuggestionsNeeded={handleUserSuggestionsNeeded}
+                          />
+                        </FormItem>
                       )}
-                      <FormItem>
-                        <Checkbox checked={publicContext.verified} onChange={handleVerifiedChange}>
-                          <Info tooltip={t('verifiedInfo')} iconAfterContent><span className="u-label">{t('verified')}</span></Info>
-                        </Checkbox>
-                      </FormItem>
-                      <FormItem label={<Info tooltip={t('reviewInfo')} iconAfterContent>{t('review')}</Info>}>
-                        <NeverScrollingTextArea value={publicContext.review} onChange={handleReviewChange} />
-                      </FormItem>
+                      {(!!publicContextPermissions.canManageProtectedContent
+                        || !!publicContextPermissions.canProtectOwnDocWhenCreating) && (
+                        <FormItem>
+                          <Checkbox
+                            checked={publicContext.protected}
+                            onChange={handleProtectedChange}
+                            disabled={
+                              !publicContextPermissions.canManageProtectedContent
+                              && mode === DOCUMENT_METADATA_MODAL_MODE.update
+                            }
+                          >
+                            <Info tooltip={t('protectedInfo')} iconAfterContent>
+                              <span className="u-label">{t('common:protected')}</span>
+                            </Info>
+                          </Checkbox>
+                        </FormItem>
+                      )}
+                      {!!publicContextPermissions.canManagePublicContent && (
+                        <Fragment>
+                          <FormItem>
+                            <Checkbox checked={publicContext.archived} onChange={handleArchivedChange}>
+                              <Info tooltip={t('archivedInfo')} iconAfterContent>
+                                <span className="u-label">{t('common:archived')}</span>
+                              </Info>
+                            </Checkbox>
+                          </FormItem>
+                          {!!publicContext.archived && (
+                            <FormItem
+                              label={
+                                <Info tooltip={t('archiveRedirectionInfo')} iconAfterContent>
+                                  {t('archiveRedirectionLabel')}
+                                </Info>
+                              }
+                            >
+                              <DocumentSelector
+                                documentId={publicContext.archiveRedirectionDocumentId}
+                                onChange={handleArchiveRedirectionDocumentIdChange}
+                              />
+                            </FormItem>
+                          )}
+                          <FormItem>
+                            <Checkbox checked={publicContext.verified} onChange={handleVerifiedChange}>
+                              <Info tooltip={t('verifiedInfo')} iconAfterContent>
+                                <span className="u-label">{t('verified')}</span>
+                              </Info>
+                            </Checkbox>
+                          </FormItem>
+                          <FormItem
+                            label={
+                              <Info tooltip={t('reviewInfo')} iconAfterContent>
+                                {t('review')}
+                              </Info>
+                            }
+                          >
+                            <NeverScrollingTextArea value={publicContext.review} onChange={handleReviewChange} />
+                          </FormItem>
+                        </Fragment>
+                      )}
                     </Fragment>
-                    )}
-                  </Fragment>
-                )
-              }]}
-              />
+                  )
+                }
+              ]}
+            />
           )}
           {!!isDocInRoomContext && (
             <Fragment>
               {!!showDraftInput && (
                 <FormItem>
                   <Checkbox checked={roomContext.draft} onChange={handleDraftChange}>
-                    <Info tooltip={t('draftInfo')} iconAfterContent> <span className="u-label">{t('draft')}</span></Info>
+                    <Info tooltip={t('draftInfo')} iconAfterContent>
+                      {' '}
+                      <span className="u-label">{t('draft')}</span>
+                    </Info>
                   </Checkbox>
                 </FormItem>
               )}
@@ -617,13 +691,13 @@ function DocumentMetadataModal({
           )}
         </div>
 
-        <div className={classNames('DocumentMetadataModal-formContent', { 'is-hidden' : !showExtendedSaveScreen })}>
+        <div className={classNames('DocumentMetadataModal-formContent', { 'is-hidden': !showExtendedSaveScreen })}>
           <FormItem label={t('common:documentRevisionCreatedBecauseLabel')}>
             <NeverScrollingTextArea
               value={revisionCreatedBecause}
               maxLength={maxDocumentRevisionCreatedBecauseLength}
               onChange={handleRevisionCreatedBecauseChange}
-              />
+            />
           </FormItem>
         </div>
       </Form>

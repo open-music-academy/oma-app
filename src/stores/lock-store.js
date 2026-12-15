@@ -11,7 +11,7 @@ const LOCK_TYPE = {
   document: 'document',
   storagePlan: 'storage-plan',
   maintenance: 'maintenance',
-  documentCategory: 'document-category',
+  documentCategory: 'document-category'
 };
 
 class LockStore {

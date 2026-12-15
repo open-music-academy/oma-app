@@ -1,7 +1,12 @@
 import { test, expect, authStateOf, getFixture } from '../../support/test.js';
 import { apiClientFor } from '../../support/actors.js';
 import { docUrl, revisionUrl } from '../../support/urls.js';
-import { createPublicDocument, getDocumentRevisions, markdownSections, updateSections } from '../../support/documents.js';
+import {
+  createPublicDocument,
+  getDocumentRevisions,
+  markdownSections,
+  updateSections
+} from '../../support/documents.js';
 
 const { users } = getFixture();
 

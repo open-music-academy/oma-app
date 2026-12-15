@@ -66,10 +66,7 @@ export default function MarkdownWithImageEditor({ content, onContentChanged }) {
         <FormItem label={t('common:text')} {...FORM_ITEM_LAYOUT}>
           <MarkdownInput value={text} onChange={handleTextChange} renderAnchors />
         </FormItem>
-        <FormItem
-          label={<Info tooltip={t('textOffsetInfo')}>{t('textOffsetLabel')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <FormItem label={<Info tooltip={t('textOffsetInfo')}>{t('textOffsetLabel')}</Info>} {...FORM_ITEM_LAYOUT}>
           <StepSlider
             min={0}
             max={2}
@@ -79,21 +76,21 @@ export default function MarkdownWithImageEditor({ content, onContentChanged }) {
             value={textOffsetInEm}
             formatter={emFormatter}
             onChange={handleTextOffsetInEmChange}
-            />
+          />
         </FormItem>
         <FormItem {...FORM_ITEM_LAYOUT} label={t('common:imageUrl')}>
           <UrlInput
             value={image.sourceUrl}
             onChange={handleImageSourceUrlChange}
             allowedSourceTypes={allowedImageSourceTypes}
-            />
+          />
         </FormItem>
         <Form.Item label={t('common:copyrightNotice')} {...FORM_ITEM_LAYOUT}>
           <CopyrightNoticeEditor
             value={image.copyrightNotice}
             sourceUrl={image.sourceUrl}
             onChange={handleImageCopyrightNoticeChange}
-            />
+          />
         </Form.Item>
         <FormItem label={t('imagePosition')} {...FORM_ITEM_LAYOUT}>
           <RadioGroup value={image.position} onChange={handleImagePositionChange}>
@@ -105,14 +102,14 @@ export default function MarkdownWithImageEditor({ content, onContentChanged }) {
           className="ImageEditor-widthInput"
           label={<Info tooltip={t('imageWidthInfo')}>{t('imageWidth')}</Info>}
           {...FORM_ITEM_LAYOUT}
-          >
+        >
           <ObjectWidthSlider value={image.width} onChange={handleImageWidthChange} />
         </FormItem>
         <FormItem
           className="ImageEditor-widthInput"
           label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
           {...FORM_ITEM_LAYOUT}
-          >
+        >
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </FormItem>
       </Form>

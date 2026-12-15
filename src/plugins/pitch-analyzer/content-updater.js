@@ -2,7 +2,9 @@ import version from './version.js';
 import { getDefaultContent } from './default-content.js';
 
 function parseVersion(str) {
-  if (!str) { return { major: 0, minor: 0 }; }
+  if (!str) {
+    return { major: 0, minor: 0 };
+  }
   const parts = str.split('.').map(Number);
   return { major: parts[0] || 0, minor: parts[1] || 0 };
 }

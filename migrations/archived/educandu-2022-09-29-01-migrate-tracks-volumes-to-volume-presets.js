@@ -40,10 +40,15 @@ export default class Educandu_2022_09_29_01_migrate_tracks_volumes_to_volume_pre
 
     for (const doc of docsToUpdate) {
       console.log(`Updating '${sectionType}' sections in ${collectionName} ${doc._id}`);
-      await this.db.collection(collectionName).replaceOne({ _id: doc._id }, {
-        ...doc,
-        sections: doc.sections.map(section => section.type === sectionType ? sectionHandler(section, doc.languge) : section)
-      });
+      await this.db.collection(collectionName).replaceOne(
+        { _id: doc._id },
+        {
+          ...doc,
+          sections: doc.sections.map(section =>
+            section.type === sectionType ? sectionHandler(section, doc.languge) : section
+          )
+        }
+      );
     }
 
     return docsToUpdate.length;
@@ -56,9 +61,15 @@ export default class Educandu_2022_09_29_01_migrate_tracks_volumes_to_volume_pre
     const documentRevisionsCount1 = await this.processCollection('documentRevisions', 'media-analysis', sectionHandler);
 
     const documentsCount2 = await this.processCollection('documents', 'multitrack-media', sectionHandler);
-    const documentRevisionsCount2 = await this.processCollection('documentRevisions', 'multitrack-media', sectionHandler);
+    const documentRevisionsCount2 = await this.processCollection(
+      'documentRevisions',
+      'multitrack-media',
+      sectionHandler
+    );
 
-    console.log(`Updated ${documentsCount1 + documentsCount2} documents and ${documentRevisionsCount1 + documentRevisionsCount2} documentRevisions`);
+    console.log(
+      `Updated ${documentsCount1 + documentsCount2} documents and ${documentRevisionsCount1 + documentRevisionsCount2} documentRevisions`
+    );
   }
 
   async down() {
@@ -68,9 +79,14 @@ export default class Educandu_2022_09_29_01_migrate_tracks_volumes_to_volume_pre
     const documentRevisionsCount1 = await this.processCollection('documentRevisions', 'media-analysis', sectionHandler);
 
     const documentsCount2 = await this.processCollection('documents', 'multitrack-media', sectionHandler);
-    const documentRevisionsCount2 = await this.processCollection('documentRevisions', 'multitrack-media', sectionHandler);
+    const documentRevisionsCount2 = await this.processCollection(
+      'documentRevisions',
+      'multitrack-media',
+      sectionHandler
+    );
 
-    console.log(`Updated ${documentsCount1 + documentsCount2} documents and ${documentRevisionsCount1 + documentRevisionsCount2} documentRevisions`);
-
+    console.log(
+      `Updated ${documentsCount1 + documentsCount2} documents and ${documentRevisionsCount1 + documentRevisionsCount2} documentRevisions`
+    );
   }
 }

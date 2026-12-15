@@ -1,6 +1,6 @@
 import colors from '../colors.js';
 
-const horn = { 
+const horn = {
   id: 'oap-default-horn',
   name: 'horn',
   begin: 7,
@@ -81,7 +81,6 @@ A modern double horn (in F/B♭) combines the functions of a horn in F and a hig
 - F. Schubert, *Symphony in C major* ("The Great"), opening  
 - R. Wagner, *Siegfried*, Act I, Scene 2  
 - The Beatles, *For No One*, John Lennon and Paul McCartney, 1966`
-
 };
 
 export default horn;

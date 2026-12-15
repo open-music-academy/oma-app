@@ -17,7 +17,7 @@ describe('educandu-2023-02-28-01-migrate-document-media-to-media-library', () =>
             type: 'abc-notation',
             content: {
               copyrightNotice:
-                  'Notice document portable: ![](cdn://document-media/123/logo.svg)'
+                'Notice document portable: ![](cdn://document-media/123/logo.svg)'
                 + 'Notice room portable: ![](cdn://room-media/123/logo.svg)'
                 + 'Notice external URL: ![external](https://domain.de/logo.svg)'
                 + 'Notice external CDN URL: ![external](https://cdn.domain.de/logo.svg)'
@@ -34,7 +34,7 @@ describe('educandu-2023-02-28-01-migrate-document-media-to-media-library', () =>
             type: 'abc-notation',
             content: {
               copyrightNotice:
-                  'Notice document portable: ![](cdn://media-library/logo.svg)'
+                'Notice document portable: ![](cdn://media-library/logo.svg)'
                 + 'Notice room portable: ![](cdn://room-media/123/logo.svg)'
                 + 'Notice external URL: ![external](https://domain.de/logo.svg)'
                 + 'Notice external CDN URL: ![external](https://cdn.domain.de/logo.svg)'

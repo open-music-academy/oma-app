@@ -1,4 +1,3 @@
-
 import { Modal } from 'antd';
 import PropTypes from 'prop-types';
 import routes from '../utils/routes.js';
@@ -57,13 +56,13 @@ function RoomCreationModal({ isOpen, onClose }) {
   return (
     <Modal
       title={t('newRoom')}
-      className='u-modal'
+      className="u-modal"
       onOk={handleOk}
       onCancel={handleCancel}
       maskClosable={false}
       open={isOpen}
       okButtonProps={{ loading }}
-      >
+    >
       <div className="u-modal-body">
         <RoomMetadataForm formRef={formRef} room={defaultRoom} onSubmit={handleFormSubmitted} />
       </div>

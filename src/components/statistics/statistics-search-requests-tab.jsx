@@ -18,28 +18,65 @@ import { useDateFormat, useNumberFormat } from '../locale-context.jsx';
 import StatisticsApiClient from '../../api-clients/statistics-api-client.js';
 import { useDebouncedFetchingState, useInitialQuery } from '../../ui/hooks.js';
 import { createSorter, useSorting, useSortingConfiguration } from '../../ui/sorting-hooks.js';
-import { createDateFilter, createTextFilter, useFiltering, useFilteringConfiguration } from '../../ui/filtering-hooks.js';
+import {
+  createDateFilter,
+  createTextFilter,
+  useFiltering,
+  useFilteringConfiguration
+} from '../../ui/filtering-hooks.js';
 
 const { RangePicker } = DatePicker;
 
-const textFilter = createTextFilter('text', (item, filterValue) => {
-  return item.query.toLowerCase().includes(filterValue);
-}, { prepareFilterValue: filterValue => filterValue.toLowerCase(), skipFilterIf: filterValue => !filterValue });
-const registeredFromFilter = createDateFilter('registeredFrom', (item, filterValue) => new Date(item.registeredOn) >= filterValue);
-const registeredUntilFilter = createDateFilter('registeredUntil', (item, filterValue) => new Date(item.registeredOn) <= filterValue);
+const textFilter = createTextFilter(
+  'text',
+  (item, filterValue) => {
+    return item.query.toLowerCase().includes(filterValue);
+  },
+  { prepareFilterValue: filterValue => filterValue.toLowerCase(), skipFilterIf: filterValue => !filterValue }
+);
+const registeredFromFilter = createDateFilter(
+  'registeredFrom',
+  (item, filterValue) => new Date(item.registeredOn) >= filterValue
+);
+const registeredUntilFilter = createDateFilter(
+  'registeredUntil',
+  (item, filterValue) => new Date(item.registeredOn) <= filterValue
+);
 
 const filteringParams = {
   filters: [textFilter, registeredFromFilter, registeredUntilFilter]
 };
 
-const querySorter = createSorter('query', 'query', 'sortedByQuery', direction => by(item => item.query, { direction, ignoreCase: true }));
-const registeredOnSorter = createSorter('registeredOn', 'registeredOn', 'sortedByRegisteredOn', direction => by(item => item.registeredOn, { direction }));
-const totalMatchCountSorter = createSorter('totalMatchCount', 'totalMatchCount', 'sortedByTotalMatchCount', direction => by(item => item.totalMatchCount, { direction }));
-const documentMatchCountSorter = createSorter('documentMatchCount', 'documentMatchCount', 'sortedByDocumentMatchCount', direction => by(item => item.documentMatchCount, { direction }));
-const mediaLibraryItemMatchCountSorter = createSorter('mediaLibraryItemMatchCount', 'mediaLibraryItemMatchCount', 'sortedByMediaLibraryItemMatchCount', direction => by(item => item.mediaLibraryItemMatchCount, { direction }));
+const querySorter = createSorter('query', 'query', 'sortedByQuery', direction =>
+  by(item => item.query, { direction, ignoreCase: true })
+);
+const registeredOnSorter = createSorter('registeredOn', 'registeredOn', 'sortedByRegisteredOn', direction =>
+  by(item => item.registeredOn, { direction })
+);
+const totalMatchCountSorter = createSorter('totalMatchCount', 'totalMatchCount', 'sortedByTotalMatchCount', direction =>
+  by(item => item.totalMatchCount, { direction })
+);
+const documentMatchCountSorter = createSorter(
+  'documentMatchCount',
+  'documentMatchCount',
+  'sortedByDocumentMatchCount',
+  direction => by(item => item.documentMatchCount, { direction })
+);
+const mediaLibraryItemMatchCountSorter = createSorter(
+  'mediaLibraryItemMatchCount',
+  'mediaLibraryItemMatchCount',
+  'sortedByMediaLibraryItemMatchCount',
+  direction => by(item => item.mediaLibraryItemMatchCount, { direction })
+);
 
 const sortingParams = {
-  sorters: [querySorter, registeredOnSorter, totalMatchCountSorter, documentMatchCountSorter, mediaLibraryItemMatchCountSorter],
+  sorters: [
+    querySorter,
+    registeredOnSorter,
+    totalMatchCountSorter,
+    documentMatchCountSorter,
+    mediaLibraryItemMatchCountSorter
+  ],
   defaultSorting: [['registeredOn', SORTING_DIRECTION.desc]]
 };
 
@@ -51,13 +88,24 @@ function StatisticsSearchRequestsTab() {
   const statisticsApiClient = useSessionAwareApiClient(StatisticsApiClient);
   const [isFetchingItems, setIsFetchingItems] = useDebouncedFetchingState(true);
 
-  const initialQuery = useInitialQuery(query => query.tab === TAB.searchRequests ? query : {});
+  const initialQuery = useInitialQuery(query => (query.tab === TAB.searchRequests ? query : {}));
 
   const { filteringConfiguration } = useFilteringConfiguration(filteringParams.filters);
 
-  const { sortingConfiguration, sortingSelectorOptions } = useSortingConfiguration(sortingParams.sorters, sortingParams.defaultSorting, t);
+  const { sortingConfiguration, sortingSelectorOptions } = useSortingConfiguration(
+    sortingParams.sorters,
+    sortingParams.defaultSorting,
+    t
+  );
 
-  const { filtering, getTextFilterValue, getRangePickerFilterValues, handleTextFilterChange, handleDateRangeFilterChange, filterItems } = useFiltering(initialQuery, filteringConfiguration);
+  const {
+    filtering,
+    getTextFilterValue,
+    getRangePickerFilterValues,
+    handleTextFilterChange,
+    handleDateRangeFilterChange,
+    filterItems
+  } = useFiltering(initialQuery, filteringConfiguration);
   const { sorting, handleSortingSelectorChange, sortItems } = useSorting(initialQuery, sortingConfiguration);
   const { paging, handleAntdTableChange, adjustPagingToItems } = usePaging(initialQuery);
 
@@ -91,11 +139,15 @@ function StatisticsSearchRequestsTab() {
   }, [paging]);
 
   useEffect(() => {
-    history.replaceState(null, '', routes.getStatisticsUrl(TAB.searchRequests, {
-      ...filtering.query,
-      ...sorting.query,
-      ...paging.query
-    }));
+    history.replaceState(
+      null,
+      '',
+      routes.getStatisticsUrl(TAB.searchRequests, {
+        ...filtering.query,
+        ...sorting.query,
+        ...paging.query
+      })
+    );
   }, [filtering, sorting, paging]);
 
   useEffect(() => {
@@ -143,12 +195,8 @@ function StatisticsSearchRequestsTab() {
   const renderColumnTitleWithCountSubtitle = ({ title, count = 0 }) => {
     return (
       <div className="StatisticsSearchRequestsTab-titleCell">
-        <div>
-          {title}
-        </div>
-        <div className='StatisticsSearchRequestsTab-titleCellSubtitle'>
-          ({formatNumber(count)})
-        </div>
+        <div>{title}</div>
+        <div className="StatisticsSearchRequestsTab-titleCellSubtitle">({formatNumber(count)})</div>
       </div>
     );
   };
@@ -159,12 +207,13 @@ function StatisticsSearchRequestsTab() {
       <div className="StatisticsSearchRequestsTab-expandedRow">
         <div className="StatisticsSearchRequestsTab-expandedRowHeader">{t('searchTokens')}:</div>
         <div className="StatisticsSearchRequestsTab-searchTokenList">
-          {!searchTokens.length && (
-            <i>({t('noSearchTokens')})</i>
-          )}
-          {!!searchTokens.length && searchTokens.map(token => (
-            <Tag className="Tag" key={token}>{token}</Tag>
-          ))}
+          {!searchTokens.length && <i>({t('noSearchTokens')})</i>}
+          {!!searchTokens.length
+            && searchTokens.map(token => (
+              <Tag className="Tag" key={token}>
+                {token}
+              </Tag>
+            ))}
         </div>
       </div>
     );
@@ -193,10 +242,11 @@ function StatisticsSearchRequestsTab() {
       width: '180px'
     },
     {
-      title: () => renderColumnTitleWithCountSubtitle({
-        title: t('totalMatchCountColumnHeader'),
-        count: totals?.totalMatchCount
-      }),
+      title: () =>
+        renderColumnTitleWithCountSubtitle({
+          title: t('totalMatchCountColumnHeader'),
+          count: totals?.totalMatchCount
+        }),
       dataIndex: 'totalMatchCount',
       key: 'totalMatchCount',
       render: totalMatchCount => formatNumber(totalMatchCount),
@@ -209,10 +259,11 @@ function StatisticsSearchRequestsTab() {
       align: 'center',
       children: [
         {
-          title: () => renderColumnTitleWithCountSubtitle({
-            title: t('documentMatchCountColumnHeader'),
-            count: totals?.documentMatchCount
-          }),
+          title: () =>
+            renderColumnTitleWithCountSubtitle({
+              title: t('documentMatchCountColumnHeader'),
+              count: totals?.documentMatchCount
+            }),
           dataIndex: 'documentMatchCount',
           key: 'documentMatchCount',
           render: documentMatchCount => formatNumber(documentMatchCount),
@@ -220,10 +271,11 @@ function StatisticsSearchRequestsTab() {
           width: '140px'
         },
         {
-          title: () => renderColumnTitleWithCountSubtitle({
-            title: t('mediaLibraryItemMatchCountColumnHeader'),
-            count: totals?.mediaLibraryItemMatchCount
-          }),
+          title: () =>
+            renderColumnTitleWithCountSubtitle({
+              title: t('mediaLibraryItemMatchCountColumnHeader'),
+              count: totals?.mediaLibraryItemMatchCount
+            }),
           dataIndex: 'mediaLibraryItemMatchCount',
           key: 'mediaLibraryItemMatchCount',
           render: mediaLibraryItemMatchCount => formatNumber(mediaLibraryItemMatchCount),
@@ -243,7 +295,7 @@ function StatisticsSearchRequestsTab() {
           placeholder={t('textFilterPlaceholder')}
           className="StatisticsSearchRequestsTab-textFilter"
           onChange={event => handleTextFilterChange('text', event.target.value)}
-          />
+        />
         <RangePicker
           allowClear
           allowEmpty
@@ -254,23 +306,19 @@ function StatisticsSearchRequestsTab() {
           placeholder={[t('common:fromDate'), t('common:untilDate')]}
           value={getRangePickerFilterValues(['registeredFrom', 'registeredUntil'])}
           onChange={newValues => handleDateRangeFilterChange(['registeredFrom', 'registeredUntil'], newValues)}
-          />
+        />
         <div className="StatisticsSearchRequestsTab-sortingSelector">
           <SortingSelector
             size="large"
             options={sortingSelectorOptions}
             sorting={sorting.sortingSelectorSorting}
             onChange={handleSortingSelectorChange}
-            />
+          />
         </div>
       </div>
       <div className="StatisticsSearchRequestsTab-csvExportButton">
         <Tooltip title={t('exportAsCsv')}>
-          <Button
-            icon={<TableExportIcon />}
-            disabled={isFetchingItems}
-            onClick={handleExportToCsvButtonClick}
-            />
+          <Button icon={<TableExportIcon />} disabled={isFetchingItems} onClick={handleExportToCsvButtonClick} />
         </Tooltip>
       </div>
       <Table
@@ -282,7 +330,7 @@ function StatisticsSearchRequestsTab() {
         pagination={paging.antdTablePagination}
         expandable={{ expandedRowRender: renderExpandedRow }}
         onChange={handleAntdTableChange}
-        />
+      />
     </div>
   );
 }

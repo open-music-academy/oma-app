@@ -32,7 +32,9 @@ function ResourceUrl({ url }) {
     <div className="ResourceUrl">
       <Tooltip title={t('common:copyUrlToClipboard')}>
         <a onClick={handleCopyUrlToClipboardClick}>
-          <div className="ResourceUrl-icon"><LinkOutlined /></div>
+          <div className="ResourceUrl-icon">
+            <LinkOutlined />
+          </div>
         </a>
       </Tooltip>
       <LiteralUrlLink href={accessibleUrl} targetBlank />

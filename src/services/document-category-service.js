@@ -4,7 +4,7 @@ import LockStore from '../stores/lock-store.js';
 import { isInternalSourceType } from '../utils/source-utils.js';
 import TransactionRunner from '../stores/transaction-runner.js';
 import { SAVE_DOCUMENT_CATEGORY_RESULT } from '../domain/constants.js';
-import DocumentCategoryStore from  '../stores/document-category-store.js';
+import DocumentCategoryStore from '../stores/document-category-store.js';
 import GithubFlavoredMarkdown from '../common/github-flavored-markdown.js';
 import { consolidateCdnResourcesForSaving } from '../utils/cdn-resource-utils.js';
 
@@ -101,8 +101,13 @@ class DocumentCategoryService {
     try {
       lock = await this.lockStore.takeDocumentCategoryLock(documentCategoryId);
       await this.transactionRunner.run(async session => {
-        const documentCategory = await this.documentCategoryStore.getDocumentCategoryById(documentCategoryId, { session });
-        const consolidatedDocumentCategory = { ...documentCategory, cdnResources: this._extractCdnResources(documentCategory) };
+        const documentCategory = await this.documentCategoryStore.getDocumentCategoryById(documentCategoryId, {
+          session
+        });
+        const consolidatedDocumentCategory = {
+          ...documentCategory,
+          cdnResources: this._extractCdnResources(documentCategory)
+        };
         await this.documentCategoryStore.saveDocumentCategory(consolidatedDocumentCategory, { session });
       });
     } finally {

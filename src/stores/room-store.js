@@ -38,7 +38,9 @@ class RoomStore {
   }
 
   getAllRoomsByReferencedCdnResourceName(cdnResourceName, { session } = {}) {
-    return this.collection.find({ cdnResources: cdnResourceName }, { projection: cdnResourceUsageMetadataProjection, session }).toArray();
+    return this.collection
+      .find({ cdnResources: cdnResourceName }, { projection: cdnResourceUsageMetadataProjection, session })
+      .toArray();
   }
 
   deleteRoomById(roomId, { session } = {}) {
@@ -62,17 +64,18 @@ class RoomStore {
   }
 
   getRoomsByOwnerOrCollaboratorUser({ userId }, { session } = {}) {
-    return this.collection.find({
-      $or: [
-        { ownedBy: userId },
+    return this.collection
+      .find(
         {
-          $and: [
-            { isCollaborative: true },
-            { 'members.userId': userId }
+          $or: [
+            { ownedBy: userId },
+            {
+              $and: [{ isCollaborative: true }, { 'members.userId': userId }]
+            }
           ]
-        }
-      ]
-    }, { session })
+        },
+        { session }
+      )
       .toArray();
   }
 
@@ -81,15 +84,27 @@ class RoomStore {
   }
 
   getLatestRoomsCreatedByUser(userId, { session, limit } = {}) {
-    return this.collection.find({ createdBy: userId }, { session }).sort({ createdOn: -1 }).limit(limit || 0).toArray();
+    return this.collection
+      .find({ createdBy: userId }, { session })
+      .sort({ createdOn: -1 })
+      .limit(limit || 0)
+      .toArray();
   }
 
   getLatestRoomsUpdatedByUser(userId, { session, limit } = {}) {
-    return this.collection.find({ updatedBy: userId }, { session }).sort({ updatedOn: -1 }).limit(limit || 0).toArray();
+    return this.collection
+      .find({ updatedBy: userId }, { session })
+      .sort({ updatedOn: -1 })
+      .limit(limit || 0)
+      .toArray();
   }
 
   getLatestRoomsJoinedByUser(userId, { session, limit } = {}) {
-    return this.collection.find({ 'members.userId': userId }, { session }).sort({ 'members.joinedOn': -1 }).limit(limit || 0).toArray();
+    return this.collection
+      .find({ 'members.userId': userId }, { session })
+      .sort({ 'members.joinedOn': -1 })
+      .limit(limit || 0)
+      .toArray();
   }
 
   appendRoomMember({ roomId, member }, { session } = {}) {

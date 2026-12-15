@@ -51,9 +51,12 @@ const createDefaultSteps = () => [
   }
 ];
 
-const setStepError = (steps, key) => steps.map(step => step.key === key ? { ...step, status: STEP_STATE.error } : step);
-const setStepSuccess = (steps, key) => steps.map(step => step.key === key ? { ...step, status: STEP_STATE.finish } : step);
-const setStepProcess = (steps, key) => steps.map(step => step.key === key ? { ...step, status: STEP_STATE.process } : step);
+const setStepError = (steps, key) =>
+  steps.map(step => (step.key === key ? { ...step, status: STEP_STATE.error } : step));
+const setStepSuccess = (steps, key) =>
+  steps.map(step => (step.key === key ? { ...step, status: STEP_STATE.finish } : step));
+const setStepProcess = (steps, key) =>
+  steps.map(step => (step.key === key ? { ...step, status: STEP_STATE.process } : step));
 
 function UserStepsForm({
   title,
@@ -145,7 +148,7 @@ function UserStepsForm({
           form={enterDataForm}
           validateTrigger="onSubmit"
           onFinish={handleEnterDataFinish}
-          >
+        >
           {enterDataFormContent}
         </Form>
         <div className="UserStepsForm-button">
@@ -186,7 +189,7 @@ function UserStepsForm({
           form={enterCodeForm}
           validateTrigger="onSubmit"
           onFinish={handleEnterCodeFinish}
-          >
+        >
           <FormItem name="verificationCode" label={t('verificationCode')} rules={verificationCodeValidationRules}>
             <Input />
           </FormItem>
@@ -206,17 +209,11 @@ function UserStepsForm({
       title={completedMessageTitle}
       subTitle={completedMessageSubtitle}
       extra={[
-        <Button
-          block
-          key="login"
-          size="large"
-          type="primary"
-          onClick={handleGotoDashboardClick}
-          >
+        <Button block key="login" size="large" type="primary" onClick={handleGotoDashboardClick}>
           {t('gotoDashboard')}
         </Button>
       ]}
-      />
+    />
   );
 
   const renderStepTitel = step => (
@@ -225,7 +222,7 @@ function UserStepsForm({
     </span>
   );
 
-  const renderStepIcon = step => isLoading && currentStepKey === step.key ? <LoadingOutlined /> : step.icon;
+  const renderStepIcon = step => (isLoading && currentStepKey === step.key ? <LoadingOutlined /> : step.icon);
 
   const renderSteps = () => {
     const stepItems = steps.map(step => ({
@@ -270,10 +267,7 @@ UserStepsForm.defaultProps = {
   onEnterDataStart: () => {}
 };
 
-export default memoAndTransformProps(UserStepsForm, ({
-  onEnterDataStart,
-  ...rest
-}) => ({
+export default memoAndTransformProps(UserStepsForm, ({ onEnterDataStart, ...rest }) => ({
   onEnterDataStart: useStableCallback(onEnterDataStart),
   ...rest
 }));

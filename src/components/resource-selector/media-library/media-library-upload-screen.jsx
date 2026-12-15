@@ -48,11 +48,13 @@ const mapToUploadItems = (t, uiLocale, files, allowUnlimitedUpload) => {
 };
 
 const processFilesBeforeUpload = ({ items, optimizeImages }) => {
-  return Promise.all(items.map(item =>
-    item.status === FILE_UPLOAD_STATUS.failedValidation
-      ? item.file
-      : processFileBeforeUpload({ file: item.file, optimizeImages })
-  ));
+  return Promise.all(
+    items.map(item =>
+      item.status === FILE_UPLOAD_STATUS.failedValidation
+        ? item.file
+        : processFileBeforeUpload({ file: item.file, optimizeImages })
+    )
+  );
 };
 
 function MediaLibraryUploadScreen({
@@ -95,7 +97,14 @@ function MediaLibraryUploadScreen({
     }
   };
 
-  const handleMetadataFormFinish = async ({ shortDescription, languages, licenses, allRightsReserved, tags, optimizeImages }) => {
+  const handleMetadataFormFinish = async ({
+    shortDescription,
+    languages,
+    licenses,
+    allRightsReserved,
+    tags,
+    optimizeImages
+  }) => {
     const allItemsFailedValidation = uploadItems.every(item => item.status === FILE_UPLOAD_STATUS.failedValidation);
     if (allItemsFailedValidation) {
       return;
@@ -174,7 +183,11 @@ function MediaLibraryUploadScreen({
   };
 
   const handleEditorApplyClick = newFile => {
-    setUploadItems(uploadItems.map((item, index) => index !== currentEditedItemIndex ? item : { ...item, file: newFile, status: FILE_UPLOAD_STATUS.processed }));
+    setUploadItems(
+      uploadItems.map((item, index) =>
+        index !== currentEditedItemIndex ? item : { ...item, file: newFile, status: FILE_UPLOAD_STATUS.processed }
+      )
+    );
     setCurrentEditedItemIndex(-1);
     setCurrentStage(STAGE.enterData);
   };
@@ -199,7 +212,7 @@ function MediaLibraryUploadScreen({
         onCancelClick={onCancelClick}
         onBackClick={handleEditorBackClick}
         onApplyClick={handleEditorApplyClick}
-        />
+      />
     );
   }
 
@@ -216,15 +229,23 @@ function MediaLibraryUploadScreen({
             showInvalidItems={false}
             previewedItemIndex={currentPreviewedItemIndex}
             onItemClick={handleUploadViewerItemClick}
-            />
+          />
         </div>
 
         <div className="u-resource-selector-screen-footer">
-          {!!canGoBack && <Button onClick={onBackClick} icon={<ArrowLeftOutlined />}>{t('common:back')}</Button>}
+          {!!canGoBack && (
+            <Button onClick={onBackClick} icon={<ArrowLeftOutlined />}>
+              {t('common:back')}
+            </Button>
+          )}
           <div className="u-resource-selector-screen-footer-buttons">
             {!!canCancel && <Button onClick={onCancelClick}>{t('common:cancel')}</Button>}
             {!!canSelect && (
-              <Button type="primary" disabled={!uploadItems[currentPreviewedItemIndex]?.createdMediaLibraryItem} onClick={handleSelectButtonClick}>
+              <Button
+                type="primary"
+                disabled={!uploadItems[currentPreviewedItemIndex]?.createdMediaLibraryItem}
+                onClick={handleSelectButtonClick}
+              >
                 {t('common:select')}
               </Button>
             )}
@@ -244,29 +265,46 @@ function MediaLibraryUploadScreen({
             uploadItems={uploadItems}
             readOnly={isCurrentlyUploading}
             previewedItemIndex={currentPreviewedItemIndex}
-            uploadLimit={allowUnlimitedUpload
-              ? null
-              : {
-                sizeInBytes: STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES,
-                fileCount: STORAGE_FILE_UPLOAD_COUNT_LIMIT
-              }}
+            uploadLimit={
+              allowUnlimitedUpload
+                ? null
+                : {
+                    sizeInBytes: STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES,
+                    fileCount: STORAGE_FILE_UPLOAD_COUNT_LIMIT
+                  }
+            }
             onFilesDrop={handleDropzoneFilesDrop}
             onEditImageClick={handleDropzoneEditImageClick}
             onPreviewItemClick={handleDropzonePreviewItemClick}
             onClear={handleDropzoneClear}
-            />
+          />
           <MediaLibraryMetadataForm
             form={form}
             disableOptimizeImages={!uploadItems.some(item => item.isEditable)}
             onFinish={handleMetadataFormFinish}
-            />
+          />
         </div>
       </div>
-      <div className={canGoBack ? 'u-resource-selector-screen-footer' : 'u-resource-selector-screen-footer-right-aligned'}>
-        {!!canGoBack && <Button onClick={onBackClick} icon={<ArrowLeftOutlined />} disabled={isCurrentlyUploading}>{t('common:back')}</Button>}
+      <div
+        className={canGoBack ? 'u-resource-selector-screen-footer' : 'u-resource-selector-screen-footer-right-aligned'}
+      >
+        {!!canGoBack && (
+          <Button onClick={onBackClick} icon={<ArrowLeftOutlined />} disabled={isCurrentlyUploading}>
+            {t('common:back')}
+          </Button>
+        )}
         <div className="u-resource-selector-screen-footer-buttons">
-          <Button onClick={onCancelClick} disabled={isCurrentlyUploading}>{t('common:cancel')}</Button>
-          <Button type="primary" onClick={handleUploadClick} disabled={uploadItems.every(item => !!item.errorMessage)} loading={isCurrentlyUploading}>{uploadButtonText || t('common:upload')}</Button>
+          <Button onClick={onCancelClick} disabled={isCurrentlyUploading}>
+            {t('common:cancel')}
+          </Button>
+          <Button
+            type="primary"
+            onClick={handleUploadClick}
+            disabled={uploadItems.every(item => !!item.errorMessage)}
+            loading={isCurrentlyUploading}
+          >
+            {uploadButtonText || t('common:upload')}
+          </Button>
         </div>
       </div>
     </div>
@@ -296,7 +334,7 @@ MediaLibraryUploadScreen.defaultProps = {
   onBackClick: () => {},
   onCancelClick: () => {},
   onSelectUrl: () => {},
-  onUploadFinish: () => {},
+  onUploadFinish: () => {}
 };
 
 export default MediaLibraryUploadScreen;

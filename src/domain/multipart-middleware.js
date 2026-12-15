@@ -12,14 +12,26 @@ import { createUniqueStorageFileName, getTemporaryUploadsPath } from '../utils/s
 const { BadRequest } = httpErrors;
 
 const SIZE_RESERVED_FOR_REMAINING_CONTENT_IN_BYTES = 500 * 1000;
-const EFFECTIVE_REQUEST_LIMIT_IN_BYTES = STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES + SIZE_RESERVED_FOR_REMAINING_CONTENT_IN_BYTES;
+const EFFECTIVE_REQUEST_LIMIT_IN_BYTES =
+  STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES + SIZE_RESERVED_FOR_REMAINING_CONTENT_IN_BYTES;
 
-function createMultipartMiddleware({ cdn, fileField, bodyField = null, multipleFiles = false, allowUnlimitedUploadForElevatedRoles = false }) {
+function createMultipartMiddleware({
+  cdn,
+  fileField,
+  bodyField = null,
+  multipleFiles = false,
+  allowUnlimitedUploadForElevatedRoles = false
+}) {
   const checkUploadLimitMiddleware = (req, _res, next) => {
     const requestSize = !!req.headers['content-length'] && Number(req.headers['content-length']);
-    const allowUnrestricted = allowUnlimitedUploadForElevatedRoles && hasUserPermission(req.user, permissions.UPLOAD_WITHOUT_RESTRICTION);
+    const allowUnrestricted =
+      allowUnlimitedUploadForElevatedRoles && hasUserPermission(req.user, permissions.UPLOAD_WITHOUT_RESTRICTION);
     return requestSize && requestSize > EFFECTIVE_REQUEST_LIMIT_IN_BYTES && !allowUnrestricted
-      ? next(new BadRequest(`Upload limit exceeded: limit ${prettyBytes(EFFECTIVE_REQUEST_LIMIT_IN_BYTES)}, requested ${prettyBytes(requestSize)}.`))
+      ? next(
+          new BadRequest(
+            `Upload limit exceeded: limit ${prettyBytes(EFFECTIVE_REQUEST_LIMIT_IN_BYTES)}, requested ${prettyBytes(requestSize)}.`
+          )
+        )
       : next();
   };
 
@@ -27,20 +39,17 @@ function createMultipartMiddleware({ cdn, fileField, bodyField = null, multipleF
     storage: multerS3({
       s3: cdn.s3Client.client,
       bucket: cdn.bucketName,
-      key: (_req, file, cb) => cb(null, `${getTemporaryUploadsPath()}/upload_${createUniqueStorageFileName(file.originalname)}`),
+      key: (_req, file, cb) =>
+        cb(null, `${getTemporaryUploadsPath()}/upload_${createUniqueStorageFileName(file.originalname)}`),
       contentType: (_req, file, cb) => cb(null, mime.getType(file.originalname)),
       metadata: (req, _file, cb) => cb(null, { createdOn: new Date().toString(), createdBy: req.user?._id || null })
     })
   });
 
-  const multerMiddleware = multipleFiles
-    ? multipartParser.array(`${fileField}[]`)
-    : multipartParser.single(fileField);
+  const multerMiddleware = multipleFiles ? multipartParser.array(`${fileField}[]`) : multipartParser.single(fileField);
 
   const checkFileExistsMiddleware = (req, _res, next) => {
-    return !req[fileField]
-      ? next(new BadRequest(`A file has to be provided in field '${fileField}'`))
-      : next();
+    return !req[fileField] ? next(new BadRequest(`A file has to be provided in field '${fileField}'`)) : next();
   };
 
   // This fixes the following multer-s3 bug: https://github.com/anacronw/multer-s3/issues/208

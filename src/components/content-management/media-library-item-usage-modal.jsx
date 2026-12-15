@@ -35,9 +35,7 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName, isOpen, onClose }) {
 
   const renderNotUsed = () => {
     return (
-      <div className="MediaLibraryItemUsageModal-usage MediaLibraryItemUsageModal-usage--none">
-        {t('notUsed')}
-      </div>
+      <div className="MediaLibraryItemUsageModal-usage MediaLibraryItemUsageModal-usage--none">{t('notUsed')}</div>
     );
   };
 
@@ -49,18 +47,10 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName, isOpen, onClose }) {
     return (
       <Fragment>
         {links.map(link => (
-          <div
-            key={link.key}
-            className="MediaLibraryItemUsageModal-usage MediaLibraryItemUsageModal-usage--link"
-            >
+          <div key={link.key} className="MediaLibraryItemUsageModal-usage MediaLibraryItemUsageModal-usage--link">
             <ExternalLinkIcon />
             &nbsp;
-            <a
-              title={link.text}
-              href={link.href}
-              target="_blank"
-              rel="noreferrer noopener"
-              >
+            <a title={link.text} href={link.href} target="_blank" rel="noreferrer noopener">
               {link.text}
             </a>
           </div>
@@ -69,29 +59,41 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName, isOpen, onClose }) {
     );
   };
 
-  const renderDocuments = documents => renderPublicUsages(documents.map(document => ({
-    key: document._id,
-    href: routes.getDocUrl({ id: document._id, slug: document.slug }),
-    text: document.title
-  })));
+  const renderDocuments = documents =>
+    renderPublicUsages(
+      documents.map(document => ({
+        key: document._id,
+        href: routes.getDocUrl({ id: document._id, slug: document.slug }),
+        text: document.title
+      }))
+    );
 
-  const renderFirstAffectedRevisions = documents => renderPublicUsages(documents.map(document => ({
-    key: document._id,
-    href: routes.getDocumentRevisionUrl(document.firstAffectedRevisionId),
-    text: document.title
-  })));
+  const renderFirstAffectedRevisions = documents =>
+    renderPublicUsages(
+      documents.map(document => ({
+        key: document._id,
+        href: routes.getDocumentRevisionUrl(document.firstAffectedRevisionId),
+        text: document.title
+      }))
+    );
 
-  const renderDocumentCategories = categories => renderPublicUsages(categories.map(category => ({
-    key: category._id,
-    href: routes.getDocumentCategoryUrl({ id: category._id, slug: slugify(category.name) }),
-    text: category.name
-  })));
+  const renderDocumentCategories = categories =>
+    renderPublicUsages(
+      categories.map(category => ({
+        key: category._id,
+        href: routes.getDocumentCategoryUrl({ id: category._id, slug: slugify(category.name) }),
+        text: category.name
+      }))
+    );
 
-  const renderUsers = users => renderPublicUsages(users.map(user => ({
-    key: user._id,
-    href: routes.getUserProfileUrl(user._id),
-    text: user.displayName
-  })));
+  const renderUsers = users =>
+    renderPublicUsages(
+      users.map(user => ({
+        key: user._id,
+        href: routes.getUserProfileUrl(user._id),
+        text: user.displayName
+      }))
+    );
 
   const renderSettingCount = settingCount => {
     if (!settingCount) {
@@ -100,12 +102,7 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName, isOpen, onClose }) {
 
     return (
       <div className="MediaLibraryItemUsageModal-usage">
-        <Trans
-          t={t}
-          i18nKey="settingsUsageDetails"
-          values={{ count: settingCount }}
-          components={[<b key="bold" />]}
-          />
+        <Trans t={t} i18nKey="settingsUsageDetails" values={{ count: settingCount }} components={[<b key="bold" />]} />
       </div>
     );
   };
@@ -117,12 +114,7 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName, isOpen, onClose }) {
 
     return (
       <div className="MediaLibraryItemUsageModal-usage">
-        <Trans
-          t={t}
-          i18nKey="privateUsageDetails"
-          values={privateUsage}
-          components={[<b key="bold" />]}
-          />
+        <Trans t={t} i18nKey="privateUsageDetails" values={privateUsage} components={[<b key="bold" />]} />
       </div>
     );
   };
@@ -169,7 +161,7 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName, isOpen, onClose }) {
       onCancel={onClose}
       footer={null}
       closable
-      >
+    >
       <div className="MediaLibraryItemUsageModal u-modal-body">
         {renderItemName()}
         {!!usage && (

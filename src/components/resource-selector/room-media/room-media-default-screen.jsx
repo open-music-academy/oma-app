@@ -38,19 +38,17 @@ function RoomMediaDefaultScreen({
   };
 
   const renderStorageInfo = () => {
-    return roomMediaContext
-      ? (
-        <div className="RoomMediaDefaultScreen-alertPrivateStorage">
-          <div className="RoomMediaDefaultScreen-alertPrivateStorageUsage">
-            <UsedStorage
-              usedBytes={roomMediaContext.singleRoomMediaOverview.usedBytes}
-              maxBytes={roomMediaContext.singleRoomMediaOverview.storagePlan?.maxBytes || 0}
-              showLabel
-              />
-          </div>
+    return roomMediaContext ? (
+      <div className="RoomMediaDefaultScreen-alertPrivateStorage">
+        <div className="RoomMediaDefaultScreen-alertPrivateStorageUsage">
+          <UsedStorage
+            usedBytes={roomMediaContext.singleRoomMediaOverview.usedBytes}
+            maxBytes={roomMediaContext.singleRoomMediaOverview.storagePlan?.maxBytes || 0}
+            showLabel
+          />
         </div>
-      )
-      : null;
+      </div>
+    ) : null;
   };
 
   return (
@@ -70,16 +68,12 @@ function RoomMediaDefaultScreen({
         onPreviewFileClick={onPreviewFileClick}
         onFilterTextChange={onFilterTextChange}
         onFilesViewerDisplayChange={onFilesViewerDisplayChange}
-        />
-      <div className="RoomMediaDefaultScreen-storageInfo">
-        {renderStorageInfo()}
-      </div>
+      />
+      <div className="RoomMediaDefaultScreen-storageInfo">{renderStorageInfo()}</div>
       <div className="u-resource-selector-screen-footer">
         <UploadButton uploadLimit={STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES} onClick={handleUploadButtonClick} />
         <div className="u-resource-selector-screen-footer-buttons">
-          <Button onClick={onCancelClick}>
-            {t('common:cancel')}
-          </Button>
+          <Button onClick={onCancelClick}>{t('common:cancel')}</Button>
           <Button type="primary" onClick={handleSelectHighlightedFileClick} disabled={!highlightedFile || isLoading}>
             {t('common:select')}
           </Button>

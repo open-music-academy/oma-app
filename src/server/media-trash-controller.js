@@ -56,9 +56,8 @@ class MediaTrashController {
       (req, res) => this.handleGetMediaTrashItemsForContentManagement(req, res)
     );
 
-    router.get(
-      '/api/v1/media-trash/items/authorize-resources-access',
-      (req, res) => this.handleAuthorizeResourcesAccess(req, res)
+    router.get('/api/v1/media-trash/items/authorize-resources-access', (req, res) =>
+      this.handleAuthorizeResourcesAccess(req, res)
     );
 
     router.delete(

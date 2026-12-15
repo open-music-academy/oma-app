@@ -43,9 +43,7 @@ class DocumentCommentService {
         throw new NotFound(`Document with ID ${documentId} does not exist`);
       }
 
-      const room = document.roomId
-        ? await this.roomStore.getRoomById(document.roomId, { session })
-        : null;
+      const room = document.roomId ? await this.roomStore.getRoomById(document.roomId, { session }) : null;
 
       try {
         checkPermissionsOnDocumentCommentCreation({ document, room, user });
@@ -67,7 +65,10 @@ class DocumentCommentService {
 
       await this.documentCommentStore.saveDocumentComment(newDocumentComment, { session });
       if (!silentCreation) {
-        await this.eventStore.recordDocumentCommentCreatedEvent({ documentComment: newDocumentComment, document, user }, { session });
+        await this.eventStore.recordDocumentCommentCreatedEvent(
+          { documentComment: newDocumentComment, document, user },
+          { session }
+        );
       }
     });
 
@@ -88,7 +89,6 @@ class DocumentCommentService {
       text: ''
     });
   }
-
 }
 
 export default DocumentCommentService;

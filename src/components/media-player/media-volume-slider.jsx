@@ -35,7 +35,7 @@ function MediaVolumeSlider({ value, orientation, useButton, useValueLabel, disab
           disabled={disabled}
           icon={value === 0 ? <MuteIcon /> : <VolumeIcon />}
           onClick={handleVolumeButtonClick}
-          />
+        />
       )}
       <Slider
         className={`MediaVolumeSlider-slider MediaVolumeSlider-slider--${orientation}`}
@@ -47,10 +47,8 @@ function MediaVolumeSlider({ value, orientation, useButton, useValueLabel, disab
         onChange={handleSliderChange}
         vertical={orientation === ORIENTATION.vertical}
         tooltip={disabled || useValueLabel ? { open: false } : { formatter: percentageFormatter }}
-        />
-      {!!useValueLabel && (
-        <div className="MediaVolumeSlider-sliderValueLabel">{percentageFormatter(value)}</div>
-      )}
+      />
+      {!!useValueLabel && <div className="MediaVolumeSlider-sliderValueLabel">{percentageFormatter(value)}</div>}
       {!!showIOSWarning && (
         <Tooltip title={t('iOSWarning')}>
           <WarningIcon className="MediaVolumeSlider-warningIcon" />

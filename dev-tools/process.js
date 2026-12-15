@@ -7,7 +7,8 @@ export const DEFAULT_STARTUP_GRACE_PERIOD = 250;
 
 export class Process {
   constructor({
-    command, args = [],
+    command,
+    args = [],
     env = DEFAULT_ENV,
     stdio = DEFAULT_STDIO,
     startupGracePeriod = DEFAULT_STARTUP_GRACE_PERIOD

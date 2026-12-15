@@ -1,6 +1,6 @@
-/* eslint-disable no-console */
+// biome-ignore-all lint/suspicious/noConsole: carried over from an eslint-disable comment
 import { transposeABC } from 'abc-notation-transposition';
- 
+
 const transpose = (abcNotation, transpositionValue) => {
   let transposedPlayableABC = null;
   let trInSemitones;
@@ -29,9 +29,9 @@ const transpose = (abcNotation, transpositionValue) => {
   }
   try {
     transposedPlayableABC = transposeABC(abcNotation, trInSemitones);
-  } catch(error) {
+  } catch (error) {
     console.log(error.message);
-  }   
+  }
   return transposedPlayableABC ?? abcNotation;
 };
 

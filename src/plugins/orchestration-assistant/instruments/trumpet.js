@@ -1,6 +1,6 @@
 import colors from '../colors.js';
 
-const trumpet = { 
+const trumpet = {
   id: 'oap-default-trumpet',
   name: 'trumpet',
   begin: 18,
@@ -81,7 +81,6 @@ The piccolo trumpet was developed after 1950 with the revival of the trumpet as 
 - G. Mahler, *Symphony No. 5*, 1st movement, opening  
 - M. Mussorgsky / M. Ravel, *Pictures at an Exhibition* (orch. by Ravel), *Promenade* and *Samuel Goldenberg and Schmuyle* (with mute and triple tongue)  
 - The Beatles, *Penny Lane*, John Lennon and Paul McCartney, 1967 (piccolo trumpet)`
-
 };
 
 export default trumpet;

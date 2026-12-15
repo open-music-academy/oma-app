@@ -86,9 +86,7 @@ export default function MessageBoard({ roomId, initialMessages, canManageMessage
                     </Tooltip>
                   </div>
                 )}
-                {!!canManageMessages && (
-                  <DeleteButton onClick={() => handleDeleteMessageClick(msg)} />
-                )}
+                {!!canManageMessages && <DeleteButton onClick={() => handleDeleteMessageClick(msg)} />}
               </div>
             </div>
             <div className="MessageBoard-messageText">
@@ -108,13 +106,13 @@ export default function MessageBoard({ roomId, initialMessages, canManageMessage
           value={newMessageText}
           disabled={isPostingNewMessage}
           onChange={handleNewMessageTextChange}
-          />
+        />
         <div className="MessageBoard-postingSectionControls">
           <Checkbox
             checked={newMessageEmailNotification}
             disabled={isPostingNewMessage}
             onChange={handleNewMessageEmailNotificationChange}
-            >
+          >
             <Info tooltip={t('postMessageCheckboxInfo')} iconAfterContent>
               {t('postMessageCheckboxText')}
             </Info>
@@ -124,7 +122,7 @@ export default function MessageBoard({ roomId, initialMessages, canManageMessage
             loading={isPostingNewMessage}
             disabled={!newMessageText.trim().length}
             onClick={handlePostNewMessageClick}
-            >
+          >
             {t('postMessageButtonText')}
           </Button>
         </div>
@@ -152,7 +150,7 @@ export default function MessageBoard({ roomId, initialMessages, canManageMessage
                 icon: <WriteIcon />,
                 onClick: () => setEmptyState(false)
               }}
-              />
+            />
           )}
           {!showEmptyState && renderNewMessagePostingSection()}
         </Fragment>

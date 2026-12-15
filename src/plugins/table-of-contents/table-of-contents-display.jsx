@@ -40,20 +40,18 @@ export default function TableOfContentsDisplay({ context, content }) {
   return (
     <div className="TableOfContentsDisplay">
       <div className="TableOfContentsDisplay-content">
-        {!!text && (
-          <Markdown className="TableOfContentsDisplay-text">{text}</Markdown>
-        )}
-        {!!context.isPreview && (
-          <div className="TableOfContentsDisplay-previewWarning">{t('previewWarning')}</div>
-        )}
+        {!!text && <Markdown className="TableOfContentsDisplay-text">{text}</Markdown>}
+        {!!context.isPreview && <div className="TableOfContentsDisplay-previewWarning">{t('previewWarning')}</div>}
         {!context.isPreview && !!nodes.length && (
           <ul role="list" className="TableOfContentsDisplay-nodeList">
             {nodes.map(node => (
               <li
                 key={node.id}
                 className={`TableOfContentsDisplay-node TableOfContentsDisplay-node--indent${node.level - minLevel}`}
-                >
-                <a href={`#${node.id}`} onClick={() => handleNodeClick(node.id)}>{node.text}</a>
+              >
+                <a href={`#${node.id}`} onClick={() => handleNodeClick(node.id)}>
+                  {node.text}
+                </a>
               </li>
             ))}
           </ul>

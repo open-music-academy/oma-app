@@ -17,7 +17,21 @@ export default function MeiStudioDisplay({ content }) {
   const httpClient = useService(HttpClient);
   const [voices, setVoices] = useState([]);
 
-  const { sourceUrl, zoom, spacingSystem, measuresPerLine, width, copyrightNotice, soundEnabled, playbackEnabled, tempo, removeSilence, voiceVolumes, highlightColor, hiddenVoices } = content;
+  const {
+    sourceUrl,
+    zoom,
+    spacingSystem,
+    measuresPerLine,
+    width,
+    copyrightNotice,
+    soundEnabled,
+    playbackEnabled,
+    tempo,
+    removeSilence,
+    voiceVolumes,
+    highlightColor,
+    hiddenVoices
+  } = content;
   const soundEnabledValue = soundEnabled ?? true;
 
   // Practice controls let learners try out ear-training settings without needing edit access -
@@ -46,9 +60,7 @@ export default function MeiStudioDisplay({ content }) {
     setDocumentVoiceVolumesDebounced(newVoiceVolumes);
   };
 
-  const actualUrl = sourceUrl
-    ? getAccessibleUrl({ url: sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl })
-    : null;
+  const actualUrl = sourceUrl ? getAccessibleUrl({ url: sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl }) : null;
   // Only send along the user's session cookies for the app's own CDN-hosted content. External
   // URLs typically respond with a wildcard `Access-Control-Allow-Origin: *` (no
   // `Access-Control-Allow-Credentials`), which browsers reject outright for credentialed
@@ -104,7 +116,7 @@ export default function MeiStudioDisplay({ content }) {
           voiceVolumes={documentVoiceVolumes}
           highlightColor={practiceHighlightColor}
           hiddenVoices={practiceHiddenVoices}
-          />
+        />
       </div>
       {!!soundEnabledValue && !!sourceUrl && (
         <MeiStudioPracticeControls
@@ -121,10 +133,12 @@ export default function MeiStudioDisplay({ content }) {
           onVoiceVolumesChange={handlePracticeVoiceVolumesChange}
           onHighlightColorChange={setPracticeHighlightColor}
           onHiddenVoicesChange={setPracticeHiddenVoices}
-          />
+        />
       )}
       {!!copyrightNotice && (
-        <div className={`EP_Musikisum_MeiStudio_Display-copyrightNotice u-horizontally-centered u-width-${width || 100}`}>
+        <div
+          className={`EP_Musikisum_MeiStudio_Display-copyrightNotice u-horizontally-centered u-width-${width || 100}`}
+        >
           <CopyrightNotice value={copyrightNotice} />
         </div>
       )}

@@ -17,20 +17,20 @@ function ResourceSelectorDialog({ allowedSourceTypes, isOpen, url, onSelect, onC
     <Modal
       centered
       width="80%"
-      className='u-modal'
+      className="u-modal"
       open={isOpen}
       footer={null}
       destroyOnClose
       closable={false}
       onCancel={handleCancel}
       modalRender={modalRender}
-      >
+    >
       <ResourceSelector
         initialUrl={url}
         onSelect={onSelect}
         onCancel={handleCancel}
         allowedSourceTypes={allowedSourceTypes}
-        />
+      />
     </Modal>
   );
 }
@@ -45,8 +45,8 @@ ResourceSelectorDialog.propTypes = {
 
 ResourceSelectorDialog.defaultProps = {
   allowedSourceTypes: Object.values(SOURCE_TYPE),
-  onClose: () => { },
-  onSelect: () => { },
+  onClose: () => {},
+  onSelect: () => {},
   url: ''
 };
 

@@ -41,7 +41,9 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
 
   const { sourceUrl, playbackRange, aspectRatio, showVideo, posterImage, initialVolume, chapters } = content;
 
-  const [mediaDuration] = useMediaDurations([getAccessibleUrl({ url: sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl })]);
+  const [mediaDuration] = useMediaDurations([
+    getAccessibleUrl({ url: sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl })
+  ]);
   const sourceDuration = mediaDuration.duration;
   const canRenderMediaPlayer = !!sourceUrl;
 
@@ -53,21 +55,15 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
     [chapters, selectedChapterIndex, playbackDuration]
   );
 
-  const selectedChapterLowerTimecodeLimit = useMemo(
-    () => {
-      const previousChapter = chapters[selectedChapterIndex - 1];
-      return previousChapter ? previousChapter.startPosition * playbackDuration : 0;
-    },
-    [chapters, selectedChapterIndex, playbackDuration]
-  );
+  const selectedChapterLowerTimecodeLimit = useMemo(() => {
+    const previousChapter = chapters[selectedChapterIndex - 1];
+    return previousChapter ? previousChapter.startPosition * playbackDuration : 0;
+  }, [chapters, selectedChapterIndex, playbackDuration]);
 
-  const selectedChapterUpperTimecodeLimit = useMemo(
-    () => {
-      const nextChapter = chapters[selectedChapterIndex + 1];
-      return nextChapter ? nextChapter.startPosition * playbackDuration : playbackDuration;
-    },
-    [chapters, selectedChapterIndex, playbackDuration]
-  );
+  const selectedChapterUpperTimecodeLimit = useMemo(() => {
+    const nextChapter = chapters[selectedChapterIndex + 1];
+    return nextChapter ? nextChapter.startPosition * playbackDuration : playbackDuration;
+  }, [chapters, selectedChapterIndex, playbackDuration]);
 
   useEffect(() => {
     const nextChapterStartPosition = chapters[selectedChapterIndex + 1]?.startPosition || 1;
@@ -130,7 +126,10 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
 
   const handleChapterStartTimecodeChange = newStartTime => {
     const newChapters = cloneDeep(chapters);
-    newChapters[selectedChapterIndex] = { ...newChapters[selectedChapterIndex], startPosition: newStartTime / playbackDuration };
+    newChapters[selectedChapterIndex] = {
+      ...newChapters[selectedChapterIndex],
+      startPosition: newStartTime / playbackDuration
+    };
     changeContent({ chapters: newChapters });
   };
 
@@ -200,18 +199,17 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
         value={answer}
         disabled={!selectedChapterFraction}
         onChange={event => handleChapterAnswerChanged(index, event)}
-        />
+      />
       <Tooltip title={t('markCorrectAnswer')}>
         <Button
           type="link"
           icon={<CheckOutlined />}
-          className={classNames(
-            'InteractiveMediaEditor-answerCheckmark',
-            { 'is-active': chapters[selectedChapterIndex].correctAnswerIndex === index }
-          )}
+          className={classNames('InteractiveMediaEditor-answerCheckmark', {
+            'is-active': chapters[selectedChapterIndex].correctAnswerIndex === index
+          })}
           disabled={!selectedChapterFraction}
           onClick={() => handleChapterAnswerMarkClick(index)}
-          />
+        />
       </Tooltip>
       <DeleteButton onClick={() => handleChapterAnswerDeleteClick(index)} />
     </div>
@@ -220,13 +218,8 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
   return (
     <div className="InteractiveMediaEditor">
       <Form layout="horizontal" labelAlign="left">
-
         <ItemPanel header={t('common:track')}>
-          <TrackEditor
-            content={content}
-            useName={false}
-            onContentChange={handleTrackContentChange}
-            />
+          <TrackEditor content={content} useName={false} onContentChange={handleTrackContentChange} />
         </ItemPanel>
 
         <ItemPanel header={t('common:player')}>
@@ -238,7 +231,7 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
             content={content}
             disableVideo={disableVideo}
             onContentChange={handlePlayerSettingsContentChange}
-            />
+          />
         </ItemPanel>
 
         <ItemPanel header={t('common:segments')}>
@@ -249,7 +242,7 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
                 title={t('common:cannotPlayMediaEmptyStateTitle')}
                 subtitle={t('common:cannotPlayMediaEmptyStateSubtitle')}
                 status={EMPTY_STATE_STATUS.error}
-                />
+              />
             )}
             {!!canRenderMediaPlayer && (
               <MediaPlayer
@@ -265,7 +258,7 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
                 screenMode={!disableVideo && showVideo ? MEDIA_SCREEN_MODE.video : MEDIA_SCREEN_MODE.audio}
                 sourceUrl={getAccessibleUrl({ url: sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl })}
                 volume={initialVolume}
-                />
+              />
             )}
           </div>
 
@@ -277,58 +270,63 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
             onPartClick={handleChapterClick}
             onPartDelete={handleChapterDelete}
             onStartPositionChange={handleChapterStartPositionChange}
-            />
+          />
 
           {!!chapters.length && (
-          <Fragment>
-            <FormItem label={t('common:startTimecode')} {...FORM_ITEM_LAYOUT}>
-              {!playbackDuration && formatPercentage(chapters[selectedChapterIndex].startPosition)}
-              {!!playbackDuration && (
-                <TimecodeFineTunningInput
-                  key={selectedChapterIndex}
-                  disabled={selectedChapterIndex === 0}
-                  lowerLimit={selectedChapterLowerTimecodeLimit}
-                  upperLimit={selectedChapterUpperTimecodeLimit}
-                  value={selectedChapterStartTimecode}
-                  onValueChange={handleChapterStartTimecodeChange}
+            <Fragment>
+              <FormItem label={t('common:startTimecode')} {...FORM_ITEM_LAYOUT}>
+                {!playbackDuration && formatPercentage(chapters[selectedChapterIndex].startPosition)}
+                {!!playbackDuration && (
+                  <TimecodeFineTunningInput
+                    key={selectedChapterIndex}
+                    disabled={selectedChapterIndex === 0}
+                    lowerLimit={selectedChapterLowerTimecodeLimit}
+                    upperLimit={selectedChapterUpperTimecodeLimit}
+                    value={selectedChapterStartTimecode}
+                    onValueChange={handleChapterStartTimecodeChange}
                   />
-              )}
-            </FormItem>
-            <FormItem label={t('common:duration')} {...FORM_ITEM_LAYOUT}>
-              {formatMediaPosition({ formatPercentage, position: selectedChapterFraction, duration: playbackDuration, millisecondsLength: 3 })}
-            </FormItem>
-            <FormItem label={t('common:title')} {...FORM_ITEM_LAYOUT}>
-              <Input
-                disabled={!selectedChapterFraction}
-                onChange={handleChapterTitleChange}
-                value={chapters[selectedChapterIndex].title}
-                />
-            </FormItem>
-            <FormItem label={t('common:text')} {...FORM_ITEM_LAYOUT}>
-              <MarkdownInput
-                preview
-                disabled={!selectedChapterFraction}
-                onChange={handleChapterTextChange}
-                value={chapters?.[selectedChapterIndex].text || ''}
-                />
-            </FormItem>
-            <FormItem {...FORM_ITEM_LAYOUT_WITHOUT_LABEL}>
-              <div>{t('addAnswerInfo')}</div>
-            </FormItem>
-            <FormItem label={t('answers')} {...FORM_ITEM_LAYOUT}>
-              {(chapters?.[selectedChapterIndex].answers || []).map(renderAnswer)}
-              <Tooltip title={t('addAnswer')}>
-                <Button
-                  shape="circle"
-                  size="small"
-                  type="primary"
-                  icon={<PlusOutlined />}
+                )}
+              </FormItem>
+              <FormItem label={t('common:duration')} {...FORM_ITEM_LAYOUT}>
+                {formatMediaPosition({
+                  formatPercentage,
+                  position: selectedChapterFraction,
+                  duration: playbackDuration,
+                  millisecondsLength: 3
+                })}
+              </FormItem>
+              <FormItem label={t('common:title')} {...FORM_ITEM_LAYOUT}>
+                <Input
                   disabled={!selectedChapterFraction}
-                  onClick={handleNewChapterAnswerClick}
+                  onChange={handleChapterTitleChange}
+                  value={chapters[selectedChapterIndex].title}
+                />
+              </FormItem>
+              <FormItem label={t('common:text')} {...FORM_ITEM_LAYOUT}>
+                <MarkdownInput
+                  preview
+                  disabled={!selectedChapterFraction}
+                  onChange={handleChapterTextChange}
+                  value={chapters?.[selectedChapterIndex].text || ''}
+                />
+              </FormItem>
+              <FormItem {...FORM_ITEM_LAYOUT_WITHOUT_LABEL}>
+                <div>{t('addAnswerInfo')}</div>
+              </FormItem>
+              <FormItem label={t('answers')} {...FORM_ITEM_LAYOUT}>
+                {(chapters?.[selectedChapterIndex].answers || []).map(renderAnswer)}
+                <Tooltip title={t('addAnswer')}>
+                  <Button
+                    shape="circle"
+                    size="small"
+                    type="primary"
+                    icon={<PlusOutlined />}
+                    disabled={!selectedChapterFraction}
+                    onClick={handleNewChapterAnswerClick}
                   />
-              </Tooltip>
-            </FormItem>
-          </Fragment>
+                </Tooltip>
+              </FormItem>
+            </Fragment>
           )}
         </ItemPanel>
       </Form>

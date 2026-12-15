@@ -46,7 +46,7 @@ function EmailFormItem({ name, email, emailsInUse, ...formItemProps }) {
       rules={validationRules}
       normalize={normalizeEmail}
       {...formItemProps}
-      >
+    >
       <Input onChange={handleOnChange} readOnly={!!email} />
     </FormItem>
   );

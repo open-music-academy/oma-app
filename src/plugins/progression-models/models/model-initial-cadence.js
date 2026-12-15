@@ -3,7 +3,7 @@ import ModelTemplates from '../model-templates.js';
 
 const getOptions = change => {
   const modelTemplate = ModelTemplates.getModelTemplate('initialCadence');
-  if(change) {
+  if (change) {
     modelTemplate.modelKey = change;
   }
   return modelTemplate;
@@ -12,7 +12,7 @@ const getOptions = change => {
 const getVoices = cadenceOptions => {
   const options = cadenceOptions ?? getOptions();
   const isSchema = options.addProps.schema[0];
-  if(isSchema) {
+  if (isSchema) {
     options.addProps.begin65[0] = false;
     options.addProps.begin65[1] = true;
   } else {
@@ -21,7 +21,7 @@ const getVoices = cadenceOptions => {
   const is65 = options.addProps.begin65[0];
   const isMinor = options.modelKey.includes('m');
   const voices = [[], [], []];
-  if (!isMinor) {    
+  if (!isMinor) {
     voices[0] = !isSchema ? ['=G42', '=F42', '=F42', '=E42'] : ['=E42', '=D42', '=F42', '=E42'];
     voices[1] = !isSchema ? ['=E42', '=D42', '=D42', '=C42'] : ['=C42', '=B32', '=G32', '=C42'];
     voices[2] = !isSchema ? ['=C32', '=C32', '=B22', '=C32'] : ['=C32', '=G22', '=B22', '=C32'];

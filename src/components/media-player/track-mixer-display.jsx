@@ -54,14 +54,14 @@ function TrackMixerDisplay({
         <div className="TrackMixerDisplay-volumePreset">
           <span>{`${t('common:volumePreset')}:`}</span>
           <Select
-            variant='borderless'
+            variant="borderless"
             placement="bottomRight"
             popupMatchSelectWidth={false}
             value={selectedVolumePresetIndex}
             options={volumePresets.map((preset, index) => ({ label: preset.name, value: index }))}
             onSelect={handleVolumePresetOptionSelect}
             className="TrackMixerDisplay-volumePresetSelector"
-            />
+          />
         </div>
       )}
       <div className="TrackMixerDisplay-tracks">
@@ -72,7 +72,7 @@ function TrackMixerDisplay({
                 orientation="vertical"
                 value={volumes[trackIndex]}
                 onChange={newValue => handleVolumeChange(newValue, track.key, trackIndex)}
-                />
+              />
               {tracks.length > 1 && (
                 <div className="TrackMixerDisplay-trackSolo">
                   <Button
@@ -80,7 +80,7 @@ function TrackMixerDisplay({
                     icon={<SoloIcon />}
                     disabled={!!currentSoloTrackKey && currentSoloTrackKey !== track.key}
                     onClick={() => handleTrackSoloClick(track.key, trackIndex)}
-                    />
+                  />
                 </div>
               )}
             </div>
@@ -95,14 +95,18 @@ function TrackMixerDisplay({
 }
 
 TrackMixerDisplay.propTypes = {
-  tracks: PropTypes.arrayOf(PropTypes.shape({
-    key: PropTypes.string,
-    name: PropTypes.string
-  })).isRequired,
+  tracks: PropTypes.arrayOf(
+    PropTypes.shape({
+      key: PropTypes.string,
+      name: PropTypes.string
+    })
+  ).isRequired,
   volumes: PropTypes.arrayOf(PropTypes.number).isRequired,
-  volumePresets: PropTypes.arrayOf(PropTypes.shape({
-    name: PropTypes.string.isRequired
-  })).isRequired,
+  volumePresets: PropTypes.arrayOf(
+    PropTypes.shape({
+      name: PropTypes.string.isRequired
+    })
+  ).isRequired,
   selectedVolumePresetIndex: PropTypes.number.isRequired,
   onVolumesChange: PropTypes.func.isRequired,
   onSelectedVolumePresetIndexChange: PropTypes.func.isRequired

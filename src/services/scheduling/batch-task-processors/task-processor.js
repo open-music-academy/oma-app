@@ -41,7 +41,7 @@ export default class TaskProcessor {
     let lock;
     try {
       lock = await this.lockStore.takeTaskLock(taskId);
-    } catch (err) {
+    } catch {
       logger.debug(`Failed to take lock for task ${taskId}, will return`);
       return;
     }
@@ -80,7 +80,8 @@ export default class TaskProcessor {
       currentAttempt.completedOn = new Date();
       nextTask.attempts.push(currentAttempt);
 
-      nextTask.processed = currentAttempt.errors.length === 0
+      nextTask.processed =
+        currentAttempt.errors.length === 0
         || hasFailedIrrecoverably
         || nextTask.attempts.length >= MAX_TASK_PROCESSING_ATTEMPTS;
 

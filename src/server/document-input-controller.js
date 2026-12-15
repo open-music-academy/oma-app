@@ -33,7 +33,14 @@ const jsonParser = express.json();
 const jsonParserLargePayload = express.json({ limit: '2MB' });
 
 class DocumentInputController {
-  static dependencies = [DocumentInputService, DocumentService, RoomService, ClientDataMappingService, PageRenderer, Cdn];
+  static dependencies = [
+    DocumentInputService,
+    DocumentService,
+    RoomService,
+    ClientDataMappingService,
+    PageRenderer,
+    Cdn
+  ];
 
   constructor(documentInputService, documentService, roomService, clientDataMappingService, pageRenderer, cdn) {
     this.roomService = roomService;
@@ -65,7 +72,10 @@ class DocumentInputController {
     }
 
     const mappedDocumentRevision = await this.clientDataMappingService.mapDocOrRevision(documentRevision, user);
-    const mappedDocumentInput = await this.clientDataMappingService.mapDocumentInput({ documentInput, document: documentRevision });
+    const mappedDocumentInput = await this.clientDataMappingService.mapDocumentInput({
+      documentInput,
+      document: documentRevision
+    });
 
     return this.pageRenderer.sendPage(req, res, PAGE_NAME.documentInput, {
       documentInput: mappedDocumentInput,
@@ -130,7 +140,13 @@ class DocumentInputController {
     const { user, files } = req;
     const { documentId, documentRevisionId, sections } = req.body;
 
-    const documentInput = await this.documentInputService.createDocumentInput({ documentId, documentRevisionId, sections, files, user });
+    const documentInput = await this.documentInputService.createDocumentInput({
+      documentId,
+      documentRevisionId,
+      sections,
+      files,
+      user
+    });
     const document = await this.documentService.getDocumentById(documentInput.documentId);
 
     const mappedNewDocumentInput = await this.clientDataMappingService.mapDocumentInput({ documentInput, document });
@@ -143,7 +159,12 @@ class DocumentInputController {
     const { text } = req.body;
     const { documentInputId, sectionKey } = req.params;
 
-    const documentInput = await this.documentInputService.createDocumentInputSectionComment({ documentInputId, sectionKey, text, user });
+    const documentInput = await this.documentInputService.createDocumentInputSectionComment({
+      documentInputId,
+      sectionKey,
+      text,
+      user
+    });
     const mappedDocumentInput = await this.clientDataMappingService.mapDocumentInput({ documentInput });
 
     return res.status(201).send({ documentInput: mappedDocumentInput });
@@ -154,7 +175,12 @@ class DocumentInputController {
     const { documentInputId, sectionKey } = req.params;
     const { commentKey } = req.body;
 
-    const documentInput = await this.documentInputService.deleteDocumentInputSectionComment({ documentInputId, sectionKey, commentKey, user });
+    const documentInput = await this.documentInputService.deleteDocumentInputSectionComment({
+      documentInputId,
+      sectionKey,
+      commentKey,
+      user
+    });
     const mappedDocumentInput = await this.clientDataMappingService.mapDocumentInput({ documentInput });
 
     return res.send({ documentInput: mappedDocumentInput });
@@ -187,10 +213,8 @@ class DocumentInputController {
   }
 
   registerPages(router) {
-    router.get(
-      '/doc-inputs/:documentInputId',
-      needsPermission(permissions.CREATE_CONTENT),
-      (req, res) => this.handleGetDocumentInputPage(req, res)
+    router.get('/doc-inputs/:documentInputId', needsPermission(permissions.CREATE_CONTENT), (req, res) =>
+      this.handleGetDocumentInputPage(req, res)
     );
   }
 

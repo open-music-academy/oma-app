@@ -3,7 +3,13 @@ import Logger from '../common/logger.js';
 import Database from '../stores/database.js';
 import { delay } from '../utils/time-utils.js';
 import LockStore from '../stores/lock-store.js';
-import { getDocumentInputMediaRootPath, getMediaLibraryPath, getMediaTrashPath, getRoomMediaRootPath, getTemporaryUploadsPath } from '../utils/storage-utils.js';
+import {
+  getDocumentInputMediaRootPath,
+  getMediaLibraryPath,
+  getMediaTrashPath,
+  getRoomMediaRootPath,
+  getTemporaryUploadsPath
+} from '../utils/storage-utils.js';
 
 const MONGO_DUPLUCATE_KEY_ERROR_CODE = 11000;
 
@@ -26,7 +32,9 @@ export default class MaintenanceService {
         lock = await this.lockStore.takeMaintenanceLock(MaintenanceService.MAINTENANCE_LOCK_KEY);
       } catch (error) {
         if (error.code === MONGO_DUPLUCATE_KEY_ERROR_CODE) {
-          logger.info(`Maintenance lock is already taken, waiting for ${MaintenanceService.MAINTENANCE_LOCK_INTERVAL_IN_SEC} sec.`);
+          logger.info(
+            `Maintenance lock is already taken, waiting for ${MaintenanceService.MAINTENANCE_LOCK_INTERVAL_IN_SEC} sec.`
+          );
           await delay(MaintenanceService.MAINTENANCE_LOCK_INTERVAL_IN_SEC * 1000);
         } else {
           throw error;

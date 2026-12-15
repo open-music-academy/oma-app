@@ -50,7 +50,11 @@ async function fillTextAnswers(page, { key, form }) {
 
 test.describe('Homework submissions', () => {
   test('a member answers with every input plugin and submits', async ({ page }) => {
-    const { members: [member], doc, sections } = await createHomeworkRoom();
+    const {
+      members: [member],
+      doc,
+      sections
+    } = await createHomeworkRoom();
     await signIn(page, member);
 
     await page.goto(docUrl(doc));
@@ -69,7 +73,7 @@ test.describe('Homework submissions', () => {
     await canvas.scrollIntoViewIfNeeded();
     const box = await canvas.boundingBox();
     // Draw in the middle: the top of the canvas can sit under the sticky page header.
-    const [centerX, centerY] = [box.x + (box.width / 2), box.y + (box.height / 2)];
+    const [centerX, centerY] = [box.x + box.width / 2, box.y + box.height / 2];
     await page.mouse.move(centerX - 100, centerY - 40);
     await page.mouse.down();
     await page.mouse.move(centerX + 100, centerY + 40, { steps: 10 });
@@ -85,16 +89,31 @@ test.describe('Homework submissions', () => {
     expect(answer(text).data).toEqual({ value: 'C major' });
     expect(answer(multiText).data).toEqual({ value: 'Binary form\nA and B' });
     expect(answer(select).data).toEqual({ selectedValues: [select.content.items[0].key] });
-    expect(answer(multiSelect).data.selectedValues).toEqual(expect.arrayContaining(multiSelect.content.items.slice(0, 2).map(item => item.key)));
-    expect(answer(upload).files).toEqual([expect.objectContaining({ type: 'application/pdf', url: expect.stringMatching(/^cdn:\/\/document-input-media\//) })]);
+    expect(answer(multiSelect).data.selectedValues).toEqual(
+      expect.arrayContaining(multiSelect.content.items.slice(0, 2).map(item => item.key))
+    );
+    expect(answer(upload).files).toEqual([
+      expect.objectContaining({
+        type: 'application/pdf',
+        url: expect.stringMatching(/^cdn:\/\/document-input-media\//)
+      })
+    ]);
     expect(answer(board).data.canvasData.objects).toEqual([expect.objectContaining({ type: 'path' })]);
     expect(Object.keys(answer(voting).data)).toHaveLength(1);
   });
 
   test('the owner sees all submissions, members only their own', async ({ page, browser }) => {
-    const { owner, room, members: [memberA, memberB], doc } = await createHomeworkRoom();
+    const {
+      owner,
+      room,
+      members: [memberA, memberB],
+      doc
+    } = await createHomeworkRoom();
 
-    for (const [member, key] of [[memberA, 'D minor'], [memberB, 'E flat major']]) {
+    for (const [member, key] of [
+      [memberA, 'D minor'],
+      [memberB, 'E flat major']
+    ]) {
       const memberPage = await newPageAs(browser, member);
       await memberPage.goto(docUrl(doc));
       await fillTextAnswers(memberPage, { key, form: 'Ternary form' });
@@ -127,7 +146,11 @@ test.describe('Homework submissions', () => {
   });
 
   test('the owner comments on a submitted answer and the member reads it', async ({ page, browser }) => {
-    const { owner, members: [member], doc } = await createHomeworkRoom();
+    const {
+      owner,
+      members: [member],
+      doc
+    } = await createHomeworkRoom();
     const memberPage = await newPageAs(browser, member);
     await memberPage.goto(docUrl(doc));
     await fillTextAnswers(memberPage, { key: 'G major', form: 'Rondo' });
@@ -141,10 +164,16 @@ test.describe('Homework submissions', () => {
     await keySection.getByRole('textbox').last().fill('Correct, well done!');
     // The comment editor's live preview renders the same paragraph while typing, so the
     // paragraph check below can pass before the comment is saved: wait for the request.
-    const commentSaved = page.waitForResponse(response => response.request().method() === 'POST'
-      && /\/api\/v1\/doc-inputs\/[^/]+\/sections\/[^/]+\/comments$/.test(new URL(response.url()).pathname)
-      && response.status() === 201);
-    await keySection.getByRole('button', { name: /Post|Send|Save/ }).first().click();
+    const commentSaved = page.waitForResponse(
+      response =>
+        response.request().method() === 'POST'
+        && /\/api\/v1\/doc-inputs\/[^/]+\/sections\/[^/]+\/comments$/.test(new URL(response.url()).pathname)
+        && response.status() === 201
+    );
+    await keySection
+      .getByRole('button', { name: /Post|Send|Save/ })
+      .first()
+      .click();
     await commentSaved;
     await expect(keySection.getByRole('paragraph').filter({ hasText: 'Correct, well done!' })).toBeVisible();
 
@@ -156,7 +185,12 @@ test.describe('Homework submissions', () => {
   });
 
   test('uploaded files are served to the owner and the author only', async ({ page, browser }) => {
-    const { owner, members: [author, otherMember], doc, sections } = await createHomeworkRoom();
+    const {
+      owner,
+      members: [author, otherMember],
+      doc,
+      sections
+    } = await createHomeworkRoom();
     const authorPage = await newPageAs(browser, author);
     await authorPage.goto(docUrl(doc));
     await uploadInput(authorPage).setInputFiles(mediaFile('e2e-image.png'));
@@ -177,14 +211,23 @@ test.describe('Homework submissions', () => {
   });
 
   test('submitted input survives a change of the document', async ({ page, browser }) => {
-    const { owner, ownerClient, members: [member], doc, sections } = await createHomeworkRoom();
+    const {
+      owner,
+      ownerClient,
+      members: [member],
+      doc,
+      sections
+    } = await createHomeworkRoom();
     const memberPage = await newPageAs(browser, member);
     await memberPage.goto(docUrl(doc));
     await fillTextAnswers(memberPage, { key: 'A minor', form: 'Sonata form' });
     await submitInput(memberPage);
     await memberPage.context().close();
 
-    await updateSections(ownerClient, doc._id, [...markdownSections('A new introduction by the owner.'), ...sections.slice(1)]);
+    await updateSections(ownerClient, doc._id, [
+      ...markdownSections('A new introduction by the owner.'),
+      ...sections.slice(1)
+    ]);
 
     const [input] = await findDocumentInputs({ documentId: doc._id, createdBy: member._id });
     await signIn(page, owner);
@@ -196,7 +239,10 @@ test.describe('Homework submissions', () => {
 
 test.describe('Closed homework', () => {
   test('members cannot submit when input is disabled', async ({ page }) => {
-    const { members: [member], doc } = await createHomeworkRoom({ roomContext: { inputSubmittingDisabled: true } });
+    const {
+      members: [member],
+      doc
+    } = await createHomeworkRoom({ roomContext: { inputSubmittingDisabled: true } });
     await signIn(page, member);
 
     await page.goto(docUrl(doc));

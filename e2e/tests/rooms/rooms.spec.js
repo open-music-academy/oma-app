@@ -86,7 +86,10 @@ test.describe('Creating and configuring rooms', () => {
 
     await page.goto(roomUrl(room, 'settings'));
     await page.getByRole('button', { name: 'Delete room' }).click();
-    await page.getByRole('dialog').getByRole('button', { name: /Yes|OK|Delete/ }).click();
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: /Yes|OK|Delete/ })
+      .click();
 
     await expect(page).toHaveURL(/\/dashboard/);
     expect(await findRoomRecord(room._id)).toBeNull();
@@ -137,13 +140,20 @@ test.describe('Room membership', () => {
   });
 
   test('the owner removes a member, who then loses access', async ({ page, browser }) => {
-    const { owner, room, members: [member] } = await createRoomWithMembers({ memberCount: 1 });
+    const {
+      owner,
+      room,
+      members: [member]
+    } = await createRoomWithMembers({ memberCount: 1 });
     await signIn(page, owner);
 
     await page.goto(roomUrl(room, 'members'));
     const card = page.locator('.UserCard').filter({ hasText: member.displayName });
     await clickButtonWithTooltip(page, card.getByRole('button'), 'Remove member');
-    await page.getByRole('dialog').getByRole('button', { name: /Yes|OK/ }).click();
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: /Yes|OK/ })
+      .click();
     await expect(page.locator('.UserCard').filter({ hasText: member.displayName })).toHaveCount(0);
 
     const memberPage = await newPageAs(browser, member);
@@ -153,12 +163,18 @@ test.describe('Room membership', () => {
   });
 
   test('a member leaves a room', async ({ page }) => {
-    const { room, members: [member] } = await createRoomWithMembers({ memberCount: 1 });
+    const {
+      room,
+      members: [member]
+    } = await createRoomWithMembers({ memberCount: 1 });
     await signIn(page, member);
 
     await page.goto(roomUrl(room));
     await page.getByText('Cancel room membership').click();
-    await page.getByRole('dialog').getByRole('button', { name: /Yes|OK/ }).click();
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: /Yes|OK/ })
+      .click();
     await expect(page).toHaveURL(/\/dashboard/);
     expect((await findRoomRecord(room._id)).members).toHaveLength(0);
   });
@@ -234,19 +250,30 @@ test.describe('Private room content', () => {
     const fileInput = selector.locator('input[type="file"]');
     const uploadHeading = selector.getByRole('heading', { name: 'Files upload' });
     await expect(async () => {
-      if (!await uploadHeading.isVisible()) {
+      if (!(await uploadHeading.isVisible())) {
         await fileInput.setInputFiles([], { timeout: 2000 });
-        await fileInput.setInputFiles(new URL('../../fixture/media/e2e-image.png', import.meta.url).pathname, { timeout: 2000 });
+        await fileInput.setInputFiles(new URL('../../fixture/media/e2e-image.png', import.meta.url).pathname, {
+          timeout: 2000
+        });
       }
       await expect(uploadHeading).toBeVisible({ timeout: 2000 });
     }).toPass({ timeout: 20000 });
     await selector.getByRole('button', { name: 'Start upload' }).click();
     await selector.getByRole('button', { name: 'Select' }).click();
-    await expect(section.getByRole('textbox').first()).toHaveValue(new RegExp(`^cdn://room-media/${room._id}/e2e-image-\\w+\\.png$`));
+    await expect(section.getByRole('textbox').first()).toHaveValue(
+      new RegExp(`^cdn://room-media/${room._id}/e2e-image-\\w+\\.png$`)
+    );
     await saveDocumentChanges(page);
 
     await page.goto(docUrl(doc));
-    await expect.poll(() => page.locator('section.SectionDisplay img').first().evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    await expect
+      .poll(() =>
+        page
+          .locator('section.SectionDisplay img')
+          .first()
+          .evaluate(img => img.naturalWidth)
+      )
+      .toBeGreaterThan(0);
 
     await page.goto(roomUrl(room, 'media'));
     await expect(page.locator('.RoomMedia-itemLink').filter({ hasText: /e2e-image-\w+\.png/ })).toBeVisible();
@@ -306,7 +333,10 @@ test.describe('Documents in rooms', () => {
     await clickDocumentAction(page, 'Duplicate document');
     const dialog = page.getByRole('dialog', { name: 'Duplicate document' });
     await formItem(dialog, 'Where should the duplicated document be created?').locator('.ant-select-selector').click();
-    await page.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option').filter({ hasText: 'in the public area' }).click();
+    await page
+      .locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option')
+      .filter({ hasText: 'in the public area' })
+      .click();
     await dialog.getByRole('button', { name: 'Duplicate' }).click();
 
     await expect(editModeHeader(page).getByText('Edit document')).toBeVisible();
@@ -317,7 +347,11 @@ test.describe('Documents in rooms', () => {
 
 test.describe('Message board', () => {
   test('the owner posts a message that members see', async ({ page, browser }) => {
-    const { owner, room, members: [member] } = await createRoomWithMembers({ memberCount: 1 });
+    const {
+      owner,
+      room,
+      members: [member]
+    } = await createRoomWithMembers({ memberCount: 1 });
     const message = `E2E message ${uniqueSuffix()}`;
     await signIn(page, owner);
 

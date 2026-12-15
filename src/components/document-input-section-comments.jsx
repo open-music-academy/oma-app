@@ -77,7 +77,7 @@ function DocumentInputSectionComments({ documentInputId, sectionKey, initialComm
             {t('commentDeleted')}
           </div>
         )}
-        { !!isOwnComment && (
+        {!!isOwnComment && (
           <div className="DocumentInputSectionComments-commentDeleteButton">
             <DeleteButton onClick={() => handleDeleteOwnCommentClick(comment)} disabled={comment.deletedOn} />
           </div>
@@ -99,14 +99,14 @@ function DocumentInputSectionComments({ documentInputId, sectionKey, initialComm
           readOnly={showAsLoading}
           placeholder={t('common:newCommentPlaceholder')}
           onChange={handleCurrentCommentChange}
-          />
+        />
         <Button
           type="primary"
           className="DocumentInputSectionComments-postCommentButton"
           onClick={handlePostCommentClick}
           loading={showAsLoading}
           disabled={isPostingDisabled}
-          >
+        >
           {t('common:postCommentButtonText')}
         </Button>
       </div>
@@ -127,8 +127,8 @@ function DocumentInputSectionComments({ documentInputId, sectionKey, initialComm
   return (
     <div className="DocumentInputSectionComments">
       <Collapse
-        items={
-          [{
+        items={[
+          {
             key: '1',
             label: renderCollapseHeader(),
             children: (
@@ -137,9 +137,9 @@ function DocumentInputSectionComments({ documentInputId, sectionKey, initialComm
                 {renderPostCommentSection()}
               </Fragment>
             )
-          }]
-        }
-        />
+          }
+        ]}
+      />
     </div>
   );
 }

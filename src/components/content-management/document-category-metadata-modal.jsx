@@ -53,16 +53,16 @@ function DocumentCategoryMetadataModal({ isOpen, isEditing, initialDocumentCateg
 
     const { result, documentCategory } = isEditing
       ? await documentCategoryApiClient.updateDocumentCategory({
-        documentCategoryId: initialDocumentCategory._id,
-        name: trimmedName,
-        iconUrl,
-        description: trimmedDescription
-      })
-      :await documentCategoryApiClient.createDocumentCategory({
-        name: trimmedName,
-        iconUrl,
-        description: trimmedDescription
-      });
+          documentCategoryId: initialDocumentCategory._id,
+          name: trimmedName,
+          iconUrl,
+          description: trimmedDescription
+        })
+      : await documentCategoryApiClient.createDocumentCategory({
+          name: trimmedName,
+          iconUrl,
+          description: trimmedDescription
+        });
 
     switch (result) {
       case SAVE_DOCUMENT_CATEGORY_RESULT.success:
@@ -79,58 +79,51 @@ function DocumentCategoryMetadataModal({ isOpen, isEditing, initialDocumentCateg
   };
 
   const renderModalFormNameInputCount = ({ count, maxLength }) => {
-    return (
-      <div className="u-input-count">{`${count} / ${maxLength}`}</div>
-    );
+    return <div className="u-input-count">{`${count} / ${maxLength}`}</div>;
   };
 
-  return !!isMounted.current && (
-    <Modal
-      width="80%"
-      forceRender
-      open={isOpen}
-      className='u-modal'
-      maskClosable={false}
-      okText={isEditing ? t('common:save') : t('common:create')}
-      cancelText={t('common:cancel')}
-      title={isEditing ? t('modalEditTitle') : t('modalCreateTitle')}
-      onOk={handleOk}
-      onCancel={handleCancel}
+  return (
+    !!isMounted.current && (
+      <Modal
+        width="80%"
+        forceRender
+        open={isOpen}
+        className="u-modal"
+        maskClosable={false}
+        okText={isEditing ? t('common:save') : t('common:create')}
+        cancelText={t('common:cancel')}
+        title={isEditing ? t('modalEditTitle') : t('modalCreateTitle')}
+        onOk={handleOk}
+        onCancel={handleCancel}
       >
-      <Form
-        form={form}
-        layout="vertical"
-        className="u-modal-body"
-        validateTrigger={['onSubmit', 'onChange']}
-        onFinish={handleModalFormFinish}
+        <Form
+          form={form}
+          layout="vertical"
+          className="u-modal-body"
+          validateTrigger={['onSubmit', 'onChange']}
+          onFinish={handleModalFormFinish}
         >
-        <Form.Item
-          name="name"
-          label={t('common:name')}
-          rules={nameValidationRules}
-          initialValue={initialDocumentCategory.name}
+          <Form.Item
+            name="name"
+            label={t('common:name')}
+            rules={nameValidationRules}
+            initialValue={initialDocumentCategory.name}
           >
-          <Input
-            maxLength={maxDocumentCategoryNameLength}
-            showCount={{ formatter: renderModalFormNameInputCount }}
-            />
-        </Form.Item>
-        <Form.Item
-          name="iconUrl"
-          label={t('iconUrlLabel')}
-          initialValue={initialDocumentCategory.iconUrl}
+            <Input maxLength={maxDocumentCategoryNameLength} showCount={{ formatter: renderModalFormNameInputCount }} />
+          </Form.Item>
+          <Form.Item name="iconUrl" label={t('iconUrlLabel')} initialValue={initialDocumentCategory.iconUrl}>
+            <UrlInput allowedSourceTypes={[SOURCE_TYPE.mediaLibrary, SOURCE_TYPE.wikimedia]} />
+          </Form.Item>
+          <Form.Item
+            name="description"
+            label={t('common:description')}
+            initialValue={initialDocumentCategory.description}
           >
-          <UrlInput allowedSourceTypes={[SOURCE_TYPE.mediaLibrary, SOURCE_TYPE.wikimedia]} />
-        </Form.Item>
-        <Form.Item
-          name="description"
-          label={t('common:description')}
-          initialValue={initialDocumentCategory.description}
-          >
-          <MarkdownInput preview minRows={5} />
-        </Form.Item>
-      </Form>
-    </Modal>
+            <MarkdownInput preview minRows={5} />
+          </Form.Item>
+        </Form>
+      </Modal>
+    )
   );
 }
 
@@ -141,7 +134,7 @@ DocumentCategoryMetadataModal.propTypes = {
     _id: PropTypes.string,
     name: PropTypes.string.isRequired,
     iconUrl: PropTypes.string.isRequired,
-    description: PropTypes.string.isRequired,
+    description: PropTypes.string.isRequired
   }).isRequired,
   onClose: PropTypes.func.isRequired,
   onSave: PropTypes.func.isRequired

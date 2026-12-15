@@ -3,7 +3,7 @@ import ModelTemplates from '../model-templates.js';
 
 const getOptions = change => {
   const modelTemplate = ModelTemplates.getModelTemplate('parallelismUp');
-  if(change) {
+  if (change) {
     modelTemplate.modelKey = change;
   }
   return modelTemplate;
@@ -11,8 +11,8 @@ const getOptions = change => {
 
 const _adjustDisabled = (isMinor, numberOfSections, chromatic, syncopation, endWithoutSuspension) => {
   endWithoutSuspension[1] = !syncopation[0];
-  // eslint-disable-next-line no-return-assign
-  const setChromatic = value => chromatic[1] = value;
+  // biome-ignore lint/suspicious/noReturnAssign: carried over from an eslint-disable comment
+  const setChromatic = value => (chromatic[1] = value);
   if (!isMinor) {
     switch (numberOfSections) {
       case 3:
@@ -26,7 +26,7 @@ const _adjustDisabled = (isMinor, numberOfSections, chromatic, syncopation, endW
     }
   } else {
     switch (numberOfSections) {
-      case 3:     
+      case 3:
         setChromatic(false);
         break;
       default:
@@ -42,33 +42,39 @@ const getVoices = parallelismUpOptions => {
   const isMinor = options.modelKey.includes('m');
   let voices;
   if (options.addProps.syncopation[0]) {
-    voices = !isMinor 
+    voices = !isMinor
       ? [
-        ['=G42', '=G42', '=F42', '=B42', '=B42', '=B42', '=A42', '=D52', '=D52', '=D52'],
-        ['=E42', '=A42', '=A42', '=A42', '=G42', '=C52', '=C52', '=C52', '=B42', '=E52'],
-        ['=C32', '=F32', '=F32', '=E32', '=E32', '=A32', '=A32', '=G32', '=G32', '=C42']
-      ]
+          ['=G42', '=G42', '=F42', '=B42', '=B42', '=B42', '=A42', '=D52', '=D52', '=D52'],
+          ['=E42', '=A42', '=A42', '=A42', '=G42', '=C52', '=C52', '=C52', '=B42', '=E52'],
+          ['=C32', '=F32', '=F32', '=E32', '=E32', '=A32', '=A32', '=G32', '=G32', '=C42']
+        ]
       : [
-        ['=E42', '=E42', '=D42', '=G42', '=G42', '=G42', '=F42', '=B42', '=B42', '=B42'],
-        ['=C42', '=F42', '=F42', '=F42', '=E42', '=A42', '=A42', '=A42', '=G42', '=C52'],
-        ['=A22', '=D32', '=D32', '=C32', '=C32', '=F32', '=F32', '=E32', '=E32', '=A32']
-      ];
+          ['=E42', '=E42', '=D42', '=G42', '=G42', '=G42', '=F42', '=B42', '=B42', '=B42'],
+          ['=C42', '=F42', '=F42', '=F42', '=E42', '=A42', '=A42', '=A42', '=G42', '=C52'],
+          ['=A22', '=D32', '=D32', '=C32', '=C32', '=F32', '=F32', '=E32', '=E32', '=A32']
+        ];
   } else {
-    voices = !isMinor 
+    voices = !isMinor
       ? [
-        ['=G42', '=A42', '=B42', '=C52', '=D52', '=E52'],
-        ['=E42', '=F42', '=G42', '=A42', '=B42', '=C52'],
-        ['=C32', '=F32', '=E32', '=A32', '=G32', '=C42']
-      ]
+          ['=G42', '=A42', '=B42', '=C52', '=D52', '=E52'],
+          ['=E42', '=F42', '=G42', '=A42', '=B42', '=C52'],
+          ['=C32', '=F32', '=E32', '=A32', '=G32', '=C42']
+        ]
       : [
-        ['=E42', '=F42', '=G42', '=A42', '=B42', '=C52'],
-        ['=C42', '=D42', '=E42', '=F42', '=G42', '=A42'],
-        ['=A22', '=D32', '=C32', '=F32', '=E32', '=A32']
-      ];
+          ['=E42', '=F42', '=G42', '=A42', '=B42', '=C52'],
+          ['=C42', '=D42', '=E42', '=F42', '=G42', '=A42'],
+          ['=A22', '=D32', '=C32', '=F32', '=E32', '=A32']
+        ];
   }
 
-  const numberOfSections =  options.addProps.numberOfSections[0];
-  _adjustDisabled(isMinor, numberOfSections, options.addProps.chromatic, options.addProps.syncopation, options.addProps.endWithoutSuspension);
+  const numberOfSections = options.addProps.numberOfSections[0];
+  _adjustDisabled(
+    isMinor,
+    numberOfSections,
+    options.addProps.chromatic,
+    options.addProps.syncopation,
+    options.addProps.endWithoutSuspension
+  );
 
   if (options.addProps.chromatic[0] && !options.addProps.syncopation[0]) {
     const indexShift = isMinor ? 2 : 0;
@@ -81,7 +87,7 @@ const getVoices = parallelismUpOptions => {
   }
   if (numberOfSections !== 3) {
     if (options.addProps.syncopation[0]) {
-      voices = voices.map(arr => arr.slice(0, (numberOfSections * 4) - 2));
+      voices = voices.map(arr => arr.slice(0, numberOfSections * 4 - 2));
     } else {
       voices = voices.map(arr => arr.slice(0, numberOfSections * 2));
     }

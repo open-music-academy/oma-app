@@ -97,7 +97,7 @@ function MatchingCardsDisplay({ content }) {
       elementsToRender.push(<div key="emptyTile" />);
     }
 
-    elementsToRender.push((
+    elementsToRender.push(
       <FlipCard
         key={tile.key}
         flipped={isFlipped || wasMatched}
@@ -111,27 +111,25 @@ function MatchingCardsDisplay({ content }) {
             playMedia={playingTileKey === tile.key}
             canTogglePlayMedia
             onTogglePlayMedia={event => handleTogglePlayMediaInTile(event, tile.key)}
-            />
+          />
         }
         onClick={() => handleTileClick(tile)}
-        />
-    ));
+      />
+    );
 
     return elementsToRender;
   };
 
   return (
     <div className="MatchingCardsDisplay">
-      <div className={gridClasses}>
-        {tiles.map(renderTile)}
-      </div>
+      <div className={gridClasses}>{tiles.map(renderTile)}</div>
       <Tooltip title={t('common:reset')}>
         <Button
           shape="circle"
           icon={<UndoOutlined />}
           onClick={handleResetClick}
           className="MatchingCardsDisplay-resetButton"
-          />
+        />
       </Tooltip>
     </div>
   );

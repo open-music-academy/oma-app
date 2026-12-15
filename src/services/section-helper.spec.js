@@ -28,7 +28,6 @@ const createAncestorSection = () => ({
 });
 
 describe('section-helper', () => {
-
   describe('createSectionRevision', () => {
     let section = null;
     let ancestorSection = null;
@@ -43,9 +42,7 @@ describe('section-helper', () => {
     });
 
     describe('when it is not a restore operation', () => {
-
       describe('and there is no ancestor section', () => {
-
         describe('and the new section has no content', () => {
           beforeEach(() => {
             section = {
@@ -72,7 +69,6 @@ describe('section-helper', () => {
             expect(result.content).toEqual(section.content);
           });
         });
-
       });
 
       describe('and there is an ancestor section that has no content', () => {
@@ -114,7 +110,6 @@ describe('section-helper', () => {
             expect(() => createSectionRevision({ section, ancestorSection, isRestoreOperation })).toThrow();
           });
         });
-
       });
 
       describe('and there is an ancestor section that has content', () => {
@@ -173,9 +168,7 @@ describe('section-helper', () => {
             expect(result.content).toStrictEqual(section.content);
           });
         });
-
       });
-
     });
 
     describe('when it is a restore operation', () => {
@@ -184,9 +177,7 @@ describe('section-helper', () => {
       });
 
       describe('and there is no ancestor section', () => {
-
         describe('and the new section has no content', () => {
-
           describe('and the new section has no deletion information', () => {
             beforeEach(() => {
               section = {
@@ -217,7 +208,6 @@ describe('section-helper', () => {
               expect(result.content).toBeNull();
             });
           });
-
         });
 
         describe('and the new section has content', () => {
@@ -234,7 +224,6 @@ describe('section-helper', () => {
             expect(result.content).toEqual(section.content);
           });
         });
-
       });
 
       describe('and there is an ancestor section that has no content', () => {
@@ -249,7 +238,6 @@ describe('section-helper', () => {
         });
 
         describe('and the new section has no content', () => {
-
           describe('and the new section has no deletion information', () => {
             beforeEach(() => {
               section = {
@@ -312,7 +300,6 @@ describe('section-helper', () => {
               expect(result.deletedBecause).toBe(section.deletedBecause);
             });
           });
-
         });
 
         describe('and the new section has content', () => {
@@ -332,7 +319,6 @@ describe('section-helper', () => {
             expect(result.content).toStrictEqual(section.content);
           });
         });
-
       });
 
       describe('and there is an ancestor section that has content', () => {
@@ -391,11 +377,7 @@ describe('section-helper', () => {
             expect(result.content).toStrictEqual(section.content);
           });
         });
-
       });
-
     });
-
   });
-
 });

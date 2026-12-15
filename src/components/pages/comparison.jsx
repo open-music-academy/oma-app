@@ -16,7 +16,10 @@ import React, { Fragment, useEffect, useMemo, useState } from 'react';
 import { documentRevisionShape } from '../../ui/default-prop-types.js';
 import { getVersionedDocumentRevisions } from '../../utils/document-utils.js';
 import { ensurePluginComponentAreLoadedForSections } from '../../utils/plugin-utils.js';
-import { createDocumentRevisionComparison, SECTION_CHANGE_TYPE } from '../../utils/document-revision-comparison-utils.js';
+import {
+  createDocumentRevisionComparison,
+  SECTION_CHANGE_TYPE
+} from '../../utils/document-revision-comparison-utils.js';
 
 const { Option } = Select;
 
@@ -66,7 +69,9 @@ const resetSectionInInput = (input, sectionComparisonKey) => {
 
 const createEmptyDocumentInput = comparison => {
   return {
-    sections: Object.fromEntries(comparison.sections.map(sectionComparison => [sectionComparison.key, { data: null, files: [], comments: [] }])),
+    sections: Object.fromEntries(
+      comparison.sections.map(sectionComparison => [sectionComparison.key, { data: null, files: [], comments: [] }])
+    ),
     pendingFileMap: {}
   };
 };
@@ -100,8 +105,14 @@ function Comparison({ initialState }) {
     setComparison(newComparison);
     setPendingOldInput(createEmptyDocumentInput(newComparison));
     setPendingNewInput(createEmptyDocumentInput(newComparison));
-    setDisplayModesByMappedRevisionKey(newComparison.sections.reduce((accu, { key }) => ({ ...accu, [key]: DISPLAY_MODE.text }), {}));
-    history.replaceState(null, '', routes.getDocumentRevisionComparisonUrl({ documentId, oldId: oldRevisionId, newId: newRevisionId }));
+    setDisplayModesByMappedRevisionKey(
+      newComparison.sections.reduce((accu, { key }) => ({ ...accu, [key]: DISPLAY_MODE.text }), {})
+    );
+    history.replaceState(
+      null,
+      '',
+      routes.getDocumentRevisionComparisonUrl({ documentId, oldId: oldRevisionId, newId: newRevisionId })
+    );
   }, [pluginRegistry, revisions, oldRevisionId, newRevisionId]);
 
   const handleSectionDisplayModeChange = (sectionComparisonKey, newDisplayMode) => {
@@ -126,40 +137,24 @@ function Comparison({ initialState }) {
 
   const renderSelectOption = revision => (
     <span className="ComparisonPage-selectItemHeader">
-      <div>
-        {revision.versionText}
-      </div>
-      <div className="ComparisonPage-selectItemHeaderSubtext">
-        {formatDate(revision.createdOn)}
-      </div>
+      <div>{revision.versionText}</div>
+      <div className="ComparisonPage-selectItemHeaderSubtext">{formatDate(revision.createdOn)}</div>
     </span>
   );
 
   const renderPanelToolbarAction = action => (
     <Tooltip key={action.key} title={action.tooltip} placement="topRight">
-      <Button
-        type="text"
-        size="small"
-        icon={action.icon}
-        className="u-action-button"
-        onClick={action.handleAction}
-        />
+      <Button type="text" size="small" icon={action.icon} className="u-action-button" onClick={action.handleAction} />
     </Tooltip>
   );
 
   const renderPanel = ({ id, info, actions, content }) => (
     <section key={id} id={id} className="ComparisonPage-panel">
       <div className="ComparisonPage-panelToolbar">
-        <div className="ComparisonPage-panelToolbarInfo">
-          {info}
-        </div>
-        <div className="ComparisonPage-panelToolbarButtons">
-          {actions.map(renderPanelToolbarAction)}
-        </div>
+        <div className="ComparisonPage-panelToolbarInfo">{info}</div>
+        <div className="ComparisonPage-panelToolbarButtons">{actions.map(renderPanelToolbarAction)}</div>
       </div>
-      <div className="ComparisonPage-panelToolbarContent">
-        {content}
-      </div>
+      <div className="ComparisonPage-panelToolbarContent">{content}</div>
     </section>
   );
 
@@ -192,16 +187,12 @@ function Comparison({ initialState }) {
         onPendingSectionDiscard={NOOP}
         onSectionCopyToClipboard={NOOP}
         onSectionInputChange={newData => handleSectionInputChange(sectionComparisonKey, target, newData)}
-        />
+      />
     );
   };
 
   const renderSectionMissingInfo = () => {
-    return (
-      <div className="ComparisonPage-sectionMissingInfo">
-        {t('nonExistentSection')}
-      </div>
-    );
+    return <div className="ComparisonPage-sectionMissingInfo">{t('nonExistentSection')}</div>;
   };
 
   const renderSectionMovementInfo = sectionComparison => {
@@ -217,7 +208,7 @@ function Comparison({ initialState }) {
           i18nKey="sectionMovementInfo"
           values={{ placement: sectionComparison.changeType }}
           components={[<a key="link" onClick={handleFollowSectionMovementClick} />]}
-          />
+        />
       </div>
     );
   };
@@ -235,7 +226,7 @@ function Comparison({ initialState }) {
             t={t}
             i18nKey="sectionMovementInfoBack"
             components={[<a key="link" onClick={handleFollowSectionMovementBackClick} />]}
-            />
+          />
         </div>
       );
     }
@@ -254,12 +245,16 @@ function Comparison({ initialState }) {
   };
 
   const renderSectionComparison = sectionComparison => {
-    if (sectionComparison.changeType === SECTION_CHANGE_TYPE.movedDown || sectionComparison.changeType === SECTION_CHANGE_TYPE.movedUp) {
+    if (
+      sectionComparison.changeType === SECTION_CHANGE_TYPE.movedDown
+      || sectionComparison.changeType === SECTION_CHANGE_TYPE.movedUp
+    ) {
       return renderSectionMovementInfo(sectionComparison);
     }
 
     const displayMode = displayModesByMappedRevisionKey[sectionComparison.key];
-    const panelInfo = sectionComparison.plugin?.info.getDisplayName(t) || `${t('common:unknown')} (${sectionComparison.sectionType})`;
+    const panelInfo =
+      sectionComparison.plugin?.info.getDisplayName(t) || `${t('common:unknown')} (${sectionComparison.sectionType})`;
     const panelActions = [
       {
         key: 'textDisplay',
@@ -277,7 +272,9 @@ function Comparison({ initialState }) {
       }
     ].filter(action => action.isVisible);
 
-    const isAddOrRemove = sectionComparison.changeType === SECTION_CHANGE_TYPE.added || sectionComparison.changeType === SECTION_CHANGE_TYPE.removed;
+    const isAddOrRemove =
+      sectionComparison.changeType === SECTION_CHANGE_TYPE.added
+      || sectionComparison.changeType === SECTION_CHANGE_TYPE.removed;
 
     const comparisonClasses = classNames({
       'ComparisonPage-sectionComparison': true,
@@ -299,8 +296,10 @@ function Comparison({ initialState }) {
           {displayMode === DISPLAY_MODE.preview && (
             <Fragment>
               {sectionComparison.changeType === SECTION_CHANGE_TYPE.added && renderSectionMissingInfo()}
-              {sectionComparison.changeType !== SECTION_CHANGE_TYPE.added && renderSectionPreview(sectionComparison.oldSection, sectionComparison.key, TARGET.old)}
-              {sectionComparison.changeType !== SECTION_CHANGE_TYPE.removed && renderSectionPreview(sectionComparison.newSection, sectionComparison.key, TARGET.new)}
+              {sectionComparison.changeType !== SECTION_CHANGE_TYPE.added
+                && renderSectionPreview(sectionComparison.oldSection, sectionComparison.key, TARGET.old)}
+              {sectionComparison.changeType !== SECTION_CHANGE_TYPE.removed
+                && renderSectionPreview(sectionComparison.newSection, sectionComparison.key, TARGET.new)}
               {sectionComparison.changeType === SECTION_CHANGE_TYPE.removed && renderSectionMissingInfo()}
             </Fragment>
           )}
@@ -346,7 +345,6 @@ Comparison.propTypes = {
   initialState: PropTypes.shape({
     revisions: PropTypes.arrayOf(documentRevisionShape).isRequired
   }).isRequired
-
 };
 
 Comparison.clientPreloader = ComparisonPreloader;

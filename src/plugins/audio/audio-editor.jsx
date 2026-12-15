@@ -57,19 +57,16 @@ function AudioEditor({ content, onContentChanged }) {
         <FormItem label={t('common:copyrightNotice')} {...FORM_ITEM_LAYOUT}>
           <CopyrightNoticeEditor value={copyrightNotice} sourceUrl={sourceUrl} onChange={handleCopyrightNoticeChange} />
         </FormItem>
-        <FormItem label={t('common:initialVolume')} {...FORM_ITEM_LAYOUT} >
+        <FormItem label={t('common:initialVolume')} {...FORM_ITEM_LAYOUT}>
           <MediaVolumeSlider
             value={initialVolume}
             useValueLabel
             useButton={false}
             showIOSWarning
             onChange={handleInitialVolumeChange}
-            />
+          />
         </FormItem>
-        <FormItem
-          label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
           <ObjectWidthSlider value={width} onChange={handleWidthChanged} />
         </FormItem>
       </Form>

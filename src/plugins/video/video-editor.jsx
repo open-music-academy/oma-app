@@ -67,9 +67,15 @@ function VideoEditor({ content, onContentChanged }) {
           </div>
         </FormItem>
         <FormItem label={t('common:aspectRatio')} {...FORM_ITEM_LAYOUT}>
-          <RadioGroup defaultValue={MEDIA_ASPECT_RATIO.sixteenToNine} value={aspectRatio} onChange={handleAspectRatioChange}>
+          <RadioGroup
+            defaultValue={MEDIA_ASPECT_RATIO.sixteenToNine}
+            value={aspectRatio}
+            onChange={handleAspectRatioChange}
+          >
             {Object.values(MEDIA_ASPECT_RATIO).map(ratio => (
-              <RadioButton key={ratio} value={ratio}>{ratio}</RadioButton>
+              <RadioButton key={ratio} value={ratio}>
+                {ratio}
+              </RadioButton>
             ))}
           </RadioGroup>
         </FormItem>
@@ -78,25 +84,22 @@ function VideoEditor({ content, onContentChanged }) {
             value={posterImage.sourceUrl}
             onChange={handlePosterImageSourceUrlChange}
             allowedSourceTypes={ensureIsExcluded(Object.values(SOURCE_TYPE), SOURCE_TYPE.youtube)}
-            />
+          />
         </FormItem>
         <FormItem label={t('common:copyrightNotice')} {...FORM_ITEM_LAYOUT}>
           <CopyrightNoticeEditor value={copyrightNotice} sourceUrl={sourceUrl} onChange={handleCopyrightNoticeChange} />
         </FormItem>
-        <FormItem
-          label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </FormItem>
-        <FormItem label={t('common:initialVolume')} {...FORM_ITEM_LAYOUT} >
+        <FormItem label={t('common:initialVolume')} {...FORM_ITEM_LAYOUT}>
           <MediaVolumeSlider
             value={initialVolume}
             useValueLabel
             useButton={false}
             showIOSWarning
             onChange={handleInitialVolumeChange}
-            />
+          />
         </FormItem>
       </Form>
     </div>

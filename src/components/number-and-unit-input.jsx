@@ -15,17 +15,8 @@ function NumberAndUnitInput({ value, unitOptions, className, numberFieldProps, u
 
   return (
     <span className={className}>
-      <InputNumber
-        {...numberFieldProps}
-        value={number}
-        onChange={onNumberChange}
-        />
-      <Select
-        {...unitFieldProps}
-        value={unit}
-        onChange={onUnitChange}
-        options={unitOptions}
-        />
+      <InputNumber {...numberFieldProps} value={number} onChange={onNumberChange} />
+      <Select {...unitFieldProps} value={unit} onChange={onUnitChange} options={unitOptions} />
     </span>
   );
 }
@@ -35,10 +26,12 @@ NumberAndUnitInput.propTypes = {
   numberFieldProps: PropTypes.object,
   onChange: PropTypes.func,
   unitFieldProps: PropTypes.object,
-  unitOptions: PropTypes.arrayOf(PropTypes.shape({
-    value: PropTypes.string.isRequired,
-    label: PropTypes.string.isRequired
-  })).isRequired,
+  unitOptions: PropTypes.arrayOf(
+    PropTypes.shape({
+      value: PropTypes.string.isRequired,
+      label: PropTypes.string.isRequired
+    })
+  ).isRequired,
   value: PropTypes.shape({
     number: PropTypes.number.isRequired,
     unit: PropTypes.string.isRequired

@@ -26,7 +26,12 @@ import { consolidateCdnResourcesForSaving } from '../utils/cdn-resource-utils.js
 import { ensureIsExcluded, getSymmetricalDifference } from '../utils/array-utils.js';
 import DocumentInputMediaItemStore from '../stores/document-input-media-item-store.js';
 import { isRoomOwner, isRoomOwnerOrInvitedCollaborator, isRoomOwnerOrInvitedMember } from '../utils/room-utils.js';
-import { createUniqueStorageFileName, getDocumentInputMediaPath, getPrivateStorageOverview, getRoomMediaRoomPath } from '../utils/storage-utils.js';
+import {
+  createUniqueStorageFileName,
+  getDocumentInputMediaPath,
+  getPrivateStorageOverview,
+  getRoomMediaRoomPath
+} from '../utils/storage-utils.js';
 import {
   CDN_URL_PREFIX,
   DEFAULT_CONTENT_TYPE,
@@ -145,16 +150,13 @@ export default class RoomService {
   }
 
   async updateRoomMetadata(roomId, { name, slug, isCollaborative, shortDescription }) {
-    await this.roomStore.updateRoomMetadata(
-      roomId,
-      {
-        name: name.trim(),
-        slug: (slug || '').trim(),
-        isCollaborative,
-        shortDescription: (shortDescription || '').trim(),
-        updatedOn: new Date()
-      }
-    );
+    await this.roomStore.updateRoomMetadata(roomId, {
+      name: name.trim(),
+      slug: (slug || '').trim(),
+      isCollaborative,
+      shortDescription: (shortDescription || '').trim(),
+      updatedOn: new Date()
+    });
     const updatedRoom = await this.roomStore.getRoomById(roomId);
 
     return updatedRoom;
@@ -162,14 +164,11 @@ export default class RoomService {
 
   async updateRoomContent(roomId, { overview }) {
     const trimmedOverview = (overview || '').trim();
-    await this.roomStore.updateRoomContent(
-      roomId,
-      {
-        overview: trimmedOverview,
-        cdnResources: this._extractCdnResources({ overview: trimmedOverview }),
-        updatedOn: new Date()
-      }
-    );
+    await this.roomStore.updateRoomContent(roomId, {
+      overview: trimmedOverview,
+      cdnResources: this._extractCdnResources({ overview: trimmedOverview }),
+      updatedOn: new Date()
+    });
     const updatedRoom = await this.roomStore.getRoomById(roomId);
 
     return updatedRoom;
@@ -261,7 +260,9 @@ export default class RoomService {
       throw new Forbidden(`User is not authorized to access media for room '${roomId}'`);
     }
 
-    const roomOwner = isRoomOwner({ room, userId: user._id }) ? user : await this.userStore.findActiveUserById(room.ownedBy);
+    const roomOwner = isRoomOwner({ room, userId: user._id })
+      ? user
+      : await this.userStore.findActiveUserById(room.ownedBy);
     const allRoomMediaOverview = await this.getAllRoomMediaOverview({ user: roomOwner });
 
     return {
@@ -304,7 +305,9 @@ export default class RoomService {
 
       lock = await this.lockStore.takeUserLock(room.ownedBy);
 
-      const roomOwner = isRoomOwner({ room, userId: user._id }) ? user : await this.userStore.findActiveUserById(room.ownedBy);
+      const roomOwner = isRoomOwner({ room, userId: user._id })
+        ? user
+        : await this.userStore.findActiveUserById(room.ownedBy);
       if (!roomOwner.storage.planId) {
         throw new BadRequest('Cannot upload to room-media storage without a storage plan');
       }
@@ -312,7 +315,9 @@ export default class RoomService {
       const storagePlan = await this.storagePlanStore.getStoragePlanById(roomOwner.storage.planId);
       const availableBytes = storagePlan.maxBytes - roomOwner.storage.usedBytes;
       if (availableBytes < file.size) {
-        throw new BadRequest(`Not enough storage space: available ${prettyBytes(availableBytes)}, required ${prettyBytes(file.size)}`);
+        throw new BadRequest(
+          `Not enough storage space: available ${prettyBytes(availableBytes)}, required ${prettyBytes(file.size)}`
+        );
       }
 
       const parentPath = getRoomMediaRoomPath(roomId);
@@ -330,7 +335,10 @@ export default class RoomService {
       }
 
       const singleRoomMediaOverview = await this.getSingleRoomMediaOverview({ user: roomOwner, roomId });
-      const updatedUser = await this.userStore.updateUserUsedBytes({ userId: roomOwner._id, usedBytes: singleRoomMediaOverview.usedBytes });
+      const updatedUser = await this.userStore.updateUserUsedBytes({
+        userId: roomOwner._id,
+        usedBytes: singleRoomMediaOverview.usedBytes
+      });
 
       Object.assign(roomOwner, updatedUser);
 
@@ -362,7 +370,10 @@ export default class RoomService {
       await this.roomMediaItemStore.deleteRoomMediaItem(roomMediaItemId);
 
       const singleRoomMediaOverview = await this.getSingleRoomMediaOverview({ user, roomId });
-      const updatedUser = await this.userStore.updateUserUsedBytes({ userId: user._id, usedBytes: singleRoomMediaOverview.usedBytes });
+      const updatedUser = await this.userStore.updateUserUsedBytes({
+        userId: user._id,
+        usedBytes: singleRoomMediaOverview.usedBytes
+      });
 
       Object.assign(user, updatedUser);
 
@@ -395,24 +406,26 @@ export default class RoomService {
       throw new BadRequest('Invited user is the same as room owner');
     }
 
-    const invitations = await Promise.all(lowerCasedEmails.map(async email => {
-      let invitation = await this.roomInvitationStore.getRoomInvitationByRoomIdAndEmail({ roomId, email });
-      if (!invitation) {
-        invitation = {
-          _id: uniqueId.create(),
-          token: uniqueId.create(),
-          roomId,
-          email
-        };
-      }
+    const invitations = await Promise.all(
+      lowerCasedEmails.map(async email => {
+        let invitation = await this.roomInvitationStore.getRoomInvitationByRoomIdAndEmail({ roomId, email });
+        if (!invitation) {
+          invitation = {
+            _id: uniqueId.create(),
+            token: uniqueId.create(),
+            roomId,
+            email
+          };
+        }
 
-      invitation.sentOn = now;
-      invitation.expiresOn = moment(now).add(PENDING_ROOM_INVITATION_EXPIRATION_IN_DAYS, 'days').toDate();
+        invitation.sentOn = now;
+        invitation.expiresOn = moment(now).add(PENDING_ROOM_INVITATION_EXPIRATION_IN_DAYS, 'days').toDate();
 
-      logger.info(`Creating or updating room invitation with ID ${invitation._id}`);
-      await this.roomInvitationStore.saveRoomInvitation(invitation);
-      return invitation;
-    }));
+        logger.info(`Creating or updating room invitation with ID ${invitation._id}`);
+        await this.roomInvitationStore.saveRoomInvitation(invitation);
+        return invitation;
+      })
+    );
 
     return { room, ownerUser, invitations };
   }
@@ -439,7 +452,9 @@ export default class RoomService {
 
     if (invitation.email !== user.email) {
       response.invalidInvitationReason = INVALID_ROOM_INVITATION_REASON.differenUser;
-      logger.debug(`Invitation ${invitation._id} was sent to email '${invitation?.email}' but accessed by user with email '${user.email}'`);
+      logger.debug(
+        `Invitation ${invitation._id} was sent to email '${invitation?.email}' but accessed by user with email '${user.email}'`
+      );
       return response;
     }
 
@@ -508,7 +523,10 @@ export default class RoomService {
 
     await this.transactionRunner.run(async session => {
       await this.roomStore.updateRoomMessages(room._id, messages, { session });
-      await this.eventStore.recordRoomMessageCreatedEvent({ userId: room.ownedBy, roomId: room._id, roomMessageKey: newMessage.key }, { session });
+      await this.eventStore.recordRoomMessageCreatedEvent(
+        { userId: room.ownedBy, roomId: room._id, roomMessageKey: newMessage.key },
+        { session }
+      );
     });
 
     const updatedRoom = await this.roomStore.getRoomById(room._id);
@@ -532,7 +550,9 @@ export default class RoomService {
     const remainingMembers = ensureIsExcluded(room.members, member);
 
     const userDocumentInputs = await this.documentInputStore.getAllDocumentInputsCreatedByUser(memberUserId);
-    const documentInputsToDelete = userDocumentInputs.filter(documentInput => room.documents.includes(documentInput.documentId));
+    const documentInputsToDelete = userDocumentInputs.filter(documentInput =>
+      room.documents.includes(documentInput.documentId)
+    );
     const documentInputIdsToDelete = documentInputsToDelete.map(documentInput => documentInput._id);
 
     await this.roomStore.updateRoomMembers(room._id, remainingMembers);
@@ -540,7 +560,9 @@ export default class RoomService {
     await this.documentInputMediaItemStore.deleteDocumentInputMediaItemsByDocumentInputIds(documentInputIdsToDelete);
 
     for (const documentInputId of documentInputsToDelete) {
-      await this.cdn.deleteDirectory({ directoryPath: getDocumentInputMediaPath({ roomId: room._id, documentInputId }) });
+      await this.cdn.deleteDirectory({
+        directoryPath: getDocumentInputMediaPath({ roomId: room._id, documentInputId })
+      });
     }
 
     const updatedRoom = await this.roomStore.getRoomById(room._id);

@@ -14,17 +14,39 @@ import { BATCH_TYPE, CDN_RESOURCES_CONSOLIDATION_TYPE, TASK_TYPE } from '../doma
 const { BadRequest, NotFound } = httpErrors;
 
 const mapBatchTypeToTaskType = batchType => {
-  return {
-    [BATCH_TYPE.documentRegeneration]: TASK_TYPE.documentRegeneration,
-    [BATCH_TYPE.documentValidation]: TASK_TYPE.documentValidation,
-    [BATCH_TYPE.cdnResourcesConsolidation]: TASK_TYPE.cdnResourcesConsolidation
-  }[batchType] || null;
+  return (
+    {
+      [BATCH_TYPE.documentRegeneration]: TASK_TYPE.documentRegeneration,
+      [BATCH_TYPE.documentValidation]: TASK_TYPE.documentValidation,
+      [BATCH_TYPE.cdnResourcesConsolidation]: TASK_TYPE.cdnResourcesConsolidation
+    }[batchType] || null
+  );
 };
 
 class BatchService {
-  static dependencies = [TransactionRunner, BatchStore, TaskStore, LockStore, DocumentStore, DocumentCategoryStore, RoomStore, UserStore, SettingStore];
+  static dependencies = [
+    TransactionRunner,
+    BatchStore,
+    TaskStore,
+    LockStore,
+    DocumentStore,
+    DocumentCategoryStore,
+    RoomStore,
+    UserStore,
+    SettingStore
+  ];
 
-  constructor(transactionRunner, batchStore, taskStore, lockStore, documentStore, documentCategoryStore, roomStore, userStore, settingStore) {
+  constructor(
+    transactionRunner,
+    batchStore,
+    taskStore,
+    lockStore,
+    documentStore,
+    documentCategoryStore,
+    roomStore,
+    userStore,
+    settingStore
+  ) {
     this.transactionRunner = transactionRunner;
     this.batchStore = batchStore;
     this.taskStore = taskStore;
@@ -96,7 +118,10 @@ class BatchService {
             return allDocumentIds.map(entityId => ({ type: CDN_RESOURCES_CONSOLIDATION_TYPE.document, entityId }));
           }),
           this.documentCategoryStore.getAllDocumentCategoryIds().then(allDocumentCategoryIds => {
-            return allDocumentCategoryIds.map(entityId => ({ type: CDN_RESOURCES_CONSOLIDATION_TYPE.documentCategory, entityId }));
+            return allDocumentCategoryIds.map(entityId => ({
+              type: CDN_RESOURCES_CONSOLIDATION_TYPE.documentCategory,
+              entityId
+            }));
           }),
           this.roomStore.getAllRoomIds().then(allRoomIds => {
             return allRoomIds.map(entityId => ({ type: CDN_RESOURCES_CONSOLIDATION_TYPE.room, entityId }));
@@ -120,15 +145,18 @@ class BatchService {
 
     const countGroups = await this.taskStore.countTasksWithBatchIdGroupedByProcessedStatus(batch._id);
 
-    const stats = countGroups.reduce((accumulator, current) => {
-      accumulator.totalCount += current.count;
-      const isProcessedGroup = current._id === true;
+    const stats = countGroups.reduce(
+      (accumulator, current) => {
+        accumulator.totalCount += current.count;
+        const isProcessedGroup = current._id === true;
 
-      if (isProcessedGroup) {
-        accumulator.processedCount += current.count;
-      }
-      return accumulator;
-    }, { totalCount: 0, processedCount: 0 });
+        if (isProcessedGroup) {
+          accumulator.processedCount += current.count;
+        }
+        return accumulator;
+      },
+      { totalCount: 0, processedCount: 0 }
+    );
 
     return stats.totalCount === 0 ? 1 : stats.processedCount / stats.totalCount;
   }
@@ -136,13 +164,15 @@ class BatchService {
   async getBatchesWithProgress(batchType) {
     const batches = await this.batchStore.getBatchesByType(batchType);
 
-    return Promise.all(batches.map(async batch => {
-      const progress = await this._getProgressForBatch(batch);
-      return {
-        ...batch,
-        progress
-      };
-    }));
+    return Promise.all(
+      batches.map(async batch => {
+        const progress = await this._getProgressForBatch(batch);
+        return {
+          ...batch,
+          progress
+        };
+      })
+    );
   }
 
   async getBatchDetails(id) {

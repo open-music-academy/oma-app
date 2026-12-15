@@ -106,11 +106,12 @@ class PluginRegistry {
   }
 
   ensureAllComponentsAreLoaded() {
-    return Promise.all([...this.pluginMap.values()]
-      .flatMap(plugin => [
+    return Promise.all(
+      [...this.pluginMap.values()].flatMap(plugin => [
         plugin.ensureDisplayComponentIsLoaded(),
         plugin.ensureEditorComponentIsLoaded()
-      ]));
+      ])
+    );
   }
 
   getRegisteredPlugin(pluginName) {

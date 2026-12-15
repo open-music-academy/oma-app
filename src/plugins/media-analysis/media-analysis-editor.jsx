@@ -46,7 +46,9 @@ function MediaAnalysisEditor({ content, onContentChanged }) {
 
   const { sourceUrl, playbackRange, chapters, showVideo, aspectRatio, posterImage, initialVolume } = content;
 
-  const [mediaDuration] = useMediaDurations([getAccessibleUrl({ url: sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl })]);
+  const [mediaDuration] = useMediaDurations([
+    getAccessibleUrl({ url: sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl })
+  ]);
   const sourceDuration = mediaDuration.duration;
   const canRenderMediaPlayer = !!sourceUrl;
 
@@ -63,21 +65,15 @@ function MediaAnalysisEditor({ content, onContentChanged }) {
     [chapters, selectedChapterIndex, playbackDuration]
   );
 
-  const selectedChapterLowerTimecodeLimit = useMemo(
-    () => {
-      const previousChapter = chapters[selectedChapterIndex - 1];
-      return previousChapter ? previousChapter.startPosition * playbackDuration : 0;
-    },
-    [chapters, selectedChapterIndex, playbackDuration]
-  );
+  const selectedChapterLowerTimecodeLimit = useMemo(() => {
+    const previousChapter = chapters[selectedChapterIndex - 1];
+    return previousChapter ? previousChapter.startPosition * playbackDuration : 0;
+  }, [chapters, selectedChapterIndex, playbackDuration]);
 
-  const selectedChapterUpperTimecodeLimit = useMemo(
-    () => {
-      const nextChapter = chapters[selectedChapterIndex + 1];
-      return nextChapter ? nextChapter.startPosition * playbackDuration : playbackDuration;
-    },
-    [chapters, selectedChapterIndex, playbackDuration]
-  );
+  const selectedChapterUpperTimecodeLimit = useMemo(() => {
+    const nextChapter = chapters[selectedChapterIndex + 1];
+    return nextChapter ? nextChapter.startPosition * playbackDuration : playbackDuration;
+  }, [chapters, selectedChapterIndex, playbackDuration]);
 
   useEffect(() => {
     const nextChapterStartPosition = chapters[selectedChapterIndex + 1]?.startPosition || 1;
@@ -178,7 +174,10 @@ function MediaAnalysisEditor({ content, onContentChanged }) {
 
   const handleChapterStartTimecodeChange = newStartTime => {
     const newChapters = cloneDeep(chapters);
-    newChapters[selectedChapterIndex] = { ...newChapters[selectedChapterIndex], startPosition: newStartTime / playbackDuration };
+    newChapters[selectedChapterIndex] = {
+      ...newChapters[selectedChapterIndex],
+      startPosition: newStartTime / playbackDuration
+    };
     changeContent({ chapters: newChapters });
   };
 
@@ -218,13 +217,8 @@ function MediaAnalysisEditor({ content, onContentChanged }) {
   return (
     <div className="MediaAnalysisEditor">
       <Form layout="horizontal" labelAlign="left">
-
         <ItemPanel collapsed header={t('common:track')}>
-          <TrackEditor
-            content={content}
-            useName={false}
-            onContentChange={handeTrackContentChange}
-            />
+          <TrackEditor content={content} useName={false} onContentChange={handeTrackContentChange} />
         </ItemPanel>
 
         <ItemPanel header={t('common:player')}>
@@ -236,7 +230,7 @@ function MediaAnalysisEditor({ content, onContentChanged }) {
             content={content}
             disableVideo={disableVideo}
             onContentChange={handlePlayerSettingsContentChange}
-            />
+          />
         </ItemPanel>
 
         <div {...csvImportDropzone.getRootProps({ className: segmentsDropzoneClasses })}>
@@ -247,16 +241,24 @@ function MediaAnalysisEditor({ content, onContentChanged }) {
               {
                 key: 'export-as-csv',
                 title: t('exportAsCsv'),
-                icon: <div className="MediaAnalysisEditor-segmentsActionButton"><TableExportIcon /></div>
+                icon: (
+                  <div className="MediaAnalysisEditor-segmentsActionButton">
+                    <TableExportIcon />
+                  </div>
+                )
               },
               {
                 key: 'import-from-csv',
                 title: t('importFromCsv'),
-                icon: <div className="MediaAnalysisEditor-segmentsActionButton"><TableImportIcon /></div>
+                icon: (
+                  <div className="MediaAnalysisEditor-segmentsActionButton">
+                    <TableImportIcon />
+                  </div>
+                )
               }
             ]}
             onExtraActionButtonClick={handleExtraActionButtonClick}
-            >
+          >
             <div className="MediaAnalysisEditor-playerPreview">
               <div className="MediaAnalysisEditor-playerPreviewLabel">{t('common:preview')}</div>
               {!canRenderMediaPlayer && (
@@ -264,7 +266,7 @@ function MediaAnalysisEditor({ content, onContentChanged }) {
                   title={t('common:cannotPlayMediaEmptyStateTitle')}
                   subtitle={t('common:cannotPlayMediaEmptyStateSubtitle')}
                   status={EMPTY_STATE_STATUS.error}
-                  />
+                />
               )}
               {!!canRenderMediaPlayer && (
                 <MediaPlayer
@@ -280,7 +282,7 @@ function MediaAnalysisEditor({ content, onContentChanged }) {
                   screenMode={!disableVideo && showVideo ? MEDIA_SCREEN_MODE.video : MEDIA_SCREEN_MODE.none}
                   sourceUrl={getAccessibleUrl({ url: sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl })}
                   volume={initialVolume}
-                  />
+                />
               )}
             </div>
 
@@ -292,7 +294,7 @@ function MediaAnalysisEditor({ content, onContentChanged }) {
               onPartClick={handleChapterClick}
               onPartDelete={handleChapterDelete}
               onStartPositionChange={handleChapterStartPositionChange}
-              />
+            />
             {!!chapters.length && (
               <Fragment>
                 <FormItem label={t('common:startTimecode')} {...FORM_ITEM_LAYOUT}>
@@ -305,24 +307,25 @@ function MediaAnalysisEditor({ content, onContentChanged }) {
                       upperLimit={selectedChapterUpperTimecodeLimit}
                       value={selectedChapterStartTimecode}
                       onValueChange={handleChapterStartTimecodeChange}
-                      />
+                    />
                   )}
                 </FormItem>
                 <FormItem label={t('common:duration')} {...FORM_ITEM_LAYOUT}>
-                  {formatMediaPosition({ formatPercentage, position: selectedChapterFraction, duration: playbackDuration })}
+                  {formatMediaPosition({
+                    formatPercentage,
+                    position: selectedChapterFraction,
+                    duration: playbackDuration
+                  })}
                 </FormItem>
                 <FormItem label={t('common:title')} {...FORM_ITEM_LAYOUT}>
                   <Input
                     disabled={!selectedChapterFraction}
                     onChange={handleChapterTitleChange}
                     value={chapters[selectedChapterIndex].title}
-                    />
+                  />
                 </FormItem>
                 <FormItem label={t('chapterColorLabel')} {...FORM_ITEM_LAYOUT}>
-                  <ColorPicker
-                    color={chapters[selectedChapterIndex].color}
-                    onChange={handleChapterColorChange}
-                    />
+                  <ColorPicker color={chapters[selectedChapterIndex].color} onChange={handleChapterColorChange} />
                 </FormItem>
                 <FormItem label={t('chapterTextLabel')} {...FORM_ITEM_LAYOUT}>
                   <MarkdownInput
@@ -330,7 +333,7 @@ function MediaAnalysisEditor({ content, onContentChanged }) {
                     disabled={!selectedChapterFraction}
                     onChange={handleChapterTextChange}
                     value={chapters?.[selectedChapterIndex].text || ''}
-                    />
+                  />
                 </FormItem>
               </Fragment>
             )}

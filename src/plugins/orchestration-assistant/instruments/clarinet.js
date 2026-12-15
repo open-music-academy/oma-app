@@ -1,6 +1,6 @@
 import colors from '../colors.js';
 
-const clarinet = { 
+const clarinet = {
   id: 'oap-default-clarinet',
   name: 'clarinet',
   begin: 17,
@@ -69,7 +69,6 @@ Less common are small clarinets in D and E♭ (piccolo), mezzo clarinets in G, a
 - J. Brahms, Symphony No. 3, 2nd movement (B♭ clarinets)
 - P. I. Tchaikovsky, Symphony No. 5, 2nd movement (A clarinets)
 - A. Schönberg, *Pierrot Lunaire*, Op. 21, No. 9 *Gebet an Pierrot* (A clarinet)`
-
 };
 
 export default clarinet;

@@ -10,9 +10,7 @@ function MusicXmlViewerDisplay({ content }) {
   const clientConfig = useService(ClientConfig);
 
   const { sourceUrl, zoom, width, caption } = content;
-  const actualUrl = sourceUrl
-    ? getAccessibleUrl({ url: sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl })
-    : null;
+  const actualUrl = sourceUrl ? getAccessibleUrl({ url: sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl }) : null;
 
   return (
     <div className="MusicXmlViewerDisplay">

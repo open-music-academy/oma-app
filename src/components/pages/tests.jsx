@@ -1,4 +1,4 @@
-/* eslint-disable no-console */
+// biome-ignore-all lint/suspicious/noConsole: carried over from an eslint-disable comment
 
 import by from 'thenby';
 import axios from 'axios';
@@ -45,7 +45,8 @@ import DaysOfWeekSelect from '../days-of-week-select.jsx';
 const { Search, TextArea } = Input;
 
 const IMAGE_URL_JPG = 'https://cdn.openmusic.academy/media-library/Banner_hGsJz5kf2pGsXygBX8ZJ97.jpg';
-const IMAGE_URL_PNG = 'https://cdn.openmusic.academy/media-library/Bossa%20Nova%20Groovetabelle_aWvhsm8RX9hXFRrF3hk4Pu.png';
+const IMAGE_URL_PNG =
+  'https://cdn.openmusic.academy/media-library/Bossa%20Nova%20Groovetabelle_aWvhsm8RX9hXFRrF3hk4Pu.png';
 
 const createTimelinePart = (startPosition, key) => ({ key, title: `Part ${key}`, startPosition });
 
@@ -73,7 +74,7 @@ function Tests({ initialState }) {
     axios.post(postUrl).catch(error => {
       console.error(error);
     });
-    // eslint-disable-next-line no-alert
+    // biome-ignore lint/suspicious/noAlert: carried over from an eslint-disable comment
     window.alert('Started DocumentRequests creation, check your console!');
   };
 
@@ -128,7 +129,10 @@ function Tests({ initialState }) {
   const wikimediaApiClient = useService(WikimediaApiClient);
   const [wikimediaFileTypes, setWikimediaFileTypes] = useState(Object.values(WIKIMEDIA_API_FILE_TYPE));
   const handleWikimediaSearchClick = async () => {
-    const data = await wikimediaApiClient.queryMediaFiles({ searchText: wikimediaQuery, fileTypes: wikimediaFileTypes });
+    const data = await wikimediaApiClient.queryMediaFiles({
+      searchText: wikimediaQuery,
+      fileTypes: wikimediaFileTypes
+    });
     setWikimediaResult(JSON.stringify(data, null, 2));
     // For future reference: `data.continue.gsroffset` (if set) gives us the next offset to load even more results:
     const canLoadMore = Number.isFinite(data.continue?.gsroffset);
@@ -146,8 +150,14 @@ function Tests({ initialState }) {
   // MusicXmlDocument
   const mxdSources = [
     { title: '<empty>', url: '' },
-    { title: 'Bach - Praeludium in C-Dur', url: 'https://cdn.staging.openmusic.academy/media-library/johann-sebastian-bach-praeludium-in-c-dur-bwv-846-1-648QZxTSjXRPVB99ULym1Y.xml' },
-    { title: 'Beethoven - An die ferne Geliebte', url: 'https://cdn.staging.openmusic.academy/media-library/beethoven-an-die-ferne-geliebte-4hzPUSv3Xk51CcVjM8eJPc.xml' }
+    {
+      title: 'Bach - Praeludium in C-Dur',
+      url: 'https://cdn.staging.openmusic.academy/media-library/johann-sebastian-bach-praeludium-in-c-dur-bwv-846-1-648QZxTSjXRPVB99ULym1Y.xml'
+    },
+    {
+      title: 'Beethoven - An die ferne Geliebte',
+      url: 'https://cdn.staging.openmusic.academy/media-library/beethoven-an-die-ferne-geliebte-4hzPUSv3Xk51CcVjM8eJPc.xml'
+    }
   ];
   const [mxdUrl, setMxdUrl] = useState('');
   const [mxdZoom, setMxdZoom] = useState(1);
@@ -168,9 +178,11 @@ function Tests({ initialState }) {
     if (eventName === 'onChange') {
       setDiValue(args[0]);
     }
-    setDiEventLog(currentLog => args.length
-      ? `${currentLog}[${new Date().toISOString()}] ${eventName}: ${JSON.stringify(args.length > 1 ? args : args[0])}\n`
-      : `${currentLog}[${new Date().toISOString()}] ${eventName}\n`);
+    setDiEventLog(currentLog =>
+      args.length
+        ? `${currentLog}[${new Date().toISOString()}] ${eventName}: ${JSON.stringify(args.length > 1 ? args : args[0])}\n`
+        : `${currentLog}[${new Date().toISOString()}] ${eventName}\n`
+    );
     setTimeout(() => {
       const eventLogElement = diEventLogRef.current;
       eventLogElement.scrollTop = eventLogElement.scrollHeight;
@@ -189,9 +201,11 @@ function Tests({ initialState }) {
     if (eventName === 'onChange') {
       setMiValue(args[0]);
     }
-    setMiEventLog(currentLog => args.length
-      ? `${currentLog}[${new Date().toISOString()}] ${eventName}: ${JSON.stringify(args.length > 1 ? args : args[0])}\n`
-      : `${currentLog}[${new Date().toISOString()}] ${eventName}\n`);
+    setMiEventLog(currentLog =>
+      args.length
+        ? `${currentLog}[${new Date().toISOString()}] ${eventName}: ${JSON.stringify(args.length > 1 ? args : args[0])}\n`
+        : `${currentLog}[${new Date().toISOString()}] ${eventName}\n`
+    );
     setTimeout(() => {
       const eventLogElement = miEventLogRef.current;
       eventLogElement.scrollTop = eventLogElement.scrollHeight;
@@ -221,12 +235,17 @@ function Tests({ initialState }) {
 
   // Timeline
   const [timelineDuration, setTimelineDuration] = useState(5 * 60 * 1000);
-  const [timelineParts, setTimelineParts] = useState([createTimelinePart(0, '1'), createTimelinePart(0.25, '2'), createTimelinePart(0.5, '3')]);
+  const [timelineParts, setTimelineParts] = useState([
+    createTimelinePart(0, '1'),
+    createTimelinePart(0.25, '2'),
+    createTimelinePart(0.5, '3')
+  ]);
   const handleTimelinePartAdd = startPosition => {
-    setTimelineParts(oldParts => [
-      ...oldParts,
-      createTimelinePart(startPosition, `${Math.max(...oldParts.map(p => Number(p.key))) + 1}`)
-    ].sort(by(p => p.startPosition)));
+    setTimelineParts(oldParts =>
+      [...oldParts, createTimelinePart(startPosition, `${Math.max(...oldParts.map(p => Number(p.key))) + 1}`)].sort(
+        by(p => p.startPosition)
+      )
+    );
   };
   const handleTimelinePartDelete = key => {
     const partIndex = timelineParts.findIndex(p => p.key === key);
@@ -239,7 +258,9 @@ function Tests({ initialState }) {
     setTimelineParts(newParts.sort(by(p => p.startPosition)));
   };
   const handleTimelineStartPositionChange = (key, newValue) => {
-    setTimelineParts(oldParts => oldParts.map(p => p.key === key ? { ...p, startPosition: newValue } : p).sort(by(p => p.startTimecode)));
+    setTimelineParts(oldParts =>
+      oldParts.map(p => (p.key === key ? { ...p, startPosition: newValue } : p)).sort(by(p => p.startTimecode))
+    );
   };
 
   // NeverScrollingTextArea
@@ -253,15 +274,27 @@ function Tests({ initialState }) {
   // UrlInput
   const [urlInputValue, setUrlInputValue] = useState('');
   const handleUrlInputCopyYoutubeClick = () => handleCopyToClipboard('https://www.youtube.com/watch?v=221F55VPp2M');
-  const handleUrlInputCopyWikimediaClick = () => handleCopyToClipboard('https://upload.wikimedia.org/wikipedia/commons/2/28/Cantaloupes.jpg');
-  const handleUrlInputCopyExternalClick = () => handleCopyToClipboard('https://imagesvc.meredithcorp.io/v3/mm/image?url=https%3A%2F%2Fstatic.onecms.io%2Fwp-content%2Fuploads%2Fsites%2F6%2F2014%2F05%2Ffriends-a-apartment-bet_0.jpg&q=60');
-  const handleUrlInputCopyRoomMediaCdnClick = () => handleCopyToClipboard('http://localhost:10000/rooms/vmQouBT6CqeWe35STsBvnj/pug-cfAdTfMQ3A9Pbsskv79Sms.jpeg');
-  const handleUrlInputCopyMediaLibraryCdnClick = () => handleCopyToClipboard('http://localhost:10000/media-library/dog-eAyeL9Z3QQXDXGMm4U636M.jpg');
+  const handleUrlInputCopyWikimediaClick = () =>
+    handleCopyToClipboard('https://upload.wikimedia.org/wikipedia/commons/2/28/Cantaloupes.jpg');
+  const handleUrlInputCopyExternalClick = () =>
+    handleCopyToClipboard(
+      'https://imagesvc.meredithcorp.io/v3/mm/image?url=https%3A%2F%2Fstatic.onecms.io%2Fwp-content%2Fuploads%2Fsites%2F6%2F2014%2F05%2Ffriends-a-apartment-bet_0.jpg&q=60'
+    );
+  const handleUrlInputCopyRoomMediaCdnClick = () =>
+    handleCopyToClipboard('http://localhost:10000/rooms/vmQouBT6CqeWe35STsBvnj/pug-cfAdTfMQ3A9Pbsskv79Sms.jpeg');
+  const handleUrlInputCopyMediaLibraryCdnClick = () =>
+    handleCopyToClipboard('http://localhost:10000/media-library/dog-eAyeL9Z3QQXDXGMm4U636M.jpg');
   const handleUrlInputSetYoutubeClick = () => setUrlInputValue('https://www.youtube.com/watch?v=221F55VPp2M');
-  const handleUrlInputSetWikimediaClick = () => setUrlInputValue('https://upload.wikimedia.org/wikipedia/commons/2/28/Cantaloupes.jpg');
-  const handleUrlInputSetExternalClick = () => setUrlInputValue('https://imagesvc.meredithcorp.io/v3/mm/image?url=https%3A%2F%2Fstatic.onecms.io%2Fwp-content%2Fuploads%2Fsites%2F6%2F2014%2F05%2Ffriends-a-apartment-bet_0.jpg&q=60');
-  const handleUrlInputSetRoomMediaCdnClick = () => setUrlInputValue('http://localhost:10000/rooms/vmQouBT6CqeWe35STsBvnj/pug-cfAdTfMQ3A9Pbsskv79Sms.jpeg');
-  const handleUrlInputSetMediaLibrareyCdnClick = () => setUrlInputValue('http://localhost:10000/media-library/dog-eAyeL9Z3QQXDXGMm4U636M.jpg');
+  const handleUrlInputSetWikimediaClick = () =>
+    setUrlInputValue('https://upload.wikimedia.org/wikipedia/commons/2/28/Cantaloupes.jpg');
+  const handleUrlInputSetExternalClick = () =>
+    setUrlInputValue(
+      'https://imagesvc.meredithcorp.io/v3/mm/image?url=https%3A%2F%2Fstatic.onecms.io%2Fwp-content%2Fuploads%2Fsites%2F6%2F2014%2F05%2Ffriends-a-apartment-bet_0.jpg&q=60'
+    );
+  const handleUrlInputSetRoomMediaCdnClick = () =>
+    setUrlInputValue('http://localhost:10000/rooms/vmQouBT6CqeWe35STsBvnj/pug-cfAdTfMQ3A9Pbsskv79Sms.jpeg');
+  const handleUrlInputSetMediaLibrareyCdnClick = () =>
+    setUrlInputValue('http://localhost:10000/media-library/dog-eAyeL9Z3QQXDXGMm4U636M.jpg');
   const handleUrlInputChange = url => setUrlInputValue(url);
 
   return (
@@ -277,7 +310,9 @@ function Tests({ initialState }) {
                 key: 'DaysOfWeekSelect',
                 label: 'DaysOfWeekSelect',
                 children: (
-                  <div style={{ display: 'grid', gap: '20px', gridTemplateColumns: '400px 1fr', gridAutoFlow: 'column' }}>
+                  <div
+                    style={{ display: 'grid', gap: '20px', gridTemplateColumns: '400px 1fr', gridAutoFlow: 'column' }}
+                  >
                     <DaysOfWeekSelect value={daysOfWeekSelectValue} onChange={setDaysOfWeekSelectValue} />
                     <span>Current value: {JSON.stringify(daysOfWeekSelectValue)}</span>
                   </div>
@@ -288,15 +323,16 @@ function Tests({ initialState }) {
                 label: 'DocumentRequests',
                 children: (
                   <div>
-                    Create 10.000 document requests per day in year:
-                    &nbsp;
+                    Create 10.000 document requests per day in year: &nbsp;
                     <Input
                       style={{ width: '100px' }}
                       value={documentRequestsYear}
                       onChange={event => setDocumentRequestsYear(event.target.value)}
-                      />
+                    />
                     &nbsp;&nbsp;&nbsp;
-                    <Button type="primary" onClick={handleDocumentRequestsGoClick}>GO!</Button>
+                    <Button type="primary" onClick={handleDocumentRequestsGoClick}>
+                      GO!
+                    </Button>
                   </div>
                 )
               },
@@ -306,16 +342,48 @@ function Tests({ initialState }) {
                 children: (
                   <div>
                     <div style={{ display: 'flex', gap: '10px', marginBottom: '20px' }}>
-                      <Checkbox checked={documentRatingSmall} onChange={event => setDocumentRatingSmall(event.target.checked)}>Small</Checkbox>
-                      <Checkbox checked={documentRatingOneLine} onChange={event => setDocumentRatingOneLine(event.target.checked)}>OneLine</Checkbox>
+                      <Checkbox
+                        checked={documentRatingSmall}
+                        onChange={event => setDocumentRatingSmall(event.target.checked)}
+                      >
+                        Small
+                      </Checkbox>
+                      <Checkbox
+                        checked={documentRatingOneLine}
+                        onChange={event => setDocumentRatingOneLine(event.target.checked)}
+                      >
+                        OneLine
+                      </Checkbox>
                       <div>Value:</div>
-                      <InputNumber min={0} max={5} precision={3} step={0.1} value={documentRatingValue ?? 0} onChange={setDocumentRatingValue} />
-                      <Checkbox checked={documentRatingValue === null} onChange={event => setDocumentRatingValue(event.target.checked ? null : 0)}>null</Checkbox>
+                      <InputNumber
+                        min={0}
+                        max={5}
+                        precision={3}
+                        step={0.1}
+                        value={documentRatingValue ?? 0}
+                        onChange={setDocumentRatingValue}
+                      />
+                      <Checkbox
+                        checked={documentRatingValue === null}
+                        onChange={event => setDocumentRatingValue(event.target.checked ? null : 0)}
+                      >
+                        null
+                      </Checkbox>
                       <div>TotalCount:</div>
-                      <InputNumber min={0} step={1} value={documentRatingTotalCount} onChange={setDocumentRatingTotalCount} />
+                      <InputNumber
+                        min={0}
+                        step={1}
+                        value={documentRatingTotalCount}
+                        onChange={setDocumentRatingTotalCount}
+                      />
                     </div>
                     <div>
-                      <DocumentRating value={documentRatingValue} totalCount={documentRatingTotalCount} oneLine={documentRatingOneLine} small={documentRatingSmall} />
+                      <DocumentRating
+                        value={documentRatingValue}
+                        totalCount={documentRatingTotalCount}
+                        oneLine={documentRatingOneLine}
+                        small={documentRatingSmall}
+                      />
                     </div>
                   </div>
                 )
@@ -326,13 +394,28 @@ function Tests({ initialState }) {
                 children: (
                   <div>
                     <h3>Form</h3>
-                    <MediaLibraryMetadataForm form={mediaLibraryMetadataForm} onFinish={handleMediaLibraryMetadataFormFinish} />
+                    <MediaLibraryMetadataForm
+                      form={mediaLibraryMetadataForm}
+                      onFinish={handleMediaLibraryMetadataFormFinish}
+                    />
                     <div style={{ marginTop: '20px', display: 'flex', gap: '10px' }}>
-                      <Button type="primary" onClick={handleMediaLibraryMetadataFormSubmitClick}>Submit</Button>
-                      <Button type="primary" onClick={handleMediaLibraryMetadataFormResetClick}>Reset</Button>
+                      <Button type="primary" onClick={handleMediaLibraryMetadataFormSubmitClick}>
+                        Submit
+                      </Button>
+                      <Button type="primary" onClick={handleMediaLibraryMetadataFormResetClick}>
+                        Reset
+                      </Button>
                     </div>
                     <h3 style={{ marginTop: '50px' }}>Result</h3>
-                    <pre style={{ backgroundColor: '#fbfbfb', border: '1px solid #e3e3e3', padding: '2px', fontSize: '9px', minHeight: '200px' }}>
+                    <pre
+                      style={{
+                        backgroundColor: '#fbfbfb',
+                        border: '1px solid #e3e3e3',
+                        padding: '2px',
+                        fontSize: '9px',
+                        minHeight: '200px'
+                      }}
+                    >
                       {!!mediaLibraryMetadataFormResult && JSON.stringify(mediaLibraryMetadataFormResult, null, 2)}
                     </pre>
                   </div>
@@ -350,10 +433,15 @@ function Tests({ initialState }) {
                     <h3>Dialog Content</h3>
                     <div style={{ border: '2px solid silver', padding: '10px' }}>
                       <ResourceSelector
-                        allowedSourceTypes={[SOURCE_TYPE.mediaLibrary, SOURCE_TYPE.roomMedia, SOURCE_TYPE.MediaLibrary, SOURCE_TYPE.wikimedia]}
+                        allowedSourceTypes={[
+                          SOURCE_TYPE.mediaLibrary,
+                          SOURCE_TYPE.roomMedia,
+                          SOURCE_TYPE.MediaLibrary,
+                          SOURCE_TYPE.wikimedia
+                        ]}
                         initialUrl={rsResourceUrl}
                         onSelect={setRsResourceUrl}
-                        />
+                      />
                     </div>
                   </div>
                 )
@@ -362,30 +450,51 @@ function Tests({ initialState }) {
                 key: 'MediaLibrary',
                 label: 'MediaLibrary',
                 children: (
-                  <div style={{ display: 'grid', gridTemplateColumns: '100px 640px', alignItems: 'center', gap: '10px' }}>
+                  <div
+                    style={{ display: 'grid', gridTemplateColumns: '100px 640px', alignItems: 'center', gap: '10px' }}
+                  >
                     <div style={{ gridColumnStart: 1, gridColumnEnd: 3 }}>
                       <h3>Select</h3>
                     </div>
                     <div style={{ gridColumnStart: 1, gridColumnEnd: 3 }}>
-                      <UrlInput value={mediaLibraryUrl} onChange={setMediaLibraryUrl} allowedSourceTypes={[SOURCE_TYPE.mediaLibrary]} />
+                      <UrlInput
+                        value={mediaLibraryUrl}
+                        onChange={setMediaLibraryUrl}
+                        allowedSourceTypes={[SOURCE_TYPE.mediaLibrary]}
+                      />
                     </div>
                     <div style={{ gridColumnStart: 1, gridColumnEnd: 3 }}>
                       <h3>Upload</h3>
                     </div>
                     <div>Description:</div>
-                    <TextArea rows={3} value={mediaLibraryShortDescription} onChange={event => setMediaLibraryShortDescription(event.target.value)} />
+                    <TextArea
+                      rows={3}
+                      value={mediaLibraryShortDescription}
+                      onChange={event => setMediaLibraryShortDescription(event.target.value)}
+                    />
                     <div>Languages:</div>
                     <LanguageSelect multi value={mediaLibraryLanguages} onChange={setMediaLibraryLanguages} />
                     <div>Licenses:</div>
                     <LicenseSelect multi value={mediaLibraryLicenses} onChange={setMediaLibraryLicenses} />
                     <div>Tags:</div>
-                    <TagSelect value={mediaLibraryTags} onChange={setMediaLibraryTags} onSuggestionsNeeded={handleMediaLibraryTagSuggestionsNeeded} />
+                    <TagSelect
+                      value={mediaLibraryTags}
+                      onChange={setMediaLibraryTags}
+                      onSuggestionsNeeded={handleMediaLibraryTagSuggestionsNeeded}
+                    />
                     <div>File:</div>
-                    <Upload maxCount={1} multiple={false} fileList={mediaLibraryFileList} onChange={({ fileList }) => setMediaLibraryFileList(fileList)}>
+                    <Upload
+                      maxCount={1}
+                      multiple={false}
+                      fileList={mediaLibraryFileList}
+                      onChange={({ fileList }) => setMediaLibraryFileList(fileList)}
+                    >
                       <Button icon={<UploadOutlined />}>Select file</Button>
                     </Upload>
                     <div>&nbsp;</div>
-                    <Button type="primary" onClick={handleMediaLibraryUploadClick}>Upload</Button>
+                    <Button type="primary" onClick={handleMediaLibraryUploadClick}>
+                      Upload
+                    </Button>
                   </div>
                 )
               },
@@ -394,14 +503,36 @@ function Tests({ initialState }) {
                 label: 'WikimediaApiClient',
                 children: (
                   <div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '15px', whiteSpace: 'nowrap' }}>
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '10px',
+                        marginBottom: '15px',
+                        whiteSpace: 'nowrap'
+                      }}
+                    >
                       File types:
-                      <Checkbox.Group options={Object.values(WIKIMEDIA_API_FILE_TYPE)} value={wikimediaFileTypes} onChange={setWikimediaFileTypes} />
+                      <Checkbox.Group
+                        options={Object.values(WIKIMEDIA_API_FILE_TYPE)}
+                        value={wikimediaFileTypes}
+                        onChange={setWikimediaFileTypes}
+                      />
                       Search text:
                       <Input value={wikimediaQuery} onChange={event => setWikimediaQuery(event.target.value)} />
-                      <Button type="primary" onClick={handleWikimediaSearchClick}>Search</Button>
+                      <Button type="primary" onClick={handleWikimediaSearchClick}>
+                        Search
+                      </Button>
                     </div>
-                    <pre style={{ backgroundColor: '#fbfbfb', border: '1px solid #e3e3e3', padding: '2px', fontSize: '9px', minHeight: '200px' }}>
+                    <pre
+                      style={{
+                        backgroundColor: '#fbfbfb',
+                        border: '1px solid #e3e3e3',
+                        padding: '2px',
+                        fontSize: '9px',
+                        minHeight: '200px'
+                      }}
+                    >
                       {wikimediaResult}
                     </pre>
                   </div>
@@ -437,7 +568,14 @@ function Tests({ initialState }) {
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '15px' }}>
                       Pen width:
-                      <Slider style={{ width: '100px' }} min={1} max={5} step={1} value={awcPenWidth} onChange={value => setAwcPenWidth(value)} />
+                      <Slider
+                        style={{ width: '100px' }}
+                        min={1}
+                        max={5}
+                        step={1}
+                        value={awcPenWidth}
+                        onChange={value => setAwcPenWidth(value)}
+                      />
                       Smoothing:
                       <Checkbox checked={awcSmoothing} onChange={event => setAwcSmoothing(event.target.checked)} />
                       Pen color:
@@ -460,7 +598,7 @@ function Tests({ initialState }) {
                             penColor={awcPenColor}
                             baselineColor={awcBaselineColor}
                             backgroundColor={awcBackgroundColor}
-                            />
+                          />
                         )}
                       </DimensionsProvider>
                     </div>
@@ -474,9 +612,20 @@ function Tests({ initialState }) {
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '15px' }}>
                       <div>Load Url:</div>
-                      {mxdSources.map(({ title, url }) => <Button key={url} onClick={() => setMxdUrl(url)}>{title}</Button>)}
+                      {mxdSources.map(({ title, url }) => (
+                        <Button key={url} onClick={() => setMxdUrl(url)}>
+                          {title}
+                        </Button>
+                      ))}
                       <div>Zoom:</div>
-                      <Slider style={{ width: '200px' }} min={0.5} max={1.5} step={0.05} value={mxdZoom} onChange={setMxdZoom} />
+                      <Slider
+                        style={{ width: '200px' }}
+                        min={0.5}
+                        max={1.5}
+                        step={0.05}
+                        value={mxdZoom}
+                        onChange={setMxdZoom}
+                      />
                     </div>
                     <MusicXmlDocument url={mxdUrl} zoom={mxdZoom} />
                   </div>
@@ -490,14 +639,34 @@ function Tests({ initialState }) {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '15px' }}>
                       Element type:
                       <Radio.Group value={diElementType} onChange={event => setDiElementType(event.target.value)}>
-                        {Object.keys(diElementTypes).map(key => <Radio.Button key={key} value={key}>{key}</Radio.Button>)}
+                        {Object.keys(diElementTypes).map(key => (
+                          <Radio.Button key={key} value={key}>
+                            {key}
+                          </Radio.Button>
+                        ))}
                       </Radio.Group>
                       Time limit:
-                      <InputNumber min={0} max={Number.MAX_SAFE_INTEGER} step={500} value={diTimeLimit} onChange={setDiTimeLimit} />
+                      <InputNumber
+                        min={0}
+                        max={Number.MAX_SAFE_INTEGER}
+                        step={500}
+                        value={diTimeLimit}
+                        onChange={setDiTimeLimit}
+                      />
                       <Button onClick={() => diApiRef.current.flush()}>Flush</Button>
                     </div>
                     <div>Event Log</div>
-                    <div ref={diEventLogRef} style={{ height: '140px', overflow: 'auto', border: '1px solid #ddd', backgroundColor: '#fbfbfb', fontSize: '10px', marginBottom: '15px' }}>
+                    <div
+                      ref={diEventLogRef}
+                      style={{
+                        height: '140px',
+                        overflow: 'auto',
+                        border: '1px solid #ddd',
+                        backgroundColor: '#fbfbfb',
+                        fontSize: '10px',
+                        marginBottom: '15px'
+                      }}
+                    >
                       <pre>{diEventLog}</pre>
                     </div>
                     <DebouncedInput
@@ -507,8 +676,10 @@ function Tests({ initialState }) {
                       value={diValue}
                       onBlur={() => handleDiEvent('onBlur')}
                       onChange={event => handleDiEvent('onChange', event.target.value)}
-                      {...(diElementTypes[diElementType].handleSearch ? { onSearch: value => handleDiEvent('onSearch', value) } : {})}
-                      />
+                      {...(diElementTypes[diElementType].handleSearch
+                        ? { onSearch: value => handleDiEvent('onSearch', value) }
+                        : {})}
+                    />
                   </div>
                 )
               },
@@ -518,13 +689,34 @@ function Tests({ initialState }) {
                 children: (
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '15px' }}>
-                      <Checkbox checked={miInline} onChange={event => setMiInline(event.target.checked)}>Inline</Checkbox>
-                      <Checkbox checked={miDisabled} onChange={event => setMiDisabled(event.target.checked)}>Disabled</Checkbox>
-                      <Checkbox checked={miDebounced} onChange={event => setMiDebounced(event.target.checked)}>Debounced</Checkbox>
-                      <Checkbox checked={miSanitizeCdnUrls} onChange={event => setMiSanitizeCdnUrls(event.target.checked)}>Sanitize CDN URLs</Checkbox>
+                      <Checkbox checked={miInline} onChange={event => setMiInline(event.target.checked)}>
+                        Inline
+                      </Checkbox>
+                      <Checkbox checked={miDisabled} onChange={event => setMiDisabled(event.target.checked)}>
+                        Disabled
+                      </Checkbox>
+                      <Checkbox checked={miDebounced} onChange={event => setMiDebounced(event.target.checked)}>
+                        Debounced
+                      </Checkbox>
+                      <Checkbox
+                        checked={miSanitizeCdnUrls}
+                        onChange={event => setMiSanitizeCdnUrls(event.target.checked)}
+                      >
+                        Sanitize CDN URLs
+                      </Checkbox>
                     </div>
                     <div>Event Log</div>
-                    <div ref={miEventLogRef} style={{ height: '140px', overflow: 'auto', border: '1px solid #ddd', backgroundColor: '#fbfbfb', fontSize: '10px', marginBottom: '15px' }}>
+                    <div
+                      ref={miEventLogRef}
+                      style={{
+                        height: '140px',
+                        overflow: 'auto',
+                        border: '1px solid #ddd',
+                        backgroundColor: '#fbfbfb',
+                        fontSize: '10px',
+                        marginBottom: '15px'
+                      }}
+                    >
                       <pre>{miEventLog}</pre>
                     </div>
                     <MarkdownInput
@@ -535,7 +727,7 @@ function Tests({ initialState }) {
                       sanitizeCdnUrls={miSanitizeCdnUrls}
                       onBlur={() => handleMiEvent('onBlur')}
                       onChange={event => handleMiEvent('onChange', event.target.value)}
-                      />
+                    />
                   </div>
                 )
               },
@@ -554,9 +746,9 @@ function Tests({ initialState }) {
                       URL: {ieFileUrl}
                     </div>
                     {!!ieFile && (
-                    <div style={{ height: '50vh' }}>
-                      <ImageEditor file={ieFile} editorRef={ieEditorRef} onCrop={handleIeCrop} />
-                    </div>
+                      <div style={{ height: '50vh' }}>
+                        <ImageEditor file={ieFile} editorRef={ieEditorRef} onCrop={handleIeCrop} />
+                      </div>
                     )}
                   </div>
                 )
@@ -568,7 +760,13 @@ function Tests({ initialState }) {
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '15px' }}>
                       Duration in milliseconds:
-                      <InputNumber min={0} max={Number.MAX_SAFE_INTEGER} step={1} value={timelineDuration} onChange={setTimelineDuration} />
+                      <InputNumber
+                        min={0}
+                        max={Number.MAX_SAFE_INTEGER}
+                        step={1}
+                        value={timelineDuration}
+                        onChange={setTimelineDuration}
+                      />
                       <Button onClick={() => setTimelineDuration(0)}>Set to unknown</Button>
                       <Button onClick={() => setTimelineDuration(5 * 60 * 1000)}>Set to 5 minutes</Button>
                       <Button onClick={() => setTimelineDuration(10 * 60 * 1000)}>Set to 10 minutes</Button>
@@ -580,7 +778,7 @@ function Tests({ initialState }) {
                       onPartAdd={handleTimelinePartAdd}
                       onPartDelete={handleTimelinePartDelete}
                       onStartPositionChange={handleTimelineStartPositionChange}
-                      />
+                    />
                   </div>
                 )
               },
@@ -590,22 +788,89 @@ function Tests({ initialState }) {
                 children: (
                   <div>
                     <h4>Grid aligned</h4>
-                    <div style={{ display: 'grid', gridAutoFlow: 'column', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', backgroundColor: '#f5f5f5', padding: '5px' }}>
-                      <NeverScrollingTextArea value={nstaValue1} onChange={event => setNstaValue1(event.target.value)} minRows={3} />
-                      <NeverScrollingTextArea value={nstaValue2} onChange={event => setNstaValue2(event.target.value)} minRows={4} />
-                      <NeverScrollingTextArea value={nstaValue3} onChange={event => setNstaValue3(event.target.value)} minRows={5} />
+                    <div
+                      style={{
+                        display: 'grid',
+                        gridAutoFlow: 'column',
+                        gridTemplateColumns: 'repeat(3, 1fr)',
+                        gap: '10px',
+                        backgroundColor: '#f5f5f5',
+                        padding: '5px'
+                      }}
+                    >
+                      <NeverScrollingTextArea
+                        value={nstaValue1}
+                        onChange={event => setNstaValue1(event.target.value)}
+                        minRows={3}
+                      />
+                      <NeverScrollingTextArea
+                        value={nstaValue2}
+                        onChange={event => setNstaValue2(event.target.value)}
+                        minRows={4}
+                      />
+                      <NeverScrollingTextArea
+                        value={nstaValue3}
+                        onChange={event => setNstaValue3(event.target.value)}
+                        minRows={5}
+                      />
                     </div>
                     <br />
                     <h4>Alignment</h4>
-                    <div style={{ display: 'grid', gridAutoFlow: 'column', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', backgroundColor: '#f5f5f5', padding: '5px', minHeight: '100px' }}>
-                      <NeverScrollingTextArea value={nstaValue4} onChange={event => setNstaValue4(event.target.value)} minRows={1} verticalAlignment={VERTICAL_ALIGNMENT.top} horizontalAlignment={HORIZONTAL_ALIGNMENT.left} />
-                      <NeverScrollingTextArea value={nstaValue5} onChange={event => setNstaValue5(event.target.value)} minRows={1} verticalAlignment={VERTICAL_ALIGNMENT.middle} horizontalAlignment={HORIZONTAL_ALIGNMENT.center} />
-                      <NeverScrollingTextArea value={nstaValue6} onChange={event => setNstaValue6(event.target.value)} minRows={1} verticalAlignment={VERTICAL_ALIGNMENT.bottom} horizontalAlignment={HORIZONTAL_ALIGNMENT.right} />
+                    <div
+                      style={{
+                        display: 'grid',
+                        gridAutoFlow: 'column',
+                        gridTemplateColumns: 'repeat(3, 1fr)',
+                        gap: '10px',
+                        backgroundColor: '#f5f5f5',
+                        padding: '5px',
+                        minHeight: '100px'
+                      }}
+                    >
+                      <NeverScrollingTextArea
+                        value={nstaValue4}
+                        onChange={event => setNstaValue4(event.target.value)}
+                        minRows={1}
+                        verticalAlignment={VERTICAL_ALIGNMENT.top}
+                        horizontalAlignment={HORIZONTAL_ALIGNMENT.left}
+                      />
+                      <NeverScrollingTextArea
+                        value={nstaValue5}
+                        onChange={event => setNstaValue5(event.target.value)}
+                        minRows={1}
+                        verticalAlignment={VERTICAL_ALIGNMENT.middle}
+                        horizontalAlignment={HORIZONTAL_ALIGNMENT.center}
+                      />
+                      <NeverScrollingTextArea
+                        value={nstaValue6}
+                        onChange={event => setNstaValue6(event.target.value)}
+                        minRows={1}
+                        verticalAlignment={VERTICAL_ALIGNMENT.bottom}
+                        horizontalAlignment={HORIZONTAL_ALIGNMENT.right}
+                      />
                     </div>
                     <br />
                     <h4>Within Form</h4>
-                    <Form initialValues={{ ta1: 'Hello World', ta2: 'Hello World', ta3: 'Hello World', ta4: 'Hello World', ta5: 'Hello World', ta6: 'Hello World' }}>
-                      <div style={{ display: 'grid', gridAutoFlow: 'column', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', backgroundColor: '#f5f5f5', padding: '5px' }}>
+                    <Form
+                      initialValues={{
+                        ta1: 'Hello World',
+                        ta2: 'Hello World',
+                        ta3: 'Hello World',
+                        ta4: 'Hello World',
+                        ta5: 'Hello World',
+                        ta6: 'Hello World'
+                      }}
+                    >
+                      <div
+                        style={{
+                          display: 'grid',
+                          gridAutoFlow: 'column',
+                          gridTemplateColumns: 'repeat(3, 1fr)',
+                          gap: '10px',
+                          backgroundColor: '#f5f5f5',
+                          padding: '5px'
+                        }}
+                      >
                         <Form.Item name="ta1" validateStatus="success" hasFeedback>
                           <NeverScrollingTextArea minRows={3} />
                         </Form.Item>
@@ -630,7 +895,7 @@ function Tests({ initialState }) {
                 )
               }
             ]}
-            />
+          />
         </div>
       </PageTemplate>
     </RoomMediaContextProvider>

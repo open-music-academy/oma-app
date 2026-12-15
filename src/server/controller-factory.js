@@ -28,12 +28,7 @@ import DocumentCategoryController from './document-category-controller.js';
 import ContentManagementController from './content-management-controller.js';
 import RecentContributionsController from './recent-contributions-controller.js';
 
-const setupControllers = [
-  StaticController,
-  I18nController,
-  UserAgentController,
-  SettingsController
-];
+const setupControllers = [StaticController, I18nController, UserAgentController, SettingsController];
 
 const pageAndApiControllers = [
   IndexController,
@@ -63,11 +58,7 @@ const pageAndApiControllers = [
 
 const finalMiddlewareControllers = [ErrorController];
 
-const controllerTypes = [
-  ...setupControllers,
-  ...pageAndApiControllers,
-  ...finalMiddlewareControllers
-];
+const controllerTypes = [...setupControllers, ...pageAndApiControllers, ...finalMiddlewareControllers];
 
 class ControllerFactory {
   static dependencies = [Container];

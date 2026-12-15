@@ -13,11 +13,11 @@ function EditName({ instrument, saveInstrumentInContent }) {
   const displayName = useMemo(() => {
     if (!instrument) {
       return '';
-    };
+    }
     const raw = instrument.name ?? '';
     if (isCustom) {
       return raw;
-    };
+    }
     return t(raw, { defaultValue: raw });
   }, [instrument, isCustom, t]);
 
@@ -31,10 +31,11 @@ function EditName({ instrument, saveInstrumentInContent }) {
     return (value ?? '').trim();
   };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: ESLint's exhaustive-deps counts functions without captured values as stable; Biome does not
   const saveIfDirty = useCallback(() => {
     if (!instrument) {
       return;
-    };
+    }
     if (typeof saveInstrumentInContent !== 'function') {
       return;
     }
@@ -79,7 +80,7 @@ function EditName({ instrument, saveInstrumentInContent }) {
           style={inputStyle}
           placeholder={t('nameInput')}
           aria-label={t('nameInput')}
-          />
+        />
       </div>
     );
   }
@@ -98,7 +99,7 @@ function EditName({ instrument, saveInstrumentInContent }) {
         placeholder={t('nameInput')}
         aria-label={t('nameInput')}
         spellCheck={false}
-        />
+      />
     </div>
   );
 }

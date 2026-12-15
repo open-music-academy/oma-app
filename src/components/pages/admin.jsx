@@ -104,13 +104,7 @@ function Admin() {
           <div>{t('pageSubtitle')}</div>
           <UserRoleInfo />
         </div>
-        <Restricted
-          to={[
-            permissions.MANAGE_USERS,
-            permissions.MANAGE_SETUP,
-            permissions.BATCH_PROCESS_DATA
-          ]}
-          >
+        <Restricted to={[permissions.MANAGE_USERS, permissions.MANAGE_SETUP, permissions.BATCH_PROCESS_DATA]}>
           <Tabs
             className="Tabs"
             type="line"
@@ -119,7 +113,7 @@ function Admin() {
             onChange={handleTabChange}
             destroyInactiveTabPane
             items={items}
-            />
+          />
         </Restricted>
       </div>
     </PageTemplate>

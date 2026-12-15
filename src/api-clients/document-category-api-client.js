@@ -8,21 +8,12 @@ class DocumentCategoryApiClient {
   }
 
   getDocumentCategories() {
-    return this.httpClient
-      .get(
-        '/api/v1/document-categories',
-        { responseType: 'json' }
-      )
-      .then(res => res.data);
+    return this.httpClient.get('/api/v1/document-categories', { responseType: 'json' }).then(res => res.data);
   }
 
   createDocumentCategory({ name, iconUrl, description }) {
     return this.httpClient
-      .post(
-        '/api/v1/document-categories',
-        { name, iconUrl, description },
-        { responseType: 'json' }
-      )
+      .post('/api/v1/document-categories', { name, iconUrl, description }, { responseType: 'json' })
       .then(res => res.data);
   }
 
@@ -48,10 +39,7 @@ class DocumentCategoryApiClient {
 
   deleteDocumentCategory({ documentCategoryId }) {
     return this.httpClient
-      .delete(
-        `/api/v1/document-categories/${encodeURIComponent(documentCategoryId)}`,
-        { responseType: 'json' }
-      )
+      .delete(`/api/v1/document-categories/${encodeURIComponent(documentCategoryId)}`, { responseType: 'json' })
       .then(res => res.data);
   }
 }

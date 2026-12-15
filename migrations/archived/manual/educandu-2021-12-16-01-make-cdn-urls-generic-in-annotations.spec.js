@@ -38,12 +38,10 @@ The end!
 `;
 
 describe('processSection', () => {
-
   it('should replace all links and images that match a CDN root URL', () => {
     const section = { type: 'annotation', content: { text } };
     const updateCount = processSection(section);
     expect(updateCount).toBe(5);
     expect(section.content.text).toBe(expectedResult);
   });
-
 });

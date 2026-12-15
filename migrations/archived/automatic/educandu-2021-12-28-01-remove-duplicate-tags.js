@@ -4,7 +4,9 @@ export default class Educandu_2021_12_28_01_remove_duplicate_tags {
   }
 
   async updateCollection(collection) {
-    const projectionsWithoutDuplicateTags = await collection.aggregate([{ $project: { tags: { $setUnion: ['$tags', []] } } }]).toArray();
+    const projectionsWithoutDuplicateTags = await collection
+      .aggregate([{ $project: { tags: { $setUnion: ['$tags', []] } } }])
+      .toArray();
     const cursor = collection.find({});
 
     while (await cursor.hasNext()) {

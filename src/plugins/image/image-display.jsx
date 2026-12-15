@@ -57,8 +57,17 @@ function ImageDisplay({ content }) {
       const factorToUse = Math.min(heightFactor, widthFactor);
       const finalHeight = hoverImage.naturalHeight * factorToUse;
       const finalWidth = hoverImage.naturalWidth * factorToUse;
-      context.drawImage(hoverImage, 0, 0, hoverImage.naturalWidth, hoverImage.naturalHeight, 0, 0, finalWidth, finalHeight);
-
+      context.drawImage(
+        hoverImage,
+        0,
+        0,
+        hoverImage.naturalWidth,
+        hoverImage.naturalHeight,
+        0,
+        0,
+        finalWidth,
+        finalHeight
+      );
     };
   }, [mainImageRef, effectType, hoverEffect, clientConfig, isMainImageLoaded]);
 
@@ -93,7 +102,7 @@ function ImageDisplay({ content }) {
       ref={hoverEffectCanvasRef}
       className={`ImageDisplay-hoverEffectImage u-width-${width}`}
       onMouseLeave={handleHoverEffectImageMouseLeave}
-      />
+    />
   );
 
   const renderRevealEffect = () => {
@@ -108,7 +117,7 @@ function ImageDisplay({ content }) {
         clip={revealEffect.revealAction === HOVER_OR_REVEAL_ACTION.overlay ? 'itemOne' : 'both'}
         itemOne={!!isMainImageLoaded && <img src={effectImageUrl} style={styleFitContainer()} />}
         itemTwo={<img src={imageUrl} ref={mainImageRef} style={styleFitContainer()} />}
-        />
+      />
     );
   };
 
@@ -119,17 +128,15 @@ function ImageDisplay({ content }) {
     </Fragment>
   );
 
-  const mainImageClasses = classNames(
-    'ImageDisplay-mainImage',
-    `u-width-${width}`,
-    {
-      'ImageDisplay-mainImage--hoverEffect': shouldApplyHoverEffect,
-      'ImageDisplay-mainImage--hoverEffectHidden': shouldApplyHoverEffect && hoverEffect.hoverAction === HOVER_OR_REVEAL_ACTION.switch
-    }
-  );
+  const mainImageClasses = classNames('ImageDisplay-mainImage', `u-width-${width}`, {
+    'ImageDisplay-mainImage--hoverEffect': shouldApplyHoverEffect,
+    'ImageDisplay-mainImage--hoverEffectHidden':
+      shouldApplyHoverEffect && hoverEffect.hoverAction === HOVER_OR_REVEAL_ACTION.switch
+  });
 
   const showMainImageCopyright = !shouldApplyHoverEffect;
-  const showHoverEffectImageCopyright = effectType === EFFECT_TYPE.hover && hoverEffect.copyrightNotice && shouldApplyHoverEffect;
+  const showHoverEffectImageCopyright =
+    effectType === EFFECT_TYPE.hover && hoverEffect.copyrightNotice && shouldApplyHoverEffect;
   const showRevealEffectImageCopyright = effectType === EFFECT_TYPE.reveal && revealEffect.copyrightNotice;
 
   if (hasMainImageFailed) {
@@ -138,7 +145,7 @@ function ImageDisplay({ content }) {
         status={EMPTY_STATE_STATUS.error}
         title={t('loadingErrorEmptyStateTitle')}
         subtitle={t('loadingErrorEmptyStateSubtitle')}
-        />
+      />
     );
   }
 
@@ -150,7 +157,7 @@ function ImageDisplay({ content }) {
           className={mainImageClasses}
           onMouseEnter={handleMainImageMouseEnter}
           src={getAccessibleUrl({ url: sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl })}
-          />
+        />
       )}
       {effectType === EFFECT_TYPE.hover && renderHoverEffect()}
       {effectType === EFFECT_TYPE.reveal && renderRevealEffect()}

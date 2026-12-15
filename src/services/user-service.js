@@ -96,9 +96,11 @@ class UserService {
 
         return { ...user, _relevance: relevance };
       })
-      .sort(by(user => user._relevance)
-        .thenBy(user => user.displayName, { ignoreCase: true })
-        .thenBy(user => user.email, { ignoreCase: true }))
+      .sort(
+        by(user => user._relevance)
+          .thenBy(user => user.displayName, { ignoreCase: true })
+          .thenBy(user => user.email, { ignoreCase: true })
+      )
       .map(user => {
         delete user._relevance;
         return user;
@@ -319,7 +321,12 @@ class UserService {
   }
 
   async addFavorite({ type, id, user }) {
-    await this.userStore.addToUserFavorites({ userId: user._id, favoriteType: type, favoriteId: id, favoriteSetOn: new Date() });
+    await this.userStore.addToUserFavorites({
+      userId: user._id,
+      favoriteType: type,
+      favoriteId: id,
+      favoriteSetOn: new Date()
+    });
     const updatedUser = await this.userStore.getUserById(user._id);
     return updatedUser;
   }
@@ -451,18 +458,28 @@ class UserService {
       incompleteActivities = incompleteActivities.slice(0, limit);
     }
 
-    return Promise.all(incompleteActivities.map(async activity => {
-      if (activity[completionFunction]) {
-        const completionValues = await activity[completionFunction]();
-        delete activity[completionFunction];
-        Object.assign(activity, completionValues);
-      }
+    return Promise.all(
+      incompleteActivities.map(async activity => {
+        if (activity[completionFunction]) {
+          const completionValues = await activity[completionFunction]();
+          delete activity[completionFunction];
+          Object.assign(activity, completionValues);
+        }
 
-      return activity;
-    }));
+        return activity;
+      })
+    );
   }
 
-  async createUser({ email, password, displayName, role = DEFAULT_ROLE, emailNotificationFrequency = DEFAULT_EMAIL_NOTIFICATION_FREQUENCY, allowContactRequestEmails = true, verified = false }) {
+  async createUser({
+    email,
+    password,
+    displayName,
+    role = DEFAULT_ROLE,
+    emailNotificationFrequency = DEFAULT_EMAIL_NOTIFICATION_FREQUENCY,
+    allowContactRequestEmails = true,
+    verified = false
+  }) {
     const lowerCasedEmail = email.toLowerCase();
 
     const existingActiveUserWithEmail = await this.userStore.findActiveUserByEmail(lowerCasedEmail);
@@ -583,7 +600,9 @@ class UserService {
     }
 
     if (resetRequest.verificationCode !== verificationCode) {
-      logger.info(`Incorrect verification code ${verificationCode} for password reset request ${passwordResetRequestId}. Aborting request`);
+      logger.info(
+        `Incorrect verification code ${verificationCode} for password reset request ${passwordResetRequestId}. Aborting request`
+      );
       return null;
     }
 

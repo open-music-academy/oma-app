@@ -4,7 +4,9 @@ export default class Educandu_2022_08_24_01_add_allowedOpenContribution_field_to
   }
 
   async up() {
-    await this.db.collection('documentRevisions').updateMany({}, { $set: { allowedOpenContribution: 'metadataAndContent' } });
+    await this.db
+      .collection('documentRevisions')
+      .updateMany({}, { $set: { allowedOpenContribution: 'metadataAndContent' } });
     await this.db.collection('documents').updateMany({}, { $set: { allowedOpenContribution: 'metadataAndContent' } });
   }
 

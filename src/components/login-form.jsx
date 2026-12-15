@@ -54,7 +54,11 @@ export default function LoginForm({
   const login = async ({ email, password }) => {
     try {
       onLoginStarted();
-      const { user, connectedExternalAccountId } = await userApiClient.login({ email, password, connectExternalAccount });
+      const { user, connectedExternalAccountId } = await userApiClient.login({
+        email,
+        password,
+        connectExternalAccount
+      });
       if (user) {
         setUser(user);
         onLoginSucceeded(user, connectedExternalAccountId);
@@ -143,21 +147,19 @@ export default function LoginForm({
           scrollToFirstError
           validateTrigger="onSubmit"
           hidden={hasBlockingError}
-          >
+        >
           <Form.Item
             label={t('common:emailAddress')}
             name="email"
             rules={fixedEmail ? [] : emailValidationRules}
             initialValue={fixedEmail || ''}
             hidden={!!fixedEmail}
-            >
+          >
             <Input onPressEnter={handlePressEnter} />
           </Form.Item>
           <PasswordFormItem name="password" skipLengthValidation onPressEnter={handlePressEnter} />
         </Form>
-        {!hasBlockingError && !!hasLoginFailed && (
-          <div className="LoginForm-errorMessage">{t('loginFailed')}</div>
-        )}
+        {!hasBlockingError && !!hasLoginFailed && <div className="LoginForm-errorMessage">{t('loginFailed')}</div>}
         {!hasBlockingError && !!showPasswordReset && (
           <div className="LoginForm-alternativeActionLink">
             <a href={routes.getResetPasswordUrl()}>{t('forgotPassword')}</a>
@@ -192,7 +194,7 @@ export default function LoginForm({
         isOpen={isExternalAccountProviderDialogOpen}
         onOk={handleExternalAccountProviderDialogOk}
         onCancel={handleExternalAccountProviderDialogCancel}
-        />
+      />
     </div>
   );
 }

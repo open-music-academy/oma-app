@@ -2,7 +2,6 @@ import PropTypes from 'prop-types';
 import React, { useRef } from 'react';
 
 export default function Switch({ handleSwitchClick, pianoId, isNoteInputEnabled }) {
-
   const inputSwitch = useRef(null);
 
   const onClick = () => {
@@ -12,7 +11,11 @@ export default function Switch({ handleSwitchClick, pianoId, isNoteInputEnabled 
   };
 
   return (
-    <div ref={inputSwitch} className={`${pianoId} Piano-switch ${isNoteInputEnabled.current && 'Piano-switchChecked'}`} onClick={onClick} >
+    <div
+      ref={inputSwitch}
+      className={`${pianoId} Piano-switch ${isNoteInputEnabled.current && 'Piano-switchChecked'}`}
+      onClick={onClick}
+    >
       <div className="Piano-switchHandle" />
     </div>
   );

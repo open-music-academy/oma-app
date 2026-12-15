@@ -19,9 +19,12 @@ export default function WhiteboardDisplay({ content, input, canModifyInput, onIn
     ? getAccessibleUrl({ url: image.sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl })
     : null;
 
-  const handleCanvasDataChange = useCallback(newCanvasData => {
-    onInputChanged({ canvasData: newCanvasData });
-  }, [onInputChanged]);
+  const handleCanvasDataChange = useCallback(
+    newCanvasData => {
+      onInputChanged({ canvasData: newCanvasData });
+    },
+    [onInputChanged]
+  );
 
   const viewportHeight = getHeightForAspectRatio(viewportWidth, aspectRatio);
 
@@ -40,7 +43,7 @@ export default function WhiteboardDisplay({ content, input, canModifyInput, onIn
         isBorderVisible={isBorderVisible}
         backgroundImageUrl={backgroundImageUrl}
         onChange={handleCanvasDataChange}
-        />
+      />
       {!!image.copyrightNotice && <CopyrightNotice value={image.copyrightNotice} />}
     </div>
   );

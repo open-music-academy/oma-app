@@ -68,10 +68,7 @@ export default function RoomMembers({
   const renderMember = member => {
     return (
       <div key={member.userId}>
-        <UserCard
-          roomMember={member}
-          onDeleteRoomMember={() => handleDeleteRoomMemberClick(member)}
-          />
+        <UserCard roomMember={member} onDeleteRoomMember={() => handleDeleteRoomMemberClick(member)} />
       </div>
     );
   };
@@ -82,7 +79,7 @@ export default function RoomMembers({
         <UserCard
           roomInvitation={invitation}
           onDeleteRoomInvitation={() => handleRemoveRoomInvitationClick(invitation)}
-          />
+        />
       </div>
     );
   };
@@ -105,7 +102,7 @@ export default function RoomMembers({
             icon: <MailOutlined />,
             onClick: handleCreateInvitationButtonClick
           }}
-          />
+        />
       )}
       {!showEmptyState && (
         <Fragment>
@@ -114,7 +111,7 @@ export default function RoomMembers({
             icon={<MailOutlined />}
             className="RoomMembers-inviteMemberButton"
             onClick={handleCreateInvitationButtonClick}
-            >
+          >
             {inviteMemberButtonText}
           </Button>
           <div className="RoomMembers-members">
@@ -129,7 +126,7 @@ export default function RoomMembers({
         isOpen={isRoomInvitationModalOpen}
         onOk={handleInvitationModalClose}
         onCancel={handleInvitationModalClose}
-        />
+      />
     </div>
   );
 }

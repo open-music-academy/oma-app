@@ -16,11 +16,12 @@ function PdfDocument({ file, pageNumber, showTextOverlay, onLoadSuccess }) {
   const [actualPageNumber, setActualPageNumber] = useState(pageNumber);
   const [viewerViewportPadding, setViewerViewportPadding] = useState(0);
 
-  const releaseViewerStyle = () => setTimeout(() => {
-    if (isMounted.current) {
-      setViewerStyle({});
-    }
-  }, 0);
+  const releaseViewerStyle = () =>
+    setTimeout(() => {
+      if (isMounted.current) {
+        setViewerStyle({});
+      }
+    }, 0);
 
   useEffect(() => {
     isMounted.current = true;
@@ -63,9 +64,7 @@ function PdfDocument({ file, pageNumber, showTextOverlay, onLoadSuccess }) {
 
   const renderLoadingComponent = () => {
     releaseViewerStyle();
-    return (
-      <Empty description={t('loadingDocument')} image={<Spin size="large" />} />
-    );
+    return <Empty description={t('loadingDocument')} image={<Spin size="large" />} />;
   };
 
   const renderNoDataComponent = () => {
@@ -80,7 +79,7 @@ function PdfDocument({ file, pageNumber, showTextOverlay, onLoadSuccess }) {
         title={t('pdfRenderingEmptyStateTitle')}
         status={EMPTY_STATE_STATUS.error}
         subtitle={t('pdfRenderingEmptyStateSubtitle')}
-        />
+      />
     );
   };
 
@@ -91,14 +90,17 @@ function PdfDocument({ file, pageNumber, showTextOverlay, onLoadSuccess }) {
         title={t('pdfPageRenderingEmptyStateTitle')}
         status={EMPTY_STATE_STATUS.warning}
         subtitle={t('pdfPageRenderingEmptyStateSubtitle')}
-        />
+      />
     );
   };
 
-  const documentOptions = useMemo(() => ({
-    cMapUrl: '/api/v1/pdfjs-dist/cmaps',
-    cMapPacked: true
-  }), []);
+  const documentOptions = useMemo(
+    () => ({
+      cMapUrl: '/api/v1/pdfjs-dist/cmaps',
+      cMapPacked: true
+    }),
+    []
+  );
 
   return (
     <DimensionsProvider>
@@ -112,7 +114,7 @@ function PdfDocument({ file, pageNumber, showTextOverlay, onLoadSuccess }) {
             noData={renderNoDataComponent}
             error={renderDocumentErrorComponent}
             onLoadSuccess={onLoadSuccess}
-            >
+          >
             <Page
               key={actualPageNumber}
               pageNumber={actualPageNumber}
@@ -121,7 +123,7 @@ function PdfDocument({ file, pageNumber, showTextOverlay, onLoadSuccess }) {
               error={renderPageErrorComponent}
               renderTextLayer={showTextOverlay}
               onRenderSuccess={handlePageRenderSuccess}
-              />
+            />
           </Document>
         </div>
       )}
@@ -136,7 +138,7 @@ PdfDocument.propTypes = {
   }),
   onLoadSuccess: PropTypes.func,
   pageNumber: PropTypes.number,
-  showTextOverlay: PropTypes.bool,
+  showTextOverlay: PropTypes.bool
 };
 
 PdfDocument.defaultProps = {

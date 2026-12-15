@@ -38,6 +38,7 @@ export default class EducanduServer {
 
     this.app.set('trust proxy', this.serverConfig.trustProxy);
 
+    // biome-ignore lint/nursery/useCapitalizedConstructors: Express's router factory is called without new (ESLint's new-cap had an exception for it)
     const router = express.Router();
     this.app.use('/', router);
 
@@ -112,39 +113,41 @@ export default class EducanduServer {
 
   registerBasicAuthMiddleware(router) {
     if (Object.keys(this.serverConfig.basicAuthUsers).length) {
-      router.use(basicAuth({
-        users: this.serverConfig.basicAuthUsers,
-        challenge: true
-      }));
+      router.use(
+        basicAuth({
+          users: this.serverConfig.basicAuthUsers,
+          challenge: true
+        })
+      );
     }
   }
 
   registerSessionMiddleware(router) {
-    router.use(session({
-      name: this.serverConfig.sessionCookieName,
-      cookie: {
-        httpOnly: true,
-        sameSite: COOKIE_SAME_SITE_POLICY,
-        domain: this.serverConfig.sessionCookieDomain,
-        secure: this.serverConfig.sessionCookieSecure
-      },
-      secret: this.serverConfig.sessionSecret,
-      resave: false,
-      saveUninitialized: false, // Don't create session until something stored
-      store: MongoStore.create({
-        client: this.database._mongoClient,
-        collectionName: sessionsStoreSpec.name,
-        ttl: this.serverConfig.sessionDurationInMinutes * 60,
-        autoRemove: 'disabled', // We use our own index
-        stringify: false // Do not serialize session data
-      }),
-      genid: generateSessionId
-    }));
+    router.use(
+      session({
+        name: this.serverConfig.sessionCookieName,
+        cookie: {
+          httpOnly: true,
+          sameSite: COOKIE_SAME_SITE_POLICY,
+          domain: this.serverConfig.sessionCookieDomain,
+          secure: this.serverConfig.sessionCookieSecure
+        },
+        secret: this.serverConfig.sessionSecret,
+        resave: false,
+        saveUninitialized: false, // Don't create session until something stored
+        store: MongoStore.create({
+          client: this.database._mongoClient,
+          collectionName: sessionsStoreSpec.name,
+          ttl: this.serverConfig.sessionDurationInMinutes * 60,
+          autoRemove: 'disabled', // We use our own index
+          stringify: false // Do not serialize session data
+        }),
+        genid: generateSessionId
+      })
+    );
 
     router.use((req, _res, next) => {
-      return isSessionValid(req, this.serverConfig)
-        ? next()
-        : req.session.regenerate(next);
+      return isSessionValid(req, this.serverConfig) ? next() : req.session.regenerate(next);
     });
 
     if (!this.serverConfig.sessionCookieDomain) {
@@ -172,7 +175,7 @@ export default class EducanduServer {
         resolve(port);
       } else {
         logger.info('Starting server');
-        this.server = this.app.listen(port, err => err ? reject(err) : resolve(port));
+        this.server = this.app.listen(port, err => (err ? reject(err) : resolve(port)));
       }
     });
   }

@@ -1,5 +1,4 @@
 export default class AbcVoiceFactory {
-
   constructor(modelVoiceObj, measureSign, invertRhythm, hideSystem) {
     this.voice = modelVoiceObj;
     this._initializeProperties(measureSign);
@@ -11,7 +10,7 @@ export default class AbcVoiceFactory {
   // Initialisize defaultValue, startValue and measureLength (1/4 in C| and 1/8 in other meters)
   _initializeProperties(measureSign) {
     this.measureSign = measureSign;
-    switch (measureSign) {    
+    switch (measureSign) {
       case '3/2':
         this.defaultValue = 8;
         this.measureLength = 6;
@@ -50,7 +49,7 @@ export default class AbcVoiceFactory {
 
   // Create from an array of toneObjects an Array of measures with toneObejcts
   _createMeasures() {
-    const tripleMeters = ['3/2', '3/4', '3/8','6/8'];
+    const tripleMeters = ['3/2', '3/4', '3/8', '6/8'];
     const returnValue = [];
     let tempArr = [];
     let length = this.startValue;
@@ -59,31 +58,31 @@ export default class AbcVoiceFactory {
       tempArr.push(tonObj);
       length += tonObj.length;
       // create a measure unit
-      if(length % this.measureLength === 0) {
+      if (length % this.measureLength === 0) {
         // only for triple meters
-        if (tripleMeters.includes(this.measureSign)) {           
+        if (tripleMeters.includes(this.measureSign)) {
           if (!this.invertRhythm) {
             // expand the first length of a measure
             tempArr[0].length *= 2;
             length += 2;
           } else {
             // expand the rest of a measure
-            // eslint-disable-next-line no-loop-func
+            // biome-ignore lint/suspicious/noLoopFunc: carried over from an eslint-disable comment
             tempArr.forEach((_, tempIndex) => {
               if (tempIndex > 0) {
                 tempArr[tempIndex].length *= 2;
               }
             });
-            length += 2;        
-          }          
+            length += 2;
+          }
         }
         // for all measures
         returnValue.push(tempArr.slice());
-        tempArr = [];      
+        tempArr = [];
       }
-      if(index === this.voice.length - 1) {
+      if (index === this.voice.length - 1) {
         returnValue.push(tempArr.slice());
-      }  
+      }
     }
     // Manipulate the first measure
     if (tripleMeters.includes(this.measureSign)) {
@@ -104,15 +103,15 @@ export default class AbcVoiceFactory {
       case 4:
         return '';
       case 5:
-        return '\'';
+        return "'";
       case 6:
-        return '\'\'';
+        return "''";
       case 7:
-        return '\'\'\'';
+        return "'''";
       case 8:
-        return '\'\'\'\'';
+        return "''''";
       default:
-        // eslint-disable-next-line no-console
+        // biome-ignore lint/suspicious/noConsole: carried over from an eslint-disable comment
         console.log(`The octave value is invalid: ${octaveNumber}.`);
         return '';
     }
@@ -122,53 +121,53 @@ export default class AbcVoiceFactory {
   _getToneSymbolFormFifthsValue(number) {
     switch (number) {
       case 14:
-        return '^^C'; 
+        return '^^C';
       case 13:
-        return '^^F'; 
+        return '^^F';
       case 12:
-        return '^B'; 
+        return '^B';
       case 11:
-        return '^E'; 
+        return '^E';
       case 10:
-        return '^A'; 
+        return '^A';
       case 9:
-        return '^D'; 
+        return '^D';
       case 8:
-        return '^G'; 
+        return '^G';
       case 7:
         return '^C';
       case 6:
-        return '^F'; 
+        return '^F';
       case 5:
-        return '=B'; 
+        return '=B';
       case 4:
-        return '=E'; 
+        return '=E';
       case 3:
         return '=A';
       case 2:
-        return '=D'; 
+        return '=D';
       case 1:
-        return '=G'; 
+        return '=G';
       case 0:
-        return '=C'; 
+        return '=C';
       case -1:
         return '=F';
       case -2:
-        return '_B'; 
+        return '_B';
       case -3:
-        return '_E'; 
+        return '_E';
       case -4:
         return '_A';
       case -5:
-        return '_D'; 
+        return '_D';
       case -6:
-        return '_G'; 
+        return '_G';
       case -7:
         return '_C';
       case -8:
         return '_F';
       default:
-        // eslint-disable-next-line no-console
+        // biome-ignore lint/suspicious/noConsole: carried over from an eslint-disable comment
         console.log(`The fifths value ${number} ist out of range`);
         return 0;
     }
@@ -185,12 +184,16 @@ export default class AbcVoiceFactory {
         const toneObj = measure[index];
         fifthsValues.push(toneObj.fifthsValue);
         if (!toneObj.force) {
-          toneObj.force = fifthsValues.some(number => (number + 7 === toneObj.fifthsValue) || (number - 7 === toneObj.fifthsValue));          
+          toneObj.force = fifthsValues.some(
+            number => number + 7 === toneObj.fifthsValue || number - 7 === toneObj.fifthsValue
+          );
         }
-        let abcSymbol = !this.hideSystem ? `${this._getToneSymbolFormFifthsValue(toneObj.fifthsValue)}${this._getOctaveSpecifier(toneObj.octave)}${toneObj.length}` : `x${toneObj.length}`;
+        let abcSymbol = !this.hideSystem
+          ? `${this._getToneSymbolFormFifthsValue(toneObj.fifthsValue)}${this._getOctaveSpecifier(toneObj.octave)}${toneObj.length}`
+          : `x${toneObj.length}`;
         if (!toneObj.force && abcSymbol.startsWith('=')) {
           abcSymbol = abcSymbol.slice(1);
-        }       
+        }
         tempMaesure.push(abcSymbol);
       }
 
@@ -201,13 +204,15 @@ export default class AbcVoiceFactory {
     // Remove every second bar line in 6/8 und C measures
     if (this.measureSign === '6/8' || this.measureSign === 'C') {
       let pipeCount = 0;
-      return [...abcSymbols.filter(item => {
-        if (item === '|') {
-          pipeCount += 1;
-          return pipeCount % 2 !== 0;
-        }
-        return true;
-      })];
+      return [
+        ...abcSymbols.filter(item => {
+          if (item === '|') {
+            pipeCount += 1;
+            return pipeCount % 2 !== 0;
+          }
+          return true;
+        })
+      ];
     }
     return abcSymbols;
   }

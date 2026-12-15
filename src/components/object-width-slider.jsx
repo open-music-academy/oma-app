@@ -15,7 +15,7 @@ function ObjectWidthSlider({ value, onChange }) {
       labelsStep={20}
       onChange={onChange}
       formatter={formatPercentage}
-      />
+    />
   );
 }
 

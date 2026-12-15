@@ -41,7 +41,11 @@ test.describe('Creating and editing documents', () => {
     const addSectionDialog = page.getByRole('dialog', { name: 'Add section' });
     await addSectionDialog.getByText('Markdown', { exact: true }).click();
     await addSectionDialog.getByRole('button', { name: 'OK' }).click();
-    await page.locator('section.SectionDisplay').getByRole('textbox').first().fill('## Created heading\n\nCreated paragraph.');
+    await page
+      .locator('section.SectionDisplay')
+      .getByRole('textbox')
+      .first()
+      .fill('## Created heading\n\nCreated paragraph.');
 
     await expect(editModeHeader(page).getByText('There are unsaved changes')).toBeVisible();
     await saveDocumentChanges(page);
@@ -56,15 +60,19 @@ test.describe('Creating and editing documents', () => {
 
   test('sections are moved, duplicated and deleted', async ({ page }) => {
     const editor = await apiClientFor(users.editor);
-    const doc = await createPublicDocument(editor, { sections: markdownSections('Section Alpha', 'Section Beta', 'Section Gamma') });
+    const doc = await createPublicDocument(editor, {
+      sections: markdownSections('Section Alpha', 'Section Beta', 'Section Gamma')
+    });
 
     await page.goto(docEditUrl(doc));
     await clickSectionMove(sectionWithText(page, 'Section Gamma'), 'up');
-    await expect.poll(() => sectionTexts(page)).toEqual([
-      expect.stringContaining('Section Alpha'),
-      expect.stringContaining('Section Gamma'),
-      expect.stringContaining('Section Beta')
-    ]);
+    await expect
+      .poll(() => sectionTexts(page))
+      .toEqual([
+        expect.stringContaining('Section Alpha'),
+        expect.stringContaining('Section Gamma'),
+        expect.stringContaining('Section Beta')
+      ]);
 
     await clickSectionAction(page, sectionWithText(page, 'Section Alpha'), 'Duplicate');
     await expect(sectionWithText(page, 'Section Alpha')).toHaveCount(2);
@@ -75,11 +83,13 @@ test.describe('Creating and editing documents', () => {
 
     await saveDocumentChanges(page);
     await page.goto(docUrl(doc));
-    await expect.poll(() => sectionTexts(page)).toEqual([
-      expect.stringContaining('Section Alpha'),
-      expect.stringContaining('Section Alpha'),
-      expect.stringContaining('Section Gamma')
-    ]);
+    await expect
+      .poll(() => sectionTexts(page))
+      .toEqual([
+        expect.stringContaining('Section Alpha'),
+        expect.stringContaining('Section Alpha'),
+        expect.stringContaining('Section Gamma')
+      ]);
   });
 
   test('a section is edited in place and the change is saved', async ({ page }) => {

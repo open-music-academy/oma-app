@@ -105,10 +105,7 @@ class DocumentService {
   }
 
   async getTopDocumentTags({ maxCount = 0 } = { maxCount: 0 }) {
-    const conditions = [
-      { roomId: null },
-      { 'publicContext.archived': false }
-    ];
+    const conditions = [{ roomId: null }, { 'publicContext.archived': false }];
 
     const tagMap = new Map();
     const documentsTags = await this.documentStore.getDocumentsTagsByConditions(conditions);
@@ -135,7 +132,8 @@ class DocumentService {
   }
 
   async getPublicNonArchivedDocumentsByContributingUser(contributingUserId) {
-    const documentsMetadata = await this.documentStore.getPublicNonArchivedDocumentsByContributingUser(contributingUserId);
+    const documentsMetadata =
+      await this.documentStore.getPublicNonArchivedDocumentsByContributingUser(contributingUserId);
     const sortedDocumentsMetadata = documentsMetadata
       .map(doc => {
         const userIsMidContributorOnly = doc.createdBy !== contributingUserId && doc.updatedBy !== contributingUserId;
@@ -173,16 +171,15 @@ class DocumentService {
       return [];
     }
 
-    const queryConditions = [
-      { roomId: null },
-      { 'publicContext.archived': false },
-      textQuery.query
-    ];
+    const queryConditions = [{ roomId: null }, { 'publicContext.archived': false }, textQuery.query];
 
-    const documentsWithSearchTokens = await this.documentStore.getDocumentsExtendedMetadataWithSearchTokensByConditions(queryConditions);
+    const documentsWithSearchTokens =
+      await this.documentStore.getDocumentsExtendedMetadataWithSearchTokensByConditions(queryConditions);
 
     return documentsWithSearchTokens.map(document => {
-      const exactTokenMatchCount = document.searchTokens.filter(searchToken => textQuery.positiveTokens.has(searchToken.toLowerCase())).length;
+      const exactTokenMatchCount = document.searchTokens.filter(searchToken =>
+        textQuery.positiveTokens.has(searchToken.toLowerCase())
+      ).length;
       const verifiedPoints = document.publicContext.verified ? DOCUMENT_VERIFIED_RELEVANCE_POINTS : 0;
       const relevance = exactTokenMatchCount + verifiedPoints;
 
@@ -224,10 +221,7 @@ class DocumentService {
   async findDocumentsMetadataInSearchableDocuments({ query }) {
     const sanitizedQuery = escapeStringRegexp(query.trim());
 
-    const queryConditions = [
-      { roomId: null },
-      { 'publicContext.archived': false }
-    ];
+    const queryConditions = [{ roomId: null }, { 'publicContext.archived': false }];
 
     if (sanitizedQuery) {
       queryConditions.push({ title: { $regex: sanitizedQuery, $options: 'i' } });
@@ -251,7 +245,10 @@ class DocumentService {
 
       let newDocument;
       await this.transactionRunner.run(async session => {
-        const existingDocumentRevisions = await this.documentRevisionStore.getAllDocumentRevisionsByDocumentId(documentId, { session });
+        const existingDocumentRevisions = await this.documentRevisionStore.getAllDocumentRevisionsByDocumentId(
+          documentId,
+          { session }
+        );
         if (existingDocumentRevisions.length) {
           throw new BadRequest(`Found unexpected existing revisions for document ${documentId}`);
         }
@@ -283,7 +280,10 @@ class DocumentService {
 
         await this.documentRevisionStore.saveDocumentRevision(newDocumentRevision, { session });
         if (!silentCreation) {
-          await this.eventStore.recordDocumentRevisionCreatedEvent({ documentRevision: newDocumentRevision, user }, { session });
+          await this.eventStore.recordDocumentRevisionCreatedEvent(
+            { documentRevision: newDocumentRevision, user },
+            { session }
+          );
         }
         await this.documentStore.saveDocument(newDocument, { session });
         if (room) {
@@ -310,7 +310,10 @@ class DocumentService {
 
       let newDocument;
       await this.transactionRunner.run(async session => {
-        const existingDocumentRevisions = await this.documentRevisionStore.getAllDocumentRevisionsByDocumentId(documentId, { session });
+        const existingDocumentRevisions = await this.documentRevisionStore.getAllDocumentRevisionsByDocumentId(
+          documentId,
+          { session }
+        );
         if (!existingDocumentRevisions.length) {
           throw new NotFound(`Could not find existing revisions for document ${documentId}`);
         }
@@ -325,14 +328,19 @@ class DocumentService {
           createdOn: null,
           createdBy: user._id,
           createdBecause: revisionCreatedBecause || '',
-          sections: data.sections?.map(section => createSectionRevision({
-            section,
-            ancestorSection: previousRevision.sections.find(s => s.key === section.key) || null,
-            isRestoreOperation: false
-          })) || cloneDeep(previousRevision.sections)
+          sections:
+            data.sections?.map(section =>
+              createSectionRevision({
+                section,
+                ancestorSection: previousRevision.sections.find(s => s.key === section.key) || null,
+                isRestoreOperation: false
+              })
+            ) || cloneDeep(previousRevision.sections)
         });
 
-        const room = newDocumentRevision.roomId ? await this.roomStore.getRoomById(newDocumentRevision.roomId, { session }) : null;
+        const room = newDocumentRevision.roomId
+          ? await this.roomStore.getRoomById(newDocumentRevision.roomId, { session })
+          : null;
 
         try {
           checkRevisionOnDocumentUpdate({ previousRevision, newRevision: newDocumentRevision, room, user });
@@ -346,7 +354,10 @@ class DocumentService {
 
         await this.documentRevisionStore.saveDocumentRevision(newDocumentRevision, { session });
         if (!silentUpdate) {
-          await this.eventStore.recordDocumentRevisionCreatedEvent({ documentRevision: newDocumentRevision, user }, { session });
+          await this.eventStore.recordDocumentRevisionCreatedEvent(
+            { documentRevision: newDocumentRevision, user },
+            { session }
+          );
         }
         await this.documentStore.saveDocument(newDocument, { session });
       });
@@ -372,7 +383,9 @@ class DocumentService {
     let newPublicDocument;
 
     await this.transactionRunner.run(async session => {
-      const roomDocumentRevisions = await this.documentRevisionStore.getAllDocumentRevisionsByDocumentId(documentId, { session });
+      const roomDocumentRevisions = await this.documentRevisionStore.getAllDocumentRevisionsByDocumentId(documentId, {
+        session
+      });
 
       if (!roomDocumentRevisions.length) {
         throw new NotFound(`Could not find revisions for document ${documentId} during the publishing process.`);
@@ -419,7 +432,10 @@ class DocumentService {
 
       await this.documentRevisionStore.saveDocumentRevision(newPublicDocumentRevision, { session });
       if (!silentPublish) {
-        await this.eventStore.recordDocumentRevisionCreatedEvent({ documentRevision: newPublicDocumentRevision, user }, { session });
+        await this.eventStore.recordDocumentRevisionCreatedEvent(
+          { documentRevision: newPublicDocumentRevision, user },
+          { session }
+        );
       }
       await this.documentStore.saveDocument(newPublicDocument, { session });
     });
@@ -462,11 +478,15 @@ class DocumentService {
         await this.documentInputStore.deleteDocumentInputsByDocumentId(documentId, { session });
         await this.documentRevisionStore.deleteDocumentRevisionsByDocumentId(documentId, { session });
         await this.documentCommentStore.deleteDocumentCommentsByDocumentId(documentId, { session });
-        await this.documentInputMediaItemStore.deleteDocumentInputMediaItemsByDocumentInputIds(documentInputIds, { session });
+        await this.documentInputMediaItemStore.deleteDocumentInputMediaItemsByDocumentInputIds(documentInputIds, {
+          session
+        });
       });
 
       for (const documentInputId of documentInputIds) {
-        await this.cdn.deleteDirectory({ directoryPath: getDocumentInputMediaPath({ roomId: doc.roomId, documentInputId }) });
+        await this.cdn.deleteDirectory({
+          directoryPath: getDocumentInputMediaPath({ roomId: doc.roomId, documentInputId })
+        });
       }
     } finally {
       if (documentLock) {
@@ -490,7 +510,9 @@ class DocumentService {
 
       let latestDocument;
       await this.transactionRunner.run(async session => {
-        const revisionsBeforeDelete = await this.documentRevisionStore.getAllDocumentRevisionsByDocumentId(documentId, { session });
+        const revisionsBeforeDelete = await this.documentRevisionStore.getAllDocumentRevisionsByDocumentId(documentId, {
+          session
+        });
 
         if (!revisionsBeforeDelete.length) {
           throw new NotFound(`Could not find existing revisions for document ${documentId}`);
@@ -503,7 +525,11 @@ class DocumentService {
           let currentRevision = originalRevision;
 
           for (const section of currentRevision.sections) {
-            if (section.key === sectionKey && !section.deletedOn && (section.revision === sectionRevision || deleteAllRevisions)) {
+            if (
+              section.key === sectionKey
+              && !section.deletedOn
+              && (section.revision === sectionRevision || deleteAllRevisions)
+            ) {
               section.deletedOn = new Date();
               section.deletedBy = user._id;
               section.deletedBecause = reason;
@@ -519,10 +545,14 @@ class DocumentService {
         }
 
         if (revisionsToUpdateById.size) {
-          logger.info(`Hard deleting ${revisionsToUpdateById.size} sections with section key ${sectionKey} in document revisions with documentId ${documentId}`);
+          logger.info(
+            `Hard deleting ${revisionsToUpdateById.size} sections with section key ${sectionKey} in document revisions with documentId ${documentId}`
+          );
           await this.documentRevisionStore.saveDocumentRevisions([...revisionsToUpdateById.values()]);
         } else {
-          throw new Error(`Could not find a section with key ${sectionKey} and revision ${sectionRevision} in document revisions for documentId ${documentId}`);
+          throw new Error(
+            `Could not find a section with key ${sectionKey} and revision ${sectionRevision} in document revisions for documentId ${documentId}`
+          );
         }
 
         latestDocument = this._buildDocumentFromRevisions(revisionsAfterDelete, { session });
@@ -561,7 +591,10 @@ class DocumentService {
       lock = await this.lockStore.takeDocumentLock(documentId);
 
       await this.transactionRunner.run(async session => {
-        const existingDocumentRevisions = await this.documentRevisionStore.getAllDocumentRevisionsByDocumentId(documentId, { session });
+        const existingDocumentRevisions = await this.documentRevisionStore.getAllDocumentRevisionsByDocumentId(
+          documentId,
+          { session }
+        );
 
         const revisionToRestore = existingDocumentRevisions.find(rev => rev._id === revisionId);
         if (!revisionToRestore) {
@@ -584,14 +617,18 @@ class DocumentService {
           createdBy: user._id,
           createdBecause: revisionRestoredBecause || '',
           restoredFrom: revisionToRestore._id,
-          sections: clonedRevision.sections.map(section => createSectionRevision({
-            section,
-            ancestorSection: previousRevision.sections.find(s => s.key === section.key) || null,
-            isRestoreOperation: true
-          }))
+          sections: clonedRevision.sections.map(section =>
+            createSectionRevision({
+              section,
+              ancestorSection: previousRevision.sections.find(s => s.key === section.key) || null,
+              isRestoreOperation: true
+            })
+          )
         });
 
-        const room = newDocumentRevision.roomId ? await this.roomStore.getRoomById(newDocumentRevision.roomId, { session }) : null;
+        const room = newDocumentRevision.roomId
+          ? await this.roomStore.getRoomById(newDocumentRevision.roomId, { session })
+          : null;
 
         try {
           checkRevisionOnDocumentUpdate({ previousRevision, newRevision: newDocumentRevision, room, user });
@@ -604,7 +641,10 @@ class DocumentService {
         const newDocument = this._buildDocumentFromRevisions([...existingDocumentRevisions, newDocumentRevision]);
 
         await this.documentRevisionStore.saveDocumentRevision(newDocumentRevision, { session });
-        await this.eventStore.recordDocumentRevisionCreatedEvent({ documentRevision: newDocumentRevision, user }, { session });
+        await this.eventStore.recordDocumentRevisionCreatedEvent(
+          { documentRevision: newDocumentRevision, user },
+          { session }
+        );
         await this.documentStore.saveDocument(newDocument, { session });
       });
 
@@ -623,7 +663,10 @@ class DocumentService {
       lock = await this.lockStore.takeDocumentLock(documentId);
 
       await this.transactionRunner.run(async session => {
-        const existingDocumentRevisions = await this.documentRevisionStore.getAllDocumentRevisionsByDocumentId(documentId, { session });
+        const existingDocumentRevisions = await this.documentRevisionStore.getAllDocumentRevisionsByDocumentId(
+          documentId,
+          { session }
+        );
 
         const document = this._buildDocumentFromRevisions(existingDocumentRevisions);
 
@@ -718,10 +761,15 @@ class DocumentService {
         this.documentStore.getDocumentById(documentId)
       ]);
 
-      const updatedDocumentRevisions = existingDocumentRevisions.map(revision => this._buildDocumentRevision({ ...revision }));
+      const updatedDocumentRevisions = existingDocumentRevisions.map(revision =>
+        this._buildDocumentRevision({ ...revision })
+      );
       const updatedDocument = this._buildDocumentFromRevisions(updatedDocumentRevisions);
 
-      if (!deepEqual(existingDocumentRevisions, updatedDocumentRevisions) || !deepEqual(existingDocument, updatedDocument)) {
+      if (
+        !deepEqual(existingDocumentRevisions, updatedDocumentRevisions)
+        || !deepEqual(existingDocument, updatedDocument)
+      ) {
         await Promise.all([
           this.documentRevisionStore.saveDocumentRevisions(updatedDocumentRevisions),
           this.documentStore.saveDocument(updatedDocument)
@@ -744,18 +792,18 @@ class DocumentService {
     const publicContext = data.roomId
       ? null
       : {
-        allowedEditors: data.publicContext?.allowedEditors || [],
-        protected: data.publicContext?.protected || false,
-        archived: data.publicContext?.archived || false,
-        archiveRedirectionDocumentId: archived ? archiveRedirectionDocumentId : null,
-        verified: data.publicContext?.verified || false,
-        review: data.publicContext?.review || ''
-      };
+          allowedEditors: data.publicContext?.allowedEditors || [],
+          protected: data.publicContext?.protected || false,
+          archived: data.publicContext?.archived || false,
+          archiveRedirectionDocumentId: archived ? archiveRedirectionDocumentId : null,
+          verified: data.publicContext?.verified || false,
+          review: data.publicContext?.review || ''
+        };
     const roomContext = data.roomId
       ? {
-        draft: data.roomContext?.draft || false,
-        inputSubmittingDisabled: data.roomContext?.inputSubmittingDisabled || false
-      }
+          draft: data.roomContext?.draft || false,
+          inputSubmittingDisabled: data.roomContext?.inputSubmittingDisabled || false
+        }
       : null;
 
     const tags = ensureIsUnique(data.tags || []);

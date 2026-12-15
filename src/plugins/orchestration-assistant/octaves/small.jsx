@@ -4,9 +4,8 @@ import { useTranslation } from 'react-i18next';
 import Markdown from '../../../components/markdown.jsx';
 
 export default function Small({ toneName }) {
-
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
-  
+
   const de = `***Das kleine ${toneName[0]} liegt in der kleinen Oktave (${toneName[0]}).***
 
 # Die kleine Oktave
@@ -94,9 +93,11 @@ For the following instruments, notes in the 3rd octave are not or only rarely pl
 `;
 
   return (
-    <Markdown className='instrumentDescription' renderAnchors>{t('language') === 'de' ? de : en}</Markdown>
+    <Markdown className="instrumentDescription" renderAnchors>
+      {t('language') === 'de' ? de : en}
+    </Markdown>
   );
-};
+}
 
 Small.propTypes = {
   toneName: PropTypes.string

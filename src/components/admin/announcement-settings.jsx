@@ -40,9 +40,13 @@ function AnnouncementSettings({ announcement, onChange }) {
       </FormItem>
       <FormItem {...ADMIN_PAGE_FORM_ITEM_LAYOUT} label={t('common:type')}>
         <RadioGroup value={type} onChange={handleTypeChange}>
-          <RadioButton value={ANNOUNCEMENT_TYPE.success}>{t(`announcementType_${ANNOUNCEMENT_TYPE.success}`)}</RadioButton>
+          <RadioButton value={ANNOUNCEMENT_TYPE.success}>
+            {t(`announcementType_${ANNOUNCEMENT_TYPE.success}`)}
+          </RadioButton>
           <RadioButton value={ANNOUNCEMENT_TYPE.info}>{t(`announcementType_${ANNOUNCEMENT_TYPE.info}`)}</RadioButton>
-          <RadioButton value={ANNOUNCEMENT_TYPE.warning}>{t(`announcementType_${ANNOUNCEMENT_TYPE.warning}`)}</RadioButton>
+          <RadioButton value={ANNOUNCEMENT_TYPE.warning}>
+            {t(`announcementType_${ANNOUNCEMENT_TYPE.warning}`)}
+          </RadioButton>
           <RadioButton value={ANNOUNCEMENT_TYPE.error}>{t(`announcementType_${ANNOUNCEMENT_TYPE.error}`)}</RadioButton>
         </RadioGroup>
       </FormItem>

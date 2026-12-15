@@ -12,10 +12,7 @@ describe('educandu-2023-02-01-02-change-cdn-urls', () => {
   describe('updateDoc', () => {
     it('redacts CDN URLs from a document', () => {
       const doc = {
-        cdnResources: [
-          'cdn://rooms/roomId1/media/resource',
-          'cdn://media/document1/resource2'
-        ],
+        cdnResources: ['cdn://rooms/roomId1/media/resource', 'cdn://media/document1/resource2'],
         sections: [
           {
             type: 'image',
@@ -40,10 +37,7 @@ describe('educandu-2023-02-01-02-change-cdn-urls', () => {
       };
       const result = sut.updateDoc(doc);
       expect(result).toStrictEqual({
-        cdnResources: [
-          'cdn://room-media/roomId1/resource',
-          'cdn://document-media/document1/resource2'
-        ],
+        cdnResources: ['cdn://room-media/roomId1/resource', 'cdn://document-media/document1/resource2'],
         sections: [
           {
             type: 'image',

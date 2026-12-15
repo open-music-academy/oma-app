@@ -15,12 +15,11 @@ class RecentContributionsService {
     const dateLimit = new Date();
     dateLimit.setDate(dateLimit.getDate() - MAX_DAYS_SINCE_CONTRIBUTION);
 
-    const conditions = [
-      { roomId: null },
-      { 'publicContext.archived': false },
-      { updatedOn: { $gt: dateLimit } }
-    ];
-    const { documents, totalCount } = await this.documentStore.getDocumentsExtendedMetadataPageByConditions(conditions, { page, pageSize });
+    const conditions = [{ roomId: null }, { 'publicContext.archived': false }, { updatedOn: { $gt: dateLimit } }];
+    const { documents, totalCount } = await this.documentStore.getDocumentsExtendedMetadataPageByConditions(
+      conditions,
+      { page, pageSize }
+    );
 
     return { documents, totalCount };
   }
@@ -30,7 +29,10 @@ class RecentContributionsService {
     dateLimit.setDate(dateLimit.getDate() - MAX_DAYS_SINCE_CONTRIBUTION);
 
     const conditions = [{ updatedOn: { $gt: dateLimit } }];
-    const { mediaLibraryItems, totalCount } = await this.mediaLibraryItemStore.getMediaLibraryItemsPageByConditions(conditions, { page, pageSize });
+    const { mediaLibraryItems, totalCount } = await this.mediaLibraryItemStore.getMediaLibraryItemsPageByConditions(
+      conditions,
+      { page, pageSize }
+    );
 
     return { mediaLibraryItems, totalCount };
   }

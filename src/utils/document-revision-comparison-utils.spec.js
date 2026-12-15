@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { getInterleavedSectionsChanges, SECTION_CHANGE_TYPE } from './document-revision-comparison-utils.js';
 
 describe('document-revision-comparison-utils', () => {
-
   describe('getInterleavedSectionsChanges', () => {
     const testCases = [
       {
@@ -158,5 +157,4 @@ describe('document-revision-comparison-utils', () => {
       });
     });
   });
-
 });

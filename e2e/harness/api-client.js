@@ -23,7 +23,12 @@ export class ApiClient {
       finalBody = JSON.stringify(json);
     }
 
-    const res = await fetch(new URL(path, this.baseUrl), { method, headers: finalHeaders, body: finalBody, redirect: 'manual' });
+    const res = await fetch(new URL(path, this.baseUrl), {
+      method,
+      headers: finalHeaders,
+      body: finalBody,
+      redirect: 'manual'
+    });
 
     for (const setCookie of res.headers.getSetCookie()) {
       const [nameValue] = setCookie.split(';');
@@ -69,7 +74,11 @@ export class ApiClient {
 
   async login({ email, password }) {
     await resetLoginRateLimit();
-    const data = await this.post('/api/v1/users/login', { email, password, connectExternalAccount: false }, { expectedStatus: [200, 201] });
+    const data = await this.post(
+      '/api/v1/users/login',
+      { email, password, connectExternalAccount: false },
+      { expectedStatus: [200, 201] }
+    );
     if (!data?.user) {
       throw new Error(`Login failed for ${email}`);
     }

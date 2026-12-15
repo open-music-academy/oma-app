@@ -4,11 +4,9 @@ export default class Educandu_2022_05_10_01_convert_audio_only_video_sections_to
   }
 
   async updateDocumentsAndRevisions() {
-    const documentsToUpdate = await this.db.collection('documents')
-      .find({ $and: [
-        { 'sections.type': 'video' },
-        { 'sections.content.showVideo': false }
-      ] })
+    const documentsToUpdate = await this.db
+      .collection('documents')
+      .find({ $and: [{ 'sections.type': 'video' }, { 'sections.content.showVideo': false }] })
       .toArray();
 
     for (const doc of documentsToUpdate) {
@@ -18,7 +16,8 @@ export default class Educandu_2022_05_10_01_convert_audio_only_video_sections_to
 
           const sectionKeyToUpdate = docSection.key;
 
-          const revisionsToUpdate = await this.db.collection('documentRevisions')
+          const revisionsToUpdate = await this.db
+            .collection('documentRevisions')
             .find({ $and: [{ key: doc._id }, { 'sections.key': sectionKeyToUpdate }] })
             .toArray();
 
@@ -50,12 +49,10 @@ export default class Educandu_2022_05_10_01_convert_audio_only_video_sections_to
   }
 
   async updateLessons() {
-    const lessonsToUpdate = await this.db.collection('lessons')
+    const lessonsToUpdate = await this.db
+      .collection('lessons')
       .find({
-        $and: [
-          { 'sections.type': 'video' },
-          { 'sections.content.showVideo': false }
-        ]
+        $and: [{ 'sections.type': 'video' }, { 'sections.content.showVideo': false }]
       })
       .toArray();
 

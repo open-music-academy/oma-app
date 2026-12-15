@@ -19,9 +19,7 @@ function DocumentRating({ value, totalCount, oneLine, small }) {
       <div className="DocumentRating-stars">
         <StarRating value={value} small={small} allowHalf />
       </div>
-      <div className="DocumentRating-totalCount">
-        {t('totalCountText', { totalCount })}
-      </div>
+      <div className="DocumentRating-totalCount">{t('totalCountText', { totalCount })}</div>
     </div>
   );
 }

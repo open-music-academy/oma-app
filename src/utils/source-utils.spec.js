@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { SOURCE_TYPE } from '../domain/constants.js';
-import { getSourceType, getPortableUrl, getAccessibleUrl, isInternalSourceType, couldAccessUrlFromRoom } from './source-utils.js';
+import {
+  getSourceType,
+  getPortableUrl,
+  getAccessibleUrl,
+  isInternalSourceType,
+  couldAccessUrlFromRoom
+} from './source-utils.js';
 
 describe('source-utils', () => {
   describe('getSourceType', () => {
@@ -15,7 +21,10 @@ describe('source-utils', () => {
       { url: 'http://cdn-root/resource.jpeg', expectedResult: SOURCE_TYPE.external },
       { url: 'http://cdn-root/media-library/resource.jpeg', expectedResult: SOURCE_TYPE.mediaLibrary },
       { url: 'http://cdn-root/room-media/vQHrRHX4X3HSj49Eq4dqyG/resource.jpeg', expectedResult: SOURCE_TYPE.roomMedia },
-      { url: 'https://upload.wikimedia.org/wikipedia/commons/5/5e/resource.jpg', expectedResult: SOURCE_TYPE.wikimedia },
+      {
+        url: 'https://upload.wikimedia.org/wikipedia/commons/5/5e/resource.jpg',
+        expectedResult: SOURCE_TYPE.wikimedia
+      },
       { url: 'https://www.youtube.com/resource', expectedResult: SOURCE_TYPE.youtube },
       { url: 'https://youtu.be/resource', expectedResult: SOURCE_TYPE.youtube },
       { url: 'https://other.domain/resource.jpeg', expectedResult: SOURCE_TYPE.external },
@@ -71,7 +80,10 @@ describe('source-utils', () => {
       { url: 'cdn://resource.jpeg', expectedResult: 'cdn://resource.jpeg' },
       { url: 'media-library/resource.jpeg', expectedResult: 'cdn://media-library/resource.jpeg' },
       { url: 'media-library/resource.jpeg', expectedResult: 'cdn://media-library/resource.jpeg' },
-      { url: 'room-media/ch5zqo897tzo8f3/resource.jpeg', expectedResult: 'cdn://room-media/ch5zqo897tzo8f3/resource.jpeg' },
+      {
+        url: 'room-media/ch5zqo897tzo8f3/resource.jpeg',
+        expectedResult: 'cdn://room-media/ch5zqo897tzo8f3/resource.jpeg'
+      },
       { url: 'http://other-domain/resource.jpeg', expectedResult: 'http://other-domain/resource.jpeg' }
     ];
 
@@ -93,7 +105,10 @@ describe('source-utils', () => {
       { url: 'cdn://resource.jpeg', expectedResult: 'http://cdn-root/resource.jpeg' },
       { url: 'media-library/resource.jpeg', expectedResult: 'http://cdn-root/media-library/resource.jpeg' },
       { url: 'media-library/resource.jpeg', expectedResult: 'http://cdn-root/media-library/resource.jpeg' },
-      { url: 'room-media/ch5zqo897tzo8f3/resource.jpeg', expectedResult: 'http://cdn-root/room-media/ch5zqo897tzo8f3/resource.jpeg' },
+      {
+        url: 'room-media/ch5zqo897tzo8f3/resource.jpeg',
+        expectedResult: 'http://cdn-root/room-media/ch5zqo897tzo8f3/resource.jpeg'
+      },
       { url: 'http://other-domain/resource.jpeg', expectedResult: 'http://other-domain/resource.jpeg' }
     ];
 

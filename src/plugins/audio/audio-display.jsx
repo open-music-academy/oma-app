@@ -26,7 +26,7 @@ function AudioDisplay({ content }) {
             playbackRange={content.playbackRange}
             screenMode={MEDIA_SCREEN_MODE.none}
             sourceUrl={url}
-            />
+          />
         )}
         <CopyrightNotice value={content.copyrightNotice} />
       </div>

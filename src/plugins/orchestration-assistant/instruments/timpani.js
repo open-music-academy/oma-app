@@ -1,6 +1,6 @@
 import colors from '../colors.js';
 
-const timpani = { 
+const timpani = {
   id: 'oap-default-timpani',
   name: 'timpani',
   begin: 1,
@@ -36,7 +36,6 @@ Today, timpani serve not only as a rhythmic foundation but also as a melodic and
 
 **Playing techniques:** Strikes with felt, wood, or flannel mallets; rolls, glissandi by pedal movement; damping with the hand; alternating between different mallet hardnesses for timbral coloration; occasionally prepared heads for special effects
 `
-
 };
 
 export default timpani;

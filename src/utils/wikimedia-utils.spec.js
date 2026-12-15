@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { processWikimediaResponse } from './wikimedia-utils.js';
 
 describe('wikimedia-utils', () => {
-
   describe('processWikimediaResponse', () => {
     let responseData;
     let result;
@@ -71,7 +70,8 @@ describe('wikimedia-utils', () => {
                 imageinfo: [
                   {
                     size: 183912,
-                    thumburl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Www_usda_gov_Acceptence_Test_for_Digital.pdf/page1-139px-Www_usda_gov_Acceptence_Test_for_Digital.pdf.jpg',
+                    thumburl:
+                      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Www_usda_gov_Acceptence_Test_for_Digital.pdf/page1-139px-Www_usda_gov_Acceptence_Test_for_Digital.pdf.jpg',
                     url: 'https://upload.wikimedia.org/wikipedia/commons/d/d0/Www_usda_gov_Acceptence_Test_for_Digital.pdf',
                     mime: 'application/pdf'
                   }
@@ -91,14 +91,13 @@ describe('wikimedia-utils', () => {
           pageUrl: 'https://commons.wikimedia.org/wiki/File:Www_usda_gov_Acceptence_Test_for_Digital.pdf',
           name: 'Www usda gov Acceptence Test for Digital.pdf',
           url: 'https://upload.wikimedia.org/wikipedia/commons/d/d0/Www_usda_gov_Acceptence_Test_for_Digital.pdf',
-          thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Www_usda_gov_Acceptence_Test_for_Digital.pdf/page1-139px-Www_usda_gov_Acceptence_Test_for_Digital.pdf.jpg',
+          thumbnailUrl:
+            'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Www_usda_gov_Acceptence_Test_for_Digital.pdf/page1-139px-Www_usda_gov_Acceptence_Test_for_Digital.pdf.jpg',
           updatedOn: '2022-10-25T14:27:10Z',
           size: 183912,
           mimeType: 'application/pdf'
         });
       });
     });
-
   });
-
 });

@@ -12,7 +12,11 @@ function Markdown({ className, children, inline, renderAnchors, tag, ...rest }) 
   const classes = className ? `Markdown ${className}` : 'Markdown';
 
   if (typeof children !== 'string') {
-    return <Tag className={classes} {...rest}>{children}</Tag>;
+    return (
+      <Tag className={classes} {...rest}>
+        {children}
+      </Tag>
+    );
   }
 
   const html = inline

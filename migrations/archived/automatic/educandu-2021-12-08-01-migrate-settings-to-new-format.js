@@ -22,7 +22,9 @@ export default class Educandu_2021_12_08_01_migrate_settings_to_new_format {
   }
 
   async processValueUp(value) {
-    const doc = await this.db.collection('documents').findOne({ namespace: value.documentNamespace, slug: value.documentSlug });
+    const doc = await this.db
+      .collection('documents')
+      .findOne({ namespace: value.documentNamespace, slug: value.documentSlug });
     delete value.documentNamespace;
     value.documentKey = doc?.key;
   }
@@ -30,8 +32,9 @@ export default class Educandu_2021_12_08_01_migrate_settings_to_new_format {
   async up() {
     await updateAll(this.db.collection('settings'), { _id: { $in: affectedSettings } }, async setting => {
       if (setting._id === 'footerLinks') {
-        await Promise.all(Object.keys(setting.value)
-          .flatMap(key => setting.value[key].map(value => this.processValueUp(value))));
+        await Promise.all(
+          Object.keys(setting.value).flatMap(key => setting.value[key].map(value => this.processValueUp(value)))
+        );
       } else {
         await Promise.all(Object.keys(setting.value).map(key => this.processValueUp(setting.value[key])));
       }
@@ -41,8 +44,9 @@ export default class Educandu_2021_12_08_01_migrate_settings_to_new_format {
   async down() {
     await updateAll(this.db.collection('settings'), { _id: { $in: affectedSettings } }, async setting => {
       if (setting._id === 'footerLinks') {
-        await Promise.all(Object.keys(setting.value)
-          .flatMap(key => setting.value[key].map(value => this.processValueDown(value))));
+        await Promise.all(
+          Object.keys(setting.value).flatMap(key => setting.value[key].map(value => this.processValueDown(value)))
+        );
       } else {
         await Promise.all(Object.keys(setting.value).map(key => this.processValueDown(setting.value[key])));
       }

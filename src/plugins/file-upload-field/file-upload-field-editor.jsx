@@ -43,10 +43,7 @@ export default function FileUploadFieldEditor({ content, onContentChanged }) {
         <Form.Item label={t('allowDragAndDrop')} {...FORM_ITEM_LAYOUT}>
           <Checkbox checked={allowDragAndDrop} onChange={handleAllowDragAndDropChange} />
         </Form.Item>
-        <Form.Item
-          label={<Info tooltip={t('maxCountInfo')}>{t('maxCount')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <Form.Item label={<Info tooltip={t('maxCountInfo')}>{t('maxCount')}</Info>} {...FORM_ITEM_LAYOUT}>
           <StepSlider
             min={1}
             step={1}
@@ -55,12 +52,9 @@ export default function FileUploadFieldEditor({ content, onContentChanged }) {
             marksStep={1}
             labelsStep={1}
             onChange={handleMaxSizeChange}
-            />
+          />
         </Form.Item>
-        <Form.Item
-          label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
-          >
+        <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </Form.Item>
       </Form>
