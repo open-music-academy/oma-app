@@ -41,9 +41,7 @@ jobs:
           path: oma-app
       - name: Set up
         uses: ./oma-app/.github/actions/setup
-      # MongoContainer sets a higher open-files limit; with Docker's default MongoDB crashes under the tests
-      - name: Start MongoDB
-        run: pnpm mongo:up
+      # Starts its own MongoDB container ("mongo-test", data in RAM)
       - name: Unit tests
         run: pnpm test
 

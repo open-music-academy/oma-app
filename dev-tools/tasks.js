@@ -75,6 +75,17 @@ const mongoContainer = new MongoContainer({
   replicaSetName: 'educandurs'
 });
 
+// The unit tests' own MongoDB, with its data in RAM: every database spec creates its own database, and
+// creating the collections and indexes takes 0.1 s there instead of 2.4 s on a disk
+const mongoTestContainer = new MongoContainer({
+  name: 'mongo-test',
+  port: 27018,
+  rootUser: 'root',
+  rootPassword: 'rootpw',
+  replicaSetName: 'educandurs',
+  tmpfs: ['/data/db']
+});
+
 const minioContainer = new MinioContainer({
   port: 9000,
   accessKey: 'UVDXF41PYEAX0PXD8826',
@@ -135,10 +146,12 @@ export async function typecheck() {
 }
 
 export async function test() {
+  await mongoTestUp();
   await vitest.coverage();
 }
 
 export async function testWatch() {
+  await mongoTestUp();
   await vitest.watch();
 }
 
@@ -316,6 +329,15 @@ export async function mongoDown() {
   await mongoContainer.ensureIsRemoved();
 }
 
+export async function mongoTestUp() {
+  await mongoTestContainer.ensureIsRunning();
+  await mongoTestContainer.waitUntilReady();
+}
+
+export async function mongoTestDown() {
+  await mongoTestContainer.ensureIsRemoved();
+}
+
 export async function minioUp() {
   await minioContainer.ensureIsRunning();
 }
@@ -438,7 +460,7 @@ export async function migrate() {
 
 export const up = parallel(mongoUp, minioUp, maildevUp);
 
-export const down = parallel(mongoDown, minioDown, maildevDown);
+export const down = parallel(mongoDown, mongoTestDown, minioDown, maildevDown);
 
 // Client, CSS and translations; the development server runs the sources, so it needs no compiled server
 const buildForDevelopment = parallel(buildJs, buildCss, buildTranslations);

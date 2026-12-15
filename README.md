@@ -34,7 +34,7 @@ The `package.json` scripts call the tasks in `dev-tools/tasks.js` through `node 
 | `pnpm compress` | Pre-compresses `dist/client/` and `src/static/` (brotli and gzip, for the Docker image) |
 | `pnpm clean` | Removes `dist/` and the coverage report |
 | `pnpm lint` / `pnpm lint:fix` | Biome: lint rules and formatting, checking or fixing |
-| `pnpm test` / `pnpm test:watch` | Unit tests (Vitest), with coverage or in watch mode |
+| `pnpm test` / `pnpm test:watch` | Unit tests (Vitest), with coverage or in watch mode; starts the tests' own MongoDB (`mongo-test`, data in RAM; `pnpm mongo:test:up` alone) |
 | `pnpm e2e` | End-to-end tests against a fresh build; more e2e scripts in [e2e/README.md](e2e/README.md) |
 | `pnpm services:up` / `pnpm services:down` | Starts or removes all containers (`pnpm mongo:up` starts MongoDB only) |
 | `pnpm migrate` | Runs the database migrations |
@@ -43,7 +43,7 @@ The `package.json` scripts call the tasks in `dev-tools/tasks.js` through `node 
 | `pnpm typecheck` | TypeScript: checks the `.ts` and `.tsx` files (`tsconfig.json`) |
 | `pnpm verify` | Workflow check, lint, type check, unit tests and build, as in CI (`pnpm verify:workflows` alone) |
 
-Local ports: 3000 app (400x for single instances with `--instances`), 10000 CDN proxy for room media, 9000 MinIO (UI at <http://localhost:9000>), 8000 Maildev UI (<http://localhost:8000>), 8025 Maildev SMTP, 27017 MongoDB.
+Local ports: 3000 app (400x for single instances with `--instances`), 10000 CDN proxy for room media, 9000 MinIO (UI at <http://localhost:9000>), 8000 Maildev UI (<http://localhost:8000>), 8025 Maildev SMTP, 27017 MongoDB, 27018 MongoDB of the unit tests.
 
 ## Configuration
 

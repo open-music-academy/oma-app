@@ -32,7 +32,7 @@ The `package.json` scripts call the tasks in `dev-tools/tasks.js` (`node dev-too
 
 ### Development
 - `pnpm dev` - Build the client, start the Docker services and run the server from the sources with tsx on port 3000; rebuilds and restarts on changes (`--instances <n>`, `--tunnel`)
-- `pnpm test` - Run all unit tests with coverage
+- `pnpm test` - Run all unit tests with coverage (under a minute); starts its own MongoDB container `mongo-test` (port 27018, data in RAM)
 - `pnpm lint` / `pnpm lint:fix` - Run Biome (lint rules and formatting, `biome.json`), checking or fixing
 - `pnpm typecheck` - Run the TypeScript compiler over the `.ts` and `.tsx` files (no output files, under a second)
 - `pnpm services:up` / `pnpm services:down` - MongoDB, MinIO and Maildev in Docker
@@ -50,6 +50,7 @@ Use vitest directly:
 pnpm exec vitest run path/to/file.spec.js
 pnpm exec vitest watch path/to/file.spec.js
 ```
+Specs that use the database need the `mongo-test` container: `pnpm mongo:test:up` (`pnpm test` starts it itself).
 
 ## Architecture
 
@@ -147,6 +148,8 @@ See [docs/configuration.md](docs/configuration.md) for all configuration options
 - Test files: `*.spec.js` (new ones `*.spec.ts`) alongside source files
 - Test framework: Vitest with coverage via `@vitest/coverage-v8`
 - `vitest.global-setup.js` builds `dist/resources.json` before the specs run: specs that bootstrap the server container read the translations from it
+- Spec files share their worker's loaded modules (`isolate: false`): a spec must undo what it changes in shared modules or globals (`sandbox.restore()` in `afterEach`)
+- No timeout overrides for slow tests: make them fast. A heavy component tree is imported at the top of the spec, not inside a test
 - Mocking: Sinon for stubs/spies, `node-mocks-http` for HTTP mocking
 - Run specific tests: `pnpm exec vitest run path/to/file.spec.js`
 - The specs run without Node's global `navigator` (`--no-experimental-global-navigator` in `vitest.config.js`), like the server: libraries such as plyr take it as the sign of a browser

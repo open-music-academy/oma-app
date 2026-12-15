@@ -1,4 +1,5 @@
-import { noop } from './helpers.js';
+import { MongoClient } from 'mongodb';
+import { delay, noop } from './helpers.js';
 import { DEFAULT_STARTUP_GRACE_PERIOD, DockerContainer } from './docker-container.js';
 
 const DEFAULT_MONGO_CONTAINER_NAME = 'mongo';
@@ -20,6 +21,7 @@ export class MongoContainer extends DockerContainer {
     env = {},
     netHost = false,
     ulimits = DEFAULT_MONGO_ULIMITS,
+    tmpfs = [],
     cmd = [],
     onFirstRun = noop,
     startupGracePeriod = DEFAULT_STARTUP_GRACE_PERIOD
@@ -46,8 +48,40 @@ export class MongoContainer extends DockerContainer {
       },
       netHost,
       ulimits,
+      tmpfs,
       cmd,
       onFirstRun
     });
+
+    this.port = port;
+    this.rootUser = rootUser;
+    this.rootPassword = rootPassword;
+  }
+
+  // Waits until the replica set has a primary, so the first client doesn't have to
+  async waitUntilReady({ timeoutMs = 60000 } = {}) {
+    const deadline = Date.now() + timeoutMs;
+    while (!(await this._isWritablePrimary())) {
+      if (Date.now() > deadline) {
+        throw new Error(`MongoDB in container '${this.name}' was not ready after ${timeoutMs} ms`);
+      }
+      await delay(200);
+    }
+  }
+
+  async _isWritablePrimary() {
+    // A new client for every attempt: one whose first connection failed does not recover
+    const client = new MongoClient(`mongodb://localhost:${this.port}/?directConnection=true`, {
+      auth: { username: this.rootUser, password: this.rootPassword },
+      serverSelectionTimeoutMS: 1000
+    });
+    try {
+      const { isWritablePrimary } = await client.db('admin').command({ hello: 1 });
+      return isWritablePrimary;
+    } catch {
+      return false;
+    } finally {
+      await client.close();
+    }
   }
 }
