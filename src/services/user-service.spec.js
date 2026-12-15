@@ -307,13 +307,15 @@ describe('user-service', () => {
     });
 
     describe('when called with the ID of a non-existent user', () => {
-      it('should throw a not found error', () => {
-        expect(() => sut.updateUserStoragePlan('non-existent-user-id', storagePlan._id)).rejects.toThrowError(NotFound);
+      it('should throw a not found error', async () => {
+        await expect(() => sut.updateUserStoragePlan('non-existent-user-id', storagePlan._id)).rejects.toThrowError(
+          NotFound
+        );
       });
     });
     describe('when called with the ID of a non-existent storage plan', () => {
-      it('should throw a not found error', () => {
-        expect(() => sut.updateUserStoragePlan(user._id, 'non-existent-user-id')).rejects.toThrowError(NotFound);
+      it('should throw a not found error', async () => {
+        await expect(() => sut.updateUserStoragePlan(user._id, 'non-existent-user-id')).rejects.toThrowError(NotFound);
       });
     });
     describe('when called with the ID of a user that has already an assigned plan', () => {
@@ -369,8 +371,10 @@ describe('user-service', () => {
 
   describe('addUserStorageReminder', () => {
     describe('when called with the ID of a non-existent user', () => {
-      it('should throw a not found error', () => {
-        expect(() => sut.addUserStorageReminder('non-existent-user-id', executingUser)).rejects.toThrowError(NotFound);
+      it('should throw a not found error', async () => {
+        await expect(() => sut.addUserStorageReminder('non-existent-user-id', executingUser)).rejects.toThrowError(
+          NotFound
+        );
       });
     });
     describe('when called with the ID of a user that has no storage assigned yet', () => {
@@ -414,10 +418,10 @@ describe('user-service', () => {
     });
 
     describe('when called with the ID of a non-existent user', () => {
-      it('should throw a not found error', () => {
-        expect(() => sut.deleteAllUserStorageReminders('non-existent-user-id', storagePlan._id)).rejects.toThrowError(
-          NotFound
-        );
+      it('should throw a not found error', async () => {
+        await expect(() =>
+          sut.deleteAllUserStorageReminders('non-existent-user-id', storagePlan._id)
+        ).rejects.toThrowError(NotFound);
       });
     });
     describe('when called with the ID of a user that has no storage assigned yet', () => {

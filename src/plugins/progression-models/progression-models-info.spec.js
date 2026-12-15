@@ -1,6 +1,9 @@
 import joi from 'joi';
 import { describe, it, expect, beforeEach } from 'vitest';
 import ProgressionModelsInfo from './progression-models-info.jsx';
+// Imported here as well, so loading the large component tree doesn't count as test time (I-008)
+import ProgressionModelsDisplay from './progression-models-display.jsx';
+import ProgressionModelsEditor from './progression-models-editor.jsx';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 
 describe('ProgressionModelsInfo', () => {
@@ -107,26 +110,14 @@ describe('ProgressionModelsInfo', () => {
   });
 
   describe('resolveDisplayComponent and resolveEditorComponent', () => {
-    // The first import transforms the whole component tree (about 3 s on its own); in the full suite,
-    // with all workers busy, that can take longer than the default timeout of 5 s.
-    const COMPONENT_IMPORT_TIMEOUT_MS = 20000;
+    it('should resolve the display component correctly', async () => {
+      const component = await progressionModelsInfo.resolveDisplayComponent();
+      expect(component).toBe(ProgressionModelsDisplay);
+    });
 
-    it(
-      'should resolve the display component correctly',
-      async () => {
-        const component = await progressionModelsInfo.resolveDisplayComponent();
-        expect(component).toBeDefined();
-      },
-      COMPONENT_IMPORT_TIMEOUT_MS
-    );
-
-    it(
-      'should resolve the editor component correctly',
-      async () => {
-        const component = await progressionModelsInfo.resolveEditorComponent();
-        expect(component).toBeDefined();
-      },
-      COMPONENT_IMPORT_TIMEOUT_MS
-    );
+    it('should resolve the editor component correctly', async () => {
+      const component = await progressionModelsInfo.resolveEditorComponent();
+      expect(component).toBe(ProgressionModelsEditor);
+    });
   });
 });

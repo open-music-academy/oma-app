@@ -186,7 +186,7 @@ describe('applyVoiceStyling', () => {
     const noteOpacitiesById = new Map([['n1', 0.3]]);
     applyVoiceStyling(container, { noteOpacitiesById, highlightColor: '#ff0000' });
     expect(container.querySelector('#n1').style.opacity).toBe('0.3');
-    expect(container.querySelector('#n1').style.fill).toBe('#ff0000');
+    expect(container.querySelector('#n1').style.fill).toBe('rgb(255, 0, 0)');
     expect(container.querySelector('#n2').style.opacity).toBe('');
   });
 

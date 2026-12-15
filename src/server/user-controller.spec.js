@@ -385,8 +385,8 @@ describe('user-controller', () => {
         userService.verifyUser.resolves(null);
       });
 
-      it('should throw a NotFound error', () => {
-        expect(() => sut.handlePostUserRegistrationCompletion(req, res)).rejects.toThrow(NotFound);
+      it('should throw a NotFound error', async () => {
+        await expect(() => sut.handlePostUserRegistrationCompletion(req, res)).rejects.toThrow(NotFound);
       });
     });
   });
@@ -533,8 +533,8 @@ describe('user-controller', () => {
         userService.updateUserProfile.resolves(null);
       });
 
-      it('should throw a not found error', () => {
-        expect(() => sut.handlePostUserProfile(req, res)).rejects.toThrowError(NotFound);
+      it('should throw a not found error', async () => {
+        await expect(() => sut.handlePostUserProfile(req, res)).rejects.toThrowError(NotFound);
       });
     });
   });

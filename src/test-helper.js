@@ -36,7 +36,9 @@ export async function setupTestEnvironment() {
   const container = await createContainer(
     {
       appRootUrl: 'http://localhost:3000',
-      mongoConnectionString: `mongodb://root:rootpw@localhost:27017/test-educandu-db-${randomId}?replicaSet=educandurs&authSource=admin`,
+      // The unit tests' own MongoDB ("mongo-test" in dev-tools/tasks.js). Connected directly, because the replica
+      // set advertises the port inside the container, 27017, which outside is the development database's
+      mongoConnectionString: `mongodb://root:rootpw@localhost:27018/test-educandu-db-${randomId}?directConnection=true&authSource=admin`,
       cdnEndpoint: 'http://localhost:9000',
       cdnRegion: region,
       cdnAccessKey: 'UVDXF41PYEAX0PXD8826',
