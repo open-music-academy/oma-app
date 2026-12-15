@@ -7,7 +7,7 @@ import { clickMenuItem } from '../../support/menu.js';
 async function fillLoginForm(page, { email, password }) {
   await page.getByLabel('Email address').fill(email);
   await page.getByLabel('Password').fill(password);
-  await page.getByRole('button', { name: 'Log in' }).click();
+  await page.getByRole('button', { name: 'Log in', exact: true }).click();
 }
 
 const header = page => page.getByRole('banner');

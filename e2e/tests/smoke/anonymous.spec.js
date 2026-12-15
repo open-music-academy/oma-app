@@ -82,7 +82,7 @@ test.describe('Smoke: public pages for anonymous visitors', () => {
     await page.goto('/login');
     await expect(page.getByLabel('Email address')).toBeVisible();
     await expect(page.getByLabel('Password')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Log in' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Log in', exact: true })).toBeVisible();
   });
 
   test('register page shows the form', async ({ page }) => {
@@ -128,7 +128,7 @@ test.describe('Smoke: protected pages redirect anonymous visitors to the login',
       const target = getTarget();
       await page.goto(target);
       await expect(page).toHaveURL(loginRedirectPattern(target));
-      await expect(page.getByRole('button', { name: 'Log in' })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Log in', exact: true })).toBeVisible();
     });
   }
 });
