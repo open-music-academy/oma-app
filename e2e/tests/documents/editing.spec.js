@@ -92,6 +92,31 @@ test.describe('Creating and editing documents', () => {
       ]);
   });
 
+  test('a section is copied to another document through the clipboard', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    const editor = await apiClientFor(users.editor);
+    const source = await createPublicDocument(editor, { sections: markdownSections('Copied text „Übung“') });
+    const target = await createPublicDocument(editor, { sections: markdownSections('Text of the target') });
+
+    await page.goto(docEditUrl(source));
+    await clickSectionAction(page, sectionWithText(page, 'Copied text'), 'Copy to clipboard');
+    await expect(page.getByText('The section was copied to the clipboard.')).toBeVisible();
+
+    await page.goto(docEditUrl(target));
+    await page.getByRole('button', { name: 'plus' }).last().click();
+    await page
+      .getByRole('dialog', { name: 'Add section' })
+      .getByRole('button', { name: 'Paste from clipboard' })
+      .click();
+    await expect(sectionWithText(page, 'Copied text „Übung“')).toBeVisible();
+
+    await saveDocumentChanges(page);
+    await page.goto(docUrl(target));
+    await expect
+      .poll(() => sectionTexts(page))
+      .toEqual([expect.stringContaining('Text of the target'), expect.stringContaining('Copied text „Übung“')]);
+  });
+
   test('a section is edited in place and the change is saved', async ({ page }) => {
     const editor = await apiClientFor(users.editor);
     const doc = await createPublicDocument(editor, { sections: markdownSections('Original text') });
