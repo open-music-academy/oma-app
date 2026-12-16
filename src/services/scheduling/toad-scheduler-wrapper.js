@@ -1,4 +1,3 @@
-import 'croner';
 import toadScheduler from 'toad-scheduler';
 
 const { ToadScheduler, AsyncTask, SimpleIntervalJob, CronJob } = toadScheduler;

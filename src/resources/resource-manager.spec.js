@@ -89,4 +89,15 @@ describe('resource-manager', () => {
       expect(result).toEqual(expectedResourcesOverriden);
     });
   });
+
+  // When i18next-icu cannot format a message, it returns the message itself without any error
+  it('formats messages in ICU format', () => {
+    const manager = new ResourceManager();
+    manager.setResourcesFromTranslations([
+      { ratings: { count: { en: '{n, plural, =0 {no ratings} other {# ratings}}' } } }
+    ]);
+    const i18n = manager.createI18n('en');
+    expect(i18n.t('ratings:count', { n: 0 })).toBe('no ratings');
+    expect(i18n.t('ratings:count', { n: 2 })).toBe('2 ratings');
+  });
 });

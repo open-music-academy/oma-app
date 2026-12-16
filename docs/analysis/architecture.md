@@ -34,7 +34,7 @@ Drei Job-Typen:
 
 - **`alwaysRunning`** – Polling. Job-Funktion gibt truthy zurück, solange noch Arbeit da ist; falsy → Scheduler wechselt zwischen `busyPollIntervalInMs` und `idlePollIntervalInMs`. Beispiele: `ProcessEventsJob`, `ProcessBatchesJob`.
 - **`intervalBased`** – toad-scheduler, feste Intervalle.
-- **`cron`** – croner, cron-Ausdrücke.
+- **`cron`** – toad-scheduler (das dafür croner nutzt), cron-Ausdrücke.
 
 Das `preventOverrun`-Flag verhindert überlappende Ausführungen. Jobs leben unter [src/services/scheduling/jobs/](../../src/services/scheduling/jobs/) und erhalten den DI-Container injiziert.
 
