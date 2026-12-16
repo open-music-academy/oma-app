@@ -22,7 +22,7 @@ describe('request-limit-record-store', () => {
   });
 
   beforeEach(() => {
-    sandbox.useFakeTimers(now);
+    sandbox.useFakeTimers({ now, toFake: ['Date'] });
   });
 
   afterEach(async () => {

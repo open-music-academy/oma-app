@@ -27,7 +27,7 @@ describe('process-batches-job', () => {
   });
 
   beforeEach(() => {
-    sandbox.useFakeTimers(now);
+    sandbox.useFakeTimers({ now, toFake: ['Date'] });
     sandbox.stub(taskStore, 'getRandomUnprocessedTaskWithBatchId');
     sandbox.stub(batchStore, 'getUncompletedBatch');
     sandbox.stub(batchStore, 'saveBatch');

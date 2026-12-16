@@ -34,7 +34,7 @@ describe('document-comment-service', () => {
   });
 
   beforeEach(async () => {
-    sandbox.useFakeTimers(now);
+    sandbox.useFakeTimers({ now, toFake: ['Date'] });
     user = await createTestUser(container, { email: 'test@test.com', displayName: 'Test' });
   });
 

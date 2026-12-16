@@ -1,13 +1,13 @@
-import chalk from 'chalk';
+import readline from 'node:readline';
+import { styleText } from 'node:util';
 import { DEFAULT_ENV } from './process.js';
 import { NodeProcess } from './node-process.js';
 import { LoadBalancer } from './load-balancer.js';
-import { chunksToLinesAsync, chomp } from '@rauschma/stringio';
 
 const DEFAULT_INSTANCE_COUNT = 3;
 const DEFAULT_GET_INSTANCE_ENV = () => DEFAULT_ENV;
 
-const colors = [chalk.bgBlue, chalk.bgGreen, chalk.bgMagenta, chalk.bgCyan, chalk.bgYellow];
+const colors = ['bgBlue', 'bgGreen', 'bgMagenta', 'bgCyan', 'bgYellow'];
 
 export class LoadBalancedNodeProcessGroup {
   constructor({
@@ -36,23 +36,23 @@ export class LoadBalancedNodeProcessGroup {
       targets: downStreamPorts.map(p => `http://localhost:${p}`),
       onProxy: ({ index, req }) => {
         const prefix = `Proxy request to target #${index}:`;
-        const message = `${chalk.white(prefix)} ${chalk.cyanBright(req.method)} ${req.url}`;
+        const message = `${styleText('white', prefix)} ${styleText('cyanBright', req.method)} ${req.url}`;
         this._log(message);
       }
     });
   }
 
   _log(message, index = -1) {
-    const colorize = index !== -1 ? colors[index % colors.length] : chalk.black.bgWhite;
+    const style = index !== -1 ? colors[index % colors.length] : ['black', 'bgWhite'];
 
     const prefix = index !== -1 ? ` #${index} ` : ' LB ';
 
-    console.log(`${colorize(prefix)} ${message}`);
+    console.log(`${styleText(style, prefix)} ${message}`);
   }
 
   async _echoReadable(readable, index) {
-    for await (const line of chunksToLinesAsync(readable)) {
-      this._log(chomp(line), index);
+    for await (const line of readline.createInterface({ input: readable })) {
+      this._log(line, index);
     }
   }
 

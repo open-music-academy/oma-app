@@ -47,7 +47,7 @@ describe('document-input-service', () => {
   });
 
   beforeEach(async () => {
-    sandbox.useFakeTimers(now);
+    sandbox.useFakeTimers({ now, toFake: ['Date'] });
     sandbox.stub(cdn, 'uploadObject').resolves();
 
     const storagePlan = { _id: uniqueId.create(), name: 'test-plan', maxBytes: 10000 };

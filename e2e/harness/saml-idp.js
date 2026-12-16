@@ -1,5 +1,4 @@
 import path from 'node:path';
-import { promisify } from 'node:util';
 import selfsigned from 'selfsigned';
 import { promises as fs } from 'node:fs';
 import { getTarget } from './targets.js';
@@ -21,7 +20,7 @@ export function isSamlIdpEnabled() {
 }
 
 function createCertificate(name) {
-  return promisify(selfsigned.generate)([{ name: 'commonName', value: name }], { keySize: 2048, days: 2 });
+  return selfsigned.generate([{ name: 'commonName', value: name }], { keySize: 2048 });
 }
 
 // Starts SimpleSAMLphp in Docker as the identity provider for the SAML login (configuration in e2e/saml-idp/).

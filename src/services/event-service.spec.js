@@ -45,7 +45,7 @@ describe('event-service', () => {
   });
 
   beforeEach(async () => {
-    sandbox.useFakeTimers(now);
+    sandbox.useFakeTimers({ now, toFake: ['Date'] });
 
     sandbox.stub(lockStore, 'takeEventLock');
     sandbox.stub(lockStore, 'releaseLock');

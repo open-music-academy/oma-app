@@ -16,6 +16,5 @@ repository, run by the `package.json` scripts (see the Commands section of the r
 | `node-process.js`, `process.js`, `load-balanced-node-process-group.js`, `load-balancer.js` | Starting and restarting the server, also as several instances behind a load balancer |
 | `migrations.js` | Interactive database migrations (`pnpm migrate`) |
 | `cli.js`, `env.js`, `helpers.js` | Command-line arguments, environment variables, small helpers |
-| `index.js` | Re-exports the helpers for the e2e harness and the maintenance tools |
 
 The license of the former package is in `LICENSE`.

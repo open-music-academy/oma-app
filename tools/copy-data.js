@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { queue } from 'async';
-import { deleteAsync } from 'del';
+import { promises as fs } from 'node:fs';
 import { ensureEnv } from './env-helper.js';
 import { anonymizeUsers } from './user-helper.js';
 import { upsertItemById } from './mongo-helper.js';
@@ -87,7 +87,7 @@ const canCopyDirectlyWithinS3 = (env1, env2) => {
     toDb: destinationEnv.dbName
   });
 
-  await deleteAsync(dumpDir);
+  await fs.rm(dumpDir, { recursive: true, force: true });
 
   if (shouldAnonymizeUsers) {
     const mongoOptions = { serverApi: ServerApiVersion.v1 };

@@ -54,7 +54,7 @@ describe('client-data-mapping-service', () => {
   });
 
   beforeEach(async () => {
-    sandbox.useFakeTimers(now);
+    sandbox.useFakeTimers({ now, toFake: ['Date'] });
     user1 = await createTestUser(container, { email: 'user1@test.com', displayName: 'Test user 1' });
     user2 = await createTestUser(container, { email: 'user2@test.com', displayName: 'Test user 2' });
   });

@@ -1,7 +1,6 @@
 import path from 'node:path';
 import { execa } from 'execa';
-import { mkdirp } from 'mkdirp';
-import { deleteAsync } from 'del';
+import { promises as fs } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const CONTAINER_DUMP_DIR = '/mongodump';
@@ -24,8 +23,8 @@ export async function dumpDb({ uri, directory, db }) {
   const localDumpDbDir = path.join(directory, db);
 
   console.log(`Purging directory ${localDumpDbDir}`);
-  await deleteAsync(localDumpDbDir);
-  await mkdirp(localDumpDbDir);
+  await fs.rm(localDumpDbDir, { recursive: true, force: true });
+  await fs.mkdir(localDumpDbDir, { recursive: true });
 
   return dockerRunOnceWithCurrentUser([
     '-v',
