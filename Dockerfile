@@ -7,8 +7,6 @@ WORKDIR /app
 # Node 25 and later no longer ship corepack; it installs pnpm in the version pinned in "packageManager"
 RUN npm install --global corepack@0.37.0 && corepack enable pnpm
 ENV PNPM_CONFIG_STORE_DIR=/pnpm-store
-# bcrypt's install script compiles its native addon if it can't download the prebuilt one
-RUN apk --no-cache add make g++ python3
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
 FROM base AS build

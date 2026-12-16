@@ -1,5 +1,6 @@
 import { promises as fs } from 'node:fs';
 import { getTarget } from './targets.js';
+import { isSamlIdpEnabled, startSamlIdp } from './saml-idp.js';
 import { seed } from '../fixture/seed.js';
 import { resetBucket, resetDatabase } from './reset.js';
 import { assertPortIsFree, startProcess, waitForUrl } from './processes.js';
@@ -17,12 +18,15 @@ export async function startEnvironment({ log = console.log } = {}) {
   log('Resetting database and bucket');
   await Promise.all([resetDatabase(), resetBucket()]);
 
+  // Before the app, which loads the identity provider's metadata when it starts
+  const samlIdp = isSamlIdpEnabled() ? await startSamlIdp({ log }) : null;
+
   log(`Starting ${target.name} on ${APP_URL} and the CDN proxy on ${CDN_PROXY_URL}`);
   const cdnProxy = startProcess({ ...target.getCdnProxyProcess(), env: getCdnProxyEnv() });
-  const app = startProcess({ ...target.getAppProcess(), env: getAppEnv() });
+  const app = startProcess({ ...target.getAppProcess(), env: { ...getAppEnv(), ...samlIdp?.appEnv } });
 
   const stop = async () => {
-    await Promise.all([app.stop(), cdnProxy.stop()]);
+    await Promise.all([app.stop(), cdnProxy.stop(), samlIdp?.stop()]);
   };
 
   try {

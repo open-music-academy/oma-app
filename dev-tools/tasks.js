@@ -191,6 +191,12 @@ export async function buildJs() {
             importer: /[\\/]node_modules[\\/]\.pnpm[\\/]react-chartjs-2@5\.3\.0[_\\/]/,
             from: 'chart.js',
             to: 'gap-genius-chart.js'
+          },
+          // pdf.js' build for older browsers, matching the worker that PdfJsApiController serves
+          {
+            importer: /[\\/]node_modules[\\/]react-pdf[\\/]/,
+            from: 'pdfjs-dist',
+            to: 'pdfjs-dist/legacy/build/pdf.mjs'
           }
         ])
       ]

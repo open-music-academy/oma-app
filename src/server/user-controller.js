@@ -126,7 +126,7 @@ class UserController {
             providerName: this.serverConfig.appName,
             issuer: `${origin}/saml-auth/id/${provider.key}`,
             entryPoint: provider.resolvedMetadata.entryPoint,
-            cert: provider.resolvedMetadata.certificates,
+            idpCert: provider.resolvedMetadata.certificates,
             callbackUrl: urlUtils.concatParts(origin, routes.getSamlAuthLoginCallbackPath(provider.key)),
             decryptionPvk: this.serverConfig.samlAuth.decryption.pvk,
             wantAssertionsSigned: false,

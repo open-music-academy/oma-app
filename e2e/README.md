@@ -124,6 +124,12 @@ The hand-written documents and all media carry the tag `e2e-fixture`, so searche
   can accept specific messages with `test.use({ allowedErrors: [...] })`. Pass one RegExp or several
   strings: Playwright reads a two-element array whose second entry is an object as a fixture tuple.
   Shared allowlists live in `support/known-errors.js`, each with a reason.
+- **SAML login.** The environment starts SimpleSAMLphp in Docker as a local identity provider
+  (`harness/saml-idp.js`, configuration in `saml-idp/`, port 8100) that behaves like Shibboleth with its
+  default settings: signed response, encrypted assertion, persistent user ID. Its keys are created on every
+  start. It has the users `student1` to `student40`; every test needs its own. It is not started for the
+  screenshot comparison (the login page would show one more button) and for the target `oma-web`; for
+  `pnpm e2e:gallery --external`, start the environment with `E2E_GALLERY=1 pnpm e2e:serve`.
 - **Background jobs.** Events become notifications through a job; wait for the `events`
   collection instead of sleeping (see `tests/notifications/notifications.spec.js`).
 - **Known bugs.** A test that hits a known app bug is marked `test.fail()` with a comment and listed
@@ -135,7 +141,7 @@ The hand-written documents and all media carry the tag `e2e-fixture`, so searche
 | Folder | What is covered |
 | --- | --- |
 | `tests/smoke` | Every page type as anonymous visitor, user and admin; pages a role may not see are denied. |
-| `tests/auth` | Login, logout, redirect after login, registration with email code, password reset, profile, notification settings, role change by an admin. |
+| `tests/auth` | Login, logout, redirect after login, registration with email code, password reset, profile, notification settings, role change by an admin. SAML login (`saml.spec.js`): connecting a university login to an account, logging in with it, rejected responses. |
 | `tests/documents` | Creating and editing sections, metadata, revisions (history, comparison, restore), archiving, duplicating, comments, ratings, favorites. |
 | `tests/categories` | Creating, editing, deleting categories, assigning documents, permissions. |
 | `tests/media` | Media library upload (single, multiple, licenses), editing, filters, usage, trash, picking media in the editor. |
@@ -147,7 +153,7 @@ The hand-written documents and all media carry the tag `e2e-fixture`, so searche
 | `tests/i18n` | Switching the interface to German and back. |
 | `tests/site` | The parts oma-web adds to educandu: homepage template (document cards, presentations, trust logos, hero images, scroll indicator), header logo and sticky header, mobile navigation, favicons and web manifest, Lato font, OMA texts in German, response headers, AMB metadata endpoint. |
 
-Not covered: SAML login, sending of notification emails (cron job).
+Not covered: sending of notification emails (cron job).
 
 ## Screenshot comparison
 

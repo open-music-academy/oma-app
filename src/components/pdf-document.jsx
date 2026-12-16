@@ -1,17 +1,23 @@
 import PropTypes from 'prop-types';
 import { Empty, Spin } from 'antd';
 import { useTranslation } from 'react-i18next';
-import { pdfjs, Document, Page } from 'react-pdf';
 import DimensionsProvider from './dimensions-provider.jsx';
 import EmptyState, { EMPTY_STATE_STATUS } from './empty-state.jsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
-pdfjs.GlobalWorkerOptions.workerSrc = '/api/v1/pdfjs-dist/build/pdf.worker.min.js';
+// react-pdf is only loaded in the browser and only when a PDF is shown: pdf.js is large and cannot be
+// imported in Node
+async function loadReactPdf() {
+  const reactPdf = await import('react-pdf');
+  reactPdf.pdfjs.GlobalWorkerOptions.workerSrc = '/api/v1/pdfjs-dist/build/pdf.worker.min.mjs';
+  return reactPdf;
+}
 
 function PdfDocument({ file, pageNumber, showTextOverlay, onLoadSuccess }) {
   const viewerRef = useRef();
   const isMounted = useRef(false);
   const { t } = useTranslation('pdfDocument');
+  const [reactPdf, setReactPdf] = useState(null);
   const [viewerStyle, setViewerStyle] = useState({});
   const [actualPageNumber, setActualPageNumber] = useState(pageNumber);
   const [viewerViewportPadding, setViewerViewportPadding] = useState(0);
@@ -22,6 +28,20 @@ function PdfDocument({ file, pageNumber, showTextOverlay, onLoadSuccess }) {
         setViewerStyle({});
       }
     }, 0);
+
+  useEffect(() => {
+    let isCurrent = true;
+    const load = async () => {
+      const loadedReactPdf = await loadReactPdf();
+      if (isCurrent) {
+        setReactPdf(loadedReactPdf);
+      }
+    };
+    load();
+    return () => {
+      isCurrent = false;
+    };
+  }, []);
 
   useEffect(() => {
     isMounted.current = true;
@@ -96,8 +116,10 @@ function PdfDocument({ file, pageNumber, showTextOverlay, onLoadSuccess }) {
 
   const documentOptions = useMemo(
     () => ({
-      cMapUrl: '/api/v1/pdfjs-dist/cmaps',
-      cMapPacked: true
+      cMapUrl: '/api/v1/pdfjs-dist/cmaps/',
+      cMapPacked: true,
+      // Decoders for JPEG 2000 and JBIG2 images
+      wasmUrl: '/api/v1/pdfjs-dist/wasm/'
     }),
     []
   );
@@ -106,25 +128,28 @@ function PdfDocument({ file, pageNumber, showTextOverlay, onLoadSuccess }) {
     <DimensionsProvider>
       {({ containerWidth }) => (
         <div className="PdfDocument" style={viewerStyle} ref={viewerRef}>
-          <Document
-            options={documentOptions}
-            file={file}
-            renderMode="canvas"
-            loading={renderLoadingComponent}
-            noData={renderNoDataComponent}
-            error={renderDocumentErrorComponent}
-            onLoadSuccess={onLoadSuccess}
-          >
-            <Page
-              key={actualPageNumber}
-              pageNumber={actualPageNumber}
-              height={null}
-              width={containerWidth}
-              error={renderPageErrorComponent}
-              renderTextLayer={showTextOverlay}
-              onRenderSuccess={handlePageRenderSuccess}
-            />
-          </Document>
+          {!reactPdf && (file ? renderLoadingComponent() : renderNoDataComponent())}
+          {!!reactPdf && (
+            <reactPdf.Document
+              options={documentOptions}
+              file={file}
+              renderMode="canvas"
+              loading={renderLoadingComponent}
+              noData={renderNoDataComponent}
+              error={renderDocumentErrorComponent}
+              onLoadSuccess={onLoadSuccess}
+            >
+              <reactPdf.Page
+                key={actualPageNumber}
+                pageNumber={actualPageNumber}
+                height={null}
+                width={containerWidth}
+                error={renderPageErrorComponent}
+                renderTextLayer={showTextOverlay}
+                onRenderSuccess={handlePageRenderSuccess}
+              />
+            </reactPdf.Document>
+          )}
         </div>
       )}
     </DimensionsProvider>

@@ -1,6 +1,6 @@
 # Sicherheit – Analyse
 
-Stand: 2026-12-12
+Stand: 2026-12-16
 Commit: HEAD
 
 Fokus auf sicherheitsrelevante Flows. Beobachtungen, keine Audit-Aussagen.
@@ -9,7 +9,7 @@ Fokus auf sicherheitsrelevante Flows. Beobachtungen, keine Audit-Aussagen.
 
 ### Lokal
 
-- Passport `LocalStrategy` mit E-Mail + Passwort, Hashing via `bcrypt` (5.1.1).
+- Passport `LocalStrategy` mit E-Mail + Passwort, Hashing via `bcrypt` (6.0.0).
 - Eintritt: [src/server/user-controller.js](../../src/server/user-controller.js) (Routen ca. Z. 55–120).
 
 ### SAML

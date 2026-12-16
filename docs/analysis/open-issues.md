@@ -1,6 +1,6 @@
 # Offene Punkte / Beobachtungen
 
-Stand: 2026-12-14
+Stand: 2026-12-16
 Commit: 98974d9b
 
 Liste von Auffälligkeiten aus der ersten Durchsicht. Keine Bugs, die User melden, sondern Dinge, die einem neuen Entwickler (oder Claude in einer späteren Session) sofort Kontext geben sollen. Einträge bei Erledigung in Abschnitt `## Erledigt` verschieben (mit Commit-Hash).
@@ -68,7 +68,7 @@ Subjektive Einschätzung aus der ersten Durchsicht – zu diskutieren, nicht ges
 - Node: `.node-version` (26.15.0) gilt für fnm, CI (`setup-node`) und das Docker-Image; `engines.node`: `^26.0.0` (Phase 3).
 - Ant Design: exakt auf `5.21.2` gepinnt, Icons auf `5.5.1`. Blockiert ggf. Sicherheitsupdates.
 - React / React-DOM: `~18.2.0` (Patch-Updates ok).
-- `passport-saml`: `^4.0.4`.
+- `passport-saml`: `^5.1.1`.
 
 ## Sicherheit (Dinge, die ein Integrator prüfen sollte)
 

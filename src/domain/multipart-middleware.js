@@ -36,6 +36,8 @@ function createMultipartMiddleware({
   };
 
   const multipartParser = multer({
+    // Browsers send file names in UTF-8; multer would read them as Latin-1 and garble umlauts
+    defParamCharset: 'utf8',
     storage: multerS3({
       s3: cdn.s3Client.client,
       bucket: cdn.bucketName,
