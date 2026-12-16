@@ -8,14 +8,17 @@ import {
   DeleteObjectsCommand
 } from '@aws-sdk/client-s3';
 import { DB_NAME, MONGO_ADMIN_URL, S3 } from './config.js';
+import { addContentMd5ToDeleteObjects } from '../../src/stores/minio-support.ts';
 
 export function createS3Client() {
-  return new S3Client({
+  const s3 = new S3Client({
     endpoint: S3.endpoint,
     region: S3.region,
     forcePathStyle: true,
     credentials: { accessKeyId: S3.accessKey, secretAccessKey: S3.secretKey }
   });
+  addContentMd5ToDeleteObjects(s3);
+  return s3;
 }
 
 export async function withDatabase(callback) {

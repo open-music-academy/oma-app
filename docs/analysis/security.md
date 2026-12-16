@@ -34,7 +34,7 @@ Rollenbasiert, Definitionen in [src/domain/permissions.js](../../src/domain/perm
 
 ## Session
 
-- `express-session` + `connect-mongo` (5.1.0), Backing Store MongoDB.
+- `express-session` + `connect-mongo` (6), Backing Store MongoDB.
 - Config in [src/bootstrap/server-config.js](../../src/bootstrap/server-config.js): Secret, Cookie-Name, `secure`-Flag, Cookie-Domain, Default-Dauer 60 Minuten.
 - Fallback-Secret: zufällig via `uniqueId.create()` – ungeeignet für Produktion, Config muss gesetzt sein.
 - Post-Login-Redirect: SAML-Flow persistiert `redirect`-Query-Parameter über die Session.

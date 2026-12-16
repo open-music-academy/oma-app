@@ -2,6 +2,7 @@ import PQueue from 'p-queue';
 import { EOL } from 'node:os';
 import { S3 } from '@aws-sdk/client-s3';
 import { Upload } from '@aws-sdk/lib-storage';
+import { addContentMd5ToDeleteObjects } from './minio-support.ts';
 import { ensureIsUnique, splitIntoChunks } from '../utils/array-utils.js';
 
 const MAX_CONCURRENCY = 250;
@@ -17,7 +18,8 @@ class S3Client {
     };
 
     this.queue = new PQueue({ concurrency: MAX_CONCURRENCY });
-    this.client = endpoint.includes('amazonaws')
+    const isAwsEndpoint = endpoint.includes('amazonaws');
+    this.client = isAwsEndpoint
       ? new S3({
           apiVersion: '2006-03-01',
           endpoint,
@@ -31,6 +33,10 @@ class S3Client {
           forcePathStyle: true,
           signatureVersion: 'v4'
         });
+
+    if (!isAwsEndpoint) {
+      addContentMd5ToDeleteObjects(this.client);
+    }
   }
 
   headObject(bucketName, objectName) {
