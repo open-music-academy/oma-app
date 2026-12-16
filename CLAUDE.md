@@ -191,7 +191,7 @@ Required services (Docker containers):
 ### Key Technical Details
 
 - **Node.js version**: 26 (`.node-version`). The server runs with `--no-experimental-global-navigator` (see `dev-tools/node-process.js`). The native addons `canvas`, `@napi-rs/canvas` and `gl`, which only optional dependencies wanted for running fabric, pdf.js and OpenSheetMusicDisplay in Node, are not installed (`overrides` in `pnpm-workspace.yaml`)
-- **React**: ~18.2.0 (server-side and client-side rendering)
+- **React**: ~18.3.1 (server-side and client-side rendering)
 - **Database**: MongoDB with replica set required
 - **Authentication**: Passport.js with local and SAML strategies
 - **File uploads**: Multer with S3 storage
