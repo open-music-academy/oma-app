@@ -2,11 +2,8 @@
 // Docker services. "node dev-tools/run.js <task> [--args]" runs one; the package.json scripts name them.
 import path from 'node:path';
 import { glob } from 'glob';
-import { mkdirp } from 'mkdirp';
-import { deleteAsync } from 'del';
 import selfsigned from 'selfsigned';
 import Graceful from 'node-graceful';
-import { promisify } from 'node:util';
 import { promises as fs, watch } from 'node:fs';
 import { spawn } from 'node:child_process';
 import realFavicon from 'gulp-real-favicon';
@@ -119,16 +116,21 @@ const parallel =
   () =>
     Promise.all(tasks.map(task => task()));
 
+async function deleteFiles(...patterns) {
+  const paths = await glob(patterns);
+  await Promise.all(paths.map(filePath => fs.rm(filePath, { recursive: true, force: true })));
+}
+
 export async function clean() {
-  await deleteAsync(['dist', 'coverage']);
+  await deleteFiles('dist', 'coverage');
 }
 
 export async function cleanCss() {
-  await deleteAsync(['dist/client/**/*.{css,css.br,css.gz,css.map,css.map.br,css.map.gz}']);
+  await deleteFiles('dist/client/**/*.{css,css.br,css.gz,css.map,css.map.br,css.map.gz}');
 }
 
 export async function cleanJs() {
-  await deleteAsync(['dist/client/**/*.{js,js.br,js.gz,js.map,js.map.br,js.map.gz}']);
+  await deleteFiles('dist/client/**/*.{js,js.br,js.gz,js.map,js.map.br,js.map.gz}');
 }
 
 // Biome: lint rules and formatting of the JavaScript and TypeScript files (biome.json)
@@ -157,7 +159,7 @@ export async function testWatch() {
 
 // The translations of all src/**/*.yml files, merged into one file that the server reads at startup
 export async function buildTranslations() {
-  await mkdirp('dist');
+  await fs.mkdir('dist', { recursive: true });
   await mergeYamlFilesToJson({ inputFilesPattern: './src/**/*.yml', outputFile: './dist/resources.json' });
 }
 
@@ -207,7 +209,7 @@ export async function buildJs() {
 // The server, compiled file by file into dist/server/ for running it with plain node ("pnpm start", Docker
 // image, e2e tests); the development server runs the sources with tsx instead
 export async function buildServer() {
-  await deleteAsync(['dist/server']);
+  await deleteFiles('dist/server');
   const { fileCount } = await esbuild.transpileDir({
     inputDir: 'src',
     outputDir: 'dist/server',
@@ -356,14 +358,15 @@ export async function createSamlCertificate() {
   const { domain, days, dir } = cliArgs;
   const outputDirectory = dir || './certificates';
   const attributes = [{ name: 'commonName', value: domain }];
-  const options = { days: days || 100 * 365 };
-  const pems = await promisify(selfsigned.generate)(attributes, options);
+  const notAfterDate = new Date();
+  notAfterDate.setDate(notAfterDate.getDate() + (days || 100 * 365));
+  const pems = await selfsigned.generate(attributes, { notAfterDate });
 
   console.log(pems);
 
   const decryptionJson = JSON.stringify({ pvk: pems.private, cert: pems.cert });
 
-  await mkdirp(outputDirectory);
+  await fs.mkdir(outputDirectory, { recursive: true });
 
   await Promise.all([
     fs.writeFile(`${outputDirectory}/${domain}.crt`, pems.cert, 'utf8'),
@@ -431,7 +434,7 @@ export async function startServer() {
       nodeArgs: SERVER_SOURCE_NODE_ARGS,
       loadBalancerPort: 3000,
       getNodeProcessPort: index => 4000 + index,
-      instanceCount: cliArgs.instances,
+      instanceCount: instances,
       getInstanceEnv: index => ({
         ...finalOmaEnv,
         OMA_PORT: (4000 + index).toString()
@@ -523,9 +526,9 @@ export const verify = series(verifyWorkflows, lint, typecheck, test, build);
 //   --external      use the environment started by "pnpm e2e:serve" instead of starting one
 async function runPlaywright({ args, env = {} }) {
   const { spec, grep, workers, external } = cliArgs;
-  const grepArgs = grep ? ['--grep', String(grep)] : [];
-  const workerArgs = workers ? ['--workers', String(workers)] : [];
-  const specArgs = [].concat(spec ?? []).map(String);
+  const grepArgs = grep ? ['--grep', grep] : [];
+  const workerArgs = workers ? ['--workers', workers] : [];
+  const specArgs = spec ?? [];
   // The global settings tests depend on all other tests (they run last). For a filtered run, that
   // dependency would pull in the whole suite, so it is skipped.
   const noDepsArgs = args[0] === 'test' && (grep || spec) ? ['--no-deps'] : [];

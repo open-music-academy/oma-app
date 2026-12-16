@@ -28,7 +28,7 @@ describe('task-processor', () => {
   });
 
   beforeEach(() => {
-    sandbox.useFakeTimers(now);
+    sandbox.useFakeTimers({ now, toFake: ['Date'] });
     sandbox.stub(taskStore, 'getUnprocessedTaskById');
     sandbox.stub(taskStore, 'saveTask');
     sandbox.stub(lockStore, 'takeTaskLock');

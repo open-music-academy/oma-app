@@ -1,6 +1,6 @@
 import Less from 'less';
 import os from 'node:os';
-import fse from 'fs-extra';
+import fs from 'node:fs';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
@@ -11,12 +11,12 @@ class CustomFileManager extends Less.FileManager {
     if (!filename.startsWith('.')) {
       try {
         const resolvedFilename = require.resolve(filename);
-        if (fse.existsSync(resolvedFilename)) {
+        if (fs.existsSync(resolvedFilename)) {
           const readFileArgs = [resolvedFilename];
           if (!options.rawBuffer) {
             readFileArgs.push('utf-8');
           }
-          const contents = fse.readFileSync(...readFileArgs);
+          const contents = fs.readFileSync(...readFileArgs);
           result = { contents, filename: resolvedFilename };
         }
       } catch {

@@ -84,7 +84,7 @@ describe('room-service', () => {
     sandbox.stub(cdn, 'ensureDirectory').resolves();
     sandbox.stub(cdn, 'deleteDirectory').resolves();
 
-    sandbox.useFakeTimers(now);
+    sandbox.useFakeTimers({ now, toFake: ['Date'] });
 
     myUser = await createTestUser(container, { email: 'i@myself.com', displayName: 'Me' });
     otherUser = await createTestUser(container, { email: 'goofy@ducktown.com', displayName: 'Goofy' });

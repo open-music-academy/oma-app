@@ -46,7 +46,7 @@ describe('user-service', () => {
   });
 
   beforeEach(async () => {
-    sandbox.useFakeTimers(now);
+    sandbox.useFakeTimers({ now, toFake: ['Date'] });
 
     password = 'john-doe-12345$$$';
     user = await createTestUser(container, { email: 'john-doe@test.com', password, displayName: 'John Doe' });

@@ -27,7 +27,7 @@ describe('user-controller', () => {
   let sut;
 
   beforeEach(() => {
-    sandbox.useFakeTimers(now);
+    sandbox.useFakeTimers({ now, toFake: ['Date'] });
 
     serverConfig = {};
     userService = {

@@ -67,7 +67,7 @@ describe('media-library-service', () => {
   beforeEach(async () => {
     maintainerUser = await createTestUser(container, { email: 'maintaner@test.com', role: ROLE.maintainer });
     user = await createTestUser(container, { email: 'user@test.com', role: ROLE.user });
-    sandbox.useFakeTimers(now);
+    sandbox.useFakeTimers({ now, toFake: ['Date'] });
     sandbox.stub(cdn, 'moveObject').resolves();
   });
 

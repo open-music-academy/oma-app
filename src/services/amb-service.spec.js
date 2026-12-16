@@ -35,7 +35,7 @@ describe('amb-service', () => {
   });
 
   beforeEach(() => {
-    sandbox.useFakeTimers(now);
+    sandbox.useFakeTimers({ now, toFake: ['Date'] });
   });
 
   afterAll(async () => {

@@ -1,4 +1,4 @@
-import { Client } from 'minio';
+import { S3 } from '@aws-sdk/client-s3';
 import { delay } from './helpers.js';
 
 const bucketMaxCreationAttemptCount = 3;
@@ -25,12 +25,17 @@ export async function ensureMinioBucketExists({ bucketName, endPoint, port, useS
       error = null;
       bucketCreationAttempt += 1;
 
-      const minioClient = new Client({ endPoint, port, useSSL, region, accessKey, secretKey });
-      const buckets = await minioClient.listBuckets();
+      const s3 = new S3({
+        endpoint: `${useSSL ? 'https' : 'http'}://${endPoint}:${port}`,
+        region,
+        credentials: { accessKeyId: accessKey, secretAccessKey: secretKey },
+        forcePathStyle: true
+      });
+      const { Buckets: buckets = [] } = await s3.listBuckets({});
 
-      if (!buckets.find(x => x.name === bucketName)) {
-        await minioClient.makeBucket(bucketName, region);
-        await minioClient.setBucketPolicy(bucketName, JSON.stringify(bucketPolicy));
+      if (!buckets.find(x => x.Name === bucketName)) {
+        await s3.createBucket({ Bucket: bucketName, CreateBucketConfiguration: { LocationConstraint: region } });
+        await s3.putBucketPolicy({ Bucket: bucketName, Policy: JSON.stringify(bucketPolicy) });
       }
     } catch (err) {
       console.log(`Attempt ${bucketCreationAttempt} to create minio bucket failed`);

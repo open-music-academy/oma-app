@@ -40,7 +40,7 @@ describe('batch-service', () => {
   });
 
   beforeEach(() => {
-    sandbox.useFakeTimers(now);
+    sandbox.useFakeTimers({ now, toFake: ['Date'] });
   });
 
   afterEach(async () => {

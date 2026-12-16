@@ -22,7 +22,7 @@ describe('document-rating-store', () => {
   });
 
   beforeEach(() => {
-    sandbox.useFakeTimers(now);
+    sandbox.useFakeTimers({ now, toFake: ['Date'] });
   });
 
   afterEach(async () => {

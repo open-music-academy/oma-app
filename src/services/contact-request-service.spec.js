@@ -25,7 +25,7 @@ describe('contact-request-service', () => {
   });
 
   beforeEach(async () => {
-    sandbox.useFakeTimers(now);
+    sandbox.useFakeTimers({ now, toFake: ['Date'] });
 
     user1 = await createTestUser(container, {
       email: 'john-doe@test.com',

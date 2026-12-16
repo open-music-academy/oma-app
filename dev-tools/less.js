@@ -1,9 +1,9 @@
 import Less from 'less';
-import fse from 'fs-extra';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import CleanCss from 'clean-css';
 import { promisify } from 'node:util';
+import { promises as fs } from 'node:fs';
 import lessPluginGlob from 'less-plugin-glob';
 import escapeStringRegexp from 'escape-string-regexp';
 import LessPluginAutoprefix from 'less-plugin-autoprefix';
@@ -14,7 +14,7 @@ async function compileLess({ inputFile, outputFile, optimize }) {
   const sourceMapOutputFile = `${outputFile}.map`;
   const relativeSourceMapUrl = path.basename(sourceMapOutputFile);
 
-  const lessInput = await fse.readFile(inputFile, 'utf8');
+  const lessInput = await fs.readFile(inputFile, 'utf8');
   const lessOutput = await Less.render(lessInput, {
     filename: inputFile,
     javascriptEnabled: true,
@@ -58,11 +58,11 @@ async function compileLess({ inputFile, outputFile, optimize }) {
   );
 
   // Less will fail if the output dir does not exist:
-  await fse.mkdirp(outputDir);
+  await fs.mkdir(outputDir, { recursive: true });
 
   await Promise.all([
-    fse.writeFile(realOutputFile, finalResult.css, 'utf8'),
-    fse.writeFile(realSourceMapOutputFile, finalResult.map, 'utf8')
+    fs.writeFile(realOutputFile, finalResult.css, 'utf8'),
+    fs.writeFile(realSourceMapOutputFile, finalResult.map, 'utf8')
   ]);
 }
 
