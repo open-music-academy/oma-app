@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import React, { Fragment, useState } from 'react';
-import SwatchesPickerNs from 'react-color/lib/Swatches.js';
+import ColorSwatches from '../../components/color-swatches.tsx';
 import { Button, Dropdown, Popover, Radio, Tooltip } from 'antd';
 import { DEFAULT_COLOR_SWATCHES, DEFAULT_COLOR_PICKER_WIDTH } from '../../domain/constants.js';
 import {
@@ -25,7 +25,6 @@ import {
 
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
-const SwatchesPicker = SwatchesPickerNs.default || SwatchesPickerNs;
 
 export const DEFAULT_STROKE_COLOR = '#000000';
 
@@ -184,13 +183,13 @@ export function WhiteboardToolbar({
     setOpenMenu(null);
   };
 
-  const handleStrokeColorChange = ({ hex }) => {
-    onStrokeColorChange(hex);
+  const handleStrokeColorChange = color => {
+    onStrokeColorChange(color);
     setOpenMenu(null);
   };
 
-  const handleFillColorChange = ({ hex }) => {
-    onFillColorChange(hex);
+  const handleFillColorChange = color => {
+    onFillColorChange(color);
     setOpenMenu(null);
   };
 
@@ -279,7 +278,7 @@ export function WhiteboardToolbar({
           open={openMenu === MENU.strokeColor}
           onOpenChange={() => handleMenuOpenChange(MENU.strokeColor)}
           content={
-            <SwatchesPicker
+            <ColorSwatches
               color={strokeColor}
               colors={DEFAULT_COLOR_SWATCHES}
               width={DEFAULT_COLOR_PICKER_WIDTH}
@@ -301,7 +300,7 @@ export function WhiteboardToolbar({
           onOpenChange={() => handleMenuOpenChange(MENU.fillColor)}
           content={
             <Fragment>
-              <SwatchesPicker
+              <ColorSwatches
                 color={fillColor}
                 colors={DEFAULT_COLOR_SWATCHES}
                 width={DEFAULT_COLOR_PICKER_WIDTH}

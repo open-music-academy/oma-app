@@ -53,7 +53,7 @@ class ResourceManager {
       interpolation: {
         escapeValue: false
       },
-      initImmediate: true
+      initAsync: false
     });
     this._resources.forEach(bundle => {
       instance.addResourceBundle(bundle.language, bundle.namespace, bundle.resources);

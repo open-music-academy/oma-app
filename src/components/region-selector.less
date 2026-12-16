@@ -1,0 +1,47 @@
+@region-selector-corner-size: 8px;
+
+.RegionSelector {
+  display: inline-block;
+  position: relative;
+  touch-action: none;
+}
+
+// Light and dark dashes, so the region is visible on every image
+.RegionSelector-region {
+  position: absolute;
+  border: 2px dashed rgba(0, 0, 0, 0.5);
+  outline: 2px dashed rgba(255, 255, 255, 0.5);
+  cursor: move;
+}
+
+.RegionSelector-corner {
+  position: absolute;
+  width: @region-selector-corner-size;
+  height: @region-selector-corner-size;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  outline: 1px solid rgba(0, 0, 0, 0.5);
+
+  &.RegionSelector-corner--nw {
+    top: -(@region-selector-corner-size / 2);
+    left: -(@region-selector-corner-size / 2);
+    cursor: nw-resize;
+  }
+
+  &.RegionSelector-corner--ne {
+    top: -(@region-selector-corner-size / 2);
+    right: -(@region-selector-corner-size / 2);
+    cursor: ne-resize;
+  }
+
+  &.RegionSelector-corner--sw {
+    bottom: -(@region-selector-corner-size / 2);
+    left: -(@region-selector-corner-size / 2);
+    cursor: sw-resize;
+  }
+
+  &.RegionSelector-corner--se {
+    right: -(@region-selector-corner-size / 2);
+    bottom: -(@region-selector-corner-size / 2);
+    cursor: se-resize;
+  }
+}

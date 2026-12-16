@@ -1,5 +1,5 @@
 import Info from '../../components/info.jsx';
-import RegionSelect from 'react-region-select';
+import RegionSelector from '../../components/region-selector.tsx';
 import { useTranslation } from 'react-i18next';
 import { Form, Radio, InputNumber } from 'antd';
 import UrlInput from '../../components/url-input.jsx';
@@ -142,8 +142,7 @@ function ImageEditor({ content, onContentChanged }) {
 
   const handleClipEffectImageLoad = () => updateClipEffectState();
 
-  const handleClipRegionsChanged = newRegions => {
-    const region = newRegions[0];
+  const handleClipRegionChanged = region => {
     const newClipEffect = {
       region: {
         x: Math.round(region.x),
@@ -257,20 +256,14 @@ function ImageEditor({ content, onContentChanged }) {
                 {!!currentImageSource && (
                   <Fragment>
                     <div className="ImageEditor-clipEffectHint">{t('clipEffectHint')}</div>
-                    <RegionSelect
-                      constraint
-                      maxRegions={1}
-                      regions={[{ ...clipEffect.region, data: {} }]}
-                      onChange={handleClipRegionsChanged}
-                      regionStyle={{ outlineWidth: '2px', borderWidth: '2px' }}
-                    >
+                    <RegionSelector region={clipEffect.region} onChange={handleClipRegionChanged}>
                       <img
                         src={currentImageSource}
                         className="ImageEditor-clipEffectImage"
                         id="clipEffectImage"
                         onLoad={handleClipEffectImageLoad}
                       />
-                    </RegionSelect>
+                    </RegionSelector>
                   </Fragment>
                 )}
                 <div className="ImageEditor-clipEffectRegion">
