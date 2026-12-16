@@ -45,7 +45,15 @@ function MusicXmlDocument({ url, zoom }) {
             isCompressed ? reader.readAsBinaryString(blob) : reader.readAsText(blob);
           });
 
-          await currentOsmd.load(xmlDoc);
+          try {
+            await currentOsmd.load(xmlDoc);
+          } catch (error) {
+            // Another score was loaded in the meantime, which is rendered by its own call
+            if (error.name === 'AbortError') {
+              return;
+            }
+            throw error;
+          }
         }
         if (isMounted.current) {
           currentOsmd.zoom = zoom;
