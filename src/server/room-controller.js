@@ -2,7 +2,7 @@ import express from 'express';
 import Cdn from '../stores/cdn.js';
 import httpErrors from 'http-errors';
 import routes from '../utils/routes.js';
-import urlUtils from '../utils/url-utils.js';
+import { getRouteWildcardValue } from '../utils/route-utils.ts';
 import PageRenderer from './page-renderer.jsx';
 import { PAGE_NAME } from '../domain/page-name.js';
 import permissions from '../domain/permissions.js';
@@ -15,7 +15,7 @@ import multipartMiddleware from '../domain/multipart-middleware.js';
 import needsPermission from '../domain/needs-permission-middleware.js';
 import needsAuthentication from '../domain/needs-authentication-middleware.js';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
-import { validateBody, validateParams, validateQuery } from '../domain/validation-middleware.js';
+import { validateBody, validateParams, validateQuery } from '../domain/validation-middleware.ts';
 import { isRoomOwner, isRoomOwnerOrInvitedCollaborator, isRoomOwnerOrInvitedMember } from '../utils/room-utils.js';
 import {
   NOT_ROOM_OWNER_ERROR_MESSAGE,
@@ -426,7 +426,7 @@ export default class RoomController {
   async handleGetRoomPage(req, res) {
     const { user } = req;
     const { roomId } = req.params;
-    const routeWildcardValue = urlUtils.removeLeadingSlashes(req.params['0']);
+    const routeWildcardValue = getRouteWildcardValue(req.params.slug);
 
     const room = await this.roomService.getRoomById(roomId);
     if (!room) {
@@ -638,8 +638,11 @@ export default class RoomController {
   }
 
   registerPages(router) {
-    router.get('/rooms/:roomId*', needsAuthentication(), validateParams(getRoomWithSlugParamsSchema), (req, res) =>
-      this.handleGetRoomPage(req, res)
+    router.get(
+      '/rooms/:roomId{/*slug}',
+      needsAuthentication(),
+      validateParams(getRoomWithSlugParamsSchema),
+      (req, res) => this.handleGetRoomPage(req, res)
     );
 
     router.get(

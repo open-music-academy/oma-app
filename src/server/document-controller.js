@@ -1,7 +1,7 @@
 import express from 'express';
 import httpErrors from 'http-errors';
 import routes from '../utils/routes.js';
-import urlUtils from '../utils/url-utils.js';
+import { getRouteWildcardValue } from '../utils/route-utils.ts';
 import PageRenderer from './page-renderer.jsx';
 import { PAGE_NAME } from '../domain/page-name.js';
 import { isRoomOwner } from '../utils/room-utils.js';
@@ -18,7 +18,7 @@ import DocumentRequestService from '../services/document-request-service.js';
 import { canEditDocument, canViewDocument } from '../utils/document-utils.js';
 import DocumentCategoryService from '../services/document-category-service.js';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
-import { validateBody, validateParams, validateQuery } from '../domain/validation-middleware.js';
+import { validateBody, validateParams, validateQuery } from '../domain/validation-middleware.ts';
 import {
   documentIdParamsOrQuerySchema,
   updateDocumentMetadataBodySchema,
@@ -79,7 +79,7 @@ class DocumentController {
     const { user } = req;
     const { documentId } = req.params;
     const { view, templateDocumentId } = req.query;
-    const routeWildcardValue = urlUtils.removeLeadingSlashes(req.params[0]);
+    const routeWildcardValue = getRouteWildcardValue(req.params.slug);
 
     const doc = await this.documentService.getDocumentById(documentId);
     if (!doc) {
@@ -392,7 +392,7 @@ class DocumentController {
   }
 
   async handleGetDocTags(req, res) {
-    const searchString = req.params[0] || '';
+    const searchString = getRouteWildcardValue(req.params.searchString);
 
     const result = await this.documentService.getDocumentTagsMatchingText(searchString);
     return res.send(result.length ? result[0].uniqueTags : []);
@@ -400,7 +400,7 @@ class DocumentController {
 
   registerPages(router) {
     router.get(
-      '/docs/:documentId*',
+      '/docs/:documentId{/*slug}',
       validateParams(getDocumentParamsSchema),
       validateQuery(getDocumentQuerySchema),
       needsPermission({
@@ -433,7 +433,7 @@ class DocumentController {
       (req, res) => this.handleGetDocumentsByContributingUser(req, res)
     );
 
-    router.get('/api/v1/docs/tags/*', (req, res) => this.handleGetDocTags(req, res));
+    router.get('/api/v1/docs/tags/{*searchString}', (req, res) => this.handleGetDocTags(req, res));
 
     router.get('/api/v1/docs/:documentId/revisions', validateParams(documentIdParamsOrQuerySchema), (req, res) =>
       this.handleGetDocumentRevisions(req, res)

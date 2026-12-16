@@ -1,5 +1,5 @@
 import express from 'express';
-import { validateBody } from '../domain/validation-middleware.js';
+import { validateBody } from '../domain/validation-middleware.ts';
 import NotificationService from '../services/notification-service.js';
 import needsAuthentication from '../domain/needs-authentication-middleware.js';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';

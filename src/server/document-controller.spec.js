@@ -138,7 +138,7 @@ describe('document-controller', () => {
       beforeEach(() => {
         req = {
           user,
-          params: { 0: '', documentId: doc._id },
+          params: { documentId: doc._id },
           query: {}
         };
 
@@ -156,7 +156,7 @@ describe('document-controller', () => {
           new Promise((resolve, reject) => {
             req = {
               user,
-              params: { 0: '/other-slug', documentId: doc._id },
+              params: { slug: ['other-slug'], documentId: doc._id },
               query: { view: 'edit', templateDocumentId: uniqueId.create() }
             };
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
@@ -186,7 +186,7 @@ describe('document-controller', () => {
       beforeEach(() => {
         req = {
           user,
-          params: { 0: '', documentId: doc._id },
+          params: { documentId: doc._id },
           query: { templateDocumentId: uniqueId.create() }
         };
 
@@ -210,7 +210,7 @@ describe('document-controller', () => {
             templateDocument = { _id: uniqueId.create(), roomId: null };
             req = {
               user,
-              params: { 0: '/doc-slug', documentId: doc._id },
+              params: { slug: ['doc-slug'], documentId: doc._id },
               query: { templateDocumentId: templateDocument._id }
             };
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
@@ -241,7 +241,7 @@ describe('document-controller', () => {
         templateDocument = { _id: uniqueId.create(), roomId: null };
         req = {
           user,
-          params: { 0: '/doc-slug', documentId: doc._id },
+          params: { slug: ['doc-slug'], documentId: doc._id },
           query: { view: 'other', templateDocumentId: templateDocument._id }
         };
         res = {};
@@ -305,7 +305,7 @@ describe('document-controller', () => {
         templateDocument = { _id: uniqueId.create(), roomId: room._id };
         req = {
           user: null,
-          params: { 0: '/doc-slug', documentId: doc._id },
+          params: { slug: ['doc-slug'], documentId: doc._id },
           query: { view: 'view', templateDocumentId: templateDocument._id }
         };
         res = {};
@@ -348,7 +348,7 @@ describe('document-controller', () => {
         templateDocument = { _id: uniqueId.create(), roomId: room._id, roomContext: { draft: false } };
         req = {
           user,
-          params: { 0: '/doc-slug', documentId: doc._id },
+          params: { slug: ['doc-slug'], documentId: doc._id },
           query: { view: 'view', templateDocumentId: templateDocument._id }
         };
         res = {};
@@ -391,7 +391,7 @@ describe('document-controller', () => {
         templateDocument = { _id: uniqueId.create(), roomId: room._id, roomContext: { draft: false } };
         req = {
           user,
-          params: { 0: '/doc-slug', documentId: doc._id },
+          params: { slug: ['doc-slug'], documentId: doc._id },
           query: { view: 'view', templateDocumentId: templateDocument._id }
         };
         res = {};
@@ -449,7 +449,7 @@ describe('document-controller', () => {
         templateDocument = { _id: uniqueId.create(), roomId: room._id, roomContext: { draft: false } };
         req = {
           user,
-          params: { 0: '/doc-slug', documentId: doc._id },
+          params: { slug: ['doc-slug'], documentId: doc._id },
           query: { view: 'view', templateDocumentId: templateDocument._id }
         };
         res = {};
@@ -507,7 +507,7 @@ describe('document-controller', () => {
         templateDocument = { _id: uniqueId.create(), roomId: null };
         req = {
           user: null,
-          params: { 0: '/doc-slug', documentId: doc._id },
+          params: { slug: ['doc-slug'], documentId: doc._id },
           query: { view: 'view', templateDocumentId: templateDocument._id }
         };
         res = {};
@@ -554,7 +554,7 @@ describe('document-controller', () => {
       beforeEach(() => {
         req = {
           user,
-          params: { 0: '/doc-slug', documentId: doc._id },
+          params: { slug: ['doc-slug'], documentId: doc._id },
           query: { view: 'view' }
         };
         res = {};
@@ -597,7 +597,7 @@ describe('document-controller', () => {
       beforeEach(() => {
         req = {
           user,
-          params: { 0: '/doc-slug', documentId: doc._id },
+          params: { slug: ['doc-slug'], documentId: doc._id },
           query: { view: 'view' }
         };
         res = {};
@@ -641,7 +641,7 @@ describe('document-controller', () => {
         templateDocument = { _id: uniqueId.create(), roomId: null };
         req = {
           user,
-          params: { 0: '/doc-slug', documentId: doc._id },
+          params: { slug: ['doc-slug'], documentId: doc._id },
           query: { view: 'view', templateDocumentId: templateDocument._id }
         };
         res = {};
@@ -707,7 +707,7 @@ describe('document-controller', () => {
         templateDocument = { _id: uniqueId.create(), roomId: null };
         req = {
           user,
-          params: { 0: '/doc-slug', documentId: doc._id },
+          params: { slug: ['doc-slug'], documentId: doc._id },
           query: { view: 'view', templateDocumentId: templateDocument._id }
         };
         res = {};
@@ -773,7 +773,7 @@ describe('document-controller', () => {
         templateDocument = { _id: uniqueId.create(), roomId: null };
         req = {
           user,
-          params: { 0: '/doc-slug', documentId: doc._id },
+          params: { slug: ['doc-slug'], documentId: doc._id },
           query: { view: 'view', templateDocumentId: templateDocument._id }
         };
         res = {};
@@ -841,7 +841,7 @@ describe('document-controller', () => {
         templateDocument = { _id: uniqueId.create(), roomId: null };
         req = {
           user,
-          params: { 0: '/doc-slug', documentId: doc._id },
+          params: { slug: ['doc-slug'], documentId: doc._id },
           query: { view: 'edit', templateDocumentId: templateDocument._id }
         };
         res = {};
@@ -904,7 +904,7 @@ describe('document-controller', () => {
           new Promise((resolve, reject) => {
             req = {
               user,
-              params: { 0: '/doc-slug', documentId: doc._id },
+              params: { slug: ['doc-slug'], documentId: doc._id },
               query: { view: 'edit' }
             };
             user.role = ROLE.maintainer;
@@ -943,7 +943,7 @@ describe('document-controller', () => {
       beforeEach(() => {
         req = {
           user,
-          params: { 0: '/doc-slug', documentId: doc._id },
+          params: { slug: ['doc-slug'], documentId: doc._id },
           query: { view: 'view' }
         };
         user.role = ROLE.user;
@@ -982,7 +982,7 @@ describe('document-controller', () => {
           new Promise((resolve, reject) => {
             req = {
               user,
-              params: { 0: '/doc-slug', documentId: doc._id },
+              params: { slug: ['doc-slug'], documentId: doc._id },
               query: { view: 'view' }
             };
             user.role = ROLE.user;
@@ -1026,7 +1026,7 @@ describe('document-controller', () => {
         templateDocument = { _id: uniqueId.create(), roomId: null };
         req = {
           user,
-          params: { 0: '/doc-slug', documentId: doc._id },
+          params: { slug: ['doc-slug'], documentId: doc._id },
           query: { view: 'edit' }
         };
         res = {};

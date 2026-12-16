@@ -16,8 +16,6 @@ import { getDisposalInfo, DISPOSAL_PRIORITY } from '../common/di.ts';
 import sessionsStoreSpec from '../stores/collection-specs/sessions.js';
 import { generateSessionId, isSessionValid } from '../utils/session-utils.js';
 
-import 'express-async-errors';
-
 const logger = new Logger(import.meta.url);
 
 const SYMBOL_MAINTENACE = Symbol('SYMBOL_MAINTENACE');
@@ -37,6 +35,9 @@ export default class EducanduServer {
     this.app.on('error', err => logger.error(err));
 
     this.app.set('trust proxy', this.serverConfig.trustProxy);
+
+    // Nested values and lists in query strings (Express's default parser knows only plain values)
+    this.app.set('query parser', 'extended');
 
     // biome-ignore lint/nursery/useCapitalizedConstructors: Express's router factory is called without new (ESLint's new-cap had an exception for it)
     const router = express.Router();

@@ -1,7 +1,7 @@
 import express from 'express';
 import permissions from '../domain/permissions.js';
 import SettingService from '../services/setting-service.js';
-import { validateBody } from '../domain/validation-middleware.js';
+import { validateBody } from '../domain/validation-middleware.ts';
 import needsPermission from '../domain/needs-permission-middleware.js';
 import { saveSettingsBodySchema } from '../domain/schemas/settings-schemas.js';
 

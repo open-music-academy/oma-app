@@ -1,5 +1,6 @@
 import joi from 'joi';
 
+/** @type {import('joi').ValidationOptions} */
 export const defaultValidationOptions = {
   abortEarly: false,
   allowUnknown: false,

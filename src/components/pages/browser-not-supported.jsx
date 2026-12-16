@@ -12,7 +12,7 @@ const supportedBrowsers = [
     downloadLink: 'https://www.google.com/chrome/'
   },
   {
-    browserName: 'Safari 13 or newer',
+    browserName: 'Safari 16.4 or newer',
     downloadLink: 'https://support.apple.com/downloads/safari'
   },
   {

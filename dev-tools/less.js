@@ -21,7 +21,7 @@ async function compileLess({ inputFile, outputFile, optimize }) {
     plugins: [
       new LessPluginFixedFileImport(),
       lessPluginGlob,
-      new LessPluginAutoprefix({ browsers: ['last 2 versions', 'Safari >= 13'] })
+      new LessPluginAutoprefix({ browsers: ['last 2 versions', 'Safari >= 16.4'] })
     ],
     sourceMap: { sourceMapBasepath: process.cwd(), sourceMapURL: relativeSourceMapUrl, outputSourceFiles: true }
   });

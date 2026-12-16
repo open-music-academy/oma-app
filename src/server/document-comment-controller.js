@@ -6,7 +6,7 @@ import needsPermission from '../domain/needs-permission-middleware.js';
 import DocumentCommentService from '../services/document-comment-service.js';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
 import { documentIdParamsOrQuerySchema } from '../domain/schemas/document-schemas.js';
-import { validateBody, validateParams, validateQuery } from '../domain/validation-middleware.js';
+import { validateBody, validateParams, validateQuery } from '../domain/validation-middleware.ts';
 import {
   documentCommentIdParamsOrQuerySchema,
   postDocumentCommentsTopicBodySchema,

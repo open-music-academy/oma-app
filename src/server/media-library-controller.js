@@ -7,7 +7,7 @@ import multipartMiddleware from '../domain/multipart-middleware.js';
 import MediaLibraryService from '../services/media-library-service.js';
 import needsPermission from '../domain/needs-permission-middleware.js';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
-import { validateBody, validateParams, validateQuery } from '../domain/validation-middleware.js';
+import { validateBody, validateParams, validateQuery } from '../domain/validation-middleware.ts';
 import {
   mediaLibraryItemMetadataBodySchema,
   mediaLibraryItemIdParamsSchema,
