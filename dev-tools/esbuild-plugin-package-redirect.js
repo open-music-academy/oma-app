@@ -1,11 +1,8 @@
-// Resolves a package to another installed package, but only for imports from certain files.
-// Used where two parts of the app need different versions of one package, which one package.json
-// cannot express: the second version is installed under an alias name
-// ("gap-genius-chart.js": "npm:chart.js@4.4.8"), and this plugin sends the imports of the files that
-// need it there, including the imports inside other aliased packages (decision D-033).
+// esbuild plugin that sends the imports of a package that certain files make to another package or another file of it.
+// Example: react-pdf imports "pdfjs-dist", but the application ships the build for older browsers.
 //
-// rules: [{ importer: RegExp (tested against the importing file's path), from: 'chart.js', to: 'gap-genius-chart.js' }]
-// Subpath imports follow ('chart.js/helpers' → 'gap-genius-chart.js/helpers').
+// rules: [{ importer: RegExp (tested against the importing file's path), from: 'pdfjs-dist', to: 'pdfjs-dist/legacy/build/pdf.mjs' }]
+// Subpath imports follow ('a/helpers' → 'b/helpers').
 export function packageRedirectPlugin(rules) {
   return {
     name: 'package-redirect',

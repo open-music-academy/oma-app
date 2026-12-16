@@ -13,7 +13,6 @@ import PageResolver from '../domain/page-resolver.js';
 import ServerConfig from '../bootstrap/server-config.js';
 import ClientConfig from '../bootstrap/client-config.js';
 import ThemeManager from '../resources/theme-manager.js';
-import { resetServerContext } from 'react-beautiful-dnd';
 import LicenseManager from '../resources/license-manager.js';
 import ResourceManager from '../resources/resource-manager.js';
 import pageRendererUtils from '../utils/page-renderer-utils.js';
@@ -64,7 +63,6 @@ class PageRenderer {
   }
 
   renderHtml({ uiLanguage, title, styles, scripts, ContentRoot, contentProps, additionalHeadHtml }) {
-    resetServerContext();
     const cache = createCache();
 
     const content = ReactDOMServer.renderToString(

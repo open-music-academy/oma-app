@@ -2,13 +2,11 @@ import React from 'react';
 import { Popover } from 'antd';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import SwatchesPickerNs from 'react-color/lib/Swatches.js';
+import ColorSwatches from './color-swatches.tsx';
 import { DEFAULT_COLOR_PICKER_WIDTH, DEFAULT_COLOR_SWATCHES } from '../domain/constants.js';
 
-const SwatchesPicker = SwatchesPickerNs.default || SwatchesPickerNs;
-
 function ColorPicker({ color, colors, onChange, placement, width, inline }) {
-  const picker = <SwatchesPicker width={width} colors={colors} color={color} onChange={({ hex }) => onChange(hex)} />;
+  const picker = <ColorSwatches width={width} colors={colors} color={color} onChange={onChange} />;
 
   const pickerClasses = classNames({
     'ColorPicker': true,

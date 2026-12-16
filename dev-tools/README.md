@@ -8,7 +8,7 @@ repository, run by the `package.json` scripts (see the Commands section of the r
 | --- | --- |
 | `tasks.js` | The tasks (async functions): build, development server, lint, tests, e2e, Docker services, migrations, favicon |
 | `run.js` | Runs one task: `node dev-tools/run.js <task> [arguments]` |
-| `esbuild.js`, `esbuild-plugin-*.js` | Client bundle, server transpilation into `dist/server/`, the verovio and package-redirect plugins (D-033) |
+| `esbuild.js`, `esbuild-plugin-*.js` | Client bundle, server transpilation into `dist/server/`, the verovio and package-redirect plugins |
 | `less.js`, `less-plugin-fixed-file-import.js` | LESS compilation of `src/main.less` |
 | `compression.js`, `compression-worker.js` | Pre-compression (brotli, gzip) in worker threads |
 | `biome.js`, `typescript.js`, `vitest.js` | Run Biome, the TypeScript compiler (type check only) and Vitest with the current Node |
