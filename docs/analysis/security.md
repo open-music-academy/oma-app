@@ -51,7 +51,7 @@ Rollenbasiert, Definitionen in [src/domain/permissions.js](../../src/domain/perm
 ## Input-Validierung
 
 - 27 Joi-Schema-Dateien in [src/domain/schemas/](../../src/domain/schemas/).
-- Wrapper [src/domain/validation-middleware.js](../../src/domain/validation-middleware.js) nutzt `express-joi-validation`, Fehler → 400, `passError`-Flag aktiviert.
+- Middleware [src/domain/validation-middleware.ts](../../src/domain/validation-middleware.ts) prüft `req.params`, `req.query` und `req.body`, ohne Werte umzuwandeln oder Defaults zu setzen; Fehler → 400 über den Error-Handler.
 - Schwachstellen: einzelne Felder nutzen `joi.any().allow(null)` (z. B. in `document-schemas.js`). `boolStringSchema` akzeptiert `true`/`false` als String oder Boolean – wirkt wie Legacy.
 
 ## CDN / S3-Zugriffe

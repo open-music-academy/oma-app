@@ -22,7 +22,7 @@ import needsAuthentication from '../domain/needs-authentication-middleware.js';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
 import RequestLimitRecordService from '../services/request-limit-record-service.js';
 import PasswordResetRequestService from '../services/password-reset-request-service.js';
-import { validateBody, validateParams, validateQuery } from '../domain/validation-middleware.js';
+import { validateBody, validateParams, validateQuery } from '../domain/validation-middleware.ts';
 import {
   ANTI_BRUTE_FORCE_MAX_REQUESTS,
   ANTI_BRUTE_FORCE_EXPIRES_IN_MS,

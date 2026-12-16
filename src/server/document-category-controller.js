@@ -2,14 +2,14 @@ import express from 'express';
 import httpErrors from 'http-errors';
 import routes from '../utils/routes.js';
 import slugify from '@sindresorhus/slugify';
-import urlUtils from '../utils/url-utils.js';
+import { getRouteWildcardValue } from '../utils/route-utils.ts';
 import PageRenderer from './page-renderer.jsx';
 import permissions from '../domain/permissions.js';
 import { PAGE_NAME } from '../domain/page-name.js';
 import needsPermission from '../domain/needs-permission-middleware.js';
 import DocumentCategoryService from '../services/document-category-service.js';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
-import { validateBody, validateParams } from '../domain/validation-middleware.js';
+import { validateBody, validateParams } from '../domain/validation-middleware.ts';
 import {
   documentCategoryIdParamsSchema,
   getDocumentCategoryPageParamsSchema,
@@ -31,7 +31,7 @@ class DocumentCategoryController {
 
   async handleGetDocumentCategoryPage(req, res) {
     const { documentCategoryId } = req.params;
-    const routeWildcardValue = urlUtils.removeLeadingSlashes(req.params[0]);
+    const routeWildcardValue = getRouteWildcardValue(req.params.slug);
 
     const allDocumentCategories = await this.documentCategoryService.getAllDocumentCategories();
     const currentDocumentCategory = allDocumentCategories.find(
@@ -156,7 +156,7 @@ class DocumentCategoryController {
 
   registerPages(router) {
     router.get(
-      '/document-categories/:documentCategoryId*',
+      '/document-categories/:documentCategoryId{/*slug}',
       validateParams(getDocumentCategoryPageParamsSchema),
       (req, res) => this.handleGetDocumentCategoryPage(req, res)
     );

@@ -3,7 +3,7 @@ import needsPermission from '../domain/needs-permission-middleware.js';
 import MediaLibraryService from '../services/media-library-service.js';
 import permissions, { hasUserPermission } from '../domain/permissions.js';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
-import { validateBody, validateParams } from '../domain/validation-middleware.js';
+import { validateBody, validateParams } from '../domain/validation-middleware.ts';
 import { mediaTrashItemIdParamsOrBodySchema } from '../domain/schemas/media-trash-item-schemas.js';
 
 const jsonParser = express.json();

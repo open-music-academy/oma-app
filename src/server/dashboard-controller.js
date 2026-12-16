@@ -4,7 +4,7 @@ import UserService from '../services/user-service.js';
 import RoomService from '../services/room-service.js';
 import { DASHBOARD_TAB_KEY } from '../domain/constants.js';
 import DocumentService from '../services/document-service.js';
-import { validateQuery } from '../domain/validation-middleware.js';
+import { validateQuery } from '../domain/validation-middleware.ts';
 import NotificationService from '../services/notification-service.js';
 import DocumentInputService from '../services/document-input-service.js';
 import needsAuthentication from '../domain/needs-authentication-middleware.js';

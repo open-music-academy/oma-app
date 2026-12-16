@@ -2,7 +2,7 @@ import express from 'express';
 import permissions from '../domain/permissions.js';
 import StoragePlanService from '../services/storage-plan-service.js';
 import needsPermission from '../domain/needs-permission-middleware.js';
-import { validateBody, validateQuery, validateParams } from '../domain/validation-middleware.js';
+import { validateBody, validateQuery, validateParams } from '../domain/validation-middleware.ts';
 import {
   getStoragePlansQuerySchema,
   patchOrDeleteStoragePlanParamsSchema,

@@ -3,7 +3,7 @@ import permissions from '../domain/permissions.js';
 import needsPermission from '../domain/needs-permission-middleware.js';
 import DocumentRatingService from '../services/document-rating-service.js';
 import needsAuthentication from '../domain/needs-authentication-middleware.js';
-import { validateBody, validateParams } from '../domain/validation-middleware.js';
+import { validateBody, validateParams } from '../domain/validation-middleware.ts';
 import { ratingParamsSchema, postRatingBodySchema } from '../domain/schemas/document-rating-schemas.js';
 
 const jsonParser = express.json();

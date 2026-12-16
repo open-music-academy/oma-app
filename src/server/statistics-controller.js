@@ -5,7 +5,7 @@ import StatisticsService from '../services/statistics-service.js';
 import { parseTime, parseDaysOfWeek } from '../utils/date-utils.js';
 import needsPermission from '../domain/needs-permission-middleware.js';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
-import { validateParams, validateQuery } from '../domain/validation-middleware.js';
+import { validateParams, validateQuery } from '../domain/validation-middleware.ts';
 import {
   getDocumentRequestsQuerySchema,
   getTagDetailsParamsSchema,

@@ -687,7 +687,7 @@ describe('room-controller', () => {
       beforeEach(async () => {
         viewingUser = { _id: 'owner' };
         request = {
-          params: { 0: `/${room.slug}`, roomId: room._id },
+          params: { slug: [room.slug], roomId: room._id },
           user: viewingUser
         };
 
@@ -756,7 +756,7 @@ describe('room-controller', () => {
         viewingUser = { _id: 'member' };
         room.members = [{ userId: viewingUser._id }];
         request = {
-          params: { 0: `/${room.slug}`, roomId: room._id },
+          params: { slug: [room.slug], roomId: room._id },
           user: viewingUser
         };
 
@@ -815,7 +815,7 @@ describe('room-controller', () => {
     describe('when the request is made by an unauthorized user', () => {
       beforeEach(() => {
         request = {
-          params: { 0: `/${room.slug}`, roomId: room._id },
+          params: { slug: [room.slug], roomId: room._id },
           user: { _id: 'randomGuy' }
         };
 
@@ -829,7 +829,7 @@ describe('room-controller', () => {
 
     describe('when the room does not exist', () => {
       it('should throw a not found exception', async () => {
-        await expect(() => sut.handleGetRoomPage({ params: { 0: '', roomId: 'abc' } })).rejects.toThrow(NotFound);
+        await expect(() => sut.handleGetRoomPage({ params: { roomId: 'abc' } })).rejects.toThrow(NotFound);
       });
     });
 
@@ -845,7 +845,7 @@ describe('room-controller', () => {
               members: []
             };
 
-            req = { user, params: { 0: '/url-slug', roomId: room._id } };
+            req = { user, params: { slug: ['url-slug'], roomId: room._id } };
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
             res.on('end', resolve);
 
