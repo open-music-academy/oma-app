@@ -98,8 +98,53 @@ test.describe('Homework submissions', () => {
         url: expect.stringMatching(/^cdn:\/\/document-input-media\//)
       })
     ]);
-    expect(answer(board).data.canvasData.objects).toEqual([expect.objectContaining({ type: 'path' })]);
+    expect(answer(board).data.canvasData.objects).toEqual([expect.objectContaining({ type: 'Path' })]);
     expect(Object.keys(answer(voting).data)).toHaveLength(1);
+  });
+
+  test('whiteboard objects are added, colored and deleted', async ({ page }) => {
+    const {
+      members: [member],
+      doc,
+      sections
+    } = await createHomeworkRoom();
+    await signIn(page, member);
+    await page.goto(docUrl(doc));
+
+    const whiteboard = inputSection(page, 'Mark the cadence in the image');
+    const toolbarButtons = whiteboard.locator('.WhiteboardToolbar .ant-btn');
+    const [textButton, shapeButton, eraseButton] = [0, 1, 2].map(index => toolbarButtons.nth(index));
+    const canvas = whiteboard.locator('canvas').last();
+    await canvas.scrollIntoViewIfNeeded();
+
+    // All objects are added in the middle. The color applies to the selected object and to the next ones.
+    await textButton.click();
+    await canvas.click();
+    await whiteboard.locator('.WhiteboardToolbar-selectedColor').first().click();
+    const swatch = page.getByTitle('#1890ff').filter({ visible: true });
+    await expect(page.locator('.ant-popover').filter({ has: swatch })).not.toHaveClass(/ant-zoom/);
+    await swatch.click();
+
+    await shapeButton.click();
+    const shapes = page.locator('.ant-dropdown').filter({ visible: true }).getByRole('menuitem');
+    for (const index of [0, 1, 2, 3, 4]) {
+      await shapes.nth(index).click();
+    }
+
+    // The text is still selected
+    await eraseButton.click();
+    await submitInput(page);
+
+    const [input] = await findDocumentInputs({ documentId: doc._id, createdBy: member._id });
+    const { objects } = input.sections[sections[6].key].data.canvasData;
+    const color = '#1890ff';
+    expect(objects).toEqual([
+      expect.objectContaining({ type: 'Line', stroke: color }),
+      expect.objectContaining({ type: 'Group' }),
+      expect.objectContaining({ type: 'Circle', stroke: color }),
+      expect.objectContaining({ type: 'Triangle', stroke: color }),
+      expect.objectContaining({ type: 'Rect', stroke: color })
+    ]);
   });
 
   test('the owner sees all submissions, members only their own', async ({ page, browser }) => {

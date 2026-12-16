@@ -1,4 +1,3 @@
-import { fabric } from 'fabric';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import deepEqual from 'fast-deep-equal';
@@ -14,6 +13,7 @@ import { drawImageToCanvas } from '../../utils/image-utils.js';
 import { useService } from '../../components/container-context.js';
 import { isInternalSourceType } from '../../utils/source-utils.js';
 import { confirmWhiteboardReset } from '../../components/confirmation-dialogs.jsx';
+import { Canvas, Circle, Group, Line, PencilBrush, Rect, Textbox, Triangle } from './fabric-classes.ts';
 import {
   DEFAULT_STROKE_COLOR,
   FONT_SIZE,
@@ -56,10 +56,11 @@ export function WhiteboardCanvas({
       return () => {};
     }
 
-    const newCanvas = new fabric.Canvas(canvasRef.current, {
+    const newCanvas = new Canvas(canvasRef.current, {
       selectionLineWidth: 2,
       isDrawingMode: false
     });
+    newCanvas.freeDrawingBrush = new PencilBrush(newCanvas);
 
     setToolbarMode(MODE.select);
 
@@ -104,9 +105,11 @@ export function WhiteboardCanvas({
   }, [canvasRef, parentRef, disabled, onChange]);
 
   useEffect(() => {
-    if (!canvas?.getContext()) {
-      return;
+    if (!canvas || canvas.disposed) {
+      return () => {};
     }
+
+    const abortController = new AbortController();
 
     if (!data) {
       isLoadingData.current = true;
@@ -116,12 +119,25 @@ export function WhiteboardCanvas({
 
     if (data && !deepEqual(data, canvas.toDatalessJSON())) {
       isLoadingData.current = true;
-      canvas.loadFromJSON(data, () => {
-        canvas.renderAll();
-        isLoadingData.current = false;
-      });
+      (async () => {
+        try {
+          await canvas.loadFromJSON(data, undefined, { signal: abortController.signal });
+          canvas.renderAll();
+          isLoadingData.current = false;
+        } catch (error) {
+          if (!abortController.signal.aborted) {
+            isLoadingData.current = false;
+            handleError({ message: error.message, error, logger, t });
+          }
+        }
+      })();
     }
-  }, [canvas, data]);
+
+    return () => {
+      abortController.abort();
+      isLoadingData.current = false;
+    };
+  }, [canvas, data, t]);
 
   useEffect(() => {
     const pixelsLeftWhenInNaturalScale = containerWidth - viewportWidth;
@@ -143,7 +159,7 @@ export function WhiteboardCanvas({
   }, [canvas, containerWidth, viewportWidth, viewportHeight]);
 
   useEffect(() => {
-    if (canvas?.getContext()) {
+    if (canvas && !canvas.disposed) {
       canvas.setDimensions({ width: canvasViewportInfo.width, height: canvasViewportInfo.height });
       canvas.setViewportTransform([canvasViewportInfo.scale, 0, 0, canvasViewportInfo.scale, 0, 0]);
       canvas.renderAll();
@@ -155,7 +171,8 @@ export function WhiteboardCanvas({
 
     if (newToolbarMode === MODE.select) {
       canvas.isDrawingMode = false;
-      canvas.discardActiveObject().renderAll();
+      canvas.discardActiveObject();
+      canvas.renderAll();
     }
 
     if (newToolbarMode === MODE.freeDraw) {
@@ -169,7 +186,7 @@ export function WhiteboardCanvas({
     setToolbarMode(MODE.select);
     canvas.isDrawingMode = false;
 
-    const textbox = new fabric.Textbox(t('text'), {
+    const textbox = new Textbox(t('text'), {
       fill: strokeColor,
       fontSize
     });
@@ -183,7 +200,7 @@ export function WhiteboardCanvas({
     setToolbarMode(MODE.select);
     canvas.isDrawingMode = false;
 
-    const line = new fabric.Line([50, 100, 200, 100], {
+    const line = new Line([50, 100, 200, 100], {
       strokeWidth,
       stroke: strokeColor
     });
@@ -197,7 +214,7 @@ export function WhiteboardCanvas({
     setToolbarMode(MODE.select);
     canvas.isDrawingMode = false;
 
-    const triangle = new fabric.Triangle({
+    const triangle = new Triangle({
       strokeWidth,
       stroke: strokeColor,
       fill: strokeColor,
@@ -208,14 +225,14 @@ export function WhiteboardCanvas({
       angle: 90
     });
 
-    const line = new fabric.Line([50, 100, 200, 100], {
+    const line = new Line([50, 100, 200, 100], {
       strokeWidth,
       stroke: strokeColor,
       left: 75,
       top: 70
     });
 
-    const arrow = new fabric.Group([line, triangle]);
+    const arrow = new Group([line, triangle]);
 
     canvas.centerObject(arrow);
     canvas.add(arrow);
@@ -226,7 +243,7 @@ export function WhiteboardCanvas({
     setToolbarMode(MODE.select);
     canvas.isDrawingMode = false;
 
-    const rectangle = new fabric.Rect({
+    const rectangle = new Rect({
       strokeWidth,
       stroke: strokeColor,
       fill: fillColor,
@@ -243,7 +260,7 @@ export function WhiteboardCanvas({
     setToolbarMode(MODE.select);
     canvas.isDrawingMode = false;
 
-    const circle = new fabric.Circle({
+    const circle = new Circle({
       strokeWidth,
       stroke: strokeColor,
       fill: fillColor,
@@ -259,7 +276,7 @@ export function WhiteboardCanvas({
     setToolbarMode(MODE.select);
     canvas.isDrawingMode = false;
 
-    const triangle = new fabric.Triangle({
+    const triangle = new Triangle({
       stroke: strokeColor,
       strokeWidth,
       fill: fillColor,
