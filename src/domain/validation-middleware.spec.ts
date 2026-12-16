@@ -1,4 +1,4 @@
-import joi from 'joi';
+import * as z from 'zod';
 import express from 'express';
 import type { Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
@@ -6,8 +6,8 @@ import type { NextFunction, Request, Response } from 'express';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { validateBody, validateParams, validateQuery } from './validation-middleware.ts';
 
-const idSchema = joi.object({ id: joi.string().min(3).required() });
-const querySchema = joi.object({ page: joi.string(), types: joi.array().items(joi.string()) });
+const idSchema = z.strictObject({ id: z.string().min(3) });
+const querySchema = z.strictObject({ page: z.string().optional(), types: z.array(z.string()).optional() });
 
 describe('validation-middleware', () => {
   let baseUrl: string;
@@ -24,7 +24,7 @@ describe('validation-middleware', () => {
     app.get('/params/:id', validateParams(idSchema), (req, res) => res.send(req.params));
     app.get('/query', validateQuery(querySchema), (req, res) => res.send(req.query));
     app.post('/required-body', express.json(), validateBody(idSchema), (req, res) => res.send(req.body));
-    app.post('/optional-body', express.json(), validateBody(joi.object({})), (req, res) => res.send(req.body));
+    app.post('/optional-body', express.json(), validateBody(z.strictObject({})), (req, res) => res.send(req.body));
     app.use((err: { type: string; error: Error }, _req: Request, res: Response, _next: NextFunction) =>
       res.status(400).send({ type: err.type, message: err.error.message })
     );
@@ -60,7 +60,10 @@ describe('validation-middleware', () => {
   it('names all problems of an invalid query', async () => {
     const { status, body } = await request('/query?page[x]=1&other=2');
     expect(status).toBe(400);
-    expect(body).toEqual({ type: 'query', message: '"page" must be a string. "other" is not allowed' });
+    expect(body).toEqual({
+      type: 'query',
+      message: 'page: Invalid input: expected string, received object. Unrecognized key: "other"'
+    });
   });
 
   it('passes a valid body on', async () => {
@@ -72,7 +75,7 @@ describe('validation-middleware', () => {
     expect(await request('/optional-body', { method: 'POST' })).toEqual({ status: 200, body: {} });
     expect(await request('/required-body', { method: 'POST' })).toEqual({
       status: 400,
-      body: { type: 'body', message: '"id" is required' }
+      body: { type: 'body', message: 'id: Invalid input: expected string, received undefined' }
     });
   });
 });

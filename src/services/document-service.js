@@ -1,4 +1,3 @@
-import joi from 'joi';
 import by from 'thenby';
 import Cdn from '../stores/cdn.js';
 import httpErrors from 'http-errors';
@@ -31,6 +30,7 @@ import DocumentInputMediaItemStore from '../stores/document-input-media-item-sto
 import { ensureIsExcluded, ensureIsIncluded, ensureIsUnique } from '../utils/array-utils.js';
 import { documentDBSchema, documentRevisionDBSchema } from '../domain/schemas/document-schemas.js';
 import { checkRevisionOnDocumentCreation, checkRevisionOnDocumentUpdate } from '../utils/revision-utils.js';
+import { validate } from '../domain/validation.ts';
 import { createSectionRevision, extractCdnResources, validateSection, validateSections } from './section-helper.js';
 
 const logger = new Logger(import.meta.url);
@@ -682,11 +682,10 @@ class DocumentService {
 
   async validateDocument(documentId) {
     const validationErrors = [];
-    const validationOptions = { abortEarly: false, convert: false, noDefaults: true };
 
     const doc = await this.documentStore.getDocumentById(documentId);
     try {
-      joi.attempt(doc, documentDBSchema, validationOptions);
+      validate(doc, documentDBSchema);
     } catch (error) {
       validationErrors.push({
         ...error,
@@ -709,7 +708,7 @@ class DocumentService {
     const revisions = await this.documentRevisionStore.getAllDocumentRevisionsByDocumentId(documentId);
     for (const revision of revisions) {
       try {
-        joi.attempt(revision, documentRevisionDBSchema, validationOptions);
+        validate(revision, documentRevisionDBSchema);
       } catch (error) {
         validationErrors.push({
           ...error,
@@ -735,13 +734,6 @@ class DocumentService {
 
       const err = new Error(`Error validating document with ID ${documentId}`);
       err.totalErrorCount = validationErrors.length;
-
-      for (const error of truncatedErrors) {
-        delete error._original;
-        for (const detail of error.details) {
-          delete detail.context;
-        }
-      }
 
       err.lastErrors = truncatedErrors;
       err.isIrrecoverable = true;

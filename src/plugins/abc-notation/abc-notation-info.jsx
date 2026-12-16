@@ -1,10 +1,11 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import cloneDeep from '../../utils/clone-deep.js';
 import AbcNotationIcon from './abc-notation-icon.jsx';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import { validate } from '../../domain/validation.ts';
 
 class AbcNotationInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -45,14 +46,14 @@ class AbcNotationInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      abcCode: joi.string().allow('').required(),
-      playMidi: joi.boolean().required(),
-      width: joi.number().min(0).max(100).required(),
-      copyrightNotice: joi.string().allow('').required()
+    const schema = z.strictObject({
+      abcCode: z.string(),
+      playMidi: z.boolean(),
+      width: z.number().min(0).max(100),
+      copyrightNotice: z.string()
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

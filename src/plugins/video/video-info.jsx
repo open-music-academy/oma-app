@@ -1,4 +1,4 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import VideoIcon from './video-icon.jsx';
 import VideoDisplay from './video-display.jsx';
@@ -6,6 +6,7 @@ import cloneDeep from '../../utils/clone-deep.js';
 import { MEDIA_ASPECT_RATIO, PLUGIN_GROUP } from '../../domain/constants.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { validate } from '../../domain/validation.ts';
 
 class VideoInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -51,24 +52,19 @@ class VideoInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      sourceUrl: joi.string().allow('').required(),
-      copyrightNotice: joi.string().allow('').required(),
-      width: joi.number().min(0).max(100).required(),
-      aspectRatio: joi
-        .string()
-        .valid(...Object.values(MEDIA_ASPECT_RATIO))
-        .required(),
-      posterImage: joi
-        .object({
-          sourceUrl: joi.string().allow('').required()
-        })
-        .required(),
-      playbackRange: joi.array().items(joi.number().min(0).max(1)).required(),
-      initialVolume: joi.number().min(0).max(1).required()
+    const schema = z.strictObject({
+      sourceUrl: z.string(),
+      copyrightNotice: z.string(),
+      width: z.number().min(0).max(100),
+      aspectRatio: z.enum(MEDIA_ASPECT_RATIO),
+      posterImage: z.strictObject({
+        sourceUrl: z.string()
+      }),
+      playbackRange: z.array(z.number().min(0).max(1)),
+      initialVolume: z.number().min(0).max(1)
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

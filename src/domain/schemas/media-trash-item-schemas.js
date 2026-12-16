@@ -1,12 +1,12 @@
-import joi from 'joi';
-import { commonMediaItemProperties, idOrKeySchema } from './shared-schemas.js';
+import * as z from 'zod';
+import { commonMediaItemProperties, idOrKeySchema } from './shared-schemas.ts';
 import { mediaLibraryItemDbSchema } from './media-library-item-schemas.js';
 
-export const mediaTrashItemDbSchema = joi.object({
+export const mediaTrashItemDbSchema = z.strictObject({
   ...commonMediaItemProperties,
-  originalItem: mediaLibraryItemDbSchema.required()
+  originalItem: mediaLibraryItemDbSchema
 });
 
-export const mediaTrashItemIdParamsOrBodySchema = joi.object({
-  mediaTrashItemId: idOrKeySchema.required()
+export const mediaTrashItemIdParamsOrBodySchema = z.strictObject({
+  mediaTrashItemId: idOrKeySchema
 });

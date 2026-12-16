@@ -1,4 +1,4 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import { IMAGE_POSITION } from './constants.js';
 import cloneDeep from '../../utils/clone-deep.js';
@@ -7,6 +7,7 @@ import MarkdownWithImageIcon from './markdown-with-image-icon.jsx';
 import MarkdownWithImageDisplay from './markdown-with-image-display.jsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { couldAccessUrlFromRoom, isInternalSourceType } from '../../utils/source-utils.js';
+import { validate } from '../../domain/validation.ts';
 
 class MarkdownWithImageInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -52,24 +53,19 @@ class MarkdownWithImageInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      text: joi.string().allow('').required(),
-      textOffsetInEm: joi.number().min(0).max(2).required(),
-      width: joi.number().min(0).max(100).required(),
-      image: joi
-        .object({
-          sourceUrl: joi.string().allow('').required(),
-          width: joi.number().min(0).max(100).required(),
-          position: joi
-            .string()
-            .valid(...Object.values(IMAGE_POSITION))
-            .required(),
-          copyrightNotice: joi.string().allow('').required()
-        })
-        .required()
+    const schema = z.strictObject({
+      text: z.string(),
+      textOffsetInEm: z.number().min(0).max(2),
+      width: z.number().min(0).max(100),
+      image: z.strictObject({
+        sourceUrl: z.string(),
+        width: z.number().min(0).max(100),
+        position: z.enum(IMAGE_POSITION),
+        copyrightNotice: z.string()
+      })
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

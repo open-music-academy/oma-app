@@ -1,4 +1,4 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
@@ -6,6 +6,7 @@ import FileUploadFieldIcon from './file-upload-field-icon.jsx';
 import { MAXIMUM_ALLOWED_UPLOAD_FILE_COUNT } from './constants.js';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import { validate } from '../../domain/validation.ts';
 
 class FileUploadFieldInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -48,14 +49,14 @@ class FileUploadFieldInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      label: joi.string().allow('').required(),
-      maxCount: joi.number().integer().min(1).max(MAXIMUM_ALLOWED_UPLOAD_FILE_COUNT).required(),
-      width: joi.number().integer().min(0).max(100).required(),
-      allowDragAndDrop: joi.boolean().required()
+    const schema = z.strictObject({
+      label: z.string(),
+      maxCount: z.int().min(1).max(MAXIMUM_ALLOWED_UPLOAD_FILE_COUNT),
+      width: z.int().min(0).max(100),
+      allowDragAndDrop: z.boolean()
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

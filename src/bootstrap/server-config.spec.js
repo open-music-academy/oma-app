@@ -64,7 +64,9 @@ describe('server-config', () => {
     it('throws an error', () => {
       const { ambApiKey, ...valuesWithoutAmbApiKey } = environmentValues;
       expect(ambApiKey).toBeTruthy();
-      expect(() => new ServerConfig(valuesWithoutAmbApiKey)).toThrow('"ambConfig.apiKey" is required');
+      expect(() => new ServerConfig(valuesWithoutAmbApiKey)).toThrow(
+        'ambConfig.apiKey: Invalid input: expected string, received undefined'
+      );
     });
   });
 

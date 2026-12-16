@@ -1,11 +1,11 @@
-import joi from 'joi';
+import * as z from 'zod';
 import { BATCH_TYPE } from '../constants.js';
-import { idOrKeySchema } from './shared-schemas.js';
+import { idOrKeySchema } from './shared-schemas.ts';
 
-export const batchIdParamsSchema = joi.object({
-  batchId: idOrKeySchema.required()
+export const batchIdParamsSchema = z.strictObject({
+  batchId: idOrKeySchema
 });
 
-export const batchTypeParamsSchema = joi.object({
-  batchType: joi.valid(...Object.values(BATCH_TYPE)).required()
+export const batchTypeParamsSchema = z.strictObject({
+  batchType: z.enum(BATCH_TYPE)
 });

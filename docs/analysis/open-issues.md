@@ -18,7 +18,7 @@ Subjektive Einschätzung aus der ersten Durchsicht – zu diskutieren, nicht ges
 ### Kurzfristig (Wochen, geringer Aufwand, konkreter Nutzen)
 
 - `[Repo]` **Session-Secret in Produktion erzwingen.** Der zufällige Fallback in `ServerConfig` ist für Produktion unbrauchbar (Neustart / Multi-Instance → Sessions invalide). Bei uns ist `sessionSecret` gesetzt – der Fix schützt andere Integratoren. → Abschnitt _Sicherheit_.
-- `[Repo]` **`smtpOptions` validieren.** Das `joi.any()` im `ServerConfig`-Schema durch eine konkrete Struktur ersetzen. Uns betrifft das nur, falls wir SMTP mal umkonfigurieren und uns vertippen. → _Validierungs-Lücken_.
+- `[Repo]` **`smtpOptions` validieren.** Das `anyRequiredValueSchema` im `ServerConfig`-Schema durch eine konkrete Struktur ersetzen. Uns betrifft das nur, falls wir SMTP mal umkonfigurieren und uns vertippen. → _Validierungs-Lücken_.
 - `[Repo]` **`.nvmrc` anlegen.** Node-Version explizit festhalten, Drift zwischen Maschinen/CI vermeiden. → _Versionen & Pinning_.
 - `[Repo]` **Auskommentierten Code entfernen** in `media-library-controller.js` oder aufklären, was dort geplant war. → _Code-Stil & Legacy_.
 - `[Repo]` **Un-gated `console.error()`** in `components/pages/tests.jsx` sauber hinter Dev-Flag oder weg. → _Logging / Dev-Output_.
@@ -26,7 +26,7 @@ Subjektive Einschätzung aus der ersten Durchsicht – zu diskutieren, nicht ges
 ### Mittelfristig (Monate, klar umrissen, braucht Planung)
 
 - `[Repo]` **Test-Abdeckung auf kritische Middleware ausdehnen:** `multipart-middleware`, `rate-limit-middleware`, `needs-permission-middleware`, Session-Ablauf, `LoadSamlMetadataJob`. Die Stellen, an denen ein Regress richtig weh tut. → _Test-Abdeckung_.
-- `[Beides]` **Joi-Schemata härten.** `joi.any().allow(null)`-Vorkommen in `src/domain/schemas/` durch konkrete Typen ersetzen. Wirkt sich direkt auf Laufzeit-Validierung unserer Instanz aus (weniger Müll in DB). → _Validierungs-Lücken_.
+- `[Beides]` **Zod-Schemata härten.** `anyRequiredValueSchema`-Vorkommen in `src/domain/schemas/` durch konkrete Typen ersetzen. Wirkt sich direkt auf Laufzeit-Validierung unserer Instanz aus (weniger Müll in DB). → _Validierungs-Lücken_.
 - `[Repo]` **Beispiel-Custom-Plugin** ins Repo (oder als separates Repo dokumentieren). Macht Custom-Plugin-Entwicklung von „Code lesen" zu „Template kopieren". → _Dokumentations-Lücken_.
 - `[Beides]` **MIME-Sniffing bei Uploads.** Zusätzlich zur Dateiendung den Content-Type aus dem Dateiinhalt bestimmen (z. B. `file-type`). Verschleierte Uploads sind ein Angriffsvektor auf *jede* Instanz. → _Sicherheit_.
 - `[Beides]` **CSRF-Strategie explizit machen.** Dokumentiertes Setup oder Token-basiertes CSRF. Betrifft uns, weil unsere Instanz dem Angriffsvektor genauso ausgesetzt ist. → _Sicherheit_.
@@ -47,8 +47,8 @@ Subjektive Einschätzung aus der ersten Durchsicht – zu diskutieren, nicht ges
 
 ## Validierungs-Lücken
 
-- Mehrere Schemata in [src/domain/schemas/](../../src/domain/schemas/) (u. a. `document-schemas.js`) verwenden `joi.any().allow(null)` statt konkreter Typen.
-- `smtpOptions` im `ServerConfig`-Joi-Schema: `joi.any()` – keine Strukturvalidierung.
+- Das DB-Schema der Sections in [document-schemas.js](../../src/domain/schemas/document-schemas.js) verwendet für `content` `anyRequiredValueSchema` statt eines konkreten Typs.
+- `smtpOptions` im `ServerConfig`-Schema: `anyRequiredValueSchema` – keine Strukturvalidierung.
 - MIME-Type-Prüfung bei Uploads basiert rein auf Dateiendung (`mime.getType(originalname)`), kein Content-Sniffing.
 
 ## Test-Abdeckung

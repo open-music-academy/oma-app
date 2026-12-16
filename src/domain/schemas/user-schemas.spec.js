@@ -1,5 +1,5 @@
 import { ROLE } from '../constants.js';
-import { validate } from '../validation.js';
+import { validate } from '../validation.ts';
 import { describe, expect, it } from 'vitest';
 import uniqueId from '../../utils/unique-id.js';
 import { maxUserDisplayNameLength, minUserDisplayNameLength } from '../validation-constants.js';

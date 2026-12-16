@@ -1,13 +1,14 @@
-import joi from 'joi';
+import * as z from 'zod';
 import { MAX_SEARCH_QUERY_LENGTH } from '../constants.js';
+import { trimmedStringSchema } from './shared-schemas.ts';
 
-export const getSearchQuerySchema = joi.object({
-  query: joi.string().trim().min(1).max(MAX_SEARCH_QUERY_LENGTH).required(),
-  tags: joi.string().trim().allow(''),
-  type: joi.string(),
-  text: joi.string().trim().allow(''),
-  sorting: joi.string().trim(),
-  direction: joi.string().trim(),
-  page: joi.string().trim(),
-  pageSize: joi.string().trim()
+export const getSearchQuerySchema = z.strictObject({
+  query: trimmedStringSchema.min(1).max(MAX_SEARCH_QUERY_LENGTH),
+  tags: trimmedStringSchema.optional(),
+  type: z.string().min(1).optional(),
+  text: trimmedStringSchema.optional(),
+  sorting: trimmedStringSchema.min(1).optional(),
+  direction: trimmedStringSchema.min(1).optional(),
+  page: trimmedStringSchema.min(1).optional(),
+  pageSize: trimmedStringSchema.min(1).optional()
 });

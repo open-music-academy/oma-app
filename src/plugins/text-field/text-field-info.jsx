@@ -1,4 +1,4 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import TextFieldIcon from './text-field-icon.jsx';
 import { TEXT_FIELD_MODE } from './constants.js';
@@ -6,6 +6,7 @@ import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import { validate } from '../../domain/validation.ts';
 
 class TextFieldInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -48,17 +49,14 @@ class TextFieldInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      mode: joi
-        .string()
-        .valid(...Object.values(TEXT_FIELD_MODE))
-        .required(),
-      label: joi.string().allow('').required(),
-      maxLength: joi.number().integer().min(0).max(Number.MAX_SAFE_INTEGER).required(),
-      width: joi.number().integer().min(0).max(100).required()
+    const schema = z.strictObject({
+      mode: z.enum(TEXT_FIELD_MODE),
+      label: z.string(),
+      maxLength: z.int().min(0).max(Number.MAX_SAFE_INTEGER),
+      width: z.int().min(0).max(100)
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

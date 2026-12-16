@@ -1,4 +1,4 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import ListIcon from './list-icon.jsx';
 import uniqueId from '../../utils/unique-id.js';
@@ -6,6 +6,7 @@ import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 // import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import { validate } from '../../domain/validation.ts';
 
 class ListInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -53,13 +54,13 @@ class ListInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      csvData: joi.array().required(),
-      renderSearch: joi.boolean().required(),
-      listName: joi.string().allow('').required()
+    const schema = z.strictObject({
+      csvData: z.array(z.any()),
+      renderSearch: z.boolean(),
+      listName: z.string()
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

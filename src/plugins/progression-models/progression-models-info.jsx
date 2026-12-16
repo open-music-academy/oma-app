@@ -1,10 +1,11 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import IconComponent from './progression-models-icon.jsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import { validate } from '../../domain/validation.ts';
 
 class ProgressionModelsInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -59,28 +60,30 @@ class ProgressionModelsInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      width: joi.number().min(0).max(100).required(),
-      transposeValue: joi.number().max(3).min(-3),
-      tempo: joi.number().min(10).max(180).multiple(10).required(),
-      measure: joi.string().required(),
-      stretchLastLine: joi.boolean(),
-      invertRhythm: joi.boolean(),
-      measuresPerLine: joi.number().min(2).max(10).required(),
-      showDescription: joi.boolean(),
-      hideUpperSystem: joi.boolean(),
-      hideLowerSystem: joi.boolean(),
-      withTies: joi.boolean(),
-      showExample: joi.boolean(),
-      example: joi.object({
-        name: joi.string().allow(null, ''),
-        abc: joi.string().allow(null, '')
-      }),
-      selectedModel: joi.string(),
-      modelTemplates: joi.array().required()
+    const schema = z.strictObject({
+      width: z.number().min(0).max(100),
+      transposeValue: z.number().max(3).min(-3).optional(),
+      tempo: z.number().min(10).max(180).multipleOf(10),
+      measure: z.string().min(1),
+      stretchLastLine: z.boolean().optional(),
+      invertRhythm: z.boolean().optional(),
+      measuresPerLine: z.number().min(2).max(10),
+      showDescription: z.boolean().optional(),
+      hideUpperSystem: z.boolean().optional(),
+      hideLowerSystem: z.boolean().optional(),
+      withTies: z.boolean().optional(),
+      showExample: z.boolean().optional(),
+      example: z
+        .strictObject({
+          name: z.string().nullish(),
+          abc: z.string().nullish()
+        })
+        .optional(),
+      selectedModel: z.string().min(1).optional(),
+      modelTemplates: z.array(z.any())
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

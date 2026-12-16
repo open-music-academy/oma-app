@@ -1,5 +1,5 @@
 import Database from './database.js';
-import { validate } from '../domain/validation.js';
+import { validate } from '../domain/validation.ts';
 import { combineQueryConditions, createTagsPipelineQuery } from '../utils/query-utils.js';
 import {
   mediaLibraryItemDbSchema,

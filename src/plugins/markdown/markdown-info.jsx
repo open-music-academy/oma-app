@@ -1,4 +1,4 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import MarkdownIcon from './markdown-icon.jsx';
 import cloneDeep from '../../utils/clone-deep.js';
@@ -6,6 +6,7 @@ import MarkdownDisplay from './markdown-display.jsx';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import { validate } from '../../domain/validation.ts';
 
 class MarkdownInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -48,12 +49,12 @@ class MarkdownInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      text: joi.string().allow('').required(),
-      width: joi.number().min(0).max(100).required()
+    const schema = z.strictObject({
+      text: z.string(),
+      width: z.number().min(0).max(100)
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

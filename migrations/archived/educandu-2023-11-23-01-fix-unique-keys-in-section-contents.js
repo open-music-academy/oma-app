@@ -1,16 +1,14 @@
-import joi from 'joi';
+import * as z from 'zod';
 import { customAlphabet } from 'nanoid';
+import { validate } from '../../src/domain/validation.ts';
+import { DUPLICATE_KEYS_MESSAGE, hasUniqueKeys } from '../../src/domain/schemas/shared-schemas.ts';
 
 const createUniqueId = customAlphabet('123456789abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ', 22);
 
 const validateKeysAreUnique = arrayToValidate =>
-  joi.attempt(
+  validate(
     arrayToValidate,
-    joi
-      .array()
-      .items(joi.object({ key: joi.string().required() }))
-      .unique('key'),
-    { abortEarly: false, convert: false, allowUnknown: true, noDefaults: true }
+    z.array(z.looseObject({ key: z.string().min(1) })).refine(hasUniqueKeys, DUPLICATE_KEYS_MESSAGE)
   );
 
 export default class Educandu_2023_11_23_01_fix_unique_keys_in_section_contents {

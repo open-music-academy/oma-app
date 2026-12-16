@@ -1,4 +1,4 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import { TASK_MODE, TASK_AUDIO_TYPE } from './constants.js';
 import { getDefaultContent } from './default-content.js';
@@ -7,6 +7,7 @@ import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { validate } from '../../domain/validation.ts';
 
 class PitchAnalyzerInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -42,31 +43,23 @@ class PitchAnalyzerInfo {
   }
 
   validateContent(content) {
-    const schema = joi
-      .object({
-        width: joi.number().min(0).max(100).required(),
-        taskMode: joi
-          .string()
-          .valid(...Object.values(TASK_MODE))
-          .optional(),
-        taskWidth: joi.number().min(0).max(100).optional(),
-        taskDescription: joi.string().allow('').optional(),
-        taskAbcCode: joi.string().allow('').optional(),
-        taskImage: joi
-          .object({
-            sourceUrl: joi.string().allow('').required(),
-            copyrightNotice: joi.string().allow('').required()
-          })
-          .optional(),
-        taskAudioType: joi
-          .string()
-          .valid(...Object.values(TASK_AUDIO_TYPE))
-          .optional(),
-        taskAudioSourceUrl: joi.string().allow('').optional()
-      })
-      .unknown(true);
+    const schema = z.looseObject({
+      width: z.number().min(0).max(100),
+      taskMode: z.enum(TASK_MODE).optional(),
+      taskWidth: z.number().min(0).max(100).optional(),
+      taskDescription: z.string().optional(),
+      taskAbcCode: z.string().optional(),
+      taskImage: z
+        .strictObject({
+          sourceUrl: z.string(),
+          copyrightNotice: z.string()
+        })
+        .optional(),
+      taskAudioType: z.enum(TASK_AUDIO_TYPE).optional(),
+      taskAudioSourceUrl: z.string().optional()
+    });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

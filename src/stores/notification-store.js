@@ -1,5 +1,5 @@
 import Database from './database.js';
-import { validate } from '../domain/validation.js';
+import { validate } from '../domain/validation.ts';
 import { notificationDbSchema } from '../domain/schemas/notification-schemas.js';
 
 class NotificationStore {

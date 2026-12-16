@@ -1,15 +1,17 @@
-import joi from 'joi';
+import * as z from 'zod';
 import uniqueId from '../../utils/unique-id.js';
 import { MEDIA_ASPECT_RATIO } from '../../domain/constants.js';
 import { csvToObjects, objectsToCsv } from '../../utils/csv-utils.js';
 import { hexCodeValidationPattern } from '../../domain/validation-constants.js';
+import { validate } from '../../domain/validation.ts';
+import { DUPLICATE_KEYS_MESSAGE, hasUniqueKeys } from '../../domain/schemas/shared-schemas.ts';
 
-const chapterSchema = joi.object({
-  key: joi.string().required(),
-  startPosition: joi.number().min(0).max(1).required(),
-  color: joi.string().pattern(hexCodeValidationPattern).required(),
-  title: joi.string().allow('').required(),
-  text: joi.string().allow('').required()
+const chapterSchema = z.strictObject({
+  key: z.string().min(1),
+  startPosition: z.number().min(0).max(1),
+  color: z.string().regex(hexCodeValidationPattern, { error: issue => `Invalid color "${issue.input}"` }),
+  title: z.string(),
+  text: z.string()
 });
 
 export function createDefaultChapter() {
@@ -56,7 +58,7 @@ export async function importChaptersFromCsv(csvStringOrFile) {
       text: String(row.text)
     };
 
-    joi.attempt(chapter, chapterSchema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(chapter, chapterSchema);
 
     if (index === 0 && chapter.startPosition !== 0) {
       throw new Error('First chapter has to start at position 0');
@@ -78,24 +80,19 @@ export async function importChaptersFromCsv(csvStringOrFile) {
 }
 
 export function validateContent(content) {
-  const schema = joi.object({
-    sourceUrl: joi.string().allow('').required(),
-    copyrightNotice: joi.string().allow('').required(),
-    playbackRange: joi.array().items(joi.number().min(0).max(1)).required(),
-    chapters: joi.array().items(chapterSchema).unique('key').required(),
-    showVideo: joi.boolean().required(),
-    aspectRatio: joi
-      .string()
-      .valid(...Object.values(MEDIA_ASPECT_RATIO))
-      .required(),
-    posterImage: joi
-      .object({
-        sourceUrl: joi.string().allow('').required()
-      })
-      .required(),
-    width: joi.number().min(0).max(100).required(),
-    initialVolume: joi.number().min(0).max(1).required()
+  const schema = z.strictObject({
+    sourceUrl: z.string(),
+    copyrightNotice: z.string(),
+    playbackRange: z.array(z.number().min(0).max(1)),
+    chapters: z.array(chapterSchema).refine(hasUniqueKeys, DUPLICATE_KEYS_MESSAGE),
+    showVideo: z.boolean(),
+    aspectRatio: z.enum(MEDIA_ASPECT_RATIO),
+    posterImage: z.strictObject({
+      sourceUrl: z.string()
+    }),
+    width: z.number().min(0).max(100),
+    initialVolume: z.number().min(0).max(1)
   });
 
-  joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+  validate(content, schema);
 }

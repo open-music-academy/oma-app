@@ -1,4 +1,4 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import cloneDeep from '../../utils/clone-deep.js';
 import WhiteboardIcon from './whiteboard-icon.jsx';
@@ -6,6 +6,7 @@ import { OPTIMAL_VIEWPORT_WIDTH_FACTOR } from './constants.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { EXTENDED_ASPECT_RATIO, PLUGIN_GROUP } from '../../domain/constants.js';
 import { couldAccessUrlFromRoom, isInternalSourceType } from '../../utils/source-utils.js';
+import { validate } from '../../domain/validation.ts';
 
 class WhiteboardInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -54,24 +55,19 @@ class WhiteboardInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      label: joi.string().allow('').required(),
-      width: joi.number().integer().min(0).max(100).required(),
-      viewportWidth: joi.number().min(0).max(1000).required(),
-      aspectRatio: joi
-        .string()
-        .valid(...Object.values(EXTENDED_ASPECT_RATIO))
-        .required(),
-      image: joi
-        .object({
-          sourceUrl: joi.string().allow('').required(),
-          copyrightNotice: joi.string().allow('').required()
-        })
-        .required(),
-      isBorderVisible: joi.boolean().required()
+    const schema = z.strictObject({
+      label: z.string(),
+      width: z.int().min(0).max(100),
+      viewportWidth: z.number().min(0).max(1000),
+      aspectRatio: z.enum(EXTENDED_ASPECT_RATIO),
+      image: z.strictObject({
+        sourceUrl: z.string(),
+        copyrightNotice: z.string()
+      }),
+      isBorderVisible: z.boolean()
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

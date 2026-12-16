@@ -1,6 +1,6 @@
 # Plugin-System – Analyse
 
-Stand: 2026-12-14
+Stand: 2026-12-16
 Commit: HEAD
 
 ## Registrierung
@@ -27,7 +27,7 @@ Pro Plugin existiert eine `*-info.jsx`. Referenz: [src/plugins/image/image-info.
 | `resolveDisplayComponent()` | async, liefert Display-Komponente (lazy `import()`) |
 | `resolveEditorComponent()` | async, liefert Editor-Komponente (lazy `import()`) |
 | `getDefaultContent(t)` | Initial-Content für neue Sections |
-| `validateContent(content)` | Joi-Validierung des persistierten Contents |
+| `validateContent(content)` | Zod-Validierung des persistierten Contents (`validate` aus `src/domain/validation.ts`) |
 | `cloneContent(content)` | Deep-Clone für Duplizieren |
 | `redactContent(content, targetRoomId)` | Filtert URLs nach Raum-Zugriff |
 | `getCdnResources(content)` | Liefert S3-URLs für GC / Media-Tracking |

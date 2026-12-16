@@ -1,63 +1,66 @@
-import joi from 'joi';
+import * as z from 'zod';
 import spdxLicenseList from 'spdx-license-list';
 import { MAX_SEARCH_QUERY_LENGTH } from '../constants.js';
 import { maxMediaLibraryItemShortDescriptionLength } from '../validation-constants.js';
-import { boolStringSchema, commonMediaItemProperties, idOrKeySchema } from './shared-schemas.js';
+import { boolStringSchema, commonMediaItemProperties, idOrKeySchema, lowerCaseStringSchema } from './shared-schemas.ts';
 
-const licenseSchema = joi.string().valid(...Object.keys(spdxLicenseList));
+const licenseSchema = z.enum(Object.keys(spdxLicenseList));
 
 const mediaLibraryItemMetadataProperties = {
-  shortDescription: joi.string().allow('').max(maxMediaLibraryItemShortDescriptionLength).required(),
-  languages: joi.array().items(joi.string().case('lower')).required(),
-  allRightsReserved: joi.boolean().required(),
-  licenses: joi.alternatives().conditional('allRightsReserved', {
-    is: true,
-    then: joi.array().max(0).items(licenseSchema).required(),
-    otherwise: joi.array().min(1).items(licenseSchema).required()
-  }),
-  tags: joi.array().min(1).items(joi.string()).required()
+  shortDescription: z.string().max(maxMediaLibraryItemShortDescriptionLength),
+  languages: z.array(lowerCaseStringSchema),
+  allRightsReserved: z.boolean(),
+  licenses: z.array(licenseSchema),
+  tags: z.array(z.string().min(1)).min(1)
 };
 
-export const mediaLibraryItemDbSchema = joi.object({
+function createSchemaWithLicenses(properties) {
+  return z.strictObject(properties).refine(item => item.allRightsReserved === !item.licenses.length, {
+    path: ['licenses'],
+    error: 'Licenses are required, unless all rights are reserved'
+  });
+}
+
+export const mediaLibraryItemDbSchema = createSchemaWithLicenses({
   ...commonMediaItemProperties,
   ...mediaLibraryItemMetadataProperties,
-  searchTokens: joi.array().min(1).items(joi.string()).required(),
-  updatedOn: joi.date().required(),
-  updatedBy: idOrKeySchema.required()
+  searchTokens: z.array(z.string().min(1)).min(1),
+  updatedOn: z.date(),
+  updatedBy: idOrKeySchema
 });
 
-export const mediaLibraryItemMetadataUpdateDbSchema = joi.object({
+export const mediaLibraryItemMetadataUpdateDbSchema = createSchemaWithLicenses({
   ...mediaLibraryItemMetadataProperties,
-  searchTokens: joi.array().min(1).items(joi.string()).required(),
-  updatedOn: joi.date().required(),
-  updatedBy: idOrKeySchema.required()
+  searchTokens: z.array(z.string().min(1)).min(1),
+  updatedOn: z.date(),
+  updatedBy: idOrKeySchema
 });
 
-export const mediaLibraryItemMetadataBodySchema = joi.object({
+export const mediaLibraryItemMetadataBodySchema = createSchemaWithLicenses({
   ...mediaLibraryItemMetadataProperties
 });
 
-export const mediaLibraryItemIdParamsSchema = joi.object({
-  mediaLibraryItemId: idOrKeySchema.required()
+export const mediaLibraryItemIdParamsSchema = z.strictObject({
+  mediaLibraryItemId: idOrKeySchema
 });
 
-export const mediaLibraryItemNameParamsSchema = joi.object({
-  mediaLibraryItemName: joi.string().required()
+export const mediaLibraryItemNameParamsSchema = z.strictObject({
+  mediaLibraryItemName: z.string().min(1)
 });
 
-export const mediaLibraryTagSearchQuerySchema = joi.object({
-  query: joi.string().required()
+export const mediaLibraryTagSearchQuerySchema = z.strictObject({
+  query: z.string().min(1)
 });
 
-export const mediaLibrarySearchQuerySchema = joi.object({
-  query: joi.string().min(0).max(MAX_SEARCH_QUERY_LENGTH).required(),
-  resourceTypes: joi.string().required()
+export const mediaLibrarySearchQuerySchema = z.strictObject({
+  query: z.string().max(MAX_SEARCH_QUERY_LENGTH),
+  resourceTypes: z.string().min(1)
 });
 
-export const mediaLibraryItemsFromTrashQuerySchema = joi.object({
-  fromTrash: boolStringSchema.required()
+export const mediaLibraryItemsFromTrashQuerySchema = z.strictObject({
+  fromTrash: boolStringSchema
 });
 
-export const mediaLibraryFindParamsSchema = joi.object({
-  url: joi.string().required()
+export const mediaLibraryFindParamsSchema = z.strictObject({
+  url: z.string().min(1)
 });

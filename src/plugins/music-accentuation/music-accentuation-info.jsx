@@ -1,4 +1,4 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
@@ -6,6 +6,7 @@ import { BEHAVIOR, ICON, COLOR_SCHEME } from './constants.js';
 import MusicAccentuationIcon from './music-accentuation-icon.jsx';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import { validate } from '../../domain/validation.ts';
 
 class MusicAccentuationInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -48,25 +49,16 @@ class MusicAccentuationInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      title: joi.string().allow('').required(),
-      icon: joi
-        .string()
-        .valid(...Object.values(ICON))
-        .required(),
-      colorScheme: joi
-        .string()
-        .valid(...Object.values(COLOR_SCHEME))
-        .required(),
-      behavior: joi
-        .string()
-        .valid(...Object.values(BEHAVIOR))
-        .required(),
-      text: joi.string().allow('').required(),
-      width: joi.number().min(0).max(100).required()
+    const schema = z.strictObject({
+      title: z.string(),
+      icon: z.enum(ICON),
+      colorScheme: z.enum(COLOR_SCHEME),
+      behavior: z.enum(BEHAVIOR),
+      text: z.string(),
+      width: z.number().min(0).max(100)
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

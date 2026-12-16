@@ -1,4 +1,4 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import MeiStudioIcon from './mei-studio-icon.jsx';
 import cloneDeep from '../../utils/clone-deep.js';
@@ -22,6 +22,7 @@ import {
 } from './constants.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { validate } from '../../domain/validation.ts';
 
 class MeiStudioInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -71,38 +72,28 @@ class MeiStudioInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      sourceUrl: joi.string().allow('').required(),
-      zoom: joi.number().min(MIN_ZOOM_VALUE).max(MAX_ZOOM_VALUE).required(),
-      spacingSystem: joi.number().min(MIN_SPACING_SYSTEM_VALUE).max(MAX_SPACING_SYSTEM_VALUE).required(),
-      measuresPerLine: joi
-        .number()
-        .integer()
-        .min(MIN_MEASURES_PER_LINE_VALUE)
-        .max(MAX_MEASURES_PER_LINE_VALUE)
-        .required(),
-      width: joi.number().min(0).max(100).required(),
-      copyrightNotice: joi.string().allow('').required(),
-      soundEnabled: joi.boolean().required(),
-      playbackEnabled: joi.boolean().required(),
-      tempo: joi.number().min(MIN_TEMPO_VALUE).max(MAX_TEMPO_VALUE).required(),
-      removeSilence: joi.boolean().required(),
-      voiceVolumes: joi
-        .object()
-        .pattern(joi.string(), joi.number().min(MIN_VOICE_VOLUME_VALUE).max(MAX_VOICE_VOLUME_VALUE))
-        .required(),
-      highlightColor: joi
+    const schema = z.strictObject({
+      sourceUrl: z.string(),
+      zoom: z.number().min(MIN_ZOOM_VALUE).max(MAX_ZOOM_VALUE),
+      spacingSystem: z.number().min(MIN_SPACING_SYSTEM_VALUE).max(MAX_SPACING_SYSTEM_VALUE),
+      measuresPerLine: z.int().min(MIN_MEASURES_PER_LINE_VALUE).max(MAX_MEASURES_PER_LINE_VALUE),
+      width: z.number().min(0).max(100),
+      copyrightNotice: z.string(),
+      soundEnabled: z.boolean(),
+      playbackEnabled: z.boolean(),
+      tempo: z.number().min(MIN_TEMPO_VALUE).max(MAX_TEMPO_VALUE),
+      removeSilence: z.boolean(),
+      voiceVolumes: z.record(z.string().min(1), z.number().min(MIN_VOICE_VOLUME_VALUE).max(MAX_VOICE_VOLUME_VALUE)),
+      highlightColor: z
         .string()
-        .pattern(/^#[0-9a-fA-F]{6}$/)
-        .required(),
-      // Not .required(): content saved before this field was introduced doesn't have it yet, and
-      // with { noDefaults: true } below, joi.default() wouldn't backfill it - every place this is
-      // read already falls back to [] when the field is absent (see mei-document.jsx,
-      // mei-studio-display.jsx, mei-studio-editor.jsx), so validation just has to allow that.
-      hiddenVoices: joi.array().items(joi.string())
+        .regex(/^#[0-9a-fA-F]{6}$/)
+        .min(1),
+      // Optional: content saved before this field was introduced doesn't have it yet. Every place that reads it
+      // falls back to [] (mei-document.jsx, mei-studio-display.jsx, mei-studio-editor.jsx).
+      hiddenVoices: z.array(z.string().min(1)).optional()
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

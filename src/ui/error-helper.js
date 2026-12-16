@@ -6,7 +6,7 @@ const tryToTranslateMessage = (error, t) => {
     return null;
   }
 
-  const isSlugInvalid = error.details?.find(detail => detail.context?.key === 'slug');
+  const isSlugInvalid = error.details?.find(detail => detail.path?.at(-1) === 'slug');
   return isSlugInvalid ? t('common:invalidSlug') : null;
 };
 

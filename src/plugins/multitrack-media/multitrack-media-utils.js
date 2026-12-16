@@ -1,6 +1,8 @@
-import joi from 'joi';
+import * as z from 'zod';
 import uniqueId from '../../utils/unique-id.js';
 import { MEDIA_ASPECT_RATIO, MULTITRACK_PLAYER_TYPE } from '../../domain/constants.js';
+import { validate } from '../../domain/validation.ts';
+import { DUPLICATE_KEYS_MESSAGE, hasUniqueKeys } from '../../domain/schemas/shared-schemas.ts';
 
 export function createDefaultTrack() {
   return {
@@ -34,48 +36,36 @@ export function createDefaultContent(t) {
 }
 
 export function validateContent(content) {
-  const schema = joi.object({
-    tracks: joi
-      .array()
-      .items(
-        joi.object({
-          key: joi.string().required(),
-          name: joi.string().allow('').required(),
-          sourceUrl: joi.string().allow('').required(),
-          copyrightNotice: joi.string().allow('').required(),
-          playbackRange: joi.array().items(joi.number().min(0).max(1)).required()
-        })
-      )
-      .unique('key')
-      .min(1)
-      .required(),
-    volumePresets: joi
-      .array()
-      .items(
-        joi.object({
-          name: joi.string().required(),
-          tracks: joi.array().items(joi.number().min(0).max(1)).min(1).required()
+  const schema = z.strictObject({
+    tracks: z
+      .array(
+        z.strictObject({
+          key: z.string().min(1),
+          name: z.string(),
+          sourceUrl: z.string(),
+          copyrightNotice: z.string(),
+          playbackRange: z.array(z.number().min(0).max(1))
         })
       )
       .min(1)
-      .required(),
-    multitrackPlayerType: joi
-      .string()
-      .valid(...Object.values(MULTITRACK_PLAYER_TYPE))
-      .required(),
-    showVideo: joi.boolean().required(),
-    aspectRatio: joi
-      .string()
-      .valid(...Object.values(MEDIA_ASPECT_RATIO))
-      .required(),
-    posterImage: joi
-      .object({
-        sourceUrl: joi.string().allow('').required()
-      })
-      .required(),
-    width: joi.number().min(0).max(100).required(),
-    initialVolume: joi.number().min(0).max(1).required()
+      .refine(hasUniqueKeys, DUPLICATE_KEYS_MESSAGE),
+    volumePresets: z
+      .array(
+        z.strictObject({
+          name: z.string().min(1),
+          tracks: z.array(z.number().min(0).max(1)).min(1)
+        })
+      )
+      .min(1),
+    multitrackPlayerType: z.enum(MULTITRACK_PLAYER_TYPE),
+    showVideo: z.boolean(),
+    aspectRatio: z.enum(MEDIA_ASPECT_RATIO),
+    posterImage: z.strictObject({
+      sourceUrl: z.string()
+    }),
+    width: z.number().min(0).max(100),
+    initialVolume: z.number().min(0).max(1)
   });
 
-  joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+  validate(content, schema);
 }

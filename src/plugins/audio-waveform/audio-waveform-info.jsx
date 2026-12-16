@@ -1,4 +1,4 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import { DISPLAY_MODE } from './constants.js';
 import cloneDeep from '../../utils/clone-deep.js';
@@ -6,6 +6,7 @@ import { PLUGIN_GROUP } from '../../domain/constants.js';
 import AudioWaveformIcon from './audio-waveform-icon.jsx';
 import { getDefaultContent } from './audio-waveform-utils.js';
 import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { validate } from '../../domain/validation.ts';
 
 class AudioWaveformInfo {
   static typeName = 'audio-waveform';
@@ -35,24 +36,19 @@ class AudioWaveformInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      sourceUrl: joi.string().allow('').required(),
-      width: joi.number().min(0).max(100).required(),
-      displayMode: joi
-        .string()
-        .valid(...Object.values(DISPLAY_MODE))
-        .required(),
-      interactivityConfig: joi
-        .object({
-          penColor: joi.string().required(),
-          baselineColor: joi.string().required(),
-          backgroundColor: joi.string().required(),
-          opacityWhenResolved: joi.number().min(0).max(1).required()
-        })
-        .required()
+    const schema = z.strictObject({
+      sourceUrl: z.string(),
+      width: z.number().min(0).max(100),
+      displayMode: z.enum(DISPLAY_MODE),
+      interactivityConfig: z.strictObject({
+        penColor: z.string().min(1),
+        baselineColor: z.string().min(1),
+        backgroundColor: z.string().min(1),
+        opacityWhenResolved: z.number().min(0).max(1)
+      })
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

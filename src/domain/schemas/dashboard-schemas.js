@@ -1,9 +1,6 @@
-import joi from 'joi';
+import * as z from 'zod';
 import { DASHBOARD_TAB_KEY } from '../constants.js';
 
-export const getDashboardPageQuerySchema = joi.object({
-  tab: joi
-    .string()
-    .valid(...Object.values(DASHBOARD_TAB_KEY))
-    .optional()
+export const getDashboardPageQuerySchema = z.strictObject({
+  tab: z.enum(DASHBOARD_TAB_KEY).optional()
 });

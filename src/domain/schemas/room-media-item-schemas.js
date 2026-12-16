@@ -1,7 +1,7 @@
-import joi from 'joi';
-import { commonMediaItemProperties, idOrKeySchema } from './shared-schemas.js';
+import * as z from 'zod';
+import { commonMediaItemProperties, idOrKeySchema } from './shared-schemas.ts';
 
-export const roomMediaItemDbSchema = joi.object({
+export const roomMediaItemDbSchema = z.strictObject({
   ...commonMediaItemProperties,
-  roomId: idOrKeySchema.required()
+  roomId: idOrKeySchema
 });

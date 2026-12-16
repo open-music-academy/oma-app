@@ -5,7 +5,7 @@ The server is configured in two places:
 - **Environment variables `OMA_*`** for everything that differs between environments (local development, e2e, staging, production). [src/bootstrap/environment-config.js](../src/bootstrap/environment-config.js) reads them.
 - **[src/bootstrap/app-config.js](../src/bootstrap/app-config.js)** for the fixed values of the application: its name, the enabled plugins and their order, the e-mail ignore pattern, the AMB metadata and the SAML identity providers that can be enabled.
 
-[src/bootstrap/server-config.js](../src/bootstrap/server-config.js) (`ServerConfig`) combines both and validates the result with Joi; the server does not start if a value is missing or invalid. A few values go to the browser as well (`exportClientConfigValues`): the application name, the CDN root URL, the disabled features, the admin e-mail address, the cookie names and the plugins.
+[src/bootstrap/server-config.js](../src/bootstrap/server-config.js) (`ServerConfig`) combines both and validates the result with Zod; the server does not start if a value is missing or invalid. A few values go to the browser as well (`exportClientConfigValues`): the application name, the CDN root URL, the disabled features, the admin e-mail address, the cookie names and the plugins.
 
 `dev-tools/tasks.js` (`omaEnv`) sets the variables for local development, `e2e/harness/config.js` (`getAppEnv`) for the e2e tests. Staging and production set them in their deployment.
 

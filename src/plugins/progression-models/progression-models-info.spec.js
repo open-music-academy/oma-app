@@ -1,4 +1,4 @@
-import joi from 'joi';
+import { ValidationError } from '../../domain/validation.ts';
 import { describe, it, expect, beforeEach } from 'vitest';
 import ProgressionModelsInfo from './progression-models-info.jsx';
 // Imported here as well, so loading the large component tree doesn't count as test time (I-008)
@@ -80,7 +80,7 @@ describe('ProgressionModelsInfo', () => {
         selectedModel: 'cadence',
         modelTemplates: []
       };
-      expect(() => progressionModelsInfo.validateContent(invalidContent)).toThrowError(joi.ValidationError);
+      expect(() => progressionModelsInfo.validateContent(invalidContent)).toThrowError(ValidationError);
     });
   });
 

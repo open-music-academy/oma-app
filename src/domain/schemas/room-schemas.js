@@ -1,173 +1,168 @@
-import joi from 'joi';
+import * as z from 'zod';
 import { ROOM_USER_ROLE } from '../constants.js';
 import { maxRoomShortDescriptionLength } from '../validation-constants.js';
-import { emailSchema, idOrKeySchema, slugSchema } from './shared-schemas.js';
+import { emailSchema, idOrKeySchema, slugSchema } from './shared-schemas.ts';
 
-export const getSingleRoomMediaOverviewParamsSchema = joi.object({
-  roomId: idOrKeySchema.required()
+export const getSingleRoomMediaOverviewParamsSchema = z.strictObject({
+  roomId: idOrKeySchema
 });
 
-export const postRoomMediaParamsSchema = joi.object({
-  roomId: idOrKeySchema.required()
+export const postRoomMediaParamsSchema = z.strictObject({
+  roomId: idOrKeySchema
 });
 
-export const deleteRoomMediaParamsSchema = joi.object({
-  roomId: idOrKeySchema.required(),
-  roomMediaItemId: idOrKeySchema.required()
+export const deleteRoomMediaParamsSchema = z.strictObject({
+  roomId: idOrKeySchema,
+  roomMediaItemId: idOrKeySchema
 });
 
-export const getRoomMembershipConfirmationParamsSchema = joi.object({
-  token: idOrKeySchema.required()
+export const getRoomMembershipConfirmationParamsSchema = z.strictObject({
+  token: idOrKeySchema
 });
 
-export const getRoomsQuerySchema = joi.object({
-  userRole: joi
-    .string()
-    .valid(...Object.values(ROOM_USER_ROLE))
-    .required()
+export const getRoomsQuerySchema = z.strictObject({
+  userRole: z.enum(ROOM_USER_ROLE)
 });
 
-export const postRoomBodySchema = joi.object({
-  name: joi.string().required(),
-  slug: slugSchema.required(),
-  isCollaborative: joi.boolean().required(),
-  shortDescription: joi.string().allow('').required()
+export const postRoomBodySchema = z.strictObject({
+  name: z.string().min(1),
+  slug: slugSchema,
+  isCollaborative: z.boolean(),
+  shortDescription: z.string()
 });
 
-export const postRoomInvitationsBodySchema = joi.object({
-  roomId: idOrKeySchema.required(),
-  emails: joi.array().items(emailSchema).min(1).required()
+export const postRoomInvitationsBodySchema = z.strictObject({
+  roomId: idOrKeySchema,
+  emails: z.array(emailSchema).min(1)
 });
 
-export const postRoomInvitationConfirmBodySchema = joi.object({
-  token: idOrKeySchema.required()
+export const postRoomInvitationConfirmBodySchema = z.strictObject({
+  token: idOrKeySchema
 });
 
-export const postRoomMessageBodySchema = joi.object({
-  text: joi.string().required(),
-  emailNotification: joi.boolean().required()
+export const postRoomMessageBodySchema = z.strictObject({
+  text: z.string().min(1),
+  emailNotification: z.boolean()
 });
 
-export const deleteRoomMessageParamsSchema = joi.object({
-  roomId: idOrKeySchema.required(),
-  messageKey: idOrKeySchema.required()
+export const deleteRoomMessageParamsSchema = z.strictObject({
+  roomId: idOrKeySchema,
+  messageKey: idOrKeySchema
 });
 
-export const getRoomWithSlugParamsSchema = joi
-  .object({
-    roomId: idOrKeySchema.required()
-  })
-  .unknown(true);
-
-export const getRoomParamsSchema = joi.object({
-  roomId: idOrKeySchema.required()
+export const getRoomWithSlugParamsSchema = z.looseObject({
+  roomId: idOrKeySchema
 });
 
-export const patchRoomParamsSchema = joi.object({
-  roomId: idOrKeySchema.required()
+export const getRoomParamsSchema = z.strictObject({
+  roomId: idOrKeySchema
 });
 
-export const patchRoomMetadataBodySchema = joi.object({
-  name: joi.string().required(),
-  slug: slugSchema.required(),
-  isCollaborative: joi.boolean().required(),
-  shortDescription: joi.string().allow('')
+export const patchRoomParamsSchema = z.strictObject({
+  roomId: idOrKeySchema
 });
 
-export const patchRoomContentBodySchema = joi.object({
-  overview: joi.string().allow('').required()
+export const patchRoomMetadataBodySchema = z.strictObject({
+  name: z.string().min(1),
+  slug: slugSchema,
+  isCollaborative: z.boolean(),
+  shortDescription: z.string().optional()
 });
 
-export const patchRoomDocumentsBodySchema = joi.object({
-  documentIds: joi.array().items(idOrKeySchema).required()
+export const patchRoomContentBodySchema = z.strictObject({
+  overview: z.string()
 });
 
-export const deleteRoomsOwnedByUserQuerySchema = joi.object({
-  userId: idOrKeySchema.required()
+export const patchRoomDocumentsBodySchema = z.strictObject({
+  documentIds: z.array(idOrKeySchema)
 });
 
-export const deleteRoomParamsSchema = joi.object({
-  roomId: idOrKeySchema.required()
+export const deleteRoomsOwnedByUserQuerySchema = z.strictObject({
+  userId: idOrKeySchema
 });
 
-export const deleteRoomMemberParamsSchema = joi.object({
-  roomId: idOrKeySchema.required(),
-  memberUserId: idOrKeySchema.required()
+export const deleteRoomParamsSchema = z.strictObject({
+  roomId: idOrKeySchema
 });
 
-export const deleteRoomInvitationParamsSchema = joi.object({
-  invitationId: idOrKeySchema.required()
+export const deleteRoomMemberParamsSchema = z.strictObject({
+  roomId: idOrKeySchema,
+  memberUserId: idOrKeySchema
 });
 
-export const getAuthorizeResourcesAccessParamsSchema = joi.object({
-  roomId: idOrKeySchema.required()
+export const deleteRoomInvitationParamsSchema = z.strictObject({
+  invitationId: idOrKeySchema
 });
 
-export const roomMemberDBSchema = joi.object({
-  userId: idOrKeySchema.required(),
-  joinedOn: joi.date().required()
+export const getAuthorizeResourcesAccessParamsSchema = z.strictObject({
+  roomId: idOrKeySchema
 });
 
-export const roomMessageDBSchema = joi.object({
-  key: idOrKeySchema.required(),
-  createdOn: joi.date().required(),
-  text: joi.string().required(),
-  emailNotification: joi.boolean().required()
+export const roomMemberDBSchema = z.strictObject({
+  userId: idOrKeySchema,
+  joinedOn: z.date()
+});
+
+export const roomMessageDBSchema = z.strictObject({
+  key: idOrKeySchema,
+  createdOn: z.date(),
+  text: z.string().min(1),
+  emailNotification: z.boolean()
 });
 
 const roomMetadataDBProps = {
-  name: joi.string().required(),
-  slug: slugSchema.required(),
-  updatedOn: joi.date().required(),
-  isCollaborative: joi.boolean().required(),
-  shortDescription: joi.string().allow('').max(maxRoomShortDescriptionLength).required()
+  name: z.string().min(1),
+  slug: slugSchema,
+  updatedOn: z.date(),
+  isCollaborative: z.boolean(),
+  shortDescription: z.string().max(maxRoomShortDescriptionLength)
 };
 
 const roomContentDBProps = {
-  overview: joi.string().allow('').required(),
-  cdnResources: joi.array().items(joi.string()).required(),
-  updatedOn: joi.date().required()
+  overview: z.string(),
+  cdnResources: z.array(z.string().min(1)),
+  updatedOn: z.date()
 };
 
 const roomMembersDBProps = {
-  members: joi.array().required().items(roomMemberDBSchema)
+  members: z.array(roomMemberDBSchema)
 };
 
 const roomMessagesDBProps = {
-  messages: joi.array().required().items(roomMessageDBSchema)
+  messages: z.array(roomMessageDBSchema)
 };
 
 const roomDocumentsDBProps = {
-  documents: joi.array().required().items(idOrKeySchema)
+  documents: z.array(idOrKeySchema)
 };
 
-export const roomMetadataDBSchema = joi.object(roomMetadataDBProps);
+export const roomMetadataDBSchema = z.strictObject(roomMetadataDBProps);
 
-export const roomContentDBSchema = joi.object(roomContentDBProps);
+export const roomContentDBSchema = z.strictObject(roomContentDBProps);
 
-export const roomMembersDBSchema = joi.object(roomMembersDBProps);
+export const roomMembersDBSchema = z.strictObject(roomMembersDBProps);
 
-export const roomMessagesDBSchema = joi.object(roomMessagesDBProps);
+export const roomMessagesDBSchema = z.strictObject(roomMessagesDBProps);
 
-export const roomDocumentsDBSchema = joi.array().required().items(idOrKeySchema);
+export const roomDocumentsDBSchema = z.array(idOrKeySchema);
 
-export const roomDBSchema = joi.object({
+export const roomDBSchema = z.strictObject({
   ...roomMetadataDBProps,
   ...roomContentDBProps,
   ...roomMembersDBProps,
   ...roomMessagesDBProps,
   ...roomDocumentsDBProps,
-  _id: idOrKeySchema.required(),
-  ownedBy: idOrKeySchema.required(),
-  createdBy: idOrKeySchema.required(),
-  createdOn: joi.date().required()
+  _id: idOrKeySchema,
+  ownedBy: idOrKeySchema,
+  createdBy: idOrKeySchema,
+  createdOn: z.date()
 });
 
-export const roomInvitationDBSchema = joi.object({
-  _id: idOrKeySchema.required(),
-  roomId: idOrKeySchema.required(),
-  email: joi.string().required(),
-  sentOn: joi.date().required(),
-  token: idOrKeySchema.required(),
-  expiresOn: joi.date().required()
+export const roomInvitationDBSchema = z.strictObject({
+  _id: idOrKeySchema,
+  roomId: idOrKeySchema,
+  email: z.string().min(1),
+  sentOn: z.date(),
+  token: idOrKeySchema,
+  expiresOn: z.date()
 });

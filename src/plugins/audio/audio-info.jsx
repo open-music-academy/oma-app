@@ -1,4 +1,4 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import AudioIcon from './audio-icon.jsx';
 import AudioDisplay from './audio-display.jsx';
@@ -6,6 +6,7 @@ import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { validate } from '../../domain/validation.ts';
 
 class AudioInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -47,15 +48,15 @@ class AudioInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      sourceUrl: joi.string().allow('').required(),
-      copyrightNotice: joi.string().allow('').required(),
-      playbackRange: joi.array().items(joi.number().min(0).max(1)).required(),
-      initialVolume: joi.number().min(0).max(1).required(),
-      width: joi.number().min(0).max(100).required()
+    const schema = z.strictObject({
+      sourceUrl: z.string(),
+      copyrightNotice: z.string(),
+      playbackRange: z.array(z.number().min(0).max(1)),
+      initialVolume: z.number().min(0).max(1),
+      width: z.number().min(0).max(100)
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

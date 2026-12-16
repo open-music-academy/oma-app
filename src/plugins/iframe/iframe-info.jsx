@@ -1,9 +1,10 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import IframeIcon from './iframe-icon.jsx';
 import IframeDisplay from './iframe-display.jsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
+import { validate } from '../../domain/validation.ts';
 
 class IframeInfo {
   static typeName = 'iframe';
@@ -38,14 +39,14 @@ class IframeInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      url: joi.string().allow('').required(),
-      width: joi.number().min(0).max(100).required(),
-      height: joi.number().min(0).required(),
-      isBorderVisible: joi.boolean().required()
+    const schema = z.strictObject({
+      url: z.string(),
+      width: z.number().min(0).max(100),
+      height: z.number().min(0),
+      isBorderVisible: z.boolean()
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

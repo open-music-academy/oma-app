@@ -1,6 +1,6 @@
-import { validate } from '../validation.js';
+import { validate } from '../validation.ts';
 import { describe, expect, it } from 'vitest';
-import { slugSchema, emailSchema } from './shared-schemas.js';
+import { slugSchema, emailSchema } from './shared-schemas.ts';
 
 describe('slugSchema', () => {
   const testCases = [

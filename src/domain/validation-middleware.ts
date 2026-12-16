@@ -1,31 +1,37 @@
-import type { Schema } from 'joi';
+import type { ZodType } from 'zod';
 import type { RequestHandler } from 'express';
-import { defaultValidationOptions } from './validation.js';
+import { validate } from './validation.ts';
 
 type ValidatedPart = 'params' | 'query' | 'body';
 
-// The options neither convert values nor add defaults, so a valid value is passed on as it is. A validation error
-// reaches the error handler as { error, value, type }, which answers with status 400.
-function validateRequestPart(type: ValidatedPart, schema: Schema): RequestHandler {
+// A valid value is passed on as it is. A validation error reaches the error handler as { error, value, type },
+// which answers with status 400.
+function validateRequestPart(type: ValidatedPart, schema: ZodType): RequestHandler {
   return (req, _res, next) => {
-    const result = schema.validate(req[type], defaultValidationOptions);
-    return result.error ? next({ ...result, type }) : next();
+    const value = req[type];
+    try {
+      validate(value, schema);
+    } catch (error) {
+      next({ error, value, type });
+      return;
+    }
+    next();
   };
 }
 
-export function validateParams(schema: Schema) {
+export function validateParams(schema: ZodType) {
   return validateRequestPart('params', schema);
 }
 
-export function validateQuery(schema: Schema) {
+export function validateQuery(schema: ZodType) {
   return validateRequestPart('query', schema);
 }
 
-export function validateBody(schema: Schema): RequestHandler {
-  const validate = validateRequestPart('body', schema);
+export function validateBody(schema: ZodType): RequestHandler {
+  const validateRequestBody = validateRequestPart('body', schema);
   return (req, res, next) => {
     // Express leaves the body undefined when the request has none or it is of another type than the parser's
     req.body ??= {};
-    return validate(req, res, next);
+    return validateRequestBody(req, res, next);
   };
 }

@@ -1,4 +1,4 @@
-import joi from 'joi';
+import { ValidationError } from '../../domain/validation.ts';
 import GapGeniusInfo from './gap-genius-info.jsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
@@ -101,7 +101,7 @@ describe('gap-genius-info', () => {
         replacements: [{ index: 0, expression: 'Akkord', list: 3 }]
       };
 
-      expect(() => sut.validateContent(invalidContent)).toThrow(joi.ValidationError);
+      expect(() => sut.validateContent(invalidContent)).toThrow(ValidationError);
     });
 
     it('should throw an error if text and cacheText are missing', () => {
@@ -114,7 +114,7 @@ describe('gap-genius-info', () => {
         replacements: [{ index: 0, expression: 'Akkord', list: ['dur', 'moll'] }]
       };
 
-      expect(() => sut.validateContent(invalidContent)).toThrow(joi.ValidationError);
+      expect(() => sut.validateContent(invalidContent)).toThrow(ValidationError);
     });
   });
 });
