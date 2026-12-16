@@ -5,7 +5,7 @@ import YoutubePlayer from './youtube-player.jsx';
 import { useService } from '../container-context.js';
 import MediaInfoDialog from './media-info-dialog.jsx';
 import AudioIcon from '../icons/general/audio-icon.jsx';
-import HttpClient from '../../api-clients/http-client.js';
+import HttpClient from '../../api-clients/http-client.ts';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { useIsFullscreenSupported } from '../../ui/hooks.js';
 import { remountOnPropChanges } from '../../ui/react-helper.jsx';

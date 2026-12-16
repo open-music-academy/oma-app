@@ -2,7 +2,7 @@ import deepEqual from 'fast-deep-equal';
 import MediaDownloader from './media-downloader.js';
 import { useService } from '../container-context.js';
 import { useEffect, useState, useMemo } from 'react';
-import HttpClient from '../../api-clients/http-client.js';
+import HttpClient from '../../api-clients/http-client.ts';
 import MediaDurationCache from './media-duration-cache.js';
 import ClientConfig from '../../bootstrap/client-config.js';
 import YoutubeThumbnailUrlCache from './youtube-thumbnail-url-cache.js';

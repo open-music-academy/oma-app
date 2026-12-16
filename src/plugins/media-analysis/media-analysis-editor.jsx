@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import cloneDeep from '../../utils/clone-deep.js';
 import * as reactDropzoneNs from 'react-dropzone';
 import ItemPanel from '../../components/item-panel.jsx';
-import HttpClient from '../../api-clients/http-client.js';
+import HttpClient from '../../api-clients/http-client.ts';
 import { removeItemAt } from '../../utils/array-utils.js';
 import { handleApiError } from '../../ui/error-helper.js';
 import ColorPicker from '../../components/color-picker.jsx';

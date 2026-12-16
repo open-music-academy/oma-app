@@ -1,4 +1,4 @@
-import HttpClient from './http-client.js';
+import HttpClient from './http-client.ts';
 
 class DocumentInputApiClient {
   static dependencies = [HttpClient];
@@ -47,8 +47,7 @@ class DocumentInputApiClient {
 
     return this.httpClient
       .post('/api/v1/doc-inputs', formData, {
-        responseType: 'json',
-        headers: { 'Content-Type': 'multipart/form-data' }
+        responseType: 'json'
       })
       .then(res => res.data);
   }

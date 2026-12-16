@@ -1,5 +1,6 @@
 import by from 'thenby';
-import moment from 'moment';
+import dayjs from 'dayjs';
+import isoWeek from 'dayjs/plugin/isoWeek.js';
 import Logger from '../common/logger.js';
 import UserStore from '../stores/user-store.js';
 import notificationUtils from '../utils/notification-utils.js';
@@ -9,6 +10,8 @@ import {
   EMAIL_NOTIFICATION_DUE_DAY_OF_MONTH,
   EMAIL_NOTIFICATION_DUE_DAY_OF_WEEK
 } from '../domain/constants.js';
+
+dayjs.extend(isoWeek);
 
 const logger = new Logger(import.meta.url);
 
@@ -31,7 +34,7 @@ class NotificationService {
   }
 
   async createEmailNotifications(context) {
-    const now = moment();
+    const now = dayjs();
     const isDueDayOfWeek = now.isoWeekday() === EMAIL_NOTIFICATION_DUE_DAY_OF_WEEK;
     const isDueDayOfMonth = now.date() === EMAIL_NOTIFICATION_DUE_DAY_OF_MONTH;
 

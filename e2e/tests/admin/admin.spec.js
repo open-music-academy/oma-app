@@ -1,6 +1,7 @@
-import { test, expect, authStateOf, newPageIn } from '../../support/test.js';
-import { adminUrl, searchUrl } from '../../support/urls.js';
-import { uniqueSuffix } from '../../support/actors.js';
+import { test, expect, authStateOf, getFixture, newPageIn } from '../../support/test.js';
+import { adminUrl, docUrl, searchUrl } from '../../support/urls.js';
+import { createPublicDocument } from '../../support/documents.js';
+import { apiClientFor, uniqueSuffix } from '../../support/actors.js';
 
 test.describe('Technical maintenance', () => {
   test.use({ storageState: authStateOf('admin') });
@@ -32,6 +33,20 @@ test.describe('Statistics', () => {
     await page.getByRole('textbox', { name: 'Filter by tag' }).fill('e2e-plugin');
     const row = page.getByRole('row').filter({ has: page.getByRole('cell', { name: 'e2e-plugin', exact: true }) });
     await expect(row.getByRole('cell').nth(2)).toHaveText('39');
+  });
+
+  test('document requests are counted', async ({ page }) => {
+    const title = `E2E Requested ${uniqueSuffix()}`;
+    const doc = await createPublicDocument(await apiClientFor(getFixture().users.editor), { title });
+    await page.goto(docUrl(doc));
+
+    await page.goto('/statistics?tab=document-requests');
+    await page.getByPlaceholder('Filter by document title').fill(title);
+    const cells = page.getByRole('row').filter({ hasText: title }).getByRole('cell');
+    // Total, read (the page above) and write (the creation)
+    await expect(cells.nth(1)).toHaveText('2');
+    await expect(cells.nth(2)).toHaveText('1');
+    await expect(cells.nth(3)).toHaveText('1');
   });
 
   test('search requests are listed', async ({ page }) => {

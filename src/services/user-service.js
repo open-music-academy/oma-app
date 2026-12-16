@@ -1,6 +1,6 @@
 import by from 'thenby';
 import bcrypt from 'bcrypt';
-import moment from 'moment';
+import dayjs from 'dayjs';
 import httpErrors from 'http-errors';
 import Logger from '../common/logger.js';
 import uniqueId from '../utils/unique-id.js';
@@ -495,7 +495,7 @@ class UserService {
       role,
       emailNotificationFrequency,
       allowContactRequestEmails,
-      expiresOn: verified ? null : moment().add(PENDING_USER_REGISTRATION_EXPIRATION_IN_MINUTES, 'minutes').toDate(),
+      expiresOn: verified ? null : dayjs().add(PENDING_USER_REGISTRATION_EXPIRATION_IN_MINUTES, 'minutes').toDate(),
       verificationCode: verified ? null : uniqueId.create()
     };
 
@@ -572,7 +572,7 @@ class UserService {
       userId: user._id,
       passwordHash: newPasswordHash,
       verificationCode: uniqueId.create(),
-      expiresOn: moment().add(PENDING_PASSWORD_RESET_REQUEST_EXPIRATION_IN_MINUTES, 'minutes').toDate()
+      expiresOn: dayjs().add(PENDING_PASSWORD_RESET_REQUEST_EXPIRATION_IN_MINUTES, 'minutes').toDate()
     };
 
     await this.transactionRunner.run(async session => {

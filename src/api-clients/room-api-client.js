@@ -1,4 +1,4 @@
-import HttpClient from './http-client.js';
+import HttpClient from './http-client.ts';
 import urlUtils from '../utils/url-utils.js';
 
 class RoomApiClient {
@@ -101,8 +101,7 @@ class RoomApiClient {
     formData.append('file', file, file.name);
     return this.httpClient
       .post(`/api/v1/room-media/${encodeURIComponent(roomId)}`, formData, {
-        responseType: 'json',
-        headers: { 'content-type': 'multipart/form-data' }
+        responseType: 'json'
       })
       .then(res => res.data);
   }

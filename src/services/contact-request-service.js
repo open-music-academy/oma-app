@@ -1,4 +1,4 @@
-import moment from 'moment/moment.js';
+import dayjs from 'dayjs';
 import Logger from '../common/logger.js';
 import uniqueId from '../utils/unique-id.js';
 import ContactRequestStore from '../stores/contact-request-store.js';
@@ -33,7 +33,7 @@ class ContactRequestService {
       toUserId,
       contactEmailAddress,
       createdOn: now,
-      expiresOn: moment(now).add(CONTACT_REQUEST_EXPIRATION_IN_DAYS, 'days').toDate()
+      expiresOn: dayjs(now).add(CONTACT_REQUEST_EXPIRATION_IN_DAYS, 'days').toDate()
     };
 
     logger.info(`Creating new contact request with _id ${contactRequest._id} `);

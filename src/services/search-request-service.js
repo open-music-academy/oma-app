@@ -1,5 +1,5 @@
 import { ObjectId } from 'mongodb';
-import moment from 'moment/moment.js';
+import dayjs from 'dayjs';
 import ServerConfig from '../bootstrap/server-config.js';
 import SearchRequestStore from '../stores/search-request-store.js';
 
@@ -13,7 +13,7 @@ class SearchRequestService {
 
   async createSearchRequest({ query, documentMatchCount, mediaLibraryItemMatchCount }) {
     const registeredOn = new Date();
-    const expiresOn = moment(registeredOn).add(this.serverConfig.searchRequestExpiryTimeoutInDays, 'days').toDate();
+    const expiresOn = dayjs(registeredOn).add(this.serverConfig.searchRequestExpiryTimeoutInDays, 'days').toDate();
 
     const newSearchRequest = {
       _id: new ObjectId(),

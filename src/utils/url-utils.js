@@ -1,4 +1,4 @@
-import gravatar from 'gravatar';
+import md5 from 'md5';
 import { AVATAR_SIZE } from '../domain/constants.js';
 
 // Copied from: https://urlregex.com/
@@ -74,8 +74,10 @@ function ensureIsFullyQualifiedUrl(pathOrUrl, fallbackBase) {
   return isFullyQualifiedUrl(pathOrUrl) ? pathOrUrl : new URL(pathOrUrl, fallbackBase).href;
 }
 
-function getGravatarUrl(userEmail) {
-  return gravatar.url(userEmail, { s: AVATAR_SIZE, d: 'mp' });
+// Without an email address, Gravatar shows its default picture ("mp": a person's outline)
+function getGravatarUrl(userEmail, size = AVATAR_SIZE) {
+  const hash = md5(userEmail?.trim().toLowerCase() ?? 'unspecified');
+  return `//www.gravatar.com/avatar/${hash}?s=${size}&d=mp`;
 }
 
 export default {

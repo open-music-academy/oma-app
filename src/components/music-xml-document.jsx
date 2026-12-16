@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import { useIsMounted } from '../ui/hooks.js';
 import React, { useEffect, useRef } from 'react';
 import { useService } from './container-context.js';
-import HttpClient from '../api-clients/http-client.js';
+import HttpClient from '../api-clients/http-client.ts';
 import OpenSheetMusicDisplayExport from 'opensheetmusicdisplay';
 
 const { OpenSheetMusicDisplay } = OpenSheetMusicDisplayExport;

@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { cssUrl } from '../../utils/css-utils.js';
 import useDimensionsNs from 'react-cool-dimensions';
 import { handleError } from '../../ui/error-helper.js';
-import HttpClient from '../../api-clients/http-client.js';
+import HttpClient from '../../api-clients/http-client.ts';
 import React, { useEffect, useRef, useState } from 'react';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { drawImageToCanvas } from '../../utils/image-utils.js';

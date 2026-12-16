@@ -2,7 +2,7 @@ import * as ut from './utils.js';
 import * as C from './constants.js';
 import id from '../../../utils/unique-id.js';
 import Logger from '../../../common/logger.js';
-import HttpClient from '../../../api-clients/http-client.js';
+import HttpClient from '../../../api-clients/http-client.ts';
 import { useEffect, useState, useCallback, useMemo, useRef } from 'react';
 
 const logger = new Logger(import.meta.url);

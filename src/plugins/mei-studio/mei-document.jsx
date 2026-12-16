@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import React, { useEffect, useRef, useState } from 'react';
 import { useIsMounted } from '../../ui/hooks.js';
 import { applyMeasuresPerLine } from './mei-layout-utils.js';
-import HttpClient from '../../api-clients/http-client.js';
+import HttpClient from '../../api-clients/http-client.ts';
 import { useService } from '../../components/container-context.js';
 import {
   applyVoiceStyling,

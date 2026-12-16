@@ -2,7 +2,7 @@ import MeiDocument from './mei-document.jsx';
 import { extractVoices } from './mei-voice-utils.js';
 import CopyrightNotice from '../../components/copyright-notice.jsx';
 import ClientConfig from '../../bootstrap/client-config.js';
-import HttpClient from '../../api-clients/http-client.js';
+import HttpClient from '../../api-clients/http-client.ts';
 import { useDebouncedCallback, useIsMounted } from '../../ui/hooks.js';
 import React, { useEffect, useState } from 'react';
 import MeiStudioPracticeControls from './mei-studio-practice-controls.jsx';

@@ -1,9 +1,7 @@
-import AES from 'crypto-js/aes.js';
 import deepEqual from 'fast-deep-equal';
 import Logger from '../common/logger.js';
 import uniqueId from '../utils/unique-id.js';
 import cloneDeep from '../utils/clone-deep.js';
-import cryptoJsUtf8Encoder from 'crypto-js/enc-utf8.js';
 import { consolidateCdnResourcesForSaving } from '../utils/cdn-resource-utils.js';
 
 const logger = new Logger(import.meta.url);
@@ -127,45 +125,30 @@ export function validateSections(sections, pluginRegistry) {
   }
 }
 
-function _clipboardEncode(clipboardObject, encryptionKey) {
-  const jsonText = JSON.stringify(clipboardObject || null);
-  return AES.encrypt(jsonText, encryptionKey).toString();
+// The text is created synchronously, because Safari only lets a page write to the clipboard directly in the handler of
+// a click. The origin makes sure that sections are only pasted on the site they were copied from.
+export function createClipboardTextForSection(section, origin) {
+  return JSON.stringify({ origin, type: section.type, content: section.content });
 }
 
-function _clipboardDecode(clipboardText, encryptionKey) {
+function _parseClipboardText(clipboardText) {
   try {
-    const decryptedText = AES.decrypt(clipboardText, encryptionKey).toString(cryptoJsUtf8Encoder);
-    return JSON.parse(decryptedText);
+    return JSON.parse(clipboardText);
   } catch {
     return null;
   }
 }
 
-function _isValidClipboardSection(clipboardObject) {
-  return (
-    clipboardObject
-    && typeof clipboardObject === 'object'
-    && typeof clipboardObject.type === 'string'
-    && typeof clipboardObject.content === 'object'
-  );
-}
-
-export function createClipboardTextForSection(section, origin) {
-  const clipboardObject = { type: section.type, content: section.content };
-  return _clipboardEncode(clipboardObject, origin);
-}
-
 export function createNewSectionFromClipboardText(clipboardText, origin) {
-  const clipboardObject = _clipboardDecode(clipboardText, origin);
-  if (_isValidClipboardSection(clipboardObject)) {
-    return {
-      key: uniqueId.create(),
-      type: clipboardObject.type,
-      content: clipboardObject.content
-    };
-  }
+  const clipboardObject = _parseClipboardText(clipboardText);
+  const isValidSection =
+    clipboardObject?.origin === origin
+    && typeof clipboardObject.type === 'string'
+    && typeof clipboardObject.content === 'object';
 
-  return null;
+  return isValidSection
+    ? { key: uniqueId.create(), type: clipboardObject.type, content: clipboardObject.content }
+    : null;
 }
 
 export function redactSectionContent({ section, pluginRegistry, targetRoomId }) {

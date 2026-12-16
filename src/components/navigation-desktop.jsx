@@ -1,6 +1,6 @@
-import gravatar from 'gravatar';
 import classNames from 'classnames';
 import routes from '../utils/routes.js';
+import urlUtils from '../utils/url-utils.js';
 import SearchBar from './search-bar.jsx';
 import { useUser } from './user-context.jsx';
 import { useTranslation } from 'react-i18next';
@@ -129,7 +129,7 @@ function NavigationDesktop() {
   };
 
   const renderMainMenu = () => {
-    const gravatarUrl = gravatar.url(user.email, { d: 'mp' });
+    const gravatarUrl = urlUtils.getGravatarUrl(user.email, 80);
 
     const actionableMenuItems = [
       ...getCommonNavigationMenuItems({ t, user, notificationsCount, helpPage, documentCategoriesPage }).filter(

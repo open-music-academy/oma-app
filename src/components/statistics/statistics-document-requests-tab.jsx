@@ -9,7 +9,7 @@ import { usePaging } from '../../ui/paging-hooks.js';
 import { useService } from '../container-context.js';
 import { objectsToCsv } from '../../utils/csv-utils.js';
 import DaysOfWeekSelect from '../days-of-week-select.jsx';
-import HttpClient from '../../api-clients/http-client.js';
+import HttpClient from '../../api-clients/http-client.ts';
 import { Table, DatePicker, Button, Tooltip } from 'antd';
 import MultiSortingSelector from '../multi-sorting-selector.jsx';
 import React, { useCallback, useEffect, useState } from 'react';

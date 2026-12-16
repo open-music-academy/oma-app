@@ -1,5 +1,5 @@
 import mime from 'mime';
-import moment from 'moment';
+import dayjs from 'dayjs';
 import Cdn from '../stores/cdn.js';
 import httpErrors from 'http-errors';
 import prettyBytes from 'pretty-bytes';
@@ -419,7 +419,7 @@ export default class RoomService {
         }
 
         invitation.sentOn = now;
-        invitation.expiresOn = moment(now).add(PENDING_ROOM_INVITATION_EXPIRATION_IN_DAYS, 'days').toDate();
+        invitation.expiresOn = dayjs(now).add(PENDING_ROOM_INVITATION_EXPIRATION_IN_DAYS, 'days').toDate();
 
         logger.info(`Creating or updating room invitation with ID ${invitation._id}`);
         await this.roomInvitationStore.saveRoomInvitation(invitation);

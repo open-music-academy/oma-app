@@ -1,6 +1,6 @@
 import sax from 'sax';
 import memoizee from 'memoizee';
-import HttpClient from '../api-clients/http-client.js';
+import HttpClient from '../api-clients/http-client.ts';
 import ServerConfig from '../bootstrap/server-config.js';
 import { ensureIsUnique } from '../utils/array-utils.js';
 

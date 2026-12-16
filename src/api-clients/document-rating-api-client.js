@@ -1,4 +1,4 @@
-import HttpClient from './http-client.js';
+import HttpClient from './http-client.ts';
 
 class DocumentRatingApiClient {
   static dependencies = [HttpClient];

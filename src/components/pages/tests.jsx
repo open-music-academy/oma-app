@@ -1,7 +1,6 @@
 // biome-ignore-all lint/suspicious/noConsole: carried over from an eslint-disable comment
 
 import by from 'thenby';
-import axios from 'axios';
 import PropTypes from 'prop-types';
 import UrlInput from '../url-input.jsx';
 import TagSelect from '../tag-select.jsx';
@@ -16,6 +15,7 @@ import { useRequest } from '../request-context.js';
 import DebouncedInput from '../debounced-input.jsx';
 import { UploadOutlined } from '@ant-design/icons';
 import { useService } from '../container-context.js';
+import HttpClient from '../../api-clients/http-client.ts';
 import MusicXmlDocument from '../music-xml-document.jsx';
 import { removeItemAt } from '../../utils/array-utils.js';
 import DimensionsProvider from '../dimensions-provider.jsx';
@@ -69,9 +69,10 @@ function Tests({ initialState }) {
 
   // DocumentRequests
   const [documentRequestsYear, setDocumentRequestsYear] = useState('2023');
+  const httpClient = useService(HttpClient);
   const handleDocumentRequestsGoClick = () => {
     const postUrl = `/api/v1/tests/create-document-requests/${encodeURIComponent(documentRequestsYear)}`;
-    axios.post(postUrl).catch(error => {
+    httpClient.post(postUrl).catch(error => {
       console.error(error);
     });
     // biome-ignore lint/suspicious/noAlert: carried over from an eslint-disable comment
