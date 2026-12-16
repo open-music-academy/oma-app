@@ -1,4 +1,4 @@
-import HttpClient from './http-client.js';
+import HttpClient from './http-client.ts';
 import urlUtils from '../utils/url-utils.js';
 import { WIKIMEDIA_API_FILE_TYPE, WIKIMEDIA_COMMONS_API_URL } from '../utils/wikimedia-utils.js';
 

@@ -1,4 +1,4 @@
-import HttpClient from './http-client.js';
+import HttpClient from './http-client.ts';
 
 export default class SearchApiClient {
   static dependencies = [HttpClient];

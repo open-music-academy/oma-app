@@ -1,4 +1,4 @@
-import moment from 'moment';
+import dayjs from 'dayjs';
 import Logger from '../common/logger.js';
 import uniqueId from '../utils/unique-id.js';
 import LockStore from '../stores/lock-store.js';
@@ -33,7 +33,7 @@ const createNotificationForEvent = ({ event, user, reasons }) => {
     eventParams: event.params,
     reasons,
     createdOn: event.createdOn,
-    expiresOn: moment(event.createdOn).add(NOTIFICATION_EXPIRATION_IN_MONTHS, 'months').toDate()
+    expiresOn: dayjs(event.createdOn).add(NOTIFICATION_EXPIRATION_IN_MONTHS, 'months').toDate()
   };
 };
 

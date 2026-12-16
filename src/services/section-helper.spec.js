@@ -1,5 +1,9 @@
 import cloneDeep from '../utils/clone-deep.js';
-import { createSectionRevision } from './section-helper.js';
+import {
+  createClipboardTextForSection,
+  createNewSectionFromClipboardText,
+  createSectionRevision
+} from './section-helper.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const createSection = () => ({
@@ -377,6 +381,28 @@ describe('section-helper', () => {
             expect(result.content).toStrictEqual(section.content);
           });
         });
+      });
+    });
+  });
+
+  describe('createNewSectionFromClipboardText', () => {
+    const origin = 'https://openmusic.academy';
+    const section = { key: 'key', revision: 'revision', type: 'markdown', content: { text: 'Übung „1“ 🎵' } };
+
+    it('creates a section with a new key from the copied text', () => {
+      const result = createNewSectionFromClipboardText(createClipboardTextForSection(section, origin), origin);
+      expect(result).toEqual({ key: expect.any(String), type: 'markdown', content: section.content });
+      expect(result.key).not.toBe('key');
+    });
+
+    it('returns null for a section from another site', () => {
+      const clipboardText = createClipboardTextForSection(section, 'https://staging.openmusic.academy');
+      expect(createNewSectionFromClipboardText(clipboardText, origin)).toBe(null);
+    });
+
+    ['', 'Some text', 'null', '"text"', '{}', JSON.stringify({ origin, type: 'markdown' })].forEach(clipboardText => {
+      it(`returns null for the text '${clipboardText}'`, () => {
+        expect(createNewSectionFromClipboardText(clipboardText, origin)).toBe(null);
       });
     });
   });

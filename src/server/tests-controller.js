@@ -1,4 +1,4 @@
-import moment from 'moment';
+import dayjs from 'dayjs';
 import { ObjectId } from 'mongodb';
 import Database from '../stores/database.js';
 import PageRenderer from './page-renderer.jsx';
@@ -65,16 +65,16 @@ class TestsController {
       .toArray();
 
     let dayCounter = 1;
-    let eightOClock = moment({ year, hour: 8 });
+    let eightOClock = dayjs(new Date(year, 0, 1, 8));
     while (eightOClock.year() === year) {
-      console.log(`[DAY ${dayCounter}]: ${eightOClock.format('L')}`);
+      console.log(`[DAY ${dayCounter}]: ${eightOClock.format('MM/DD/YYYY')}`);
 
       const recordsToInsert = [];
 
       for (let i = 0; i < ENTRIES_PER_DAY; i += 1) {
         const offset = getRandomInt(0, TEN_HOURS_IN_MS);
         const document = documents[getRandomInt(0, documents.length - 1)];
-        const registeredOn = moment(eightOClock).add(offset, 'milliseconds').toDate();
+        const registeredOn = eightOClock.add(offset, 'milliseconds').toDate();
         const registeredOnDayOfWeek = getDayOfWeek(registeredOn);
         recordsToInsert.push({
           _id: new ObjectId(),
@@ -89,7 +89,7 @@ class TestsController {
 
       await this.database.documentRequests.insertMany(recordsToInsert);
 
-      eightOClock = moment(eightOClock).add(1, 'day');
+      eightOClock = eightOClock.add(1, 'day');
       dayCounter += 1;
     }
   }

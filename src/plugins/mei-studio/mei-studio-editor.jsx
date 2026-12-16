@@ -6,7 +6,7 @@ import UrlInput from '../../components/url-input.jsx';
 import StepSlider from '../../components/step-slider.jsx';
 import { useIsMounted } from '../../ui/hooks.js';
 import React, { Fragment, useEffect, useState } from 'react';
-import HttpClient from '../../api-clients/http-client.js';
+import HttpClient from '../../api-clients/http-client.ts';
 import MeiStudioVoiceTools from './mei-studio-voice-tools.jsx';
 import {
   MAX_ZOOM_VALUE,

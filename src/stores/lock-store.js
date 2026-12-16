@@ -1,4 +1,4 @@
-import moment from 'moment';
+import dayjs from 'dayjs';
 import Database from './database.js';
 import uniqueId from '../utils/unique-id.js';
 
@@ -62,7 +62,7 @@ class LockStore {
   }
 
   async _takeLock({ type, key, expirationTimeInMinutes }) {
-    const expiresOn = expirationTimeInMinutes ? moment().add(expirationTimeInMinutes, 'minutes').toDate() : null;
+    const expiresOn = expirationTimeInMinutes ? dayjs().add(expirationTimeInMinutes, 'minutes').toDate() : null;
 
     const lock = { _id: uniqueId.create(), type, key, expiresOn };
 

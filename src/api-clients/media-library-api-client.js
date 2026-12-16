@@ -1,4 +1,4 @@
-import HttpClient from './http-client.js';
+import HttpClient from './http-client.ts';
 import urlUtils from '../utils/url-utils.js';
 
 class MediaLibraryApiClient {
@@ -22,23 +22,13 @@ class MediaLibraryApiClient {
       .then(res => res.data);
   }
 
-  createMediaLibraryItem({
-    file,
-    shortDescription,
-    languages,
-    allRightsReserved,
-    licenses,
-    tags,
-    onProgress = () => {}
-  }) {
+  createMediaLibraryItem({ file, shortDescription, languages, allRightsReserved, licenses, tags }) {
     const formData = new FormData();
     formData.append('metadata', JSON.stringify({ shortDescription, languages, allRightsReserved, licenses, tags }));
     formData.append('file', file, file.name);
 
     const request = this.httpClient.post('/api/v1/media-library/items', formData, {
-      responseType: 'json',
-      headers: { 'Content-Type': 'multipart/form-data' },
-      onUploadProgress: onProgress
+      responseType: 'json'
     });
 
     return request.then(res => res.data);

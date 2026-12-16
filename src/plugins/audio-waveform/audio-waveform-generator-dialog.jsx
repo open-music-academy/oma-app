@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { cssUrl } from '../../utils/css-utils.js';
 import * as reactDropzoneNs from 'react-dropzone';
 import EmptyState from '../../components/empty-state.jsx';
-import HttpClient from '../../api-clients/http-client.js';
+import HttpClient from '../../api-clients/http-client.ts';
 import ColorPicker from '../../components/color-picker.jsx';
 import { handleApiError } from '../../ui/error-helper.js';
 import { Button, Divider, Form, Modal, Spin } from 'antd';

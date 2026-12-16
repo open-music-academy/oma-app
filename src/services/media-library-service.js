@@ -1,6 +1,6 @@
 import by from 'thenby';
 import mime from 'mime';
-import moment from 'moment';
+import dayjs from 'dayjs';
 import Cdn from '../stores/cdn.js';
 import httpErrors from 'http-errors';
 import Logger from '../common/logger.js';
@@ -128,7 +128,7 @@ class MediaLibraryService {
       return {
         ...ensureKeyIsExcluded(item, 'originalItem'),
         createdBy: mapUser(item.createdBy),
-        expiresOn: moment(item.createdOn).add(this.serverConfig.mediaTrashExpiryTimeoutInDays, 'days').toDate(),
+        expiresOn: dayjs(item.createdOn).add(this.serverConfig.mediaTrashExpiryTimeoutInDays, 'days').toDate(),
         url: getAccessibleUrl({ url, cdnRootUrl: this.serverConfig.cdnRootUrl }),
         portableUrl: getPortableUrl({ url, cdnRootUrl: this.serverConfig.cdnRootUrl })
       };
@@ -426,7 +426,7 @@ class MediaLibraryService {
 
   async cleanupMediaTrash(context) {
     const now = new Date();
-    const beforeDate = moment(now).add(this.serverConfig.mediaTrashExpiryTimeoutInDays, 'days').toDate();
+    const beforeDate = dayjs(now).add(this.serverConfig.mediaTrashExpiryTimeoutInDays, 'days').toDate();
 
     const itemsToDelete = await this.mediaTrashItemStore.getMediaTrashItemsMetadataCreatedBefore(beforeDate);
     if (!itemsToDelete.length) {

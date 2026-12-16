@@ -9,7 +9,7 @@ import { usePaging } from '../../ui/paging-hooks.js';
 import { useService } from '../container-context.js';
 import SortingSelector from '../sorting-selector.jsx';
 import { objectsToCsv } from '../../utils/csv-utils.js';
-import HttpClient from '../../api-clients/http-client.js';
+import HttpClient from '../../api-clients/http-client.ts';
 import { SORTING_DIRECTION } from '../../domain/constants.js';
 import { Table, DatePicker, Button, Tooltip, Spin } from 'antd';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';

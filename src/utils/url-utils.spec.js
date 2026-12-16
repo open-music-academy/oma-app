@@ -292,4 +292,17 @@ describe('url-utils', () => {
       });
     });
   });
+
+  describe('getGravatarUrl', () => {
+    it('contains the hash of the normalized email address', () => {
+      expect(sut.getGravatarUrl(' Test@Test.com ')).toBe(
+        '//www.gravatar.com/avatar/b642b4217b34b1e8d3bd915fc65c4452?s=110&d=mp'
+      );
+    });
+
+    it('returns the default picture without an email address', () => {
+      const expectedUrl = '//www.gravatar.com/avatar/d415f0e30c471dfdd9bc4f827329ef48?s=80&d=mp';
+      expect(sut.getGravatarUrl(null, 80)).toBe(expectedUrl);
+    });
+  });
 });

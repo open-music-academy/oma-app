@@ -1,4 +1,8 @@
-import moment from 'moment';
+import dayjs from 'dayjs';
+import 'dayjs/locale/de.js';
+import localizedFormat from 'dayjs/plugin/localizedFormat.js';
+
+dayjs.extend(localizedFormat);
 
 const localePattern = 'L, LT';
 
@@ -14,7 +18,7 @@ export default class Educandu_2022_08_11_01_remove_dueOn_from_documents {
       .toArray();
 
     for (const doc of docs) {
-      const formattedDueOnDate = moment(doc.dueOn).locale(doc.language).format(localePattern);
+      const formattedDueOnDate = dayjs(doc.dueOn).locale(doc.language).format(localePattern);
       doc.title = `${formattedDueOnDate} - ${doc.title}`;
 
       await this.db.collection(collectionName).replaceOne({ _id: doc._id }, doc);

@@ -1,7 +1,8 @@
 import dayjs from 'dayjs';
 import 'dayjs/locale/de.js';
-import moment from 'moment';
-import 'moment/locale/de.js';
+import duration from 'dayjs/plugin/duration.js';
+import relativeTime from 'dayjs/plugin/relativeTime.js';
+import localizedFormat from 'dayjs/plugin/localizedFormat.js';
 import memoizee from 'memoizee';
 import PropTypes from 'prop-types';
 import { ConfigProvider } from 'antd';
@@ -15,6 +16,10 @@ import ResourceManager from '../resources/resource-manager.js';
 import { UI_LANGUAGE_COOKIE_NAME } from '../domain/constants.js';
 import React, { useState, useMemo, useEffect, useContext } from 'react';
 import { SUPPORTED_UI_LANGUAGES, UI_LANGUAGE_EN, UI_LANGUAGE_DE, getLocale } from '../resources/ui-language.js';
+
+dayjs.extend(duration);
+dayjs.extend(relativeTime);
+dayjs.extend(localizedFormat);
 
 // localization for AntD DatePicker components
 dayjs.locale('de');
@@ -98,19 +103,19 @@ export function useLocale() {
 }
 
 export function useDateFormat() {
-  const { uiLocale } = useLocale();
+  const { uiLanguage, uiLocale } = useLocale();
 
   return useMemo(() => {
     const dateFormat = uiLocale === 'de-DE' ? 'DD.MM.YYYY' : 'MM/DD/YYYY';
     const dateTimeFormat = `${dateFormat}, HH:mm`;
 
     const formatDate = (date, localePattern = 'L, LT') =>
-      date ? moment(date).locale(uiLocale).format(localePattern) : '';
+      date ? dayjs(date).locale(uiLanguage).format(localePattern) : '';
     const formatDuration = (...args) =>
       args.length
-        ? moment
+        ? dayjs
             .duration(...args)
-            .locale(uiLocale)
+            .locale(uiLanguage)
             .humanize()
         : '';
 
@@ -120,7 +125,7 @@ export function useDateFormat() {
       dateFormat,
       dateTimeFormat
     };
-  }, [uiLocale]);
+  }, [uiLanguage, uiLocale]);
 }
 
 export function useNumberFormat(

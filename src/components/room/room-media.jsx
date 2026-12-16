@@ -12,7 +12,7 @@ import { DownloadIcon } from '../icons/icons.jsx';
 import { useService } from '../container-context.js';
 import FilterIcon from '../icons/general/filter-icon.jsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
-import HttpClient from '../../api-clients/http-client.js';
+import HttpClient from '../../api-clients/http-client.ts';
 import RoomApiClient from '../../api-clients/room-api-client.js';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import { handleApiError, handleError } from '../../ui/error-helper.js';

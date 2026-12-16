@@ -1,6 +1,6 @@
 import Info from '../info.jsx';
-import gravatar from 'gravatar';
 import routes from '../../utils/routes.js';
+import urlUtils from '../../utils/url-utils.js';
 import Logger from '../../common/logger.js';
 import { useLocale } from '../locale-context.jsx';
 import MarkdownInput from '../markdown-input.jsx';
@@ -47,7 +47,7 @@ function SettingsTab() {
     forbiddenEmails: []
   });
 
-  const gravatarUrl = gravatar.url(user.email, { s: AVATAR_SIZE, d: 'mp' });
+  const gravatarUrl = urlUtils.getGravatarUrl(user.email, AVATAR_SIZE);
   const gravatarRegistrationUrl = `https://${uiLanguage}.gravatar.com/`;
 
   useEffect(() => {
