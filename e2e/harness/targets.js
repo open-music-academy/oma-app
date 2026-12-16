@@ -1,11 +1,19 @@
 import path from 'node:path';
 import { promises as fs } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { runToCompletion } from './processes.js';
 import { getAppEnv, repoDir, workspaceDir } from './config.js';
 import { SERVER_NODE_ARGS } from '../../dev-tools/node-process.js';
 
 const BUILD_MARKER_FILE = '.e2e-production-build';
 const IMAGE_NAME = 'oma-app:e2e';
+const OMA_WEB_NODE_VERSION = '20.17.0';
+
+// oma-web needs Node 20, while the test tools need the Node version of this repository
+function getOmaWebNodePath() {
+  const args = ['exec', `--using=${OMA_WEB_NODE_VERSION}`, 'node', '--print', 'process.execPath'];
+  return execFileSync('fnm', args, { encoding: 'utf8' }).trim();
+}
 
 // The application under test, selected with E2E_TARGET. The default is this repository ('oma-app').
 // 'oma-app-image' is the same code as a Docker image, built from the Dockerfile.
@@ -98,13 +106,13 @@ const targets = {
       log('oma-web: creating production build (JS and CSS)');
       const gulp = path.resolve(this.dir, 'node_modules/gulp/bin/gulp.js');
       await runToCompletion({
-        command: process.execPath,
+        command: getOmaWebNodePath(),
         args: [gulp, 'clean'],
         cwd: this.dir,
         env: { NODE_ENV: 'production' }
       });
       await runToCompletion({
-        command: process.execPath,
+        command: getOmaWebNodePath(),
         args: [gulp, 'buildJs', 'buildCss'],
         cwd: this.dir,
         env: { NODE_ENV: 'production' }
@@ -115,7 +123,7 @@ const targets = {
     getAppProcess() {
       return {
         name: 'app',
-        command: process.execPath,
+        command: getOmaWebNodePath(),
         args: [
           '--experimental-json-modules',
           '--experimental-loader',
@@ -130,7 +138,7 @@ const targets = {
     getCdnProxyProcess() {
       return {
         name: 'cdn-proxy',
-        command: process.execPath,
+        command: getOmaWebNodePath(),
         args: ['node_modules/@educandu/rooms-auth-lambda/src/dev-server/run.js'],
         cwd: this.dir
       };

@@ -185,14 +185,13 @@ pnpm e2e:report          # expected, actual and diff image of every difference
   environment with only the fixture. Data from other test runs changes the lists on many pages.
 - **The baseline comes from `oma-web`.** It is taken from the frozen production code and stays
   local: it depends on the fonts and rendering of the machine, and it can be taken again at any time
-  with `E2E_TARGET=oma-web pnpm e2e:gallery:update`, run with Node 20
-  (`fnm exec --using=20.17.0 node dev-tools/run.js e2eGalleryUpdate`), which `oma-web` needs. After an intended visual change, take a new one.
+  with `E2E_TARGET=oma-web pnpm e2e:gallery:update`; it starts `oma-web` with Node 20 (through fnm). After an intended visual change, take a new one.
 - **No tolerance.** The comparison allows no differing pixels (antialiasing aside); two runs on
   fresh environments produce identical screenshots.
 - **Content that changes between runs is fixed before each screenshot:** dates and times, generated
   IDs (in file names and links), the random order of the homepage document cards, and `Math.random`
-  (seeded, for plugins that shuffle). Stack traces in the error details keep only function and file
-  names, not paths, lines and columns (D-041). Pages are scrolled to the top. The rows of the statistics
+  (seeded, for plugins that shuffle). Stack traces in the error details are reduced to the
+  error itself (D-047). Pages are scrolled to the top. The rows of the statistics
   tables are masked, because their request counts depend on the order in which pages are visited.
 - **Rendering artifacts are kept out.** For a full-page screenshot Chromium fires window resize
   events, sometimes with a 1 × 1 px viewport; an init script drops those (mei-studio would show its
