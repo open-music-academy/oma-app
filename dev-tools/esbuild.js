@@ -91,10 +91,7 @@ export const esbuild = {
     const options = {
       entryPoints,
       entryNames: '[name]-[hash]',
-      target: ['esnext', 'chrome95', 'firefox93', 'safari13', 'edge95'],
-      // esbuild counts destructuring as unsupported before Safari 14.1 because of a rare bug there, and cannot
-      // transform it. It has always been shipped as it is.
-      supported: { destructuring: true },
+      target: ['esnext', 'chrome95', 'firefox93', 'safari16.4', 'edge95'],
       format: 'esm',
       bundle: true,
       splitting: true,

@@ -3,6 +3,10 @@ import PageRenderer from './page-renderer.jsx';
 import { PAGE_NAME } from '../domain/page-name.js';
 
 const logger = new Logger(import.meta.url);
+
+// The build targets this version, see dev-tools/esbuild.js and dev-tools/less.js
+const MIN_SAFARI_VERSION = { major: 16, minor: 4 };
+
 class UserAgentController {
   static dependencies = [PageRenderer];
 
@@ -18,9 +22,12 @@ class UserAgentController {
     if (useragent.isIE) {
       return true;
     }
-    if (useragent.isSafari) {
-      const majorVersion = parseInt(useragent.version.substr(0, 2), 10);
-      return majorVersion < 13;
+    // Crawlers such as Applebot name an old Safari version although they run current code
+    if (useragent.isSafari && !useragent.isBot) {
+      const [major, minor = 0] = useragent.version.split('.').map(part => parseInt(part, 10));
+      return (
+        major < MIN_SAFARI_VERSION.major || (major === MIN_SAFARI_VERSION.major && minor < MIN_SAFARI_VERSION.minor)
+      );
     }
     return false;
   }
@@ -36,7 +43,8 @@ class UserAgentController {
 
     if (this.isUnsuportedUserAgent(req.useragent)) {
       logger.warn(`Browser not supported. Redirecting due to useragent being: ${JSON.stringify(req.useragent)}`);
-      return res.redirect(301, `/${PAGE_NAME.browserNotSupported}`);
+      // Temporary: browsers remember a permanent redirect and would still follow it after an update
+      return res.redirect(302, `/${PAGE_NAME.browserNotSupported}`);
     }
 
     return next();
