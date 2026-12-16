@@ -1,11 +1,11 @@
-import joi from 'joi';
-import { idOrKeySchema } from './shared-schemas.js';
+import * as z from 'zod';
+import { idOrKeySchema } from './shared-schemas.ts';
 
-export const externalAccountDbSchema = joi.object({
-  _id: idOrKeySchema.required(),
-  providerKey: joi.string().required(),
-  externalUserId: joi.string().required(),
-  userId: idOrKeySchema.allow(null).required(),
-  lastLoggedInOn: joi.date().required(),
-  expiresOn: joi.date().required()
+export const externalAccountDbSchema = z.strictObject({
+  _id: idOrKeySchema,
+  providerKey: z.string().min(1),
+  externalUserId: z.string().min(1),
+  userId: idOrKeySchema.nullable(),
+  lastLoggedInOn: z.date(),
+  expiresOn: z.date()
 });

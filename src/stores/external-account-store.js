@@ -1,6 +1,6 @@
 import Database from './database.js';
 import uniqueId from '../utils/unique-id.js';
-import { validate } from '../domain/validation.js';
+import { validate } from '../domain/validation.ts';
 import { externalAccountDbSchema } from '../domain/schemas/external-account-schemas.js';
 
 class ExternalAccountStore {

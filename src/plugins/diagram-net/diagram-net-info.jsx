@@ -1,9 +1,10 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import cloneDeep from '../../utils/clone-deep.js';
 import DiagramNetIcon from './diagram-net-icon.jsx';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import DiagramNetDisplay from './diagram-net-display.jsx';
+import { validate } from '../../domain/validation.ts';
 
 class DiagramNetInfo {
   static typeName = 'diagram-net';
@@ -37,13 +38,13 @@ class DiagramNetInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      xml: joi.string().allow(null).required(),
-      image: joi.string().allow(null).required(),
-      width: joi.number().min(0).max(100).required()
+    const schema = z.strictObject({
+      xml: z.string().min(1).nullable(),
+      image: z.string().min(1).nullable(),
+      width: z.number().min(0).max(100)
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

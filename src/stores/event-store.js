@@ -1,6 +1,6 @@
 import Database from './database.js';
 import uniqueId from '../utils/unique-id.js';
-import { validate } from '../domain/validation.js';
+import { validate } from '../domain/validation.ts';
 import { EVENT_TYPE } from '../domain/constants.js';
 import { eventDbSchema } from '../domain/schemas/event-schemas.js';
 

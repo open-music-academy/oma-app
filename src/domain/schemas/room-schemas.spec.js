@@ -1,4 +1,4 @@
-import { validate } from '../validation.js';
+import { validate } from '../validation.ts';
 import { describe, expect, it } from 'vitest';
 import { postRoomBodySchema, patchRoomMetadataBodySchema, postRoomInvitationsBodySchema } from './room-schemas.js';
 

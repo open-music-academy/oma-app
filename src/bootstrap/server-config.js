@@ -1,107 +1,81 @@
-import joi from 'joi';
+import * as z from 'zod';
 import { APP_CONFIG } from './app-config.js';
 import uniqueId from '../utils/unique-id.js';
 import spdxLicenseList from 'spdx-license-list';
 import { FEATURE_TOGGLES } from '../domain/constants.js';
-import { defaultValidationOptions, validate } from '../domain/validation.js';
+import { parse } from '../domain/validation.ts';
+import { anyRequiredValueSchema } from '../domain/schemas/shared-schemas.ts';
 
-const configSchema = joi.object({
-  appName: joi.string().required(),
-  appRootUrl: joi.string().required(),
-  port: joi.number().min(1).default(80),
-  trustProxy: joi.alternatives(joi.boolean(), joi.number().integer().min(0)).default(false),
-  mongoConnectionString: joi.string().required(),
-  skipMaintenance: joi.boolean().default(false),
-  cdnEndpoint: joi.string().required(),
-  cdnRegion: joi.string().required(),
-  cdnAccessKey: joi.string().required(),
-  cdnSecretKey: joi.string().required(),
-  cdnBucketName: joi.string().required(),
-  cdnRootUrl: joi.string().required(),
-  sessionSecret: joi.string().default(uniqueId.create()),
-  sessionCookieDomain: joi.string(),
-  sessionCookieName: joi.string().required(),
-  sessionCookieSecure: joi.boolean().default(false),
-  sessionDurationInMinutes: joi.number().min(1).default(60),
-  consentCookieNamePrefix: joi.string().required(),
-  uploadLiabilityCookieName: joi.string().required(),
-  announcementCookieNamePrefix: joi.string().required(),
-  xFrameOptions: joi.string().valid('DENY', 'SAMEORIGIN').allow(null).default(null),
-  xRoomsAuthSecret: joi.string().allow(null).default(null),
-  mediaTrashExpiryTimeoutInDays: joi.number().min(1).default(365),
-  searchRequestExpiryTimeoutInDays: joi.number().min(1).default(365),
-  documentRequestExpiryTimeoutInDays: joi.number().min(1).default(365),
-  smtpOptions: joi.any().required(),
-  emailSenderAddress: joi.string().required(),
-  adminEmailAddress: joi.string().allow(null).default(null),
-  emailAddressIgnorePattern: joi.string().allow(null).required(),
-  initialUser: joi
-    .object({
-      email: joi.string().required(),
-      password: joi.string().required(),
-      displayName: joi.string().required()
+const configSchema = z.strictObject({
+  appName: z.string().min(1),
+  appRootUrl: z.string().min(1),
+  port: z.number().min(1).default(80),
+  trustProxy: z.union([z.boolean(), z.int().min(0)]).default(false),
+  mongoConnectionString: z.string().min(1),
+  skipMaintenance: z.boolean().default(false),
+  cdnEndpoint: z.string().min(1),
+  cdnRegion: z.string().min(1),
+  cdnAccessKey: z.string().min(1),
+  cdnSecretKey: z.string().min(1),
+  cdnBucketName: z.string().min(1),
+  cdnRootUrl: z.string().min(1),
+  sessionSecret: z.string().min(1).default(uniqueId.create()),
+  sessionCookieDomain: z.string().min(1).optional(),
+  sessionCookieName: z.string().min(1),
+  sessionCookieSecure: z.boolean().default(false),
+  sessionDurationInMinutes: z.number().min(1).default(60),
+  consentCookieNamePrefix: z.string().min(1),
+  uploadLiabilityCookieName: z.string().min(1),
+  announcementCookieNamePrefix: z.string().min(1),
+  xFrameOptions: z.enum(['DENY', 'SAMEORIGIN']).nullable().default(null),
+  xRoomsAuthSecret: z.string().min(1).nullable().default(null),
+  mediaTrashExpiryTimeoutInDays: z.number().min(1).default(365),
+  searchRequestExpiryTimeoutInDays: z.number().min(1).default(365),
+  documentRequestExpiryTimeoutInDays: z.number().min(1).default(365),
+  smtpOptions: anyRequiredValueSchema,
+  emailSenderAddress: z.string().min(1),
+  adminEmailAddress: z.string().min(1).nullable().default(null),
+  emailAddressIgnorePattern: z.string().min(1).nullable(),
+  initialUser: z
+    .strictObject({
+      email: z.string().min(1),
+      password: z.string().min(1),
+      displayName: z.string().min(1)
     })
-    .allow(null),
-  basicAuthUsers: joi.object().default({}),
-  plugins: joi.array().items(joi.string().required()).required(),
-  allowedLicenses: joi
-    .array()
-    .items(joi.string().valid(...Object.keys(spdxLicenseList)))
-    .default(Object.keys(spdxLicenseList)),
-  disabledFeatures: joi
-    .array()
-    .items(joi.string().valid(...Object.values(FEATURE_TOGGLES)))
-    .default([]),
-  exposeErrorDetails: joi.boolean().default(false),
-  disableScheduling: joi.boolean().default(false),
-  ambConfig: joi
-    .object({
-      apiKey: joi.string().required(),
-      image: joi.string(),
-      publisher: joi.array().items(
-        joi.object({
-          type: joi.string().valid('Organization', 'Person').required(),
-          name: joi.string().required()
-        })
-      ),
-      about: joi.array().items(
-        joi.object({
-          id: joi.string().required()
-        })
-      )
-    })
-    .required(),
-  samlAuth: joi
-    .object({
-      decryption: joi
-        .object({
-          pvk: joi.string().required(),
-          cert: joi.string().required()
-        })
-        .required(),
-      identityProviders: joi
-        .array()
-        .items(
-          joi.object({
-            key: joi.string().required(),
-            displayName: joi.string().required(),
-            logoUrl: joi.string().allow(null).default(null),
-            expiryTimeoutInDays: joi
-              .number()
-              .integer()
+    .nullish(),
+  basicAuthUsers: z.looseObject({}).default({}),
+  plugins: z.array(z.string().min(1)).min(1),
+  allowedLicenses: z.array(z.enum(Object.keys(spdxLicenseList))).default(Object.keys(spdxLicenseList)),
+  disabledFeatures: z.array(z.enum(FEATURE_TOGGLES)).default([]),
+  exposeErrorDetails: z.boolean().default(false),
+  disableScheduling: z.boolean().default(false),
+  ambConfig: z.strictObject({
+    apiKey: z.string().min(1),
+    image: z.string().min(1).optional(),
+    publisher: z
+      .array(z.strictObject({ type: z.enum(['Organization', 'Person']), name: z.string().min(1) }))
+      .optional(),
+    about: z.array(z.strictObject({ id: z.string().min(1) })).optional()
+  }),
+  samlAuth: z
+    .strictObject({
+      decryption: z.strictObject({ pvk: z.string().min(1), cert: z.string().min(1) }),
+      identityProviders: z
+        .array(
+          z.strictObject({
+            key: z.string().min(1),
+            displayName: z.string().min(1),
+            logoUrl: z.string().min(1).nullable().default(null),
+            expiryTimeoutInDays: z
+              .int()
               .min(1)
               .default(6 * 30),
-            metadata: joi
-              .object({
-                url: joi.string().required(),
-                entityId: joi.string().required()
-              })
-              .required()
+            metadata: z.strictObject({ url: z.string().min(1), entityId: z.string().min(1) })
           })
         )
         .default(null)
     })
-    .allow(null)
+    .nullable()
     .default(null)
 });
 
@@ -138,13 +112,7 @@ function combineConfigValues(environmentValues, appConfig) {
 
 class ServerConfig {
   constructor(environmentValues = {}, appConfig = APP_CONFIG) {
-    const validationOptions = {
-      ...defaultValidationOptions,
-      convert: true,
-      noDefaults: false
-    };
-
-    const config = validate(combineConfigValues(environmentValues, appConfig), configSchema, validationOptions);
+    const config = parse(combineConfigValues(environmentValues, appConfig), configSchema);
 
     Object.assign(this, config);
   }

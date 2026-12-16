@@ -1,4 +1,4 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import uniqueId from '../../utils/unique-id.js';
 import cloneDeep from '../../utils/clone-deep.js';
@@ -7,6 +7,8 @@ import { CHAPTER_TYPE, IMAGE_FIT } from './constants.js';
 import MediaSlideshowIcon from './media-slideshow-icon.jsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { validate } from '../../domain/validation.ts';
+import { DUPLICATE_KEYS_MESSAGE, hasUniqueKeys } from '../../domain/schemas/shared-schemas.ts';
 
 class MediaSlideshowInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -67,40 +69,30 @@ class MediaSlideshowInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      sourceUrl: joi.string().allow('').required(),
-      copyrightNotice: joi.string().allow('').required(),
-      playbackRange: joi.array().items(joi.number().min(0).max(1)).required(),
-      width: joi.number().min(0).max(100).required(),
-      initialVolume: joi.number().min(0).max(1).required(),
-      chapters: joi
-        .array()
-        .items(
-          joi.object({
-            key: joi.string().required(),
-            startPosition: joi.number().min(0).max(1).required(),
-            type: joi
-              .string()
-              .valid(...Object.values(CHAPTER_TYPE))
-              .required(),
-            image: joi
-              .object({
-                sourceUrl: joi.string().allow('').required(),
-                fit: joi
-                  .string()
-                  .valid(...Object.values(IMAGE_FIT))
-                  .required(),
-                copyrightNotice: joi.string().allow('').required()
-              })
-              .required(),
-            text: joi.string().allow('').required()
+    const schema = z.strictObject({
+      sourceUrl: z.string(),
+      copyrightNotice: z.string(),
+      playbackRange: z.array(z.number().min(0).max(1)),
+      width: z.number().min(0).max(100),
+      initialVolume: z.number().min(0).max(1),
+      chapters: z
+        .array(
+          z.strictObject({
+            key: z.string().min(1),
+            startPosition: z.number().min(0).max(1),
+            type: z.enum(CHAPTER_TYPE),
+            image: z.strictObject({
+              sourceUrl: z.string(),
+              fit: z.enum(IMAGE_FIT),
+              copyrightNotice: z.string()
+            }),
+            text: z.string()
           })
         )
-        .unique('key')
-        .required()
+        .refine(hasUniqueKeys, DUPLICATE_KEYS_MESSAGE)
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

@@ -1,4 +1,4 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import { SIZE } from './constants.js';
 import cloneDeep from '../../utils/clone-deep.js';
@@ -7,6 +7,7 @@ import MatchingCardsIcon from './matching-cards-icon.jsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { createDefaultTile, getTilePairCountBySize } from './matching-cards-utils.js';
 import { couldAccessUrlFromRoom, isInternalSourceType } from '../../utils/source-utils.js';
+import { validate } from '../../domain/validation.ts';
 
 class MatchingCardsInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -50,24 +51,21 @@ class MatchingCardsInfo {
   }
 
   validateContent(content) {
-    const tileSchema = joi.object({
-      text: joi.string().allow('').required(),
-      sourceUrl: joi.string().allow('').required(),
-      playbackRange: joi.array().items(joi.number().min(0).max(1)).required()
+    const tileSchema = z.strictObject({
+      text: z.string(),
+      sourceUrl: z.string(),
+      playbackRange: z.array(z.number().min(0).max(1))
     });
-    const tilePairSchema = joi.array().items(tileSchema).length(2);
+    const tilePairSchema = z.array(tileSchema).length(2);
     const allowedTilePairs = getTilePairCountBySize(content.size);
 
-    const schema = joi.object({
-      size: joi
-        .string()
-        .valid(...Object.values(SIZE))
-        .required(),
-      tilePairs: joi.array().items(tilePairSchema).length(allowedTilePairs).required(),
-      width: joi.number().min(0).max(100).required()
+    const schema = z.strictObject({
+      size: z.enum(SIZE),
+      tilePairs: z.array(tilePairSchema).length(allowedTilePairs),
+      width: z.number().min(0).max(100)
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

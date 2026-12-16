@@ -1,4 +1,4 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import uniqueId from '../../utils/unique-id.js';
 import cloneDeep from '../../utils/clone-deep.js';
@@ -7,6 +7,8 @@ import { PLUGIN_GROUP } from '../../domain/constants.js';
 import { SOUND_MODE, TESTS_ORDER, TEST_MODE } from './constants.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { validate } from '../../domain/validation.ts';
+import { DUPLICATE_KEYS_MESSAGE, hasUniqueKeys } from '../../domain/schemas/shared-schemas.ts';
 
 class EarTrainingInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -83,60 +85,41 @@ class EarTrainingInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      title: joi.string().allow('').required(),
-      width: joi.number().min(0).max(100).required(),
-      tests: joi
-        .array()
-        .items(
-          joi.object({
-            key: joi.string().required(),
-            testMode: joi
-              .string()
-              .valid(...Object.values(TEST_MODE))
-              .required(),
-            questionImage: joi
-              .object({
-                sourceUrl: joi.string().allow('').required(),
-                copyrightNotice: joi.string().allow('').required()
-              })
-              .required(),
-            answerImage: joi
-              .object({
-                sourceUrl: joi.string().allow('').required(),
-                copyrightNotice: joi.string().allow('').required()
-              })
-              .required(),
-            questionAbcCode: joi.string().allow('').required(),
-            answerAbcCode: joi.string().allow('').required(),
-            soundMode: joi
-              .string()
-              .valid(...Object.values(SOUND_MODE))
-              .required(),
-            sourceSound: joi
-              .object({
-                sourceUrl: joi.string().allow('').required(),
-                copyrightNotice: joi.string().allow('').required(),
-                playbackRange: joi.array().items(joi.number().min(0).max(1)).required(),
-                initialVolume: joi.number().min(0).max(1).required()
-              })
-              .required(),
-            abcMidiSound: joi
-              .object({
-                initialVolume: joi.number().min(0).max(1).required()
-              })
-              .required()
+    const schema = z.strictObject({
+      title: z.string(),
+      width: z.number().min(0).max(100),
+      tests: z
+        .array(
+          z.strictObject({
+            key: z.string().min(1),
+            testMode: z.enum(TEST_MODE),
+            questionImage: z.strictObject({
+              sourceUrl: z.string(),
+              copyrightNotice: z.string()
+            }),
+            answerImage: z.strictObject({
+              sourceUrl: z.string(),
+              copyrightNotice: z.string()
+            }),
+            questionAbcCode: z.string(),
+            answerAbcCode: z.string(),
+            soundMode: z.enum(SOUND_MODE),
+            sourceSound: z.strictObject({
+              sourceUrl: z.string(),
+              copyrightNotice: z.string(),
+              playbackRange: z.array(z.number().min(0).max(1)),
+              initialVolume: z.number().min(0).max(1)
+            }),
+            abcMidiSound: z.strictObject({
+              initialVolume: z.number().min(0).max(1)
+            })
           })
         )
-        .unique('key')
-        .required(),
-      testsOrder: joi
-        .string()
-        .valid(...Object.values(TESTS_ORDER))
-        .required()
+        .refine(hasUniqueKeys, DUPLICATE_KEYS_MESSAGE),
+      testsOrder: z.enum(TESTS_ORDER)
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

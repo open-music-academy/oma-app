@@ -1,10 +1,11 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import GapGeniusIcon from './gap-genius-icon.jsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import { validate } from '../../domain/validation.ts';
 
 class GapGeniusInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -48,23 +49,23 @@ class GapGeniusInfo {
   }
 
   validateContent(content) {
-    const replacementSchema = joi.object({
-      index: joi.number().integer().min(0).required(),
-      expression: joi.string().required(),
-      gaptext: joi.string().allow(''),
-      list: joi.array().items(joi.string().allow('')).default([]).required()
+    const replacementSchema = z.strictObject({
+      index: z.int().min(0),
+      expression: z.string().min(1),
+      gaptext: z.string().optional(),
+      list: z.array(z.string())
     });
-    const schema = joi.object({
-      width: joi.number().min(0).max(100).required(),
-      text: joi.string().allow('').required(),
-      cacheText: joi.string().allow('').required(),
-      footnotes: joi.boolean().required(),
-      showExample: joi.boolean().required(),
-      showFillIns: joi.boolean().required(),
-      replacements: joi.array().items(replacementSchema).default([]).required()
+    const schema = z.strictObject({
+      width: z.number().min(0).max(100),
+      text: z.string(),
+      cacheText: z.string(),
+      footnotes: z.boolean(),
+      showExample: z.boolean(),
+      showFillIns: z.boolean(),
+      replacements: z.array(replacementSchema)
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

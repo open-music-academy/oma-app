@@ -1,5 +1,5 @@
 import Database from './database.js';
-import { validate } from '../domain/validation.js';
+import { validate } from '../domain/validation.ts';
 import { documentInputMediaItemDbSchema } from '../domain/schemas/document-input-media-item-schemas.js';
 
 class DocumentInputMediaItemStore {

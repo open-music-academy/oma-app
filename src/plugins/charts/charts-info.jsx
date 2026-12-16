@@ -1,9 +1,10 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import ChartIcon from './chart-icon.jsx';
 import uniqueId from '../../utils/unique-id.js';
 import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
+import { validate } from '../../domain/validation.ts';
 
 export const BEHAVIOR = {
   static: 'static',
@@ -28,87 +29,60 @@ export const COLOR_PALETTE = {
   set2: 'set2'
 };
 
-const chartSchema = joi
-  .object({
-    mode: joi.string().valid('chart').required(),
-    behavior: joi
-      .string()
-      .valid(...Object.values(BEHAVIOR))
-      .optional(),
-    title: joi.string().allow('').optional(),
-    width: joi.number().min(0).max(100).optional(),
-    chartType: joi
-      .string()
-      .valid(...Object.values(CHART_TYPE))
-      .required(),
-    axisMin: joi.number().allow(null).optional(),
-    axisMax: joi.number().allow(null).optional(),
-    colorPalette: joi
-      .string()
-      .valid(...Object.values(COLOR_PALETTE))
-      .optional(),
-    chartData: joi
-      .object({
-        labels: joi.array().items(joi.string().allow('')).required(),
-        datasets: joi
-          .array()
-          .items(
-            joi.object({
-              label: joi.string().allow('').required(),
-              data: joi.array().items(joi.number()).required()
-            })
-          )
-          .required()
-      })
-      .required()
+const chartSchema = z
+  .strictObject({
+    mode: z.literal('chart'),
+    behavior: z.enum(BEHAVIOR).optional(),
+    title: z.string().optional(),
+    width: z.number().min(0).max(100).optional(),
+    chartType: z.enum(CHART_TYPE),
+    axisMin: z.number().nullish(),
+    axisMax: z.number().nullish(),
+    colorPalette: z.enum(COLOR_PALETTE).optional(),
+    chartData: z.strictObject({
+      labels: z.array(z.string()),
+      datasets: z.array(
+        z.strictObject({
+          label: z.string(),
+          data: z.array(z.number())
+        })
+      )
+    })
   })
-  .custom((value, helpers) => {
-    if (value.axisMin !== null && value.axisMax !== null && value.axisMin >= value.axisMax) {
-      return helpers.error('any.invalid');
-    }
-    return value;
+  .refine(({ axisMin, axisMax }) => axisMin === null || axisMax === null || !(axisMin >= axisMax), {
+    path: ['axisMax'],
+    error: 'Must be greater than axisMin'
   });
 
-const votingSchema = joi.object({
-  mode: joi.string().valid('voting').required(),
-  behavior: joi
-    .string()
-    .valid(...Object.values(BEHAVIOR))
-    .optional(),
-  title: joi.string().allow('').optional(),
-  width: joi.number().min(0).max(100).optional(),
-  votingId: joi.string().required(),
-  ownerUserId: joi.string().allow(null).optional(),
-  ownerVotes: joi.boolean().optional(),
-  questions: joi
-    .array()
-    .items(
-      joi.object({
-        key: joi.string().required(),
-        text: joi.string().allow('').required(),
-        multipleChoice: joi.boolean().optional(),
-        maxSelections: joi.number().integer().min(2).allow(null).optional(),
-        options: joi
-          .array()
-          .items(
-            joi.object({
-              key: joi.string().required(),
-              text: joi.string().allow('').required()
-            })
-          )
-          .min(1)
-          .required()
-      })
-    )
-    .required(),
-  colorPalette: joi
-    .string()
-    .valid(...Object.values(COLOR_PALETTE))
-    .optional(),
-  axisMin: joi.number().allow(null).optional(),
-  axisMax: joi.number().allow(null).optional(),
-  isLocked: joi.boolean().required(),
-  results: joi.object().allow(null).required()
+const votingSchema = z.strictObject({
+  mode: z.literal('voting'),
+  behavior: z.enum(BEHAVIOR).optional(),
+  title: z.string().optional(),
+  width: z.number().min(0).max(100).optional(),
+  votingId: z.string().min(1),
+  ownerUserId: z.string().min(1).nullish(),
+  ownerVotes: z.boolean().optional(),
+  questions: z.array(
+    z.strictObject({
+      key: z.string().min(1),
+      text: z.string(),
+      multipleChoice: z.boolean().optional(),
+      maxSelections: z.int().min(2).nullish(),
+      options: z
+        .array(
+          z.strictObject({
+            key: z.string().min(1),
+            text: z.string()
+          })
+        )
+        .min(1)
+    })
+  ),
+  colorPalette: z.enum(COLOR_PALETTE).optional(),
+  axisMin: z.number().nullish(),
+  axisMax: z.number().nullish(),
+  isLocked: z.boolean(),
+  results: z.looseObject({}).nullable()
 });
 
 export function createDefaultVotingContent(ownerUserId = null) {
@@ -172,7 +146,7 @@ class ChartsInfo {
 
   validateContent(content) {
     const schema = content?.mode === 'voting' ? votingSchema : chartSchema;
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

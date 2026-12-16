@@ -59,7 +59,7 @@ Specs that use the database need the `mongo-test` container: `pnpm mongo:test:up
 **Bootstrap Layer** (`src/bootstrap/`)
 - `server-bootstrapper.js` - Creates and configures the DI container, registers all services, stores, managers
 - `client-bootstrapper.js` - Hydrates React app on client, sets up client-side DI container with managers (resources, theme, licenses, plugins), preloads modules and page components
-- `server-config.js` - Validates and manages server configuration using Joi schemas
+- `server-config.js` - Validates and manages server configuration using a Zod schema
 - `client-config.js` - Manages client-side configuration subset
 
 **Server Layer** (`src/server/`)
@@ -83,9 +83,9 @@ Specs that use the database need the `mongo-test` container: `pnpm mongo:test:up
 
 **Domain Layer** (`src/domain/`)
 - Constants, validation schemas, domain-specific middleware
-- `validation.js` - Joi-based validation utilities
+- `validation.ts` - `validate(data, schema)`, throws a `ValidationError` naming all problems; plugins use it in `validateContent`
 - `needs-authentication-middleware.js`, `needs-permission-middleware.js` - Auth guards
-- `schemas/` - Joi validation schemas for API requests
+- `schemas/` - Zod schemas for API requests and database documents (`import * as z from 'zod'`): `z.strictObject` for objects (unknown keys are an error), `z.string().min(1)` unless an empty string makes sense; shared ones in `shared-schemas.ts`
 
 ### Frontend Architecture
 

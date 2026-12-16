@@ -1,5 +1,5 @@
 import Database from './database.js';
-import { validate } from '../domain/validation.js';
+import { validate } from '../domain/validation.ts';
 import { storagePlanDBSchema } from '../domain/schemas/storage-plan-schemas.js';
 
 class StoragePlanStore {

@@ -1,4 +1,4 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import { BEHAVIOR, INTENT } from './constants.js';
 import cloneDeep from '../../utils/clone-deep.js';
@@ -7,6 +7,7 @@ import AnnotationDisplay from './annotation-display.jsx';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import { validate } from '../../domain/validation.ts';
 
 class AnnotationInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -48,21 +49,15 @@ class AnnotationInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      title: joi.string().allow('').required(),
-      text: joi.string().allow('').required(),
-      behavior: joi
-        .string()
-        .valid(...Object.values(BEHAVIOR))
-        .required(),
-      intent: joi
-        .string()
-        .valid(...Object.values(INTENT))
-        .required(),
-      width: joi.number().min(0).max(100).required()
+    const schema = z.strictObject({
+      title: z.string(),
+      text: z.string(),
+      behavior: z.enum(BEHAVIOR),
+      intent: z.enum(INTENT),
+      width: z.number().min(0).max(100)
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

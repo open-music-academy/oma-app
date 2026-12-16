@@ -1,3 +1,4 @@
+import { ValidationError } from '../../domain/validation.ts';
 import { TASK_MODE, TASK_AUDIO_TYPE } from './constants.js';
 import PitchAnalyzerInfo from './pitch-analyzer-info.jsx';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -66,10 +67,8 @@ describe('pitch-analyzer-info', () => {
       expect(() => sut.validateContent(null)).toThrow();
     });
 
-    it('does not crash for undefined content (joi silently accepts it at the top level)', () => {
-      // joi.attempt(undefined, joi.object(...)) does not throw by default.
-      // The important guarantee is: no null exception, no uncontrolled crash.
-      expect(() => sut.validateContent()).not.toThrow();
+    it('throws a validation error – not a null exception – for undefined content', () => {
+      expect(() => sut.validateContent()).toThrow(ValidationError);
     });
 
     it('throws a validation error – not a null exception – for a number', () => {

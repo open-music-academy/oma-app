@@ -1,4 +1,4 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import SeparatorIcon from './separator-icon.jsx';
 import cloneDeep from '../../utils/clone-deep.js';
@@ -7,6 +7,7 @@ import { PLUGIN_GROUP } from '../../domain/constants.js';
 import { COLOR_INTENSITY, TITLE_POSITION } from './constants.js';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import { validate } from '../../domain/validation.ts';
 
 class SeparatorInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -47,20 +48,14 @@ class SeparatorInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      title: joi.string().allow('').required(),
-      titlePosition: joi
-        .string()
-        .valid(...Object.values(TITLE_POSITION))
-        .required(),
-      colorIntensity: joi
-        .string()
-        .valid(...Object.values(COLOR_INTENSITY))
-        .required(),
-      width: joi.number().min(0).max(100).required()
+    const schema = z.strictObject({
+      title: z.string(),
+      titlePosition: z.enum(TITLE_POSITION),
+      colorIntensity: z.enum(COLOR_INTENSITY),
+      width: z.number().min(0).max(100)
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

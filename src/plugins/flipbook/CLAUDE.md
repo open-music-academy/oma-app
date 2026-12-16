@@ -70,8 +70,8 @@ Jede Seite ist einer von vier Typen:
 - `FlipbookPageFlip` initialisiert page-flip jedes Mal auf einem **frisch erstellten** `bookEl` — kein Reuse des React-ref-Elements, sonst schlägt Reinitialisierung nach Drag&Drop stumm fehl
 - `pagesKey` verknüpft alle Seitenfelder als String — löst komplette Neuinitialisierung bei jeder inhaltlichen Änderung aus
 - `getAccessibleUrl` aus Educandu für alle Bild- und Audio-URLs — nie direkte URLs verwenden
-- Joi-Schema mit `allowUnknown: true` — Rückwärtskompatibilität mit altem Content
-- Alle optionalen Seitenfelder im Joi-Schema erlauben `null`: `.allow('', null).optional()` (bzw. `.allow(null).optional()` für Number/String-Enums) — Pflicht wegen alter gespeicherter Inhalte
+- Zod-Schema mit `z.looseObject` (unbekannte Schlüssel erlaubt) — Rückwärtskompatibilität mit altem Content
+- Alle optionalen Seitenfelder im Zod-Schema erlauben `null`: `.nullish()` — Pflicht wegen alter gespeicherter Inhalte
 
 ## Portrait-Modus (Einzelseite auf kleinen Displays)
 - `PORTRAIT_THRESHOLD = 600` (px) in `flipbook-page-flip.js`
@@ -129,7 +129,7 @@ Educandu-Framework-Dateien werden **nie verändert** — nur öffentliche APIs (
 - PDF-Druck ✓
 - Plugin-Icon (FlipbookIcon, React SVG) ✓
 - Portrait-Modus auf kleinen Displays (PORTRAIT_THRESHOLD=600) ✓
-- Joi-Schema: alle optionalen Felder erlauben `null` ✓
+- Zod-Schema: alle optionalen Felder erlauben `null` ✓
 - 21 Tests, ESLint sauber ✓
 - GitHub Actions Workflows ✓
 

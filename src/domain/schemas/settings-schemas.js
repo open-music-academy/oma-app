@@ -1,5 +1,5 @@
-import joi from 'joi';
+import * as z from 'zod';
 
-export const saveSettingsBodySchema = joi.object({
-  settings: joi.object().required()
+export const saveSettingsBodySchema = z.strictObject({
+  settings: z.looseObject({})
 });

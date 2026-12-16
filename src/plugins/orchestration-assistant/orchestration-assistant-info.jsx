@@ -1,4 +1,4 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import version from './version.js';
 import IconComponent from './orchestration-assistant-icon.jsx';
@@ -6,6 +6,7 @@ import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import { validate } from '../../domain/validation.ts';
 
 class OrchestrationAssitantInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -48,41 +49,45 @@ class OrchestrationAssitantInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      _v: joi.string(),
-      width: joi.number().min(0).max(100).required(),
-      from: joi.number().integer().min(1).max(50).required(),
-      to: joi.number().integer().min(1).max(50).required(),
-      before: joi.bool(),
-      after: joi.bool(),
-      instrumentsSelection: joi.array().items(
-        joi.object({
-          id: joi.string().required(),
-          name: joi.string().allow(null, ''),
-          begin: joi.number().min(1).max(49),
-          end: joi.number().min(2).max(51),
-          before: joi.bool(),
-          after: joi.bool(),
-          color: joi.string().allow(null, ''),
-          de: joi.string().allow(null, ''),
-          en: joi.string().allow(null, '')
-        })
-      ),
-      customInstrumentsCache: joi.array().items(
-        joi.object({
-          id: joi.string().required(),
-          name: joi.string().allow(null, ''),
-          begin: joi.number().min(1).max(49),
-          end: joi.number().min(2).max(51),
-          before: joi.bool(),
-          after: joi.bool(),
-          color: joi.string().allow(null, ''),
-          de: joi.string().allow(null, ''),
-          en: joi.string().allow(null, '')
-        })
-      )
+    const schema = z.strictObject({
+      _v: z.string().min(1).optional(),
+      width: z.number().min(0).max(100),
+      from: z.int().min(1).max(50),
+      to: z.int().min(1).max(50),
+      before: z.boolean().optional(),
+      after: z.boolean().optional(),
+      instrumentsSelection: z
+        .array(
+          z.strictObject({
+            id: z.string().min(1),
+            name: z.string().nullish(),
+            begin: z.number().min(1).max(49).optional(),
+            end: z.number().min(2).max(51).optional(),
+            before: z.boolean().optional(),
+            after: z.boolean().optional(),
+            color: z.string().nullish(),
+            de: z.string().nullish(),
+            en: z.string().nullish()
+          })
+        )
+        .optional(),
+      customInstrumentsCache: z
+        .array(
+          z.strictObject({
+            id: z.string().min(1),
+            name: z.string().nullish(),
+            begin: z.number().min(1).max(49).optional(),
+            end: z.number().min(2).max(51).optional(),
+            before: z.boolean().optional(),
+            after: z.boolean().optional(),
+            color: z.string().nullish(),
+            de: z.string().nullish(),
+            en: z.string().nullish()
+          })
+        )
+        .optional()
     });
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

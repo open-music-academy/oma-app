@@ -1,11 +1,11 @@
-import joi from 'joi';
-import { idOrKeySchema } from './shared-schemas.js';
+import * as z from 'zod';
+import { idOrKeySchema } from './shared-schemas.ts';
 
-export const contactRequestDbSchema = joi.object({
-  _id: idOrKeySchema.required(),
-  fromUserId: idOrKeySchema.required(),
-  toUserId: idOrKeySchema.required(),
-  contactEmailAddress: joi.string().required(),
-  createdOn: joi.date().required(),
-  expiresOn: joi.date().required()
+export const contactRequestDbSchema = z.strictObject({
+  _id: idOrKeySchema,
+  fromUserId: idOrKeySchema,
+  toUserId: idOrKeySchema,
+  contactEmailAddress: z.string().min(1),
+  createdOn: z.date(),
+  expiresOn: z.date()
 });

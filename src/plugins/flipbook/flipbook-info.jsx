@@ -1,10 +1,11 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import FlipbookIcon from './flipbook-icon.jsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import { validate } from '../../domain/validation.ts';
 
 class FlipbookInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -54,33 +55,34 @@ class FlipbookInfo {
   }
 
   validateContent(content) {
-    const pageSchema = joi.object({
-      key: joi.string().required(),
-      type: joi.string().valid('image', 'text', 'image+text', 'abc').required(),
-      image: joi.string().allow('', null).optional(),
-      text: joi.string().allow('', null).optional(),
-      markdown: joi.string().allow('', null).optional(),
-      abcSize: joi.number().allow(null).optional(),
-      abcPosition: joi.string().allow(null).optional(),
-      imagePosition: joi.string().valid('none', 'left', 'right', 'top', 'bottom').allow(null).optional(),
-      imageSize: joi.number().allow(null).optional()
+    // Unknown keys are accepted: they come from older versions of the plugin
+    const pageSchema = z.looseObject({
+      key: z.string().min(1),
+      type: z.enum(['image', 'text', 'image+text', 'abc']),
+      image: z.string().nullish(),
+      text: z.string().nullish(),
+      markdown: z.string().nullish(),
+      abcSize: z.number().nullish(),
+      abcPosition: z.string().min(1).nullish(),
+      imagePosition: z.enum(['none', 'left', 'right', 'top', 'bottom']).nullish(),
+      imageSize: z.number().nullish()
     });
 
-    const schema = joi.object({
-      pages: joi.array().items(pageSchema).required(),
-      width: joi.number().min(0).max(100).required(),
-      height: joi.number().min(100).max(2000).optional(),
-      showCover: joi.boolean().optional(),
-      coverTitle: joi.string().allow('').optional(),
-      coverSubtitle: joi.string().allow('').optional(),
-      coverEdition: joi.string().allow('').optional(),
-      audioUrl: joi.string().allow('').optional(),
-      audioPlaybackRange: joi.array().items(joi.number()).length(2).optional(),
-      audioWidth: joi.number().min(0).max(100).optional(),
-      audioTimecodes: joi.array().items(joi.number().allow(null)).optional()
+    const schema = z.looseObject({
+      pages: z.array(pageSchema),
+      width: z.number().min(0).max(100),
+      height: z.number().min(100).max(2000).optional(),
+      showCover: z.boolean().optional(),
+      coverTitle: z.string().optional(),
+      coverSubtitle: z.string().optional(),
+      coverEdition: z.string().optional(),
+      audioUrl: z.string().optional(),
+      audioPlaybackRange: z.array(z.number()).length(2).optional(),
+      audioWidth: z.number().min(0).max(100).optional(),
+      audioTimecodes: z.array(z.number().nullable()).optional()
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true, allowUnknown: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

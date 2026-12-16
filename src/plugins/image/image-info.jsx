@@ -1,4 +1,4 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import ImageIcon from './image-icon.jsx';
 import ImageDisplay from './image-display.jsx';
@@ -8,6 +8,7 @@ import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { EFFECT_TYPE, HOVER_OR_REVEAL_ACTION, ORIENTATION } from './constants.js';
 import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.js';
 import { createDefaultClipEffect, createDefaultHoverEffect, createDefaultRevealEffect } from './image-utils.js';
+import { validate } from '../../domain/validation.ts';
 
 class ImageInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -51,54 +52,34 @@ class ImageInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      sourceUrl: joi.string().allow('').required(),
-      copyrightNotice: joi.string().allow('').required(),
-      width: joi.number().min(0).max(100).required(),
-      effectType: joi
-        .string()
-        .valid(...Object.values(EFFECT_TYPE))
-        .required(),
-      hoverEffect: joi
-        .object({
-          sourceUrl: joi.string().allow('').required(),
-          copyrightNotice: joi.string().allow('').required(),
-          hoverAction: joi
-            .string()
-            .valid(...Object.values(HOVER_OR_REVEAL_ACTION))
-            .required()
+    const schema = z.strictObject({
+      sourceUrl: z.string(),
+      copyrightNotice: z.string(),
+      width: z.number().min(0).max(100),
+      effectType: z.enum(EFFECT_TYPE),
+      hoverEffect: z.strictObject({
+        sourceUrl: z.string(),
+        copyrightNotice: z.string(),
+        hoverAction: z.enum(HOVER_OR_REVEAL_ACTION)
+      }),
+      revealEffect: z.strictObject({
+        sourceUrl: z.string(),
+        copyrightNotice: z.string(),
+        revealAction: z.enum(HOVER_OR_REVEAL_ACTION),
+        startPosition: z.number().min(0),
+        orientation: z.enum(ORIENTATION)
+      }),
+      clipEffect: z.strictObject({
+        region: z.strictObject({
+          x: z.number().min(0),
+          y: z.number().min(0),
+          width: z.number().min(0),
+          height: z.number().min(0)
         })
-        .required(),
-      revealEffect: joi
-        .object({
-          sourceUrl: joi.string().allow('').required(),
-          copyrightNotice: joi.string().allow('').required(),
-          revealAction: joi
-            .string()
-            .valid(...Object.values(HOVER_OR_REVEAL_ACTION))
-            .required(),
-          startPosition: joi.number().min(0).required(),
-          orientation: joi
-            .string()
-            .valid(...Object.values(ORIENTATION))
-            .required()
-        })
-        .required(),
-      clipEffect: joi
-        .object({
-          region: joi
-            .object({
-              x: joi.number().min(0).required(),
-              y: joi.number().min(0).required(),
-              width: joi.number().min(0).required(),
-              height: joi.number().min(0).required()
-            })
-            .required()
-        })
-        .required()
+      })
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

@@ -1,4 +1,4 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import { TESTS_ORDER } from './constants.js';
 import uniqueId from '../../utils/unique-id.js';
@@ -7,6 +7,8 @@ import QuickTesterIcon from './quick-tester-icon.jsx';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import { validate } from '../../domain/validation.ts';
+import { DUPLICATE_KEYS_MESSAGE, hasUniqueKeys } from '../../domain/schemas/shared-schemas.ts';
 
 class QuickTesterInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -56,28 +58,23 @@ class QuickTesterInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      title: joi.string().allow('').required(),
-      teaser: joi.string().allow('').required(),
-      tests: joi
-        .array()
-        .items(
-          joi.object({
-            key: joi.string().required(),
-            question: joi.string().allow('').required(),
-            answer: joi.string().allow('').required()
+    const schema = z.strictObject({
+      title: z.string(),
+      teaser: z.string(),
+      tests: z
+        .array(
+          z.strictObject({
+            key: z.string().min(1),
+            question: z.string(),
+            answer: z.string()
           })
         )
-        .unique('key')
-        .required(),
-      testsOrder: joi
-        .string()
-        .valid(...Object.values(TESTS_ORDER))
-        .required(),
-      width: joi.number().min(0).max(100).required()
+        .refine(hasUniqueKeys, DUPLICATE_KEYS_MESSAGE),
+      testsOrder: z.enum(TESTS_ORDER),
+      width: z.number().min(0).max(100)
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

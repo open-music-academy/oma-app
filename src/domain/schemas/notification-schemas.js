@@ -1,22 +1,21 @@
-import joi from 'joi';
-import { idOrKeySchema } from './shared-schemas.js';
+import * as z from 'zod';
+import { idOrKeySchema } from './shared-schemas.ts';
 import { NOTIFICATION_REASON } from '../constants.js';
-import { eventTypeSchema, createEventParamsSchema } from './event-schemas.js';
+import { createSchemaWithEventParams } from './event-schemas.js';
 
-export const notificationDbSchema = joi.object({
-  _id: idOrKeySchema.required(),
-  notifiedUserId: idOrKeySchema.required(),
-  eventId: idOrKeySchema.required(),
-  eventType: eventTypeSchema.required(),
-  eventParams: createEventParamsSchema('eventType').required(),
-  reasons: joi
-    .array()
-    .items(joi.string().valid(...Object.values(NOTIFICATION_REASON)))
-    .required(),
-  createdOn: joi.date().required(),
-  expiresOn: joi.date().required()
+export const notificationDbSchema = createSchemaWithEventParams({
+  typeKey: 'eventType',
+  paramsKey: 'eventParams',
+  otherProperties: {
+    _id: idOrKeySchema,
+    notifiedUserId: idOrKeySchema,
+    eventId: idOrKeySchema,
+    reasons: z.array(z.enum(NOTIFICATION_REASON)),
+    createdOn: z.date(),
+    expiresOn: z.date()
+  }
 });
 
-export const deleteNotificationsBodySchema = joi.object({
-  notificationIds: joi.array().items(idOrKeySchema).required()
+export const deleteNotificationsBodySchema = z.strictObject({
+  notificationIds: z.array(idOrKeySchema)
 });

@@ -1,4 +1,4 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
@@ -6,6 +6,7 @@ import MusicXmlViewerIcon from './music-xml-viewer-icon.jsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { DEFAULT_ZOOM_VALUE, MAX_ZOOM_VALUE, MIN_ZOOM_VALUE } from './constants.js';
 import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { validate } from '../../domain/validation.ts';
 
 class MusicXmlViewerInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -46,14 +47,14 @@ class MusicXmlViewerInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      sourceUrl: joi.string().allow('').required(),
-      zoom: joi.number().min(MIN_ZOOM_VALUE).max(MAX_ZOOM_VALUE).required(),
-      width: joi.number().min(0).max(100).required(),
-      caption: joi.string().allow('').required()
+    const schema = z.strictObject({
+      sourceUrl: z.string(),
+      zoom: z.number().min(MIN_ZOOM_VALUE).max(MAX_ZOOM_VALUE),
+      width: z.number().min(0).max(100),
+      caption: z.string()
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

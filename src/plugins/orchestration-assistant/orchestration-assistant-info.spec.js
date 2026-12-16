@@ -1,6 +1,6 @@
 // orchestration-assistant-info.test.js
 import React from 'react';
-import joi from 'joi';
+import { ValidationError } from '../../domain/validation.ts';
 import { describe, it, expect, beforeEach } from 'vitest';
 
 import OrchestrationAssitantInfo from './orchestration-assistant-info.jsx';
@@ -78,7 +78,7 @@ describe('OrchestrationAssitantInfo', () => {
       to: 50,
       instrumentsSelection: []
     };
-    expect(() => info.validateContent(invalidContent)).toThrow(joi.ValidationError);
+    expect(() => info.validateContent(invalidContent)).toThrow(ValidationError);
   });
 
   it('cloneContent erstellt eine tiefe Kopie', () => {

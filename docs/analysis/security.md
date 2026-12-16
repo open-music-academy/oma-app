@@ -50,9 +50,10 @@ Rollenbasiert, Definitionen in [src/domain/permissions.js](../../src/domain/perm
 
 ## Input-Validierung
 
-- 27 Joi-Schema-Dateien in [src/domain/schemas/](../../src/domain/schemas/).
+- 27 Zod-Schema-Dateien in [src/domain/schemas/](../../src/domain/schemas/).
 - Middleware [src/domain/validation-middleware.ts](../../src/domain/validation-middleware.ts) prüft `req.params`, `req.query` und `req.body`, ohne Werte umzuwandeln oder Defaults zu setzen; Fehler → 400 über den Error-Handler.
-- Schwachstellen: einzelne Felder nutzen `joi.any().allow(null)` (z. B. in `document-schemas.js`). `boolStringSchema` akzeptiert `true`/`false` als String oder Boolean – wirkt wie Legacy.
+- [src/domain/validation.ts](../../src/domain/validation.ts) wirft einen `ValidationError` mit allen Problemen (`details`: Meldung und Pfad). Objekte sind strikt (`z.strictObject`): unbekannte Schlüssel sind ein Fehler.
+- Schwachstellen: der gespeicherte Section-Content wird im DB-Schema nicht geprüft (`anyRequiredValueSchema` in `document-schemas.js`). `boolStringSchema` akzeptiert `true`/`false` als String oder Boolean – wirkt wie Legacy.
 
 ## CDN / S3-Zugriffe
 
@@ -62,9 +63,9 @@ Rollenbasiert, Definitionen in [src/domain/permissions.js](../../src/domain/perm
 
 ## Secrets / Konfiguration
 
-- Kein `.env`-Support. Secrets kommen aus `OMA_*`-Umgebungsvariablen ([src/bootstrap/environment-config.js](../../src/bootstrap/environment-config.js)); `ServerConfig` kombiniert sie mit den festen Werten aus [src/bootstrap/app-config.js](../../src/bootstrap/app-config.js) und validiert das Ergebnis mit Joi (Referenz: [docs/configuration.md](../configuration.md)).
+- Kein `.env`-Support. Secrets kommen aus `OMA_*`-Umgebungsvariablen ([src/bootstrap/environment-config.js](../../src/bootstrap/environment-config.js)); `ServerConfig` kombiniert sie mit den festen Werten aus [src/bootstrap/app-config.js](../../src/bootstrap/app-config.js) und validiert das Ergebnis mit Zod (Referenz: [docs/configuration.md](../configuration.md)).
 - `OMA_BASIC_AUTH_USERS` (`basicAuthUsers`) schützt nicht-Produktions-Umgebungen (Staging).
-- **Ausnahme:** `ServerConfig`-Schema akzeptiert `joi.any()` für `smtpOptions` – keine Strukturvalidierung für SMTP.
+- **Ausnahme:** `ServerConfig`-Schema akzeptiert jeden Wert für `smtpOptions` – keine Strukturvalidierung für SMTP.
 
 ## Kein CSRF-Token
 

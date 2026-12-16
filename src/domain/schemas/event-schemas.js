@@ -1,60 +1,65 @@
-import joi from 'joi';
+import * as z from 'zod';
 import { EVENT_TYPE } from '../constants.js';
-import { idOrKeySchema } from './shared-schemas.js';
+import { idOrKeySchema } from './shared-schemas.ts';
 
-const documentRevisionCreatedParamsSchema = joi.object({
-  userId: idOrKeySchema.required(),
-  documentId: idOrKeySchema.required(),
-  documentRevisionId: idOrKeySchema.required(),
-  roomId: idOrKeySchema.allow(null).required()
+const documentRevisionCreatedParamsSchema = z.strictObject({
+  userId: idOrKeySchema,
+  documentId: idOrKeySchema,
+  documentRevisionId: idOrKeySchema,
+  roomId: idOrKeySchema.nullable()
 });
 
-const documentCommentCreatedParamsSchema = joi.object({
-  userId: idOrKeySchema.required(),
-  documentId: idOrKeySchema.required(),
-  documentCommentId: idOrKeySchema.required(),
-  roomId: idOrKeySchema.allow(null).required()
+const documentCommentCreatedParamsSchema = z.strictObject({
+  userId: idOrKeySchema,
+  documentId: idOrKeySchema,
+  documentCommentId: idOrKeySchema,
+  roomId: idOrKeySchema.nullable()
 });
 
-const roomMessageCreatedParamsSchema = joi.object({
-  userId: idOrKeySchema.required(),
-  roomId: idOrKeySchema.required(),
-  roomMessageKey: idOrKeySchema.required()
+const roomMessageCreatedParamsSchema = z.strictObject({
+  userId: idOrKeySchema,
+  roomId: idOrKeySchema,
+  roomMessageKey: idOrKeySchema
 });
 
-const documentInputCreatedParamsSchema = joi.object({
-  userId: idOrKeySchema.required(),
-  documentInputId: idOrKeySchema.required(),
-  documentId: idOrKeySchema.required(),
-  roomId: idOrKeySchema.required()
+const documentInputCreatedParamsSchema = z.strictObject({
+  userId: idOrKeySchema,
+  documentInputId: idOrKeySchema,
+  documentId: idOrKeySchema,
+  roomId: idOrKeySchema
 });
 
-const documentInputCommentCreatedParamsSchema = joi.object({
-  userId: idOrKeySchema.required(),
-  commentKey: idOrKeySchema.required(),
-  documentInputId: idOrKeySchema.required(),
-  documentId: idOrKeySchema.required(),
-  roomId: idOrKeySchema.required()
+const documentInputCommentCreatedParamsSchema = z.strictObject({
+  userId: idOrKeySchema,
+  commentKey: idOrKeySchema,
+  documentInputId: idOrKeySchema,
+  documentId: idOrKeySchema,
+  roomId: idOrKeySchema
 });
 
-export const eventTypeSchema = joi.string().valid(...Object.values(EVENT_TYPE));
+const PARAMS_SCHEMAS_BY_EVENT_TYPE = {
+  [EVENT_TYPE.documentRevisionCreated]: documentRevisionCreatedParamsSchema,
+  [EVENT_TYPE.documentCommentCreated]: documentCommentCreatedParamsSchema,
+  [EVENT_TYPE.roomMessageCreated]: roomMessageCreatedParamsSchema,
+  [EVENT_TYPE.documentInputCreated]: documentInputCreatedParamsSchema,
+  [EVENT_TYPE.documentInputCommentCreated]: documentInputCommentCreatedParamsSchema
+};
 
-export const createEventParamsSchema = eventTypeFieldName =>
-  joi.alternatives().conditional(eventTypeFieldName, {
-    switch: [
-      { is: EVENT_TYPE.documentRevisionCreated, then: documentRevisionCreatedParamsSchema },
-      { is: EVENT_TYPE.documentCommentCreated, then: documentCommentCreatedParamsSchema },
-      { is: EVENT_TYPE.roomMessageCreated, then: roomMessageCreatedParamsSchema },
-      { is: EVENT_TYPE.documentInputCreated, then: documentInputCreatedParamsSchema },
-      { is: EVENT_TYPE.documentInputCommentCreated, then: documentInputCommentCreatedParamsSchema }
-    ]
-  });
+// Creates the schema of an object that has an event type and, depending on it, the parameters of the event
+export function createSchemaWithEventParams({ typeKey, paramsKey, otherProperties }) {
+  const options = Object.entries(PARAMS_SCHEMAS_BY_EVENT_TYPE).map(([eventType, paramsSchema]) =>
+    z.strictObject({ ...otherProperties, [typeKey]: z.literal(eventType), [paramsKey]: paramsSchema })
+  );
+  return z.discriminatedUnion(typeKey, options);
+}
 
-export const eventDbSchema = joi.object({
-  _id: idOrKeySchema.required(),
-  type: eventTypeSchema.required(),
-  params: createEventParamsSchema('type').required(),
-  createdOn: joi.date().required(),
-  processedOn: joi.date().allow(null).required(),
-  processingErrors: joi.array().items(joi.object()).required()
+export const eventDbSchema = createSchemaWithEventParams({
+  typeKey: 'type',
+  paramsKey: 'params',
+  otherProperties: {
+    _id: idOrKeySchema,
+    createdOn: z.date(),
+    processedOn: z.date().nullable(),
+    processingErrors: z.array(z.looseObject({}))
+  }
 });

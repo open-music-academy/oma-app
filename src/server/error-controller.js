@@ -6,6 +6,7 @@ import { PAGE_NAME } from '../domain/page-name.js';
 import requestUtils from '../utils/request-utils.js';
 import ServerConfig from '../bootstrap/server-config.js';
 import { ERROR_CODES, HTTP_STATUS } from '../domain/constants.js';
+import { ValidationError } from '../domain/validation.ts';
 
 const logger = new Logger(import.meta.url);
 
@@ -47,7 +48,7 @@ class ErrorController {
   }
 
   transformToErrorObject(err) {
-    const isValidationError = err.error?.isJoi;
+    const isValidationError = err.error instanceof ValidationError;
     if (isValidationError) {
       const message = `${err.error.name}: ${err.error.message}`;
       const props = { ...err, details: err.error.details };

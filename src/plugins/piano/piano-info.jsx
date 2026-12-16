@@ -1,10 +1,11 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import PianoIcon from './icons/piano-icon.jsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { validate } from '../../domain/validation.ts';
 
 class PianoInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -138,26 +139,30 @@ class PianoInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      sourceUrl: joi.string().allow('').required(),
-      keyRange: joi.object({
-        first: joi.number().min(0).max(56).required(),
-        last: joi.number().min(0).max(56).required()
-      }),
-      midiTrackTitle: joi.string().allow('').required(),
-      colors: joi.object({
-        blackKey: joi.string().required(),
-        whiteKey: joi.string().required(),
-        activeKey: joi.string().required(),
-        correct: joi.string().required(),
-        answer: joi.string().required(),
-        wrong: joi.string().required()
-      }),
-      sampleType: joi.string().required(),
-      tests: joi.array().required()
+    const schema = z.strictObject({
+      sourceUrl: z.string(),
+      keyRange: z
+        .strictObject({
+          first: z.number().min(0).max(56),
+          last: z.number().min(0).max(56)
+        })
+        .optional(),
+      midiTrackTitle: z.string(),
+      colors: z
+        .strictObject({
+          blackKey: z.string().min(1),
+          whiteKey: z.string().min(1),
+          activeKey: z.string().min(1),
+          correct: z.string().min(1),
+          answer: z.string().min(1),
+          wrong: z.string().min(1)
+        })
+        .optional(),
+      sampleType: z.string().min(1),
+      tests: z.array(z.any())
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

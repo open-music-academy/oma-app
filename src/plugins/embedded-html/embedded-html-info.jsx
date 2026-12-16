@@ -1,9 +1,10 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import EmbeddedHtmlIcon from './embedded-html-icon.jsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { validate } from '../../domain/validation.ts';
 
 const CDN_URL_REGEX = /cdn:\/\/[^\s"'>]+/g;
 
@@ -44,16 +45,16 @@ class EmbeddedHtmlInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      html: joi.string().allow('').required(),
-      css: joi.string().allow('').required(),
-      cssOriginal: joi.string().allow(null).required(),
-      js: joi.string().allow('').required(),
-      width: joi.number().min(0).max(100).required(),
-      height: joi.number().min(50).required()
+    const schema = z.strictObject({
+      html: z.string(),
+      css: z.string(),
+      cssOriginal: z.string().min(1).nullable(),
+      js: z.string(),
+      width: z.number().min(0).max(100),
+      height: z.number().min(50)
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

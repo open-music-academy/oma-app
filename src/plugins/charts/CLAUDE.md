@@ -42,7 +42,7 @@ Es wird unter dem npm-Scope `@musikisum` veröffentlicht.
 
 | Datei | Zweck |
 |-------|-------|
-| `src/charts-info.js` | Plugin-Metadaten, typeName, CHART_TYPE, AXIS_CHART_TYPES, Joi-Schema, beide Modi |
+| `src/charts-info.js` | Plugin-Metadaten, typeName, CHART_TYPE, AXIS_CHART_TYPES, Zod-Schema, beide Modi |
 | `src/charts-display.js` | Darstellungskomponente — Chart-Mode und Voting-Mode (Routing + locked results) |
 | `src/voting-form.js` | VotingForm-Komponente — Abstimmungsformular, localStorage/sessionStorage-Logik |
 | `src/voting-locked-editor.js` | Editor-Ansicht für gesperrte Abstimmung (Farbpalette, Achse, Behavior, Titel, Breite) |
@@ -207,7 +207,7 @@ bei allen anderen eine Farbe pro Dataset.
 
 Nach erfolgreichem Upload: grünes Alert mit Dateiname + Statistik (`uploadSuccess`).
 
-### Joi-Schema Besonderheit
+### Zod-Schema Besonderheit
 
 `axisMin`/`axisMax` sind `.optional()` (nicht `.required()`), damit alte gespeicherte
 Inhalte ohne diese Felder nicht scheitern. Im Display wird `typeof value === 'number'`
@@ -328,7 +328,7 @@ Die gesamte Infrastruktur (DB-Collection, Room-Prüfung, Cleanup) stellt educand
 
 #### Implementierungsübersicht (v1.2.1)
 
-**`src/charts-info.js`:** `allowsInput = true`, konditionales Joi-Schema für beide Modi,
+**`src/charts-info.js`:** `allowsInput = true`, konditionales Zod-Schema für beide Modi,
 `cloneContent` setzt `isLocked: false` + `results: null` für voting-Duplikate,
 `createDefaultVotingContent(ownerUserId)` generiert `votingId` per `uniqueId.create()`.
 
@@ -365,34 +365,9 @@ delegiert an `VotingLockedEditor`.
 locked voting, öffentlicher Bereich). Aktive Abstimmung im Raum behält den Rahmen
 (TODO: Rand wird derzeit noch nicht angezeigt — siehe Offene Probleme).
 
-#### Joi-Schema für voting-Mode
+#### Zod-Schema für voting-Mode
 
-```js
-const votingSchema = joi.object({
-  mode: joi.string().valid('voting').required(),
-  behavior: joi.string().valid(...Object.values(BEHAVIOR)).optional(),
-  title: joi.string().allow('').optional(),
-  width: joi.number().min(0).max(100).optional(),
-  colorPalette: joi.string().valid(...Object.values(COLOR_PALETTE)).optional(),
-  axisMin: joi.number().allow(null).optional(),
-  axisMax: joi.number().allow(null).optional(),
-  votingId: joi.string().required(),
-  ownerUserId: joi.string().allow(null).optional(),
-  ownerVotes: joi.boolean().optional(),
-  questions: joi.array().items(joi.object({
-    key: joi.string().required(),
-    text: joi.string().allow('').required(),
-    multipleChoice: joi.boolean().optional(),
-    maxSelections: joi.number().integer().min(2).allow(null).optional(),
-    options: joi.array().items(joi.object({
-      key: joi.string().required(),
-      text: joi.string().allow('').required()
-    })).min(1).required()
-  })).required(),
-  isLocked: joi.boolean().required(),
-  results: joi.object().allow(null).required()
-});
-```
+Siehe `votingSchema` in `charts-info.jsx`.
 
 #### Wie der Editor die Votes aggregiert — vollständig verifiziert
 
@@ -423,7 +398,7 @@ documentInput.sections['<sectionKey>'].data = {
 
 Der Editor muss sectionKey nicht kennen — er sucht beim Aggregieren einfach in ALLEN
 sections aller documentInputs nach dem votingId-Key. Funktioniert weil `data` im Schema
-`joi.object().allow(null)` ist (akzeptiert beliebige Keys, verifiziert in
+`z.looseObject({}).nullable()` ist (akzeptiert beliebige Keys, verifiziert in
 `src/domain/schemas/document-input-schemas.js`).
 
 **2. `documentId` aus der URL**
@@ -450,7 +425,7 @@ const documentInputApiClient = useService(DocumentInputApiClient);
 ```
 
 Der DI-Container instanziiert `DocumentInputApiClient` automatisch mit seinem einzigen
-Dependency `HttpClient` — der seinerseits keine Dependencies hat (nur axios-Wrapper).
+Dependency `HttpClient` — der seinerseits keine Dependencies hat (nur ein `fetch`-Wrapper).
 Kein manuelles Registrieren nötig.
 
 **Die Aggregations-Logik im Editor (Sperr-Button):**

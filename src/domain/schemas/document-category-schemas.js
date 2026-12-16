@@ -1,36 +1,34 @@
-import joi from 'joi';
-import { idOrKeySchema } from './shared-schemas.js';
+import * as z from 'zod';
+import { idOrKeySchema } from './shared-schemas.ts';
 import { maxDocumentCategoryNameLength } from '../validation-constants.js';
 
-export const getDocumentCategoryPageParamsSchema = joi
-  .object({
-    documentCategoryId: idOrKeySchema.required()
-  })
-  .unknown(true);
-
-export const documentCategoryDbSchema = joi.object({
-  _id: idOrKeySchema.required(),
-  name: joi.string().max(maxDocumentCategoryNameLength).required(),
-  iconUrl: joi.string().allow('').required(),
-  description: joi.string().allow('').required(),
-  createdOn: joi.date().required(),
-  createdBy: idOrKeySchema.required(),
-  updatedOn: joi.date().required(),
-  updatedBy: idOrKeySchema.required(),
-  documentIds: joi.array().items(idOrKeySchema).required(),
-  cdnResources: joi.array().items(joi.string()).required()
+export const getDocumentCategoryPageParamsSchema = z.looseObject({
+  documentCategoryId: idOrKeySchema
 });
 
-export const documentCategoryIdParamsSchema = joi.object({
-  documentCategoryId: idOrKeySchema.required()
+export const documentCategoryDbSchema = z.strictObject({
+  _id: idOrKeySchema,
+  name: z.string().min(1).max(maxDocumentCategoryNameLength),
+  iconUrl: z.string(),
+  description: z.string(),
+  createdOn: z.date(),
+  createdBy: idOrKeySchema,
+  updatedOn: z.date(),
+  updatedBy: idOrKeySchema,
+  documentIds: z.array(idOrKeySchema),
+  cdnResources: z.array(z.string().min(1))
 });
 
-export const postDocumentCategoryBodySchema = joi.object({
-  name: joi.string().required(),
-  iconUrl: joi.string().allow('').required(),
-  description: joi.string().allow('').required()
+export const documentCategoryIdParamsSchema = z.strictObject({
+  documentCategoryId: idOrKeySchema
 });
 
-export const patchDocumentCategoryDocumentsBodySchema = joi.object({
-  documentIds: joi.array().items(idOrKeySchema).required()
+export const postDocumentCategoryBodySchema = z.strictObject({
+  name: z.string().min(1),
+  iconUrl: z.string(),
+  description: z.string()
+});
+
+export const patchDocumentCategoryDocumentsBodySchema = z.strictObject({
+  documentIds: z.array(idOrKeySchema)
 });

@@ -1,4 +1,4 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
@@ -6,6 +6,7 @@ import TableOfContentsIcon from './table-of-contents-icon.jsx';
 import TableOfContentsDisplay from './table-of-contents-display.jsx';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import { validate } from '../../domain/validation.ts';
 
 class TableOfContentsInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -45,13 +46,13 @@ class TableOfContentsInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      minLevel: joi.number().min(1).max(6).required(),
-      maxLevel: joi.number().min(1).max(6).required(),
-      text: joi.string().allow('').required()
+    const schema = z.strictObject({
+      minLevel: z.number().min(1).max(6),
+      maxLevel: z.number().min(1).max(6),
+      text: z.string()
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

@@ -84,7 +84,6 @@
     "i18next": "^27.2.12",
     "i18next-icu": "^2.7.1",
     "intl-messageformat": "^12.2.1",
-    "joi": "^17.13.9",
     "js-cookie": "^3.0.8",
     "jschardet": "^3.0.0",
     "less-variables-to-json": "^1.0.2",
@@ -137,7 +136,8 @@
     "umzug": "^3.8.3",
     "unidiff": "^1.0.4",
     "verovio": "^6.4.1",
-    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",

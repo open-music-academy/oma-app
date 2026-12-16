@@ -1,10 +1,11 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import PdfViewerIcon from './pdf-viewer-icon.jsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { validate } from '../../domain/validation.ts';
 
 class PdfViewerInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -46,15 +47,15 @@ class PdfViewerInfo {
   }
 
   validateContent(content) {
-    const schema = joi.object({
-      sourceUrl: joi.string().allow('').required(),
-      initialPageNumber: joi.number().min(1).required(),
-      showTextOverlay: joi.boolean().required(),
-      width: joi.number().min(0).max(100).required(),
-      caption: joi.string().allow('').required()
+    const schema = z.strictObject({
+      sourceUrl: z.string(),
+      initialPageNumber: z.number().min(1),
+      showTextOverlay: z.boolean(),
+      width: z.number().min(0).max(100),
+      caption: z.string()
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

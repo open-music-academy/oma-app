@@ -1,4 +1,4 @@
-import joi from 'joi';
+import * as z from 'zod';
 import React from 'react';
 import MusicMappingIcon from './music-mapping-icon.jsx';
 import uniqueId from '../../utils/unique-id.js';
@@ -6,6 +6,7 @@ import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import { validate } from '../../domain/validation.ts';
 
 class MusicMappingInfo {
   static dependencies = [GithubFlavoredMarkdown];
@@ -59,28 +60,28 @@ class MusicMappingInfo {
   }
 
   validateContent(content) {
-    const elementSchema = joi.object({
-      key: joi.string().required(),
-      label: joi.string().allow('').required(),
-      type: joi.string().valid('question', 'answer').required(),
-      sourceUrl: joi.string().allow('').required(),
-      text: joi.string().allow('').required(),
-      cardType: joi.string().valid('text', 'image', 'audio', 'video', 'abc').required(),
-      abcCode: joi.string().allow('').optional(),
-      playMidi: joi.boolean().optional(),
-      playbackRange: joi.array().items(joi.number().min(0).max(1)).length(2).optional(),
-      copyrightNotice: joi.string().allow('').required(),
-      answers: joi.array().items(joi.string()).optional()
+    const elementSchema = z.strictObject({
+      key: z.string().min(1),
+      label: z.string(),
+      type: z.enum(['question', 'answer']),
+      sourceUrl: z.string(),
+      text: z.string(),
+      cardType: z.enum(['text', 'image', 'audio', 'video', 'abc']),
+      abcCode: z.string().optional(),
+      playMidi: z.boolean().optional(),
+      playbackRange: z.array(z.number().min(0).max(1)).length(2).optional(),
+      copyrightNotice: z.string(),
+      answers: z.array(z.string().min(1)).optional()
     });
 
-    const answerMappingSchema = joi.array().ordered(joi.string().required(), joi.string().allow('').required());
+    const answerMappingSchema = z.tuple([z.string().min(1), z.string()]);
 
-    const schema = joi.object({
-      elements: joi.array().items(elementSchema).required(),
-      answers: joi.array().items(answerMappingSchema).required()
+    const schema = z.strictObject({
+      elements: z.array(elementSchema),
+      answers: z.array(answerMappingSchema)
     });
 
-    joi.attempt(content, schema, { abortEarly: false, convert: false, noDefaults: true });
+    validate(content, schema);
   }
 
   cloneContent(content) {

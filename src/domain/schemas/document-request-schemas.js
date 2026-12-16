@@ -1,19 +1,19 @@
-import joi from 'joi';
+import * as z from 'zod';
 import { DAY_OF_WEEK } from '../constants.js';
-import { idOrKeySchema } from './shared-schemas.js';
+import { idOrKeySchema } from './shared-schemas.ts';
 import { dateToNumericDay } from '../../utils/date-utils.js';
 
 const MIN_DAY_NUMBER = dateToNumericDay(new Date('0000-01-01T00:00:00.000Z'));
 const MAX_DAY_NUMBER = dateToNumericDay(new Date('2999-12-31T23:59:59.999Z'));
 
-export const documentRequestDbInsertSchema = joi.object({
-  documentId: idOrKeySchema.required(),
-  day: joi.number().integer().min(MIN_DAY_NUMBER).max(MAX_DAY_NUMBER).required(),
-  dayOfWeek: joi.valid(...Object.values(DAY_OF_WEEK)).required(),
-  totalCount: joi.number().integer().min(0).required(),
-  readCount: joi.number().integer().min(0).required(),
-  writeCount: joi.number().integer().min(0).required(),
-  anonymousCount: joi.number().integer().min(0).required(),
-  loggedInCount: joi.number().integer().min(0).required(),
-  expiresOn: joi.date().required()
+export const documentRequestDbInsertSchema = z.strictObject({
+  documentId: idOrKeySchema,
+  day: z.int().min(MIN_DAY_NUMBER).max(MAX_DAY_NUMBER),
+  dayOfWeek: z.enum(DAY_OF_WEEK),
+  totalCount: z.int().min(0),
+  readCount: z.int().min(0),
+  writeCount: z.int().min(0),
+  anonymousCount: z.int().min(0),
+  loggedInCount: z.int().min(0),
+  expiresOn: z.date()
 });

@@ -1,26 +1,26 @@
-import joi from 'joi';
-import { idOrKeySchema } from './shared-schemas.js';
+import * as z from 'zod';
+import { idOrKeySchema } from './shared-schemas.ts';
 
-export const getStoragePlansQuerySchema = joi.object({
-  includeAssignedUserCount: joi.string().valid(true.toString(), false.toString())
+export const getStoragePlansQuerySchema = z.strictObject({
+  includeAssignedUserCount: z.enum(['true', 'false']).optional()
 });
 
-export const postStoragePlanBodySchema = joi.object({
-  name: joi.string().required(),
-  maxBytes: joi.number().min(0).max(Number.MAX_SAFE_INTEGER).required()
+export const postStoragePlanBodySchema = z.strictObject({
+  name: z.string().min(1),
+  maxBytes: z.number().min(0).max(Number.MAX_SAFE_INTEGER)
 });
 
-export const patchOrDeleteStoragePlanParamsSchema = joi.object({
-  storagePlanId: idOrKeySchema.required()
+export const patchOrDeleteStoragePlanParamsSchema = z.strictObject({
+  storagePlanId: idOrKeySchema
 });
 
-export const patchStoragePlanBodySchema = joi.object({
-  name: joi.string().required(),
-  maxBytes: joi.number().min(0).max(Number.MAX_SAFE_INTEGER).required()
+export const patchStoragePlanBodySchema = z.strictObject({
+  name: z.string().min(1),
+  maxBytes: z.number().min(0).max(Number.MAX_SAFE_INTEGER)
 });
 
-export const storagePlanDBSchema = joi.object({
-  _id: idOrKeySchema.required(),
-  name: joi.string().required(),
-  maxBytes: joi.number().min(0).max(Number.MAX_SAFE_INTEGER).required()
+export const storagePlanDBSchema = z.strictObject({
+  _id: idOrKeySchema,
+  name: z.string().min(1),
+  maxBytes: z.number().min(0).max(Number.MAX_SAFE_INTEGER)
 });
