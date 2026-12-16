@@ -96,3 +96,54 @@ export async function expectPaused(getState) {
   });
   expect((await getState()).currentTime).toBeCloseTo(currentTime, 1);
 }
+
+// Runs in the page: remembers every sound that the Web Audio API is told to start
+function installSoundRecorder() {
+  window.e2eSoundStarts = [];
+  const { start: originalStart } = AudioBufferSourceNode.prototype;
+  AudioBufferSourceNode.prototype.start = function start(when = 0, offset = 0, ...rest) {
+    // Libraries play an empty or very short buffer to unlock the audio output
+    if (this.buffer && this.buffer.duration > 0.5) {
+      window.e2eSoundStarts.push({ when, offset, playbackRate: this.playbackRate.value });
+    }
+    return originalStart.call(this, when, offset, ...rest);
+  };
+}
+
+// For players that don't use media elements. Call it before opening the page; returns a function that gets the
+// sounds started so far.
+export async function recordSoundStarts(page) {
+  await page.addInitScript(installSoundRecorder);
+  return () => page.evaluate(() => window.e2eSoundStarts);
+}
+
+// Answers the requests for the instrument samples on GitHub Pages with a tone of two seconds. Returns the list of
+// the requested files, which is filled during the test.
+export async function simulateInstrumentSamples(page) {
+  const requestedFiles = [];
+  const body = createWav({ seconds: 2, frequency: 440 });
+  await page.route(/^https:\/\/[a-z]+\.github\.io\//, route => {
+    requestedFiles.push(decodeURIComponent(new URL(route.request().url()).pathname.split('/').pop()));
+    return route.fulfill({ contentType: 'audio/wav', headers: { 'access-control-allow-origin': '*' }, body });
+  });
+  return requestedFiles;
+}
+
+// Decodes the file that the first media element in `container` plays. `loudness` has one value for each of
+// `slices` equal parts.
+export function getSoundOfMediaElement(container, slices) {
+  return container
+    .locator('video, audio')
+    .first()
+    .evaluate(async (element, sliceCount) => {
+      const response = await fetch(element.currentSrc || element.src);
+      const buffer = await new OfflineAudioContext(1, 1, 44100).decodeAudioData(await response.arrayBuffer());
+      const samples = buffer.getChannelData(0);
+      const sliceLength = Math.floor(samples.length / sliceCount);
+      const loudness = Array.from({ length: sliceCount }, (_, index) => {
+        const slice = samples.subarray(index * sliceLength, (index + 1) * sliceLength);
+        return Math.sqrt(slice.reduce((sum, value) => sum + value * value, 0) / slice.length);
+      });
+      return { duration: buffer.duration, loudness };
+    }, slices);
+}

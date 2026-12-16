@@ -4,9 +4,12 @@ import {
   expectPaused,
   expectPlaying,
   getMediaStates,
+  getSoundOfMediaElement,
   MEDIA_DURATION_IN_S,
   openPluginDocument,
   playerControls,
+  recordSoundStarts,
+  simulateInstrumentSamples,
   uploadPlaybackMedia
 } from '../../support/playback.js';
 
@@ -288,31 +291,19 @@ test.describe('Multitrack player (default)', () => {
 });
 
 test.describe('Multitrack player (precise)', () => {
-  // This player decodes the files itself and plays them through the Web Audio API
-  function recordAudioSources() {
-    window.e2eAudioStarts = [];
-    const { start: originalStart } = AudioBufferSourceNode.prototype;
-    AudioBufferSourceNode.prototype.start = function start(when = 0, offset = 0, ...rest) {
-      if (this.buffer && this.buffer.duration > 1) {
-        window.e2eAudioStarts.push({ when, offset });
-      }
-      return originalStart.call(this, when, offset, ...rest);
-    };
-  }
-
+  // This player decodes the files itself and plays them through the Web Audio API.
   // Every track reads the audio clock itself, so the starts can be one audio buffer (about 11 ms) apart
   const expectSameStart = ([first, second]) => {
     expect(Math.abs(first.when - first.offset - (second.when - second.offset))).toBeLessThan(0.03);
   };
 
   test('loads the tracks, starts them at the same moment, seeks and pauses', async ({ page }) => {
-    await page.addInitScript(recordAudioSources);
+    const getStarts = await recordSoundStarts(page);
     const section = await openPluginDocument(page, 'multitrack-media', media, content => ({
       ...content,
       multitrackPlayerType: 'precise'
     }));
     const controls = playerControls(section);
-    const getStarts = () => page.evaluate(() => window.e2eAudioStarts);
 
     await section.locator('.MultitrackMediaPlayer-overlay button').click();
     await expect(section.locator('.MultitrackMediaPlayer-overlay')).toBeHidden();
@@ -385,5 +376,93 @@ test.describe('Plugins with a media player', () => {
     await expectPaused(getTrack);
     await playerControls(secondPlayer).playOrPause.click();
     await expectPlaying(getTrack);
+  });
+});
+
+// These players create the sound from notes, with instrument samples from the web
+test.describe('Players for notes', () => {
+  // One quarter note each: C4, E4, G4, at 120 beats per minute
+  const MIDI_FILE = Buffer.from(
+    [
+      '4d546864 00000006 0000 0001 01e0',
+      '4d54726b 00000026',
+      '00 ff5103 07a120',
+      '00 903c64 8360 803c00 00 904064 8360 804000 00 904364 8360 804300',
+      '00 ff2f00'
+    ]
+      .join('')
+      .replaceAll(' ', ''),
+    'hex'
+  );
+
+  test('abc notation is turned into sound and played', async ({ page }) => {
+    const requestedFiles = await simulateInstrumentSamples(page);
+    const section = await openPluginDocument(page, 'abc-notation', media);
+    const controls = playerControls(section);
+    const getState = firstMediaState(section);
+
+    await controls.playOrPause.click();
+    await controls.waitUntilLoaded();
+    await expectPlaying(getState);
+    // Eight quarter notes at 180 beats per minute
+    expect(requestedFiles.sort()).toEqual(['A4', 'B4', 'C4', 'C5', 'D4', 'E4', 'F4', 'G4'].map(note => `${note}.mp3`));
+    const { duration, loudness } = await getSoundOfMediaElement(section, 8);
+    expect(duration).toBeCloseTo(2.87, 1);
+    expect(Math.min(...loudness)).toBeGreaterThan(0.1);
+    await controls.playOrPause.click();
+    await expectPaused(getState);
+  });
+
+  test('MEI is turned into sound and played', async ({ page }) => {
+    const requestedFiles = await simulateInstrumentSamples(page);
+    const section = await openPluginDocument(page, 'musikisum/educandu-plugin-mei-studio', media, content => ({
+      ...content,
+      playbackEnabled: true
+    }));
+    const controls = playerControls(section);
+    const getState = firstMediaState(section);
+    await expect(section.locator('svg g.note').first()).toBeVisible();
+
+    await controls.playOrPause.click();
+    await controls.waitUntilLoaded();
+    await expectPlaying(getState);
+    // Two bars at 120 beats per minute and one second for the last note to fade out. The samples count octaves
+    // from one lower.
+    for (const note of ['C3', 'E3', 'G3', 'C4']) {
+      expect(requestedFiles.some(file => file.includes(` ${note}.`))).toBe(true);
+    }
+    const { duration, loudness } = await getSoundOfMediaElement(section, 10);
+    expect(duration).toBeCloseTo(5, 1);
+    expect(Math.min(...loudness.slice(0, 8))).toBeGreaterThan(0.03);
+    await controls.playOrPause.click();
+    await expectPaused(getState);
+  });
+
+  test('the piano plays the pressed key and a MIDI file', async ({ page }) => {
+    const requestedFiles = await simulateInstrumentSamples(page);
+    const getStarts = await recordSoundStarts(page);
+    await page.route('https://e2e.invalid/notes.mid', route =>
+      route.fulfill({ contentType: 'audio/midi', headers: { 'access-control-allow-origin': '*' }, body: MIDI_FILE })
+    );
+    const section = await openPluginDocument(page, 'benewagner/educandu-plugin-piano', media, content => ({
+      ...content,
+      sourceUrl: 'https://e2e.invalid/notes.mid'
+    }));
+    const key = midiValue => section.locator(`[data-midi-value="${midiValue}"]`).first();
+    const colorOf = midiValue => key(midiValue).evaluate(element => element.style.backgroundColor);
+    await expect.poll(() => requestedFiles.length).toBe(30);
+
+    await key(60).click({ delay: 100 });
+    await expect.poll(async () => (await getStarts()).length).toBe(1);
+
+    const [play, , stop] = await section.locator('.Piano-midiPlayerControls button').all();
+    await play.click();
+    await expect.poll(() => colorOf(64)).toBe('rgb(130, 226, 255)');
+    await expect.poll(async () => (await getStarts()).length).toBe(4);
+    await stop.click();
+    const [, first, second, third] = await getStarts();
+    for (const interval of [second.when - first.when, third.when - second.when]) {
+      expect(Math.abs(interval - 0.5)).toBeLessThan(0.2);
+    }
   });
 });

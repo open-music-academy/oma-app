@@ -142,6 +142,7 @@ The hand-written documents and all media carry the tag `e2e-fixture`, so searche
   `expectPaused`), not only what the player displays. `simulateYoutube` (`support/youtube.js`) replaces
   YouTube's IFrame API with a silent player that has a clock, so plyr and the app's YouTube code run
   without the real site. Whether YouTube itself still behaves like that has to be checked by hand.
+  `simulateInstrumentSamples` does the same for the piano sounds that players for notes load from the web.
 - **Background jobs.** Events become notifications through a job; wait for the `events`
   collection instead of sleeping (see `tests/notifications/notifications.spec.js`).
 - **Known bugs.** A test that hits a known app bug is marked `test.fail()` with a comment and listed
@@ -156,7 +157,7 @@ The hand-written documents and all media carry the tag `e2e-fixture`, so searche
 | `tests/auth` | Login, logout, redirect after login, registration with email code, password reset, profile, notification settings, role change by an admin. SAML login (`saml.spec.js`): connecting a university login to an account, logging in with it, rejected responses. |
 | `tests/documents` | Creating and editing sections, metadata, revisions (history, comparison, restore), archiving, duplicating, comments, ratings, favorites. |
 | `tests/categories` | Creating, editing, deleting categories, assigning documents, permissions. |
-| `tests/media` | Media library upload (single, multiple, licenses), editing, filters, usage, trash, picking media in the editor. Playback (`playback.spec.js`): play, pause, seek, end, repeat, playback range, volume, speed and fullscreen of the audio, video and YouTube players, both multitrack players, and the plugins that control a player. |
+| `tests/media` | Media library upload (single, multiple, licenses), editing, filters, usage, trash, picking media in the editor. Playback (`playback.spec.js`): play, pause, seek, end, repeat, playback range, volume, speed and fullscreen of the audio, video and YouTube players, both multitrack players, the plugins that control a player, and the sound made from abc notation, MEI and MIDI files. |
 | `tests/search` | Search by tags, filters by type and tag, sorting, media search. |
 | `tests/rooms` | Rooms, invitations, members, room media through the CDN proxy, drafts, collaborative editing, message board, homework submissions with all input plugins, comments on submissions, closed homework. |
 | `tests/plugins` | All 39 plugins: rendering for anonymous visitors, then one edit in the section editor that is saved and shown. |
@@ -165,7 +166,7 @@ The hand-written documents and all media carry the tag `e2e-fixture`, so searche
 | `tests/i18n` | Switching the interface to German and back. |
 | `tests/site` | The parts oma-web adds to educandu: homepage template (document cards, presentations, trust logos, hero images, scroll indicator), header logo and sticky header, mobile navigation, favicons and web manifest, Lato font, OMA texts in German, response headers, AMB metadata endpoint. |
 
-Not covered: sending of notification emails (cron job), the real YouTube, the sound of synthesized notes (abc-notation, piano, ear training).
+Not covered: sending of notification emails (cron job), the real YouTube, the real instrument samples, MIDI keyboards.
 
 ## Screenshot comparison
 
