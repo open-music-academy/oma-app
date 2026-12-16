@@ -222,8 +222,8 @@ importers:
         specifier: ^1.0.6
         version: 1.0.6
       abcjs:
-        specifier: ^6.2.3
-        version: 6.2.3
+        specifier: ^6.7.3
+        version: 6.7.3
       accept-language-parser:
         specifier: ^1.5.0
         version: 1.5.0
@@ -357,8 +357,8 @@ importers:
         specifier: ^0.4.17
         version: 0.4.17
       midi-player-js:
-        specifier: ^2.0.16
-        version: 2.0.16
+        specifier: ^2.0.17
+        version: 2.0.17
       mime:
         specifier: ^4.1.2
         version: 4.1.2
@@ -474,8 +474,8 @@ importers:
         specifier: ^11.0.3
         version: 11.0.3
       smplr:
-        specifier: ^1.0.0
-        version: 1.0.0
+        specifier: ^1.3.0
+        version: 1.3.0
       spdx-license-list:
         specifier: ^6.12.0
         version: 6.12.0
@@ -489,8 +489,8 @@ importers:
         specifier: ^3.1.0
         version: 3.1.0
       tone:
-        specifier: ^15.0.4
-        version: 15.0.4
+        specifier: ^15.1.22
+        version: 15.1.22
       umzug:
         specifier: ^3.8.3
         version: 3.8.3(@types/node@26.6.12)
@@ -498,8 +498,8 @@ importers:
         specifier: ^1.0.4
         version: 1.0.4
       verovio:
-        specifier: ^6.2.0
-        version: 6.2.0
+        specifier: ^6.4.1
+        version: 6.4.1
       xlsx:
         specifier: ^0.18.5
         version: 0.18.5
@@ -2053,8 +2053,8 @@ packages:
   abc-notation-transposition@1.0.6:
     resolution: {integrity: sha512-2JLAIGddWJAyGRpLIOLTvEdyWPJHN8mG0DcHRje583+zn7KHAMzr4kJcCLQbtYTiZJE9yFWTFLYcczboP0C6Rw==}
 
-  abcjs@6.2.3:
-    resolution: {integrity: sha512-epu8C1yRkxV7Ss9hS0Bu72rairl1p2sR3hviVowjtdDJvb5GRE0SrB4TtN4HBbaoYhvxGnSZQxGULfQlW3o3RQ==}
+  abcjs@6.7.3:
+    resolution: {integrity: sha512-yAf6kPrhwJuH4Amy1ZynX01rH74wWXJRULPpn4KpBur5aUr+NzZP9OZCNsN6thfH83NXJS00WB2mrg9hXNesbQ==}
 
   accept-language-parser@1.5.0:
     resolution: {integrity: sha512-QhyTbMLYo0BBGg1aWbeMG4ekWtds/31BrEU+DONOg/7ax23vxpL03Pb7/zBmha2v7vdD3AyzZVWBVGEZxKOXWw==}
@@ -3940,8 +3940,8 @@ packages:
     resolution: {integrity: sha512-DMy+ERcEW2q8Z2Po+WNXuw3c5YaUSFjAO5GsJqfEl7UjvtIuFKO6ZrKvcItdy98dwFI2N1tg3zNIdKaQT+aNdA==}
     engines: {node: '>=8.6'}
 
-  midi-player-js@2.0.16:
-    resolution: {integrity: sha512-Y1yCRvvSjJjT5J4U8T4XTCDF1FLXtw8Otvq5BAmIob/2cj10aQUDrPDFByTWeuMRPu6/nLhusROc1DuTLCzRnw==}
+  midi-player-js@2.0.17:
+    resolution: {integrity: sha512-Ks9SJdUGgNwbhGI7MYWcyNDnE78Dwe1CSZnLGSH2qYuTukVDAtxYVZi3oQUOEfEIxHaCYCi71mHE4Mko0T9GxA==}
     engines: {node: '>=10.0.0'}
 
   mime-db@1.52.0:
@@ -5079,8 +5079,8 @@ packages:
   slice-stream@1.0.0:
     resolution: {integrity: sha512-fJu1TYTr85OZEkT4lqcCW6oPWPIS5omPnIsB/dL7QWo2sNk03VQ6did4plhh0y3Sf0nJlq5QEUR3vMYevydn7w==}
 
-  smplr@1.0.0:
-    resolution: {integrity: sha512-mCggf1Ex9oNOMl3LJNq7qlc3/aotKsH4DRFz0WgB7g7H4P1qUxmENkoqZ8FKj5vFY6CeweGNk7Uz8vOU/exQ7w==}
+  smplr@1.3.0:
+    resolution: {integrity: sha512-0dB+qYWABu/Ztc8MAeBRqtRcs0AwwW8CMWYnYauDfK68mnCo0XYPZIrc8amJZU6sWkgcG8b2BJoqPRwWcUYILA==}
     engines: {node: '>=14.0.0'}
 
   snapdragon-node@2.1.1:
@@ -5317,8 +5317,8 @@ packages:
     resolution: {integrity: sha512-o5sSPKEkg/DIQNmH43V0/uerLrpzVedkUh8tGNvaeXpfpuwjKenlSox/2O/BTlZUtEe+JG7s5YhEz608PlAHRA==}
     engines: {node: '>=0.6'}
 
-  tone@15.0.4:
-    resolution: {integrity: sha512-Fr2xATgdkNhzwMZhrU0DXpkXQyambq73hjHRrBiC0Wkc6aPYRdmkySE9kRFAW878zgMiD+Lqvn/uNHt/7hbdnQ==}
+  tone@15.1.22:
+    resolution: {integrity: sha512-TCScAGD4sLsama5DjvTUXlLDXSqPealhL64nsdV1hhr6frPWve0DeSo63AKnSJwgfg55fhvxj0iPPRwPN5o0ag==}
 
   tough-cookie@2.3.4:
     resolution: {integrity: sha512-TZ6TTfI5NtZnuyy/Kecv+CnoROnyXn2DN97LontgQpCwsX2XyLYCC0ENhYkehSOwAp8rTQKc/NUIF7BkQ5rKLA==}
@@ -5490,8 +5490,8 @@ packages:
     resolution: {integrity: sha512-BNGbWLfd0eUPabhkXUVm0j8uuvREyTh5ovRa/dyow/BqAbZJyC+5fU+IzQOzmAKzYqYRAISoRhdQr3eIZ/PXqg==}
     engines: {node: '>= 0.8'}
 
-  verovio@6.2.0:
-    resolution: {integrity: sha512-yYU4CAik+ln4tdDOSLJPypQ24fiRsJtNgmgobsPnrSQYxesjwLrrPvth4mumeBRh3S20VERw9+GPXpRyhT1R4A==}
+  verovio@6.4.1:
+    resolution: {integrity: sha512-+5exuA63AC0FHFo0L/4BlcF6EpEOWIp81pwz/afMupxss/tsrdVLxX8Pqh9QFzUOXcB4mP9Box4xc+hrkKN+LA==}
     engines: {node: '>= 14.18.0'}
 
   verror@1.10.0:
@@ -7474,7 +7474,7 @@ snapshots:
 
   abc-notation-transposition@1.0.6: {}
 
-  abcjs@6.2.3: {}
+  abcjs@6.7.3: {}
 
   accept-language-parser@1.5.0: {}
 
@@ -9651,7 +9651,7 @@ snapshots:
       braces: 3.0.2
       picomatch: 2.3.1
 
-  midi-player-js@2.0.16: {}
+  midi-player-js@2.0.17: {}
 
   mime-db@1.52.0: {}
 
@@ -10935,7 +10935,7 @@ snapshots:
     dependencies:
       readable-stream: 1.0.34
 
-  smplr@1.0.0: {}
+  smplr@1.3.0: {}
 
   snapdragon-node@2.1.1:
     dependencies:
@@ -11171,7 +11171,7 @@ snapshots:
 
   toidentifier@1.0.1: {}
 
-  tone@15.0.4:
+  tone@15.1.22:
     dependencies:
       standardized-audio-context: 25.3.77
       tslib: 2.8.1
@@ -11350,7 +11350,7 @@ snapshots:
 
   vary@1.1.2: {}
 
-  verovio@6.2.0: {}
+  verovio@6.4.1: {}
 
   verror@1.10.0:
     dependencies:
