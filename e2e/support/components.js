@@ -43,10 +43,17 @@ export async function selectOptions(page) {
 }
 
 // Opens a select by a click on its combobox. Ant Design draws the chosen value over its (transparent) input,
-// so the click must go to whatever lies on top; Playwright would wait for the input itself to get it.
+// so the click must go to whatever lies on top; Playwright would wait for the input itself to get it. A forced
+// click does not wait for the element to stop moving, so wait for that first, and click again until the select
+// is open (a click that lands while a dialog around it still moves is lost).
 export async function openSelect(combobox) {
-  await expect(combobox).toBeVisible();
-  await combobox.click({ force: true });
+  await waitUntilSettled(combobox);
+  await expect(async () => {
+    if ((await combobox.getAttribute('aria-expanded')) !== 'true') {
+      await combobox.click({ force: true });
+    }
+    await expect(combobox).toHaveAttribute('aria-expanded', 'true', { timeout: 1000 });
+  }).toPass();
 }
 
 // Checks a radio button by a click on what the user clicks: the label around the radio input (Ant Design hides
