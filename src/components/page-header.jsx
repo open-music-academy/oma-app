@@ -20,7 +20,7 @@ const generateCookieHash = textInAllLanguages => {
   return textInAllLanguages ? md5(JSON.stringify(textInAllLanguages)) : '';
 };
 
-function PageHeader({ focusContent, headerRef }) {
+function PageHeader({ focusContent = null, headerRef = null }) {
   const settings = useSettings();
   const topOffset = useScrollTopOffset();
   const [showAnnouncement, setShowAnnouncement] = useState(false);
@@ -80,11 +80,6 @@ function PageHeader({ focusContent, headerRef }) {
 PageHeader.propTypes = {
   focusContent: PropTypes.node,
   headerRef: PropTypes.object
-};
-
-PageHeader.defaultProps = {
-  focusContent: null,
-  headerRef: null
 };
 
 export default PageHeader;

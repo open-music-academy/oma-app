@@ -10,19 +10,20 @@ import { usePercentageFormat } from '../locale-context.jsx';
 import { getContrastColor } from '../../ui/color-helper.js';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ensureValidMediaPosition, formatMediaPosition } from '../../utils/media-utils.js';
+import { noop } from '../../utils/noop.ts';
 
 const MARKER_WIDTH_IN_PX = 14;
 const MIN_PART_WIDTH_IN_PX = 35;
 const MIN_PART_FRACTION_IN_PERCENTAGE = 0.005;
 
 function Timeline({
-  durationInMilliseconds,
+  durationInMilliseconds = 0,
   parts,
-  selectedPartIndex,
-  onPartAdd,
-  onPartDelete,
-  onStartPositionChange,
-  onPartClick
+  selectedPartIndex = -1,
+  onPartAdd = noop,
+  onPartDelete = noop,
+  onStartPositionChange = noop,
+  onPartClick = noop
 }) {
   const timelineRef = useRef(null);
   const { t } = useTranslation('timeline');
@@ -363,15 +364,6 @@ Timeline.propTypes = {
     })
   ).isRequired,
   selectedPartIndex: PropTypes.number
-};
-
-Timeline.defaultProps = {
-  durationInMilliseconds: 0,
-  onPartAdd: () => {},
-  onPartClick: () => {},
-  onPartDelete: () => {},
-  onStartPositionChange: () => {},
-  selectedPartIndex: -1
 };
 
 export default Timeline;

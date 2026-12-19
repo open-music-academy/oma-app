@@ -5,7 +5,7 @@ import prettyBytes from 'pretty-bytes';
 import { useLocale } from './locale-context.jsx';
 import { useTranslation } from 'react-i18next';
 
-function UsedStorage({ usedBytes, maxBytes, showLabel }) {
+function UsedStorage({ usedBytes = 0, maxBytes = 0, showLabel = false }) {
   const { t } = useTranslation('usedStorage');
   const { uiLocale } = useLocale();
 
@@ -32,12 +32,6 @@ UsedStorage.propTypes = {
   maxBytes: PropTypes.number,
   showLabel: PropTypes.bool,
   usedBytes: PropTypes.number
-};
-
-UsedStorage.defaultProps = {
-  maxBytes: 0,
-  usedBytes: 0,
-  showLabel: false
 };
 
 export default UsedStorage;

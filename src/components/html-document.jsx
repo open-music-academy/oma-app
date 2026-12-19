@@ -21,7 +21,18 @@ const parseElementDefinitions = memoizee(html => {
     });
 });
 
-function HtmlDocument({ uiLanguage, title, content, styles, themeStylesData, scripts, additionalHeadHtml }) {
+const DEFAULT_HTML_DOCUMENT_SCRIPTS = [];
+const DEFAULT_HTML_DOCUMENT_STYLES = [];
+
+function HtmlDocument({
+  uiLanguage,
+  title,
+  content,
+  styles = DEFAULT_HTML_DOCUMENT_STYLES,
+  themeStylesData,
+  scripts = DEFAULT_HTML_DOCUMENT_SCRIPTS,
+  additionalHeadHtml = ''
+}) {
   const additionalHeadElementDefinitions = parseElementDefinitions(additionalHeadHtml);
 
   const additionalHeadElements = additionalHeadElementDefinitions.map((elem, index) => {
@@ -84,12 +95,6 @@ HtmlDocument.propTypes = {
   ).isRequired,
   title: PropTypes.string.isRequired,
   uiLanguage: PropTypes.string.isRequired
-};
-
-HtmlDocument.defaultProps = {
-  additionalHeadHtml: '',
-  scripts: [],
-  styles: []
 };
 
 export default HtmlDocument;

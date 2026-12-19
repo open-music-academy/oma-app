@@ -6,7 +6,15 @@ import DocumentRating from './document-rating.jsx';
 import { SafetyCertificateOutlined } from '@ant-design/icons';
 import { documentRatingBasicShape } from '../ui/default-prop-types.js';
 
-function ResourceInfoCell({ title, url, shortDescription, subtext, documentRating, verified, onTitleClick }) {
+function ResourceInfoCell({
+  title,
+  url = null,
+  shortDescription,
+  subtext,
+  documentRating = null,
+  verified = false,
+  onTitleClick = null
+}) {
   const { t } = useTranslation('resourceInfoCell');
 
   const titleContent = (
@@ -59,13 +67,6 @@ ResourceInfoCell.propTypes = {
   documentRating: documentRatingBasicShape,
   verified: PropTypes.bool,
   onTitleClick: PropTypes.func
-};
-
-ResourceInfoCell.defaultProps = {
-  url: null,
-  documentRating: null,
-  verified: false,
-  onTitleClick: null
 };
 
 export default ResourceInfoCell;

@@ -21,8 +21,15 @@ import {
   TeamOutlined,
   UserOutlined
 } from '@ant-design/icons';
+import { noop } from '../utils/noop.ts';
 
-function RoomCard({ room, favoriteRoom, roomInvitation, onToggleFavorite, useHidden }) {
+function RoomCard({
+  room = null,
+  favoriteRoom = null,
+  roomInvitation = null,
+  onToggleFavorite = noop,
+  useHidden = false
+}) {
   const user = useUser();
   const setUser = useSetUser();
   const { formatDate } = useDateFormat();
@@ -200,14 +207,6 @@ RoomCard.propTypes = {
   roomInvitation: roomInvitationBasicShape,
   useHidden: PropTypes.bool,
   onToggleFavorite: PropTypes.func
-};
-
-RoomCard.defaultProps = {
-  room: null,
-  favoriteRoom: null,
-  roomInvitation: null,
-  useHidden: false,
-  onToggleFavorite: () => {}
 };
 
 export default RoomCard;

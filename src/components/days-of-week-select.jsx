@@ -5,13 +5,14 @@ import React, { useMemo, useState } from 'react';
 import { Button, Checkbox, Popover } from 'antd';
 import { CircleFilledIcon } from './icons/icons.jsx';
 import { DAY_OF_WEEK } from '../domain/constants.js';
+import { noop } from '../utils/noop.ts';
 
 const ALL_VALUES = Object.values(DAY_OF_WEEK).map(val => String(val));
 
 const valueToArray = filterValue => (filterValue || '').split('');
 const arrayToValue = filterArray => filterArray.join('');
 
-function DaysOfWeekSelect({ value, onChange, disabled }) {
+function DaysOfWeekSelect({ value = '', onChange = noop, disabled = false }) {
   const currentDisplayValues = valueToArray(value);
   const { t } = useTranslation('daysOfWeekSelect');
   const [isEditorOpen, setIsEditorOpen] = useState(false);
@@ -106,12 +107,6 @@ DaysOfWeekSelect.propTypes = {
   value: PropTypes.string,
   disabled: PropTypes.bool,
   onChange: PropTypes.func
-};
-
-DaysOfWeekSelect.defaultProps = {
-  value: '',
-  disabled: false,
-  onChange: () => {}
 };
 
 export default DaysOfWeekSelect;

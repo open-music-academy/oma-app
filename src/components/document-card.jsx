@@ -9,8 +9,9 @@ import { useDateFormat } from './locale-context.jsx';
 import { FAVORITE_TYPE } from '../domain/constants.js';
 import { InfoCircleOutlined, UserOutlined } from '@ant-design/icons';
 import { contributedDocumentMetadataShape, favoriteDocumentShape } from '../ui/default-prop-types.js';
+import { noop } from '../utils/noop.ts';
 
-function DocumentCard({ doc, favoriteDocument, onToggleFavorite }) {
+function DocumentCard({ doc = null, favoriteDocument = null, onToggleFavorite = noop }) {
   const { formatDate } = useDateFormat();
   const { t } = useTranslation('documentCard');
 
@@ -125,12 +126,6 @@ DocumentCard.propTypes = {
     data: favoriteDocumentShape
   }),
   onToggleFavorite: PropTypes.func
-};
-
-DocumentCard.defaultProps = {
-  doc: null,
-  favoriteDocument: null,
-  onToggleFavorite: () => {}
 };
 
 export default DocumentCard;

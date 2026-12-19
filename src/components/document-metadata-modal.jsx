@@ -69,9 +69,9 @@ function DocumentMetadataModal({
   mode,
   onSave,
   onClose,
-  allowDraftInRoomContext,
-  allowMultipleInCreateMode,
-  documentToClone,
+  allowDraftInRoomContext = false,
+  allowMultipleInCreateMode = false,
+  documentToClone = null,
   initialDocumentMetadata
 }) {
   const user = useUser();
@@ -717,12 +717,6 @@ DocumentMetadataModal.propTypes = {
   mode: PropTypes.oneOf(Object.values(DOCUMENT_METADATA_MODAL_MODE)).isRequired,
   onClose: PropTypes.func.isRequired,
   onSave: PropTypes.func.isRequired
-};
-
-DocumentMetadataModal.defaultProps = {
-  allowDraftInRoomContext: false,
-  allowMultipleInCreateMode: false,
-  documentToClone: null
 };
 
 export default DocumentMetadataModal;

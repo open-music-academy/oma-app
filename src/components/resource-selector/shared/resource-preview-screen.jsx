@@ -12,7 +12,13 @@ import ResourcePreviewWithMetadata from './resource-preview-with-metadata.jsx';
 import MediaLibraryMetadataDisplay from '../media-library/media-library-metadata-display.jsx';
 import { mediaLibraryItemShape, roomMediaItemShape, wikimediaFileShape } from '../../../ui/default-prop-types.js';
 
-function ResourcePreviewScreen({ file, renderMediaLibraryMetadata, onBackClick, onCancelClick, onSelectClick }) {
+function ResourcePreviewScreen({
+  file,
+  renderMediaLibraryMetadata = false,
+  onBackClick,
+  onCancelClick,
+  onSelectClick
+}) {
   const clientConfig = useService(ClientConfig);
   const { t } = useTranslation('resourcePreviewScreen');
 
@@ -61,10 +67,6 @@ ResourcePreviewScreen.propTypes = {
   onBackClick: PropTypes.func.isRequired,
   onCancelClick: PropTypes.func.isRequired,
   onSelectClick: PropTypes.func.isRequired
-};
-
-ResourcePreviewScreen.defaultProps = {
-  renderMediaLibraryMetadata: false
 };
 
 export default ResourcePreviewScreen;

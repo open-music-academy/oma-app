@@ -3,6 +3,7 @@ import React, { useEffect, useRef } from 'react';
 import id from '../../../utils/unique-id.js';
 import { KeyWhite, KeyWhiteWithBlack } from './keys.jsx';
 import { EXERCISE_TYPES, MIDI_NOTE_NAMES } from './constants.js';
+import { noop } from '../../../utils/noop.ts';
 
 // 0 represents white and black key, 1 respresents white key. Second element is midiValue for white key.
 export const pianoLayout = [
@@ -60,26 +61,30 @@ export const pianoLayout = [
   [1, 108]
 ];
 
-export default function Piano(props) {
-  const {
-    keys,
-    test,
-    colors,
-    pianoId,
-    content,
-    sampler,
-    inputNote,
-    activeNotes,
-    exerciseData,
-    updateKeyStyle,
-    canShowSolution,
-    hasSamplerLoaded,
-    updateActiveNotes,
-    isNoteInputEnabled,
-    isExercisePlayingRef,
-    answerMidiValueSequence
-  } = props;
+const DEFAULT_PIANO_ANSWER_MIDI_VALUE_SEQUENCE = [];
+const DEFAULT_PIANO_EXERCISE_DATA = {};
+const DEFAULT_PIANO_IS_NOTE_INPUT_ENABLED = {};
+const DEFAULT_PIANO_SAMPLER = {};
+const DEFAULT_PIANO_TEST = { exerciseType: '' };
 
+export default function Piano({
+  keys,
+  test = DEFAULT_PIANO_TEST,
+  colors,
+  pianoId,
+  content,
+  sampler = DEFAULT_PIANO_SAMPLER,
+  inputNote = noop,
+  activeNotes,
+  exerciseData = DEFAULT_PIANO_EXERCISE_DATA,
+  updateKeyStyle,
+  canShowSolution = false,
+  hasSamplerLoaded,
+  updateActiveNotes,
+  isNoteInputEnabled = DEFAULT_PIANO_IS_NOTE_INPUT_ENABLED,
+  isExercisePlayingRef,
+  answerMidiValueSequence = DEFAULT_PIANO_ANSWER_MIDI_VALUE_SEQUENCE
+}) {
   const { keyRange } = exerciseData ? exerciseData : content;
   const { midiValueSequence } = exerciseData ? exerciseData : [];
   const indicationMidiValue = midiValueSequence ? midiValueSequence[0] : null;
@@ -261,14 +266,4 @@ Piano.propTypes = {
   test: PropTypes.object,
   updateActiveNotes: PropTypes.func.isRequired,
   updateKeyStyle: PropTypes.func.isRequired
-};
-
-Piano.defaultProps = {
-  answerMidiValueSequence: [],
-  canShowSolution: false,
-  exerciseData: {},
-  inputNote: () => {},
-  isNoteInputEnabled: {},
-  sampler: {},
-  test: { exerciseType: '' }
 };

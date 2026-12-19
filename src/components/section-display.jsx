@@ -38,8 +38,8 @@ const createComponents = registeredPlugin => ({
 });
 
 function SectionDisplay({
-  documentInputId,
-  sectionInput,
+  documentInputId = null,
+  sectionInput = null,
   section,
   context,
   canEdit,
@@ -420,11 +420,6 @@ SectionDisplay.propTypes = {
   onSectionHardDelete: PropTypes.func.isRequired,
   onSectionMoveDown: PropTypes.func.isRequired,
   onSectionMoveUp: PropTypes.func.isRequired
-};
-
-SectionDisplay.defaultProps = {
-  documentInputId: null,
-  sectionInput: null
 };
 
 export default memoAndTransformProps(

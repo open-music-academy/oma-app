@@ -5,11 +5,15 @@ import { useTranslation } from 'react-i18next';
 import styles from '../styles-modal-dialog.js';
 import instrumentsProvider from '../instruments-provider.js';
 
+const DEFAULT_MODAL_SECTIONS_CONTAINER_MODAL_SELECTIONS = [];
+const DEFAULT_MODAL_SECTIONS_CONTAINER_INSTRUMENTS_SELECTION = [];
+const DEFAULT_MODAL_SECTIONS_CONTAINER_CUSTOM_INSTRUMENTS_CACHE = [];
+
 export default function ModalSectionsContainer({
-  modalSelections,
-  onSelectionsChange,
-  instrumentsSelection,
-  customInstrumentsCache
+  modalSelections = DEFAULT_MODAL_SECTIONS_CONTAINER_MODAL_SELECTIONS,
+  onSelectionsChange = null,
+  instrumentsSelection = DEFAULT_MODAL_SECTIONS_CONTAINER_INSTRUMENTS_SELECTION,
+  customInstrumentsCache = DEFAULT_MODAL_SECTIONS_CONTAINER_CUSTOM_INSTRUMENTS_CACHE
 }) {
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
 
@@ -166,11 +170,4 @@ ModalSectionsContainer.propTypes = {
   onSelectionsChange: PropTypes.func,
   instrumentsSelection: PropTypes.array,
   customInstrumentsCache: PropTypes.array
-};
-
-ModalSectionsContainer.defaultProps = {
-  modalSelections: [],
-  onSelectionsChange: null,
-  instrumentsSelection: [],
-  customInstrumentsCache: []
 };

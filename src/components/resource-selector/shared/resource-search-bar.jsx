@@ -85,6 +85,4 @@ ResourceSearchBar.propTypes = {
   onSearch: PropTypes.func.isRequired
 };
 
-ResourceSearchBar.defaultProps = {};
-
 export default ResourceSearchBar;

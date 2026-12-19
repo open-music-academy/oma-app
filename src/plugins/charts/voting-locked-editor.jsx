@@ -7,7 +7,7 @@ import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 
-export default function VotingLockedEditor({ content, onContentChanged }) {
+export default function VotingLockedEditor({ content = null, onContentChanged = null }) {
   const { t } = useTranslation('musikisum/educandu-plugin-charts');
   const updateContent = newValues => onContentChanged({ ...content, ...newValues });
   const axisMin = content.axisMin ?? null;
@@ -76,8 +76,4 @@ const { content: contentPropType, onContentChanged: onContentChangedPropType } =
 VotingLockedEditor.propTypes = {
   content: contentPropType,
   onContentChanged: onContentChangedPropType
-};
-VotingLockedEditor.defaultProps = {
-  content: null,
-  onContentChanged: null
 };

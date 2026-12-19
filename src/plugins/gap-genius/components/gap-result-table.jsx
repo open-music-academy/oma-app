@@ -6,7 +6,7 @@ import CrossIcon from '../images/cross.jsx';
 import { useTranslation } from 'react-i18next';
 import { EyeOutlined, EyeInvisibleOutlined } from '@ant-design/icons';
 
-function GapResultTable({ tester, results }) {
+function GapResultTable({ tester = null, results = null }) {
   const { t } = useTranslation('musikisum/educandu-plugin-gap-genius');
 
   const [hideResult, setHideResult] = useState(true);
@@ -94,11 +94,6 @@ function GapResultTable({ tester, results }) {
 GapResultTable.propTypes = {
   results: PropTypes.array,
   tester: PropTypes.object
-};
-
-GapResultTable.defaultProps = {
-  results: null,
-  tester: null
 };
 
 export default GapResultTable;

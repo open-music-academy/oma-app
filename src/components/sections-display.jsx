@@ -10,32 +10,36 @@ import PluginSelectorDialog from './plugin-selector-dialog.jsx';
 import DragAndDropContainer from './drag-and-drop-container.jsx';
 import React, { Fragment, memo, useId, useRef, useState } from 'react';
 import { documentInputShape, pendingDocumentInputShape, sectionShape } from '../ui/default-prop-types.js';
+import { noop } from '../utils/noop.ts';
 
 const SECTION_PREVIEW_CONTEXT = { isPreview: true };
 const SECTION_NON_PREVIEW_CONTEXT = { isPreview: false };
 
+const DEFAULT_SECTIONS_DISPLAY_EDITED_SECTION_KEYS = [];
+const DEFAULT_SECTIONS_DISPLAY_PENDING_SECTION_KEYS = [];
+
 function SectionsDisplay({
   sections,
-  documentInput,
-  pendingSectionKeys,
-  canEdit,
-  canModifyInputs,
-  canHardDelete,
-  canCopyToClipboard,
-  editedSectionKeys,
-  onPendingSectionApply,
-  onPendingSectionDiscard,
-  onSectionMove,
-  onSectionInsert,
-  onSectionDuplicate,
-  onSectionDelete,
-  onSectionEditEnter,
-  onSectionEditLeave,
-  onSectionContentChange,
-  onSectionInputChange,
-  onSectionCopyToClipboard,
-  onSectionPasteFromClipboard,
-  onSectionHardDelete
+  documentInput = null,
+  pendingSectionKeys = DEFAULT_SECTIONS_DISPLAY_PENDING_SECTION_KEYS,
+  canEdit = false,
+  canModifyInputs = false,
+  canHardDelete = false,
+  canCopyToClipboard = false,
+  editedSectionKeys = DEFAULT_SECTIONS_DISPLAY_EDITED_SECTION_KEYS,
+  onPendingSectionApply = noop,
+  onPendingSectionDiscard = noop,
+  onSectionMove = noop,
+  onSectionInsert = noop,
+  onSectionDuplicate = noop,
+  onSectionDelete = noop,
+  onSectionEditEnter = noop,
+  onSectionEditLeave = noop,
+  onSectionContentChange = noop,
+  onSectionInputChange = noop,
+  onSectionCopyToClipboard = noop,
+  onSectionPasteFromClipboard = noop,
+  onSectionHardDelete = noop
 }) {
   const droppableIdRef = useRef(useId());
   const { t } = useTranslation('sectionsDisplay');
@@ -188,29 +192,6 @@ SectionsDisplay.propTypes = {
   pendingSectionKeys: PropTypes.arrayOf(PropTypes.string),
   sections: PropTypes.arrayOf(sectionShape).isRequired,
   documentInput: PropTypes.oneOfType([documentInputShape, pendingDocumentInputShape])
-};
-
-SectionsDisplay.defaultProps = {
-  canEdit: false,
-  canModifyInputs: false,
-  canHardDelete: false,
-  canCopyToClipboard: false,
-  editedSectionKeys: [],
-  onPendingSectionApply: () => {},
-  onPendingSectionDiscard: () => {},
-  onSectionContentChange: () => {},
-  onSectionInputChange: () => {},
-  onSectionCopyToClipboard: () => {},
-  onSectionDelete: () => {},
-  onSectionDuplicate: () => {},
-  onSectionEditEnter: () => {},
-  onSectionEditLeave: () => {},
-  onSectionHardDelete: () => {},
-  onSectionInsert: () => {},
-  onSectionMove: () => {},
-  onSectionPasteFromClipboard: () => {},
-  pendingSectionKeys: [],
-  documentInput: null
 };
 
 export default memo(SectionsDisplay);

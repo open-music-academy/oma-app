@@ -20,6 +20,7 @@ import MediaLibraryFilesDropzone from './media-library-files-dropzone.jsx';
 import MediaLibraryApiClient from '../../../api-clients/media-library-api-client.js';
 import { isEditableImageFile, processFileBeforeUpload } from '../../../utils/storage-utils.js';
 import { STORAGE_FILE_UPLOAD_COUNT_LIMIT, STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../../domain/constants.js';
+import { noop } from '../../../utils/noop.ts';
 
 const logger = new Logger(import.meta.url);
 
@@ -57,17 +58,19 @@ const processFilesBeforeUpload = ({ items, optimizeImages }) => {
   );
 };
 
+const DEFAULT_MEDIA_LIBRARY_UPLOAD_SCREEN_INITIAL_FILES = [];
+
 function MediaLibraryUploadScreen({
-  initialFiles,
-  showHeadline,
-  canCancel,
-  canGoBack,
-  canSelect,
-  uploadButtonText,
-  onBackClick,
-  onCancelClick,
-  onSelectUrl,
-  onUploadFinish
+  initialFiles = DEFAULT_MEDIA_LIBRARY_UPLOAD_SCREEN_INITIAL_FILES,
+  showHeadline = true,
+  canCancel = true,
+  canGoBack = true,
+  canSelect = true,
+  uploadButtonText = null,
+  onBackClick = noop,
+  onCancelClick = noop,
+  onSelectUrl = noop,
+  onUploadFinish = noop
 }) {
   const dropzoneRef = useRef();
   const [form] = Form.useForm();
@@ -322,19 +325,6 @@ MediaLibraryUploadScreen.propTypes = {
   onCancelClick: PropTypes.func,
   onSelectUrl: PropTypes.func,
   onUploadFinish: PropTypes.func
-};
-
-MediaLibraryUploadScreen.defaultProps = {
-  initialFiles: [],
-  canCancel: true,
-  canGoBack: true,
-  canSelect: true,
-  showHeadline: true,
-  uploadButtonText: null,
-  onBackClick: () => {},
-  onCancelClick: () => {},
-  onSelectUrl: () => {},
-  onUploadFinish: () => {}
 };
 
 export default MediaLibraryUploadScreen;

@@ -6,7 +6,7 @@ import { useIsMounted } from '../../../ui/hooks.js';
 import { roomMediaItemShape } from '../../../ui/default-prop-types.js';
 import ResourcePreviewWithMetadata from '../shared/resource-preview-with-metadata.jsx';
 
-function RoomMediaPreviewModal({ isOpen, file, onClose }) {
+function RoomMediaPreviewModal({ isOpen = false, file = null, onClose }) {
   const { t } = useTranslation();
   const isMounted = useIsMounted();
 
@@ -41,11 +41,6 @@ RoomMediaPreviewModal.propTypes = {
   file: roomMediaItemShape,
   isOpen: PropTypes.bool,
   onClose: PropTypes.func.isRequired
-};
-
-RoomMediaPreviewModal.defaultProps = {
-  file: null,
-  isOpen: false
 };
 
 export default RoomMediaPreviewModal;

@@ -4,15 +4,19 @@ import { Modal, Button } from 'antd';
 import { useTranslation } from 'react-i18next';
 import ModalSectionsContainer from './modal-sections-container.jsx';
 
+const DEFAULT_SELECT_DIALOG_MODAL_SELECTIONS = [];
+const DEFAULT_SELECT_DIALOG_INSTRUMENTS_SELECTION = [];
+const DEFAULT_SELECT_DIALOG_CUSTOM_INSTRUMENTS_CACHE = [];
+
 function SelectDialog({
-  open,
-  loading,
-  onOk,
-  onCancel,
-  modalSelections,
-  onSelectionsChange,
-  instrumentsSelection,
-  customInstrumentsCache
+  open = false,
+  loading = false,
+  onOk = null,
+  onCancel = null,
+  modalSelections = DEFAULT_SELECT_DIALOG_MODAL_SELECTIONS,
+  onSelectionsChange = null,
+  instrumentsSelection = DEFAULT_SELECT_DIALOG_INSTRUMENTS_SELECTION,
+  customInstrumentsCache = DEFAULT_SELECT_DIALOG_CUSTOM_INSTRUMENTS_CACHE
 }) {
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
 
@@ -57,15 +61,4 @@ SelectDialog.propTypes = {
   onSelectionsChange: PropTypes.func,
   instrumentsSelection: PropTypes.array,
   customInstrumentsCache: PropTypes.array
-};
-
-SelectDialog.defaultProps = {
-  open: false,
-  loading: false,
-  onOk: null,
-  onCancel: null,
-  modalSelections: [],
-  onSelectionsChange: null,
-  instrumentsSelection: [],
-  customInstrumentsCache: []
 };

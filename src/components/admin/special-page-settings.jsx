@@ -31,7 +31,9 @@ const pageListToSettings = pageList => {
   }, {});
 };
 
-function SpecialPageSettings({ settings, onChange }) {
+const DEFAULT_SPECIAL_PAGE_SETTINGS_SETTINGS = {};
+
+function SpecialPageSettings({ settings = DEFAULT_SPECIAL_PAGE_SETTINGS_SETTINGS, onChange }) {
   const { t } = useTranslation('specialPageSettings');
   const { supportedUiLanguages } = useLocale();
 
@@ -79,10 +81,6 @@ function SpecialPageSettings({ settings, onChange }) {
 SpecialPageSettings.propTypes = {
   onChange: PropTypes.func.isRequired,
   settings: PropTypes.objectOf(settingsDocumentShape)
-};
-
-SpecialPageSettings.defaultProps = {
-  settings: {}
 };
 
 export default memo(SpecialPageSettings);

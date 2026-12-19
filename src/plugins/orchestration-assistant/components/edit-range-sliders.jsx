@@ -5,7 +5,7 @@ import React, { useState, useEffect } from 'react';
 import Info from '../../../components/info.jsx';
 import OrchestrationUtilities from '../orchestration-utilities.jsx';
 
-function EditRangeSliders({ instrument, saveSliderData }) {
+function EditRangeSliders({ instrument = null, saveSliderData = null }) {
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
 
   const [sliderValue, setSliderValue] = useState([1, 50]);
@@ -60,9 +60,4 @@ export default EditRangeSliders;
 EditRangeSliders.propTypes = {
   instrument: PropTypes.object,
   saveSliderData: PropTypes.func
-};
-
-EditRangeSliders.defaultProps = {
-  instrument: null,
-  saveSliderData: null
 };

@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { SORTING_DIRECTION } from '../domain/constants.js';
 import { ArrowDownOutlined, ArrowUpOutlined } from '@ant-design/icons';
 
-function SortingSelector({ sorting, options, size, onChange }) {
+function SortingSelector({ sorting, options, size = 'middle', onChange }) {
   const { t } = useTranslation('sortingSelector');
 
   const handleUpArrowClick = () => {
@@ -70,10 +70,6 @@ SortingSelector.propTypes = {
     value: PropTypes.string.isRequired,
     direction: PropTypes.oneOf(Object.values(SORTING_DIRECTION)).isRequired
   }).isRequired
-};
-
-SortingSelector.defaultProps = {
-  size: 'middle'
 };
 
 export default SortingSelector;

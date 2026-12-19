@@ -15,7 +15,9 @@ import { settingsHomepageTrustLogoShape } from '../../ui/default-prop-types.js';
 
 const FormItem = Form.Item;
 
-function HomepageTrustLogosSettings({ settings, onChange }) {
+const DEFAULT_HOMEPAGE_TRUST_LOGOS_SETTINGS_SETTINGS = [];
+
+function HomepageTrustLogosSettings({ settings = DEFAULT_HOMEPAGE_TRUST_LOGOS_SETTINGS_SETTINGS, onChange }) {
   const { t } = useTranslation('homepageTrustLogosSettings');
 
   const handleLogoUrlChange = (index, value) => {
@@ -104,10 +106,6 @@ function HomepageTrustLogosSettings({ settings, onChange }) {
 HomepageTrustLogosSettings.propTypes = {
   settings: PropTypes.arrayOf(settingsHomepageTrustLogoShape),
   onChange: PropTypes.func.isRequired
-};
-
-HomepageTrustLogosSettings.defaultProps = {
-  settings: []
 };
 
 export default memo(HomepageTrustLogosSettings);

@@ -13,7 +13,7 @@ import { Button, Select, Radio, Space, Row, Col, Typography, Switch, Tooltip } f
 
 const { Paragraph, Text } = Typography;
 
-export default function ModelRenderFactory({ index, content, updateContent }) {
+export default function ModelRenderFactory({ index = 0, content = null, updateContent = null }) {
   const { modelTemplates } = content;
   const modelTemplate = modelTemplates[index];
   const { t } = useTranslation('musikisum/educandu-plugin-progression-models');
@@ -151,10 +151,4 @@ ModelRenderFactory.propTypes = {
   index: PropTypes.number,
   content: PropTypes.object,
   updateContent: PropTypes.func
-};
-
-ModelRenderFactory.defaultProps = {
-  index: 0,
-  content: null,
-  updateContent: null
 };

@@ -14,6 +14,7 @@ import { useSessionAwareApiClient } from '../../../ui/api-helper.js';
 import { STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../../domain/constants.js';
 import { useRoomMediaContext, useSetRoomMediaContext } from '../../room-media-context.jsx';
 import { isEditableImageFile, processFileBeforeUpload } from '../../../utils/storage-utils.js';
+import { noop } from '../../../utils/noop.ts';
 
 const STAGE = {
   uploadNotStarted: 'uploadNotStarted',
@@ -51,16 +52,16 @@ const processFilesBeforeUpload = ({ items, optimizeImages }) => {
 };
 
 function RoomMediaUploadScreen({
-  canGoBack,
+  canGoBack = true,
   uploadQueue,
   previewedFileIndex,
-  canSelectFilesAfterUpload,
-  onOkClick,
-  onBackClick,
-  onCancelClick,
-  onSelectUrl,
-  onFileClick,
-  onEditFileClick
+  canSelectFilesAfterUpload = true,
+  onOkClick = noop,
+  onBackClick = noop,
+  onCancelClick = noop,
+  onSelectUrl = noop,
+  onFileClick = noop,
+  onEditFileClick = noop
 }) {
   const { uiLocale } = useLocale();
   const roomMediaContext = useRoomMediaContext();
@@ -294,17 +295,6 @@ RoomMediaUploadScreen.propTypes = {
   onSelectUrl: PropTypes.func,
   onFileClick: PropTypes.func,
   onEditFileClick: PropTypes.func
-};
-
-RoomMediaUploadScreen.defaultProps = {
-  canGoBack: true,
-  canSelectFilesAfterUpload: true,
-  onOkClick: () => {},
-  onBackClick: () => {},
-  onCancelClick: () => {},
-  onSelectUrl: () => {},
-  onFileClick: () => {},
-  onEditFileClick: () => {}
 };
 
 export default RoomMediaUploadScreen;

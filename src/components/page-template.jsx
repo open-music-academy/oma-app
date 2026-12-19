@@ -6,7 +6,17 @@ import CustomAlert from './custom-alert.jsx';
 import ConsentDialog from './consent-dialog.jsx';
 import DefaultPageFooter from './default-page-footer.jsx';
 
-function PageTemplate({ children, fullScreen, focusHeader, contentHeader, alerts, headerRef, contentRef }) {
+const DEFAULT_PAGE_TEMPLATE_ALERTS = [];
+
+function PageTemplate({
+  children = null,
+  fullScreen = false,
+  focusHeader = null,
+  contentHeader = null,
+  alerts = DEFAULT_PAGE_TEMPLATE_ALERTS,
+  headerRef = null,
+  contentRef = null
+}) {
   const contentAreaClasses = classNames({
     'PageTemplate-contentArea': true,
     'PageTemplate-contentArea--fullScreen': fullScreen
@@ -65,16 +75,6 @@ PageTemplate.propTypes = {
   contentHeader: PropTypes.node,
   headerRef: PropTypes.object,
   contentRef: PropTypes.object
-};
-
-PageTemplate.defaultProps = {
-  alerts: [],
-  children: null,
-  fullScreen: false,
-  focusHeader: null,
-  contentHeader: null,
-  headerRef: null,
-  contentRef: null
 };
 
 export default PageTemplate;

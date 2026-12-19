@@ -4,6 +4,7 @@ import uniqueId from '../utils/unique-id.js';
 import { ensureIsUnique } from '../utils/array-utils.js';
 import { otherUserShape } from '../ui/default-prop-types.js';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { noop } from '../utils/noop.ts';
 
 const MIN_SEARCH_TEXT_LENGTH = 3;
 
@@ -11,7 +12,9 @@ const filterOption = (inputValue, option) => option.label.toLowerCase().includes
 
 const createUserLabel = user => (user.email ? `${user.displayName} (${user.email})` : user.displayName);
 
-function UserSelect({ value, onChange, onSuggestionsNeeded, ...rest }) {
+const DEFAULT_USER_SELECT_VALUE = [];
+
+function UserSelect({ value = DEFAULT_USER_SELECT_VALUE, onChange = noop, onSuggestionsNeeded, ...rest }) {
   const fetchRef = useRef(0);
   const [userOptions, setUserOptions] = useState([]);
   const [suggestedUsers, setSuggestedUsers] = useState([]);
@@ -66,11 +69,6 @@ UserSelect.propTypes = {
   value: PropTypes.arrayOf(otherUserShape),
   onChange: PropTypes.func,
   onSuggestionsNeeded: PropTypes.func.isRequired
-};
-
-UserSelect.defaultProps = {
-  value: [],
-  onChange: () => {}
 };
 
 export default UserSelect;

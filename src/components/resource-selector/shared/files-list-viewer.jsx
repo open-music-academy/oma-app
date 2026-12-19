@@ -11,17 +11,18 @@ import DimensionsProvider from '../../dimensions-provider.jsx';
 import { useDateFormat, useLocale } from '../../locale-context.jsx';
 import { commonMediaFileShape } from '../../../ui/default-prop-types.js';
 import { getResourceIconByUrl, getResourceType } from '../../../utils/resource-utils.js';
+import { noop } from '../../../utils/noop.ts';
 
 const HEADER_ROW_HEIGHT_IN_PX = 47;
 
 function FilesListViewer({
   files,
-  selectedFileUrl,
-  canDelete,
-  onFileClick,
-  onFileDoubleClick,
-  onDeleteFileClick,
-  onPreviewFileClick
+  selectedFileUrl = null,
+  canDelete = false,
+  onFileClick = noop,
+  onFileDoubleClick = noop,
+  onDeleteFileClick = noop,
+  onPreviewFileClick = noop
 }) {
   const { uiLocale } = useLocale();
   const { t } = useTranslation('');
@@ -182,15 +183,6 @@ FilesListViewer.propTypes = {
   onFileDoubleClick: PropTypes.func,
   onPreviewFileClick: PropTypes.func,
   selectedFileUrl: PropTypes.string
-};
-
-FilesListViewer.defaultProps = {
-  canDelete: false,
-  onDeleteFileClick: () => {},
-  onFileClick: () => {},
-  onFileDoubleClick: () => {},
-  onPreviewFileClick: () => {},
-  selectedFileUrl: null
 };
 
 export default FilesListViewer;

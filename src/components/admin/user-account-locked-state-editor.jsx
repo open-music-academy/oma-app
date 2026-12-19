@@ -5,7 +5,7 @@ import { CheckOutlined } from '@ant-design/icons';
 import { useDateFormat } from '../locale-context.jsx';
 import CloseIcon from '../icons/general/close-icon.jsx';
 
-function UserAccountLockedStateEditor({ userAccountLockedOn, onAccountLockedOnChange }) {
+function UserAccountLockedStateEditor({ userAccountLockedOn = PropTypes.null, onAccountLockedOnChange }) {
   const { formatDate } = useDateFormat();
 
   const handleAccountLockedStateChange = isAccountLocked => {
@@ -32,10 +32,6 @@ function UserAccountLockedStateEditor({ userAccountLockedOn, onAccountLockedOnCh
 UserAccountLockedStateEditor.propTypes = {
   userAccountLockedOn: PropTypes.string,
   onAccountLockedOnChange: PropTypes.func.isRequired
-};
-
-UserAccountLockedStateEditor.defaultProps = {
-  userAccountLockedOn: PropTypes.null
 };
 
 export default UserAccountLockedStateEditor;

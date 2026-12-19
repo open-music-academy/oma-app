@@ -9,10 +9,13 @@ import TimecodeFineTunningInput from './timecode-fine-tunning-input.jsx';
 import { MEDIA_SCREEN_MODE, RESOURCE_TYPE } from '../../domain/constants.js';
 import { getAccessibleUrl, getSourceDuration } from '../../utils/source-utils.js';
 import { analyzeMediaUrl, ensureValidMediaPosition } from '../../utils/media-utils.js';
+import { noop } from '../../utils/noop.ts';
 
 const MINIMUM_LENGTH_IN_MILLISECONDS = 100;
 
-function MediaRangeSelector({ sourceUrl, range, onRangeChange }) {
+const DEFAULT_MEDIA_RANGE_SELECTOR_RANGE = [0, 1];
+
+function MediaRangeSelector({ sourceUrl = '', range = DEFAULT_MEDIA_RANGE_SELECTOR_RANGE, onRangeChange = noop }) {
   const clientConfig = useService(ClientConfig);
   const { t } = useTranslation('mediaRangeSelector');
 
@@ -214,12 +217,6 @@ MediaRangeSelector.propTypes = {
   onRangeChange: PropTypes.func,
   range: PropTypes.arrayOf(PropTypes.number),
   sourceUrl: PropTypes.string
-};
-
-MediaRangeSelector.defaultProps = {
-  onRangeChange: () => {},
-  range: [0, 1],
-  sourceUrl: ''
 };
 
 export default MediaRangeSelector;

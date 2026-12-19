@@ -3,7 +3,7 @@ import { Input } from 'antd';
 import PropTypes from 'prop-types';
 import GapGeniusUtils from '../gap-genius-utils.js';
 
-function GapGameTextInput({ index, onTextInputChange, showFillIns }) {
+function GapGameTextInput({ index = 0, onTextInputChange = null, showFillIns = false }) {
   const exampleResults = GapGeniusUtils.exampleResults;
 
   const onTextChange = (key, value) => {
@@ -23,12 +23,6 @@ GapGameTextInput.propTypes = {
   index: PropTypes.number,
   onTextInputChange: PropTypes.func,
   showFillIns: PropTypes.bool
-};
-
-GapGameTextInput.defaultProps = {
-  index: 0,
-  onTextInputChange: null,
-  showFillIns: false
 };
 
 export default GapGameTextInput;

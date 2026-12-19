@@ -7,7 +7,7 @@ import MarkdownIcon from './icons/markdown/markdown-icon.jsx';
 import React, { Fragment, useCallback, useState } from 'react';
 import { isLetter, splitAroundWords, ZERO_WIDTH_SPACE } from '../utils/string-utils.js';
 
-function MarkdownHelp({ inline, small, disabled }) {
+function MarkdownHelp({ inline = false, small = false, disabled = false }) {
   const { t } = useTranslation('markdownHelp');
   const [isBlockHelpModalOpen, setIsBlockHelpModalOpen] = useState(false);
   const toggleModal = useCallback(() => setIsBlockHelpModalOpen(val => !val), [setIsBlockHelpModalOpen]);
@@ -142,12 +142,6 @@ MarkdownHelp.propTypes = {
   disabled: PropTypes.bool,
   inline: PropTypes.bool,
   small: PropTypes.bool
-};
-
-MarkdownHelp.defaultProps = {
-  disabled: false,
-  inline: false,
-  small: false
 };
 
 export default MarkdownHelp;

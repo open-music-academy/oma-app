@@ -29,7 +29,7 @@ function DocumentInputsPanel({
   pendingFilesSize,
   inputSubmittingDisabled,
   documentInputs,
-  selectedDocumentInputId,
+  selectedDocumentInputId = null,
   documentRevisions,
   showUsers,
   onViewClick,
@@ -242,10 +242,6 @@ DocumentInputsPanel.propTypes = {
   showUsers: PropTypes.bool.isRequired,
   onViewClick: PropTypes.func.isRequired,
   onDeleteClick: PropTypes.func.isRequired
-};
-
-DocumentInputsPanel.defaultProps = {
-  selectedDocumentInputId: null
 };
 
 export default DocumentInputsPanel;

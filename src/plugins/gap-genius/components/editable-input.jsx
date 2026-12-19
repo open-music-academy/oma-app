@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect } from 'react';
 import { EditOutlined, CheckOutlined } from '@ant-design/icons';
 
-function EditableInput({ line, footnotes, onSave }) {
+function EditableInput({ line = null, footnotes = false, onSave = null }) {
   const { t } = useTranslation('musikisum/educandu-plugin-gap-genius');
 
   const [editing, setEditing] = useState(false);
@@ -55,12 +55,6 @@ EditableInput.propTypes = {
   line: PropTypes.string,
   footnotes: PropTypes.bool,
   onSave: PropTypes.func
-};
-
-EditableInput.defaultProps = {
-  line: null,
-  footnotes: false,
-  onSave: null
 };
 
 export default EditableInput;

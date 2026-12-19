@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import React, { useEffect, useState } from 'react';
 import NumberAndUnitInput from './number-and-unit-input.jsx';
+import { noop } from '../utils/noop.ts';
 
 const units = [
   { name: 'B', factor: 1 },
@@ -30,7 +31,7 @@ function getByteValue(valueInUnit, unit) {
 
 const unitOptions = units.map(unit => ({ value: unit.name, label: unit.name }));
 
-function ByteInput({ value, onChange }) {
+function ByteInput({ value = 0, onChange = noop }) {
   const [lastValue, setLastValue] = useState(value);
   const [lastUnit, setLastUnit] = useState(findOptimalUnitForValue(lastValue));
   const [lastValueInUnit, setLastValueInUnit] = useState(getValueInUnit(lastValue, lastUnit));
@@ -66,11 +67,6 @@ function ByteInput({ value, onChange }) {
 ByteInput.propTypes = {
   onChange: PropTypes.func,
   value: PropTypes.number
-};
-
-ByteInput.defaultProps = {
-  onChange: () => {},
-  value: 0
 };
 
 export default ByteInput;

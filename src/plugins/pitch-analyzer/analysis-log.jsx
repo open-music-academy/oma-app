@@ -116,7 +116,7 @@ AnalysisLogItem.propTypes = {
   onDelete: PropTypes.func.isRequired
 };
 
-export default function AnalysisLog({ pcSetData, abcNotes, onSelect, chordLabel, chordValue }) {
+export default function AnalysisLog({ pcSetData = null, abcNotes, onSelect, chordLabel = null, chordValue = null }) {
   const { t } = useTranslation('musikisum/educandu-plugin-pitch-analyzer');
   const importFileRef = useRef(null);
   const [measure, setMeasure] = useState('');
@@ -295,10 +295,4 @@ AnalysisLog.propTypes = {
   onSelect: PropTypes.func.isRequired,
   chordLabel: PropTypes.string,
   chordValue: PropTypes.string
-};
-
-AnalysisLog.defaultProps = {
-  pcSetData: null,
-  chordLabel: null,
-  chordValue: null
 };

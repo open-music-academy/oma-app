@@ -12,6 +12,7 @@ import FilesListViewer from '../shared/files-list-viewer.jsx';
 import { FILES_VIEWER_DISPLAY } from '../../../domain/constants.js';
 import { roomMediaItemShape } from '../../../ui/default-prop-types.js';
 import { CloudUploadOutlined, TableOutlined, UnorderedListOutlined } from '@ant-design/icons';
+import { noop } from '../../../utils/noop.ts';
 
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
@@ -19,19 +20,19 @@ const ReactDropzone = reactDropzoneNs.default || reactDropzoneNs;
 
 function RoomMediaFilesViewer({
   files,
-  apiRef,
+  apiRef = null,
   isLoading,
   canDelete,
-  filterText,
-  customFilter,
-  highlightedFile,
+  filterText = null,
+  customFilter = null,
+  highlightedFile = null,
   filesViewerDisplay,
   onFileClick,
   onFilesDropped,
   onFileDoubleClick,
   onDeleteFileClick,
   onPreviewFileClick,
-  onFilterTextChange,
+  onFilterTextChange = noop,
   onFilesViewerDisplayChange
 }) {
   const dropzoneRef = useRef(null);
@@ -151,14 +152,6 @@ RoomMediaFilesViewer.propTypes = {
   onPreviewFileClick: PropTypes.func.isRequired,
   onFilterTextChange: PropTypes.func,
   onFilesViewerDisplayChange: PropTypes.func.isRequired
-};
-
-RoomMediaFilesViewer.defaultProps = {
-  apiRef: null,
-  filterText: null,
-  customFilter: null,
-  highlightedFile: null,
-  onFilterTextChange: () => {}
 };
 
 export default RoomMediaFilesViewer;

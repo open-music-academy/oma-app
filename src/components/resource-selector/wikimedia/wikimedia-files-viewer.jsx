@@ -13,10 +13,10 @@ import ActionButton, { ActionButtonGroup, ACTION_BUTTON_INTENT } from '../../act
 
 function WikimediaFilesViewer({
   files,
-  isLoading,
-  searchTerm,
+  isLoading = false,
+  searchTerm = null,
   canLoadMore,
-  selectedFileUrl,
+  selectedFileUrl = null,
   onLoadMore,
   onFileClick,
   onFileDoubleClick,
@@ -146,12 +146,6 @@ WikimediaFilesViewer.propTypes = {
   onOpenWikimediaPageClick: PropTypes.func.isRequired,
   onPreviewFileClick: PropTypes.func.isRequired,
   selectedFileUrl: PropTypes.string
-};
-
-WikimediaFilesViewer.defaultProps = {
-  isLoading: false,
-  searchTerm: null,
-  selectedFileUrl: null
 };
 
 export default memo(WikimediaFilesViewer);

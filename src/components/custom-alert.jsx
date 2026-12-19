@@ -6,6 +6,7 @@ import AlertIcon from './icons/general/alert-icon.jsx';
 import WarningIcon from './icons/general/warning-icon.jsx';
 import InformationIcon from './icons/general/information-icon.jsx';
 import ConfirmationIcon from './icons/general/confirmation-icon.jsx';
+import { noop } from '../utils/noop.ts';
 
 export const ALERT_TYPE = {
   success: 'success',
@@ -35,7 +36,16 @@ const renderIcon = type => {
   return <Icon className="CustomAlert-icon" />;
 };
 
-function CustomAlert({ className, message, description, type, closable, banner, onClose, afterClose }) {
+function CustomAlert({
+  className = null,
+  message,
+  description = null,
+  type = ALERT_TYPE.info,
+  closable = false,
+  banner = false,
+  onClose = noop,
+  afterClose = noop
+}) {
   const classes = classNames(
     'CustomAlert',
     `CustomAlert--${type}`,
@@ -67,16 +77,6 @@ CustomAlert.propTypes = {
   message: PropTypes.node.isRequired,
   onClose: PropTypes.func,
   type: PropTypes.oneOf(Object.values(ALERT_TYPE))
-};
-
-CustomAlert.defaultProps = {
-  afterClose: () => {},
-  banner: false,
-  className: null,
-  closable: false,
-  description: null,
-  onClose: () => {},
-  type: ALERT_TYPE.info
 };
 
 export default CustomAlert;

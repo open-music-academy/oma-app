@@ -13,13 +13,14 @@ import {
   mapSearchResourceTypeToWikimediaApiFileTypes,
   processWikimediaResponse
 } from '../../../utils/wikimedia-utils.js';
+import { noop } from '../../../utils/noop.ts';
 
 const SCREEN = {
   search: 'search',
   preview: 'preview'
 };
 
-function WikimediaScreens({ initialUrl, onSelect, onCancel }) {
+function WikimediaScreens({ initialUrl = null, onSelect = noop, onCancel = noop }) {
   const wikimediaApiClient = useService(WikimediaApiClient);
 
   const isMounted = useIsMounted();
@@ -180,12 +181,6 @@ WikimediaScreens.propTypes = {
   initialUrl: PropTypes.string,
   onCancel: PropTypes.func,
   onSelect: PropTypes.func
-};
-
-WikimediaScreens.defaultProps = {
-  initialUrl: null,
-  onCancel: () => {},
-  onSelect: () => {}
 };
 
 export default WikimediaScreens;

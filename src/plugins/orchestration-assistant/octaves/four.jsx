@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import Markdown from '../../../components/markdown.jsx';
 
-export default function Four({ toneName }) {
+export default function Four({ toneName = '' }) {
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
 
   const de = `***Das ${toneName[0]}'''' liegt in der viergestrichenen Oktave (${toneName[0]}⁴).***
@@ -45,8 +45,4 @@ For the orchestral sound, the 7th octave is not characteristic apart from these 
 
 Four.propTypes = {
   toneName: PropTypes.string
-};
-
-Four.defaultProps = {
-  toneName: ''
 };

@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { Button, Modal } from 'antd';
 import { useTranslation } from 'react-i18next';
 
-function DeleteCustomInstrumentButton({ instrument, deleteCustomInstrument }) {
+function DeleteCustomInstrumentButton({ instrument = null, deleteCustomInstrument = null }) {
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
 
   const [open, setOpen] = useState(false);
@@ -53,9 +53,4 @@ export default DeleteCustomInstrumentButton;
 DeleteCustomInstrumentButton.propTypes = {
   instrument: PropTypes.object,
   deleteCustomInstrument: PropTypes.func
-};
-
-DeleteCustomInstrumentButton.defaultProps = {
-  instrument: null,
-  deleteCustomInstrument: null
 };

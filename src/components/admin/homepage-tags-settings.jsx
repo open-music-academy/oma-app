@@ -9,7 +9,9 @@ import DocumentApiClient from '../../api-clients/document-api-client.js';
 
 const logger = new Logger(import.meta.url);
 
-function HomepageTagsSettings({ tags, onChange }) {
+const DEFAULT_HOMEPAGE_TAGS_SETTINGS_TAGS = [];
+
+function HomepageTagsSettings({ tags = DEFAULT_HOMEPAGE_TAGS_SETTINGS_TAGS, onChange }) {
   const { t } = useTranslation('homepageTagsSettings');
 
   const documentApiClient = useService(DocumentApiClient);
@@ -37,10 +39,6 @@ function HomepageTagsSettings({ tags, onChange }) {
 HomepageTagsSettings.propTypes = {
   tags: PropTypes.arrayOf(PropTypes.string),
   onChange: PropTypes.func.isRequired
-};
-
-HomepageTagsSettings.defaultProps = {
-  tags: []
 };
 
 export default memo(HomepageTagsSettings);

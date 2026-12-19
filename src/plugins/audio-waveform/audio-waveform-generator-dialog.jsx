@@ -25,12 +25,13 @@ import {
   DEFAULT_WAVEFORM_BASELINE_COLOR,
   DEFAULT_WAVEFORM_PEN_COLOR
 } from './constants.js';
+import { noop } from '../../utils/noop.ts';
 
 const ReactDropzone = reactDropzoneNs.default || reactDropzoneNs;
 
 const logger = new Logger(import.meta.url);
 
-function AudioWaveformGeneratorDialog({ isOpen, onSelect, onCancel }) {
+function AudioWaveformGeneratorDialog({ isOpen = false, onSelect = noop, onCancel = noop }) {
   const dropzoneRef = useRef();
   const [metadataForm] = Form.useForm();
   const { t } = useTranslation('audioWaveform');
@@ -286,12 +287,6 @@ AudioWaveformGeneratorDialog.propTypes = {
   isOpen: PropTypes.bool,
   onCancel: PropTypes.func,
   onSelect: PropTypes.func
-};
-
-AudioWaveformGeneratorDialog.defaultProps = {
-  isOpen: false,
-  onCancel: () => {},
-  onSelect: () => {}
 };
 
 export default AudioWaveformGeneratorDialog;

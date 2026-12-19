@@ -12,6 +12,7 @@ import ResourcePreviewScreen from '../shared/resource-preview-screen.jsx';
 import { confirmMediaFileHardDelete } from '../../confirmation-dialogs.jsx';
 import React, { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { useRoomMediaContext, useSetRoomMediaContext } from '../../room-media-context.jsx';
+import { noop } from '../../../utils/noop.ts';
 
 const SCREEN = {
   default: 'default',
@@ -20,7 +21,7 @@ const SCREEN = {
   preview: 'preview'
 };
 
-function RoomMediaScreens({ initialUrl, onSelect, onCancel }) {
+function RoomMediaScreens({ initialUrl = null, onSelect = noop, onCancel = noop }) {
   const { t } = useTranslation('');
   const roomMediaContext = useRoomMediaContext(null);
   const setRoomMediaContext = useSetRoomMediaContext();
@@ -240,12 +241,6 @@ RoomMediaScreens.propTypes = {
   initialUrl: PropTypes.string,
   onCancel: PropTypes.func,
   onSelect: PropTypes.func
-};
-
-RoomMediaScreens.defaultProps = {
-  initialUrl: null,
-  onCancel: () => {},
-  onSelect: () => {}
 };
 
 export default RoomMediaScreens;

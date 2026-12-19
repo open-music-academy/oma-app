@@ -5,7 +5,9 @@ import LanguageIcon from '../localization/language-icon.jsx';
 import SettingsDocumentsTable from './settings-documents-table.jsx';
 import { settingsDocumentShape } from '../../ui/default-prop-types.js';
 
-function FooterLinksSettings({ footerLinks, onChange }) {
+const DEFAULT_FOOTER_LINKS_SETTINGS_FOOTER_LINKS = {};
+
+function FooterLinksSettings({ footerLinks = DEFAULT_FOOTER_LINKS_SETTINGS_FOOTER_LINKS, onChange }) {
   const { supportedUiLanguages } = useLocale();
 
   const handleChange = (lang, items) => {
@@ -37,10 +39,6 @@ function FooterLinksSettings({ footerLinks, onChange }) {
 FooterLinksSettings.propTypes = {
   footerLinks: PropTypes.objectOf(PropTypes.arrayOf(settingsDocumentShape)),
   onChange: PropTypes.func.isRequired
-};
-
-FooterLinksSettings.defaultProps = {
-  footerLinks: {}
 };
 
 export default memo(FooterLinksSettings);

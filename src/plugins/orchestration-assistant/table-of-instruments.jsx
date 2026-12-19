@@ -5,7 +5,9 @@ import React, { useState, useRef } from 'react';
 import OrchestrationUtilities from './orchestration-utilities.jsx';
 import InstrumentTemplate from './components/instrument-template.jsx';
 
-export default function TableOfInstruments({ from, to, selection }) {
+const DEFAULT_TABLE_OF_INSTRUMENTS_SELECTION = [];
+
+export default function TableOfInstruments({ from = 1, to = 50, selection = DEFAULT_TABLE_OF_INSTRUMENTS_SELECTION }) {
   const noteArr = notesFactory(from, to);
 
   const columnCount = noteArr.length + 1; // +1 for clef column
@@ -108,10 +110,4 @@ TableOfInstruments.propTypes = {
   from: PropTypes.number,
   to: PropTypes.number,
   selection: PropTypes.array
-};
-
-TableOfInstruments.defaultProps = {
-  from: 1,
-  to: 50,
-  selection: []
 };

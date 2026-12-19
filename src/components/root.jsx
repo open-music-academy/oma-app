@@ -18,7 +18,7 @@ function Root({
   user,
   notificationsCount,
   container,
-  initialState,
+  initialState = null,
   theme,
   settings,
   uiLanguage,
@@ -60,10 +60,6 @@ Root.propTypes = {
   initialState: PropTypes.any,
   theme: PropTypes.any.isRequired,
   uiLanguage: PropTypes.string.isRequired
-};
-
-Root.defaultProps = {
-  initialState: null
 };
 
 export default Root;

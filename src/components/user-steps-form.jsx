@@ -12,6 +12,7 @@ import { handleApiError } from './../ui/error-helper.js';
 import { Form, Button, Input, Steps, Result } from 'antd';
 import { memoAndTransformProps } from '../ui/react-helper.jsx';
 import { LoadingOutlined, SmileOutlined, SolutionOutlined, UserOutlined } from '@ant-design/icons';
+import { noop } from '../utils/noop.ts';
 
 const logger = new Logger(import.meta.url);
 
@@ -63,11 +64,11 @@ function UserStepsForm({
   enterDataForm,
   enterDataFormContent,
   enterDataFormButtonText,
-  verificationMessageDisclaimer,
+  verificationMessageDisclaimer = null,
   codeExpirationInMinutes,
   completedMessageTitle,
   completedMessageSubtitle,
-  onEnterDataStart,
+  onEnterDataStart = noop,
   onEnterDataFinish,
   onEnterCodeFinish
 }) {
@@ -260,11 +261,6 @@ UserStepsForm.propTypes = {
   onEnterDataStart: PropTypes.func,
   onEnterDataFinish: PropTypes.func.isRequired,
   onEnterCodeFinish: PropTypes.func.isRequired
-};
-
-UserStepsForm.defaultProps = {
-  verificationMessageDisclaimer: null,
-  onEnterDataStart: () => {}
 };
 
 export default memoAndTransformProps(UserStepsForm, ({ onEnterDataStart, ...rest }) => ({

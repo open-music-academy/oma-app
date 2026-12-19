@@ -27,7 +27,7 @@ const CHART_TYPE_OPTIONS = [
   { value: CHART_TYPE.polarArea, labelKey: 'chartTypePolarArea' }
 ];
 
-export default function ChartModeEditor({ content, onContentChanged }) {
+export default function ChartModeEditor({ content = null, onContentChanged = null }) {
   const { t } = useTranslation('musikisum/educandu-plugin-charts');
   const [uploadResult, setUploadResult] = useState(null);
 
@@ -194,8 +194,4 @@ const { content: contentPropType, onContentChanged: onContentChangedPropType } =
 ChartModeEditor.propTypes = {
   content: contentPropType,
   onContentChanged: onContentChangedPropType
-};
-ChartModeEditor.defaultProps = {
-  content: null,
-  onContentChanged: null
 };

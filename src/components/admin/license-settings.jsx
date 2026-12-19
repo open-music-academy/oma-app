@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { settingsLicenseShape } from '../../ui/default-prop-types.js';
 import { ADMIN_PAGE_FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 
-function LicenseSettings({ license, onChange }) {
+function LicenseSettings({ license = null, onChange }) {
   const { t } = useTranslation();
 
   const name = license?.name || '';
@@ -34,10 +34,6 @@ function LicenseSettings({ license, onChange }) {
 LicenseSettings.propTypes = {
   license: settingsLicenseShape,
   onChange: PropTypes.func.isRequired
-};
-
-LicenseSettings.defaultProps = {
-  license: null
 };
 
 export default memo(LicenseSettings);

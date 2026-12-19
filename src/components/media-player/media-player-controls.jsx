@@ -21,6 +21,7 @@ import {
   RepeatOffIcon,
   SpinIcon
 } from '../icons/icons.jsx';
+import { noop } from '../../utils/noop.ts';
 
 export const MEDIA_PLAYER_CONTROLS_STATE = {
   paused: 'paused',
@@ -31,28 +32,28 @@ export const MEDIA_PLAYER_CONTROLS_STATE = {
 };
 
 function MediaPlayerControls({
-  allowDownload,
-  allowFullscreen,
-  allowLoop,
-  allowPlaybackRate,
-  allowMediaInfo,
-  durationInMilliseconds,
-  millisecondsLength,
-  playedMilliseconds,
-  screenMode,
-  state,
-  volume,
-  loopMedia,
-  isFullscreen,
-  playbackRate,
-  onShowMediaInfoClick,
-  onDownloadClick,
-  onPauseClick,
-  onPlaybackRateChange,
-  onLoopMediaChange,
-  onFullscreenChange,
-  onPlayClick,
-  onVolumeChange
+  allowDownload = false,
+  allowFullscreen = false,
+  allowLoop = false,
+  allowPlaybackRate = false,
+  allowMediaInfo = false,
+  durationInMilliseconds = 0,
+  millisecondsLength = 0,
+  playedMilliseconds = 0,
+  screenMode = MEDIA_SCREEN_MODE.none,
+  state = MEDIA_PLAYER_CONTROLS_STATE.paused,
+  volume = 1,
+  loopMedia = false,
+  isFullscreen = false,
+  playbackRate = DEFAULT_MEDIA_PLAYBACK_RATE,
+  onShowMediaInfoClick = noop,
+  onDownloadClick = noop,
+  onPauseClick = noop,
+  onPlaybackRateChange = noop,
+  onLoopMediaChange = noop,
+  onFullscreenChange = noop,
+  onPlayClick = noop,
+  onVolumeChange = noop
 }) {
   const isIOS = useIsIOS();
   const componentInstanceId = useId();
@@ -217,31 +218,6 @@ MediaPlayerControls.propTypes = {
   onPlaybackRateChange: PropTypes.func,
   onLoopMediaChange: PropTypes.func,
   onVolumeChange: PropTypes.func
-};
-
-MediaPlayerControls.defaultProps = {
-  allowDownload: false,
-  allowFullscreen: false,
-  allowLoop: false,
-  allowPlaybackRate: false,
-  allowMediaInfo: false,
-  durationInMilliseconds: 0,
-  isFullscreen: false,
-  millisecondsLength: 0,
-  playedMilliseconds: 0,
-  screenMode: MEDIA_SCREEN_MODE.none,
-  state: MEDIA_PLAYER_CONTROLS_STATE.paused,
-  volume: 1,
-  loopMedia: false,
-  playbackRate: DEFAULT_MEDIA_PLAYBACK_RATE,
-  onShowMediaInfoClick: () => {},
-  onPauseClick: () => {},
-  onPlayClick: () => {},
-  onPlaybackRateChange: () => {},
-  onDownloadClick: () => {},
-  onFullscreenChange: () => {},
-  onLoopMediaChange: () => {},
-  onVolumeChange: () => {}
 };
 
 export default MediaPlayerControls;

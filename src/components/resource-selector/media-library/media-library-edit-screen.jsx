@@ -9,8 +9,9 @@ import ClientConfig from '../../../bootstrap/client-config.js';
 import { getAccessibleUrl } from '../../../utils/source-utils.js';
 import MediaLibraryMetadataForm from './media-library-metadata-form.jsx';
 import ResourcePreviewWithMetadata from '../shared/resource-preview-with-metadata.jsx';
+import { noop } from '../../../utils/noop.ts';
 
-function MediaLibraryEditScreen({ file, onBackClick, onCancelClick, onSaveClick }) {
+function MediaLibraryEditScreen({ file, onBackClick = noop, onCancelClick = noop, onSaveClick = noop }) {
   const [form] = Form.useForm();
   const clientConfig = useService(ClientConfig);
   const { t } = useTranslation('mediaLibraryEditScreen');
@@ -63,12 +64,6 @@ MediaLibraryEditScreen.propTypes = {
   onBackClick: PropTypes.func,
   onSaveClick: PropTypes.func,
   onCancelClick: PropTypes.func
-};
-
-MediaLibraryEditScreen.defaultProps = {
-  onBackClick: () => {},
-  onSaveClick: () => {},
-  onCancelClick: () => {}
 };
 
 export default MediaLibraryEditScreen;

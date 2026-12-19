@@ -40,9 +40,9 @@ function MediaLibrarySearchScreen({
   files,
   isHidden,
   isLoading,
-  initialUrl,
+  initialUrl = null,
   searchParams,
-  highlightedFile,
+  highlightedFile = null,
   onFilesDrop,
   onFileClick,
   onCancelClick,
@@ -300,11 +300,6 @@ MediaLibrarySearchScreen.propTypes = {
   onSearchParamsChange: PropTypes.func.isRequired,
   onSelectInitialUrlClick: PropTypes.func.isRequired,
   onSelectHighlightedFileClick: PropTypes.func.isRequired
-};
-
-MediaLibrarySearchScreen.defaultProps = {
-  highlightedFile: null,
-  initialUrl: null
 };
 
 export default MediaLibrarySearchScreen;

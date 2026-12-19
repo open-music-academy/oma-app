@@ -19,7 +19,7 @@ const FormItem = Form.Item;
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
 
-function AnnouncementSettings({ announcement, onChange }) {
+function AnnouncementSettings({ announcement = null, onChange }) {
   const { t } = useTranslation('announcementSettings');
 
   const text = announcement?.text || '';
@@ -60,10 +60,6 @@ function AnnouncementSettings({ announcement, onChange }) {
 AnnouncementSettings.propTypes = {
   announcement: announcementShape,
   onChange: PropTypes.func.isRequired
-};
-
-AnnouncementSettings.defaultProps = {
-  announcement: null
 };
 
 export default memo(AnnouncementSettings);

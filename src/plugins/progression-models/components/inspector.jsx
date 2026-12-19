@@ -8,7 +8,26 @@ import uniqueId from '../../../utils/unique-id.js';
 import cloneDeep from '../../../utils/clone-deep.js';
 import { Button, Select, InputNumber, Checkbox, Typography, Tooltip } from 'antd';
 
-function Inspector({ content, updateContent }) {
+const DEFAULT_INSPECTOR_CONTENT = {
+  transposeValue: 0,
+  tempo: 120,
+  measure: 'C|',
+  measuresPerLine: 6,
+  stretchLastLine: false,
+  showDescription: false,
+  hideUpperSystem: false,
+  hideLowerSystem: false,
+  withTies: false,
+  showExample: false,
+  example: {
+    name: '',
+    abc: ''
+  },
+  invertRhythm: false,
+  modelTemplates: []
+};
+
+function Inspector({ content = DEFAULT_INSPECTOR_CONTENT, updateContent = null }) {
   const { t } = useTranslation('musikisum/educandu-plugin-progression-models');
   const { Text } = Typography;
   const {
@@ -353,28 +372,6 @@ Inspector.propTypes = {
     modelTemplates: PropTypes.array
   }),
   updateContent: PropTypes.func
-};
-
-Inspector.defaultProps = {
-  content: {
-    transposeValue: 0,
-    tempo: 120,
-    measure: 'C|',
-    measuresPerLine: 6,
-    stretchLastLine: false,
-    showDescription: false,
-    hideUpperSystem: false,
-    hideLowerSystem: false,
-    withTies: false,
-    showExample: false,
-    example: {
-      name: '',
-      abc: ''
-    },
-    invertRhythm: false,
-    modelTemplates: []
-  },
-  updateContent: null
 };
 
 export default Inspector;

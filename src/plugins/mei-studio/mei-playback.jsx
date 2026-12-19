@@ -21,7 +21,13 @@ const DOWNLOAD_FILE_NAME = 'wiedergabe.wav';
 
 const registerUrlForDisposal = url => url && setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-function MeiPlayback({ noteEvents, voiceVolumes }) {
+const DEFAULT_MEI_PLAYBACK_NOTE_EVENTS = [];
+const DEFAULT_MEI_PLAYBACK_VOICE_VOLUMES = {};
+
+function MeiPlayback({
+  noteEvents = DEFAULT_MEI_PLAYBACK_NOTE_EVENTS,
+  voiceVolumes = DEFAULT_MEI_PLAYBACK_VOICE_VOLUMES
+}) {
   const { t } = useTranslation('musikisum/educandu-plugin-mei-studio');
   const isMounted = useIsMounted();
   const mediaPlayerRef = useRef(null);
@@ -178,11 +184,6 @@ MeiPlayback.propTypes = {
     })
   ),
   voiceVolumes: PropTypes.objectOf(PropTypes.number)
-};
-
-MeiPlayback.defaultProps = {
-  noteEvents: [],
-  voiceVolumes: {}
 };
 
 export default MeiPlayback;

@@ -3,7 +3,13 @@ import PropTypes from 'prop-types';
 import { Checkbox, InputNumber } from 'antd';
 import { useTranslation } from 'react-i18next';
 
-function ModelProperties({ index, modelTemplates, updateContent }) {
+const DEFAULT_MODEL_PROPERTIES_MODEL_TEMPLATES = [];
+
+function ModelProperties({
+  index = null,
+  modelTemplates = DEFAULT_MODEL_PROPERTIES_MODEL_TEMPLATES,
+  updateContent = null
+}) {
   const { t } = useTranslation('musikisum/educandu-plugin-progression-models');
   const modelTemplate = modelTemplates[index];
   const addProps = modelTemplate.addProps;
@@ -66,12 +72,6 @@ ModelProperties.propTypes = {
   index: PropTypes.number,
   modelTemplates: PropTypes.array,
   updateContent: PropTypes.func
-};
-
-ModelProperties.defaultProps = {
-  index: null,
-  modelTemplates: [],
-  updateContent: null
 };
 
 export default ModelProperties;

@@ -22,13 +22,14 @@ import RoomMediaUploadModal from '../resource-selector/room-media/room-media-upl
 import RoomMediaFilesViewer from '../resource-selector/room-media/room-media-files-viewer.jsx';
 import RoomMediaPreviewModal from '../resource-selector/room-media/room-media-preview-modal.jsx';
 import { FILES_VIEWER_DISPLAY, STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../domain/constants.js';
+import { noop } from '../../utils/noop.ts';
 
 const logger = new Logger(import.meta.url);
 
 const createUploadModalProps = ({ isOpen = false, files = [] }) => ({ isOpen, files });
 const createPreviewModalProps = ({ isOpen = false, file = null }) => ({ isOpen, file });
 
-function StorageTab({ allRoomMediaOverview, loading, onAllRoomMediaOverviewChange }) {
+function StorageTab({ allRoomMediaOverview = null, loading = false, onAllRoomMediaOverviewChange = noop }) {
   const { t } = useTranslation('storageTab');
 
   const { uiLocale } = useLocale();
@@ -247,12 +248,6 @@ StorageTab.propTypes = {
   loading: PropTypes.bool,
   allRoomMediaOverview: allRoomMediaOverviewShape,
   onAllRoomMediaOverviewChange: PropTypes.func
-};
-
-StorageTab.defaultProps = {
-  loading: false,
-  allRoomMediaOverview: null,
-  onAllRoomMediaOverviewChange: () => {}
 };
 
 export default StorageTab;

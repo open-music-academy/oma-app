@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import Markdown from '../../../components/markdown.jsx';
 
-export default function One({ toneName }) {
+export default function One({ toneName = '' }) {
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
 
   const de = `***Das ${toneName[0]}' liegt in der eingestrichenen Oktave (${toneName[0]}¹).***
@@ -100,8 +100,4 @@ For the following instruments, notes in the one-line octave are either unplayabl
 
 One.propTypes = {
   toneName: PropTypes.string
-};
-
-One.defaultProps = {
-  toneName: ''
 };

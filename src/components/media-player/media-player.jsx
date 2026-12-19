@@ -20,6 +20,7 @@ import {
   DEFAULT_MEDIA_PLAYBACK_RATE,
   SOURCE_TYPE
 } from '../../domain/constants.js';
+import { noop } from '../../utils/noop.ts';
 
 const getCurrentPositionInfo = (parts, durationInMilliseconds, playedMilliseconds) => {
   const info = { currentPartIndex: -1, isPartEndReached: false };
@@ -49,46 +50,52 @@ const getCurrentPositionInfo = (parts, durationInMilliseconds, playedMillisecond
   return info;
 };
 
+const DEFAULT_MEDIA_PLAYER_MEDIA_PLAYER_REF = {
+  current: null
+};
+const DEFAULT_MEDIA_PLAYER_PARTS = [];
+const DEFAULT_MEDIA_PLAYER_PLAYBACK_RANGE = [0, 1];
+
 function MediaPlayer({
-  allowDownload,
-  allowFullscreen,
-  allowLoop,
-  allowPartClick,
-  allowMediaInfo,
-  allowPlaybackRate,
-  aspectRatio,
-  clickToPlay,
-  customScreenOverlay,
-  customUnderControlsContent,
-  customUnderScreenContent,
-  downloadFileName,
-  initialVolume,
-  mediaPlayerRef,
-  millisecondsLength,
-  parts,
-  playbackRange,
-  playbackRate,
-  posterImageUrl,
-  preload,
-  renderControls,
-  renderProgressBar,
-  screenMode,
-  screenWidth,
+  allowDownload = false,
+  allowFullscreen = false,
+  allowLoop = false,
+  allowPartClick = false,
+  allowMediaInfo = false,
+  allowPlaybackRate = false,
+  aspectRatio = MEDIA_ASPECT_RATIO.sixteenToNine,
+  clickToPlay = true,
+  customScreenOverlay = null,
+  customUnderControlsContent = null,
+  customUnderScreenContent = null,
+  downloadFileName = null,
+  initialVolume = 1,
+  mediaPlayerRef = DEFAULT_MEDIA_PLAYER_MEDIA_PLAYER_REF,
+  millisecondsLength = 0,
+  parts = DEFAULT_MEDIA_PLAYER_PARTS,
+  playbackRange = DEFAULT_MEDIA_PLAYER_PLAYBACK_RANGE,
+  playbackRate = null,
+  posterImageUrl = null,
+  preload = false,
+  renderControls = null,
+  renderProgressBar = null,
+  screenMode = MEDIA_SCREEN_MODE.video,
+  screenWidth = 100,
   sourceUrl,
-  volume,
-  onDuration,
-  onEnded,
-  onEnterFullscreen,
-  onExitFullscreen,
-  onPartEndReached,
-  onPause,
-  onPlay,
-  onPlayingPartIndexChange,
-  onProgress,
-  onReady,
-  onSeek,
-  onSeekEnd,
-  onSeekStart
+  volume = null,
+  onDuration = noop,
+  onEnded = noop,
+  onEnterFullscreen = noop,
+  onExitFullscreen = noop,
+  onPartEndReached = noop,
+  onPause = noop,
+  onPlay = noop,
+  onPlayingPartIndexChange = noop,
+  onProgress = noop,
+  onReady = noop,
+  onSeek = noop,
+  onSeekEnd = noop,
+  onSeekStart = noop
 }) {
   const playerRef = useRef();
   const mediaPlayerInstanceId = useId();
@@ -414,49 +421,6 @@ MediaPlayer.propTypes = {
   onSeek: PropTypes.func,
   onSeekEnd: PropTypes.func,
   onSeekStart: PropTypes.func
-};
-
-MediaPlayer.defaultProps = {
-  allowDownload: false,
-  allowFullscreen: false,
-  allowLoop: false,
-  allowPartClick: false,
-  allowMediaInfo: false,
-  allowPlaybackRate: false,
-  aspectRatio: MEDIA_ASPECT_RATIO.sixteenToNine,
-  clickToPlay: true,
-  customScreenOverlay: null,
-  customUnderControlsContent: null,
-  customUnderScreenContent: null,
-  downloadFileName: null,
-  initialVolume: 1,
-  millisecondsLength: 0,
-  mediaPlayerRef: {
-    current: null
-  },
-  parts: [],
-  playbackRange: [0, 1],
-  playbackRate: null,
-  posterImageUrl: null,
-  preload: false,
-  renderControls: null,
-  renderProgressBar: null,
-  screenMode: MEDIA_SCREEN_MODE.video,
-  screenWidth: 100,
-  volume: null,
-  onDuration: () => {},
-  onEnded: () => {},
-  onEnterFullscreen: () => {},
-  onExitFullscreen: () => {},
-  onPartEndReached: () => {},
-  onPause: () => {},
-  onPlay: () => {},
-  onPlayingPartIndexChange: () => {},
-  onProgress: () => {},
-  onReady: () => {},
-  onSeek: () => {},
-  onSeekEnd: () => {},
-  onSeekStart: () => {}
 };
 
 export default remountOnPropChanges(MediaPlayer, ({ sourceUrl, playbackRange = [0, 1], aspectRatio }) => {

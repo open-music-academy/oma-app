@@ -17,7 +17,7 @@ export function useDialogs() {
   return useContext(DialogContext);
 }
 
-export function DialogProvider({ children }) {
+export function DialogProvider({ children = null }) {
   const { t } = useTranslation();
   const [modal, contextHolder] = Modal.useModal();
   const value = useMemo(() => createDialogsContextValue(modal, t), [modal, t]);
@@ -32,8 +32,4 @@ export function DialogProvider({ children }) {
 
 DialogProvider.propTypes = {
   children: PropTypes.node
-};
-
-DialogProvider.defaultProps = {
-  children: null
 };

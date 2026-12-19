@@ -2,16 +2,19 @@ import { Input } from 'antd';
 import PropTypes from 'prop-types';
 import { useDebouncedCallback } from '../ui/hooks.js';
 import React, { useEffect, useRef, useState } from 'react';
+import { noop } from '../utils/noop.ts';
+
+const DEFAULT_DEBOUNCED_INPUT_API_REF = { current: null };
 
 function DebouncedInput({
-  apiRef,
-  timeLimit,
-  elementType: Component,
-  value,
-  onChange,
-  onBlur,
-  onSearch,
-  onPressEnter,
+  apiRef = DEFAULT_DEBOUNCED_INPUT_API_REF,
+  timeLimit = 250,
+  elementType: Component = Input,
+  value = '',
+  onChange = noop,
+  onBlur = null,
+  onSearch = null,
+  onPressEnter = null,
   ...props
 }) {
   const actualValueRef = useRef(null);
@@ -70,17 +73,6 @@ DebouncedInput.propTypes = {
   onSearch: PropTypes.func,
   timeLimit: PropTypes.number,
   value: PropTypes.string
-};
-
-DebouncedInput.defaultProps = {
-  apiRef: { current: null },
-  elementType: Input,
-  onChange: () => {},
-  onBlur: null,
-  onPressEnter: null,
-  onSearch: null,
-  timeLimit: 250,
-  value: ''
 };
 
 export default DebouncedInput;

@@ -7,7 +7,9 @@ const FormItem = Form.Item;
 
 const normalizeEmail = value => value?.toLowerCase();
 
-function EmailFormItem({ name, email, emailsInUse, ...formItemProps }) {
+const DEFAULT_EMAIL_FORM_ITEM_EMAILS_IN_USE = [];
+
+function EmailFormItem({ name, email = '', emailsInUse = DEFAULT_EMAIL_FORM_ITEM_EMAILS_IN_USE, ...formItemProps }) {
   const { t } = useTranslation('emailFormItem');
 
   const handleOnChange = event => {
@@ -56,11 +58,6 @@ EmailFormItem.propTypes = {
   email: PropTypes.string,
   emailsInUse: PropTypes.array,
   name: PropTypes.string.isRequired
-};
-
-EmailFormItem.defaultProps = {
-  email: '',
-  emailsInUse: []
 };
 
 export default EmailFormItem;

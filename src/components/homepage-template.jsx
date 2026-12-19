@@ -12,7 +12,7 @@ import HomepageDocumentCards from './homepage/homepage-document-cards.jsx';
 import HomepageOerPresentation from './homepage/homepage-oer-presentation.jsx';
 import HomepageProjectPresentation from './homepage/homepage-project-presentation.jsx';
 
-function HomepageTemplate({ children }) {
+function HomepageTemplate({ children = null }) {
   const headerRef = useRef();
   const { t } = useTranslation('oma');
 
@@ -63,10 +63,6 @@ function HomepageTemplate({ children }) {
 
 HomepageTemplate.propTypes = {
   children: PropTypes.node
-};
-
-HomepageTemplate.defaultProps = {
-  children: null
 };
 
 export default HomepageTemplate;

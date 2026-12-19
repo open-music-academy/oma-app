@@ -12,7 +12,7 @@ import ResearchIcon from '../../components/icons/music-accentuation/research-ico
 import AssignmentIcon from '../../components/icons/music-accentuation/assignment-icon.jsx';
 import StandardSolutionIcon from '../../components/icons/music-accentuation/standard-solution-icon.jsx';
 
-function MusicAccentuationIconRenderer({ icon, className }) {
+function MusicAccentuationIconRenderer({ icon, className = null }) {
   switch (icon) {
     case ICON.assignment:
       return (
@@ -82,10 +82,6 @@ function MusicAccentuationIconRenderer({ icon, className }) {
 MusicAccentuationIconRenderer.propTypes = {
   icon: PropTypes.string.isRequired,
   className: PropTypes.string
-};
-
-MusicAccentuationIconRenderer.defaultProps = {
-  className: null
 };
 
 export default MusicAccentuationIconRenderer;

@@ -13,10 +13,18 @@ import WikimediaScreens from './wikimedia/wikimedia-screens.jsx';
 import WikimediaIcon from '../icons/wikimedia/wikimedia-icon.jsx';
 import RoomMediaScreens from './room-media/room-media-screens.jsx';
 import MediaLibraryScreens from './media-library/media-library-screens.jsx';
+import { noop } from '../../utils/noop.ts';
 
 const possibleSourceTypes = [SOURCE_TYPE.mediaLibrary, SOURCE_TYPE.wikimedia, SOURCE_TYPE.roomMedia];
 
-function ResourceSelector({ allowedSourceTypes, initialUrl, onCancel, onSelect }) {
+const DEFAULT_RESOURCE_SELECTOR_ALLOWED_SOURCE_TYPES = [];
+
+function ResourceSelector({
+  allowedSourceTypes = DEFAULT_RESOURCE_SELECTOR_ALLOWED_SOURCE_TYPES,
+  initialUrl = '',
+  onCancel = noop,
+  onSelect = noop
+}) {
   const clientConfig = useService(ClientConfig);
   const roomMediaContext = useRoomMediaContext();
   const { t } = useTranslation('resourceSelector');
@@ -103,13 +111,6 @@ ResourceSelector.propTypes = {
   initialUrl: PropTypes.string,
   onCancel: PropTypes.func,
   onSelect: PropTypes.func
-};
-
-ResourceSelector.defaultProps = {
-  allowedSourceTypes: [],
-  initialUrl: '',
-  onCancel: () => {},
-  onSelect: () => {}
 };
 
 export default ResourceSelector;

@@ -10,14 +10,15 @@ import { CheckOutlined, CloseOutlined, LoadingOutlined } from '@ant-design/icons
 import ResourcePreviewWithMetadata from '../shared/resource-preview-with-metadata.jsx';
 import MediaLibraryMetadataDisplay from '../media-library/media-library-metadata-display.jsx';
 import ActionButton, { ACTION_BUTTON_INTENT, ActionButtonGroup } from '../../action-button.jsx';
+import { noop } from '../../../utils/noop.ts';
 
 function FilesUploadViewer({
   items,
-  compact,
+  compact = false,
   canEdit,
   showInvalidItems,
   previewedItemIndex,
-  onEditItemClick,
+  onEditItemClick = noop,
   onItemClick
 }) {
   const { t } = useTranslation('filesUploadViewer');
@@ -151,11 +152,6 @@ FilesUploadViewer.propTypes = {
   ).isRequired,
   onEditItemClick: PropTypes.func,
   onItemClick: PropTypes.func.isRequired
-};
-
-FilesUploadViewer.defaultProps = {
-  compact: false,
-  onEditItemClick: () => {}
 };
 
 export default FilesUploadViewer;

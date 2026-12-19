@@ -8,6 +8,7 @@ import { QuestionOutlined } from '@ant-design/icons';
 import { PLUGIN_GROUP } from '../domain/constants.js';
 import PluginRegistry from '../plugins/plugin-registry.js';
 import PasteFromClipboardIcon from './icons/general/paste-from-clipboard-icon.jsx';
+import { noop } from '../utils/noop.ts';
 
 function isPluginInGroup(plugin, groupKey) {
   const pluginGroups = plugin.info?.getGroups?.() || [PLUGIN_GROUP.other];
@@ -23,7 +24,7 @@ function groupPlugins(plugins) {
     .filter(group => !!group.plugins.length);
 }
 
-function PluginSelectorDialog({ isOpen, onSelect, onCancel, onPasteFromClipboard }) {
+function PluginSelectorDialog({ isOpen = false, onSelect = noop, onCancel = noop, onPasteFromClipboard = noop }) {
   const { t } = useTranslation('pluginSelectorDialog');
   const pluginRegistry = useService(PluginRegistry);
 
@@ -115,13 +116,6 @@ PluginSelectorDialog.propTypes = {
   onCancel: PropTypes.func,
   onPasteFromClipboard: PropTypes.func,
   onSelect: PropTypes.func
-};
-
-PluginSelectorDialog.defaultProps = {
-  isOpen: false,
-  onCancel: () => {},
-  onPasteFromClipboard: () => {},
-  onSelect: () => {}
 };
 
 export default PluginSelectorDialog;

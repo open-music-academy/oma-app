@@ -5,7 +5,12 @@ import MarkdownInput from '../markdown-input.jsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import LanguageIcon from '../localization/language-icon.jsx';
 
-function MarkdownSettingInSupportedLanguages({ settingValue, onChange }) {
+const DEFAULT_MARKDOWN_SETTING_IN_SUPPORTED_LANGUAGES_SETTING_VALUE = {};
+
+function MarkdownSettingInSupportedLanguages({
+  settingValue = DEFAULT_MARKDOWN_SETTING_IN_SUPPORTED_LANGUAGES_SETTING_VALUE,
+  onChange
+}) {
   const { supportedUiLanguages } = useLocale();
 
   const handleSettingTextChanged = (lang, value) => {
@@ -36,10 +41,6 @@ function MarkdownSettingInSupportedLanguages({ settingValue, onChange }) {
 MarkdownSettingInSupportedLanguages.propTypes = {
   onChange: PropTypes.func.isRequired,
   settingValue: PropTypes.objectOf(PropTypes.string)
-};
-
-MarkdownSettingInSupportedLanguages.defaultProps = {
-  settingValue: {}
 };
 
 export default MarkdownSettingInSupportedLanguages;

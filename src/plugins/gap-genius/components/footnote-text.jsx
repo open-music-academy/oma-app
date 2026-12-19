@@ -3,7 +3,7 @@ import React, { useMemo } from 'react';
 import GapGeniusUtils from '../gap-genius-utils.js';
 import Markdown from '../../../components/markdown.jsx';
 
-function FootnoteText({ content }) {
+function FootnoteText({ content = null }) {
   const { width, text, footnotes } = content;
   const mark = [',', ';', '.', '!', '?'];
 
@@ -55,10 +55,6 @@ function FootnoteText({ content }) {
 
 FootnoteText.propTypes = {
   content: PropTypes.object
-};
-
-FootnoteText.defaultProps = {
-  content: null
 };
 
 export default FootnoteText;

@@ -10,23 +10,26 @@ import DeleteIcon from '../../../components/icons/general/delete-icon.jsx';
 import MoveUpIcon from '../../../components/icons/general/move-up-icon.jsx';
 import MoveDownIcon from '../../../components/icons/general/move-down-icon.jsx';
 import { confirmDeleteItem } from '../../../components/confirmation-dialogs.jsx';
+import { noop } from '../../../utils/noop.ts';
 
 const { Text } = Typography;
 
+const DEFAULT_MODEL_PANEL_EXTRA_ACTION_BUTTONS = [];
+
 function ModelPanel({
-  index,
-  dragHandleProps,
-  isDragged,
-  isOtherDragged,
-  itemsCount,
-  canDeleteLastItem,
-  extraActionButtons,
-  onMoveUp,
-  onMoveDown,
-  onDelete,
-  onExtraActionButtonClick,
-  content,
-  updateContent
+  index = 0,
+  dragHandleProps = null,
+  isDragged = false,
+  isOtherDragged = false,
+  itemsCount = 1,
+  canDeleteLastItem = false,
+  extraActionButtons = DEFAULT_MODEL_PANEL_EXTRA_ACTION_BUTTONS,
+  onMoveUp = null,
+  onMoveDown = null,
+  onDelete = null,
+  onExtraActionButtonClick = noop,
+  content = null,
+  updateContent = null
 }) {
   const { t } = useTranslation('musikisum/educandu-plugin-progression-models');
   const { modelTemplates } = content;
@@ -197,22 +200,6 @@ ModelPanel.propTypes = {
   onMoveUp: PropTypes.func,
   content: PropTypes.object,
   updateContent: PropTypes.func
-};
-
-ModelPanel.defaultProps = {
-  canDeleteLastItem: false,
-  extraActionButtons: [],
-  index: 0,
-  dragHandleProps: null,
-  isDragged: false,
-  isOtherDragged: false,
-  itemsCount: 1,
-  onDelete: null,
-  onExtraActionButtonClick: () => {},
-  onMoveDown: null,
-  onMoveUp: null,
-  content: null,
-  updateContent: null
 };
 
 export default ModelPanel;

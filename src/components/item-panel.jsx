@@ -7,21 +7,24 @@ import DeleteIcon from '../components/icons/general/delete-icon.jsx';
 import MoveUpIcon from '../components/icons/general/move-up-icon.jsx';
 import MoveDownIcon from '../components/icons/general/move-down-icon.jsx';
 import { confirmDeleteItem } from '../components/confirmation-dialogs.jsx';
+import { noop } from '../utils/noop.ts';
+
+const DEFAULT_ITEM_PANEL_EXTRA_ACTION_BUTTONS = [];
 
 function ItemPanel({
-  index,
-  header,
+  index = 0,
+  header = '',
   children,
-  dragHandleProps,
-  isDragged,
-  isOtherDragged,
-  itemsCount,
-  canDeleteLastItem,
-  extraActionButtons,
-  onMoveUp,
-  onMoveDown,
-  onDelete,
-  onExtraActionButtonClick
+  dragHandleProps = null,
+  isDragged = false,
+  isOtherDragged = false,
+  itemsCount = 1,
+  canDeleteLastItem = false,
+  extraActionButtons = DEFAULT_ITEM_PANEL_EXTRA_ACTION_BUTTONS,
+  onMoveUp = null,
+  onMoveDown = null,
+  onDelete = null,
+  onExtraActionButtonClick = noop
 }) {
   const { t } = useTranslation();
 
@@ -145,21 +148,6 @@ ItemPanel.propTypes = {
   onExtraActionButtonClick: PropTypes.func,
   onMoveDown: PropTypes.func,
   onMoveUp: PropTypes.func
-};
-
-ItemPanel.defaultProps = {
-  canDeleteLastItem: false,
-  extraActionButtons: [],
-  header: '',
-  index: 0,
-  dragHandleProps: null,
-  isDragged: false,
-  isOtherDragged: false,
-  itemsCount: 1,
-  onDelete: null,
-  onExtraActionButtonClick: () => {},
-  onMoveDown: null,
-  onMoveUp: null
 };
 
 export default ItemPanel;

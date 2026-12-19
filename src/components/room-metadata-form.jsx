@@ -7,6 +7,7 @@ import inputValidators from '../utils/input-validators.js';
 import { roomMetadataProps } from '../ui/default-prop-types.js';
 import NeverScrollingTextArea from './never-scrolling-text-area.jsx';
 import { maxRoomShortDescriptionLength } from '../domain/validation-constants.js';
+import { noop } from '../utils/noop.ts';
 
 const FormItem = Form.Item;
 
@@ -15,7 +16,7 @@ const editModeFormInputLayouts = {
   wrapperCol: { xs: { span: 12 }, sm: { span: 12 } }
 };
 
-function RoomMetadataForm({ room, editMode, formRef, onFieldsChange, onSubmit }) {
+function RoomMetadataForm({ room, editMode = false, formRef, onFieldsChange = noop, onSubmit }) {
   const { t } = useTranslation('roomMetadataForm');
 
   const nameValidationRules = [
@@ -102,11 +103,6 @@ function RoomMetadataForm({ room, editMode, formRef, onFieldsChange, onSubmit })
 const roomMetadataFormShape = {
   ...roomMetadataProps,
   _id: PropTypes.string
-};
-
-RoomMetadataForm.defaultProps = {
-  editMode: false,
-  onFieldsChange: () => {}
 };
 
 RoomMetadataForm.propTypes = {

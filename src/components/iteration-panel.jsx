@@ -7,8 +7,8 @@ import { ChevronLeftIcon, ChevronLeftPipeIcon, ChevronRightIcon } from './icons/
 function IterationPanel({
   itemCount,
   selectedItemIndex,
-  alwaysAllowPreviousClick,
-  disabled,
+  alwaysAllowPreviousClick = false,
+  disabled = false,
   onNextClick,
   onPreviousClick,
   onResetClick
@@ -44,11 +44,6 @@ IterationPanel.propTypes = {
   onPreviousClick: PropTypes.func.isRequired,
   onResetClick: PropTypes.func.isRequired,
   selectedItemIndex: PropTypes.number.isRequired
-};
-
-IterationPanel.defaultProps = {
-  alwaysAllowPreviousClick: false,
-  disabled: false
 };
 
 export default IterationPanel;

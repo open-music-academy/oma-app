@@ -4,20 +4,23 @@ import { isTouchDevice } from '../../ui/browser-helper.js';
 import { usePercentageFormat } from '../locale-context.jsx';
 import React, { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { ensureValidMediaPosition, formatMediaPosition } from '../../utils/media-utils.js';
+import { noop } from '../../utils/noop.ts';
 
 const TOOLTIP_WIDTH_IN_PX = 60;
 const MARK_TIMECODE_WIDTH_IN_PX = 40;
 
+const DEFAULT_MEDIA_PLAYER_PROGRESS_BAR_PARTS = [{ startPosition: 0 }];
+
 function MediaPlayerProgressBar({
-  allowPartClick,
-  disabled,
-  durationInMilliseconds,
-  millisecondsLength,
-  playedMilliseconds,
-  parts,
-  onSeek,
-  onSeekStart,
-  onSeekEnd
+  allowPartClick = false,
+  disabled = false,
+  durationInMilliseconds = 0,
+  millisecondsLength = 0,
+  playedMilliseconds = 0,
+  parts = DEFAULT_MEDIA_PLAYER_PROGRESS_BAR_PARTS,
+  onSeek = noop,
+  onSeekStart = noop,
+  onSeekEnd = noop
 }) {
   const progressBarRef = useRef(null);
   const isMediaLoaded = !!durationInMilliseconds;
@@ -250,18 +253,6 @@ MediaPlayerProgressBar.propTypes = {
     })
   ),
   playedMilliseconds: PropTypes.number
-};
-
-MediaPlayerProgressBar.defaultProps = {
-  allowPartClick: false,
-  disabled: false,
-  durationInMilliseconds: 0,
-  millisecondsLength: 0,
-  onSeek: () => {},
-  onSeekEnd: () => {},
-  onSeekStart: () => {},
-  parts: [{ startPosition: 0 }],
-  playedMilliseconds: 0
 };
 
 export default MediaPlayerProgressBar;

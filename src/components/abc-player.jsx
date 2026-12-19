@@ -33,7 +33,7 @@ const createDownloadFileName = renderResult => {
 
 const hasMusic = renderResult => !!renderResult?.[0].lines.length;
 
-function AbcPlayer({ renderResult, initialVolume }) {
+function AbcPlayer({ renderResult = null, initialVolume = 1 }) {
   const { t } = useTranslation();
   const isMounted = useIsMounted();
   const mediaPlayerRef = useRef(null);
@@ -141,11 +141,6 @@ function AbcPlayer({ renderResult, initialVolume }) {
 AbcPlayer.propTypes = {
   renderResult: PropTypes.arrayOf(PropTypes.object),
   initialVolume: PropTypes.number
-};
-
-AbcPlayer.defaultProps = {
-  renderResult: null,
-  initialVolume: 1
 };
 
 export default AbcPlayer;

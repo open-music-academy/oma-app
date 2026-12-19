@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import Markdown from '../../../components/markdown.jsx';
 
-export default function Five({ toneName }) {
+export default function Five({ toneName = '' }) {
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
 
   const de = `***Das ${toneName[0]}''''' liegt in der fünfgestrichenen Oktave (${toneName[0]}⁵).***
@@ -29,8 +29,4 @@ In the orchestral sound, the 8th octave is not relevant.
 
 Five.propTypes = {
   toneName: PropTypes.string
-};
-
-Five.defaultProps = {
-  toneName: ''
 };

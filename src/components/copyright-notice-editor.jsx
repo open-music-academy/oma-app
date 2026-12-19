@@ -17,7 +17,7 @@ import MediaLibraryApiClient from '../api-clients/media-library-api-client.js';
 
 const logger = new Logger(import.meta.url);
 
-function CopyrightNoticeEditor({ value, sourceUrl, debounced, onChange }) {
+function CopyrightNoticeEditor({ value = null, sourceUrl = null, debounced = false, onChange }) {
   const isMountedRef = useIsMounted();
   const handleChangeRef = useRef(null);
   const handleApiErrorRef = useRef(null);
@@ -120,12 +120,6 @@ CopyrightNoticeEditor.propTypes = {
   sourceUrl: PropTypes.string,
   debounced: PropTypes.bool,
   onChange: PropTypes.func.isRequired
-};
-
-CopyrightNoticeEditor.defaultProps = {
-  value: null,
-  sourceUrl: null,
-  debounced: false
 };
 
 export default CopyrightNoticeEditor;

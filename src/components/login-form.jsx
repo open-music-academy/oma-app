@@ -15,24 +15,27 @@ import { ERROR_CODES, HTTP_STATUS } from '../domain/constants.js';
 import { ensureFormValuesAfterHydration } from '../ui/browser-helper.js';
 import { samlIdentityProviderClientShape } from '../ui/default-prop-types.js';
 import ExternalAccountProviderDialog from './external-account-provider-dialog.jsx';
+import { noop } from '../utils/noop.ts';
 
 const logger = new Logger(import.meta.url);
 
+const DEFAULT_LOGIN_FORM_SAML_IDENTITY_PROVIDERS = [];
+
 export default function LoginForm({
-  name,
-  redirect,
-  formRef,
-  fixedEmail,
-  samlIdentityProviders,
-  connectExternalAccount,
-  showInPanel,
-  showLoginButtons,
-  showPasswordReset,
-  showRegistration,
-  onLoginStarted,
-  onLoginSucceeded,
-  onLoginFailed,
-  onLoginBlocked
+  name = 'login-form',
+  redirect = null,
+  formRef = null,
+  fixedEmail = null,
+  samlIdentityProviders = DEFAULT_LOGIN_FORM_SAML_IDENTITY_PROVIDERS,
+  connectExternalAccount = false,
+  showInPanel = false,
+  showLoginButtons = false,
+  showPasswordReset = false,
+  showRegistration = false,
+  onLoginStarted = noop,
+  onLoginSucceeded = noop,
+  onLoginFailed = noop,
+  onLoginBlocked = noop
 }) {
   const setUser = useSetUser();
   const [form] = Form.useForm();
@@ -216,21 +219,4 @@ LoginForm.propTypes = {
   onLoginStarted: PropTypes.func,
   onLoginSucceeded: PropTypes.func,
   onLoginBlocked: PropTypes.func
-};
-
-LoginForm.defaultProps = {
-  name: 'login-form',
-  redirect: null,
-  formRef: null,
-  fixedEmail: null,
-  samlIdentityProviders: [],
-  connectExternalAccount: false,
-  showInPanel: false,
-  showLoginButtons: false,
-  showPasswordReset: false,
-  showRegistration: false,
-  onLoginFailed: () => {},
-  onLoginStarted: () => {},
-  onLoginSucceeded: () => {},
-  onLoginBlocked: () => {}
 };

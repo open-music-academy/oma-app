@@ -5,7 +5,12 @@ import ModelTemplates from '../model-templates.js';
 import InputAndPreview from '../../../components/input-and-preview.jsx';
 import NeverScrollingTextArea from '../../../components/never-scrolling-text-area.jsx';
 
-function ModelExample({ selectedModel, example, updateContent }) {
+const DEFAULT_MODEL_EXAMPLE_EXAMPLE = {
+  name: '',
+  abc: ''
+};
+
+function ModelExample({ selectedModel = '', example = DEFAULT_MODEL_EXAMPLE_EXAMPLE, updateContent = null }) {
   const handleCurrentAbcCodeChanged = event => {
     const abc = event.target.value ? event.target.value : ModelTemplates.getModelTemplate(selectedModel).example.abc;
     const newExample = {
@@ -33,15 +38,6 @@ ModelExample.propTypes = {
   selectedModel: PropTypes.string,
   example: PropTypes.object,
   updateContent: PropTypes.func
-};
-
-ModelExample.defaultProps = {
-  selectedModel: '',
-  example: {
-    name: '',
-    abc: ''
-  },
-  updateContent: null
 };
 
 export default ModelExample;

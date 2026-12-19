@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import DimensionsProvider from './dimensions-provider.jsx';
 import EmptyState, { EMPTY_STATE_STATUS } from './empty-state.jsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { noop } from '../utils/noop.ts';
 
 // react-pdf is only loaded in the browser and only when a PDF is shown: pdf.js is large and cannot be
 // imported in Node
@@ -13,7 +14,7 @@ async function loadReactPdf() {
   return reactPdf;
 }
 
-function PdfDocument({ file, pageNumber, showTextOverlay, onLoadSuccess }) {
+function PdfDocument({ file = null, pageNumber = 1, showTextOverlay = false, onLoadSuccess = noop }) {
   const viewerRef = useRef();
   const isMounted = useRef(false);
   const { t } = useTranslation('pdfDocument');
@@ -164,13 +165,6 @@ PdfDocument.propTypes = {
   onLoadSuccess: PropTypes.func,
   pageNumber: PropTypes.number,
   showTextOverlay: PropTypes.bool
-};
-
-PdfDocument.defaultProps = {
-  file: null,
-  onLoadSuccess: () => {},
-  pageNumber: 1,
-  showTextOverlay: false
 };
 
 export default PdfDocument;

@@ -8,7 +8,7 @@ import ClientConfig from '../../bootstrap/client-config.js';
 import { getSourceDuration } from '../../utils/source-utils.js';
 import { formatMediaPosition } from '../../utils/media-utils.js';
 
-function MediaRangeReadonlyInput({ sourceUrl, playbackRange }) {
+function MediaRangeReadonlyInput({ sourceUrl = null, playbackRange }) {
   const clientConfig = useService(ClientConfig);
   const [sourceDuration, setSourceDuration] = useState(0);
 
@@ -40,10 +40,6 @@ function MediaRangeReadonlyInput({ sourceUrl, playbackRange }) {
 MediaRangeReadonlyInput.propTypes = {
   sourceUrl: PropTypes.string,
   playbackRange: PropTypes.arrayOf(PropTypes.number).isRequired
-};
-
-MediaRangeReadonlyInput.defaultProps = {
-  sourceUrl: null
 };
 
 export default MediaRangeReadonlyInput;

@@ -6,21 +6,24 @@ import { useTranslation } from 'react-i18next';
 import DeleteIcon from '../../components/icons/general/delete-icon.jsx';
 import MoveUpIcon from '../../components/icons/general/move-up-icon.jsx';
 import MoveDownIcon from '../../components/icons/general/move-down-icon.jsx';
+import { noop } from '../../utils/noop.ts';
+
+const DEFAULT_CUSTOM_CSVLABEL_EXTRA_ACTION_BUTTONS = [];
 
 function CustomCSVLabel({
-  index,
+  index = 0,
   children,
-  onMoveUp,
-  onDelete,
-  isDragged,
-  itemsCount,
-  onMoveDown,
+  onMoveUp = null,
+  onDelete = null,
+  isDragged = false,
+  itemsCount = 1,
+  onMoveDown = null,
   arrayLength,
-  isOtherDragged,
-  dragHandleProps,
-  canDeleteLastItem,
-  extraActionButtons,
-  onExtraActionButtonClick
+  isOtherDragged = false,
+  dragHandleProps = null,
+  canDeleteLastItem = false,
+  extraActionButtons = DEFAULT_CUSTOM_CSVLABEL_EXTRA_ACTION_BUTTONS,
+  onExtraActionButtonClick = noop
 }) {
   const { t } = useTranslation();
 
@@ -137,21 +140,6 @@ CustomCSVLabel.propTypes = {
   onExtraActionButtonClick: PropTypes.func,
   onMoveDown: PropTypes.func,
   onMoveUp: PropTypes.func
-};
-
-CustomCSVLabel.defaultProps = {
-  canDeleteLastItem: false,
-  extraActionButtons: [],
-  header: '',
-  index: 0,
-  dragHandleProps: null,
-  isDragged: false,
-  isOtherDragged: false,
-  itemsCount: 1,
-  onDelete: null,
-  onExtraActionButtonClick: () => {},
-  onMoveDown: null,
-  onMoveUp: null
 };
 
 export default CustomCSVLabel;

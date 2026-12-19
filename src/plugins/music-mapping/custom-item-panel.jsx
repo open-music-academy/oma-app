@@ -7,25 +7,30 @@ import DeleteIcon from '../../components/icons/general/delete-icon.jsx';
 import MoveUpIcon from '../../components/icons/general/move-up-icon.jsx';
 import MoveDownIcon from '../../components/icons/general/move-down-icon.jsx';
 import { confirmDeleteItem } from '../../components/confirmation-dialogs.jsx';
+import { noop } from '../../utils/noop.ts';
+
+const DEFAULT_ITEM_PANEL_EXTRA_ACTION_BUTTONS = [];
+const DEFAULT_ITEM_PANEL_ANSWER_NAMES = [];
+const DEFAULT_ITEM_PANEL_QUESTION_NAMES = [];
 
 function ItemPanel({
-  index,
-  label,
+  index = 0,
+  label = '',
   elemType,
-  answerNames,
-  questionNames,
+  answerNames = DEFAULT_ITEM_PANEL_ANSWER_NAMES,
+  questionNames = DEFAULT_ITEM_PANEL_QUESTION_NAMES,
   children,
-  dragHandleProps,
-  isDragged,
-  isOtherDragged,
-  itemsCount,
-  canDeleteLastItem,
-  defaultExpanded,
-  extraActionButtons,
-  onMoveUp,
-  onMoveDown,
-  onDelete,
-  onExtraActionButtonClick
+  dragHandleProps = null,
+  isDragged = false,
+  isOtherDragged = false,
+  itemsCount = 1,
+  canDeleteLastItem = false,
+  defaultExpanded = false,
+  extraActionButtons = DEFAULT_ITEM_PANEL_EXTRA_ACTION_BUTTONS,
+  onMoveUp = null,
+  onMoveDown = null,
+  onDelete = null,
+  onExtraActionButtonClick = noop
 }) {
   const { t } = useTranslation('benewagner/educandu-plugin-music-mapping');
 
@@ -173,24 +178,6 @@ ItemPanel.propTypes = {
   onExtraActionButtonClick: PropTypes.func,
   onMoveDown: PropTypes.func,
   onMoveUp: PropTypes.func
-};
-
-ItemPanel.defaultProps = {
-  canDeleteLastItem: false,
-  defaultExpanded: false,
-  extraActionButtons: [],
-  label: '',
-  answerNames: [],
-  questionNames: [],
-  index: 0,
-  dragHandleProps: null,
-  isDragged: false,
-  isOtherDragged: false,
-  itemsCount: 1,
-  onDelete: null,
-  onExtraActionButtonClick: () => {},
-  onMoveDown: null,
-  onMoveUp: null
 };
 
 export default ItemPanel;

@@ -21,10 +21,10 @@ function WikimediaSearchScreen({
   files,
   isHidden,
   isLoading,
-  initialUrl,
+  initialUrl = null,
   canLoadMore,
   searchParams,
-  highlightedFile,
+  highlightedFile = null,
   onLoadMore,
   onFileClick,
   onCancelClick,
@@ -138,11 +138,6 @@ WikimediaSearchScreen.propTypes = {
     searchTerm: PropTypes.string.isRequired,
     searchResourceType: PropTypes.oneOf(Object.values(MEDIA_SEARCH_RESOURCE_TYPE)).isRequired
   }).isRequired
-};
-
-WikimediaSearchScreen.defaultProps = {
-  highlightedFile: null,
-  initialUrl: null
 };
 
 export default WikimediaSearchScreen;

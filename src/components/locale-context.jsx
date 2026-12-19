@@ -58,7 +58,7 @@ const createUiLanguageAndLocale = memoizee(uiLanguage => {
   return { supportedUiLanguages, uiLanguage, uiLocale };
 });
 
-export function LocaleProvider({ value, children }) {
+export function LocaleProvider({ value, children = null }) {
   const resourceManager = useService(ResourceManager);
   const i18n = useMemo(() => createI18n(resourceManager, value), [resourceManager, value]);
   const [antdLocale, setAntdLocale] = useState(determineAntdLocale(i18n.language));
@@ -92,10 +92,6 @@ export function LocaleProvider({ value, children }) {
 LocaleProvider.propTypes = {
   children: PropTypes.node,
   value: PropTypes.string.isRequired
-};
-
-LocaleProvider.defaultProps = {
-  children: null
 };
 
 export function useLocale() {

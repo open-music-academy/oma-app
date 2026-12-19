@@ -13,21 +13,22 @@ import PreviewIcon from '../../components/icons/general/preview-icon.jsx';
 import NeverScrollingTextArea from '../../components/never-scrolling-text-area.jsx';
 import MarkdownResourceSelector from '../../components/markdown-resource-selector.jsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import { noop } from '../../utils/noop.ts';
 
 function MarkdownInput({
-  minRows,
-  disabled,
-  inline,
-  debounced,
-  renderAnchors,
-  sanitizeCdnUrls,
-  value,
-  onBlur,
-  onChange,
-  preview,
-  embeddable,
-  maxLength,
-  disableResourceSelector,
+  minRows = 3,
+  disabled = false,
+  inline = false,
+  debounced = false,
+  renderAnchors = false,
+  sanitizeCdnUrls = true,
+  value = '',
+  onBlur = noop,
+  onChange = noop,
+  preview = false,
+  embeddable = false,
+  maxLength = 0,
+  disableResourceSelector = false,
   ...rest
 }) {
   const inputContainerRef = useRef(null);
@@ -156,22 +157,6 @@ MarkdownInput.propTypes = {
   sanitizeCdnUrls: PropTypes.bool,
   value: PropTypes.string,
   disableResourceSelector: PropTypes.bool
-};
-
-MarkdownInput.defaultProps = {
-  disabled: false,
-  embeddable: false,
-  inline: false,
-  debounced: false,
-  maxLength: 0,
-  minRows: 3,
-  onBlur: () => {},
-  onChange: () => {},
-  preview: false,
-  renderAnchors: false,
-  sanitizeCdnUrls: true,
-  value: '',
-  disableResourceSelector: false
 };
 
 export default MarkdownInput;

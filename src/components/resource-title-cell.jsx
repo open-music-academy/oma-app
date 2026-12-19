@@ -9,15 +9,15 @@ import { documentRatingShape, otherUserShape } from '../ui/default-prop-types.js
 function ResourceTitleCell({
   title,
   shortDescription,
-  url,
-  documentRating,
+  url = null,
+  documentRating = null,
   createdOn,
   createdBy,
   updatedOn,
   updatedBy,
-  deletedOn,
-  deletedBy,
-  expiresOn
+  deletedOn = null,
+  deletedBy = null,
+  expiresOn = null
 }) {
   const { formatDate } = useDateFormat();
   const { t } = useTranslation('resourceTitleCell');
@@ -67,14 +67,6 @@ ResourceTitleCell.propTypes = {
   deletedOn: PropTypes.string,
   deletedBy: otherUserShape,
   expiresOn: PropTypes.string
-};
-
-ResourceTitleCell.defaultProps = {
-  url: null,
-  documentRating: null,
-  deletedOn: null,
-  deletedBy: null,
-  expiresOn: null
 };
 
 export default ResourceTitleCell;

@@ -5,11 +5,12 @@ import { useTranslation } from 'react-i18next';
 import inputValidators from '../utils/input-validators.js';
 import { EyeInvisibleOutlined, EyeOutlined } from '@ant-design/icons';
 import { minUserPasswordLength } from '../domain/validation-constants.js';
+import { noop } from '../utils/noop.ts';
 
 const FormItem = Form.Item;
 const { Password } = Input;
 
-function PasswordFormItem({ name, label, skipLengthValidation, onPressEnter, ...formItemProps }) {
+function PasswordFormItem({ name, label = null, skipLengthValidation = false, onPressEnter = noop, ...formItemProps }) {
   const { t } = useTranslation('passwordFormItem');
 
   const passwordValidationRules = [
@@ -44,12 +45,6 @@ PasswordFormItem.propTypes = {
   label: PropTypes.string,
   skipLengthValidation: PropTypes.bool,
   onPressEnter: PropTypes.func
-};
-
-PasswordFormItem.defaultProps = {
-  label: null,
-  skipLengthValidation: false,
-  onPressEnter: () => {}
 };
 
 export default PasswordFormItem;

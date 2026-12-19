@@ -13,6 +13,7 @@ import MediaLibraryMetadataDisplay from './media-library-metadata-display.jsx';
 import MediaLibraryApiClient from '../../../api-clients/media-library-api-client.js';
 import ResourcePreviewWithMetadata from '../shared/resource-preview-with-metadata.jsx';
 import { mediaLibraryItemShape, mediaTrashItemWithOptionalOriginalItemShape } from '../../../ui/default-prop-types.js';
+import { noop } from '../../../utils/noop.ts';
 
 const logger = new Logger(import.meta.url);
 
@@ -26,7 +27,15 @@ export const MEDIA_LIBRARY_ITEMS_MODAL_MODE = {
 
 const modesRequiringMediaLibraryItem = [MEDIA_LIBRARY_ITEMS_MODAL_MODE.preview, MEDIA_LIBRARY_ITEMS_MODAL_MODE.update];
 
-function MediaLibaryItemsModal({ mode, isOpen, mediaTrashItem, mediaLibraryItem, onCreated, onUpdated, onClose }) {
+function MediaLibaryItemsModal({
+  mode,
+  isOpen,
+  mediaTrashItem = null,
+  mediaLibraryItem = null,
+  onCreated = noop,
+  onUpdated = noop,
+  onClose
+}) {
   const { t } = useTranslation();
   const isMounted = useIsMounted();
   const [updateForm] = Form.useForm();
@@ -244,13 +253,6 @@ MediaLibaryItemsModal.propTypes = {
   onClose: PropTypes.func.isRequired,
   onCreated: PropTypes.func,
   onUpdated: PropTypes.func
-};
-
-MediaLibaryItemsModal.defaultProps = {
-  mediaTrashItem: null,
-  mediaLibraryItem: null,
-  onCreated: () => {},
-  onUpdated: () => {}
 };
 
 export default MediaLibaryItemsModal;

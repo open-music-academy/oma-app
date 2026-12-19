@@ -4,7 +4,7 @@ import { Alert, Checkbox, Radio, Space } from 'antd';
 import { useUser } from '../../components/user-context.jsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 
-export default function VotingForm({ content, input, canModifyInput, onInputChanged }) {
+export default function VotingForm({ content = null, input = null, canModifyInput = false, onInputChanged = null }) {
   const { t } = useTranslation('musikisum/educandu-plugin-charts');
   const user = useUser();
   const savedData = input?.data?.[content.votingId] || {};
@@ -215,10 +215,4 @@ VotingForm.propTypes = {
   input: inputPropType,
   canModifyInput: canModifyInputPropType,
   onInputChanged: onInputChangedPropType
-};
-VotingForm.defaultProps = {
-  content: null,
-  input: null,
-  canModifyInput: false,
-  onInputChanged: null
 };

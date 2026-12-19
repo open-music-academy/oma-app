@@ -5,16 +5,17 @@ import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { useSessionAwareApiClient } from '../ui/api-helper.js';
 import DocumentApiClient from '../api-clients/document-api-client.js';
+import { noop } from '../utils/noop.ts';
 
 const { Option } = Select;
 
 function DocumentSelector({
-  documentId,
-  useSelectButton,
-  selectButtonText,
-  onChange,
-  onTitleChange,
-  onSelectButtonClick
+  documentId = null,
+  useSelectButton = false,
+  selectButtonText = '',
+  onChange = noop,
+  onTitleChange = noop,
+  onSelectButtonClick = noop
 }) {
   const { t } = useTranslation('documentSelector');
   const documentApiClient = useSessionAwareApiClient(DocumentApiClient);
@@ -121,15 +122,6 @@ DocumentSelector.propTypes = {
   onChange: PropTypes.func,
   onTitleChange: PropTypes.func,
   onSelectButtonClick: PropTypes.func
-};
-
-DocumentSelector.defaultProps = {
-  documentId: null,
-  useSelectButton: false,
-  selectButtonText: '',
-  onChange: () => {},
-  onTitleChange: () => {},
-  onSelectButtonClick: () => {}
 };
 
 export default DocumentSelector;

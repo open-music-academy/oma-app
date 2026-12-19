@@ -14,7 +14,7 @@ import { browserFileType } from '../../../ui/default-prop-types.js';
 
 const logger = new Logger(import.meta.url);
 
-function SelectedResourceDisplay({ urlOrFile, actions, footer }) {
+function SelectedResourceDisplay({ urlOrFile, actions = null, footer = null }) {
   const clientConfig = useService(ClientConfig);
   const { t } = useTranslation('selectedResourceDisplay');
 
@@ -69,11 +69,6 @@ SelectedResourceDisplay.propTypes = {
   urlOrFile: PropTypes.oneOfType([PropTypes.string, browserFileType]).isRequired,
   actions: PropTypes.node,
   footer: PropTypes.node
-};
-
-SelectedResourceDisplay.defaultProps = {
-  actions: null,
-  footer: null
 };
 
 export default SelectedResourceDisplay;

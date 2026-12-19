@@ -12,18 +12,19 @@ import PreviewIcon from '../../icons/general/preview-icon.jsx';
 import { commonMediaFileShape } from '../../../ui/default-prop-types.js';
 import { getResourceIconByUrl, getResourceType } from '../../../utils/resource-utils.js';
 import ActionButton, { ActionButtonGroup, ACTION_BUTTON_INTENT } from '../../action-button.jsx';
+import { noop } from '../../../utils/noop.ts';
 
 function FilesGridViewer({
   files,
-  searchTerm,
-  selectedFileUrl,
-  canDelete,
-  canEdit,
-  onDeleteFileClick,
-  onEditFileClick,
-  onFileClick,
-  onFileDoubleClick,
-  onPreviewFileClick
+  searchTerm = null,
+  selectedFileUrl = null,
+  canDelete = false,
+  canEdit = false,
+  onDeleteFileClick = noop,
+  onEditFileClick = noop,
+  onFileClick = noop,
+  onFileDoubleClick = noop,
+  onPreviewFileClick = noop
 }) {
   const { t } = useTranslation();
 
@@ -129,18 +130,6 @@ FilesGridViewer.propTypes = {
   onFileClick: PropTypes.func,
   onFileDoubleClick: PropTypes.func,
   onPreviewFileClick: PropTypes.func
-};
-
-FilesGridViewer.defaultProps = {
-  searchTerm: null,
-  selectedFileUrl: null,
-  canEdit: false,
-  canDelete: false,
-  onDeleteFileClick: () => {},
-  onEditFileClick: () => {},
-  onFileClick: () => {},
-  onFileDoubleClick: () => {},
-  onPreviewFileClick: () => {}
 };
 
 export default FilesGridViewer;

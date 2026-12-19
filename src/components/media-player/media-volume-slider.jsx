@@ -8,7 +8,15 @@ import WarningIcon from '../icons/general/warning-icon.jsx';
 import { usePercentageFormat } from '../locale-context.jsx';
 import VolumeIcon from '../icons/media-player/volume-icon.jsx';
 
-function MediaVolumeSlider({ value, orientation, useButton, useValueLabel, disabled, showIOSWarning, onChange }) {
+function MediaVolumeSlider({
+  value,
+  orientation = ORIENTATION.horizontal,
+  useButton = true,
+  useValueLabel = false,
+  disabled = false,
+  showIOSWarning = false,
+  onChange
+}) {
   const { t } = useTranslation('mediaVolumeSlider');
   const percentageFormatter = usePercentageFormat();
   const [lastValueBeforeMuting, setLastValueBeforeMuting] = useState(value);
@@ -66,14 +74,6 @@ MediaVolumeSlider.propTypes = {
   disabled: PropTypes.bool,
   showIOSWarning: PropTypes.bool,
   onChange: PropTypes.func.isRequired
-};
-
-MediaVolumeSlider.defaultProps = {
-  orientation: ORIENTATION.horizontal,
-  useButton: true,
-  useValueLabel: false,
-  disabled: false,
-  showIOSWarning: false
 };
 
 export default MediaVolumeSlider;

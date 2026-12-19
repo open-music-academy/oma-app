@@ -2,7 +2,7 @@ import React from 'react';
 import { Splitter } from 'antd';
 import PropTypes from 'prop-types';
 
-export default function EditSplitter({ panelA, panelB }) {
+export default function EditSplitter({ panelA = null, panelB = null }) {
   return (
     <div style={{ width: '100%', height: '100%' }}>
       <Splitter layout="horizontal" style={{ width: '100%', height: '100%' }}>
@@ -20,9 +20,4 @@ export default function EditSplitter({ panelA, panelB }) {
 EditSplitter.propTypes = {
   panelA: PropTypes.node,
   panelB: PropTypes.node
-};
-
-EditSplitter.defaultProps = {
-  panelA: null,
-  panelB: null
 };

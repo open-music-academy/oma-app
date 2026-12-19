@@ -1,8 +1,19 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { InputNumber, Select } from 'antd';
+import { noop } from '../utils/noop.ts';
 
-function NumberAndUnitInput({ value, unitOptions, className, numberFieldProps, unitFieldProps, onChange }) {
+const DEFAULT_NUMBER_AND_UNIT_INPUT_NUMBER_FIELD_PROPS = {};
+const DEFAULT_NUMBER_AND_UNIT_INPUT_UNIT_FIELD_PROPS = {};
+
+function NumberAndUnitInput({
+  value,
+  unitOptions,
+  className = '',
+  numberFieldProps = DEFAULT_NUMBER_AND_UNIT_INPUT_NUMBER_FIELD_PROPS,
+  unitFieldProps = DEFAULT_NUMBER_AND_UNIT_INPUT_UNIT_FIELD_PROPS,
+  onChange = noop
+}) {
   const { number, unit } = value;
 
   const onNumberChange = newNumber => {
@@ -36,13 +47,6 @@ NumberAndUnitInput.propTypes = {
     number: PropTypes.number.isRequired,
     unit: PropTypes.string.isRequired
   }).isRequired
-};
-
-NumberAndUnitInput.defaultProps = {
-  className: '',
-  numberFieldProps: {},
-  onChange: () => {},
-  unitFieldProps: {}
 };
 
 export default NumberAndUnitInput;

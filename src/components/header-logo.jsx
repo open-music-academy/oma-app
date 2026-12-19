@@ -2,7 +2,7 @@ import React from 'react';
 import PropType from 'prop-types';
 import routes from '../utils/routes.js';
 
-function HeaderLogo({ width, height }) {
+function HeaderLogo({ width = 90, height = 32 }) {
   const renderImage = () => (
     <svg
       version="1.1"
@@ -39,11 +39,6 @@ function HeaderLogo({ width, height }) {
 HeaderLogo.propTypes = {
   width: PropType.number,
   height: PropType.number
-};
-
-HeaderLogo.defaultProps = {
-  width: 90,
-  height: 32
 };
 
 export default HeaderLogo;

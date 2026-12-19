@@ -15,7 +15,10 @@ import RoomCreatedIcon from '../icons/user-activities/room-created-icon.jsx';
 import { roomInvitationShape, roomShape } from '../../ui/default-prop-types.js';
 import { EyeInvisibleOutlined, EyeOutlined, PlusOutlined } from '@ant-design/icons';
 
-function RoomsTab({ rooms, roomInvitations, loading }) {
+const DEFAULT_ROOMS_TAB_ROOMS = [];
+const DEFAULT_ROOMS_TAB_ROOM_INVITATIONS = [];
+
+function RoomsTab({ rooms = DEFAULT_ROOMS_TAB_ROOMS, roomInvitations = DEFAULT_ROOMS_TAB_ROOM_INVITATIONS, loading }) {
   const user = useUser();
 
   const { t } = useTranslation('roomsTab');
@@ -168,11 +171,6 @@ RoomsTab.propTypes = {
   loading: PropTypes.bool.isRequired,
   rooms: PropTypes.arrayOf(roomShape),
   roomInvitations: PropTypes.arrayOf(roomInvitationShape)
-};
-
-RoomsTab.defaultProps = {
-  rooms: [],
-  roomInvitations: []
 };
 
 export default RoomsTab;

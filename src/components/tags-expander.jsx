@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-function TagsExpander({ tags, initialTagCount, small }) {
+function TagsExpander({ tags, initialTagCount = 10, small = false }) {
   const { t } = useTranslation('tagsExpander');
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -42,11 +42,6 @@ TagsExpander.propTypes = {
   initialTagCount: PropTypes.number,
   tags: PropTypes.arrayOf(PropTypes.string).isRequired,
   small: PropTypes.bool
-};
-
-TagsExpander.defaultProps = {
-  initialTagCount: 10,
-  small: false
 };
 
 export default TagsExpander;
