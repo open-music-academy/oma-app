@@ -81,6 +81,13 @@ function UserStepsForm({
   const [currentStepKey, setCurrentStepKey] = useState(STEP.enterData);
   const [invalidVerificationCodes, setInvalidVerificationCodes] = useState([]);
 
+  // Validated after the render that passes the new list to the field's rule (a timeout can run before it in React 19)
+  useEffect(() => {
+    if (invalidVerificationCodes.length) {
+      enterCodeForm.validateFields(['verificationCode'], { force: true });
+    }
+  }, [invalidVerificationCodes, enterCodeForm]);
+
   useEffect(() => {
     if (currentStepKey === STEP.enterData) {
       onEnterDataStart();
@@ -126,7 +133,6 @@ function UserStepsForm({
     } catch (error) {
       if (error.status === HTTP_STATUS.notFound) {
         setInvalidVerificationCodes(prevState => [...prevState, verificationCode]);
-        setTimeout(() => enterCodeForm.validateFields(['verificationCode'], { force: true }), 0);
       } else {
         handleApiError({ error, logger, t });
       }

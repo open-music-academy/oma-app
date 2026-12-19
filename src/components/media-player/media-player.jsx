@@ -257,17 +257,19 @@ function MediaPlayer({
     onPartEndReached
   ]);
 
-  mediaPlayerRef.current = playerRef.current
-    ? {
-        play: playerRef.current.play,
-        pause: playerRef.current.pause,
-        stop: playerRef.current.stop,
-        fullscreen: playerRef.current.fullscreen,
-        reset: triggerReset,
-        seekToTimecode: triggerSeekToTimecode,
-        seekToPart: triggerSeekToPart
-      }
-    : null;
+  // The inner player sets playerRef while it renders, after this component. Its methods are looked up when they
+  // are called: with React 19, a parent's timeout can call play() before this component renders again.
+  mediaPlayerRef.current = {
+    play: () => playerRef.current.play(),
+    pause: () => playerRef.current.pause(),
+    stop: () => playerRef.current.stop(),
+    get fullscreen() {
+      return playerRef.current?.fullscreen;
+    },
+    reset: triggerReset,
+    seekToTimecode: triggerSeekToTimecode,
+    seekToPart: triggerSeekToPart
+  };
 
   const sourceType = getSourceType({ url: sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl });
   const Player = sourceType === SOURCE_TYPE.youtube ? YoutubePlayer : Html5Player;

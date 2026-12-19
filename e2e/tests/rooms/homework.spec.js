@@ -112,7 +112,8 @@ test.describe('Homework submissions', () => {
     await page.goto(docUrl(doc));
 
     const whiteboard = inputSection(page, 'Mark the cadence in the image');
-    const toolbarButtons = whiteboard.locator('.WhiteboardToolbar .ant-btn');
+    // The mode switches (select, draw) are radio buttons; the buttons after them are text, shape and eraser
+    const toolbarButtons = whiteboard.locator('.WhiteboardToolbar').getByRole('button');
     const [textButton, shapeButton, eraseButton] = [0, 1, 2].map(index => toolbarButtons.nth(index));
     const canvas = whiteboard.locator('canvas').last();
     await canvas.scrollIntoViewIfNeeded();
@@ -125,10 +126,12 @@ test.describe('Homework submissions', () => {
     await expect(page.locator('.ant-popover').filter({ has: swatch })).not.toHaveClass(/ant-zoom/);
     await swatch.click();
 
-    await shapeButton.click();
-    const shapes = page.locator('.ant-dropdown').filter({ visible: true }).getByRole('menuitem');
+    // The shape menu closes after each choice (since antd 5.2x; antd 5.21 kept it open through a stale handler)
+    const openMenus = page.locator('.ant-dropdown').filter({ visible: true });
     for (const index of [0, 1, 2, 3, 4]) {
-      await shapes.nth(index).click();
+      await shapeButton.click();
+      await openMenus.getByRole('menuitem').nth(index).click();
+      await expect(openMenus).toHaveCount(0);
     }
 
     // The text is still selected

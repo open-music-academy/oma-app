@@ -5,7 +5,7 @@ import { useLocale } from './locale-context.jsx';
 import EmailFormItem from './email-form-item.jsx';
 import UserStepsForm from './user-steps-form.jsx';
 import { useGetCurrentUrl } from '../ui/hooks.js';
-import React, { useState, Fragment } from 'react';
+import React, { useEffect, useState, Fragment } from 'react';
 import { useService } from './container-context.js';
 import { useSettings } from './settings-context.js';
 import { Trans, useTranslation } from 'react-i18next';
@@ -27,6 +27,13 @@ function RegistrationForm() {
   const [createdUser, setCreatedUser] = useState(null);
   const [forbiddenEmails, setForbiddenEmails] = useState([]);
 
+  // Validated after the render that passes the new list to the field's rule (a timeout can run before it in React 19)
+  useEffect(() => {
+    if (forbiddenEmails.length) {
+      enterDataForm.validateFields(['email'], { force: true });
+    }
+  }, [forbiddenEmails, enterDataForm]);
+
   const handleEnterDataStart = () => {
     setCreatedUser(null);
     setForbiddenEmails([]);
@@ -45,7 +52,6 @@ function RegistrationForm() {
         return true;
       case SAVE_USER_RESULT.duplicateEmail:
         setForbiddenEmails(prevState => [...prevState, email.toLowerCase()]);
-        setTimeout(() => enterDataForm.validateFields(['email'], { force: true }), 0);
         return false;
       default:
         throw new Error(`Unknown result: ${result}`);
