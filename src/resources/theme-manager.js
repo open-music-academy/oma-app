@@ -47,6 +47,11 @@ class ThemeManager {
         linkDecoration: lessVariables['@edu-link-decoration'],
         fontWeightStrong: getNumberFromString(lessVariables['@edu-heading-font-weight']),
         controlOutlineWidth: getNumberFromString(lessVariables['@edu-outline-width'])
+      },
+      components: {
+        // Until antd 5.21, strong text in Typography had the fixed weight 600; later versions use
+        // fontWeightStrong (500 here, which Lato draws as regular).
+        Typography: { fontWeightStrong: 600 }
       }
     };
   }
