@@ -115,10 +115,17 @@ The hand-written documents and all media carry the tag `e2e-fixture`, so searche
   and restore the settings. Run in parallel, an announcement shifted the header under other tests.
   A filtered run (`--spec`, `--grep`) skips the dependency. If an earlier test fails, the
   global settings tests are reported as not run.
-- **Selectors.** Use roles, labels and visible text. Ant Design does not link form labels to
-  inputs; use `formItem(container, /^Label$/)`. Icon-only buttons are found by their tooltip
-  (`clickSectionAction`, `clickDocumentAction`). A few plugin-internal class names are used where
-  nothing else exists (`section.SectionDisplay`, upload dropzones).
+- **Selectors.** Use roles, labels and visible text, and the application's own class names where
+  nothing else exists (`section.SectionDisplay`, upload dropzones). Never a component library's class
+  names (`.ant-…`): the components are replaced one type at a time in Phase 5, and the tests must pass
+  before and after (D-054).
+- **Components.** How a component type is driven lives in `support/components.js`, written against what
+  Ant Design and Radix UI both expose (roles, ARIA attributes, the Web Animations API). Use its helpers:
+  `formItem(container, /^Label$/)` for a form field (Ant Design does not link form labels to inputs),
+  `chooseSelectOption` and `chooseOption` for selects, `findButtonWithTooltip` and `clickButtonWithTooltip`
+  for icon-only buttons (`clickSectionAction`, `clickDocumentAction`), `panelContent` for collapsible
+  panels, `waitUntilSettled` before clicking into a popup that is still opening. If a replaced component
+  breaks a helper, fix the helper, not the tests.
 - **Hydration.** Clicks before React has hydrated a page are lost (issue I-002). An init script
   (`guardUntilHydrated` in `support/test.js`) makes pages ignore pointer events until then, so
   Playwright waits before clicking, also after navigations the app starts itself (login redirect,
@@ -164,6 +171,7 @@ The hand-written documents and all media carry the tag `e2e-fixture`, so searche
 | `tests/admin` | Announcement, recommended tags, footer links (`global-settings.spec.js`, run last), document validation batch, statistics. |
 | `tests/notifications` | Notifications for edits of favorite documents. |
 | `tests/i18n` | Switching the interface to German and back. |
+| `tests/components` | The behavior of each component type that Phase 5 replaces, one file per type: tooltip, dialog and confirmation, select (pointer and keyboard), form validation (messages, `aria-invalid`, description), toast, table sorting (`aria-sort`), tabs, collapse, date picker, upload. Written and green against Ant Design before the type is replaced; run them with `--spec components/<type>` (D-054). |
 | `tests/site` | The parts oma-web adds to educandu: homepage template (document cards, presentations, trust logos, hero images, scroll indicator), header logo and sticky header, mobile navigation, favicons and web manifest, Lato font, OMA texts in German, response headers, AMB metadata endpoint. |
 
 Not covered: sending of notification emails (cron job), the real YouTube, the real instrument samples, MIDI keyboards.
