@@ -4,7 +4,13 @@ import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import MarkdownInput from '../../../components/markdown-input.jsx';
 
-function ModelDescription({ modelIndex, modelTemplates, updateContent }) {
+const DEFAULT_MODEL_DESCRIPTION_MODEL_TEMPLATES = [];
+
+function ModelDescription({
+  modelIndex = 0,
+  modelTemplates = DEFAULT_MODEL_DESCRIPTION_MODEL_TEMPLATES,
+  updateContent = null
+}) {
   const { t } = useTranslation('musikisum/educandu-plugin-progression-models');
   const capitalizeFirstLetter = modelName => `${modelName[0].toUpperCase()}${modelName.slice(1)}`;
 
@@ -46,12 +52,6 @@ ModelDescription.propTypes = {
   modelIndex: PropTypes.number,
   modelTemplates: PropTypes.array,
   updateContent: PropTypes.func
-};
-
-ModelDescription.defaultProps = {
-  modelIndex: 0,
-  modelTemplates: [],
-  updateContent: null
 };
 
 export default ModelDescription;

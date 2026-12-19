@@ -20,10 +20,10 @@ const logger = new Logger(import.meta.url);
 
 function MediaLibraryMetadataForm({
   form,
-  file,
-  useAllRightsReserved,
-  useOptimizeImages,
-  disableOptimizeImages,
+  file = null,
+  useAllRightsReserved = true,
+  useOptimizeImages = true,
+  disableOptimizeImages = false,
   onFinish
 }) {
   const { t } = useTranslation('mediaLibraryMetadataForm');
@@ -166,13 +166,6 @@ MediaLibraryMetadataForm.propTypes = {
   disableOptimizeImages: PropTypes.bool,
   useAllRightsReserved: PropTypes.bool,
   onFinish: PropTypes.func.isRequired
-};
-
-MediaLibraryMetadataForm.defaultProps = {
-  file: null,
-  useOptimizeImages: true,
-  useAllRightsReserved: true,
-  disableOptimizeImages: false
 };
 
 export default MediaLibraryMetadataForm;

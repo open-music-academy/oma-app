@@ -1,8 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import ReactCountdown from 'react-countdown';
+import { noop } from '../utils/noop.ts';
 
-function Countdown({ children, seconds, isRunning, onComplete }) {
+function Countdown({ children, seconds, isRunning = true, onComplete = noop }) {
   if (!isRunning) {
     return children(seconds);
   }
@@ -23,11 +24,6 @@ Countdown.propTypes = {
   isRunning: PropTypes.bool,
   onComplete: PropTypes.func,
   seconds: PropTypes.number.isRequired
-};
-
-Countdown.defaultProps = {
-  isRunning: true,
-  onComplete: () => {}
 };
 
 export default Countdown;

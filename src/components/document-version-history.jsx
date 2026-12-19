@@ -13,7 +13,7 @@ import { EyeOutlined, LinkOutlined, SwapOutlined, UndoOutlined } from '@ant-desi
 
 function DocumentVersionHistory({
   documentRevisions,
-  selectedDocumentRevision,
+  selectedDocumentRevision = null,
   canRestore,
   onViewClick,
   onRestoreClick
@@ -185,10 +185,6 @@ DocumentVersionHistory.propTypes = {
   canRestore: PropTypes.bool.isRequired,
   onViewClick: PropTypes.func.isRequired,
   onRestoreClick: PropTypes.func.isRequired
-};
-
-DocumentVersionHistory.defaultProps = {
-  selectedDocumentRevision: null
 };
 
 export default DocumentVersionHistory;

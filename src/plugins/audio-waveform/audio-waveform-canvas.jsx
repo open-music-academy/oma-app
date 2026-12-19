@@ -129,7 +129,16 @@ class Wavedrawer {
   }
 }
 
-function AudioWaveformCanvas({ apiRef, backgroundColor, baselineColor, height, penColor, penWidth, smoothing, width }) {
+function AudioWaveformCanvas({
+  apiRef = null,
+  backgroundColor = DEFAULT_WAVEFORM_BACKGROUND_COLOR,
+  baselineColor = DEFAULT_WAVEFORM_BASELINE_COLOR,
+  height = DEFAULT_WAVEFORM_HEIGHT,
+  penColor = DEFAULT_WAVEFORM_PEN_COLOR,
+  penWidth = DEFAULT_WAVEFORM_PEN_WIDTH,
+  smoothing = DEFAULT_WAVEFORM_SMOOTHING,
+  width = DEFAULT_WAVEFORM_WIDTH
+}) {
   const containerRef = useRef();
   const wavedrawerRef = useRef();
 
@@ -172,17 +181,6 @@ AudioWaveformCanvas.propTypes = {
   penWidth: PropTypes.number,
   smoothing: PropTypes.bool,
   width: PropTypes.number
-};
-
-AudioWaveformCanvas.defaultProps = {
-  apiRef: null,
-  backgroundColor: DEFAULT_WAVEFORM_BACKGROUND_COLOR,
-  baselineColor: DEFAULT_WAVEFORM_BASELINE_COLOR,
-  height: DEFAULT_WAVEFORM_HEIGHT,
-  penColor: DEFAULT_WAVEFORM_PEN_COLOR,
-  penWidth: DEFAULT_WAVEFORM_PEN_WIDTH,
-  smoothing: DEFAULT_WAVEFORM_SMOOTHING,
-  width: DEFAULT_WAVEFORM_WIDTH
 };
 
 export default AudioWaveformCanvas;

@@ -5,8 +5,9 @@ import { useTranslation } from 'react-i18next';
 import { LinkOutlined } from '@ant-design/icons';
 import React, { Fragment, useState } from 'react';
 import ResourceSelectorDialog from './resource-selector/resource-selector-dialog.jsx';
+import { noop } from '../utils/noop.ts';
 
-function MarkdownResourceSelector({ small, disabled, onUrlSelect }) {
+function MarkdownResourceSelector({ small = false, disabled = false, onUrlSelect = noop }) {
   const { t } = useTranslation('markdownResourceSelector');
   const [isResourceSelectorDialogOpen, setIsResourceSelectorDialogOpen] = useState(false);
 
@@ -58,12 +59,6 @@ MarkdownResourceSelector.propTypes = {
   small: PropTypes.bool,
   disabled: PropTypes.bool,
   onUrlSelect: PropTypes.func
-};
-
-MarkdownResourceSelector.defaultProps = {
-  small: false,
-  disabled: false,
-  onUrlSelect: () => {}
 };
 
 export default MarkdownResourceSelector;

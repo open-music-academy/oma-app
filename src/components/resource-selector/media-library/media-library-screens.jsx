@@ -17,6 +17,7 @@ import { MEDIA_SEARCH_RESOURCE_TYPE } from '../../../domain/constants.js';
 import MediaLibraryApiClient from '../../../api-clients/media-library-api-client.js';
 import { confirmMediaFileSoftDelete, confirmPublicUploadLiability } from '../../confirmation-dialogs.jsx';
 import { mapMediaSearchResourceTypeToMediaLibraryResourceTypes } from '../../../utils/media-library-utils.js';
+import { noop } from '../../../utils/noop.ts';
 
 const SCREEN = {
   search: 'search',
@@ -25,7 +26,7 @@ const SCREEN = {
   edit: 'edit'
 };
 
-function MediaLibraryScreens({ initialUrl, onSelect, onCancel }) {
+function MediaLibraryScreens({ initialUrl = null, onSelect = noop, onCancel = noop }) {
   const { t } = useTranslation();
   const isMounted = useIsMounted();
   const mediaLibraryApiClient = useSessionAwareApiClient(MediaLibraryApiClient);
@@ -254,12 +255,6 @@ MediaLibraryScreens.propTypes = {
   initialUrl: PropTypes.string,
   onCancel: PropTypes.func,
   onSelect: PropTypes.func
-};
-
-MediaLibraryScreens.defaultProps = {
-  initialUrl: null,
-  onCancel: () => {},
-  onSelect: () => {}
 };
 
 export default MediaLibraryScreens;

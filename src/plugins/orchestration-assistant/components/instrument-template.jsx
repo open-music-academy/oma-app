@@ -5,7 +5,7 @@ import Markdown from '../../../components/markdown.jsx';
 import OrchestrationUtilities from '../orchestration-utilities.jsx';
 import { getContrastColor } from '../../../ui/color-helper.js';
 
-export default function InstrumentTemplate({ from, to, instrument, row }) {
+export default function InstrumentTemplate({ from = 1, to = 50, instrument = null, row = 0 }) {
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
   const [isVisible, setIsVisible] = useState(false);
 
@@ -50,11 +50,4 @@ InstrumentTemplate.propTypes = {
   to: PropTypes.number,
   instrument: PropTypes.object,
   row: PropTypes.number
-};
-
-InstrumentTemplate.defaultProps = {
-  from: 1,
-  to: 50,
-  instrument: null,
-  row: 0
 };

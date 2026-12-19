@@ -1,7 +1,13 @@
 import PropTypes from 'prop-types';
 import React, { useRef } from 'react';
 
-export default function Switch({ handleSwitchClick, pianoId, isNoteInputEnabled }) {
+const DEFAULT_SWITCH_IS_NOTE_INPUT_ENABLED = { current: false };
+
+export default function Switch({
+  handleSwitchClick,
+  pianoId = '',
+  isNoteInputEnabled = DEFAULT_SWITCH_IS_NOTE_INPUT_ENABLED
+}) {
   const inputSwitch = useRef(null);
 
   const onClick = () => {
@@ -25,9 +31,4 @@ Switch.propTypes = {
   handleSwitchClick: PropTypes.func.isRequired,
   isNoteInputEnabled: PropTypes.object,
   pianoId: PropTypes.string
-};
-
-Switch.defaultProps = {
-  isNoteInputEnabled: { current: false },
-  pianoId: ''
 };

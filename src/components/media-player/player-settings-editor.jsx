@@ -18,12 +18,12 @@ const RadioButton = Radio.Button;
 
 function PlayerSettingsEditor({
   content,
-  useMultitrackPlayerType,
-  useShowVideo,
-  useAspectRatio,
-  usePosterImage,
-  useWidth,
-  disableVideo,
+  useMultitrackPlayerType = false,
+  useShowVideo = false,
+  useAspectRatio = false,
+  usePosterImage = false,
+  useWidth = false,
+  disableVideo = false,
   onContentChange
 }) {
   const { t } = useTranslation('playerSettingsEditor');
@@ -199,15 +199,6 @@ PlayerSettingsEditor.propTypes = {
   useWidth: PropTypes.bool,
   disableVideo: PropTypes.bool,
   onContentChange: PropTypes.func.isRequired
-};
-
-PlayerSettingsEditor.defaultProps = {
-  useMultitrackPlayerType: false,
-  useShowVideo: false,
-  useAspectRatio: false,
-  usePosterImage: false,
-  useWidth: false,
-  disableVideo: false
 };
 
 export default memoAndTransformProps(PlayerSettingsEditor, ({ onContentChange, ...rest }) => ({

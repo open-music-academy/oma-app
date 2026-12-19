@@ -8,7 +8,7 @@ import SortingSelector from './sorting-selector.jsx';
 import { replaceItemAt } from '../utils/array-utils.js';
 import { SORTING_DIRECTION } from '../domain/constants.js';
 
-function MultiSortingSelector({ sortings, defaultSorting, options, size, onChange }) {
+function MultiSortingSelector({ sortings, defaultSorting, options, size = 'middle', onChange }) {
   const { t } = useTranslation('multiSortingSelector');
 
   const handleSortingChange = (sortingsIndex, newValues) => {
@@ -69,10 +69,6 @@ MultiSortingSelector.propTypes = {
     value: PropTypes.string.isRequired,
     direction: PropTypes.oneOf(Object.values(SORTING_DIRECTION)).isRequired
   }).isRequired
-};
-
-MultiSortingSelector.defaultProps = {
-  size: 'middle'
 };
 
 export default MultiSortingSelector;

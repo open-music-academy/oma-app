@@ -21,6 +21,7 @@ import {
   AlignCenterOutlined,
   AlignRightOutlined
 } from '@ant-design/icons';
+import { noop } from '../../utils/noop.ts';
 
 const MENU_GROUP = {
   insert: 'insert',
@@ -127,7 +128,14 @@ export const menuItemInfos = {
   }
 };
 
-function TableDesignerMenu({ canDeleteColumn, canDeleteRow, cell, dotType, onCellAction, onIsActiveChange }) {
+function TableDesignerMenu({
+  canDeleteColumn,
+  canDeleteRow,
+  cell,
+  dotType = 'normal',
+  onCellAction = noop,
+  onIsActiveChange = noop
+}) {
   const isInitialMount = useRef(true);
   const { t } = useTranslation('table');
   const [isActive, setIsActive] = useState(false);
@@ -140,8 +148,6 @@ function TableDesignerMenu({ canDeleteColumn, canDeleteRow, cell, dotType, onCel
   }, [isMouseOver, isCellActionInProgress]);
 
   useEffect(() => {
-    const noop = () => {};
-
     if (isInitialMount.current) {
       isInitialMount.current = false;
       return noop;
@@ -365,12 +371,6 @@ TableDesignerMenu.propTypes = {
   dotType: PropTypes.oneOf(['normal', 'zooming']),
   onCellAction: PropTypes.func,
   onIsActiveChange: PropTypes.func
-};
-
-TableDesignerMenu.defaultProps = {
-  dotType: 'normal',
-  onCellAction: () => {},
-  onIsActiveChange: () => {}
 };
 
 export default TableDesignerMenu;

@@ -5,7 +5,14 @@ import React, { useEffect, useState } from 'react';
 const DEFAULT_MIN_SEARCH_TEXT_LENGTH = 3;
 const DEFAULT_TOKEN_SEPARATORS = [' ', '\t'];
 
-function TagSelect({ initialValue, minSearchTextLength, onSuggestionsNeeded, ...rest }) {
+const DEFAULT_TAG_SELECT_INITIAL_VALUE = [];
+
+function TagSelect({
+  initialValue = DEFAULT_TAG_SELECT_INITIAL_VALUE,
+  minSearchTextLength = DEFAULT_MIN_SEARCH_TEXT_LENGTH,
+  onSuggestionsNeeded,
+  ...rest
+}) {
   const [isLoading, setIsLoading] = useState(false);
   const [tagOptions, setTagOptions] = useState([]);
   const [suggestedTags, setSuggestedTags] = useState([]);
@@ -44,11 +51,6 @@ TagSelect.propTypes = {
   initialValue: PropTypes.arrayOf(PropTypes.string),
   minSearchTextLength: PropTypes.number,
   onSuggestionsNeeded: PropTypes.func.isRequired
-};
-
-TagSelect.defaultProps = {
-  initialValue: [],
-  minSearchTextLength: DEFAULT_MIN_SEARCH_TEXT_LENGTH
 };
 
 export default TagSelect;

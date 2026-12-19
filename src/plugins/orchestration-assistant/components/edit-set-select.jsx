@@ -4,7 +4,12 @@ import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect, useMemo } from 'react';
 import instrumentsProvider from '../instruments-provider.js';
 
-function EditSetSelect({ modalSelections, handleInstrumentSetSelect }) {
+const DEFAULT_EDIT_SET_SELECT_MODAL_SELECTIONS = [];
+
+function EditSetSelect({
+  modalSelections = DEFAULT_EDIT_SET_SELECT_MODAL_SELECTIONS,
+  handleInstrumentSetSelect = null
+}) {
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
 
   const orchestra = useMemo(() => instrumentsProvider.getOrchestraSets, []);
@@ -82,9 +87,4 @@ export default EditSetSelect;
 EditSetSelect.propTypes = {
   modalSelections: PropTypes.array,
   handleInstrumentSetSelect: PropTypes.func
-};
-
-EditSetSelect.defaultProps = {
-  modalSelections: [],
-  handleInstrumentSetSelect: null
 };

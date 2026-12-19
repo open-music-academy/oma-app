@@ -5,7 +5,7 @@ import StarRating from './star-rating.jsx';
 import { useTranslation } from 'react-i18next';
 import { useNumberFormat } from './locale-context.jsx';
 
-function DocumentRating({ value, totalCount, oneLine, small }) {
+function DocumentRating({ value = null, totalCount = 0, oneLine = false, small = false }) {
   const { t } = useTranslation('documentRating');
   const formatNumber = useNumberFormat({ minDecimalPlaces: 1, maxDecimalPlaces: 1 });
 
@@ -29,13 +29,6 @@ DocumentRating.propTypes = {
   totalCount: PropTypes.number,
   oneLine: PropTypes.bool,
   small: PropTypes.bool
-};
-
-DocumentRating.defaultProps = {
-  value: null,
-  totalCount: 0,
-  oneLine: false,
-  small: false
 };
 
 export default DocumentRating;

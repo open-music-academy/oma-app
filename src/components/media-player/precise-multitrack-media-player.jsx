@@ -67,10 +67,10 @@ const createPlayerConfiguration = ({ sources, mixVolume, trackVolumes, mediaDown
 };
 
 function PreciseMultitrackMediaPlayer({
-  allowLoop,
-  initialVolume,
-  selectedVolumePresetIndex,
-  showTrackMixer,
+  allowLoop = false,
+  initialVolume = 1,
+  selectedVolumePresetIndex = null,
+  showTrackMixer = false,
   sources,
   volumePresets
 }) {
@@ -312,13 +312,6 @@ PreciseMultitrackMediaPlayer.propTypes = {
       tracks: PropTypes.arrayOf(PropTypes.number)
     })
   ).isRequired
-};
-
-PreciseMultitrackMediaPlayer.defaultProps = {
-  allowLoop: false,
-  initialVolume: 1,
-  selectedVolumePresetIndex: null,
-  showTrackMixer: false
 };
 
 export default PreciseMultitrackMediaPlayer;

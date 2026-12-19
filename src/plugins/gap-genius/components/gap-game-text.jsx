@@ -9,7 +9,7 @@ import GapGeniusUtils from '../gap-genius-utils.js';
 import GapGameTextInput from './gap-game-text-input.jsx';
 import cloneDeep from '../../../utils/clone-deep.js';
 
-function GapGameText({ content }) {
+function GapGameText({ content = null }) {
   const { t } = useTranslation('musikisum/educandu-plugin-gap-genius');
 
   const { width, text, footnotes, showFillIns } = content;
@@ -111,10 +111,6 @@ function GapGameText({ content }) {
 
 GapGameText.propTypes = {
   content: PropTypes.object
-};
-
-GapGameText.defaultProps = {
-  content: null
 };
 
 export default GapGameText;

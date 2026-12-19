@@ -18,6 +18,13 @@ function DocumentCategoryMetadataModal({ isOpen, isEditing, initialDocumentCateg
 
   const [namesInUse, setNamesInUse] = useState([]);
 
+  // Validated after the render that passes the new list to the field's rule (a timeout can run before it in React 19)
+  useEffect(() => {
+    if (namesInUse.length) {
+      form.validateFields(['name'], { force: true });
+    }
+  }, [namesInUse, form]);
+
   useEffect(() => {
     if (isOpen) {
       form.resetFields();
@@ -71,7 +78,6 @@ function DocumentCategoryMetadataModal({ isOpen, isEditing, initialDocumentCateg
         return true;
       case SAVE_DOCUMENT_CATEGORY_RESULT.duplicateName:
         setNamesInUse(prevState => [...prevState, name.trim()]);
-        setTimeout(() => form.validateFields(['name'], { force: true }), 0);
         return false;
       default:
         throw new Error(`Unknown result: ${result}`);

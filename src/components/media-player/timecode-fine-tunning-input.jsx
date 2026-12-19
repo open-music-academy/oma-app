@@ -11,7 +11,7 @@ const getDuration = milliseconds => {
   return formatMillisecondsAsDuration(milliseconds, { millisecondsLength: 3 });
 };
 
-function TimecodeFineTunningInput({ value, lowerLimit, upperLimit, disabled, onValueChange }) {
+function TimecodeFineTunningInput({ value, lowerLimit, upperLimit, disabled = false, onValueChange }) {
   const { t } = useTranslation('timecodeFineTunningInput');
 
   const [isEditing, setIsEditing] = useState(false);
@@ -85,10 +85,6 @@ TimecodeFineTunningInput.propTypes = {
   upperLimit: PropTypes.number.isRequired,
   disabled: PropTypes.bool,
   onValueChange: PropTypes.func.isRequired
-};
-
-TimecodeFineTunningInput.defaultProps = {
-  disabled: false
 };
 
 export default TimecodeFineTunningInput;

@@ -6,7 +6,7 @@ import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
-function GapResultPie({ results }) {
+function GapResultPie({ results = null }) {
   const { t } = useTranslation('musikisum/educandu-plugin-gap-genius');
 
   const currentData = results.reduce(
@@ -45,10 +45,6 @@ function GapResultPie({ results }) {
 
 GapResultPie.propTypes = {
   results: PropTypes.array
-};
-
-GapResultPie.defaultProps = {
-  results: null
 };
 
 export default GapResultPie;

@@ -198,8 +198,13 @@ pnpm e2e:report          # expected, actual and diff image of every difference
   "window was resized" hint). Plugins that render after the page has loaded (mei-studio's verovio
   notation) are waited for (`PLUGIN_READY` in `gallery/gallery.spec.js`), because two equal
   screenshots of the unrendered state would count as stable.
-- When the UI changes on purpose (Phase 5, shadcn/ui), the comparison is not useful until a new
-  baseline is taken.
+- **Changes that are meant to happen** (Phase 5, shadcn/ui; decision D-057 in the bookkeeping): the
+  comparison lists the images that differ; after review, the accepted ones are taken from `oma-app`
+  (`pnpm e2e:gallery:update --grep <name>`), the others stay from `oma-web`. Taken from `oma-app` so far:
+  - two since Phase 4 (D-047): `plugin-gap-genius-evaluation.png`, `plugin-music-xml-viewer-display.png`;
+  - 94 since Phase 5, step 1 (antd 5.29, React 19): sub-pixel shifts of text and icons in buttons, plus
+    the mobile menu icon and the date range field 1 px lower, the shadow of the switch knob and a lighter
+    "repeat off" icon in the player. A new baseline from `oma-web` shows these differences.
 
 ## Findings
 

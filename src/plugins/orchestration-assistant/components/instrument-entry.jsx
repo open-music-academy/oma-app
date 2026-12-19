@@ -9,18 +9,18 @@ import MoveDownIcon from '../../../components/icons/general/move-down-icon.jsx';
 import { confirmDeleteItem } from '../../../components/confirmation-dialogs.jsx';
 
 export default function InstrumentEntry({
-  index,
-  dragHandleProps,
-  isDragged,
-  isOtherDragged,
-  itemsCount,
-  canDeleteLastItem,
-  onMoveUp,
-  onMoveDown,
-  onDelete,
-  onInstrumentName,
-  content,
-  className
+  index = 0,
+  dragHandleProps = null,
+  isDragged = false,
+  isOtherDragged = false,
+  itemsCount = 1,
+  canDeleteLastItem = false,
+  onMoveUp = null,
+  onMoveDown = null,
+  onDelete = null,
+  onInstrumentName = null,
+  content = null,
+  className = ''
 }) {
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
   const instrumentsSelection = content.instrumentsSelection;
@@ -140,21 +140,4 @@ InstrumentEntry.propTypes = {
   onInstrumentName: PropTypes.func,
   content: PropTypes.object,
   className: PropTypes.string
-};
-
-InstrumentEntry.defaultProps = {
-  canDeleteLastItem: false,
-  extraActionButtons: [],
-  index: 0,
-  dragHandleProps: null,
-  isDragged: false,
-  isOtherDragged: false,
-  itemsCount: 1,
-  onDelete: null,
-  onExtraActionButtonClick: () => {},
-  onMoveDown: null,
-  onMoveUp: null,
-  onInstrumentName: null,
-  content: null,
-  className: ''
 };

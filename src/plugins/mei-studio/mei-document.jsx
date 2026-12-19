@@ -59,20 +59,23 @@ function loadVerovioToolkit() {
   return verovioToolkitPromise;
 }
 
+const DEFAULT_MEI_DOCUMENT_VOICE_VOLUMES = {};
+const DEFAULT_MEI_DOCUMENT_HIDDEN_VOICES = [];
+
 function MeiDocument({
-  url,
-  withCredentials,
-  zoom,
-  width,
-  spacingSystem,
-  measuresPerLine,
-  soundEnabled,
-  playbackEnabled,
-  tempo,
-  removeSilence,
-  voiceVolumes,
-  highlightColor,
-  hiddenVoices
+  url = null,
+  withCredentials = true,
+  zoom = 1,
+  width = 100,
+  spacingSystem = DEFAULT_SPACING_SYSTEM_VALUE,
+  measuresPerLine = DEFAULT_MEASURES_PER_LINE_VALUE,
+  soundEnabled = true,
+  playbackEnabled = false,
+  tempo = 1,
+  removeSilence = true,
+  voiceVolumes = DEFAULT_MEI_DOCUMENT_VOICE_VOLUMES,
+  highlightColor = DEFAULT_HIGHLIGHT_COLOR_VALUE,
+  hiddenVoices = DEFAULT_MEI_DOCUMENT_HIDDEN_VOICES
 }) {
   const divRef = useRef(null);
   const isMounted = useIsMounted();
@@ -341,22 +344,6 @@ MeiDocument.propTypes = {
   voiceVolumes: PropTypes.objectOf(PropTypes.number),
   highlightColor: PropTypes.string,
   hiddenVoices: PropTypes.arrayOf(PropTypes.string)
-};
-
-MeiDocument.defaultProps = {
-  url: null,
-  withCredentials: true,
-  zoom: 1,
-  width: 100,
-  spacingSystem: DEFAULT_SPACING_SYSTEM_VALUE,
-  measuresPerLine: DEFAULT_MEASURES_PER_LINE_VALUE,
-  soundEnabled: true,
-  playbackEnabled: false,
-  tempo: 1,
-  removeSilence: true,
-  voiceVolumes: {},
-  highlightColor: DEFAULT_HIGHLIGHT_COLOR_VALUE,
-  hiddenVoices: []
 };
 
 export default MeiDocument;

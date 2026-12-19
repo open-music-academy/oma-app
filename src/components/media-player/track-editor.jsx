@@ -10,7 +10,7 @@ import MediaRangeReadonlyInput from './media-range-readonly-input.jsx';
 
 const FormItem = Form.Item;
 
-function TrackEditor({ content, onContentChange, useName, usePlaybackRange }) {
+function TrackEditor({ content, onContentChange, useName = true, usePlaybackRange = true }) {
   const { t } = useTranslation('trackEditor');
 
   const { name, sourceUrl, playbackRange, copyrightNotice } = content;
@@ -78,11 +78,6 @@ TrackEditor.propTypes = {
   onContentChange: PropTypes.func.isRequired,
   useName: PropTypes.bool,
   usePlaybackRange: PropTypes.bool
-};
-
-TrackEditor.defaultProps = {
-  useName: true,
-  usePlaybackRange: true
 };
 
 export default TrackEditor;

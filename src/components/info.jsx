@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { InfoCircleOutlined } from '@ant-design/icons';
 
-function Info({ children, iconAfterContent, tooltip, className }) {
+function Info({ children = null, iconAfterContent = false, tooltip = null, className = '' }) {
   return (
     <span className={`Info ${className}`}>
       {!!iconAfterContent && children}
@@ -26,13 +26,6 @@ Info.propTypes = {
   children: PropTypes.node,
   iconAfterContent: PropTypes.bool,
   tooltip: PropTypes.node
-};
-
-Info.defaultProps = {
-  className: '',
-  children: null,
-  iconAfterContent: false,
-  tooltip: null
 };
 
 export default Info;

@@ -5,7 +5,9 @@ import { useTranslation } from 'react-i18next';
 import { moveItem } from '../../../utils/array-utils.js';
 import DragAndDropContainer from '../../../components/drag-and-drop-container.jsx';
 
-function VoiceSwitch({ modelIndex, modelTemplates, updateContent }) {
+const DEFAULT_VOICE_SWITCH_MODEL_TEMPLATES = [];
+
+function VoiceSwitch({ modelIndex = 0, modelTemplates = DEFAULT_VOICE_SWITCH_MODEL_TEMPLATES, updateContent = null }) {
   const { t } = useTranslation('musikisum/educandu-plugin-progression-models');
   const droppableIdRef = useRef(useId());
   const modelTemplate = modelTemplates[modelIndex];
@@ -62,12 +64,6 @@ VoiceSwitch.propTypes = {
   modelIndex: PropTypes.number,
   modelTemplates: PropTypes.array,
   updateContent: PropTypes.func
-};
-
-VoiceSwitch.defaultProps = {
-  modelIndex: 0,
-  modelTemplates: [],
-  updateContent: null
 };
 
 export default VoiceSwitch;

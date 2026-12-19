@@ -6,6 +6,7 @@ import { useOnComponentUnmount, useStableCallback } from '../../ui/hooks.js';
 import { useMediaDurations, useYoutubeThumbnailUrl } from './media-hooks.js';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MEDIA_ASPECT_RATIO, MEDIA_PROGRESS_INTERVAL_IN_MILLISECONDS } from '../../domain/constants.js';
+import { noop } from '../../utils/noop.ts';
 
 const YOUTUBE_STATE = {
   unstarted: -1,
@@ -16,25 +17,30 @@ const YOUTUBE_STATE = {
   videoCued: 5
 };
 
+const DEFAULT_YOUTUBE_PLAYER_PLAYBACK_RANGE = [0, 1];
+const DEFAULT_YOUTUBE_PLAYER_PLAYER_REF = {
+  current: null
+};
+
 function YoutubePlayer({
-  aspectRatio,
-  audioOnly,
-  clickToPlay,
-  fullscreenContainerId,
-  playbackRange,
-  playbackRate,
-  playerRef,
-  posterImageUrl,
+  aspectRatio = MEDIA_ASPECT_RATIO.sixteenToNine,
+  audioOnly = false,
+  clickToPlay = true,
+  fullscreenContainerId = null,
+  playbackRange = DEFAULT_YOUTUBE_PLAYER_PLAYBACK_RANGE,
+  playbackRate = 1,
+  playerRef = DEFAULT_YOUTUBE_PLAYER_PLAYER_REF,
+  posterImageUrl = null,
   sourceUrl,
-  volume,
-  onDuration,
-  onEnded,
-  onEnterFullscreen,
-  onExitFullscreen,
-  onPause,
-  onPlay,
-  onProgress,
-  onReady
+  volume = 1,
+  onDuration = noop,
+  onEnded = noop,
+  onEnterFullscreen = noop,
+  onExitFullscreen = noop,
+  onPause = noop,
+  onPlay = noop,
+  onProgress = noop,
+  onReady = noop
 }) {
   const plyrRef = useRef(null);
   const progressInterval = useRef(null);
@@ -388,28 +394,6 @@ YoutubePlayer.propTypes = {
   onPlay: PropTypes.func,
   onProgress: PropTypes.func,
   onReady: PropTypes.func
-};
-
-YoutubePlayer.defaultProps = {
-  aspectRatio: MEDIA_ASPECT_RATIO.sixteenToNine,
-  audioOnly: false,
-  clickToPlay: true,
-  fullscreenContainerId: null,
-  playbackRange: [0, 1],
-  playbackRate: 1,
-  playerRef: {
-    current: null
-  },
-  posterImageUrl: null,
-  volume: 1,
-  onDuration: () => {},
-  onEnded: () => {},
-  onEnterFullscreen: () => {},
-  onExitFullscreen: () => {},
-  onPause: () => {},
-  onPlay: () => {},
-  onProgress: () => {},
-  onReady: () => {}
 };
 
 export default memoAndTransformProps(

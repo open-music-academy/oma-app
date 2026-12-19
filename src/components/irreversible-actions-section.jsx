@@ -3,7 +3,7 @@ import { Button } from 'antd';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 
-function IrreversibleActionsSection({ actions, className }) {
+function IrreversibleActionsSection({ actions, className = '' }) {
   const { t } = useTranslation('irreversibleActionsSection');
 
   return (
@@ -44,10 +44,6 @@ IrreversibleActionsSection.propTypes = {
     })
   ).isRequired,
   className: PropTypes.string
-};
-
-IrreversibleActionsSection.defaultProps = {
-  className: ''
 };
 
 export default IrreversibleActionsSection;

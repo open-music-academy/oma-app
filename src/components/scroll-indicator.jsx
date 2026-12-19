@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 // Show button when within 50px of the top
 const VISIBILITY_THRESOLD_IN_PX = 50;
 
-function ScrollIndicator({ headerRef }) {
+function ScrollIndicator({ headerRef = null }) {
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
@@ -55,10 +55,6 @@ ScrollIndicator.propTypes = {
       offsetHeight: PropTypes.number
     })
   })
-};
-
-ScrollIndicator.defaultProps = {
-  headerRef: null
 };
 
 export default ScrollIndicator;

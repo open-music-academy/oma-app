@@ -16,7 +16,7 @@ import {
   MAX_UPLOAD_BYTES
 } from './charts-utils.js';
 
-export default function VotingModeEditor({ content, context, onContentChanged }) {
+export default function VotingModeEditor({ content = null, context = null, onContentChanged = null }) {
   const { t } = useTranslation('musikisum/educandu-plugin-charts');
   const [uploadResult, setUploadResult] = useState(null);
   const [isLocking, setIsLocking] = useState(false);
@@ -224,9 +224,4 @@ VotingModeEditor.propTypes = {
   content: contentPropType,
   context: contextPropType,
   onContentChanged: onContentChangedPropType
-};
-VotingModeEditor.defaultProps = {
-  content: null,
-  context: null,
-  onContentChanged: null
 };

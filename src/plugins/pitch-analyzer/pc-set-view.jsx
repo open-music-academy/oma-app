@@ -76,7 +76,7 @@ SetCard.propTypes = {
   mode: PropTypes.oneOf(['chips', 'list']).isRequired
 };
 
-function PcSetDetailsPanel({ data, superSets, subSets }) {
+function PcSetDetailsPanel({ data = null, superSets, subSets }) {
   const { t } = useTranslation('musikisum/educandu-plugin-pitch-analyzer');
   const [filter, setFilter] = useState('');
   const [mode, setMode] = useState('chips');
@@ -148,10 +148,6 @@ PcSetDetailsPanel.propTypes = {
   subSets: PropTypes.arrayOf(PropTypes.string).isRequired
 };
 
-PcSetDetailsPanel.defaultProps = {
-  data: null
-};
-
 function buildSummaryTitle(title, data, t) {
   if (title) {
     return title;
@@ -166,7 +162,7 @@ function buildSummaryTitle(title, data, t) {
   return parts.length ? parts.join(' · ') : t('setTitle');
 }
 
-export default function PcSetView({ data, defaultOpen, title }) {
+export default function PcSetView({ data = null, defaultOpen = false, title = null }) {
   const { t } = useTranslation('musikisum/educandu-plugin-pitch-analyzer');
   const [activeKey, setActiveKey] = useState(defaultOpen ? ['details'] : []);
 
@@ -230,10 +226,4 @@ PcSetView.propTypes = {
   }),
   defaultOpen: PropTypes.bool,
   title: PropTypes.string
-};
-
-PcSetView.defaultProps = {
-  data: null,
-  defaultOpen: false,
-  title: null
 };

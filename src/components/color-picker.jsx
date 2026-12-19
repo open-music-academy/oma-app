@@ -4,8 +4,16 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import ColorSwatches from './color-swatches.tsx';
 import { DEFAULT_COLOR_PICKER_WIDTH, DEFAULT_COLOR_SWATCHES } from '../domain/constants.js';
+import { noop } from '../utils/noop.ts';
 
-function ColorPicker({ color, colors, onChange, placement, width, inline }) {
+function ColorPicker({
+  color = null,
+  colors = DEFAULT_COLOR_SWATCHES,
+  onChange = noop,
+  placement = 'bottomLeft',
+  width = DEFAULT_COLOR_PICKER_WIDTH,
+  inline = false
+}) {
   const picker = <ColorSwatches width={width} colors={colors} color={color} onChange={onChange} />;
 
   const pickerClasses = classNames({
@@ -34,15 +42,6 @@ ColorPicker.propTypes = {
   onChange: PropTypes.func,
   placement: PropTypes.oneOf(['bottomLeft', 'bottomCenter', 'bottomRight', 'topLeft', 'topCenter', 'topRight']),
   width: PropTypes.number
-};
-
-ColorPicker.defaultProps = {
-  color: null,
-  colors: DEFAULT_COLOR_SWATCHES,
-  inline: false,
-  onChange: () => {},
-  placement: 'bottomLeft',
-  width: DEFAULT_COLOR_PICKER_WIDTH
 };
 
 export default ColorPicker;

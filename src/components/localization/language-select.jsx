@@ -8,7 +8,7 @@ import LanguageDataProvider from '../../localization/language-data-provider.js';
 
 const Option = Select.Option;
 
-function LanguageSelect({ multi, languages, ...rest }) {
+function LanguageSelect({ multi = false, languages = null, ...rest }) {
   const { uiLanguage } = useLocale();
   const [languageList, setLanguageList] = useState([]);
   const languageDataProvider = useService(LanguageDataProvider);
@@ -45,11 +45,6 @@ function LanguageSelect({ multi, languages, ...rest }) {
 LanguageSelect.propTypes = {
   languages: PropTypes.arrayOf(PropTypes.string),
   multi: PropTypes.bool
-};
-
-LanguageSelect.defaultProps = {
-  languages: null,
-  multi: false
 };
 
 export default LanguageSelect;

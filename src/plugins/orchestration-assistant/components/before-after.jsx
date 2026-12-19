@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import Info from '../../../components/info.jsx';
 
-function BeforeAfter({ instrument, saveInstrumentInContent }) {
+function BeforeAfter({ instrument = null, saveInstrumentInContent = null }) {
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
 
   if (!instrument) {
@@ -42,9 +42,4 @@ export default BeforeAfter;
 BeforeAfter.propTypes = {
   instrument: PropTypes.object,
   saveInstrumentInContent: PropTypes.func
-};
-
-BeforeAfter.defaultProps = {
-  instrument: null,
-  saveInstrumentInContent: null
 };

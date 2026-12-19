@@ -7,7 +7,7 @@ import { useDateFormat } from './locale-context.jsx';
 import React, { Fragment, useEffect, useState } from 'react';
 import { documentShape, documentRevisionShape } from '../ui/default-prop-types.js';
 
-function CreditsFooter({ doc, revision }) {
+function CreditsFooter({ doc = null, revision = null }) {
   if (!doc && !revision) {
     throw new Error("One of 'doc' or 'revision' is required by 'CreditsFooter' component.");
   }
@@ -88,11 +88,6 @@ function CreditsFooter({ doc, revision }) {
 CreditsFooter.propTypes = {
   doc: documentShape,
   revision: documentRevisionShape
-};
-
-CreditsFooter.defaultProps = {
-  doc: null,
-  revision: null
 };
 
 export default CreditsFooter;

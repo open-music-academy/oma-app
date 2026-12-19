@@ -11,10 +11,12 @@ import MediaRangeReadonlyInput from '../../components/media-player/media-range-r
 
 const FormItem = Form.Item;
 
+const DEFAULT_MATCHING_CARDS_TILE_EDITOR_PLAYBACK_RANGE = [0, 1];
+
 function MatchingCardsTileEditor({
-  text,
-  sourceUrl,
-  playbackRange,
+  text = '',
+  sourceUrl = '',
+  playbackRange = DEFAULT_MATCHING_CARDS_TILE_EDITOR_PLAYBACK_RANGE,
   onTextChange,
   onSourceUrlChange,
   onPlaybackRangeChange
@@ -51,12 +53,6 @@ MatchingCardsTileEditor.propTypes = {
   onTextChange: PropTypes.func.isRequired,
   onSourceUrlChange: PropTypes.func.isRequired,
   onPlaybackRangeChange: PropTypes.func.isRequired
-};
-
-MatchingCardsTileEditor.defaultProps = {
-  text: '',
-  sourceUrl: '',
-  playbackRange: [0, 1]
 };
 
 export default MatchingCardsTileEditor;

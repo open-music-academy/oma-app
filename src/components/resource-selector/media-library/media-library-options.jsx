@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 
-function MediaLibraryOptions({ option1, option2 }) {
+function MediaLibraryOptions({ option1, option2 = null }) {
   const { t } = useTranslation('mediaLibraryOptions');
 
   return (
@@ -29,10 +29,6 @@ function MediaLibraryOptions({ option1, option2 }) {
 MediaLibraryOptions.propTypes = {
   option1: PropTypes.node.isRequired,
   option2: PropTypes.node
-};
-
-MediaLibraryOptions.defaultProps = {
-  option2: null
 };
 
 export default MediaLibraryOptions;

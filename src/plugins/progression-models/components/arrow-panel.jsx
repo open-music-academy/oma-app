@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 
-function ArrowPanel({ voiceLabel, dragHandleProps, isDragged, isOtherDragged }) {
+function ArrowPanel({ voiceLabel, dragHandleProps = null, isDragged = false, isOtherDragged = false }) {
   return (
     <div
       className={classNames('ArrowPanel', { 'is-dragged': isDragged, 'is-other-dragged': isOtherDragged })}
@@ -18,12 +18,6 @@ ArrowPanel.propTypes = {
   dragHandleProps: PropTypes.object,
   isDragged: PropTypes.bool,
   isOtherDragged: PropTypes.bool
-};
-
-ArrowPanel.defaultProps = {
-  dragHandleProps: null,
-  isDragged: false,
-  isOtherDragged: false
 };
 
 export default ArrowPanel;

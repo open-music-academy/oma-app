@@ -4,7 +4,7 @@ import React, { useMemo } from 'react';
 import { range } from '../utils/array-utils.js';
 import { useNumberFormat } from './locale-context.jsx';
 
-function StepSlider({ min, max, step, marksStep, labelsStep, formatter, ...sliderProps }) {
+function StepSlider({ min, max, step, marksStep = null, labelsStep = null, formatter = null, ...sliderProps }) {
   const formatNumber = useNumberFormat();
 
   const actualFormatter = formatter || formatNumber;
@@ -48,12 +48,6 @@ StepSlider.propTypes = {
   max: PropTypes.number.isRequired,
   min: PropTypes.number.isRequired,
   step: PropTypes.number.isRequired
-};
-
-StepSlider.defaultProps = {
-  formatter: null,
-  labelsStep: null,
-  marksStep: null
 };
 
 export default StepSlider;

@@ -13,13 +13,14 @@ import {
   ZoomInOutlined,
   ZoomOutOutlined
 } from '@ant-design/icons';
+import { noop } from '../utils/noop.ts';
 
 const DEFAULT_CROPPER_OPTIONS = {
   viewMode: 1,
   autoCropArea: 1
 };
 
-function ImageEditor({ file, editorRef, onCrop }) {
+function ImageEditor({ file, editorRef, onCrop = noop }) {
   const { t } = useTranslation('imageEditor');
   const onCropRef = useRef(null);
   const cropperImageRef = useRef(null);
@@ -179,10 +180,6 @@ ImageEditor.propTypes = {
   editorRef: PropTypes.object.isRequired,
   file: PropTypes.object.isRequired,
   onCrop: PropTypes.func
-};
-
-ImageEditor.defaultProps = {
-  onCrop: () => {}
 };
 
 export default ImageEditor;

@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import { useUser } from './user-context.jsx';
 import { hasUserPermission } from '../domain/permissions.js';
 
-function Restricted({ to, children }) {
+function Restricted({ to, children = null }) {
   const user = useUser();
 
   if (!to) {
@@ -17,10 +17,6 @@ function Restricted({ to, children }) {
 Restricted.propTypes = {
   children: PropTypes.node,
   to: PropTypes.oneOfType([PropTypes.string, PropTypes.arrayOf(PropTypes.string)]).isRequired
-};
-
-Restricted.defaultProps = {
-  children: null
 };
 
 export default Restricted;

@@ -11,8 +11,9 @@ import { browserFileType } from '../../../ui/default-prop-types.js';
 import { MEDIA_SCREEN_MODE, RESOURCE_TYPE } from '../../../domain/constants.js';
 import FileUnknownFilledIcon from '../../icons/files/file-unknown-filled-icon.jsx';
 import { getAccessibleUrl, isInternalSourceType } from '../../../utils/source-utils.js';
+import { noop } from '../../../utils/noop.ts';
 
-function ResourcePreview({ urlOrFile, fullWidth, onResourceLoad }) {
+function ResourcePreview({ urlOrFile, fullWidth = false, onResourceLoad = noop }) {
   const [pdf, setPdf] = useState(null);
   const [pdfFile, setPdfFile] = useState(null);
   const clientConfig = useService(ClientConfig);
@@ -127,11 +128,6 @@ ResourcePreview.propTypes = {
   urlOrFile: PropTypes.oneOfType([PropTypes.string, browserFileType]).isRequired,
   fullWidth: PropTypes.bool,
   onResourceLoad: PropTypes.func
-};
-
-ResourcePreview.defaultProps = {
-  fullWidth: false,
-  onResourceLoad: () => {}
 };
 
 export default ResourcePreview;

@@ -5,7 +5,7 @@ import prettyBytes from 'pretty-bytes';
 import { useTranslation } from 'react-i18next';
 import UploadIcon from '../../icons/general/upload-icon.jsx';
 
-function UploadButton({ maxFiles, uploadLimit, ...buttonProps }) {
+function UploadButton({ maxFiles = 1, uploadLimit = null, ...buttonProps }) {
   const { t } = useTranslation();
 
   return (
@@ -23,11 +23,6 @@ function UploadButton({ maxFiles, uploadLimit, ...buttonProps }) {
 UploadButton.propTypes = {
   maxFiles: PropTypes.number,
   uploadLimit: PropTypes.number
-};
-
-UploadButton.defaultProps = {
-  maxFiles: 1,
-  uploadLimit: null
 };
 
 export default UploadButton;

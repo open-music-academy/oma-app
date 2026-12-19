@@ -14,8 +14,16 @@ import WikimediaIcon from './icons/wikimedia/wikimedia-icon.jsx';
 import ResourceSelectorDialog from './resource-selector/resource-selector-dialog.jsx';
 import { GlobalOutlined, WarningOutlined, YoutubeOutlined } from '@ant-design/icons';
 import { getSourceType, getPortableUrl, getAccessibleUrl } from '../utils/source-utils.js';
+import { noop } from '../utils/noop.ts';
 
-function UrlInput({ value, allowedSourceTypes, disabled, onChange }) {
+const DEFAULT_URL_INPUT_ALLOWED_SOURCE_TYPES = Object.values(SOURCE_TYPE);
+
+function UrlInput({
+  value = '',
+  allowedSourceTypes = DEFAULT_URL_INPUT_ALLOWED_SOURCE_TYPES,
+  disabled = false,
+  onChange = noop
+}) {
   const { t } = useTranslation('urlInput');
   const clientConfig = useService(ClientConfig);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -126,13 +134,6 @@ UrlInput.propTypes = {
   disabled: PropTypes.bool,
   onChange: PropTypes.func,
   value: PropTypes.string
-};
-
-UrlInput.defaultProps = {
-  allowedSourceTypes: Object.values(SOURCE_TYPE),
-  disabled: false,
-  onChange: () => {},
-  value: ''
 };
 
 export default UrlInput;

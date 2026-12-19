@@ -13,7 +13,14 @@ export const EMPTY_STATE_STATUS = {
   error: 'error'
 };
 
-function EmptyState({ icon, title, subtitle, button, compact, status }) {
+function EmptyState({
+  icon = null,
+  title = null,
+  subtitle = null,
+  button = null,
+  compact = false,
+  status = EMPTY_STATE_STATUS.info
+}) {
   const actions = [];
 
   if (button) {
@@ -73,15 +80,6 @@ EmptyState.propTypes = {
   }),
   compact: PropTypes.bool,
   status: PropTypes.oneOf(Object.values(EMPTY_STATE_STATUS))
-};
-
-EmptyState.defaultProps = {
-  icon: null,
-  title: null,
-  subtitle: null,
-  button: null,
-  compact: false,
-  status: EMPTY_STATE_STATUS.info
 };
 
 export default EmptyState;

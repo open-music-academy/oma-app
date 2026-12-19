@@ -8,7 +8,16 @@ import { storagePlanShape } from '../ui/default-prop-types.js';
 
 const FormItem = Form.Item;
 
-function StoragePlanModal({ isOpen, isLoading, storagePlan, storagePlanNamesInUse, onOk, onCancel }) {
+const DEFAULT_STORAGE_PLAN_MODAL_STORAGE_PLAN_NAMES_IN_USE = [];
+
+function StoragePlanModal({
+  isOpen,
+  isLoading,
+  storagePlan = null,
+  storagePlanNamesInUse = DEFAULT_STORAGE_PLAN_MODAL_STORAGE_PLAN_NAMES_IN_USE,
+  onOk,
+  onCancel
+}) {
   const [form] = Form.useForm();
   const isMounted = useIsMounted();
   const { t } = useTranslation('storagePlanModal');
@@ -95,11 +104,6 @@ StoragePlanModal.propTypes = {
   onOk: PropTypes.func.isRequired,
   storagePlan: storagePlanShape,
   storagePlanNamesInUse: PropTypes.arrayOf(PropTypes.string)
-};
-
-StoragePlanModal.defaultProps = {
-  storagePlan: null,
-  storagePlanNamesInUse: []
 };
 
 export default StoragePlanModal;

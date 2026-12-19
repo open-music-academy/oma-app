@@ -10,7 +10,7 @@ import React, { Fragment, useEffect, useRef, useState } from 'react';
 import MediaLibraryApiClient from '../../api-clients/media-library-api-client.js';
 import { getResourceIconByResourceType, getResourceType } from '../../utils/resource-utils.js';
 
-function MediaLibraryItemUsageModal({ mediaLibraryItemName, isOpen, onClose }) {
+function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClose }) {
   const [usage, setUsage] = useState(null);
   const displayedMediaLibraryItemName = useRef(null);
   const { t } = useTranslation('mediaLibraryItemUsageModal');
@@ -197,10 +197,6 @@ MediaLibraryItemUsageModal.propTypes = {
   mediaLibraryItemName: PropTypes.string,
   isOpen: PropTypes.bool.isRequired,
   onClose: PropTypes.func.isRequired
-};
-
-MediaLibraryItemUsageModal.defaultProps = {
-  mediaLibraryItemName: null
 };
 
 export default MediaLibraryItemUsageModal;

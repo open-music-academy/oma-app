@@ -2,6 +2,7 @@ import React from 'react';
 import { Tooltip } from 'antd';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
+import { noop } from '../utils/noop.ts';
 
 export const ACTION_BUTTON_INTENT = {
   default: 'default',
@@ -11,7 +12,7 @@ export const ACTION_BUTTON_INTENT = {
   error: 'error'
 };
 
-export function ActionButtonGroup({ children }) {
+export function ActionButtonGroup({ children = null }) {
   return <span className="ActionButtonGroup">{children}</span>;
 }
 
@@ -19,11 +20,14 @@ ActionButtonGroup.propTypes = {
   children: PropTypes.node
 };
 
-ActionButtonGroup.defaultProps = {
-  children: null
-};
-
-function ActionButton({ title, icon, onClick, intent, overlay, disabled }) {
+function ActionButton({
+  title = '',
+  icon = null,
+  onClick = noop,
+  intent = ACTION_BUTTON_INTENT.default,
+  overlay = false,
+  disabled = false
+}) {
   const classes = classNames({
     'ActionButton': true,
     'ActionButton--default': intent === ACTION_BUTTON_INTENT.default,
@@ -57,15 +61,6 @@ ActionButton.propTypes = {
   onClick: PropTypes.func,
   overlay: PropTypes.bool,
   title: PropTypes.string
-};
-
-ActionButton.defaultProps = {
-  disabled: false,
-  icon: null,
-  intent: ACTION_BUTTON_INTENT.default,
-  onClick: () => {},
-  overlay: false,
-  title: ''
 };
 
 export default ActionButton;

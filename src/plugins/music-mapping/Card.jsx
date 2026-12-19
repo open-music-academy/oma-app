@@ -11,8 +11,9 @@ import AbcNotation from '../../components/abc-notation.jsx';
 import AbcPlayer from '../../components/abc-player.jsx';
 import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
+import { noop } from '../../utils/noop.ts';
 
-function Card({ elem, mediaNumber, onClick, isSelected }) {
+function Card({ elem, mediaNumber = null, onClick = noop, isSelected = false }) {
   const { cardType, text, sourceUrl, key, abcCode, playMidi, type, label, copyrightNotice, playbackRange } = elem;
   const { t } = useTranslation('benewagner/educandu-plugin-music-mapping');
   const cardId = `card-${key}`;
@@ -320,10 +321,4 @@ Card.propTypes = {
   mediaNumber: PropTypes.number,
   onClick: PropTypes.func,
   isSelected: PropTypes.bool
-};
-
-Card.defaultProps = {
-  mediaNumber: null,
-  onClick: () => {},
-  isSelected: false
 };

@@ -5,7 +5,7 @@ import { getAccessibleUrl } from '../../utils/source-utils.js';
 import Markdown from '../../components/markdown.jsx';
 import { useService } from '../../components/container-context.js';
 
-function ListItem({ itemArray, isCC0Music, customLabels, firstTrackDataIndex, archivedByBSB, index }) {
+function ListItem({ itemArray, isCC0Music, customLabels, firstTrackDataIndex = -1, archivedByBSB, index }) {
   const audioTemplate = isCC0Music ? ['', '', ''] : ['', ''];
 
   const [isClicked, setIsClicked] = useState(false);
@@ -126,8 +126,4 @@ ListItem.propTypes = {
   isCC0Music: PropTypes.bool.isRequired,
   customLabels: PropTypes.array.isRequired,
   firstTrackDataIndex: PropTypes.number
-};
-
-ListItem.defaultProps = {
-  firstTrackDataIndex: -1
 };

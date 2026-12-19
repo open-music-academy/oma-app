@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import FilterIcon from './icons/general/filter-icon.jsx';
 
-function FilterInput({ placeholder, ...props }) {
+function FilterInput({ placeholder = null, ...props }) {
   const { t } = useTranslation('filterInput');
 
   const componentProps = { ...props };
@@ -16,10 +16,6 @@ function FilterInput({ placeholder, ...props }) {
 
 FilterInput.propTypes = {
   placeholder: PropTypes.string
-};
-
-FilterInput.defaultProps = {
-  placeholder: null
 };
 
 export default FilterInput;

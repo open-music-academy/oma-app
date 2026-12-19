@@ -1,8 +1,9 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd';
+import { noop } from '../utils/noop.ts';
 
-function DragAndDropContainer({ items, droppableId, onItemMove }) {
+function DragAndDropContainer({ items, droppableId, onItemMove = noop }) {
   const [isDragging, setIsDragging] = useState(false);
 
   const handleDragStart = () => {
@@ -61,10 +62,6 @@ DragAndDropContainer.propTypes = {
     })
   ).isRequired,
   onItemMove: PropTypes.func
-};
-
-DragAndDropContainer.defaultProps = {
-  onItemMove: () => {}
 };
 
 export default DragAndDropContainer;

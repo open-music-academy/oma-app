@@ -22,7 +22,9 @@ const ensureSettings = (supportedUiLanguages, settings) => {
   }, {});
 };
 
-function HomepagePresentationSettings({ settings, onChange }) {
+const DEFAULT_HOMEPAGE_PRESENTATION_SETTINGS_SETTINGS = {};
+
+function HomepagePresentationSettings({ settings = DEFAULT_HOMEPAGE_PRESENTATION_SETTINGS_SETTINGS, onChange }) {
   const { supportedUiLanguages } = useLocale();
   const { t } = useTranslation('homepagePresentationSettings');
 
@@ -79,10 +81,6 @@ function HomepagePresentationSettings({ settings, onChange }) {
 HomepagePresentationSettings.propTypes = {
   settings: PropTypes.objectOf(settingsHomepagePresentationPerLanguageShape),
   onChange: PropTypes.func.isRequired
-};
-
-HomepagePresentationSettings.defaultProps = {
-  settings: {}
 };
 
 export default memo(HomepagePresentationSettings);

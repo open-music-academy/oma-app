@@ -4,10 +4,17 @@ import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useService } from './container-context.js';
 import LicenseManager from '../resources/license-manager.js';
+import { noop } from '../utils/noop.ts';
 
 export const ALL_RIGHTS_RESERVED_KEY = 'all-rights-reserved';
 
-function LicenseSelect({ multi, value, includeAllRightsReserved, onChange, ...selectProps }) {
+function LicenseSelect({
+  multi = false,
+  value = null,
+  includeAllRightsReserved = false,
+  onChange = noop,
+  ...selectProps
+}) {
   const { t } = useTranslation();
   const licenseManager = useService(LicenseManager);
   const licenseOptions = useMemo(() => {
@@ -55,13 +62,6 @@ LicenseSelect.propTypes = {
   value: PropTypes.oneOfType([PropTypes.string, PropTypes.arrayOf(PropTypes.string)]),
   includeAllRightsReserved: PropTypes.bool,
   onChange: PropTypes.func
-};
-
-LicenseSelect.defaultProps = {
-  multi: false,
-  value: null,
-  includeAllRightsReserved: false,
-  onChange: () => {}
 };
 
 export default LicenseSelect;

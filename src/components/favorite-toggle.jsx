@@ -11,6 +11,7 @@ import React, { Fragment, useEffect, useState } from 'react';
 import UserApiClient from '../api-clients/user-api-client.js';
 import { useSessionAwareApiClient } from '../ui/api-helper.js';
 import { FavoriteIcon, FavoriteIconFilled } from './icons/icons.jsx';
+import { noop } from '../utils/noop.ts';
 
 const logger = new Logger(import.meta.url);
 
@@ -18,7 +19,7 @@ function getIsSet(user, type, id) {
   return !!user?.favorites.find(x => x.type === type && x.id === id);
 }
 
-function FavoriteToggle({ type, id, useTooltip, showAsButton, disabled, onToggle }) {
+function FavoriteToggle({ type, id, useTooltip = true, showAsButton = false, disabled = false, onToggle = noop }) {
   const user = useUser();
   const setUser = useSetUser();
   const getCurrentUrl = useGetCurrentUrl();
@@ -90,13 +91,6 @@ FavoriteToggle.propTypes = {
   useTooltip: PropTypes.bool,
   showAsButton: PropTypes.bool,
   onToggle: PropTypes.func
-};
-
-FavoriteToggle.defaultProps = {
-  disabled: false,
-  useTooltip: true,
-  showAsButton: false,
-  onToggle: () => {}
 };
 
 export default FavoriteToggle;

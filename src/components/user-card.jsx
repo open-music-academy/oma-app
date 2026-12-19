@@ -11,14 +11,15 @@ import { useDateFormat } from './locale-context.jsx';
 import { AVATAR_SIZE, FAVORITE_TYPE } from '../domain/constants.js';
 import { InfoCircleOutlined, MailOutlined } from '@ant-design/icons';
 import { favoriteUserShape, roomInvitationShape, roomMemberShape } from '../ui/default-prop-types.js';
+import { noop } from '../utils/noop.ts';
 
 function UserCard({
-  favoriteUser,
-  roomMember,
-  roomInvitation,
-  onToggleFavorite,
-  onDeleteRoomMember,
-  onDeleteRoomInvitation
+  favoriteUser = null,
+  roomMember = null,
+  roomInvitation = null,
+  onToggleFavorite = noop,
+  onDeleteRoomMember = noop,
+  onDeleteRoomInvitation = noop
 }) {
   const { formatDate } = useDateFormat();
   const { t } = useTranslation('userCard');
@@ -150,15 +151,6 @@ UserCard.propTypes = {
   onToggleFavorite: PropTypes.func,
   onDeleteRoomMember: PropTypes.func,
   onDeleteRoomInvitation: PropTypes.func
-};
-
-UserCard.defaultProps = {
-  favoriteUser: null,
-  roomMember: null,
-  roomInvitation: null,
-  onToggleFavorite: () => {},
-  onDeleteRoomMember: () => {},
-  onDeleteRoomInvitation: () => {}
 };
 
 export default UserCard;

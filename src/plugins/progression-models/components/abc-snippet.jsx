@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import AbcPlayer from '../../../components/abc-player.jsx';
 import AbcNotation from '../../../components/abc-notation.jsx';
 
-function AbcSnippet({ playableABC }) {
+function AbcSnippet({ playableABC = '' }) {
   const { t } = useTranslation('musikisum/educandu-plugin-progression-models');
 
   const musicErrorMessageHead = `X:1\nT:${t('noAbcTextU1')}\nT:${t('noAbcTextU2')}\n`;
@@ -43,10 +43,6 @@ w:Es ist nun nichts, nichts,`;
 
 AbcSnippet.propTypes = {
   playableABC: PropTypes.string
-};
-
-AbcSnippet.defaultProps = {
-  playableABC: ''
 };
 
 export default AbcSnippet;

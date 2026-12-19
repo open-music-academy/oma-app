@@ -41,7 +41,7 @@ const DEFAULT_UNRESOLVABLE_MEDIA_LIBRARY_ITEM = {
   error: null
 };
 
-export default function MediaInfoDialog({ sourceUrl, isOpen, onClose }) {
+export default function MediaInfoDialog({ sourceUrl = null, isOpen, onClose }) {
   const isMountedRef = useIsMounted();
   const clientConfig = useService(ClientConfig);
   const { t } = useTranslation('mediaInfoDialog');
@@ -171,8 +171,4 @@ MediaInfoDialog.propTypes = {
   sourceUrl: PropTypes.string,
   isOpen: PropTypes.bool.isRequired,
   onClose: PropTypes.func.isRequired
-};
-
-MediaInfoDialog.defaultProps = {
-  sourceUrl: null
 };

@@ -11,7 +11,7 @@ import { usePercentageFormat } from '../../locale-context.jsx';
 import { browserFileType } from '../../../ui/default-prop-types.js';
 import { formatMediaPosition } from '../../../utils/media-utils.js';
 
-function ResourcePreviewWithMetadata({ urlOrFile, size, showName, showUrl }) {
+function ResourcePreviewWithMetadata({ urlOrFile, size = null, showName = false, showUrl = false }) {
   const { t } = useTranslation();
   const formatPercentage = usePercentageFormat();
   const [resourceData, setResourceData] = useState({ resourceType: RESOURCE_TYPE.none });
@@ -52,12 +52,6 @@ ResourcePreviewWithMetadata.propTypes = {
   showName: PropTypes.bool,
   showUrl: PropTypes.bool,
   urlOrFile: PropTypes.oneOfType([PropTypes.string, browserFileType]).isRequired
-};
-
-ResourcePreviewWithMetadata.defaultProps = {
-  size: null,
-  showName: false,
-  showUrl: false
 };
 
 export default ResourcePreviewWithMetadata;

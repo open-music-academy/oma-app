@@ -3,8 +3,17 @@ import { Modal } from 'antd';
 import PropTypes from 'prop-types';
 import ResourceSelector from './resource-selector.jsx';
 import { SOURCE_TYPE } from '../../domain/constants.js';
+import { noop } from '../../utils/noop.ts';
 
-function ResourceSelectorDialog({ allowedSourceTypes, isOpen, url, onSelect, onClose }) {
+const DEFAULT_RESOURCE_SELECTOR_DIALOG_ALLOWED_SOURCE_TYPES = Object.values(SOURCE_TYPE);
+
+function ResourceSelectorDialog({
+  allowedSourceTypes = DEFAULT_RESOURCE_SELECTOR_DIALOG_ALLOWED_SOURCE_TYPES,
+  isOpen,
+  url = '',
+  onSelect = noop,
+  onClose = noop
+}) {
   const handleCancel = event => {
     if (!event.key) {
       onClose();
@@ -41,13 +50,6 @@ ResourceSelectorDialog.propTypes = {
   onClose: PropTypes.func,
   onSelect: PropTypes.func,
   url: PropTypes.string
-};
-
-ResourceSelectorDialog.defaultProps = {
-  allowedSourceTypes: Object.values(SOURCE_TYPE),
-  onClose: () => {},
-  onSelect: () => {},
-  url: ''
 };
 
 export default ResourceSelectorDialog;

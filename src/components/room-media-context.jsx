@@ -14,7 +14,7 @@ export function useSetRoomMediaContext() {
   return context?.setRoomMediaContext;
 }
 
-export function RoomMediaContextProvider({ context, children }) {
+export function RoomMediaContextProvider({ context = null, children = null }) {
   const [roomMediaContext, setRoomMediaContext] = useState(context);
   useEffect(() => setRoomMediaContext(context), [context]);
   const memoizedValue = useMemo(() => ({ roomMediaContext, setRoomMediaContext }), [roomMediaContext]);
@@ -24,9 +24,4 @@ export function RoomMediaContextProvider({ context, children }) {
 RoomMediaContextProvider.propTypes = {
   children: PropTypes.node,
   context: roomMediaContextShape
-};
-
-RoomMediaContextProvider.defaultProps = {
-  children: null,
-  context: null
 };

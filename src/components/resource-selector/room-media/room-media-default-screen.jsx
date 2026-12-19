@@ -12,8 +12,8 @@ import { STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../../domain/constants.js
 function RoomMediaDefaultScreen({
   files,
   isLoading,
-  filterText,
-  highlightedFile,
+  filterText = null,
+  highlightedFile = null,
   filesViewerDisplay,
   onSelectHighlightedFileClick,
   onFileClick,
@@ -98,11 +98,6 @@ RoomMediaDefaultScreen.propTypes = {
   onPreviewFileClick: PropTypes.func.isRequired,
   onFilterTextChange: PropTypes.func.isRequired,
   onSelectHighlightedFileClick: PropTypes.func.isRequired
-};
-
-RoomMediaDefaultScreen.defaultProps = {
-  highlightedFile: null,
-  filterText: null
 };
 
 export default RoomMediaDefaultScreen;

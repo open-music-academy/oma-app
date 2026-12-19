@@ -5,8 +5,15 @@ import prettyBytes from 'pretty-bytes';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../locale-context.jsx';
 import { storagePlanShape } from '../../ui/default-prop-types.js';
+import { noop } from '../../utils/noop.ts';
 
-function StoragePlanSelect({ storagePlans, value, onChange }) {
+const DEFAULT_STORAGE_PLAN_SELECT_STORAGE_PLANS = [];
+
+function StoragePlanSelect({
+  storagePlans = DEFAULT_STORAGE_PLAN_SELECT_STORAGE_PLANS,
+  value = null,
+  onChange = noop
+}) {
   const { locale } = useLocale();
   const { t } = useTranslation('storagePlanSelect');
 
@@ -40,12 +47,6 @@ StoragePlanSelect.propTypes = {
   storagePlans: PropTypes.arrayOf(storagePlanShape),
   value: PropTypes.string,
   onChange: PropTypes.func
-};
-
-StoragePlanSelect.defaultProps = {
-  storagePlans: [],
-  value: null,
-  onChange: () => {}
 };
 
 export default StoragePlanSelect;

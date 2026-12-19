@@ -12,6 +12,7 @@ import { handleError, handleWarning } from '../ui/error-helper.js';
 import NeverScrollingTextArea from './never-scrolling-text-area.jsx';
 import { convertMusicXmlToAbc, transposeAbc } from '../utils/abc-tools/index.js';
 import { ArrowsDownUpIcon, SourceCodeIcon, ToolIcon } from './icons/icons.jsx';
+import { noop } from '../utils/noop.ts';
 
 const ReactDropzone = reactDropzoneNs.default || reactDropzoneNs;
 
@@ -19,7 +20,7 @@ const logger = new Logger(import.meta.url);
 
 const TRANSPOSITION_HALF_STEPS = [6, 5, 4, 3, 2, 1, -1, -2, -3, -4, -5, -6];
 
-function AbcInput({ value, minRows, disabled, debounced, onChange, ...rest }) {
+function AbcInput({ value = '', minRows = 6, disabled = false, debounced = false, onChange = noop, ...rest }) {
   const dropzoneRef = useRef(null);
   const inputContainerRef = useRef(null);
   const { t } = useTranslation('abcInput');
@@ -166,14 +167,6 @@ AbcInput.propTypes = {
   minRows: PropTypes.number,
   onChange: PropTypes.func,
   value: PropTypes.string
-};
-
-AbcInput.defaultProps = {
-  disabled: false,
-  debounced: false,
-  minRows: 6,
-  onChange: () => {},
-  value: ''
 };
 
 export default AbcInput;

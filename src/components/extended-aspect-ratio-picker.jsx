@@ -4,11 +4,12 @@ import classNames from 'classnames';
 import React, { useMemo } from 'react';
 import { EXTENDED_ASPECT_RATIO } from '../domain/constants.js';
 import { getHeightForAspectRatio } from '../utils/aspect-ratio-utils.js';
+import { noop } from '../utils/noop.ts';
 
 const allValues = Object.values(EXTENDED_ASPECT_RATIO);
 const allValuesIndexByValueMap = new Map(allValues.map((value, index) => [value, index]));
 
-function ExtendedAspectRatioPicker({ value, onChange, ...sliderProps }) {
+function ExtendedAspectRatioPicker({ value = EXTENDED_ASPECT_RATIO.sixteenToNine, onChange = noop, ...sliderProps }) {
   const sliderMarks = useMemo(() => {
     return Object.fromEntries(
       allValues.map((val, index) => {
@@ -70,11 +71,6 @@ function ExtendedAspectRatioPicker({ value, onChange, ...sliderProps }) {
 ExtendedAspectRatioPicker.propTypes = {
   value: PropTypes.oneOf(Object.values(EXTENDED_ASPECT_RATIO)),
   onChange: PropTypes.func
-};
-
-ExtendedAspectRatioPicker.defaultProps = {
-  value: EXTENDED_ASPECT_RATIO.sixteenToNine,
-  onChange: () => {}
 };
 
 export default ExtendedAspectRatioPicker;

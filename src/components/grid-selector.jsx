@@ -1,8 +1,11 @@
 import React, { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
+import { noop } from '../utils/noop.ts';
 
-function GridSelector({ items, selectedItemKey, onSelectionChange }) {
+const DEFAULT_GRID_SELECTOR_ITEMS = [];
+
+function GridSelector({ items = DEFAULT_GRID_SELECTOR_ITEMS, selectedItemKey = null, onSelectionChange = noop }) {
   const listRef = useRef();
 
   useEffect(() => {
@@ -63,12 +66,6 @@ GridSelector.propTypes = {
   ),
   onSelectionChange: PropTypes.func,
   selectedItemKey: PropTypes.string
-};
-
-GridSelector.defaultProps = {
-  items: [],
-  onSelectionChange: () => {},
-  selectedItemKey: null
 };
 
 export default GridSelector;

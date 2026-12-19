@@ -12,7 +12,7 @@ const osmdOptions = {
   drawTitle: true
 };
 
-function MusicXmlDocument({ url, zoom }) {
+function MusicXmlDocument({ url = null, zoom = 1 }) {
   const osmd = useRef(null);
   const divRef = useRef(null);
   const isMounted = useIsMounted();
@@ -72,11 +72,6 @@ function MusicXmlDocument({ url, zoom }) {
 MusicXmlDocument.propTypes = {
   url: PropTypes.string,
   zoom: PropTypes.number
-};
-
-MusicXmlDocument.defaultProps = {
-  url: null,
-  zoom: 1
 };
 
 export default MusicXmlDocument;

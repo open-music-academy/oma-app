@@ -11,14 +11,14 @@ export const COLLAPSIBLE_COLOR = {
 };
 
 export default function Collapsible({
-  title,
-  icon,
-  color,
-  width,
-  children,
-  isCollapsible,
-  isCollapsed,
-  customColorSchemeClassName
+  title = null,
+  icon = null,
+  color = null,
+  width = 100,
+  children = null,
+  isCollapsible = true,
+  isCollapsed = true,
+  customColorSchemeClassName = ''
 }) {
   const [isExpanded, setIsExpanded] = useState((isCollapsible && !isCollapsed) || !isCollapsed);
 
@@ -102,15 +102,4 @@ Collapsible.propTypes = {
   isCollapsible: PropTypes.bool,
   title: PropTypes.node,
   width: PropTypes.number
-};
-
-Collapsible.defaultProps = {
-  children: null,
-  customColorSchemeClassName: '',
-  color: null,
-  icon: null,
-  isCollapsed: true,
-  isCollapsible: true,
-  title: null,
-  width: 100
 };

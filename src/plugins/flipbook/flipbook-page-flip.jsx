@@ -22,18 +22,21 @@ function createPadPage(index) {
   return { key: `__pad_${index}`, type: 'image', image: '', text: '' };
 }
 
+const DEFAULT_FLIPBOOK_PAGE_FLIP_AUDIO_PLAYBACK_RANGE = [0, 1];
+const DEFAULT_FLIPBOOK_PAGE_FLIP_AUDIO_TIMECODES = [];
+
 export default function FlipbookPageFlip({
   pages,
-  height,
-  showCover,
-  coverTitle,
-  coverSubtitle,
-  coverEdition,
-  audioUrl,
-  audioPlaybackRange,
-  audioWidth,
-  audioTimecodes,
-  disablePortrait
+  height = 550,
+  showCover = false,
+  coverTitle = '',
+  coverSubtitle = '',
+  coverEdition = '',
+  audioUrl = '',
+  audioPlaybackRange = DEFAULT_FLIPBOOK_PAGE_FLIP_AUDIO_PLAYBACK_RANGE,
+  audioWidth = 100,
+  audioTimecodes = DEFAULT_FLIPBOOK_PAGE_FLIP_AUDIO_TIMECODES,
+  disablePortrait = false
 }) {
   const wrapperRef = useRef(null);
   const containerRef = useRef(null);
@@ -467,19 +470,6 @@ export default function FlipbookPageFlip({
     </div>
   );
 }
-
-FlipbookPageFlip.defaultProps = {
-  height: 550,
-  showCover: false,
-  coverTitle: '',
-  coverSubtitle: '',
-  coverEdition: '',
-  audioUrl: '',
-  audioPlaybackRange: [0, 1],
-  audioWidth: 100,
-  audioTimecodes: [],
-  disablePortrait: false
-};
 
 FlipbookPageFlip.propTypes = {
   height: PropTypes.number,

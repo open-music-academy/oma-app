@@ -25,7 +25,9 @@ const displayListToSettings = pageList => {
   }, {});
 };
 
-function DashboardHelpLinksSettings({ settings, onChange }) {
+const DEFAULT_DASHBOARD_HELP_LINKS_SETTINGS_SETTINGS = {};
+
+function DashboardHelpLinksSettings({ settings = DEFAULT_DASHBOARD_HELP_LINKS_SETTINGS_SETTINGS, onChange }) {
   const { supportedUiLanguages } = useLocale();
 
   const handleDocumentIdChange = (language, value) => {
@@ -56,10 +58,6 @@ function DashboardHelpLinksSettings({ settings, onChange }) {
 DashboardHelpLinksSettings.propTypes = {
   onChange: PropTypes.func.isRequired,
   settings: PropTypes.objectOf(settingsDocumentShape)
-};
-
-DashboardHelpLinksSettings.defaultProps = {
-  settings: {}
 };
 
 export default memo(DashboardHelpLinksSettings);

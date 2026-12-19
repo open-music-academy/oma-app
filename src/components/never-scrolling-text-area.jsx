@@ -27,15 +27,17 @@ const handleBottomContainerClick = event => {
   return event.target === event.currentTarget && selectSiblingTextarea(event.target, false);
 };
 
+const DEFAULT_NEVER_SCROLLING_TEXT_AREA_DEBOUNCED_API_REF = { current: null };
+
 function NeverScrollingTextArea({
-  className,
-  disabled,
-  embeddable,
-  debounced,
-  debouncedApiRef,
-  horizontalAlignment,
-  minRows,
-  verticalAlignment,
+  className = null,
+  disabled = false,
+  embeddable = false,
+  debounced = false,
+  debouncedApiRef = DEFAULT_NEVER_SCROLLING_TEXT_AREA_DEBOUNCED_API_REF,
+  horizontalAlignment = HORIZONTAL_ALIGNMENT.left,
+  minRows = 3,
+  verticalAlignment = VERTICAL_ALIGNMENT.top,
   ...textAreaProps
 }) {
   const context = useContext(FormItemInputContext);
@@ -94,17 +96,6 @@ NeverScrollingTextArea.propTypes = {
   horizontalAlignment: PropTypes.oneOf(Object.values(HORIZONTAL_ALIGNMENT)),
   minRows: PropTypes.number,
   verticalAlignment: PropTypes.oneOf(Object.values(VERTICAL_ALIGNMENT))
-};
-
-NeverScrollingTextArea.defaultProps = {
-  className: null,
-  disabled: false,
-  embeddable: false,
-  debounced: false,
-  debouncedApiRef: { current: null },
-  horizontalAlignment: HORIZONTAL_ALIGNMENT.left,
-  minRows: 3,
-  verticalAlignment: VERTICAL_ALIGNMENT.top
 };
 
 export default NeverScrollingTextArea;

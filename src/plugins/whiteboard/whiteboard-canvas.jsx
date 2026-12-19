@@ -28,11 +28,11 @@ const useDimensions = useDimensionsNs.default || useDimensionsNs;
 const logger = new Logger(import.meta.url);
 
 export function WhiteboardCanvas({
-  data,
+  data = null,
   disabled,
   viewportWidth,
   viewportHeight,
-  backgroundImageUrl,
+  backgroundImageUrl = null,
   isBorderVisible,
   onChange
 }) {
@@ -482,9 +482,4 @@ WhiteboardCanvas.propTypes = {
   viewportHeight: PropTypes.number.isRequired,
   isBorderVisible: PropTypes.bool.isRequired,
   onChange: PropTypes.func.isRequired
-};
-
-WhiteboardCanvas.defaultProps = {
-  data: null,
-  backgroundImageUrl: null
 };

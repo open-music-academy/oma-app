@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import React, { useState, useRef } from 'react';
 import { SearchOutlined } from '@ant-design/icons';
 
-export default function SearchBar({ initialValue, autoFocus, onSearch, ...params }) {
+export default function SearchBar({ initialValue = '', autoFocus = false, onSearch, ...params }) {
   const inputRef = useRef();
   const { t } = useTranslation('searchBar');
   const [searchText, setSearchText] = useState(initialValue);
@@ -44,9 +44,4 @@ SearchBar.propTypes = {
   autoFocus: PropTypes.bool,
   initialValue: PropTypes.string,
   onSearch: PropTypes.func.isRequired
-};
-
-SearchBar.defaultProps = {
-  autoFocus: false,
-  initialValue: ''
 };

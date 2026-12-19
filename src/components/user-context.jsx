@@ -14,7 +14,7 @@ export function useSetUser() {
   return setUser;
 }
 
-export function UserProvider({ value, children }) {
+export function UserProvider({ value = null, children = null }) {
   const [user, setUser] = useState(value);
   useEffect(() => setUser(value), [value]);
   const contextValue = useMemo(() => ({ user, setUser }), [user]);
@@ -24,9 +24,4 @@ export function UserProvider({ value, children }) {
 UserProvider.propTypes = {
   children: PropTypes.node,
   value: userShape
-};
-
-UserProvider.defaultProps = {
-  children: null,
-  value: null
 };

@@ -3,7 +3,7 @@ import colors from '../colors.js';
 import PropTypes from 'prop-types';
 import ColorPicker from '../../../components/color-picker.jsx';
 
-function EditColor({ instrument, saveInstrumentInContent }) {
+function EditColor({ instrument = null, saveInstrumentInContent = null }) {
   if (!instrument) {
     return null;
   }
@@ -25,9 +25,4 @@ export default EditColor;
 EditColor.propTypes = {
   instrument: PropTypes.object,
   saveInstrumentInContent: PropTypes.func
-};
-
-EditColor.defaultProps = {
-  instrument: null,
-  saveInstrumentInContent: null
 };

@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
+import { noop } from '../utils/noop.ts';
 
 const FACE_TYPE = {
   front: 'front',
@@ -8,7 +9,14 @@ const FACE_TYPE = {
   standalone: 'standalone'
 };
 
-export function FlipCardFace({ content, color, faceType, locked, hidden, highlighted }) {
+export function FlipCardFace({
+  content = null,
+  color = '',
+  faceType = FACE_TYPE.standalone,
+  locked = false,
+  hidden = false,
+  highlighted = false
+}) {
   const faceStyle = color ? { backgroundColor: color } : null;
 
   const classes = classNames(
@@ -28,7 +36,16 @@ export function FlipCardFace({ content, color, faceType, locked, hidden, highlig
   );
 }
 
-function FlipCard({ flipped, frontContent, frontColor, backContent, backColor, onClick, locked, highlighted }) {
+function FlipCard({
+  flipped = false,
+  frontContent = null,
+  frontColor = '',
+  backContent = null,
+  backColor = '',
+  onClick = noop,
+  locked = false,
+  highlighted = false
+}) {
   const handleClick = () => {
     if (!locked) {
       onClick();
@@ -69,15 +86,6 @@ FlipCardFace.propTypes = {
   locked: PropTypes.bool
 };
 
-FlipCardFace.defaultProps = {
-  color: '',
-  content: null,
-  hidden: false,
-  highlighted: false,
-  faceType: FACE_TYPE.standalone,
-  locked: false
-};
-
 FlipCard.propTypes = {
   backColor: PropTypes.string,
   backContent: PropTypes.any,
@@ -87,17 +95,6 @@ FlipCard.propTypes = {
   highlighted: PropTypes.bool,
   locked: PropTypes.bool,
   onClick: PropTypes.func
-};
-
-FlipCard.defaultProps = {
-  backColor: '',
-  backContent: null,
-  flipped: false,
-  frontColor: '',
-  frontContent: null,
-  highlighted: false,
-  locked: false,
-  onClick: () => {}
 };
 
 export default FlipCard;

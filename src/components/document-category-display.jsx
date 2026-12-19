@@ -10,7 +10,13 @@ import ClientConfig from '../bootstrap/client-config.js';
 import { getAccessibleUrl } from '../utils/source-utils.js';
 import { documentCategoryShape } from '../ui/default-prop-types.js';
 
-function DocumentCategoryDisplay({ documentCategory, bordered, detailed, asLink, minimizable }) {
+function DocumentCategoryDisplay({
+  documentCategory,
+  bordered = false,
+  detailed = false,
+  asLink = false,
+  minimizable = false
+}) {
   const clientConfig = useService(ClientConfig);
   const { t } = useTranslation('documentCategoryDisplay');
 
@@ -79,13 +85,6 @@ DocumentCategoryDisplay.propTypes = {
   bordered: PropTypes.bool,
   detailed: PropTypes.bool,
   minimizable: PropTypes.bool
-};
-
-DocumentCategoryDisplay.defaultProps = {
-  asLink: false,
-  bordered: false,
-  detailed: false,
-  minimizable: false
 };
 
 export default DocumentCategoryDisplay;

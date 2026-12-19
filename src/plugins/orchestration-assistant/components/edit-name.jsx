@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useClickOutside } from '../use-click-outside.js';
 import React, { useState, useCallback, useRef, useEffect, useMemo } from 'react';
 
-function EditName({ instrument, saveInstrumentInContent }) {
+function EditName({ instrument = null, saveInstrumentInContent = null }) {
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
 
   const containerRef = useRef(null);
@@ -109,9 +109,4 @@ export default EditName;
 EditName.propTypes = {
   instrument: PropTypes.object,
   saveInstrumentInContent: PropTypes.func
-};
-
-EditName.defaultProps = {
-  instrument: null,
-  saveInstrumentInContent: null
 };

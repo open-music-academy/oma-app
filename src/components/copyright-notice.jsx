@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Markdown from './markdown.jsx';
 
-function CopyrightNotice({ value }) {
+function CopyrightNotice({ value = null }) {
   return (
     !!value && (
       <div className="CopyrightNotice">
@@ -14,10 +14,6 @@ function CopyrightNotice({ value }) {
 
 CopyrightNotice.propTypes = {
   value: PropTypes.string
-};
-
-CopyrightNotice.defaultProps = {
-  value: null
 };
 
 export default CopyrightNotice;

@@ -12,6 +12,7 @@ import { handleApiError } from './../ui/error-helper.js';
 import { Form, Button, Input, Steps, Result } from 'antd';
 import { memoAndTransformProps } from '../ui/react-helper.jsx';
 import { LoadingOutlined, SmileOutlined, SolutionOutlined, UserOutlined } from '@ant-design/icons';
+import { noop } from '../utils/noop.ts';
 
 const logger = new Logger(import.meta.url);
 
@@ -63,11 +64,11 @@ function UserStepsForm({
   enterDataForm,
   enterDataFormContent,
   enterDataFormButtonText,
-  verificationMessageDisclaimer,
+  verificationMessageDisclaimer = null,
   codeExpirationInMinutes,
   completedMessageTitle,
   completedMessageSubtitle,
-  onEnterDataStart,
+  onEnterDataStart = noop,
   onEnterDataFinish,
   onEnterCodeFinish
 }) {
@@ -79,6 +80,13 @@ function UserStepsForm({
   const [steps, setSteps] = useState(createDefaultSteps());
   const [currentStepKey, setCurrentStepKey] = useState(STEP.enterData);
   const [invalidVerificationCodes, setInvalidVerificationCodes] = useState([]);
+
+  // Validated after the render that passes the new list to the field's rule (a timeout can run before it in React 19)
+  useEffect(() => {
+    if (invalidVerificationCodes.length) {
+      enterCodeForm.validateFields(['verificationCode'], { force: true });
+    }
+  }, [invalidVerificationCodes, enterCodeForm]);
 
   useEffect(() => {
     if (currentStepKey === STEP.enterData) {
@@ -125,7 +133,6 @@ function UserStepsForm({
     } catch (error) {
       if (error.status === HTTP_STATUS.notFound) {
         setInvalidVerificationCodes(prevState => [...prevState, verificationCode]);
-        setTimeout(() => enterCodeForm.validateFields(['verificationCode'], { force: true }), 0);
       } else {
         handleApiError({ error, logger, t });
       }
@@ -260,11 +267,6 @@ UserStepsForm.propTypes = {
   onEnterDataStart: PropTypes.func,
   onEnterDataFinish: PropTypes.func.isRequired,
   onEnterCodeFinish: PropTypes.func.isRequired
-};
-
-UserStepsForm.defaultProps = {
-  verificationMessageDisclaimer: null,
-  onEnterDataStart: () => {}
 };
 
 export default memoAndTransformProps(UserStepsForm, ({ onEnterDataStart, ...rest }) => ({

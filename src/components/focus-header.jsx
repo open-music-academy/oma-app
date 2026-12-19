@@ -2,8 +2,9 @@ import React from 'react';
 import { Button } from 'antd';
 import PropTypes from 'prop-types';
 import { CloseOutlined } from '@ant-design/icons';
+import { noop } from '../utils/noop.ts';
 
-function FocusHeader({ title, children, onClose }) {
+function FocusHeader({ title, children = null, onClose = noop }) {
   return (
     <div className="FocusHeader">
       <div className="FocusHeader-title">{title}</div>
@@ -19,11 +20,6 @@ FocusHeader.propTypes = {
   title: PropTypes.string.isRequired,
   children: PropTypes.node,
   onClose: PropTypes.func
-};
-
-FocusHeader.defaultProps = {
-  children: null,
-  onClose: () => {}
 };
 
 export default FocusHeader;

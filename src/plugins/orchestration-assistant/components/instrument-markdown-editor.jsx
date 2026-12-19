@@ -3,7 +3,7 @@ import { useClickOutside } from '../use-click-outside.js';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import MarkdownInput from '../../../components/markdown-input.jsx';
 
-function InstrumentMarkdownEditor({ instrument, saveInstrumentInContent, language }) {
+function InstrumentMarkdownEditor({ instrument = null, saveInstrumentInContent, language = 'de' }) {
   const lang = language;
   const containerRef = useRef(null);
   const [description, setDescription] = useState(instrument ? instrument[lang] : 'de');
@@ -46,9 +46,4 @@ InstrumentMarkdownEditor.propTypes = {
   instrument: PropTypes.object,
   saveInstrumentInContent: PropTypes.func.isRequired,
   language: PropTypes.string
-};
-
-InstrumentMarkdownEditor.defaultProps = {
-  instrument: null,
-  language: 'de'
 };

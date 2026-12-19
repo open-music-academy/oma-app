@@ -2,7 +2,7 @@ import React from 'react';
 import { Spin } from 'antd';
 import PropTypes from 'prop-types';
 
-function Spinner({ tip }) {
+function Spinner({ tip = null }) {
   return (
     <Spin size="large" tip={tip} className="Spinner">
       &nbsp;
@@ -12,10 +12,6 @@ function Spinner({ tip }) {
 
 Spinner.propTypes = {
   tip: PropTypes.string
-};
-
-Spinner.defaultProps = {
-  tip: null
 };
 
 export default Spinner;

@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import Markdown from '../../../components/markdown.jsx';
 
-export default function Small({ toneName }) {
+export default function Small({ toneName = '' }) {
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
 
   const de = `***Das kleine ${toneName[0]} liegt in der kleinen Oktave (${toneName[0]}).***
@@ -101,8 +101,4 @@ For the following instruments, notes in the 3rd octave are not or only rarely pl
 
 Small.propTypes = {
   toneName: PropTypes.string
-};
-
-Small.defaultProps = {
-  toneName: ''
 };

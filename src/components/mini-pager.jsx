@@ -2,8 +2,9 @@ import React from 'react';
 import { Button } from 'antd';
 import PropTypes from 'prop-types';
 import { BackwardOutlined, CaretLeftOutlined, CaretRightOutlined, ForwardOutlined } from '@ant-design/icons';
+import { noop } from '../utils/noop.ts';
 
-function MiniPager({ currentPage, totalPages, onNavigate }) {
+function MiniPager({ currentPage = 1, totalPages = 0, onNavigate = noop }) {
   return (
     <div className="MiniPager">
       <Button type="link" className="MiniPager-item" disabled={currentPage <= 1} onClick={() => onNavigate(1)}>
@@ -44,12 +45,6 @@ MiniPager.propTypes = {
   currentPage: PropTypes.number,
   onNavigate: PropTypes.func,
   totalPages: PropTypes.number
-};
-
-MiniPager.defaultProps = {
-  currentPage: 1,
-  onNavigate: () => {},
-  totalPages: 0
 };
 
 export default MiniPager;

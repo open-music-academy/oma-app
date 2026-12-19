@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { StarIcon } from './icons/icons.jsx';
 
-function StarRating({ value, small, allowHalf, onChange }) {
+function StarRating({ value = null, small = false, allowHalf = false, onChange = null }) {
   const classes = classNames({
     'StarRating': true,
     'StarRating--small': small,
@@ -29,13 +29,6 @@ StarRating.propTypes = {
   small: PropTypes.bool,
   allowHalf: PropTypes.bool,
   onChange: PropTypes.func
-};
-
-StarRating.defaultProps = {
-  value: null,
-  small: false,
-  allowHalf: false,
-  onChange: null
 };
 
 export default StarRating;

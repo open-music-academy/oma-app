@@ -4,7 +4,7 @@ import { useService } from './container-context.js';
 import ClientConfig from '../bootstrap/client-config.js';
 import GithubFlavoredMarkdown from '../common/github-flavored-markdown.js';
 
-function Markdown({ className, children, inline, renderAnchors, tag, ...rest }) {
+function Markdown({ className = '', children = null, inline = false, renderAnchors = false, tag = null, ...rest }) {
   const gfm = useService(GithubFlavoredMarkdown);
   const { cdnRootUrl } = useService(ClientConfig);
 
@@ -32,14 +32,6 @@ Markdown.propTypes = {
   inline: PropTypes.bool,
   renderAnchors: PropTypes.bool,
   tag: PropTypes.string
-};
-
-Markdown.defaultProps = {
-  children: null,
-  className: '',
-  inline: false,
-  renderAnchors: false,
-  tag: null
 };
 
 export default React.memo(Markdown);

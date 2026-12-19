@@ -5,7 +5,7 @@ import { memoAndTransformProps } from '../../ui/react-helper.jsx';
 import { isYoutubeSourceType } from '../../utils/source-utils.js';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 
-function MediaDurationIdentifier({ sourceUrl, onDuration }) {
+function MediaDurationIdentifier({ sourceUrl = '', onDuration }) {
   const plyrRef = useRef(null);
 
   const [player, setPlayer] = useState(null);
@@ -58,10 +58,6 @@ function MediaDurationIdentifier({ sourceUrl, onDuration }) {
 MediaDurationIdentifier.propTypes = {
   sourceUrl: PropTypes.string,
   onDuration: PropTypes.func.isRequired
-};
-
-MediaDurationIdentifier.defaultProps = {
-  sourceUrl: ''
 };
 
 export default memoAndTransformProps(MediaDurationIdentifier, ({ onReady, ...rest }) => ({

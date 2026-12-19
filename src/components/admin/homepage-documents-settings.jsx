@@ -15,7 +15,9 @@ const hasValue = value => value && String(value).trim();
 
 const getRequiredValidateStatus = value => (hasValue(value) ? 'success' : 'error');
 
-function HomepageDocumentsSettings({ documentIds, onChange }) {
+const DEFAULT_HOMEPAGE_DOCUMENTS_SETTINGS_DOCUMENT_IDS = [];
+
+function HomepageDocumentsSettings({ documentIds = DEFAULT_HOMEPAGE_DOCUMENTS_SETTINGS_DOCUMENT_IDS, onChange }) {
   const { t } = useTranslation('homepageDocumentsSettings');
 
   const handleAddClick = () => {
@@ -60,10 +62,6 @@ function HomepageDocumentsSettings({ documentIds, onChange }) {
 HomepageDocumentsSettings.propTypes = {
   documentIds: PropTypes.arrayOf(PropTypes.string),
   onChange: PropTypes.func.isRequired
-};
-
-HomepageDocumentsSettings.defaultProps = {
-  documentIds: []
 };
 
 export default memo(HomepageDocumentsSettings);

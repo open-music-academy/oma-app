@@ -12,19 +12,20 @@ import DeleteIcon from '../../icons/general/delete-icon.jsx';
 import { FILE_UPLOAD_STATUS } from '../shared/constants.js';
 import ClientConfig from '../../../bootstrap/client-config.js';
 import FilesUploadViewer from '../shared/files-upload-viewer.jsx';
+import { noop } from '../../../utils/noop.ts';
 
 const ReactDropzone = reactDropzoneNs.default || reactDropzoneNs;
 
 function MediaLibraryFilesDropzone({
   dropzoneRef,
   uploadItems,
-  readOnly,
-  uploadLimit,
-  previewedItemIndex,
-  onPreviewItemClick,
+  readOnly = false,
+  uploadLimit = null,
+  previewedItemIndex = -1,
+  onPreviewItemClick = noop,
   onFilesDrop,
   onEditImageClick,
-  onClear
+  onClear = noop
 }) {
   const clientConfig = useService(ClientConfig);
   const { t } = useTranslation('mediaLibraryFilesDropzone');
@@ -156,14 +157,6 @@ MediaLibraryFilesDropzone.propTypes = {
   onFilesDrop: PropTypes.func.isRequired,
   onEditImageClick: PropTypes.func.isRequired,
   onClear: PropTypes.func
-};
-
-MediaLibraryFilesDropzone.defaultProps = {
-  readOnly: false,
-  uploadLimit: null,
-  previewedItemIndex: -1,
-  onPreviewItemClick: () => {},
-  onClear: () => {}
 };
 
 export default MediaLibraryFilesDropzone;

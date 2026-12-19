@@ -13,14 +13,17 @@ import { useService } from '../../components/container-context.js';
 import PlayIcon from '../../components/icons/media-player/play-icon.jsx';
 import MediaPlayer from '../../components/media-player/media-player.jsx';
 import { MEDIA_SCREEN_MODE, RESOURCE_TYPE } from '../../domain/constants.js';
+import { noop } from '../../utils/noop.ts';
+
+const DEFAULT_MATCHING_CARDS_TILE_DISPLAY_PLAYBACK_RANGE = [0, 1];
 
 function MatchingCardsTileDisplay({
-  text,
-  sourceUrl,
-  playbackRange,
-  playMedia,
-  canTogglePlayMedia,
-  onTogglePlayMedia
+  text = '',
+  sourceUrl = '',
+  playbackRange = DEFAULT_MATCHING_CARDS_TILE_DISPLAY_PLAYBACK_RANGE,
+  playMedia = false,
+  canTogglePlayMedia = false,
+  onTogglePlayMedia = noop
 }) {
   const mediaPlayerRef = useRef();
   const isMounted = useIsMounted();
@@ -132,15 +135,6 @@ MatchingCardsTileDisplay.propTypes = {
   playMedia: PropTypes.bool,
   sourceUrl: PropTypes.string,
   text: PropTypes.string
-};
-
-MatchingCardsTileDisplay.defaultProps = {
-  canTogglePlayMedia: false,
-  onTogglePlayMedia: () => {},
-  playbackRange: [0, 1],
-  playMedia: false,
-  sourceUrl: '',
-  text: ''
 };
 
 export default MatchingCardsTileDisplay;

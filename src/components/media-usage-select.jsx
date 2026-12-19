@@ -11,13 +11,14 @@ import {
   usageFilterValueToUsageFilterMap,
   usageFilterMapToUsageFilterValue
 } from '../utils/media-usage-utils.js';
+import { noop } from '../utils/noop.ts';
 
 const stringToMapMemoized = memoizee(usageFilterValueToUsageFilterMap, { max: 1 });
 const mapToStringMemoized = memoizee(usageFilterMapToUsageFilterValue, { max: 1 });
 
 const defaultPopoverOptionValues = usageFilterValueToUsageFilterMap('');
 
-function MediaUsageSelect({ value, onChange, disabled }) {
+function MediaUsageSelect({ value = '', onChange = noop, disabled = false }) {
   const { t } = useTranslation('mediaUsageSelect');
   const optionValues = stringToMapMemoized(value);
   const [isEditorPopoverOpen, setIsEditorPopoverOpen] = useState(false);
@@ -117,12 +118,6 @@ MediaUsageSelect.propTypes = {
   value: PropTypes.string,
   disabled: PropTypes.bool,
   onChange: PropTypes.func
-};
-
-MediaUsageSelect.defaultProps = {
-  value: '',
-  disabled: false,
-  onChange: () => {}
 };
 
 export default MediaUsageSelect;

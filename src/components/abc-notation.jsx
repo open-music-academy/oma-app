@@ -2,6 +2,7 @@ import abcjs from 'abcjs';
 import PropTypes from 'prop-types';
 import React, { useEffect, useRef } from 'react';
 import { useStableCallback } from '../ui/hooks.js';
+import { noop } from '../utils/noop.ts';
 
 const abcOptions = {
   paddingtop: 0,
@@ -12,7 +13,7 @@ const abcOptions = {
   responsive: 'resize'
 };
 
-function AbcNotation({ abcCode, onRender }) {
+function AbcNotation({ abcCode = '', onRender = noop }) {
   const abcContainerRef = useRef();
   const onRenderStable = useStableCallback(onRender);
 
@@ -30,11 +31,6 @@ function AbcNotation({ abcCode, onRender }) {
 AbcNotation.propTypes = {
   abcCode: PropTypes.string,
   onRender: PropTypes.func
-};
-
-AbcNotation.defaultProps = {
-  abcCode: '',
-  onRender: () => {}
 };
 
 export default AbcNotation;

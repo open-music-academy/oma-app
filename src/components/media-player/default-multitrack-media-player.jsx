@@ -9,6 +9,7 @@ import EmptyState, { EMPTY_STATE_STATUS } from '../empty-state.jsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import MediaPlayerControls, { MEDIA_PLAYER_CONTROLS_STATE } from './media-player-controls.jsx';
 import { DEFAULT_MEDIA_PLAYBACK_RATE, MEDIA_ASPECT_RATIO, MEDIA_SCREEN_MODE } from '../../domain/constants.js';
+import { noop } from '../../utils/noop.ts';
 
 const sourcesCanBeConsideredEqual = (sources1, sources2) => {
   if (!sources1 || !sources2 || sources1 === sources2) {
@@ -30,21 +31,21 @@ const sourcesCanBeConsideredEqual = (sources1, sources2) => {
 };
 
 function DefaultMultitrackMediaPlayer({
-  allowFullscreen,
-  allowLoop,
-  allowPlaybackRate,
-  aspectRatio,
-  initialVolume,
-  posterImageUrl,
-  screenWidth,
-  selectedVolumePresetIndex,
-  showTrackMixer,
-  showVideo,
+  allowFullscreen = false,
+  allowLoop = false,
+  allowPlaybackRate = false,
+  aspectRatio = MEDIA_ASPECT_RATIO.sixteenToNine,
+  initialVolume = 1,
+  posterImageUrl = null,
+  screenWidth = 100,
+  selectedVolumePresetIndex = null,
+  showTrackMixer = false,
+  showVideo = false,
   sources,
   volumePresets,
-  onEnded,
-  onPause,
-  onPlay
+  onEnded = noop,
+  onPause = noop,
+  onPlay = noop
 }) {
   const [isSeeking, setIsSeeking] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -360,22 +361,6 @@ DefaultMultitrackMediaPlayer.propTypes = {
   onEnded: PropTypes.func,
   onPause: PropTypes.func,
   onPlay: PropTypes.func
-};
-
-DefaultMultitrackMediaPlayer.defaultProps = {
-  aspectRatio: MEDIA_ASPECT_RATIO.sixteenToNine,
-  allowFullscreen: false,
-  allowLoop: false,
-  allowPlaybackRate: false,
-  initialVolume: 1,
-  posterImageUrl: null,
-  screenWidth: 100,
-  selectedVolumePresetIndex: null,
-  showTrackMixer: false,
-  showVideo: false,
-  onEnded: () => {},
-  onPause: () => {},
-  onPlay: () => {}
 };
 
 export default DefaultMultitrackMediaPlayer;
