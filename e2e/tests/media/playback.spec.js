@@ -1,4 +1,5 @@
 import { test, expect } from '../../support/test.js';
+import { chooseOption } from '../../support/components.js';
 import { getYoutubeState, simulateYoutube } from '../../support/youtube.js';
 import {
   expectPaused,
@@ -281,8 +282,11 @@ test.describe('Multitrack player (default)', () => {
     await controls.playOrPause.click();
     await expect.poll(getVolumes).toEqual([1, 1]);
 
-    await section.locator('.TrackMixerDisplay-volumePresetSelector').click();
-    await page.locator('.ant-select-item-option').filter({ hasText: 'E2E Second quieter' }).click();
+    await chooseOption(
+      page,
+      section.locator('.TrackMixerDisplay-volumePresetSelector').getByRole('combobox'),
+      'E2E Second quieter'
+    );
     await expect.poll(getVolumes).toEqual([1, 0.25]);
 
     await section.locator('.TrackMixerDisplay-trackSolo button').first().click();

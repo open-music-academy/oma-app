@@ -161,7 +161,7 @@ async function capture(page, name, { maskTables = false } = {}) {
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
   }).toPass({ timeout: 10000 });
   await page.evaluate(installContentNormalizer);
-  const mask = maskTables ? [page.locator('.ant-table-tbody')] : [];
+  const mask = maskTables ? [page.getByRole('table').locator('tbody')] : [];
   await expect(page).toHaveScreenshot(`${name}.png`, { fullPage: true, mask });
 }
 

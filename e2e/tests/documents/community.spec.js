@@ -2,13 +2,8 @@ import { test, expect, authStateOf, getFixture, newPageIn } from '../../support/
 import { apiClientFor, createUser, signIn, uniqueSuffix } from '../../support/actors.js';
 import { dashboardUrl, docUrl } from '../../support/urls.js';
 import { createRoom } from '../../support/rooms.js';
-import {
-  chooseSelectOption,
-  clickDocumentAction,
-  createPublicDocument,
-  editModeHeader,
-  formItem
-} from '../../support/documents.js';
+import { chooseSelectOption, formItem } from '../../support/components.js';
+import { clickDocumentAction, createPublicDocument, editModeHeader } from '../../support/documents.js';
 
 const { documents, users } = getFixture();
 
@@ -73,7 +68,7 @@ test.describe('Ratings and favorites', () => {
     await expect(page.getByText('(no ratings)')).toBeVisible();
     await page.locator('.DocumentPage-documentRating a').click();
     const dialog = page.getByRole('dialog', { name: 'Rating details' });
-    await dialog.locator('.RatingDialog-userRating .ant-rate-star').nth(3).click();
+    await dialog.locator('.RatingDialog-userRating').getByRole('radio').nth(3).click();
     await expect(dialog.getByText('(1 rating)')).toBeVisible();
     await dialog.getByRole('button', { name: 'Close' }).click();
 

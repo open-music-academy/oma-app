@@ -1,4 +1,5 @@
 import { test, expect, getFixture } from '../../support/test.js';
+import { chooseOpenSelectOption } from '../../support/components.js';
 import { apiClientFor, uniqueSuffix } from '../../support/actors.js';
 import { createPublicDocument } from '../../support/documents.js';
 import { docUrl, searchUrl } from '../../support/urls.js';
@@ -55,10 +56,7 @@ test.describe('Document search', () => {
     await page.getByRole('textbox', { name: 'Filter by title or description' }).fill('');
 
     await page.getByText('+ Add tag filter').click();
-    await page
-      .locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option')
-      .filter({ hasText: /^alpha$/ })
-      .click();
+    await chooseOpenSelectOption(page, /^alpha$/);
     await expect(page.getByText('1 result found')).toBeVisible();
     await expect(page.getByRole('link', { name: `E2E Tagged Alpha ${tag}` })).toBeVisible();
   });

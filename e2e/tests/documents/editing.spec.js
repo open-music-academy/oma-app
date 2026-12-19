@@ -1,14 +1,13 @@
 import { test, expect, authStateOf, getFixture } from '../../support/test.js';
 import { apiClientFor, uniqueSuffix } from '../../support/actors.js';
 import { docEditUrl, docUrl } from '../../support/urls.js';
+import { addTags, formItem } from '../../support/components.js';
 import {
-  addTags,
   clickDocumentAction,
   clickSectionAction,
   clickSectionMove,
   createPublicDocument,
   editModeHeader,
-  formItem,
   leaveEditMode,
   markdownSections,
   saveDocumentChanges,

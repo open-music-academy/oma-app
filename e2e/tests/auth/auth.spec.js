@@ -1,4 +1,5 @@
 import { test, expect, authStateOf, newPageIn } from '../../support/test.js';
+import { chooseOption } from '../../support/components.js';
 import { waitForEmail, extractVerificationCode } from '../../support/mail.js';
 import { apiClientFor, createUser, findUserRecord, signIn, uniqueSuffix } from '../../support/actors.js';
 import { adminUrl, dashboardUrl, loginRedirectPattern, userProfileUrl } from '../../support/urls.js';
@@ -170,11 +171,7 @@ test.describe('User administration', () => {
     await page.getByPlaceholder(/filter/i).fill(user.email);
     const row = page.getByRole('row').filter({ hasText: user.email });
     await expect(row).toBeVisible();
-    await row.locator('.ant-select').first().click();
-    await page
-      .locator('.ant-select-item-option')
-      .filter({ hasText: /^Editor$/ })
-      .click();
+    await chooseOption(page, row.getByRole('combobox').first(), /^Editor$/);
     await expect.poll(async () => (await findUserRecord(user._id)).role).toBe('editor');
 
     const userContext = await browser.newContext();

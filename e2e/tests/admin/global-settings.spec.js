@@ -1,6 +1,7 @@
 import { test, expect, authStateOf, getFixture, newPageIn } from '../../support/test.js';
 import { withDatabase } from '../../harness/reset.js';
-import { chooseSelectOption, createPublicDocument } from '../../support/documents.js';
+import { chooseOption, chooseSelectOption, panelContent } from '../../support/components.js';
+import { createPublicDocument } from '../../support/documents.js';
 import { adminUrl, docUrl, searchUrl } from '../../support/urls.js';
 import { apiClientFor, uniqueSuffix } from '../../support/actors.js';
 
@@ -8,7 +9,12 @@ const { users } = getFixture();
 
 const ANONYMOUS = { cookies: [], origins: [] };
 
-const settingsPanel = (page, name) => page.getByRole('button', { name: new RegExp(name) });
+// Expands the collapsible settings panel with the given title and returns its content.
+async function openSettingsPanel(page, name) {
+  const header = page.getByRole('button', { name: new RegExp(name) });
+  await header.click();
+  return panelContent(header);
+}
 
 async function saveSettings(page) {
   await page.getByRole('tabpanel', { name: 'Settings' }).getByRole('button', { name: 'Save' }).click();
@@ -38,8 +44,7 @@ test.describe('Global settings', () => {
   test('an announcement is shown on every page until a visitor closes it', async ({ page, browser }) => {
     const text = `E2E announcement ${uniqueSuffix()}`;
     await page.goto(adminUrl('settings'));
-    await settingsPanel(page, 'Global: Announcement').click();
-    const panel = page.locator('.ant-collapse-item-active');
+    const panel = await openSettingsPanel(page, 'Global: Announcement');
     await panel.getByRole('textbox').first().fill(text);
     await panel.getByText('warning', { exact: true }).click();
     await saveSettings(page);
@@ -62,8 +67,8 @@ test.describe('Global settings', () => {
     // The tag select only offers tags that are in use; 'metrum' is not among the top tags.
     const tag = 'metrum';
     await page.goto(adminUrl('settings'));
-    await settingsPanel(page, 'Homepage: Recommended tags').click();
-    await chooseSelectOption(page, page.locator('.ant-collapse-item-active'), tag, tag);
+    const panel = await openSettingsPanel(page, 'Homepage: Recommended tags');
+    await chooseSelectOption(page, panel, tag, tag);
     await saveSettings(page);
 
     const visitor = await newPageIn(await browser.newContext({ storageState: ANONYMOUS }));
@@ -80,18 +85,13 @@ test.describe('Global settings', () => {
     const linkTitle = `E2E Footer Link ${uniqueSuffix()}`;
 
     await page.goto(adminUrl('settings'));
-    await settingsPanel(page, 'Global: Footer links').click();
-    const englishTable = page.locator('.ant-collapse-item-active table').first();
+    const panel = await openSettingsPanel(page, 'Global: Footer links');
+    const englishTable = panel.locator('table').first();
     await englishTable.getByRole('button', { name: 'plus' }).click();
     // The plus button adds an editable row: link title and a document search.
     const row = englishTable.getByRole('row').last();
     await row.getByRole('textbox').fill(linkTitle);
-    await row.getByRole('combobox').fill(title);
-    await page
-      .locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option')
-      .filter({ hasText: title })
-      .first()
-      .click();
+    await chooseOption(page, row.getByRole('combobox'), title, title);
     await saveSettings(page);
 
     const visitor = await newPageIn(await browser.newContext({ storageState: ANONYMOUS }));

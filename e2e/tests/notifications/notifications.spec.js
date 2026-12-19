@@ -1,4 +1,5 @@
 import { test, expect, getFixture } from '../../support/test.js';
+import { visibleTooltip } from '../../support/components.js';
 import { withDatabase } from '../../harness/reset.js';
 import { dashboardUrl } from '../../support/urls.js';
 import { apiClientFor, createUser, signIn, uniqueSuffix } from '../../support/actors.js';
@@ -47,7 +48,9 @@ test.describe('Notifications', () => {
 
     const notification = page.locator('.NotificationsTab-notification').filter({ hasText: title });
     await expect(notification.getByText('Public document has been edited')).toBeVisible();
-    await expect(page.getByRole('tab', { name: /Notifications/ }).locator('.ant-badge')).toBeVisible();
+    // The tab shows a dot (no text) and explains it in a tooltip.
+    await page.getByRole('tab', { name: /Notifications/ }).hover();
+    await expect(visibleTooltip(page, /^You have \d+ notifications?$/)).toBeVisible();
 
     await notification.locator('.NotificationsTab-notificationRemoveButton').click();
     await expect(page.getByText("You don't have any notifications")).toBeVisible();

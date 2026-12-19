@@ -1,16 +1,8 @@
 import { test, expect, authStateOf, getFixture, newPageIn } from '../../support/test.js';
 import { apiClientFor, uniqueSuffix } from '../../support/actors.js';
 import { docEditUrl, docUrl } from '../../support/urls.js';
-import {
-  addTags,
-  chooseSelectOption,
-  clickButtonWithTooltip,
-  createPublicDocument,
-  editModeHeader,
-  findDocumentAction,
-  formItem,
-  leaveEditMode
-} from '../../support/documents.js';
+import { addTags, chooseSelectOption, clickButtonWithTooltip, formItem } from '../../support/components.js';
+import { createPublicDocument, editModeHeader, findDocumentAction, leaveEditMode } from '../../support/documents.js';
 
 const { documents, users } = getFixture();
 
@@ -114,7 +106,7 @@ test.describe('Protection, verification and review', () => {
     await userPage.goto(docUrl(documents.allowedEditors));
     await clickButtonWithTooltip(
       userPage,
-      userPage.locator('.DocumentPage-actionsPanelWrapper .ant-float-btn'),
+      userPage.locator('.DocumentPage-actionsPanelWrapper').getByRole('button'),
       'Edit document'
     );
     await expect(editModeHeader(userPage).getByRole('button', { name: 'Save changes' })).toBeVisible();
@@ -148,12 +140,7 @@ test.describe('Archiving', () => {
     await openExtendedSettings(dialog);
     await dialog.getByRole('checkbox', { name: /Archived/ }).check();
     const redirectItem = formItem(dialog, 'Document for redirection');
-    await redirectItem.getByRole('combobox').fill('E2E Basics of Harmony');
-    await page
-      .locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option')
-      .filter({ hasText: 'E2E Basics of Harmony' })
-      .first()
-      .click();
+    await chooseSelectOption(page, redirectItem, 'E2E Basics of Harmony', 'E2E Basics of Harmony');
     // Archiving saves and leaves the edit mode.
     await saveMetadataDialog(page, dialog);
 

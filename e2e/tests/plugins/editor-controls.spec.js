@@ -1,32 +1,10 @@
-import { docEditUrl } from '../../support/urls.js';
-import { withDatabase } from '../../harness/reset.js';
-import { apiClientFor } from '../../support/actors.js';
-import { pluginSections } from '../../fixture/plugins/contents.js';
-import { test, expect, authStateOf, getFixture } from '../../support/test.js';
-import { createPublicDocument, formItem, saveDocumentChanges } from '../../support/documents.js';
+import { test, expect, authStateOf } from '../../support/test.js';
+import { findStoredContent, openPluginEditor } from '../../support/plugins.js';
+import { formItem, waitUntilSettled } from '../../support/components.js';
+import { saveDocumentChanges } from '../../support/documents.js';
 
 // Controls of the section editors that are operated with the pointer: image region, color swatches, whiteboard
 // toolbar, drag and drop.
-
-const fixture = getFixture();
-
-const pluginSection = page => page.locator('section.SectionDisplay').nth(1);
-
-async function openPluginEditor(page, pluginType) {
-  const editorClient = await apiClientFor(fixture.users.editor);
-  const sections = pluginSections(fixture, pluginType);
-  const doc = await createPublicDocument(editorClient, { title: `E2E Controls ${pluginType}`, sections });
-  await page.goto(docEditUrl(doc));
-  const section = pluginSection(page);
-  await section.click({ modifiers: ['Alt'], position: { x: 5, y: 5 } });
-  await expect(section.locator('.SectionDisplay-toolbar.is-editing')).toHaveCount(1);
-  return { doc, section };
-}
-
-async function findStoredContent(documentId) {
-  const doc = await withDatabase(db => db.collection('documents').findOne({ _id: documentId }));
-  return doc.sections[1].content;
-}
 
 // Presses the mouse button at one place of an element and releases it at another, both in percent of its size
 async function drag(page, element, from, to) {
@@ -84,8 +62,9 @@ test.describe('Controls in section editors', () => {
       .locator('.ColorPicker-currentColor')
       .hover();
     // While the popover opens, it moves away from the pointer and would close again
-    await expect(page.locator('.ant-popover').filter({ visible: true })).not.toHaveClass(/ant-zoom/);
-    await page.getByTitle('#1890ff').filter({ visible: true }).click();
+    const swatch = page.getByTitle('#1890ff').filter({ visible: true });
+    await waitUntilSettled(swatch);
+    await swatch.click();
     await expect(formItem(section, /^Waveform color$/).locator('.ColorPicker-currentColor')).toHaveCSS(
       'background-color',
       'rgb(24, 144, 255)'
