@@ -1,33 +1,10 @@
-import { docEditUrl } from '../../support/urls.js';
-import { withDatabase } from '../../harness/reset.js';
-import { apiClientFor } from '../../support/actors.js';
-import { pluginSections } from '../../fixture/plugins/contents.js';
-import { test, expect, authStateOf, getFixture } from '../../support/test.js';
+import { test, expect, authStateOf } from '../../support/test.js';
+import { findStoredContent, openPluginEditor } from '../../support/plugins.js';
 import { formItem, waitUntilSettled } from '../../support/components.js';
-import { createPublicDocument, saveDocumentChanges } from '../../support/documents.js';
+import { saveDocumentChanges } from '../../support/documents.js';
 
 // Controls of the section editors that are operated with the pointer: image region, color swatches, whiteboard
 // toolbar, drag and drop.
-
-const fixture = getFixture();
-
-const pluginSection = page => page.locator('section.SectionDisplay').nth(1);
-
-async function openPluginEditor(page, pluginType) {
-  const editorClient = await apiClientFor(fixture.users.editor);
-  const sections = pluginSections(fixture, pluginType);
-  const doc = await createPublicDocument(editorClient, { title: `E2E Controls ${pluginType}`, sections });
-  await page.goto(docEditUrl(doc));
-  const section = pluginSection(page);
-  await section.click({ modifiers: ['Alt'], position: { x: 5, y: 5 } });
-  await expect(section.locator('.SectionDisplay-toolbar.is-editing')).toHaveCount(1);
-  return { doc, section };
-}
-
-async function findStoredContent(documentId) {
-  const doc = await withDatabase(db => db.collection('documents').findOne({ _id: documentId }));
-  return doc.sections[1].content;
-}
 
 // Presses the mouse button at one place of an element and releases it at another, both in percent of its size
 async function drag(page, element, from, to) {

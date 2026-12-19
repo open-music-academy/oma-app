@@ -153,3 +153,22 @@ export async function waitUntilSettled(locator) {
     )
     .toBe(true);
 }
+
+// The text a select shows for its value (or its placeholder). Radix UI renders it inside the combobox,
+// Ant Design next to its (empty) input: the nearest element around the combobox that has text.
+export function selectValue(combobox) {
+  return combobox.locator('xpath=ancestor-or-self::*[normalize-space(.) != ""][1]');
+}
+
+// Chooses a day in the open date picker, by its date as `YYYY-MM-DD` (Ant Design: `title`, react-day-picker:
+// `data-day`). The picker opens with an animation, during which a click is lost.
+export async function chooseCalendarDay(page, isoDate) {
+  const day = page.locator(`[title="${isoDate}"], [data-day="${isoDate}"]`).filter({ visible: true }).first();
+  await waitUntilSettled(day);
+  await day.click();
+}
+
+// A dialog that asks for a confirmation (Ant Design's `Modal.confirm`; an alert dialog in shadcn/ui).
+export function confirmationDialog(page) {
+  return page.getByRole('alertdialog').or(page.getByRole('dialog'));
+}

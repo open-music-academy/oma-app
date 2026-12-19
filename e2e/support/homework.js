@@ -1,4 +1,7 @@
-import { uniqueSuffix } from './actors.js';
+import { apiClientFor, createUser, uniqueSuffix } from './actors.js';
+import { getFixture } from './test.js';
+import { addRoomMembers, createRoom } from './rooms.js';
+import { createRoomDocument } from './documents.js';
 import { withDatabase } from '../harness/reset.js';
 import { chartsVoting, fileUploadField, markdown, selectField, textField, whiteboard } from '../fixture/sections.js';
 
@@ -28,4 +31,18 @@ export function findDocumentInputs(filter) {
 // Section of the document page by the label of its input field.
 export function inputSection(page, label) {
   return page.locator('section.SectionDisplay').filter({ hasText: label });
+}
+
+// A room with an owner (with a storage plan) and two members, and a document with every input plugin.
+export async function createHomeworkRoom({ roomContext = {} } = {}) {
+  // Submitted files count against the storage of the room owner.
+  const { storagePlan } = getFixture();
+  const owner = await createUser({ storagePlanId: storagePlan._id });
+  const ownerClient = await apiClientFor(owner);
+  const room = await createRoom(ownerClient);
+  const members = [await createUser(), await createUser()];
+  await addRoomMembers(room._id, members);
+  const sections = homeworkSections();
+  const doc = await createRoomDocument(ownerClient, room._id, { title: 'E2E Homework Task', sections, roomContext });
+  return { owner, ownerClient, room, members, doc, sections };
 }
