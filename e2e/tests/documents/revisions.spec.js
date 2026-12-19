@@ -1,4 +1,5 @@
 import { test, expect, authStateOf, getFixture } from '../../support/test.js';
+import { panelContent, waitUntilSettled } from '../../support/components.js';
 import { apiClientFor } from '../../support/actors.js';
 import { docUrl, revisionUrl } from '../../support/urls.js';
 import {
@@ -32,9 +33,8 @@ async function openHistoryItem(page, doc, versionLabel) {
   await expect(header).toHaveAttribute('aria-expanded', 'true');
   // The entry expands with an animation, and a click on its buttons right at the start is lost (no
   // popup, no dialog); under load in the full suite this happened to the compare button. So wait
-  // until the animation classes are gone.
-  const content = page.locator('.ant-collapse-item').filter({ has: header }).locator('.ant-collapse-content');
-  await expect(content).not.toHaveClass(/ant-motion-collapse/);
+  // until the animation is over.
+  await waitUntilSettled(await panelContent(header));
 }
 
 test.describe('Version history', () => {

@@ -3,7 +3,8 @@ import { withDatabase } from '../../harness/reset.js';
 import { apiClientFor } from '../../support/actors.js';
 import { pluginSections } from '../../fixture/plugins/contents.js';
 import { test, expect, authStateOf, getFixture } from '../../support/test.js';
-import { createPublicDocument, formItem, saveDocumentChanges } from '../../support/documents.js';
+import { formItem, waitUntilSettled } from '../../support/components.js';
+import { createPublicDocument, saveDocumentChanges } from '../../support/documents.js';
 
 // Controls of the section editors that are operated with the pointer: image region, color swatches, whiteboard
 // toolbar, drag and drop.
@@ -84,8 +85,9 @@ test.describe('Controls in section editors', () => {
       .locator('.ColorPicker-currentColor')
       .hover();
     // While the popover opens, it moves away from the pointer and would close again
-    await expect(page.locator('.ant-popover').filter({ visible: true })).not.toHaveClass(/ant-zoom/);
-    await page.getByTitle('#1890ff').filter({ visible: true }).click();
+    const swatch = page.getByTitle('#1890ff').filter({ visible: true });
+    await waitUntilSettled(swatch);
+    await swatch.click();
     await expect(formItem(section, /^Waveform color$/).locator('.ColorPicker-currentColor')).toHaveCSS(
       'background-color',
       'rgb(24, 144, 255)'

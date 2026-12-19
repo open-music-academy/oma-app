@@ -1,4 +1,5 @@
 import { test, expect, getFixture, newPageIn } from '../../support/test.js';
+import { checkRadio, openMenus, waitUntilSettled } from '../../support/components.js';
 import { CDN_PROXY_URL } from '../../harness/config.js';
 import { CHARTS_HYDRATION_ERRORS } from '../../support/known-errors.js';
 import { addRoomMembers, createRoom } from '../../support/rooms.js';
@@ -68,7 +69,7 @@ test.describe('Homework submissions', () => {
 
     const whiteboard = inputSection(page, 'Mark the cadence in the image');
     // Second toolbar radio button: "Freedraw mode" (the first one is "Select").
-    await whiteboard.locator('.WhiteboardToolbar .ant-radio-button-wrapper').nth(1).click();
+    await checkRadio(whiteboard.locator('.WhiteboardToolbar').getByRole('radio').nth(1));
     const canvas = whiteboard.locator('canvas').last();
     await canvas.scrollIntoViewIfNeeded();
     const box = await canvas.boundingBox();
@@ -123,15 +124,15 @@ test.describe('Homework submissions', () => {
     await canvas.click();
     await whiteboard.locator('.WhiteboardToolbar-selectedColor').first().click();
     const swatch = page.getByTitle('#1890ff').filter({ visible: true });
-    await expect(page.locator('.ant-popover').filter({ has: swatch })).not.toHaveClass(/ant-zoom/);
+    await waitUntilSettled(swatch);
     await swatch.click();
 
     // The shape menu closes after each choice (since antd 5.2x; antd 5.21 kept it open through a stale handler)
-    const openMenus = page.locator('.ant-dropdown').filter({ visible: true });
+    const menus = openMenus(page);
     for (const index of [0, 1, 2, 3, 4]) {
       await shapeButton.click();
-      await openMenus.getByRole('menuitem').nth(index).click();
-      await expect(openMenus).toHaveCount(0);
+      await menus.getByRole('menuitem').nth(index).click();
+      await expect(menus).toHaveCount(0);
     }
 
     // The text is still selected

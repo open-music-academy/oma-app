@@ -1,0 +1,155 @@
+// How the tests drive the UI components: form fields, selects, tooltips, menus, collapsible panels.
+//
+// The application moves from Ant Design to shadcn/ui one component type at a time (Phase 5). The tests
+// must pass before and after each replacement, so nothing here uses a library's class names. The helpers
+// rely on what both libraries put into the accessibility tree (roles, ARIA attributes, labels), and on
+// the Web Animations API instead of animation classes. If a replacement still breaks a helper, fix the
+// helper here, not the tests that use it.
+
+import { expect } from '@playwright/test';
+
+// A form label that is not the label of a checkbox or radio button (those wrap their own input).
+const FORM_LABEL = 'label[not(.//input)]';
+
+// The form field with the given label: the nearest element around the label that also holds something
+// else (the control, its error message). In Ant Design that is the row of the form item, in shadcn/ui the
+// `Field`. The application's forms do not link their labels to the inputs yet (issue I-003), so `getByLabel`
+// does not work. `labelText` is matched like Playwright's `hasText` (a substring, or a RegExp).
+export function formItem(container, labelText) {
+  return container
+    .locator('label:not(:has(input))', { hasText: labelText })
+    .locator(`xpath=ancestor::*[*[not(descendant-or-self::${FORM_LABEL})]][1]`);
+}
+
+// Adds entries to a select that takes free text ("tags" mode).
+export async function addTags(selectContainer, tags) {
+  const input = selectContainer.getByRole('combobox');
+  for (const tag of tags) {
+    await input.fill(tag);
+    await input.press('Enter');
+  }
+  await input.press('Escape');
+}
+
+// The options of the select (or combobox) that is open on the page. The options render in a popup outside
+// the form. The open select's combobox names its list with `aria-controls`; the options are the visible
+// elements with `aria-selected` next to that list. Ant Design renders its visible options without a role
+// (the list it names is an empty one for screen readers), Radix UI and cmdk as `role="option"`.
+export async function selectOptions(page) {
+  const combobox = page.getByRole('combobox', { expanded: true });
+  await expect(combobox).toHaveCount(1);
+  const listId = await combobox.getAttribute('aria-controls');
+  return page.locator(`[id="${listId}"]`).locator('xpath=..').locator('[aria-selected]').filter({ visible: true });
+}
+
+// Opens a select by a click on its combobox. Ant Design draws the chosen value over its (transparent) input,
+// so the click must go to whatever lies on top; Playwright would wait for the input itself to get it.
+export async function openSelect(combobox) {
+  await expect(combobox).toBeVisible();
+  await combobox.click({ force: true });
+}
+
+// Checks a radio button by a click on what the user clicks: the label around the radio input (Ant Design hides
+// the input of its button-style radios), or the radio itself where it is the button (Radix UI).
+export async function checkRadio(radio) {
+  await radio.locator('xpath=ancestor-or-self::*[self::label or @role="radio"][1]').click();
+  await expect(radio).toBeChecked();
+}
+
+// Chooses an option of the select that is open on the page.
+export async function chooseOpenSelectOption(page, optionText) {
+  const options = await selectOptions(page);
+  await options.filter({ hasText: optionText }).first().click();
+}
+
+// Opens a select by its combobox and chooses an option. Long option lists are virtualized and lists that
+// search on the server only show matches, so `searchText` can be typed first to bring the option into view.
+export async function chooseOption(page, combobox, optionText, searchText = null) {
+  await openSelect(combobox);
+  if (searchText) {
+    await combobox.fill(searchText);
+  }
+  await chooseOpenSelectOption(page, optionText);
+}
+
+// The same for a select found by a container around it (a form item, a table row).
+export function chooseSelectOption(page, selectContainer, optionText, searchText = null) {
+  return chooseOption(page, selectContainer.getByRole('combobox').first(), optionText, searchText);
+}
+
+// The tooltip that is shown with the given text.
+export function visibleTooltip(page, tooltipText) {
+  return page.getByRole('tooltip').filter({ has: page.getByText(tooltipText, { exact: true }) });
+}
+
+// Icon buttons (the section toolbar, the document's action buttons) only show their purpose in a tooltip.
+// This hovers the buttons until the tooltip with the given text appears and returns that button.
+export async function findButtonWithTooltip(page, buttons, tooltipText) {
+  // Some button groups (like the document actions) only render once the page has measured its layout.
+  await buttons.first().waitFor();
+  const count = await buttons.count();
+  for (let index = 0; index < count; index += 1) {
+    const button = buttons.nth(index);
+    await button.hover();
+    const hasTooltip = await visibleTooltip(page, tooltipText)
+      .first()
+      .waitFor({ state: 'visible', timeout: 2000 })
+      .then(
+        () => true,
+        () => false
+      );
+    if (hasTooltip) {
+      return button;
+    }
+  }
+  throw new Error(`No button with tooltip "${tooltipText}"`);
+}
+
+export async function clickButtonWithTooltip(page, buttons, tooltipText) {
+  const button = await findButtonWithTooltip(page, buttons, tooltipText);
+  await button.click();
+}
+
+// The menus (dropdown menus) that are open on the page.
+export function openMenus(page) {
+  return page.getByRole('menu').filter({ visible: true });
+}
+
+// The content of a collapsible panel (collapse, accordion), found by its header button. Radix UI links the
+// header to its content with `aria-controls`; Ant Design does not, and renders the content right after it.
+export async function panelContent(header) {
+  const contentId = await header.getAttribute('aria-controls');
+  return contentId ? header.page().locator(`[id="${contentId}"]`) : header.locator('xpath=following-sibling::*[1]');
+}
+
+// Waits until the element and the elements around it have stopped moving: no running animations or
+// transitions, and the same position and size over a few frames. Popups and panels open with an animation,
+// and a click on them while it runs can be lost (a panel's buttons) or close them again (a popover that
+// opens on hover moves away from the pointer).
+export async function waitUntilSettled(locator) {
+  await expect(locator).toBeVisible();
+  await expect
+    .poll(() =>
+      locator.evaluate(
+        element =>
+          new Promise(resolve => {
+            const isAnimated = () => {
+              for (let current = element; current; current = current.parentElement) {
+                if (current.getAnimations().some(animation => animation.playState === 'running')) {
+                  return true;
+                }
+              }
+              return false;
+            };
+            const boxOf = () => JSON.stringify(element.getBoundingClientRect());
+            const before = boxOf();
+            setTimeout(() => {
+              requestAnimationFrame(() => {
+                resolve(!isAnimated() && boxOf() === before && element.getBoundingClientRect().height > 0);
+              });
+            }, 100);
+          })
+      )
+    )
+    .toBe(true);
+}

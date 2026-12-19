@@ -3,7 +3,8 @@ import { withDatabase } from '../../harness/reset.js';
 import { apiClientFor, uniqueSuffix } from '../../support/actors.js';
 import { docEditUrl, docUrl } from '../../support/urls.js';
 import { PLUGIN_TYPES, pluginSections } from '../../fixture/plugins/contents.js';
-import { createPublicDocument, formItem, leaveEditMode, saveDocumentChanges } from '../../support/documents.js';
+import { formItem } from '../../support/components.js';
+import { createPublicDocument, leaveEditMode, saveDocumentChanges } from '../../support/documents.js';
 
 const fixture = getFixture();
 

@@ -4,13 +4,12 @@ import { CDN_PROXY_URL } from '../../harness/config.js';
 import { apiClientFor, createUser, signIn, uniqueSuffix } from '../../support/actors.js';
 import { addRoomMembers, createRoom, findRoomRecord } from '../../support/rooms.js';
 import { dashboardUrl, docEditUrl, docUrl, roomUrl } from '../../support/urls.js';
+import { chooseSelectOption, clickButtonWithTooltip, formItem } from '../../support/components.js';
 import {
-  clickButtonWithTooltip,
   clickDocumentAction,
   createRoomDocument,
   findDocumentAction,
   editModeHeader,
-  formItem,
   saveDocumentChanges
 } from '../../support/documents.js';
 
@@ -332,11 +331,11 @@ test.describe('Documents in rooms', () => {
     await page.goto(docUrl(doc));
     await clickDocumentAction(page, 'Duplicate document');
     const dialog = page.getByRole('dialog', { name: 'Duplicate document' });
-    await formItem(dialog, 'Where should the duplicated document be created?').locator('.ant-select-selector').click();
-    await page
-      .locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option')
-      .filter({ hasText: 'in the public area' })
-      .click();
+    await chooseSelectOption(
+      page,
+      formItem(dialog, 'Where should the duplicated document be created?'),
+      'in the public area'
+    );
     await dialog.getByRole('button', { name: 'Duplicate' }).click();
 
     await expect(editModeHeader(page).getByText('Edit document')).toBeVisible();

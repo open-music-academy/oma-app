@@ -2,6 +2,7 @@ import { test, expect, authStateOf, getFixture } from '../../support/test.js';
 import { apiClientFor, uniqueSuffix } from '../../support/actors.js';
 import { categoryUrl, docUrl } from '../../support/urls.js';
 import { createPublicDocument } from '../../support/documents.js';
+import { chooseOption } from '../../support/components.js';
 
 const { categories, users } = getFixture();
 
@@ -16,17 +17,18 @@ function createCategory(
     .then(result => result.documentCategory);
 }
 
+// Every category is a collapsible panel of its own; its header holds the name and the edit and delete buttons.
 function categoryPanel(page, name) {
   return page
     .getByRole('tabpanel', { name: 'Document categories' })
-    .locator('.ant-collapse-item')
+    .locator('.ContentManagementDocumentCategoriesTab-categoryCollapse')
     .filter({ has: page.getByRole('button', { name: new RegExp(name) }) });
 }
 
 async function expandCategory(page, name) {
   await page.getByRole('textbox', { name: 'Filter by name' }).fill(name);
   const panel = categoryPanel(page, name);
-  const header = panel.locator('.ant-collapse-header');
+  const header = panel.getByRole('button', { name: new RegExp(name) }).first();
   if ((await header.getAttribute('aria-expanded')) !== 'true') {
     await header.click();
   }
@@ -35,12 +37,7 @@ async function expandCategory(page, name) {
 }
 
 async function addDocumentToCategory(page, panel, title) {
-  await panel.getByRole('combobox').fill(title);
-  await page
-    .locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option')
-    .filter({ hasText: title })
-    .first()
-    .click();
+  await chooseOption(page, panel.getByRole('combobox'), title, title);
   await panel.getByRole('button', { name: 'Add document' }).click();
   await expect(panel.getByRole('link', { name: title })).toBeVisible();
 }

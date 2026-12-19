@@ -1,7 +1,8 @@
 import { test, expect, authStateOf, getFixture } from '../../support/test.js';
 import { apiClientFor, uniqueSuffix } from '../../support/actors.js';
 import { CDN_PROXY_URL } from '../../harness/config.js';
-import { clickButtonWithTooltip, createPublicDocument, saveDocumentChanges } from '../../support/documents.js';
+import { chooseOption, clickButtonWithTooltip } from '../../support/components.js';
+import { createPublicDocument, saveDocumentChanges } from '../../support/documents.js';
 import { docEditUrl, docUrl, mediaLibraryItemUrl } from '../../support/urls.js';
 import { findMediaLibraryItems, findMediaTrashItems, mediaFile, uploadMediaLibraryItem } from '../../support/media.js';
 
@@ -10,14 +11,8 @@ const { media, users } = getFixture();
 const MEDIA_TAB_URL = '/content-management?tab=media-library';
 const TRASH_TAB_URL = '/content-management?tab=media-trash';
 
-async function chooseOption(page, combobox, searchText, optionText) {
-  await combobox.click();
-  await combobox.fill(searchText);
-  await page
-    .locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option')
-    .filter({ hasText: optionText })
-    .first()
-    .click();
+async function chooseOptionAndClose(page, combobox, searchText, optionText) {
+  await chooseOption(page, combobox, optionText, searchText);
   await combobox.press('Escape');
 }
 
@@ -61,8 +56,8 @@ test.describe('Media library uploads', () => {
     const dialog = page.getByRole('dialog', { name: 'Create', exact: true });
     await dialog.locator('input[type="file"]').setInputFiles(mediaFile('e2e-image.png'));
     await dialog.getByRole('textbox', { name: /Short description/ }).fill(description);
-    await chooseOption(page, dialog.getByRole('combobox', { name: 'Languages' }), 'English', 'English');
-    await chooseOption(page, dialog.getByRole('combobox', { name: /Licenses/ }), 'CC0', 'CC0-1.0');
+    await chooseOptionAndClose(page, dialog.getByRole('combobox', { name: 'Languages' }), 'English', 'English');
+    await chooseOptionAndClose(page, dialog.getByRole('combobox', { name: /Licenses/ }), 'CC0', 'CC0-1.0');
     await addTags(dialog.getByRole('combobox', { name: /Tags/ }), ['e2e', tag]);
     await dialog.getByRole('button', { name: 'Create' }).click();
     await confirmCreatedEntries(page);
@@ -276,7 +271,7 @@ test.describe('Media in the document editor', () => {
     await expect(liabilityDialog).toBeVisible();
     await liabilityDialog.getByRole('button', { name: 'OK' }).click();
     await selector.getByRole('textbox', { name: /Short description/ }).fill(`E2E inline upload ${tag}`);
-    await chooseOption(page, selector.getByRole('combobox', { name: /Licenses/ }), 'CC0', 'CC0-1.0');
+    await chooseOptionAndClose(page, selector.getByRole('combobox', { name: /Licenses/ }), 'CC0', 'CC0-1.0');
     await addTags(selector.getByRole('combobox', { name: /Tags/ }), [tag]);
     await selector.getByRole('button', { name: 'Upload' }).click();
     await selector.getByRole('button', { name: 'Select' }).click();
