@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Button, Form } from 'antd';
+import { Form } from 'antd';
+import { Button } from '../../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import urlUtils from '../../../utils/url-utils.js';
 import { ArrowLeftIcon } from '../../icons/icons.tsx';
@@ -38,14 +39,15 @@ function MediaLibraryEditScreen({ file, onBackClick = noop, onCancelClick = noop
         </div>
       </div>
       <div className="u-resource-selector-screen-footer">
-        <Button onClick={onBackClick} icon={<ArrowLeftIcon aria-label="arrow-left" />}>
+        <Button variant="outline" onClick={onBackClick}>
+          <ArrowLeftIcon aria-label="arrow-left" />
           {t('common:back')}
         </Button>
         <div className="u-resource-selector-screen-footer-buttons">
-          <Button onClick={onCancelClick}>{t('common:cancel')}</Button>
-          <Button type="primary" onClick={handleSaveClick}>
-            {t('common:save')}
+          <Button variant="outline" onClick={onCancelClick}>
+            {t('common:cancel')}
           </Button>
+          <Button onClick={handleSaveClick}>{t('common:save')}</Button>
         </div>
       </div>
     </div>

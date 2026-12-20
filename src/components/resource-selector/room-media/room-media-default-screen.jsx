@@ -1,4 +1,4 @@
-import { Button } from 'antd';
+import { Button } from '../../ui/button.tsx';
 import PropTypes from 'prop-types';
 import React, { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -73,8 +73,10 @@ function RoomMediaDefaultScreen({
       <div className="u-resource-selector-screen-footer">
         <UploadButton uploadLimit={STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES} onClick={handleUploadButtonClick} />
         <div className="u-resource-selector-screen-footer-buttons">
-          <Button onClick={onCancelClick}>{t('common:cancel')}</Button>
-          <Button type="primary" onClick={handleSelectHighlightedFileClick} disabled={!highlightedFile || isLoading}>
+          <Button variant="outline" onClick={onCancelClick}>
+            {t('common:cancel')}
+          </Button>
+          <Button onClick={handleSelectHighlightedFileClick} disabled={!highlightedFile || isLoading}>
             {t('common:select')}
           </Button>
         </div>

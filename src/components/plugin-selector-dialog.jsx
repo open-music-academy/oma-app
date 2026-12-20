@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
 import GridSelector from './grid-selector.jsx';
 import { useTranslation } from 'react-i18next';
-import { Button, Collapse, Modal } from 'antd';
+import { Collapse, Modal } from 'antd';
+import { Button } from './ui/button.tsx';
 import React, { useMemo, useState } from 'react';
 import { useService } from './container-context.js';
 import { QuestionMarkIcon } from './icons/icons.tsx';
@@ -78,17 +79,16 @@ function PluginSelectorDialog({ isOpen = false, onSelect = noop, onCancel = noop
   const renderFooter = () => (
     <div className="PluginSelectorDialog-footer">
       <div>
-        <Button
-          icon={<PasteFromClipboardIcon />}
-          onClick={onPasteFromClipboard}
-          className="PluginSelectorDialog-pasteButton"
-        >
-          {t('common:pasteFromClipboard')}
+        <Button variant="outline" onClick={onPasteFromClipboard} className="PluginSelectorDialog-pasteButton">
+          <PasteFromClipboardIcon />
+          <span>{t('common:pasteFromClipboard')}</span>
         </Button>
       </div>
       <div className="PluginSelectorDialog-footerButtonGroup">
-        <Button onClick={onCancel}>{t('common:cancel')}</Button>
-        <Button type="primary" disabled={!selectedPluginType} onClick={handleOk}>
+        <Button variant="outline" onClick={onCancel}>
+          {t('common:cancel')}
+        </Button>
+        <Button disabled={!selectedPluginType} onClick={handleOk}>
           {t('common:ok')}
         </Button>
       </div>

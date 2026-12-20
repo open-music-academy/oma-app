@@ -2,7 +2,8 @@ import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import React, { Fragment, useState } from 'react';
 import ColorSwatches from '../../components/color-swatches.tsx';
-import { Button, Dropdown, Popover, Radio, Tooltip } from 'antd';
+import { Dropdown, Popover, Radio, Tooltip } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import { DEFAULT_COLOR_SWATCHES, DEFAULT_COLOR_PICKER_WIDTH } from '../../domain/constants.js';
 import {
   ArrowIcon,
@@ -217,7 +218,9 @@ export function WhiteboardToolbar({
           </Tooltip>
         </RadioGroup>
         <Tooltip title={t('textTooltip')} placement="bottom">
-          <Button onClick={onTextClick} icon={<TextIcon />} />
+          <Button variant="outline" onClick={onTextClick} size="icon">
+            <TextIcon />
+          </Button>
         </Tooltip>
         <Tooltip title={t('shapeTooltip')} placement="bottom">
           <Dropdown
@@ -227,19 +230,27 @@ export function WhiteboardToolbar({
             onOpenChange={() => handleMenuOpenChange(MENU.shape)}
             menu={{ items: shapeMenuItems, onClick: handleShapeMenuClick }}
           >
-            <Button icon={<ShapeIcon />} />
+            <Button variant="outline" size="icon">
+              <ShapeIcon />
+            </Button>
           </Dropdown>
         </Tooltip>
         <Tooltip title={t('eraseTooltip')} placement="bottom">
-          <Button onClick={onEraseClick} icon={<EraserIcon />} disabled={mode === MODE.freeDraw} />
+          <Button variant="outline" onClick={onEraseClick} disabled={mode === MODE.freeDraw} size="icon">
+            <EraserIcon />
+          </Button>
         </Tooltip>
 
         <Tooltip title={t('resetTooltip')} placement="bottom">
-          <Button onClick={onResetClick} icon={<ResetIcon />} />
+          <Button variant="outline" onClick={onResetClick} size="icon">
+            <ResetIcon />
+          </Button>
         </Tooltip>
 
         <Tooltip title={t('exportImageTooltip')} placement="bottom">
-          <Button onClick={onExportImageClick} icon={<DownloadIcon />} />
+          <Button variant="outline" onClick={onExportImageClick} size="icon">
+            <DownloadIcon />
+          </Button>
         </Tooltip>
       </div>
 
@@ -252,7 +263,8 @@ export function WhiteboardToolbar({
             onOpenChange={() => handleMenuOpenChange(MENU.fontSize)}
             menu={{ items: fontSizeMenuItems, onClick: handleFontSizeMenuClick }}
           >
-            <Button icon={<FontSizeIcon />} className="WhiteboardToolbar-buttonWithSelection">
+            <Button variant="outline" className="WhiteboardToolbar-buttonWithSelection">
+              <FontSizeIcon />
               <span className="WhiteboardToolbar-buttonWithSelectionText">{selectedFontSizeItem.label}</span>
             </Button>
           </Dropdown>
@@ -266,7 +278,8 @@ export function WhiteboardToolbar({
             onOpenChange={() => handleMenuOpenChange(MENU.strokeWidth)}
             menu={{ items: strokeWidthMenuItems, onClick: handleStrokeWidthMenuClick }}
           >
-            <Button icon={<StrokeWidthIcon />} className="WhiteboardToolbar-buttonWithSelection">
+            <Button variant="outline" className="WhiteboardToolbar-buttonWithSelection">
+              <StrokeWidthIcon />
               <span className="WhiteboardToolbar-buttonWithSelectionText">{selectedStrokeWidthItem.label}</span>
             </Button>
           </Dropdown>
@@ -287,7 +300,8 @@ export function WhiteboardToolbar({
           }
         >
           <Tooltip title={t('strokeColorTooltip')} placement="bottom">
-            <Button icon={<StrokeColorIcon />} className="WhiteboardToolbar-buttonWithSelection">
+            <Button variant="outline" className="WhiteboardToolbar-buttonWithSelection">
+              <StrokeColorIcon />
               <div className="WhiteboardToolbar-selectedColor" style={{ backgroundColor: strokeColor }} />
             </Button>
           </Tooltip>
@@ -306,14 +320,15 @@ export function WhiteboardToolbar({
                 width={DEFAULT_COLOR_PICKER_WIDTH}
                 onChange={handleFillColorChange}
               />
-              <Button className="WhiteboardToolbar-removeColor" onClick={handleFillColorRemove}>
+              <Button variant="outline" className="WhiteboardToolbar-removeColor" onClick={handleFillColorRemove}>
                 {t('removeFillColor')}
               </Button>
             </Fragment>
           }
         >
           <Tooltip title={t('fillColorTooltip')} placement="bottom">
-            <Button icon={<FillColorIcon />} className="WhiteboardToolbar-buttonWithSelection">
+            <Button variant="outline" className="WhiteboardToolbar-buttonWithSelection">
+              <FillColorIcon />
               <div className="WhiteboardToolbar-selectedColor" style={{ backgroundColor: fillColor }}>
                 {fillColor === TRANSPARENT_FILL_COLOR && (
                   <div className="WhiteboardToolbar-selectedColorDiagonalLine" />

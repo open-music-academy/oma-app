@@ -6,7 +6,9 @@ import { PlusIcon } from '../../../components/icons/icons.tsx';
 import ModelTemplates from '../model-templates.js';
 import uniqueId from '../../../utils/unique-id.js';
 import cloneDeep from '../../../utils/clone-deep.js';
-import { Button, Select, InputNumber, Checkbox, Typography, Tooltip } from 'antd';
+import { Select, InputNumber, Checkbox, Typography, Tooltip } from 'antd';
+
+import { Button } from '../../../components/ui/button.tsx';
 
 const DEFAULT_INSPECTOR_CONTENT = {
   transposeValue: 0,
@@ -234,12 +236,8 @@ function Inspector({ content = DEFAULT_INSPECTOR_CONTENT, updateContent = null }
       ) : null}
       <div className="inspectorItemContainer">
         <div className="inspectorUnit">
-          <Button
-            className="inspectorElement elementWidth"
-            type="primary"
-            icon={<PlusIcon aria-label="plus" />}
-            onClick={handleAddModelButtonClick}
-          >
+          <Button className="inspectorElement elementWidth" onClick={handleAddModelButtonClick}>
+            <PlusIcon aria-label="plus" />
             {t('addModel')}
           </Button>
         </div>

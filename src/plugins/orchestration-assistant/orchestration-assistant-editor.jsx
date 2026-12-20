@@ -1,5 +1,6 @@
 import { nanoid } from 'nanoid';
-import { Form, Button } from 'antd';
+import { Form } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import EditName from './components/edit-name.jsx';
 import EditColor from './components/edit-color.jsx';
@@ -276,17 +277,21 @@ export default function OrchestrationAssistantEditor({ content, onContentChanged
         <div className="editor-top-info">
           <Info tooltip={t('selectionInfo')} />
         </div>
-        <Button type="primary" icon={<ListIcon aria-label="unordered-list" />} onClick={() => setOpen(true)}>
+        <Button onClick={() => setOpen(true)}>
+          <ListIcon aria-label="unordered-list" />
           {t('addButton')}
         </Button>
-        <Button type="primary" color="#dee9bf" icon={<PlusIcon aria-label="plus" />} onClick={handleSetTuttiClick}>
+        <Button onClick={handleSetTuttiClick}>
+          <PlusIcon aria-label="plus" />
           {t('tuttiButton')}
         </Button>
-        <Button type="primary" color="" icon={<MinusIcon aria-label="minus" />} onClick={handleSetTactetClick}>
+        <Button onClick={handleSetTactetClick}>
+          <MinusIcon aria-label="minus" />
           {t('tacetButton')}
         </Button>
         <EditSetSelect modalSelections={modalSelections} handleInstrumentSetSelect={handleInstrumentSetSelect} />
-        <Button type="primary" color="" icon={<PlusIcon aria-label="plus" />} onClick={handleNewCustomInstrumentClick}>
+        <Button onClick={handleNewCustomInstrumentClick}>
+          <PlusIcon aria-label="plus" />
           {t('newInstrumentButton')}
         </Button>
       </div>

@@ -1,4 +1,4 @@
-import { Button } from 'antd';
+import { Button } from './ui/button.tsx';
 import PropTypes from 'prop-types';
 import React, { Fragment } from 'react';
 import { ResetIcon, PlusIcon } from './icons/icons.tsx';
@@ -37,10 +37,12 @@ function MultiSortingSelector({ sortings, defaultSorting, options, size = 'middl
         </Fragment>
       ))}
       <div className="MultiSortingSelector-sorterButtons">
-        <Button size="small" icon={<PlusIcon aria-label="plus" />} onClick={handleAddSorterClick}>
+        <Button variant="outline" size="sm" onClick={handleAddSorterClick}>
+          <PlusIcon aria-label="plus" />
           {t('addSorterButton')}
         </Button>
-        <Button size="small" icon={<ResetIcon />} onClick={handleResetClick}>
+        <Button variant="outline" size="sm" onClick={handleResetClick}>
+          <ResetIcon />
           {t('resetSortersButton')}
         </Button>
       </div>

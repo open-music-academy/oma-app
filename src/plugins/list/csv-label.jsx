@@ -1,7 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { Button, Tooltip } from 'antd';
+import { Tooltip } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import DeleteIcon from '../../components/icons/general/delete-icon.jsx';
 import MoveUpIcon from '../../components/icons/general/move-up-icon.jsx';
@@ -88,13 +89,14 @@ function CustomCSVLabel({
           <div key={actionButton.key} onClick={event => handleActionButtonWrapperClick(event, actionButton)}>
             <Tooltip title={actionButton.title}>
               <Button
-                type="text"
-                size="small"
-                icon={actionButton.icon}
+                variant="ghost"
+                size="icon-sm"
                 disabled={actionButton.disabled}
                 className={classNames('u-action-button', { 'u-danger-action-button': actionButton.danger })}
                 onClick={event => handleActionButtonClick(event, actionButton)}
-              />
+              >
+                {actionButton.icon}
+              </Button>
             </Tooltip>
           </div>
         ))}

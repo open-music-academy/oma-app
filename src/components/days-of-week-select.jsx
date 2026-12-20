@@ -2,7 +2,8 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';
 import React, { useMemo, useState } from 'react';
-import { Button, Checkbox, Popover } from 'antd';
+import { Checkbox, Popover } from 'antd';
+import { Button } from './ui/button.tsx';
 import { CircleFilledIcon } from './icons/icons.tsx';
 import { DAY_OF_WEEK } from '../domain/constants.js';
 import { noop } from '../utils/noop.ts';
@@ -77,9 +78,7 @@ function DaysOfWeekSelect({ value = '', onChange = noop, disabled = false }) {
           />
         </div>
         <div className="DaysOfWeekSelect-editorCloseButton">
-          <Button type="primary" onClick={applyEditorChanges}>
-            {t('common:apply')}
-          </Button>
+          <Button onClick={applyEditorChanges}>{t('common:apply')}</Button>
         </div>
       </div>
     );
@@ -95,7 +94,7 @@ function DaysOfWeekSelect({ value = '', onChange = noop, disabled = false }) {
         content={renderEditorContent()}
         onOpenChange={handleEditorOpenChange}
       >
-        <Button className="DaysOfWeekSelect-mainButton" disabled={disabled} type="default">
+        <Button className="DaysOfWeekSelect-mainButton" disabled={disabled} variant="outline">
           <div className="DaysOfWeekSelect-display">{ALL_VALUES.map(renderDayOfWeekDisplayItem)}</div>
         </Button>
       </Popover>

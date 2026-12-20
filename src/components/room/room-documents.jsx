@@ -3,7 +3,8 @@ import classNames from 'classnames';
 import EmptyState from '../empty-state.jsx';
 import routes from '../../utils/routes.js';
 import { useTranslation } from 'react-i18next';
-import { Button, message, Tooltip } from 'antd';
+import { message, Tooltip } from 'antd';
+import { Button } from '../ui/button.tsx';
 import FileIcon from '../icons/general/file-icon.jsx';
 import { PublishDocumentIcon, PlusIcon } from '../icons/icons.tsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
@@ -212,12 +213,8 @@ export default function RoomDocuments({
 
   const renderCreateDocumentButton = () => {
     return (
-      <Button
-        type="primary"
-        icon={<PlusIcon aria-label="plus" />}
-        className="RoomDocuments-createDocumentButton"
-        onClick={() => handleNewDocumentClick()}
-      >
+      <Button className="RoomDocuments-createDocumentButton" onClick={() => handleNewDocumentClick()}>
+        <PlusIcon aria-label="plus" />
         {t('common:createDocument')}
       </Button>
     );
@@ -273,13 +270,14 @@ export default function RoomDocuments({
       <div key={actionButton.key}>
         <Tooltip title={actionButton.title}>
           <Button
-            type="text"
-            size="small"
-            icon={actionButton.icon}
+            variant="ghost"
+            size="icon-sm"
             disabled={actionButton.disabled}
             className={classNames('u-action-button', { 'u-danger-action-button': actionButton.danger })}
             onClick={() => handleActionButtonClick(doc, docIndex, actionButton)}
-          />
+          >
+            {actionButton.icon}
+          </Button>
         </Tooltip>
       </div>
     ));

@@ -31,7 +31,8 @@ import MediaLibraryApiClient from '../../api-clients/media-library-api-client.js
 import { roomMediaContextShape, roomShape } from '../../ui/default-prop-types.js';
 import AudioWaveformCanvas from '../../plugins/audio-waveform/audio-waveform-canvas.jsx';
 import { HORIZONTAL_ALIGNMENT, SOURCE_TYPE, VERTICAL_ALIGNMENT } from '../../domain/constants.js';
-import { Button, Checkbox, Form, Input, InputNumber, Radio, Slider, Tabs, message, Upload } from 'antd';
+import { Checkbox, Form, Input, InputNumber, Radio, Slider, Tabs, message, Upload } from 'antd';
+import { Button } from '../ui/button.tsx';
 import MediaLibraryMetadataForm from '../resource-selector/media-library/media-library-metadata-form.jsx';
 import {
   DEFAULT_WAVEFORM_BACKGROUND_COLOR,
@@ -331,9 +332,7 @@ function Tests({ initialState }) {
                       onChange={event => setDocumentRequestsYear(event.target.value)}
                     />
                     &nbsp;&nbsp;&nbsp;
-                    <Button type="primary" onClick={handleDocumentRequestsGoClick}>
-                      GO!
-                    </Button>
+                    <Button onClick={handleDocumentRequestsGoClick}>GO!</Button>
                   </div>
                 )
               },
@@ -400,12 +399,8 @@ function Tests({ initialState }) {
                       onFinish={handleMediaLibraryMetadataFormFinish}
                     />
                     <div style={{ marginTop: '20px', display: 'flex', gap: '10px' }}>
-                      <Button type="primary" onClick={handleMediaLibraryMetadataFormSubmitClick}>
-                        Submit
-                      </Button>
-                      <Button type="primary" onClick={handleMediaLibraryMetadataFormResetClick}>
-                        Reset
-                      </Button>
+                      <Button onClick={handleMediaLibraryMetadataFormSubmitClick}>Submit</Button>
+                      <Button onClick={handleMediaLibraryMetadataFormResetClick}>Reset</Button>
                     </div>
                     <h3 style={{ marginTop: '50px' }}>Result</h3>
                     <pre
@@ -490,12 +485,13 @@ function Tests({ initialState }) {
                       fileList={mediaLibraryFileList}
                       onChange={({ fileList }) => setMediaLibraryFileList(fileList)}
                     >
-                      <Button icon={<UploadTrayIcon aria-label="upload" />}>Select file</Button>
+                      <Button variant="outline">
+                        <UploadTrayIcon aria-label="upload" />
+                        Select file
+                      </Button>
                     </Upload>
                     <div>&nbsp;</div>
-                    <Button type="primary" onClick={handleMediaLibraryUploadClick}>
-                      Upload
-                    </Button>
+                    <Button onClick={handleMediaLibraryUploadClick}>Upload</Button>
                   </div>
                 )
               },
@@ -521,9 +517,7 @@ function Tests({ initialState }) {
                       />
                       Search text:
                       <Input value={wikimediaQuery} onChange={event => setWikimediaQuery(event.target.value)} />
-                      <Button type="primary" onClick={handleWikimediaSearchClick}>
-                        Search
-                      </Button>
+                      <Button onClick={handleWikimediaSearchClick}>Search</Button>
                     </div>
                     <pre
                       style={{
@@ -545,18 +539,38 @@ function Tests({ initialState }) {
                 children: (
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '15px' }}>
-                      <Button onClick={handleUrlInputCopyYoutubeClick}>Copy Youtube URL</Button>
-                      <Button onClick={handleUrlInputCopyWikimediaClick}>Copy Wikimedia URL</Button>
-                      <Button onClick={handleUrlInputCopyExternalClick}>Copy external URL</Button>
-                      <Button onClick={handleUrlInputCopyRoomMediaCdnClick}>Copy room-media CDN URL</Button>
-                      <Button onClick={handleUrlInputCopyMediaLibraryCdnClick}>Copy media-library CDN URL</Button>
+                      <Button variant="outline" onClick={handleUrlInputCopyYoutubeClick}>
+                        Copy Youtube URL
+                      </Button>
+                      <Button variant="outline" onClick={handleUrlInputCopyWikimediaClick}>
+                        Copy Wikimedia URL
+                      </Button>
+                      <Button variant="outline" onClick={handleUrlInputCopyExternalClick}>
+                        Copy external URL
+                      </Button>
+                      <Button variant="outline" onClick={handleUrlInputCopyRoomMediaCdnClick}>
+                        Copy room-media CDN URL
+                      </Button>
+                      <Button variant="outline" onClick={handleUrlInputCopyMediaLibraryCdnClick}>
+                        Copy media-library CDN URL
+                      </Button>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '15px' }}>
-                      <Button onClick={handleUrlInputSetYoutubeClick}>Set Youtube URL</Button>
-                      <Button onClick={handleUrlInputSetWikimediaClick}>Set Wikimedia URL</Button>
-                      <Button onClick={handleUrlInputSetExternalClick}>Set external URL</Button>
-                      <Button onClick={handleUrlInputSetRoomMediaCdnClick}>Set room-media CDN URL</Button>
-                      <Button onClick={handleUrlInputSetMediaLibrareyCdnClick}>Set media library CDN URL</Button>
+                      <Button variant="outline" onClick={handleUrlInputSetYoutubeClick}>
+                        Set Youtube URL
+                      </Button>
+                      <Button variant="outline" onClick={handleUrlInputSetWikimediaClick}>
+                        Set Wikimedia URL
+                      </Button>
+                      <Button variant="outline" onClick={handleUrlInputSetExternalClick}>
+                        Set external URL
+                      </Button>
+                      <Button variant="outline" onClick={handleUrlInputSetRoomMediaCdnClick}>
+                        Set room-media CDN URL
+                      </Button>
+                      <Button variant="outline" onClick={handleUrlInputSetMediaLibrareyCdnClick}>
+                        Set media library CDN URL
+                      </Button>
                     </div>
                     <UrlInput value={urlInputValue} onChange={handleUrlInputChange} />
                   </div>
@@ -585,7 +599,9 @@ function Tests({ initialState }) {
                       <ColorPicker color={awcBaselineColor} onChange={value => setAwcBaselineColor(value)} />
                       Background color:
                       <ColorPicker color={awcBackgroundColor} onChange={value => setAwcBackgroundColor(value)} />
-                      <Button onClick={() => awcApiRef.current.clear()}>Reset</Button>
+                      <Button variant="outline" onClick={() => awcApiRef.current.clear()}>
+                        Reset
+                      </Button>
                     </div>
                     <div style={{ border: '1px solid silver' }}>
                       <DimensionsProvider>
@@ -614,7 +630,7 @@ function Tests({ initialState }) {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '15px' }}>
                       <div>Load Url:</div>
                       {mxdSources.map(({ title, url }) => (
-                        <Button key={url} onClick={() => setMxdUrl(url)}>
+                        <Button variant="outline" key={url} onClick={() => setMxdUrl(url)}>
                           {title}
                         </Button>
                       ))}
@@ -654,7 +670,9 @@ function Tests({ initialState }) {
                         value={diTimeLimit}
                         onChange={setDiTimeLimit}
                       />
-                      <Button onClick={() => diApiRef.current.flush()}>Flush</Button>
+                      <Button variant="outline" onClick={() => diApiRef.current.flush()}>
+                        Flush
+                      </Button>
                     </div>
                     <div>Event Log</div>
                     <div
@@ -738,9 +756,15 @@ function Tests({ initialState }) {
                 children: (
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '15px' }}>
-                      <Button onClick={() => setIeFileUrl(IMAGE_URL_PNG)}>Set to PNG</Button>
-                      <Button onClick={() => setIeFileUrl(IMAGE_URL_JPG)}>Set to JPG</Button>
-                      <Button onClick={handleIeDownloadClick}>Download</Button>
+                      <Button variant="outline" onClick={() => setIeFileUrl(IMAGE_URL_PNG)}>
+                        Set to PNG
+                      </Button>
+                      <Button variant="outline" onClick={() => setIeFileUrl(IMAGE_URL_JPG)}>
+                        Set to JPG
+                      </Button>
+                      <Button variant="outline" onClick={handleIeDownloadClick}>
+                        Download
+                      </Button>
                       <div>DIRTY: {ieIsDirty.toString()}</div>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '15px' }}>
@@ -768,9 +792,15 @@ function Tests({ initialState }) {
                         value={timelineDuration}
                         onChange={setTimelineDuration}
                       />
-                      <Button onClick={() => setTimelineDuration(0)}>Set to unknown</Button>
-                      <Button onClick={() => setTimelineDuration(5 * 60 * 1000)}>Set to 5 minutes</Button>
-                      <Button onClick={() => setTimelineDuration(10 * 60 * 1000)}>Set to 10 minutes</Button>
+                      <Button variant="outline" onClick={() => setTimelineDuration(0)}>
+                        Set to unknown
+                      </Button>
+                      <Button variant="outline" onClick={() => setTimelineDuration(5 * 60 * 1000)}>
+                        Set to 5 minutes
+                      </Button>
+                      <Button variant="outline" onClick={() => setTimelineDuration(10 * 60 * 1000)}>
+                        Set to 10 minutes
+                      </Button>
                     </div>
                     <Timeline
                       durationInMilliseconds={timelineDuration}

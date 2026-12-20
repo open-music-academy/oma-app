@@ -1,4 +1,4 @@
-import { Button } from 'antd';
+import { Button } from './ui/button.tsx';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import EmptyState from './empty-state.jsx';
@@ -107,12 +107,12 @@ function SectionsDisplay({
     return (
       <div className={classNames('SectionsDisplay-divider', { 'is-hidden': isDragged })}>
         <Button
-          shape="circle"
-          type="primary"
-          icon={<PlusIcon aria-label="plus" />}
-          className="SectionsDisplay-dividerButton"
+          className="SectionsDisplay-dividerButton rounded-full"
           onClick={() => handleNewSectionClick(insertIndex)}
-        />
+          size="icon"
+        >
+          <PlusIcon aria-label="plus" />
+        </Button>
       </div>
     );
   };

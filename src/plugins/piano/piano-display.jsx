@@ -5,7 +5,8 @@ import StopIcon from './icons/stop-icon.jsx';
 import CustomSwitch from './custom/switch.jsx';
 import { useTranslation } from 'react-i18next';
 import BackspaceIcon from './icons/backspace-icon.jsx';
-import { Button, Radio, InputNumber, Slider } from 'antd';
+import { Radio, InputNumber, Slider } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import React, { useEffect, useRef, useState } from 'react';
 import AbcNotation from '../../components/abc-notation.jsx';
 import ClientConfig from '../../bootstrap/client-config.js';
@@ -388,9 +389,15 @@ export default function PianoDisplay({ content }) {
 
   const renderMidiPlayerControls = () => (
     <div className="Piano-midiPlayerControls">
-      <Button onClick={startMidiPlayer} icon={<PlayIcon />} />
-      <Button onClick={pauseMidiPlayer} icon={<PauseIcon />} />
-      <Button onClick={stopMidiPlayer} icon={<StopIcon />} />
+      <Button variant="outline" onClick={startMidiPlayer} size="icon">
+        <PlayIcon />
+      </Button>
+      <Button variant="outline" onClick={pauseMidiPlayer} size="icon">
+        <PauseIcon />
+      </Button>
+      <Button variant="outline" onClick={stopMidiPlayer} size="icon">
+        <StopIcon />
+      </Button>
     </div>
   );
 
@@ -453,13 +460,18 @@ export default function PianoDisplay({ content }) {
         <h5 className="Piano-headlineEarTraining">{`${t('earTraining')}: ${t(exerciseType)} ${ut.usesWhiteKeysOnly(currentTest) ? `(${t('whiteKeysOnly')})` : ''}`}</h5>
       </div>
       <div className="Piano-earTrainingControlsItem">
-        <Button onClick={playExercise} icon={<PlayIcon />} />
+        <Button variant="outline" onClick={playExercise} size="icon">
+          <PlayIcon />
+        </Button>
         <Button
+          variant="outline"
           onClick={() => {
             isExercisePlayingRef.current = false;
           }}
-          icon={<StopIcon />}
-        />
+          size="icon"
+        >
+          <StopIcon />
+        </Button>
       </div>
       <div className="Piano-earTrainingControlsBody">
         <div className="Piano-noteDurationControlsItem">
@@ -481,6 +493,7 @@ export default function PianoDisplay({ content }) {
         {!ut.isNoteSequenceExercise(test) && renderPlayExerciseModeRadioGroup()}
         <div className="Piano-exerciseBtns">
           <Button
+            variant="outline"
             className="Piano-btnShowHideSolution"
             onClick={() => {
               setCanShowSolution(prev => !prev);
@@ -488,7 +501,7 @@ export default function PianoDisplay({ content }) {
           >
             {canShowSolution ? t('hideSolution') : t('showSolution')}
           </Button>
-          <Button className="Piano-btnNewExercise" onClick={resetEarTrainingControls}>
+          <Button variant="outline" className="Piano-btnNewExercise" onClick={resetEarTrainingControls}>
             {t('newExercise')}
           </Button>
         </div>
@@ -558,7 +571,9 @@ export default function PianoDisplay({ content }) {
               <div className="Piano-answerAbcNotation">
                 <AbcNotation abcCode={`L:1/4 \n K:C ${clef} \n ${indication + answerAbc}`} />
               </div>
-              <Button onClick={deleteNote} icon={<BackspaceIcon />} className="Piano-btnDeleteNote" />
+              <Button variant="outline" onClick={deleteNote} className="Piano-btnDeleteNote" size="icon">
+                <BackspaceIcon />
+              </Button>
             </div>
             <div className="AbcNotation-wrapper u-width-65 Piano-solutionAbcDisplay">
               <div>{canShowSolution ? t('solution') : t('firstNote')}</div>

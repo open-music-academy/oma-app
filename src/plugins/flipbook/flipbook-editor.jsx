@@ -1,5 +1,6 @@
 import React, { useId, useRef, useState } from 'react';
-import { Button, Checkbox, Form, Input, Modal, Select } from 'antd';
+import { Checkbox, Form, Input, Modal, Select } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { PlusIcon } from '../../components/icons/icons.tsx';
 import Info from '../../components/info.jsx';
@@ -291,7 +292,9 @@ export default function FlipbookEditor({ content, onContentChanged }) {
         )}
         {!!(audioUrl && pages.length) && (
           <Form.Item label={t('audioTimecodes')} {...FORM_ITEM_LAYOUT}>
-            <Button onClick={handleOpenTimecodeModal}>{t('editTimecodes')}</Button>
+            <Button variant="outline" onClick={handleOpenTimecodeModal}>
+              {t('editTimecodes')}
+            </Button>
           </Form.Item>
         )}
       </Form>
@@ -347,7 +350,8 @@ export default function FlipbookEditor({ content, onContentChanged }) {
 
       <div className="EP_Musikisum_Flipbook_AddButtons">
         {PAGE_TYPES.map(type => (
-          <Button key={type} icon={<PlusIcon aria-label="plus" />} onClick={() => handleAddPage(type)}>
+          <Button variant="outline" key={type} onClick={() => handleAddPage(type)}>
+            <PlusIcon aria-label="plus" />
             {t(`addPage_${type}`)}
           </Button>
         ))}

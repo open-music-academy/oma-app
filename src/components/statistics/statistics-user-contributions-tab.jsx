@@ -11,7 +11,8 @@ import SortingSelector from '../sorting-selector.jsx';
 import { objectsToCsv } from '../../utils/csv-utils.js';
 import HttpClient from '../../api-clients/http-client.ts';
 import { SORTING_DIRECTION } from '../../domain/constants.js';
-import { Table, DatePicker, Button, Tooltip, Spin } from 'antd';
+import { Table, DatePicker, Tooltip, Spin } from 'antd';
+import { Button } from '../ui/button.tsx';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import { useDateFormat, useNumberFormat } from '../locale-context.jsx';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
@@ -414,7 +415,9 @@ function StatisticsUserContributionsTab() {
       </div>
       <div className="StatisticsUserContributionsTab-csvExportButton">
         <Tooltip title={t('exportAsCsv')}>
-          <Button icon={<TableExportIcon />} disabled={isFetchingItems} onClick={handleExportToCsvButtonClick} />
+          <Button variant="outline" disabled={isFetchingItems} onClick={handleExportToCsvButtonClick} size="icon">
+            <TableExportIcon />
+          </Button>
         </Tooltip>
       </div>
       <Table

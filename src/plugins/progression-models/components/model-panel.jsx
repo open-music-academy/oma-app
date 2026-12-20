@@ -5,7 +5,8 @@ import { useTranslation } from 'react-i18next';
 import ModelTemplates from '../model-templates.js';
 import ModelRenderFactory from './model-render-factory.jsx';
 import cloneDeep from '../../../utils/clone-deep.js';
-import { Button, Collapse, Tooltip, Select, Typography } from 'antd';
+import { Collapse, Tooltip, Select, Typography } from 'antd';
+import { Button } from '../../../components/ui/button.tsx';
 import DeleteIcon from '../../../components/icons/general/delete-icon.jsx';
 import MoveUpIcon from '../../../components/icons/general/move-up-icon.jsx';
 import MoveDownIcon from '../../../components/icons/general/move-down-icon.jsx';
@@ -96,13 +97,14 @@ function ModelPanel({
           <div key={actionButton.key} onClick={event => handleActionButtonWrapperClick(event, actionButton)}>
             <Tooltip title={actionButton.title}>
               <Button
-                type="text"
-                size="small"
-                icon={actionButton.icon}
+                variant="ghost"
+                size="icon-sm"
                 disabled={actionButton.disabled}
                 className={classNames('u-action-button', { 'u-danger-action-button': actionButton.danger })}
                 onClick={event => handleActionButtonClick(event, actionButton)}
-              />
+              >
+                {actionButton.icon}
+              </Button>
             </Tooltip>
           </div>
         ))}

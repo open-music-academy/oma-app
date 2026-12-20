@@ -1,4 +1,5 @@
-import { Button, Form } from 'antd';
+import { Form } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { PlusIcon } from '../../components/icons/icons.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
@@ -165,7 +166,8 @@ function MultitrackMediaEditor({ content, onContentChanged }) {
           onItemMove={handleMoveSecondaryTrack}
         />
 
-        <Button type="primary" icon={<PlusIcon aria-label="plus" />} onClick={handleAddTrackButtonClick}>
+        <Button onClick={handleAddTrackButtonClick}>
+          <PlusIcon aria-label="plus" />
           {t('common:addTrack')}
         </Button>
 

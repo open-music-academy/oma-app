@@ -2,7 +2,9 @@ import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
 import { PlusIcon } from '../../components/icons/icons.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
-import { Form, Button, Radio, Divider } from 'antd';
+import { Form, Radio } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
+import { Divider } from '../../components/divider.tsx';
 import EarTrainingInfo from './ear-training-info.jsx';
 import AbcInput from '../../components/abc-input.jsx';
 import UrlInput from '../../components/url-input.jsx';
@@ -380,7 +382,8 @@ function EarTrainingEditor({ content, onContentChanged }) {
         />
       </Form>
 
-      <Button type="primary" icon={<PlusIcon aria-label="plus" />} onClick={handleAddButtonClick}>
+      <Button onClick={handleAddButtonClick}>
+        <PlusIcon aria-label="plus" />
         {t('addTest')}
       </Button>
     </div>

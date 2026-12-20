@@ -14,7 +14,8 @@ import EditIcon from './icons/general/edit-icon.jsx';
 import { useDateFormat } from './locale-context.jsx';
 import DeleteIcon from './icons/general/delete-icon.jsx';
 import React, { useEffect, useMemo, useState } from 'react';
-import { Button, Collapse, Timeline, Tooltip, message } from 'antd';
+import { Collapse, Timeline, Tooltip, message } from 'antd';
+import { Button } from './ui/button.tsx';
 import { confirmDocumentInputDelete } from './confirmation-dialogs.jsx';
 import { getVersionedDocumentRevisions } from '../utils/document-utils.js';
 import { STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../domain/constants.js';
@@ -148,21 +149,29 @@ function DocumentInputsPanel({
     return (
       <div className="HistoryPanel-itemActions">
         <Tooltip title={t('common:permalinkButtonTooltip')}>
-          <Button icon={<LinkIcon aria-label="link" />} onClick={() => handlePermalinkButtonClick(entry)} />
+          <Button variant="outline" onClick={() => handlePermalinkButtonClick(entry)} size="icon">
+            <LinkIcon aria-label="link" />
+          </Button>
         </Tooltip>
         <Tooltip title={t('viewButtonTooltip')}>
           <Button
-            icon={<EyeIcon aria-label="eye" />}
+            variant="outline"
             disabled={hasPendingInputChanges}
             onClick={() => onViewClick(entry._id)}
-          />
+            size="icon"
+          >
+            <EyeIcon aria-label="eye" />
+          </Button>
         </Tooltip>
         <Tooltip title={t('common:delete')}>
           <Button
-            icon={<DeleteIcon />}
+            variant="outline"
             className="u-danger-action-button-fullsize"
             onClick={() => handleDocumentInputDeleteClick(entry)}
-          />
+            size="icon"
+          >
+            <DeleteIcon />
+          </Button>
         </Tooltip>
       </div>
     );

@@ -1,7 +1,8 @@
 import by from 'thenby';
 import prettyBytes from 'pretty-bytes';
 import Logger from '../../common/logger.js';
-import { Button, message, Table } from 'antd';
+import { message, Table } from 'antd';
+import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../locale-context.jsx';
 import { PlusIcon } from '../icons/icons.tsx';
@@ -196,13 +197,12 @@ function StoragePlansTab() {
         loading={{ size: 'large', spinning: isLoading, delay: 500 }}
       />
       <Button
-        className="StoragePlansTab-newStoragePlanButton"
-        type="primary"
-        shape="circle"
-        size="large"
-        icon={<PlusIcon aria-label="plus" />}
+        className="StoragePlansTab-newStoragePlanButton rounded-full"
+        size="icon-lg"
         onClick={handleNewStoragePlanClick}
-      />
+      >
+        <PlusIcon aria-label="plus" />
+      </Button>
       <StoragePlanModal
         isLoading={isSaving}
         isOpen={isStoragePlanModalOpen}

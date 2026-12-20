@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button } from 'antd';
+import { Button } from './ui/button.tsx';
 import PropTypes from 'prop-types';
 import { PlayerTrackPrevIcon, CaretLeftIcon, CaretRightIcon, PlayerTrackNextIcon } from './icons/icons.tsx';
 import { noop } from '../utils/noop.ts';
@@ -7,11 +7,11 @@ import { noop } from '../utils/noop.ts';
 function MiniPager({ currentPage = 1, totalPages = 0, onNavigate = noop }) {
   return (
     <div className="MiniPager">
-      <Button type="link" className="MiniPager-item" disabled={currentPage <= 1} onClick={() => onNavigate(1)}>
+      <Button variant="link" className="MiniPager-item" disabled={currentPage <= 1} onClick={() => onNavigate(1)}>
         <PlayerTrackPrevIcon aria-label="backward" />
       </Button>
       <Button
-        type="link"
+        variant="link"
         className="MiniPager-item"
         disabled={currentPage <= 1}
         onClick={() => onNavigate(currentPage - 1)}
@@ -22,7 +22,7 @@ function MiniPager({ currentPage = 1, totalPages = 0, onNavigate = noop }) {
         {currentPage}&nbsp;/&nbsp;{totalPages}
       </span>
       <Button
-        type="link"
+        variant="link"
         className="MiniPager-item"
         disabled={currentPage >= totalPages}
         onClick={() => onNavigate(currentPage + 1)}
@@ -30,7 +30,7 @@ function MiniPager({ currentPage = 1, totalPages = 0, onNavigate = noop }) {
         <CaretRightIcon aria-label="caret-right" />
       </Button>
       <Button
-        type="link"
+        variant="link"
         className="MiniPager-item"
         disabled={currentPage >= totalPages}
         onClick={() => onNavigate(totalPages)}

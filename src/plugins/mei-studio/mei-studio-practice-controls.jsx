@@ -1,4 +1,6 @@
-import { Button, Divider, Switch } from 'antd';
+import { Switch } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
+import { Divider } from '../../components/divider.tsx';
 import PropTypes from 'prop-types';
 import Info from '../../components/info.jsx';
 import { SettingsIcon } from '../../components/icons/icons.tsx';
@@ -35,12 +37,8 @@ function MeiStudioPracticeControls({
 
   return (
     <div className="EP_Musikisum_MeiStudio_PracticeControls">
-      <Button
-        type="text"
-        size="small"
-        icon={<SettingsIcon aria-label="setting" />}
-        onClick={() => setIsOpen(previousValue => !previousValue)}
-      >
+      <Button variant="ghost" size="sm" onClick={() => setIsOpen(previousValue => !previousValue)}>
+        <SettingsIcon aria-label="setting" />
         {t('practiceControls')}
       </Button>
       {!!isOpen && (

@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import React, { useRef, useState } from 'react';
-import { Button, Input, message, Space, Typography } from 'antd';
+import { Input, message, Typography } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
 import {
   TrashIcon,
@@ -72,25 +73,26 @@ function AnalysisLogItem({ item, isSelected, dragHandleProps, isDragged, isOther
       >
         <GripVerticalIcon aria-label="holder" />
       </span>
-      <Space wrap style={{ flex: 1 }}>
+      <div className="inline-flex gap-2 flex-wrap items-center" style={{ flex: 1 }}>
         {item.measure ? <Text strong>{item.measure}</Text> : null}
         {item.pcSet?.forteName ? <Text code>{item.pcSet.forteName}</Text> : null}
         {item.pcSet?.fortePrimeForm ? <Text type="secondary">[{item.pcSet.fortePrimeForm}]</Text> : null}
         {item.chordLabel ? <Text>{item.chordLabel}</Text> : null}
         {item.chordValue ? <Text type="secondary">{item.chordValue}</Text> : null}
         {item.comment ? <Text type="secondary">— {item.comment}</Text> : null}
-      </Space>
+      </div>
       <span className="EP_Educandu_PitchAnalyzer_Display-analysisLogItemActions">
         <Button
-          type="text"
-          size="small"
-          danger
-          icon={<TrashIcon aria-label="delete" />}
+          variant="ghost"
+          size="icon-sm"
           onClick={e => {
             e.stopPropagation();
             onDelete(item.key);
           }}
-        />
+          className="text-destructive"
+        >
+          <TrashIcon aria-label="delete" />
+        </Button>
       </span>
     </div>
   );
@@ -225,7 +227,7 @@ export default function AnalysisLog({ pcSetData = null, abcNotes, onSelect, chor
 
   return (
     <div className="EP_Educandu_PitchAnalyzer_Display-analysisLog">
-      <Space wrap>
+      <div className="inline-flex gap-2 flex-wrap items-center">
         <Input
           value={measure}
           onChange={e => setMeasure(e.target.value)}
@@ -238,13 +240,15 @@ export default function AnalysisLog({ pcSetData = null, abcNotes, onSelect, chor
           placeholder={t('commentPlaceholder')}
           style={{ width: 260 }}
         />
-        <Button icon={<DeviceFloppyIcon aria-label="save" />} disabled={isSaveDisabled} onClick={handleSave}>
+        <Button variant="outline" disabled={isSaveDisabled} onClick={handleSave}>
+          <DeviceFloppyIcon aria-label="save" />
           {t('saveResultLabel')}
         </Button>
-        <Button icon={<RedoIcon aria-label="redo" />} disabled={isUpdateDisabled} onClick={handleUpdate}>
+        <Button variant="outline" disabled={isUpdateDisabled} onClick={handleUpdate}>
+          <RedoIcon aria-label="redo" />
           {t('updateResultLabel')}
         </Button>
-      </Space>
+      </div>
 
       {results.length > 0 && (
         <div className="EP_Educandu_PitchAnalyzer_Display-analysisLogResults">
@@ -255,22 +259,22 @@ export default function AnalysisLog({ pcSetData = null, abcNotes, onSelect, chor
               onItemMove={(from, to) => setResults(prev => moveItem(prev, from, to))}
             />
           </div>
-          <Space style={{ marginTop: 8 }}>
-            <Button
-              icon={<DownloadIcon aria-label="download" />}
-              onClick={() => downloadJson(results, 'analyse.json', t('saveSuccessMessage'))}
-            >
+          <div className="inline-flex gap-2 items-center" style={{ marginTop: 8 }}>
+            <Button variant="outline" onClick={() => downloadJson(results, 'analyse.json', t('saveSuccessMessage'))}>
+              <DownloadIcon aria-label="download" />
               {t('downloadAnalysisLabel')}
             </Button>
-            <Button icon={<UploadTrayIcon aria-label="upload" />} onClick={handleImportClick}>
+            <Button variant="outline" onClick={handleImportClick}>
+              <UploadTrayIcon aria-label="upload" />
               {t('importAnalysisLabel')}
             </Button>
-          </Space>
+          </div>
         </div>
       )}
 
       {results.length === 0 && (
-        <Button icon={<UploadTrayIcon aria-label="upload" />} onClick={handleImportClick}>
+        <Button variant="outline" onClick={handleImportClick}>
+          <UploadTrayIcon aria-label="upload" />
           {t('importAnalysisLabel')}
         </Button>
       )}

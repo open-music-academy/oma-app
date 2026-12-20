@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
-import { Button, Form, Radio } from 'antd';
+import { Form, Radio } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { LINK_SOURCE_TYPE } from './constants.js';
 import React, { Fragment, useState } from 'react';
@@ -82,7 +83,6 @@ function CatalogItemEditor({ item, enableImageEditing, onChange }) {
               onTitleChange={handleDocumentTitleChange}
             />
             <Button
-              type="primary"
               disabled={!currentDocumentTitle || currentDocumentTitle === title}
               onClick={handleAdoptDocumentTitle}
             >

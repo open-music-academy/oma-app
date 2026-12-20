@@ -1,4 +1,5 @@
-import { Button, Form, Radio } from 'antd';
+import { Form, Radio } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import Info from '../../components/info.jsx';
 import React, { useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -124,7 +125,8 @@ export default function SelectFieldEditor({ content, onContentChanged }) {
           items={dragAndDropPanelItems}
           onItemMove={handleItemMove}
         />
-        <Button type="primary" icon={<PlusIcon aria-label="plus" />} onClick={handleItemAdd}>
+        <Button onClick={handleItemAdd}>
+          <PlusIcon aria-label="plus" />
           {t('addItem')}
         </Button>
       </Form>

@@ -1,4 +1,4 @@
-import { Button } from 'antd';
+import { Button } from '../ui/button.tsx';
 import SiteLogo from '../site-logo.jsx';
 import React, { useState } from 'react';
 import LoginForm from '../login-form.jsx';
@@ -67,13 +67,13 @@ function ConnectExternalAccount() {
               {t('choicesDescription', { appName: appNameCompound })}
             </div>
             <div className="ConnectExternalAccountPage-choices">
-              <Button type="primary" size="large" block onClick={handleLoginChoiceClick}>
+              <Button size="lg" onClick={handleLoginChoiceClick} className="w-full">
                 {t('choicesLogin')}
               </Button>
-              <Button type="primary" size="large" block onClick={handleRegisterChoiceClick}>
+              <Button size="lg" onClick={handleRegisterChoiceClick} className="w-full">
                 {t('choicesRegister')}
               </Button>
-              <Button size="large" block onClick={handleAbortChoiceClick}>
+              <Button variant="outline" size="lg" onClick={handleAbortChoiceClick} className="w-full">
                 {t('choicesAbort')}
               </Button>
             </div>
@@ -96,7 +96,7 @@ function ConnectExternalAccount() {
               showLoginButtons
             />
             <div className="ConnectExternalAccountPage-backButton">
-              <Button size="large" onClick={handleBackButtonClick} block>
+              <Button variant="outline" size="lg" onClick={handleBackButtonClick} className="w-full">
                 {t('common:back')}
               </Button>
             </div>
@@ -106,7 +106,7 @@ function ConnectExternalAccount() {
           <div className="ConnectExternalAccountPage-registerView">
             <RegistrationForm />
             <div className="ConnectExternalAccountPage-backButton">
-              <Button size="large" onClick={handleBackButtonClick} block>
+              <Button variant="outline" size="lg" onClick={handleBackButtonClick} className="w-full">
                 {t('common:back')}
               </Button>
             </div>

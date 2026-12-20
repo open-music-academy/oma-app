@@ -1,4 +1,5 @@
-import { Form, Button, Radio } from 'antd';
+import { Form, Radio } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import Info from '../../components/info.jsx';
 import { TESTS_ORDER } from './constants.js';
 import React, { useId, useRef } from 'react';
@@ -147,7 +148,8 @@ function QuickTesterEditor({ content, onContentChanged }) {
         items={dragAndDropPanelItems}
         onItemMove={handleMoveTest}
       />
-      <Button type="primary" icon={<PlusIcon aria-label="plus" />} onClick={handleAddButtonClick}>
+      <Button onClick={handleAddButtonClick}>
+        <PlusIcon aria-label="plus" />
         {t('addTest')}
       </Button>
     </div>

@@ -4,7 +4,8 @@ import EmptyState from '../empty-state.jsx';
 import routes from '../../utils/routes.js';
 import Logger from '../../common/logger.js';
 import FilterInput from '../filter-input.jsx';
-import { Button, Spin, Tooltip } from 'antd';
+import { Spin, Tooltip } from 'antd';
+import { Button } from '../ui/button.tsx';
 import { InputsIcon, MessageDotsIcon } from '../icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import FilterIcon from '../icons/general/filter-icon.jsx';
@@ -121,12 +122,13 @@ export default function RoomDocumentInputs({ roomId }) {
           </Tooltip>
           <Tooltip title={t('common:delete')}>
             <Button
-              type="text"
-              size="small"
-              icon={<DeleteIcon />}
+              variant="ghost"
+              size="icon-sm"
               className="u-action-button u-danger-action-button"
               onClick={() => handleDocumentInputDeleteClick(documentInput)}
-            />
+            >
+              <DeleteIcon />
+            </Button>
           </Tooltip>
         </div>
       </div>

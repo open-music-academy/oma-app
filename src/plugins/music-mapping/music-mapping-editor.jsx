@@ -3,7 +3,8 @@ import ItemPanel from './custom-item-panel.jsx';
 import { useTranslation } from 'react-i18next';
 import { PlusIcon } from '../../components/icons/icons.tsx';
 import MusicMappingInfo from './music-mapping-info.jsx';
-import { Form, Button, Radio, Input, Select, Checkbox, Alert } from 'antd';
+import { Form, Radio, Input, Select, Checkbox, Alert } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import UrlInput from '../../components/url-input.jsx';
 import AbcInput from '../../components/abc-input.jsx';
@@ -453,7 +454,8 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
         />
       )}
 
-      <Button type="primary" icon={<PlusIcon aria-label="plus" />} onClick={handleAddButtonClick}>
+      <Button onClick={handleAddButtonClick}>
+        <PlusIcon aria-label="plus" />
         {t('addElement')}
       </Button>
     </div>

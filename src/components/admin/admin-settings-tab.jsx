@@ -8,7 +8,8 @@ import DocumentSelector from '../document-selector.jsx';
 import { handleApiError } from '../../ui/error-helper.js';
 import SpecialPageSettings from './special-page-settings.jsx';
 import FooterLinksSettings from './footer-links-settings.jsx';
-import { Button, Collapse, message, Spin, Tabs } from 'antd';
+import { Collapse, message, Spin, Tabs } from 'antd';
+import { Button } from '../ui/button.tsx';
 import PluginRegistry from '../../plugins/plugin-registry.js';
 import AnnouncementSettings from './announcement-settings.jsx';
 import { DASHBOARD_TAB_KEY } from '../../domain/constants.js';
@@ -17,6 +18,7 @@ import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import SettingsApiClient from '../../api-clients/settings-api-client.js';
 import HomepageDocumentsSettings from './homepage-documents-settings.jsx';
 import React, { useState, useCallback, useEffect, Fragment } from 'react';
+import { SpinIcon } from '../icons/icons.tsx';
 import DashboardHelpLinksSettings from './dashboard-help-links-settings.jsx';
 import HomepageTrustLogosSettings from './homepage-trust-logos-settings.jsx';
 import HomepagePresentationSettings from './homepage-presentation-settings.jsx';
@@ -460,12 +462,11 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Button
-          type="primary"
-          loading={isSaving}
           onClick={handleSaveButtonClick}
           className="AdminSettingsTab-saveButton"
-          disabled={isLoading || !isDirty}
+          disabled={isLoading || !isDirty || isSaving}
         >
+          {isSaving ? <SpinIcon spin aria-label="loading" /> : null}
           {t('common:save')}
         </Button>
       </Spin>

@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { Button, Tooltip } from 'antd';
+import { Tooltip } from 'antd';
+import { Button } from './ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useMemo, useState } from 'react';
 import DebouncedInput from './debounced-input.jsx';
@@ -113,7 +114,7 @@ function UrlInput({
         addonBefore={renderInputPrefix()}
         onChange={handleDebouncedInputValueChange}
       />
-      <Button type="primary" disabled={disabled} onClick={handleSelectButtonClick}>
+      <Button disabled={disabled} onClick={handleSelectButtonClick}>
         {t('common:select')}
       </Button>
       {!!unsecureUrl && <div className="UrlInput-warning">{t('unsecureUrl')}</div>}

@@ -6,7 +6,8 @@ import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import { CHART_TYPE, AXIS_CHART_TYPES, BEHAVIOR, COLOR_PALETTE } from './charts-info.jsx';
-import { Alert, Button, Form, Input, InputNumber, Radio, Select, Space, Upload } from 'antd';
+import { Alert, Form, Input, InputNumber, Radio, Select, Upload } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import { parseChartWorkbook, parseChartText, readFile, getDataRange, MAX_UPLOAD_BYTES } from './charts-utils.js';
 
 const renderLines = text =>
@@ -105,12 +106,15 @@ export default function ChartModeEditor({ content = null, onContentChanged = nul
         </Select>
       </Form.Item>
       <Form.Item label={<Info tooltip={dataFileTooltip}>{t('dataFile')}</Info>} {...FORM_ITEM_LAYOUT}>
-        <Space direction="vertical" style={{ width: '100%' }}>
+        <div className="inline-flex flex-col gap-2" style={{ width: '100%' }}>
           <Upload accept=".xlsx,.xls,.ods,.csv,.txt" showUploadList={false} beforeUpload={handleFileUpload}>
-            <Button icon={<UploadTrayIcon aria-label="upload" />}>{t('chooseFile')}</Button>
+            <Button variant="outline">
+              <UploadTrayIcon aria-label="upload" />
+              {t('chooseFile')}
+            </Button>
           </Upload>
           {!!uploadResult && (
-            <Space direction="vertical" style={{ width: '100%' }}>
+            <div className="inline-flex flex-col gap-2" style={{ width: '100%' }}>
               {uploadResult.error ? (
                 <Alert type="error" showIcon message={t(uploadResult.error)} />
               ) : (
@@ -127,9 +131,9 @@ export default function ChartModeEditor({ content = null, onContentChanged = nul
               {(uploadResult.warnings || []).map(key => (
                 <Alert key={key} type="warning" showIcon message={t(key)} />
               ))}
-            </Space>
+            </div>
           )}
-        </Space>
+        </div>
       </Form.Item>
       {showAxisControls ? (
         <Form.Item
@@ -138,7 +142,7 @@ export default function ChartModeEditor({ content = null, onContentChanged = nul
           validateStatus={axisRangeInvalid ? 'error' : ''}
           help={axisRangeInvalid ? t('axisRangeError') : null}
         >
-          <Space align="center">
+          <div className="inline-flex gap-2 items-center">
             <span>{t('min')}:</span>
             <InputNumber
               placeholder={t('auto')}
@@ -158,7 +162,7 @@ export default function ChartModeEditor({ content = null, onContentChanged = nul
                 {t('dataRange', { min: dataRange.min, max: dataRange.max })}
               </span>
             )}
-          </Space>
+          </div>
         </Form.Item>
       ) : null}
       <Form.Item label={t('colorPalette')} {...FORM_ITEM_LAYOUT}>

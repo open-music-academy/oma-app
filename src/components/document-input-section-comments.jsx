@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
 import Markdown from './markdown.jsx';
 import routes from '../utils/routes.js';
-import { Button, Collapse } from 'antd';
+import { Collapse } from 'antd';
+import { Button } from './ui/button.tsx';
 import { useUser } from './user-context.jsx';
 import DeleteButton from './delete-button.jsx';
 import cloneDeep from '../utils/clone-deep.js';
@@ -9,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import MarkdownInput from './markdown-input.jsx';
 import { useDateFormat } from './locale-context.jsx';
 import React, { Fragment, useEffect, useState } from 'react';
+import { SpinIcon } from './icons/icons.tsx';
 import { useSessionAwareApiClient } from '../ui/api-helper.js';
 import { documentInputSectionCommentShape } from '../ui/default-prop-types.js';
 import DocumentInputApiClient from '../api-clients/document-input-api-client.js';
@@ -101,12 +103,11 @@ function DocumentInputSectionComments({ documentInputId, sectionKey, initialComm
           onChange={handleCurrentCommentChange}
         />
         <Button
-          type="primary"
           className="DocumentInputSectionComments-postCommentButton"
           onClick={handlePostCommentClick}
-          loading={showAsLoading}
-          disabled={isPostingDisabled}
+          disabled={isPostingDisabled || showAsLoading}
         >
+          {showAsLoading ? <SpinIcon spin aria-label="loading" /> : null}
           {t('common:postCommentButtonText')}
         </Button>
       </div>

@@ -1,7 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Spinner from '../spinner.jsx';
-import { Button, Tooltip } from 'antd';
+import { Tooltip } from 'antd';
+import { Button } from '../ui/button.tsx';
 import routes from '../../utils/routes.js';
 import EmptyState from '../empty-state.jsx';
 import { InputsIcon, BellIcon } from '../icons/icons.tsx';
@@ -104,7 +105,7 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
         </div>
         <Tooltip title={t('remove')}>
           <Button
-            type="text"
+            variant="ghost"
             className="NotificationsTab-notificationRemoveButton"
             onClick={() => onRemoveNotificationGroup(notificationGroup)}
           >
@@ -136,11 +137,12 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
       {!loading && !showEmptyState && (
         <div>
           <Button
-            icon={<CloseIcon />}
+            variant="outline"
             disabled={!notificationGroups.length}
             className="NotificationsTab-removeAllNotificationsButton"
             onClick={onRemoveNotifications}
           >
+            <CloseIcon />
             {t('removeAll')}
           </Button>
           {renderNotificationGroups()}

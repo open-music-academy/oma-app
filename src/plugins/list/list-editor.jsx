@@ -10,7 +10,9 @@ import UrlInput from '../../components/url-input.jsx';
 import React, { useRef, useId, useEffect, useState } from 'react';
 import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
-import { Form, Upload, Button, Radio, Input, Divider, Switch, InputNumber } from 'antd';
+import { Form, Upload, Radio, Input, Switch, InputNumber } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
+import { Divider } from '../../components/divider.tsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
 import { swapItemsAt, removeItemAt, moveItem } from '../../utils/array-utils.js';
 import { CloudUploadIcon, TrashIcon, DownloadIcon, PlusIcon } from '../../components/icons/icons.tsx';
@@ -356,8 +358,6 @@ export default function ListEditor({ content, onContentChanged }) {
       />
       <FormItem {...FORM_ITEM_LAYOUT}>
         <Button
-          icon={<PlusIcon aria-label="plus" />}
-          type="primary"
           onClick={() => {
             const newCsvData = csvData.map((arr, index) => {
               const newValue = index === 0 ? t('newProperty') : '';
@@ -372,6 +372,7 @@ export default function ListEditor({ content, onContentChanged }) {
             updateContent({ csvData: newCsvData });
           }}
         >
+          <PlusIcon aria-label="plus" />
           {t('property')}
         </Button>
       </FormItem>
@@ -506,13 +507,12 @@ export default function ListEditor({ content, onContentChanged }) {
       <Divider plain>{csvData.length > 1 ? t('editItem') : t('noItemsYet')}</Divider>
 
       <FormItem {...FORM_ITEM_LAYOUT}>
-        <Button icon={<PlusIcon aria-label="plus" />} type="primary" onClick={handleAddItem} />
-        <Button
-          icon={<TrashIcon aria-label="delete" />}
-          type="primary"
-          style={{ marginLeft: '0.5rem' }}
-          onClick={handleDeleteItem}
-        />
+        <Button onClick={handleAddItem} size="icon">
+          <PlusIcon aria-label="plus" />
+        </Button>
+        <Button style={{ marginLeft: '0.5rem' }} onClick={handleDeleteItem} size="icon">
+          <TrashIcon aria-label="delete" />
+        </Button>
       </FormItem>
 
       {csvData.length > 1
@@ -602,8 +602,6 @@ export default function ListEditor({ content, onContentChanged }) {
         })}
       {csvData.length > 1 ? (
         <Button
-          icon={<PlusIcon aria-label="plus" />}
-          type="primary"
           style={{ marginLeft: '32px', marginTop: '16px' }}
           onClick={() => {
             const newCsvData = cloneDeep(csvData);
@@ -644,6 +642,7 @@ export default function ListEditor({ content, onContentChanged }) {
             updateContent({ csvData: newCsvData });
           }}
         >
+          <PlusIcon aria-label="plus" />
           Audio
         </Button>
       ) : null}
@@ -708,7 +707,8 @@ export default function ListEditor({ content, onContentChanged }) {
         </FormItem>
         {csvData.length < 2 && csvData[0].length === 0 && renderDragger()}
         <FormItem label={t('csvExport')} {...FORM_ITEM_LAYOUT}>
-          <Button icon={<DownloadIcon aria-label="download" />} onClick={downloadCSV}>
+          <Button variant="outline" onClick={downloadCSV}>
+            <DownloadIcon aria-label="download" />
             Download CSV
           </Button>
         </FormItem>
@@ -738,12 +738,11 @@ export default function ListEditor({ content, onContentChanged }) {
         {!hasListBeenCreated && !hasCsvData ? (
           <FormItem {...FORM_ITEM_LAYOUT}>
             <Button
-              icon={<PlusIcon aria-label="plus" />}
-              type="primary"
               onClick={() => {
                 updateContent({ csvData: [[t('newProperty'), t('newProperty')]] });
               }}
             >
+              <PlusIcon aria-label="plus" />
               {t('createNewList')}
             </Button>
           </FormItem>

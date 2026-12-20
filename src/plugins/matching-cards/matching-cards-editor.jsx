@@ -4,7 +4,9 @@ import React, { useState } from 'react';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
 import cloneDeep from '../../utils/clone-deep.js';
-import { Button, Divider, Form, Radio } from 'antd';
+import { Form, Radio } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
+import { Divider } from '../../components/divider.tsx';
 import { resizeTilePairs } from './matching-cards-utils.js';
 import { FlipCardFace } from '../../components/flip-card.jsx';
 import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
@@ -17,6 +19,12 @@ const FormItem = Form.Item;
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
 
+// Selected: antd's primary button; missing tile data: its danger style
+const TILE_BUTTON_VARIANTS = {
+  selected: { complete: 'default', missing: 'destructive-solid' },
+  other: { complete: 'outline', missing: 'destructive' }
+};
+
 function MatchingCardsEditor({ content, onContentChanged }) {
   const { t } = useTranslation('matchingCards');
 
@@ -28,9 +36,12 @@ function MatchingCardsEditor({ content, onContentChanged }) {
     return (
       <Button
         key={index}
-        danger={isTileDataMissing}
         className="MatchingCardsEditor-tileButton"
-        type={selectedTilesPairIndex === index ? 'primary' : 'default'}
+        variant={
+          TILE_BUTTON_VARIANTS[selectedTilesPairIndex === index ? 'selected' : 'other'][
+            isTileDataMissing ? 'missing' : 'complete'
+          ]
+        }
         onClick={() => setSelectedTilesPairIndex(index)}
       >
         {index + 1}

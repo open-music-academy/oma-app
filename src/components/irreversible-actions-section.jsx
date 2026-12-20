@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button } from 'antd';
+import { Button } from './ui/button.tsx';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 
@@ -15,12 +15,8 @@ function IrreversibleActionsSection({ actions, className = '' }) {
             <div className="IrreversibleActionsSection-actionTitle">{action.name}</div>
             <div>{action.description}</div>
             <div>
-              <Button
-                danger
-                type="primary"
-                icon={action.button.icon || null}
-                onClick={action.button.onClick || (() => {})}
-              >
+              <Button variant="destructive-solid" onClick={action.button.onClick || (() => {})}>
+                {action.button.icon || null}
                 {action.button.text}
               </Button>
             </div>

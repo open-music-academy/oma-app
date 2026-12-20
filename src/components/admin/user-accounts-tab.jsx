@@ -22,7 +22,9 @@ import { confirmAllOwnedRoomsDelete } from '../confirmation-dialogs.jsx';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import StoragePlanApiClient from '../../api-clients/storage-plan-api-client.js';
 import UserAccountLockedStateEditor from './user-account-locked-state-editor.jsx';
-import { Table, Tabs, Select, Radio, message, Tag, Modal, Segmented, Dropdown, Tooltip, Button } from 'antd';
+import { Table, Tabs, Select, Radio, message, Tag, Modal, Segmented, Dropdown, Tooltip } from 'antd';
+
+import { Button } from '../ui/button.tsx';
 
 const logger = new Logger(import.meta.url);
 
@@ -545,7 +547,9 @@ function UserAccountsTab() {
     return (
       <div className="UserAccountsTab-actions">
         <Dropdown menu={{ items: menuItems }} placement="bottomRight" trigger={['click']}>
-          <Button icon={<SettingsIcon />} type="link" />
+          <Button variant="link" size="icon">
+            <SettingsIcon />
+          </Button>
         </Dropdown>
       </div>
     );

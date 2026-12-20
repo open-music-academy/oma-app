@@ -1,6 +1,7 @@
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
-import { Form, Button, Modal, Spin } from 'antd';
+import { Form, Modal, Spin } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { useLocale } from '../../components/locale-context.jsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
@@ -138,9 +139,7 @@ function DiagramNetEditor({ content, onContentChanged }) {
           </Form.Item>
         )}
         <Form.Item label={image ? '\u00A0' : t('name')} {...FORM_ITEM_LAYOUT} colon={!image}>
-          <Button type="primary" onClick={handleEditClick}>
-            {t('common:edit')}
-          </Button>
+          <Button onClick={handleEditClick}>{t('common:edit')}</Button>
         </Form.Item>
         <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />

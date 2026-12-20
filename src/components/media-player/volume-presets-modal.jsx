@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
-import { Button, Input, Modal } from 'antd';
+import { Input, Modal } from 'antd';
+import { Button } from '../ui/button.tsx';
 import DeleteButton from '../delete-button.jsx';
 import { useTranslation } from 'react-i18next';
 import { PlusIcon } from '../icons/icons.tsx';
@@ -66,12 +67,17 @@ function VolumePresetsModal({ volumePresets, isOpen, onOk, onClose }) {
   const renderVolumePreset = (preset, index) => {
     return (
       <div key={index} className="VolumePresetsModal">
-        <Button icon={<MoveUpIcon />} disabled={index === 0} onClick={() => handleMoveUpClick(index)} />
+        <Button variant="outline" disabled={index === 0} onClick={() => handleMoveUpClick(index)} size="icon">
+          <MoveUpIcon />
+        </Button>
         <Button
-          icon={<MoveDownIcon />}
+          variant="outline"
           onClick={() => handleMoveDownClick(index)}
           disabled={index === managedVolumePresets.length - 1}
-        />
+          size="icon"
+        >
+          <MoveDownIcon />
+        </Button>
         <Input
           value={preset.name}
           status={preset.name ? null : 'error'}
@@ -91,17 +97,19 @@ function VolumePresetsModal({ volumePresets, isOpen, onOk, onClose }) {
       className="u-modal"
       onCancel={handleCancel}
       footer={[
-        <Button key="cancel" onClick={handleCancel}>
+        <Button variant="outline" key="cancel" onClick={handleCancel}>
           {t('common:cancel')}
         </Button>,
-        <Button key="ok" type="primary" disabled={isModalOkButtonDisable} onClick={handleOk}>
+        <Button key="ok" disabled={isModalOkButtonDisable} onClick={handleOk}>
           {t('common:ok')}
         </Button>
       ]}
     >
       <div className="u-modal-body">
         {managedVolumePresets.map(renderVolumePreset)}
-        <Button onClick={handleAddClick} type="primary" shape="circle" icon={<PlusIcon aria-label="plus" />} />
+        <Button onClick={handleAddClick} size="icon" className="rounded-full">
+          <PlusIcon aria-label="plus" />
+        </Button>
       </div>
     </Modal>
   );

@@ -6,7 +6,8 @@ import EmptyState from '../empty-state.jsx';
 import { useUser } from '../user-context.jsx';
 import FilterInput from '../filter-input.jsx';
 import { useTranslation } from 'react-i18next';
-import { Button, Switch, Tooltip } from 'antd';
+import { Switch, Tooltip } from 'antd';
+import { Button } from '../ui/button.tsx';
 import FilterIcon from '../icons/general/filter-icon.jsx';
 import RoomCreationModal from '../room-creation-modal.jsx';
 import React, { Fragment, useMemo, useState } from 'react';
@@ -96,7 +97,8 @@ function RoomsTab({ rooms = DEFAULT_ROOMS_TAB_ROOMS, roomInvitations = DEFAULT_R
                   />
                 </Tooltip>
               </div>
-              <Button type="primary" icon={<PlusIcon aria-label="plus" />} onClick={handleCreateRoomClick}>
+              <Button onClick={handleCreateRoomClick}>
+                <PlusIcon aria-label="plus" />
                 {t('common:createRoom')}
               </Button>
             </div>

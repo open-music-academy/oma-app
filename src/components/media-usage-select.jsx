@@ -2,7 +2,8 @@ import memoizee from 'memoizee';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React, { useState } from 'react';
-import { Button, Popover, Radio } from 'antd';
+import { Popover, Radio } from 'antd';
+import { Button } from './ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { CircleFilledIcon } from './icons/icons.tsx';
 import {
@@ -88,9 +89,7 @@ function MediaUsageSelect({ value = '', onChange = noop, disabled = false }) {
         <div className="MediaUsageSelect-editorPopoverStartingPhrase">{t('usageOptionStartingPhrase')}</div>
         <div>{MEDIA_USAGE_KEYS.map(renderUsageOptionEditor)}</div>
         <div className="MediaUsageSelect-editorPopoverCloseButton">
-          <Button type="primary" onClick={applyEditorPopoverChanges}>
-            {t('common:apply')}
-          </Button>
+          <Button onClick={applyEditorPopoverChanges}>{t('common:apply')}</Button>
         </div>
       </div>
     );
@@ -106,7 +105,7 @@ function MediaUsageSelect({ value = '', onChange = noop, disabled = false }) {
         content={renderEditorPopoverContent()}
         onOpenChange={handleEditorPopoverOpenChange}
       >
-        <Button className="MediaUsageSelect-usageOptionsButton" disabled={disabled} type="default">
+        <Button className="MediaUsageSelect-usageOptionsButton" disabled={disabled} variant="outline">
           <div className="MediaUsageSelect-usageOptions">{MEDIA_USAGE_KEYS.map(renderUsageOptionDisplay)}</div>
         </Button>
       </Popover>

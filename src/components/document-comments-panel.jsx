@@ -1,7 +1,8 @@
 import Spinner from './spinner.jsx';
 import PropTypes from 'prop-types';
 import Markdown from './markdown.jsx';
-import { Button, Collapse } from 'antd';
+import { Collapse } from 'antd';
+import { Button } from './ui/button.tsx';
 import routes from '../utils/routes.js';
 import Restricted from './restricted.js';
 import EmptyState from './empty-state.jsx';
@@ -14,7 +15,7 @@ import { useDateFormat } from './locale-context.jsx';
 import WriteIcon from './icons/general/write-icon.jsx';
 import CommentIcon from './icons/general/comment-icon.jsx';
 import React, { useState, useEffect, Fragment } from 'react';
-import { XIcon, DeviceFloppyIcon } from './icons/icons.tsx';
+import { XIcon, DeviceFloppyIcon, SpinIcon } from './icons/icons.tsx';
 import { documentCommentShape } from '../ui/default-prop-types.js';
 import { confirmDocumentCommentDelete } from './confirmation-dialogs.jsx';
 import permissions, { hasUserPermission } from '../domain/permissions.js';
@@ -199,25 +200,30 @@ function DocumentCommentsPanel({
     if (topic === editedTopic) {
       return (
         <div className="DocumentCommentsPanel-editTopicButtonsGroup">
+          <Button variant="outline" disabled={isRenamingTopic} onClick={handleCancelEditedTopicClick} size="icon">
+            <XIcon aria-label="close" />
+          </Button>
           <Button
-            icon={<XIcon aria-label="close" />}
-            disabled={isRenamingTopic}
-            onClick={handleCancelEditedTopicClick}
-          />
-          <Button
-            type="primary"
-            icon={<DeviceFloppyIcon aria-label="save" />}
-            loading={isRenamingTopic}
             onClick={handleSaveEditedTopicClick}
-            disabled={editedTopicNewText.trim().length === 0}
-          />
+            disabled={editedTopicNewText.trim().length === 0 || isRenamingTopic}
+            size="icon"
+          >
+            {isRenamingTopic ? <SpinIcon spin aria-label="loading" /> : <DeviceFloppyIcon aria-label="save" />}
+          </Button>
         </div>
       );
     }
 
     if (topic === expandedTopic) {
       return (
-        <Button icon={<EditIcon />} disabled={isRenamingTopic} onClick={event => handleEditTopicClick(event, topic)} />
+        <Button
+          variant="outline"
+          disabled={isRenamingTopic}
+          onClick={event => handleEditTopicClick(event, topic)}
+          size="icon"
+        >
+          <EditIcon />
+        </Button>
       );
     }
 
@@ -241,12 +247,11 @@ function DocumentCommentsPanel({
             onChange={handleCurrentCommentChange}
           />
           <Button
-            type="primary"
             className="DocumentCommentsPanel-postCommentButton"
             onClick={handlePostCommentClick}
-            loading={showAsLoading}
-            disabled={isPostingDisabled}
+            disabled={isPostingDisabled || showAsLoading}
           >
+            {showAsLoading ? <SpinIcon spin aria-label="loading" /> : null}
             {t('common:postCommentButtonText')}
           </Button>
         </div>
@@ -327,7 +332,7 @@ function DocumentCommentsPanel({
             items={collapseItems}
           />
           {!!userCanWriteComments && !shouldShowNewTopicPanel && (
-            <Button type="primary" className="DocumentCommentsPanel-newTopicButton" onClick={handleNewTopicButtonClick}>
+            <Button className="DocumentCommentsPanel-newTopicButton" onClick={handleNewTopicButtonClick}>
               {t('addNewTopicButtonText')}
             </Button>
           )}

@@ -1,6 +1,7 @@
 import classNames from 'classnames';
 import prettyBytes from 'pretty-bytes';
-import { Button, Form, Upload } from 'antd';
+import { Form, Upload } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import reactDropzoneNs from 'react-dropzone';
 import { useTranslation } from 'react-i18next';
 import React, { useMemo, useRef } from 'react';
@@ -118,11 +119,8 @@ export default function FileUploadFieldDisplay({ context, content, input, canMod
           />
           {!!canModifyInput && !allowDragAndDrop && (
             <div className="FileUploadFieldDisplay-noDragAndDropControls">
-              <Button
-                disabled={!canAcceptFiles}
-                icon={<CloudUploadIcon aria-label="cloud-upload" />}
-                onClick={handleUploadButtonClick}
-              >
+              <Button variant="outline" disabled={!canAcceptFiles} onClick={handleUploadButtonClick}>
+                <CloudUploadIcon aria-label="cloud-upload" />
                 {t('addFile')}
               </Button>
               <div className="FileUploadFieldDisplay-uploadLimitInfo">

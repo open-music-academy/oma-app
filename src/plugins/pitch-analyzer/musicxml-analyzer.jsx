@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect } from 'react';
-import { Checkbox, InputNumber, Space } from 'antd';
+import { Checkbox, InputNumber } from 'antd';
 
 const NOTE_BASE_PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 
@@ -116,7 +116,7 @@ export default function MusicXmlAnalyzer({ parsedScore, onNotesChange }) {
         value={[...selectedVoices]}
         onChange={ids => setSelectedVoices(new Set(ids))}
       />
-      <Space wrap>
+      <div className="inline-flex gap-2 flex-wrap items-center">
         <span>{t('musicXmlAnalyzerFromLabel')}</span>
         <span>{t('musicXmlAnalyzerMeasureLabel')}</span>
         <InputNumber min={1} max={toMeasure} value={fromMeasure} onChange={handleFromMeasureChange} />
@@ -132,7 +132,7 @@ export default function MusicXmlAnalyzer({ parsedScore, onNotesChange }) {
         />
         <span>{t('musicXmlAnalyzerBeatLabel')}</span>
         <InputNumber min={1} max={toBeatMax} value={toBeat} onChange={handleToBeatChange} />
-      </Space>
+      </div>
     </div>
   );
 }

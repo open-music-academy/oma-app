@@ -6,7 +6,8 @@ import { useTranslation } from 'react-i18next';
 import React, { useMemo, useState } from 'react';
 import { useDateFormat } from './locale-context.jsx';
 import { documentRevisionShape } from '../ui/default-prop-types.js';
-import { Button, Collapse, message, Timeline, Tooltip } from 'antd';
+import { Collapse, message, Timeline, Tooltip } from 'antd';
+import { Button } from './ui/button.tsx';
 import { getVersionedDocumentRevisions } from '../utils/document-utils.js';
 import { ensureIsExcluded, ensureIsIncluded } from '../utils/array-utils.js';
 import { EyeIcon, LinkIcon, ArrowsLeftRightIcon, UndoIcon } from './icons/icons.tsx';
@@ -97,28 +98,38 @@ function DocumentVersionHistory({
     return (
       <div className="HistoryPanel-itemActions">
         <Tooltip title={t('common:permalinkButtonTooltip')}>
-          <Button icon={<LinkIcon aria-label="link" />} onClick={() => handlePermalinkButtonClick(documentRevision)} />
+          <Button variant="outline" onClick={() => handlePermalinkButtonClick(documentRevision)} size="icon">
+            <LinkIcon aria-label="link" />
+          </Button>
         </Tooltip>
         {!!canRestore && (
           <Tooltip title={t('restoreButtonToltip')}>
             <Button
-              icon={<UndoIcon aria-label="undo" />}
+              variant="outline"
               disabled={documentRevision.isLatestVersion}
               onClick={() => handleRestoreButtonClick(documentRevision)}
-            />
+              size="icon"
+            >
+              <UndoIcon aria-label="undo" />
+            </Button>
           </Tooltip>
         )}
         {!documentRevision.isLatestVersion && (
           <Tooltip title={t('compareToLatestTooltip')}>
             <Button
-              icon={<ArrowsLeftRightIcon aria-label="swap" />}
+              variant="outline"
               disabled={documentRevision.isLatestVersion}
               onClick={() => handleCompareToLatestButtonClick(documentRevision)}
-            />
+              size="icon"
+            >
+              <ArrowsLeftRightIcon aria-label="swap" />
+            </Button>
           </Tooltip>
         )}
         <Tooltip title={t('viewButtonTooltip')}>
-          <Button icon={<EyeIcon aria-label="eye" />} onClick={() => onViewClick(documentRevision._id)} />
+          <Button variant="outline" onClick={() => onViewClick(documentRevision._id)} size="icon">
+            <EyeIcon aria-label="eye" />
+          </Button>
         </Tooltip>
       </div>
     );

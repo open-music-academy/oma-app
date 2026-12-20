@@ -2,7 +2,8 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, Collapse, Tooltip } from 'antd';
+import { Collapse, Tooltip } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import DeleteIcon from '../../components/icons/general/delete-icon.jsx';
 import MoveUpIcon from '../../components/icons/general/move-up-icon.jsx';
 import MoveDownIcon from '../../components/icons/general/move-down-icon.jsx';
@@ -95,13 +96,14 @@ function ItemPanel({
           <div key={actionButton.key} onClick={event => handleActionButtonWrapperClick(event, actionButton)}>
             <Tooltip title={actionButton.title}>
               <Button
-                type="text"
-                size="small"
-                icon={actionButton.icon}
+                variant="ghost"
+                size="icon-sm"
                 disabled={actionButton.disabled}
                 className={classNames('u-action-button', { 'u-danger-action-button': actionButton.danger })}
                 onClick={event => handleActionButtonClick(event, actionButton)}
-              />
+              >
+                {actionButton.icon}
+              </Button>
             </Tooltip>
           </div>
         ))}

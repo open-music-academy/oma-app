@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import Markdown from './markdown.jsx';
-import { Button, Modal, Tooltip } from 'antd';
+import { Modal, Tooltip } from 'antd';
+import { Button } from './ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from './locale-context.jsx';
 import LoadingSection from './loading-section.jsx';
@@ -268,14 +269,15 @@ function SectionDisplay({
   const renderToolbarAction = action => {
     const button = (
       <Button
-        type="text"
-        size="small"
+        variant="ghost"
+        size="icon-sm"
         key={action.type}
-        icon={action.icon}
         disabled={!action.isEnabled}
         className={classNames('u-action-button', { 'u-danger-action-button': action.isEnabled && action.isDangerous })}
         onClick={action.handleAction}
-      />
+      >
+        {action.icon}
+      </Button>
     );
 
     return action.isEnabled ? (
@@ -357,7 +359,7 @@ function SectionDisplay({
           <div className="SectionDisplay-overlay SectionDisplay-overlay--withButtons">
             <Tooltip title={t('common:apply')}>
               <Button
-                type="link"
+                variant="link"
                 onClick={onPendingSectionApply}
                 className="SectionDisplay-overlayButton SectionDisplay-overlayButton--apply"
               >
@@ -368,7 +370,7 @@ function SectionDisplay({
             </Tooltip>
             <Tooltip title={t('common:discard')}>
               <Button
-                type="link"
+                variant="link"
                 onClick={onPendingSectionDiscard}
                 className="SectionDisplay-overlayButton SectionDisplay-overlayButton--discard"
               >

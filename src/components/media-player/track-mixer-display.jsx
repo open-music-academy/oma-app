@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
-import { Button, Select } from 'antd';
+import { Select } from 'antd';
+import { Button } from '../ui/button.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import MediaVolumeSlider from './media-volume-slider.jsx';
@@ -76,11 +77,13 @@ function TrackMixerDisplay({
               {tracks.length > 1 && (
                 <div className="TrackMixerDisplay-trackSolo">
                   <Button
-                    type="link"
-                    icon={<SoloIcon />}
+                    variant="link"
                     disabled={!!currentSoloTrackKey && currentSoloTrackKey !== track.key}
                     onClick={() => handleTrackSoloClick(track.key, trackIndex)}
-                  />
+                    size="icon"
+                  >
+                    <SoloIcon />
+                  </Button>
                 </div>
               )}
             </div>

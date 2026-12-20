@@ -10,7 +10,8 @@ import { useService } from '../container-context.js';
 import { objectsToCsv } from '../../utils/csv-utils.js';
 import DaysOfWeekSelect from '../days-of-week-select.jsx';
 import HttpClient from '../../api-clients/http-client.ts';
-import { Table, DatePicker, Button, Tooltip } from 'antd';
+import { Table, DatePicker, Tooltip } from 'antd';
+import { Button } from '../ui/button.tsx';
 import MultiSortingSelector from '../multi-sorting-selector.jsx';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
@@ -337,7 +338,9 @@ function StatisticsDocumentRequestsTab() {
       </div>
       <div className="StatisticsDocumentRequestsTab-csvExportButton">
         <Tooltip title={t('exportAsCsv')}>
-          <Button disabled={isFetchingItems} icon={<TableExportIcon />} onClick={handleExportToCsvButtonClick} />
+          <Button variant="outline" disabled={isFetchingItems} onClick={handleExportToCsvButtonClick} size="icon">
+            <TableExportIcon />
+          </Button>
         </Tooltip>
       </div>
       <Table

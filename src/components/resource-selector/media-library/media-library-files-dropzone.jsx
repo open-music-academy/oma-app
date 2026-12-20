@@ -1,4 +1,4 @@
-import { Button } from 'antd';
+import { Button } from '../../ui/button.tsx';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import prettyBytes from 'pretty-bytes';
@@ -81,7 +81,8 @@ function MediaLibraryFilesDropzone({
                   onItemClick={handleUploadViewerItemClick}
                 />
                 <div className="MediaLibraryFilesDropzone-clearButton">
-                  <Button icon={<DeleteIcon />} disabled={readOnly} onClick={onClear}>
+                  <Button variant="outline" disabled={readOnly} onClick={onClear}>
+                    <DeleteIcon />
                     {t('clearDropzone', { count: uploadItems.count })}
                   </Button>
                 </div>

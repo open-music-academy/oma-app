@@ -7,7 +7,8 @@ import { TASK_MODE, TASK_AUDIO_TYPE } from './constants.js';
 import { parseMusicXmlAbcScore } from './musicxml-score-parser.js';
 import AbcInput from '../../components/abc-input.jsx';
 import UrlInput from '../../components/url-input.jsx';
-import { Button, Form, message, Radio, Space, Typography } from 'antd';
+import { Form, message, Radio, Typography } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import { ensureIsExcluded } from '../../utils/array-utils.js';
 import MarkdownInput from '../../components/markdown-input.jsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
@@ -192,19 +193,20 @@ export default function PitchAnalyzerEditor({ content, onContentChanged }) {
         )}
 
         <FormItem label={t('chordMapLabel')} {...FORM_ITEM_LAYOUT}>
-          <Space wrap>
-            <Button icon={<UploadTrayIcon aria-label="upload" />} onClick={handleChordMapUploadClick}>
+          <div className="inline-flex gap-2 flex-wrap items-center">
+            <Button variant="outline" onClick={handleChordMapUploadClick}>
+              <UploadTrayIcon aria-label="upload" />
               {t('chordMapUploadLabel')}
             </Button>
             {!!chordMap && (
               <Text type="secondary">{t('chordMapEntriesCount', { count: Object.keys(chordMap).length })}</Text>
             )}
             {!!chordMap && (
-              <Button size="small" danger onClick={handleChordMapClear}>
+              <Button variant="destructive" size="sm" onClick={handleChordMapClear}>
                 {t('chordMapClearLabel')}
               </Button>
             )}
-          </Space>
+          </div>
           <input
             ref={chordMapFileRef}
             type="file"

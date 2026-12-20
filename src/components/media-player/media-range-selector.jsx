@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
-import { Modal, Button, Spin } from 'antd';
+import { Modal, Spin } from 'antd';
+import { Button } from '../ui/button.tsx';
 import MediaPlayer from './media-player.jsx';
 import { useTranslation } from 'react-i18next';
 import { useService } from '../container-context.js';
@@ -110,12 +111,14 @@ function MediaRangeSelector({ sourceUrl = '', range = DEFAULT_MEDIA_RANGE_SELECT
 
   const renderFooter = () => (
     <div className="MediaRangeSelector-footer">
-      <Button onClick={handleSetMaxRange}>{t('clearRange')}</Button>
+      <Button variant="outline" onClick={handleSetMaxRange}>
+        {t('clearRange')}
+      </Button>
       <div className="MediaRangeSelector-footerGroup">
-        <Button onClick={handleCancel}>{t('common:cancel')}</Button>
-        <Button type="primary" onClick={handleApply}>
-          {t('common:apply')}
+        <Button variant="outline" onClick={handleCancel}>
+          {t('common:cancel')}
         </Button>
+        <Button onClick={handleApply}>{t('common:apply')}</Button>
       </div>
     </div>
   );
@@ -126,9 +129,7 @@ function MediaRangeSelector({ sourceUrl = '', range = DEFAULT_MEDIA_RANGE_SELECT
 
   return (
     <div className="MediaRangeSelector">
-      <Button type="primary" onClick={handleSelectButtonClick}>
-        {t('common:select')}
-      </Button>
+      <Button onClick={handleSelectButtonClick}>{t('common:select')}</Button>
       <Modal
         width="70%"
         open={isModalOpen}
@@ -172,10 +173,18 @@ function MediaRangeSelector({ sourceUrl = '', range = DEFAULT_MEDIA_RANGE_SELECT
                 <div className="MediaRangeSelector-selectorQuickSelect">
                   <span>{t('selectRangeLabel')}</span>
                   <div className="MediaRangeSelector-selectorQuickSelectButtons">
-                    <Button onClick={handleSetAsStartClick} disabled={currentRange[1] <= currentPosition}>
+                    <Button
+                      variant="outline"
+                      onClick={handleSetAsStartClick}
+                      disabled={currentRange[1] <= currentPosition}
+                    >
                       {`${t('as')} ${t('startTime')}`}
                     </Button>
-                    <Button onClick={handleSetAsEndClick} disabled={currentPosition <= currentRange[0]}>
+                    <Button
+                      variant="outline"
+                      onClick={handleSetAsEndClick}
+                      disabled={currentPosition <= currentRange[0]}
+                    >
                       {`${t('as')} ${t('endTime')}`}
                     </Button>
                   </div>

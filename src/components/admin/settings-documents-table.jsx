@@ -3,7 +3,8 @@ import React, { memo } from 'react';
 import DeleteButton from '../delete-button.jsx';
 import { useTranslation } from 'react-i18next';
 import { PlusIcon } from '../icons/icons.tsx';
-import { Form, Table, Button, Input } from 'antd';
+import { Form, Table, Input } from 'antd';
+import { Button } from '../ui/button.tsx';
 import DocumentSelector from '../document-selector.jsx';
 import MoveUpIcon from '../icons/general/move-up-icon.jsx';
 import MoveDownIcon from '../icons/general/move-down-icon.jsx';
@@ -52,13 +53,17 @@ function SettingsDocumentsTable({ settingsDocuments, onChange }) {
 
   const renderRank = (text, record, index) => (
     <span className="u-small-button-group">
-      <Button size="small" icon={<MoveUpIcon />} disabled={index === 0} onClick={() => handleMoveClick(index, -1)} />
+      <Button variant="outline" size="icon-sm" disabled={index === 0} onClick={() => handleMoveClick(index, -1)}>
+        <MoveUpIcon />
+      </Button>
       <Button
-        size="small"
-        icon={<MoveDownIcon />}
+        variant="outline"
+        size="icon-sm"
         disabled={index === settingsDocuments.length - 1}
         onClick={() => handleMoveClick(index, +1)}
-      />
+      >
+        <MoveDownIcon />
+      </Button>
     </span>
   );
 
@@ -77,7 +82,9 @@ function SettingsDocumentsTable({ settingsDocuments, onChange }) {
   const renderActions = (text, record, index) => <DeleteButton onClick={() => handleDeleteClick(index)} />;
 
   const renderActionsTitle = () => (
-    <Button size="small" type="primary" icon={<PlusIcon aria-label="plus" />} onClick={() => handleAddClick()} />
+    <Button size="icon-sm" onClick={() => handleAddClick()}>
+      <PlusIcon aria-label="plus" />
+    </Button>
   );
 
   const columns = [

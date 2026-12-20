@@ -1,10 +1,11 @@
 import PropTypes from 'prop-types';
 import prettyBytes from 'pretty-bytes';
-import { Button, Checkbox } from 'antd';
+import { Checkbox } from 'antd';
+import { Button } from '../../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import UsedStorage from '../../used-storage.jsx';
 import { useLocale } from '../../locale-context.jsx';
-import { ArrowLeftIcon } from '../../icons/icons.tsx';
+import { ArrowLeftIcon, SpinIcon } from '../../icons/icons.tsx';
 import { FILE_UPLOAD_STATUS } from '../shared/constants.js';
 import { replaceItemAt } from '../../../utils/array-utils.js';
 import React, { useCallback, useEffect, useState } from 'react';
@@ -238,33 +239,28 @@ function RoomMediaUploadScreen({
           }
         >
           {!!canGoBack && (
-            <Button
-              onClick={onBackClick}
-              icon={<ArrowLeftIcon aria-label="arrow-left" />}
-              disabled={currentStage === STAGE.uploading}
-            >
+            <Button variant="outline" onClick={onBackClick} disabled={currentStage === STAGE.uploading}>
+              <ArrowLeftIcon aria-label="arrow-left" />
               {t('common:back')}
             </Button>
           )}
           <div className="u-resource-selector-screen-footer-buttons">
             {(currentStage !== STAGE.uploadFinished || !!canSelectFilesAfterUpload) && (
-              <Button onClick={onCancelClick} disabled={currentStage === STAGE.uploading}>
+              <Button variant="outline" onClick={onCancelClick} disabled={currentStage === STAGE.uploading}>
                 {t('common:cancel')}
               </Button>
             )}
             {(currentStage === STAGE.uploadNotStarted || currentStage === STAGE.uploading) && (
               <Button
-                type="primary"
                 onClick={handleStartUploadClick}
-                disabled={uploadItems.every(item => !!item.errorMessage)}
-                loading={currentStage === STAGE.uploading}
+                disabled={uploadItems.every(item => !!item.errorMessage) || currentStage === STAGE.uploading}
               >
+                {currentStage === STAGE.uploading ? <SpinIcon spin aria-label="loading" /> : null}
                 {t('startUpload')}
               </Button>
             )}
             {currentStage === STAGE.uploadFinished && !!canSelectFilesAfterUpload && (
               <Button
-                type="primary"
                 onClick={handleSelectButtonClick}
                 disabled={uploadItems[previewedFileIndex]?.status !== FILE_UPLOAD_STATUS.succeededUpload}
               >
@@ -272,9 +268,7 @@ function RoomMediaUploadScreen({
               </Button>
             )}
             {currentStage === STAGE.uploadFinished && !canSelectFilesAfterUpload && (
-              <Button type="primary" onClick={onOkClick}>
-                {t('common:ok')}
-              </Button>
+              <Button onClick={onOkClick}>{t('common:ok')}</Button>
             )}
           </div>
         </div>

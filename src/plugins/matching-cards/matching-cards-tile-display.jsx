@@ -1,4 +1,4 @@
-import { Button } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { useIsMounted } from '../../ui/hooks.js';
@@ -108,7 +108,9 @@ function MatchingCardsTileDisplay({
 
     return (
       <div className={classes}>
-        <Button size="small" icon={playMedia ? <StopIcon /> : <PlayIcon />} onClick={handleMediaControlClick} />
+        <Button variant="outline" size="icon-sm" onClick={handleMediaControlClick}>
+          {playMedia ? <StopIcon /> : <PlayIcon />}
+        </Button>
       </div>
     );
   };

@@ -1,4 +1,5 @@
-import { Button, Form, Radio } from 'antd';
+import { Form, Radio } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import Info from '../../components/info.jsx';
 import { DISPLAY_MODE } from './constants.js';
 import { useTranslation } from 'react-i18next';
@@ -83,9 +84,7 @@ function AudioWaveformEditor({ content, onContentChanged }) {
     <div>
       <Form layout="horizontal" labelAlign="left">
         <FormItem {...FORM_ITEM_LAYOUT} label={<Info tooltip={t('createImageLabelInfo')}>{t('common:create')}</Info>}>
-          <Button type="primary" onClick={handleGenerateWaveform}>
-            {t('createImageButton')}
-          </Button>
+          <Button onClick={handleGenerateWaveform}>{t('createImageButton')}</Button>
         </FormItem>
 
         <FormItem {...FORM_ITEM_LAYOUT} label={t('common:imageUrl')}>

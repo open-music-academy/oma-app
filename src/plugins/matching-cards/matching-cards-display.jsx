@@ -1,6 +1,7 @@
 import classNames from 'classnames';
 import { SIZE } from './constants.js';
-import { Button, Tooltip } from 'antd';
+import { Tooltip } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { useIsMounted } from '../../ui/hooks.js';
 import { UndoIcon } from '../../components/icons/icons.tsx';
@@ -125,11 +126,13 @@ function MatchingCardsDisplay({ content }) {
       <div className={gridClasses}>{tiles.map(renderTile)}</div>
       <Tooltip title={t('common:reset')}>
         <Button
-          shape="circle"
-          icon={<UndoIcon aria-label="undo" />}
+          variant="outline"
           onClick={handleResetClick}
-          className="MatchingCardsDisplay-resetButton"
-        />
+          className="MatchingCardsDisplay-resetButton rounded-full"
+          size="icon"
+        >
+          <UndoIcon aria-label="undo" />
+        </Button>
       </Tooltip>
     </div>
   );

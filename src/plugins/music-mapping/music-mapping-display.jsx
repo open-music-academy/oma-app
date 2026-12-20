@@ -1,5 +1,5 @@
 import Card from './Card.jsx';
-import { Button } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import XarrowImport from 'react-xarrows';
 import { useTranslation } from 'react-i18next';
 import React, { useLayoutEffect, useRef, useState, useMemo } from 'react';
@@ -301,10 +301,15 @@ export default function MusicMappingDisplay({ content }) {
       </div>
 
       <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1.5rem' }}>
-        <Button disabled={isSingleQuestion || hasQuestionWithoutAnswer} onClick={() => setIsCheck(prev => !prev)}>
+        <Button
+          variant="outline"
+          disabled={isSingleQuestion || hasQuestionWithoutAnswer}
+          onClick={() => setIsCheck(prev => !prev)}
+        >
           {t('check')}
         </Button>
         <Button
+          variant="outline"
           disabled={isSingleQuestion || hasQuestionWithoutAnswer}
           onClick={() => {
             arrowIdentifiers.current.clear();

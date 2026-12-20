@@ -7,7 +7,8 @@ import routes from '../../utils/routes.js';
 import FilterInput from '../filter-input.jsx';
 import { useTranslation } from 'react-i18next';
 import { CategoryIcon, PlusIcon } from '../icons/icons.tsx';
-import { Button, Collapse, Tooltip } from 'antd';
+import { Collapse, Tooltip } from 'antd';
+import { Button } from '../ui/button.tsx';
 import { useRequest } from '../request-context.js';
 import EditIcon from '../icons/general/edit-icon.jsx';
 import { useService } from '../container-context.js';
@@ -154,12 +155,13 @@ function ContentManagementDocumentCategoriesTab() {
         </div>
         <Tooltip title={t('removeDocumentTooltip', { name: documentCategory.name })}>
           <Button
-            type="text"
-            size="small"
-            icon={<DeleteIcon />}
+            variant="ghost"
+            size="icon-sm"
             className="u-action-button u-danger-action-button"
             onClick={() => handleRemoveDocumentClick(documentCategory, doc._id)}
-          />
+          >
+            <DeleteIcon />
+          </Button>
         </Tooltip>
       </div>
     );
@@ -186,16 +188,21 @@ function ContentManagementDocumentCategoriesTab() {
     const extra = (
       <div className="ContentManagementDocumentCategoriesTab-categoryPanelButtonsGroup">
         <Button
-          icon={<EditIcon />}
+          variant="outline"
           title={t('common:edit')}
           onClick={event => handleDocumentCategoryEditClick(event, documentCategory)}
-        />
+          size="icon"
+        >
+          <EditIcon />
+        </Button>
         <Button
-          danger
-          icon={<DeleteIcon />}
+          variant="destructive"
           title={t('common:delete')}
           onClick={event => handleDocumentCategoryDeleteClick(event, documentCategory)}
-        />
+          size="icon"
+        >
+          <DeleteIcon />
+        </Button>
       </div>
     );
 
@@ -277,7 +284,8 @@ function ContentManagementDocumentCategoriesTab() {
               placeholder={t('filterPlaceholder')}
             />
             <div />
-            <Button type="primary" icon={<PlusIcon aria-label="plus" />} onClick={handleCreateDocumentCategoryClick}>
+            <Button onClick={handleCreateDocumentCategoryClick}>
+              <PlusIcon aria-label="plus" />
               {t('common:create')}
             </Button>
           </div>

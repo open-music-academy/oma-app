@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
-import { Button, Tooltip } from 'antd';
+import { Tooltip } from 'antd';
+import { Button } from '../../../components/ui/button.tsx';
 import GapManager from '../gap-manager.js';
 import { useTranslation } from 'react-i18next';
 import GapResultPie from './gap-result-pie.jsx';
@@ -89,12 +90,10 @@ function GapGameText({ content = null }) {
       <div className="gaptext-content">{createGapGameText()}</div>
       <div className="gaptext-button-area">
         <Tooltip title={t('resultButton')}>
-          <Button type="primary" onClick={onEvaluateButtonClick}>
-            {!evaluate ? t('checkResult') : t('hideResult')}
-          </Button>
+          <Button onClick={onEvaluateButtonClick}>{!evaluate ? t('checkResult') : t('hideResult')}</Button>
         </Tooltip>
         <Tooltip title={t('refreshButton')}>
-          <Button type="primary" onClick={onRefreshButtonClick} disabled={!evaluate}>
+          <Button onClick={onRefreshButtonClick} disabled={!evaluate}>
             {t('refreshResult')}
           </Button>
         </Tooltip>

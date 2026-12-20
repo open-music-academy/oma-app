@@ -9,7 +9,8 @@ import React, { useEffect, useState } from 'react';
 import { useDateFormat } from './locale-context.jsx';
 import { HTTP_STATUS } from './../domain/constants.js';
 import { handleApiError } from './../ui/error-helper.js';
-import { Form, Button, Input, Steps, Result } from 'antd';
+import { Form, Input, Steps, Result } from 'antd';
+import { Button } from './ui/button.tsx';
 import { memoAndTransformProps } from '../ui/react-helper.jsx';
 import { SpinIcon, MoodSmileIcon, ClipboardTextIcon, UserIcon } from './icons/icons.tsx';
 import { noop } from '../utils/noop.ts';
@@ -159,7 +160,7 @@ function UserStepsForm({
           {enterDataFormContent}
         </Form>
         <div className="UserStepsForm-button">
-          <Button type="primary" size="large" onClick={handleEnterDataButtonClick} block>
+          <Button size="lg" onClick={handleEnterDataButtonClick} className="w-full">
             {enterDataFormButtonText}
           </Button>
         </div>
@@ -202,7 +203,7 @@ function UserStepsForm({
           </FormItem>
         </Form>
         <div className="UserStepsForm-button">
-          <Button type="primary" size="large" onClick={handleEnterCodeButtonClick} block>
+          <Button size="lg" onClick={handleEnterCodeButtonClick} className="w-full">
             {t('common:confirm')}
           </Button>
         </div>
@@ -216,7 +217,7 @@ function UserStepsForm({
       title={completedMessageTitle}
       subTitle={completedMessageSubtitle}
       extra={[
-        <Button block key="login" size="large" type="primary" onClick={handleGotoDashboardClick}>
+        <Button key="login" size="lg" onClick={handleGotoDashboardClick} className="w-full">
           {t('gotoDashboard')}
         </Button>
       ]}

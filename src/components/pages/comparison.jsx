@@ -2,7 +2,8 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import DiffView from '../diff-view.jsx';
 import routes from '../../utils/routes.js';
-import { Button, Select, Tooltip } from 'antd';
+import { Select, Tooltip } from 'antd';
+import { Button } from '../ui/button.tsx';
 import PageTemplate from '../page-template.jsx';
 import SectionDisplay from '../section-display.jsx';
 import { useRequest } from '../request-context.js';
@@ -144,7 +145,9 @@ function Comparison({ initialState }) {
 
   const renderPanelToolbarAction = action => (
     <Tooltip key={action.key} title={action.tooltip} placement="topRight">
-      <Button type="text" size="small" icon={action.icon} className="u-action-button" onClick={action.handleAction} />
+      <Button variant="ghost" size="icon-sm" className="u-action-button" onClick={action.handleAction}>
+        {action.icon}
+      </Button>
     </Tooltip>
   );
 
