@@ -14,6 +14,9 @@
   --oma-text-secondary: #9A9A9A;
   --oma-border: #D9D9D9;
   --oma-error: #B02E0C;
+  --oma-success: #57A773;
+  /* antd's default warning color: the antd theme sets none */
+  --oma-warning: #FAAD14;
   --oma-radius: 8px;
   --oma-control-height: 32px;
   --oma-control-height-lg: 40px;
@@ -25,7 +28,7 @@
 
   /* The colors antd derives from the values above, measured on the sample page (D-060): hover, focus halo
      ("control outline"), light primary background and border (selected items, info alerts, focus outlines of
-     buttons), placeholder, hovered list items, the background and border of error alerts,
+     buttons), placeholder, hovered list items, the background and border of error, success and warning alerts,
      the shadow of overlays (antd's boxShadowSecondary) and the mask behind dialogs */
   --oma-primary-hover: #93A7BD;
   --oma-primary-outline: rgba(5, 80, 130, 0.12);
@@ -38,6 +41,10 @@
   --oma-primary-border: #C9D0D6;
   --oma-error-background: #F0E1D8;
   --oma-error-border: #D69376;
+  --oma-success-background: #D8E6DA;
+  --oma-success-border: #C0CCC3;
+  --oma-warning-background: #FFFBE6;
+  --oma-warning-border: #FFE58F;
   --oma-overlay-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
   --oma-mask: rgba(0, 0, 0, 0.45);
 
@@ -111,6 +118,12 @@
   --color-primary-border: var(--oma-primary-border);
   --color-destructive-background: var(--oma-error-background);
   --color-destructive-border: var(--oma-error-border);
+  --color-success: var(--oma-success);
+  --color-success-background: var(--oma-success-background);
+  --color-success-border: var(--oma-success-border);
+  --color-warning: var(--oma-warning);
+  --color-warning-background: var(--oma-warning-background);
+  --color-warning-border: var(--oma-warning-border);
   --color-tooltip: var(--oma-tooltip-background);
   --color-mask: var(--oma-mask);
   --shadow-overlay: var(--oma-overlay-shadow);
