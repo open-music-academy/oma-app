@@ -1,7 +1,7 @@
 import React from 'react';
 import { SpinIcon } from '../../../components/icons/icons.tsx';
 import PropTypes from 'prop-types';
-import { Modal } from 'antd';
+import { Modal } from '../../../components/modal.tsx';
 import { Button } from '../../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import ModalSectionsContainer from './modal-sections-container.jsx';

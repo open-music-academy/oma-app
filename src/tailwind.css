@@ -17,6 +17,7 @@
 /* The files that use Tailwind's classes */
 @source './components/alert.tsx';
 @source './components/checkbox.tsx';
+@source './components/confirm.tsx';
 @source './components/admin/storage-plans-tab.jsx';
 @source './components/divider.tsx';
 @source './components/dropdown.tsx';
@@ -27,6 +28,7 @@
 @source './components/iteration-panel.jsx';
 @source './components/login-form.jsx';
 @source './components/media-player/volume-presets-modal.jsx';
+@source './components/modal.tsx';
 @source './components/pages/connect-external-account.jsx';
 @source './components/pages/ui-sample.tsx';
 @source './components/radio.tsx';

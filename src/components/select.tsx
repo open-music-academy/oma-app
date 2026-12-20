@@ -437,11 +437,7 @@ function ComboboxSelect({
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Escape' && (open || wasExpandedAtEscape.current)) {
-      wasExpandedAtEscape.current = false;
-      event.stopPropagation();
-      setOpen(false);
-    } else if (event.key === 'ArrowDown' && !open) {
+    if (event.key === 'ArrowDown' && !open) {
       setOpen(true);
     } else if (event.key === 'Enter' && mode === 'tags' && search.trim()) {
       event.preventDefault();
@@ -492,19 +488,21 @@ function ComboboxSelect({
   const isExpanded = open && !disabled;
   const isOpen = isExpanded && (hasVisibleItems || loading || notFoundContent !== null);
 
-  // Escape closes only the list while the select is open, not a dialog around it (as in antd). Radix closes its layer
-  // in a capture listener on the document, so the field's own handler may already see it closed: whether it was open is
-  // noted before, by a capture listener on the window.
-  const wasExpandedAtEscape = useRef(false);
+  // Escape closes only the list while the select is open, not a dialog around it (as in antd). Radix's layers (its
+  // popover, a dialog around the select) handle Escape in a capture listener on the document, so the select handles it
+  // before them, in a capture listener on the window, and stops it there.
   useEffect(() => {
     if (!isExpanded) {
       return undefined;
     }
-    const noteEscape = (event: globalThis.KeyboardEvent) => {
-      wasExpandedAtEscape.current = event.key === 'Escape' && event.target === inputRef.current;
+    const closeOnEscape = (event: globalThis.KeyboardEvent) => {
+      if (event.key === 'Escape' && event.target === inputRef.current) {
+        event.stopPropagation();
+        setOpen(false);
+      }
     };
-    window.addEventListener('keydown', noteEscape, true);
-    return () => window.removeEventListener('keydown', noteEscape, true);
+    window.addEventListener('keydown', closeOnEscape, true);
+    return () => window.removeEventListener('keydown', closeOnEscape, true);
   }, [isExpanded]);
 
   // cmdk sets some attributes of its field after the props: it marks the field as always expanded, gives it an own id
@@ -657,6 +655,8 @@ function ComboboxSelect({
         <PopoverPrimitive.Portal>
           <PopoverPrimitive.Content
             data-slot="select-content"
+            // Radix makes a popover a dialog; the list is the popup here (the field names it in aria-controls)
+            role="presentation"
             side={placement.startsWith('top') ? 'top' : 'bottom'}
             align={placement.endsWith('Right') ? 'end' : 'start'}
             sideOffset={4}

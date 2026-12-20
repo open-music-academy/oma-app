@@ -126,13 +126,13 @@
 .MusicMapping-previewModal {
   max-width: 90vw;
 
-  .ant-modal-body {
+  [data-slot='modal-body'] {
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
-  &--video .ant-modal-body {
+  &--video [data-slot='modal-body'] {
     height: 80vh;
 
     .MediaPlayer {

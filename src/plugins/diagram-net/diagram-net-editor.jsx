@@ -1,6 +1,7 @@
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
-import { Form, Modal } from 'antd';
+import { Form } from 'antd';
+import { Modal } from '../../components/modal.tsx';
 import { Spin } from '../../components/spin.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';

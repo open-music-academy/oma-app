@@ -193,7 +193,7 @@ Required services (Docker containers):
 ### Key Technical Details
 
 - **Node.js version**: 26 (`.node-version`). The server runs with `--no-experimental-global-navigator` (see `dev-tools/node-process.js`). The native addons `canvas`, `@napi-rs/canvas` and `gl`, which only optional dependencies wanted for running fabric, pdf.js and OpenSheetMusicDisplay in Node, are not installed (`overrides` in `pnpm-workspace.yaml`)
-- **React**: ~19.3.1 (server-side and client-side rendering). Function components take their defaults as default parameters (`defaultProps` is ignored); optional callbacks default to `noop` (`src/utils/noop.ts`), other non-primitive defaults to a module constant, so that their identity stays the same between renders. antd's static methods (`message`, `Modal.confirm`) need `@ant-design/v5-patch-for-react-19`, imported first in `src/main.js`
+- **React**: ~19.3.1 (server-side and client-side rendering). Function components take their defaults as default parameters (`defaultProps` is ignored); optional callbacks default to `noop` (`src/utils/noop.ts`), other non-primitive defaults to a module constant, so that their identity stays the same between renders. antd's static methods needed `@ant-design/v5-patch-for-react-19` (imported first in `src/main.js`); the application's own dialogs (`src/components/modal.tsx`, `confirm.tsx`) and sonner have replaced them (Phase 5), the patch goes with antd
 - **Database**: MongoDB with replica set required
 - **Authentication**: Passport.js with local and SAML strategies
 - **File uploads**: Multer with S3 storage

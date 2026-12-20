@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import PropTypes from 'prop-types';
-import { Modal } from 'antd';
+import { Modal } from '../../components/modal.tsx';
 import { Popover } from '../../components/popover.tsx';
 import { ArrowsMaximizeIcon, InfoIcon } from '../../components/icons/icons.tsx';
 import { useTranslation } from 'react-i18next';

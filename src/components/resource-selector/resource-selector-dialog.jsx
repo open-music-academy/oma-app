@@ -1,5 +1,5 @@
 import React from 'react';
-import { Modal } from 'antd';
+import { Modal } from '../modal.tsx';
 import PropTypes from 'prop-types';
 import ResourceSelector from './resource-selector.jsx';
 import { SOURCE_TYPE } from '../../domain/constants.js';

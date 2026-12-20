@@ -1,5 +1,6 @@
 import React, { useId, useRef, useState } from 'react';
-import { Form, Modal } from 'antd';
+import { Form } from 'antd';
+import { Modal } from '../../components/modal.tsx';
 import { Checkbox } from '../../components/checkbox.tsx';
 import { Input } from '../../components/input.tsx';
 import { Select } from '../../components/select.tsx';

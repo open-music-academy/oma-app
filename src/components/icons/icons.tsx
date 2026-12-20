@@ -66,6 +66,7 @@ import {
   IconHome,
   IconInbox,
   IconInfoCircle,
+  IconInfoCircleFilled,
   IconKey,
   IconLayoutAlignBottom,
   IconLayoutAlignMiddle,
@@ -199,6 +200,7 @@ export const RepeatIcon = createIconFromTablerIconComponent(IconRepeat);
 export const SquareIcon = createIconFromTablerIconComponent(IconSquare);
 export const FavoriteIcon = createIconFromTablerIconComponent(IconHeart);
 export const InfoIcon = createIconFromTablerIconComponent(IconInfoCircle);
+export const InfoCircleFilledIcon = createIconFromTablerIconComponent(IconInfoCircleFilled);
 export const StarIcon = createIconFromTablerIconComponent(IconStarFilled);
 export const TextIcon = createIconFromTablerIconComponent(IconTypography);
 export const RestoreIcon = createIconFromTablerIconComponent(IconRestore);
