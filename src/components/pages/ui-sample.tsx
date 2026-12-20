@@ -53,6 +53,15 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '.
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs.tsx';
 import { Textarea } from '../ui/textarea.tsx';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip.tsx';
+// shadcn/ui's style radix-vega, for comparison with radix-nova until the style is decided
+import { Button as VegaButton } from '../ui-vega/button.tsx';
+import { Field as VegaField, FieldDescription as VegaFieldDescription } from '../ui-vega/field.tsx';
+import { FieldError as VegaFieldError, FieldLabel as VegaFieldLabel } from '../ui-vega/field.tsx';
+import { Input as VegaInput } from '../ui-vega/input.tsx';
+import { Select as VegaSelect, SelectContent as VegaSelectContent } from '../ui-vega/select.tsx';
+import { SelectItem as VegaSelectItem, SelectTrigger as VegaSelectTrigger } from '../ui-vega/select.tsx';
+import { SelectValue as VegaSelectValue } from '../ui-vega/select.tsx';
+import { Textarea as VegaTextarea } from '../ui-vega/textarea.tsx';
 
 // PageTemplate is JavaScript: TypeScript infers its props from the default values (children = null)
 const PageTemplate = JsPageTemplate as unknown as React.ComponentType<{ children: React.ReactNode }>;
@@ -86,21 +95,25 @@ type ComparisonProps = {
   title: string;
   antd: React.ReactNode;
   shadcn: React.ReactNode;
+  vega?: React.ReactNode;
 };
 
-function Comparison({ title, antd, shadcn }: ComparisonProps) {
+function Comparison({ title, antd, shadcn, vega = null }: ComparisonProps) {
+  const columns = [
+    { label: 'Ant Design (today)', content: antd },
+    { label: vega ? 'shadcn/ui radix-nova (chosen)' : 'shadcn/ui', content: shadcn },
+    ...(vega ? [{ label: 'shadcn/ui radix-vega (classic)', content: vega }] : [])
+  ];
   return (
     <section className="mb-10">
       <h2>{title}</h2>
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div className="rounded-lg border border-dashed border-border p-4">
-          <div className="mb-3 text-xs uppercase tracking-wide text-muted-foreground">Ant Design (today)</div>
-          {antd}
-        </div>
-        <div className="rounded-lg border border-dashed border-border p-4">
-          <div className="mb-3 text-xs uppercase tracking-wide text-muted-foreground">shadcn/ui</div>
-          {shadcn}
-        </div>
+      <div className={vega ? 'grid grid-cols-1 gap-6 lg:grid-cols-3' : 'grid grid-cols-1 gap-6 md:grid-cols-2'}>
+        {columns.map(column => (
+          <div key={column.label} className="rounded-lg border border-dashed border-border p-4">
+            <div className="mb-3 text-xs uppercase tracking-wide text-muted-foreground">{column.label}</div>
+            {column.content}
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -145,6 +158,7 @@ function UiSample() {
           <p>
             Development only. Each section shows a component type with Ant Design, as the application looks today, and
             with shadcn/ui (style radix-nova, the application's primary color, text color, border color and radius).
+            Buttons, text fields, form fields and select also show shadcn/ui's classic style radix-vega.
           </p>
           <div className="mb-10 flex items-center gap-3">
             <Switch id="ui-sample-font-size" checked={useAppFontSize} onCheckedChange={setUseAppFontSize} />
@@ -206,6 +220,35 @@ function UiSample() {
                 </Row>
               </>
             }
+            vega={
+              <>
+                <Row>
+                  <VegaButton>Default</VegaButton>
+                  <VegaButton variant="outline">Outline</VegaButton>
+                  <VegaButton variant="secondary">Secondary</VegaButton>
+                  <VegaButton variant="ghost">Ghost</VegaButton>
+                  <VegaButton variant="link">Link</VegaButton>
+                  <VegaButton variant="destructive">Destructive</VegaButton>
+                  <VegaButton disabled>Disabled</VegaButton>
+                </Row>
+                <Row>
+                  <VegaButton size="sm" variant="outline">
+                    Small
+                  </VegaButton>
+                  <VegaButton variant="outline">Default</VegaButton>
+                  <VegaButton size="lg" variant="outline">
+                    Large
+                  </VegaButton>
+                  <VegaButton>
+                    <IconPlus data-icon="inline-start" />
+                    Create
+                  </VegaButton>
+                  <VegaButton variant="outline" size="icon" aria-label="Delete">
+                    <IconTrash />
+                  </VegaButton>
+                </Row>
+              </>
+            }
           />
 
           <Comparison
@@ -226,6 +269,15 @@ function UiSample() {
                 <UiInput aria-invalid defaultValue="An invalid value" />
                 <UiInput disabled defaultValue="Disabled" />
                 <Textarea rows={3} placeholder="Description" />
+              </div>
+            }
+            vega={
+              <div className="grid gap-3">
+                <VegaInput placeholder="Title" />
+                <VegaInput defaultValue="Basics of Harmony" />
+                <VegaInput aria-invalid defaultValue="An invalid value" />
+                <VegaInput disabled defaultValue="Disabled" />
+                <VegaTextarea rows={3} placeholder="Description" />
               </div>
             }
           />
@@ -256,6 +308,20 @@ function UiSample() {
                 </Field>
               </div>
             }
+            vega={
+              <div className="grid gap-6">
+                <VegaField>
+                  <VegaFieldLabel htmlFor="ui-sample-vega-email">Email</VegaFieldLabel>
+                  <VegaInput id="ui-sample-vega-email" placeholder="name@example.com" />
+                  <VegaFieldDescription>We send the confirmation to this address.</VegaFieldDescription>
+                </VegaField>
+                <VegaField data-invalid>
+                  <VegaFieldLabel htmlFor="ui-sample-vega-password">Password</VegaFieldLabel>
+                  <VegaInput id="ui-sample-vega-password" type="password" aria-invalid />
+                  <VegaFieldError>Please enter a password</VegaFieldError>
+                </VegaField>
+              </div>
+            }
           />
 
           <Comparison
@@ -274,6 +340,20 @@ function UiSample() {
                   ))}
                 </SelectContent>
               </Select>
+            }
+            vega={
+              <VegaSelect>
+                <VegaSelectTrigger className="w-60">
+                  <VegaSelectValue placeholder="Choose an instrument" />
+                </VegaSelectTrigger>
+                <VegaSelectContent>
+                  {INSTRUMENTS.map(instrument => (
+                    <VegaSelectItem key={instrument.value} value={instrument.value}>
+                      {instrument.label}
+                    </VegaSelectItem>
+                  ))}
+                </VegaSelectContent>
+              </VegaSelect>
             }
           />
 

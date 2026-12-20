@@ -13,7 +13,8 @@ import { promises as fs } from 'node:fs';
 //   JSX runtime, see tsconfig.json);
 // - Biome formats them and applies its safe fixes; what else it reports is fixed by hand.
 // The packages the components need are listed at the end, to be added with pnpm; existing files are overwritten.
-export async function addShadcnComponents(componentNames) {
+// The options are for comparisons only: another style than components.json's, written to another folder.
+export async function addShadcnComponents(componentNames, { style = null, targetFolder = 'src/components/ui' } = {}) {
   if (!componentNames.length) {
     throw new Error('Name the components to add, for example: pnpm ui:add button tooltip');
   }
@@ -23,7 +24,11 @@ export async function addShadcnComponents(componentNames) {
   try {
     const appPackageJson = JSON.parse(await fs.readFile(path.join(appRoot, 'package.json'), 'utf8'));
     const componentsJson = JSON.parse(await fs.readFile(path.join(appRoot, 'components.json'), 'utf8'));
-    const tempComponentsJson = { ...componentsJson, tailwind: { ...componentsJson.tailwind, css: 'src/app.css' } };
+    const tempComponentsJson = {
+      ...componentsJson,
+      style: style || componentsJson.style,
+      tailwind: { ...componentsJson.tailwind, css: 'src/app.css' }
+    };
 
     await fs.mkdir(path.join(tempDir, 'src'), { recursive: true });
     await Promise.all([
@@ -54,7 +59,7 @@ export async function addShadcnComponents(componentNames) {
     );
 
     const sourceDir = path.join(tempDir, 'src/components/ui');
-    const targetDir = path.join(appRoot, 'src/components/ui');
+    const targetDir = path.join(appRoot, targetFolder);
     await fs.mkdir(targetDir, { recursive: true });
     const fileNames = (await fs.readdir(sourceDir)).filter(fileName => fileName.endsWith('.tsx'));
     for (const fileName of fileNames) {
@@ -62,7 +67,7 @@ export async function addShadcnComponents(componentNames) {
       await fs.writeFile(path.join(targetDir, fileName), adaptComponentSource(content), 'utf8');
     }
 
-    const targetFiles = fileNames.map(fileName => path.join('src/components/ui', fileName));
+    const targetFiles = fileNames.map(fileName => path.join(targetFolder, fileName));
     const biomeResult = await execa(
       process.execPath,
       ['./node_modules/@biomejs/biome/bin/biome', 'check', '--write', ...targetFiles],
