@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { Tooltip } from 'antd';
+import { Tooltip } from './tooltip.tsx';
 import { Button } from './ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useMemo, useState } from 'react';

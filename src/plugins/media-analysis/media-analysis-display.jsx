@@ -1,4 +1,4 @@
-import { Tooltip } from 'antd';
+import { Tooltip } from '../../components/tooltip.tsx';
 import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';
 import Markdown from '../../components/markdown.jsx';

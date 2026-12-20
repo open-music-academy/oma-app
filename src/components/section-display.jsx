@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import Markdown from './markdown.jsx';
-import { Modal, Tooltip } from 'antd';
+import { Modal } from 'antd';
+import { Tooltip } from './tooltip.tsx';
 import { Button } from './ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from './locale-context.jsx';

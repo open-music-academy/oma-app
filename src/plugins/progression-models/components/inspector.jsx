@@ -6,7 +6,9 @@ import { PlusIcon } from '../../../components/icons/icons.tsx';
 import ModelTemplates from '../model-templates.js';
 import uniqueId from '../../../utils/unique-id.js';
 import cloneDeep from '../../../utils/clone-deep.js';
-import { Select, InputNumber, Checkbox, Typography, Tooltip } from 'antd';
+import { Select, InputNumber, Checkbox, Typography } from 'antd';
+
+import { Tooltip } from '../../../components/tooltip.tsx';
 
 import { Button } from '../../../components/ui/button.tsx';
 
@@ -218,12 +220,14 @@ function Inspector({ content = DEFAULT_INSPECTOR_CONTENT, updateContent = null }
     return (
       <div className="inspectorUnit elementWidth">
         <Tooltip title={showTooltipText('showExampleDescription')}>
-          <Select
-            className="inspectorSelect"
-            defaultValue={exampleName}
-            onChange={onExampleSelectionChange}
-            options={getOptionsForExampleSelect()}
-          />
+          <div>
+            <Select
+              className="inspectorSelect"
+              defaultValue={exampleName}
+              onChange={onExampleSelectionChange}
+              options={getOptionsForExampleSelect()}
+            />
+          </div>
         </Tooltip>
       </div>
     );
@@ -244,25 +248,29 @@ function Inspector({ content = DEFAULT_INSPECTOR_CONTENT, updateContent = null }
         <div className="inspectorUnit">
           <Text className="iu-first">{t('transposeToolTip')}</Text>
           <Tooltip title={showTooltipText('transpose')}>
-            <Select
-              className="inspectorElement"
-              style={{ width: 120 }}
-              value={transposeValue}
-              onChange={e => onTransposeValueChange(e)}
-              options={getOptionsForKeySelect()}
-            />
+            <span className="inline-flex">
+              <Select
+                className="inspectorElement"
+                style={{ width: 120 }}
+                value={transposeValue}
+                onChange={e => onTransposeValueChange(e)}
+                options={getOptionsForKeySelect()}
+              />
+            </span>
           </Tooltip>
         </div>
         <div className="inspectorUnit">
           <Text className="iu-first">{t('measureToolTip')}</Text>
           <Tooltip title={showTooltipText('measure')}>
-            <Select
-              className="inspectorElement"
-              style={{ width: 80 }}
-              value={measure ?? 'C|'}
-              onChange={e => onMeasureChange(e)}
-              options={getOptionsForMeasureSelect()}
-            />
+            <span className="inline-flex">
+              <Select
+                className="inspectorElement"
+                style={{ width: 80 }}
+                value={measure ?? 'C|'}
+                onChange={e => onMeasureChange(e)}
+                options={getOptionsForMeasureSelect()}
+              />
+            </span>
           </Tooltip>
         </div>
         <div className="inspectorUnit">
@@ -270,15 +278,17 @@ function Inspector({ content = DEFAULT_INSPECTOR_CONTENT, updateContent = null }
             <span>{`${t('tempoToolTip')}`}</span>
           </Text>
           <Tooltip title={showTooltipText('tempo')}>
-            <InputNumber
-              className="inspectorElement"
-              style={{ width: 80 }}
-              min={10}
-              max={180}
-              step={10}
-              value={tempo ?? 120}
-              onChange={e => onTempoChange(e)}
-            />
+            <span className="inline-flex">
+              <InputNumber
+                className="inspectorElement"
+                style={{ width: 80 }}
+                min={10}
+                max={180}
+                step={10}
+                value={tempo ?? 120}
+                onChange={e => onTempoChange(e)}
+              />
+            </span>
           </Tooltip>
         </div>
         <div className="inspectorUnit">
@@ -286,14 +296,16 @@ function Inspector({ content = DEFAULT_INSPECTOR_CONTENT, updateContent = null }
             <span>{`${t('measurePerLineToolTip')}`}</span>
           </Text>
           <Tooltip title={showTooltipText('measurePerLine')}>
-            <InputNumber
-              className="inspectorElement"
-              style={{ width: 80 }}
-              min={2}
-              max={10}
-              value={measuresPerLine}
-              onChange={e => onNumberOfMaesuresChange(e)}
-            />
+            <span className="inline-flex">
+              <InputNumber
+                className="inspectorElement"
+                style={{ width: 80 }}
+                min={2}
+                max={10}
+                value={measuresPerLine}
+                onChange={e => onNumberOfMaesuresChange(e)}
+              />
+            </span>
           </Tooltip>
         </div>
         <div>{createExampleSelect()}</div>

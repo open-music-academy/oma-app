@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { Tooltip } from 'antd';
+import { Tooltip } from './tooltip.tsx';
 import { Button } from './ui/button.tsx';
 import routes from '../utils/routes.js';
 import Logger from '../common/logger.js';

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Tooltip } from 'antd';
+import { Tooltip } from './tooltip.tsx';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 
@@ -24,7 +24,7 @@ function CardSelector({
     });
 
     return (
-      <Tooltip title={card.tooltip} key={index} disabled={disabled}>
+      <Tooltip title={card.tooltip} key={index}>
         <div className={classes} onClick={() => onCardSelected(index)}>
           {card.label}
         </div>

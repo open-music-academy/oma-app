@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import Markdown from './markdown.jsx';
-import { Modal, Tooltip } from 'antd';
+import { Modal } from 'antd';
+import { Tooltip } from './tooltip.tsx';
 import { Trans, useTranslation } from 'react-i18next';
 import MarkdownIcon from './icons/markdown/markdown-icon.jsx';
 import React, { Fragment, useCallback, useState } from 'react';

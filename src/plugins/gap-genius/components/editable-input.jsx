@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
-import { Input, Tooltip } from 'antd';
+import { Input } from 'antd';
+import { Tooltip } from '../../../components/tooltip.tsx';
 import { Button } from '../../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect } from 'react';

@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { Tooltip } from 'antd';
+import { Tooltip } from '../../../components/tooltip.tsx';
 import { Button } from '../../../components/ui/button.tsx';
 import GapManager from '../gap-manager.js';
 import { useTranslation } from 'react-i18next';

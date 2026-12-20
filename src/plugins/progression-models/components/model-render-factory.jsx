@@ -9,7 +9,9 @@ import ModelDescription from './model-description.jsx';
 import ModelComposition from '../model-composition.js';
 import cloneDeep from '../../../utils/clone-deep.js';
 import { ArrowUpIcon, ArrowDownIcon } from '../../../components/icons/icons.tsx';
-import { Select, Radio, Row, Col, Typography, Switch, Tooltip } from 'antd';
+import { Select, Radio, Row, Col, Typography, Switch } from 'antd';
+
+import { Tooltip } from '../../../components/tooltip.tsx';
 
 import { Button } from '../../../components/ui/button.tsx';
 
@@ -84,12 +86,14 @@ export default function ModelRenderFactory({ index = 0, content = null, updateCo
                   {t('modelKey')}
                 </Text>
                 <Tooltip title={showTooltipText('selectKeyToolTip')}>
-                  <Select
-                    style={{ minWidth: '100px' }}
-                    value={modelTemplate.modelKey}
-                    options={modelTemplate.availableKeys.map(modelKey => ({ value: modelKey, label: t(modelKey) }))}
-                    onChange={e => changeModelTemplateKey(e, index)}
-                  />
+                  <span className="inline-flex">
+                    <Select
+                      style={{ minWidth: '100px' }}
+                      value={modelTemplate.modelKey}
+                      options={modelTemplate.availableKeys.map(modelKey => ({ value: modelKey, label: t(modelKey) }))}
+                      onChange={e => changeModelTemplateKey(e, index)}
+                    />
+                  </span>
                 </Tooltip>
                 <ModelProperties
                   index={index}

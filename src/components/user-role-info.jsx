@@ -1,6 +1,7 @@
 import React from 'react';
 import Markdown from './markdown.jsx';
-import { Modal, Tooltip } from 'antd';
+import { Modal } from 'antd';
+import { Tooltip } from './tooltip.tsx';
 import { useTranslation } from 'react-i18next';
 import { useService } from './container-context.js';
 import ClientConfig from '../bootstrap/client-config.js';

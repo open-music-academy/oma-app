@@ -1,7 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { Dropdown, Tooltip } from 'antd';
+import { Dropdown } from './dropdown.tsx';
+import { Tooltip } from './tooltip.tsx';
 import { useTranslation } from 'react-i18next';
 import { SORTING_DIRECTION } from '../domain/constants.js';
 import { ArrowDownIcon, ArrowUpIcon } from './icons/icons.tsx';
@@ -17,7 +18,7 @@ function SortingSelector({ sorting, options, size = 'middle', onChange }) {
     onChange({ value: sorting.value, direction: 'asc' });
   };
 
-  const handleChange = ({ key }) => {
+  const handleChange = key => {
     onChange({ value: key, direction: sorting.direction });
   };
 
@@ -36,7 +37,7 @@ function SortingSelector({ sorting, options, size = 'middle', onChange }) {
 
   return (
     <div className={sortingSelectorClasses}>
-      <Dropdown trigger={['click']} menu={{ items, onClick: handleChange }}>
+      <Dropdown items={items} onSelect={handleChange}>
         <Tooltip placement="top" title={t('changeSortingValue')}>
           <a>{selectedOption.appliedLabel || selectedOption.label}</a>
         </Tooltip>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Tooltip } from 'antd';
+import { Tooltip } from './tooltip.tsx';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { noop } from '../utils/noop.ts';

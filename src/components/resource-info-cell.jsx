@@ -1,4 +1,4 @@
-import { Tooltip } from 'antd';
+import { Tooltip } from './tooltip.tsx';
 import PropTypes from 'prop-types';
 import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';

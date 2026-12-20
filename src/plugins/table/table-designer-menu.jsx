@@ -1,4 +1,4 @@
-import { Dropdown } from 'antd';
+import { Dropdown } from '../../components/dropdown.tsx';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import { useStableCallback } from '../../ui/hooks.js';
@@ -235,7 +235,7 @@ function TableDesignerMenu({
     setIsCellActionInProgress(newValue);
   };
 
-  const handleMenuItemClick = ({ key }) => {
+  const handleMenuItemClick = key => {
     setIsCellActionInProgress(false);
     onCellAction(key, cell);
   };
@@ -383,12 +383,7 @@ function TableDesignerMenu({
   }
 
   return (
-    <Dropdown
-      trigger={['click']}
-      arrow={{ pointAtCenter: true }}
-      onOpenChange={handleDropdownOpenChange}
-      menu={{ items, onClick: handleMenuItemClick }}
-    >
+    <Dropdown onOpenChange={handleDropdownOpenChange} items={items} onSelect={handleMenuItemClick}>
       <a
         className="TableDesignerMenu"
         onMouseOver={() => setIsMouseOver(true)}
