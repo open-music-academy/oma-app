@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import EmptyState from './empty-state.jsx';
 import { useTranslation } from 'react-i18next';
-import { PlusOutlined } from '@ant-design/icons';
+import { PlusIcon } from './icons/icons.tsx';
 import SectionDisplay from './section-display.jsx';
 import FileIcon from './icons/general/file-icon.jsx';
 import PluginSelectorDialog from './plugin-selector-dialog.jsx';
@@ -109,7 +109,7 @@ function SectionsDisplay({
         <Button
           shape="circle"
           type="primary"
-          icon={<PlusOutlined />}
+          icon={<PlusIcon aria-label="plus" />}
           className="SectionsDisplay-dividerButton"
           onClick={() => handleNewSectionClick(insertIndex)}
         />
@@ -143,7 +143,7 @@ function SectionsDisplay({
           title={t('emptyStateTitle')}
           subtitle={t('emptyStateSubtitle')}
           button={{
-            icon: <PlusOutlined />,
+            icon: <PlusIcon aria-label="plus" />,
             text: t('emptyStateButton'),
             onClick: () => handleNewSectionClick(0)
           }}

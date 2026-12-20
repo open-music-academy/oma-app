@@ -8,13 +8,12 @@ import EmptyState from './empty-state.jsx';
 import { useUser } from './user-context.jsx';
 import CustomAlert from './custom-alert.jsx';
 import urlUtils from '../utils/url-utils.js';
-import { InputsIcon } from './icons/icons.jsx';
+import { InputsIcon, EyeIcon, LinkIcon } from './icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import EditIcon from './icons/general/edit-icon.jsx';
 import { useDateFormat } from './locale-context.jsx';
 import DeleteIcon from './icons/general/delete-icon.jsx';
 import React, { useEffect, useMemo, useState } from 'react';
-import { EyeOutlined, LinkOutlined } from '@ant-design/icons';
 import { Button, Collapse, Timeline, Tooltip, message } from 'antd';
 import { confirmDocumentInputDelete } from './confirmation-dialogs.jsx';
 import { getVersionedDocumentRevisions } from '../utils/document-utils.js';
@@ -108,7 +107,7 @@ function DocumentInputsPanel({
     if (entry._id === selectedDocumentInputId) {
       return (
         <div className="HistoryPanel-itemDot HistoryPanel-itemDot--icon">
-          <EyeOutlined />
+          <EyeIcon aria-label="eye" />
         </div>
       );
     }
@@ -149,10 +148,14 @@ function DocumentInputsPanel({
     return (
       <div className="HistoryPanel-itemActions">
         <Tooltip title={t('common:permalinkButtonTooltip')}>
-          <Button icon={<LinkOutlined />} onClick={() => handlePermalinkButtonClick(entry)} />
+          <Button icon={<LinkIcon aria-label="link" />} onClick={() => handlePermalinkButtonClick(entry)} />
         </Tooltip>
         <Tooltip title={t('viewButtonTooltip')}>
-          <Button icon={<EyeOutlined />} disabled={hasPendingInputChanges} onClick={() => onViewClick(entry._id)} />
+          <Button
+            icon={<EyeIcon aria-label="eye" />}
+            disabled={hasPendingInputChanges}
+            onClick={() => onViewClick(entry._id)}
+          />
         </Tooltip>
         <Tooltip title={t('common:delete')}>
           <Button

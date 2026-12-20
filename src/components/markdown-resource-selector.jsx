@@ -2,7 +2,7 @@ import { Tooltip } from 'antd';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';
-import { LinkOutlined } from '@ant-design/icons';
+import { LinkIcon } from './icons/icons.tsx';
 import React, { Fragment, useState } from 'react';
 import ResourceSelectorDialog from './resource-selector/resource-selector-dialog.jsx';
 import { noop } from '../utils/noop.ts';
@@ -35,7 +35,7 @@ function MarkdownResourceSelector({ small = false, disabled = false, onUrlSelect
         'is-disabled': disabled
       })}
     >
-      <LinkOutlined />
+      <LinkIcon aria-label="link" />
     </div>
   );
 

@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { Form, Input } from 'antd';
 import { useTranslation } from 'react-i18next';
 import inputValidators from '../utils/input-validators.js';
-import { EyeInvisibleOutlined, EyeOutlined } from '@ant-design/icons';
+import { EyeOffIcon, EyeIcon } from './icons/icons.tsx';
 import { minUserPasswordLength } from '../domain/validation-constants.js';
 import { noop } from '../utils/noop.ts';
 
@@ -31,7 +31,8 @@ function PasswordFormItem({ name, label = null, skipLengthValidation = false, on
     });
   }
 
-  const renderIcon = isVisible => (isVisible ? <EyeOutlined /> : <EyeInvisibleOutlined />);
+  const renderIcon = isVisible =>
+    isVisible ? <EyeIcon aria-label="eye" /> : <EyeOffIcon aria-label="eye-invisible" />;
 
   return (
     <FormItem name={name} label={label || t('common:password')} rules={passwordValidationRules} {...formItemProps}>

@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import { Button, Input, Modal } from 'antd';
 import DeleteButton from '../delete-button.jsx';
 import { useTranslation } from 'react-i18next';
-import { PlusOutlined } from '@ant-design/icons';
+import { PlusIcon } from '../icons/icons.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import React, { useEffect, useState } from 'react';
 import MoveUpIcon from '../icons/general/move-up-icon.jsx';
@@ -101,7 +101,7 @@ function VolumePresetsModal({ volumePresets, isOpen, onOk, onClose }) {
     >
       <div className="u-modal-body">
         {managedVolumePresets.map(renderVolumePreset)}
-        <Button onClick={handleAddClick} type="primary" shape="circle" icon={<PlusOutlined />} />
+        <Button onClick={handleAddClick} type="primary" shape="circle" icon={<PlusIcon aria-label="plus" />} />
       </div>
     </Modal>
   );

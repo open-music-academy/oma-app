@@ -1,7 +1,7 @@
 import Plyr from 'plyr';
 import PropTypes from 'prop-types';
 import { useService } from '../container-context.js';
-import { PlayCircleTwoTone } from '@ant-design/icons';
+import { PlayCircleIcon } from '../icons/icons.tsx';
 import HttpClient from '../../api-clients/http-client.ts';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { memoAndTransformProps } from '../../ui/react-helper.jsx';
@@ -313,7 +313,7 @@ function Htlm5Player({
             <div className="Html5Player-posterImage" style={{ backgroundImage: `url(${posterImageUrl})` }} />
           )}
           <div className="Html5Player-playOverlayIcon">
-            <PlayCircleTwoTone twoToneColor="000000" />
+            <PlayCircleIcon aria-label="play-circle" />
           </div>
         </div>
       )}

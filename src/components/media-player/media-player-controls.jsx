@@ -4,7 +4,6 @@ import { Button, Dropdown } from 'antd';
 import { useIsIOS } from '../../ui/hooks.js';
 import { useTranslation } from 'react-i18next';
 import React, { Fragment, useId } from 'react';
-import { CheckOutlined } from '@ant-design/icons';
 import { useNumberFormat } from '../locale-context.jsx';
 import MediaVolumeSlider from './media-volume-slider.jsx';
 import PlayIcon from '../icons/media-player/play-icon.jsx';
@@ -19,8 +18,9 @@ import {
   PlaybackRateIcon,
   RepeatIcon,
   RepeatOffIcon,
-  SpinIcon
-} from '../icons/icons.jsx';
+  SpinIcon,
+  CheckMarkIcon
+} from '../icons/icons.tsx';
 import { noop } from '../../utils/noop.ts';
 
 export const MEDIA_PLAYER_CONTROLS_STATE = {
@@ -78,7 +78,7 @@ function MediaPlayerControls({
       label: (
         <div className="MediaPlayerControls-playbackRateItem">
           <div className="MediaPlayerControls-playbackRateItemSelection">
-            {rate === playbackRate && <CheckOutlined />}
+            {rate === playbackRate && <CheckMarkIcon aria-label="check" />}
           </div>
           {rate === DEFAULT_MEDIA_PLAYBACK_RATE ? t('normal') : formatNumber(rate)}
         </div>

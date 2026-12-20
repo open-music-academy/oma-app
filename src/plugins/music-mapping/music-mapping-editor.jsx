@@ -1,7 +1,7 @@
 import React, { useRef, useId, useEffect, useState } from 'react';
 import ItemPanel from './custom-item-panel.jsx';
 import { useTranslation } from 'react-i18next';
-import { PlusOutlined } from '@ant-design/icons';
+import { PlusIcon } from '../../components/icons/icons.tsx';
 import MusicMappingInfo from './music-mapping-info.jsx';
 import { Form, Button, Radio, Input, Select, Checkbox, Alert } from 'antd';
 import cloneDeep from '../../utils/clone-deep.js';
@@ -453,7 +453,7 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
         />
       )}
 
-      <Button type="primary" icon={<PlusOutlined />} onClick={handleAddButtonClick}>
+      <Button type="primary" icon={<PlusIcon aria-label="plus" />} onClick={handleAddButtonClick}>
         {t('addElement')}
       </Button>
     </div>

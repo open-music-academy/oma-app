@@ -18,7 +18,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import NeverScrollingTextArea from '../never-scrolling-text-area.jsx';
 import { Form, Input, Avatar, Button, message, Radio, Switch } from 'antd';
 import IrreversibleActionsSection from '../irreversible-actions-section.jsx';
-import { ContactUserIcon, ContactUserNotAllowedIcon } from '../icons/icons.jsx';
+import { ContactUserIcon, ContactUserNotAllowedIcon } from '../icons/icons.tsx';
 import { EMAIL_NOTIFICATION_FREQUENCY, SAVE_USER_RESULT } from '../../domain/constants.js';
 import { maxUserShortDescriptionLength, maxUserOrganizationLength } from '../../domain/validation-constants.js';
 

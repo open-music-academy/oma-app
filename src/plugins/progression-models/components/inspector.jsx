@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import ModelExample from './modelExample.jsx';
 import { useTranslation } from 'react-i18next';
-import { PlusOutlined } from '@ant-design/icons';
+import { PlusIcon } from '../../../components/icons/icons.tsx';
 import ModelTemplates from '../model-templates.js';
 import uniqueId from '../../../utils/unique-id.js';
 import cloneDeep from '../../../utils/clone-deep.js';
@@ -237,7 +237,7 @@ function Inspector({ content = DEFAULT_INSPECTOR_CONTENT, updateContent = null }
           <Button
             className="inspectorElement elementWidth"
             type="primary"
-            icon={<PlusOutlined />}
+            icon={<PlusIcon aria-label="plus" />}
             onClick={handleAddModelButtonClick}
           >
             {t('addModel')}

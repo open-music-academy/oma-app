@@ -5,9 +5,8 @@ import Markdown from '../markdown.jsx';
 import { Button, Tooltip } from 'antd';
 import EmptyState from '../empty-state.jsx';
 import routes from '../../utils/routes.js';
-import { InputsIcon } from '../icons/icons.jsx';
+import { InputsIcon, MessageDotsIcon } from '../icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
-import { CommentOutlined } from '@ant-design/icons';
 import { useDateFormat } from '../locale-context.jsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
 import { documentInputShape } from '../../ui/default-prop-types.js';
@@ -53,7 +52,7 @@ function DocumentInputsTab({ loading, documentInputs, onDeleteDocumentInput }) {
                   <div className="DocumentInputsTab-actions">
                     <Tooltip title={t('common:totalCommentsNumberTooltip')}>
                       <div className="DocumentInputsTab-comments">
-                        <CommentOutlined shape="square" size="large" />
+                        <MessageDotsIcon aria-label="comment" shape="square" size="large" />
                         <div className="DocumentInputsTab-commentsCount">{commentsCount}</div>
                       </div>
                     </Tooltip>

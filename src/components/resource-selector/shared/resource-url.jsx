@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { message, Tooltip } from 'antd';
 import Logger from '../../../common/logger.js';
 import { useTranslation } from 'react-i18next';
-import { LinkOutlined } from '@ant-design/icons';
+import { LinkIcon } from '../../icons/icons.tsx';
 import LiteralUrlLink from '../../literal-url-link.jsx';
 import { useService } from '../../container-context.js';
 import { handleError } from '../../../ui/error-helper.js';
@@ -33,7 +33,7 @@ function ResourceUrl({ url }) {
       <Tooltip title={t('common:copyUrlToClipboard')}>
         <a onClick={handleCopyUrlToClipboardClick}>
           <div className="ResourceUrl-icon">
-            <LinkOutlined />
+            <LinkIcon aria-label="link" />
           </div>
         </a>
       </Tooltip>

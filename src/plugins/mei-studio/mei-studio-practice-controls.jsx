@@ -1,7 +1,7 @@
 import { Button, Divider, Switch } from 'antd';
 import PropTypes from 'prop-types';
 import Info from '../../components/info.jsx';
-import { SettingOutlined } from '@ant-design/icons';
+import { SettingsIcon } from '../../components/icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { Fragment, useState } from 'react';
 import StepSlider from '../../components/step-slider.jsx';
@@ -38,7 +38,7 @@ function MeiStudioPracticeControls({
       <Button
         type="text"
         size="small"
-        icon={<SettingOutlined />}
+        icon={<SettingsIcon aria-label="setting" />}
         onClick={() => setIsOpen(previousValue => !previousValue)}
       >
         {t('practiceControls')}

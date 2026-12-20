@@ -6,7 +6,6 @@ import { useUser } from '../user-context.jsx';
 import { useTranslation } from 'react-i18next';
 import DocumentCard from '../document-card.jsx';
 import PageTemplate from '../page-template.jsx';
-import { PlusOutlined } from '@ant-design/icons';
 import FavoriteToggle from '../favorite-toggle.jsx';
 import { useService } from '../container-context.js';
 import { useDateFormat } from '../locale-context.jsx';
@@ -15,7 +14,7 @@ import { publicUserShape } from '../../ui/default-prop-types.js';
 import { Avatar, Button, Form, Input, Modal, Tooltip } from 'antd';
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import DocumentApiClient from '../../api-clients/document-api-client.js';
-import { ContactUserIcon, ContactUserNotAllowedIcon } from '../icons/icons.jsx';
+import { ContactUserIcon, ContactUserNotAllowedIcon, PlusIcon } from '../icons/icons.tsx';
 import { useDebouncedFetchingState, useGetCurrentUrl } from '../../ui/hooks.js';
 import { AVATAR_SIZE_BIG, CONTACT_REQUEST_EXPIRATION_IN_DAYS, FAVORITE_TYPE } from '../../domain/constants.js';
 
@@ -164,7 +163,7 @@ export default function UserProfile({ initialState }) {
               <div className="UserProfilePage-sectionCards">{documents.map(renderDocumentCard)}</div>
               {!!nextBatchSize && (
                 <div className="UserProfilePage-sectionMoreButton">
-                  <Button type="primary" icon={<PlusOutlined />} onClick={handleMoreDocumentsClick}>
+                  <Button type="primary" icon={<PlusIcon aria-label="plus" />} onClick={handleMoreDocumentsClick}>
                     {t('moreButton', { count: nextBatchSize })}
                   </Button>
                 </div>

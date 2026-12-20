@@ -13,7 +13,7 @@ import DocumentRating from '../document-rating.jsx';
 import Timeline from '../media-player/timeline.jsx';
 import { useRequest } from '../request-context.js';
 import DebouncedInput from '../debounced-input.jsx';
-import { UploadOutlined } from '@ant-design/icons';
+import { UploadTrayIcon } from '../icons/icons.tsx';
 import { useService } from '../container-context.js';
 import HttpClient from '../../api-clients/http-client.ts';
 import MusicXmlDocument from '../music-xml-document.jsx';
@@ -490,7 +490,7 @@ function Tests({ initialState }) {
                       fileList={mediaLibraryFileList}
                       onChange={({ fileList }) => setMediaLibraryFileList(fileList)}
                     >
-                      <Button icon={<UploadOutlined />}>Select file</Button>
+                      <Button icon={<UploadTrayIcon aria-label="upload" />}>Select file</Button>
                     </Upload>
                     <div>&nbsp;</div>
                     <Button type="primary" onClick={handleMediaLibraryUploadClick}>

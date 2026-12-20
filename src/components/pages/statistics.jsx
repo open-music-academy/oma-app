@@ -5,9 +5,8 @@ import UserRoleInfo from '../user-role-info.jsx';
 import React, { useMemo, useState } from 'react';
 import { TAB } from '../statistics/constants.js';
 import { useRequest } from '../request-context.js';
-import { SearchOutlined } from '@ant-design/icons';
 import StatisticsTagsTab from '../statistics/statistics-tags-tab.jsx';
-import { ClickIcon, TagIcon, UserContributionsIcon } from '../icons/icons.jsx';
+import { ClickIcon, TagIcon, UserContributionsIcon, SearchIcon } from '../icons/icons.tsx';
 import StatisticsSearchRequestsTab from '../statistics/statistics-search-requests-tab.jsx';
 import StatisticsDocumentRequestsTab from '../statistics/statistics-document-requests-tab.jsx';
 import StatisticsUserContributionsTab from '../statistics/statistics-user-contributions-tab.jsx';
@@ -43,7 +42,7 @@ function Statistics() {
       },
       {
         key: TAB.searchRequests,
-        icon: <SearchOutlined />,
+        icon: <SearchIcon aria-label="search" />,
         label: t('searchRequestsTabTitle'),
         children: (
           <div className="Tabs-tabPane">

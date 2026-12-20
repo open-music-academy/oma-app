@@ -2,7 +2,7 @@ import React from 'react';
 import { Rate } from 'antd';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { StarIcon } from './icons/icons.jsx';
+import { StarIcon } from './icons/icons.tsx';
 
 function StarRating({ value = null, small = false, allowHalf = false, onChange = null }) {
   const classes = classNames({

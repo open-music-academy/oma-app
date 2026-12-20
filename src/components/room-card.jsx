@@ -13,14 +13,7 @@ import RoomApiClient from '../api-clients/room-api-client.js';
 import UserApiClient from '../api-clients/user-api-client.js';
 import { useSessionAwareApiClient } from '../ui/api-helper.js';
 import { favoriteRoomShape, roomInvitationBasicShape, roomShape } from '../ui/default-prop-types.js';
-import {
-  EyeInvisibleOutlined,
-  EyeOutlined,
-  InfoCircleOutlined,
-  MailOutlined,
-  TeamOutlined,
-  UserOutlined
-} from '@ant-design/icons';
+import { EyeOffIcon, EyeIcon, InfoIcon, MailIcon, UsersGroupIcon, UserIcon } from './icons/icons.tsx';
 import { noop } from '../utils/noop.ts';
 
 function RoomCard({
@@ -80,7 +73,9 @@ function RoomCard({
   const renderUserAction = (isCollaborative, tooltip) => {
     return (
       <Tooltip title={tooltip}>
-        <div className="RoomCard-helpAction">{isCollaborative ? <TeamOutlined /> : <UserOutlined />}</div>
+        <div className="RoomCard-helpAction">
+          {isCollaborative ? <UsersGroupIcon aria-label="team" /> : <UserIcon aria-label="user" />}
+        </div>
       </Tooltip>
     );
   };
@@ -89,7 +84,7 @@ function RoomCard({
     return (
       <Tooltip title={tooltip}>
         <div className="RoomCard-helpAction">
-          <InfoCircleOutlined />
+          <InfoIcon aria-label="info-circle" />
         </div>
       </Tooltip>
     );
@@ -162,7 +157,7 @@ function RoomCard({
     actions.push(
       <Tooltip title={t('acceptRoomInvitation')}>
         <div onClick={handleAcceptInvitationClick}>
-          <MailOutlined />
+          <MailIcon aria-label="mail" />
         </div>
       </Tooltip>
     );
@@ -171,7 +166,9 @@ function RoomCard({
   if (useHidden) {
     actions.push(
       <Tooltip title={isHiddenRoom ? t('showRoomTooltip') : t('hideRoomTooltip')}>
-        <div onClick={handleHiddenRoomToggle}>{isHiddenRoom ? <EyeInvisibleOutlined /> : <EyeOutlined />}</div>
+        <div onClick={handleHiddenRoomToggle}>
+          {isHiddenRoom ? <EyeOffIcon aria-label="eye-invisible" /> : <EyeIcon aria-label="eye" />}
+        </div>
       </Tooltip>
     );
   }

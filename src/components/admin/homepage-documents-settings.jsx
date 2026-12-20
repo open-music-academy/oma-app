@@ -3,7 +3,7 @@ import React, { memo } from 'react';
 import { Form, Button } from 'antd';
 import DeleteButton from '../delete-button.jsx';
 import { useTranslation } from 'react-i18next';
-import { PlusOutlined } from '@ant-design/icons';
+import { PlusIcon } from '../icons/icons.tsx';
 import DocumentSelector from '../document-selector.jsx';
 import { removeItemAt, replaceItemAt } from '../../utils/array-utils.js';
 
@@ -47,7 +47,7 @@ function HomepageDocumentsSettings({ documentIds = DEFAULT_HOMEPAGE_DOCUMENTS_SE
         <div className="u-button">
           <Button
             type="primary"
-            icon={<PlusOutlined />}
+            icon={<PlusIcon aria-label="plus" />}
             disabled={documentIds.length === MAX_DOCUMENTS_COUNT}
             onClick={() => handleAddClick()}
           >

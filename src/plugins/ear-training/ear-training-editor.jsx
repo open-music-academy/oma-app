@@ -1,6 +1,6 @@
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
-import { PlusOutlined } from '@ant-design/icons';
+import { PlusIcon } from '../../components/icons/icons.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import { Form, Button, Radio, Divider } from 'antd';
 import EarTrainingInfo from './ear-training-info.jsx';
@@ -380,7 +380,7 @@ function EarTrainingEditor({ content, onContentChanged }) {
         />
       </Form>
 
-      <Button type="primary" icon={<PlusOutlined />} onClick={handleAddButtonClick}>
+      <Button type="primary" icon={<PlusIcon aria-label="plus" />} onClick={handleAddButtonClick}>
         {t('addTest')}
       </Button>
     </div>

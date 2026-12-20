@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import DocumentRating from './document-rating.jsx';
-import { SafetyCertificateOutlined } from '@ant-design/icons';
+import { ShieldCheckIcon } from './icons/icons.tsx';
 import { documentRatingBasicShape } from '../ui/default-prop-types.js';
 
 function ResourceInfoCell({
@@ -21,7 +21,7 @@ function ResourceInfoCell({
     <Fragment>
       {!!verified && (
         <Tooltip title={t('common:verifiedDocumentBadge')}>
-          <SafetyCertificateOutlined className="ResourceInfoCell-badge" />
+          <ShieldCheckIcon aria-label="safety-certificate" className="ResourceInfoCell-badge" />
         </Tooltip>
       )}
       {title}

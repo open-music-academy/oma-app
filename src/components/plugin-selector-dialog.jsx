@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Button, Collapse, Modal } from 'antd';
 import React, { useMemo, useState } from 'react';
 import { useService } from './container-context.js';
-import { QuestionOutlined } from '@ant-design/icons';
+import { QuestionMarkIcon } from './icons/icons.tsx';
 import { PLUGIN_GROUP } from '../domain/constants.js';
 import PluginRegistry from '../plugins/plugin-registry.js';
 import PasteFromClipboardIcon from './icons/general/paste-from-clipboard-icon.jsx';
@@ -58,7 +58,7 @@ function PluginSelectorDialog({ isOpen = false, onSelect = noop, onCancel = noop
   const collapseItems = pluginItemGroups.map(group => {
     const gridSelectorItems = group.plugins.map(plugin => ({
       key: plugin.name,
-      icon: plugin.info.getIcon?.(t) || <QuestionOutlined />,
+      icon: plugin.info.getIcon?.(t) || <QuestionMarkIcon aria-label="question" />,
       label: plugin.info.getDisplayName(t)
     }));
 

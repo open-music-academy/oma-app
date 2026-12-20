@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import React, { Fragment, useEffect, useState } from 'react';
 import RoomApiClient from '../../api-clients/room-api-client.js';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
-import { MailOutlined, TeamOutlined, UserOutlined } from '@ant-design/icons';
+import { MailIcon, UsersGroupIcon, UserIcon } from '../icons/icons.tsx';
 import RoomInvitationCreationModal from '../room-invitation-creation-modal.jsx';
 import { roomInvitationShape, roomMemberShape } from '../../ui/default-prop-types.js';
 import { confirmRoomMemberDelete, confirmRoomInvitationDelete } from '../confirmation-dialogs.jsx';
@@ -84,7 +84,7 @@ export default function RoomMembers({
     );
   };
 
-  const roomMembersIcon = roomIsCollaborative ? <TeamOutlined /> : <UserOutlined />;
+  const roomMembersIcon = roomIsCollaborative ? <UsersGroupIcon aria-label="team" /> : <UserIcon aria-label="user" />;
   const inviteMemberButtonText = roomIsCollaborative ? t('inviteCollaboratorsButton') : t('inviteMembersButton');
   const emptyStateTitle = roomIsCollaborative ? t('collaboratorsEmptyStateTitle') : t('membersEmptyStateTitle');
 
@@ -99,7 +99,7 @@ export default function RoomMembers({
           subtitle={t('membersEmptyStateSubtitle')}
           button={{
             text: inviteMemberButtonText,
-            icon: <MailOutlined />,
+            icon: <MailIcon aria-label="mail" />,
             onClick: handleCreateInvitationButtonClick
           }}
         />
@@ -108,7 +108,7 @@ export default function RoomMembers({
         <Fragment>
           <Button
             type="primary"
-            icon={<MailOutlined />}
+            icon={<MailIcon aria-label="mail" />}
             className="RoomMembers-inviteMemberButton"
             onClick={handleCreateInvitationButtonClick}
           >

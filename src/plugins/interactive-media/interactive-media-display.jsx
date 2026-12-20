@@ -6,7 +6,6 @@ import ClientConfig from '../../bootstrap/client-config.js';
 import CardSelector from '../../components/card-selector.jsx';
 import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
 import IterationPanel from '../../components/iteration-panel.jsx';
-import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
 import React, { Fragment, useMemo, useRef, useState } from 'react';
 import { useService } from '../../components/container-context.js';
 import CopyrightNotice from '../../components/copyright-notice.jsx';
@@ -14,7 +13,13 @@ import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import MediaPlayer from '../../components/media-player/media-player.jsx';
 import { ensureIsIncluded, replaceItemAt } from '../../utils/array-utils.js';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
-import { ChevronLeftIcon, ChevronLeftPipeIcon, ChevronRightIcon } from '../../components/icons/icons.jsx';
+import {
+  ChevronLeftIcon,
+  ChevronLeftPipeIcon,
+  ChevronRightIcon,
+  CheckMarkIcon,
+  XIcon
+} from '../../components/icons/icons.tsx';
 
 const RadioGroup = Radio.Group;
 
@@ -111,12 +116,12 @@ function InteractiveMediaDisplay({ content }) {
           <div className="InteractiveMediaDisplay-answerMark">
             {!!isCorrectAnswerSelected && (
               <div className="InteractiveMediaDisplay-correctAnswerMark">
-                <CheckOutlined />
+                <CheckMarkIcon aria-label="check" />
               </div>
             )}
             {!!isIncorrectAnswerSelected && (
               <div className="InteractiveMediaDisplay-incorrectAnswerMark">
-                <CloseOutlined />
+                <XIcon aria-label="close" />
               </div>
             )}
           </div>

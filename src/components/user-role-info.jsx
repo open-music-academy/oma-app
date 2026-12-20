@@ -4,7 +4,7 @@ import { Modal, Tooltip } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { useService } from './container-context.js';
 import ClientConfig from '../bootstrap/client-config.js';
-import { QuestionCircleOutlined } from '@ant-design/icons';
+import { HelpCircleIcon } from './icons/icons.tsx';
 
 function UserRoleInfo() {
   const { t } = useTranslation('userRoleInfo');
@@ -28,7 +28,7 @@ function UserRoleInfo() {
     <div className="UserRoleInfo">
       {contextHolder}
       <Tooltip title={t('common:openHelp')}>
-        <QuestionCircleOutlined className="UserRoleInfo-infoIcon" onClick={handleInfoIconClick} />
+        <HelpCircleIcon aria-label="question-circle" className="UserRoleInfo-infoIcon" onClick={handleInfoIconClick} />
       </Tooltip>
     </div>
   );

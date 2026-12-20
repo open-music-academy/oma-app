@@ -6,7 +6,7 @@ import routes from '../../utils/routes.js';
 import Logger from '../../common/logger.js';
 import { useUser } from '../user-context.jsx';
 import RoomMedia from '../room/room-media.jsx';
-import { InputsIcon } from '../icons/icons.jsx';
+import { InputsIcon, UsersGroupIcon, UserIcon } from '../icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
 import RoomMembers from '../room/room-members.jsx';
@@ -23,7 +23,6 @@ import PrivateIcon from '../icons/general/private-icon.jsx';
 import React, { Fragment, useMemo, useState } from 'react';
 import { confirmLeaveRoom } from '../confirmation-dialogs.jsx';
 import SettingsIcon from '../icons/main-menu/settings-icon.jsx';
-import { TeamOutlined, UserOutlined } from '@ant-design/icons';
 import RoomApiClient from '../../api-clients/room-api-client.js';
 import RoomDocumentInputs from '../room/room-document-inputs.jsx';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
@@ -205,7 +204,7 @@ export default function Room({ initialState }) {
     },
     {
       key: TAB_KEYS.members,
-      icon: room.isCollaborative ? <TeamOutlined /> : <UserOutlined />,
+      icon: room.isCollaborative ? <UsersGroupIcon aria-label="team" /> : <UserIcon aria-label="user" />,
       label: getMembersTabTitle(),
       children: (
         <div className="Tabs-tabPane">

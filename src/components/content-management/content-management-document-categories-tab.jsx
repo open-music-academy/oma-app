@@ -6,8 +6,7 @@ import EmptyState from '../empty-state.jsx';
 import routes from '../../utils/routes.js';
 import FilterInput from '../filter-input.jsx';
 import { useTranslation } from 'react-i18next';
-import { CategoryIcon } from '../icons/icons.jsx';
-import { PlusOutlined } from '@ant-design/icons';
+import { CategoryIcon, PlusIcon } from '../icons/icons.tsx';
 import { Button, Collapse, Tooltip } from 'antd';
 import { useRequest } from '../request-context.js';
 import EditIcon from '../icons/general/edit-icon.jsx';
@@ -260,7 +259,7 @@ function ContentManagementDocumentCategoriesTab() {
           title={t('emptyStateTitle')}
           subtitle={t('emptyStateSubtitle')}
           button={{
-            icon: <PlusOutlined />,
+            icon: <PlusIcon aria-label="plus" />,
             text: t('emptyStateButton'),
             onClick: handleCreateDocumentCategoryClick
           }}
@@ -278,7 +277,7 @@ function ContentManagementDocumentCategoriesTab() {
               placeholder={t('filterPlaceholder')}
             />
             <div />
-            <Button type="primary" icon={<PlusOutlined />} onClick={handleCreateDocumentCategoryClick}>
+            <Button type="primary" icon={<PlusIcon aria-label="plus" />} onClick={handleCreateDocumentCategoryClick}>
               {t('common:create')}
             </Button>
           </div>

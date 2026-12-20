@@ -4,7 +4,7 @@ import Logger from '../../common/logger.js';
 import { Button, message, Table } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../locale-context.jsx';
-import { PlusOutlined } from '@ant-design/icons';
+import { PlusIcon } from '../icons/icons.tsx';
 import EditIcon from '../icons/general/edit-icon.jsx';
 import SortingSelector from '../sorting-selector.jsx';
 import StoragePlanModal from '../storage-plan-modal.jsx';
@@ -200,7 +200,7 @@ function StoragePlansTab() {
         type="primary"
         shape="circle"
         size="large"
-        icon={<PlusOutlined />}
+        icon={<PlusIcon aria-label="plus" />}
         onClick={handleNewStoragePlanClick}
       />
       <StoragePlanModal

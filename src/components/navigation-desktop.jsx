@@ -14,7 +14,7 @@ import { useNotificationsCount } from './notification-context.jsx';
 import { getCommonNavigationMenuItems } from './navigation-utils.jsx';
 import { useGetCurrentUrl, useScrollTopOffset } from '../ui/hooks.js';
 import LanguageDataProvider from '../localization/language-data-provider.js';
-import { BellOutlined, DownOutlined, SearchOutlined, UpOutlined } from '@ant-design/icons';
+import { BellIcon, ChevronDownIcon, SearchIcon, ChevronUpIcon } from './icons/icons.tsx';
 
 function NavigationDesktop() {
   const user = useUser();
@@ -94,7 +94,7 @@ function NavigationDesktop() {
       <Tooltip title={t('common:notificationsTooltip', { count: notificationsCount })}>
         <a href={routes.getDashboardUrl({ tab: 'notifications' })}>
           <Badge dot offset={[-2, 2]} count={notificationsCount}>
-            <BellOutlined />
+            <BellIcon aria-label="bell" />
           </Badge>
         </a>
       </Tooltip>
@@ -122,7 +122,9 @@ function NavigationDesktop() {
       >
         <div className="NavigationDesktop-menuButton">
           {selectedLanguageCode.toUpperCase()}
-          <div className="NavigationDesktop-menuChevron">{isLanguageMenuOpen ? <UpOutlined /> : <DownOutlined />}</div>
+          <div className="NavigationDesktop-menuChevron">
+            {isLanguageMenuOpen ? <ChevronUpIcon aria-label="up" /> : <ChevronDownIcon aria-label="down" />}
+          </div>
         </div>
       </Dropdown>
     );
@@ -176,7 +178,9 @@ function NavigationDesktop() {
         <div className="NavigationDesktop-menuButton">
           <Avatar size="large" shape="circle" src={gravatarUrl} alt={user.displayName} className="u-avatar" />
           <div>{user.displayName}</div>
-          <div className="NavigationDesktop-menuChevron">{isMainMenuOpen ? <UpOutlined /> : <DownOutlined />}</div>
+          <div className="NavigationDesktop-menuChevron">
+            {isMainMenuOpen ? <ChevronUpIcon aria-label="up" /> : <ChevronDownIcon aria-label="down" />}
+          </div>
         </div>
       </Dropdown>
     );
@@ -196,7 +200,7 @@ function NavigationDesktop() {
       >
         <SearchBar onSearch={handleSearch} size="medium" onBlur={handleSearchBarBlur} />
         <div className="NavigationDesktop-searchBarMask">
-          <SearchOutlined />
+          <SearchIcon aria-label="search" />
         </div>
       </div>
       <div className="NavigationDesktop-menu">

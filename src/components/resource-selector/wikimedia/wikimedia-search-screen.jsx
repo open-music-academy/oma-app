@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import React, { useState } from 'react';
 import EmptyState from '../../empty-state.jsx';
 import { useTranslation } from 'react-i18next';
-import { SearchOutlined } from '@ant-design/icons';
+import { SearchIcon } from '../../icons/icons.tsx';
 import WikimediaFilesViewer from './wikimedia-files-viewer.jsx';
 import ResourceSearchBar from '../shared/resource-search-bar.jsx';
 import { wikimediaFileShape } from '../../../ui/default-prop-types.js';
@@ -95,7 +95,7 @@ function WikimediaSearchScreen({
           <div className="WikimediaSearchScreen-noSearch">
             {!!showEmptyState && (
               <EmptyState
-                icon={<SearchOutlined />}
+                icon={<SearchIcon aria-label="search" />}
                 title={t('emptyStateTitle')}
                 subtitle={t('common:mediaLibraryEmptyStateSubtitle')}
               />

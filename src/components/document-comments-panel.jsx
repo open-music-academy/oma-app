@@ -14,7 +14,7 @@ import { useDateFormat } from './locale-context.jsx';
 import WriteIcon from './icons/general/write-icon.jsx';
 import CommentIcon from './icons/general/comment-icon.jsx';
 import React, { useState, useEffect, Fragment } from 'react';
-import { CloseOutlined, SaveOutlined } from '@ant-design/icons';
+import { XIcon, DeviceFloppyIcon } from './icons/icons.tsx';
 import { documentCommentShape } from '../ui/default-prop-types.js';
 import { confirmDocumentCommentDelete } from './confirmation-dialogs.jsx';
 import permissions, { hasUserPermission } from '../domain/permissions.js';
@@ -199,10 +199,14 @@ function DocumentCommentsPanel({
     if (topic === editedTopic) {
       return (
         <div className="DocumentCommentsPanel-editTopicButtonsGroup">
-          <Button icon={<CloseOutlined />} disabled={isRenamingTopic} onClick={handleCancelEditedTopicClick} />
+          <Button
+            icon={<XIcon aria-label="close" />}
+            disabled={isRenamingTopic}
+            onClick={handleCancelEditedTopicClick}
+          />
           <Button
             type="primary"
-            icon={<SaveOutlined />}
+            icon={<DeviceFloppyIcon aria-label="save" />}
             loading={isRenamingTopic}
             onClick={handleSaveEditedTopicClick}
             disabled={editedTopicNewText.trim().length === 0}

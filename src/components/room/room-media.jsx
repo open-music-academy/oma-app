@@ -8,7 +8,7 @@ import { Button, Spin, Tooltip } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../locale-context.jsx';
 import { useIsMounted } from '../../ui/hooks.js';
-import { DownloadIcon } from '../icons/icons.jsx';
+import { DownloadIcon } from '../icons/icons.tsx';
 import { useService } from '../container-context.js';
 import FilterIcon from '../icons/general/filter-icon.jsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';

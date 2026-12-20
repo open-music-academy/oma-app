@@ -5,14 +5,13 @@ import { useTranslation } from 'react-i18next';
 import React, { useMemo, useState } from 'react';
 import DebouncedInput from './debounced-input.jsx';
 import { useService } from './container-context.js';
-import { MediaLibraryIcon } from './icons/icons.jsx';
+import { MediaLibraryIcon, WorldIcon, AlertTriangleIcon, BrandYoutubeIcon } from './icons/icons.tsx';
 import { SOURCE_TYPE } from '../domain/constants.js';
 import ClientConfig from '../bootstrap/client-config.js';
 import PrivateIcon from './icons/general/private-icon.jsx';
 import { analyzeMediaUrl } from '../utils/media-utils.js';
 import WikimediaIcon from './icons/wikimedia/wikimedia-icon.jsx';
 import ResourceSelectorDialog from './resource-selector/resource-selector-dialog.jsx';
-import { GlobalOutlined, WarningOutlined, YoutubeOutlined } from '@ant-design/icons';
 import { getSourceType, getPortableUrl, getAccessibleUrl } from '../utils/source-utils.js';
 import { noop } from '../utils/noop.ts';
 
@@ -40,7 +39,7 @@ function UrlInput({
       case SOURCE_TYPE.none:
         return null;
       case SOURCE_TYPE.youtube:
-        return <YoutubeOutlined />;
+        return <BrandYoutubeIcon aria-label="youtube" />;
       case SOURCE_TYPE.wikimedia:
         return <WikimediaIcon />;
       case SOURCE_TYPE.mediaLibrary:
@@ -48,9 +47,9 @@ function UrlInput({
       case SOURCE_TYPE.roomMedia:
         return <PrivateIcon />;
       case SOURCE_TYPE.external:
-        return unsecureUrl ? <WarningOutlined /> : <GlobalOutlined />;
+        return unsecureUrl ? <AlertTriangleIcon aria-label="warning" /> : <WorldIcon aria-label="global" />;
       default:
-        return <WarningOutlined />;
+        return <AlertTriangleIcon aria-label="warning" />;
     }
   }, [sourceType, unsecureUrl]);
 

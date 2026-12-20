@@ -8,7 +8,7 @@ import cloneDeep from '../../utils/clone-deep.js';
 import DebouncedInput from '../debounced-input.jsx';
 import MoveUpIcon from '../icons/general/move-up-icon.jsx';
 import MoveDownIcon from '../icons/general/move-down-icon.jsx';
-import { GlobalOutlined, PlusOutlined } from '@ant-design/icons';
+import { WorldIcon, PlusIcon } from '../icons/icons.tsx';
 import { removeItemAt, swapItemsAt } from '../../utils/array-utils.js';
 import { ADMIN_PAGE_FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { settingsHomepageTrustLogoShape } from '../../ui/default-prop-types.js';
@@ -58,7 +58,7 @@ function HomepageTrustLogosSettings({ settings = DEFAULT_HOMEPAGE_TRUST_LOGOS_SE
         <FormItem {...ADMIN_PAGE_FORM_ITEM_LAYOUT} label={t('institutionUrl')}>
           <DebouncedInput
             value={rowItem.institutionUrl}
-            addonBefore={<GlobalOutlined />}
+            addonBefore={<WorldIcon aria-label="global" />}
             onChange={event => handleInstitutionUrlChange(rowItem.key, event)}
           />
         </FormItem>
@@ -79,7 +79,7 @@ function HomepageTrustLogosSettings({ settings = DEFAULT_HOMEPAGE_TRUST_LOGOS_SE
   );
 
   const renderActionsTitle = () => (
-    <Button size="small" type="primary" icon={<PlusOutlined />} onClick={() => handleAddClick()} />
+    <Button size="small" type="primary" icon={<PlusIcon aria-label="plus" />} onClick={() => handleAddClick()} />
   );
 
   const renderActions = (text, record, index) => <DeleteButton onClick={() => handleDeleteClick(index)} />;

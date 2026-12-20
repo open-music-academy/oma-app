@@ -7,7 +7,7 @@ import { useRequest } from '../request-context.js';
 import FileIcon from '../icons/general/file-icon.jsx';
 import { TAB } from '../content-management/constants.js';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
-import { CategoryIcon, MediaLibraryIcon } from '../icons/icons.jsx';
+import { CategoryIcon, MediaLibraryIcon } from '../icons/icons.tsx';
 import ContentManagementDocumentsTab from '../content-management/content-management-documents-tab.jsx';
 import ContentManagementMediaItemsTab from '../content-management/content-management-media-items-tab.jsx';
 import ContentManagementDocumentCategoriesTab from '../content-management/content-management-document-categories-tab.jsx';

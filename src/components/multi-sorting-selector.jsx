@@ -1,9 +1,8 @@
 import { Button } from 'antd';
 import PropTypes from 'prop-types';
 import React, { Fragment } from 'react';
-import { ResetIcon } from './icons/icons.jsx';
+import { ResetIcon, PlusIcon } from './icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
-import { PlusOutlined } from '@ant-design/icons';
 import SortingSelector from './sorting-selector.jsx';
 import { replaceItemAt } from '../utils/array-utils.js';
 import { SORTING_DIRECTION } from '../domain/constants.js';
@@ -38,7 +37,7 @@ function MultiSortingSelector({ sortings, defaultSorting, options, size = 'middl
         </Fragment>
       ))}
       <div className="MultiSortingSelector-sorterButtons">
-        <Button size="small" icon={<PlusOutlined />} onClick={handleAddSorterClick}>
+        <Button size="small" icon={<PlusIcon aria-label="plus" />} onClick={handleAddSorterClick}>
           {t('addSorterButton')}
         </Button>
         <Button size="small" icon={<ResetIcon />} onClick={handleResetClick}>

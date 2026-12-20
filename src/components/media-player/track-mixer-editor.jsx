@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, Select, Tooltip } from 'antd';
 import cloneDeep from '../../utils/clone-deep.js';
-import { SettingOutlined } from '@ant-design/icons';
+import { SettingsIcon } from '../icons/icons.tsx';
 import { useMediaDurations } from './media-hooks.js';
 import MediaVolumeSlider from './media-volume-slider.jsx';
 import DimensionsProvider from '../dimensions-provider.jsx';
@@ -88,7 +88,11 @@ function TrackMixerEditor({
                 className="TrackMixerEditor-volumePresetSelector"
               />
               <Tooltip title={t('common:edit')}>
-                <Button icon={<SettingOutlined />} type="primary" onClick={handleVolumePresetsSettingsClick} />
+                <Button
+                  icon={<SettingsIcon aria-label="setting" />}
+                  type="primary"
+                  onClick={handleVolumePresetsSettingsClick}
+                />
               </Tooltip>
             </div>
           </div>

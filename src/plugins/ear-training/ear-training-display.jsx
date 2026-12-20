@@ -1,7 +1,7 @@
 import classNames from 'classnames';
 import { Radio, Tooltip } from 'antd';
 import { useTranslation } from 'react-i18next';
-import { SwapOutlined } from '@ant-design/icons';
+import { ArrowsLeftRightIcon } from '../../components/icons/icons.tsx';
 import Markdown from '../../components/markdown.jsx';
 import AbcPlayer from '../../components/abc-player.jsx';
 import AbcNotation from '../../components/abc-notation.jsx';
@@ -196,7 +196,7 @@ function EarTrainingDisplay({ content }) {
               />
               {content.testsOrder === TESTS_ORDER.random && (
                 <Tooltip title={t('common:randomizedTests')}>
-                  <SwapOutlined className="EarTrainingDisplay-randomTestsIcon" />
+                  <ArrowsLeftRightIcon aria-label="swap" className="EarTrainingDisplay-randomTestsIcon" />
                 </Tooltip>
               )}
             </div>

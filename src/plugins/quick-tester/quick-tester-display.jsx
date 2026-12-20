@@ -1,7 +1,7 @@
 import { Radio, Tooltip } from 'antd';
 import { TESTS_ORDER } from './constants.js';
 import { useTranslation } from 'react-i18next';
-import { SwapOutlined } from '@ant-design/icons';
+import { ArrowsLeftRightIcon } from '../../components/icons/icons.tsx';
 import React, { useEffect, useState } from 'react';
 import Markdown from '../../components/markdown.jsx';
 import QuickTesterIcon from './quick-tester-icon.jsx';
@@ -89,7 +89,7 @@ function QuickTesterDisplay({ content }) {
                   />
                   {content.testsOrder === TESTS_ORDER.random && (
                     <Tooltip title={t('common:randomizedTests')}>
-                      <SwapOutlined className="QuickTesterDisplay-randomTestsIcon" />
+                      <ArrowsLeftRightIcon aria-label="swap" className="QuickTesterDisplay-randomTestsIcon" />
                     </Tooltip>
                   )}
                 </div>

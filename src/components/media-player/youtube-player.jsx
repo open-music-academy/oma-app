@@ -1,6 +1,6 @@
 import Plyr from 'plyr';
 import PropTypes from 'prop-types';
-import { PlayCircleTwoTone } from '@ant-design/icons';
+import { PlayCircleIcon } from '../icons/icons.tsx';
 import { memoAndTransformProps } from '../../ui/react-helper.jsx';
 import { useOnComponentUnmount, useStableCallback } from '../../ui/hooks.js';
 import { useMediaDurations, useYoutubeThumbnailUrl } from './media-hooks.js';
@@ -364,7 +364,7 @@ function YoutubePlayer({
           )}
           {!!sourceDurationInMs && (
             <div className="YoutubePlayer-playIcon">
-              <PlayCircleTwoTone twoToneColor="000000" />
+              <PlayCircleIcon aria-label="play-circle" />
             </div>
           )}
         </div>

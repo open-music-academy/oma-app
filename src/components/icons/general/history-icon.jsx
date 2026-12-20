@@ -1,7 +1,5 @@
 import React from 'react';
-import iconNs from '@ant-design/icons';
-
-const Icon = iconNs.default || iconNs;
+import { Icon } from '../icon.tsx';
 
 export function HistoryIconComponent() {
   return (

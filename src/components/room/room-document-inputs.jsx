@@ -5,9 +5,8 @@ import routes from '../../utils/routes.js';
 import Logger from '../../common/logger.js';
 import FilterInput from '../filter-input.jsx';
 import { Button, Spin, Tooltip } from 'antd';
-import { InputsIcon } from '../icons/icons.jsx';
+import { InputsIcon, MessageDotsIcon } from '../icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
-import { CommentOutlined } from '@ant-design/icons';
 import FilterIcon from '../icons/general/filter-icon.jsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
 import { handleApiError } from '../../ui/error-helper.js';
@@ -116,7 +115,7 @@ export default function RoomDocumentInputs({ roomId }) {
           </Tooltip>
           <Tooltip title={t('common:totalCommentsNumberTooltip')}>
             <div className="RoomDocumentInputs-commentsGroup">
-              <CommentOutlined shape="square" size="large" />
+              <MessageDotsIcon aria-label="comment" shape="square" size="large" />
               <div className="RoomDocumentInputs-commentsCount">{commentsCount}</div>
             </div>
           </Tooltip>

@@ -6,7 +6,7 @@ import PageTemplate from '../page-template.jsx';
 import React, { useEffect, useState } from 'react';
 import { useRequest } from '../request-context.js';
 import FileIcon from '../icons/general/file-icon.jsx';
-import { MediaLibraryIcon } from '../icons/icons.jsx';
+import { MediaLibraryIcon } from '../icons/icons.tsx';
 import ResourceTypeCell from '../resource-type-cell.jsx';
 import ResourceTitleCell from '../resource-title-cell.jsx';
 import DocumentBadgesCell from '../document-bagdes-cell.jsx';

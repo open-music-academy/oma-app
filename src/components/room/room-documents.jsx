@@ -4,9 +4,8 @@ import EmptyState from '../empty-state.jsx';
 import routes from '../../utils/routes.js';
 import { useTranslation } from 'react-i18next';
 import { Button, message, Tooltip } from 'antd';
-import { PlusOutlined } from '@ant-design/icons';
 import FileIcon from '../icons/general/file-icon.jsx';
-import { PublishDocumentIcon } from '../icons/icons.jsx';
+import { PublishDocumentIcon, PlusIcon } from '../icons/icons.tsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
 import MoveUpIcon from '../icons/general/move-up-icon.jsx';
 import MoveDownIcon from '../icons/general/move-down-icon.jsx';
@@ -215,7 +214,7 @@ export default function RoomDocuments({
     return (
       <Button
         type="primary"
-        icon={<PlusOutlined />}
+        icon={<PlusIcon aria-label="plus" />}
         className="RoomDocuments-createDocumentButton"
         onClick={() => handleNewDocumentClick()}
       >
@@ -373,7 +372,7 @@ export default function RoomDocuments({
               subtitle={t('emptyStateSubtitle')}
               button={{
                 text: t('common:createDocument'),
-                icon: <PlusOutlined />,
+                icon: <PlusIcon aria-label="plus" />,
                 onClick: () => handleNewDocumentClick()
               }}
             />

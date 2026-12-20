@@ -1,6 +1,6 @@
 import { Button, Form } from 'antd';
 import { useTranslation } from 'react-i18next';
-import { PlusOutlined } from '@ant-design/icons';
+import { PlusIcon } from '../../components/icons/icons.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import ItemPanel from '../../components/item-panel.jsx';
 import ClientConfig from '../../bootstrap/client-config.js';
@@ -165,7 +165,7 @@ function MultitrackMediaEditor({ content, onContentChanged }) {
           onItemMove={handleMoveSecondaryTrack}
         />
 
-        <Button type="primary" icon={<PlusOutlined />} onClick={handleAddTrackButtonClick}>
+        <Button type="primary" icon={<PlusIcon aria-label="plus" />} onClick={handleAddTrackButtonClick}>
           {t('common:addTrack')}
         </Button>
 

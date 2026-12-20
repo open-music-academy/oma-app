@@ -1,7 +1,7 @@
 import React, { useId, useRef, useState } from 'react';
 import { Button, Checkbox, Form, Input, Modal, Select } from 'antd';
 import { useTranslation } from 'react-i18next';
-import { PlusOutlined } from '@ant-design/icons';
+import { PlusIcon } from '../../components/icons/icons.tsx';
 import Info from '../../components/info.jsx';
 import UrlInput from '../../components/url-input.jsx';
 import ItemPanel from '../../components/item-panel.jsx';
@@ -347,7 +347,7 @@ export default function FlipbookEditor({ content, onContentChanged }) {
 
       <div className="EP_Musikisum_Flipbook_AddButtons">
         {PAGE_TYPES.map(type => (
-          <Button key={type} icon={<PlusOutlined />} onClick={() => handleAddPage(type)}>
+          <Button key={type} icon={<PlusIcon aria-label="plus" />} onClick={() => handleAddPage(type)}>
             {t(`addPage_${type}`)}
           </Button>
         ))}

@@ -4,13 +4,13 @@ import React, { useRef, useState } from 'react';
 import { Button, Input, message, Space, Typography } from 'antd';
 import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
 import {
-  DeleteOutlined,
-  DownloadOutlined,
-  HolderOutlined,
-  RedoOutlined,
-  SaveOutlined,
-  UploadOutlined
-} from '@ant-design/icons';
+  TrashIcon,
+  DownloadIcon,
+  GripVerticalIcon,
+  RedoIcon,
+  DeviceFloppyIcon,
+  UploadTrayIcon
+} from '../../components/icons/icons.tsx';
 
 const { Text } = Typography;
 
@@ -70,7 +70,7 @@ function AnalysisLogItem({ item, isSelected, dragHandleProps, isDragged, isOther
         className="EP_Educandu_PitchAnalyzer_Display-analysisLogItemHandle"
         onClick={e => e.stopPropagation()}
       >
-        <HolderOutlined />
+        <GripVerticalIcon aria-label="holder" />
       </span>
       <Space wrap style={{ flex: 1 }}>
         {item.measure ? <Text strong>{item.measure}</Text> : null}
@@ -85,7 +85,7 @@ function AnalysisLogItem({ item, isSelected, dragHandleProps, isDragged, isOther
           type="text"
           size="small"
           danger
-          icon={<DeleteOutlined />}
+          icon={<TrashIcon aria-label="delete" />}
           onClick={e => {
             e.stopPropagation();
             onDelete(item.key);
@@ -238,10 +238,10 @@ export default function AnalysisLog({ pcSetData = null, abcNotes, onSelect, chor
           placeholder={t('commentPlaceholder')}
           style={{ width: 260 }}
         />
-        <Button icon={<SaveOutlined />} disabled={isSaveDisabled} onClick={handleSave}>
+        <Button icon={<DeviceFloppyIcon aria-label="save" />} disabled={isSaveDisabled} onClick={handleSave}>
           {t('saveResultLabel')}
         </Button>
-        <Button icon={<RedoOutlined />} disabled={isUpdateDisabled} onClick={handleUpdate}>
+        <Button icon={<RedoIcon aria-label="redo" />} disabled={isUpdateDisabled} onClick={handleUpdate}>
           {t('updateResultLabel')}
         </Button>
       </Space>
@@ -257,12 +257,12 @@ export default function AnalysisLog({ pcSetData = null, abcNotes, onSelect, chor
           </div>
           <Space style={{ marginTop: 8 }}>
             <Button
-              icon={<DownloadOutlined />}
+              icon={<DownloadIcon aria-label="download" />}
               onClick={() => downloadJson(results, 'analyse.json', t('saveSuccessMessage'))}
             >
               {t('downloadAnalysisLabel')}
             </Button>
-            <Button icon={<UploadOutlined />} onClick={handleImportClick}>
+            <Button icon={<UploadTrayIcon aria-label="upload" />} onClick={handleImportClick}>
               {t('importAnalysisLabel')}
             </Button>
           </Space>
@@ -270,7 +270,7 @@ export default function AnalysisLog({ pcSetData = null, abcNotes, onSelect, chor
       )}
 
       {results.length === 0 && (
-        <Button icon={<UploadOutlined />} onClick={handleImportClick}>
+        <Button icon={<UploadTrayIcon aria-label="upload" />} onClick={handleImportClick}>
           {t('importAnalysisLabel')}
         </Button>
       )}

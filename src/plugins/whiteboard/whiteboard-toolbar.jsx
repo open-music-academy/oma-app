@@ -21,7 +21,7 @@ import {
   StrokeWidthIcon,
   TextIcon,
   TriangleIcon
-} from '../../components/icons/icons.jsx';
+} from '../../components/icons/icons.tsx';
 
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;

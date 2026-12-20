@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import React, { useState } from 'react';
 import { Button, Popover, Radio } from 'antd';
 import { useTranslation } from 'react-i18next';
-import { CircleFilledIcon } from './icons/icons.jsx';
+import { CircleFilledIcon } from './icons/icons.tsx';
 import {
   MEDIA_USAGE_KEYS,
   MEDIA_USAGE_FILTER_CRITERIA_VALUES,

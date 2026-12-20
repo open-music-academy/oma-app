@@ -3,7 +3,7 @@ import { SIZE } from './constants.js';
 import { Button, Tooltip } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { useIsMounted } from '../../ui/hooks.js';
-import { UndoOutlined } from '@ant-design/icons';
+import { UndoIcon } from '../../components/icons/icons.tsx';
 import React, { useEffect, useState } from 'react';
 import FlipCard from '../../components/flip-card.jsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
@@ -126,7 +126,7 @@ function MatchingCardsDisplay({ content }) {
       <Tooltip title={t('common:reset')}>
         <Button
           shape="circle"
-          icon={<UndoOutlined />}
+          icon={<UndoIcon aria-label="undo" />}
           onClick={handleResetClick}
           className="MatchingCardsDisplay-resetButton"
         />
