@@ -3,6 +3,7 @@ import React, { Children, cloneElement, createContext, isValidElement, useContex
 import type { CSSProperties, FormEvent, ReactElement, ReactNode } from 'react';
 import { createFormHook, createFormHookContexts } from '@tanstack/react-form';
 import type { AnyFormApi } from '@tanstack/react-form';
+import { FormItemContext } from './form-item-context.ts';
 
 /*
  * Forms (Phase 5, step 10, D-055): TanStack Form for the state and validation, drawn like antd's Form and Form.Item
@@ -37,7 +38,8 @@ const EDITOR_CONTROL_COLUMN =
 // The control column of an item without label, offset by the label column (FORM_ITEM_LAYOUT_WITHOUT_LABEL)
 const EDITOR_CONTROL_OFFSET = 'min-[576px]:ms-1/4';
 
-export type FormItemColumns = 'editor';
+// `half`: in a vertical form, the label and the control take at most half the width (antd's columns of span 12)
+export type FormItemColumns = 'editor' | 'half';
 
 export type FormItemProps = {
   label?: ReactNode;
@@ -46,7 +48,8 @@ export type FormItemProps = {
   required?: boolean;
   // A colon after a label beside the control, as antd's `colon`
   colon?: boolean;
-  // In a horizontal form: the label and control columns of the plugin editors; without, the label takes its width
+  // In a horizontal form `editor`: the label and control columns of the plugin editors; without, the label takes its
+  // width. In a vertical form `half`: label and control take at most half the width.
   columns?: FormItemColumns;
   // Error messages: shown in the error color below the control
   errors?: ReactNode[];
@@ -66,6 +69,8 @@ export type FormItemProps = {
 };
 
 const NO_ERRORS: ReactNode[] = [];
+const NO_STATUS = { status: '' as const };
+const ERROR_STATUS = { status: 'error' as const };
 
 export function FormItem({
   label,
@@ -129,7 +134,7 @@ export function FormItem({
               labelAlign === 'left' ? 'text-start' : 'text-end',
               columns === 'editor' && EDITOR_LABEL_COLUMN
             )
-          : 'pb-2 text-start whitespace-normal',
+          : cn('pb-2 text-start whitespace-normal', columns === 'half' && 'max-w-1/2'),
         labelClassName
       )}
     >
@@ -149,13 +154,14 @@ export function FormItem({
           className={cn(
             'flex min-w-0 flex-col',
             isHorizontal ? 'flex-[1_1_0] max-[575px]:basis-full max-[575px]:max-w-full' : 'w-full',
+            !isHorizontal && columns === 'half' && 'max-w-1/2',
             isHorizontal && columns === 'editor' && EDITOR_CONTROL_COLUMN,
             isHorizontal && columns === 'editor' && !label && EDITOR_CONTROL_OFFSET
           )}
         >
           <div className="relative flex min-h-8 items-center">
             <div className="max-w-full flex-auto has-[>[data-slot=switch]:only-child]:flex has-[>[data-slot=switch]:only-child]:items-center">
-              {children}
+              <FormItemContext.Provider value={isError ? ERROR_STATUS : NO_STATUS}>{children}</FormItemContext.Provider>
             </div>
           </div>
           <FormItemAdditional helpId={helpId} isError={isError} explanation={explanation} extra={extra} />
@@ -211,7 +217,8 @@ export type FormProps = {
   children?: ReactNode;
 };
 
-// The form element with the layout of its items. Submitting it never reloads the page (antd's Form did the same).
+// The form element with the layout of its items and antd's text settings. Submitting it never reloads the page (antd's
+// Form did the same).
 export function Form({
   layout = 'horizontal',
   labelAlign = 'right',
@@ -235,7 +242,8 @@ export function Form({
         name={name}
         noValidate
         hidden={hidden}
-        className={cn(hidden && 'hidden', className)}
+        // antd's form sets the text of everything in it, also of the content between its items
+        className={cn('text-sm leading-[1.57] text-foreground', hidden && 'hidden', className)}
         style={style}
         onSubmit={handleSubmit}
       >

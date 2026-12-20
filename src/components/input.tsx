@@ -2,6 +2,7 @@ import { cn } from 'cn';
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import type { ChangeEvent, ComponentProps, KeyboardEvent, ReactNode, Ref } from 'react';
 import { CircleXFilledIcon, EyeIcon, EyeOffIcon } from './icons/icons.tsx';
+import { useFormItem } from './form-item-context.ts';
 
 /*
  * Text fields with the props of antd's Input, Input.TextArea and Input.Password that the application uses (Phase 5,
@@ -43,8 +44,10 @@ function renderCount(showCount: ShowCount, length: number, maxLength: number | u
   return maxLength ? `${length} / ${maxLength}` : length;
 }
 
-function statusProps(status: Status | undefined) {
-  return status === 'error' ? { 'aria-invalid': true } : {};
+// The control's own status, or else the status of the form item it is in
+function useStatusProps(status: Status | undefined) {
+  const formItem = useFormItem();
+  return (status ?? formItem?.status) === 'error' ? { 'aria-invalid': true } : {};
 }
 
 // The event antd hands to onChange when the clear icon empties a field: a copy of the field with an empty value
@@ -112,6 +115,7 @@ function InputBase({
 }: InputProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [length, setLength] = useValueLength(props.value, props.defaultValue);
+  const statusPropsValue = useStatusProps(status);
   const hasAffix = !!prefix || !!suffix || allowClear || showCount;
   const hasAddon = !!addonBefore || !!addonAfter;
 
@@ -149,7 +153,7 @@ function InputBase({
   const input = (
     <input
       data-slot="input"
-      {...statusProps(status)}
+      {...statusPropsValue}
       {...props}
       // antd writes the type always; code finds fields by input[type=text]
       type={type}
@@ -280,6 +284,7 @@ function TextArea({
 }: TextAreaProps) {
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
   const [length, setLength] = useValueLength(props.value, props.defaultValue);
+  const statusPropsValue = useStatusProps(status);
 
   useLayoutEffect(() => {
     const textarea = textAreaRef.current;
@@ -312,7 +317,7 @@ function TextArea({
   const textarea = (
     <textarea
       data-slot="textarea"
-      {...statusProps(status)}
+      {...statusPropsValue}
       {...props}
       ref={handleRef}
       onChange={handleChange}
