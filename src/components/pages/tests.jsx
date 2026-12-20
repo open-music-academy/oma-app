@@ -31,7 +31,8 @@ import MediaLibraryApiClient from '../../api-clients/media-library-api-client.js
 import { roomMediaContextShape, roomShape } from '../../ui/default-prop-types.js';
 import AudioWaveformCanvas from '../../plugins/audio-waveform/audio-waveform-canvas.jsx';
 import { HORIZONTAL_ALIGNMENT, SOURCE_TYPE, VERTICAL_ALIGNMENT } from '../../domain/constants.js';
-import { Form, Upload } from 'antd';
+import { Upload } from 'antd';
+import { Form, FormItem, submitForm } from '../form.tsx';
 import { Slider } from '../slider.tsx';
 import { Tabs } from '../tabs.tsx';
 import { Checkbox } from '../checkbox.tsx';
@@ -94,12 +95,12 @@ function Tests({ initialState }) {
   const [documentRatingTotalCount, setDocumentRatingTotalCount] = useState(15);
 
   // MediaLibraryMetadataForm
-  const [mediaLibraryMetadataForm] = Form.useForm();
+  const mediaLibraryMetadataFormRef = useRef(null);
   const [mediaLibraryMetadataFormResult, setMediaLibraryMetadataFormResult] = useState(null);
   const handleMediaLibraryMetadataFormFinish = result => setMediaLibraryMetadataFormResult(result);
-  const handleMediaLibraryMetadataFormSubmitClick = () => mediaLibraryMetadataForm.submit();
+  const handleMediaLibraryMetadataFormSubmitClick = () => submitForm(mediaLibraryMetadataFormRef.current);
   const handleMediaLibraryMetadataFormResetClick = () => {
-    mediaLibraryMetadataForm.resetFields();
+    mediaLibraryMetadataFormRef.current.reset();
     setMediaLibraryMetadataFormResult(null);
   };
 
@@ -402,7 +403,7 @@ function Tests({ initialState }) {
                   <div>
                     <h3>Form</h3>
                     <MediaLibraryMetadataForm
-                      form={mediaLibraryMetadataForm}
+                      formRef={mediaLibraryMetadataFormRef}
                       onFinish={handleMediaLibraryMetadataFormFinish}
                     />
                     <div style={{ marginTop: '20px', display: 'flex', gap: '10px' }}>
@@ -889,16 +890,7 @@ function Tests({ initialState }) {
                     </div>
                     <br />
                     <h4>Within Form</h4>
-                    <Form
-                      initialValues={{
-                        ta1: 'Hello World',
-                        ta2: 'Hello World',
-                        ta3: 'Hello World',
-                        ta4: 'Hello World',
-                        ta5: 'Hello World',
-                        ta6: 'Hello World'
-                      }}
-                    >
+                    <Form>
                       <div
                         style={{
                           display: 'grid',
@@ -909,24 +901,24 @@ function Tests({ initialState }) {
                           padding: '5px'
                         }}
                       >
-                        <Form.Item name="ta1" validateStatus="success" hasFeedback>
-                          <NeverScrollingTextArea minRows={3} />
-                        </Form.Item>
-                        <Form.Item name="ta2" validateStatus="warning" hasFeedback>
-                          <NeverScrollingTextArea minRows={4} />
-                        </Form.Item>
-                        <Form.Item name="ta3" validateStatus="error" hasFeedback>
-                          <NeverScrollingTextArea minRows={5} />
-                        </Form.Item>
-                        <Form.Item name="ta4" validateStatus="validating" hasFeedback>
-                          <NeverScrollingTextArea minRows={3} />
-                        </Form.Item>
-                        <Form.Item name="ta5">
-                          <NeverScrollingTextArea minRows={4} disabled />
-                        </Form.Item>
-                        <Form.Item name="ta6" validateStatus="error" hasFeedback>
-                          <NeverScrollingTextArea minRows={5} disabled />
-                        </Form.Item>
+                        <FormItem>
+                          <NeverScrollingTextArea defaultValue="Hello World" minRows={3} />
+                        </FormItem>
+                        <FormItem>
+                          <NeverScrollingTextArea defaultValue="Hello World" minRows={4} />
+                        </FormItem>
+                        <FormItem status="error">
+                          <NeverScrollingTextArea defaultValue="Hello World" minRows={5} />
+                        </FormItem>
+                        <FormItem>
+                          <NeverScrollingTextArea defaultValue="Hello World" minRows={3} />
+                        </FormItem>
+                        <FormItem>
+                          <NeverScrollingTextArea defaultValue="Hello World" minRows={4} disabled />
+                        </FormItem>
+                        <FormItem status="error">
+                          <NeverScrollingTextArea defaultValue="Hello World" minRows={5} disabled />
+                        </FormItem>
                       </div>
                     </Form>
                   </div>

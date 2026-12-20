@@ -8,7 +8,7 @@ import EmptyState from '../../components/empty-state.jsx';
 import HttpClient from '../../api-clients/http-client.ts';
 import ColorPicker from '../../components/color-picker.jsx';
 import { handleApiError } from '../../ui/error-helper.js';
-import { Form } from 'antd';
+import { submitForm } from '../../components/form.tsx';
 import { Modal } from '../../components/modal.tsx';
 import { Spin } from '../../components/spin.tsx';
 import { Button } from '../../components/ui/button.tsx';
@@ -37,7 +37,7 @@ const logger = new Logger(import.meta.url);
 
 function AudioWaveformGeneratorDialog({ isOpen = false, onSelect = noop, onCancel = noop }) {
   const dropzoneRef = useRef();
-  const [metadataForm] = Form.useForm();
+  const metadataFormRef = useRef(null);
   const { t } = useTranslation('audioWaveform');
   const clientConfig = useService(ClientConfig);
   const httpClient = useSessionAwareApiClient(HttpClient);
@@ -154,7 +154,7 @@ function AudioWaveformGeneratorDialog({ isOpen = false, onSelect = noop, onCance
   };
 
   const handleModalOk = () => {
-    metadataForm.submit();
+    submitForm(metadataFormRef.current);
   };
 
   const handleMetadataFormFinish = async metadata => {
@@ -162,7 +162,7 @@ function AudioWaveformGeneratorDialog({ isOpen = false, onSelect = noop, onCance
     if (cdnUrl) {
       setImageUrl(null);
       setGeneratedPeaks(null);
-      metadataForm.resetFields();
+      metadataFormRef.current.reset();
       onSelect(cdnUrl);
     }
   };
@@ -274,7 +274,7 @@ function AudioWaveformGeneratorDialog({ isOpen = false, onSelect = noop, onCance
             {renderColorPickers()}
           </div>
           <MediaLibraryMetadataForm
-            form={metadataForm}
+            formRef={metadataFormRef}
             useAllRightsReserved={false}
             onFinish={handleMetadataFormFinish}
           />

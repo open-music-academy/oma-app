@@ -2,6 +2,7 @@ import { cn } from 'cn';
 import React, { useEffect, useRef, useState } from 'react';
 import type { ChangeEvent, CSSProperties, FocusEvent, KeyboardEvent, ReactNode, Ref } from 'react';
 import { ChevronDownIcon, ChevronUpIcon } from './icons/icons.tsx';
+import { useFormItemAriaProps } from './form-item-context.ts';
 
 /*
  * A number field with the props of antd's InputNumber that the application uses (Phase 5, step 9). It behaves like
@@ -73,8 +74,9 @@ export function InputNumber({
   onBlur,
   onPressEnter,
   ref,
-  ...ariaProps
+  ...ownAriaProps
 }: InputNumberProps) {
+  const ariaProps = useFormItemAriaProps(ownAriaProps);
   const isControlled = value !== undefined;
   const [uncontrolledValue, setUncontrolledValue] = useState<NumberValue>(defaultValue);
   const currentValue = isControlled ? value : uncontrolledValue;

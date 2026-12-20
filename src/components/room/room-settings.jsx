@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import routes from '../../utils/routes.js';
 import Logger from '../../common/logger.js';
-import { Form } from 'antd';
+import { submitForm, useAppForm } from '../form.tsx';
 import { toast } from 'sonner';
 import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
@@ -18,10 +18,7 @@ import IrreversibleActionsSection from '../irreversible-actions-section.jsx';
 
 const logger = new Logger(import.meta.url);
 
-const FormItem = Form.Item;
-
 export default function RoomSettings({ room, onChange }) {
-  const contentFormRef = useRef(null);
   const metadataFormRef = useRef(null);
   const { t } = useTranslation('roomSettings');
   const roomApiClient = useSessionAwareApiClient(RoomApiClient);
@@ -43,9 +40,7 @@ export default function RoomSettings({ room, onChange }) {
   };
 
   const handleUpdateRoomContentClick = () => {
-    if (contentFormRef.current) {
-      contentFormRef.current.submit();
-    }
+    submitForm(contentForm);
   };
 
   const handleRoomContentFormFieldsChanged = () => {
@@ -66,7 +61,7 @@ export default function RoomSettings({ room, onChange }) {
 
   const handleUpdateRoomMetadataClick = () => {
     if (metadataFormRef.current) {
-      metadataFormRef.current.submit();
+      submitForm(metadataFormRef.current);
     }
   };
 
@@ -92,21 +87,28 @@ export default function RoomSettings({ room, onChange }) {
     setIsRoomMetadataUpdateButtonDisabled(false);
   };
 
+  const contentForm = useAppForm({
+    formId: 'room-content-form',
+    defaultValues: { overview: room.overview },
+    listeners: { onChange: handleRoomContentFormFieldsChanged },
+    onSubmit: ({ value }) => handleRoomContentFormSubmitted(value)
+  });
+
   return (
     <div className="RoomSettings">
       <div className="RoomSettings-headline">{t('contentHeadline')}</div>
       <section className="RoomSettings-section">
-        <Form
-          layout="vertical"
-          ref={contentFormRef}
-          name="room-content-form"
-          onFinish={handleRoomContentFormSubmitted}
-          onFieldsChange={handleRoomContentFormFieldsChanged}
-        >
-          <FormItem label={t('overview')} name="overview" initialValue={room.overview}>
-            <MarkdownInput preview />
-          </FormItem>
-        </Form>
+        <contentForm.AppForm>
+          <contentForm.Form layout="vertical">
+            <contentForm.AppField name="overview">
+              {field => (
+                <field.FormItem label={t('overview')}>
+                  <MarkdownInput preview />
+                </field.FormItem>
+              )}
+            </contentForm.AppField>
+          </contentForm.Form>
+        </contentForm.AppForm>
         <Button disabled={isRoomContentUpdateButtonDisabled} onClick={handleUpdateRoomContentClick}>
           {t('common:update')}
         </Button>

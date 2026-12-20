@@ -15,6 +15,7 @@ import {
   SelectTrigger,
   SelectValue
 } from './ui/select.tsx';
+import { useFormItem, useFormItemAriaProps } from './form-item-context.ts';
 
 /*
  * A select with the props of antd's Select that the application uses (Phase 5, step 9). A select with one value and
@@ -141,13 +142,15 @@ function textOf(node: unknown): string {
   return '';
 }
 
-// antd's Form.Item makes its select as wide as the field; its context is the one antd exposes for this purpose
+// A form item makes its select as wide as the field: the own FormItem, or antd's Form.Item through the context antd
+// exposes for this purpose (until the last antd forms are replaced)
 function useIsInFormItem() {
   const { Context } = Form.Item.useStatus as unknown as {
     Context: React.Context<{ isFormItemInput?: boolean } | null>;
   };
   const context = useContext(Context);
-  return !!context?.isFormItemInput;
+  const formItem = useFormItem();
+  return !!formItem || !!context?.isFormItemInput;
 }
 
 function NotFound({ content }: { content: ReactNode }) {
@@ -192,8 +195,9 @@ function SimpleSelect({
   className,
   style,
   ref,
-  ...ariaProps
+  ...ownAriaProps
 }: SelectProps) {
+  const ariaProps = useFormItemAriaProps(ownAriaProps);
   const isInFormItem = useIsInFormItem();
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
   const currentValue = value === undefined ? uncontrolledValue : value;
@@ -334,8 +338,9 @@ function ComboboxSelect({
   className,
   style,
   ref,
-  ...ariaProps
+  ...ownAriaProps
 }: SelectProps) {
+  const ariaProps = useFormItemAriaProps(ownAriaProps);
   const isMultiple = mode === 'multiple' || mode === 'tags';
   const isInFormItem = useIsInFormItem();
   const inputRef = useRef<HTMLInputElement | null>(null);

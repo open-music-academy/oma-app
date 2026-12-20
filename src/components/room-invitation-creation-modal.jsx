@@ -1,7 +1,7 @@
 import Info from './info.jsx';
 import PropTypes from 'prop-types';
-import { Form } from 'antd';
 import { Modal } from './modal.tsx';
+import { submitForm, useAppForm } from './form.tsx';
 import Logger from '../common/logger.js';
 import { useIsMounted } from '../ui/hooks.js';
 import { useTranslation } from 'react-i18next';
@@ -12,42 +12,28 @@ import RoomApiClient from '../api-clients/room-api-client.js';
 import { useSessionAwareApiClient } from '../ui/api-helper.js';
 import NeverScrollingTextArea from './never-scrolling-text-area.jsx';
 
-const FormItem = Form.Item;
-
 const logger = new Logger(import.meta.url);
 
 const normalizeEmails = value => value.toLowerCase();
 const extractEmails = value => value.match(/[^\s;,]+/g) || [];
 
 function RoomInvitationCreationModal({ isOpen, onOk, onCancel, roomId }) {
-  const [form] = Form.useForm();
   const isMounted = useIsMounted();
   const { t } = useTranslation('roomInvitationCreationModal');
   const roomApiClient = useSessionAwareApiClient(RoomApiClient);
 
-  useEffect(() => {
-    if (isOpen) {
-      form.resetFields();
-    }
-  }, [form, isOpen]);
-
-  const initialFormValues = { emails: '' };
   const [isLoading, setIsLoading] = useState(false);
 
-  const emailsValidationRules = [
-    {
-      validator: (_rule, value) => {
-        const emails = extractEmails(value);
-        if (!emails.length) {
-          return Promise.reject(new Error(t('emailsRequired')));
-        }
-        if (emails.some(token => !inputValidators.isValidEmail(token))) {
-          return Promise.reject(new Error(t('notAllEmailsValid')));
-        }
-        return Promise.resolve();
-      }
+  const validateEmails = ({ value }) => {
+    const emails = extractEmails(value);
+    if (!emails.length) {
+      return t('emailsRequired');
     }
-  ];
+    if (emails.some(token => !inputValidators.isValidEmail(token))) {
+      return t('notAllEmailsValid');
+    }
+    return undefined;
+  };
 
   const handleOnEmailsChange = event => {
     const element = event.target;
@@ -76,8 +62,19 @@ function RoomInvitationCreationModal({ isOpen, onOk, onCancel, roomId }) {
   };
 
   const handleModalOk = () => {
-    form.submit();
+    submitForm(form);
   };
+
+  const form = useAppForm({
+    defaultValues: { emails: '' },
+    onSubmit: ({ value }) => handleFormFinish(value)
+  });
+
+  useEffect(() => {
+    if (isOpen) {
+      form.reset();
+    }
+  }, [form, isOpen]);
 
   return (
     !!isMounted.current && (
@@ -90,26 +87,24 @@ function RoomInvitationCreationModal({ isOpen, onOk, onCancel, roomId }) {
         okButtonProps={{ loading: isLoading }}
         forceRender
       >
-        <Form
-          form={form}
-          layout="vertical"
-          initialValues={initialFormValues}
-          onFinish={handleFormFinish}
-          className="u-modal-body"
-        >
-          <FormItem
-            name="emails"
-            label={
-              <Info tooltip={t('emailAddressesInfo')} iconAfterContent>
-                {t('emailAddresses')}
-              </Info>
-            }
-            rules={emailsValidationRules}
-            normalize={normalizeEmails}
-          >
-            <NeverScrollingTextArea onChange={handleOnEmailsChange} minRows={3} />
-          </FormItem>
-        </Form>
+        <form.AppForm>
+          <form.Form layout="vertical" className="u-modal-body">
+            <form.AppField name="emails" validators={{ onChange: validateEmails }}>
+              {field => (
+                <field.FormItem
+                  label={
+                    <Info tooltip={t('emailAddressesInfo')} iconAfterContent>
+                      {t('emailAddresses')}
+                    </Info>
+                  }
+                  normalize={normalizeEmails}
+                >
+                  <NeverScrollingTextArea onChange={handleOnEmailsChange} minRows={3} />
+                </field.FormItem>
+              )}
+            </form.AppField>
+          </form.Form>
+        </form.AppForm>
       </Modal>
     )
   );

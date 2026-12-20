@@ -6,16 +6,16 @@ import { useSetUser } from './user-context.jsx';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { useService } from './container-context.js';
-import { Form } from 'antd';
 import { Input } from './input.tsx';
 import { Button } from './ui/button.tsx';
 import { Divider } from './divider.tsx';
-import PasswordFormItem from './password-form-item.jsx';
+import PasswordField from './password-field.jsx';
+import { emailAddress } from './form-schemas.ts';
 import { handleApiError } from '../ui/error-helper.js';
 import BlockedLoginError from './blocked-login-error.jsx';
 import UserApiClient from '../api-clients/user-api-client.js';
 import { ERROR_CODES, HTTP_STATUS } from '../domain/constants.js';
-import { ensureFormValuesAfterHydration } from '../ui/browser-helper.js';
+import { ensureFormValuesAfterHydration, submitForm, useAppForm } from './form.tsx';
 import { samlIdentityProviderClientShape } from '../ui/default-prop-types.js';
 import ExternalAccountProviderDialog from './external-account-provider-dialog.jsx';
 import { noop } from '../utils/noop.ts';
@@ -41,8 +41,12 @@ export default function LoginForm({
   onLoginBlocked = noop
 }) {
   const setUser = useSetUser();
-  const [form] = Form.useForm();
   const { t } = useTranslation('loginForm');
+  const form = useAppForm({
+    formId: name,
+    defaultValues: { email: fixedEmail || '', password: '' },
+    onSubmit: ({ value }) => handleFinish(value)
+  });
   const userApiClient = useService(UserApiClient);
   const [hasLoginFailed, setHasLoginFailed] = useState(false);
   const [isUserAccountLocked, setIsUserAccountLocked] = useState(false);
@@ -102,11 +106,11 @@ export default function LoginForm({
   };
 
   const handlePressEnter = () => {
-    form.submit();
+    submitForm(form);
   };
 
   const handleLoginButtonClick = () => {
-    form.submit();
+    submitForm(form);
   };
 
   const handleLoginWithShibbolethButtonClick = () => {
@@ -127,17 +131,10 @@ export default function LoginForm({
     setIsExternalAccountProviderDialogOpen(false);
   };
 
-  const emailValidationRules = [
-    {
-      required: true,
-      message: t('common:enterEmail'),
-      whitespace: true
-    },
-    {
-      type: 'email',
-      message: t('common:emailIsInvalid')
-    }
-  ];
+  const emailSchema = emailAddress({
+    requiredMessage: t('common:enterEmail'),
+    invalidMessage: t('common:emailIsInvalid')
+  });
 
   const hasBlockingError = hasLoginFailedTooOften || isUserAccountLocked;
   const showExternalLogin = showLoginButtons && samlIdentityProviders.length;
@@ -145,26 +142,24 @@ export default function LoginForm({
   return (
     <div className="LoginForm">
       <div className={classNames('LoginForm-internalLogin', { 'u-panel': showInPanel })}>
-        <Form
-          form={form}
-          name={name}
-          layout="vertical"
-          onFinish={handleFinish}
-          scrollToFirstError
-          validateTrigger="onSubmit"
-          hidden={hasBlockingError}
-        >
-          <Form.Item
-            label={t('common:emailAddress')}
-            name="email"
-            rules={fixedEmail ? [] : emailValidationRules}
-            initialValue={fixedEmail || ''}
-            hidden={!!fixedEmail}
-          >
-            <Input onPressEnter={handlePressEnter} />
-          </Form.Item>
-          <PasswordFormItem name="password" skipLengthValidation onPressEnter={handlePressEnter} />
-        </Form>
+        <form.AppForm>
+          <form.Form layout="vertical" hidden={hasBlockingError}>
+            <form.AppField name="email" validators={fixedEmail ? {} : { onSubmit: emailSchema }}>
+              {field => (
+                <field.FormItem label={t('common:emailAddress')} required={!fixedEmail} hidden={!!fixedEmail}>
+                  <Input onPressEnter={handlePressEnter} />
+                </field.FormItem>
+              )}
+            </form.AppField>
+            <PasswordField
+              form={form}
+              name="password"
+              skipLengthValidation
+              validateOn="onSubmit"
+              onPressEnter={handlePressEnter}
+            />
+          </form.Form>
+        </form.AppForm>
         {!hasBlockingError && !!hasLoginFailed && <div className="LoginForm-errorMessage">{t('loginFailed')}</div>}
         {!hasBlockingError && !!showPasswordReset && (
           <div className="LoginForm-alternativeActionLink">

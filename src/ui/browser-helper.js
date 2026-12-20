@@ -23,12 +23,6 @@ export function getCurrentQueryFromLocation() {
   return Object.fromEntries(new URL(window.location).searchParams);
 }
 
-export function ensureFormValuesAfterHydration(antForm, fieldNames) {
-  for (const fieldName of fieldNames) {
-    antForm.setFieldsValue({ [fieldName]: antForm.getFieldInstance(fieldName).value });
-  }
-}
-
 export function getViewportMeasurementsForElement(element) {
   const elementRect = element.getBoundingClientRect();
   const viewportRect = {

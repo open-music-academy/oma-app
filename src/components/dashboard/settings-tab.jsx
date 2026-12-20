@@ -5,18 +5,18 @@ import Logger from '../../common/logger.js';
 import { useLocale } from '../locale-context.jsx';
 import MarkdownInput from '../markdown-input.jsx';
 import { useDialogs } from '../dialog-context.jsx';
-import EmailFormItem from '../email-form-item.jsx';
+import EmailField from '../email-field.jsx';
 import { Trans, useTranslation } from 'react-i18next';
 import { useSetUser, useUser } from '../user-context.jsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
 import { handleApiError } from '../../ui/error-helper.js';
-import DisplayNameFormItem from '../displayName-form-item.jsx';
+import DisplayNameField from '../display-name-field.jsx';
 import { confirmCloseAccount } from '../confirmation-dialogs.jsx';
 import UserApiClient from '../../api-clients/user-api-client.js';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import NeverScrollingTextArea from '../never-scrolling-text-area.jsx';
-import { Form } from 'antd';
+import { FormItem, useAppForm } from '../form.tsx';
 import { Avatar } from '../avatar.tsx';
 import { Input } from '../input.tsx';
 import { Radio } from '../radio.tsx';
@@ -30,7 +30,6 @@ import { maxUserShortDescriptionLength, maxUserOrganizationLength } from '../../
 
 const logger = new Logger(import.meta.url);
 
-const FormItem = Form.Item;
 const RadioGroup = Radio.Group;
 
 const AVATAR_SIZE = 110;
@@ -40,7 +39,6 @@ function SettingsTab() {
   const setUser = useSetUser();
   const dialogs = useDialogs();
   const { uiLanguage } = useLocale();
-  const accountAccessFormRef = useRef();
 
   const { t } = useTranslation('settingsTab');
   const userApiClient = useSessionAwareApiClient(UserApiClient);
@@ -96,7 +94,6 @@ function SettingsTab() {
             forbiddenEmails: [...prevState.forbiddenEmails, email.toLowerCase()]
           }));
           await toast.error(t('updateErrorMessage'));
-          accountAccessFormRef.current.validateFields(['email'], { force: true });
           break;
         default:
           throw new Error(`Unknown result: ${result}`);
@@ -163,6 +160,39 @@ function SettingsTab() {
     }
   };
 
+  const userProfileForm = useAppForm({
+    defaultValues: {
+      displayName: user.displayName,
+      organization: user.organization || '',
+      shortDescription: user.shortDescription || '',
+      profileOverview: user.profileOverview || ''
+    },
+    listeners: { onChange: handleUserProfileFormValuesChange },
+    onSubmit: ({ value }) => handleUserProfileFormFinish(value)
+  });
+
+  const accountAccessForm = useAppForm({
+    defaultValues: { email: user.email },
+    listeners: { onChange: handleAccountAccessFormValuesChange },
+    onSubmit: ({ value }) => handleAccountAccessFormFinish(value)
+  });
+
+  const notificationSettingsForm = useAppForm({
+    defaultValues: {
+      emailNotificationFrequency: user.emailNotificationFrequency,
+      allowContactRequestEmails: user.allowContactRequestEmails
+    },
+    listeners: { onChange: handleNotificationSettingsFormValuesChange },
+    onSubmit: ({ value }) => handleNotificationSettingsFormFinish(value)
+  });
+
+  // Validated after the render that passes the new list to the field's rule
+  useEffect(() => {
+    if (accountAccessFormState.forbiddenEmails.length) {
+      accountAccessForm.validateField('email', 'change');
+    }
+  }, [accountAccessFormState.forbiddenEmails, accountAccessForm]);
+
   const renderInputCount = ({ count, maxLength }) => {
     return <div className="u-input-count">{`${count} / ${maxLength}`}</div>;
   };
@@ -179,99 +209,97 @@ function SettingsTab() {
           </div>
         </div>
 
-        <Form
-          layout="vertical"
-          onValuesChange={handleUserProfileFormValuesChange}
-          onFinish={handleUserProfileFormFinish}
-        >
-          <DisplayNameFormItem
-            name="displayName"
-            className="AccountSettingsTab-input"
-            initialValue={user.displayName}
-          />
-          <FormItem
-            name="organization"
-            label={t('organization')}
-            className="AccountSettingsTab-input"
-            initialValue={user.organization || ''}
-          >
-            <Input type="text" maxLength={maxUserOrganizationLength} showCount={{ formatter: renderInputCount }} />
-          </FormItem>
-          <FormItem
-            name="shortDescription"
-            className="AccountSettingsTab-input"
-            initialValue={user.shortDescription || ''}
-            label={
-              <Info tooltip={t('common:shortDescriptionInfo')} iconAfterContent>
-                {t('common:shortDescription')}
-              </Info>
-            }
-          >
-            <NeverScrollingTextArea minRows={2} maxLength={maxUserShortDescriptionLength} />
-          </FormItem>
-          <FormItem name="profileOverview" label={t('profileOverview')} initialValue={user.profileOverview || ''}>
-            <MarkdownInput preview minRows={5} />
-          </FormItem>
-          <FormItem>
-            <Button type="submit" disabled={!isUserProfileFormDirty}>
-              {t('common:save')}
-            </Button>
-          </FormItem>
-        </Form>
+        <userProfileForm.AppForm>
+          <userProfileForm.Form layout="vertical">
+            <DisplayNameField form={userProfileForm} name="displayName" className="AccountSettingsTab-input" />
+            <userProfileForm.AppField name="organization">
+              {field => (
+                <field.FormItem label={t('organization')} className="AccountSettingsTab-input">
+                  <Input
+                    type="text"
+                    maxLength={maxUserOrganizationLength}
+                    showCount={{ formatter: renderInputCount }}
+                  />
+                </field.FormItem>
+              )}
+            </userProfileForm.AppField>
+            <userProfileForm.AppField name="shortDescription">
+              {field => (
+                <field.FormItem
+                  className="AccountSettingsTab-input"
+                  label={
+                    <Info tooltip={t('common:shortDescriptionInfo')} iconAfterContent>
+                      {t('common:shortDescription')}
+                    </Info>
+                  }
+                >
+                  <NeverScrollingTextArea minRows={2} maxLength={maxUserShortDescriptionLength} />
+                </field.FormItem>
+              )}
+            </userProfileForm.AppField>
+            <userProfileForm.AppField name="profileOverview">
+              {field => (
+                <field.FormItem label={t('profileOverview')}>
+                  <MarkdownInput preview minRows={5} />
+                </field.FormItem>
+              )}
+            </userProfileForm.AppField>
+            <FormItem>
+              <Button type="submit" disabled={!isUserProfileFormDirty}>
+                {t('common:save')}
+              </Button>
+            </FormItem>
+          </userProfileForm.Form>
+        </userProfileForm.AppForm>
       </section>
 
       <div className="AccountSettingsTab-headline">{t('accountAccessHeadline')}</div>
       <section className="AccountSettingsTab-section">
-        <Form
-          layout="vertical"
-          ref={accountAccessFormRef}
-          onValuesChange={handleAccountAccessFormValuesChange}
-          onFinish={handleAccountAccessFormFinish}
-        >
-          <EmailFormItem
-            name="email"
-            className="AccountSettingsTab-input"
-            initialValue={user.email}
-            emailsInUse={accountAccessFormState.forbiddenEmails}
-          />
-          <FormItem>
-            <a href={routes.getResetPasswordUrl()}>{t('resetPassword')}</a>
-          </FormItem>
-          <FormItem>
-            <Button type="submit" disabled={!accountAccessFormState.isDirty}>
-              {t('common:save')}
-            </Button>
-          </FormItem>
-        </Form>
+        <accountAccessForm.AppForm>
+          <accountAccessForm.Form layout="vertical">
+            <EmailField
+              form={accountAccessForm}
+              name="email"
+              className="AccountSettingsTab-input"
+              emailsInUse={accountAccessFormState.forbiddenEmails}
+            />
+            <FormItem>
+              <a href={routes.getResetPasswordUrl()}>{t('resetPassword')}</a>
+            </FormItem>
+            <FormItem>
+              <Button type="submit" disabled={!accountAccessFormState.isDirty}>
+                {t('common:save')}
+              </Button>
+            </FormItem>
+          </accountAccessForm.Form>
+        </accountAccessForm.AppForm>
       </section>
 
       <div className="AccountSettingsTab-headline">{t('notificationSettingsHeadline')}</div>
       <section className="AccountSettingsTab-section">
-        <Form
-          layout="vertical"
-          onValuesChange={handleNotificationSettingsFormValuesChange}
-          onFinish={handleNotificationSettingsFormFinish}
-        >
-          <FormItem
-            name="emailNotificationFrequency"
-            label={t('emailNotificationFrequency')}
-            initialValue={user.emailNotificationFrequency}
-          >
-            <RadioGroup options={emailNotificationFrequencyOptions} optionType="button" />
-          </FormItem>
-          <FormItem
-            name="allowContactRequestEmails"
-            label={t('allowContactRequestEmails')}
-            initialValue={user.allowContactRequestEmails}
-          >
-            <Switch checkedChildren={<ContactUserIcon />} unCheckedChildren={<ContactUserNotAllowedIcon />} />
-          </FormItem>
-          <FormItem>
-            <Button type="submit" disabled={!isNotificationSettingsFormDirty}>
-              {t('common:save')}
-            </Button>
-          </FormItem>
-        </Form>
+        <notificationSettingsForm.AppForm>
+          <notificationSettingsForm.Form layout="vertical">
+            <notificationSettingsForm.AppField name="emailNotificationFrequency">
+              {field => (
+                <field.FormItem label={t('emailNotificationFrequency')}>
+                  <RadioGroup options={emailNotificationFrequencyOptions} optionType="button" />
+                </field.FormItem>
+              )}
+            </notificationSettingsForm.AppField>
+            <notificationSettingsForm.AppField name="allowContactRequestEmails">
+              {field => (
+                <field.FormItem label={t('allowContactRequestEmails')} valuePropName="checked">
+                  <Switch checkedChildren={<ContactUserIcon />} unCheckedChildren={<ContactUserNotAllowedIcon />} />
+                </field.FormItem>
+              )}
+            </notificationSettingsForm.AppField>
+            <FormItem>
+              <Button type="submit" disabled={!isNotificationSettingsFormDirty}>
+                {t('common:save')}
+              </Button>
+            </FormItem>
+          </notificationSettingsForm.Form>
+        </notificationSettingsForm.AppForm>
       </section>
 
       <IrreversibleActionsSection

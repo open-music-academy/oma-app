@@ -54,6 +54,7 @@
     "@sindresorhus/slugify": "^2.2.1",
     "@sindresorhus/transliterate": "^1.6.0",
     "@tabler/icons-react": "3.60.0",
+    "@tanstack/react-form": "1.33.6",
     "@unly/iso3166-1": "^1.0.2",
     "abc-notation-transposition": "^1.0.6",
     "abcjs": "^6.7.3",

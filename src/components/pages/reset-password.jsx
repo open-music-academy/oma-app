@@ -1,12 +1,11 @@
-import { Form } from 'antd';
 import SiteLogo from '../site-logo.jsx';
 import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
-import EmailFormItem from '../email-form-item.jsx';
+import EmailField from '../email-field.jsx';
 import UserStepsForm from '../user-steps-form.jsx';
 import React, { Fragment, useState } from 'react';
 import { useService } from '../container-context.js';
-import PasswordFormItem from '../password-form-item.jsx';
+import PasswordField from '../password-field.jsx';
 import { useSetUser, useUser } from '../user-context.jsx';
 import WarningIcon from '../icons/general/warning-icon.jsx';
 import UserApiClient from '../../api-clients/user-api-client.js';
@@ -15,7 +14,6 @@ import { PENDING_PASSWORD_RESET_REQUEST_EXPIRATION_IN_MINUTES } from '../../doma
 function ResetPassword() {
   const user = useUser();
   const setUser = useSetUser();
-  const [enterDataForm] = Form.useForm();
   const { t } = useTranslation('resetPassword');
   const userApiClient = useService(UserApiClient);
 
@@ -51,13 +49,13 @@ function ResetPassword() {
         <div className="ResetPasswordPage-form">
           <UserStepsForm
             title={t('formTitle')}
-            enterDataForm={enterDataForm}
-            enterDataFormContent={
+            enterDataFormDefaultValues={{ email: user?.email || '', password: '' }}
+            renderEnterDataFormContent={form => (
               <Fragment>
-                <EmailFormItem name="email" email={user?.email} />
-                <PasswordFormItem name="password" label={t('newPassword')} />
+                <EmailField form={form} name="email" readOnly={!!user?.email} validateOn="onSubmit" />
+                <PasswordField form={form} name="password" label={t('newPassword')} validateOn="onSubmit" />
               </Fragment>
-            }
+            )}
             enterDataFormButtonText={t('requestPasswordReset')}
             verificationMessageDisclaimer={
               <div className="ResetPasswordPage-disclaimer">

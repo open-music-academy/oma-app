@@ -1,104 +1,93 @@
 import React from 'react';
 import Info from './info.jsx';
 import PropTypes from 'prop-types';
-import { Form } from 'antd';
 import { Checkbox } from './checkbox.tsx';
 import { Input } from './input.tsx';
 import { useTranslation } from 'react-i18next';
+import { requiredText } from './form-schemas.ts';
+import { useAppForm } from './form.tsx';
 import inputValidators from '../utils/input-validators.js';
 import { roomMetadataProps } from '../ui/default-prop-types.js';
 import NeverScrollingTextArea from './never-scrolling-text-area.jsx';
 import { maxRoomShortDescriptionLength } from '../domain/validation-constants.js';
 import { noop } from '../utils/noop.ts';
 
-const FormItem = Form.Item;
-
-const editModeFormInputLayouts = {
-  labelCol: { xs: { span: 12 }, sm: { span: 12 } },
-  wrapperCol: { xs: { span: 12 }, sm: { span: 12 } }
-};
-
+// The room's metadata. `formRef` receives the form (made with `useAppForm`): the parent submits it with `submitForm`
+// and resets it with `reset()`.
 function RoomMetadataForm({ room, editMode = false, formRef, onFieldsChange = noop, onSubmit }) {
   const { t } = useTranslation('roomMetadataForm');
 
-  const nameValidationRules = [
-    {
-      required: true,
-      message: t('roomNameRequired'),
-      whitespace: true
-    }
-  ];
+  const form = useAppForm({
+    formId: 'room-metadata-form',
+    defaultValues: {
+      name: room.name,
+      shortDescription: room.shortDescription,
+      slug: room.slug,
+      isCollaborative: room.isCollaborative
+    },
+    listeners: { onChange: () => onFieldsChange() },
+    onSubmit: ({ value: { name, slug, isCollaborative, shortDescription } }) =>
+      onSubmit({ name, slug, isCollaborative, shortDescription })
+  });
+  formRef.current = form;
 
-  const slugValidationRules = [
-    {
-      validator: (_rule, value) => {
-        return value && !inputValidators.isValidSlug(value)
-          ? Promise.reject(new Error(t('common:invalidSlug')))
-          : Promise.resolve();
-      }
-    }
-  ];
+  const nameSchema = requiredText(t('roomNameRequired'));
+  const validateSlug = ({ value }) =>
+    value && !inputValidators.isValidSlug(value) ? t('common:invalidSlug') : undefined;
 
-  const handleFinish = async ({ name, slug, isCollaborative, shortDescription }) => {
-    await onSubmit({ name, slug, isCollaborative, shortDescription });
-  };
-
-  const handleFieldsChange = async (...args) => {
-    await onFieldsChange(...args);
-  };
-
-  const formInputsLayouts = editMode ? editModeFormInputLayouts : {};
+  const columns = editMode ? 'half' : undefined;
 
   return (
-    <Form
-      onFinish={handleFinish}
-      onFieldsChange={handleFieldsChange}
-      name="room-metadata-form"
-      ref={formRef}
-      layout="vertical"
-    >
-      <FormItem
-        label={t('common:name')}
-        name="name"
-        rules={nameValidationRules}
-        initialValue={room.name}
-        {...formInputsLayouts}
-      >
-        <Input />
-      </FormItem>
-      <FormItem
-        {...formInputsLayouts}
-        name="shortDescription"
-        label={
-          <Info tooltip={t('common:shortDescriptionInfo')} iconAfterContent>
-            {t('common:shortDescription')}
-          </Info>
-        }
-        initialValue={room.shortDescription}
-      >
-        <NeverScrollingTextArea minRows={2} maxLength={maxRoomShortDescriptionLength} />
-      </FormItem>
-      <FormItem
-        {...formInputsLayouts}
-        name="slug"
-        initialValue={room.slug}
-        rules={slugValidationRules}
-        label={
-          <Info tooltip={t('common:slugInfo')} iconAfterContent>
-            {t('common:slug')}
-          </Info>
-        }
-      >
-        <Input />
-      </FormItem>
-      <FormItem name="isCollaborative" valuePropName="checked" initialValue={room.isCollaborative}>
-        <Checkbox>
-          <Info tooltip={t('isCollaborativeInfo')} iconAfterContent>
-            <span className="u-label">{t('isCollaborativeLabel')}</span>
-          </Info>
-        </Checkbox>
-      </FormItem>
-    </Form>
+    <form.AppForm>
+      <form.Form layout="vertical">
+        <form.AppField name="name" validators={{ onChange: nameSchema }}>
+          {field => (
+            <field.FormItem label={t('common:name')} required columns={columns}>
+              <Input />
+            </field.FormItem>
+          )}
+        </form.AppField>
+        <form.AppField name="shortDescription">
+          {field => (
+            <field.FormItem
+              columns={columns}
+              label={
+                <Info tooltip={t('common:shortDescriptionInfo')} iconAfterContent>
+                  {t('common:shortDescription')}
+                </Info>
+              }
+            >
+              <NeverScrollingTextArea minRows={2} maxLength={maxRoomShortDescriptionLength} />
+            </field.FormItem>
+          )}
+        </form.AppField>
+        <form.AppField name="slug" validators={{ onChange: validateSlug }}>
+          {field => (
+            <field.FormItem
+              columns={columns}
+              label={
+                <Info tooltip={t('common:slugInfo')} iconAfterContent>
+                  {t('common:slug')}
+                </Info>
+              }
+            >
+              <Input />
+            </field.FormItem>
+          )}
+        </form.AppField>
+        <form.AppField name="isCollaborative">
+          {field => (
+            <field.FormItem valuePropName="checked">
+              <Checkbox>
+                <Info tooltip={t('isCollaborativeInfo')} iconAfterContent>
+                  <span className="u-label">{t('isCollaborativeLabel')}</span>
+                </Info>
+              </Checkbox>
+            </field.FormItem>
+          )}
+        </form.AppField>
+      </form.Form>
+    </form.AppForm>
   );
 }
 
