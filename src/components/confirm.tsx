@@ -121,9 +121,15 @@ function ConfirmDialog({
               className="rounded-xl bg-popover px-6 py-5 text-sm text-popover-foreground shadow-overlay"
             >
               <div className="flex gap-3">
-                <Icon
-                  className={cn('mt-[3px] shrink-0 text-[22px]', type === 'info' ? 'text-primary' : 'text-warning')}
-                />
+                {/* The color sits on a wrapper: antd's unlayered .anticon rule sets color: inherit on the icon */}
+                <span
+                  className={cn(
+                    'mt-[3px] shrink-0 self-start text-[22px] leading-none',
+                    type === 'info' ? 'text-primary' : 'text-warning'
+                  )}
+                >
+                  <Icon />
+                </span>
                 <div className="min-w-0 flex-1">
                   <AlertDialogPrimitive.Title
                     data-slot="modal-title"
