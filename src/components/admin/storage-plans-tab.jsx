@@ -1,7 +1,7 @@
 import by from 'thenby';
 import prettyBytes from 'pretty-bytes';
 import Logger from '../../common/logger.js';
-import { Table } from 'antd';
+import { DataTable } from '../data-table.tsx';
 import { toast } from 'sonner';
 import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
@@ -115,7 +115,7 @@ function StoragePlansTab() {
 
   const renderMaxBytes = maxBytes => prettyBytes(maxBytes, { locale: uiLocale });
 
-  const renderActions = (_actions, storagePlan) => {
+  const renderActions = storagePlan => {
     return (
       <ActionButtonGroup>
         <ActionButton
@@ -160,42 +160,31 @@ function StoragePlansTab() {
   }, [storagePlans, sorting, sorters]);
 
   const columns = [
+    { id: 'name', accessorKey: 'name', header: t('common:name') },
+    { id: 'maxBytes', header: t('common:capacity'), cell: ({ row }) => renderMaxBytes(row.original.maxBytes) },
     {
-      title: t('common:name'),
-      dataIndex: 'name',
-      key: 'name'
+      id: 'assignedUserCount',
+      accessorKey: 'assignedUserCount',
+      header: t('assignedUserCount'),
+      meta: { minScreen: 'sm' }
     },
     {
-      title: t('common:capacity'),
-      dataIndex: 'maxBytes',
-      key: 'maxBytes',
-      render: renderMaxBytes
-    },
-    {
-      title: t('assignedUserCount'),
-      dataIndex: 'assignedUserCount',
-      key: 'assignedUserCount',
-      responsive: ['sm']
-    },
-    {
-      title: t('common:actions'),
-      dataIndex: 'actions',
-      key: 'actions',
-      width: '100px',
-      render: renderActions
+      id: 'actions',
+      header: t('common:actions'),
+      cell: ({ row }) => renderActions(row.original),
+      meta: { width: '100px' }
     }
   ];
 
   return (
     <div className="StoragePlansTab">
       <SortingSelector size="large" sorting={sorting} options={sortingOptions} onChange={handleSortingChange} />
-      <Table
-        rowKey="_id"
+      <DataTable
+        getRowId={storagePlan => storagePlan._id}
         columns={columns}
-        dataSource={displayedStoragePlans}
-        bordered
-        pagination={false}
-        loading={{ size: 'large', spinning: isLoading, delay: 500 }}
+        data={displayedStoragePlans}
+        loading={isLoading}
+        loadingDelay={500}
       />
       <Button
         className="StoragePlansTab-newStoragePlanButton rounded-full"

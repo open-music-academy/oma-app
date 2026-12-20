@@ -1,4 +1,4 @@
-import { Table } from 'antd';
+import { DataTable } from '../data-table.tsx';
 import { Tabs } from '../tabs.tsx';
 import routes from '../../utils/routes.js';
 import TagsExpander from '../tags-expander.jsx';
@@ -83,13 +83,13 @@ function RecentContributions() {
     setTab(newTab);
   };
 
-  const handleTableChange = ({ current, pageSize }) => {
-    setPagination({ page: current, pageSize });
+  const handlePageChange = (page, pageSize) => {
+    setPagination({ page, pageSize });
   };
 
   const renderDocumentType = () => <ResourceTypeCell searchResourceType={SEARCH_RESOURCE_TYPE.document} />;
 
-  const renderDocumentTitle = (_title, docRow) => (
+  const renderDocumentTitle = docRow => (
     <ResourceTitleCell
       title={docRow.title}
       shortDescription={docRow.shortDescription}
@@ -101,13 +101,13 @@ function RecentContributions() {
     />
   );
 
-  const renderDocumentBadges = (_, docRow) => <DocumentBadgesCell publicContext={docRow.publicContext} />;
+  const renderDocumentBadges = docRow => <DocumentBadgesCell publicContext={docRow.publicContext} />;
 
-  const renderMediaLibraryItemType = (_, mediaLibraryItemRow) => (
+  const renderMediaLibraryItemType = mediaLibraryItemRow => (
     <ResourceTypeCell searchResourceType={mediaLibraryItemRow.resourceType} />
   );
 
-  const renderMediaLibraryItemName = (_, mediaLibraryItemRow) => {
+  const renderMediaLibraryItemName = mediaLibraryItemRow => {
     return (
       <ResourceTitleCell
         title={mediaLibraryItemRow.name}
@@ -123,66 +123,37 @@ function RecentContributions() {
 
   const renderTagsOrLicenses = tagsOrLicenses => <TagsExpander tags={tagsOrLicenses} />;
 
+  const typeColumn = renderType => ({
+    id: 'type',
+    header: t('common:type'),
+    cell: ({ row }) => renderType(row.original),
+    meta: { width: '60px' }
+  });
+
+  const tagsOrLicensesColumn = (key, headerKey, meta) => ({
+    id: key,
+    header: t(headerKey),
+    cell: ({ row }) => renderTagsOrLicenses(row.original[key]),
+    meta
+  });
+
   const documentTableColumns = [
+    typeColumn(renderDocumentType),
+    { id: 'title', header: t('common:title'), cell: ({ row }) => renderDocumentTitle(row.original) },
+    tagsOrLicensesColumn('tags', 'common:tags', { minScreen: 'lg', width: '300px' }),
     {
-      title: t('common:type'),
-      key: 'type',
-      render: renderDocumentType,
-      width: '60px'
-    },
-    {
-      title: t('common:title'),
-      dataIndex: 'title',
-      key: 'title',
-      render: renderDocumentTitle
-    },
-    {
-      title: t('common:tags'),
-      dataIndex: 'tags',
-      key: 'tags',
-      render: renderTagsOrLicenses,
-      responsive: ['lg'],
-      width: '300px'
-    },
-    {
-      title: t('common:badges'),
-      dataIndex: 'badges',
-      key: 'badges',
-      render: renderDocumentBadges,
-      responsive: ['md'],
-      width: '150px'
+      id: 'badges',
+      header: t('common:badges'),
+      cell: ({ row }) => renderDocumentBadges(row.original),
+      meta: { minScreen: 'md', width: '150px' }
     }
   ];
 
   const mediaLibraryItemsTableColumns = [
-    {
-      title: t('common:type'),
-      key: 'type',
-      render: renderMediaLibraryItemType,
-      width: '60px'
-    },
-    {
-      title: t('common:name'),
-      dataIndex: 'name',
-      key: 'name',
-      render: renderMediaLibraryItemName
-    },
-    {
-      title: t('common:tags'),
-      dataIndex: 'tags',
-      key: 'tags',
-      render: renderTagsOrLicenses,
-      responsive: ['lg'],
-      width: '300px'
-    },
-    {
-      title: t('common:licenses'),
-      dataIndex: 'licenses',
-      key: 'licenses',
-      render: renderTagsOrLicenses,
-      responsive: ['md'],
-      width: '150px'
-    }
+    typeColumn(renderMediaLibraryItemType),
+    { id: 'name', header: t('common:name'), cell: ({ row }) => renderMediaLibraryItemName(row.original) },
+    tagsOrLicensesColumn('tags', 'common:tags', { minScreen: 'lg', width: '300px' }),
+    tagsOrLicensesColumn('licenses', 'common:licenses', { minScreen: 'md', width: '150px' })
   ];
 
   const tabsItems = [
@@ -192,19 +163,18 @@ function RecentContributions() {
       label: t('documentsTabTitle'),
       children: (
         <div className="Tabs-tabPane">
-          <Table
-            rowKey="_id"
-            dataSource={[...documents]}
+          <DataTable
+            getRowId={row => row._id}
+            data={documents}
             columns={documentTableColumns}
             className="u-table-with-pagination"
             pagination={{
-              current: pagination.page,
+              page: pagination.page,
               pageSize: pagination.pageSize,
               total: documentsTotalCount,
-              showSizeChanger: true
+              onChange: handlePageChange
             }}
             loading={fetchingData}
-            onChange={handleTableChange}
           />
         </div>
       )
@@ -215,19 +185,18 @@ function RecentContributions() {
       label: t('mediaLibraryTabTitle'),
       children: (
         <div className="Tabs-tabPane">
-          <Table
-            rowKey="_id"
-            dataSource={[...mediaLibraryItems]}
+          <DataTable
+            getRowId={row => row._id}
+            data={mediaLibraryItems}
             columns={mediaLibraryItemsTableColumns}
             className="u-table-with-pagination"
             pagination={{
-              current: pagination.page,
+              page: pagination.page,
               pageSize: pagination.pageSize,
               total: mediaLibraryItemsTotalCount,
-              showSizeChanger: true
+              onChange: handlePageChange
             }}
             loading={fetchingData}
-            onChange={handleTableChange}
           />
         </div>
       )

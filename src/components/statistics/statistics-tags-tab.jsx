@@ -3,7 +3,7 @@ import { TAB } from './constants.js';
 import routes from '../../utils/routes.js';
 import FilterInput from '../filter-input.jsx';
 import { useTranslation } from 'react-i18next';
-import { Table } from 'antd';
+import { DataTable } from '../data-table.tsx';
 import { Tag } from '../tag.tsx';
 import { Select } from '../select.tsx';
 import { Spin } from '../spin.tsx';
@@ -94,7 +94,7 @@ function StatisticsTagsTab() {
     filteringConfiguration
   );
   const { sorting, handleSortingSelectorChange, sortItems } = useSorting(initialQuery, sortingConfiguration);
-  const { paging, handleAntdTableChange, adjustPagingToItems } = usePaging(initialQuery);
+  const { paging, handlePageChange, adjustPagingToItems } = usePaging(initialQuery);
 
   const [totals, setTotals] = useState({});
   const [allItems, setAllItems] = useState([]);
@@ -255,50 +255,23 @@ function StatisticsTagsTab() {
     );
   };
 
+  const renderCountColumn = (key, columnHeaderKey, totalKey) => ({
+    id: key,
+    accessorKey: key,
+    header: () => renderColumnTitleWithCountSubtitle({ title: t(columnHeaderKey), count: totals?.[totalKey] }),
+    meta: { align: 'center', width: '140px' }
+  });
+
   const tableColumns = [
+    { id: 'tag', accessorKey: 'tag', header: t('tag') },
+    renderCountColumn('totalCount', 'frequencyHeaderTotal', 'totalCount'),
     {
-      title: t('tag'),
-      dataIndex: 'tag',
-      key: 'tag'
-    },
-    {
-      title: () =>
-        renderColumnTitleWithCountSubtitle({
-          title: t('frequencyHeaderTotal'),
-          count: totals?.totalCount
-        }),
-      dataIndex: 'totalCount',
-      key: 'totalCount',
-      align: 'center',
-      width: '140px'
-    },
-    {
-      title: t('frequencyHeaderBySource'),
-      responsive: ['sm'],
-      align: 'center',
-      children: [
-        {
-          title: () =>
-            renderColumnTitleWithCountSubtitle({
-              title: t('frequencyHeaderDocuments'),
-              count: totals?.documentCount
-            }),
-          dataIndex: 'documentCount',
-          key: 'documentCount',
-          align: 'center',
-          width: '140px'
-        },
-        {
-          title: () =>
-            renderColumnTitleWithCountSubtitle({
-              title: t('frequencyHeaderMediaLibraryItems'),
-              count: totals?.mediaLibraryItemCount
-            }),
-          dataIndex: 'mediaLibraryItemCount',
-          key: 'mediaLibraryItemCount',
-          align: 'center',
-          width: '140px'
-        }
+      id: 'bySource',
+      header: t('frequencyHeaderBySource'),
+      meta: { minScreen: 'sm' },
+      columns: [
+        renderCountColumn('documentCount', 'frequencyHeaderDocuments', 'documentCount'),
+        renderCountColumn('mediaLibraryItemCount', 'frequencyHeaderMediaLibraryItems', 'mediaLibraryItemCount')
       ]
     }
   ];
@@ -329,15 +302,14 @@ function StatisticsTagsTab() {
           />
         </div>
       </div>
-      <Table
-        rowKey="tag"
+      <DataTable
+        getRowId={item => item.tag}
         columns={tableColumns}
         loading={isFetchingItems}
-        dataSource={displayedItems}
+        data={displayedItems}
         className="u-table-with-pagination"
-        pagination={paging.antdTablePagination}
-        expandable={{ expandedRowRender: renderExpandedRow }}
-        onChange={handleAntdTableChange}
+        pagination={{ page: paging.values.page, pageSize: paging.values.pageSize, onChange: handlePageChange }}
+        renderExpandedRow={renderExpandedRow}
       />
     </div>
   );

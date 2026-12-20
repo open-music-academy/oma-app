@@ -1,6 +1,6 @@
 import by from 'thenby';
 import { TAB } from './constants.js';
-import { Table } from 'antd';
+import { DataTable } from '../data-table.tsx';
 import { Button } from '../ui/button.tsx';
 import routes from '../../utils/routes.js';
 import FilterInput from '../filter-input.jsx';
@@ -231,8 +231,8 @@ function ContentManagementDocumentsTab() {
     setDisplayedRows(sortedRows);
   }, [allRows, filter, sorting, tableSorters]);
 
-  const handleTableChange = ({ current, pageSize }) => {
-    setPagination({ page: current, pageSize });
+  const handlePageChange = (page, pageSize) => {
+    setPagination({ page, pageSize });
   };
 
   const handleSortingChange = ({ value, direction }) => {
@@ -303,7 +303,7 @@ function ContentManagementDocumentsTab() {
     setDocumentMetadataModalState(prev => ({ ...prev, isOpen: false }));
   };
 
-  const renderDocumentTitle = (_, row) => {
+  const renderDocumentTitle = row => {
     return (
       <ResourceTitleCell
         title={row.title}
@@ -318,9 +318,9 @@ function ContentManagementDocumentsTab() {
     );
   };
 
-  const renderCellTags = (_, row) => <TagsExpander tags={row.tags} />;
+  const renderCellTags = row => <TagsExpander tags={row.tags} />;
 
-  const renderDocumentActions = (_actions, row) => {
+  const renderDocumentActions = row => {
     return (
       <div>
         <ActionButtonGroup>
@@ -341,38 +341,29 @@ function ContentManagementDocumentsTab() {
     );
   };
 
-  const renderDocumentBadges = (_, row) => {
+  const renderDocumentBadges = row => {
     return <DocumentBadgesCell publicContext={row} />;
   };
 
   const columns = [
+    { id: 'title', header: t('common:title'), cell: ({ row }) => renderDocumentTitle(row.original) },
     {
-      title: t('common:title'),
-      dataIndex: 'title',
-      key: 'title',
-      render: renderDocumentTitle
+      id: 'tags',
+      header: t('common:tags'),
+      cell: ({ row }) => renderCellTags(row.original),
+      meta: { minScreen: 'lg', width: '300px' }
     },
     {
-      title: t('common:tags'),
-      key: 'tags',
-      render: renderCellTags,
-      responsive: ['lg'],
-      width: '300px'
+      id: 'badges',
+      header: t('common:badges'),
+      cell: ({ row }) => renderDocumentBadges(row.original),
+      meta: { minScreen: 'md', width: '150px' }
     },
     {
-      title: t('common:badges'),
-      dataIndex: 'badges',
-      key: 'badges',
-      render: renderDocumentBadges,
-      responsive: ['md'],
-      width: '150px'
-    },
-    {
-      title: t('common:actions'),
-      dataIndex: 'actions',
-      key: 'actions',
-      render: renderDocumentActions,
-      width: '100px'
+      id: 'actions',
+      header: t('common:actions'),
+      cell: ({ row }) => renderDocumentActions(row.original),
+      meta: { width: '100px' }
     }
   ];
 
@@ -389,17 +380,13 @@ function ContentManagementDocumentsTab() {
         <SortingSelector size="large" sorting={sorting} options={sortingOptions} onChange={handleSortingChange} />
         <Button onClick={handleCreateDocumentClick}>{t('common:create')}</Button>
       </div>
-      <Table
-        dataSource={[...displayedRows]}
+      <DataTable
+        data={displayedRows}
+        getRowId={row => row.key}
         columns={columns}
         className="u-table-with-pagination"
-        pagination={{
-          current: pagination.page,
-          pageSize: pagination.pageSize,
-          showSizeChanger: true
-        }}
+        pagination={{ page: pagination.page, pageSize: pagination.pageSize, onChange: handlePageChange }}
         loading={fetchingData}
-        onChange={handleTableChange}
       />
       <DocumentMetadataModal
         {...documentMetadataModalState}

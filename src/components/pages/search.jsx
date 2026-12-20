@@ -14,7 +14,7 @@ import CloseIcon from '../icons/general/close-icon.jsx';
 import ResourceTypeCell from '../resource-type-cell.jsx';
 import ResourceInfoCell from '../resource-info-cell.jsx';
 import { handleApiError } from '../../ui/error-helper.js';
-import { Table } from 'antd';
+import { DataTable } from '../data-table.tsx';
 import { Collapse } from '../collapse.tsx';
 import { Empty } from '../empty.tsx';
 import { Tag } from '../tag.tsx';
@@ -193,12 +193,12 @@ function Search() {
   const handleDeselectTag = tag => setSelectedTags(ensureIsExcluded(selectedTags, tag));
   const handleDeselectTagsClick = () => setSelectedTags([]);
   const handleSortingChange = ({ value, direction }) => setSorting({ value, direction });
-  const handleResultTableChange = ({ current, pageSize }) => setPagination({ page: current, pageSize });
+  const handlePageChange = (page, pageSize) => setPagination({ page, pageSize });
   const handleSearcheResourceTypeChange = event => setSearchResourceType(event.target.value);
 
-  const renderType = (_, row) => <ResourceTypeCell searchResourceType={row.searchResourceType} />;
+  const renderType = row => <ResourceTypeCell searchResourceType={row.searchResourceType} />;
 
-  const renderTitle = (_, row) => {
+  const renderTitle = row => {
     const subtext = [
       `${t('created')}: ${formatDate(row.createdOn)}`,
       `${t('lastUpdate')}: ${formatDate(row.updatedOn)}`
@@ -221,7 +221,7 @@ function Search() {
     );
   };
 
-  const renderCellTags = (_, row) => <TagsExpander tags={row.tags} />;
+  const renderCellTags = row => <TagsExpander tags={row.tags} />;
 
   const renderSelectedTags = () =>
     selectedTags.map(tag => (
@@ -244,23 +244,13 @@ function Search() {
   );
 
   const columns = [
+    { id: 'type', header: t('common:type'), cell: ({ row }) => renderType(row.original), meta: { width: '60px' } },
+    { id: 'title', header: t('common:title'), cell: ({ row }) => renderTitle(row.original) },
     {
-      title: t('common:type'),
-      key: 'type',
-      render: renderType,
-      width: '60px'
-    },
-    {
-      title: t('common:title'),
-      key: 'title',
-      render: renderTitle
-    },
-    {
-      title: t('common:tags'),
-      key: 'tags',
-      render: renderCellTags,
-      responsive: ['md'],
-      width: '35%'
+      id: 'tags',
+      header: t('common:tags'),
+      cell: ({ row }) => renderCellTags(row.original),
+      meta: { minScreen: 'md', width: '35%' }
     }
   ];
 
@@ -325,21 +315,20 @@ function Search() {
           />
         </div>
 
-        <Table
+        <DataTable
           key={searchText}
           columns={columns}
+          getRowId={row => row.key}
           loading={isSearching}
-          dataSource={[...displayedRows]}
-          locale={{ emptyText: renderEmptyState() }}
-          rowClassName={() => 'SearchPage-tableRow'}
-          className="SearchPage-table u-table-with-pagination"
+          data={displayedRows}
+          emptyText={renderEmptyState()}
+          className="u-table-with-pagination"
           pagination={{
-            current: pagination.page,
+            page: pagination.page,
             pageSize: pagination.pageSize,
-            showSizeChanger: true,
+            onChange: handlePageChange,
             showTotal: count => t('totalItems', { count })
           }}
-          onChange={handleResultTableChange}
         />
       </div>
     </PageTemplate>

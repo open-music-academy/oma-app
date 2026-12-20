@@ -1,0 +1,37 @@
+dataTable:
+  noData:
+    en: No data
+    de: Keine Daten
+  rowsPerPage:
+    en: Rows per page
+    de: Zeilen pro Seite
+  pageOfPages:
+    en: Page {page} of {pageCount}
+    de: Seite {page} von {pageCount}
+  selectedRows:
+    en: '{selectedCount} of {rowCount} selected'
+    de: '{selectedCount} von {rowCount} ausgewählt'
+  firstPage:
+    en: First page
+    de: Erste Seite
+  previousPage:
+    en: Previous page
+    de: Vorherige Seite
+  nextPage:
+    en: Next page
+    de: Nächste Seite
+  lastPage:
+    en: Last page
+    de: Letzte Seite
+  selectAllRows:
+    en: Select all rows on this page
+    de: Alle Zeilen dieser Seite auswählen
+  selectRow:
+    en: Select row
+    de: Zeile auswählen
+  expandRow:
+    en: Expand row
+    de: Zeile aufklappen
+  collapseRow:
+    en: Collapse row
+    de: Zeile zuklappen

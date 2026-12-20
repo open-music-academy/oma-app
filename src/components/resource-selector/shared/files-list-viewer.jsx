@@ -1,8 +1,7 @@
-import by from 'thenby';
 import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { Table } from 'antd';
+import { DataTable } from '../../data-table.tsx';
 import { Tooltip } from '../../tooltip.tsx';
 import prettyBytes from 'pretty-bytes';
 import { useTranslation } from 'react-i18next';
@@ -14,7 +13,7 @@ import { commonMediaFileShape } from '../../../ui/default-prop-types.js';
 import { getResourceIconByUrl, getResourceType } from '../../../utils/resource-utils.js';
 import { noop } from '../../../utils/noop.ts';
 
-const HEADER_ROW_HEIGHT_IN_PX = 47;
+const INITIAL_SORTING = [{ id: 'name', desc: false }];
 
 function FilesListViewer({
   files,
@@ -49,7 +48,8 @@ function FilesListViewer({
     onDeleteFileClick(getFile(row));
   };
 
-  const renderName = (name, row) => {
+  const renderName = row => {
+    const { name } = row;
     if (row.key === 'navigateToParent') {
       return null;
     }
@@ -65,7 +65,7 @@ function FilesListViewer({
     );
   };
 
-  const renderActions = (_actions, row) => {
+  const renderActions = row => {
     const classes = classNames('FilesListViewer-actions', { 'are-visible': selectedFileUrl === row.key });
 
     return (
@@ -98,41 +98,40 @@ function FilesListViewer({
 
   const columns = [
     {
-      title: () => t('common:name'),
-      dataIndex: 'name',
-      render: renderName,
-      sorter: by('name', { ignoreCase: true }),
-      defaultSortOrder: 'ascend'
+      id: 'name',
+      header: () => t('common:name'),
+      accessorKey: 'name',
+      sortFn: 'text',
+      cell: ({ row }) => renderName(row.original)
     },
     {
-      title: () => t('common:type'),
-      dataIndex: 'typeTranslated',
-      width: 100,
-      responsive: ['lg'],
-      sorter: by('typeTranslated', { ignoreCase: true })
+      id: 'typeTranslated',
+      header: () => t('common:type'),
+      accessorKey: 'typeTranslated',
+      sortFn: 'text',
+      meta: { width: 100, minScreen: 'lg' }
     },
     {
-      title: () => t('common:size'),
-      dataIndex: 'sizeFormatted',
-      align: 'right',
-      width: 100,
-      responsive: ['md'],
-      sorter: by('size')
+      id: 'size',
+      header: () => t('common:size'),
+      accessorFn: row => row.size,
+      sortFn: 'basic',
+      cell: ({ row }) => row.original.sizeFormatted,
+      meta: { align: 'right', width: 100, minScreen: 'md' }
     },
     {
-      title: () => t('common:date'),
-      dataIndex: 'createdOnFormatted',
-      align: 'right',
-      width: 170,
-      responsive: ['lg'],
-      sorter: by('createdOn')
+      id: 'createdOn',
+      header: () => t('common:date'),
+      accessorFn: row => row.createdOn,
+      sortFn: 'basic',
+      cell: ({ row }) => row.original.createdOnFormatted,
+      meta: { align: 'right', width: 170, minScreen: 'lg' }
     },
     {
-      title: () => t('common:actions'),
-      dataIndex: 'actions',
-      render: renderActions,
-      width: 100,
-      align: 'right'
+      id: 'actions',
+      header: () => t('common:actions'),
+      cell: ({ row }) => renderActions(row.original),
+      meta: { align: 'right', width: 100 }
     }
   ];
 
@@ -151,26 +150,19 @@ function FilesListViewer({
   return (
     <div className="FilesListViewer">
       <DimensionsProvider>
-        {({ containerHeight }) => {
-          const scrollY = containerHeight - HEADER_ROW_HEIGHT_IN_PX;
-          return (
-            <Table
-              style={{ width: '100%' }}
-              bordered={false}
-              pagination={false}
-              showSorterTooltip={false}
-              size="middle"
-              columns={columns}
-              dataSource={rows}
-              rowClassName={getRowClassName}
-              onRow={row => ({
-                onClick: () => handleRowClick(row),
-                onDoubleClick: () => handleRowDoubleClick(row)
-              })}
-              scroll={{ y: scrollY }}
-            />
-          );
-        }}
+        {({ containerHeight }) => (
+          <DataTable
+            columns={columns}
+            data={rows}
+            getRowId={row => row.key}
+            initialSorting={INITIAL_SORTING}
+            rowClassName={getRowClassName}
+            onRowClick={handleRowClick}
+            onRowDoubleClick={handleRowDoubleClick}
+            maxHeight={containerHeight || undefined}
+            fixedLayout
+          />
+        )}
       </DimensionsProvider>
     </div>
   );

@@ -10,7 +10,8 @@ import SortingSelector from '../sorting-selector.jsx';
 import { objectsToCsv } from '../../utils/csv-utils.js';
 import HttpClient from '../../api-clients/http-client.ts';
 import { SORTING_DIRECTION } from '../../domain/constants.js';
-import { Table, DatePicker } from 'antd';
+import { DatePicker } from 'antd';
+import { DataTable } from '../data-table.tsx';
 import { Tag } from '../tag.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
@@ -110,7 +111,7 @@ function StatisticsSearchRequestsTab() {
     filterItems
   } = useFiltering(initialQuery, filteringConfiguration);
   const { sorting, handleSortingSelectorChange, sortItems } = useSorting(initialQuery, sortingConfiguration);
-  const { paging, handleAntdTableChange, adjustPagingToItems } = usePaging(initialQuery);
+  const { paging, handlePageChange, adjustPagingToItems } = usePaging(initialQuery);
 
   const [totals, setTotals] = useState({});
   const [allItems, setAllItems] = useState([]);
@@ -230,61 +231,29 @@ function StatisticsSearchRequestsTab() {
     );
   };
 
+  const renderCountColumn = (key, columnHeaderKey) => ({
+    id: key,
+    header: () => renderColumnTitleWithCountSubtitle({ title: t(columnHeaderKey), count: totals?.[key] }),
+    cell: ({ row }) => formatNumber(row.original[key]),
+    meta: { align: 'center', width: '140px' }
+  });
+
   const tableColumns = [
+    { id: 'query', header: t('query'), cell: ({ row }) => renderQuery(row.original.query) },
     {
-      title: t('query'),
-      dataIndex: 'query',
-      key: 'query',
-      render: renderQuery
+      id: 'registeredOn',
+      header: t('registeredOn'),
+      cell: ({ row }) => formatDate(row.original.registeredOn),
+      meta: { width: '180px' }
     },
+    renderCountColumn('totalMatchCount', 'totalMatchCountColumnHeader'),
     {
-      title: t('registeredOn'),
-      dataIndex: 'registeredOn',
-      key: 'registeredOn',
-      render: registeredOn => formatDate(registeredOn),
-      width: '180px'
-    },
-    {
-      title: () =>
-        renderColumnTitleWithCountSubtitle({
-          title: t('totalMatchCountColumnHeader'),
-          count: totals?.totalMatchCount
-        }),
-      dataIndex: 'totalMatchCount',
-      key: 'totalMatchCount',
-      render: totalMatchCount => formatNumber(totalMatchCount),
-      align: 'center',
-      width: '140px'
-    },
-    {
-      title: t('categorizedMatchCountColumnHeader'),
-      responsive: ['sm'],
-      align: 'center',
-      children: [
-        {
-          title: () =>
-            renderColumnTitleWithCountSubtitle({
-              title: t('documentMatchCountColumnHeader'),
-              count: totals?.documentMatchCount
-            }),
-          dataIndex: 'documentMatchCount',
-          key: 'documentMatchCount',
-          render: documentMatchCount => formatNumber(documentMatchCount),
-          align: 'center',
-          width: '140px'
-        },
-        {
-          title: () =>
-            renderColumnTitleWithCountSubtitle({
-              title: t('mediaLibraryItemMatchCountColumnHeader'),
-              count: totals?.mediaLibraryItemMatchCount
-            }),
-          dataIndex: 'mediaLibraryItemMatchCount',
-          key: 'mediaLibraryItemMatchCount',
-          render: mediaLibraryItemMatchCount => formatNumber(mediaLibraryItemMatchCount),
-          align: 'center',
-          width: '140px'
-        }
+      id: 'categorizedMatchCount',
+      header: t('categorizedMatchCountColumnHeader'),
+      meta: { minScreen: 'sm' },
+      columns: [
+        renderCountColumn('documentMatchCount', 'documentMatchCountColumnHeader'),
+        renderCountColumn('mediaLibraryItemMatchCount', 'mediaLibraryItemMatchCountColumnHeader')
       ]
     }
   ];
@@ -326,15 +295,14 @@ function StatisticsSearchRequestsTab() {
           </Button>
         </Tooltip>
       </div>
-      <Table
-        rowKey="_id"
+      <DataTable
+        getRowId={item => item._id}
         columns={tableColumns}
         loading={isFetchingItems}
-        dataSource={displayedItems}
+        data={displayedItems}
         className="u-table-with-pagination"
-        pagination={paging.antdTablePagination}
-        expandable={{ expandedRowRender: renderExpandedRow }}
-        onChange={handleAntdTableChange}
+        pagination={{ page: paging.values.page, pageSize: paging.values.pageSize, onChange: handlePageChange }}
+        renderExpandedRow={renderExpandedRow}
       />
     </div>
   );

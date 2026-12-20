@@ -37,6 +37,8 @@ import {
   IconChevronLeft,
   IconChevronLeftPipe,
   IconChevronRight,
+  IconChevronsLeft,
+  IconChevronsRight,
   IconChevronUp,
   IconCircle,
   IconCircleCheck,
@@ -232,6 +234,8 @@ export const TableImportIcon = createIconFromTablerIconComponent(IconTableImport
 export const EnterFullscreenIcon = createIconFromTablerIconComponent(IconMaximize);
 export const ArrowsDownUpIcon = createIconFromTablerIconComponent(IconArrowsDownUp);
 export const ChevronRightIcon = createIconFromTablerIconComponent(IconChevronRight);
+export const ChevronsLeftIcon = createIconFromTablerIconComponent(IconChevronsLeft);
+export const ChevronsRightIcon = createIconFromTablerIconComponent(IconChevronsRight);
 export const MediaLibraryIcon = createIconFromTablerIconComponent(IconBuildingBank);
 export const ExternalLinkIcon = createIconFromTablerIconComponent(IconExternalLink);
 export const CircleFilledIcon = createIconFromTablerIconComponent(IconCircleFilled);

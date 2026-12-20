@@ -17,7 +17,8 @@ import MediaUsageSelect from '../media-usage-select.jsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
 import { handleApiError } from '../../ui/error-helper.js';
 import { InfoIcon, RestoreIcon } from '../icons/icons.tsx';
-import { Table, DatePicker } from 'antd';
+import { DatePicker } from 'antd';
+import { DataTable } from '../data-table.tsx';
 import { toast } from 'sonner';
 import { Button } from '../ui/button.tsx';
 import PreviewIcon from '../icons/general/preview-icon.jsx';
@@ -242,7 +243,7 @@ function ContentManagementMediaItemsTab({ tab }) {
     filterItems
   } = useFiltering(initialQuery, filteringConfiguration);
   const { sorting, handleSortingSelectorChange, sortItems } = useSorting(initialQuery, sortingConfiguration);
-  const { paging, handleAntdTableChange, adjustPagingToItems } = usePaging(initialQuery);
+  const { paging, handlePageChange, adjustPagingToItems } = usePaging(initialQuery);
 
   const fetchItems = useCallback(async () => {
     try {
@@ -435,7 +436,7 @@ function ContentManagementMediaItemsTab({ tab }) {
     return dayjsValue.isAfter(new Date());
   };
 
-  const renderItem = (_, item) => {
+  const renderItem = item => {
     return (
       <div>
         <div className="ContentManagementMediaItemsTab-iconAndName">
@@ -476,9 +477,9 @@ function ContentManagementMediaItemsTab({ tab }) {
     );
   };
 
-  const renderUsage = (_, item) => <div>{item.usage}</div>;
+  const renderUsage = item => <div>{item.usage}</div>;
 
-  const renderActions = (_, item) => {
+  const renderActions = item => {
     return (
       <div>
         <ActionButtonGroup>
@@ -532,23 +533,18 @@ function ContentManagementMediaItemsTab({ tab }) {
   };
 
   const columns = [
+    { id: 'item', header: t('itemColumnHeader'), cell: ({ row }) => renderItem(row.original) },
     {
-      title: t('itemColumnHeader'),
-      key: 'item',
-      render: renderItem
+      id: 'usage',
+      header: t('common:usage'),
+      cell: ({ row }) => renderUsage(row.original),
+      meta: { minScreen: 'md', width: '96px' }
     },
     {
-      title: t('common:usage'),
-      key: 'usage',
-      render: renderUsage,
-      responsive: ['md'],
-      width: '96px'
-    },
-    {
-      title: t('common:actions'),
-      key: 'actions',
-      render: renderActions,
-      width: '148px'
+      id: 'actions',
+      header: t('common:actions'),
+      cell: ({ row }) => renderActions(row.original),
+      meta: { width: '148px' }
     }
   ];
 
@@ -709,19 +705,14 @@ function ContentManagementMediaItemsTab({ tab }) {
           )}
         </div>
       </div>
-      <Table
-        size="small"
+      <DataTable
         columns={columns}
-        rowSelection={{
-          preserveSelectedRowKeys: false,
-          selectedRowKeys: selectedItemKeys,
-          onChange: handleSelectedRowKeysChange
-        }}
+        getRowId={item => item.key}
+        rowSelection={{ selectedRowIds: selectedItemKeys, onChange: handleSelectedRowKeysChange }}
         loading={isFetchingItems}
-        dataSource={displayedItems}
-        pagination={paging.antdTablePagination}
+        data={displayedItems}
+        pagination={{ page: paging.values.page, pageSize: paging.values.pageSize, onChange: handlePageChange }}
         className="ContentManagementMediaItemsTab-table u-table-with-pagination"
-        onChange={handleAntdTableChange}
       />
       <MediaLibaryItemsModal
         {...mediaLibraryItemsModalState}

@@ -10,7 +10,8 @@ import { useService } from '../container-context.js';
 import { objectsToCsv } from '../../utils/csv-utils.js';
 import DaysOfWeekSelect from '../days-of-week-select.jsx';
 import HttpClient from '../../api-clients/http-client.ts';
-import { Table, DatePicker } from 'antd';
+import { DatePicker } from 'antd';
+import { DataTable } from '../data-table.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import MultiSortingSelector from '../multi-sorting-selector.jsx';
@@ -101,7 +102,7 @@ function StatisticsDocumentRequestsTab() {
     filterItems
   } = useFiltering(initialQuery, filteringConfiguration);
   const { sorting, handleMultiSortingSelectorChange, sortItems } = useSorting(initialQuery, sortingConfiguration);
-  const { paging, handleAntdTableChange, adjustPagingToItems } = usePaging(initialQuery);
+  const { paging, handlePageChange, adjustPagingToItems } = usePaging(initialQuery);
 
   const [totals, setTotals] = useState({});
   const [allItems, setAllItems] = useState([]);
@@ -215,7 +216,7 @@ function StatisticsDocumentRequestsTab() {
     );
   };
 
-  const renderDocument = (_, item) => {
+  const renderDocument = item => {
     const documentUrl = routes.getDocUrl({ id: item.documentId, slug: item.documentSlug });
     return (
       <a href={documentUrl} className="StatisticsDocumentRequestsTab-documentTitleCell">
@@ -224,77 +225,36 @@ function StatisticsDocumentRequestsTab() {
     );
   };
 
+  const renderCountColumn = (key, columnHeaderKey, minScreen) => ({
+    id: key,
+    header: () => renderColumnTitleWithCountSubtitle({ title: t(columnHeaderKey), count: totals?.[key] }),
+    cell: ({ row }) => formatNumber(row.original[key]),
+    meta: { align: 'center', width: '100px', minScreen }
+  });
+
   const tableColumns = [
     {
-      title: t('common:document'),
-      key: 'document',
-      render: renderDocument
+      id: 'document',
+      header: t('common:document'),
+      cell: ({ row }) => renderDocument(row.original)
     },
+    renderCountColumn('totalCount', 'totalCountColumnHeader'),
     {
-      title: () =>
-        renderColumnTitleWithCountSubtitle({
-          title: t('totalCountColumnHeader'),
-          count: totals?.totalCount
-        }),
-      key: 'totalCount',
-      render: (_, item) => formatNumber(item.totalCount),
-      align: 'center',
-      width: '100px'
-    },
-    {
-      title: t('requestColumnHeader'),
-      responsive: ['sm'],
-      children: [
-        {
-          title: () =>
-            renderColumnTitleWithCountSubtitle({
-              title: t('readCountColumnHeader'),
-              count: totals?.readCount
-            }),
-          key: 'readCount',
-          render: (_, item) => formatNumber(item.readCount),
-          align: 'center',
-          width: '100px'
-        },
-        {
-          title: () =>
-            renderColumnTitleWithCountSubtitle({
-              title: t('writeCountColumnHeader'),
-              count: totals?.writeCount
-            }),
-          key: 'writeCount',
-          render: (_, item) => formatNumber(item.writeCount),
-          align: 'center',
-          width: '100px'
-        }
+      id: 'requests',
+      header: t('requestColumnHeader'),
+      meta: { minScreen: 'sm' },
+      columns: [
+        renderCountColumn('readCount', 'readCountColumnHeader'),
+        renderCountColumn('writeCount', 'writeCountColumnHeader')
       ]
     },
     {
-      title: t('userColumnHeader'),
-      responsive: ['md'],
-      children: [
-        {
-          title: () =>
-            renderColumnTitleWithCountSubtitle({
-              title: t('anonymousCountColumnHeader'),
-              count: totals?.anonymousCount
-            }),
-          key: 'anonymousCount',
-          render: (_, item) => formatNumber(item.anonymousCount),
-          align: 'center',
-          width: '100px'
-        },
-        {
-          title: () =>
-            renderColumnTitleWithCountSubtitle({
-              title: t('loggedInCountColumnHeader'),
-              count: totals?.loggedInCount
-            }),
-          key: 'loggedInCount',
-          render: (_, item) => formatNumber(item.loggedInCount),
-          align: 'center',
-          width: '100px'
-        }
+      id: 'users',
+      header: t('userColumnHeader'),
+      meta: { minScreen: 'md' },
+      columns: [
+        renderCountColumn('anonymousCount', 'anonymousCountColumnHeader'),
+        renderCountColumn('loggedInCount', 'loggedInCountColumnHeader')
       ]
     }
   ];
@@ -344,14 +304,13 @@ function StatisticsDocumentRequestsTab() {
           </Button>
         </Tooltip>
       </div>
-      <Table
-        rowKey="documentId"
+      <DataTable
+        getRowId={item => item.documentId}
         columns={tableColumns}
         loading={isFetchingItems}
-        dataSource={displayedItems}
+        data={displayedItems}
         className="u-table-with-pagination"
-        pagination={paging.antdTablePagination}
-        onChange={handleAntdTableChange}
+        pagination={{ page: paging.values.page, pageSize: paging.values.pageSize, onChange: handlePageChange }}
       />
     </div>
   );
