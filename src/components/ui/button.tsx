@@ -1,0 +1,64 @@
+import * as React from 'react';
+import { cva, type VariantProps } from 'class-variance-authority';
+import { cn } from 'cn';
+import { Slot } from 'radix-ui';
+
+// Adapted to antd's buttons (D-060): variants default = antd's primary, outline = antd's default, ghost = antd's
+// text, destructive = antd's danger; antd's heights, padding, radii, shadows, hover and disabled colors.
+const buttonVariants = cva(
+  "group/button inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md border border-transparent bg-clip-padding text-sm font-normal whitespace-nowrap transition-all outline-none select-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-primary-border disabled:cursor-not-allowed disabled:border-border disabled:bg-transparent disabled:text-disabled disabled:shadow-none aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  {
+    variants: {
+      variant: {
+        default:
+          'bg-primary text-primary-foreground shadow-[0_2px_0_var(--color-primary-outline)] not-disabled:hover:bg-primary-hover',
+        outline:
+          'border-border bg-background text-foreground shadow-[0_2px_0_rgba(0,0,0,0.02)] not-disabled:hover:border-primary-hover not-disabled:hover:text-primary-hover aria-expanded:border-primary-hover aria-expanded:text-primary-hover',
+        secondary: 'bg-item-hover text-foreground not-disabled:hover:bg-black/6 aria-expanded:bg-black/6',
+        ghost: 'text-foreground disabled:border-transparent not-disabled:hover:bg-black/6 aria-expanded:bg-black/6',
+        destructive:
+          'border-destructive bg-background text-destructive shadow-[0_2px_0_var(--color-destructive-outline)] focus-visible:outline-destructive-border not-disabled:hover:border-destructive-border-hover not-disabled:hover:text-destructive-hover',
+        link: 'text-foreground disabled:border-transparent'
+      },
+      size: {
+        default: 'h-8 px-[15px]',
+        xs: "h-6 gap-1 rounded-sm px-[7px] text-xs [&_svg:not([class*='size-'])]:size-3",
+        sm: "h-6 gap-1.5 rounded-sm px-[7px] [&_svg:not([class*='size-'])]:size-3.5",
+        lg: 'h-10 rounded-xl px-[15px] text-lg',
+        icon: 'size-8',
+        'icon-xs': "size-6 rounded-sm [&_svg:not([class*='size-'])]:size-3",
+        'icon-sm': 'size-6 rounded-sm',
+        'icon-lg': 'size-10 rounded-xl'
+      }
+    },
+    defaultVariants: {
+      variant: 'default',
+      size: 'default'
+    }
+  }
+);
+
+function Button({
+  className,
+  variant = 'default',
+  size = 'default',
+  asChild = false,
+  ...props
+}: React.ComponentProps<'button'> &
+  VariantProps<typeof buttonVariants> & {
+    asChild?: boolean;
+  }) {
+  const Comp = asChild ? Slot.Root : 'button';
+
+  return (
+    <Comp
+      data-slot="button"
+      data-variant={variant}
+      data-size={size}
+      className={cn(buttonVariants({ variant, size, className }))}
+      {...props}
+    />
+  );
+}
+
+export { Button, buttonVariants };

@@ -44,6 +44,7 @@ const pageImporters = {
   [PAGE_NAME.recentContributions]: async () => await Promise.resolve(recentContributionsPage),
   [PAGE_NAME.browserNotSupported]: async () => await Promise.resolve(browserNotSupportedPage),
   [PAGE_NAME.comparison]: async () => (await import('../components/pages/comparison.jsx')).default,
+  [PAGE_NAME.uiSample]: async () => (await import('../components/pages/ui-sample.tsx')).default,
   [PAGE_NAME.connectExternalAccount]: async () => await Promise.resolve(connectExternalAccountPage),
   [PAGE_NAME.roomMembershipConfirmation]: async () => await Promise.resolve(roomMembershipConfirmationPage)
 };

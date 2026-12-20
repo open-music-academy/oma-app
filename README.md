@@ -6,7 +6,7 @@ The application behind [openmusic.academy](https://openmusic.academy): the Open 
 
 | Folder | Content | Formerly |
 | --- | --- | --- |
-| `src/` | The application: server entry (`index.js`), client entry (`main.js`), style entry (`main.less`), server, services, stores, React components (including the OMA page templates, header and logo), plugins, translations, static files and images (`static/`), favicon sources (`favicon/`) | `educandu` and `oma-web` |
+| `src/` | The application: server entry (`index.js`), client entry (`main.js`), style entries (`main.less`, `tailwind.css`), server, services, stores, React components (including the OMA page templates, header and logo), plugins, translations, static files and images (`static/`), favicon sources (`favicon/`) | `educandu` and `oma-web` |
 | `src/plugins/<name>/` | The OMA plugins (`list`, `music-mapping`, `piano`, `charts`, `embedded-html`, `flipbook`, `mei-studio`, `gap-genius`, `orchestration-assistant`, `pitch-analyzer`, `progression-models`), next to the built-in ones | 11 plugin repositories |
 | `src/utils/abc-tools/`, `src/utils/multitrack-audio-player/` | MusicXML to ABC conversion and transposition; the multitrack audio player (Web Audio API) | npm packages `@educandu/abc-tools`, `@educandu/multitrack-audio-player` |
 | `src/vendor/` | Third-party code under its own license (`xml2abc.cjs`, LGPL) | `@educandu/abc-tools` |

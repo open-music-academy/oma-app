@@ -9,7 +9,7 @@ import escapeStringRegexp from 'escape-string-regexp';
 import LessPluginAutoprefix from 'less-plugin-autoprefix';
 import LessPluginFixedFileImport from './less-plugin-fixed-file-import.js';
 
-async function compileLess({ inputFile, outputFile, optimize }) {
+async function compileLess({ inputFile, outputFile, optimize, globalVars }) {
   const outputDir = path.dirname(outputFile);
   const sourceMapOutputFile = `${outputFile}.map`;
   const relativeSourceMapUrl = path.basename(sourceMapOutputFile);
@@ -18,6 +18,7 @@ async function compileLess({ inputFile, outputFile, optimize }) {
   const lessOutput = await Less.render(lessInput, {
     filename: inputFile,
     javascriptEnabled: true,
+    globalVars,
     plugins: [
       new LessPluginFixedFileImport(),
       lessPluginGlob,
@@ -67,7 +68,7 @@ async function compileLess({ inputFile, outputFile, optimize }) {
 }
 
 export const less = {
-  compile({ inputFile, outputFile, optimize = false }) {
-    return compileLess({ inputFile, outputFile, optimize });
+  compile({ inputFile, outputFile, optimize = false, globalVars = {} }) {
+    return compileLess({ inputFile, outputFile, optimize, globalVars });
   }
 };

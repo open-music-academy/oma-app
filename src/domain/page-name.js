@@ -12,6 +12,7 @@ export const PAGE_NAME = {
   register: 'register',
   dashboard: 'dashboard',
   comparison: 'comparison',
+  uiSample: 'ui-sample',
   statistics: 'statistics',
   userProfile: 'user-profile',
   documentInput: 'document-input',
