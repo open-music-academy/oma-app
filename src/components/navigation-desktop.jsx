@@ -8,7 +8,9 @@ import { useLocale } from './locale-context.jsx';
 import React, { useEffect, useState } from 'react';
 import { useService } from './container-context.js';
 import { useSettings } from './settings-context.js';
-import { Avatar, Badge, Dropdown, Tooltip } from 'antd';
+import { Avatar, Badge } from 'antd';
+import { Dropdown } from './dropdown.tsx';
+import { Tooltip } from './tooltip.tsx';
 import LogoutIcon from './icons/main-menu/logout-icon.jsx';
 import { useNotificationsCount } from './notification-context.jsx';
 import { getCommonNavigationMenuItems } from './navigation-utils.jsx';
@@ -51,7 +53,7 @@ function NavigationDesktop() {
     }
   }, [isLanguageMenuOpen, isMainMenuOpen, topOffset, previousTopOffset]);
 
-  const handleLanguageMenuClick = ({ key }) => {
+  const handleLanguageMenuClick = key => {
     i18n.changeLanguage(key);
     setSelectedLanguageCode(key);
     setIsLanguageMenuOpen(false);
@@ -59,10 +61,6 @@ function NavigationDesktop() {
 
   const handleLanguageMenuOpenChange = value => {
     setIsLanguageMenuOpen(value);
-  };
-
-  const handleLanguageMenuBlur = () => {
-    setIsLanguageMenuOpen(false);
   };
 
   const handleMainMenuOpenChange = value => {
@@ -113,11 +111,10 @@ function NavigationDesktop() {
 
     return (
       <Dropdown
-        trigger={['click']}
         placement="bottomRight"
-        menu={{ items, onClick: handleLanguageMenuClick }}
+        items={items}
+        onSelect={handleLanguageMenuClick}
         open={isLanguageMenuOpen}
-        onBlur={handleLanguageMenuBlur}
         onOpenChange={handleLanguageMenuOpenChange}
       >
         <div className="NavigationDesktop-menuButton">
@@ -146,12 +143,8 @@ function NavigationDesktop() {
       }
     ];
 
-    const handleMainMenuClick = ({ key }) => {
+    const handleMainMenuClick = key => {
       actionableMenuItems.find(item => item.key === key).onClick();
-      setIsMainMenuOpen(false);
-    };
-
-    const handleMainMenuBlur = () => {
       setIsMainMenuOpen(false);
     };
 
@@ -168,11 +161,10 @@ function NavigationDesktop() {
 
     return (
       <Dropdown
-        trigger={['click']}
         placement="bottomRight"
-        menu={{ items: menuItems, onClick: handleMainMenuClick }}
+        items={menuItems}
+        onSelect={handleMainMenuClick}
         open={isMainMenuOpen}
-        onBlur={handleMainMenuBlur}
         onOpenChange={handleMainMenuOpenChange}
       >
         <div className="NavigationDesktop-menuButton">

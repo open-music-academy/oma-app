@@ -1,5 +1,5 @@
 import React from 'react';
-import { Tooltip } from 'antd';
+import { Tooltip } from '../tooltip.tsx';
 import PropTypes from 'prop-types';
 import { useLocale } from '../locale-context.jsx';
 import { useService } from '../container-context.js';

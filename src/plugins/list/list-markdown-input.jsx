@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React, { useRef } from 'react';
-import { Input, Tooltip } from 'antd';
+import { Input } from 'antd';
+import { Tooltip } from '../../components/tooltip.tsx';
 import { useTranslation } from 'react-i18next';
 import Markdown from '../../components/markdown.jsx';
 import MarkdownHelp from '../../components/markdown-help.jsx';

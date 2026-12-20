@@ -1,5 +1,5 @@
 import React from 'react';
-import { Tooltip } from 'antd';
+import { Tooltip } from './tooltip.tsx';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import { InboxIcon, KeyIcon, ShieldCheckIcon, UsersGroupIcon } from './icons/icons.tsx';

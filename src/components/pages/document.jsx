@@ -54,7 +54,8 @@ import {
 import { DOCUMENT_METADATA_MODAL_MODE } from '../document-metadata-modal-utils.js';
 import { ensureKeyIsExcluded, mapObjectValues } from '../../utils/object-utils.js';
 import DocumentInputApiClient from '../../api-clients/document-input-api-client.js';
-import { Breadcrumb, message, Tooltip, FloatButton, Modal, Form } from 'antd';
+import { Breadcrumb, message, FloatButton, Modal, Form } from 'antd';
+import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import DocumentCommentApiClient from '../../api-clients/document-comment-api-client.js';
 import { ensurePluginComponentAreLoadedForSections } from '../../utils/plugin-utils.js';

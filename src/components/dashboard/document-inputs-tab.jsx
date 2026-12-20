@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Spinner from '../spinner.jsx';
 import Markdown from '../markdown.jsx';
-import { Tooltip } from 'antd';
+import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import EmptyState from '../empty-state.jsx';
 import routes from '../../utils/routes.js';

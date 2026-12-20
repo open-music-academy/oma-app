@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { Dropdown } from 'antd';
+import { Dropdown } from '../dropdown.tsx';
 import { Button } from '../ui/button.tsx';
 import { useIsIOS } from '../../ui/hooks.js';
 import { useTranslation } from 'react-i18next';
@@ -61,7 +61,7 @@ function MediaPlayerControls({
   const formatNumber = useNumberFormat();
   const { t } = useTranslation('mediaPlayerControls');
 
-  const handlePlaybackRateMenuItemClick = ({ key }) => {
+  const handlePlaybackRateMenuItemClick = key => {
     onPlaybackRateChange(Number(key));
   };
 
@@ -171,10 +171,10 @@ function MediaPlayerControls({
           {!!allowPlaybackRate && (
             <Dropdown
               placement="top"
-              trigger={['click']}
-              getPopupContainer={() => document.getElementById(componentInstanceId)}
+              getContainer={() => document.getElementById(componentInstanceId)}
               disabled={disableSecondaryControls}
-              menu={{ items: getPlaybackRateMenuItems(), onClick: handlePlaybackRateMenuItemClick }}
+              items={getPlaybackRateMenuItems()}
+              onSelect={handlePlaybackRateMenuItemClick}
             >
               <Button variant="link" disabled={disableSecondaryControls}>
                 {playbackRate === DEFAULT_MEDIA_PLAYBACK_RATE ? <PlaybackRateIcon /> : null}

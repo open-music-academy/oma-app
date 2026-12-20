@@ -2,7 +2,10 @@ import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import React, { Fragment, useState } from 'react';
 import ColorSwatches from '../../components/color-swatches.tsx';
-import { Dropdown, Popover, Radio, Tooltip } from 'antd';
+import { Radio } from 'antd';
+import { Popover } from '../../components/popover.tsx';
+import { Dropdown } from '../../components/dropdown.tsx';
+import { Tooltip } from '../../components/tooltip.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { DEFAULT_COLOR_SWATCHES, DEFAULT_COLOR_PICKER_WIDTH } from '../../domain/constants.js';
 import {
@@ -151,7 +154,7 @@ export function WhiteboardToolbar({
     setOpenMenu(openMenu === menu ? null : menu);
   };
 
-  const handleShapeMenuClick = ({ key }) => {
+  const handleShapeMenuClick = key => {
     switch (key) {
       case SHAPE_TYPE.line:
         onLineClick();
@@ -174,12 +177,12 @@ export function WhiteboardToolbar({
     setOpenMenu(null);
   };
 
-  const handleFontSizeMenuClick = ({ key }) => {
+  const handleFontSizeMenuClick = key => {
     onFontSizeChange(Number(key));
     setOpenMenu(null);
   };
 
-  const handleStrokeWidthMenuClick = ({ key }) => {
+  const handleStrokeWidthMenuClick = key => {
     onStrokeWidthChange(Number(key));
     setOpenMenu(null);
   };
@@ -206,16 +209,18 @@ export function WhiteboardToolbar({
     <div className="WhiteboardToolbar">
       <div className="WhiteboardToolbar-group">
         <RadioGroup value={mode} onChange={handleModeChange}>
-          <Tooltip title={t('selectTooltip')} placement="bottom">
-            <RadioButton value={MODE.select}>
+          <RadioButton value={MODE.select}>
+            {/* The tooltip is on the icon: antd's radio button passes on no DOM ref (until step 9) */}
+            <Tooltip title={t('selectTooltip')} placement="bottom">
               <SelectIcon />
-            </RadioButton>
-          </Tooltip>
-          <Tooltip title={t('freeDrawTooltip')} placement="bottom">
-            <RadioButton value={MODE.freeDraw}>
+            </Tooltip>
+          </RadioButton>
+          <RadioButton value={MODE.freeDraw}>
+            {/* The tooltip is on the icon: antd's radio button passes on no DOM ref (until step 9) */}
+            <Tooltip title={t('freeDrawTooltip')} placement="bottom">
               <FreeDrawIcon />
-            </RadioButton>
-          </Tooltip>
+            </Tooltip>
+          </RadioButton>
         </RadioGroup>
         <Tooltip title={t('textTooltip')} placement="bottom">
           <Button variant="outline" onClick={onTextClick} size="icon">
@@ -224,11 +229,11 @@ export function WhiteboardToolbar({
         </Tooltip>
         <Tooltip title={t('shapeTooltip')} placement="bottom">
           <Dropdown
-            trigger={['click']}
             placement="top"
             open={openMenu === MENU.shape}
             onOpenChange={() => handleMenuOpenChange(MENU.shape)}
-            menu={{ items: shapeMenuItems, onClick: handleShapeMenuClick }}
+            items={shapeMenuItems}
+            onSelect={handleShapeMenuClick}
           >
             <Button variant="outline" size="icon">
               <ShapeIcon />
@@ -257,11 +262,11 @@ export function WhiteboardToolbar({
       <div className="WhiteboardToolbar-group">
         <Tooltip title={t('fontSizeTooltip')} placement="bottom">
           <Dropdown
-            trigger={['click']}
             placement="top"
             open={openMenu === MENU.fontSize}
             onOpenChange={() => handleMenuOpenChange(MENU.fontSize)}
-            menu={{ items: fontSizeMenuItems, onClick: handleFontSizeMenuClick }}
+            items={fontSizeMenuItems}
+            onSelect={handleFontSizeMenuClick}
           >
             <Button variant="outline" className="WhiteboardToolbar-buttonWithSelection">
               <FontSizeIcon />
@@ -272,11 +277,11 @@ export function WhiteboardToolbar({
 
         <Tooltip title={t('strokeWidthTooltip')} placement="bottom">
           <Dropdown
-            trigger={['click']}
             placement="top"
             open={openMenu === MENU.strokeWidth}
             onOpenChange={() => handleMenuOpenChange(MENU.strokeWidth)}
-            menu={{ items: strokeWidthMenuItems, onClick: handleStrokeWidthMenuClick }}
+            items={strokeWidthMenuItems}
+            onSelect={handleStrokeWidthMenuClick}
           >
             <Button variant="outline" className="WhiteboardToolbar-buttonWithSelection">
               <StrokeWidthIcon />

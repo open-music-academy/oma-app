@@ -1,5 +1,5 @@
 import React from 'react';
-import { Popover } from 'antd';
+import { Popover } from './popover.tsx';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import ColorSwatches from './color-swatches.tsx';

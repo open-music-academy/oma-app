@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import { SIZE } from './constants.js';
-import { Tooltip } from 'antd';
+import { Tooltip } from '../../components/tooltip.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { useIsMounted } from '../../ui/hooks.js';

@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React, { memo } from 'react';
-import { Spin, Tooltip } from 'antd';
+import { Spin } from 'antd';
+import { Tooltip } from '../../tooltip.tsx';
 import EmptyState from '../../empty-state.jsx';
 import { useTranslation } from 'react-i18next';
 import { SearchIcon } from '../../icons/icons.tsx';

@@ -1,4 +1,5 @@
-import { Radio, Tooltip } from 'antd';
+import { Radio } from 'antd';
+import { Tooltip } from '../../components/tooltip.tsx';
 import { TESTS_ORDER } from './constants.js';
 import { useTranslation } from 'react-i18next';
 import { ArrowsLeftRightIcon } from '../../components/icons/icons.tsx';

@@ -17,6 +17,8 @@
 /* The files that use Tailwind's classes */
 @source './components/admin/storage-plans-tab.jsx';
 @source './components/divider.tsx';
+@source './components/dropdown.tsx';
+@source './components/tooltip.tsx';
 @source './components/icons/icon.tsx';
 @source './components/iteration-panel.jsx';
 @source './components/login-form.jsx';
@@ -31,6 +33,7 @@
 @source './plugins/charts/voting-form.jsx';
 @source './plugins/charts/voting-locked-editor.jsx';
 @source './plugins/charts/voting-mode-editor.jsx';
+@source './plugins/gap-genius/gap-genius-editor.jsx';
 @source './plugins/interactive-media/interactive-media-display.jsx';
 @source './plugins/interactive-media/interactive-media-editor.jsx';
 @source './plugins/matching-cards/matching-cards-display.jsx';
@@ -39,6 +42,7 @@
 @source './plugins/pitch-analyzer/musicxml-analyzer.jsx';
 @source './plugins/pitch-analyzer/pc-set-view.jsx';
 @source './plugins/pitch-analyzer/pitch-analyzer-editor.jsx';
+@source './plugins/progression-models/components/inspector.jsx';
 @source './plugins/progression-models/components/model-render-factory.jsx';
 
 @custom-variant dark (&:is(.dark *));

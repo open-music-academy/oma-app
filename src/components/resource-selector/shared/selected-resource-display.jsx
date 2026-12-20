@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { message, Tooltip } from 'antd';
+import { message } from 'antd';
+import { Tooltip } from '../../tooltip.tsx';
 import { useTranslation } from 'react-i18next';
 import Logger from '../../../common/logger.js';
 import { LinkIcon } from '../../icons/icons.tsx';

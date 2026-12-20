@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { Tooltip } from 'antd';
+import { Tooltip } from '../../../components/tooltip.tsx';
 import { Button } from '../../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import DeleteIcon from '../../../components/icons/general/delete-icon.jsx';

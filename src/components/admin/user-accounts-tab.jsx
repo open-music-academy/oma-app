@@ -22,7 +22,10 @@ import { confirmAllOwnedRoomsDelete } from '../confirmation-dialogs.jsx';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import StoragePlanApiClient from '../../api-clients/storage-plan-api-client.js';
 import UserAccountLockedStateEditor from './user-account-locked-state-editor.jsx';
-import { Table, Tabs, Select, Radio, message, Tag, Modal, Segmented, Dropdown, Tooltip } from 'antd';
+import { Table, Tabs, Select, Radio, message, Tag, Modal, Segmented } from 'antd';
+import { Dropdown } from '../dropdown.tsx';
+
+import { Tooltip } from '../tooltip.tsx';
 
 import { Button } from '../ui/button.tsx';
 
@@ -546,7 +549,7 @@ function UserAccountsTab() {
 
     return (
       <div className="UserAccountsTab-actions">
-        <Dropdown menu={{ items: menuItems }} placement="bottomRight" trigger={['click']}>
+        <Dropdown items={menuItems} placement="bottomRight">
           <Button variant="link" size="icon">
             <SettingsIcon />
           </Button>

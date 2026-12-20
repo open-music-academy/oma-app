@@ -2,7 +2,8 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React, { useRef } from 'react';
 import Logger from '../common/logger.js';
-import { Dropdown, Tooltip } from 'antd';
+import { Dropdown } from './dropdown.tsx';
+import { Tooltip } from './tooltip.tsx';
 import AbcNotation from './abc-notation.jsx';
 import reactDropzoneNs from 'react-dropzone';
 import { useTranslation } from 'react-i18next';
@@ -70,7 +71,7 @@ function AbcInput({ value = '', minRows = 6, disabled = false, debounced = false
     }
   };
 
-  const handleToolsItemClick = ({ key }) => {
+  const handleToolsItemClick = key => {
     if (key === 'import-music-xml') {
       importMusicXml();
     } else {
@@ -100,13 +101,7 @@ function AbcInput({ value = '', minRows = 6, disabled = false, debounced = false
   ];
 
   const renderToolsButton = () => (
-    <Dropdown
-      placement="topLeft"
-      trigger={['click']}
-      disabled={disabled}
-      arrow={{ pointAtCenter: true }}
-      menu={{ items: toolsItems, onClick: handleToolsItemClick }}
-    >
+    <Dropdown placement="topLeft" disabled={disabled} items={toolsItems} onSelect={handleToolsItemClick}>
       <Tooltip title={t('toolsButtonTooltip')} placement="left">
         <div
           className={classNames({
