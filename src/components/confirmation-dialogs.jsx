@@ -2,6 +2,7 @@ import LoginForm from './login-form.jsx';
 import React, { createRef } from 'react';
 import { Form } from 'antd';
 import { confirm } from './confirm.tsx';
+import { submitForm } from './form.tsx';
 import { Checkbox } from './checkbox.tsx';
 import NeverScrollingTextArea from './never-scrolling-text-area.jsx';
 import { maxDocumentRevisionCreatedBecauseLength } from '../domain/validation-constants.js';
@@ -381,7 +382,7 @@ export function reloginAfterSessionExpired(modal, t, onOk, onCancel) {
   };
 
   const handleOkClick = () => {
-    formRef.current.submit();
+    submitForm(formRef.current);
     return true;
   };
 
@@ -449,7 +450,7 @@ export function confirmWithPassword(modal, t, email, onOk, onCancel = () => {}) 
   };
 
   const handleOkClick = () => {
-    formRef.current.submit();
+    submitForm(formRef.current);
     return true;
   };
 
