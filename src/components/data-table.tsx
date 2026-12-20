@@ -206,7 +206,7 @@ function HeaderCell<TData extends RowData>({
       <button
         type="button"
         className={cn(
-          '-mx-2 inline-flex h-8 max-w-[calc(100%+1rem)] cursor-pointer items-center gap-1.5 rounded-md px-2 font-medium outline-none hover:bg-black/6 focus-visible:ring-2 focus-visible:ring-primary-outline',
+          '-mx-2 inline-flex min-h-8 max-w-[calc(100%+1rem)] text-start cursor-pointer items-center gap-1.5 rounded-md px-2 font-medium outline-none hover:bg-black/6 focus-visible:ring-2 focus-visible:ring-primary-outline',
           meta?.align === 'right' && 'flex-row-reverse'
         )}
       >
@@ -282,7 +282,7 @@ function DataTablePaginationBar({
         {!!hasSelection && t('selectedRows', { selectedCount, rowCount })}
         {!hasSelection && showTotal?.(rowCount)}
       </div>
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:gap-x-8">
+      <div className="ms-auto flex flex-wrap items-center justify-end gap-x-6 gap-y-3 lg:gap-x-8">
         <div className="flex items-center gap-2">
           <p className="m-0 text-sm font-medium text-nowrap">{t('rowsPerPage')}</p>
           <Select value={String(pageSize)} onValueChange={value => onChange(1, Number(value))}>
