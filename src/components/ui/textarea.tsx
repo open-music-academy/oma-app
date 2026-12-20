@@ -1,12 +1,13 @@
 import * as React from 'react';
 import { cn } from 'cn';
 
+// Adapted to antd's TextArea (D-060): as Input; the height follows the rows attribute, as in antd
 function Textarea({ className, ...props }: React.ComponentProps<'textarea'>) {
   return (
     <textarea
       data-slot="textarea"
       className={cn(
-        'flex field-sizing-content min-h-16 w-full rounded-lg border border-input bg-transparent px-2.5 py-2 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40',
+        'flex w-full rounded-md px-[11px] py-[2.8px] border border-input bg-background text-sm text-foreground transition-all outline-none placeholder:text-placeholder not-disabled:hover:border-primary-hover focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary-outline disabled:cursor-not-allowed disabled:bg-transparent disabled:text-disabled aria-invalid:border-destructive aria-invalid:not-disabled:hover:border-destructive-border-hover aria-invalid:focus-visible:border-destructive aria-invalid:focus-visible:ring-destructive-outline',
         className
       )}
       {...props}

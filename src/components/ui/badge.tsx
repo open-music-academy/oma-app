@@ -3,16 +3,20 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from 'cn';
 import { Slot } from 'radix-ui';
 
+// Adapted to antd's Tag (D-060): 13.5 px text, 7 px padding, 6 px radius, a light background and border; the variants
+// secondary and destructive are antd's blue and red tags, count is antd's Badge count
 const badgeVariants = cva(
-  'group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3!',
+  'group/badge inline-flex h-[24.5px] w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-sm border border-transparent px-[7px] text-xs font-normal whitespace-nowrap transition-all focus-visible:outline-2 focus-visible:outline-primary-border has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3!',
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground [a]:hover:bg-primary/80',
-        secondary: 'bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80',
+        default: 'border-input bg-background-light text-foreground [a]:hover:text-primary-hover',
+        secondary: 'border-primary-border bg-primary-background text-primary-dark [a]:hover:text-primary',
         destructive:
-          'bg-destructive/10 text-destructive focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40 [a]:hover:bg-destructive/20',
-        outline: 'border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground',
+          'border-destructive-border bg-destructive-background text-destructive [a]:hover:text-destructive-hover',
+        outline: 'border-input bg-background text-foreground [a]:hover:text-primary-hover',
+        count:
+          'h-[22px] min-w-[22px] rounded-full border-0 bg-destructive px-1.5 text-primary-foreground shadow-[0_0_0_1px_var(--color-background)]',
         ghost: 'hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50',
         link: 'text-primary underline-offset-4 hover:underline'
       }

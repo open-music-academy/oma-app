@@ -12,9 +12,11 @@ import { promises as fs } from 'node:fs';
 // - files with JSX that do not import React get "import * as React from 'react'" (the code base uses the classic
 //   JSX runtime, see tsconfig.json);
 // - Biome formats them and applies its safe fixes; what else it reports is fixed by hand.
-// The packages the components need are listed at the end, to be added with pnpm; existing files are overwritten.
-// The options are for comparisons only: another style than components.json's, written to another folder.
-export async function addShadcnComponents(componentNames, { style = null, targetFolder = 'src/components/ui' } = {}) {
+// The packages the components need are listed at the end, to be added with pnpm.
+// The components in src/components/ui/ are adapted to Ant Design's look (D-060), so existing files are kept, also
+// those the CLI adds as dependencies of a new component (dialog brings button); overwrite: true (pnpm ui:add
+// --overwrite) replaces them with the generated version, whose differences then have to be merged by hand.
+export async function addShadcnComponents(componentNames, { overwrite = false } = {}) {
   if (!componentNames.length) {
     throw new Error('Name the components to add, for example: pnpm ui:add button tooltip');
   }
@@ -26,7 +28,6 @@ export async function addShadcnComponents(componentNames, { style = null, target
     const componentsJson = JSON.parse(await fs.readFile(path.join(appRoot, 'components.json'), 'utf8'));
     const tempComponentsJson = {
       ...componentsJson,
-      style: style || componentsJson.style,
       tailwind: { ...componentsJson.tailwind, css: 'src/app.css' }
     };
 
@@ -59,9 +60,19 @@ export async function addShadcnComponents(componentNames, { style = null, target
     );
 
     const sourceDir = path.join(tempDir, 'src/components/ui');
+    const targetFolder = 'src/components/ui';
     const targetDir = path.join(appRoot, targetFolder);
     await fs.mkdir(targetDir, { recursive: true });
-    const fileNames = (await fs.readdir(sourceDir)).filter(fileName => fileName.endsWith('.tsx'));
+    const generatedFileNames = (await fs.readdir(sourceDir)).filter(fileName => fileName.endsWith('.tsx'));
+    const existingFileNames = new Set(await fs.readdir(targetDir));
+    const keptFileNames = overwrite ? [] : generatedFileNames.filter(fileName => existingFileNames.has(fileName));
+    const fileNames = generatedFileNames.filter(fileName => !keptFileNames.includes(fileName));
+    if (keptFileNames.length) {
+      console.log(`Kept (adapted, D-060; --overwrite replaces them): ${keptFileNames.join(', ')}`);
+    }
+    if (!fileNames.length) {
+      return;
+    }
     for (const fileName of fileNames) {
       const content = await fs.readFile(path.join(sourceDir, fileName), 'utf8');
       await fs.writeFile(path.join(targetDir, fileName), adaptComponentSource(content), 'utf8');

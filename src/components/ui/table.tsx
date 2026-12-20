@@ -1,6 +1,8 @@
 import * as React from 'react';
 import { cn } from 'cn';
 
+// Adapted to antd's Table (size middle, D-060): header on a light background with rounded top corners, 12 × 8 px
+// cells, light row lines, hover background
 function Table({ className, ...props }: React.ComponentProps<'table'>) {
   return (
     <div data-slot="table-container" className="relative w-full overflow-x-auto">
@@ -10,11 +12,11 @@ function Table({ className, ...props }: React.ComponentProps<'table'>) {
 }
 
 function TableHeader({ className, ...props }: React.ComponentProps<'thead'>) {
-  return <thead data-slot="table-header" className={cn('[&_tr]:border-b', className)} {...props} />;
+  return <thead data-slot="table-header" className={cn('', className)} {...props} />;
 }
 
 function TableBody({ className, ...props }: React.ComponentProps<'tbody'>) {
-  return <tbody data-slot="table-body" className={cn('[&_tr:last-child]:border-0', className)} {...props} />;
+  return <tbody data-slot="table-body" className={cn('', className)} {...props} />;
 }
 
 function TableFooter({ className, ...props }: React.ComponentProps<'tfoot'>) {
@@ -32,7 +34,7 @@ function TableRow({ className, ...props }: React.ComponentProps<'tr'>) {
     <tr
       data-slot="table-row"
       className={cn(
-        'border-b transition-colors hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted',
+        'transition-colors [tbody>&]:hover:bg-background-light has-aria-expanded:bg-background-light data-[state=selected]:bg-primary-background',
         className
       )}
       {...props}
@@ -45,7 +47,7 @@ function TableHead({ className, ...props }: React.ComponentProps<'th'>) {
     <th
       data-slot="table-head"
       className={cn(
-        'h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground [&:has([role=checkbox])]:pr-0',
+        "relative border-b border-border-light bg-background-light px-2 py-3 text-left not-last:before:absolute not-last:before:top-1/2 not-last:before:right-0 not-last:before:h-[1.6em] not-last:before:w-px not-last:before:-translate-y-1/2 not-last:before:bg-black/6 not-last:before:content-[''] align-middle font-medium whitespace-nowrap text-foreground first:rounded-tl-xl last:rounded-tr-xl [&:has([role=checkbox])]:pr-0",
         className
       )}
       {...props}
@@ -57,7 +59,10 @@ function TableCell({ className, ...props }: React.ComponentProps<'td'>) {
   return (
     <td
       data-slot="table-cell"
-      className={cn('p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0', className)}
+      className={cn(
+        'border-b border-border-light px-2 py-3 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0',
+        className
+      )}
       {...props}
     />
   );

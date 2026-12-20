@@ -36,7 +36,7 @@ The `package.json` scripts call the tasks in `dev-tools/tasks.js` (`node dev-too
 - `pnpm lint` / `pnpm lint:fix` - Run Biome (lint rules and formatting, `biome.json`), checking or fixing
 - `pnpm typecheck` - Run the TypeScript compiler over the `.ts` and `.tsx` files (no output files, under a second)
 - `pnpm services:up` / `pnpm services:down` - MongoDB, MinIO and Maildev in Docker
-- `pnpm ui:add <component…>` - Add shadcn/ui components to `src/components/ui/` with the pinned CLI and `components.json` (see `dev-tools/shadcn.js`); then add the packages it names with pnpm
+- `pnpm ui:add <component…>` - Add shadcn/ui components to `src/components/ui/` with the pinned CLI and `components.json` (see `dev-tools/shadcn.js`); then add the packages it names with pnpm. Existing (adapted) components are kept unless `--overwrite` is given
 - `/ui-sample` (development only) - Ant Design's and shadcn/ui's components side by side (Phase 5)
 
 ### Build
@@ -202,8 +202,8 @@ Required services (Docker containers):
   - CSS follows SuitCSS naming conventions
   - LESS files placed side-by-side with React components
   - Component parts nested inside parent component class in LESS
-  - shadcn/ui: components in `src/components/ui/` (style `radix-nova`, Tabler icons, `components.json`), added with `pnpm ui:add`, otherwise left as generated. They import each other relatively with the extension and merge classes with `cn` (package `cn`)
-  - Tailwind's rules are all in cascade layers, so the unlayered LESS and antd styles win wherever both apply; Tailwind's global preflight is left out, and `src/styles/ui-base.css` applies it only to elements inside shadcn/ui components (`data-slot`). A file that uses Tailwind classes must be named by an `@source` rule in `src/tailwind.css`
+  - shadcn/ui: components in `src/components/ui/` (style `radix-nova`, Tabler icons, `components.json`), added with `pnpm ui:add`, then adapted to Ant Design's look so that both fit together while the application is migrated (D-060; each file says what was changed in a comment, and the colors, radii and font sizes come from `src/styles/theme.css`). They import each other relatively with the extension and merge classes with `cn` (package `cn`)
+  - Tailwind's rules are all in cascade layers, so the unlayered LESS and antd styles win wherever both apply (the element rules in `src/styles/elements.less` therefore leave out elements with `data-slot`); Tailwind's global preflight is left out, and `src/styles/ui-base.css` applies it only to elements inside shadcn/ui components (`data-slot`). A file that uses Tailwind classes must be named by an `@source` rule in `src/tailwind.css`
 - **i18n**: i18next with ICU format support (i18next-icu)
   - Translation YAML files co-located with components
   - Namespaced translation structure

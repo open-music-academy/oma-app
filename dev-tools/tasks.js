@@ -172,7 +172,11 @@ export async function buildTranslations() {
 
 // Adds shadcn/ui components: "pnpm ui:add button tooltip" (see shadcn.js)
 export function uiAdd() {
-  return addShadcnComponents(process.argv.slice(3).filter(arg => !arg.startsWith('-')));
+  const args = process.argv.slice(3);
+  return addShadcnComponents(
+    args.filter(arg => !arg.startsWith('-')),
+    { overwrite: args.includes('--overwrite') }
+  );
 }
 
 // The LESS styles (main-[hash].css). OMA's design values are defined in src/styles/theme.css and come in as
