@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
 import ByteInput from './byte-input.jsx';
 import React, { useEffect } from 'react';
-import { Form, Input, Modal } from 'antd';
+import { Form, Modal } from 'antd';
+import { Input } from './input.tsx';
 import { useIsMounted } from '../ui/hooks.js';
 import { useTranslation } from 'react-i18next';
 import { storagePlanShape } from '../ui/default-prop-types.js';

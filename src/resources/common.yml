@@ -1,4 +1,7 @@
 common:
+  noData:
+    en: No data
+    de: Keine Daten
   "yes":
     en: "Yes"
     de: Ja

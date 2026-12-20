@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Collapse, Form, Input, InputNumber, Select, Tabs, Upload } from 'antd';
+import { Collapse, Form, Tabs, Upload } from 'antd';
+import { Input } from '../../components/input.tsx';
+import { InputNumber } from '../../components/input-number.tsx';
+import { Select } from '../../components/select.tsx';
 import { Alert } from '../../components/alert.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { CircleCheckIcon, CircleXIcon, CodeIcon, UploadTrayIcon } from '../../components/icons/icons.tsx';

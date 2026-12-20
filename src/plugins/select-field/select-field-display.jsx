@@ -1,6 +1,8 @@
 import React from 'react';
 import classNames from 'classnames';
-import { Checkbox, Form, Radio } from 'antd';
+import { Form } from 'antd';
+import { Checkbox } from '../../components/checkbox.tsx';
+import { Radio } from '../../components/radio.tsx';
 import { SELECT_FIELD_MODE } from './constants.js';
 import Markdown from '../../components/markdown.jsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';

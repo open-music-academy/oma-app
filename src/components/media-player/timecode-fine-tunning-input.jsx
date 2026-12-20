@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { Input } from 'antd';
+import { Input } from '../input.tsx';
 import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import EditIcon from '../icons/general/edit-icon.jsx';

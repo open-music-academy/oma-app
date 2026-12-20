@@ -6,7 +6,7 @@ import EmptyState from '../empty-state.jsx';
 import { useUser } from '../user-context.jsx';
 import FilterInput from '../filter-input.jsx';
 import { useTranslation } from 'react-i18next';
-import { Switch } from 'antd';
+import { Switch } from '../switch.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import FilterIcon from '../icons/general/filter-icon.jsx';

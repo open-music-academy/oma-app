@@ -1,5 +1,8 @@
 import React, { useId, useRef, useState } from 'react';
-import { Checkbox, Form, Input, Modal, Select } from 'antd';
+import { Form, Modal } from 'antd';
+import { Checkbox } from '../../components/checkbox.tsx';
+import { Input } from '../../components/input.tsx';
+import { Select } from '../../components/select.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { PlusIcon } from '../../components/icons/icons.tsx';

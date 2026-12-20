@@ -1,5 +1,5 @@
 import React from 'react';
-import { Input } from 'antd';
+import { Input } from '../../../components/input.tsx';
 import PropTypes from 'prop-types';
 import GapGeniusUtils from '../gap-genius-utils.js';
 

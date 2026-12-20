@@ -1,4 +1,4 @@
-import { Select } from 'antd';
+import { Select } from './select.tsx';
 import PropTypes from 'prop-types';
 import uniqueId from '../utils/unique-id.js';
 import { ensureIsUnique } from '../utils/array-utils.js';

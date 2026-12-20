@@ -1,4 +1,5 @@
-import { Checkbox, ColorPicker } from 'antd';
+import { ColorPicker } from 'antd';
+import { Checkbox } from '../../components/checkbox.tsx';
 import PropTypes from 'prop-types';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';

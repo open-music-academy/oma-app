@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { InputNumber, Select } from 'antd';
+import { InputNumber } from './input-number.tsx';
+import { Select } from './select.tsx';
 import { noop } from '../utils/noop.ts';
 
 const DEFAULT_NUMBER_AND_UNIT_INPUT_NUMBER_FIELD_PROPS = {};

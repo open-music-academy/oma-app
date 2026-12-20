@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import prettyBytes from 'pretty-bytes';
-import { Checkbox } from 'antd';
+import { Checkbox } from '../../checkbox.tsx';
 import { Button } from '../../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import UsedStorage from '../../used-storage.jsx';

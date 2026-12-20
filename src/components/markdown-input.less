@@ -4,13 +4,13 @@
 
 .MarkdownInput-input {
 
-  .ant-input-group-addon {
+  [data-slot='input-addon'] {
     color: @edu-text-color !important;
     background-color: @edu-secondary-color-light !important;
   }
 
   &.is-disabled {
-    .ant-input-group-addon {
+    [data-slot='input-addon'] {
       cursor: not-allowed !important;
       background-color: @edu-disabled-color !important;
     }

@@ -1,5 +1,6 @@
 import React from 'react';
-import { Form, Radio } from 'antd';
+import { Form } from 'antd';
+import { Radio } from '../../components/radio.tsx';
 import { useTranslation } from 'react-i18next';
 import ChartModeEditor from './chart-mode-editor.jsx';
 import VotingModeEditor from './voting-mode-editor.jsx';

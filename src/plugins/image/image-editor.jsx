@@ -1,7 +1,9 @@
 import Info from '../../components/info.jsx';
 import RegionSelector from '../../components/region-selector.tsx';
 import { useTranslation } from 'react-i18next';
-import { Form, Radio, InputNumber } from 'antd';
+import { Form } from 'antd';
+import { Radio } from '../../components/radio.tsx';
+import { InputNumber } from '../../components/input-number.tsx';
 import UrlInput from '../../components/url-input.jsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { ensureIsExcluded } from '../../utils/array-utils.js';

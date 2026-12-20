@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Checkbox, InputNumber } from 'antd';
+import { Checkbox } from '../../../components/checkbox.tsx';
+import { InputNumber } from '../../../components/input-number.tsx';
 import { useTranslation } from 'react-i18next';
 
 const DEFAULT_MODEL_PROPERTIES_MODEL_TEMPLATES = [];

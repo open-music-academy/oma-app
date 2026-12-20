@@ -1,5 +1,6 @@
 import by from 'thenby';
-import { Form, Radio } from 'antd';
+import { Form } from 'antd';
+import { Radio } from '../../components/radio.tsx';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
 import cloneDeep from '../../utils/clone-deep.js';

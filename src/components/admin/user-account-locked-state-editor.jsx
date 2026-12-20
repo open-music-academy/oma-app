@@ -1,5 +1,5 @@
 import React from 'react';
-import { Switch } from 'antd';
+import { Switch } from '../switch.tsx';
 import PropTypes from 'prop-types';
 import { CheckMarkIcon } from '../icons/icons.tsx';
 import { useDateFormat } from '../locale-context.jsx';

@@ -1,4 +1,5 @@
-import { Form, Checkbox } from 'antd';
+import { Form } from 'antd';
+import { Checkbox } from './checkbox.tsx';
 import routes from './../utils/routes.js';
 import { useSetUser } from './user-context.jsx';
 import { useLocale } from './locale-context.jsx';

@@ -6,7 +6,9 @@ import { Select as SelectPrimitive } from 'radix-ui';
 import { IconChevronUp, IconChevronDown } from '@tabler/icons-react';
 
 // Adapted to antd's Select (D-060): the list opens below the trigger with the trigger's width, antd's arrow, item
-// hover and selected colors, no check mark; the trigger looks and reacts like Input
+// hover and selected colors, no check mark; the trigger looks and reacts like Input; the trigger's icon can be replaced
+// (antd's loading spinner, Phase 5, step 9); a long value ends in an ellipsis, as in antd (Phase 5, step 9)
+// z-index: antd's layer for popups (1050), above antd's modals (1000) and the application's sticky content (901), Phase 5, step 9
 
 function Select({ ...props }: React.ComponentProps<typeof SelectPrimitive.Root>) {
   return <SelectPrimitive.Root data-slot="select" {...props} />;
@@ -23,24 +25,26 @@ function SelectValue({ ...props }: React.ComponentProps<typeof SelectPrimitive.V
 function SelectTrigger({
   className,
   size = 'default',
+  icon,
   children,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Trigger> & {
   size?: 'sm' | 'default';
+  icon?: React.ReactNode;
 }) {
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "flex w-fit cursor-pointer items-center justify-between gap-1.5 rounded-md border border-input bg-background px-[11px] text-sm whitespace-nowrap text-foreground transition-all outline-none select-none not-disabled:hover:border-primary-hover focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary-outline data-[state=open]:border-primary data-[state=open]:ring-2 data-[state=open]:ring-primary-outline disabled:cursor-not-allowed disabled:text-disabled aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive-outline data-placeholder:text-placeholder data-[size=default]:h-8 data-[size=sm]:h-6 data-[size=sm]:rounded-sm data-[size=sm]:px-[7px] *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "flex w-fit cursor-pointer items-center justify-between gap-1.5 rounded-md border border-input bg-background px-[11px] text-sm whitespace-nowrap text-foreground transition-all outline-none select-none not-disabled:hover:border-primary-hover focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary-outline data-[state=open]:border-primary data-[state=open]:ring-2 data-[state=open]:ring-primary-outline disabled:cursor-not-allowed disabled:text-disabled aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive-outline data-placeholder:text-placeholder data-[size=default]:h-8 data-[size=sm]:h-6 data-[size=sm]:rounded-sm data-[size=sm]:px-[7px] *:data-[slot=select-value]:min-w-0 *:data-[slot=select-value]:flex-1 *:data-[slot=select-value]:truncate *:data-[slot=select-value]:text-start dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
     >
       {children}
       <SelectPrimitive.Icon asChild>
-        <IconChevronDown className="pointer-events-none size-5 stroke-[1.5] text-placeholder" />
+        {icon ?? <IconChevronDown className="pointer-events-none size-5 stroke-[1.5] text-placeholder" />}
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );
@@ -59,7 +63,7 @@ function SelectContent({
         data-slot="select-content"
         data-align-trigger={position === 'item-aligned'}
         className={cn(
-          'relative z-50 max-h-(--radix-select-content-available-height) min-w-36 origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-xl bg-popover p-1 text-popover-foreground shadow-overlay duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
+          'relative z-1050 max-h-(--radix-select-content-available-height) min-w-36 origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-xl bg-popover p-1 text-popover-foreground shadow-overlay duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
           position === 'popper'
             && 'data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1',
           className

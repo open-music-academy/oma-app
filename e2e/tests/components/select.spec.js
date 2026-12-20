@@ -1,6 +1,12 @@
 import { test, expect, authStateOf, getFixture } from '../../support/test.js';
 import { apiClientFor } from '../../support/actors.js';
-import { chooseOpenSelectOption, openSelect, selectOptions, selectValue } from '../../support/components.js';
+import {
+  chooseOpenSelectOption,
+  openSelect,
+  selectOptions,
+  selectValue,
+  waitUntilSettled
+} from '../../support/components.js';
 import {
   createPublicDocument,
   getDocumentRevisions,
@@ -23,7 +29,8 @@ async function openComparisonOfThreeVersions(page) {
   await updateSections(editor, doc._id, markdownSections('Third version text'), 'Third');
   const revisions = await getDocumentRevisions(editor, doc._id);
   await page.goto(comparisonUrl(doc._id, revisions[0]._id, revisions[2]._id));
-  const comboboxes = page.locator('.ComparisonPage-versionSelectors').getByRole('combobox');
+  // Found also while open: Radix UI's Select hides everything outside its list then, its combobox included (D-064)
+  const comboboxes = page.locator('.ComparisonPage-versionSelectors').getByRole('combobox', { includeHidden: true });
   return { older: comboboxes.first(), newer: comboboxes.last() };
 }
 
@@ -54,11 +61,16 @@ test.describe('Select', () => {
     await expect(newer).toHaveAttribute('aria-expanded', 'true');
     await page.keyboard.press('Escape');
     await expect(newer).toHaveAttribute('aria-expanded', 'false');
+    // Radix UI's Select moves the focus into its list and back to the combobox when it closes (D-064)
+    await expect(newer).toBeFocused();
     await expect(selectValue(newer)).toHaveText(/Version 3/);
 
     // The open list starts at the chosen option; the arrow keys move to its neighbor.
     await page.keyboard.press('ArrowDown');
-    const texts = await (await selectOptions(page)).allTextContents();
+    const options = await selectOptions(page);
+    // Keys pressed while the list still opens are lost (Radix UI's Select moves the focus to the chosen option then)
+    await waitUntilSettled(options.first());
+    const texts = await options.allTextContents();
     const current = texts.findIndex(text => text.includes('Version 3'));
     const neighbor = current > 0 ? current - 1 : current + 1;
     await page.keyboard.press(neighbor < current ? 'ArrowUp' : 'ArrowDown');

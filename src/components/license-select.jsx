@@ -1,4 +1,4 @@
-import { Select } from 'antd';
+import { Select } from './select.tsx';
 import PropTypes from 'prop-types';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

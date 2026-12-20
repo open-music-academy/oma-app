@@ -1,4 +1,5 @@
-import { Form, Input } from 'antd';
+import { Form } from 'antd';
+import { Input } from '../input.tsx';
 import PropTypes from 'prop-types';
 import UrlInput from '../url-input.jsx';
 import React, { Fragment } from 'react';

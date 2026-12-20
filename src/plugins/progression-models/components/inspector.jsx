@@ -6,7 +6,10 @@ import { PlusIcon } from '../../../components/icons/icons.tsx';
 import ModelTemplates from '../model-templates.js';
 import uniqueId from '../../../utils/unique-id.js';
 import cloneDeep from '../../../utils/clone-deep.js';
-import { Select, InputNumber, Checkbox, Typography } from 'antd';
+import { Typography } from 'antd';
+import { Select } from '../../../components/select.tsx';
+import { InputNumber } from '../../../components/input-number.tsx';
+import { Checkbox } from '../../../components/checkbox.tsx';
 
 import { Tooltip } from '../../../components/tooltip.tsx';
 

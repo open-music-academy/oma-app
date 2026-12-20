@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import Markdown from './markdown.jsx';
 import React, { useRef } from 'react';
-import { Input } from 'antd';
+import { Input } from './input.tsx';
 import { Tooltip } from './tooltip.tsx';
 import MarkdownHelp from './markdown-help.jsx';
 import { useTranslation } from 'react-i18next';

@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import React, { useRef, useState } from 'react';
-import { Input, Typography } from 'antd';
+import { Typography } from 'antd';
+import { Input } from '../../components/input.tsx';
 import { toast } from 'sonner';
 import { Button } from '../../components/ui/button.tsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';

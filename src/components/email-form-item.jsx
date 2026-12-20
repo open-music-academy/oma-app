@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Form, Input } from 'antd';
+import { Form } from 'antd';
+import { Input } from './input.tsx';
 import { useTranslation } from 'react-i18next';
 
 const FormItem = Form.Item;

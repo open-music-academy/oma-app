@@ -7,11 +7,11 @@
   gap: @edu-content-padding;
   grid-template-columns: 1fr;
 
-  & > .ant-checkbox-wrapper {
+  & > label {
     margin-inline-start: 0 !important;
   }
 
-  & .ant-checkbox, & .ant-radio {
+  & [data-slot='checkbox'], & [data-slot='radio-group-item'] {
     align-self: start !important;
     transform: translate(0, (@edu-font-size-base / 4)) !important;
   }

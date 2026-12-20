@@ -1,5 +1,6 @@
 import by from 'thenby';
-import { Form, Input } from 'antd';
+import { Form } from 'antd';
+import { Input } from '../../components/input.tsx';
 import classNames from 'classnames';
 import Info from '../../components/info.jsx';
 import Logger from '../../common/logger.js';

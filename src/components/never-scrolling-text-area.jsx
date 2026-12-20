@@ -1,4 +1,4 @@
-import { Input } from 'antd';
+import { Input } from './input.tsx';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React, { useContext } from 'react';
