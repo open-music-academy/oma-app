@@ -155,12 +155,13 @@ function createIconFromSvgComponent(SvgComponent: React.ComponentType) {
   return SvgIcon;
 }
 
+// The SVG is hidden from assistive technology, as antd's was: the icon's span is the image.
 function createIconFromTablerIconComponent(
   TablerIcon: TablerIconComponent,
   { size = '1em', stroke = 1.5, filled = false }: TablerIconOptions = {}
 ) {
   function TablerSvg() {
-    return <TablerIcon size={size} stroke={stroke} {...(filled ? { fill: 'currentColor' } : {})} />;
+    return <TablerIcon size={size} stroke={stroke} aria-hidden {...(filled ? { fill: 'currentColor' } : {})} />;
   }
   return createIconFromSvgComponent(TablerSvg);
 }
@@ -174,7 +175,7 @@ function createIconFromTablerIconComponents(
   const layer = (scale: number): CSSProperties => ({ gridRow: 1, gridColumn: 1, transform: `scale(${scale})` });
   function TablerSvg() {
     return (
-      <div style={{ display: 'grid' }}>
+      <div style={{ display: 'grid' }} aria-hidden>
         <TablerIconOuter size="1em" stroke={1.5} style={layer(scaleOuter)} {...fill} />
         <TablerIconInner size="1em" stroke={1.5} style={layer(scaleInner)} {...fill} />
       </div>
