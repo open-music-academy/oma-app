@@ -16,6 +16,7 @@
 
 /* The files that use Tailwind's classes */
 @source './components/ui';
+@source './components/icons/icon.tsx';
 @source './components/pages/ui-sample.tsx';
 
 @custom-variant dark (&:is(.dark *));
