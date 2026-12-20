@@ -213,46 +213,6 @@ export const DAY_OF_WEEK = {
   sunday: 7
 };
 
-export const FORM_ITEM_LAYOUT = {
-  labelCol: {
-    sm: { span: 6, offset: 0 },
-    md: { span: 5, offset: 1 },
-    lg: { span: 4, offset: 2 }
-  },
-  wrapperCol: {
-    sm: { span: 17 },
-    md: { span: 16 },
-    lg: { span: 15 }
-  }
-};
-
-export const FORM_ITEM_LAYOUT_WITHOUT_LABEL = {
-  wrapperCol: {
-    sm: {
-      span: FORM_ITEM_LAYOUT.wrapperCol.sm.span,
-      offset: FORM_ITEM_LAYOUT.labelCol.sm.span + FORM_ITEM_LAYOUT.labelCol.sm.offset
-    },
-    md: {
-      span: FORM_ITEM_LAYOUT.wrapperCol.md.span,
-      offset: FORM_ITEM_LAYOUT.labelCol.md.span + FORM_ITEM_LAYOUT.labelCol.md.offset
-    },
-    lg: {
-      span: FORM_ITEM_LAYOUT.wrapperCol.lg.span,
-      offset: FORM_ITEM_LAYOUT.labelCol.lg.span + FORM_ITEM_LAYOUT.labelCol.lg.offset
-    }
-  }
-};
-
-export const ADMIN_PAGE_FORM_ITEM_LAYOUT = {
-  labelCol: { span: 24 },
-  wrapperCol: { span: 24 }
-};
-
-export const FORM_ITEM_LAYOUT_VERTICAL = {
-  labelCol: { span: 24 },
-  wrapperCol: { span: 24 }
-};
-
 export const MAX_SEARCH_QUERY_LENGTH = 250;
 
 export const PARTIAL_SEARCH_THRESHOLD = 3;

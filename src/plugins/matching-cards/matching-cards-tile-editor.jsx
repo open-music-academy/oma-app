@@ -1,15 +1,13 @@
 import React from 'react';
-import { Form } from 'antd';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import UrlInput from '../../components/url-input.jsx';
 import { analyzeMediaUrl } from '../../utils/media-utils.js';
 import MarkdownInput from '../../components/markdown-input.jsx';
-import { FORM_ITEM_LAYOUT, RESOURCE_TYPE } from '../../domain/constants.js';
+import { RESOURCE_TYPE } from '../../domain/constants.js';
 import MediaRangeSelector from '../../components/media-player/media-range-selector.jsx';
 import MediaRangeReadonlyInput from '../../components/media-player/media-range-readonly-input.jsx';
-
-const FormItem = Form.Item;
+import { FormItem } from '../../components/form.tsx';
 
 const DEFAULT_MATCHING_CARDS_TILE_EDITOR_PLAYBACK_RANGE = [0, 1];
 
@@ -28,14 +26,14 @@ function MatchingCardsTileEditor({
 
   return (
     <div className="MatchingCardsTileEditor">
-      <FormItem label={t('common:text')} {...FORM_ITEM_LAYOUT}>
+      <FormItem label={t('common:text')} columns="editor">
         <MarkdownInput value={text} onChange={onTextChange} />
       </FormItem>
-      <FormItem label={t('url')} {...FORM_ITEM_LAYOUT}>
+      <FormItem label={t('url')} columns="editor">
         <UrlInput value={sourceUrl} onChange={onSourceUrlChange} />
       </FormItem>
       {!!isMediaSourceType && (
-        <FormItem label={t('common:playbackRange')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:playbackRange')} columns="editor">
           <div className="u-input-and-button">
             <MediaRangeReadonlyInput sourceUrl={sourceUrl} playbackRange={playbackRange} />
             <MediaRangeSelector sourceUrl={sourceUrl} range={playbackRange} onRangeChange={onPlaybackRangeChange} />

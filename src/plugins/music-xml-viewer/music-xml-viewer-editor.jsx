@@ -1,5 +1,4 @@
 import React from 'react';
-import { Form } from 'antd';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
 import UrlInput from '../../components/url-input.jsx';
@@ -10,9 +9,8 @@ import { MAX_ZOOM_VALUE, MIN_ZOOM_VALUE } from './constants.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import { usePercentageFormat } from '../../components/locale-context.jsx';
-import { FORM_ITEM_LAYOUT, SOURCE_TYPE } from '../../domain/constants.js';
-
-const FormItem = Form.Item;
+import { SOURCE_TYPE } from '../../domain/constants.js';
+import { Form, FormItem } from '../../components/form.tsx';
 
 function MusicXmlViewerEditor({ content, onContentChanged }) {
   const { t } = useTranslation('musicXmlViewer');
@@ -48,13 +46,13 @@ function MusicXmlViewerEditor({ content, onContentChanged }) {
   return (
     <div className="MusicXmlViewerEditor">
       <Form layout="horizontal" labelAlign="left">
-        <FormItem {...FORM_ITEM_LAYOUT} label={t('common:url')}>
+        <FormItem columns="editor" label={t('common:url')}>
           <UrlInput value={sourceUrl} onChange={handleSourceUrlChange} allowedSourceTypes={allowedSourceTypes} />
         </FormItem>
-        <Form.Item label={t('common:caption')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:caption')} columns="editor">
           <MarkdownInput inline value={caption} onChange={handleCaptionChange} />
-        </Form.Item>
-        <Form.Item label={t('zoom')} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={t('zoom')} columns="editor">
           <StepSlider
             step={0.05}
             value={zoom}
@@ -65,10 +63,10 @@ function MusicXmlViewerEditor({ content, onContentChanged }) {
             onChange={handleZoomChange}
             formatter={percentageFormatter}
           />
-        </Form.Item>
-        <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
-        </Form.Item>
+        </FormItem>
       </Form>
     </div>
   );

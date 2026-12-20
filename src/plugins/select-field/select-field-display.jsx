@@ -1,14 +1,12 @@
 import React from 'react';
 import classNames from 'classnames';
-import { Form } from 'antd';
 import { Checkbox } from '../../components/checkbox.tsx';
 import { Radio } from '../../components/radio.tsx';
 import { SELECT_FIELD_MODE } from './constants.js';
 import Markdown from '../../components/markdown.jsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import { ensureIsExcluded, ensureIsIncluded } from '../../utils/array-utils.js';
-
-const FormItem = Form.Item;
+import { Form, FormItem } from '../../components/form.tsx';
 
 export default function SelectFieldDisplay({ content, input, canModifyInput, onInputChanged }) {
   const { mode, label, maxColumns, width, items } = content;

@@ -1,5 +1,4 @@
 import React from 'react';
-import { Form } from 'antd';
 import { Radio } from '../../components/radio.tsx';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
@@ -10,10 +9,10 @@ import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import CopyrightNoticeEditor from '../../components/copyright-notice-editor.jsx';
 import MediaVolumeSlider from '../../components/media-player/media-volume-slider.jsx';
 import MediaRangeSelector from '../../components/media-player/media-range-selector.jsx';
-import { FORM_ITEM_LAYOUT, MEDIA_ASPECT_RATIO, SOURCE_TYPE } from '../../domain/constants.js';
+import { MEDIA_ASPECT_RATIO, SOURCE_TYPE } from '../../domain/constants.js';
 import MediaRangeReadonlyInput from '../../components/media-player/media-range-readonly-input.jsx';
+import { Form, FormItem } from '../../components/form.tsx';
 
-const FormItem = Form.Item;
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
 
@@ -58,16 +57,16 @@ function VideoEditor({ content, onContentChanged }) {
   return (
     <div>
       <Form layout="horizontal" labelAlign="left">
-        <FormItem label={t('common:url')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:url')} columns="editor">
           <UrlInput value={sourceUrl} onChange={handleSourceUrlChange} />
         </FormItem>
-        <FormItem label={t('common:playbackRange')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:playbackRange')} columns="editor">
           <div className="u-input-and-button">
             <MediaRangeReadonlyInput sourceUrl={sourceUrl} playbackRange={playbackRange} />
             <MediaRangeSelector sourceUrl={sourceUrl} range={playbackRange} onRangeChange={handlePlaybackRangeChange} />
           </div>
         </FormItem>
-        <FormItem label={t('common:aspectRatio')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:aspectRatio')} columns="editor">
           <RadioGroup
             defaultValue={MEDIA_ASPECT_RATIO.sixteenToNine}
             value={aspectRatio}
@@ -80,20 +79,20 @@ function VideoEditor({ content, onContentChanged }) {
             ))}
           </RadioGroup>
         </FormItem>
-        <FormItem label={t('common:posterImageUrl')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:posterImageUrl')} columns="editor">
           <UrlInput
             value={posterImage.sourceUrl}
             onChange={handlePosterImageSourceUrlChange}
             allowedSourceTypes={ensureIsExcluded(Object.values(SOURCE_TYPE), SOURCE_TYPE.youtube)}
           />
         </FormItem>
-        <FormItem label={t('common:copyrightNotice')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:copyrightNotice')} columns="editor">
           <CopyrightNoticeEditor value={copyrightNotice} sourceUrl={sourceUrl} onChange={handleCopyrightNoticeChange} />
         </FormItem>
-        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </FormItem>
-        <FormItem label={t('common:initialVolume')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:initialVolume')} columns="editor">
           <MediaVolumeSlider
             value={initialVolume}
             useValueLabel

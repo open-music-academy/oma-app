@@ -1,5 +1,4 @@
 import by from 'thenby';
-import { Form } from 'antd';
 import { Input } from '../../components/input.tsx';
 import classNames from 'classnames';
 import Info from '../../components/info.jsx';
@@ -22,7 +21,7 @@ import React, { Fragment, useEffect, useMemo, useState } from 'react';
 import MediaPlayer from '../../components/media-player/media-player.jsx';
 import TrackEditor from '../../components/media-player/track-editor.jsx';
 import { usePercentageFormat } from '../../components/locale-context.jsx';
-import { FORM_ITEM_LAYOUT, MEDIA_SCREEN_MODE } from '../../domain/constants.js';
+import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
 import EmptyState, { EMPTY_STATE_STATUS } from '../../components/empty-state.jsx';
 import { useMediaDurations } from '../../components/media-player/media-hooks.js';
 import { TableExportIcon, TableImportIcon } from '../../components/icons/icons.tsx';
@@ -30,10 +29,9 @@ import { formatMediaPosition, shouldDisableVideo } from '../../utils/media-utils
 import PlayerSettingsEditor from '../../components/media-player/player-settings-editor.jsx';
 import TimecodeFineTunningInput from '../../components/media-player/timecode-fine-tunning-input.jsx';
 import { createDefaultChapter, exportChaptersToCsv, importChaptersFromCsv } from './media-analysis-utils.js';
+import { Form, FormItem } from '../../components/form.tsx';
 
 const useDropzone = reactDropzoneNs.default?.useDropzone || reactDropzoneNs.useDropzone;
-
-const FormItem = Form.Item;
 
 const logger = new Logger(import.meta.url);
 
@@ -298,7 +296,7 @@ function MediaAnalysisEditor({ content, onContentChanged }) {
             />
             {!!chapters.length && (
               <Fragment>
-                <FormItem label={t('common:startTimecode')} {...FORM_ITEM_LAYOUT}>
+                <FormItem label={t('common:startTimecode')} columns="editor">
                   {!playbackDuration && formatPercentage(chapters[selectedChapterIndex].startPosition)}
                   {!!playbackDuration && (
                     <TimecodeFineTunningInput
@@ -311,24 +309,24 @@ function MediaAnalysisEditor({ content, onContentChanged }) {
                     />
                   )}
                 </FormItem>
-                <FormItem label={t('common:duration')} {...FORM_ITEM_LAYOUT}>
+                <FormItem label={t('common:duration')} columns="editor">
                   {formatMediaPosition({
                     formatPercentage,
                     position: selectedChapterFraction,
                     duration: playbackDuration
                   })}
                 </FormItem>
-                <FormItem label={t('common:title')} {...FORM_ITEM_LAYOUT}>
+                <FormItem label={t('common:title')} columns="editor">
                   <Input
                     disabled={!selectedChapterFraction}
                     onChange={handleChapterTitleChange}
                     value={chapters[selectedChapterIndex].title}
                   />
                 </FormItem>
-                <FormItem label={t('chapterColorLabel')} {...FORM_ITEM_LAYOUT}>
+                <FormItem label={t('chapterColorLabel')} columns="editor">
                   <ColorPicker color={chapters[selectedChapterIndex].color} onChange={handleChapterColorChange} />
                 </FormItem>
-                <FormItem label={t('chapterTextLabel')} {...FORM_ITEM_LAYOUT}>
+                <FormItem label={t('chapterTextLabel')} columns="editor">
                   <MarkdownInput
                     preview
                     disabled={!selectedChapterFraction}

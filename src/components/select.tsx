@@ -1,9 +1,8 @@
 import { cn } from 'cn';
-import { Form } from 'antd';
 import { Command as CommandPrimitive } from 'cmdk';
 import { useTranslation } from 'react-i18next';
 import { Popover as PopoverPrimitive } from 'radix-ui';
-import React, { Children, isValidElement, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { Children, isValidElement, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, FocusEvent, KeyboardEvent, MouseEvent, ReactElement, ReactNode, Ref } from 'react';
 import { CheckMarkIcon, ChevronDownIcon, CircleXFilledIcon, SearchIcon, SpinIcon, XIcon } from './icons/icons.tsx';
 import {
@@ -23,7 +22,7 @@ import { useFormItem, useFormItemAriaProps } from './form-item-context.ts';
  * combobox in shadcn/ui's way (D-063): cmdk's list in a Radix popover, with the search field inside the box as in
  * antd, the chosen values as tags before it. Options come from `options` (also grouped) or from Select.Option
  * children, as in antd; onChange and onSelect receive the value and the option. As in antd, a select inside a
- * Form.Item is as wide as the form field, elsewhere as wide as its content.
+ * form item is as wide as the form field, elsewhere as wide as its content.
  * The outer elements' display is an inline style: the application's LESS sets display on class names it passes to
  * the components, which antd's equally specific rules (loaded later) overrode unless marked !important; unlayered,
  * those LESS rules would win over Tailwind's classes, and an !important class would beat their !important ones.
@@ -142,15 +141,9 @@ function textOf(node: unknown): string {
   return '';
 }
 
-// A form item makes its select as wide as the field: the own FormItem, or antd's Form.Item through the context antd
-// exposes for this purpose (until the last antd forms are replaced)
+// A form item makes its select as wide as the field, as antd's did
 function useIsInFormItem() {
-  const { Context } = Form.Item.useStatus as unknown as {
-    Context: React.Context<{ isFormItemInput?: boolean } | null>;
-  };
-  const context = useContext(Context);
-  const formItem = useFormItem();
-  return !!formItem || !!context?.isFormItemInput;
+  return !!useFormItem();
 }
 
 function NotFound({ content }: { content: ReactNode }) {

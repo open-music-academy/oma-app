@@ -1,15 +1,13 @@
 import React from 'react';
-import { Form } from 'antd';
 import { Radio } from '../../components/radio.tsx';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
 import { BEHAVIOR, INTENT } from './constants.js';
-import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import MarkdownInput from '../../components/markdown-input.jsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
+import { Form, FormItem } from '../../components/form.tsx';
 
-const FormItem = Form.Item;
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
 
@@ -44,20 +42,20 @@ export default function AnnotationEditor({ content, onContentChanged }) {
   return (
     <div>
       <Form labelAlign="left">
-        <FormItem label={t('common:title')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:title')} columns="editor">
           <MarkdownInput value={title} onChange={handleTitleChange} inline />
         </FormItem>
-        <FormItem label={t('common:text')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:text')} columns="editor">
           <MarkdownInput value={text} onChange={handleTextChange} />
         </FormItem>
-        <FormItem label={t('behavior')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('behavior')} columns="editor">
           <RadioGroup value={behavior} onChange={handleBehaviorChange}>
             <RadioButton value={BEHAVIOR.expandable}>{t('behavior_expandable')}</RadioButton>
             <RadioButton value={BEHAVIOR.collapsible}>{t('behavior_collapsible')}</RadioButton>
             <RadioButton value={BEHAVIOR.static}>{t('behavior_static')}</RadioButton>
           </RadioGroup>
         </FormItem>
-        <FormItem label={t('intent')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('intent')} columns="editor">
           <RadioGroup value={intent} onChange={handleIntentChange}>
             <RadioButton value={INTENT.neutral}>{t('intent_neutral')}</RadioButton>
             <RadioButton value={INTENT.confirm}>{t('intent_confirm')}</RadioButton>
@@ -66,7 +64,7 @@ export default function AnnotationEditor({ content, onContentChanged }) {
             <RadioButton value={INTENT.discourage}>{t('intent_discourage')}</RadioButton>
           </RadioGroup>
         </FormItem>
-        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </FormItem>
       </Form>

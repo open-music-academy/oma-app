@@ -1,18 +1,16 @@
 import React from 'react';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
-import { Form } from 'antd';
 import { InputNumber } from '../../components/input-number.tsx';
 import { Radio } from '../../components/radio.tsx';
 import { TEXT_FIELD_MODE } from './constants.js';
-import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import MarkdownInput from '../../components/markdown-input.jsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
+import { Form, FormItem } from '../../components/form.tsx';
 
 const RadioButton = Radio.Button;
 const RadioGroup = Radio.Group;
-const FormItem = Form.Item;
 
 export default function TextFieldEditor({ content, onContentChanged }) {
   const { t } = useTranslation('textField');
@@ -41,16 +39,16 @@ export default function TextFieldEditor({ content, onContentChanged }) {
   return (
     <div>
       <Form labelAlign="left">
-        <FormItem label={t('mode')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('mode')} columns="editor">
           <RadioGroup value={mode} onChange={handleModeChange}>
             <RadioButton value={TEXT_FIELD_MODE.singleLine}>{t('mode_singleLine')}</RadioButton>
             <RadioButton value={TEXT_FIELD_MODE.multiLine}>{t('mode_multiLine')}</RadioButton>
           </RadioGroup>
         </FormItem>
-        <FormItem label={t('common:label')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:label')} columns="editor">
           <MarkdownInput inline value={label} onChange={handleLabelChange} />
         </FormItem>
-        <FormItem label={<Info tooltip={t('maxLengthInfo')}>{t('maxLength')}</Info>} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={<Info tooltip={t('maxLengthInfo')}>{t('maxLength')}</Info>} columns="editor">
           <InputNumber
             min={0}
             max={Number.MAX_SAFE_INTEGER}
@@ -60,7 +58,7 @@ export default function TextFieldEditor({ content, onContentChanged }) {
             onChange={handleMaxLengthChange}
           />
         </FormItem>
-        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </FormItem>
       </Form>

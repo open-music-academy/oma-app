@@ -1,5 +1,4 @@
 import React from 'react';
-import { Form } from 'antd';
 import { Checkbox } from '../../components/checkbox.tsx';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
@@ -7,7 +6,7 @@ import AbcInput from '../../components/abc-input.jsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import CopyrightNoticeEditor from '../../components/copyright-notice-editor.jsx';
-import { FORM_ITEM_LAYOUT, FORM_ITEM_LAYOUT_VERTICAL } from '../../domain/constants.js';
+import { Form, FormItem } from '../../components/form.tsx';
 
 function AbcNotationEditor({ content, onContentChanged }) {
   const { t } = useTranslation('abcNotation');
@@ -38,18 +37,18 @@ function AbcNotationEditor({ content, onContentChanged }) {
   return (
     <div>
       <Form layout="horizontal" labelAlign="left">
-        <Form.Item label={t('abcCode')} {...FORM_ITEM_LAYOUT_VERTICAL}>
+        <FormItem label={t('abcCode')} columns="full">
           <AbcInput value={abcCode} onChange={handleCurrentAbcCodeChange} debounced />
-        </Form.Item>
-        <Form.Item label={t('playMidi')} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={t('playMidi')} columns="editor">
           <Checkbox checked={playMidi} onChange={handlePlayMidiChanged} />
-        </Form.Item>
-        <Form.Item label={t('common:copyrightNotice')} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={t('common:copyrightNotice')} columns="editor">
           <CopyrightNoticeEditor value={copyrightNotice} onChange={handleCurrentCopyrightNoticeChanged} />
-        </Form.Item>
-        <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
           <ObjectWidthSlider value={width} onChange={handleWidthChanged} />
-        </Form.Item>
+        </FormItem>
       </Form>
     </div>
   );

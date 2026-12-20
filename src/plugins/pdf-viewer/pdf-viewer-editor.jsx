@@ -1,7 +1,6 @@
 import React from 'react';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
-import { Form } from 'antd';
 import { InputNumber } from '../../components/input-number.tsx';
 import { Switch } from '../../components/switch.tsx';
 import UrlInput from '../../components/url-input.jsx';
@@ -9,9 +8,8 @@ import MarkdownInput from '../../components/markdown-input.jsx';
 import { ensureAreExcluded } from '../../utils/array-utils.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
-import { FORM_ITEM_LAYOUT, SOURCE_TYPE } from '../../domain/constants.js';
-
-const FormItem = Form.Item;
+import { SOURCE_TYPE } from '../../domain/constants.js';
+import { Form, FormItem } from '../../components/form.tsx';
 
 function PdfViewerEditor({ content, onContentChanged }) {
   const { t } = useTranslation('pdfViewer');
@@ -50,21 +48,21 @@ function PdfViewerEditor({ content, onContentChanged }) {
   return (
     <div className="PdfViewerEditor">
       <Form layout="horizontal" labelAlign="left">
-        <FormItem {...FORM_ITEM_LAYOUT} label={t('common:url')}>
+        <FormItem columns="editor" label={t('common:url')}>
           <UrlInput value={sourceUrl} onChange={handleSourceUrlChange} allowedSourceTypes={allowedSourceTypes} />
         </FormItem>
-        <Form.Item label={t('initialPageNumber')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('initialPageNumber')} columns="editor">
           <InputNumber min={1} step={1} value={initialPageNumber} onChange={handleInitialPageNumberChange} />
-        </Form.Item>
-        <Form.Item label={<Info tooltip={t('showTextOverlayInfo')}>{t('showTextOverlay')}</Info>} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={<Info tooltip={t('showTextOverlayInfo')}>{t('showTextOverlay')}</Info>} columns="editor">
           <Switch size="small" checked={showTextOverlay} onChange={handleShowTextOverlayChange} />
-        </Form.Item>
-        <Form.Item label={t('common:caption')} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={t('common:caption')} columns="editor">
           <MarkdownInput inline value={caption} onChange={handleCaptionChange} />
-        </Form.Item>
-        <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
-        </Form.Item>
+        </FormItem>
       </Form>
     </div>
   );

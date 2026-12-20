@@ -1,5 +1,4 @@
 import React from 'react';
-import { Form } from 'antd';
 import { Checkbox } from '../../components/checkbox.tsx';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
@@ -9,11 +8,10 @@ import MarkdownInput from '../../components/markdown-input.jsx';
 import { OPTIMAL_VIEWPORT_WIDTH_FACTOR } from './constants.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
-import { FORM_ITEM_LAYOUT, SOURCE_TYPE } from '../../domain/constants.js';
+import { SOURCE_TYPE } from '../../domain/constants.js';
 import CopyrightNoticeEditor from '../../components/copyright-notice-editor.jsx';
 import ExtendedAspectRatioPicker from '../../components/extended-aspect-ratio-picker.jsx';
-
-const FormItem = Form.Item;
+import { Form, FormItem } from '../../components/form.tsx';
 
 const allowedImageSourceTypes = ensureIsExcluded(Object.values(SOURCE_TYPE), SOURCE_TYPE.youtube);
 
@@ -54,30 +52,30 @@ export default function WhiteboardEditor({ content, onContentChanged }) {
   return (
     <div>
       <Form labelAlign="left">
-        <FormItem label={t('common:label')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:label')} columns="editor">
           <MarkdownInput inline value={label} onChange={handleLabelChange} />
         </FormItem>
-        <FormItem {...FORM_ITEM_LAYOUT} label={t('common:imageUrl')}>
+        <FormItem columns="editor" label={t('common:imageUrl')}>
           <UrlInput
             value={image.sourceUrl}
             onChange={handleImageSourceUrlChange}
             allowedSourceTypes={allowedImageSourceTypes}
           />
         </FormItem>
-        <FormItem label={t('common:copyrightNotice')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:copyrightNotice')} columns="editor">
           <CopyrightNoticeEditor
             value={image.copyrightNotice}
             sourceUrl={image.sourceUrl}
             onChange={handleImageCopyrightNoticeChange}
           />
         </FormItem>
-        <Form.Item label={t('common:border')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:border')} columns="editor">
           <Checkbox checked={content.isBorderVisible} onChange={handleIsBorderVisibleValueChanged} />
-        </Form.Item>
-        <FormItem label={t('common:aspectRatio')} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={t('common:aspectRatio')} columns="editor">
           <ExtendedAspectRatioPicker value={aspectRatio} onChange={handleAspectRatioChange} />
         </FormItem>
-        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </FormItem>
       </Form>

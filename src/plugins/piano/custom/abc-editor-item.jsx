@@ -1,11 +1,10 @@
 import PropTypes from 'prop-types';
-import { Form } from 'antd';
 import { Input } from '../../../components/input.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useRef, useState } from 'react';
 import { filterAbcString, getNumberOfAbcNotes } from './utils.js';
 import AbcNotation from '../../../components/abc-notation.jsx';
-import { FORM_ITEM_LAYOUT } from '../../../domain/constants.js';
+import { FormItem } from '../../../components/form.tsx';
 
 function CustomAbcNotation({ clef, initialAbc, abcRef }) {
   const { t } = useTranslation('benewagner/educandu-plugin-piano');
@@ -13,9 +12,9 @@ function CustomAbcNotation({ clef, initialAbc, abcRef }) {
   abcRef.current = setAbc;
 
   return (
-    <Form.Item label={t('preview')} {...FORM_ITEM_LAYOUT}>
+    <FormItem label={t('preview')} columns="editor">
       <AbcNotation abcCode={`L:1/4 \n K:C ${clef} \n ${abc}`} />
-    </Form.Item>
+    </FormItem>
   );
 }
 
@@ -51,7 +50,7 @@ export default function AbcEditorItem(props) {
   return (
     <React.Fragment>
       <CustomAbcNotation initialAbc={abc} clef={clef} abcRef={abcRef} />
-      <Form.Item label={t('abcCode')} {...FORM_ITEM_LAYOUT}>
+      <FormItem label={t('abcCode')} columns="editor">
         <Input
           allowClear
           ref={inputRef}
@@ -59,7 +58,7 @@ export default function AbcEditorItem(props) {
           onChange={handleCurrentAbcCodeChanged}
           onBlur={() => handleAbcCodeChanged(prevInputValueRef.current, testIndex, index)}
         />
-      </Form.Item>
+      </FormItem>
     </React.Fragment>
   );
 }

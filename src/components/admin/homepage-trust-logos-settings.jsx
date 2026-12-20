@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import React, { memo } from 'react';
 import UrlInput from '../url-input.jsx';
-import { Form, Table } from 'antd';
+import { Table } from 'antd';
 import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import DeleteButton from '../delete-button.jsx';
@@ -11,10 +11,8 @@ import MoveUpIcon from '../icons/general/move-up-icon.jsx';
 import MoveDownIcon from '../icons/general/move-down-icon.jsx';
 import { WorldIcon, PlusIcon } from '../icons/icons.tsx';
 import { removeItemAt, swapItemsAt } from '../../utils/array-utils.js';
-import { ADMIN_PAGE_FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { settingsHomepageTrustLogoShape } from '../../ui/default-prop-types.js';
-
-const FormItem = Form.Item;
+import { Form, FormItem } from '../form.tsx';
 
 const DEFAULT_HOMEPAGE_TRUST_LOGOS_SETTINGS_SETTINGS = [];
 
@@ -53,10 +51,10 @@ function HomepageTrustLogosSettings({ settings = DEFAULT_HOMEPAGE_TRUST_LOGOS_SE
   const renderSettingItem = (_row, rowItem) => {
     return (
       <div className="HomepageTrustLogosSettings-group" key={rowItem.key}>
-        <FormItem {...ADMIN_PAGE_FORM_ITEM_LAYOUT} label={t('logoUrl')}>
+        <FormItem columns="full" label={t('logoUrl')}>
           <UrlInput value={rowItem.logoUrl} onChange={value => handleLogoUrlChange(rowItem.key, value)} />
         </FormItem>
-        <FormItem {...ADMIN_PAGE_FORM_ITEM_LAYOUT} label={t('institutionUrl')}>
+        <FormItem columns="full" label={t('institutionUrl')}>
           <DebouncedInput
             value={rowItem.institutionUrl}
             addonBefore={<WorldIcon aria-label="global" />}

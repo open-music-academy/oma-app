@@ -1,4 +1,3 @@
-import { Form } from 'antd';
 import { Radio } from '../../components/radio.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import Info from '../../components/info.jsx';
@@ -15,11 +14,11 @@ import { useService } from '../../components/container-context.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import { usePercentageFormat } from '../../components/locale-context.jsx';
-import { FORM_ITEM_LAYOUT, SOURCE_TYPE } from '../../domain/constants.js';
+import { SOURCE_TYPE } from '../../domain/constants.js';
 import { getDefaultInteractivityConfig } from './audio-waveform-utils.js';
 import AudioWaveformGeneratorDialog from './audio-waveform-generator-dialog.jsx';
+import { Form, FormItem } from '../../components/form.tsx';
 
-const FormItem = Form.Item;
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
 
@@ -84,15 +83,15 @@ function AudioWaveformEditor({ content, onContentChanged }) {
   return (
     <div>
       <Form layout="horizontal" labelAlign="left">
-        <FormItem {...FORM_ITEM_LAYOUT} label={<Info tooltip={t('createImageLabelInfo')}>{t('common:create')}</Info>}>
+        <FormItem columns="editor" label={<Info tooltip={t('createImageLabelInfo')}>{t('common:create')}</Info>}>
           <Button onClick={handleGenerateWaveform}>{t('createImageButton')}</Button>
         </FormItem>
 
-        <FormItem {...FORM_ITEM_LAYOUT} label={t('common:imageUrl')}>
+        <FormItem columns="editor" label={t('common:imageUrl')}>
           <UrlInput value={sourceUrl} onChange={handleSourceUrlChange} allowedSourceTypes={allowedSourceTypes} />
         </FormItem>
 
-        <FormItem {...FORM_ITEM_LAYOUT} label={<Info tooltip={t('displayModeInfo')}>{t('common:displayMode')}</Info>}>
+        <FormItem columns="editor" label={<Info tooltip={t('displayModeInfo')}>{t('common:displayMode')}</Info>}>
           <RadioGroup value={displayMode} onChange={handleDisplayModeChange}>
             <RadioButton value={DISPLAY_MODE.static}>{t('displayMode_static')}</RadioButton>
             <RadioButton value={DISPLAY_MODE.interactive}>{t('displayMode_interactive')}</RadioButton>
@@ -101,17 +100,17 @@ function AudioWaveformEditor({ content, onContentChanged }) {
 
         {displayMode === DISPLAY_MODE.interactive && (
           <Fragment>
-            <FormItem label={t('penColor')} {...FORM_ITEM_LAYOUT}>
+            <FormItem label={t('penColor')} columns="editor">
               <ColorPicker color={penColor} onChange={handlePenColorChange} />
             </FormItem>
-            <FormItem label={t('baselineColor')} {...FORM_ITEM_LAYOUT}>
+            <FormItem label={t('baselineColor')} columns="editor">
               <ColorPicker color={baselineColor} onChange={handleBaselineColorChange} />
             </FormItem>
-            <FormItem label={t('backgroundColor')} {...FORM_ITEM_LAYOUT}>
+            <FormItem label={t('backgroundColor')} columns="editor">
               <ColorPicker color={backgroundColor} onChange={handleBackgroundColorChange} />
             </FormItem>
             <FormItem
-              {...FORM_ITEM_LAYOUT}
+              columns="editor"
               label={<Info tooltip={t('opacityWhenResolvedInfo')}>{t('opacityWhenResolved')}</Info>}
             >
               <StepSlider
@@ -127,9 +126,9 @@ function AudioWaveformEditor({ content, onContentChanged }) {
           </Fragment>
         )}
 
-        <Form.Item {...FORM_ITEM_LAYOUT} label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}>
+        <FormItem columns="editor" label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}>
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
-        </Form.Item>
+        </FormItem>
       </Form>
       <AudioWaveformGeneratorDialog
         isOpen={isWaveformGeneratorDialogOpen}

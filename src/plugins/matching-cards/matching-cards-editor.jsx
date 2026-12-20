@@ -4,19 +4,17 @@ import React, { useState } from 'react';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
 import cloneDeep from '../../utils/clone-deep.js';
-import { Form } from 'antd';
 import { Radio } from '../../components/radio.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { Divider } from '../../components/divider.tsx';
 import { resizeTilePairs } from './matching-cards-utils.js';
 import { FlipCardFace } from '../../components/flip-card.jsx';
-import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import MatchingCardsTileEditor from './matching-cards-tile-editor.jsx';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import MatchingCardsTileDisplay from './matching-cards-tile-display.jsx';
+import { Form, FormItem } from '../../components/form.tsx';
 
-const FormItem = Form.Item;
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
 
@@ -113,7 +111,7 @@ function MatchingCardsEditor({ content, onContentChanged }) {
   return (
     <div className="MatchingCardsEditor">
       <Form labelAlign="left">
-        <FormItem label={t('common:size')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:size')} columns="editor">
           <RadioGroup value={size} onChange={handleSizeChange}>
             <RadioButton value={SIZE.threeByThree}>3 x 3</RadioButton>
             <RadioButton value={SIZE.fourByFour}>4 x 4</RadioButton>
@@ -122,11 +120,11 @@ function MatchingCardsEditor({ content, onContentChanged }) {
         <FormItem
           className="ImageEditor-widthInput"
           label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
+          columns="editor"
         >
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </FormItem>
-        <FormItem label={t('tilePairs')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('tilePairs')} columns="editor">
           <div className="MatchingCardsEditor-tileButtonGroup">
             {tilePairs.map((pair, index) => renderTileButton(index))}
           </div>

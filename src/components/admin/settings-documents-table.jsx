@@ -3,7 +3,7 @@ import React, { memo } from 'react';
 import DeleteButton from '../delete-button.jsx';
 import { useTranslation } from 'react-i18next';
 import { PlusIcon } from '../icons/icons.tsx';
-import { Form, Table } from 'antd';
+import { Table } from 'antd';
 import { Input } from '../input.tsx';
 import { Button } from '../ui/button.tsx';
 import DocumentSelector from '../document-selector.jsx';
@@ -11,12 +11,11 @@ import MoveUpIcon from '../icons/general/move-up-icon.jsx';
 import MoveDownIcon from '../icons/general/move-down-icon.jsx';
 import { settingsDocumentShape } from '../../ui/default-prop-types.js';
 import { swapItemsAt, removeItemAt } from '../../utils/array-utils.js';
-
-const FormItem = Form.Item;
+import { Form, FormItem } from '../form.tsx';
 
 const hasValue = value => value && String(value).trim();
 
-const getRequiredValidateStatus = value => (hasValue(value) ? 'success' : 'error');
+const getRequiredValidateStatus = value => (hasValue(value) ? '' : 'error');
 
 const newLinkListItem = { linkTitle: '', documentId: '' };
 
@@ -69,13 +68,13 @@ function SettingsDocumentsTable({ settingsDocuments, onChange }) {
   );
 
   const renderLinkTitle = (text, record, index) => (
-    <FormItem validateStatus={getRequiredValidateStatus(record.linkTitle)} style={{ marginBottom: 0 }}>
+    <FormItem status={getRequiredValidateStatus(record.linkTitle)} style={{ marginBottom: 0 }}>
       <Input value={record.linkTitle} onChange={event => handleChange(index, 'linkTitle', event.target.value)} />
     </FormItem>
   );
 
   const renderDocumentId = (text, record, index) => (
-    <FormItem validateStatus={getRequiredValidateStatus(record.documentId)} style={{ marginBottom: 0 }}>
+    <FormItem status={getRequiredValidateStatus(record.documentId)} style={{ marginBottom: 0 }}>
       <DocumentSelector documentId={record.documentId} onChange={value => handleChange(index, 'documentId', value)} />
     </FormItem>
   );

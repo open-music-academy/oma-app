@@ -1,5 +1,4 @@
 import React, { useId, useRef, useState } from 'react';
-import { Form } from 'antd';
 import { Modal } from '../../components/modal.tsx';
 import { Checkbox } from '../../components/checkbox.tsx';
 import { Input } from '../../components/input.tsx';
@@ -11,7 +10,7 @@ import Info from '../../components/info.jsx';
 import UrlInput from '../../components/url-input.jsx';
 import ItemPanel from '../../components/item-panel.jsx';
 import StepSlider from '../../components/step-slider.jsx';
-import { FORM_ITEM_LAYOUT, SOURCE_TYPE } from '../../domain/constants.js';
+import { SOURCE_TYPE } from '../../domain/constants.js';
 import AbcInput from '../../components/abc-input.jsx';
 import MarkdownInput from '../../components/markdown-input.jsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
@@ -21,6 +20,7 @@ import { swapItemsAt, removeItemAt, moveItem } from '../../utils/array-utils.js'
 import { useNumberWithUnitFormat } from '../../components/locale-context.jsx';
 import FlipbookPageFlip from './flipbook-page-flip.jsx';
 import MediaRangeSelector from '../../components/media-player/media-range-selector.jsx';
+import { Form, FormItem } from '../../components/form.tsx';
 
 const PAGE_TYPES = ['image', 'text', 'image+text', 'abc'];
 const IMAGE_SOURCE_TYPES = [
@@ -138,34 +138,34 @@ export default function FlipbookEditor({ content, onContentChanged }) {
       onMoveDown={handleMoveDown}
       onDelete={handleDeletePage}
     >
-      <Form.Item label={t('pageType')} {...FORM_ITEM_LAYOUT}>
+      <FormItem label={t('pageType')} columns="editor">
         <Select
           value={page.type}
           options={PAGE_TYPES.map(pt => ({ value: pt, label: t(`pageType_${pt}`) }))}
           onChange={type => handlePageChange(page.key, { type })}
         />
-      </Form.Item>
+      </FormItem>
 
       {(page.type === 'image' || page.type === 'image+text') && (
-        <Form.Item label={t('image')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('image')} columns="editor">
           <UrlInput
             value={page.image}
             allowedSourceTypes={IMAGE_SOURCE_TYPES}
             onChange={url => handlePageChange(page.key, { image: url })}
           />
-        </Form.Item>
+        </FormItem>
       )}
 
       {page.type === 'image+text' && (
         <React.Fragment>
-          <Form.Item label={t('imagePosition')} {...FORM_ITEM_LAYOUT}>
+          <FormItem label={t('imagePosition')} columns="editor">
             <Select
               value={page.imagePosition ?? 'none'}
               options={['none', 'left', 'right'].map(pos => ({ value: pos, label: t(`imagePosition_${pos}`) }))}
               onChange={imagePosition => handlePageChange(page.key, { imagePosition })}
             />
-          </Form.Item>
-          <Form.Item label={t('imageSize')} {...FORM_ITEM_LAYOUT}>
+          </FormItem>
+          <FormItem label={t('imageSize')} columns="editor">
             <StepSlider
               min={10}
               step={5}
@@ -176,46 +176,46 @@ export default function FlipbookEditor({ content, onContentChanged }) {
               formatter={percentFormatter}
               onChange={value => handlePageChange(page.key, { imageSize: value })}
             />
-          </Form.Item>
+          </FormItem>
         </React.Fragment>
       )}
 
       {page.type === 'text' && (
-        <Form.Item label={t('text')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('text')} columns="editor">
           <MarkdownInput
             value={page.text}
             renderAnchors
             onChange={e => handlePageChange(page.key, { text: e.target.value })}
           />
-        </Form.Item>
+        </FormItem>
       )}
 
       {page.type === 'image+text' && (
-        <Form.Item label={<Info tooltip={t('imageTextInfo')}>{t('text')}</Info>} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={<Info tooltip={t('imageTextInfo')}>{t('text')}</Info>} columns="editor">
           <MarkdownInput
             value={page.text}
             renderAnchors
             onChange={e => handlePageChange(page.key, { text: e.target.value })}
           />
-        </Form.Item>
+        </FormItem>
       )}
 
       {page.type === 'abc' && (
         <React.Fragment>
-          <Form.Item label={t('abcCode')} {...FORM_ITEM_LAYOUT}>
+          <FormItem label={t('abcCode')} columns="editor">
             <AbcInput
               value={page.text}
               debounced
               onChange={e => handlePageChange(page.key, { text: e.target.value })}
             />
-          </Form.Item>
-          <Form.Item label={<Info tooltip={t('abcTextInfo')}>{t('text')}</Info>} {...FORM_ITEM_LAYOUT}>
+          </FormItem>
+          <FormItem label={<Info tooltip={t('abcTextInfo')}>{t('text')}</Info>} columns="editor">
             <MarkdownInput
               value={page.markdown ?? ''}
               renderAnchors
               onChange={e => handlePageChange(page.key, { markdown: e.target.value })}
             />
-          </Form.Item>
+          </FormItem>
         </React.Fragment>
       )}
     </ItemPanel>
@@ -230,10 +230,10 @@ export default function FlipbookEditor({ content, onContentChanged }) {
   return (
     <div className="EP_Musikisum_Flipbook_Editor">
       <Form labelAlign="left">
-        <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
           <ObjectWidthSlider value={width} onChange={value => updateContent({ width: value })} />
-        </Form.Item>
-        <Form.Item label={t('height')} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={t('height')} columns="editor">
           <StepSlider
             min={100}
             step={10}
@@ -244,62 +244,62 @@ export default function FlipbookEditor({ content, onContentChanged }) {
             formatter={pxFormatter}
             onChange={value => updateContent({ height: value })}
           />
-        </Form.Item>
-        <Form.Item label={t('showCover')} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={t('showCover')} columns="editor">
           <Checkbox checked={showCover} onChange={e => updateContent({ showCover: e.target.checked })} />
-        </Form.Item>
+        </FormItem>
         {showCover ? (
           <React.Fragment>
-            <Form.Item label={t('coverTitle')} {...FORM_ITEM_LAYOUT}>
+            <FormItem label={t('coverTitle')} columns="editor">
               <MarkdownInput
                 value={coverTitle}
                 renderAnchors
                 onChange={e => updateContent({ coverTitle: e.target.value })}
               />
-            </Form.Item>
-            <Form.Item label={t('coverSubtitle')} {...FORM_ITEM_LAYOUT}>
+            </FormItem>
+            <FormItem label={t('coverSubtitle')} columns="editor">
               <MarkdownInput
                 value={coverSubtitle}
                 renderAnchors
                 onChange={e => updateContent({ coverSubtitle: e.target.value })}
               />
-            </Form.Item>
-            <Form.Item label={t('coverEdition')} {...FORM_ITEM_LAYOUT}>
+            </FormItem>
+            <FormItem label={t('coverEdition')} columns="editor">
               <MarkdownInput
                 inline
                 value={coverEdition}
                 onChange={e => updateContent({ coverEdition: e.target.value })}
               />
-            </Form.Item>
+            </FormItem>
           </React.Fragment>
         ) : null}
-        <Form.Item label={t('audioUrl')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('audioUrl')} columns="editor">
           <UrlInput
             value={audioUrl}
             allowedSourceTypes={AUDIO_SOURCE_TYPES}
             onChange={url => updateContent({ audioUrl: url, audioPlaybackRange: [0, 1] })}
           />
-        </Form.Item>
+        </FormItem>
         {!!audioUrl && (
-          <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('audioWidth')}</Info>} {...FORM_ITEM_LAYOUT}>
+          <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('audioWidth')}</Info>} columns="editor">
             <ObjectWidthSlider value={audioWidth} onChange={value => updateContent({ audioWidth: value })} />
-          </Form.Item>
+          </FormItem>
         )}
         {!!audioUrl && (
-          <Form.Item label={t('audioPlaybackRange')} {...FORM_ITEM_LAYOUT}>
+          <FormItem label={t('audioPlaybackRange')} columns="editor">
             <MediaRangeSelector
               sourceUrl={audioUrl}
               range={audioPlaybackRange}
               onRangeChange={range => updateContent({ audioPlaybackRange: range })}
             />
-          </Form.Item>
+          </FormItem>
         )}
         {!!(audioUrl && pages.length) && (
-          <Form.Item label={t('audioTimecodes')} {...FORM_ITEM_LAYOUT}>
+          <FormItem label={t('audioTimecodes')} columns="editor">
             <Button variant="outline" onClick={handleOpenTimecodeModal}>
               {t('editTimecodes')}
             </Button>
-          </Form.Item>
+          </FormItem>
         )}
       </Form>
 

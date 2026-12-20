@@ -2,7 +2,6 @@ import Info from '../info.jsx';
 import PropTypes from 'prop-types';
 import UrlInput from '../url-input.jsx';
 import React, { Fragment } from 'react';
-import { Form } from 'antd';
 import { Radio } from '../radio.tsx';
 import { Switch } from '../switch.tsx';
 import { useTranslation } from 'react-i18next';
@@ -12,9 +11,9 @@ import ObjectWidthSlider from '../object-width-slider.jsx';
 import WarningIcon from '../icons/general/warning-icon.jsx';
 import { ensureIsExcluded } from '../../utils/array-utils.js';
 import { memoAndTransformProps } from '../../ui/react-helper.jsx';
-import { FORM_ITEM_LAYOUT, MEDIA_ASPECT_RATIO, MULTITRACK_PLAYER_TYPE, SOURCE_TYPE } from '../../domain/constants.js';
+import { MEDIA_ASPECT_RATIO, MULTITRACK_PLAYER_TYPE, SOURCE_TYPE } from '../../domain/constants.js';
+import { FormItem } from '../form.tsx';
 
-const FormItem = Form.Item;
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
 
@@ -90,7 +89,7 @@ function PlayerSettingsEditor({
   return (
     <Fragment>
       {!!useMultitrackPlayerType && (
-        <FormItem label={t('multitrackPlayerType')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('multitrackPlayerType')} columns="editor">
           <div className="PlayerSettingsEditor-playerTypeValue">
             <RadioGroup
               defaultValue={MULTITRACK_PLAYER_TYPE.default}
@@ -125,7 +124,7 @@ function PlayerSettingsEditor({
         </FormItem>
       )}
       {!!useShowVideo && (
-        <FormItem label={t('videoDisplay')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('videoDisplay')} columns="editor">
           <Switch
             size="small"
             checked={showVideo}
@@ -137,7 +136,7 @@ function PlayerSettingsEditor({
         </FormItem>
       )}
       {!!useAspectRatio && (
-        <FormItem label={t('common:aspectRatio')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:aspectRatio')} columns="editor">
           <RadioGroup
             defaultValue={MEDIA_ASPECT_RATIO.sixteenToNine}
             value={aspectRatio}
@@ -153,7 +152,7 @@ function PlayerSettingsEditor({
         </FormItem>
       )}
       {!!usePosterImage && (
-        <FormItem label={t('common:posterImageUrl')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:posterImageUrl')} columns="editor">
           <UrlInput
             value={posterImage.sourceUrl}
             onChange={handlePosterImageSourceUrlChange}
@@ -163,13 +162,13 @@ function PlayerSettingsEditor({
         </FormItem>
       )}
       {!!useWidth && (
-        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
           <ObjectWidthSlider value={width} onChange={handleWidthChanged} />
         </FormItem>
       )}
       <FormItem
         label={<Info tooltip={t('multitrackInitialVolumeInfo')}>{t('common:initialVolume')}</Info>}
-        {...FORM_ITEM_LAYOUT}
+        columns="editor"
       >
         <MediaVolumeSlider
           value={initialVolume}

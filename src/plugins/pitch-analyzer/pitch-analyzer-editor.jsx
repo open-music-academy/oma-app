@@ -7,7 +7,6 @@ import { TASK_MODE, TASK_AUDIO_TYPE } from './constants.js';
 import { parseMusicXmlAbcScore } from './musicxml-score-parser.js';
 import AbcInput from '../../components/abc-input.jsx';
 import UrlInput from '../../components/url-input.jsx';
-import { Form } from 'antd';
 import { Text } from '../../components/typography.tsx';
 import { Radio } from '../../components/radio.tsx';
 import { toast } from 'sonner';
@@ -17,8 +16,8 @@ import MarkdownInput from '../../components/markdown-input.jsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import CopyrightNoticeEditor from '../../components/copyright-notice-editor.jsx';
-import { FORM_ITEM_LAYOUT, FORM_ITEM_LAYOUT_VERTICAL, SOURCE_TYPE } from '../../domain/constants.js';
-const FormItem = Form.Item;
+import { SOURCE_TYPE } from '../../domain/constants.js';
+import { Form, FormItem } from '../../components/form.tsx';
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
 
@@ -134,7 +133,7 @@ export default function PitchAnalyzerEditor({ content, onContentChanged }) {
   return (
     <div className="EP_Educandu_PitchAnalyzer_Editor">
       <Form labelAlign="left">
-        <FormItem label={t('taskMode')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('taskMode')} columns="editor">
           <RadioGroup value={taskMode} onChange={handleTaskModeChange}>
             <RadioButton value={TASK_MODE.none}>{t('taskModeNone')}</RadioButton>
             <RadioButton value={TASK_MODE.abcCode}>{t('taskModeAbcCode')}</RadioButton>
@@ -143,19 +142,19 @@ export default function PitchAnalyzerEditor({ content, onContentChanged }) {
         </FormItem>
 
         {taskMode !== TASK_MODE.none && (
-          <FormItem label={t('common:width')} {...FORM_ITEM_LAYOUT}>
+          <FormItem label={t('common:width')} columns="editor">
             <ObjectWidthSlider value={taskWidth} onChange={handleTaskWidthChange} />
           </FormItem>
         )}
 
         {taskMode === TASK_MODE.abcCode && (
-          <FormItem label={t('taskAbcCode')} {...FORM_ITEM_LAYOUT_VERTICAL}>
+          <FormItem label={t('taskAbcCode')} columns="full">
             <AbcInput debounced value={taskAbcCode} onChange={handleTaskAbcCodeChange} />
           </FormItem>
         )}
 
         {taskMode === TASK_MODE.image && (
-          <FormItem label={t('common:url')} {...FORM_ITEM_LAYOUT}>
+          <FormItem label={t('common:url')} columns="editor">
             <UrlInput
               value={taskImage.sourceUrl}
               onChange={handleTaskImageSourceUrlChange}
@@ -165,7 +164,7 @@ export default function PitchAnalyzerEditor({ content, onContentChanged }) {
         )}
 
         {taskMode === TASK_MODE.image && (
-          <FormItem label={t('common:copyrightNotice')} {...FORM_ITEM_LAYOUT}>
+          <FormItem label={t('common:copyrightNotice')} columns="editor">
             <CopyrightNoticeEditor
               debounced
               value={taskImage.copyrightNotice}
@@ -176,7 +175,7 @@ export default function PitchAnalyzerEditor({ content, onContentChanged }) {
         )}
 
         {taskMode !== TASK_MODE.none && (
-          <FormItem label={t('taskAudioType')} {...FORM_ITEM_LAYOUT}>
+          <FormItem label={t('taskAudioType')} columns="editor">
             <RadioGroup value={taskAudioType} onChange={handleTaskAudioTypeChange}>
               <RadioButton value={TASK_AUDIO_TYPE.none}>{t('taskAudioTypeNone')}</RadioButton>
               {taskMode === TASK_MODE.abcCode && (
@@ -188,12 +187,12 @@ export default function PitchAnalyzerEditor({ content, onContentChanged }) {
         )}
 
         {taskMode !== TASK_MODE.none && taskAudioType === TASK_AUDIO_TYPE.urlAudio && (
-          <FormItem label={t('taskAudioSourceUrl')} {...FORM_ITEM_LAYOUT}>
+          <FormItem label={t('taskAudioSourceUrl')} columns="editor">
             <UrlInput value={taskAudioSourceUrl} onChange={handleTaskAudioSourceUrlChange} />
           </FormItem>
         )}
 
-        <FormItem label={t('chordMapLabel')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('chordMapLabel')} columns="editor">
           <div className="inline-flex gap-2 flex-wrap items-center">
             <Button variant="outline" onClick={handleChordMapUploadClick}>
               <UploadTrayIcon aria-label="upload" />
@@ -217,11 +216,11 @@ export default function PitchAnalyzerEditor({ content, onContentChanged }) {
           />
         </FormItem>
 
-        <FormItem label={t('taskDescription')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('taskDescription')} columns="editor">
           <MarkdownInput value={taskDescription} onChange={handleTaskDescriptionChange} renderAnchors />
         </FormItem>
 
-        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </FormItem>
       </Form>

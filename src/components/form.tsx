@@ -36,10 +36,17 @@ const EDITOR_LABEL_COLUMN =
 const EDITOR_CONTROL_COLUMN =
   'min-[576px]:basis-[70.8334%] min-[576px]:max-w-[70.8334%] min-[576px]:grow-0 min-[768px]:basis-[66.6667%] min-[768px]:max-w-[66.6667%] min-[992px]:basis-[62.5%] min-[992px]:max-w-[62.5%]';
 // The control column of an item without label, offset by the label column (FORM_ITEM_LAYOUT_WITHOUT_LABEL)
-const EDITOR_CONTROL_OFFSET = 'min-[576px]:ms-1/4';
+const EDITOR_CONTROL_OFFSET = 'min-[576px]:ms-[25%]';
 
-// `half`: in a vertical form, the label and the control take at most half the width (antd's columns of span 12)
-export type FormItemColumns = 'editor' | 'half';
+// The columns of an item, as antd's labelCol and wrapperCol:
+// - `editor`: in a horizontal form, the label and control columns of the plugin editors (FORM_ITEM_LAYOUT); without a
+//   label, the control column starts at the left, as in antd;
+// - `editor-without-label`: the control column, offset by the label column (FORM_ITEM_LAYOUT_WITHOUT_LABEL);
+// - `full`: in a horizontal form, label and control each take the full width (antd's span 24,
+//   ADMIN_PAGE_FORM_ITEM_LAYOUT and FORM_ITEM_LAYOUT_VERTICAL): the label is above the control, as high as a control;
+// - `half`: in a vertical form, the label and the control take at most half the width (antd's span 12).
+// Without columns, the label of a horizontal item takes its width and the control the rest.
+export type FormItemColumns = 'editor' | 'editor-without-label' | 'full' | 'half';
 
 export type FormItemProps = {
   label?: ReactNode;
@@ -48,8 +55,7 @@ export type FormItemProps = {
   required?: boolean;
   // A colon after a label beside the control, as antd's `colon`
   colon?: boolean;
-  // In a horizontal form `editor`: the label and control columns of the plugin editors; without, the label takes its
-  // width. In a vertical form `half`: label and control take at most half the width.
+  // The label and control columns (see FormItemColumns)
   columns?: FormItemColumns;
   // Error messages: shown in the error color below the control
   errors?: ReactNode[];
@@ -99,9 +105,15 @@ export function FormItem({
     explanation = [help];
   }
   const isError = errors.length > 0 || status === 'error';
+  const isFullWidth = isHorizontal && columns === 'full';
+  const hasEditorColumns = isHorizontal && (columns === 'editor' || columns === 'editor-without-label');
 
-  // antd's label: the asterisk before the text, the colon after it. In a vertical layout (and on narrow screens in a
-  // horizontal one) the colon keeps its space but is hidden
+  // antd removes a colon the label text ends with where it adds its own (the item's colon in a horizontal layout)
+  const labelContent =
+    colon && isHorizontal && typeof label === 'string' && label.trim() ? label.replace(/[:|：]\s*$/, '') : label;
+
+  // antd's label: the asterisk before the text, the colon after it. In a vertical layout (and above the control in a
+  // horizontal one: full width, narrow screens) the colon keeps its space but is hidden
   const labelElement = label ? (
     <label
       htmlFor={htmlFor}
@@ -113,12 +125,13 @@ export function FormItem({
         isHorizontal
           ? cn(
               'after:relative after:ms-0.5 after:me-2 max-[575px]:after:invisible',
-              colon ? 'after:content-[":"]' : 'after:content-["\\a0"]'
+              colon ? 'after:content-[":"]' : 'after:content-["\\a0"]',
+              isFullWidth && 'after:invisible'
             )
           : 'after:invisible after:ms-0.5 after:me-2 after:content-[":"]'
       )}
     >
-      {label}
+      {labelContent}
     </label>
   ) : null;
 
@@ -132,7 +145,8 @@ export function FormItem({
               // info.less); on narrow screens the label is above the control, without it, as in antd
               'whitespace-nowrap ps-[calc(var(--oma-font-size)+5px)] max-[575px]:basis-full max-[575px]:max-w-full max-[575px]:ps-0 max-[575px]:pb-2 max-[575px]:text-start max-[575px]:whitespace-normal',
               labelAlign === 'left' ? 'text-start' : 'text-end',
-              columns === 'editor' && EDITOR_LABEL_COLUMN
+              columns === 'editor' && EDITOR_LABEL_COLUMN,
+              isFullWidth && 'basis-full max-w-full ps-0 pb-2 text-start whitespace-normal'
             )
           : cn('pb-2 text-start whitespace-normal', columns === 'half' && 'max-w-1/2'),
         labelClassName
@@ -155,8 +169,9 @@ export function FormItem({
             'flex min-w-0 flex-col',
             isHorizontal ? 'flex-[1_1_0] max-[575px]:basis-full max-[575px]:max-w-full' : 'w-full',
             !isHorizontal && columns === 'half' && 'max-w-1/2',
-            isHorizontal && columns === 'editor' && EDITOR_CONTROL_COLUMN,
-            isHorizontal && columns === 'editor' && !label && EDITOR_CONTROL_OFFSET
+            hasEditorColumns && EDITOR_CONTROL_COLUMN,
+            isHorizontal && columns === 'editor-without-label' && EDITOR_CONTROL_OFFSET,
+            isFullWidth && 'flex-[0_0_100%] max-w-full'
           )}
         >
           <div className="relative flex min-h-8 items-center">

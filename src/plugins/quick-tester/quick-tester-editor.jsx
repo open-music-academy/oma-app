@@ -1,4 +1,3 @@
-import { Form } from 'antd';
 import { Radio } from '../../components/radio.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import Info from '../../components/info.jsx';
@@ -8,15 +7,14 @@ import { useTranslation } from 'react-i18next';
 import { PlusIcon } from '../../components/icons/icons.tsx';
 import QuickTesterInfo from './quick-tester-info.jsx';
 import ItemPanel from '../../components/item-panel.jsx';
-import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import MarkdownInput from '../../components/markdown-input.jsx';
 import { useService } from '../../components/container-context.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
 import { swapItemsAt, removeItemAt, moveItem } from '../../utils/array-utils.js';
+import { Form, FormItem } from '../../components/form.tsx';
 
-const FormItem = Form.Item;
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
 
@@ -128,19 +126,19 @@ function QuickTesterEditor({ content, onContentChanged }) {
   return (
     <div className="QuickTesterEditor">
       <Form layout="horizontal" labelAlign="left">
-        <FormItem label={`${t('teaser')}:`} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={`${t('teaser')}:`} columns="editor">
           <MarkdownInput inline value={teaser} onChange={handleTeaserChanged} />
         </FormItem>
-        <FormItem label={`${t('common:title')}:`} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={`${t('common:title')}:`} columns="editor">
           <MarkdownInput inline value={title} onChange={handleTitleChanged} />
         </FormItem>
-        <FormItem label={t('testsOrder')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('testsOrder')} columns="editor">
           <RadioGroup value={testsOrder} onChange={handleTestsOrderChanged}>
             <RadioButton value={TESTS_ORDER.given}>{t('testsOrderGiven')}</RadioButton>
             <RadioButton value={TESTS_ORDER.random}>{t('testsOrderRandom')}</RadioButton>
           </RadioGroup>
         </FormItem>
-        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
           <ObjectWidthSlider value={width} onChange={handleWidthChanged} />
         </FormItem>
       </Form>

@@ -1,4 +1,3 @@
-import { Form } from 'antd';
 import PropTypes from 'prop-types';
 import React, { memo } from 'react';
 import UrlInput from '../url-input.jsx';
@@ -6,10 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { useLocale } from '../locale-context.jsx';
 import DocumentSelector from '../document-selector.jsx';
 import LanguageIcon from '../localization/language-icon.jsx';
-import { ADMIN_PAGE_FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { settingsHomepagePresentationPerLanguageShape } from '../../ui/default-prop-types.js';
-
-const FormItem = Form.Item;
+import { Form, FormItem } from '../form.tsx';
 
 const ensureSettings = (supportedUiLanguages, settings) => {
   return supportedUiLanguages.reduce((mappedSettings, uiLanguage) => {
@@ -53,19 +50,19 @@ function HomepagePresentationSettings({ settings = DEFAULT_HOMEPAGE_PRESENTATION
         <div className="HomepagePresentationSettings-groupLanguage">
           <LanguageIcon language={languageCode} />
         </div>
-        <FormItem {...ADMIN_PAGE_FORM_ITEM_LAYOUT} label={t('videoSourceUrl')}>
+        <FormItem columns="full" label={t('videoSourceUrl')}>
           <UrlInput
             value={settingsItem?.videoSourceUrl}
             onChange={value => handleVideoSourceUrlChange(languageCode, value)}
           />
         </FormItem>
-        <FormItem {...ADMIN_PAGE_FORM_ITEM_LAYOUT} label={t('common:posterImageUrl')}>
+        <FormItem columns="full" label={t('common:posterImageUrl')}>
           <UrlInput
             value={settingsItem?.posterImageSourceUrl}
             onChange={value => handlePosterImageSourceUrlChange(languageCode, value)}
           />
         </FormItem>
-        <FormItem {...ADMIN_PAGE_FORM_ITEM_LAYOUT} label={t('aboutDocument')}>
+        <FormItem columns="full" label={t('aboutDocument')}>
           <DocumentSelector
             documentId={settingsItem?.aboutDocumentId}
             onChange={value => handleAboutDocumentIdChange(languageCode, value)}

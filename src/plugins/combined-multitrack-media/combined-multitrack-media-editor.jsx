@@ -1,4 +1,3 @@
-import { Form } from 'antd';
 import { Button } from '../../components/ui/button.tsx';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
@@ -18,11 +17,12 @@ import WarningIcon from '../../components/icons/general/warning-icon.jsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
 import { createDefaultPlayer2Track } from './combined-multitrack-media-utils.js';
 import TrackMixerEditor from '../../components/media-player/track-mixer-editor.jsx';
-import { FORM_ITEM_LAYOUT, MULTITRACK_PLAYER_TYPE } from '../../domain/constants.js';
+import { MULTITRACK_PLAYER_TYPE } from '../../domain/constants.js';
 import PlayerSettingsEditor from '../../components/media-player/player-settings-editor.jsx';
 import { moveItem, removeItemAt, replaceItemAt, swapItemsAt } from '../../utils/array-utils.js';
 import DefaultMultitrackMediaPlayer from '../../components/media-player/default-multitrack-media-player.jsx';
 import PreciseMultitrackMediaPlayer from '../../components/media-player/precise-multitrack-media-player.jsx';
+import { Form, FormItem } from '../../components/form.tsx';
 
 function CombinedMultitrackMediaEditor({ content, onContentChanged }) {
   const droppableIdRef = useRef(useId());
@@ -173,13 +173,13 @@ function CombinedMultitrackMediaEditor({ content, onContentChanged }) {
           {t('common:playerNotSupportedOnIOS')}
         </div>
 
-        <Form.Item {...FORM_ITEM_LAYOUT} label={<Info tooltip={t('noteInfo')}>{t('note')}</Info>}>
+        <FormItem columns="editor" label={<Info tooltip={t('noteInfo')}>{t('note')}</Info>}>
           <MarkdownInput inline value={note} onChange={handleNoteChange} />
-        </Form.Item>
+        </FormItem>
 
-        <Form.Item {...FORM_ITEM_LAYOUT} label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}>
+        <FormItem columns="editor" label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}>
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
-        </Form.Item>
+        </FormItem>
 
         <ItemPanel header={t('playerNumber', { number: 1 })}>
           <TrackEditor content={player1.track} useName={false} onContentChange={handlePlayer1TrackContentChange} />

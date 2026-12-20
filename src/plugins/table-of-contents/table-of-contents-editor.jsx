@@ -1,10 +1,9 @@
 import React from 'react';
-import { Form } from 'antd';
 import { useTranslation } from 'react-i18next';
 import StepSlider from '../../components/step-slider.jsx';
-import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import MarkdownInput from '../../components/markdown-input.jsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
+import { Form, FormItem } from '../../components/form.tsx';
 
 export default function TableOfContentsEditor({ content, onContentChanged }) {
   const { t } = useTranslation('tableOfContents');
@@ -25,7 +24,7 @@ export default function TableOfContentsEditor({ content, onContentChanged }) {
   return (
     <div>
       <Form labelAlign="left">
-        <Form.Item label={t('levelRange')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('levelRange')} columns="editor">
           <StepSlider
             range
             min={1}
@@ -35,10 +34,10 @@ export default function TableOfContentsEditor({ content, onContentChanged }) {
             value={[minLevel, maxLevel]}
             onChange={handleLevelRangeChange}
           />
-        </Form.Item>
-        <Form.Item label={t('common:text')} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={t('common:text')} columns="editor">
           <MarkdownInput value={text} onChange={handleTextChange} />
-        </Form.Item>
+        </FormItem>
       </Form>
     </div>
   );

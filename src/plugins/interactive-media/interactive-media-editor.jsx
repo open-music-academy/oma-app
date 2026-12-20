@@ -2,7 +2,6 @@ import by from 'thenby';
 import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';
 import cloneDeep from '../../utils/clone-deep.js';
-import { Form } from 'antd';
 import { Input } from '../../components/input.tsx';
 import { Tooltip } from '../../components/tooltip.tsx';
 import { Button } from '../../components/ui/button.tsx';
@@ -26,9 +25,8 @@ import EmptyState, { EMPTY_STATE_STATUS } from '../../components/empty-state.jsx
 import { formatMediaPosition, shouldDisableVideo } from '../../utils/media-utils.js';
 import PlayerSettingsEditor from '../../components/media-player/player-settings-editor.jsx';
 import TimecodeFineTunningInput from '../../components/media-player/timecode-fine-tunning-input.jsx';
-import { FORM_ITEM_LAYOUT, MEDIA_SCREEN_MODE, FORM_ITEM_LAYOUT_WITHOUT_LABEL } from '../../domain/constants.js';
-
-const FormItem = Form.Item;
+import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
+import { Form, FormItem } from '../../components/form.tsx';
 
 const ensureChaptersOrder = chapters => chapters.sort(by(chapter => chapter.startPosition));
 
@@ -279,7 +277,7 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
 
           {!!chapters.length && (
             <Fragment>
-              <FormItem label={t('common:startTimecode')} {...FORM_ITEM_LAYOUT}>
+              <FormItem label={t('common:startTimecode')} columns="editor">
                 {!playbackDuration && formatPercentage(chapters[selectedChapterIndex].startPosition)}
                 {!!playbackDuration && (
                   <TimecodeFineTunningInput
@@ -292,7 +290,7 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
                   />
                 )}
               </FormItem>
-              <FormItem label={t('common:duration')} {...FORM_ITEM_LAYOUT}>
+              <FormItem label={t('common:duration')} columns="editor">
                 {formatMediaPosition({
                   formatPercentage,
                   position: selectedChapterFraction,
@@ -300,14 +298,14 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
                   millisecondsLength: 3
                 })}
               </FormItem>
-              <FormItem label={t('common:title')} {...FORM_ITEM_LAYOUT}>
+              <FormItem label={t('common:title')} columns="editor">
                 <Input
                   disabled={!selectedChapterFraction}
                   onChange={handleChapterTitleChange}
                   value={chapters[selectedChapterIndex].title}
                 />
               </FormItem>
-              <FormItem label={t('common:text')} {...FORM_ITEM_LAYOUT}>
+              <FormItem label={t('common:text')} columns="editor">
                 <MarkdownInput
                   preview
                   disabled={!selectedChapterFraction}
@@ -315,10 +313,10 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
                   value={chapters?.[selectedChapterIndex].text || ''}
                 />
               </FormItem>
-              <FormItem {...FORM_ITEM_LAYOUT_WITHOUT_LABEL}>
+              <FormItem columns="editor-without-label">
                 <div>{t('addAnswerInfo')}</div>
               </FormItem>
-              <FormItem label={t('answers')} {...FORM_ITEM_LAYOUT}>
+              <FormItem label={t('answers')} columns="editor">
                 {(chapters?.[selectedChapterIndex].answers || []).map(renderAnswer)}
                 <Tooltip title={t('addAnswer')}>
                   <Button
