@@ -31,6 +31,7 @@
 @source './components/dropdown.tsx';
 @source './components/empty.tsx';
 @source './components/float-button.tsx';
+@source './components/form.tsx';
 @source './components/icons/icon.tsx';
 @source './components/input.tsx';
 @source './components/input-number.tsx';
