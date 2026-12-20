@@ -327,7 +327,7 @@ export function DataTable<TData extends RowData>({
 
   const pagination =
     paginationProp === 'local'
-      ? { ...localPaging, onChange: (page: number, pageSize: number) => setLocalPaging({ page, pageSize }) }
+      ? { ...localPaging, onChange: (newPage: number, pageSize: number) => setLocalPaging({ page: newPage, pageSize }) }
       : paginationProp;
 
   const rowCount = pagination?.total ?? data.length;
