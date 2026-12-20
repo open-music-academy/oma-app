@@ -82,8 +82,8 @@ import {
   IconPencil,
   IconPlayerPlay,
   IconPlayerPlayFilled,
-  IconPlayerTrackNext,
-  IconPlayerTrackPrev,
+  IconPlayerTrackNextFilled,
+  IconPlayerTrackPrevFilled,
   IconPlus,
   IconQuestionMark,
   IconRefresh,
@@ -300,8 +300,8 @@ export const MessageDotsIcon = createIconFromTablerIconComponent(IconMessageDots
 export const MinusIcon = createIconFromTablerIconComponent(IconMinus);
 export const MoodSmileIcon = createIconFromTablerIconComponent(IconMoodSmile);
 export const PencilIcon = createIconFromTablerIconComponent(IconPencil);
-export const PlayerTrackNextIcon = createIconFromTablerIconComponent(IconPlayerTrackNext);
-export const PlayerTrackPrevIcon = createIconFromTablerIconComponent(IconPlayerTrackPrev);
+export const PlayerTrackNextIcon = createIconFromTablerIconComponent(IconPlayerTrackNextFilled);
+export const PlayerTrackPrevIcon = createIconFromTablerIconComponent(IconPlayerTrackPrevFilled);
 export const PlusIcon = createIconFromTablerIconComponent(IconPlus);
 export const QuestionMarkIcon = createIconFromTablerIconComponent(IconQuestionMark);
 export const RedoIcon = createIconFromTablerIconComponent(IconArrowForwardUp);
