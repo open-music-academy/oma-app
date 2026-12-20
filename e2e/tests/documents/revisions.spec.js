@@ -51,7 +51,10 @@ test.describe('Version history', () => {
     await page.getByRole('button', { name: /Version 2 \(latest\)/ }).click();
     await expect(page.getByText('Rewrote the text')).toBeVisible();
 
-    await page.getByRole('button', { name: /Version 1 / }).click();
+    const versionOneHeader = page.getByRole('button', { name: /Version 1 / });
+    await versionOneHeader.click();
+    // As in openHistoryItem: a click on the entry's buttons right at the start of its animation can be lost
+    await waitUntilSettled(await panelContent(versionOneHeader));
     await historyItem(page, 'Version 1').getByRole('button', { name: 'eye' }).click();
     await expect(page.getByText('First version text')).toBeVisible();
     await expect(page.getByText('Second version text')).toHaveCount(0);
