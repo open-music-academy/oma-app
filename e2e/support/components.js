@@ -8,8 +8,11 @@
 
 import { expect } from '@playwright/test';
 
-// A form label that is not the label of a checkbox or radio button (those wrap their own input).
-const FORM_LABEL = 'label[not(.//input)]';
+// A form label: a label with text that is not the label of a checkbox or radio button (those wrap their own control:
+// an input in Ant Design, an element with the role checkbox or radio in Radix UI). cmdk renders an empty label of its
+// own inside its comboboxes.
+const CONTROL_ROLES = '@role="checkbox" or @role="radio" or @role="switch"';
+const FORM_LABEL = `label[normalize-space(.) != "" and not(.//input) and not(.//*[${CONTROL_ROLES}])]`;
 
 // The form field with the given label: the nearest element around the label that also holds something
 // else (the control, its error message). In Ant Design that is the row of the form item, in shadcn/ui the
@@ -17,7 +20,7 @@ const FORM_LABEL = 'label[not(.//input)]';
 // does not work. `labelText` is matched like Playwright's `hasText` (a substring, or a RegExp).
 export function formItem(container, labelText) {
   return container
-    .locator('label:not(:has(input))', { hasText: labelText })
+    .locator('label:not(:has(input, [role="checkbox"], [role="radio"], [role="switch"]))', { hasText: labelText })
     .locator(`xpath=ancestor::*[*[not(descendant-or-self::${FORM_LABEL})]][1]`);
 }
 
@@ -35,8 +38,11 @@ export async function addTags(selectContainer, tags) {
 // the form. The open select's combobox names its list with `aria-controls`; the options are the visible
 // elements with `aria-selected` next to that list. Ant Design renders its visible options without a role
 // (the list it names is an empty one for screen readers), Radix UI and cmdk as `role="option"`.
+//
+// Radix UI's Select is modal (D-064): while its list is open, everything outside it is hidden from assistive
+// technology (`aria-hidden`), its own combobox included, so the combobox is looked up with `includeHidden`.
 export async function selectOptions(page) {
-  const combobox = page.getByRole('combobox', { expanded: true });
+  const combobox = page.getByRole('combobox', { expanded: true, includeHidden: true });
   await expect(combobox).toHaveCount(1);
   const listId = await combobox.getAttribute('aria-controls');
   return page.locator(`[id="${listId}"]`).locator('xpath=..').locator('[aria-selected]').filter({ visible: true });
@@ -46,13 +52,17 @@ export async function selectOptions(page) {
 // so the click must go to whatever lies on top; Playwright would wait for the input itself to get it. A forced
 // click does not wait for the element to stop moving, so wait for that first, and click again until the select
 // is open (a click that lands while a dialog around it still moves is lost).
+//
+// A locator found by role no longer finds the combobox of Radix UI's Select once it is open (it is hidden then, see
+// `selectOptions`), so the element is held by a handle while the select opens.
 export async function openSelect(combobox) {
   await waitUntilSettled(combobox);
+  const element = await combobox.elementHandle();
   await expect(async () => {
-    if ((await combobox.getAttribute('aria-expanded')) !== 'true') {
-      await combobox.click({ force: true });
+    if ((await element.getAttribute('aria-expanded')) !== 'true') {
+      await element.click({ force: true });
     }
-    await expect(combobox).toHaveAttribute('aria-expanded', 'true', { timeout: 1000 });
+    await expect.poll(() => element.getAttribute('aria-expanded'), { timeout: 1000 }).toBe('true');
   }).toPass();
 }
 
