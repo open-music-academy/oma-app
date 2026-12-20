@@ -18,9 +18,31 @@
   --oma-control-height: 32px;
   --oma-control-height-lg: 40px;
   --oma-control-height-sm: 24px;
+  --oma-border-light: #E8E8E8;
+  --oma-background-light: #FAFAFA;
+  --oma-disabled: #E6E6E6;
+  --oma-tooltip-background: rgba(62, 82, 118, 0.75);
+
+  /* The colors antd derives from the values above, measured on the sample page (D-060): hover, focus halo
+     ("control outline"), light primary background and border (selected items, info alerts, focus outlines of
+     buttons), placeholder, hovered list items, the background and border of error alerts,
+     the shadow of overlays (antd's boxShadowSecondary) and the mask behind dialogs */
+  --oma-primary-hover: #93A7BD;
+  --oma-primary-outline: rgba(5, 80, 130, 0.12);
+  --oma-error-hover: #BD4D2B;
+  --oma-error-border-hover: #C96F4F;
+  --oma-error-outline: rgba(161, 68, 11, 0.16);
+  --oma-placeholder: rgba(0, 0, 0, 0.25);
+  --oma-item-hover: rgba(0, 0, 0, 0.04);
+  --oma-primary-background: #E1EAF0;
+  --oma-primary-border: #C9D0D6;
+  --oma-error-background: #F0E1D8;
+  --oma-error-border: #D69376;
+  --oma-overlay-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
+  --oma-mask: rgba(0, 0, 0, 0.45);
 
   /* shadcn/ui's theme variables: its defaults (style radix-nova, base color neutral), with OMA's primary blue,
-     text, border and error colors and border radius (D-052) */
+     text, border and error colors and border radius (D-052); the components are adapted to antd's look (D-060) */
   --background: oklch(1 0 0);
   --foreground: var(--oma-text);
   --card: oklch(1 0 0);
@@ -40,6 +62,17 @@
   --input: var(--oma-border);
   --ring: var(--oma-primary);
   --radius: var(--oma-radius);
+}
+
+/* Tailwind's text sizes used by shadcn/ui's controls, as antd's (D-060): text-sm is the application's font size
+   (antd's fontSize), text-xs its small size (fontSizeSM), with antd's line heights */
+@theme {
+  --text-sm: var(--oma-font-size);
+  --text-sm--line-height: 1.5714;
+  --text-xs: calc(var(--oma-font-size) - 2px);
+  --text-xs--line-height: 1.6667;
+  --text-lg: calc(var(--oma-font-size) + 2px);
+  --text-lg--line-height: 1.5;
 }
 
 @theme inline {
@@ -64,10 +97,28 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  --color-primary-hover: var(--oma-primary-hover);
+  --color-primary-outline: var(--oma-primary-outline);
+  --color-destructive-hover: var(--oma-error-hover);
+  --color-destructive-border-hover: var(--oma-error-border-hover);
+  --color-destructive-outline: var(--oma-error-outline);
+  --color-placeholder: var(--oma-placeholder);
+  --color-disabled: var(--oma-disabled);
+  --color-border-light: var(--oma-border-light);
+  --color-background-light: var(--oma-background-light);
+  --color-item-hover: var(--oma-item-hover);
+  --color-primary-background: var(--oma-primary-background);
+  --color-primary-border: var(--oma-primary-border);
+  --color-destructive-background: var(--oma-error-background);
+  --color-destructive-border: var(--oma-error-border);
+  --color-tooltip: var(--oma-tooltip-background);
+  --color-mask: var(--oma-mask);
+  --shadow-overlay: var(--oma-overlay-shadow);
+  /* antd's radii: borderRadiusSM 6 px, borderRadius 8 px, borderRadiusLG 10 px */
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-xl: calc(var(--radius) + 2px);
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);

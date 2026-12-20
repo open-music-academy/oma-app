@@ -1,3 +1,5 @@
+// The element rules that would override shadcn/ui's classes leave out its elements (data-slot); :where() keeps
+// the specificity as it was (Phase 5, D-060).
 body {
   margin: 0;
   color: @edu-text-color;
@@ -7,36 +9,36 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-h1 {
+h1:where(:not([data-slot])) {
   font-size: @edu-heading-1-size;
 }
 
-h2 {
+h2:where(:not([data-slot])) {
   font-size: @edu-heading-2-size;
 }
 
-h3 {
+h3:where(:not([data-slot])) {
   font-size: @edu-heading-3-size;
 }
 
-h4 {
+h4:where(:not([data-slot])) {
   font-size: @edu-heading-4-size;
 }
 
-h5 {
+h5:where(:not([data-slot])) {
   font-size: @edu-heading-5-size;
 }
 
-h6 {
+h6:where(:not([data-slot])) {
   font-size: @edu-heading-6-size;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h1:where(:not([data-slot])),
+h2:where(:not([data-slot])),
+h3:where(:not([data-slot])),
+h4:where(:not([data-slot])),
+h5:where(:not([data-slot])),
+h6:where(:not([data-slot])) {
   color: @edu-primary-color-dark;
   line-height: @edu-line-height-narrow;
   font-weight: @edu-heading-font-weight;
@@ -46,7 +48,7 @@ input {
   font-size: @edu-font-size-base;
 }
 
-a {
+a:where(:not([data-slot])) {
   color: inherit;
   cursor: pointer;
   text-decoration: underline;
@@ -57,7 +59,7 @@ a {
   }
 }
 
-p {
+p:where(:not([data-slot])) {
   margin-top: 0;
 }
 
