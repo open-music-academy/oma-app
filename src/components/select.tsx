@@ -3,7 +3,7 @@ import { Form } from 'antd';
 import { Command as CommandPrimitive } from 'cmdk';
 import { useTranslation } from 'react-i18next';
 import { Popover as PopoverPrimitive } from 'radix-ui';
-import React, { Children, isValidElement, useContext, useLayoutEffect, useRef, useState } from 'react';
+import React, { Children, isValidElement, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, FocusEvent, KeyboardEvent, MouseEvent, ReactElement, ReactNode, Ref } from 'react';
 import { CheckMarkIcon, ChevronDownIcon, CircleXFilledIcon, SearchIcon, SpinIcon, XIcon } from './icons/icons.tsx';
 import {
@@ -432,7 +432,8 @@ function ComboboxSelect({
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Escape' && open) {
+    if (event.key === 'Escape' && (open || wasExpandedAtEscape.current)) {
+      wasExpandedAtEscape.current = false;
       event.stopPropagation();
       setOpen(false);
     } else if (event.key === 'ArrowDown' && !open) {
@@ -480,6 +481,21 @@ function ComboboxSelect({
   // As in antd, the select is open (aria-expanded) even when its popup shows nothing: no options and no text for that
   const isExpanded = open && !disabled;
   const isOpen = isExpanded && (hasVisibleItems || loading || notFoundContent !== null);
+
+  // Escape closes only the list while the select is open, not a dialog around it (as in antd). Radix closes its layer
+  // in a capture listener on the document, so the field's own handler may already see it closed: whether it was open is
+  // noted before, by a capture listener on the window.
+  const wasExpandedAtEscape = useRef(false);
+  useEffect(() => {
+    if (!isExpanded) {
+      return undefined;
+    }
+    const noteEscape = (event: globalThis.KeyboardEvent) => {
+      wasExpandedAtEscape.current = event.key === 'Escape' && event.target === inputRef.current;
+    };
+    window.addEventListener('keydown', noteEscape, true);
+    return () => window.removeEventListener('keydown', noteEscape, true);
+  }, [isExpanded]);
 
   // cmdk sets some attributes of its field after the props: it marks the field as always expanded, gives it an own id
   // and names it by its own empty label. The field must say whether the select is open (the e2e tests rely on it),
