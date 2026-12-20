@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
-import { Button, Input } from 'antd';
+import { Input } from 'antd';
+import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import EditIcon from '../icons/general/edit-icon.jsx';
 import SaveIcon from '../icons/general/save-icon.jsx';
@@ -67,11 +68,19 @@ function TimecodeFineTunningInput({ value, lowerLimit, upperLimit, disabled = fa
         {!!isInvalid && <div className="TimecodeFineTunningInput-valueInvalidMessage">{t('invalidValue')}</div>}
       </div>
       <div className="TimecodeFineTunningInput-controls">
-        {!isEditing && <Button icon={<EditIcon />} disabled={disabled} onClick={handleEditClick} />}
+        {!isEditing && (
+          <Button variant="outline" disabled={disabled} onClick={handleEditClick} size="icon">
+            <EditIcon />
+          </Button>
+        )}
         {!!isEditing && (
           <Fragment>
-            <Button icon={<SaveIcon />} onClick={handleSaveClick} />
-            <Button icon={<CloseIcon />} onClick={handleCloseClick} />
+            <Button variant="outline" onClick={handleSaveClick} size="icon">
+              <SaveIcon />
+            </Button>
+            <Button variant="outline" onClick={handleCloseClick} size="icon">
+              <CloseIcon />
+            </Button>
           </Fragment>
         )}
       </div>

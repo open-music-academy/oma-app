@@ -1,4 +1,4 @@
-import { Button } from 'antd';
+import { Button } from '../ui/button.tsx';
 import PropTypes from 'prop-types';
 import Spinner from '../spinner.jsx';
 import SiteLogo from '../site-logo.jsx';
@@ -50,9 +50,7 @@ function RoomMembershipConfirmation({ initialState }) {
         <Countdown isRunning seconds={10} onComplete={redirectToRoom}>
           {seconds => t('redirectMessage', { roomName, seconds })}
         </Countdown>
-        <Button type="primary" onClick={redirectToRoom}>
-          {t('common:enterRoom')}
-        </Button>
+        <Button onClick={redirectToRoom}>{t('common:enterRoom')}</Button>
       </Fragment>
     );
   };

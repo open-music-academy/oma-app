@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
-import { Button, Slider, Tooltip } from 'antd';
+import { Slider, Tooltip } from 'antd';
+import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { ORIENTATION } from '../../domain/constants.js';
@@ -38,12 +39,9 @@ function MediaVolumeSlider({
   return (
     <div className={`MediaVolumeSlider MediaVolumeSlider--${orientation}`}>
       {!!useButton && (
-        <Button
-          type="link"
-          disabled={disabled}
-          icon={value === 0 ? <MuteIcon /> : <VolumeIcon />}
-          onClick={handleVolumeButtonClick}
-        />
+        <Button variant="link" disabled={disabled} onClick={handleVolumeButtonClick} size="icon">
+          {value === 0 ? <MuteIcon /> : <VolumeIcon />}
+        </Button>
       )}
       <Slider
         className={`MediaVolumeSlider-slider MediaVolumeSlider-slider--${orientation}`}

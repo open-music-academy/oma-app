@@ -1,6 +1,7 @@
 import by from 'thenby';
 import PropTypes from 'prop-types';
-import { Button, Select } from 'antd';
+import { Select } from 'antd';
+import { Button } from './ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { useSessionAwareApiClient } from '../ui/api-helper.js';
@@ -107,7 +108,7 @@ function DocumentSelector({
         ))}
       </Select>
       {!!useSelectButton && (
-        <Button type="primary" disabled={!selectedOption} onClick={handleSelectButtonClick}>
+        <Button disabled={!selectedOption} onClick={handleSelectButtonClick}>
           {selectButtonText || t('common:select')}
         </Button>
       )}

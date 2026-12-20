@@ -11,7 +11,9 @@ import { KeyWhite, KeyWhiteWithBlack } from './custom/keys.jsx';
 import UrlInput from '../../components/url-input.jsx';
 import ItemPanel from '../../components/item-panel.jsx';
 import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
-import { Form, Input, Radio, Button, Slider, Checkbox, Divider } from 'antd';
+import { Form, Input, Radio, Slider, Checkbox } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
+import { Divider } from '../../components/divider.tsx';
 import { useService } from '../../components/container-context.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import { swapItemsAt, removeItemAt } from '../../utils/array-utils.js';
@@ -361,7 +363,9 @@ export default function PianoEditor({ content, onContentChanged }) {
           })}
         </div>
         <div>
-          <Button onClick={handleKeyRangeChanged}>{t('common:confirm')}</Button>
+          <Button variant="outline" onClick={handleKeyRangeChanged}>
+            {t('common:confirm')}
+          </Button>
         </div>
       </div>
     </div>
@@ -370,7 +374,9 @@ export default function PianoEditor({ content, onContentChanged }) {
   const renderKeyRangeSelector = onClickHandler => (
     <React.Fragment>
       <FormItem label={t('pianoKeyRange')} {...FORM_ITEM_LAYOUT}>
-        <Button onClick={onClickHandler}>. . .</Button>
+        <Button variant="outline" onClick={onClickHandler}>
+          . . .
+        </Button>
       </FormItem>
       {!!canRenderSelectorPiano && renderSelectorPiano()}
     </React.Fragment>
@@ -629,11 +635,8 @@ export default function PianoEditor({ content, onContentChanged }) {
           && renderIntervalSelector(tests[index].noteSequenceCheckboxStates, EXERCISE_TYPES.noteSequence, index)}
         {!!tests[index].isCustomNoteSequence && renderCustomNoteSequencePanels(index)}
         {!!tests[index].isCustomNoteSequence && (
-          <Button
-            type="primary"
-            icon={<PlusIcon aria-label="plus" />}
-            onClick={() => handleAddCustomNoteSequenceButtonClick(index)}
-          >
+          <Button onClick={() => handleAddCustomNoteSequenceButtonClick(index)}>
+            <PlusIcon aria-label="plus" />
             {t('addCustomNoteSequence')}
           </Button>
         )}
@@ -692,7 +695,8 @@ export default function PianoEditor({ content, onContentChanged }) {
         ))}
       </Form>
 
-      <Button type="primary" icon={<PlusIcon aria-label="plus" />} onClick={handleAddTestButtonClick}>
+      <Button onClick={handleAddTestButtonClick}>
+        <PlusIcon aria-label="plus" />
         {t('earTraining:addTest')}
       </Button>
     </div>

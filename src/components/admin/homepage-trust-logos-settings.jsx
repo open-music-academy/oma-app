@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
 import React, { memo } from 'react';
 import UrlInput from '../url-input.jsx';
-import { Button, Form, Table } from 'antd';
+import { Form, Table } from 'antd';
+import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import DeleteButton from '../delete-button.jsx';
 import cloneDeep from '../../utils/clone-deep.js';
@@ -68,18 +69,24 @@ function HomepageTrustLogosSettings({ settings = DEFAULT_HOMEPAGE_TRUST_LOGOS_SE
 
   const renderRank = (text, record, index) => (
     <span className="u-small-button-group">
-      <Button size="small" icon={<MoveUpIcon />} disabled={index === 0} onClick={() => handleMoveClick(index, -1)} />
+      <Button variant="outline" size="icon-sm" disabled={index === 0} onClick={() => handleMoveClick(index, -1)}>
+        <MoveUpIcon />
+      </Button>
       <Button
-        size="small"
-        icon={<MoveDownIcon />}
+        variant="outline"
+        size="icon-sm"
         disabled={index === settings.length - 1}
         onClick={() => handleMoveClick(index, +1)}
-      />
+      >
+        <MoveDownIcon />
+      </Button>
     </span>
   );
 
   const renderActionsTitle = () => (
-    <Button size="small" type="primary" icon={<PlusIcon aria-label="plus" />} onClick={() => handleAddClick()} />
+    <Button size="icon-sm" onClick={() => handleAddClick()}>
+      <PlusIcon aria-label="plus" />
+    </Button>
   );
 
   const renderActions = (text, record, index) => <DeleteButton onClick={() => handleDeleteClick(index)} />;

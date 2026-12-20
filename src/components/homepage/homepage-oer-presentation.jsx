@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button } from 'antd';
+import { Button } from '../ui/button.tsx';
 import Markdown from '../markdown.jsx';
 import routes from '../../utils/routes.js';
 import { useTranslation } from 'react-i18next';
@@ -22,7 +22,7 @@ function HomepageOerPresentation() {
         <Markdown>{t('descriptionMarkdown')}</Markdown>
       </div>
       <div className="HomepageOerPresentation-button">
-        <Button type="primary" size="large" onClick={handleSignUpClick}>
+        <Button size="lg" onClick={handleSignUpClick}>
           {t('signUp')}
         </Button>
       </div>

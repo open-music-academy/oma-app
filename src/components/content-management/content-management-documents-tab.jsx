@@ -1,6 +1,7 @@
 import by from 'thenby';
 import { TAB } from './constants.js';
-import { Button, Table } from 'antd';
+import { Table } from 'antd';
+import { Button } from '../ui/button.tsx';
 import routes from '../../utils/routes.js';
 import FilterInput from '../filter-input.jsx';
 import { useTranslation } from 'react-i18next';
@@ -386,9 +387,7 @@ function ContentManagementDocumentsTab() {
           placeholder={t('filterPlaceholder')}
         />
         <SortingSelector size="large" sorting={sorting} options={sortingOptions} onChange={handleSortingChange} />
-        <Button type="primary" onClick={handleCreateDocumentClick}>
-          {t('common:create')}
-        </Button>
+        <Button onClick={handleCreateDocumentClick}>{t('common:create')}</Button>
       </div>
       <Table
         dataSource={[...displayedRows]}

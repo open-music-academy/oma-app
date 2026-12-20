@@ -1,4 +1,4 @@
-import { Button } from 'antd';
+import { Button } from '../../ui/button.tsx';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import ImageEditor from '../../image-editor.jsx';
@@ -37,12 +37,15 @@ function FileEditorScreen({ file, onBackClick, onCancelClick, onApplyClick }) {
         </div>
       </div>
       <div className="u-resource-selector-screen-footer">
-        <Button onClick={handleBackClick} icon={<ArrowLeftIcon aria-label="arrow-left" />}>
+        <Button variant="outline" onClick={handleBackClick}>
+          <ArrowLeftIcon aria-label="arrow-left" />
           {t('common:back')}
         </Button>
         <div className="u-resource-selector-screen-footer-buttons">
-          <Button onClick={onCancelClick}>{t('common:cancel')}</Button>
-          <Button type="primary" disabled={!fileIsDirty} onClick={handleApplyChanges}>
+          <Button variant="outline" onClick={onCancelClick}>
+            {t('common:cancel')}
+          </Button>
+          <Button disabled={!fileIsDirty} onClick={handleApplyChanges}>
             {t('applyChanges')}
           </Button>
         </div>

@@ -4,7 +4,8 @@ import prettyBytes from 'pretty-bytes';
 import EmptyState from '../empty-state.jsx';
 import Logger from '../../common/logger.js';
 import FilterInput from '../filter-input.jsx';
-import { Button, Spin, Tooltip } from 'antd';
+import { Spin, Tooltip } from 'antd';
+import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../locale-context.jsx';
 import { useIsMounted } from '../../ui/hooks.js';
@@ -141,22 +142,24 @@ export default function RoomMedia({ roomId }) {
           <div className="RoomMedia-itemSize">{prettyBytes(roomMediaItem.size, { locale: uiLocale })}</div>
           <Tooltip title={t('common:download')}>
             <Button
-              type="text"
-              size="small"
-              icon={<DownloadIcon />}
+              variant="ghost"
+              size="icon-sm"
               className="u-action-button"
               onClick={() => handleRoomMediaItemDownloadClick(roomMediaItem)}
-            />
+            >
+              <DownloadIcon />
+            </Button>
           </Tooltip>
           {!!canDelete && (
             <Tooltip title={t('common:delete')}>
               <Button
-                type="text"
-                size="small"
-                icon={<DeleteIcon />}
+                variant="ghost"
+                size="icon-sm"
                 className="u-action-button u-danger-action-button"
                 onClick={() => handleRoomMediaItemDeleteClick(roomMediaItem)}
-              />
+              >
+                <DeleteIcon />
+              </Button>
             </Tooltip>
           )}
         </div>
@@ -174,12 +177,8 @@ export default function RoomMedia({ roomId }) {
           <Fragment>
             <div className="RoomMedia-controls">
               <FilterInput className="RoomMedia-textFilter" value={filterText} onChange={handleFilterTextChange} />
-              <Button
-                type="primary"
-                icon={<DownloadIcon />}
-                disabled={!filteredRoomMediaItems.length}
-                onClick={handleRoomMediaItemsDownloadClick}
-              >
+              <Button disabled={!filteredRoomMediaItems.length} onClick={handleRoomMediaItemsDownloadClick}>
+                <DownloadIcon />
                 {t('downloadAll')}
               </Button>
             </div>

@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { UploadTrayIcon } from '../../components/icons/icons.tsx';
+import { UploadTrayIcon, SpinIcon } from '../../components/icons/icons.tsx';
 import uniqueId from '../../utils/unique-id.js';
 import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { useService } from '../../components/container-context.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
-import { Alert, Button, Form, InputNumber, Radio, Space, Upload } from 'antd';
+import { Alert, Form, InputNumber, Radio, Upload } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import DocumentInputApiClient from '../../api-clients/document-input-api-client.js';
 import VotingLockedEditor from './voting-locked-editor.jsx';
 import {
@@ -124,9 +125,12 @@ export default function VotingModeEditor({ content = null, context = null, onCon
         </Radio.Group>
       </Form.Item>
       <Form.Item label={t('dataFile')} {...FORM_ITEM_LAYOUT}>
-        <Space direction="vertical" style={{ width: '100%' }}>
+        <div className="inline-flex flex-col gap-2" style={{ width: '100%' }}>
           <Upload accept=".xlsx,.xls,.ods,.csv,.txt" showUploadList={false} beforeUpload={handleFileUpload}>
-            <Button icon={<UploadTrayIcon aria-label="upload" />}>{t('chooseFile')}</Button>
+            <Button variant="outline">
+              <UploadTrayIcon aria-label="upload" />
+              {t('chooseFile')}
+            </Button>
           </Upload>
           {!!uploadResult
             && (uploadResult.error ? (
@@ -141,11 +145,11 @@ export default function VotingModeEditor({ content = null, context = null, onCon
                 })}
               />
             ))}
-        </Space>
+        </div>
       </Form.Item>
       {content.questions.length > 0 && (
         <Form.Item label={t('votingQuestions')} {...FORM_ITEM_LAYOUT}>
-          <Space direction="vertical" style={{ width: '100%' }}>
+          <div className="inline-flex flex-col gap-2" style={{ width: '100%' }}>
             {content.questions.map(question => {
               const isMultiple = question.multipleChoice ?? false;
               return (
@@ -195,19 +199,25 @@ export default function VotingModeEditor({ content = null, context = null, onCon
                 </div>
               );
             })}
-          </Space>
+          </div>
         </Form.Item>
       )}
       <Form.Item label={t('votingSubmissions')} {...FORM_ITEM_LAYOUT}>
-        <Space>
-          <Button loading={isFetchingCount} disabled={context.isPreview} onClick={handleFetchSubmissionCount}>
+        <div className="inline-flex gap-2 items-center">
+          <Button
+            variant="outline"
+            disabled={context.isPreview || isFetchingCount}
+            onClick={handleFetchSubmissionCount}
+          >
+            {isFetchingCount ? <SpinIcon spin aria-label="loading" /> : null}
             {t('votingRefreshCount')}
           </Button>
           {submissionCount !== null && <span>{t('votingSubmissionCount', { count: submissionCount })}</span>}
-        </Space>
+        </div>
       </Form.Item>
       <Form.Item {...FORM_ITEM_LAYOUT}>
-        <Button type="primary" danger loading={isLocking} disabled={context.isPreview} onClick={handleLockVoting}>
+        <Button variant="destructive-solid" disabled={context.isPreview || isLocking} onClick={handleLockVoting}>
+          {isLocking ? <SpinIcon spin aria-label="loading" /> : null}
           {t('votingLockButton')}
         </Button>
       </Form.Item>

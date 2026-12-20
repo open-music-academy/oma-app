@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect } from 'react';
-import { Alert, Checkbox, Radio, Space } from 'antd';
+import { Alert, Checkbox, Radio } from 'antd';
 import { useUser } from '../../components/user-context.jsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 
@@ -86,35 +86,35 @@ export default function VotingForm({ content = null, input = null, canModifyInpu
   if (hasBeenSubmitted || (!canModifyInput && hasVoteData)) {
     const displayData = hasVoteData ? savedData : localVotes;
     return (
-      <Space direction="vertical" style={{ width: '100%' }} size="large">
+      <div className="inline-flex flex-col gap-6" style={{ width: '100%' }}>
         <Alert type="success" showIcon message={t('votingSubmittedHint')} />
         {content.questions.map(question => (
           <div key={question.key}>
             <div className="EP_Musikisum_Charts_Display-questionText">{question.text}</div>
             {(question.multipleChoice ?? false) ? (
               <Checkbox.Group value={displayData[question.key] || []} disabled>
-                <Space direction="vertical">
+                <div className="inline-flex flex-col gap-2">
                   {question.options.map(option => (
                     <Checkbox key={option.key} value={option.key}>
                       {option.text}
                     </Checkbox>
                   ))}
-                </Space>
+                </div>
               </Checkbox.Group>
             ) : (
               <Radio.Group value={displayData[question.key] || null} disabled>
-                <Space direction="vertical">
+                <div className="inline-flex flex-col gap-2">
                   {question.options.map(option => (
                     <Radio key={option.key} value={option.key}>
                       {option.text}
                     </Radio>
                   ))}
-                </Space>
+                </div>
               </Radio.Group>
             )}
           </div>
         ))}
-      </Space>
+      </div>
     );
   }
 
@@ -159,7 +159,7 @@ export default function VotingForm({ content = null, input = null, canModifyInpu
   };
 
   return (
-    <Space direction="vertical" style={{ width: '100%' }} size="large">
+    <div className="inline-flex flex-col gap-6" style={{ width: '100%' }}>
       {content.questions.map(question => {
         const isMultiple = question.multipleChoice ?? false;
         const currentValues = localVotes[question.key] || [];
@@ -171,7 +171,7 @@ export default function VotingForm({ content = null, input = null, canModifyInpu
             <div className="EP_Musikisum_Charts_Display-questionText">{question.text}</div>
             {isMultiple ? (
               <Checkbox.Group value={currentValues} onChange={values => handleCheckboxVote(question.key, values)}>
-                <Space direction="vertical">
+                <div className="inline-flex flex-col gap-2">
                   {question.options.map(option => (
                     <Checkbox
                       key={option.key}
@@ -181,26 +181,26 @@ export default function VotingForm({ content = null, input = null, canModifyInpu
                       {option.text}
                     </Checkbox>
                   ))}
-                </Space>
+                </div>
               </Checkbox.Group>
             ) : (
               <Radio.Group
                 value={localVotes[question.key] || null}
                 onChange={e => handleVote(question.key, e.target.value)}
               >
-                <Space direction="vertical">
+                <div className="inline-flex flex-col gap-2">
                   {question.options.map(option => (
                     <Radio key={option.key} value={option.key}>
                       {option.text}
                     </Radio>
                   ))}
-                </Space>
+                </div>
               </Radio.Group>
             )}
           </div>
         );
       })}
-    </Space>
+    </div>
   );
 }
 

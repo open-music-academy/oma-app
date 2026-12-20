@@ -9,7 +9,9 @@ import ModelDescription from './model-description.jsx';
 import ModelComposition from '../model-composition.js';
 import cloneDeep from '../../../utils/clone-deep.js';
 import { ArrowUpIcon, ArrowDownIcon } from '../../../components/icons/icons.tsx';
-import { Button, Select, Radio, Space, Row, Col, Typography, Switch, Tooltip } from 'antd';
+import { Select, Radio, Row, Col, Typography, Switch, Tooltip } from 'antd';
+
+import { Button } from '../../../components/ui/button.tsx';
 
 const { Paragraph, Text } = Typography;
 
@@ -108,20 +110,20 @@ export default function ModelRenderFactory({ index = 0, content = null, updateCo
                 </Text>
                 <Tooltip title={showTooltipText('transposition')}>
                   <div className="buttons">
-                    <Button className="button" onClick={() => onArrowButtonClick('up', index)}>
+                    <Button variant="outline" className="button" onClick={() => onArrowButtonClick('up', index)}>
                       <ArrowUpIcon aria-label="arrow-up" />
                     </Button>
-                    <Button className="button" onClick={() => onArrowButtonClick('down', index)}>
+                    <Button variant="outline" className="button" onClick={() => onArrowButtonClick('down', index)}>
                       <ArrowDownIcon aria-label="arrow-down" />
                     </Button>
                   </div>
                 </Tooltip>
                 <Radio.Group onChange={e => onRadioChange(e, index)} value={modelTemplate.radioValue}>
-                  <Space direction="vertical">
+                  <div className="inline-flex flex-col gap-2">
                     <Radio value={0}>{t('os')}</Radio>
                     <Radio value={1}>{t('ms')}</Radio>
                     <Radio value={2}>{t('us')}</Radio>
-                  </Space>
+                  </div>
                 </Radio.Group>
               </div>
             </Col>

@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Button, Modal } from 'antd';
+import { Modal } from 'antd';
+import { Button } from '../../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { useIsMounted } from '../../../ui/hooks.js';
 import { roomMediaItemShape } from '../../../ui/default-prop-types.js';
@@ -27,9 +28,7 @@ function RoomMediaPreviewModal({ isOpen = false, file = null, onClose }) {
             {!!file && <ResourcePreviewWithMetadata urlOrFile={file.url} size={file.size} showName showUrl />}
           </div>
           <div className="RoomMediaPreviewModal-buttons">
-            <Button type="primary" onClick={onClose}>
-              {t('common:ok')}
-            </Button>
+            <Button onClick={onClose}>{t('common:ok')}</Button>
           </div>
         </div>
       </Modal>

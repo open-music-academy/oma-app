@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
-import { Input, Button, Tooltip } from 'antd';
+import { Input, Tooltip } from 'antd';
+import { Button } from '../../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect } from 'react';
 import { PencilIcon, CheckMarkIcon } from '../../../components/icons/icons.tsx';
@@ -32,7 +33,9 @@ function EditableInput({ line = null, footnotes = false, onSave = null }) {
         onBlur={handleSave}
       />
       <Tooltip title={t('saveButtonText')}>
-        <Button type="primary" icon={<CheckMarkIcon aria-label="check" />} onClick={handleSave} />
+        <Button onClick={handleSave} size="icon">
+          <CheckMarkIcon aria-label="check" />
+        </Button>
       </Tooltip>
     </React.Fragment>
   ) : (
@@ -43,7 +46,9 @@ function EditableInput({ line = null, footnotes = false, onSave = null }) {
         )}
       </div>
       <Tooltip title={t('inputButtonText')}>
-        <Button type="link" icon={<PencilIcon aria-label="edit" />} onClick={() => setEditing(true)} />
+        <Button variant="link" onClick={() => setEditing(true)} size="icon">
+          <PencilIcon aria-label="edit" />
+        </Button>
       </Tooltip>
     </React.Fragment>
   );

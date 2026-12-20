@@ -1,7 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { Button, Result } from 'antd';
+import { Result } from 'antd';
+import { Button } from './ui/button.tsx';
 import WarningIcon from './icons/general/warning-icon.jsx';
 import InformationIcon from './icons/general/information-icon.jsx';
 import ConfirmationIcon from './icons/general/confirmation-icon.jsx';
@@ -27,11 +28,11 @@ function EmptyState({
     actions.push(
       <div key="button">
         <Button
-          type={button.isDefaultType ? 'default' : 'primary'}
-          icon={button.icon || null}
+          variant={button.isDefaultType ? 'outline' : 'default'}
           disabled={!!button.isDisabled}
           onClick={event => button.onClick(event)}
         >
+          {button.icon || null}
           {button.text}
         </Button>
         {!!button.subtext && <div className="EmptyState-buttonSubtext">{button.subtext}</div>}

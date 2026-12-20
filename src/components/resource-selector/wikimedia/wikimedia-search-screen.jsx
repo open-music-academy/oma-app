@@ -1,4 +1,4 @@
-import { Button } from 'antd';
+import { Button } from '../../ui/button.tsx';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React, { useState } from 'react';
@@ -107,8 +107,10 @@ function WikimediaSearchScreen({
         )}
         <div className="u-resource-selector-screen-footer-right-aligned">
           <div className="u-resource-selector-screen-footer-buttons">
-            <Button onClick={onCancelClick}>{t('common:cancel')}</Button>
-            <Button type="primary" onClick={handleSelectClick} disabled={!canSelectUrl}>
+            <Button variant="outline" onClick={onCancelClick}>
+              {t('common:cancel')}
+            </Button>
+            <Button onClick={handleSelectClick} disabled={!canSelectUrl}>
               {t('common:select')}
             </Button>
           </div>

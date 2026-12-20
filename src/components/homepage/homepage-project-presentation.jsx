@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button } from 'antd';
+import { Button } from '../ui/button.tsx';
 import PropTypes from 'prop-types';
 import Markdown from '../markdown.jsx';
 import routes from '../../utils/routes.js';
@@ -87,7 +87,7 @@ function HomepageProjectPresentation({ logo }) {
         <div className="HomepageProjectPresentation-features">{features.map(renderFeature)}</div>
 
         {!!aboutDocumentUrl && (
-          <Button size="large" onClick={handleLearnMoreClick}>
+          <Button variant="outline" size="lg" onClick={handleLearnMoreClick}>
             {t('learnMore')}
           </Button>
         )}

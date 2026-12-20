@@ -2,8 +2,10 @@ import PropTypes from 'prop-types';
 import Logger from '../../../common/logger.js';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
+import { SpinIcon } from '../../icons/icons.tsx';
 import ResourceUrl from '../shared/resource-url.jsx';
-import { Button, Form, message, Modal } from 'antd';
+import { Form, message, Modal } from 'antd';
+import { Button } from '../../ui/button.tsx';
 import { useIsMounted } from '../../../ui/hooks.js';
 import { handleApiError } from '../../../ui/error-helper.js';
 import { useSessionAwareApiClient } from '../../../ui/api-helper.js';
@@ -189,9 +191,7 @@ function MediaLibaryItemsModal({
     if (isVisible && mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.create && isFinishedUploading) {
       return (
         <div className="MediaLibaryItemsModal-footer">
-          <Button type="primary" onClick={onClose}>
-            {t('common:ok')}
-          </Button>
+          <Button onClick={onClose}>{t('common:ok')}</Button>
         </div>
       );
     }
@@ -201,17 +201,18 @@ function MediaLibaryItemsModal({
     ) {
       return (
         <div className="MediaLibaryItemsModal-footer">
-          <Button type="primary" onClick={onClose}>
-            {t('common:ok')}
-          </Button>
+          <Button onClick={onClose}>{t('common:ok')}</Button>
         </div>
       );
     }
     if (isVisible && mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.update) {
       return (
         <div className="MediaLibaryItemsModal-footer">
-          <Button onClick={onClose}>{t('common:cancel')}</Button>
-          <Button type="primary" loading={isUpdating} onClick={handleUpdateSaveClick}>
+          <Button variant="outline" onClick={onClose}>
+            {t('common:cancel')}
+          </Button>
+          <Button onClick={handleUpdateSaveClick} disabled={isUpdating}>
+            {isUpdating ? <SpinIcon spin aria-label="loading" /> : null}
             {t('common:save')}
           </Button>
         </div>

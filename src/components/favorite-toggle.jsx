@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { Button, Tooltip } from 'antd';
+import { Tooltip } from 'antd';
+import { Button } from './ui/button.tsx';
 import routes from '../utils/routes.js';
 import Logger from '../common/logger.js';
 import { useTranslation } from 'react-i18next';
@@ -64,10 +65,9 @@ function FavoriteToggle({ type, id, useTooltip = true, showAsButton = false, dis
   );
 
   const renderFavoriteButton = () => (
-    <Button
-      icon={<div className={classes}>{isSet ? <FavoriteIconFilled /> : <FavoriteIcon />}</div>}
-      onClick={handleClick}
-    />
+    <Button variant="outline" onClick={handleClick} size="icon">
+      <div className={classes}>{isSet ? <FavoriteIconFilled /> : <FavoriteIcon />}</div>
+    </Button>
   );
 
   const renderFavoriteIconOrButton = showAsButton ? renderFavoriteButton : renderFavoriteIcon;

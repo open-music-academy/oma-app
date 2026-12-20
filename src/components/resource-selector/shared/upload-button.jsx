@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button } from 'antd';
+import { Button } from '../../ui/button.tsx';
 import PropTypes from 'prop-types';
 import prettyBytes from 'pretty-bytes';
 import { useTranslation } from 'react-i18next';
@@ -10,7 +10,8 @@ function UploadButton({ maxFiles = 1, uploadLimit = null, ...buttonProps }) {
 
   return (
     <span className="UploadButton">
-      <Button icon={<UploadIcon />} {...buttonProps}>
+      <Button variant="outline" {...buttonProps}>
+        <UploadIcon />
         {t('common:upload')}
       </Button>
       <span className="UploadButton-uploadLimitInfo">

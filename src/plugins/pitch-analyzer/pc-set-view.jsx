@@ -2,7 +2,9 @@ import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronDownIcon, SearchIcon } from '../../components/icons/icons.tsx';
-import { Badge, Card, Collapse, Descriptions, Divider, Input, Segmented, Space, Tag, Typography } from 'antd';
+import { Badge, Card, Collapse, Descriptions, Input, Segmented, Tag, Typography } from 'antd';
+
+import { Divider } from '../../components/divider.tsx';
 
 const { Text } = Typography;
 
@@ -57,12 +59,15 @@ function SetCard({ title, all, filtered, mode }) {
       size="small"
       style={{ borderRadius: 14 }}
       title={
-        <Space wrap style={{ justifyContent: 'space-between', width: '100%' }}>
+        <div
+          className="inline-flex gap-2 flex-wrap items-center"
+          style={{ justifyContent: 'space-between', width: '100%' }}
+        >
           <Text strong>{title}</Text>
           <Tag>
             {filtered.length} / {all.length}
           </Tag>
-        </Space>
+        </div>
       }
     >
       <SetItems filtered={filtered} mode={mode} />
@@ -112,7 +117,10 @@ function PcSetDetailsPanel({ data = null, superSets, subSets }) {
 
       <Divider style={{ marginBlock: 16 }} />
 
-      <Space wrap style={{ width: '100%', justifyContent: 'space-between', marginBottom: 12 }}>
+      <div
+        className="inline-flex gap-2 flex-wrap items-center"
+        style={{ width: '100%', justifyContent: 'space-between', marginBottom: 12 }}
+      >
         <Input
           allowClear
           value={filter}
@@ -129,12 +137,12 @@ function PcSetDetailsPanel({ data = null, superSets, subSets }) {
             { label: t('listLabel'), value: 'list' }
           ]}
         />
-      </Space>
+      </div>
 
-      <Space direction="vertical" size={16} style={{ width: '100%' }}>
+      <div className="inline-flex flex-col gap-4" style={{ width: '100%' }}>
         <SetCard title={t('superSetsLabel')} all={superSets} filtered={superFiltered} mode={mode} />
         <SetCard title={t('subSetsLabel')} all={subSets} filtered={subFiltered} mode={mode} />
-      </Space>
+      </div>
     </Card>
   );
 }
@@ -175,11 +183,11 @@ export default function PcSetView({ data = null, defaultOpen = false, title = nu
     {
       key: 'details',
       label: (
-        <Space direction="vertical" size={6} style={{ width: '100%' }}>
+        <div className="inline-flex flex-col gap-1.5" style={{ width: '100%' }}>
           <Text strong style={{ fontSize: 16 }}>
             {summaryTitle}
           </Text>
-          <Space wrap>
+          <div className="inline-flex gap-2 flex-wrap items-center">
             {typeof data?.cardinality === 'number' && (
               <Badge
                 count={t('cardinalityLabel', { count: data.cardinality })}
@@ -196,8 +204,8 @@ export default function PcSetView({ data = null, defaultOpen = false, title = nu
                 {t('zMateLabel')} <Text>{data.zMate}</Text>
               </Tag>
             ) : null}
-          </Space>
-        </Space>
+          </div>
+        </div>
       ),
       children: <PcSetDetailsPanel data={data} superSets={superSets} subSets={subSets} />
     }

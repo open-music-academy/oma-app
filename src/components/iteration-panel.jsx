@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Button, Tooltip } from 'antd';
+import { Tooltip } from 'antd';
+import { Button } from './ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeftIcon, ChevronLeftPipeIcon, ChevronRightIcon } from './icons/icons.tsx';
 
@@ -18,20 +19,28 @@ function IterationPanel({
   return (
     <div className="IterationPanel">
       <Tooltip title={t('common:reset')} disabled={disabled}>
-        <Button shape="circle" icon={<ChevronLeftPipeIcon />} disabled={disabled} onClick={onResetClick} />
+        <Button variant="outline" disabled={disabled} onClick={onResetClick} size="icon" className="rounded-full">
+          <ChevronLeftPipeIcon />
+        </Button>
       </Tooltip>
       <Button
-        shape="circle"
-        icon={<ChevronLeftIcon />}
+        variant="outline"
         disabled={disabled || (!alwaysAllowPreviousClick && selectedItemIndex === 0)}
         onClick={onPreviousClick}
-      />
+        size="icon"
+        className="rounded-full"
+      >
+        <ChevronLeftIcon />
+      </Button>
       <Button
-        shape="circle"
-        icon={<ChevronRightIcon />}
+        variant="outline"
         disabled={disabled || selectedItemIndex === itemCount - 1}
         onClick={onNextClick}
-      />
+        size="icon"
+        className="rounded-full"
+      >
+        <ChevronRightIcon />
+      </Button>
     </div>
   );
 }

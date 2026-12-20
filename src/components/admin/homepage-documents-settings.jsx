@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import React, { memo } from 'react';
-import { Form, Button } from 'antd';
+import { Form } from 'antd';
+import { Button } from '../ui/button.tsx';
 import DeleteButton from '../delete-button.jsx';
 import { useTranslation } from 'react-i18next';
 import { PlusIcon } from '../icons/icons.tsx';
@@ -45,12 +46,8 @@ function HomepageDocumentsSettings({ documentIds = DEFAULT_HOMEPAGE_DOCUMENTS_SE
           </FormItem>
         ))}
         <div className="u-button">
-          <Button
-            type="primary"
-            icon={<PlusIcon aria-label="plus" />}
-            disabled={documentIds.length === MAX_DOCUMENTS_COUNT}
-            onClick={() => handleAddClick()}
-          >
+          <Button disabled={documentIds.length === MAX_DOCUMENTS_COUNT} onClick={() => handleAddClick()}>
+            <PlusIcon aria-label="plus" />
             {t('common:addDocument')}
           </Button>
         </div>

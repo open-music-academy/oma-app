@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { Button, Dropdown } from 'antd';
+import { Dropdown } from 'antd';
+import { Button } from '../ui/button.tsx';
 import { useIsIOS } from '../../ui/hooks.js';
 import { useTranslation } from 'react-i18next';
 import React, { Fragment, useId } from 'react';
@@ -107,23 +108,43 @@ function MediaPlayerControls({
   let disableSecondaryControls;
   switch (state) {
     case MEDIA_PLAYER_CONTROLS_STATE.paused:
-      primaryButton = <Button type="link" size="large" icon={<PlayIcon />} onClick={onPlayClick} />;
+      primaryButton = (
+        <Button variant="link" size="icon-lg" onClick={onPlayClick}>
+          <PlayIcon />
+        </Button>
+      );
       disableSecondaryControls = false;
       break;
     case MEDIA_PLAYER_CONTROLS_STATE.playing:
-      primaryButton = <Button type="link" size="large" icon={<PauseIcon />} onClick={onPauseClick} />;
+      primaryButton = (
+        <Button variant="link" size="icon-lg" onClick={onPauseClick}>
+          <PauseIcon />
+        </Button>
+      );
       disableSecondaryControls = false;
       break;
     case MEDIA_PLAYER_CONTROLS_STATE.loading:
-      primaryButton = <Button type="link" size="large" icon={<SpinIcon className="u-spin" />} />;
+      primaryButton = (
+        <Button variant="link" size="icon-lg">
+          <SpinIcon className="u-spin" />
+        </Button>
+      );
       disableSecondaryControls = true;
       break;
     case MEDIA_PLAYER_CONTROLS_STATE.waiting:
-      primaryButton = <Button type="link" size="large" icon={<PlayIcon />} onClick={onPlayClick} />;
+      primaryButton = (
+        <Button variant="link" size="icon-lg" onClick={onPlayClick}>
+          <PlayIcon />
+        </Button>
+      );
       disableSecondaryControls = true;
       break;
     case MEDIA_PLAYER_CONTROLS_STATE.disabled:
-      primaryButton = <Button type="link" size="large" icon={<PlayIcon />} disabled />;
+      primaryButton = (
+        <Button variant="link" size="icon-lg" disabled>
+          <PlayIcon />
+        </Button>
+      );
       disableSecondaryControls = true;
       break;
     default:
@@ -155,39 +176,41 @@ function MediaPlayerControls({
               disabled={disableSecondaryControls}
               menu={{ items: getPlaybackRateMenuItems(), onClick: handlePlaybackRateMenuItemClick }}
             >
-              <Button
-                type="link"
-                disabled={disableSecondaryControls}
-                icon={playbackRate === DEFAULT_MEDIA_PLAYBACK_RATE ? <PlaybackRateIcon /> : null}
-              >
+              <Button variant="link" disabled={disableSecondaryControls}>
+                {playbackRate === DEFAULT_MEDIA_PLAYBACK_RATE ? <PlaybackRateIcon /> : null}
                 {playbackRate === DEFAULT_MEDIA_PLAYBACK_RATE ? null : renderMediaPlaybackRate()}
               </Button>
             </Dropdown>
           )}
           {!!allowLoop && (
             <Button
-              type="link"
+              variant="link"
               disabled={disableSecondaryControls}
-              icon={loopMedia ? <RepeatIcon /> : <RepeatOffIcon />}
               onClick={handleLoopToggleButtonClick}
-            />
+              size="icon"
+            >
+              {loopMedia ? <RepeatIcon /> : <RepeatOffIcon />}
+            </Button>
           )}
           {!!allowMediaInfo && (
-            <Button
-              type="link"
-              icon={<InfoIcon />}
-              disabled={disableSecondaryControls}
-              onClick={onShowMediaInfoClick}
-            />
+            <Button variant="link" disabled={disableSecondaryControls} onClick={onShowMediaInfoClick} size="icon">
+              <InfoIcon />
+            </Button>
           )}
           {!!allowDownload && (
-            <Button type="link" icon={<DownloadIcon />} disabled={disableSecondaryControls} onClick={onDownloadClick} />
+            <Button variant="link" disabled={disableSecondaryControls} onClick={onDownloadClick} size="icon">
+              <DownloadIcon />
+            </Button>
           )}
           {!!allowFullscreen && !isFullscreen && (
-            <Button type="link" icon={<EnterFullscreenIcon />} onClick={handleFullscreenButtonClick} />
+            <Button variant="link" onClick={handleFullscreenButtonClick} size="icon">
+              <EnterFullscreenIcon />
+            </Button>
           )}
           {!!allowFullscreen && !!isFullscreen && (
-            <Button type="link" icon={<ExitFullscreenIcon />} onClick={handleFullscreenButtonClick} />
+            <Button variant="link" onClick={handleFullscreenButtonClick} size="icon">
+              <ExitFullscreenIcon />
+            </Button>
           )}
         </div>
       </div>

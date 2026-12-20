@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Alert, Button, Collapse, Form, Input, InputNumber, Select, Tabs, Upload } from 'antd';
+import { Alert, Collapse, Form, Input, InputNumber, Select, Tabs, Upload } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import { CircleCheckIcon, CircleXIcon, CodeIcon, UploadTrayIcon } from '../../components/icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import Info from '../../components/info.jsx';
@@ -125,7 +126,10 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
                 return false;
               }}
             >
-              <Button icon={<UploadTrayIcon aria-label="upload" />}>HTML</Button>
+              <Button variant="outline">
+                <UploadTrayIcon aria-label="upload" />
+                HTML
+              </Button>
             </Upload>
             <Upload
               accept=".css"
@@ -135,7 +139,10 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
                 return false;
               }}
             >
-              <Button icon={<UploadTrayIcon aria-label="upload" />}>CSS</Button>
+              <Button variant="outline">
+                <UploadTrayIcon aria-label="upload" />
+                CSS
+              </Button>
             </Upload>
             <Upload
               accept=".js"
@@ -145,18 +152,18 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
                 return false;
               }}
             >
-              <Button icon={<UploadTrayIcon aria-label="upload" />}>JS</Button>
+              <Button variant="outline">
+                <UploadTrayIcon aria-label="upload" />
+                JS
+              </Button>
             </Upload>
             {hasContent ? (
               <CircleCheckIcon aria-label="check-circle" className="EP_Musikisum_EmbeddedHtml_Editor-check" />
             ) : null}
             {hasContent ? (
-              <Button
-                size="small"
-                icon={<CircleXIcon aria-label="close-circle" />}
-                onClick={handleClear}
-                title={t('clearContent')}
-              />
+              <Button variant="outline" size="icon-sm" onClick={handleClear} title={t('clearContent')}>
+                <CircleXIcon aria-label="close-circle" />
+              </Button>
             ) : null}
             <Select
               value={selectedExampleKey}
@@ -175,7 +182,7 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
               showIcon
               message={t('scrollbarWarning')}
               action={
-                <Button size="small" onClick={handleFixScrollbars}>
+                <Button variant="outline" size="sm" onClick={handleFixScrollbars}>
                   {t('scrollbarFix')}
                 </Button>
               }
@@ -190,7 +197,7 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
               showIcon
               message={t('scrollbarFixed')}
               action={
-                <Button size="small" onClick={handleUndoScrollbarFix}>
+                <Button variant="outline" size="sm" onClick={handleUndoScrollbarFix}>
                   {t('scrollbarUndo')}
                 </Button>
               }

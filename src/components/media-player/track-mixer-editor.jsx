@@ -3,7 +3,8 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, Select, Tooltip } from 'antd';
+import { Select, Tooltip } from 'antd';
+import { Button } from '../ui/button.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import { SettingsIcon } from '../icons/icons.tsx';
 import { useMediaDurations } from './media-hooks.js';
@@ -88,11 +89,9 @@ function TrackMixerEditor({
                 className="TrackMixerEditor-volumePresetSelector"
               />
               <Tooltip title={t('common:edit')}>
-                <Button
-                  icon={<SettingsIcon aria-label="setting" />}
-                  type="primary"
-                  onClick={handleVolumePresetsSettingsClick}
-                />
+                <Button onClick={handleVolumePresetsSettingsClick} size="icon">
+                  <SettingsIcon aria-label="setting" />
+                </Button>
               </Tooltip>
             </div>
           </div>

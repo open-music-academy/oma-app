@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
 import routes from '../../utils/routes.js';
 import Logger from '../../common/logger.js';
-import { Button, message, Form } from 'antd';
+import { message, Form } from 'antd';
+import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useRef, useState } from 'react';
 import MarkdownInput from '../markdown-input.jsx';
@@ -105,7 +106,7 @@ export default function RoomSettings({ room, onChange }) {
             <MarkdownInput preview />
           </FormItem>
         </Form>
-        <Button type="primary" disabled={isRoomContentUpdateButtonDisabled} onClick={handleUpdateRoomContentClick}>
+        <Button disabled={isRoomContentUpdateButtonDisabled} onClick={handleUpdateRoomContentClick}>
           {t('common:update')}
         </Button>
       </section>
@@ -118,7 +119,7 @@ export default function RoomSettings({ room, onChange }) {
           onSubmit={handleRoomMetadataFormSubmitted}
           onFieldsChange={handleRoomMetadataFormFieldsChanged}
         />
-        <Button type="primary" disabled={isRoomMetadataUpdateButtonDisabled} onClick={handleUpdateRoomMetadataClick}>
+        <Button disabled={isRoomMetadataUpdateButtonDisabled} onClick={handleUpdateRoomMetadataClick}>
           {t('common:update')}
         </Button>
       </section>

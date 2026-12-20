@@ -1,5 +1,6 @@
 import classNames from 'classnames';
-import { Button, Radio, Space } from 'antd';
+import { Radio } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import Markdown from '../../components/markdown.jsx';
 import ClientConfig from '../../bootstrap/client-config.js';
@@ -149,37 +150,32 @@ function InteractiveMediaDisplay({ content }) {
             className="InteractiveMediaDisplay-overlayChapterAnswers"
             value={selectedAnswerPerChapter[interactingChapterIndex]}
           >
-            <Space direction="vertical">{chapters[interactingChapterIndex].answers.map(renderAnswerRadio)}</Space>
+            <div className="inline-flex flex-col gap-2">
+              {chapters[interactingChapterIndex].answers.map(renderAnswerRadio)}
+            </div>
           </RadioGroup>
         </div>
         <div className={controlsClasses}>
           {interactingChapterIndex === chapters.length - 1 && (
-            <Button
-              type="primary"
-              icon={<ChevronLeftPipeIcon />}
-              onClick={handleResetChaptersClick}
-              className="InteractiveMediaDisplay-overlayChapterControlsButton"
-            >
-              {t('common:reset')}
+            <Button onClick={handleResetChaptersClick} className="InteractiveMediaDisplay-overlayChapterControlsButton">
+              <ChevronLeftPipeIcon />
+              <span>{t('common:reset')}</span>
             </Button>
           )}
 
           <Button
-            icon={<ChevronLeftIcon />}
+            variant="outline"
             onClick={handleReplayChapterClick}
             className="InteractiveMediaDisplay-overlayChapterControlsButton"
           >
-            {t('replay')}
+            <ChevronLeftIcon />
+            <span>{t('replay')}</span>
           </Button>
 
           {interactingChapterIndex < chapters.length - 1 && (
-            <Button
-              type="primary"
-              icon={<ChevronRightIcon />}
-              onClick={handleNextChapterClick}
-              className="InteractiveMediaDisplay-overlayChapterControlsButton"
-            >
-              {t('continue')}
+            <Button onClick={handleNextChapterClick} className="InteractiveMediaDisplay-overlayChapterControlsButton">
+              <ChevronRightIcon />
+              <span>{t('continue')}</span>
             </Button>
           )}
         </div>

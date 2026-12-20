@@ -1,6 +1,8 @@
 import React from 'react';
+import { SpinIcon } from '../../../components/icons/icons.tsx';
 import PropTypes from 'prop-types';
-import { Modal, Button } from 'antd';
+import { Modal } from 'antd';
+import { Button } from '../../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import ModalSectionsContainer from './modal-sections-container.jsx';
 
@@ -21,10 +23,11 @@ function SelectDialog({
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');
 
   const defaultFooter = [
-    <Button key="back" onClick={onCancel}>
+    <Button variant="outline" key="back" onClick={onCancel}>
       {t('dialogReturn')}
     </Button>,
-    <Button key="submit" type="primary" loading={loading} onClick={onOk}>
+    <Button key="submit" onClick={onOk} disabled={loading}>
+      {loading ? <SpinIcon spin aria-label="loading" /> : null}
       {t('dialogSubmit')}
     </Button>
   ];

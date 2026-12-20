@@ -11,7 +11,8 @@ import { useService } from '../container-context.js';
 import { useDateFormat } from '../locale-context.jsx';
 import UserApiClient from '../../api-clients/user-api-client.js';
 import { publicUserShape } from '../../ui/default-prop-types.js';
-import { Avatar, Button, Form, Input, Modal, Tooltip } from 'antd';
+import { Avatar, Form, Input, Modal, Tooltip } from 'antd';
+import { Button } from '../ui/button.tsx';
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import DocumentApiClient from '../../api-clients/document-api-client.js';
 import { ContactUserIcon, ContactUserNotAllowedIcon, PlusIcon } from '../icons/icons.tsx';
@@ -136,10 +137,13 @@ export default function UserProfile({ initialState }) {
               {!user.accountClosedOn && (
                 <Tooltip title={getContactUserTooltip()}>
                   <Button
-                    icon={getContactUserIcon()}
+                    variant="outline"
                     disabled={!user.allowContactRequestEmails || isSendingUserContactRequest || !!contactRequestSentOn}
                     onClick={handleContactUserClick}
-                  />
+                    size="icon"
+                  >
+                    {getContactUserIcon()}
+                  </Button>
                 </Tooltip>
               )}
               <FavoriteToggle type={FAVORITE_TYPE.user} id={user._id} showAsButton />
@@ -163,7 +167,8 @@ export default function UserProfile({ initialState }) {
               <div className="UserProfilePage-sectionCards">{documents.map(renderDocumentCard)}</div>
               {!!nextBatchSize && (
                 <div className="UserProfilePage-sectionMoreButton">
-                  <Button type="primary" icon={<PlusIcon aria-label="plus" />} onClick={handleMoreDocumentsClick}>
+                  <Button onClick={handleMoreDocumentsClick}>
+                    <PlusIcon aria-label="plus" />
                     {t('moreButton', { count: nextBatchSize })}
                   </Button>
                 </div>

@@ -1,4 +1,5 @@
-import { Button, Spin } from 'antd';
+import { Spin } from 'antd';
+import { Button } from '../ui/button.tsx';
 import routes from '../../utils/routes.js';
 import Logger from '../../common/logger.js';
 import { useTranslation } from 'react-i18next';
@@ -58,9 +59,7 @@ function TechnicalMaintenanceTab() {
               {t(`batchSectionDescription_${batchType}`)}
             </div>
             <div className="TechnicalMaintenanceTab-button">
-              <Button onClick={() => handleStartBatchClick(batchType)} type="primary">
-                {t('start')}
-              </Button>
+              <Button onClick={() => handleStartBatchClick(batchType)}>{t('start')}</Button>
               {!!latestBatches[batchType] && (
                 <div className="TechnicalMaintenanceTab-buttonSubtext">
                   {t('lastExecution')}:&nbsp;

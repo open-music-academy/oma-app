@@ -1,5 +1,6 @@
 import React from 'react';
-import { Typography, Divider } from 'antd';
+import { Typography } from 'antd';
+import { Divider } from '../../components/divider.tsx';
 import { useTranslation } from 'react-i18next';
 import ModelProvider from './model-provider.js';
 import Transposer from './components/transposer.js';

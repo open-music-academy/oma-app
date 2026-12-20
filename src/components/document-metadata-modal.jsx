@@ -9,7 +9,7 @@ import { useUser } from './user-context.jsx';
 import cloneDeep from '../utils/clone-deep.js';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from './locale-context.jsx';
-import { SettingsIcon } from './icons/icons.tsx';
+import { SettingsIcon, SpinIcon } from './icons/icons.tsx';
 import { useService } from './container-context.js';
 import { useSettings } from './settings-context.js';
 import DocumentSelector from './document-selector.jsx';
@@ -28,7 +28,8 @@ import permissions, { hasUserPermission } from '../domain/permissions.js';
 import { ensureIsExcluded, ensureIsIncluded } from '../utils/array-utils.js';
 import React, { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { documentExtendedMetadataShape, documentMetadataEditShape } from '../ui/default-prop-types.js';
-import { Form, Input, Modal, Checkbox, Select, InputNumber, Empty, Collapse, Radio, Button, Tooltip } from 'antd';
+import { Form, Input, Modal, Checkbox, Select, InputNumber, Empty, Collapse, Radio, Tooltip } from 'antd';
+import { Button } from './ui/button.tsx';
 import {
   maxDocumentRevisionCreatedBecauseLength,
   maxDocumentShortDescriptionLength
@@ -431,35 +432,36 @@ function DocumentMetadataModal({
       onCancel={handleModalCancelClick}
       footer={[
         !!showExtendedSaveScreen && (
-          <Button key="back" onClick={handleModalBackClick}>
+          <Button variant="outline" key="back" onClick={handleModalBackClick}>
             {t('common:back')}
           </Button>
         ),
         !showExtendedSaveScreen && (
-          <Button key="cancel" onClick={handleModalCancelClick}>
+          <Button variant="outline" key="cancel" onClick={handleModalCancelClick}>
             {t('common:cancel')}
           </Button>
         ),
         <Button
           key="save"
-          type="primary"
-          loading={isSaving}
           className={classNames('DocumentMetadataModal-saveButton', {
             'DocumentMetadataModal-saveButton--withExtension':
               !!canSaveThroughExtendedSaveScreen && !showExtendedSaveScreen
           })}
           onClick={handleModalSaveClick}
+          disabled={isSaving}
         >
+          {isSaving ? <SpinIcon spin aria-label="loading" /> : null}
           {getDialogOkButtonText(mode, t)}
         </Button>,
         !!canSaveThroughExtendedSaveScreen && !showExtendedSaveScreen && (
           <Tooltip title={t('extendedSaveTooltip')} key="extendedSave">
             <Button
-              type="primary"
-              icon={<SettingsIcon />}
               className="DocumentMetadataModal-extendedSaveButton"
               onClick={handleModalExtendedSaveClick}
-            />
+              size="icon"
+            >
+              <SettingsIcon />
+            </Button>
           </Tooltip>
         )
       ]}

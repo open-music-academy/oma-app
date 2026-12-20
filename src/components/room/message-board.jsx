@@ -6,8 +6,9 @@ import EmptyState from '../empty-state.jsx';
 import DeleteButton from '../delete-button.jsx';
 import { useTranslation } from 'react-i18next';
 import MarkdownInput from '../markdown-input.jsx';
-import { MailIcon } from '../icons/icons.tsx';
-import { Button, Tooltip, Checkbox } from 'antd';
+import { MailIcon, SpinIcon } from '../icons/icons.tsx';
+import { Tooltip, Checkbox } from 'antd';
+import { Button } from '../ui/button.tsx';
 import { useLoadingState } from '../../ui/hooks.js';
 import { useDateFormat } from '../locale-context.jsx';
 import WriteIcon from '../icons/general/write-icon.jsx';
@@ -117,12 +118,8 @@ export default function MessageBoard({ roomId, initialMessages, canManageMessage
               {t('postMessageCheckboxText')}
             </Info>
           </Checkbox>
-          <Button
-            type="primary"
-            loading={isPostingNewMessage}
-            disabled={!newMessageText.trim().length}
-            onClick={handlePostNewMessageClick}
-          >
+          <Button disabled={!newMessageText.trim().length || isPostingNewMessage} onClick={handlePostNewMessageClick}>
+            {isPostingNewMessage ? <SpinIcon spin aria-label="loading" /> : null}
             {t('postMessageButtonText')}
           </Button>
         </div>

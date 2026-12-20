@@ -2,7 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Spinner from '../spinner.jsx';
 import Markdown from '../markdown.jsx';
-import { Button, Tooltip } from 'antd';
+import { Tooltip } from 'antd';
+import { Button } from '../ui/button.tsx';
 import EmptyState from '../empty-state.jsx';
 import routes from '../../utils/routes.js';
 import { InputsIcon, MessageDotsIcon } from '../icons/icons.tsx';
@@ -58,12 +59,13 @@ function DocumentInputsTab({ loading, documentInputs, onDeleteDocumentInput }) {
                     </Tooltip>
                     <Tooltip title={t('common:delete')}>
                       <Button
-                        type="text"
-                        size="small"
-                        icon={<DeleteIcon />}
+                        variant="ghost"
+                        size="icon-sm"
                         className="u-action-button u-danger-action-button"
                         onClick={() => handleDocumentInputDeleteClick(documentInput)}
-                      />
+                      >
+                        <DeleteIcon />
+                      </Button>
                     </Tooltip>
                   </div>
                 </div>

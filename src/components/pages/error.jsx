@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button } from 'antd';
+import { Button } from '../ui/button.tsx';
 import PropTypes from 'prop-types';
 import routes from '../../utils/routes.js';
 import { useTranslation } from 'react-i18next';
@@ -60,10 +60,12 @@ function ErrorPage({ initialState }) {
       <div className="ErrorPage">
         <EmptyState icon={icon} title={title} subtitle={subtitle} status={status} />
         <div className="ErrorPage-buttons">
-          <Button type="primary" icon={<ArrowLeftIcon aria-label="arrow-left" />} onClick={handleBackClick}>
+          <Button onClick={handleBackClick}>
+            <ArrowLeftIcon aria-label="arrow-left" />
             {t('common:back')}
           </Button>
-          <Button icon={<HouseIcon aria-label="home" />} onClick={handleHomeClick}>
+          <Button variant="outline" onClick={handleHomeClick}>
+            <HouseIcon aria-label="home" />
             {t('homeButton')}
           </Button>
         </div>

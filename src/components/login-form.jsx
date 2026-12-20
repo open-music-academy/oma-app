@@ -6,7 +6,9 @@ import { useSetUser } from './user-context.jsx';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { useService } from './container-context.js';
-import { Button, Divider, Form, Input } from 'antd';
+import { Form, Input } from 'antd';
+import { Button } from './ui/button.tsx';
+import { Divider } from './divider.tsx';
 import PasswordFormItem from './password-form-item.jsx';
 import { handleApiError } from '../ui/error-helper.js';
 import BlockedLoginError from './blocked-login-error.jsx';
@@ -175,7 +177,7 @@ export default function LoginForm({
         )}
         {!hasBlockingError && !!showLoginButtons && (
           <div className="LoginForm-loginButton">
-            <Button type="primary" size="large" onClick={handleLoginButtonClick} block>
+            <Button size="lg" onClick={handleLoginButtonClick} className="w-full">
               {t('common:logIn')}
             </Button>
           </div>
@@ -187,7 +189,7 @@ export default function LoginForm({
       {!!showExternalLogin && (
         <div className="LoginForm-externalLogin">
           <Divider>{t('common:or')}</Divider>
-          <Button size="large" onClick={handleLoginWithShibbolethButtonClick} block>
+          <Button variant="outline" size="lg" onClick={handleLoginWithShibbolethButtonClick} className="w-full">
             {t('logInWithShibboleth')}
           </Button>
         </div>

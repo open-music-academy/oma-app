@@ -1,11 +1,12 @@
 import PropTypes from 'prop-types';
-import { Button, Form } from 'antd';
+import { Form } from 'antd';
+import { Button } from '../../ui/button.tsx';
 import prettyBytes from 'pretty-bytes';
 import Logger from '../../../common/logger.js';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../../locale-context.jsx';
 import { usePermission } from '../../../ui/hooks.js';
-import { ArrowLeftIcon } from '../../icons/icons.tsx';
+import { ArrowLeftIcon, SpinIcon } from '../../icons/icons.tsx';
 import permissions from '../../../domain/permissions.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { FILE_UPLOAD_STATUS } from '../shared/constants.js';
@@ -237,15 +238,19 @@ function MediaLibraryUploadScreen({
 
         <div className="u-resource-selector-screen-footer">
           {!!canGoBack && (
-            <Button onClick={onBackClick} icon={<ArrowLeftIcon aria-label="arrow-left" />}>
+            <Button variant="outline" onClick={onBackClick}>
+              <ArrowLeftIcon aria-label="arrow-left" />
               {t('common:back')}
             </Button>
           )}
           <div className="u-resource-selector-screen-footer-buttons">
-            {!!canCancel && <Button onClick={onCancelClick}>{t('common:cancel')}</Button>}
+            {!!canCancel && (
+              <Button variant="outline" onClick={onCancelClick}>
+                {t('common:cancel')}
+              </Button>
+            )}
             {!!canSelect && (
               <Button
-                type="primary"
                 disabled={!uploadItems[currentPreviewedItemIndex]?.createdMediaLibraryItem}
                 onClick={handleSelectButtonClick}
               >
@@ -292,24 +297,20 @@ function MediaLibraryUploadScreen({
         className={canGoBack ? 'u-resource-selector-screen-footer' : 'u-resource-selector-screen-footer-right-aligned'}
       >
         {!!canGoBack && (
-          <Button
-            onClick={onBackClick}
-            icon={<ArrowLeftIcon aria-label="arrow-left" />}
-            disabled={isCurrentlyUploading}
-          >
+          <Button variant="outline" onClick={onBackClick} disabled={isCurrentlyUploading}>
+            <ArrowLeftIcon aria-label="arrow-left" />
             {t('common:back')}
           </Button>
         )}
         <div className="u-resource-selector-screen-footer-buttons">
-          <Button onClick={onCancelClick} disabled={isCurrentlyUploading}>
+          <Button variant="outline" onClick={onCancelClick} disabled={isCurrentlyUploading}>
             {t('common:cancel')}
           </Button>
           <Button
-            type="primary"
             onClick={handleUploadClick}
-            disabled={uploadItems.every(item => !!item.errorMessage)}
-            loading={isCurrentlyUploading}
+            disabled={uploadItems.every(item => !!item.errorMessage) || isCurrentlyUploading}
           >
+            {isCurrentlyUploading ? <SpinIcon spin aria-label="loading" /> : null}
             {uploadButtonText || t('common:upload')}
           </Button>
         </div>

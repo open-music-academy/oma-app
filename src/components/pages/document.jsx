@@ -48,12 +48,14 @@ import {
   CloudIcon,
   CloudUploadIcon,
   EyeIcon,
-  ShieldCheckIcon
+  ShieldCheckIcon,
+  SpinIcon
 } from '../icons/icons.tsx';
 import { DOCUMENT_METADATA_MODAL_MODE } from '../document-metadata-modal-utils.js';
 import { ensureKeyIsExcluded, mapObjectValues } from '../../utils/object-utils.js';
 import DocumentInputApiClient from '../../api-clients/document-input-api-client.js';
-import { Breadcrumb, Button, message, Tooltip, FloatButton, Modal, Form } from 'antd';
+import { Breadcrumb, message, Tooltip, FloatButton, Modal, Form } from 'antd';
+import { Button } from '../ui/button.tsx';
 import DocumentCommentApiClient from '../../api-clients/document-comment-api-client.js';
 import { ensurePluginComponentAreLoadedForSections } from '../../utils/plugin-utils.js';
 import { createDocumentInputUploadedFileName } from '../../utils/document-input-utils.js';
@@ -137,7 +139,9 @@ function createPageAlerts({
       message: (
         <div className="DocumentPage-alertWithButton ">
           <Markdown>{t('proposedSectionsAlertMarkdown')}</Markdown>
-          <Button onClick={handleApplyAllPendingSections}>{t('applyAll')}</Button>
+          <Button variant="outline" onClick={handleApplyAllPendingSections}>
+            {t('applyAll')}
+          </Button>
         </div>
       )
     });
@@ -159,7 +163,9 @@ function createPageAlerts({
             {t('archiveAlert')}
             {redirectMarkdown}{' '}
           </div>
-          <Button onClick={handleUnarchiveClick}>{t('unarchive')}</Button>
+          <Button variant="outline" onClick={handleUnarchiveClick}>
+            {t('unarchive')}
+          </Button>
         </div>
       ),
       type: ALERT_TYPE.warning
@@ -1175,28 +1181,28 @@ function Document({ initialState }) {
           {isDirty ? t('statusIconTooltipDirty') : t('statusIconTooltipSaved')}
         </div>
       </div>
-      <Button icon={<EditIcon />} className="DocumentPage-focusHeaderButton" onClick={handleEditMetadataOpen}>
-        {t('common:editMetadata')}
+      <Button variant="outline" className="DocumentPage-focusHeaderButton" onClick={handleEditMetadataOpen}>
+        <EditIcon />
+        <span>{t('common:editMetadata')}</span>
       </Button>
       <div className="DocumentPage-focusHeaderButtonGroup">
         <Button
-          type="primary"
-          loading={isSaving}
-          disabled={!isDirty}
-          icon={<SaveIcon />}
+          disabled={!isDirty || isSaving}
           className="DocumentPage-focusHeaderButton DocumentPage-focusHeaderButton--leftOfGroup"
           onClick={handleEditSave}
         >
-          {t('saveChanges')}
+          {isSaving ? <SpinIcon spin aria-label="loading" /> : <SaveIcon />}
+          <span>{t('saveChanges')}</span>
         </Button>
         <Tooltip title={t('extendedSaveChanges')}>
           <Button
-            type="primary"
             disabled={!isDirty}
-            icon={<SettingsIcon />}
             className="DocumentPage-focusHeaderButton DocumentPage-focusHeaderButton--rightOfGroup"
             onClick={handleExtendedSaveModalOpen}
-          />
+            size="icon"
+          >
+            <SettingsIcon />
+          </Button>
         </Tooltip>
       </div>
     </FocusHeader>
@@ -1235,17 +1241,15 @@ function Document({ initialState }) {
       {!selectedDocumentInput && (
         <Fragment>
           <Button
-            icon={<DeleteIcon />}
+            variant="outline"
             onClick={handleInputClear}
             disabled={!hasPendingInputChanges || inputSubmittingDisabled}
             className="DocumentPage-focusHeaderButton"
           >
-            {t('clearInput')}
+            <DeleteIcon />
+            <span>{t('clearInput')}</span>
           </Button>
           <Button
-            icon={<UploadIcon />}
-            type="primary"
-            loading={false}
             disabled={
               !hasPendingInputChanges
               || inputSubmittingDisabled
@@ -1254,7 +1258,8 @@ function Document({ initialState }) {
             className="DocumentPage-focusHeaderButton"
             onClick={handleInputSubmit}
           >
-            {t('submitInput')}
+            <UploadIcon />
+            <span>{t('submitInput')}</span>
           </Button>
         </Fragment>
       )}

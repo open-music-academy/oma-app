@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import GapGeniusUtils from './gap-genius-utils.js';
 import Info from '../../components/info.jsx';
 import EditableInput from './components/editable-input.jsx';
-import { Button, Form, Switch, Radio, Tooltip } from 'antd';
+import { Form, Switch, Radio, Tooltip } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import MarkdownInput from '../../components/markdown-input.jsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
@@ -143,7 +144,7 @@ export default function GapGeniusEditor({ content, onContentChanged }) {
             <Tooltip title={t('buttonTextInput')}>
               <Button
                 className="antBtn"
-                type={enableEditorInputs ? 'primary' : ''}
+                variant={enableEditorInputs ? 'default' : 'outline'}
                 onClick={onEnableTextInputsClick}
                 disabled={showExample}
               >
@@ -151,7 +152,7 @@ export default function GapGeniusEditor({ content, onContentChanged }) {
               </Button>
             </Tooltip>
             <Tooltip title={t('buttonExample')}>
-              <Button className="antBtn errorColor" type="primary" onClick={onExampleButtonClick}>
+              <Button className="antBtn errorColor" onClick={onExampleButtonClick}>
                 {showExample ? t('deleteText') : t('insertText')}
               </Button>
             </Tooltip>

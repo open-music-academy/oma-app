@@ -2,7 +2,8 @@ import by from 'thenby';
 import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';
 import cloneDeep from '../../utils/clone-deep.js';
-import { Button, Form, Input, Tooltip } from 'antd';
+import { Form, Input, Tooltip } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import ItemPanel from '../../components/item-panel.jsx';
 import { removeItemAt } from '../../utils/array-utils.js';
 import ClientConfig from '../../bootstrap/client-config.js';
@@ -202,14 +203,16 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
       />
       <Tooltip title={t('markCorrectAnswer')}>
         <Button
-          type="link"
-          icon={<CheckMarkIcon aria-label="check" />}
+          variant="link"
           className={classNames('InteractiveMediaEditor-answerCheckmark', {
             'is-active': chapters[selectedChapterIndex].correctAnswerIndex === index
           })}
           disabled={!selectedChapterFraction}
           onClick={() => handleChapterAnswerMarkClick(index)}
-        />
+          size="icon"
+        >
+          <CheckMarkIcon aria-label="check" />
+        </Button>
       </Tooltip>
       <DeleteButton onClick={() => handleChapterAnswerDeleteClick(index)} />
     </div>
@@ -317,13 +320,13 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
                 {(chapters?.[selectedChapterIndex].answers || []).map(renderAnswer)}
                 <Tooltip title={t('addAnswer')}>
                   <Button
-                    shape="circle"
-                    size="small"
-                    type="primary"
-                    icon={<PlusIcon aria-label="plus" />}
+                    size="icon-sm"
                     disabled={!selectedChapterFraction}
                     onClick={handleNewChapterAnswerClick}
-                  />
+                    className="rounded-full"
+                  >
+                    <PlusIcon aria-label="plus" />
+                  </Button>
                 </Tooltip>
               </FormItem>
             </Fragment>

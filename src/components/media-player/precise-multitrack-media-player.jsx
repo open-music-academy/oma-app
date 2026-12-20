@@ -1,9 +1,9 @@
-import { Button } from 'antd';
+import { Button } from '../ui/button.tsx';
 import PropTypes from 'prop-types';
 import deepEqual from 'fast-deep-equal';
 import Logger from '../../common/logger.js';
 import { useTranslation } from 'react-i18next';
-import { LoadMusicIcon } from '../icons/icons.tsx';
+import { LoadMusicIcon, SpinIcon } from '../icons/icons.tsx';
 import { handleError } from '../../ui/error-helper.js';
 import TrackMixerDisplay from './track-mixer-display.jsx';
 import { useOnComponentUnmount } from '../../ui/hooks.js';
@@ -278,13 +278,8 @@ function PreciseMultitrackMediaPlayer({
       )}
       {overlayStates.includes(currentPlayer?.state) && (
         <div className="MultitrackMediaPlayer-overlay MultitrackMediaPlayer-overlay--bordered">
-          <Button
-            size="large"
-            type="primary"
-            icon={<LoadMusicIcon />}
-            loading={currentPlayer?.state === STATE.loading}
-            onClick={handleLoadClick}
-          >
+          <Button size="lg" onClick={handleLoadClick} disabled={currentPlayer?.state === STATE.loading}>
+            {currentPlayer?.state === STATE.loading ? <SpinIcon spin aria-label="loading" /> : <LoadMusicIcon />}
             {t('loadButtonText')}
           </Button>
         </div>

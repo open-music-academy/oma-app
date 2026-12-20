@@ -17,7 +17,8 @@ import MediaUsageSelect from '../media-usage-select.jsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
 import { handleApiError } from '../../ui/error-helper.js';
 import { InfoIcon, RestoreIcon } from '../icons/icons.tsx';
-import { Button, message, Table, DatePicker } from 'antd';
+import { message, Table, DatePicker } from 'antd';
+import { Button } from '../ui/button.tsx';
 import PreviewIcon from '../icons/general/preview-icon.jsx';
 import { SORTING_DIRECTION } from '../../domain/constants.js';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
@@ -671,40 +672,37 @@ function ContentManagementMediaItemsTab({ tab }) {
         <div className="ContentManagementMediaItemsTab-buttonsLeft">
           {!!isLibraryTab && hasUserPermission(user, permissions.DELETE_PUBLIC_CONTENT) && (
             <Button
-              danger
-              type="primary"
-              icon={<DeleteIcon />}
+              variant="destructive-solid"
               disabled={isFetchingItems || !selectedItemKeys.length}
               onClick={handleDeleteSelectedMediaLibraryItemsClick}
             >
+              <DeleteIcon />
               {t('softDeleteItems')}
             </Button>
           )}
           {!!isTrashTab && hasUserPermission(user, permissions.MANAGE_DELETED_PUBLIC_CONTENT) && (
             <Button
-              danger
-              type="primary"
-              icon={<DeleteIcon />}
+              variant="destructive-solid"
               disabled={isFetchingItems || !selectedItemKeys.length}
               onClick={handleDeleteSelectedMediaTrashItemsClick}
             >
+              <DeleteIcon />
               {t('hardDeleteItems')}
             </Button>
           )}
           {!!isTrashTab && hasUserPermission(user, permissions.MANAGE_DELETED_PUBLIC_CONTENT) && (
             <Button
-              type="primary"
-              icon={<RestoreIcon />}
               disabled={isFetchingItems || !selectedItemKeys.length}
               onClick={handleRestoreSelectedMediaTrashItemsClick}
             >
+              <RestoreIcon />
               {t('restoreItems')}
             </Button>
           )}
         </div>
         <div className="ContentManagementMediaItemsTab-buttonsRight">
           {!!isLibraryTab && (
-            <Button type="primary" disabled={isFetchingItems} onClick={handleCreateMediaLibraryItemsClick}>
+            <Button disabled={isFetchingItems} onClick={handleCreateMediaLibraryItemsClick}>
               {t('common:create')}
             </Button>
           )}

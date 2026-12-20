@@ -5,7 +5,8 @@ import React, { useState } from 'react';
 import { useUser } from './user-context.jsx';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from './locale-context.jsx';
-import { Button, Collapse, Drawer } from 'antd';
+import { Collapse, Drawer } from 'antd';
+import { Button } from './ui/button.tsx';
 import { useGetCurrentUrl } from '../ui/hooks.js';
 import { useSettings } from './settings-context.js';
 import { useService } from './container-context.js';
@@ -65,7 +66,9 @@ function NavigationMobile() {
     return (
       <div className="NavigationMobile-drawerTitle">
         <b>{user?.displayName || t('common:hello')}</b>
-        <Button type="text" icon={<XIcon aria-label="close" />} onClick={handleDrawerClose} />
+        <Button variant="ghost" onClick={handleDrawerClose} size="icon">
+          <XIcon aria-label="close" />
+        </Button>
       </div>
     );
   };
@@ -136,14 +139,14 @@ function NavigationMobile() {
   const renderDrawerFooter = () => {
     if (!user) {
       return (
-        <Button size="large" type="primary" onClick={handleLogInClick}>
+        <Button size="lg" onClick={handleLogInClick}>
           {t('common:logIn')}
         </Button>
       );
     }
 
     return (
-      <Button size="large" onClick={handleLogOutClick}>
+      <Button variant="outline" size="lg" onClick={handleLogOutClick}>
         {t('common:logOut')}
       </Button>
     );
@@ -151,7 +154,9 @@ function NavigationMobile() {
 
   return (
     <div className="NavigationMobile">
-      <Button type="link" icon={<MenuIcon />} onClick={handleMenuClick} />
+      <Button variant="link" onClick={handleMenuClick} size="icon">
+        <MenuIcon />
+      </Button>
       <Drawer
         placement="right"
         closable={false}

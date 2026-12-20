@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import Info from '../../components/info.jsx';
 import { BEHAVIOR, COLOR_PALETTE } from './charts-info.jsx';
-import { Alert, Form, Input, InputNumber, Radio, Space } from 'antd';
+import { Alert, Form, Input, InputNumber, Radio } from 'antd';
 import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
@@ -31,7 +31,7 @@ export default function VotingLockedEditor({ content = null, onContentChanged = 
         validateStatus={axisRangeInvalid ? 'error' : ''}
         help={axisRangeInvalid ? t('axisRangeError') : null}
       >
-        <Space align="center">
+        <div className="inline-flex gap-2 items-center">
           <span>{t('min')}:</span>
           <InputNumber
             placeholder={t('auto')}
@@ -46,7 +46,7 @@ export default function VotingLockedEditor({ content = null, onContentChanged = 
             onChange={v => updateContent({ axisMax: v })}
             style={{ width: 90 }}
           />
-        </Space>
+        </div>
       </Form.Item>
       <Form.Item label={t('behavior')} {...FORM_ITEM_LAYOUT}>
         <Radio.Group

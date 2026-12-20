@@ -1,4 +1,4 @@
-import { Button } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import classNames from 'classnames';
 import { DISPLAY_MODE } from './constants.js';
 import { useTranslation } from 'react-i18next';
@@ -65,8 +65,12 @@ function AudioWaveformDisplay({ content }) {
       </div>
       {displayMode === DISPLAY_MODE.interactive && (
         <div className={`AudioWaveformDisplay-controls u-width-${width}`}>
-          <Button onClick={handleResetClick}>{t('common:reset')}</Button>
-          <Button onClick={handleToggleResolutionClick}>{t(isResolved ? 'hideResolution' : 'showResolution')}</Button>
+          <Button variant="outline" onClick={handleResetClick}>
+            {t('common:reset')}
+          </Button>
+          <Button variant="outline" onClick={handleToggleResolutionClick}>
+            {t(isResolved ? 'hideResolution' : 'showResolution')}
+          </Button>
         </div>
       )}
     </div>

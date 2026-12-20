@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { Button, Spin } from 'antd';
+import { Spin } from 'antd';
+import { Button } from '../../ui/button.tsx';
 import prettyBytes from 'pretty-bytes';
 import reactDropzoneNs from 'react-dropzone';
 import EmptyState from '../../empty-state.jsx';
@@ -191,13 +192,12 @@ function MediaLibrarySearchScreen({
                           actions={
                             !!initialMediaLibraryItem && (
                               <Fragment>
-                                <Button
-                                  icon={<PreviewIcon />}
-                                  onClick={() => onPreviewFileClick(initialMediaLibraryItem)}
-                                >
+                                <Button variant="outline" onClick={() => onPreviewFileClick(initialMediaLibraryItem)}>
+                                  <PreviewIcon />
                                   {t('common:preview')}
                                 </Button>
-                                <Button icon={<EditIcon />} onClick={() => onEditFileClick(initialMediaLibraryItem)}>
+                                <Button variant="outline" onClick={() => onEditFileClick(initialMediaLibraryItem)}>
+                                  <EditIcon />
                                   {t('common:edit')}
                                 </Button>
                               </Fragment>
@@ -269,8 +269,10 @@ function MediaLibrarySearchScreen({
             />
           )}
           <div className="u-resource-selector-screen-footer-buttons">
-            <Button onClick={onCancelClick}>{t('common:cancel')}</Button>
-            <Button onClick={handleSelectClick} disabled={!canSelectUrl}>
+            <Button variant="outline" onClick={onCancelClick}>
+              {t('common:cancel')}
+            </Button>
+            <Button variant="outline" onClick={handleSelectClick} disabled={!canSelectUrl}>
               {t('common:select')}
             </Button>
           </div>

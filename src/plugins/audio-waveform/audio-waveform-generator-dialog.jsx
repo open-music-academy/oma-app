@@ -8,7 +8,9 @@ import EmptyState from '../../components/empty-state.jsx';
 import HttpClient from '../../api-clients/http-client.ts';
 import ColorPicker from '../../components/color-picker.jsx';
 import { handleApiError } from '../../ui/error-helper.js';
-import { Button, Divider, Form, Modal, Spin } from 'antd';
+import { Form, Modal, Spin } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
+import { Divider } from '../../components/divider.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import { useService } from '../../components/container-context.js';
@@ -224,7 +226,9 @@ function AudioWaveformGeneratorDialog({ isOpen = false, onSelect = noop, onCance
           className="AudioWaveformGeneratorDialog-generatedWaveformImage"
           style={{ backgroundImage: cssUrl(imageUrl) }}
         />
-        <Button onClick={handleRegenerateImageButtonClick}>{t('dialogRegenerateButton')}</Button>
+        <Button variant="outline" onClick={handleRegenerateImageButtonClick}>
+          {t('dialogRegenerateButton')}
+        </Button>
       </div>
     );
   };

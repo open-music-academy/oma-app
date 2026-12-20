@@ -1,4 +1,5 @@
-import { Form, Radio, Button } from 'antd';
+import { Form, Radio } from 'antd';
+import { Button } from '../../components/ui/button.tsx';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
 import { PlusIcon } from '../../components/icons/icons.tsx';
@@ -139,7 +140,8 @@ function CatalogEditor({ content, onContentChanged }) {
           items={dragAndDropPanelItems}
           onItemMove={handleItemMove}
         />
-        <Button type="primary" icon={<PlusIcon aria-label="plus" />} onClick={handleItemAdd}>
+        <Button onClick={handleItemAdd}>
+          <PlusIcon aria-label="plus" />
           {t('addItem')}
         </Button>
       </Form>

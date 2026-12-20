@@ -1,5 +1,6 @@
 import md5 from 'md5';
-import { Button, Modal } from 'antd';
+import { Modal } from 'antd';
+import { Button } from './ui/button.tsx';
 import Markdown from './markdown.jsx';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from './locale-context.jsx';
@@ -48,11 +49,7 @@ export default function ConsentDialog() {
           &nbsp;&nbsp;{t('title')}
         </div>
       }
-      footer={
-        <Button type="primary" onClick={handleAcceptClick}>
-          {t('acceptButton')}
-        </Button>
-      }
+      footer={<Button onClick={handleAcceptClick}>{t('acceptButton')}</Button>}
     >
       <div className="u-modal-body">
         <Markdown>{settings.consentText?.[uiLanguage] || ''}</Markdown>

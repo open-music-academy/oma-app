@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Alert, Space } from 'antd';
+import { Alert } from 'antd';
 import VotingForm from './voting-form.jsx';
 import { useTranslation } from 'react-i18next';
 import { BEHAVIOR, COLOR_PALETTE } from './charts-info.jsx';
@@ -121,7 +121,7 @@ export default function ChartsDisplay({ content, input, canModifyInput, onInputC
       const useCollapsible = hasTitle || behavior !== BEHAVIOR.static;
 
       const lockedContent = (
-        <Space direction="vertical" style={{ width: '100%' }} size="large">
+        <div className="inline-flex flex-col gap-6" style={{ width: '100%' }}>
           {content.questions.map(question => {
             const questionResults = content.results[question.key] || {};
             const chartData = {
@@ -152,7 +152,7 @@ export default function ChartsDisplay({ content, input, canModifyInput, onInputC
               </div>
             );
           })}
-        </Space>
+        </div>
       );
 
       return (

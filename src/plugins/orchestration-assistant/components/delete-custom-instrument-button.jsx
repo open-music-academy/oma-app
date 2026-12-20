@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import { Button, Modal } from 'antd';
+import { Modal } from 'antd';
+import { Button } from '../../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 
 function DeleteCustomInstrumentButton({ instrument = null, deleteCustomInstrument = null }) {
@@ -25,7 +26,7 @@ function DeleteCustomInstrumentButton({ instrument = null, deleteCustomInstrumen
   }
   return (
     <div className="delete-button-inspector-child">
-      <Button type="primary" onClick={showModal} danger>
+      <Button variant="destructive-solid" onClick={showModal}>
         {t('deleteCustom')}
       </Button>
       <Modal
@@ -34,10 +35,10 @@ function DeleteCustomInstrumentButton({ instrument = null, deleteCustomInstrumen
         onOk={handleOnOkClick}
         onCancel={hideModal}
         footer={[
-          <Button key="back" onClick={hideModal}>
+          <Button variant="outline" key="back" onClick={hideModal}>
             {t('deleteCustomNo')}
           </Button>,
-          <Button key="delete" type="primary" onClick={handleOnOkClick} danger>
+          <Button key="delete" variant="destructive-solid" onClick={handleOnOkClick}>
             {t('deleteCustom')}
           </Button>
         ]}

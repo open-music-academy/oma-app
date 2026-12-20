@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button } from 'antd';
+import { Button } from '../../ui/button.tsx';
 import PropTypes from 'prop-types';
 import ResourceUrl from './resource-url.jsx';
 import { useTranslation } from 'react-i18next';
@@ -47,14 +47,15 @@ function ResourcePreviewScreen({
       </div>
 
       <div className="u-resource-selector-screen-footer">
-        <Button onClick={onBackClick} icon={<ArrowLeftIcon aria-label="arrow-left" />}>
+        <Button variant="outline" onClick={onBackClick}>
+          <ArrowLeftIcon aria-label="arrow-left" />
           {t('common:back')}
         </Button>
         <div className="u-resource-selector-screen-footer-buttons">
-          <Button onClick={onCancelClick}>{t('common:cancel')}</Button>
-          <Button type="primary" onClick={onSelectClick}>
-            {t('common:select')}
+          <Button variant="outline" onClick={onCancelClick}>
+            {t('common:cancel')}
           </Button>
+          <Button onClick={onSelectClick}>{t('common:select')}</Button>
         </div>
       </div>
     </div>

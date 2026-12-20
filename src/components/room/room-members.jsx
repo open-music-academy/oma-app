@@ -1,5 +1,5 @@
 import by from 'thenby';
-import { Button } from 'antd';
+import { Button } from '../ui/button.tsx';
 import PropTypes from 'prop-types';
 import UserCard from '../user-card.jsx';
 import EmptyState from '../empty-state.jsx';
@@ -106,12 +106,8 @@ export default function RoomMembers({
       )}
       {!showEmptyState && (
         <Fragment>
-          <Button
-            type="primary"
-            icon={<MailIcon aria-label="mail" />}
-            className="RoomMembers-inviteMemberButton"
-            onClick={handleCreateInvitationButtonClick}
-          >
+          <Button className="RoomMembers-inviteMemberButton" onClick={handleCreateInvitationButtonClick}>
+            <MailIcon aria-label="mail" />
             {inviteMemberButtonText}
           </Button>
           <div className="RoomMembers-members">

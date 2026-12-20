@@ -16,7 +16,8 @@ import UserApiClient from '../../api-clients/user-api-client.js';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import NeverScrollingTextArea from '../never-scrolling-text-area.jsx';
-import { Form, Input, Avatar, Button, message, Radio, Switch } from 'antd';
+import { Form, Input, Avatar, message, Radio, Switch } from 'antd';
+import { Button } from '../ui/button.tsx';
 import IrreversibleActionsSection from '../irreversible-actions-section.jsx';
 import { ContactUserIcon, ContactUserNotAllowedIcon } from '../icons/icons.tsx';
 import { EMAIL_NOTIFICATION_FREQUENCY, SAVE_USER_RESULT } from '../../domain/constants.js';
@@ -207,7 +208,7 @@ function SettingsTab() {
             <MarkdownInput preview minRows={5} />
           </FormItem>
           <FormItem>
-            <Button type="primary" htmlType="submit" disabled={!isUserProfileFormDirty}>
+            <Button type="submit" disabled={!isUserProfileFormDirty}>
               {t('common:save')}
             </Button>
           </FormItem>
@@ -232,7 +233,7 @@ function SettingsTab() {
             <a href={routes.getResetPasswordUrl()}>{t('resetPassword')}</a>
           </FormItem>
           <FormItem>
-            <Button type="primary" htmlType="submit" disabled={!accountAccessFormState.isDirty}>
+            <Button type="submit" disabled={!accountAccessFormState.isDirty}>
               {t('common:save')}
             </Button>
           </FormItem>
@@ -261,7 +262,7 @@ function SettingsTab() {
             <Switch checkedChildren={<ContactUserIcon />} unCheckedChildren={<ContactUserNotAllowedIcon />} />
           </FormItem>
           <FormItem>
-            <Button type="primary" htmlType="submit" disabled={!isNotificationSettingsFormDirty}>
+            <Button type="submit" disabled={!isNotificationSettingsFormDirty}>
               {t('common:save')}
             </Button>
           </FormItem>

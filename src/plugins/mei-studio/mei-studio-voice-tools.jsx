@@ -1,4 +1,4 @@
-import { Checkbox, ColorPicker, Space } from 'antd';
+import { Checkbox, ColorPicker } from 'antd';
 import PropTypes from 'prop-types';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
@@ -52,7 +52,7 @@ function MeiStudioVoiceTools({
           <Info tooltip={t('hiddenVoicesInfo')} iconAfterContent>
             {t('hiddenVoices')}
           </Info>
-          <Space direction="vertical">
+          <div className="inline-flex flex-col gap-2">
             {voices.map((voice, index) => (
               <Checkbox
                 key={voice.key}
@@ -62,7 +62,7 @@ function MeiStudioVoiceTools({
                 {voice.label || t('voiceFallbackLabel', { voiceNumber: index + 1 })}
               </Checkbox>
             ))}
-          </Space>
+          </div>
         </div>
         {!!voiceMixerTracks.length && (
           <div className={`${classNamePrefix}-column`}>
