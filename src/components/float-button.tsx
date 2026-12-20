@@ -1,0 +1,80 @@
+import { cn } from 'cn';
+import React from 'react';
+import type { CSSProperties, MouseEvent, ReactNode } from 'react';
+import { Badge } from './badge.tsx';
+import { Tooltip } from './tooltip.tsx';
+
+/*
+ * Floating buttons with the props of antd's FloatButton that the application uses (Phase 5, step 11): square icon
+ * buttons stacked in a white group with a shadow, fixed at the bottom right unless the group's style places it
+ * elsewhere, each with an optional tooltip and badge dot, in antd's sizes (40 px buttons with a 32 px hover area).
+ * The parts are marked with data-slot (float-button-group, float-button, float-button-body) for the application's
+ * styles.
+ */
+
+type FloatButtonProps = {
+  icon?: ReactNode;
+  tooltip?: ReactNode;
+  badge?: { dot?: boolean };
+  disabled?: boolean;
+  onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
+  className?: string;
+  shape?: 'square';
+};
+
+function FloatButton({ icon, tooltip, badge, disabled = false, onClick, className }: FloatButtonProps) {
+  let body = (
+    <div
+      data-slot="float-button-body"
+      className="flex size-8 items-center justify-center rounded-md bg-white transition-all duration-200 hover:bg-black/6"
+    >
+      <div className="flex min-h-10 flex-col items-center justify-center overflow-hidden px-1 py-0.5 text-center">
+        <div data-slot-content className="m-auto w-[20.25px] text-center text-[20.25px] leading-none text-foreground">
+          {icon}
+        </div>
+      </div>
+    </div>
+  );
+  // The tooltip needs a DOM element as its trigger, so it goes on the body inside the badge (antd: around the badge)
+  if (tooltip) {
+    body = <Tooltip title={tooltip}>{body}</Tooltip>;
+  }
+  if (badge) {
+    body = (
+      <Badge dot={badge.dot} count={badge.dot ? 1 : 0} className="size-full" style={{ top: 2.93, right: 2.93 }}>
+        {body}
+      </Badge>
+    );
+  }
+  return (
+    <button
+      type="button"
+      data-slot="float-button"
+      disabled={disabled}
+      className={cn(
+        'static block min-h-10 w-10 cursor-pointer border-0 bg-white p-1',
+        'first:rounded-t-[10px] last:rounded-b-[10px] not-last:border-b not-last:border-[rgba(25,25,25,0.1)]',
+        className
+      )}
+      onClick={onClick}
+    >
+      {body}
+    </button>
+  );
+}
+
+function FloatButtonGroup({ children, style }: { children?: ReactNode; shape?: 'square'; style?: CSSProperties }) {
+  return (
+    <div
+      data-slot="float-button-group"
+      className="fixed end-6 bottom-12 z-1000 flex h-auto min-h-10 min-w-10 flex-col items-center justify-center rounded-[10px] text-sm shadow-overlay"
+      style={style}
+    >
+      {children}
+    </div>
+  );
+}
+
+FloatButton.Group = FloatButtonGroup;
+
+export { FloatButton };
