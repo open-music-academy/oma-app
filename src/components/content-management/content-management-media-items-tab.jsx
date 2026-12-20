@@ -17,7 +17,8 @@ import MediaUsageSelect from '../media-usage-select.jsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
 import { handleApiError } from '../../ui/error-helper.js';
 import { InfoIcon, RestoreIcon } from '../icons/icons.tsx';
-import { message, Table, DatePicker } from 'antd';
+import { Table, DatePicker } from 'antd';
+import { toast } from 'sonner';
 import { Button } from '../ui/button.tsx';
 import PreviewIcon from '../icons/general/preview-icon.jsx';
 import { SORTING_DIRECTION } from '../../domain/constants.js';
@@ -325,7 +326,7 @@ function ContentManagementMediaItemsTab({ tab }) {
       try {
         await mediaLibraryApiClient.deleteMediaLibraryItem({ mediaLibraryItemId: item.mediaLibraryItem._id });
         setAllItems(oldItems => ensureIsExcluded(oldItems, item));
-        message.success(t('common:changesSavedSuccessfully'));
+        toast.success(t('common:changesSavedSuccessfully'));
       } catch (error) {
         handleApiError({ error, logger, t });
       }
@@ -337,7 +338,7 @@ function ContentManagementMediaItemsTab({ tab }) {
       try {
         await mediaTrashApiClient.deleteMediaTrashItem({ mediaTrashItemId: item.mediaTrashItem._id });
         setAllItems(oldItems => ensureIsExcluded(oldItems, item));
-        message.success(t('common:changesSavedSuccessfully'));
+        toast.success(t('common:changesSavedSuccessfully'));
       } catch (error) {
         handleApiError({ error, logger, t });
       }
@@ -349,7 +350,7 @@ function ContentManagementMediaItemsTab({ tab }) {
       try {
         await mediaTrashApiClient.restoreMediaTrashItem({ mediaTrashItemId: item.mediaTrashItem._id });
         setAllItems(oldItems => ensureIsExcluded(oldItems, item));
-        message.success(t('common:changesSavedSuccessfully'));
+        toast.success(t('common:changesSavedSuccessfully'));
       } catch (error) {
         handleApiError({ error, logger, t });
       }
@@ -365,7 +366,7 @@ function ContentManagementMediaItemsTab({ tab }) {
           await mediaLibraryApiClient.deleteMediaLibraryItem({ mediaLibraryItemId: item.mediaLibraryItem._id });
         }
         setAllItems(oldItems => ensureAreExcluded(oldItems, items));
-        message.success(t('common:changesSavedSuccessfully'));
+        toast.success(t('common:changesSavedSuccessfully'));
       } catch (error) {
         handleApiError({ error, logger, t });
       }
@@ -381,7 +382,7 @@ function ContentManagementMediaItemsTab({ tab }) {
           await mediaTrashApiClient.deleteMediaTrashItem({ mediaTrashItemId: item.mediaTrashItem._id });
         }
         setAllItems(oldItems => ensureAreExcluded(oldItems, items));
-        message.success(t('common:changesSavedSuccessfully'));
+        toast.success(t('common:changesSavedSuccessfully'));
       } catch (error) {
         handleApiError({ error, logger, t });
       }
@@ -397,7 +398,7 @@ function ContentManagementMediaItemsTab({ tab }) {
           await mediaTrashApiClient.restoreMediaTrashItem({ mediaTrashItemId: item.mediaTrashItem._id });
         }
         setAllItems(oldItems => ensureAreExcluded(oldItems, items));
-        message.success(t('common:changesSavedSuccessfully'));
+        toast.success(t('common:changesSavedSuccessfully'));
       } catch (error) {
         handleApiError({ error, logger, t });
       }

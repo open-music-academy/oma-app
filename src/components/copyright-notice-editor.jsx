@@ -1,4 +1,4 @@
-import { Spin } from 'antd';
+import { Spin } from './spin.tsx';
 import PropTypes from 'prop-types';
 import Logger from '../common/logger.js';
 import { useIsMounted } from '../ui/hooks.js';

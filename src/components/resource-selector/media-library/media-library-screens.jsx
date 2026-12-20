@@ -1,4 +1,4 @@
-import { message } from 'antd';
+import { toast } from 'sonner';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import urlUtils from '../../../utils/url-utils.js';
@@ -62,7 +62,7 @@ function MediaLibraryScreens({ initialUrl = null, onSelect = noop, onCancel = no
           setFiles(foundItems);
         }
       } catch (err) {
-        message.error(err.message);
+        toast.error(err.message);
       } finally {
         setIsLoading(false);
       }
@@ -156,7 +156,7 @@ function MediaLibraryScreens({ initialUrl = null, onSelect = noop, onCancel = no
     setFiles(newFiles);
     setHighlightedFile(newFile);
 
-    message.success(t('common:changesSavedSuccessfully'));
+    toast.success(t('common:changesSavedSuccessfully'));
     popScreen();
   };
 

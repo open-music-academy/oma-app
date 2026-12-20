@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
-import { Empty, Spin } from 'antd';
+import { Empty } from 'antd';
+import { Spin } from './spin.tsx';
 import { useTranslation } from 'react-i18next';
 import DimensionsProvider from './dimensions-provider.jsx';
 import EmptyState, { EMPTY_STATE_STATUS } from './empty-state.jsx';

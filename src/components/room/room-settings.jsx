@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
 import routes from '../../utils/routes.js';
 import Logger from '../../common/logger.js';
-import { message, Form } from 'antd';
+import { Form } from 'antd';
+import { toast } from 'sonner';
 import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useRef, useState } from 'react';
@@ -57,7 +58,7 @@ export default function RoomSettings({ room, onChange }) {
 
       onChange(response.room);
       setIsRoomContentUpdateButtonDisabled(true);
-      message.success(t('common:changesSavedSuccessfully'));
+      toast.success(t('common:changesSavedSuccessfully'));
     } catch (error) {
       handleApiError({ error, logger, t });
     }
@@ -81,7 +82,7 @@ export default function RoomSettings({ room, onChange }) {
 
       onChange(response.room);
       setIsRoomMetadataUpdateButtonDisabled(true);
-      message.success(t('common:changesSavedSuccessfully'));
+      toast.success(t('common:changesSavedSuccessfully'));
     } catch (error) {
       handleApiError({ error, logger, t });
     }

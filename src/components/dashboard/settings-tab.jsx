@@ -16,7 +16,8 @@ import UserApiClient from '../../api-clients/user-api-client.js';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import NeverScrollingTextArea from '../never-scrolling-text-area.jsx';
-import { Form, Input, Avatar, message, Radio, Switch } from 'antd';
+import { Form, Input, Avatar, Radio, Switch } from 'antd';
+import { toast } from 'sonner';
 import { Button } from '../ui/button.tsx';
 import IrreversibleActionsSection from '../irreversible-actions-section.jsx';
 import { ContactUserIcon, ContactUserNotAllowedIcon } from '../icons/icons.tsx';
@@ -82,7 +83,7 @@ function SettingsTab() {
         case SAVE_USER_RESULT.success:
           setUser(updatedUser);
           setAccountAccessFormState(prevState => ({ ...prevState, isDirty: false }));
-          await message.success(t('updateSuccessMessage'));
+          await toast.success(t('updateSuccessMessage'));
           break;
         case SAVE_USER_RESULT.duplicateEmail:
           setAccountAccessFormState(prevState => ({
@@ -90,7 +91,7 @@ function SettingsTab() {
             isDirty: true,
             forbiddenEmails: [...prevState.forbiddenEmails, email.toLowerCase()]
           }));
-          await message.error(t('updateErrorMessage'));
+          await toast.error(t('updateErrorMessage'));
           accountAccessFormRef.current.validateFields(['email'], { force: true });
           break;
         default:
@@ -115,7 +116,7 @@ function SettingsTab() {
       });
       setUser(updatedUser);
       setIsUserProfileFormDirty(false);
-      message.success(t('updateSuccessMessage'));
+      toast.success(t('updateSuccessMessage'));
     } catch (error) {
       handleApiError({ error, logger, t });
     }
@@ -141,7 +142,7 @@ function SettingsTab() {
       });
       setUser(updatedUser);
       setIsNotificationSettingsFormDirty(false);
-      message.success(t('updateSuccessMessage'));
+      toast.success(t('updateSuccessMessage'));
     } catch (error) {
       handleApiError({ error, logger, t });
     }

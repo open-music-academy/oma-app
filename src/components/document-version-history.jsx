@@ -6,7 +6,8 @@ import { useTranslation } from 'react-i18next';
 import React, { useMemo, useState } from 'react';
 import { useDateFormat } from './locale-context.jsx';
 import { documentRevisionShape } from '../ui/default-prop-types.js';
-import { Collapse, message, Timeline } from 'antd';
+import { Collapse, Timeline } from 'antd';
+import { toast } from 'sonner';
 import { Tooltip } from './tooltip.tsx';
 import { Button } from './ui/button.tsx';
 import { getVersionedDocumentRevisions } from '../utils/document-utils.js';
@@ -41,7 +42,7 @@ function DocumentVersionHistory({
     const permalinkUrl = urlUtils.createFullyQualifiedUrl(routes.getDocumentRevisionUrl(documentRevision._id));
     try {
       await window.navigator.clipboard.writeText(permalinkUrl);
-      message.success(t('common:permalinkCopied'));
+      toast.success(t('common:permalinkCopied'));
     } catch {
       const msg = (
         <span>
@@ -50,7 +51,7 @@ function DocumentVersionHistory({
           <a href={permalinkUrl}>{permalinkUrl}</a>
         </span>
       );
-      message.error(msg, 10);
+      toast.error(msg, { duration: 10000 });
     }
   };
 

@@ -4,7 +4,7 @@ import prettyBytes from 'pretty-bytes';
 import EmptyState from '../empty-state.jsx';
 import Logger from '../../common/logger.js';
 import FilterInput from '../filter-input.jsx';
-import { Spin } from 'antd';
+import { Spin } from '../spin.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';

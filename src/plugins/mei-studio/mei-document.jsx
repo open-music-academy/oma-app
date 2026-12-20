@@ -1,4 +1,5 @@
-import { Alert, Spin } from 'antd';
+import { Spin } from '../../components/spin.tsx';
+import { Alert } from '../../components/alert.tsx';
 import MeiPlayback from './mei-playback.jsx';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';

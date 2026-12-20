@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
-import { Modal, Spin } from 'antd';
+import { Modal } from 'antd';
+import { Spin } from '../spin.tsx';
 import { Button } from '../ui/button.tsx';
 import MediaPlayer from './media-player.jsx';
 import { useTranslation } from 'react-i18next';

@@ -1,4 +1,4 @@
-import { Spin } from 'antd';
+import { Spin } from '../spin.tsx';
 import { Button } from '../ui/button.tsx';
 import routes from '../../utils/routes.js';
 import Logger from '../../common/logger.js';

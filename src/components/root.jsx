@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { ConfigProvider } from 'antd';
+import { Toaster } from './ui/sonner.tsx';
 import { Container } from '../common/di.ts';
 import { UserProvider } from './user-context.jsx';
 import { DialogProvider } from './dialog-context.jsx';
@@ -39,6 +40,7 @@ function Root({
                     <DialogProvider>
                       <PageComponent initialState={initialState} />
                     </DialogProvider>
+                    <Toaster />
                   </NotificationProvider>
                 </UserProvider>
               </RequestProvider>

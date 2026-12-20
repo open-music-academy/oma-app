@@ -1,4 +1,4 @@
-import { Spin } from 'antd';
+import { Spin } from '../spin.tsx';
 import PropTypes from 'prop-types';
 import MediaPlayer from './media-player.jsx';
 import { useIsIOS } from '../../ui/hooks.js';

@@ -136,7 +136,7 @@ export type AppIconProps = Omit<IconProps, 'component'>;
 type TablerIconOptions = {
   // Default 1em
   size?: string;
-  // Default 1.5
+  // Default 2
   stroke?: number;
   // Fills an outline icon with the text color
   filled?: boolean;
@@ -155,10 +155,13 @@ function createIconFromSvgComponent(SvgComponent: React.ComponentType) {
   return SvgIcon;
 }
 
+// Tabler's default stroke; close to the weight of Ant Design's outlined icons, which these replaced
+const DEFAULT_STROKE = 2;
+
 // The SVG is hidden from assistive technology, as antd's was: the icon's span is the image.
 function createIconFromTablerIconComponent(
   TablerIcon: TablerIconComponent,
-  { size = '1em', stroke = 1.5, filled = false }: TablerIconOptions = {}
+  { size = '1em', stroke = DEFAULT_STROKE, filled = false }: TablerIconOptions = {}
 ) {
   function TablerSvg() {
     return <TablerIcon size={size} stroke={stroke} aria-hidden {...(filled ? { fill: 'currentColor' } : {})} />;
@@ -176,8 +179,8 @@ function createIconFromTablerIconComponents(
   function TablerSvg() {
     return (
       <div style={{ display: 'grid' }} aria-hidden>
-        <TablerIconOuter size="1em" stroke={1.5} style={layer(scaleOuter)} {...fill} />
-        <TablerIconInner size="1em" stroke={1.5} style={layer(scaleInner)} {...fill} />
+        <TablerIconOuter size="1em" stroke={DEFAULT_STROKE} style={layer(scaleOuter)} {...fill} />
+        <TablerIconInner size="1em" stroke={DEFAULT_STROKE} style={layer(scaleInner)} {...fill} />
       </div>
     );
   }

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Spin } from 'antd';
+import { Spin } from './spin.tsx';
 import PropTypes from 'prop-types';
 
 function Spinner({ tip = null }) {

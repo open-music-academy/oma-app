@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import React, { useRef, useState } from 'react';
-import { Input, message, Typography } from 'antd';
+import { Input, Typography } from 'antd';
+import { toast } from 'sonner';
 import { Button } from '../../components/ui/button.tsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
 import {
@@ -27,7 +28,7 @@ async function downloadJson(data, fileName, successMessage) {
       const writable = await handle.createWritable();
       await writable.write(json);
       await writable.close();
-      message.success(successMessage);
+      toast.success(successMessage);
       return;
     } catch (e) {
       if (e.name === 'AbortError') {
@@ -43,7 +44,7 @@ async function downloadJson(data, fileName, successMessage) {
   anchor.download = fileName;
   anchor.click();
   URL.revokeObjectURL(url);
-  message.success(successMessage);
+  toast.success(successMessage);
 }
 
 function moveItem(arr, fromIndex, toIndex) {
@@ -202,7 +203,7 @@ export default function AnalysisLog({ pcSetData = null, abcNotes, onSelect, chor
         setSelectedKey(null);
       }
     } catch {
-      message.error(t('importErrorMessage'));
+      toast.error(t('importErrorMessage'));
     }
     target.value = '';
   };

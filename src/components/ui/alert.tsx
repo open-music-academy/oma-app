@@ -3,14 +3,16 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from 'cn';
 
 // Adapted to antd's Alert (D-060): tinted background and border, 8 × 12 px padding (20 × 24 px with a description, with
-// a larger title), text in the text color, the icon in the alert's color
+// a larger title), text in the text color, the icon in the alert's color; success and warning variants (step 7)
 const alertVariants = cva(
   "group/alert relative grid w-full gap-0.5 rounded-xl border px-3 py-2 text-left text-sm text-foreground has-data-[slot=alert-description]:px-6 has-data-[slot=alert-description]:py-5 has-data-[slot=alert-description]:gap-1 has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default: 'border-primary-border bg-primary-background *:[svg]:text-primary',
-        destructive: 'border-destructive-border bg-destructive-background *:[svg]:text-destructive'
+        destructive: 'border-destructive-border bg-destructive-background *:[svg]:text-destructive',
+        success: 'border-success-border bg-success-background *:[svg]:text-success',
+        warning: 'border-warning-border bg-warning-background *:[svg]:text-warning'
       }
     },
     defaultVariants: {
