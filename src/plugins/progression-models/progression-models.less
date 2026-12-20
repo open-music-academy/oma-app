@@ -10,7 +10,8 @@
     height: @edu-content-padding * 2;
   }
   .svg-color svg {
-    fill: @edu-primary-color-dark; 
+    // the copy icon is a stroked Tabler icon (Phase 5, step 11), which takes its color from color, not fill
+    color: @edu-primary-color-dark;
   }
   .width50 {
     width: 50%;
@@ -166,7 +167,8 @@
     margin-right: 15px;
   }
   .svg-color svg {
-    fill: @edu-primary-color-dark; 
+    // the copy icon is a stroked Tabler icon (Phase 5, step 11), which takes its color from color, not fill
+    color: @edu-primary-color-dark;
   }
 
   /* Mobile view */

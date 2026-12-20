@@ -1,12 +1,13 @@
 import { cn } from 'cn';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { Dialog as DialogPrimitive } from 'radix-ui';
 
 /*
  * A panel that slides in from the side, with the props of antd's Drawer that the application uses (Phase 5, step
  * 11), on Radix's Dialog (shadcn/ui's Sheet pattern): antd's width (378 px), title row, padding, mask and motion; a
- * click on the mask or Escape calls onClose.
+ * click on the mask or Escape calls onClose. As in antd, the panel itself takes the focus when it opens, also from a
+ * field with autoFocus inside it (on a phone a focused field would open the keyboard).
  */
 
 type DrawerProps = {
@@ -19,6 +20,17 @@ type DrawerProps = {
 };
 
 function Drawer({ open = false, title, placement = 'right', onClose, children }: DrawerProps) {
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  // In the next frame, when Radix's portal has mounted the content and a field with autoFocus has taken the focus
+  useEffect(() => {
+    if (!open) {
+      return undefined;
+    }
+    const frame = requestAnimationFrame(() => contentRef.current?.focus());
+    return () => cancelAnimationFrame(frame);
+  }, [open]);
+
   return (
     <DialogPrimitive.Root open={open} onOpenChange={isOpen => !isOpen && onClose?.()}>
       <DialogPrimitive.Portal>
@@ -27,8 +39,10 @@ function Drawer({ open = false, title, placement = 'right', onClose, children }:
           className="fixed inset-0 z-1000 bg-mask duration-300 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0"
         />
         <DialogPrimitive.Content
+          ref={contentRef}
           data-slot="drawer"
           aria-describedby={undefined}
+          onOpenAutoFocus={event => event.preventDefault()}
           className={cn(
             'fixed inset-y-0 z-1000 flex w-[378px] max-w-full flex-col bg-white text-sm text-foreground shadow-overlay outline-none duration-300 data-open:animate-in data-closed:animate-out',
             placement === 'right'

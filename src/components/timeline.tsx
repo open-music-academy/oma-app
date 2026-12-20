@@ -75,8 +75,8 @@ function Timeline({ items = NO_ITEMS, className }: TimelineProps) {
               data-slot="timeline-item-content"
               data-slot-content
               className={cn(
-                'relative top-[-7.835px] break-words',
-                hasLabel ? 'start-[calc(50%-4px)] m-0 w-[calc(50%-12px)] text-start' : 'ms-[26px]',
+                'relative top-[-7.835px] ms-[26px] break-words',
+                hasLabel && 'start-[calc(50%-4px)] w-[calc(50%-12px)] text-start',
                 isLast && 'min-h-12'
               )}
             >

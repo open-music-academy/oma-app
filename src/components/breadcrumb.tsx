@@ -27,7 +27,7 @@ function Breadcrumb({ items = NO_ITEMS, className }: BreadcrumbProps) {
                   <a
                     data-slot="breadcrumb-link"
                     href={item.href}
-                    className="-mx-1 inline-block h-6 rounded-md px-1 text-inherit no-underline transition-colors hover:bg-black/6 hover:text-foreground"
+                    className="-mx-1 inline-block h-6 rounded-md px-1 text-inherit underline transition-colors hover:no-underline active:no-underline hover:bg-black/6 hover:text-foreground"
                   >
                     {item.title}
                   </a>
