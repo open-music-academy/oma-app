@@ -78,6 +78,7 @@ type DataTableRow<TData extends RowData> = Row<DataTableFeatures, TData>;
 const HIDDEN_BELOW = { sm: 'max-[575.98px]:hidden', md: 'max-[767.98px]:hidden', lg: 'max-[991.98px]:hidden' };
 const ALIGN = { left: 'text-left', center: 'text-center', right: 'text-right' };
 const DEFAULT_PAGE_SIZES = [10, 20, 50, 100];
+const GROUPED_HEADER_STYLE = { '--table-separator-height': '80%' } as CSSProperties;
 
 export type DataTablePagination = {
   // 1-based, as in the application's addresses
@@ -182,7 +183,7 @@ function HeaderCell<TData extends RowData>({
         colSpan={header.colSpan}
         rowSpan={rowSpan}
         style={getMetaStyle(meta)}
-        className={cn(getColumnClassName(column), isGroup && 'border-b text-center')}
+        className={cn(getColumnClassName(column), isGroup && 'border-b border-border-light text-center')}
       >
         {content}
       </TableHead>
@@ -464,6 +465,8 @@ export function DataTable<TData extends RowData>({
       <Spin spinning={loading} delay={loadingDelay} size="large">
         <Table
           className={cn(fixedLayout && 'table-fixed')}
+          // In a grouped header, cells span one or two rows: separators of 80% of each cell's height mark them all
+          style={headerGroups.length > 1 ? GROUPED_HEADER_STYLE : undefined}
           containerClassName={cn('rounded-md border', maxHeight !== undefined && 'overflow-y-auto')}
           containerStyle={maxHeight === undefined ? undefined : { maxHeight }}
         >

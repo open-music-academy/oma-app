@@ -2,7 +2,8 @@ import * as React from 'react';
 import { cn } from 'cn';
 
 // shadcn/ui's look (Phase 5, step 12, D-068), as generated, with these changes: the header has antd's light
-// background and its short vertical separators between header cells (`data-no-separator` leaves one out); the
+// background and its short vertical separators between header cells, in the light border color (`data-no-separator`
+// leaves one out; `--table-separator-height` on the table sets their height, 1.6em by default); the
 // container takes its own class name and style (the data table's scrolling body sets a height on it, so that a
 // sticky header sticks there); header and body cells wrap their text, as in antd (the application's tables give
 // narrow widths to columns with long titles and hold titles, messages and lists)
@@ -59,7 +60,7 @@ function TableHead({ className, ...props }: React.ComponentProps<'th'>) {
     <th
       data-slot="table-head"
       className={cn(
-        "relative h-10 px-2 text-left align-middle font-medium text-foreground not-last:not-data-no-separator:before:absolute not-last:not-data-no-separator:before:top-1/2 not-last:not-data-no-separator:before:right-0 not-last:not-data-no-separator:before:h-[1.6em] not-last:not-data-no-separator:before:w-px not-last:not-data-no-separator:before:-translate-y-1/2 not-last:not-data-no-separator:before:bg-black/6 not-last:not-data-no-separator:before:content-[''] [&:has([role=checkbox])]:pr-0",
+        "relative h-10 px-2 text-left align-middle font-medium text-foreground not-last:not-data-no-separator:before:absolute not-last:not-data-no-separator:before:top-1/2 not-last:not-data-no-separator:before:right-0 not-last:not-data-no-separator:before:h-[var(--table-separator-height,1.6em)] not-last:not-data-no-separator:before:w-px not-last:not-data-no-separator:before:-translate-y-1/2 not-last:not-data-no-separator:before:bg-border-light not-last:not-data-no-separator:before:content-[''] [&:has([role=checkbox])]:pr-0",
         className
       )}
       {...props}
