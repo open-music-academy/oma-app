@@ -116,8 +116,10 @@ type DataTableProps<TData extends RowData> = {
   rowClassName?: (row: TData) => string | undefined;
   onRowClick?: (row: TData) => void;
   onRowDoubleClick?: (row: TData) => void;
-  // A fixed header over a body that scrolls within this height
-  maxBodyHeight?: number | string;
+  // The table, header included, scrolls within this height; the header stays on top
+  maxHeight?: number | string;
+  // Column widths from `meta.width` and equal shares of the rest, whatever the content (antd's layout for `ellipsis`)
+  fixedLayout?: boolean;
   className?: string;
 };
 
@@ -314,7 +316,8 @@ export function DataTable<TData extends RowData>({
   rowClassName,
   onRowClick,
   onRowDoubleClick,
-  maxBodyHeight,
+  maxHeight,
+  fixedLayout = false,
   className
 }: DataTableProps<TData>) {
   const { t } = useTranslation('dataTable');
@@ -449,10 +452,11 @@ export function DataTable<TData extends RowData>({
     <div data-slot="data-table" className={className}>
       <Spin spinning={loading} delay={loadingDelay} size="large">
         <Table
-          containerClassName={cn('rounded-md border', maxBodyHeight !== undefined && 'overflow-y-auto')}
-          containerStyle={maxBodyHeight === undefined ? undefined : { maxHeight: maxBodyHeight }}
+          className={cn(fixedLayout && 'table-fixed')}
+          containerClassName={cn('rounded-md border', maxHeight !== undefined && 'overflow-y-auto')}
+          containerStyle={maxHeight === undefined ? undefined : { maxHeight }}
         >
-          <TableHeader className={cn(maxBodyHeight !== undefined && 'sticky top-0 z-1')}>
+          <TableHeader className={cn(maxHeight !== undefined && 'sticky top-0 z-1')}>
             <TableHeaderRows headerGroups={headerGroups} leadingCells={leadingHeaderCells} />
           </TableHeader>
           <TableBody>

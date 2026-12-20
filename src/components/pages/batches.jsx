@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { Table } from 'antd';
+import { DataTable } from '../data-table.tsx';
 import { List } from '../list.tsx';
 import routes from '../../utils/routes.js';
 import Logger from '../../common/logger.js';
@@ -181,7 +181,7 @@ function Batches({ initialState }) {
 
   const renderDate = date => formatDate(date);
 
-  const renderEntityId = (_, taskItem) => {
+  const renderEntityId = taskItem => {
     const { taskParams } = taskItem;
 
     if (batch.batchType !== BATCH_TYPE.cdnResourcesConsolidation) {
@@ -222,7 +222,7 @@ function Batches({ initialState }) {
     );
   };
 
-  const renderEntityType = (_, taskItem) => {
+  const renderEntityType = taskItem => {
     const { taskParams } = taskItem;
 
     if (batch.batchType !== BATCH_TYPE.cdnResourcesConsolidation) {
@@ -245,7 +245,7 @@ function Batches({ initialState }) {
     }
   };
 
-  const renderTaskStatus = (_, taskItem) => {
+  const renderTaskStatus = taskItem => {
     switch (taskItem.status) {
       case STATUS.warning:
         return (
@@ -276,43 +276,41 @@ function Batches({ initialState }) {
   );
 
   const attemtpsTableColumns = [
-    { title: t('startedOn'), dataIndex: 'startedOn', width: '50px', render: renderDate },
-    { title: t('completedOn'), dataIndex: 'completedOn', width: '150px', render: renderDate },
-    { title: t('errorsCount'), width: '150px', render: renderErrorCount }
+    {
+      id: 'startedOn',
+      header: t('startedOn'),
+      cell: ({ row }) => renderDate(row.original.startedOn),
+      meta: { width: '50px' }
+    },
+    {
+      id: 'completedOn',
+      header: t('completedOn'),
+      cell: ({ row }) => renderDate(row.original.completedOn),
+      meta: { width: '150px' }
+    },
+    {
+      id: 'errorsCount',
+      header: t('errorsCount'),
+      cell: ({ row }) => renderErrorCount(row.original),
+      meta: { width: '150px' }
+    }
   ];
 
   const renderAttemptsSubTable = task => (
-    <Table
+    <DataTable
       key={task._id}
-      rowKey={attempt => `${task._id}_${attempt.startedOn}}`}
-      dataSource={task.attempts}
+      getRowId={attempt => `${task._id}_${attempt.startedOn}`}
+      data={task.attempts}
       columns={attemtpsTableColumns}
-      pagination={false}
-      expandable={{
-        rowExpandable: attempt => attempt.errors?.length,
-        expandedRowRender: attempt => renderErrors(attempt)
-      }}
+      canExpandRow={attempt => !!attempt.errors?.length}
+      renderExpandedRow={renderErrors}
     />
   );
 
   const taskTableColumns = [
-    {
-      title: t('common:id'),
-      key: 'entityId',
-      dataIndex: 'taskParams',
-      render: renderEntityId
-    },
-    {
-      title: t('common:type'),
-      key: 'entityType',
-      dataIndex: 'taskParams',
-      render: renderEntityType
-    },
-    {
-      title: t('taskStatus'),
-      dataIndex: 'localizedStatus',
-      render: renderTaskStatus
-    }
+    { id: 'entityId', header: t('common:id'), cell: ({ row }) => renderEntityId(row.original) },
+    { id: 'entityType', header: t('common:type'), cell: ({ row }) => renderEntityType(row.original) },
+    { id: 'taskStatus', header: t('taskStatus'), cell: ({ row }) => renderTaskStatus(row.original) }
   ];
 
   const batchInfos = [
@@ -360,18 +358,12 @@ function Batches({ initialState }) {
         )}
         <h3>{t('taskErrorsAndWarnings')}</h3>
         {!!taskErrorAndWarningTableItems.length && (
-          <Table
-            size="small"
-            bordered
-            rowKey="_id"
-            dataSource={taskErrorAndWarningTableItems}
+          <DataTable
+            getRowId={task => task._id}
+            data={taskErrorAndWarningTableItems}
             columns={taskTableColumns}
-            pagination={false}
-            showSorterTooltip={false}
-            expandable={{
-              expandedRowRender: renderAttemptsSubTable,
-              rowExpandable: task => task.attempts?.length
-            }}
+            canExpandRow={task => !!task.attempts?.length}
+            renderExpandedRow={renderAttemptsSubTable}
           />
         )}
         {!taskErrorAndWarningTableItems.length && <div>{t('noTaskErrorsOrWarnings')}</div>}

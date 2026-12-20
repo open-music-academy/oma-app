@@ -3,7 +3,7 @@ import React, { memo } from 'react';
 import DeleteButton from '../delete-button.jsx';
 import { useTranslation } from 'react-i18next';
 import { PlusIcon } from '../icons/icons.tsx';
-import { Table } from 'antd';
+import { DataTable } from '../data-table.tsx';
 import { Input } from '../input.tsx';
 import { Button } from '../ui/button.tsx';
 import DocumentSelector from '../document-selector.jsx';
@@ -51,7 +51,7 @@ function SettingsDocumentsTable({ settingsDocuments, onChange }) {
     onChange(updatedLinkList);
   };
 
-  const renderRank = (text, record, index) => (
+  const renderRank = index => (
     <span className="u-small-button-group">
       <Button variant="outline" size="icon-sm" disabled={index === 0} onClick={() => handleMoveClick(index, -1)}>
         <MoveUpIcon />
@@ -67,19 +67,19 @@ function SettingsDocumentsTable({ settingsDocuments, onChange }) {
     </span>
   );
 
-  const renderLinkTitle = (text, record, index) => (
+  const renderLinkTitle = (record, index) => (
     <FormItem status={getRequiredValidateStatus(record.linkTitle)} style={{ marginBottom: 0 }}>
       <Input value={record.linkTitle} onChange={event => handleChange(index, 'linkTitle', event.target.value)} />
     </FormItem>
   );
 
-  const renderDocumentId = (text, record, index) => (
+  const renderDocumentId = (record, index) => (
     <FormItem status={getRequiredValidateStatus(record.documentId)} style={{ marginBottom: 0 }}>
       <DocumentSelector documentId={record.documentId} onChange={value => handleChange(index, 'documentId', value)} />
     </FormItem>
   );
 
-  const renderActions = (text, record, index) => <DeleteButton onClick={() => handleDeleteClick(index)} />;
+  const renderActions = index => <DeleteButton onClick={() => handleDeleteClick(index)} />;
 
   const renderActionsTitle = () => (
     <Button size="icon-sm" onClick={() => handleAddClick()}>
@@ -88,23 +88,26 @@ function SettingsDocumentsTable({ settingsDocuments, onChange }) {
   );
 
   const columns = [
-    { title: t('common:rank'), key: 'rank', width: '75px', render: renderRank },
-    { title: t('linkTitle'), key: 'linkTitle', dataIndex: 'linkTitle', render: renderLinkTitle },
+    { id: 'rank', header: t('common:rank'), cell: ({ row }) => renderRank(row.index), meta: { width: '75px' } },
+    { id: 'linkTitle', header: t('linkTitle'), cell: ({ row }) => renderLinkTitle(row.original, row.index) },
     {
-      title: t('common:documentTitle'),
-      key: 'documentId',
-      dataIndex: 'documentId',
-      ellipsis: true,
-      render: renderDocumentId
+      id: 'documentId',
+      header: t('common:documentTitle'),
+      cell: ({ row }) => renderDocumentId(row.original, row.index)
     },
-    { title: renderActionsTitle, key: 'actions', width: '40px', render: renderActions }
+    {
+      id: 'actions',
+      header: renderActionsTitle,
+      cell: ({ row }) => renderActions(row.index),
+      meta: { width: '40px' }
+    }
   ];
 
   const data = settingsDocumentsToLinkList(settingsDocuments);
 
   return (
     <Form>
-      <Table size="small" columns={columns} dataSource={data} pagination={false} bordered />
+      <DataTable columns={columns} data={data} getRowId={item => item.key} fixedLayout />
     </Form>
   );
 }

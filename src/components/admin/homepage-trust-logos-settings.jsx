@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import React, { memo } from 'react';
 import UrlInput from '../url-input.jsx';
-import { Table } from 'antd';
+import { DataTable } from '../data-table.tsx';
 import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import DeleteButton from '../delete-button.jsx';
@@ -48,7 +48,7 @@ function HomepageTrustLogosSettings({ settings = DEFAULT_HOMEPAGE_TRUST_LOGOS_SE
     onChange(newSettings);
   };
 
-  const renderSettingItem = (_row, rowItem) => {
+  const renderSettingItem = rowItem => {
     return (
       <div className="HomepageTrustLogosSettings-group" key={rowItem.key}>
         <FormItem columns="full" label={t('logoUrl')}>
@@ -65,7 +65,7 @@ function HomepageTrustLogosSettings({ settings = DEFAULT_HOMEPAGE_TRUST_LOGOS_SE
     );
   };
 
-  const renderRank = (text, record, index) => (
+  const renderRank = index => (
     <span className="u-small-button-group">
       <Button variant="outline" size="icon-sm" disabled={index === 0} onClick={() => handleMoveClick(index, -1)}>
         <MoveUpIcon />
@@ -87,12 +87,17 @@ function HomepageTrustLogosSettings({ settings = DEFAULT_HOMEPAGE_TRUST_LOGOS_SE
     </Button>
   );
 
-  const renderActions = (text, record, index) => <DeleteButton onClick={() => handleDeleteClick(index)} />;
+  const renderActions = index => <DeleteButton onClick={() => handleDeleteClick(index)} />;
 
   const columns = [
-    { title: t('common:rank'), key: 'rank', width: '75px', render: renderRank },
-    { title: t('institution'), key: 'setting', dataIndex: 'setting', render: renderSettingItem },
-    { title: renderActionsTitle, key: 'actions', width: '40px', render: renderActions }
+    { id: 'rank', header: t('common:rank'), cell: ({ row }) => renderRank(row.index), meta: { width: '75px' } },
+    { id: 'setting', header: t('institution'), cell: ({ row }) => renderSettingItem(row.original) },
+    {
+      id: 'actions',
+      header: renderActionsTitle,
+      cell: ({ row }) => renderActions(row.index),
+      meta: { width: '40px' }
+    }
   ];
 
   const data = settings.map((setting, index) => ({
@@ -103,7 +108,7 @@ function HomepageTrustLogosSettings({ settings = DEFAULT_HOMEPAGE_TRUST_LOGOS_SE
 
   return (
     <Form className="HomepageTrustLogosSettings">
-      <Table size="small" columns={columns} dataSource={data} pagination={false} bordered />
+      <DataTable columns={columns} data={data} getRowId={item => item.key} />
     </Form>
   );
 }

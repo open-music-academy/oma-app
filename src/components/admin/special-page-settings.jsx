@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { memo } from 'react';
-import { Table } from 'antd';
+import { DataTable } from '../data-table.tsx';
 import { Input } from '../input.tsx';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../locale-context.jsx';
@@ -43,29 +43,32 @@ function SpecialPageSettings({ settings = DEFAULT_SPECIAL_PAGE_SETTINGS_SETTINGS
     onChange(pageListToSettings(updatedPageList));
   };
 
-  const renderLanguage = (text, record) => <LanguageIcon language={record.language} />;
+  const renderLanguage = record => <LanguageIcon language={record.language} />;
 
-  const renderLinkTitle = (text, record, index) => (
+  const renderLinkTitle = (record, index) => (
     <FormItem style={{ marginBottom: 0 }}>
       <Input value={record.linkTitle} onChange={event => handleChange(index, 'linkTitle', event.target.value)} />
     </FormItem>
   );
 
-  const renderDocumentId = (text, record, index) => (
+  const renderDocumentId = (record, index) => (
     <FormItem style={{ marginBottom: 0 }}>
       <DocumentSelector documentId={record.documentId} onChange={value => handleChange(index, 'documentId', value)} />
     </FormItem>
   );
 
   const columns = [
-    { title: t('common:language'), key: 'language', dataIndex: 'language', width: '100px', render: renderLanguage },
-    { title: t('linkTitle'), key: 'linkTitle', dataIndex: 'linkTitle', render: renderLinkTitle },
     {
-      title: t('common:documentTitle'),
-      key: 'documentId',
-      dataIndex: 'documentId',
-      ellipsis: true,
-      render: renderDocumentId
+      id: 'language',
+      header: t('common:language'),
+      cell: ({ row }) => renderLanguage(row.original),
+      meta: { width: '100px' }
+    },
+    { id: 'linkTitle', header: t('linkTitle'), cell: ({ row }) => renderLinkTitle(row.original, row.index) },
+    {
+      id: 'documentId',
+      header: t('common:documentTitle'),
+      cell: ({ row }) => renderDocumentId(row.original, row.index)
     }
   ];
 
@@ -73,7 +76,7 @@ function SpecialPageSettings({ settings = DEFAULT_SPECIAL_PAGE_SETTINGS_SETTINGS
 
   return (
     <Form>
-      <Table size="small" columns={columns} dataSource={data} pagination={false} bordered />
+      <DataTable columns={columns} data={data} getRowId={item => item.key} fixedLayout />
     </Form>
   );
 }
