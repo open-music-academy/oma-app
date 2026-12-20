@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { emailAddress, requiredText, userPassword } from './form-schemas.ts';
+import { displayName, emailAddress, requiredText, requiredValue, userPassword } from './form-schemas.ts';
 
 function messages(
   schema: { safeParse: (value: unknown) => { error?: { issues: { message: string }[] } } },
@@ -33,6 +33,21 @@ describe('form-schemas', () => {
       expect(messages(schema, 'not-an-email')).toEqual(['invalid']);
     });
 
+    it('reports both rules for white space, as antd did', () => {
+      expect(messages(schema, '  ')).toEqual(['required', 'invalid']);
+    });
+
+    it('rejects an address in use, ignoring case', () => {
+      const inUseSchema = emailAddress({
+        requiredMessage: 'required',
+        invalidMessage: 'invalid',
+        emailsInUse: ['someone@example.com'],
+        inUseMessage: 'in use'
+      });
+      expect(messages(inUseSchema, 'Someone@Example.com')).toEqual(['in use']);
+      expect(messages(inUseSchema, 'other@example.com')).toEqual([]);
+    });
+
     it('accepts a valid address', () => {
       expect(messages(schema, 'someone@example.com')).toEqual([]);
     });
@@ -50,6 +65,26 @@ describe('form-schemas', () => {
       expect(messages(schema, '')).toEqual(['required']);
       expect(messages(schema, 'abc')).toEqual(['invalid']);
       expect(messages(schema, 'abcdefgh1')).toEqual([]);
+    });
+  });
+
+  describe('displayName', () => {
+    const schema = displayName({ requiredMessage: 'required', tooShortMessage: 'too short', minLength: 3 });
+
+    it('requires a name of the minimum length without surrounding white space', () => {
+      expect(messages(schema, '')).toEqual(['required']);
+      expect(messages(schema, ' ab ')).toEqual(['too short']);
+      expect(messages(schema, 'abc')).toEqual([]);
+    });
+  });
+
+  describe('requiredValue', () => {
+    it('rejects a missing value', () => {
+      const schema = requiredValue('required');
+      expect(messages(schema, undefined)).toEqual(['required']);
+      expect(messages(schema, null)).toEqual(['required']);
+      expect(messages(schema, '')).toEqual(['required']);
+      expect(messages(schema, 0)).toEqual([]);
     });
   });
 });

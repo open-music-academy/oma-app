@@ -42,6 +42,7 @@
 @source './components/modal.tsx';
 @source './components/pages/connect-external-account.jsx';
 @source './components/pages/ui-sample.tsx';
+@source './components/pages/user-profile.jsx';
 @source './components/pagination.tsx';
 @source './components/progress.tsx';
 @source './components/radio.tsx';

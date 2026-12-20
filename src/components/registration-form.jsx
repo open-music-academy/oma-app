@@ -1,27 +1,26 @@
-import { Form } from 'antd';
 import { Checkbox } from './checkbox.tsx';
 import routes from './../utils/routes.js';
 import { useSetUser } from './user-context.jsx';
 import { useLocale } from './locale-context.jsx';
-import EmailFormItem from './email-form-item.jsx';
+import EmailField from './email-field.jsx';
 import UserStepsForm from './user-steps-form.jsx';
 import { useGetCurrentUrl } from '../ui/hooks.js';
-import React, { useEffect, useState, Fragment } from 'react';
+import React, { useEffect, useRef, useState, Fragment } from 'react';
 import { useService } from './container-context.js';
 import { useSettings } from './settings-context.js';
 import { Trans, useTranslation } from 'react-i18next';
-import PasswordFormItem from './password-form-item.jsx';
-import DisplayNameFormItem from './displayName-form-item.jsx';
+import PasswordField from './password-field.jsx';
+import DisplayNameField from './display-name-field.jsx';
 import UserApiClient from './../api-clients/user-api-client.js';
 import { PENDING_USER_REGISTRATION_EXPIRATION_IN_MINUTES, SAVE_USER_RESULT } from './../domain/constants.js';
 
-const FormItem = Form.Item;
+const ENTER_DATA_DEFAULT_VALUES = { email: '', password: '', displayName: '', agreement: false };
 
 function RegistrationForm() {
   const setUser = useSetUser();
   const settings = useSettings();
   const { uiLanguage } = useLocale();
-  const [enterDataForm] = Form.useForm();
+  const enterDataFormRef = useRef(null);
   const getCurrentUrl = useGetCurrentUrl();
   const userApiClient = useService(UserApiClient);
   const { t } = useTranslation('registrationForm');
@@ -31,16 +30,17 @@ function RegistrationForm() {
   // Validated after the render that passes the new list to the field's rule (a timeout can run before it in React 19)
   useEffect(() => {
     if (forbiddenEmails.length) {
-      enterDataForm.validateFields(['email'], { force: true });
+      enterDataFormRef.current?.validateField('email', 'submit');
     }
-  }, [forbiddenEmails, enterDataForm]);
+  }, [forbiddenEmails]);
 
   const handleEnterDataStart = () => {
     setCreatedUser(null);
     setForbiddenEmails([]);
   };
 
-  const handleEnterDataFinish = async ({ email, password, displayName }) => {
+  const handleEnterDataFinish = async ({ email, password, displayName }, form) => {
+    enterDataFormRef.current = form;
     const { result, user } = await userApiClient.requestRegistration({
       email: email.trim(),
       password,
@@ -68,35 +68,33 @@ function RegistrationForm() {
     setCreatedUser(user);
   };
 
-  const renderEnterDataFormContent = () => {
+  const renderEnterDataFormContent = form => {
     const termsPage = settings.termsPage?.[uiLanguage];
-    const agreementValidationRules = [
-      {
-        message: t('common:confirmationValidationMessage'),
-        validator: (_, value) =>
-          value ? Promise.resolve() : Promise.reject(new Error(t('common:confirmationValidationMessage')))
-      }
-    ];
+    const validateAgreement = ({ value }) => (value ? undefined : t('common:confirmationValidationMessage'));
     return (
       <Fragment>
-        <EmailFormItem name="email" emailsInUse={forbiddenEmails} />
-        <PasswordFormItem name="password" />
-        <DisplayNameFormItem name="displayName" />
-        <FormItem name="agreement" valuePropName="checked" rules={agreementValidationRules}>
-          <Checkbox className="RegistrationForm-termsAndConditionsCheckbox">
-            <Trans
-              t={t}
-              i18nKey="termsAndConditionsConfirmation"
-              components={[
-                <a
-                  key="terms-link"
-                  title={termsPage?.linkTitle || null}
-                  href={termsPage?.documentId ? routes.getDocUrl({ id: termsPage.documentId }) : '#'}
+        <EmailField form={form} name="email" emailsInUse={forbiddenEmails} validateOn="onSubmit" />
+        <PasswordField form={form} name="password" validateOn="onSubmit" />
+        <DisplayNameField form={form} name="displayName" validateOn="onSubmit" />
+        <form.AppField name="agreement" validators={{ onSubmit: validateAgreement }}>
+          {field => (
+            <field.FormItem valuePropName="checked">
+              <Checkbox className="RegistrationForm-termsAndConditionsCheckbox">
+                <Trans
+                  t={t}
+                  i18nKey="termsAndConditionsConfirmation"
+                  components={[
+                    <a
+                      key="terms-link"
+                      title={termsPage?.linkTitle || null}
+                      href={termsPage?.documentId ? routes.getDocUrl({ id: termsPage.documentId }) : '#'}
+                    />
+                  ]}
                 />
-              ]}
-            />
-          </Checkbox>
-        </FormItem>
+              </Checkbox>
+            </field.FormItem>
+          )}
+        </form.AppField>
         <div className="RegistrationForm-alternativeActionLink">
           <a href={routes.getLoginUrl({ currentUrl: getCurrentUrl(), suppressRedirect: true })}>
             {t('common:logInAlternative')}
@@ -110,8 +108,8 @@ function RegistrationForm() {
     <div className="RegistrationForm">
       <UserStepsForm
         title={t('formTitle')}
-        enterDataForm={enterDataForm}
-        enterDataFormContent={renderEnterDataFormContent()}
+        enterDataFormDefaultValues={ENTER_DATA_DEFAULT_VALUES}
+        renderEnterDataFormContent={renderEnterDataFormContent}
         enterDataFormButtonText={t('register')}
         codeExpirationInMinutes={PENDING_USER_REGISTRATION_EXPIRATION_IN_MINUTES}
         completedMessageTitle={t('completedMessageTitle')}

@@ -59,6 +59,8 @@ export type FormItemProps = {
   extra?: ReactNode;
   hidden?: boolean;
   className?: string;
+  // Classes of the label column, for example to change its padding
+  labelClassName?: string;
   style?: CSSProperties;
   children?: ReactNode;
 };
@@ -78,6 +80,7 @@ export function FormItem({
   extra,
   hidden = false,
   className,
+  labelClassName,
   style,
   children
 }: FormItemProps) {
@@ -126,7 +129,8 @@ export function FormItem({
               labelAlign === 'left' ? 'text-start' : 'text-end',
               columns === 'editor' && EDITOR_LABEL_COLUMN
             )
-          : 'pb-2 text-start whitespace-normal'
+          : 'pb-2 text-start whitespace-normal',
+        labelClassName
       )}
     >
       {labelElement}

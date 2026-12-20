@@ -11,13 +11,14 @@ import { useService } from '../container-context.js';
 import { useDateFormat } from '../locale-context.jsx';
 import UserApiClient from '../../api-clients/user-api-client.js';
 import { publicUserShape } from '../../ui/default-prop-types.js';
-import { Form } from 'antd';
+import { emailAddress } from '../form-schemas.ts';
+import { submitForm, useAppForm } from '../form.tsx';
 import { Avatar } from '../avatar.tsx';
 import { Modal } from '../modal.tsx';
 import { Input } from '../input.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
-import React, { Fragment, useEffect, useRef, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import DocumentApiClient from '../../api-clients/document-api-client.js';
 import { ContactUserIcon, ContactUserNotAllowedIcon, PlusIcon } from '../icons/icons.tsx';
 import { useDebouncedFetchingState, useGetCurrentUrl } from '../../ui/hooks.js';
@@ -34,7 +35,6 @@ export default function UserProfile({ initialState }) {
 
   const viewingUser = useUser();
   const getCurrentUrl = useGetCurrentUrl();
-  const contactRequestFormRef = useRef(null);
   const [documents, setDocuments] = useState([]);
   const [fetchingDocuments, setFetchingDocuments] = useDebouncedFetchingState(true);
   const [isContactRequestModalOpen, setIsContactRequestModalOpen] = useState(false);
@@ -42,17 +42,16 @@ export default function UserProfile({ initialState }) {
   const [visibleDocumentsCount, setVisibleDocumentsCount] = useState(DOCUMENTS_BATCH_SIZE);
   const [contactRequestSentOn, setContactRequestSentOn] = useState(initialState.contactRequestSentOn);
 
-  const contactEmailAddressValidationRules = [
-    {
-      required: true,
-      message: t('common:enterEmail'),
-      whitespace: true
-    },
-    {
-      type: 'email',
-      message: t('common:emailIsInvalid')
-    }
-  ];
+  const contactEmailAddressSchema = emailAddress({
+    requiredMessage: t('common:enterEmail'),
+    invalidMessage: t('common:emailIsInvalid')
+  });
+
+  const contactRequestForm = useAppForm({
+    formId: 'contactRequest',
+    defaultValues: { contactEmailAddress: '' },
+    onSubmit: ({ value }) => handleContactRequestFormFinish(value)
+  });
 
   useEffect(() => {
     (async () => {
@@ -71,9 +70,7 @@ export default function UserProfile({ initialState }) {
   };
 
   const handleContactRequestModalOk = () => {
-    if (contactRequestFormRef.current) {
-      contactRequestFormRef.current.submit();
-    }
+    submitForm(contactRequestForm);
   };
 
   const handleContactRequestFormFinish = async ({ contactEmailAddress }) => {
@@ -88,6 +85,7 @@ export default function UserProfile({ initialState }) {
 
   const handleContactRequestModalCancel = () => {
     setIsContactRequestModalOpen(false);
+    contactRequestForm.reset();
   };
 
   const handleContactUserClick = () => {
@@ -198,15 +196,20 @@ export default function UserProfile({ initialState }) {
         >
           <div className="u-modal-body UserProfilePage-contactRequestModalContent">
             <Markdown>{t('contactRequestModalInfoMarkdown', { displayName: user.displayName })}</Markdown>
-            <Form validateTrigger="onSubmit" ref={contactRequestFormRef} onFinish={handleContactRequestFormFinish}>
-              <Form.Item
-                name="contactEmailAddress"
-                label={t('contactEmailAddressLabel')}
-                rules={contactEmailAddressValidationRules}
-              >
-                <Input disabled={isSendingUserContactRequest} onPressEnter={handleContactRequestFormFinish} />
-              </Form.Item>
-            </Form>
+            <contactRequestForm.AppForm>
+              <contactRequestForm.Form>
+                <contactRequestForm.AppField
+                  name="contactEmailAddress"
+                  validators={{ onSubmit: contactEmailAddressSchema }}
+                >
+                  {field => (
+                    <field.FormItem label={t('contactEmailAddressLabel')} labelClassName="ps-0" required>
+                      <Input disabled={isSendingUserContactRequest} onPressEnter={handleContactRequestFormFinish} />
+                    </field.FormItem>
+                  )}
+                </contactRequestForm.AppField>
+              </contactRequestForm.Form>
+            </contactRequestForm.AppForm>
           </div>
         </Modal>
       )}

@@ -9,7 +9,8 @@ import React, { useEffect, useState } from 'react';
 import { useDateFormat } from './locale-context.jsx';
 import { HTTP_STATUS } from './../domain/constants.js';
 import { handleApiError } from './../ui/error-helper.js';
-import { Form } from 'antd';
+import { requiredText } from './form-schemas.ts';
+import { submitForm, useAppForm } from './form.tsx';
 import { Steps } from './steps.tsx';
 import { Result } from './result.tsx';
 import { Input } from './input.tsx';
@@ -19,8 +20,6 @@ import { SpinIcon, MoodSmileIcon, ClipboardTextIcon, UserIcon } from './icons/ic
 import { noop } from '../utils/noop.ts';
 
 const logger = new Logger(import.meta.url);
-
-const FormItem = Form.Item;
 
 const STEP = {
   enterData: 'enterData',
@@ -65,8 +64,8 @@ const setStepProcess = (steps, key) =>
 
 function UserStepsForm({
   title,
-  enterDataForm,
-  enterDataFormContent,
+  enterDataFormDefaultValues,
+  renderEnterDataFormContent,
   enterDataFormButtonText,
   verificationMessageDisclaimer = null,
   codeExpirationInMinutes,
@@ -76,7 +75,6 @@ function UserStepsForm({
   onEnterDataFinish,
   onEnterCodeFinish
 }) {
-  const [enterCodeForm] = Form.useForm();
   const { formatDuration } = useDateFormat();
   const { t } = useTranslation('userStepsForm');
 
@@ -85,10 +83,22 @@ function UserStepsForm({
   const [currentStepKey, setCurrentStepKey] = useState(STEP.enterData);
   const [invalidVerificationCodes, setInvalidVerificationCodes] = useState([]);
 
+  const enterDataForm = useAppForm({
+    formId: 'userStepsEnterData',
+    defaultValues: enterDataFormDefaultValues,
+    onSubmit: ({ value }) => handleEnterDataFinish(value)
+  });
+
+  const enterCodeForm = useAppForm({
+    formId: 'userStepsEnterCode',
+    defaultValues: { verificationCode: '' },
+    onSubmit: ({ value }) => handleEnterCodeFinish(value)
+  });
+
   // Validated after the render that passes the new list to the field's rule (a timeout can run before it in React 19)
   useEffect(() => {
     if (invalidVerificationCodes.length) {
-      enterCodeForm.validateFields(['verificationCode'], { force: true });
+      enterCodeForm.validateField('verificationCode', 'submit');
     }
   }, [invalidVerificationCodes, enterCodeForm]);
 
@@ -103,17 +113,17 @@ function UserStepsForm({
   }, [currentStepKey, onEnterDataStart]);
 
   const handleEnterDataButtonClick = () => {
-    enterDataForm.submit();
+    submitForm(enterDataForm);
   };
 
   const handleEnterCodeButtonClick = () => {
-    enterCodeForm.submit();
+    submitForm(enterCodeForm);
   };
 
   const handleEnterDataFinish = async data => {
     try {
       setIsLoading(true);
-      const isSuccessfull = await onEnterDataFinish(data);
+      const isSuccessfull = await onEnterDataFinish(data, enterDataForm);
       if (isSuccessfull) {
         setCurrentStepKey(STEP.enterCode);
         setSteps(prev => setStepSuccess(prev, STEP.enterData));
@@ -153,15 +163,9 @@ function UserStepsForm({
   const renderEnterDataForm = () => {
     return (
       <div>
-        <Form
-          layout="vertical"
-          scrollToFirstError
-          form={enterDataForm}
-          validateTrigger="onSubmit"
-          onFinish={handleEnterDataFinish}
-        >
-          {enterDataFormContent}
-        </Form>
+        <enterDataForm.AppForm>
+          <enterDataForm.Form layout="vertical">{renderEnterDataFormContent(enterDataForm)}</enterDataForm.Form>
+        </enterDataForm.AppForm>
         <div className="UserStepsForm-button">
           <Button size="lg" onClick={handleEnterDataButtonClick} className="w-full">
             {enterDataFormButtonText}
@@ -172,20 +176,10 @@ function UserStepsForm({
   };
 
   const renderEnterCodeForm = () => {
-    const verificationCodeValidationRules = [
-      {
-        required: true,
-        message: t('enterVerificationCode'),
-        whitespace: true
-      },
-      {
-        validator: (_rule, value) => {
-          return value && invalidVerificationCodes.includes(value)
-            ? Promise.reject(new Error(t('verificationCodeIsInvalid')))
-            : Promise.resolve();
-        }
-      }
-    ];
+    const verificationCodeSchema = requiredText(t('enterVerificationCode')).refine(
+      value => value === '' || !invalidVerificationCodes.includes(value),
+      { message: t('verificationCodeIsInvalid') }
+    );
     return (
       <div>
         <div className="UserStepsForm-verificationMessageWrapper">
@@ -194,17 +188,17 @@ function UserStepsForm({
           </Markdown>
           {verificationMessageDisclaimer}
         </div>
-        <Form
-          layout="vertical"
-          scrollToFirstError
-          form={enterCodeForm}
-          validateTrigger="onSubmit"
-          onFinish={handleEnterCodeFinish}
-        >
-          <FormItem name="verificationCode" label={t('verificationCode')} rules={verificationCodeValidationRules}>
-            <Input />
-          </FormItem>
-        </Form>
+        <enterCodeForm.AppForm>
+          <enterCodeForm.Form layout="vertical">
+            <enterCodeForm.AppField name="verificationCode" validators={{ onSubmit: verificationCodeSchema }}>
+              {field => (
+                <field.FormItem label={t('verificationCode')} required>
+                  <Input />
+                </field.FormItem>
+              )}
+            </enterCodeForm.AppField>
+          </enterCodeForm.Form>
+        </enterCodeForm.AppForm>
         <div className="UserStepsForm-button">
           <Button size="lg" onClick={handleEnterCodeButtonClick} className="w-full">
             {t('common:confirm')}
@@ -262,8 +256,9 @@ function UserStepsForm({
 
 UserStepsForm.propTypes = {
   title: PropTypes.string.isRequired,
-  enterDataForm: PropTypes.object.isRequired,
-  enterDataFormContent: PropTypes.node.isRequired,
+  enterDataFormDefaultValues: PropTypes.object.isRequired,
+  // Renders the fields of the first step; receives its form (made with `useAppForm`)
+  renderEnterDataFormContent: PropTypes.func.isRequired,
   enterDataFormButtonText: PropTypes.string.isRequired,
   verificationMessageDisclaimer: PropTypes.node,
   codeExpirationInMinutes: PropTypes.number.isRequired,
