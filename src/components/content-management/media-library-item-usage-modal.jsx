@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
 import routes from '../../utils/routes.js';
 import slugify from '@sindresorhus/slugify';
-import { Modal, Spin } from 'antd';
+import { Modal } from 'antd';
+import { Spin } from '../spin.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { ExternalLinkIcon, HelpCircleIcon } from '../icons/icons.tsx';
 import { Trans, useTranslation } from 'react-i18next';

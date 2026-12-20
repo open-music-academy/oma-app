@@ -1,4 +1,5 @@
-import { Alert, Form, Switch } from 'antd';
+import { Form, Switch } from 'antd';
+import { Alert } from '../../components/alert.tsx';
 import { countNotes, extractVoices } from './mei-voice-utils.js';
 import { useTranslation } from 'react-i18next';
 import Info from '../../components/info.jsx';

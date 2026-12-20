@@ -6,7 +6,8 @@ import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import { CHART_TYPE, AXIS_CHART_TYPES, BEHAVIOR, COLOR_PALETTE } from './charts-info.jsx';
-import { Alert, Form, Input, InputNumber, Radio, Select, Upload } from 'antd';
+import { Form, Input, InputNumber, Radio, Select, Upload } from 'antd';
+import { Alert } from '../../components/alert.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { parseChartWorkbook, parseChartText, readFile, getDataRange, MAX_UPLOAD_BYTES } from './charts-utils.js';
 

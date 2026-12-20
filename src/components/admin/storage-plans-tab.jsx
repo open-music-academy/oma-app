@@ -1,7 +1,8 @@
 import by from 'thenby';
 import prettyBytes from 'pretty-bytes';
 import Logger from '../../common/logger.js';
-import { message, Table } from 'antd';
+import { Table } from 'antd';
+import { toast } from 'sonner';
 import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../locale-context.jsx';
@@ -96,7 +97,7 @@ function StoragePlansTab() {
       setEditedStoragePlan(null);
       setStoragePlanNamesInUse([]);
       setIsStoragePlanModalOpen(false);
-      message.success({ content: t('common:changesSavedSuccessfully') });
+      toast.success(t('common:changesSavedSuccessfully'));
     } catch (error) {
       handleApiError({ error, logger, t });
     } finally {

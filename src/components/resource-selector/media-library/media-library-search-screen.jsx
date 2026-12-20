@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { Spin } from 'antd';
+import { Spin } from '../../spin.tsx';
 import { Button } from '../../ui/button.tsx';
 import prettyBytes from 'pretty-bytes';
 import reactDropzoneNs from 'react-dropzone';

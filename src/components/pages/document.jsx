@@ -54,7 +54,8 @@ import {
 import { DOCUMENT_METADATA_MODAL_MODE } from '../document-metadata-modal-utils.js';
 import { ensureKeyIsExcluded, mapObjectValues } from '../../utils/object-utils.js';
 import DocumentInputApiClient from '../../api-clients/document-input-api-client.js';
-import { Breadcrumb, message, FloatButton, Modal, Form } from 'antd';
+import { Breadcrumb, FloatButton, Modal, Form } from 'antd';
+import { toast } from 'sonner';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import DocumentCommentApiClient from '../../api-clients/document-comment-api-client.js';
@@ -633,7 +634,7 @@ function Document({ initialState }) {
         });
       } else {
         setDoc(updatedDocuments[0]);
-        message.success(t('common:changesSavedSuccessfully'));
+        toast.success(t('common:changesSavedSuccessfully'));
       }
     }
 
@@ -724,7 +725,7 @@ function Document({ initialState }) {
       setPendingDocumentInput(createPendingDocumentInput(newCurrentSections));
       setPendingTemplateSectionKeys(newPendingTemplateSectionKeys);
       setRevisionCreatedBecause('');
-      message.success(t('common:changesSavedSuccessfully'));
+      toast.success(t('common:changesSavedSuccessfully'));
     } catch (error) {
       handleApiError({ error, logger, t });
     } finally {
@@ -905,7 +906,7 @@ function Document({ initialState }) {
       const clipboardText = createClipboardTextForSection(originalSection, request.hostInfo.origin);
       try {
         await window.navigator.clipboard.writeText(clipboardText);
-        message.success(t('common:sectionCopiedToClipboard'));
+        toast.success(t('common:sectionCopiedToClipboard'));
       } catch (error) {
         handleError({ message: t('common:copySectionToClipboardError'), error, logger, t, duration: 30 });
       }
@@ -916,7 +917,7 @@ function Document({ initialState }) {
   const handleSectionPasteFromClipboard = useCallback(
     async index => {
       if (!supportsClipboardPaste()) {
-        message.error(t('common:clipboardPasteNotSupported'), 10);
+        toast.error(t('common:clipboardPasteNotSupported'), { duration: 10000 });
         return false;
       }
 

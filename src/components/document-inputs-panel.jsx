@@ -14,7 +14,8 @@ import EditIcon from './icons/general/edit-icon.jsx';
 import { useDateFormat } from './locale-context.jsx';
 import DeleteIcon from './icons/general/delete-icon.jsx';
 import React, { useEffect, useMemo, useState } from 'react';
-import { Collapse, Timeline, message } from 'antd';
+import { Collapse, Timeline } from 'antd';
+import { toast } from 'sonner';
 import { Tooltip } from './tooltip.tsx';
 import { Button } from './ui/button.tsx';
 import { confirmDocumentInputDelete } from './confirmation-dialogs.jsx';
@@ -80,7 +81,7 @@ function DocumentInputsPanel({
   const handlePermalinkButtonClick = async entry => {
     try {
       await window.navigator.clipboard.writeText(entry.permalinkUrl);
-      message.success(t('common:permalinkCopied'));
+      toast.success(t('common:permalinkCopied'));
     } catch {
       const msg = (
         <span>
@@ -89,7 +90,7 @@ function DocumentInputsPanel({
           <a href={entry.permalinkUrl}>{entry.permalinkUrl}</a>
         </span>
       );
-      message.error(msg, 10);
+      toast.error(msg, { duration: 10000 });
     }
   };
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { Alert as AntdAlert } from 'antd';
+import { Alert as AntdAlert } from './alert.tsx';
 import AlertIcon from './icons/general/alert-icon.jsx';
 import WarningIcon from './icons/general/warning-icon.jsx';
 import InformationIcon from './icons/general/information-icon.jsx';

@@ -22,7 +22,8 @@ import { confirmAllOwnedRoomsDelete } from '../confirmation-dialogs.jsx';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import StoragePlanApiClient from '../../api-clients/storage-plan-api-client.js';
 import UserAccountLockedStateEditor from './user-account-locked-state-editor.jsx';
-import { Table, Tabs, Select, Radio, message, Tag, Modal, Segmented } from 'antd';
+import { Table, Tabs, Select, Radio, Tag, Modal, Segmented } from 'antd';
+import { toast } from 'sonner';
 import { Dropdown } from '../dropdown.tsx';
 
 import { Tooltip } from '../tooltip.tsx';
@@ -199,7 +200,7 @@ function UserAccountsTab() {
     try {
       await userApiClient.saveUserRole({ userId, role: newRole });
       if (!isBatch) {
-        message.success({ content: t('common:changesSavedSuccessfully') });
+        toast.success(t('common:changesSavedSuccessfully'));
       }
     } catch (error) {
       errorThrown = error;
@@ -233,7 +234,7 @@ function UserAccountsTab() {
       });
       setUsers(oldUsers => oldUsers.map(user => (user._id === userId ? { ...user, storage: updatedStorage } : user)));
       if (!isBatch) {
-        message.success({ content: t('common:changesSavedSuccessfully') });
+        toast.success(t('common:changesSavedSuccessfully'));
       }
     } catch (error) {
       errorThrown = error;
@@ -267,7 +268,7 @@ function UserAccountsTab() {
         accountLockedOn: newAccountLockedOn
       });
       setUsers(oldUsers => oldUsers.map(user => (user._id === userId ? updatedUser : user)));
-      message.success({ content: t('common:changesSavedSuccessfully') });
+      toast.success(t('common:changesSavedSuccessfully'));
     } catch (error) {
       handleApiError({ error, logger, t });
       refreshData();
@@ -282,7 +283,7 @@ function UserAccountsTab() {
 
     try {
       await userApiClient.deleteExternalAccount({ externalAccountId });
-      message.success({ content: t('common:changesSavedSuccessfully') });
+      toast.success(t('common:changesSavedSuccessfully'));
     } catch (error) {
       handleApiError({ error, logger, t });
       refreshData();
@@ -320,7 +321,7 @@ function UserAccountsTab() {
     try {
       const updatedStorage = await userApiClient.addUserStorageReminder({ userId });
       setUsers(oldUsers => oldUsers.map(user => (user._id === userId ? { ...user, storage: updatedStorage } : user)));
-      message.success({ content: t('common:changesSavedSuccessfully') });
+      toast.success(t('common:changesSavedSuccessfully'));
     } catch (error) {
       handleApiError({ error, logger, t });
       refreshData();
@@ -348,7 +349,7 @@ function UserAccountsTab() {
     try {
       const updatedStorage = await userApiClient.deleteAllUserStorageReminders({ userId });
       setUsers(oldUsers => oldUsers.map(user => (user._id === userId ? { ...user, storage: updatedStorage } : user)));
-      message.success({ content: t('common:changesSavedSuccessfully') });
+      toast.success(t('common:changesSavedSuccessfully'));
     } catch (error) {
       handleApiError({ error, logger, t });
       refreshData();
@@ -380,7 +381,7 @@ function UserAccountsTab() {
         await roomApiClient.deleteAllRoomsOwnedByUser({ userId });
         const updatedStorage = await userApiClient.deleteAllUserStorageReminders({ userId });
         setUsers(oldUsers => oldUsers.map(user => (user._id === userId ? { ...user, storage: updatedStorage } : user)));
-        message.success({ content: t('common:changesSavedSuccessfully') });
+        toast.success(t('common:changesSavedSuccessfully'));
       } catch (error) {
         handleApiError({ error, logger, t });
         refreshData();
@@ -433,7 +434,7 @@ function UserAccountsTab() {
       for (const userId of selectedAccountKeys) {
         await actionExecutor(userId);
       }
-      message.success({ content: t('common:changesSavedSuccessfully') });
+      toast.success(t('common:changesSavedSuccessfully'));
       setIsBatchProcessingModalOpen(false);
     } catch (error) {
       handleApiError({ error, logger, t });

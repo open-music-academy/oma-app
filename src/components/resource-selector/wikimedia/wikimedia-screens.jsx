@@ -1,4 +1,4 @@
-import { message } from 'antd';
+import { toast } from 'sonner';
 import PropTypes from 'prop-types';
 import urlUtils from '../../../utils/url-utils.js';
 import { useIsMounted } from '../../../ui/hooks.js';
@@ -65,7 +65,7 @@ function WikimediaScreens({ initialUrl = null, onSelect = noop, onCancel = noop 
           });
         }
       } catch (err) {
-        message.error(err.message);
+        toast.error(err.message);
       } finally {
         setIsLoading(false);
       }

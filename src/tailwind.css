@@ -15,6 +15,7 @@
 @import './styles/ui-base.css';
 
 /* The files that use Tailwind's classes */
+@source './components/alert.tsx';
 @source './components/admin/storage-plans-tab.jsx';
 @source './components/divider.tsx';
 @source './components/dropdown.tsx';
@@ -26,6 +27,7 @@
 @source './components/pages/connect-external-account.jsx';
 @source './components/pages/ui-sample.tsx';
 @source './components/sections-display.jsx';
+@source './components/spin.tsx';
 @source './components/ui';
 @source './components/user-steps-form.jsx';
 @source './plugins/charts/chart-mode-editor.jsx';

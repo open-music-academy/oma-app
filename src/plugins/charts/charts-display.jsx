@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Alert } from 'antd';
+import { Alert } from '../../components/alert.tsx';
 import VotingForm from './voting-form.jsx';
 import { useTranslation } from 'react-i18next';
 import { BEHAVIOR, COLOR_PALETTE } from './charts-info.jsx';

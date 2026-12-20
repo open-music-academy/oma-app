@@ -1,4 +1,4 @@
-import { Alert } from 'antd';
+import { Alert } from '../../components/alert.tsx';
 import PropTypes from 'prop-types';
 import Logger from '../../common/logger.js';
 import { useTranslation } from 'react-i18next';

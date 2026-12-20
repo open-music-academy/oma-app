@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React, { useRef } from 'react';
-import { Radio, Spin } from 'antd';
+import { Radio } from 'antd';
+import { Spin } from '../../spin.tsx';
 import { Tooltip } from '../../tooltip.tsx';
 import reactDropzoneNs from 'react-dropzone';
 import EmptyState from '../../empty-state.jsx';

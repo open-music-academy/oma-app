@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import EmptyState from '../empty-state.jsx';
 import routes from '../../utils/routes.js';
 import { useTranslation } from 'react-i18next';
-import { message } from 'antd';
+import { toast } from 'sonner';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import FileIcon from '../icons/general/file-icon.jsx';
@@ -116,7 +116,7 @@ export default function RoomDocuments({
       setRoomDocumentIds(newRoomDocumentIds);
       setRoomDocuments(getDocumentsByRoomDictatedOrder(newRoomDocumentIds, [...roomDocuments, ...newDocuments]));
       setDocumentMetadataModalState(prev => ({ ...prev, isOpen: false }));
-      message.success(t('common:changesSavedSuccessfully'));
+      toast.success(t('common:changesSavedSuccessfully'));
     }
   };
 
@@ -157,7 +157,7 @@ export default function RoomDocuments({
 
     setRoomDocumentIds(newRoomDocumentIds);
     setRoomDocuments(getDocumentsByRoomDictatedOrder(newRoomDocumentIds, roomDocuments));
-    message.success(t('common:changesSavedSuccessfully'));
+    toast.success(t('common:changesSavedSuccessfully'));
   };
 
   const handleDocumentMoveDown = async movedDocIndex => {
@@ -177,7 +177,7 @@ export default function RoomDocuments({
 
     setRoomDocumentIds(newRoomDocumentIds);
     setRoomDocuments(getDocumentsByRoomDictatedOrder(newRoomDocumentIds, roomDocuments));
-    message.success(t('common:changesSavedSuccessfully'));
+    toast.success(t('common:changesSavedSuccessfully'));
   };
 
   const handleDocumentMove = async (fromIndex, toIndex) => {
@@ -192,7 +192,7 @@ export default function RoomDocuments({
 
     setRoomDocumentIds(newRoomDocumentIds);
     setRoomDocuments(serverSideDocumentsReordered);
-    message.success(t('common:changesSavedSuccessfully'));
+    toast.success(t('common:changesSavedSuccessfully'));
   };
 
   const handleActionButtonClick = (doc, docIndex, actionButton) => {

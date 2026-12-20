@@ -1,5 +1,5 @@
 import React from 'react';
-import { Spin } from 'antd';
+import { Spin } from './spin.tsx';
 import { useTranslation } from 'react-i18next';
 
 function LoadingSection() {

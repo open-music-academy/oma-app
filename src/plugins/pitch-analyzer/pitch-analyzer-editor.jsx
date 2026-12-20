@@ -7,7 +7,8 @@ import { TASK_MODE, TASK_AUDIO_TYPE } from './constants.js';
 import { parseMusicXmlAbcScore } from './musicxml-score-parser.js';
 import AbcInput from '../../components/abc-input.jsx';
 import UrlInput from '../../components/url-input.jsx';
-import { Form, message, Radio, Typography } from 'antd';
+import { Form, Radio, Typography } from 'antd';
+import { toast } from 'sonner';
 import { Button } from '../../components/ui/button.tsx';
 import { ensureIsExcluded } from '../../utils/array-utils.js';
 import MarkdownInput from '../../components/markdown-input.jsx';
@@ -121,7 +122,7 @@ export default function PitchAnalyzerEditor({ content, onContentChanged }) {
         updateContent({ chordMap: parsed });
       }
     } catch {
-      message.error(t('importErrorMessage'));
+      toast.error(t('importErrorMessage'));
     }
     target.value = '';
   };

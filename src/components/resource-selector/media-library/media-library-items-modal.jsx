@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { SpinIcon } from '../../icons/icons.tsx';
 import ResourceUrl from '../shared/resource-url.jsx';
-import { Form, message, Modal } from 'antd';
+import { Form, Modal } from 'antd';
+import { toast } from 'sonner';
 import { Button } from '../../ui/button.tsx';
 import { useIsMounted } from '../../../ui/hooks.js';
 import { handleApiError } from '../../../ui/error-helper.js';
@@ -82,7 +83,7 @@ function MediaLibaryItemsModal({
         tags
       });
 
-      message.success(t('common:changesSavedSuccessfully'));
+      toast.success(t('common:changesSavedSuccessfully'));
       onUpdated(updatedMediaLibraryItem);
     } catch (error) {
       handleApiError({ error, logger, t });
@@ -96,7 +97,7 @@ function MediaLibaryItemsModal({
   };
 
   const handleUploadFinish = createdMediaLibraryItems => {
-    message.success(t('common:changesSavedSuccessfully'));
+    toast.success(t('common:changesSavedSuccessfully'));
     setIsFinishedUploading(true);
     onCreated(createdMediaLibraryItems);
   };

@@ -4,7 +4,7 @@ import EmptyState from '../empty-state.jsx';
 import routes from '../../utils/routes.js';
 import Logger from '../../common/logger.js';
 import FilterInput from '../filter-input.jsx';
-import { Spin } from 'antd';
+import { Spin } from '../spin.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import { InputsIcon, MessageDotsIcon } from '../icons/icons.tsx';

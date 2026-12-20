@@ -8,7 +8,9 @@ import DocumentSelector from '../document-selector.jsx';
 import { handleApiError } from '../../ui/error-helper.js';
 import SpecialPageSettings from './special-page-settings.jsx';
 import FooterLinksSettings from './footer-links-settings.jsx';
-import { Collapse, message, Spin, Tabs } from 'antd';
+import { Collapse, Tabs } from 'antd';
+import { Spin } from '../spin.tsx';
+import { toast } from 'sonner';
 import { Button } from '../ui/button.tsx';
 import PluginRegistry from '../../plugins/plugin-registry.js';
 import AnnouncementSettings from './announcement-settings.jsx';
@@ -190,7 +192,7 @@ function AdminSettingsTab({ onDirtyStateChange }) {
       const res = await settingsApiClient.saveSettings({ settings: newSettings });
       setIsDirty(false);
       setSettings(res.settings);
-      message.success({ content: t('common:changesSavedSuccessfully') });
+      toast.success(t('common:changesSavedSuccessfully'));
     } catch (error) {
       handleApiError({ error, logger, t });
     } finally {

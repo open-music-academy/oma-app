@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { message } from 'antd';
+import { toast } from 'sonner';
 import { Tooltip } from '../../tooltip.tsx';
 import Logger from '../../../common/logger.js';
 import { useTranslation } from 'react-i18next';
@@ -23,7 +23,7 @@ function ResourceUrl({ url }) {
     event.stopPropagation();
     try {
       await window.navigator.clipboard.writeText(accessibleUrl);
-      message.success(t('common:urlCopiedToClipboard'));
+      toast.success(t('common:urlCopiedToClipboard'));
     } catch (error) {
       handleError({ message: t('common:copyUrlToClipboardError'), error, logger, t, duration: 30 });
     }
