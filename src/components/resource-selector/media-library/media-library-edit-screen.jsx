@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import PropTypes from 'prop-types';
-import { Form } from 'antd';
+import { submitForm } from '../../form.tsx';
 import { Button } from '../../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import urlUtils from '../../../utils/url-utils.js';
@@ -13,12 +13,12 @@ import ResourcePreviewWithMetadata from '../shared/resource-preview-with-metadat
 import { noop } from '../../../utils/noop.ts';
 
 function MediaLibraryEditScreen({ file, onBackClick = noop, onCancelClick = noop, onSaveClick = noop }) {
-  const [form] = Form.useForm();
+  const formRef = useRef(null);
   const clientConfig = useService(ClientConfig);
   const { t } = useTranslation('mediaLibraryEditScreen');
 
   const handleSaveClick = () => {
-    form.submit();
+    submitForm(formRef.current);
   };
 
   const renderFileName = () => {
@@ -34,7 +34,7 @@ function MediaLibraryEditScreen({ file, onBackClick = noop, onCancelClick = noop
           <div className="u-resource-selector-screen-file-name">{renderFileName()}</div>
           <div className="u-resource-selector-screen-content-split">
             <ResourcePreviewWithMetadata urlOrFile={file.url} size={file.size} />
-            <MediaLibraryMetadataForm form={form} file={file} useOptimizeImages={false} onFinish={onSaveClick} />
+            <MediaLibraryMetadataForm formRef={formRef} file={file} useOptimizeImages={false} onFinish={onSaveClick} />
           </div>
         </div>
       </div>

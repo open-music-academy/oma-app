@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { Form } from 'antd';
+import { submitForm } from '../../form.tsx';
 import { Button } from '../../ui/button.tsx';
 import prettyBytes from 'pretty-bytes';
 import Logger from '../../../common/logger.js';
@@ -74,7 +74,7 @@ function MediaLibraryUploadScreen({
   onUploadFinish = noop
 }) {
   const dropzoneRef = useRef();
-  const [form] = Form.useForm();
+  const formRef = useRef(null);
   const { uiLocale } = useLocale();
   const { t } = useTranslation('mediaLibraryUploadScreen');
   const mediaLibraryApiClient = useSessionAwareApiClient(MediaLibraryApiClient);
@@ -90,7 +90,7 @@ function MediaLibraryUploadScreen({
     setCurrentStage(STAGE.enterData);
     setCurrentPreviewedItemIndex(0);
     setUploadItems(mapToUploadItems(t, uiLocale, initialFiles, allowUnlimitedUpload));
-  }, [t, uiLocale, allowUnlimitedUpload, initialFiles, form]);
+  }, [t, uiLocale, allowUnlimitedUpload, initialFiles]);
 
   const isCurrentlyUploading = currentStage === STAGE.upload;
 
@@ -169,7 +169,7 @@ function MediaLibraryUploadScreen({
   };
 
   const handleUploadClick = () => {
-    form.submit();
+    submitForm(formRef.current);
   };
 
   const handleSelectButtonClick = () => {
@@ -287,7 +287,7 @@ function MediaLibraryUploadScreen({
             onClear={handleDropzoneClear}
           />
           <MediaLibraryMetadataForm
-            form={form}
+            formRef={formRef}
             disableOptimizeImages={!uploadItems.some(item => item.isEditable)}
             onFinish={handleMetadataFormFinish}
           />

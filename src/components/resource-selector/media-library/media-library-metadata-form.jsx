@@ -2,7 +2,8 @@ import Info from '../../info.jsx';
 import PropTypes from 'prop-types';
 import React, { useMemo } from 'react';
 import TagSelect from '../../tag-select.jsx';
-import { Form } from 'antd';
+import { useStore } from '@tanstack/react-form';
+import { useAppForm } from '../../form.tsx';
 import { Checkbox } from '../../checkbox.tsx';
 import { Radio } from '../../radio.tsx';
 import Logger from '../../../common/logger.js';
@@ -15,13 +16,14 @@ import NeverScrollingTextArea from '../../never-scrolling-text-area.jsx';
 import MediaLibraryApiClient from '../../../api-clients/media-library-api-client.js';
 import { maxMediaLibraryItemShortDescriptionLength } from '../../../domain/validation-constants.js';
 
-const FormItem = Form.Item;
 const RadioGroup = Radio.Group;
 
 const logger = new Logger(import.meta.url);
 
+// The metadata of media library items. `formRef` receives the form (made with `useAppForm`): the parent submits it with
+// `submitForm` and resets it with `reset()`.
 function MediaLibraryMetadataForm({
-  form,
+  formRef,
   file = null,
   useAllRightsReserved = true,
   useOptimizeImages = true,
@@ -30,8 +32,6 @@ function MediaLibraryMetadataForm({
 }) {
   const { t } = useTranslation('mediaLibraryMetadataForm');
   const mediaLibraryApiClient = useSessionAwareApiClient(MediaLibraryApiClient);
-
-  const isAllRightsReservedChecked = Form.useWatch('allRightsReserved', form);
 
   const initialFormValues = useMemo(() => {
     return {
@@ -45,6 +45,14 @@ function MediaLibraryMetadataForm({
       allRightsReservedConfirmed: file?.allRightsReserved || false
     };
   }, [file]);
+
+  const form = useAppForm({
+    defaultValues: initialFormValues,
+    onSubmit: ({ value }) => onFinish(value)
+  });
+  formRef.current = form;
+
+  const isAllRightsReservedChecked = useStore(form.store, state => state.values.allRightsReserved);
 
   const allRightsReservedOptions = useMemo(
     () => [
@@ -61,102 +69,105 @@ function MediaLibraryMetadataForm({
     });
   };
 
-  const handleFormValuesChange = changedValues => {
-    if ('allRightsReserved' in changedValues) {
-      form.setFields([
-        {
-          name: 'licenses',
-          value: [],
-          errors: [],
-          warnings: [],
-          touched: false,
-          validating: false
-        },
-        {
-          name: 'allRightsReservedConfirmed',
-          value: false,
-          errors: [],
-          warnings: [],
-          touched: false,
-          validating: false
-        }
-      ]);
+  // Switching between a free license and all rights reserved empties the licenses and the confirmation, untouched and
+  // without errors
+  const handleAllRightsReservedChange = () => {
+    for (const [name, value] of [
+      ['licenses', []],
+      ['allRightsReservedConfirmed', false]
+    ]) {
+      form.setFieldValue(name, value, { dontUpdateMeta: true, dontValidate: true });
+      form.setFieldMeta(name, meta => ({ ...meta, errorMap: {}, isTouched: false }));
     }
   };
 
-  const agreementValidationRules = [
-    {
-      message: t('common:confirmationValidationMessage'),
-      validator: (_, value) =>
-        value ? Promise.resolve() : Promise.reject(new Error(t('common:confirmationValidationMessage')))
-    }
-  ];
+  const validateLicenses = ({ value, fieldApi }) =>
+    !fieldApi.form.getFieldValue('allRightsReserved') && !value?.length ? t('licensesRequired') : undefined;
+
+  const validateAllRightsReservedConfirmed = ({ value, fieldApi }) =>
+    fieldApi.form.getFieldValue('allRightsReserved') && !value ? t('common:confirmationValidationMessage') : undefined;
+
+  const validateTags = ({ value }) => (value?.length ? undefined : t('tagsRequired'));
 
   return (
-    <Form
-      form={form}
-      layout="vertical"
-      initialValues={initialFormValues}
-      onFinish={onFinish}
-      onValuesChange={handleFormValuesChange}
-    >
-      <FormItem
-        name="shortDescription"
-        label={
-          <Info tooltip={t('common:shortDescriptionInfo')} iconAfterContent>
-            {t('common:shortDescription')}
-          </Info>
-        }
-      >
-        <NeverScrollingTextArea rows={3} maxLength={maxMediaLibraryItemShortDescriptionLength} />
-      </FormItem>
-      <FormItem name="languages" label={t('common:languages')}>
-        <LanguageSelect multi />
-      </FormItem>
-      <FormItem name="allRightsReserved" hidden={!useAllRightsReserved}>
-        <RadioGroup optionType="button" options={allRightsReservedOptions} />
-      </FormItem>
-      <FormItem
-        name="licenses"
-        label={t('common:licenses')}
-        hidden={isAllRightsReservedChecked}
-        dependencies={['allRightsReserved']}
-        rules={[{ required: !isAllRightsReservedChecked, message: t('licensesRequired') }]}
-      >
-        <LicenseSelect multi />
-      </FormItem>
-      <FormItem
-        valuePropName="checked"
-        name="allRightsReservedConfirmed"
-        hidden={!isAllRightsReservedChecked}
-        dependencies={['allRightsReserved']}
-        rules={isAllRightsReservedChecked ? agreementValidationRules : null}
-      >
-        <Checkbox>{t('allRightsReservedConfirmationWarning')}</Checkbox>
-      </FormItem>
-      <FormItem
-        name="tags"
-        label={
-          <Info tooltip={t('tagsInfo')} iconAfterContent>
-            {t('common:tags')}
-          </Info>
-        }
-        rules={[{ required: true, message: t('tagsRequired') }]}
-      >
-        <TagSelect
-          placeholder={t('common:tagsPlaceholder')}
-          onSuggestionsNeeded={handleMediaLibraryTagSuggestionsNeeded}
-        />
-      </FormItem>
-      <FormItem name="optimizeImages" valuePropName="checked" hidden={!useOptimizeImages}>
-        <Checkbox disabled={disableOptimizeImages}>{t('common:optimizeImages')}</Checkbox>
-      </FormItem>
-    </Form>
+    <form.AppForm>
+      <form.Form layout="vertical">
+        <form.AppField name="shortDescription">
+          {field => (
+            <field.FormItem
+              label={
+                <Info tooltip={t('common:shortDescriptionInfo')} iconAfterContent>
+                  {t('common:shortDescription')}
+                </Info>
+              }
+            >
+              <NeverScrollingTextArea rows={3} maxLength={maxMediaLibraryItemShortDescriptionLength} />
+            </field.FormItem>
+          )}
+        </form.AppField>
+        <form.AppField name="languages">
+          {field => (
+            <field.FormItem label={t('common:languages')}>
+              <LanguageSelect multi />
+            </field.FormItem>
+          )}
+        </form.AppField>
+        <form.AppField name="allRightsReserved" listeners={{ onChange: handleAllRightsReservedChange }}>
+          {field => (
+            <field.FormItem hidden={!useAllRightsReserved}>
+              <RadioGroup optionType="button" options={allRightsReservedOptions} />
+            </field.FormItem>
+          )}
+        </form.AppField>
+        <form.AppField name="licenses" validators={{ onChange: validateLicenses }}>
+          {field => (
+            <field.FormItem
+              label={t('common:licenses')}
+              required={!isAllRightsReservedChecked}
+              hidden={isAllRightsReservedChecked}
+            >
+              <LicenseSelect multi />
+            </field.FormItem>
+          )}
+        </form.AppField>
+        <form.AppField name="allRightsReservedConfirmed" validators={{ onChange: validateAllRightsReservedConfirmed }}>
+          {field => (
+            <field.FormItem valuePropName="checked" hidden={!isAllRightsReservedChecked}>
+              <Checkbox>{t('allRightsReservedConfirmationWarning')}</Checkbox>
+            </field.FormItem>
+          )}
+        </form.AppField>
+        <form.AppField name="tags" validators={{ onChange: validateTags }}>
+          {field => (
+            <field.FormItem
+              required
+              label={
+                <Info tooltip={t('tagsInfo')} iconAfterContent>
+                  {t('common:tags')}
+                </Info>
+              }
+            >
+              <TagSelect
+                placeholder={t('common:tagsPlaceholder')}
+                onSuggestionsNeeded={handleMediaLibraryTagSuggestionsNeeded}
+              />
+            </field.FormItem>
+          )}
+        </form.AppField>
+        <form.AppField name="optimizeImages">
+          {field => (
+            <field.FormItem valuePropName="checked" hidden={!useOptimizeImages}>
+              <Checkbox disabled={disableOptimizeImages}>{t('common:optimizeImages')}</Checkbox>
+            </field.FormItem>
+          )}
+        </form.AppField>
+      </form.Form>
+    </form.AppForm>
   );
 }
 
 MediaLibraryMetadataForm.propTypes = {
-  form: PropTypes.object.isRequired,
+  formRef: PropTypes.shape({ current: PropTypes.object }).isRequired,
   file: PropTypes.shape({
     shortDescription: PropTypes.string,
     languages: PropTypes.arrayOf(PropTypes.string),

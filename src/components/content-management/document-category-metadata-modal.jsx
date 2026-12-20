@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
 import UrlInput from '../url-input.jsx';
-import { Form } from 'antd';
 import { Modal } from '../modal.tsx';
+import { requiredText } from '../form-schemas.ts';
+import { submitForm, useAppForm } from '../form.tsx';
 import { Input } from '../input.tsx';
 import { useTranslation } from 'react-i18next';
 import MarkdownInput from '../markdown-input.jsx';
@@ -13,43 +14,41 @@ import { SAVE_DOCUMENT_CATEGORY_RESULT, SOURCE_TYPE } from '../../domain/constan
 import DocumentCategoryApiClient from '../../api-clients/document-category-api-client.js';
 
 function DocumentCategoryMetadataModal({ isOpen, isEditing, initialDocumentCategory, onSave, onClose }) {
-  const [form] = Form.useForm();
   const isMounted = useIsMounted();
   const { t } = useTranslation('documentCategoryMetadataModal');
   const documentCategoryApiClient = useService(DocumentCategoryApiClient);
 
   const [namesInUse, setNamesInUse] = useState([]);
 
+  const form = useAppForm({
+    defaultValues: {
+      name: initialDocumentCategory.name,
+      iconUrl: initialDocumentCategory.iconUrl,
+      description: initialDocumentCategory.description
+    },
+    onSubmit: ({ value }) => handleModalFormFinish(value)
+  });
+
   // Validated after the render that passes the new list to the field's rule (a timeout can run before it in React 19)
   useEffect(() => {
     if (namesInUse.length) {
-      form.validateFields(['name'], { force: true });
+      form.validateField('name', 'submit');
     }
   }, [namesInUse, form]);
 
   useEffect(() => {
     if (isOpen) {
-      form.resetFields();
+      form.reset();
     }
   }, [form, isOpen]);
 
-  const nameValidationRules = [
-    {
-      required: true,
-      message: t('nameRequired'),
-      whitespace: true
-    },
-    {
-      validator: (_rule, value) => {
-        return value && namesInUse.includes(value.trim())
-          ? Promise.reject(new Error(t('nameIsInUse')))
-          : Promise.resolve();
-      }
-    }
-  ];
+  const nameSchema = requiredText(t('nameRequired')).refine(
+    value => value === '' || !namesInUse.includes(value.trim()),
+    { message: t('nameIsInUse') }
+  );
 
   const handleOk = () => {
-    form.submit();
+    submitForm(form);
   };
 
   const handleCancel = () => {
@@ -76,7 +75,7 @@ function DocumentCategoryMetadataModal({ isOpen, isEditing, initialDocumentCateg
     switch (result) {
       case SAVE_DOCUMENT_CATEGORY_RESULT.success:
         onSave(documentCategory);
-        form.resetFields();
+        form.reset();
         return true;
       case SAVE_DOCUMENT_CATEGORY_RESULT.duplicateName:
         setNamesInUse(prevState => [...prevState, name.trim()]);
@@ -104,32 +103,34 @@ function DocumentCategoryMetadataModal({ isOpen, isEditing, initialDocumentCateg
         onOk={handleOk}
         onCancel={handleCancel}
       >
-        <Form
-          form={form}
-          layout="vertical"
-          className="u-modal-body"
-          validateTrigger={['onSubmit', 'onChange']}
-          onFinish={handleModalFormFinish}
-        >
-          <Form.Item
-            name="name"
-            label={t('common:name')}
-            rules={nameValidationRules}
-            initialValue={initialDocumentCategory.name}
-          >
-            <Input maxLength={maxDocumentCategoryNameLength} showCount={{ formatter: renderModalFormNameInputCount }} />
-          </Form.Item>
-          <Form.Item name="iconUrl" label={t('iconUrlLabel')} initialValue={initialDocumentCategory.iconUrl}>
-            <UrlInput allowedSourceTypes={[SOURCE_TYPE.mediaLibrary, SOURCE_TYPE.wikimedia]} />
-          </Form.Item>
-          <Form.Item
-            name="description"
-            label={t('common:description')}
-            initialValue={initialDocumentCategory.description}
-          >
-            <MarkdownInput preview minRows={5} />
-          </Form.Item>
-        </Form>
+        <form.AppForm>
+          <form.Form layout="vertical" className="u-modal-body">
+            <form.AppField name="name" validators={{ onChange: nameSchema }}>
+              {field => (
+                <field.FormItem label={t('common:name')} required>
+                  <Input
+                    maxLength={maxDocumentCategoryNameLength}
+                    showCount={{ formatter: renderModalFormNameInputCount }}
+                  />
+                </field.FormItem>
+              )}
+            </form.AppField>
+            <form.AppField name="iconUrl">
+              {field => (
+                <field.FormItem label={t('iconUrlLabel')}>
+                  <UrlInput allowedSourceTypes={[SOURCE_TYPE.mediaLibrary, SOURCE_TYPE.wikimedia]} />
+                </field.FormItem>
+              )}
+            </form.AppField>
+            <form.AppField name="description">
+              {field => (
+                <field.FormItem label={t('common:description')}>
+                  <MarkdownInput preview minRows={5} />
+                </field.FormItem>
+              )}
+            </form.AppField>
+          </form.Form>
+        </form.AppForm>
       </Modal>
     )
   );

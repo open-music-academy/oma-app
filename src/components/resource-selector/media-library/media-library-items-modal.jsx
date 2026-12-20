@@ -1,10 +1,10 @@
 import PropTypes from 'prop-types';
 import Logger from '../../../common/logger.js';
 import { useTranslation } from 'react-i18next';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { SpinIcon } from '../../icons/icons.tsx';
 import ResourceUrl from '../shared/resource-url.jsx';
-import { Form } from 'antd';
+import { submitForm } from '../../form.tsx';
 import { Modal } from '../../modal.tsx';
 import { toast } from 'sonner';
 import { Button } from '../../ui/button.tsx';
@@ -42,7 +42,7 @@ function MediaLibaryItemsModal({
 }) {
   const { t } = useTranslation();
   const isMounted = useIsMounted();
-  const [updateForm] = Form.useForm();
+  const updateFormRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
   const [isFinishedUploading, setIsFinishedUploading] = useState(false);
@@ -60,16 +60,16 @@ function MediaLibaryItemsModal({
     }
 
     setIsVisible(true);
-  }, [t, isOpen, mode, updateForm]);
+  }, [t, isOpen, mode]);
 
   useEffect(() => {
     if (isOpen && isVisible && mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.update) {
-      updateForm.resetFields();
+      updateFormRef.current?.reset();
     }
-  }, [isOpen, isVisible, mode, updateForm]);
+  }, [isOpen, isVisible, mode]);
 
   const handleUpdateSaveClick = () => {
-    updateForm.submit();
+    submitForm(updateFormRef.current);
   };
 
   const handleFormUpdateFinish = async ({ shortDescription, languages, licenses, allRightsReserved, tags }) => {
@@ -176,7 +176,7 @@ function MediaLibaryItemsModal({
           <div className="MediaLibaryItemsModal-splitView">
             <ResourcePreviewWithMetadata urlOrFile={mediaLibraryItem.url} size={mediaLibraryItem.size} />
             <MediaLibraryMetadataForm
-              form={updateForm}
+              formRef={updateFormRef}
               file={mediaLibraryItem}
               useOptimizeImage={false}
               onFinish={handleFormUpdateFinish}

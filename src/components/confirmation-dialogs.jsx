@@ -1,13 +1,10 @@
 import LoginForm from './login-form.jsx';
 import React, { createRef } from 'react';
-import { Form } from 'antd';
 import { confirm } from './confirm.tsx';
-import { submitForm } from './form.tsx';
+import { Form, FormItem, submitForm } from './form.tsx';
 import { Checkbox } from './checkbox.tsx';
 import NeverScrollingTextArea from './never-scrolling-text-area.jsx';
 import { maxDocumentRevisionCreatedBecauseLength } from '../domain/validation-constants.js';
-
-const FormItem = Form.Item;
 
 export function confirmDiscardUnsavedChanges(t, onOk, onCancel = () => {}) {
   confirm({
@@ -204,16 +201,25 @@ export function confirmMediaFileRestore(t, fileNameOrFileNames, onOk, onCancel =
 export function confirmSectionHardDelete(t, onOk, onCancel = () => {}) {
   let dialog = null;
   let createDialogProps = null;
-  const formRef = React.createRef();
+  const values = { reason: '', deleteAllRevisions: false };
 
   const handleOk = () => {
-    const reason = formRef.current.getFieldValue('reason');
-    const deleteAllRevisions = formRef.current.getFieldValue('deleteAllVersions');
+    // The checkbox's value is read under another name, so it is always undefined (I-029, kept as it was)
+    const { reason, deleteAllVersions: deleteAllRevisions } = values;
     onOk({ reason, deleteAllRevisions });
   };
 
   const updateDialog = () => {
     dialog.update(createDialogProps());
+  };
+
+  const handleReasonChange = event => {
+    values.reason = event.target.value;
+    updateDialog();
+  };
+
+  const handleDeleteAllRevisionsChange = event => {
+    values.deleteAllRevisions = event.target.checked;
   };
 
   function createContent() {
@@ -226,14 +232,16 @@ export function confirmSectionHardDelete(t, onOk, onCancel = () => {}) {
         <br />
         <span>{t('confirmationDialogs:pleaseSpecifyAReason')}:</span>
         <br />
-        <Form ref={formRef}>
-          <FormItem name="reason" initialValue="">
-            <NeverScrollingTextArea onChange={updateDialog} />
+        <Form>
+          <FormItem>
+            <NeverScrollingTextArea defaultValue="" onChange={handleReasonChange} />
           </FormItem>
           <br />
           <br />
-          <FormItem name="deleteAllRevisions" initialValue={false} valuePropName="checked">
-            <Checkbox>{t('confirmationDialogs:deleteAllVersions')}</Checkbox>
+          <FormItem>
+            <Checkbox defaultChecked={false} onChange={handleDeleteAllRevisionsChange}>
+              {t('confirmationDialogs:deleteAllVersions')}
+            </Checkbox>
           </FormItem>
         </Form>
       </div>
@@ -241,7 +249,7 @@ export function confirmSectionHardDelete(t, onOk, onCancel = () => {}) {
   }
 
   createDialogProps = () => {
-    const isOkDisabled = (formRef?.current?.getFieldValue('reason')?.length || 0) < 3;
+    const isOkDisabled = values.reason.length < 3;
 
     return {
       title: t('confirmationDialogs:areYouSure'),
@@ -263,15 +271,19 @@ export function confirmSectionHardDelete(t, onOk, onCancel = () => {}) {
 export function confirmDocumentRevisionRestoration(t, revision, onOk, onCancel = () => {}) {
   let dialog = null;
   let createDialogProps = null;
-  const formRef = React.createRef();
+  const values = { revisionRestoredBecause: '' };
 
   const handleOk = () => {
-    const revisionRestoredBecause = formRef.current.getFieldValue('revisionRestoredBecause');
-    onOk({ revisionRestoredBecause });
+    onOk({ revisionRestoredBecause: values.revisionRestoredBecause });
   };
 
   const updateDialog = () => {
     dialog.update(createDialogProps());
+  };
+
+  const handleRevisionRestoredBecauseChange = event => {
+    values.revisionRestoredBecause = event.target.value;
+    updateDialog();
   };
 
   function createContent() {
@@ -280,13 +292,17 @@ export function confirmDocumentRevisionRestoration(t, revision, onOk, onCancel =
         {t('confirmationDialogs:restoreDocumentVersionConfirmation', { id: revision._id })}
         <br />
         <br />
-        <Form ref={formRef} layout="vertical">
+        <Form layout="vertical">
           <FormItem
-            initialValue=""
-            name="revisionRestoredBecause"
+            htmlFor="revisionRestoredBecause"
             label={`${t('confirmationDialogs:restoreDocumentVersionInputLabel')}:`}
           >
-            <NeverScrollingTextArea onChange={updateDialog} maxLength={maxDocumentRevisionCreatedBecauseLength} />
+            <NeverScrollingTextArea
+              id="revisionRestoredBecause"
+              defaultValue=""
+              onChange={handleRevisionRestoredBecauseChange}
+              maxLength={maxDocumentRevisionCreatedBecauseLength}
+            />
           </FormItem>
         </Form>
       </div>

@@ -26,9 +26,9 @@ import NeverScrollingTextArea from './never-scrolling-text-area.jsx';
 import DocumentApiClient from '../api-clients/document-api-client.js';
 import permissions, { hasUserPermission } from '../domain/permissions.js';
 import { ensureIsExcluded, ensureIsIncluded } from '../utils/array-utils.js';
-import React, { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { documentExtendedMetadataShape, documentMetadataEditShape } from '../ui/default-prop-types.js';
-import { Form } from 'antd';
+import { Form, FormItem } from './form.tsx';
 import { Empty } from './empty.tsx';
 import { Collapse } from './collapse.tsx';
 import { Modal } from './modal.tsx';
@@ -55,11 +55,17 @@ import {
   getValidationState
 } from './document-metadata-modal-utils.js';
 
-const FormItem = Form.Item;
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
 
 const logger = new Logger(import.meta.url);
+
+// A field's validation state (`getValidationState`) as the props of its form item
+const getFormItemValidationProps = ({ required = false, validateStatus, help }) => ({
+  required,
+  status: validateStatus === 'error' ? 'error' : '',
+  help
+});
 
 const getDefaultPublicContext = () => ({
   allowedEditors: [],
@@ -85,7 +91,6 @@ function DocumentMetadataModal({
   initialDocumentMetadata
 }) {
   const user = useUser();
-  const formRef = useRef(null);
   const settings = useSettings();
   const { uiLanguage } = useLocale();
   const clientConfig = useService(ClientConfig);
@@ -211,9 +216,7 @@ function DocumentMetadataModal({
   };
 
   const handleModalSaveClick = () => {
-    if (formRef.current) {
-      formRef.current.submit();
-    }
+    handleFinish();
   };
 
   const handleModalExtendedSaveClick = () => {
@@ -486,7 +489,7 @@ function DocumentMetadataModal({
           )}
         </div>
       )}
-      <Form ref={formRef} layout="vertical" onFinish={handleFinish} className="u-modal-body">
+      <Form layout="vertical" onSubmit={handleFinish} className="u-modal-body">
         <div className={classNames('DocumentMetadataModal-formContent', { 'is-hidden': !!showExtendedSaveScreen })}>
           {!!canSelectCloningStrategy && (
             <FormItem label={t('cloningStrategy')}>
@@ -498,7 +501,7 @@ function DocumentMetadataModal({
             </FormItem>
           )}
           {mode === DOCUMENT_METADATA_MODAL_MODE.clone && cloningStrategy === CLONING_STRATEGY.crossCloneIntoRoom && (
-            <FormItem label={t('common:room')} {...validationState.cloningTargetRoomId}>
+            <FormItem label={t('common:room')} {...getFormItemValidationProps(validationState.cloningTargetRoomId)}>
               <Select
                 value={cloningTargetRoomId}
                 loading={isLoadingRooms}
@@ -508,11 +511,11 @@ function DocumentMetadataModal({
               />
             </FormItem>
           )}
-          <FormItem label={t('common:title')} {...validationState.title}>
+          <FormItem label={t('common:title')} {...getFormItemValidationProps(validationState.title)}>
             <Input value={title} onChange={handleTitleChange} />
           </FormItem>
           <FormItem
-            {...validationState.shortDescription}
+            {...getFormItemValidationProps(validationState.shortDescription)}
             label={
               <Info tooltip={t('common:shortDescriptionInfo')} iconAfterContent>
                 {t('common:shortDescription')}
@@ -529,7 +532,7 @@ function DocumentMetadataModal({
             <LanguageSelect value={language} onChange={handleLanguageChange} />
           </FormItem>
           <FormItem
-            {...validationState.slug}
+            {...getFormItemValidationProps(validationState.slug)}
             label={
               <Info tooltip={t('common:slugInfo')} iconAfterContent>
                 {t('common:slug')}
@@ -539,7 +542,7 @@ function DocumentMetadataModal({
             <Input value={slug} onChange={handleSlugChange} />
           </FormItem>
           <FormItem
-            {...validationState.tags}
+            {...getFormItemValidationProps(validationState.tags)}
             label={
               <Info tooltip={t('tagsInfo')} iconAfterContent>
                 {t('common:tags')}
@@ -564,7 +567,7 @@ function DocumentMetadataModal({
             </FormItem>
           )}
           {!!canCreateSequence && !!generateSequence && (
-            <FormItem label={t('sequenceCount')} rules={[{ type: 'integer', min: 2, max: 100 }]}>
+            <FormItem label={t('sequenceCount')}>
               <InputNumber
                 value={sequenceCount}
                 onChange={handleSequenceCountChange}

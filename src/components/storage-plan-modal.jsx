@@ -1,14 +1,13 @@
 import PropTypes from 'prop-types';
 import ByteInput from './byte-input.jsx';
 import React, { useEffect } from 'react';
-import { Form } from 'antd';
 import { Modal } from './modal.tsx';
 import { Input } from './input.tsx';
+import { requiredText } from './form-schemas.ts';
+import { submitForm, useAppForm } from './form.tsx';
 import { useIsMounted } from '../ui/hooks.js';
 import { useTranslation } from 'react-i18next';
 import { storagePlanShape } from '../ui/default-prop-types.js';
-
-const FormItem = Form.Item;
 
 const DEFAULT_STORAGE_PLAN_MODAL_STORAGE_PLAN_NAMES_IN_USE = [];
 
@@ -20,48 +19,42 @@ function StoragePlanModal({
   onOk,
   onCancel
 }) {
-  const [form] = Form.useForm();
   const isMounted = useIsMounted();
   const { t } = useTranslation('storagePlanModal');
 
-  const nameValidationRules = [
-    {
-      required: true,
-      message: t('nameRequired'),
-      whitespace: true
-    },
-    {
-      validator: (_rule, value) => {
-        return value && storagePlanNamesInUse.includes(value)
-          ? Promise.reject(new Error(t('storagePlanNameIsInUse')))
-          : Promise.resolve();
-      }
-    }
-  ];
+  const nameSchema = requiredText(t('nameRequired')).refine(
+    value => value === '' || !storagePlanNamesInUse.includes(value),
+    { message: t('storagePlanNameIsInUse') }
+  );
 
-  const maxBytesValidationRules = [
-    {
-      min: 0,
-      max: Number.MAX_SAFE_INTEGER,
-      type: 'number',
-      message: t('numberTooSmallOrTooBig')
-    }
-  ];
-
-  useEffect(() => {
-    if (isOpen) {
-      form.resetFields();
-    }
-  }, [isOpen, form]);
-
-  const handleOk = () => {
-    form.submit();
-  };
+  // antd's `{ type: 'number', min: 0, max: Number.MAX_SAFE_INTEGER }`: no value, or a number in the range
+  const validateMaxBytes = ({ value }) =>
+    value === undefined
+    || value === null
+    || (typeof value === 'number' && !Number.isNaN(value) && value >= 0 && value <= Number.MAX_SAFE_INTEGER)
+      ? undefined
+      : t('numberTooSmallOrTooBig');
 
   const initialValues = {
     _id: storagePlan?._id || '',
     name: storagePlan?.name || t('newStoragePlan'),
     maxBytes: storagePlan?.maxBytes ?? 100 * 1000 * 1000
+  };
+
+  const form = useAppForm({
+    formId: 'storage-plan-form',
+    defaultValues: initialValues,
+    onSubmit: ({ value }) => onOk(value)
+  });
+
+  useEffect(() => {
+    if (isOpen) {
+      form.reset();
+    }
+  }, [isOpen, form]);
+
+  const handleOk = () => {
+    submitForm(form);
   };
 
   return (
@@ -76,24 +69,24 @@ function StoragePlanModal({
         okButtonProps={{ loading: isLoading }}
         forceRender
       >
-        <Form
-          form={form}
-          onFinish={onOk}
-          name="storage-plan-form"
-          layout="vertical"
-          initialValues={initialValues}
-          className="u-modal-body"
-        >
-          <FormItem name="_id" hidden>
-            <Input />
-          </FormItem>
-          <FormItem name="name" label={t('common:name')} rules={nameValidationRules}>
-            <Input />
-          </FormItem>
-          <FormItem name="maxBytes" label={t('common:capacity')} rules={maxBytesValidationRules}>
-            <ByteInput />
-          </FormItem>
-        </Form>
+        <form.AppForm>
+          <form.Form layout="vertical" className="u-modal-body">
+            <form.AppField name="name" validators={{ onChange: nameSchema }}>
+              {field => (
+                <field.FormItem label={t('common:name')} required>
+                  <Input />
+                </field.FormItem>
+              )}
+            </form.AppField>
+            <form.AppField name="maxBytes" validators={{ onChange: validateMaxBytes }}>
+              {field => (
+                <field.FormItem label={t('common:capacity')}>
+                  <ByteInput />
+                </field.FormItem>
+              )}
+            </form.AppField>
+          </form.Form>
+        </form.AppForm>
       </Modal>
     )
   );

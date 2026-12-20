@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import routes from '../utils/routes.js';
 import Logger from '../common/logger.js';
 import { useTranslation } from 'react-i18next';
+import { submitForm } from './form.tsx';
 import RoomMetadataForm from './room-metadata-form.jsx';
 import { handleApiError } from '../ui/error-helper.js';
 import React, { useState, useRef, useEffect } from 'react';
@@ -27,13 +28,13 @@ function RoomCreationModal({ isOpen, onClose }) {
 
   useEffect(() => {
     if (isOpen && formRef.current) {
-      formRef.current.resetFields();
+      formRef.current.reset();
     }
   }, [isOpen]);
 
   const handleOk = () => {
     if (formRef.current) {
-      formRef.current.submit();
+      submitForm(formRef.current);
     }
   };
 

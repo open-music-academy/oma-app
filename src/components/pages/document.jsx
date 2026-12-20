@@ -54,7 +54,7 @@ import {
 import { DOCUMENT_METADATA_MODAL_MODE } from '../document-metadata-modal-utils.js';
 import { ensureKeyIsExcluded, mapObjectValues } from '../../utils/object-utils.js';
 import DocumentInputApiClient from '../../api-clients/document-input-api-client.js';
-import { Form } from 'antd';
+import { Form, FormItem } from '../form.tsx';
 import { Breadcrumb } from '../breadcrumb.tsx';
 import { FloatButton } from '../float-button.tsx';
 import { Modal } from '../modal.tsx';
@@ -230,7 +230,6 @@ function Document({ initialState }) {
   const headerRef = useRef(null);
   const isMounted = useIsMounted();
   const commentsSectionRef = useRef(null);
-  const extendedSaveFormRef = useRef(null);
   const { t } = useTranslation('document');
   const pluginRegistry = useService(PluginRegistry);
   const documentApiClient = useSessionAwareApiClient(DocumentApiClient);
@@ -593,10 +592,8 @@ function Document({ initialState }) {
   };
 
   const handleExtendedSaveModalSave = () => {
-    if (extendedSaveFormRef.current) {
-      extendedSaveFormRef.current.submit();
-      setIsExtendedSaveModalOpen(false);
-    }
+    handleEditSave({ isExtendedSave: true });
+    setIsExtendedSaveModalOpen(false);
   };
 
   const handleDocumentCloneClick = () => {
@@ -1524,19 +1521,14 @@ function Document({ initialState }) {
         onOk={handleExtendedSaveModalSave}
         onCancel={handleExtendedSaveModalCancel}
       >
-        <Form
-          ref={extendedSaveFormRef}
-          layout="vertical"
-          onFinish={() => handleEditSave({ isExtendedSave: true })}
-          className="u-modal-body"
-        >
-          <Form.Item label={t('common:documentRevisionCreatedBecauseLabel')}>
+        <Form layout="vertical" onSubmit={() => handleEditSave({ isExtendedSave: true })} className="u-modal-body">
+          <FormItem label={t('common:documentRevisionCreatedBecauseLabel')}>
             <NeverScrollingTextArea
               value={revisionCreatedBecause}
               maxLength={maxDocumentRevisionCreatedBecauseLength}
               onChange={handleRevisionCreatedBecauseChange}
             />
-          </Form.Item>
+          </FormItem>
         </Form>
       </Modal>
 
