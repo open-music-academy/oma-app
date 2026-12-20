@@ -11,7 +11,8 @@ import SortingSelector from '../sorting-selector.jsx';
 import { objectsToCsv } from '../../utils/csv-utils.js';
 import HttpClient from '../../api-clients/http-client.ts';
 import { SORTING_DIRECTION } from '../../domain/constants.js';
-import { Table, DatePicker } from 'antd';
+import { DatePicker } from 'antd';
+import { DataTable } from '../data-table.tsx';
 import { Spin } from '../spin.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
@@ -111,7 +112,7 @@ function StatisticsUserContributionsTab() {
     filterItems
   } = useFiltering(initialQuery, filteringConfiguration);
   const { sorting, handleSortingSelectorChange, sortItems } = useSorting(initialQuery, sortingConfiguration);
-  const { paging, handleAntdTableChange, adjustPagingToItems } = usePaging(initialQuery);
+  const { paging, handlePageChange, adjustPagingToItems } = usePaging(initialQuery);
 
   const [totals, setTotals] = useState(null);
   const [allItems, setAllItems] = useState([]);
@@ -308,7 +309,7 @@ function StatisticsUserContributionsTab() {
     );
   };
 
-  const renderUser = (_, item) => {
+  const renderUser = item => {
     const userProfileUrl = routes.getUserProfileUrl(item.userId);
     return (
       <a href={userProfileUrl} className="StatisticsUserContributionsTab-userNameCell">
@@ -317,70 +318,40 @@ function StatisticsUserContributionsTab() {
     );
   };
 
+  const renderCountColumn = (key, columnHeaderKey, totalKey, distinct) => ({
+    id: key,
+    header: () =>
+      renderColumnTitleWithCountSubtitle({ title: t(columnHeaderKey), count: totals?.[totalKey], distinct }),
+    cell: ({ row }) => formatNumber(row.original[key]),
+    meta: { align: 'center', width: '140px' }
+  });
+
   const tableColumns = [
+    { id: 'userName', header: t('userNameColumnHeader'), cell: ({ row }) => renderUser(row.original) },
+    renderCountColumn('documentsCreatedCount', 'createdDocumentsCountColumnHeader', 'documentsCreatedCount', false),
+    renderCountColumn(
+      'documentsContributedToCount',
+      'editedDocumentsCountColumnHeader',
+      'documentsContributedToCount',
+      true
+    ),
     {
-      title: t('userNameColumnHeader'),
-      dataIndex: 'userName',
-      key: 'userName',
-      render: renderUser
-    },
-    {
-      title: () =>
-        renderColumnTitleWithCountSubtitle({
-          title: t('createdDocumentsCountColumnHeader'),
-          count: totals?.documentsCreatedCount,
-          distinct: false
-        }),
-      dataIndex: 'documentsCreatedCount',
-      key: 'documentsCreatedCount',
-      render: documentsCreatedCount => formatNumber(documentsCreatedCount),
-      align: 'center',
-      width: '140px'
-    },
-    {
-      title: () =>
-        renderColumnTitleWithCountSubtitle({
-          title: t('editedDocumentsCountColumnHeader'),
-          count: totals?.documentsContributedToCount,
-          distinct: true
-        }),
-      dataIndex: 'documentsContributedToCount',
-      key: 'documentsContributedToCount',
-      render: documentsContributedToCount => formatNumber(documentsContributedToCount),
-      align: 'center',
-      width: '140px'
-    },
-    {
-      title: t('editedDocumentsCategorizedCountColumnHeader'),
-      responsive: ['md'],
-      align: 'center',
-      children: [
-        {
-          title: () =>
-            renderColumnTitleWithCountSubtitle({
-              title: t('ownEditedDocumentsCountColumnHeader'),
-              count: totals?.ownDocumentsContributedToCount,
-              distinct: true
-            }),
-          dataIndex: 'ownDocumentsContributedToCount',
-          key: 'ownDocumentsContributedToCount',
-          render: ownDocumentsContributedToCount => formatNumber(ownDocumentsContributedToCount),
-          align: 'center',
-          width: '140px'
-        },
-        {
-          title: () =>
-            renderColumnTitleWithCountSubtitle({
-              title: t('otherEditedDocumentsCountColumnHeader'),
-              count: totals?.otherDocumentsContributedToCount,
-              distinct: true
-            }),
-          dataIndex: 'otherDocumentsContributedToCount',
-          key: 'otherDocumentsContributedToCount',
-          render: otherDocumentsContributedToCount => formatNumber(otherDocumentsContributedToCount),
-          align: 'center',
-          width: '140px'
-        }
+      id: 'editedDocumentsCategorizedCount',
+      header: t('editedDocumentsCategorizedCountColumnHeader'),
+      meta: { minScreen: 'md' },
+      columns: [
+        renderCountColumn(
+          'ownDocumentsContributedToCount',
+          'ownEditedDocumentsCountColumnHeader',
+          'ownDocumentsContributedToCount',
+          true
+        ),
+        renderCountColumn(
+          'otherDocumentsContributedToCount',
+          'otherEditedDocumentsCountColumnHeader',
+          'otherDocumentsContributedToCount',
+          true
+        )
       ]
     }
   ];
@@ -422,15 +393,14 @@ function StatisticsUserContributionsTab() {
           </Button>
         </Tooltip>
       </div>
-      <Table
-        rowKey="userId"
+      <DataTable
+        getRowId={item => item.userId}
         columns={tableColumns}
         loading={isFetchingItems}
-        dataSource={displayedItems}
+        data={displayedItems}
         className="u-table-with-pagination"
-        pagination={paging.antdTablePagination}
-        expandable={{ expandedRowRender: renderExpandedRow }}
-        onChange={handleAntdTableChange}
+        pagination={{ page: paging.values.page, pageSize: paging.values.pageSize, onChange: handlePageChange }}
+        renderExpandedRow={renderExpandedRow}
       />
     </div>
   );

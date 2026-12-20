@@ -21,20 +21,11 @@ const adjustValuesToItems = (values, items) => ({
 
 const createPaging = values => ({
   values,
-  query: valuesToQuery(values),
-  antdTablePagination: {
-    current: values.page,
-    pageSize: values.pageSize,
-    showSizeChanger: true
-  }
+  query: valuesToQuery(values)
 });
 
 export function usePaging(initialQuery) {
   const [paging, setPaging] = useState(() => createPaging(queryToValues(initialQuery)));
-
-  const handleAntdTableChange = useCallback(({ current, pageSize }) => {
-    setPaging(createPaging({ page: current, pageSize }));
-  }, []);
 
   const handlePageChange = useCallback((page, pageSize) => {
     setPaging(createPaging({ page, pageSize }));
@@ -44,5 +35,5 @@ export function usePaging(initialQuery) {
     setPaging(oldPaging => createPaging(adjustValuesToItems(oldPaging.values, items)));
   }, []);
 
-  return { paging, handleAntdTableChange, handlePageChange, adjustPagingToItems };
+  return { paging, handlePageChange, adjustPagingToItems };
 }
