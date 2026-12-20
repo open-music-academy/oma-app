@@ -7,7 +7,7 @@ import { IconChevronUp, IconChevronDown } from '@tabler/icons-react';
 
 // Adapted to antd's Select (D-060): the list opens below the trigger with the trigger's width, antd's arrow, item
 // hover and selected colors, no check mark; the trigger looks and reacts like Input; the trigger's icon can be replaced
-// (antd's loading spinner, Phase 5, step 9)
+// (antd's loading spinner, Phase 5, step 9); a long value ends in an ellipsis, as in antd (Phase 5, step 9)
 // z-index: antd's layer for popups (1050), above antd's modals (1000) and the application's sticky content (901), Phase 5, step 9
 
 function Select({ ...props }: React.ComponentProps<typeof SelectPrimitive.Root>) {
@@ -37,7 +37,7 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "flex w-fit cursor-pointer items-center justify-between gap-1.5 rounded-md border border-input bg-background px-[11px] text-sm whitespace-nowrap text-foreground transition-all outline-none select-none not-disabled:hover:border-primary-hover focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary-outline data-[state=open]:border-primary data-[state=open]:ring-2 data-[state=open]:ring-primary-outline disabled:cursor-not-allowed disabled:text-disabled aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive-outline data-placeholder:text-placeholder data-[size=default]:h-8 data-[size=sm]:h-6 data-[size=sm]:rounded-sm data-[size=sm]:px-[7px] *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "flex w-fit cursor-pointer items-center justify-between gap-1.5 rounded-md border border-input bg-background px-[11px] text-sm whitespace-nowrap text-foreground transition-all outline-none select-none not-disabled:hover:border-primary-hover focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary-outline data-[state=open]:border-primary data-[state=open]:ring-2 data-[state=open]:ring-primary-outline disabled:cursor-not-allowed disabled:text-disabled aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive-outline data-placeholder:text-placeholder data-[size=default]:h-8 data-[size=sm]:h-6 data-[size=sm]:rounded-sm data-[size=sm]:px-[7px] *:data-[slot=select-value]:min-w-0 *:data-[slot=select-value]:flex-1 *:data-[slot=select-value]:truncate *:data-[slot=select-value]:text-start dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

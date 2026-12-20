@@ -11,6 +11,9 @@ import { RadioDot, RadioGroupItem, radioGroupItemClassName } from './ui/radio-gr
  * booleans) are passed as JSON. onChange receives an event whose target holds the new value, as antd's. A tooltip
  * can wrap a Radio.Button directly: it receives the tooltip's props and ref. The checked look is keyed to
  * `aria-checked`, because a tooltip trigger sets its own `data-state` on the button.
+ * The outer elements' display is an inline style: the application's LESS sets display on class names it passes to
+ * the components, which antd's equally specific rules (loaded later) overrode unless marked !important; unlayered,
+ * those LESS rules would win over Tailwind's classes, and an !important class would beat their !important ones.
  */
 
 type RadioValue = string | number | boolean | null;
@@ -118,8 +121,8 @@ function RadioGroup({
         value={currentKey}
         disabled={disabled}
         onValueChange={handleValueChange}
-        className={cn('inline-block align-middle text-sm text-foreground', className)}
-        style={style}
+        className={cn('align-middle text-sm text-foreground', className)}
+        style={{ display: 'inline-block', ...style }}
       >
         {normalizedOptions.map(option => (
           <Item key={toKey(option.value)} value={option.value} disabled={option.disabled}>
@@ -187,11 +190,11 @@ function RadioBase({
   return (
     <label
       className={cn(
-        'me-2 inline-flex cursor-pointer items-center align-middle',
+        'me-2 cursor-pointer items-center align-middle',
         isDisabled && 'cursor-not-allowed text-disabled',
         className
       )}
-      style={style}
+      style={{ display: 'inline-flex', ...style }}
     >
       {control}
       {children !== undefined && children !== null && <span className="px-2">{children}</span>}
@@ -202,7 +205,7 @@ function RadioBase({
 const BUTTON_SIZES: Record<RadioSize, string> = {
   small: 'h-6 px-[7px] first-of-type:rounded-s-sm last-of-type:rounded-e-sm',
   middle: 'h-8 px-[15px] first-of-type:rounded-s-md last-of-type:rounded-e-md',
-  large: 'h-10 px-[15px] text-lg first-of-type:rounded-s-lg last-of-type:rounded-e-lg'
+  large: 'h-10 px-[15px] text-[18px] first-of-type:rounded-s-lg last-of-type:rounded-e-lg'
 };
 
 function RadioButton({ value, onChange, children, className, disabled, ...props }: RadioItemProps) {
@@ -213,16 +216,17 @@ function RadioButton({ value, onChange, children, className, disabled, ...props 
     <RadioGroupPrimitive.Item
       data-slot="radio-button"
       {...props}
+      style={{ display: 'inline-flex', ...props.style }}
       value={toKey(value)}
       disabled={disabled ?? group.disabled}
       className={cn(
-        'relative -ms-px inline-flex cursor-pointer items-center gap-2 border border-input bg-background align-middle text-sm text-foreground transition-colors outline-none select-none first-of-type:ms-0',
+        'relative -ms-px cursor-pointer items-center gap-2 border border-input bg-background align-middle text-sm text-foreground transition-colors outline-none select-none first-of-type:ms-0',
         'not-disabled:hover:text-primary focus-visible:z-[2] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary-border',
-        'aria-checked:z-[1] aria-checked:border-primary',
+        'aria-checked:z-[1] aria-checked:not-disabled:border-primary',
         group.buttonStyle === 'solid'
-          ? 'aria-checked:bg-primary aria-checked:text-primary-foreground aria-checked:not-disabled:hover:border-primary-hover aria-checked:not-disabled:hover:bg-primary-hover aria-checked:not-disabled:hover:text-primary-foreground'
-          : 'aria-checked:text-primary aria-checked:not-disabled:hover:border-primary-hover aria-checked:not-disabled:hover:text-primary-hover',
-        'disabled:cursor-not-allowed disabled:border-input disabled:bg-black/4 disabled:text-disabled aria-checked:disabled:bg-black/15',
+          ? 'aria-checked:not-disabled:bg-primary aria-checked:not-disabled:text-primary-foreground aria-checked:not-disabled:hover:border-primary-hover aria-checked:not-disabled:hover:bg-primary-hover aria-checked:not-disabled:hover:text-primary-foreground'
+          : 'aria-checked:not-disabled:text-primary aria-checked:not-disabled:hover:border-primary-hover aria-checked:not-disabled:hover:text-primary-hover',
+        'disabled:cursor-not-allowed disabled:bg-transparent disabled:text-disabled aria-checked:disabled:bg-black/15',
         BUTTON_SIZES[group.size],
         className
       )}

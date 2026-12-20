@@ -10,7 +10,7 @@ function RadioGroup({ className, ...props }: React.ComponentProps<typeof RadioGr
 
 // The look of a radio, also used by a radio outside a group (src/components/radio.tsx, Phase 5, step 9)
 const radioGroupItemClassName =
-  'group/radio-group-item peer relative flex aspect-square size-[17.5px] shrink-0 cursor-pointer rounded-full border border-input bg-background outline-none after:absolute after:-inset-x-3 after:-inset-y-2 not-disabled:hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary-border disabled:cursor-not-allowed disabled:border-border disabled:bg-black/4 aria-invalid:border-destructive aria-invalid:aria-checked:border-primary dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-primary dark:data-checked:bg-primary';
+  'group/radio-group-item peer relative flex aspect-square size-[17.5px] shrink-0 cursor-pointer rounded-full border border-input bg-background outline-none after:absolute after:-inset-x-3 after:-inset-y-2 not-disabled:hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary-border disabled:cursor-not-allowed disabled:border-border disabled:bg-transparent aria-invalid:border-destructive aria-invalid:aria-checked:border-primary dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-primary dark:data-checked:bg-primary';
 
 function RadioDot() {
   return (

@@ -8,6 +8,9 @@ import { CircleXFilledIcon, EyeIcon, EyeOffIcon } from './icons/icons.tsx';
  * step 9), drawn like shadcn/ui's Input (adapted to antd's look, D-060). The ref is the native element. antd's
  * Form.Item passes value, onChange, id and the aria attributes, which reach the native element, so the fields work
  * inside antd's forms until step 10 replaces them.
+ * The outer elements' display is an inline style: the application's LESS sets display on class names it passes to
+ * the components, which antd's equally specific rules (loaded later) overrode unless marked !important; unlayered,
+ * those LESS rules would win over Tailwind's classes, and an !important class would beat their !important ones.
  */
 
 export type InputSize = 'small' | 'middle' | 'large';
@@ -17,17 +20,28 @@ type Status = '' | 'error' | 'warning';
 const BOX =
   'w-full min-w-0 rounded-md border border-input bg-background text-sm text-foreground transition-all outline-none';
 const BOX_STATES =
-  'not-disabled:hover:border-primary-hover focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary-outline disabled:cursor-not-allowed disabled:bg-black/4 disabled:text-disabled aria-invalid:border-destructive aria-invalid:not-disabled:hover:border-destructive-border-hover aria-invalid:focus-visible:border-destructive aria-invalid:focus-visible:ring-destructive-outline';
+  'not-disabled:hover:border-primary-hover focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary-outline disabled:cursor-not-allowed disabled:bg-transparent disabled:text-disabled aria-invalid:border-destructive aria-invalid:not-disabled:hover:border-destructive-border-hover aria-invalid:focus-visible:border-destructive aria-invalid:focus-visible:ring-destructive-outline';
 // The same states for a wrapper, reacting to the field inside it
 const WRAPPER_STATES =
-  'not-has-disabled:hover:border-primary-hover has-focus-visible:border-primary has-focus-visible:ring-2 has-focus-visible:ring-primary-outline has-disabled:cursor-not-allowed has-disabled:bg-black/4 has-disabled:text-disabled has-aria-invalid:border-destructive has-aria-invalid:has-focus-visible:ring-destructive-outline';
+  'not-has-disabled:hover:border-primary-hover has-focus-visible:border-primary has-focus-visible:ring-2 has-focus-visible:ring-primary-outline has-disabled:cursor-not-allowed has-disabled:bg-transparent has-disabled:text-disabled has-aria-invalid:border-destructive has-aria-invalid:has-focus-visible:ring-destructive-outline';
 const WARNING = 'border-warning not-disabled:hover:border-warning focus-visible:border-warning';
+// Large controls use antd's fontSizeLG, derived from 15.5 px: 18 px
 const SIZES: Record<InputSize, string> = {
   small: 'h-6 rounded-sm px-[7px]',
   middle: 'h-8 px-[11px] py-1',
-  large: 'h-10 rounded-lg px-[11px] text-lg'
+  large: 'h-10 rounded-lg px-[11px] text-[18px]'
 };
 const PLACEHOLDER = 'placeholder:text-placeholder';
+
+// antd's showCount: true, or a formatter that renders the count itself (the application positions it below the field)
+type ShowCount = boolean | { formatter: (info: { count: number; maxLength?: number; value: string }) => ReactNode };
+
+function renderCount(showCount: ShowCount, length: number, maxLength: number | undefined, value: unknown) {
+  if (typeof showCount === 'object') {
+    return showCount.formatter({ count: length, maxLength, value: String(value ?? '') });
+  }
+  return maxLength ? `${length} / ${maxLength}` : length;
+}
 
 function statusProps(status: Status | undefined) {
   return status === 'error' ? { 'aria-invalid': true } : {};
@@ -76,7 +90,7 @@ export type InputProps = Omit<ComponentProps<'input'>, 'size' | 'prefix'> & {
   addonBefore?: ReactNode;
   addonAfter?: ReactNode;
   allowClear?: boolean;
-  showCount?: boolean;
+  showCount?: ShowCount;
   onPressEnter?: (event: KeyboardEvent<HTMLInputElement>) => void;
 };
 
@@ -145,7 +159,7 @@ function InputBase({
       className={
         hasAffix
           ? cn(
-              'h-full min-w-0 flex-1 border-0 bg-transparent p-0 outline-none disabled:cursor-not-allowed',
+              'h-full w-full min-w-0 flex-1 border-0 bg-transparent p-0 outline-none disabled:cursor-not-allowed',
               PLACEHOLDER
             )
           : cn(
@@ -170,12 +184,12 @@ function InputBase({
         BOX,
         WRAPPER_STATES,
         SIZES[size],
-        'inline-flex cursor-text items-center gap-1',
+        'relative cursor-text items-center gap-1',
         status === 'warning' && WARNING,
         groupClasses,
         !hasAddon && className
       )}
-      style={hasAddon ? undefined : style}
+      style={{ display: 'inline-flex', ...(hasAddon ? undefined : style) }}
       onMouseDown={event => {
         if (event.target !== inputRef.current) {
           event.preventDefault();
@@ -199,7 +213,9 @@ function InputBase({
           <CircleXFilledIcon />
         </button>
       )}
-      {!!showCount && <span className="shrink-0 text-black/45">{maxLength ? `${length} / ${maxLength}` : length}</span>}
+      {!!showCount && (
+        <span className="shrink-0 text-black/45">{renderCount(showCount, length, maxLength, props.value)}</span>
+      )}
       {!!suffix && <span className="flex shrink-0 items-center">{suffix}</span>}
     </span>
   ) : (
@@ -211,7 +227,11 @@ function InputBase({
   }
 
   return (
-    <span data-slot="input-group" className={cn('flex w-full items-stretch', className)} style={style}>
+    <span
+      data-slot="input-group"
+      className={cn('w-full items-stretch', className)}
+      style={{ display: 'flex', ...style }}
+    >
       {!!addonBefore && <Addon side="before">{addonBefore}</Addon>}
       {field}
       {!!addonAfter && <Addon side="after">{addonAfter}</Addon>}
@@ -224,7 +244,7 @@ type AutoSize = boolean | { minRows?: number; maxRows?: number };
 export type TextAreaProps = ComponentProps<'textarea'> & {
   status?: Status;
   autoSize?: AutoSize;
-  showCount?: boolean;
+  showCount?: ShowCount;
   onPressEnter?: (event: KeyboardEvent<HTMLTextAreaElement>) => void;
 };
 
@@ -239,8 +259,10 @@ function resizeTextArea(textarea: HTMLTextAreaElement, autoSize: AutoSize) {
     + Number.parseFloat(computed.borderTopWidth)
     + Number.parseFloat(computed.borderBottomWidth);
 
-  textarea.style.height = 'auto';
-  const contentHeight = textarea.scrollHeight + Number.parseFloat(computed.borderTopWidth) * 2;
+  // At height 0 the scroll height is the content's (with padding); at 'auto' it would be at least the default two rows
+  textarea.style.height = '0px';
+  const contentHeight =
+    textarea.scrollHeight + Number.parseFloat(computed.borderTopWidth) + Number.parseFloat(computed.borderBottomWidth);
   const height = Math.min(Math.max(contentHeight, minRows * lineHeight + extra), maxRows * lineHeight + extra);
   textarea.style.height = `${height}px`;
   textarea.style.overflowY = contentHeight > height ? 'auto' : 'hidden';
@@ -316,7 +338,7 @@ function TextArea({
     <div data-slot="textarea-count" className={cn('relative', className)} style={style}>
       {textarea}
       <span className="pointer-events-none absolute end-0 -bottom-[1.6em] text-black/45">
-        {props.maxLength ? `${length} / ${props.maxLength}` : length}
+        {renderCount(showCount, length, props.maxLength, props.value)}
       </span>
     </div>
   );

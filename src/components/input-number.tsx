@@ -9,6 +9,9 @@ import { ChevronDownIcon, ChevronUpIcon } from './icons/icons.tsx';
  * the field is clamped to min and max, rounded to the precision and reported again; the arrow keys and the handles
  * on the right step the value. The field has the role spinbutton with its range, as antd's had. 90 px wide unless a
  * style or class sets the width (antd's default).
+ * The outer elements' display is an inline style: the application's LESS sets display on class names it passes to
+ * the components, which antd's equally specific rules (loaded later) overrode unless marked !important; unlayered,
+ * those LESS rules would win over Tailwind's classes, and an !important class would beat their !important ones.
  */
 
 type NumberValue = number | null;
@@ -48,7 +51,7 @@ function defaultParser(displayValue: string) {
   return displayValue.replace(/[^\d.\-eE]/g, '');
 }
 
-const SIZES = { small: 'h-6 rounded-sm', middle: 'h-8', large: 'h-10 rounded-lg text-lg' };
+const SIZES = { small: 'h-6 rounded-sm', middle: 'h-8', large: 'h-10 rounded-lg text-[18px]' };
 
 export function InputNumber({
   value,
@@ -177,13 +180,13 @@ export function InputNumber({
     <div
       data-slot="input-number"
       className={cn(
-        'group/input-number relative inline-flex w-[90px] overflow-hidden rounded-md border border-input bg-background text-sm text-foreground transition-all',
+        'group/input-number relative w-[90px] overflow-hidden rounded-md border border-input bg-background text-sm text-foreground transition-all',
         'not-has-disabled:hover:border-primary-hover has-focus-visible:border-primary has-focus-visible:ring-2 has-focus-visible:ring-primary-outline has-aria-invalid:border-destructive has-aria-invalid:has-focus-visible:ring-destructive-outline',
-        disabled && 'cursor-not-allowed bg-black/4 text-disabled',
+        disabled && 'cursor-not-allowed bg-transparent text-disabled',
         SIZES[size],
         addonAfter ? 'rounded-e-none' : className
       )}
-      style={addonAfter ? undefined : style}
+      style={{ display: 'inline-flex', ...(addonAfter ? undefined : style) }}
     >
       <input
         {...ariaProps}
@@ -220,7 +223,11 @@ export function InputNumber({
   }
 
   return (
-    <span data-slot="input-group" className={cn('inline-flex items-stretch', className)} style={style}>
+    <span
+      data-slot="input-group"
+      className={cn('items-stretch', className)}
+      style={{ display: 'inline-flex', ...style }}
+    >
       {field}
       <span className="flex shrink-0 items-center rounded-e-md border border-s-0 border-input bg-black/2 px-[11px] text-sm">
         {addonAfter}

@@ -8,6 +8,9 @@ import { Checkbox as CheckboxBox } from './ui/checkbox.tsx';
  * shadcn/ui's Checkbox (Radix). As in antd, a checkbox with children is a label around the box and the text, and
  * onChange receives an event whose target holds the checkbox's props with the new `checked` (the piano editor reads
  * its own props from there). antd's Form.Item passes `checked` (valuePropName), onChange, id and the aria attributes.
+ * The outer elements' display is an inline style: the application's LESS sets display on class names it passes to
+ * the components, which antd's equally specific rules (loaded later) overrode unless marked !important; unlayered,
+ * those LESS rules would win over Tailwind's classes, and an !important class would beat their !important ones.
  */
 
 type CheckboxValue = string | number | boolean;
@@ -117,11 +120,11 @@ function CheckboxBase(props: CheckboxProps) {
   return (
     <label
       className={cn(
-        'inline-flex cursor-pointer items-center align-middle text-sm text-foreground',
+        'cursor-pointer items-center align-middle text-sm text-foreground',
         isDisabled && 'cursor-not-allowed text-disabled',
         className
       )}
-      style={style}
+      style={{ display: 'inline-flex', ...style }}
       title={title}
     >
       {box}
@@ -176,7 +179,7 @@ function CheckboxGroup({
 
   return (
     <GroupContext value={{ value: currentValue, disabled, toggle }}>
-      <div id={id} className={cn('inline-flex flex-wrap gap-x-2', className)} style={style}>
+      <div id={id} className={cn('flex-wrap gap-x-2', className)} style={{ display: 'inline-flex', ...style }}>
         {normalizedOptions.map(option => (
           <CheckboxBase key={String(option.value)} value={option.value} disabled={option.disabled}>
             {option.label}

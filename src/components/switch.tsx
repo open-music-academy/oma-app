@@ -29,6 +29,11 @@ export type SwitchProps = {
   'aria-describedby'?: string;
 };
 
+const CHILDREN_MARGINS = {
+  small: { checked: 'ms-1 me-4', unchecked: 'ms-4 me-1' },
+  default: { checked: 'ms-[8.17px] me-[24.33px]', unchecked: 'ms-[24.33px] me-[8.17px]' }
+};
+
 export function Switch({
   checked,
   defaultChecked = false,
@@ -65,14 +70,16 @@ export function Switch({
         event.preventDefault();
         handleClick(event);
       }}
-      className={cn('align-middle', hasChildren && size === 'default' && 'min-w-[48.66px]', className)}
+      className={cn('align-middle', className)}
     >
-      {hasChildren && (
+      {hasChildren
+      // In the track's flow, so that it widens the track as in antd: on the handle's side, the handle and its
+      // padding (antd's innerMaxMargin), on the other side half a handle (innerMinMargin), less the track's padding
+      && (
         <span
           className={cn(
-            'pointer-events-none absolute inset-y-0 flex items-center text-xs text-primary-foreground',
-            size === 'small' ? 'text-[10px]' : '',
-            isChecked ? 'start-[7px] end-[26px]' : 'start-[26px] end-[7px] justify-end'
+            'pointer-events-none flex items-center text-[13.5px] text-primary-foreground',
+            CHILDREN_MARGINS[size][isChecked ? 'checked' : 'unchecked']
           )}
         >
           {isChecked ? checkedChildren : unCheckedChildren}
