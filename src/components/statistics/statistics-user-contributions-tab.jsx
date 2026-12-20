@@ -4,7 +4,7 @@ import deepEqual from 'fast-deep-equal';
 import routes from '../../utils/routes.js';
 import FilterInput from '../filter-input.jsx';
 import { useTranslation } from 'react-i18next';
-import { TableExportIcon } from '../icons/icons.jsx';
+import { TableExportIcon } from '../icons/icons.tsx';
 import { usePaging } from '../../ui/paging-hooks.js';
 import { useService } from '../container-context.js';
 import SortingSelector from '../sorting-selector.jsx';

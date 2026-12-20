@@ -2,9 +2,8 @@ import PropTypes from 'prop-types';
 import routes from '../../utils/routes.js';
 import slugify from '@sindresorhus/slugify';
 import { Modal, Spin, Tooltip } from 'antd';
-import { ExternalLinkIcon } from '../icons/icons.jsx';
+import { ExternalLinkIcon, HelpCircleIcon } from '../icons/icons.tsx';
 import { Trans, useTranslation } from 'react-i18next';
-import { QuestionCircleOutlined } from '@ant-design/icons';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import MediaLibraryApiClient from '../../api-clients/media-library-api-client.js';
@@ -143,7 +142,7 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClo
           <Fragment>
             &nbsp;&nbsp;
             <Tooltip title={tooltipText}>
-              <QuestionCircleOutlined className="MediaLibraryItemUsageModal-infoIcon" />
+              <HelpCircleIcon aria-label="question-circle" className="MediaLibraryItemUsageModal-infoIcon" />
             </Tooltip>
           </Fragment>
         )}

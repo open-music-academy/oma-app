@@ -2,7 +2,7 @@ import * as ut from './custom/utils.js';
 import PianoInfo from './piano-info.jsx';
 import { useTranslation } from 'react-i18next';
 import { pianoLayout } from './custom/piano.jsx';
-import { PlusOutlined } from '@ant-design/icons';
+import { PlusIcon } from '../../components/icons/icons.tsx';
 import id from '../../utils/unique-id.js';
 import AbcEditorItem from './custom/abc-editor-item.jsx';
 import React, { useState, useRef, useEffect } from 'react';
@@ -629,7 +629,11 @@ export default function PianoEditor({ content, onContentChanged }) {
           && renderIntervalSelector(tests[index].noteSequenceCheckboxStates, EXERCISE_TYPES.noteSequence, index)}
         {!!tests[index].isCustomNoteSequence && renderCustomNoteSequencePanels(index)}
         {!!tests[index].isCustomNoteSequence && (
-          <Button type="primary" icon={<PlusOutlined />} onClick={() => handleAddCustomNoteSequenceButtonClick(index)}>
+          <Button
+            type="primary"
+            icon={<PlusIcon aria-label="plus" />}
+            onClick={() => handleAddCustomNoteSequenceButtonClick(index)}
+          >
             {t('addCustomNoteSequence')}
           </Button>
         )}
@@ -688,7 +692,7 @@ export default function PianoEditor({ content, onContentChanged }) {
         ))}
       </Form>
 
-      <Button type="primary" icon={<PlusOutlined />} onClick={handleAddTestButtonClick}>
+      <Button type="primary" icon={<PlusIcon aria-label="plus" />} onClick={handleAddTestButtonClick}>
         {t('earTraining:addTest')}
       </Button>
     </div>

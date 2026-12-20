@@ -5,14 +5,14 @@ import DimensionsProvider from './dimensions-provider.jsx';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { IMAGE_OPTIMIZATION_QUALITY, IMAGE_OPTIMIZATION_THRESHOLD_WIDTH } from '../domain/constants.js';
 import {
-  ColumnHeightOutlined,
-  ColumnWidthOutlined,
-  RotateLeftOutlined,
-  RotateRightOutlined,
-  SyncOutlined,
-  ZoomInOutlined,
-  ZoomOutOutlined
-} from '@ant-design/icons';
+  ArrowAutofitHeightIcon,
+  ArrowAutofitWidthIcon,
+  RotateLeftIcon,
+  RotateRightIcon,
+  RefreshIcon,
+  ZoomInIcon,
+  ZoomOutIcon
+} from './icons/icons.tsx';
 import { noop } from '../utils/noop.ts';
 
 const DEFAULT_CROPPER_OPTIONS = {
@@ -151,25 +151,49 @@ function ImageEditor({ file, editorRef, onCrop = noop }) {
       </div>
       <div className="ImageEditor-controls">
         <Tooltip title={t('common:reset')}>
-          <Button type="link" icon={<SyncOutlined />} onClick={() => handleCropperAction('reset')} />
+          <Button type="link" icon={<RefreshIcon aria-label="sync" />} onClick={() => handleCropperAction('reset')} />
         </Tooltip>
         <Tooltip title={t('zoomIn')}>
-          <Button type="link" icon={<ZoomInOutlined />} onClick={() => handleCropperAction('zoom', 0.1)} />
+          <Button
+            type="link"
+            icon={<ZoomInIcon aria-label="zoom-in" />}
+            onClick={() => handleCropperAction('zoom', 0.1)}
+          />
         </Tooltip>
         <Tooltip title={t('zoomOut')}>
-          <Button type="link" icon={<ZoomOutOutlined />} onClick={() => handleCropperAction('zoom', -0.1)} />
+          <Button
+            type="link"
+            icon={<ZoomOutIcon aria-label="zoom-out" />}
+            onClick={() => handleCropperAction('zoom', -0.1)}
+          />
         </Tooltip>
         <Tooltip title={t('rotateRight')}>
-          <Button type="link" icon={<RotateRightOutlined />} onClick={() => handleCropperAction('rotate', 90)} />
+          <Button
+            type="link"
+            icon={<RotateRightIcon aria-label="rotate-right" />}
+            onClick={() => handleCropperAction('rotate', 90)}
+          />
         </Tooltip>
         <Tooltip title={t('rotateLeft')}>
-          <Button type="link" icon={<RotateLeftOutlined />} onClick={() => handleCropperAction('rotate', -90)} />
+          <Button
+            type="link"
+            icon={<RotateLeftIcon aria-label="rotate-left" />}
+            onClick={() => handleCropperAction('rotate', -90)}
+          />
         </Tooltip>
         <Tooltip title={t('scaleX')}>
-          <Button type="link" icon={<ColumnWidthOutlined />} onClick={() => handleCropperAction('scaleX', -1)} />
+          <Button
+            type="link"
+            icon={<ArrowAutofitWidthIcon aria-label="column-width" />}
+            onClick={() => handleCropperAction('scaleX', -1)}
+          />
         </Tooltip>
         <Tooltip title={t('scaleY')}>
-          <Button type="link" icon={<ColumnHeightOutlined />} onClick={() => handleCropperAction('scaleY', -1)} />
+          <Button
+            type="link"
+            icon={<ArrowAutofitHeightIcon aria-label="column-height" />}
+            onClick={() => handleCropperAction('scaleY', -1)}
+          />
         </Tooltip>
       </div>
     </div>

@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import FavoriteToggle from './favorite-toggle.jsx';
 import { useDateFormat } from './locale-context.jsx';
 import { FAVORITE_TYPE } from '../domain/constants.js';
-import { InfoCircleOutlined, UserOutlined } from '@ant-design/icons';
+import { InfoIcon, UserIcon } from './icons/icons.tsx';
 import { contributedDocumentMetadataShape, favoriteDocumentShape } from '../ui/default-prop-types.js';
 import { noop } from '../utils/noop.ts';
 
@@ -42,7 +42,7 @@ function DocumentCard({ doc = null, favoriteDocument = null, onToggleFavorite = 
     return (
       <Tooltip title={tooltip}>
         <div className="DocumentCard-helpAction">
-          <UserOutlined />
+          <UserIcon aria-label="user" />
         </div>
       </Tooltip>
     );
@@ -52,7 +52,7 @@ function DocumentCard({ doc = null, favoriteDocument = null, onToggleFavorite = 
     return (
       <Tooltip title={tooltip}>
         <div className="DocumentCard-helpAction">
-          <InfoCircleOutlined />
+          <InfoIcon aria-label="info-circle" />
         </div>
       </Tooltip>
     );

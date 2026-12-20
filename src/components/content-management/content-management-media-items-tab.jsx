@@ -16,7 +16,7 @@ import ResourceTypeIcon from '../resource-type-icon.jsx';
 import MediaUsageSelect from '../media-usage-select.jsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
 import { handleApiError } from '../../ui/error-helper.js';
-import { InfoIcon, RestoreIcon } from '../icons/icons.jsx';
+import { InfoIcon, RestoreIcon } from '../icons/icons.tsx';
 import { Button, message, Table, DatePicker } from 'antd';
 import PreviewIcon from '../icons/general/preview-icon.jsx';
 import { SORTING_DIRECTION } from '../../domain/constants.js';

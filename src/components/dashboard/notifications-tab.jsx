@@ -4,9 +4,8 @@ import Spinner from '../spinner.jsx';
 import { Button, Tooltip } from 'antd';
 import routes from '../../utils/routes.js';
 import EmptyState from '../empty-state.jsx';
-import { InputsIcon } from '../icons/icons.jsx';
+import { InputsIcon, BellIcon } from '../icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
-import { BellOutlined } from '@ant-design/icons';
 import { useDateFormat } from '../locale-context.jsx';
 import CloseIcon from '../icons/general/close-icon.jsx';
 import { EVENT_TYPE } from '../../domain/constants.js';
@@ -127,7 +126,11 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
       {!!loading && <Spinner />}
 
       {!loading && !!showEmptyState && (
-        <EmptyState icon={<BellOutlined />} title={t('emptyStateTitle')} subtitle={t('emptyStateSubtitle')} />
+        <EmptyState
+          icon={<BellIcon aria-label="bell" />}
+          title={t('emptyStateTitle')}
+          subtitle={t('emptyStateSubtitle')}
+        />
       )}
 
       {!loading && !showEmptyState && (

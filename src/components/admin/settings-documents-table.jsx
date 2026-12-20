@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import React, { memo } from 'react';
 import DeleteButton from '../delete-button.jsx';
 import { useTranslation } from 'react-i18next';
-import { PlusOutlined } from '@ant-design/icons';
+import { PlusIcon } from '../icons/icons.tsx';
 import { Form, Table, Button, Input } from 'antd';
 import DocumentSelector from '../document-selector.jsx';
 import MoveUpIcon from '../icons/general/move-up-icon.jsx';
@@ -77,7 +77,7 @@ function SettingsDocumentsTable({ settingsDocuments, onChange }) {
   const renderActions = (text, record, index) => <DeleteButton onClick={() => handleDeleteClick(index)} />;
 
   const renderActionsTitle = () => (
-    <Button size="small" type="primary" icon={<PlusOutlined />} onClick={() => handleAddClick()} />
+    <Button size="small" type="primary" icon={<PlusIcon aria-label="plus" />} onClick={() => handleAddClick()} />
   );
 
   const columns = [

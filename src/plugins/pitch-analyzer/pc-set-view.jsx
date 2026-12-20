@@ -1,14 +1,15 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { DownOutlined, SearchOutlined } from '@ant-design/icons';
+import { ChevronDownIcon, SearchIcon } from '../../components/icons/icons.tsx';
 import { Badge, Card, Collapse, Descriptions, Divider, Input, Segmented, Space, Tag, Typography } from 'antd';
 
 const { Text } = Typography;
 
 function renderExpandIcon({ isActive }) {
   return (
-    <DownOutlined
+    <ChevronDownIcon
+      aria-label="down"
       style={{
         fontSize: 12,
         transform: `rotate(${isActive ? 180 : 0}deg)`,
@@ -116,7 +117,7 @@ function PcSetDetailsPanel({ data = null, superSets, subSets }) {
           allowClear
           value={filter}
           onChange={e => setFilter(e.target.value)}
-          prefix={<SearchOutlined />}
+          prefix={<SearchIcon aria-label="search" />}
           placeholder={t('filterPlaceholder')}
           style={{ maxWidth: 360, borderRadius: 10 }}
         />

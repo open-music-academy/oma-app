@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { useService } from '../container-context.js';
-import { MediaLibraryIcon } from '../icons/icons.jsx';
+import { MediaLibraryIcon } from '../icons/icons.tsx';
 import { SOURCE_TYPE } from '../../domain/constants.js';
 import PrivateIcon from '../icons/general/private-icon.jsx';
 import ClientConfig from '../../bootstrap/client-config.js';

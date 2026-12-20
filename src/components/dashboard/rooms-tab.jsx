@@ -13,7 +13,7 @@ import React, { Fragment, useMemo, useState } from 'react';
 import RoomJoinedIcon from '../icons/user-activities/room-joined-icon.jsx';
 import RoomCreatedIcon from '../icons/user-activities/room-created-icon.jsx';
 import { roomInvitationShape, roomShape } from '../../ui/default-prop-types.js';
-import { EyeInvisibleOutlined, EyeOutlined, PlusOutlined } from '@ant-design/icons';
+import { EyeOffIcon, EyeIcon, PlusIcon } from '../icons/icons.tsx';
 
 const DEFAULT_ROOMS_TAB_ROOMS = [];
 const DEFAULT_ROOMS_TAB_ROOM_INVITATIONS = [];
@@ -89,14 +89,14 @@ function RoomsTab({ rooms = DEFAULT_ROOMS_TAB_ROOMS, roomInvitations = DEFAULT_R
                 <FilterInput className="RoomsTab-textFilter" value={filterText} onChange={handleFilterTextChange} />
                 <Tooltip title={includeHiddenRooms ? t('excludeHiddenRoomsTooltip') : t('includeHiddenRoomsTooltip')}>
                   <Switch
-                    checkedChildren={<EyeOutlined />}
-                    unCheckedChildren={<EyeInvisibleOutlined />}
+                    checkedChildren={<EyeIcon aria-label="eye" />}
+                    unCheckedChildren={<EyeOffIcon aria-label="eye-invisible" />}
                     checked={includeHiddenRooms}
                     onChange={handleIncludeHiddenRoomsChange}
                   />
                 </Tooltip>
               </div>
-              <Button type="primary" icon={<PlusOutlined />} onClick={handleCreateRoomClick}>
+              <Button type="primary" icon={<PlusIcon aria-label="plus" />} onClick={handleCreateRoomClick}>
                 {t('common:createRoom')}
               </Button>
             </div>
@@ -110,7 +110,7 @@ function RoomsTab({ rooms = DEFAULT_ROOMS_TAB_ROOMS, roomInvitations = DEFAULT_R
               subtitle={t('ownedRoomsEmptyStateSubtitle')}
               button={{
                 text: t('common:createRoom'),
-                icon: <PlusOutlined />,
+                icon: <PlusIcon aria-label="plus" />,
                 onClick: handleCreateRoomClick
               }}
             />

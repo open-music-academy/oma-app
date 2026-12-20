@@ -9,7 +9,7 @@ import { useUser } from './user-context.jsx';
 import cloneDeep from '../utils/clone-deep.js';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from './locale-context.jsx';
-import { SettingsIcon } from './icons/icons.jsx';
+import { SettingsIcon } from './icons/icons.tsx';
 import { useService } from './container-context.js';
 import { useSettings } from './settings-context.js';
 import DocumentSelector from './document-selector.jsx';

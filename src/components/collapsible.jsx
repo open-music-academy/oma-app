@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { RightOutlined } from '@ant-design/icons';
+import { ChevronRightIcon } from './icons/icons.tsx';
 import React, { Fragment, useState } from 'react';
 
 export const COLLAPSIBLE_COLOR = {
@@ -84,7 +84,10 @@ export default function Collapsible({
           <a className={headerClasses} onClick={handleHeaderClick}>
             {renderIcon({ standalone: false })}
             {title}
-            <RightOutlined className={classNames('Collapsible-headerArrow', { 'is-rotated-downwards': isExpanded })} />
+            <ChevronRightIcon
+              aria-label="right"
+              className={classNames('Collapsible-headerArrow', { 'is-rotated-downwards': isExpanded })}
+            />
           </a>
           {!!isExpanded && renderContent({ standalone: false })}
         </Fragment>

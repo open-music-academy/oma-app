@@ -2,7 +2,7 @@ import React from 'react';
 import { Tooltip } from 'antd';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { InfoCircleOutlined } from '@ant-design/icons';
+import { InfoIcon } from './icons/icons.tsx';
 
 function Info({ children = null, iconAfterContent = false, tooltip = null, className = '' }) {
   return (
@@ -10,12 +10,13 @@ function Info({ children = null, iconAfterContent = false, tooltip = null, class
       {!!iconAfterContent && children}
       {!!tooltip && (
         <Tooltip title={tooltip}>
-          <InfoCircleOutlined
+          <InfoIcon
+            aria-label="info-circle"
             className={classNames('Info-icon', 'Info-icon--help', { 'Info-icon--afterContent': iconAfterContent })}
           />
         </Tooltip>
       )}
-      {!tooltip && <InfoCircleOutlined className="Info-icon" />}
+      {!tooltip && <InfoIcon aria-label="info-circle" className="Info-icon" />}
       {!iconAfterContent && children}
     </span>
   );

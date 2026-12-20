@@ -13,7 +13,7 @@ import MenuIcon from './icons/main-menu/menu-icon.jsx';
 import LanguageIcon from './icons/main-menu/language-icon.jsx';
 import { useNotificationsCount } from './notification-context.jsx';
 import { getCommonNavigationMenuItems } from './navigation-utils.jsx';
-import { CloseOutlined, DownOutlined, UpOutlined } from '@ant-design/icons';
+import { XIcon, ChevronDownIcon, ChevronUpIcon } from './icons/icons.tsx';
 import LanguageDataProvider from '../localization/language-data-provider.js';
 
 function NavigationMobile() {
@@ -65,14 +65,15 @@ function NavigationMobile() {
     return (
       <div className="NavigationMobile-drawerTitle">
         <b>{user?.displayName || t('common:hello')}</b>
-        <Button type="text" icon={<CloseOutlined />} onClick={handleDrawerClose} />
+        <Button type="text" icon={<XIcon aria-label="close" />} onClick={handleDrawerClose} />
       </div>
     );
   };
 
   const renderLanguageItem = () => {
     const languagesData = supportedUiLanguages.map(l => languageDataProvider.getLanguageData(l, l));
-    const renderExpandIcon = () => (isLanguageMenuExpanded ? <UpOutlined /> : <DownOutlined />);
+    const renderExpandIcon = () =>
+      isLanguageMenuExpanded ? <ChevronUpIcon aria-label="up" /> : <ChevronDownIcon aria-label="down" />;
 
     return (
       <Collapse

@@ -24,7 +24,7 @@ import { usePercentageFormat } from '../../components/locale-context.jsx';
 import { FORM_ITEM_LAYOUT, MEDIA_SCREEN_MODE } from '../../domain/constants.js';
 import EmptyState, { EMPTY_STATE_STATUS } from '../../components/empty-state.jsx';
 import { useMediaDurations } from '../../components/media-player/media-hooks.js';
-import { TableExportIcon, TableImportIcon } from '../../components/icons/icons.jsx';
+import { TableExportIcon, TableImportIcon } from '../../components/icons/icons.tsx';
 import { formatMediaPosition, shouldDisableVideo } from '../../utils/media-utils.js';
 import PlayerSettingsEditor from '../../components/media-player/player-settings-editor.jsx';
 import TimecodeFineTunningInput from '../../components/media-player/timecode-fine-tunning-input.jsx';

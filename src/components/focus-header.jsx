@@ -1,7 +1,7 @@
 import React from 'react';
 import { Button } from 'antd';
 import PropTypes from 'prop-types';
-import { CloseOutlined } from '@ant-design/icons';
+import { XIcon } from './icons/icons.tsx';
 import { noop } from '../utils/noop.ts';
 
 function FocusHeader({ title, children = null, onClose = noop }) {
@@ -10,7 +10,7 @@ function FocusHeader({ title, children = null, onClose = noop }) {
       <div className="FocusHeader-title">{title}</div>
       <div className="FocusHeader-content">{children}</div>
       <div>
-        <Button type="link" icon={<CloseOutlined />} onClick={onClose} />
+        <Button type="link" icon={<XIcon aria-label="close" />} onClick={onClose} />
       </div>
     </div>
   );

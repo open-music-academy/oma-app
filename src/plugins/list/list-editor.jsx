@@ -13,7 +13,7 @@ import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import { Form, Upload, Button, Radio, Input, Divider, Switch, InputNumber } from 'antd';
 import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
 import { swapItemsAt, removeItemAt, moveItem } from '../../utils/array-utils.js';
-import { CloudUploadOutlined, DeleteOutlined, DownloadOutlined, PlusOutlined } from '@ant-design/icons';
+import { CloudUploadIcon, TrashIcon, DownloadIcon, PlusIcon } from '../../components/icons/icons.tsx';
 
 const { Dragger } = Upload;
 const logger = new Logger(import.meta.url);
@@ -356,7 +356,7 @@ export default function ListEditor({ content, onContentChanged }) {
       />
       <FormItem {...FORM_ITEM_LAYOUT}>
         <Button
-          icon={<PlusOutlined />}
+          icon={<PlusIcon aria-label="plus" />}
           type="primary"
           onClick={() => {
             const newCsvData = csvData.map((arr, index) => {
@@ -506,8 +506,13 @@ export default function ListEditor({ content, onContentChanged }) {
       <Divider plain>{csvData.length > 1 ? t('editItem') : t('noItemsYet')}</Divider>
 
       <FormItem {...FORM_ITEM_LAYOUT}>
-        <Button icon={<PlusOutlined />} type="primary" onClick={handleAddItem} />
-        <Button icon={<DeleteOutlined />} type="primary" style={{ marginLeft: '0.5rem' }} onClick={handleDeleteItem} />
+        <Button icon={<PlusIcon aria-label="plus" />} type="primary" onClick={handleAddItem} />
+        <Button
+          icon={<TrashIcon aria-label="delete" />}
+          type="primary"
+          style={{ marginLeft: '0.5rem' }}
+          onClick={handleDeleteItem}
+        />
       </FormItem>
 
       {csvData.length > 1
@@ -597,7 +602,7 @@ export default function ListEditor({ content, onContentChanged }) {
         })}
       {csvData.length > 1 ? (
         <Button
-          icon={<PlusOutlined />}
+          icon={<PlusIcon aria-label="plus" />}
           type="primary"
           style={{ marginLeft: '32px', marginTop: '16px' }}
           onClick={() => {
@@ -649,7 +654,7 @@ export default function ListEditor({ content, onContentChanged }) {
     <FormItem label={t('csvImport')} {...FORM_ITEM_LAYOUT}>
       <Dragger {...props}>
         <p className="ant-upload-drag-icon">
-          <CloudUploadOutlined />
+          <CloudUploadIcon aria-label="cloud-upload" />
         </p>
         <p className="ant-upload-text">{t('uploadCsvFile')}</p>
         <div style={{ display: 'flex', justifyContent: 'center' }}>
@@ -703,7 +708,7 @@ export default function ListEditor({ content, onContentChanged }) {
         </FormItem>
         {csvData.length < 2 && csvData[0].length === 0 && renderDragger()}
         <FormItem label={t('csvExport')} {...FORM_ITEM_LAYOUT}>
-          <Button icon={<DownloadOutlined />} onClick={downloadCSV}>
+          <Button icon={<DownloadIcon aria-label="download" />} onClick={downloadCSV}>
             Download CSV
           </Button>
         </FormItem>
@@ -733,7 +738,7 @@ export default function ListEditor({ content, onContentChanged }) {
         {!hasListBeenCreated && !hasCsvData ? (
           <FormItem {...FORM_ITEM_LAYOUT}>
             <Button
-              icon={<PlusOutlined />}
+              icon={<PlusIcon aria-label="plus" />}
               type="primary"
               onClick={() => {
                 updateContent({ csvData: [[t('newProperty'), t('newProperty')]] });

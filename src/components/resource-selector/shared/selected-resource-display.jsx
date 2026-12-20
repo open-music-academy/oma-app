@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { message, Tooltip } from 'antd';
 import { useTranslation } from 'react-i18next';
 import Logger from '../../../common/logger.js';
-import { LinkOutlined } from '@ant-design/icons';
+import { LinkIcon } from '../../icons/icons.tsx';
 import ResourcePreview from './resource-preview.jsx';
 import BreakIntoWords from '../../break-into-words.tsx';
 import { useService } from '../../container-context.js';
@@ -49,7 +49,7 @@ function SelectedResourceDisplay({ urlOrFile, actions = null, footer = null }) {
           <div className="SelectedResourceDisplay-subtitleWrapper">
             {!!isUrl && (
               <Tooltip title={t('common:copyUrlToClipboard')}>
-                <LinkOutlined onClick={handleCopyToClipboardClick} />
+                <LinkIcon aria-label="link" onClick={handleCopyToClipboardClick} />
               </Tooltip>
             )}
             <div className="SelectedResourceDisplay-subtitle">

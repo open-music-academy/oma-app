@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { useIsMounted } from '../../ui/hooks.js';
 import Markdown from '../../components/markdown.jsx';
-import { StopIcon } from '../../components/icons/icons.jsx';
+import { StopIcon } from '../../components/icons/icons.tsx';
 import { isTouchDevice } from '../../ui/browser-helper.js';
 import React, { useEffect, useRef, useState } from 'react';
 import ClientConfig from '../../bootstrap/client-config.js';

@@ -5,7 +5,7 @@ import routes from '../../utils/routes.js';
 import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
 import UserRoleInfo from '../user-role-info.jsx';
-import { ToolOutlined } from '@ant-design/icons';
+import { ToolIcon } from '../icons/icons.tsx';
 import { useRequest } from '../request-context.js';
 import { useBeforeunload } from 'react-beforeunload';
 import permissions from '../../domain/permissions.js';
@@ -86,7 +86,7 @@ function Admin() {
     },
     {
       key: TABS.technicalMaintenance,
-      icon: <ToolOutlined />,
+      icon: <ToolIcon aria-label="tool" />,
       label: t('technicalMaintenanceTabTitle'),
       children: (
         <div className="Tabs-tabPane">

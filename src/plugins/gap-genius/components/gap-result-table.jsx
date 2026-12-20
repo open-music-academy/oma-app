@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import CheckIcon from '../images/check.jsx';
 import CrossIcon from '../images/cross.jsx';
 import { useTranslation } from 'react-i18next';
-import { EyeOutlined, EyeInvisibleOutlined } from '@ant-design/icons';
+import { EyeIcon, EyeOffIcon } from '../../../components/icons/icons.tsx';
 
 function GapResultTable({ tester = null, results = null }) {
   const { t } = useTranslation('musikisum/educandu-plugin-gap-genius');
@@ -40,8 +40,8 @@ function GapResultTable({ tester = null, results = null }) {
               <Switch
                 checked={hideResult}
                 onChange={() => setHideResult(!hideResult)}
-                checkedChildren={<EyeOutlined />}
-                unCheckedChildren={<EyeInvisibleOutlined />}
+                checkedChildren={<EyeIcon aria-label="eye" />}
+                unCheckedChildren={<EyeOffIcon aria-label="eye-invisible" />}
               />
             </div>
           </th>

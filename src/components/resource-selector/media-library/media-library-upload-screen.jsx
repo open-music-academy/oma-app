@@ -5,7 +5,7 @@ import Logger from '../../../common/logger.js';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../../locale-context.jsx';
 import { usePermission } from '../../../ui/hooks.js';
-import { ArrowLeftOutlined } from '@ant-design/icons';
+import { ArrowLeftIcon } from '../../icons/icons.tsx';
 import permissions from '../../../domain/permissions.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { FILE_UPLOAD_STATUS } from '../shared/constants.js';
@@ -237,7 +237,7 @@ function MediaLibraryUploadScreen({
 
         <div className="u-resource-selector-screen-footer">
           {!!canGoBack && (
-            <Button onClick={onBackClick} icon={<ArrowLeftOutlined />}>
+            <Button onClick={onBackClick} icon={<ArrowLeftIcon aria-label="arrow-left" />}>
               {t('common:back')}
             </Button>
           )}
@@ -292,7 +292,11 @@ function MediaLibraryUploadScreen({
         className={canGoBack ? 'u-resource-selector-screen-footer' : 'u-resource-selector-screen-footer-right-aligned'}
       >
         {!!canGoBack && (
-          <Button onClick={onBackClick} icon={<ArrowLeftOutlined />} disabled={isCurrentlyUploading}>
+          <Button
+            onClick={onBackClick}
+            icon={<ArrowLeftIcon aria-label="arrow-left" />}
+            disabled={isCurrentlyUploading}
+          >
             {t('common:back')}
           </Button>
         )}

@@ -8,7 +8,7 @@ import ModelProperties from './model-properties.jsx';
 import ModelDescription from './model-description.jsx';
 import ModelComposition from '../model-composition.js';
 import cloneDeep from '../../../utils/clone-deep.js';
-import { ArrowUpOutlined, ArrowDownOutlined } from '@ant-design/icons';
+import { ArrowUpIcon, ArrowDownIcon } from '../../../components/icons/icons.tsx';
 import { Button, Select, Radio, Space, Row, Col, Typography, Switch, Tooltip } from 'antd';
 
 const { Paragraph, Text } = Typography;
@@ -109,10 +109,10 @@ export default function ModelRenderFactory({ index = 0, content = null, updateCo
                 <Tooltip title={showTooltipText('transposition')}>
                   <div className="buttons">
                     <Button className="button" onClick={() => onArrowButtonClick('up', index)}>
-                      <ArrowUpOutlined />
+                      <ArrowUpIcon aria-label="arrow-up" />
                     </Button>
                     <Button className="button" onClick={() => onArrowButtonClick('down', index)}>
-                      <ArrowDownOutlined />
+                      <ArrowDownIcon aria-label="arrow-down" />
                     </Button>
                   </div>
                 </Tooltip>

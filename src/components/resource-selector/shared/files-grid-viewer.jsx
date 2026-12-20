@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import EmptyState from '../../empty-state.jsx';
 import { useTranslation } from 'react-i18next';
-import { SearchOutlined } from '@ant-design/icons';
+import { SearchIcon } from '../../icons/icons.tsx';
 import EditIcon from '../../icons/general/edit-icon.jsx';
 import DeleteIcon from '../../icons/general/delete-icon.jsx';
 import { RESOURCE_TYPE } from '../../../domain/constants.js';
@@ -108,7 +108,7 @@ function FilesGridViewer({
       {!!showSearchResultEmptyState && (
         <div className="FilesGridViewer-emptyState">
           <EmptyState
-            icon={<SearchOutlined />}
+            icon={<SearchIcon aria-label="search" />}
             title={t('common:searchResultEmptyStateTitle', { text: searchTerm })}
             subtitle={t('common:searchOrFilterResultEmptyStateSubtitle')}
           />

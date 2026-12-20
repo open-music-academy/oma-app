@@ -6,7 +6,7 @@ import EmptyState from '../empty-state.jsx';
 import DeleteButton from '../delete-button.jsx';
 import { useTranslation } from 'react-i18next';
 import MarkdownInput from '../markdown-input.jsx';
-import { MailOutlined } from '@ant-design/icons';
+import { MailIcon } from '../icons/icons.tsx';
 import { Button, Tooltip, Checkbox } from 'antd';
 import { useLoadingState } from '../../ui/hooks.js';
 import { useDateFormat } from '../locale-context.jsx';
@@ -82,7 +82,7 @@ export default function MessageBoard({ roomId, initialMessages, canManageMessage
                 {!!msg.emailNotification && (
                   <div className="MessageBoard-messageIcon">
                     <Tooltip title={t('emailNotificationIconTooltip')}>
-                      <MailOutlined />
+                      <MailIcon aria-label="mail" />
                     </Tooltip>
                   </div>
                 )}

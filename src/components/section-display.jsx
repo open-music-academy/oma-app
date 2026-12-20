@@ -23,7 +23,7 @@ import EmptyState, { EMPTY_STATE_STATUS } from './empty-state.jsx';
 import CopyToClipboardIcon from './icons/general/copy-to-clipboard-icon.jsx';
 import { getSectionElementDataAttributes } from '../utils/document-utils.js';
 import DocumentInputSectionComments from './document-input-section-comments.jsx';
-import { CheckOutlined, CloseCircleFilled, CloseOutlined } from '@ant-design/icons';
+import { CheckMarkIcon, CircleXFilledIcon, XIcon } from './icons/icons.tsx';
 import { sectionContextShape, sectionInputShape, sectionShape } from '../ui/default-prop-types.js';
 
 const BORDER_DISPLAY = {
@@ -207,7 +207,7 @@ function SectionDisplay({
     if (!section.content) {
       return (
         <EmptyState
-          icon={<CloseCircleFilled />}
+          icon={<CircleXFilledIcon aria-label="close-circle" />}
           title={t('deletedSectionEmptyStateTitle')}
           subtitle={section.deletedBecause}
           status={EMPTY_STATE_STATUS.error}
@@ -362,7 +362,7 @@ function SectionDisplay({
                 className="SectionDisplay-overlayButton SectionDisplay-overlayButton--apply"
               >
                 <div className="SectionDisplay-overlayButtonIcon">
-                  <CheckOutlined />
+                  <CheckMarkIcon aria-label="check" />
                 </div>
               </Button>
             </Tooltip>
@@ -373,7 +373,7 @@ function SectionDisplay({
                 className="SectionDisplay-overlayButton SectionDisplay-overlayButton--discard"
               >
                 <div className="SectionDisplay-overlayButtonIcon">
-                  <CloseOutlined />
+                  <XIcon aria-label="close" />
                 </div>
               </Button>
             </Tooltip>

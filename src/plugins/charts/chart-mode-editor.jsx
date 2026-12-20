@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { UploadOutlined } from '@ant-design/icons';
+import { UploadTrayIcon } from '../../components/icons/icons.tsx';
 import Info from '../../components/info.jsx';
 import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
@@ -107,7 +107,7 @@ export default function ChartModeEditor({ content = null, onContentChanged = nul
       <Form.Item label={<Info tooltip={dataFileTooltip}>{t('dataFile')}</Info>} {...FORM_ITEM_LAYOUT}>
         <Space direction="vertical" style={{ width: '100%' }}>
           <Upload accept=".xlsx,.xls,.ods,.csv,.txt" showUploadList={false} beforeUpload={handleFileUpload}>
-            <Button icon={<UploadOutlined />}>{t('chooseFile')}</Button>
+            <Button icon={<UploadTrayIcon aria-label="upload" />}>{t('chooseFile')}</Button>
           </Upload>
           {!!uploadResult && (
             <Space direction="vertical" style={{ width: '100%' }}>

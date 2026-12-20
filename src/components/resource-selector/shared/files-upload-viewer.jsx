@@ -6,7 +6,7 @@ import { FILE_UPLOAD_STATUS } from './constants.js';
 import FileIcon from '../../icons/general/file-icon.jsx';
 import EditIcon from '../../icons/general/edit-icon.jsx';
 import { mediaLibraryItemShape } from '../../../ui/default-prop-types.js';
-import { CheckOutlined, CloseOutlined, LoadingOutlined } from '@ant-design/icons';
+import { CheckMarkIcon, XIcon, SpinIcon } from '../../icons/icons.tsx';
 import ResourcePreviewWithMetadata from '../shared/resource-preview-with-metadata.jsx';
 import MediaLibraryMetadataDisplay from '../media-library/media-library-metadata-display.jsx';
 import ActionButton, { ACTION_BUTTON_INTENT, ActionButtonGroup } from '../../action-button.jsx';
@@ -73,12 +73,17 @@ function FilesUploadViewer({
           {(item.status === FILE_UPLOAD_STATUS.pristine || item.status === FILE_UPLOAD_STATUS.processed) && (
             <FileIcon className="FilesUploadViewer-itemIcon" />
           )}
-          {item.status === FILE_UPLOAD_STATUS.uploading && <LoadingOutlined className="FilesUploadViewer-itemIcon" />}
+          {item.status === FILE_UPLOAD_STATUS.uploading && (
+            <SpinIcon spin aria-label="loading" className="FilesUploadViewer-itemIcon" />
+          )}
           {item.status === FILE_UPLOAD_STATUS.succeededUpload && (
-            <CheckOutlined className="FilesUploadViewer-itemIcon FilesUploadViewer-itemIcon--success" />
+            <CheckMarkIcon
+              aria-label="check"
+              className="FilesUploadViewer-itemIcon FilesUploadViewer-itemIcon--success"
+            />
           )}
           {(item.status === FILE_UPLOAD_STATUS.failedValidation || item.status === FILE_UPLOAD_STATUS.failedUpload) && (
-            <CloseOutlined className="FilesUploadViewer-itemIcon FilesUploadViewer-itemIcon--error" />
+            <XIcon aria-label="close" className="FilesUploadViewer-itemIcon FilesUploadViewer-itemIcon--error" />
           )}
           {renderItemName(item, itemIndex)}
           {!!canRenderEditButton && (

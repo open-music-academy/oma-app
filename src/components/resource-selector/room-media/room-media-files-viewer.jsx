@@ -11,7 +11,7 @@ import FilesGridViewer from '../shared/files-grid-viewer.jsx';
 import FilesListViewer from '../shared/files-list-viewer.jsx';
 import { FILES_VIEWER_DISPLAY } from '../../../domain/constants.js';
 import { roomMediaItemShape } from '../../../ui/default-prop-types.js';
-import { CloudUploadOutlined, TableOutlined, UnorderedListOutlined } from '@ant-design/icons';
+import { CloudUploadIcon, TableIcon, ListIcon } from '../../icons/icons.tsx';
 import { noop } from '../../../utils/noop.ts';
 
 const RadioGroup = Radio.Group;
@@ -84,12 +84,12 @@ function RoomMediaFilesViewer({
           <RadioGroup value={filesViewerDisplay} onChange={handleFilesViewerDisplayChange}>
             <Tooltip title={t('filesView_list')}>
               <RadioButton value={FILES_VIEWER_DISPLAY.list}>
-                <UnorderedListOutlined />
+                <ListIcon aria-label="unordered-list" />
               </RadioButton>
             </Tooltip>
             <Tooltip title={t('filesView_grid')}>
               <RadioButton value={FILES_VIEWER_DISPLAY.grid}>
-                <TableOutlined />
+                <TableIcon aria-label="table" />
               </RadioButton>
             </Tooltip>
           </RadioGroup>
@@ -109,7 +109,7 @@ function RoomMediaFilesViewer({
             {!isLoading && !!showEmptyState && (
               <div className="RoomMediaFilesViewer-filesViewerContent RoomMediaFilesViewer-filesViewerContent--empty">
                 <EmptyState
-                  icon={filterText ? <FilterIcon /> : <CloudUploadOutlined />}
+                  icon={filterText ? <FilterIcon /> : <CloudUploadIcon aria-label="cloud-upload" />}
                   title={filterText ? t('common:filterResultEmptyStateTitle') : t('emptyStateTitle')}
                   subtitle={filterText ? t('common:searchOrFilterResultEmptyStateSubtitle') : t('emptyStateSubtitle')}
                 />

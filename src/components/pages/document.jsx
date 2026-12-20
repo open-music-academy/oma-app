@@ -39,7 +39,17 @@ import DocumentApiClient from '../../api-clients/document-api-client.js';
 import { useDebouncedFetchingState, useIsMounted } from '../../ui/hooks.js';
 import permissions, { hasUserPermission } from '../../domain/permissions.js';
 import { isRoomOwnerOrInvitedCollaborator } from '../../utils/room-utils.js';
-import { InputsIcon, PublishDocumentIcon, SettingsIcon } from '../icons/icons.jsx';
+import {
+  InputsIcon,
+  PublishDocumentIcon,
+  SettingsIcon,
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  CloudIcon,
+  CloudUploadIcon,
+  EyeIcon,
+  ShieldCheckIcon
+} from '../icons/icons.tsx';
 import { DOCUMENT_METADATA_MODAL_MODE } from '../document-metadata-modal-utils.js';
 import { ensureKeyIsExcluded, mapObjectValues } from '../../utils/object-utils.js';
 import DocumentInputApiClient from '../../api-clients/document-input-api-client.js';
@@ -72,14 +82,6 @@ import {
   roomShape,
   sectionShape
 } from '../../ui/default-prop-types.js';
-import {
-  ArrowLeftOutlined,
-  ArrowRightOutlined,
-  CloudOutlined,
-  CloudUploadOutlined,
-  EyeOutlined,
-  SafetyCertificateOutlined
-} from '@ant-design/icons';
 import {
   confirmDiscardUnsavedChanges,
   confirmDocumentRevisionRestoration,
@@ -1168,7 +1170,7 @@ function Document({ initialState }) {
   const renderEditFocusHeader = () => (
     <FocusHeader title={t('editDocument')} onClose={handleEditClose}>
       <div className="DocumentPage-focusHeaderDirtyInfo">
-        <div>{isDirty ? <CloudUploadOutlined /> : <CloudOutlined />}</div>
+        <div>{isDirty ? <CloudUploadIcon aria-label="cloud-upload" /> : <CloudIcon aria-label="cloud" />}</div>
         <div className="DocumentPage-focusHeaderDirtyInfoText">
           {isDirty ? t('statusIconTooltipDirty') : t('statusIconTooltipSaved')}
         </div>
@@ -1205,7 +1207,7 @@ function Document({ initialState }) {
   const renderHistoryFocusHeader = () => (
     <FocusHeader title={t('history')} onClose={handleHistoryClose}>
       <div className="DocumentPage-focusHeaderInfo">
-        <EyeOutlined />
+        <EyeIcon aria-label="eye" />
         {focusHeaderHistoryInfo}
       </div>
     </FocusHeader>
@@ -1215,7 +1217,7 @@ function Document({ initialState }) {
     <FocusHeader title={t('inputs')} onClose={handleInputsClose}>
       {!!selectedDocumentInput && (
         <div className="DocumentPage-focusHeaderInfo">
-          <EyeOutlined />
+          <EyeIcon aria-label="eye" />
           {focusHeaderInputInfo ? (
             <span>
               <Trans
@@ -1406,7 +1408,11 @@ function Document({ initialState }) {
         >
           <div className="DocumentPage-sidePanelContentWrapper">
             <div className="DocumentPage-sidePanelContentToggle" onClick={handleSidePanelToggleClick}>
-              {isSidePanelMinimized ? <ArrowLeftOutlined /> : <ArrowRightOutlined />}
+              {isSidePanelMinimized ? (
+                <ArrowLeftIcon aria-label="arrow-left" />
+              ) : (
+                <ArrowRightIcon aria-label="arrow-right" />
+              )}
             </div>
             <div className="DocumentPage-sidePanelContent">
               {view === VIEW.history && (
@@ -1442,7 +1448,7 @@ function Document({ initialState }) {
           {!!isVerifiedDocument && (
             <div className="DocumentPage-verifiedBadge" style={{ ...verifiedBadgePositionInPx }}>
               <Tooltip title={t('common:verifiedDocumentBadge')} placement="left">
-                <SafetyCertificateOutlined />
+                <ShieldCheckIcon aria-label="safety-certificate" />
               </Tooltip>
             </div>
           )}

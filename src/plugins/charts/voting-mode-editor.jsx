@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { UploadOutlined } from '@ant-design/icons';
+import { UploadTrayIcon } from '../../components/icons/icons.tsx';
 import uniqueId from '../../utils/unique-id.js';
 import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { useService } from '../../components/container-context.js';
@@ -126,7 +126,7 @@ export default function VotingModeEditor({ content = null, context = null, onCon
       <Form.Item label={t('dataFile')} {...FORM_ITEM_LAYOUT}>
         <Space direction="vertical" style={{ width: '100%' }}>
           <Upload accept=".xlsx,.xls,.ods,.csv,.txt" showUploadList={false} beforeUpload={handleFileUpload}>
-            <Button icon={<UploadOutlined />}>{t('chooseFile')}</Button>
+            <Button icon={<UploadTrayIcon aria-label="upload" />}>{t('chooseFile')}</Button>
           </Upload>
           {!!uploadResult
             && (uploadResult.error ? (

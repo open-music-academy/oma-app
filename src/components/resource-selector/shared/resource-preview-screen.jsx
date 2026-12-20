@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import ResourceUrl from './resource-url.jsx';
 import { useTranslation } from 'react-i18next';
 import urlUtils from '../../../utils/url-utils.js';
-import { ArrowLeftOutlined } from '@ant-design/icons';
+import { ArrowLeftIcon } from '../../icons/icons.tsx';
 import { useService } from '../../container-context.js';
 import ClientConfig from '../../../bootstrap/client-config.js';
 import { getAccessibleUrl } from '../../../utils/source-utils.js';
@@ -47,7 +47,7 @@ function ResourcePreviewScreen({
       </div>
 
       <div className="u-resource-selector-screen-footer">
-        <Button onClick={onBackClick} icon={<ArrowLeftOutlined />}>
+        <Button onClick={onBackClick} icon={<ArrowLeftIcon aria-label="arrow-left" />}>
           {t('common:back')}
         </Button>
         <div className="u-resource-selector-screen-footer-buttons">

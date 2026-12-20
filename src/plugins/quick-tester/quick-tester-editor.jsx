@@ -3,7 +3,7 @@ import Info from '../../components/info.jsx';
 import { TESTS_ORDER } from './constants.js';
 import React, { useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { PlusOutlined } from '@ant-design/icons';
+import { PlusIcon } from '../../components/icons/icons.tsx';
 import QuickTesterInfo from './quick-tester-info.jsx';
 import ItemPanel from '../../components/item-panel.jsx';
 import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
@@ -147,7 +147,7 @@ function QuickTesterEditor({ content, onContentChanged }) {
         items={dragAndDropPanelItems}
         onItemMove={handleMoveTest}
       />
-      <Button type="primary" icon={<PlusOutlined />} onClick={handleAddButtonClick}>
+      <Button type="primary" icon={<PlusIcon aria-label="plus" />} onClick={handleAddButtonClick}>
         {t('addTest')}
       </Button>
     </div>

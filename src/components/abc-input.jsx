@@ -11,7 +11,7 @@ import PreviewIcon from './icons/general/preview-icon.jsx';
 import { handleError, handleWarning } from '../ui/error-helper.js';
 import NeverScrollingTextArea from './never-scrolling-text-area.jsx';
 import { convertMusicXmlToAbc, transposeAbc } from '../utils/abc-tools/index.js';
-import { ArrowsDownUpIcon, SourceCodeIcon, ToolIcon } from './icons/icons.jsx';
+import { ArrowsDownUpIcon, SourceCodeIcon, ToolIcon } from './icons/icons.tsx';
 import { noop } from '../utils/noop.ts';
 
 const ReactDropzone = reactDropzoneNs.default || reactDropzoneNs;

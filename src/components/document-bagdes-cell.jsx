@@ -2,7 +2,7 @@ import React from 'react';
 import { Tooltip } from 'antd';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
-import { InboxOutlined, KeyOutlined, SafetyCertificateOutlined, TeamOutlined } from '@ant-design/icons';
+import { InboxIcon, KeyIcon, ShieldCheckIcon, UsersGroupIcon } from './icons/icons.tsx';
 
 function DocumentBadgesCell({ publicContext }) {
   const { t } = useTranslation('documentBadgesCell');
@@ -11,22 +11,22 @@ function DocumentBadgesCell({ publicContext }) {
     <div className="DocumentBadgesCell">
       {!!publicContext.archived && (
         <Tooltip title={t('archivedDocumentBadge')}>
-          <InboxOutlined className="u-large-badge" />
+          <InboxIcon aria-label="inbox" className="u-large-badge" />
         </Tooltip>
       )}
       {!!publicContext.verified && (
         <Tooltip title={t('common:verifiedDocumentBadge')}>
-          <SafetyCertificateOutlined className="u-large-badge" />
+          <ShieldCheckIcon aria-label="safety-certificate" className="u-large-badge" />
         </Tooltip>
       )}
       {!!publicContext.protected && (
         <Tooltip title={t('protectedDocumentBadge')}>
-          <KeyOutlined className="u-large-badge" />
+          <KeyIcon aria-label="key" className="u-large-badge" />
         </Tooltip>
       )}
       {!!publicContext.allowedEditors.length && (
         <Tooltip title={t('allowedEditorsBadge')}>
-          <TeamOutlined className="u-large-badge" />
+          <UsersGroupIcon aria-label="team" className="u-large-badge" />
         </Tooltip>
       )}
     </div>

@@ -19,7 +19,7 @@ import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import InstrumentMarkdownEditor from './components/instrument-markdown-editor.jsx';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
-import { PlusOutlined, UnorderedListOutlined, MinusOutlined } from '@ant-design/icons';
+import { PlusIcon, ListIcon, MinusIcon } from '../../components/icons/icons.tsx';
 import DeleteCustomInstrumentButton from './components/delete-custom-instrument-button.jsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
 import { swapItemsAt, removeItemAt, moveItem } from '../../utils/array-utils.js';
@@ -276,17 +276,17 @@ export default function OrchestrationAssistantEditor({ content, onContentChanged
         <div className="editor-top-info">
           <Info tooltip={t('selectionInfo')} />
         </div>
-        <Button type="primary" icon={<UnorderedListOutlined />} onClick={() => setOpen(true)}>
+        <Button type="primary" icon={<ListIcon aria-label="unordered-list" />} onClick={() => setOpen(true)}>
           {t('addButton')}
         </Button>
-        <Button type="primary" color="#dee9bf" icon={<PlusOutlined />} onClick={handleSetTuttiClick}>
+        <Button type="primary" color="#dee9bf" icon={<PlusIcon aria-label="plus" />} onClick={handleSetTuttiClick}>
           {t('tuttiButton')}
         </Button>
-        <Button type="primary" color="" icon={<MinusOutlined />} onClick={handleSetTactetClick}>
+        <Button type="primary" color="" icon={<MinusIcon aria-label="minus" />} onClick={handleSetTactetClick}>
           {t('tacetButton')}
         </Button>
         <EditSetSelect modalSelections={modalSelections} handleInstrumentSetSelect={handleInstrumentSetSelect} />
-        <Button type="primary" color="" icon={<PlusOutlined />} onClick={handleNewCustomInstrumentClick}>
+        <Button type="primary" color="" icon={<PlusIcon aria-label="plus" />} onClick={handleNewCustomInstrumentClick}>
           {t('newInstrumentButton')}
         </Button>
       </div>

@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import PropTypes from 'prop-types';
 import { Modal, Popover } from 'antd';
-import { ExpandOutlined, InfoCircleOutlined } from '@ant-design/icons';
+import { ArrowsMaximizeIcon, InfoIcon } from '../../components/icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import Markdown from '../../components/markdown.jsx';
 import ClientConfig from '../../bootstrap/client-config.js';
@@ -123,7 +123,7 @@ function Card({ elem, mediaNumber = null, onClick = noop, isSelected = false }) 
 
   const renderEnlargeButton = () => (
     <button type="button" className="MusicMapping-card-enlargeBtn" onClick={handleEnlargeClick}>
-      <ExpandOutlined />
+      <ArrowsMaximizeIcon aria-label="expand" />
     </button>
   );
 
@@ -141,7 +141,7 @@ function Card({ elem, mediaNumber = null, onClick = noop, isSelected = false }) 
         trigger="click"
       >
         <button type="button" className="MusicMapping-card-infoBtn" onClick={stopPropagation}>
-          <InfoCircleOutlined />
+          <InfoIcon aria-label="info-circle" />
         </button>
       </Popover>
     );

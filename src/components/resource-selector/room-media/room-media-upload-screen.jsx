@@ -4,7 +4,7 @@ import { Button, Checkbox } from 'antd';
 import { useTranslation } from 'react-i18next';
 import UsedStorage from '../../used-storage.jsx';
 import { useLocale } from '../../locale-context.jsx';
-import { ArrowLeftOutlined } from '@ant-design/icons';
+import { ArrowLeftIcon } from '../../icons/icons.tsx';
 import { FILE_UPLOAD_STATUS } from '../shared/constants.js';
 import { replaceItemAt } from '../../../utils/array-utils.js';
 import React, { useCallback, useEffect, useState } from 'react';
@@ -238,7 +238,11 @@ function RoomMediaUploadScreen({
           }
         >
           {!!canGoBack && (
-            <Button onClick={onBackClick} icon={<ArrowLeftOutlined />} disabled={currentStage === STAGE.uploading}>
+            <Button
+              onClick={onBackClick}
+              icon={<ArrowLeftIcon aria-label="arrow-left" />}
+              disabled={currentStage === STAGE.uploading}
+            >
               {t('common:back')}
             </Button>
           )}

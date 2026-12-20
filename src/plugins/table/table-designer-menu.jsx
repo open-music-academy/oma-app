@@ -5,22 +5,22 @@ import { useStableCallback } from '../../ui/hooks.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { CELL_TYPE, DESIGNER_CELL_ACTION, DESIGNER_CELL_TYPE } from './table-utils.js';
 import {
-  InsertRowAboveOutlined,
-  InsertRowBelowOutlined,
-  DeleteRowOutlined,
-  InsertRowLeftOutlined,
-  InsertRowRightOutlined,
-  DeleteColumnOutlined,
-  MergeCellsOutlined,
-  SplitCellsOutlined,
-  BgColorsOutlined,
-  VerticalAlignTopOutlined,
-  VerticalAlignMiddleOutlined,
-  VerticalAlignBottomOutlined,
-  AlignLeftOutlined,
-  AlignCenterOutlined,
-  AlignRightOutlined
-} from '@ant-design/icons';
+  RowInsertTopIcon,
+  RowInsertBottomIcon,
+  RowRemoveIcon,
+  ColumnInsertLeftIcon,
+  ColumnInsertRightIcon,
+  ColumnRemoveIcon,
+  ArrowsJoinIcon,
+  ArrowsSplitIcon,
+  FillColorIcon,
+  LayoutAlignTopIcon,
+  LayoutAlignMiddleIcon,
+  LayoutAlignBottomIcon,
+  AlignLeftIcon,
+  AlignCenterIcon,
+  AlignRightIcon
+} from '../../components/icons/icons.tsx';
 import { noop } from '../../utils/noop.ts';
 
 const MENU_GROUP = {
@@ -42,89 +42,133 @@ export const menuGroupInfos = {
 export const menuItemInfos = {
   [DESIGNER_CELL_ACTION.convertAllToHeaderCells]: {
     translationKey: 'cellAction_convertAllToHeaderCells',
-    icon: BgColorsOutlined
+    icon: FillColorIcon,
+    iconLabel: 'bg-colors'
   },
   [DESIGNER_CELL_ACTION.convertAllToBodyCells]: {
     translationKey: 'cellAction_convertAllToBodyCells',
-    icon: BgColorsOutlined
+    icon: FillColorIcon,
+    iconLabel: 'bg-colors'
   },
   [DESIGNER_CELL_ACTION.convertToHeaderRow]: {
     translationKey: 'cellAction_convertToHeaderRow',
-    icon: BgColorsOutlined
+    icon: FillColorIcon,
+    iconLabel: 'bg-colors'
   },
-  [DESIGNER_CELL_ACTION.convertToBodyRow]: { translationKey: 'cellAction_convertToBodyRow', icon: BgColorsOutlined },
+  [DESIGNER_CELL_ACTION.convertToBodyRow]: {
+    translationKey: 'cellAction_convertToBodyRow',
+    icon: FillColorIcon,
+    iconLabel: 'bg-colors'
+  },
   [DESIGNER_CELL_ACTION.convertToHeaderColumn]: {
     translationKey: 'cellAction_convertToHeaderColumn',
-    icon: BgColorsOutlined
+    icon: FillColorIcon,
+    iconLabel: 'bg-colors'
   },
   [DESIGNER_CELL_ACTION.convertToBodyColumn]: {
     translationKey: 'cellAction_convertToBodyColumn',
-    icon: BgColorsOutlined
+    icon: FillColorIcon,
+    iconLabel: 'bg-colors'
   },
   [DESIGNER_CELL_ACTION.convertToHeaderCell]: {
     translationKey: 'cellAction_convertToHeaderCell',
-    icon: BgColorsOutlined
+    icon: FillColorIcon,
+    iconLabel: 'bg-colors'
   },
-  [DESIGNER_CELL_ACTION.convertToBodyCell]: { translationKey: 'cellAction_convertToBodyCell', icon: BgColorsOutlined },
+  [DESIGNER_CELL_ACTION.convertToBodyCell]: {
+    translationKey: 'cellAction_convertToBodyCell',
+    icon: FillColorIcon,
+    iconLabel: 'bg-colors'
+  },
   [DESIGNER_CELL_ACTION.insertRowBefore]: {
     translationKey: 'cellAction_insertRowBefore',
-    icon: InsertRowAboveOutlined
+    icon: RowInsertTopIcon,
+    iconLabel: 'insert-row-above'
   },
-  [DESIGNER_CELL_ACTION.insertRowAfter]: { translationKey: 'cellAction_insertRowAfter', icon: InsertRowBelowOutlined },
-  [DESIGNER_CELL_ACTION.deleteRow]: { translationKey: 'cellAction_deleteRow', icon: DeleteRowOutlined },
+  [DESIGNER_CELL_ACTION.insertRowAfter]: {
+    translationKey: 'cellAction_insertRowAfter',
+    icon: RowInsertBottomIcon,
+    iconLabel: 'insert-row-below'
+  },
+  [DESIGNER_CELL_ACTION.deleteRow]: {
+    translationKey: 'cellAction_deleteRow',
+    icon: RowRemoveIcon,
+    iconLabel: 'delete-row'
+  },
   [DESIGNER_CELL_ACTION.insertColumnBefore]: {
     translationKey: 'cellAction_insertColumnBefore',
-    icon: InsertRowLeftOutlined
+    icon: ColumnInsertLeftIcon,
+    iconLabel: 'insert-row-left'
   },
   [DESIGNER_CELL_ACTION.insertColumnAfter]: {
     translationKey: 'cellAction_insertColumnAfter',
-    icon: InsertRowRightOutlined
+    icon: ColumnInsertRightIcon,
+    iconLabel: 'insert-row-right'
   },
-  [DESIGNER_CELL_ACTION.deleteColumn]: { translationKey: 'cellAction_deleteColumn', icon: DeleteColumnOutlined },
+  [DESIGNER_CELL_ACTION.deleteColumn]: {
+    translationKey: 'cellAction_deleteColumn',
+    icon: ColumnRemoveIcon,
+    iconLabel: 'delete-column'
+  },
   [DESIGNER_CELL_ACTION.connectToRowBefore]: {
     translationKey: 'cellAction_connectToRowBefore',
-    icon: MergeCellsOutlined
+    icon: ArrowsJoinIcon,
+    iconLabel: 'merge-cells'
   },
   [DESIGNER_CELL_ACTION.connectToRowAfter]: {
     translationKey: 'cellAction_connectToRowAfter',
-    icon: MergeCellsOutlined
+    icon: ArrowsJoinIcon,
+    iconLabel: 'merge-cells'
   },
   [DESIGNER_CELL_ACTION.connectToColumnBefore]: {
     translationKey: 'cellAction_connectToColumnBefore',
-    icon: MergeCellsOutlined
+    icon: ArrowsJoinIcon,
+    iconLabel: 'merge-cells'
   },
   [DESIGNER_CELL_ACTION.connectToColumnAfter]: {
     translationKey: 'cellAction_connectToColumnAfter',
-    icon: MergeCellsOutlined
+    icon: ArrowsJoinIcon,
+    iconLabel: 'merge-cells'
   },
   [DESIGNER_CELL_ACTION.disconnectAllCells]: {
     translationKey: 'cellAction_disconnectAllCells',
-    icon: SplitCellsOutlined
+    icon: ArrowsSplitIcon,
+    iconLabel: 'split-cells'
   },
-  [DESIGNER_CELL_ACTION.disconnectCell]: { translationKey: 'cellAction_disconnectCell', icon: SplitCellsOutlined },
+  [DESIGNER_CELL_ACTION.disconnectCell]: {
+    translationKey: 'cellAction_disconnectCell',
+    icon: ArrowsSplitIcon,
+    iconLabel: 'split-cells'
+  },
   [DESIGNER_CELL_ACTION.setVerticalAlignmentToTop]: {
     translationKey: 'cellAction_setVerticalAlignmentToTop',
-    icon: VerticalAlignTopOutlined
+    icon: LayoutAlignTopIcon,
+    iconLabel: 'vertical-align-top'
   },
   [DESIGNER_CELL_ACTION.setVerticalAlignmentToMiddle]: {
     translationKey: 'cellAction_setVerticalAlignmentToMiddle',
-    icon: VerticalAlignMiddleOutlined
+    icon: LayoutAlignMiddleIcon,
+    iconLabel: 'vertical-align-middle'
   },
   [DESIGNER_CELL_ACTION.setVerticalAlignmentToBottom]: {
     translationKey: 'cellAction_setVerticalAlignmentToBottom',
-    icon: VerticalAlignBottomOutlined
+    icon: LayoutAlignBottomIcon,
+    iconLabel: 'vertical-align-bottom'
   },
   [DESIGNER_CELL_ACTION.setHorizontalAlignmentToLeft]: {
     translationKey: 'cellAction_setHorizontalAlignmentToLeft',
-    icon: AlignLeftOutlined
+    icon: AlignLeftIcon,
+    iconLabel: 'align-left'
   },
   [DESIGNER_CELL_ACTION.setHorizontalAlignmentToCenter]: {
     translationKey: 'cellAction_setHorizontalAlignmentToCenter',
-    icon: AlignCenterOutlined
+    icon: AlignCenterIcon,
+    iconLabel: 'align-center'
   },
   [DESIGNER_CELL_ACTION.setHorizontalAlignmentToRight]: {
     translationKey: 'cellAction_setHorizontalAlignmentToRight',
-    icon: AlignRightOutlined
+    icon: AlignRightIcon,
+    iconLabel: 'align-right'
   }
 };
 
@@ -159,12 +203,12 @@ function TableDesignerMenu({
 
   const createMenuActionGroupItem = ({ groupName, children, disabled = false }) => {
     const menuGroupInfo = menuGroupInfos[groupName];
-    const IconComponent = menuGroupInfo.icon;
+    const { icon: IconComponent, iconLabel } = menuGroupInfo;
 
     return {
       key: groupName,
       label: t(menuGroupInfo.translationKey),
-      icon: IconComponent ? <IconComponent /> : null,
+      icon: IconComponent ? <IconComponent aria-label={iconLabel} /> : null,
       children,
       disabled
     };
@@ -172,11 +216,11 @@ function TableDesignerMenu({
 
   const createMenuActionItem = ({ action, disabled = false }) => {
     const menuItemInfo = menuItemInfos[action];
-    const IconComponent = menuItemInfo.icon;
+    const { icon: IconComponent, iconLabel } = menuItemInfo;
     return {
       key: action,
       label: t(menuItemInfo.translationKey),
-      icon: <IconComponent />,
+      icon: <IconComponent aria-label={iconLabel} />,
       disabled
     };
   };

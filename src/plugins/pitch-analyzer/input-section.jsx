@@ -2,7 +2,7 @@ import Piano from './piano.jsx';
 import PropTypes from 'prop-types';
 import { Input, Collapse } from 'antd';
 import { useTranslation } from 'react-i18next';
-import { DeleteOutlined } from '@ant-design/icons';
+import { TrashIcon } from '../../components/icons/icons.tsx';
 import React, { useRef, useState, useEffect } from 'react';
 
 const { TextArea } = Input;
@@ -148,7 +148,7 @@ export default function InputSection({ abcNotes, onNotesChange }) {
           onClick={handleDeleteAll}
           disabled={abcNotes.length === 0}
         >
-          <DeleteOutlined />
+          <TrashIcon aria-label="delete" />
         </button>
       </div>
     </div>

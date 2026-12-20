@@ -6,7 +6,7 @@ import { Select, Tooltip } from 'antd';
 import EmptyState from '../empty-state.jsx';
 import Logger from '../../common/logger.js';
 import UsedStorage from '../used-storage.jsx';
-import { InputsIcon } from '../icons/icons.jsx';
+import { InputsIcon } from '../icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../locale-context.jsx';
 import { handleApiError } from '../../ui/error-helper.js';

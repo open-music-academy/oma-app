@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import { Input, Button, Tooltip } from 'antd';
 import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect } from 'react';
-import { EditOutlined, CheckOutlined } from '@ant-design/icons';
+import { PencilIcon, CheckMarkIcon } from '../../../components/icons/icons.tsx';
 
 function EditableInput({ line = null, footnotes = false, onSave = null }) {
   const { t } = useTranslation('musikisum/educandu-plugin-gap-genius');
@@ -32,7 +32,7 @@ function EditableInput({ line = null, footnotes = false, onSave = null }) {
         onBlur={handleSave}
       />
       <Tooltip title={t('saveButtonText')}>
-        <Button type="primary" icon={<CheckOutlined />} onClick={handleSave} />
+        <Button type="primary" icon={<CheckMarkIcon aria-label="check" />} onClick={handleSave} />
       </Tooltip>
     </React.Fragment>
   ) : (
@@ -43,7 +43,7 @@ function EditableInput({ line = null, footnotes = false, onSave = null }) {
         )}
       </div>
       <Tooltip title={t('inputButtonText')}>
-        <Button type="link" icon={<EditOutlined />} onClick={() => setEditing(true)} />
+        <Button type="link" icon={<PencilIcon aria-label="edit" />} onClick={() => setEditing(true)} />
       </Tooltip>
     </React.Fragment>
   );

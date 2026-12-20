@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import deepEqual from 'fast-deep-equal';
 import Logger from '../../common/logger.js';
 import { useTranslation } from 'react-i18next';
-import { LoadMusicIcon } from '../icons/icons.jsx';
+import { LoadMusicIcon } from '../icons/icons.tsx';
 import { handleError } from '../../ui/error-helper.js';
 import TrackMixerDisplay from './track-mixer-display.jsx';
 import { useOnComponentUnmount } from '../../ui/hooks.js';

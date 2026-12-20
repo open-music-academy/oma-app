@@ -10,7 +10,7 @@ import { handleApiError } from '../../ui/error-helper.js';
 import React, { Fragment, useEffect, useState } from 'react';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import BatchApiClient from '../../api-clients/batch-api-client.js';
-import { WarningOutlined, ExclamationCircleOutlined } from '@ant-design/icons';
+import { AlertTriangleIcon, AlertCircleIcon } from '../icons/icons.tsx';
 import { BATCH_TYPE, CDN_RESOURCES_CONSOLIDATION_TYPE } from '../../domain/constants.js';
 import {
   documentValidationBatchDetailsShape,
@@ -249,13 +249,14 @@ function Batches({ initialState }) {
       case STATUS.warning:
         return (
           <span>
-            <WarningOutlined className="BatchesPage-warningIcon" /> {taskItem.localizedStatus}
+            <AlertTriangleIcon aria-label="warning" className="BatchesPage-warningIcon" /> {taskItem.localizedStatus}
           </span>
         );
       case STATUS.error:
         return (
           <span>
-            <ExclamationCircleOutlined className="BatchesPage-errorIcon" /> {taskItem.localizedStatus}
+            <AlertCircleIcon aria-label="exclamation-circle" className="BatchesPage-errorIcon" />{' '}
+            {taskItem.localizedStatus}
           </span>
         );
       default:

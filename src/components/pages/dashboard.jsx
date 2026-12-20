@@ -7,7 +7,6 @@ import UserRoleInfo from '../user-role-info.jsx';
 import urlUtils from '../../utils/url-utils.js';
 import RoomsTab from '../dashboard/rooms-tab.jsx';
 import { useLocale } from '../locale-context.jsx';
-import { BellOutlined } from '@ant-design/icons';
 import { Avatar, Badge, Tabs, Tooltip } from 'antd';
 import RoomIcon from '../icons/general/room-icon.jsx';
 import StorageTab from '../dashboard/storage-tab.jsx';
@@ -20,7 +19,7 @@ import DocumentsTab from '../dashboard/documents-tab.jsx';
 import ActivitiesTab from '../dashboard/activities-tab.jsx';
 import HistoryIcon from '../icons/general/history-icon.jsx';
 import PrivateIcon from '../icons/general/private-icon.jsx';
-import { FavoriteIcon, InputsIcon } from '../icons/icons.jsx';
+import { FavoriteIcon, InputsIcon, BellIcon } from '../icons/icons.tsx';
 import { useDebouncedFetchingState } from '../../ui/hooks.js';
 import SettingsIcon from '../icons/main-menu/settings-icon.jsx';
 import React, { Fragment, useCallback, useState } from 'react';
@@ -263,7 +262,7 @@ function Dashboard({ initialState }) {
     }),
     createTabItem({
       tabKey: DASHBOARD_TAB_KEY.notifications,
-      icon: <BellOutlined />,
+      icon: <BellIcon aria-label="bell" />,
       customLabel: (
         <Tooltip title={notificationsCount ? t('common:notificationsTooltip', { count: notificationsCount }) : null}>
           <Badge dot offset={[5, 0]} count={notificationsCount}>

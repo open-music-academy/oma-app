@@ -10,7 +10,7 @@ import DeleteButton from '../../components/delete-button.jsx';
 import MarkdownInput from '../../components/markdown-input.jsx';
 import InteractiveMediaInfo from './interactive-media-info.jsx';
 import { getAccessibleUrl } from '../../utils/source-utils.js';
-import { CheckOutlined, PlusOutlined } from '@ant-design/icons';
+import { CheckMarkIcon, PlusIcon } from '../../components/icons/icons.tsx';
 import Timeline from '../../components/media-player/timeline.jsx';
 import { useService } from '../../components/container-context.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
@@ -203,7 +203,7 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
       <Tooltip title={t('markCorrectAnswer')}>
         <Button
           type="link"
-          icon={<CheckOutlined />}
+          icon={<CheckMarkIcon aria-label="check" />}
           className={classNames('InteractiveMediaEditor-answerCheckmark', {
             'is-active': chapters[selectedChapterIndex].correctAnswerIndex === index
           })}
@@ -320,7 +320,7 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
                     shape="circle"
                     size="small"
                     type="primary"
-                    icon={<PlusOutlined />}
+                    icon={<PlusIcon aria-label="plus" />}
                     disabled={!selectedChapterFraction}
                     onClick={handleNewChapterAnswerClick}
                   />

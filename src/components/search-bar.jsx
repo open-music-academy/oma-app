@@ -2,7 +2,7 @@ import { Input } from 'antd';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import React, { useState, useRef } from 'react';
-import { SearchOutlined } from '@ant-design/icons';
+import { SearchIcon } from './icons/icons.tsx';
 
 export default function SearchBar({ initialValue = '', autoFocus = false, onSearch, ...params }) {
   const inputRef = useRef();
@@ -31,7 +31,7 @@ export default function SearchBar({ initialValue = '', autoFocus = false, onSear
         autoFocus={autoFocus}
         suffix={
           <div className="SearchBar-suffix">
-            <SearchOutlined />
+            <SearchIcon aria-label="search" />
           </div>
         }
         {...params}

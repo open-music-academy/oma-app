@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import { Dropdown, Tooltip } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { SORTING_DIRECTION } from '../domain/constants.js';
-import { ArrowDownOutlined, ArrowUpOutlined } from '@ant-design/icons';
+import { ArrowDownIcon, ArrowUpIcon } from './icons/icons.tsx';
 
 function SortingSelector({ sorting, options, size = 'middle', onChange }) {
   const { t } = useTranslation('sortingSelector');
@@ -44,12 +44,12 @@ function SortingSelector({ sorting, options, size = 'middle', onChange }) {
 
       {sorting.direction === 'asc' && (
         <Tooltip placement="top" title={t('changeSortingDirectionDescending')}>
-          <ArrowUpOutlined className="SortingSelector-direction" onClick={handleUpArrowClick} />
+          <ArrowUpIcon aria-label="arrow-up" className="SortingSelector-direction" onClick={handleUpArrowClick} />
         </Tooltip>
       )}
       {sorting.direction === 'desc' && (
         <Tooltip placement="top" title={t('changeSortingDirectionAscending')}>
-          <ArrowDownOutlined className="SortingSelector-direction" onClick={handleDownArrowClick} />
+          <ArrowDownIcon aria-label="arrow-down" className="SortingSelector-direction" onClick={handleDownArrowClick} />
         </Tooltip>
       )}
     </div>

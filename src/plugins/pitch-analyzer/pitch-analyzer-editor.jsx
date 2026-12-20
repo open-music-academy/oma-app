@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { UploadOutlined } from '@ant-design/icons';
+import { UploadTrayIcon } from '../../components/icons/icons.tsx';
 import Info from '../../components/info.jsx';
 import { upgradeContent } from './content-updater.js';
 import { TASK_MODE, TASK_AUDIO_TYPE } from './constants.js';
@@ -193,7 +193,7 @@ export default function PitchAnalyzerEditor({ content, onContentChanged }) {
 
         <FormItem label={t('chordMapLabel')} {...FORM_ITEM_LAYOUT}>
           <Space wrap>
-            <Button icon={<UploadOutlined />} onClick={handleChordMapUploadClick}>
+            <Button icon={<UploadTrayIcon aria-label="upload" />} onClick={handleChordMapUploadClick}>
               {t('chordMapUploadLabel')}
             </Button>
             {!!chordMap && (

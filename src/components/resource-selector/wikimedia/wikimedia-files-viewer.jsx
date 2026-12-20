@@ -4,7 +4,7 @@ import React, { memo } from 'react';
 import { Spin, Tooltip } from 'antd';
 import EmptyState from '../../empty-state.jsx';
 import { useTranslation } from 'react-i18next';
-import { SearchOutlined } from '@ant-design/icons';
+import { SearchIcon } from '../../icons/icons.tsx';
 import useInfiniteScroll from 'react-infinite-scroll-hook';
 import PreviewIcon from '../../icons/general/preview-icon.jsx';
 import WikimediaIcon from '../../icons/wikimedia/wikimedia-icon.jsx';
@@ -117,7 +117,7 @@ function WikimediaFilesViewer({
       {!!showSearchResultEmptyState && (
         <div className="WikimediaFilesViewer-emptyState">
           <EmptyState
-            icon={<SearchOutlined />}
+            icon={<SearchIcon aria-label="search" />}
             title={t('common:searchResultEmptyStateTitle', { text: searchTerm })}
             subtitle={t('common:searchOrFilterResultEmptyStateSubtitle')}
           />

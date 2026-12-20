@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';
 import React, { useMemo, useState } from 'react';
 import { Button, Checkbox, Popover } from 'antd';
-import { CircleFilledIcon } from './icons/icons.jsx';
+import { CircleFilledIcon } from './icons/icons.tsx';
 import { DAY_OF_WEEK } from '../domain/constants.js';
 import { noop } from '../utils/noop.ts';
 

@@ -11,7 +11,7 @@ import { HTTP_STATUS } from './../domain/constants.js';
 import { handleApiError } from './../ui/error-helper.js';
 import { Form, Button, Input, Steps, Result } from 'antd';
 import { memoAndTransformProps } from '../ui/react-helper.jsx';
-import { LoadingOutlined, SmileOutlined, SolutionOutlined, UserOutlined } from '@ant-design/icons';
+import { SpinIcon, MoodSmileIcon, ClipboardTextIcon, UserIcon } from './icons/icons.tsx';
 import { noop } from '../utils/noop.ts';
 
 const logger = new Logger(import.meta.url);
@@ -35,19 +35,19 @@ const createDefaultSteps = () => [
   {
     key: STEP.enterData,
     status: STEP_STATE.wait,
-    icon: <UserOutlined />,
+    icon: <UserIcon aria-label="user" />,
     translationKey: 'step_enterData'
   },
   {
     key: STEP.enterCode,
     status: STEP_STATE.wait,
-    icon: <SolutionOutlined />,
+    icon: <ClipboardTextIcon aria-label="solution" />,
     translationKey: 'step_enterCode'
   },
   {
     key: STEP.completed,
     status: STEP_STATE.wait,
-    icon: <SmileOutlined />,
+    icon: <MoodSmileIcon aria-label="smile" />,
     translationKey: 'step_completed'
   }
 ];
@@ -229,7 +229,8 @@ function UserStepsForm({
     </span>
   );
 
-  const renderStepIcon = step => (isLoading && currentStepKey === step.key ? <LoadingOutlined /> : step.icon);
+  const renderStepIcon = step =>
+    isLoading && currentStepKey === step.key ? <SpinIcon spin aria-label="loading" /> : step.icon;
 
   const renderSteps = () => {
     const stepItems = steps.map(step => ({

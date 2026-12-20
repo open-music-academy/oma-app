@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Alert, Button, Collapse, Form, Input, InputNumber, Select, Tabs, Upload } from 'antd';
-import { CheckCircleOutlined, CloseCircleOutlined, CodeOutlined, UploadOutlined } from '@ant-design/icons';
+import { CircleCheckIcon, CircleXIcon, CodeIcon, UploadTrayIcon } from '../../components/icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import Info from '../../components/info.jsx';
 import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
@@ -125,7 +125,7 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
                 return false;
               }}
             >
-              <Button icon={<UploadOutlined />}>HTML</Button>
+              <Button icon={<UploadTrayIcon aria-label="upload" />}>HTML</Button>
             </Upload>
             <Upload
               accept=".css"
@@ -135,7 +135,7 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
                 return false;
               }}
             >
-              <Button icon={<UploadOutlined />}>CSS</Button>
+              <Button icon={<UploadTrayIcon aria-label="upload" />}>CSS</Button>
             </Upload>
             <Upload
               accept=".js"
@@ -145,11 +145,18 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
                 return false;
               }}
             >
-              <Button icon={<UploadOutlined />}>JS</Button>
+              <Button icon={<UploadTrayIcon aria-label="upload" />}>JS</Button>
             </Upload>
-            {hasContent ? <CheckCircleOutlined className="EP_Musikisum_EmbeddedHtml_Editor-check" /> : null}
             {hasContent ? (
-              <Button size="small" icon={<CloseCircleOutlined />} onClick={handleClear} title={t('clearContent')} />
+              <CircleCheckIcon aria-label="check-circle" className="EP_Musikisum_EmbeddedHtml_Editor-check" />
+            ) : null}
+            {hasContent ? (
+              <Button
+                size="small"
+                icon={<CircleXIcon aria-label="close-circle" />}
+                onClick={handleClear}
+                title={t('clearContent')}
+              />
             ) : null}
             <Select
               value={selectedExampleKey}
@@ -213,7 +220,7 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
                 key: 'source',
                 label: (
                   <span>
-                    <CodeOutlined /> {t('sourceCode')}
+                    <CodeIcon aria-label="code" /> {t('sourceCode')}
                   </span>
                 ),
                 children: (
