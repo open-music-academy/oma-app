@@ -1,4 +1,4 @@
-import { Slider } from 'antd';
+import { Slider } from './slider.tsx';
 import PropTypes from 'prop-types';
 import React, { useMemo } from 'react';
 import { range } from '../utils/array-utils.js';

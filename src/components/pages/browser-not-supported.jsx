@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
-import { List } from 'antd';
+import { List } from '../list.tsx';
 
 const supportedBrowsers = [
   {

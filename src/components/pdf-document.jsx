@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { Empty } from 'antd';
+import { Empty } from './empty.tsx';
 import { Spin } from './spin.tsx';
 import { useTranslation } from 'react-i18next';
 import DimensionsProvider from './dimensions-provider.jsx';

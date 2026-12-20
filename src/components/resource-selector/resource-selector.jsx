@@ -1,4 +1,4 @@
-import { Tabs } from 'antd';
+import { Tabs } from '../tabs.tsx';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';

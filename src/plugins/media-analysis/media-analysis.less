@@ -158,14 +158,14 @@
   position: relative;
 
   &.is-dropping {
-    .ant-collapse {
+    [data-slot='collapse'] {
       .m-dropzone;
       .m-dropzone-active;
     }
   }
 
   &.is-drop-rejected {
-    .ant-collapse {
+    [data-slot='collapse'] {
       .m-dropzone;
       .m-dropzone-error;
     }

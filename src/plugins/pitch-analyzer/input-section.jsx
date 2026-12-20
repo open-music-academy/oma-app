@@ -1,6 +1,6 @@
 import Piano from './piano.jsx';
 import PropTypes from 'prop-types';
-import { Collapse } from 'antd';
+import { Collapse } from '../../components/collapse.tsx';
 import { Input } from '../../components/input.tsx';
 import { useTranslation } from 'react-i18next';
 import { TrashIcon } from '../../components/icons/icons.tsx';

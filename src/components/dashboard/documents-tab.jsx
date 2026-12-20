@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import Spinner from '../spinner.jsx';
 import Markdown from '../markdown.jsx';
 import EmptyState from '../empty-state.jsx';
-import { Pagination } from 'antd';
+import { Pagination } from '../pagination.tsx';
 import { Checkbox } from '../checkbox.tsx';
 import FilterInput from '../filter-input.jsx';
 import { useUser } from '../user-context.jsx';

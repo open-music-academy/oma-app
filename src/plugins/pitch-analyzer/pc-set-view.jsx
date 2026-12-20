@@ -2,12 +2,16 @@ import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronDownIcon, SearchIcon } from '../../components/icons/icons.tsx';
-import { Badge, Card, Collapse, Descriptions, Segmented, Tag, Typography } from 'antd';
+import { Text } from '../../components/typography.tsx';
+import { Badge } from '../../components/badge.tsx';
+import { Card } from '../../components/card.tsx';
+import { Collapse } from '../../components/collapse.tsx';
+import { Descriptions } from '../../components/descriptions.tsx';
+import { Segmented } from '../../components/segmented.tsx';
+import { Tag } from '../../components/tag.tsx';
 import { Input } from '../../components/input.tsx';
 
 import { Divider } from '../../components/divider.tsx';
-
-const { Text } = Typography;
 
 function renderExpandIcon({ isActive }) {
   return (

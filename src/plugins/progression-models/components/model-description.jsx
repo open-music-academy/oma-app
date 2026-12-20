@@ -1,5 +1,5 @@
 import React from 'react';
-import { Collapse } from 'antd';
+import { Collapse } from '../../../components/collapse.tsx';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import MarkdownInput from '../../../components/markdown-input.jsx';

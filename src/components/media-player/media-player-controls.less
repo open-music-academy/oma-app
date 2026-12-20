@@ -2,20 +2,6 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-
-  &.MediaPlayerControls--noScreen {
-    .ant-slider .ant-slider-rail {
-      .ant-slider-rail {
-        background-color: darken(@edu-background-color-base, 5%);
-      }
-
-      &:hover {
-        .ant-slider-rail {
-          background-color: darken(@edu-background-color-base, 20%);
-        }
-      }
-    }
-  }
 }
 
 .MediaPlayerControls-playbackRate {
@@ -44,14 +30,6 @@
 
   @media @edu-media-phone-portrait {
     display: none;
-  }
-}
-
-.MediaPlayerControls-progressBar {
-  height: 35px;
-
-  .ant-slider-mark-text {
-    font-size: @edu-font-size-xs;
   }
 }
 

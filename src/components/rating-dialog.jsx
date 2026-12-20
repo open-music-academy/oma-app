@@ -5,7 +5,7 @@ import { useUser } from './user-context.jsx';
 import DeleteButton from './delete-button.jsx';
 import { useTranslation } from 'react-i18next';
 import DocumentRating from './document-rating.jsx';
-import { Progress } from 'antd';
+import { Progress } from './progress.tsx';
 import { Modal } from './modal.tsx';
 import { Spin } from './spin.tsx';
 import { Divider } from './divider.tsx';

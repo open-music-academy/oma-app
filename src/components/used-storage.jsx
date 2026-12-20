@@ -1,5 +1,5 @@
 import React from 'react';
-import { Progress } from 'antd';
+import { Progress } from './progress.tsx';
 import PropTypes from 'prop-types';
 import prettyBytes from 'pretty-bytes';
 import { useLocale } from './locale-context.jsx';

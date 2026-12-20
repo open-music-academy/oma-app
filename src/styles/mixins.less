@@ -41,23 +41,24 @@
   outline: none !important; // Removes user agent black border when focused by keyboard
 }
 
-// Mixin for Antd Slider component to increase the touch area and size of the handle:
+// Mixin for the Slider component (src/components/slider.tsx) to increase the touch area and size of the handle.
+// The thumb (data-slot slider-handle) has no size and draws its 10 px handle around its center:
 .m-antd-slider-mobile-enhancements {
   @media (pointer:coarse) {
-    @ant-slider-handle-size: 10px; // This is the hard-coded Antd slider handle size
-    @ant-slider-handle-touch-margin: 12px;
-    @ant-slider-handle-touch-size: @ant-slider-handle-size + (2 * @ant-slider-handle-touch-margin);
+    @slider-handle-size: 10px;
+    @slider-handle-touch-margin: 12px;
+    @slider-handle-touch-size: @slider-handle-size + (2 * @slider-handle-touch-margin);
 
-    & .ant-slider-handle {
+    & [data-slot='slider-handle'] {
       transform: scale(1.5) !important;
 
       &::before {
         content: "" !important;
         position: absolute !important;
-        inset-inline-start: -@ant-slider-handle-touch-margin !important;
-        inset-block-start: -@ant-slider-handle-touch-margin !important;
-        width: @ant-slider-handle-touch-size !important;
-        height: @ant-slider-handle-touch-size !important;
+        inset-inline-start: -(@slider-handle-touch-size / 2) !important;
+        inset-block-start: -(@slider-handle-touch-size / 2) !important;
+        width: @slider-handle-touch-size !important;
+        height: @slider-handle-touch-size !important;
         background-color: transparent !important;
       }
     }
@@ -240,15 +241,15 @@
 }
 
 .m-row-card(@countPerRow) {
-  .ant-card-head {
+  [data-slot='card-head'] {
     padding: 0 @edu-content-padding !important;
   }
 
-  .ant-card-body {
+  [data-slot='card-body'] {
     padding: @edu-content-padding !important;
   }
 
-  .ant-card-actions > * {
+  [data-slot='card-actions'] > * {
     display: flex;
     align-items: centerce;
     justify-content: center;

@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
-import { Table, List } from 'antd';
+import { Table } from 'antd';
+import { List } from '../list.tsx';
 import routes from '../../utils/routes.js';
 import Logger from '../../common/logger.js';
 import { useTranslation } from 'react-i18next';

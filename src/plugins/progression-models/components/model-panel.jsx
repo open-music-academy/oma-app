@@ -5,7 +5,8 @@ import { useTranslation } from 'react-i18next';
 import ModelTemplates from '../model-templates.js';
 import ModelRenderFactory from './model-render-factory.jsx';
 import cloneDeep from '../../../utils/clone-deep.js';
-import { Collapse, Typography } from 'antd';
+import { Text } from '../../../components/typography.tsx';
+import { Collapse } from '../../../components/collapse.tsx';
 import { Select } from '../../../components/select.tsx';
 import { Tooltip } from '../../../components/tooltip.tsx';
 import { Button } from '../../../components/ui/button.tsx';
@@ -14,8 +15,6 @@ import MoveUpIcon from '../../../components/icons/general/move-up-icon.jsx';
 import MoveDownIcon from '../../../components/icons/general/move-down-icon.jsx';
 import { confirmDeleteItem } from '../../../components/confirmation-dialogs.jsx';
 import { noop } from '../../../utils/noop.ts';
-
-const { Text } = Typography;
 
 const DEFAULT_MODEL_PANEL_EXTRA_ACTION_BUTTONS = [];
 

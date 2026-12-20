@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { Slider } from 'antd';
+import { Slider } from '../slider.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';

@@ -1,4 +1,4 @@
-import { Slider } from 'antd';
+import { Slider } from '../../../components/slider.tsx';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect } from 'react';

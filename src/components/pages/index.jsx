@@ -1,5 +1,5 @@
 import React from 'react';
-import { Tag } from 'antd';
+import { Tag } from '../tag.tsx';
 import PropTypes from 'prop-types';
 import SearchBar from '../search-bar.jsx';
 import routes from '../../utils/routes.js';

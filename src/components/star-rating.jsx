@@ -1,5 +1,5 @@
 import React from 'react';
-import { Rate } from 'antd';
+import { Rate } from './rate.tsx';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { StarIcon } from './icons/icons.tsx';

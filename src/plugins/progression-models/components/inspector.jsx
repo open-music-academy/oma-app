@@ -6,7 +6,7 @@ import { PlusIcon } from '../../../components/icons/icons.tsx';
 import ModelTemplates from '../model-templates.js';
 import uniqueId from '../../../utils/unique-id.js';
 import cloneDeep from '../../../utils/clone-deep.js';
-import { Typography } from 'antd';
+import { Text } from '../../../components/typography.tsx';
 import { Select } from '../../../components/select.tsx';
 import { InputNumber } from '../../../components/input-number.tsx';
 import { Checkbox } from '../../../components/checkbox.tsx';
@@ -36,7 +36,6 @@ const DEFAULT_INSPECTOR_CONTENT = {
 
 function Inspector({ content = DEFAULT_INSPECTOR_CONTENT, updateContent = null }) {
   const { t } = useTranslation('musikisum/educandu-plugin-progression-models');
-  const { Text } = Typography;
   const {
     transposeValue,
     tempo,

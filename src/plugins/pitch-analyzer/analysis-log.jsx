@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import React, { useRef, useState } from 'react';
-import { Typography } from 'antd';
+import { Text } from '../../components/typography.tsx';
 import { Input } from '../../components/input.tsx';
 import { toast } from 'sonner';
 import { Button } from '../../components/ui/button.tsx';
@@ -14,8 +14,6 @@ import {
   DeviceFloppyIcon,
   UploadTrayIcon
 } from '../../components/icons/icons.tsx';
-
-const { Text } = Typography;
 
 async function downloadJson(data, fileName, successMessage) {
   const json = JSON.stringify(data, null, 2);

@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { Result } from 'antd';
+import { Result } from './result.tsx';
 import { Button } from './ui/button.tsx';
 import WarningIcon from './icons/general/warning-icon.jsx';
 import InformationIcon from './icons/general/information-icon.jsx';

@@ -7,7 +7,8 @@ import { TASK_MODE, TASK_AUDIO_TYPE } from './constants.js';
 import { parseMusicXmlAbcScore } from './musicxml-score-parser.js';
 import AbcInput from '../../components/abc-input.jsx';
 import UrlInput from '../../components/url-input.jsx';
-import { Form, Typography } from 'antd';
+import { Form } from 'antd';
+import { Text } from '../../components/typography.tsx';
 import { Radio } from '../../components/radio.tsx';
 import { toast } from 'sonner';
 import { Button } from '../../components/ui/button.tsx';
@@ -17,8 +18,6 @@ import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import CopyrightNoticeEditor from '../../components/copyright-notice-editor.jsx';
 import { FORM_ITEM_LAYOUT, FORM_ITEM_LAYOUT_VERTICAL, SOURCE_TYPE } from '../../domain/constants.js';
-
-const { Text } = Typography;
 const FormItem = Form.Item;
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;

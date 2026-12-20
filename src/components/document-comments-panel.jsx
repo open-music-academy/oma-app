@@ -1,7 +1,7 @@
 import Spinner from './spinner.jsx';
 import PropTypes from 'prop-types';
 import Markdown from './markdown.jsx';
-import { Collapse } from 'antd';
+import { Collapse } from './collapse.tsx';
 import { Button } from './ui/button.tsx';
 import routes from '../utils/routes.js';
 import Restricted from './restricted.js';

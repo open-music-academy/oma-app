@@ -1,4 +1,5 @@
-import { Tabs, Table } from 'antd';
+import { Table } from 'antd';
+import { Tabs } from '../tabs.tsx';
 import routes from '../../utils/routes.js';
 import TagsExpander from '../tags-expander.jsx';
 import { useTranslation } from 'react-i18next';
