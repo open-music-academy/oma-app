@@ -2,10 +2,9 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { UploadTrayIcon, SpinIcon } from '../../components/icons/icons.tsx';
 import uniqueId from '../../utils/unique-id.js';
-import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { useService } from '../../components/container-context.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
-import { Form, Upload } from 'antd';
+import { Upload } from 'antd';
 import { InputNumber } from '../../components/input-number.tsx';
 import { Radio } from '../../components/radio.tsx';
 import { Alert } from '../../components/alert.tsx';
@@ -19,6 +18,7 @@ import {
   collectLatestVotes,
   MAX_UPLOAD_BYTES
 } from './charts-utils.js';
+import { FormItem } from '../../components/form.tsx';
 
 export default function VotingModeEditor({ content = null, context = null, onContentChanged = null }) {
   const { t } = useTranslation('musikisum/educandu-plugin-charts');
@@ -121,13 +121,13 @@ export default function VotingModeEditor({ content = null, context = null, onCon
 
   return (
     <React.Fragment>
-      <Form.Item label={t('ownerVotes')} {...FORM_ITEM_LAYOUT}>
+      <FormItem label={t('ownerVotes')} columns="editor">
         <Radio.Group value={content.ownerVotes} onChange={e => updateContent({ ownerVotes: e.target.value })}>
           <Radio.Button value>{t('ownerVotesYes')}</Radio.Button>
           <Radio.Button value={false}>{t('ownerVotesNo')}</Radio.Button>
         </Radio.Group>
-      </Form.Item>
-      <Form.Item label={t('dataFile')} {...FORM_ITEM_LAYOUT}>
+      </FormItem>
+      <FormItem label={t('dataFile')} columns="editor">
         <div className="inline-flex flex-col gap-2" style={{ width: '100%' }}>
           <Upload accept=".xlsx,.xls,.ods,.csv,.txt" showUploadList={false} beforeUpload={handleFileUpload}>
             <Button variant="outline">
@@ -149,9 +149,9 @@ export default function VotingModeEditor({ content = null, context = null, onCon
               />
             ))}
         </div>
-      </Form.Item>
+      </FormItem>
       {content.questions.length > 0 && (
-        <Form.Item label={t('votingQuestions')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('votingQuestions')} columns="editor">
           <div className="inline-flex flex-col gap-2" style={{ width: '100%' }}>
             {content.questions.map(question => {
               const isMultiple = question.multipleChoice ?? false;
@@ -203,9 +203,9 @@ export default function VotingModeEditor({ content = null, context = null, onCon
               );
             })}
           </div>
-        </Form.Item>
+        </FormItem>
       )}
-      <Form.Item label={t('votingSubmissions')} {...FORM_ITEM_LAYOUT}>
+      <FormItem label={t('votingSubmissions')} columns="editor">
         <div className="inline-flex gap-2 items-center">
           <Button
             variant="outline"
@@ -217,13 +217,13 @@ export default function VotingModeEditor({ content = null, context = null, onCon
           </Button>
           {submissionCount !== null && <span>{t('votingSubmissionCount', { count: submissionCount })}</span>}
         </div>
-      </Form.Item>
-      <Form.Item {...FORM_ITEM_LAYOUT}>
+      </FormItem>
+      <FormItem columns="editor">
         <Button variant="destructive-solid" disabled={context.isPreview || isLocking} onClick={handleLockVoting}>
           {isLocking ? <SpinIcon spin aria-label="loading" /> : null}
           {t('votingLockButton')}
         </Button>
-      </Form.Item>
+      </FormItem>
     </React.Fragment>
   );
 }

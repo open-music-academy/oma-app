@@ -3,7 +3,6 @@ import ItemPanel from './custom-item-panel.jsx';
 import { useTranslation } from 'react-i18next';
 import { PlusIcon } from '../../components/icons/icons.tsx';
 import MusicMappingInfo from './music-mapping-info.jsx';
-import { Form } from 'antd';
 import { Radio } from '../../components/radio.tsx';
 import { Input } from '../../components/input.tsx';
 import { Select } from '../../components/select.tsx';
@@ -16,11 +15,12 @@ import AbcInput from '../../components/abc-input.jsx';
 import MarkdownInput from '../../components/markdown-input.jsx';
 import { useService } from '../../components/container-context.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
-import { FORM_ITEM_LAYOUT, SOURCE_TYPE } from '../../domain/constants.js';
+import { SOURCE_TYPE } from '../../domain/constants.js';
 import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
 import MediaRangeSelector from '../../components/media-player/media-range-selector.jsx';
 import MediaRangeReadonlyInput from '../../components/media-player/media-range-readonly-input.jsx';
 import { swapItemsAt, removeItemAt, ensureIsExcluded, moveItem } from '../../utils/array-utils.js';
+import { Form, FormItem } from '../../components/form.tsx';
 
 function isExternalUrl(url) {
   return !!url && !url.startsWith('cdn:') && !url.startsWith('https://cdn.');
@@ -39,7 +39,6 @@ function createCopyrightForSource({ oldSourceUrl, oldCopyrightNotice, sourceUrl 
   return oldCopyrightNotice || '';
 }
 
-const FormItem = Form.Item;
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
 
@@ -290,13 +289,13 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
 
   // UI-Subkomponenten
   const renderCopyrightNoticeInput = (value, onChangeHandler, index) => (
-    <Form.Item label={t('common:copyrightNotice')} {...FORM_ITEM_LAYOUT}>
+    <FormItem label={t('common:copyrightNotice')} columns="editor">
       <MarkdownInput value={value} onChange={e => onChangeHandler(e, index)} />
-    </Form.Item>
+    </FormItem>
   );
 
   const renderAnswerDropdown = index => (
-    <Form.Item label={t('answers')} {...FORM_ITEM_LAYOUT}>
+    <FormItem label={t('answers')} columns="editor">
       <Select
         mode="multiple"
         allowClear
@@ -310,7 +309,7 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
           </Select.Option>
         ))}
       </Select>
-    </Form.Item>
+    </FormItem>
   );
 
   const renderElementItemPanel = ({ elem, index, dragHandleProps, isDragged, isOtherDragged }) => {
@@ -341,18 +340,18 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
         onMoveDown={handleMoveElementDown}
         onDelete={i => handleDeleteElement(i, elem)}
       >
-        <FormItem label={t('elementType')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('elementType')} columns="editor">
           <RadioGroup value={elem.type} onChange={event => handleElementTypeChanged(event, index, elem)}>
             <RadioButton value="question">{t('question')}</RadioButton>
             <RadioButton value="answer">{t('answer')}</RadioButton>
           </RadioGroup>
         </FormItem>
 
-        <FormItem label={t('cardName')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('cardName')} columns="editor">
           <Input value={elem.label} onChange={e => onLabelChange(e, index, elem)} />
         </FormItem>
 
-        <FormItem label={t('cardType')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('cardType')} columns="editor">
           <RadioGroup value={elem.cardType} onChange={event => handleCardTypeChanged(event, index)}>
             <RadioButton value="text">{t('text')}</RadioButton>
             <RadioButton value="image">{t('image')}</RadioButton>
@@ -363,17 +362,17 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
         </FormItem>
 
         {['image', 'audio', 'video'].includes(elem.cardType) && (
-          <Form.Item label={t('URL')} {...FORM_ITEM_LAYOUT}>
+          <FormItem label={t('URL')} columns="editor">
             <UrlInput
               value={elem.sourceUrl}
               allowedSourceTypes={elem.cardType === 'image' ? allowedImageSourceTypes : allowedMediaSourceTypes}
               onChange={value => handleSourceUrlChange(value, elem, index)}
             />
-          </Form.Item>
+          </FormItem>
         )}
 
         {['audio', 'video'].includes(elem.cardType) && !!elem.sourceUrl && (
-          <Form.Item label={t('common:playbackRange')} {...FORM_ITEM_LAYOUT}>
+          <FormItem label={t('common:playbackRange')} columns="editor">
             <div className="u-input-and-button">
               <MediaRangeReadonlyInput sourceUrl={elem.sourceUrl} playbackRange={elem.playbackRange || [0, 1]} />
               <MediaRangeSelector
@@ -382,25 +381,25 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
                 onRangeChange={range => handlePlaybackRangeChange(range, index)}
               />
             </div>
-          </Form.Item>
+          </FormItem>
         )}
 
         {elem.cardType === 'text' && (
-          <Form.Item label={t('text')} {...FORM_ITEM_LAYOUT}>
+          <FormItem label={t('text')} columns="editor">
             <Input value={elem.text} onChange={e => handleTextChanged(e, index)} />
-          </Form.Item>
+          </FormItem>
         )}
 
         {elem.cardType === 'abc' && (
-          <Form.Item label={t('abcCode')} {...FORM_ITEM_LAYOUT}>
+          <FormItem label={t('abcCode')} columns="editor">
             <AbcInput value={elem.abcCode} onChange={e => handleAbcCodeChange(e, index)} debounced />
-          </Form.Item>
+          </FormItem>
         )}
 
         {elem.cardType === 'abc' && (
-          <Form.Item {...FORM_ITEM_LAYOUT} label={t('playMidi')}>
+          <FormItem columns="editor" label={t('playMidi')}>
             <Checkbox checked={elem.playMidi} onChange={e => handlePlayMidiChange(e, index)} />
-          </Form.Item>
+          </FormItem>
         )}
 
         {!['text', 'abc'].includes(elem.cardType)

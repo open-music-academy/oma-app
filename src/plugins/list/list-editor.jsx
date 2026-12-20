@@ -8,9 +8,8 @@ import uniqueId from '../../utils/unique-id.js';
 import cloneDeep from '../../utils/clone-deep.js';
 import UrlInput from '../../components/url-input.jsx';
 import React, { useRef, useId, useEffect, useState } from 'react';
-import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
-import { Form, Upload } from 'antd';
+import { Upload } from 'antd';
 import { Radio } from '../../components/radio.tsx';
 import { Input } from '../../components/input.tsx';
 import { Switch } from '../../components/switch.tsx';
@@ -20,6 +19,7 @@ import { Divider } from '../../components/divider.tsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
 import { swapItemsAt, removeItemAt, moveItem } from '../../utils/array-utils.js';
 import { CloudUploadIcon, TrashIcon, DownloadIcon, PlusIcon } from '../../components/icons/icons.tsx';
+import { Form, FormItem } from '../../components/form.tsx';
 
 const { Dragger } = Upload;
 const logger = new Logger(import.meta.url);
@@ -44,7 +44,6 @@ export default function ListEditor({ content, onContentChanged }) {
 
   const hasListBeenCreated = customLabels.length > 0;
 
-  const FormItem = Form.Item;
   const encodingRef = useRef(null);
 
   const customListLabelKeys = useRef([]);
@@ -360,7 +359,7 @@ export default function ListEditor({ content, onContentChanged }) {
         items={dragAndDropCustomListLabels}
         onItemMove={handleMoveLabel}
       />
-      <FormItem {...FORM_ITEM_LAYOUT}>
+      <FormItem columns="editor">
         <Button
           onClick={() => {
             const newCsvData = csvData.map((arr, index) => {
@@ -394,7 +393,7 @@ export default function ListEditor({ content, onContentChanged }) {
             if (!isCC0Music) {
               return (
                 <div key={key}>
-                  <FormItem {...FORM_ITEM_LAYOUT} label={`${t('common:title')} ${index + 1}`}>
+                  <FormItem columns="editor" label={`${t('common:title')} ${index + 1}`}>
                     <Input
                       onChange={e => {
                         newAudios.current[index][0] = e.target.value;
@@ -402,7 +401,7 @@ export default function ListEditor({ content, onContentChanged }) {
                     />
                   </FormItem>
 
-                  <FormItem {...FORM_ITEM_LAYOUT} label={`URL ${index + 1}`}>
+                  <FormItem columns="editor" label={`URL ${index + 1}`}>
                     <UrlInput
                       value={audioUrls[index]}
                       onChange={value => {
@@ -421,7 +420,7 @@ export default function ListEditor({ content, onContentChanged }) {
 
             return (
               <div key={`${key}-CC0`}>
-                <FormItem {...FORM_ITEM_LAYOUT} label={`${t('common:title')} ${index + 1}`}>
+                <FormItem columns="editor" label={`${t('common:title')} ${index + 1}`}>
                   <Input
                     onChange={e => {
                       newAudios.current[index][0] = e.target.value;
@@ -429,7 +428,7 @@ export default function ListEditor({ content, onContentChanged }) {
                   />
                 </FormItem>
 
-                <FormItem {...FORM_ITEM_LAYOUT} label={`URL ${index + 1}`}>
+                <FormItem columns="editor" label={`URL ${index + 1}`}>
                   <UrlInput
                     value={audioUrls[index]}
                     onChange={value => {
@@ -443,7 +442,7 @@ export default function ListEditor({ content, onContentChanged }) {
                   />
                 </FormItem>
 
-                <FormItem {...FORM_ITEM_LAYOUT} label={`BSB-URL ${index + 1}`}>
+                <FormItem columns="editor" label={`BSB-URL ${index + 1}`}>
                   <Input
                     onChange={e => {
                       newAudios.current[index][1] = e.target.value;
@@ -492,7 +491,7 @@ export default function ListEditor({ content, onContentChanged }) {
   const renderItemEditor = () => (
     <React.Fragment>
       {csvData.length > 1 ? (
-        <FormItem label={t('item')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('item')} columns="editor">
           <InputNumber
             min={1}
             max={csvData.length - 1}
@@ -510,7 +509,7 @@ export default function ListEditor({ content, onContentChanged }) {
 
       <Divider plain>{csvData.length > 1 ? t('editItem') : t('noItemsYet')}</Divider>
 
-      <FormItem {...FORM_ITEM_LAYOUT}>
+      <FormItem columns="editor">
         <Button onClick={handleAddItem} size="icon">
           <PlusIcon aria-label="plus" />
         </Button>
@@ -581,7 +580,7 @@ export default function ListEditor({ content, onContentChanged }) {
           if (isTrackUrl) {
             return (
               <React.Fragment key={customListLabelKeys.current[index]}>
-                <FormItem key={customListLabelKeys.current[index]} label={newLabel} {...FORM_ITEM_LAYOUT}>
+                <FormItem key={customListLabelKeys.current[index]} label={newLabel} columns="editor">
                   <UrlInput
                     value={csvData[itemToEditIndex][index]}
                     onChange={e => handleItemWasEdited(e, index, true)}
@@ -593,7 +592,7 @@ export default function ListEditor({ content, onContentChanged }) {
 
           return (
             <React.Fragment key={customListLabelKeys.current[index]}>
-              <FormItem label={newLabel} {...FORM_ITEM_LAYOUT}>
+              <FormItem label={newLabel} columns="editor">
                 {/* <Input value={csvData[itemToEditIndex][index]} onChange={e => handleItemWasEdited(e, index)} /> */}
                 <MarkdownInput
                   minRows={1}
@@ -654,7 +653,7 @@ export default function ListEditor({ content, onContentChanged }) {
   );
 
   const renderDragger = () => (
-    <FormItem label={t('csvImport')} {...FORM_ITEM_LAYOUT}>
+    <FormItem label={t('csvImport')} columns="editor">
       <Dragger {...props}>
         <p className="ant-upload-drag-icon">
           <CloudUploadIcon aria-label="cloud-upload" />
@@ -706,22 +705,22 @@ export default function ListEditor({ content, onContentChanged }) {
   return (
     <div>
       <Form labelAlign="left">
-        <FormItem label={t('listName')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('listName')} columns="editor">
           <Input value={listName} onChange={handleListNameChanged} />
         </FormItem>
         {csvData.length < 2 && csvData[0].length === 0 && renderDragger()}
-        <FormItem label={t('csvExport')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('csvExport')} columns="editor">
           <Button variant="outline" onClick={downloadCSV}>
             <DownloadIcon aria-label="download" />
             Download CSV
           </Button>
         </FormItem>
-        <FormItem label={t('searchFunctionality')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('searchFunctionality')} columns="editor">
           <Switch size="small" checked={renderSearch} onChange={e => updateContent({ renderSearch: e })} />
         </FormItem>
 
         {hasCsvData ? (
-          <FormItem label={t('edit')} {...FORM_ITEM_LAYOUT}>
+          <FormItem label={t('edit')} columns="editor">
             <RadioGroup value={editorType}>
               <RadioButton value="edit-list" onChange={() => setEditorType('edit-list')}>
                 {t('list')}
@@ -740,7 +739,7 @@ export default function ListEditor({ content, onContentChanged }) {
         ) : null}
 
         {!hasListBeenCreated && !hasCsvData ? (
-          <FormItem {...FORM_ITEM_LAYOUT}>
+          <FormItem columns="editor">
             <Button
               onClick={() => {
                 updateContent({ csvData: [[t('newProperty'), t('newProperty')]] });

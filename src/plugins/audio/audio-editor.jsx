@@ -1,17 +1,14 @@
 import React from 'react';
-import { Form } from 'antd';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
 import UrlInput from '../../components/url-input.jsx';
-import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import CopyrightNoticeEditor from '../../components/copyright-notice-editor.jsx';
 import MediaVolumeSlider from '../../components/media-player/media-volume-slider.jsx';
 import MediaRangeSelector from '../../components/media-player/media-range-selector.jsx';
 import MediaRangeReadonlyInput from '../../components/media-player/media-range-readonly-input.jsx';
-
-const FormItem = Form.Item;
+import { Form, FormItem } from '../../components/form.tsx';
 
 function AudioEditor({ content, onContentChanged }) {
   const { t } = useTranslation('audio');
@@ -45,19 +42,19 @@ function AudioEditor({ content, onContentChanged }) {
   return (
     <div>
       <Form layout="horizontal" labelAlign="left">
-        <FormItem {...FORM_ITEM_LAYOUT} label={t('common:url')}>
+        <FormItem columns="editor" label={t('common:url')}>
           <UrlInput value={sourceUrl} onChange={handleSourceUrlChange} />
         </FormItem>
-        <FormItem label={t('common:playbackRange')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:playbackRange')} columns="editor">
           <div className="u-input-and-button">
             <MediaRangeReadonlyInput sourceUrl={sourceUrl} playbackRange={playbackRange} />
             <MediaRangeSelector sourceUrl={sourceUrl} range={playbackRange} onRangeChange={handlePlaybackRangeChange} />
           </div>
         </FormItem>
-        <FormItem label={t('common:copyrightNotice')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:copyrightNotice')} columns="editor">
           <CopyrightNoticeEditor value={copyrightNotice} sourceUrl={sourceUrl} onChange={handleCopyrightNoticeChange} />
         </FormItem>
-        <FormItem label={t('common:initialVolume')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:initialVolume')} columns="editor">
           <MediaVolumeSlider
             value={initialVolume}
             useValueLabel
@@ -66,7 +63,7 @@ function AudioEditor({ content, onContentChanged }) {
             onChange={handleInitialVolumeChange}
           />
         </FormItem>
-        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
           <ObjectWidthSlider value={width} onChange={handleWidthChanged} />
         </FormItem>
       </Form>

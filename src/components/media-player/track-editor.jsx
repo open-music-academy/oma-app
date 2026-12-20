@@ -1,15 +1,12 @@
-import { Form } from 'antd';
 import { Input } from '../input.tsx';
 import PropTypes from 'prop-types';
 import UrlInput from '../url-input.jsx';
 import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import MediaRangeSelector from './media-range-selector.jsx';
-import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import CopyrightNoticeEditor from '../copyright-notice-editor.jsx';
 import MediaRangeReadonlyInput from './media-range-readonly-input.jsx';
-
-const FormItem = Form.Item;
+import { FormItem } from '../form.tsx';
 
 function TrackEditor({ content, onContentChange, useName = true, usePlaybackRange = true }) {
   const { t } = useTranslation('trackEditor');
@@ -42,22 +39,22 @@ function TrackEditor({ content, onContentChange, useName = true, usePlaybackRang
   return (
     <Fragment>
       {!!useName && (
-        <FormItem label={t('common:name')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:name')} columns="editor">
           <Input value={name} onChange={handleNameChange} />
         </FormItem>
       )}
-      <FormItem {...FORM_ITEM_LAYOUT} label={t('common:url')}>
+      <FormItem columns="editor" label={t('common:url')}>
         <UrlInput value={sourceUrl} onChange={handleSourceUrlChange} />
       </FormItem>
       {!!usePlaybackRange && (
-        <FormItem label={t('common:playbackRange')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:playbackRange')} columns="editor">
           <div className="u-input-and-button">
             <MediaRangeReadonlyInput sourceUrl={sourceUrl} playbackRange={playbackRange} />
             <MediaRangeSelector sourceUrl={sourceUrl} range={playbackRange} onRangeChange={handlePlaybackRangeChange} />
           </div>
         </FormItem>
       )}
-      <FormItem label={t('common:copyrightNotice')} {...FORM_ITEM_LAYOUT}>
+      <FormItem label={t('common:copyrightNotice')} columns="editor">
         <CopyrightNoticeEditor
           value={copyrightNotice}
           sourceUrl={sourceUrl}

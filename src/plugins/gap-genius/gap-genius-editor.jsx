@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import GapGeniusUtils from './gap-genius-utils.js';
 import Info from '../../components/info.jsx';
 import EditableInput from './components/editable-input.jsx';
-import { Form } from 'antd';
 import { Switch } from '../../components/switch.tsx';
 import { Radio } from '../../components/radio.tsx';
 import { Tooltip } from '../../components/tooltip.tsx';
@@ -13,7 +12,7 @@ import cloneDeep from '../../utils/clone-deep.js';
 import MarkdownInput from '../../components/markdown-input.jsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
-import { FORM_ITEM_LAYOUT, FORM_ITEM_LAYOUT_WITHOUT_LABEL } from '../../domain/constants.js';
+import { Form, FormItem } from '../../components/form.tsx';
 
 export default function GapGeniusEditor({ content, onContentChanged }) {
   const updatedContent = Updater.sanitizeContent(content);
@@ -109,7 +108,7 @@ export default function GapGeniusEditor({ content, onContentChanged }) {
   return (
     <div className="EP_Educandu_Gap_Genius_Editor">
       <Form labelAlign="left">
-        <Form.Item label={t('switchLabelText')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('switchLabelText')} columns="editor">
           <div className="flexArea">
             <div className="switchContainer">
               <Tooltip title={t('modeRadios')}>
@@ -132,8 +131,8 @@ export default function GapGeniusEditor({ content, onContentChanged }) {
               </Tooltip>
             </div>
           </div>
-        </Form.Item>
-        <Form.Item label={t('gapText')} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={t('gapText')} columns="editor">
           <MarkdownInput
             value={text}
             onChange={onTextChange}
@@ -141,8 +140,8 @@ export default function GapGeniusEditor({ content, onContentChanged }) {
             className="defaultTextColor"
             renderAnchors
           />
-        </Form.Item>
-        <Form.Item {...FORM_ITEM_LAYOUT_WITHOUT_LABEL}>
+        </FormItem>
+        <FormItem columns="editor-without-label">
           <div className="flexArea">
             <Tooltip title={t('buttonTextInput')}>
               <Button
@@ -160,19 +159,19 @@ export default function GapGeniusEditor({ content, onContentChanged }) {
               </Button>
             </Tooltip>
           </div>
-        </Form.Item>
-        <Form.Item {...FORM_ITEM_LAYOUT_WITHOUT_LABEL}>
+        </FormItem>
+        <FormItem columns="editor-without-label">
           {enableEditorInputs ? (
             <div className="messageArea">{footnotes ? t('inputFootnoteVariables') : t('inputTextVariables')}</div>
           ) : null}
-        </Form.Item>
+        </FormItem>
         {enableEditorInputs
           ? replacements.map(item => {
               return (
-                <Form.Item
+                <FormItem
                   key={item.index}
                   label={`${item.index + 1}. ${GapGeniusUtils.createClippedLabelText(item.expression)}`}
-                  {...FORM_ITEM_LAYOUT}
+                  columns="editor"
                 >
                   <EditableInput
                     line={GapGeniusUtils.createInputfromList(item.expression, item.list, footnotes)}
@@ -180,13 +179,13 @@ export default function GapGeniusEditor({ content, onContentChanged }) {
                     onSave={e => onReplacementsChange(e, item.index)}
                     classname="editable-input"
                   />
-                </Form.Item>
+                </FormItem>
               );
             })
           : null}
-        <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
-        </Form.Item>
+        </FormItem>
       </Form>
     </div>
   );

@@ -1,16 +1,13 @@
 import React from 'react';
 import Info from '../../components/info.jsx';
-import { Form } from 'antd';
 import { Input } from '../../components/input.tsx';
 import { Checkbox } from '../../components/checkbox.tsx';
 import { useTranslation } from 'react-i18next';
 import StepSlider from '../../components/step-slider.jsx';
-import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import { useNumberWithUnitFormat } from '../../components/locale-context.jsx';
-
-const FormItem = Form.Item;
+import { Form, FormItem } from '../../components/form.tsx';
 
 function IframeEditor({ content, onContentChanged }) {
   const { t } = useTranslation('iframe');
@@ -44,13 +41,13 @@ function IframeEditor({ content, onContentChanged }) {
   return (
     <div>
       <Form layout="horizontal" labelAlign="left">
-        <FormItem {...FORM_ITEM_LAYOUT} label={t('common:url')}>
+        <FormItem columns="editor" label={t('common:url')}>
           <Input value={url} onChange={handleExternalUrlValueChanged} />
         </FormItem>
-        <Form.Item label={t('common:border')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:border')} columns="editor">
           <Checkbox checked={content.isBorderVisible} onChange={handleIsBorderVisibleValueChanged} />
-        </Form.Item>
-        <Form.Item label={t('height')} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={t('height')} columns="editor">
           <StepSlider
             min={100}
             step={10}
@@ -61,10 +58,10 @@ function IframeEditor({ content, onContentChanged }) {
             formatter={pxFormatter}
             onChange={handleHeightValueChanged}
           />
-        </Form.Item>
-        <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
           <ObjectWidthSlider value={width} onChange={handleWidthValueChanged} />
-        </Form.Item>
+        </FormItem>
       </Form>
     </div>
   );

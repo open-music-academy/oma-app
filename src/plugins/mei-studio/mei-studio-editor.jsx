@@ -1,4 +1,3 @@
-import { Form } from 'antd';
 import { Switch } from '../../components/switch.tsx';
 import { Alert } from '../../components/alert.tsx';
 import { countNotes, extractVoices } from './mei-voice-utils.js';
@@ -31,10 +30,9 @@ import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import { useService } from '../../components/container-context.js';
 import { usePercentageFormat } from '../../components/locale-context.jsx';
-import { FORM_ITEM_LAYOUT, SOURCE_TYPE } from '../../domain/constants.js';
+import { SOURCE_TYPE } from '../../domain/constants.js';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
-
-const FormItem = Form.Item;
+import { Form, FormItem } from '../../components/form.tsx';
 
 export default function MeiStudioEditor({ content, onContentChanged }) {
   const { t } = useTranslation('musikisum/educandu-plugin-mei-studio');
@@ -215,18 +213,18 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
   return (
     <div className="EP_Musikisum_MeiStudio_Editor">
       <Form layout="horizontal" labelAlign="left">
-        <FormItem {...FORM_ITEM_LAYOUT} label={t('common:url')}>
+        <FormItem columns="editor" label={t('common:url')}>
           <UrlInput value={sourceUrl} onChange={handleSourceUrlChange} allowedSourceTypes={allowedSourceTypes} />
         </FormItem>
         {!!isFileTooLarge && (
-          <FormItem {...FORM_ITEM_LAYOUT} label=" " colon={false}>
+          <FormItem columns="editor" label=" " colon={false}>
             <Alert type="warning" showIcon message={t('largeFileWarning')} />
           </FormItem>
         )}
-        <Form.Item label={t('common:copyrightNotice')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:copyrightNotice')} columns="editor">
           <CopyrightNoticeEditor value={copyrightNotice} sourceUrl={sourceUrl} onChange={handleCopyrightNoticeChange} />
-        </Form.Item>
-        <Form.Item label={t('zoom')} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={t('zoom')} columns="editor">
           <StepSlider
             step={0.05}
             value={zoom}
@@ -237,8 +235,8 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
             onChange={handleZoomChange}
             formatter={percentageFormatter}
           />
-        </Form.Item>
-        <Form.Item label={t('spacingSystem')} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={t('spacingSystem')} columns="editor">
           <StepSlider
             step={1}
             value={spacingSystem}
@@ -248,8 +246,8 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
             max={MAX_SPACING_SYSTEM_VALUE}
             onChange={handleSpacingSystemChange}
           />
-        </Form.Item>
-        <Form.Item label={<Info tooltip={t('measuresPerLineInfo')}>{t('measuresPerLine')}</Info>} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={<Info tooltip={t('measuresPerLineInfo')}>{t('measuresPerLine')}</Info>} columns="editor">
           <StepSlider
             step={1}
             value={measuresPerLine}
@@ -260,16 +258,16 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
             onChange={handleMeasuresPerLineChange}
             formatter={formatMeasuresPerLine}
           />
-        </Form.Item>
-        <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
-        </Form.Item>
-        <Form.Item label={<Info tooltip={t('soundEnabledInfo')}>{t('playbackSettings')}</Info>} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={<Info tooltip={t('soundEnabledInfo')}>{t('playbackSettings')}</Info>} columns="editor">
           <Switch checked={soundEnabledValue} onChange={handleSoundEnabledChange} />
-        </Form.Item>
+        </FormItem>
         {!!soundEnabledValue && (
           <Fragment>
-            <Form.Item label={<Info tooltip={t('tempoInfo')}>{t('tempo')}</Info>} {...FORM_ITEM_LAYOUT}>
+            <FormItem label={<Info tooltip={t('tempoInfo')}>{t('tempo')}</Info>} columns="editor">
               <StepSlider
                 step={0.05}
                 value={tempoValue}
@@ -280,23 +278,20 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
                 onChange={handleTempoChange}
                 formatter={percentageFormatter}
               />
-            </Form.Item>
-            <Form.Item label={<Info tooltip={t('removeSilenceInfo')}>{t('removeSilence')}</Info>} {...FORM_ITEM_LAYOUT}>
+            </FormItem>
+            <FormItem label={<Info tooltip={t('removeSilenceInfo')}>{t('removeSilence')}</Info>} columns="editor">
               <Switch checked={removeSilenceValue} onChange={handleRemoveSilenceChange} />
-            </Form.Item>
+            </FormItem>
             {!!isTooLargeForPlayback && (
-              <FormItem {...FORM_ITEM_LAYOUT} label=" " colon={false}>
+              <FormItem columns="editor" label=" " colon={false}>
                 <Alert type="warning" showIcon message={t('playbackTooLargeWarning')} />
               </FormItem>
             )}
-            <Form.Item
-              label={<Info tooltip={t('playbackEnabledInfo')}>{t('playbackEnabled')}</Info>}
-              {...FORM_ITEM_LAYOUT}
-            >
+            <FormItem label={<Info tooltip={t('playbackEnabledInfo')}>{t('playbackEnabled')}</Info>} columns="editor">
               <Switch checked={playbackEnabled} onChange={handlePlaybackEnabledChange} />
-            </Form.Item>
+            </FormItem>
             {!!playbackEnabled && !isLoadingVoices && !!voices.length && (
-              <FormItem {...FORM_ITEM_LAYOUT} label=" " colon={false}>
+              <FormItem columns="editor" label=" " colon={false}>
                 <MeiStudioVoiceTools
                   classNamePrefix="EP_Musikisum_MeiStudio_Editor"
                   voices={voices}

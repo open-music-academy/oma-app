@@ -1,10 +1,9 @@
 import PropTypes from 'prop-types';
-import { Form } from 'antd';
 import { Input } from '../input.tsx';
 import React, { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { settingsLicenseShape } from '../../ui/default-prop-types.js';
-import { ADMIN_PAGE_FORM_ITEM_LAYOUT } from '../../domain/constants.js';
+import { FormItem } from '../form.tsx';
 
 function LicenseSettings({ license = null, onChange }) {
   const { t } = useTranslation();
@@ -22,12 +21,12 @@ function LicenseSettings({ license = null, onChange }) {
 
   return (
     <div>
-      <Form.Item {...ADMIN_PAGE_FORM_ITEM_LAYOUT} label={t('common:name')}>
+      <FormItem columns="full" label={t('common:name')}>
         <Input value={name} onChange={handleNameChange} />
-      </Form.Item>
-      <Form.Item {...ADMIN_PAGE_FORM_ITEM_LAYOUT} label={t('common:url')}>
+      </FormItem>
+      <FormItem columns="full" label={t('common:url')}>
         <Input value={url} onChange={handleUrlChange} />
-      </Form.Item>
+      </FormItem>
     </div>
   );
 }

@@ -1,13 +1,12 @@
 import React from 'react';
-import { Form } from 'antd';
 import { Radio } from '../../components/radio.tsx';
 import { useTranslation } from 'react-i18next';
 import ChartModeEditor from './chart-mode-editor.jsx';
 import VotingModeEditor from './voting-mode-editor.jsx';
 import { useUser } from '../../components/user-context.jsx';
-import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { CHART_TYPE, createDefaultVotingContent } from './charts-info.jsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
+import { Form, FormItem } from '../../components/form.tsx';
 
 export default function ChartsEditor({ context, content, onContentChanged }) {
   const { t } = useTranslation('musikisum/educandu-plugin-charts');
@@ -33,7 +32,7 @@ export default function ChartsEditor({ context, content, onContentChanged }) {
   return (
     <div className="EP_Musikisum_Charts_Editor">
       <Form labelAlign="left">
-        <Form.Item label={t('mode')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('mode')} columns="editor">
           <Radio.Group value={content.mode} onChange={e => handleModeChange(e.target.value)}>
             <Radio.Button value="chart" disabled={content.mode === 'voting' && content.isLocked}>
               {t('modeChart')}
@@ -42,7 +41,7 @@ export default function ChartsEditor({ context, content, onContentChanged }) {
               {t('modeVoting')}
             </Radio.Button>
           </Radio.Group>
-        </Form.Item>
+        </FormItem>
         {content.mode === 'chart' ? (
           <ChartModeEditor content={content} onContentChanged={onContentChanged} />
         ) : (

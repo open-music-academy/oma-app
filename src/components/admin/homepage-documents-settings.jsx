@@ -1,20 +1,18 @@
 import PropTypes from 'prop-types';
 import React, { memo } from 'react';
-import { Form } from 'antd';
 import { Button } from '../ui/button.tsx';
 import DeleteButton from '../delete-button.jsx';
 import { useTranslation } from 'react-i18next';
 import { PlusIcon } from '../icons/icons.tsx';
 import DocumentSelector from '../document-selector.jsx';
 import { removeItemAt, replaceItemAt } from '../../utils/array-utils.js';
-
-const FormItem = Form.Item;
+import { Form, FormItem } from '../form.tsx';
 
 const MAX_DOCUMENTS_COUNT = 10;
 
 const hasValue = value => value && String(value).trim();
 
-const getRequiredValidateStatus = value => (hasValue(value) ? 'success' : 'error');
+const getRequiredValidateStatus = value => (hasValue(value) ? '' : 'error');
 
 const DEFAULT_HOMEPAGE_DOCUMENTS_SETTINGS_DOCUMENT_IDS = [];
 
@@ -38,7 +36,7 @@ function HomepageDocumentsSettings({ documentIds = DEFAULT_HOMEPAGE_DOCUMENTS_SE
     <Form>
       <div className="u-list">
         {documentIds.map((documentId, index) => (
-          <FormItem key={index} validateStatus={getRequiredValidateStatus(documentId)} style={{ marginBottom: 0 }}>
+          <FormItem key={index} status={getRequiredValidateStatus(documentId)} style={{ marginBottom: 0 }}>
             <div className="u-input-and-button">
               <DocumentSelector documentId={documentId} onChange={value => handleDocumentIdChange(index, value)} />
               <DeleteButton onClick={() => handleDeleteClick(index)} />

@@ -1,15 +1,14 @@
-import { Form } from 'antd';
 import React, { useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import Inspector from './components/inspector.jsx';
 import ModelPanel from './components/model-panel.jsx';
 import updateValidation from './update-validation.js';
 import Info from '../../components/info.jsx';
-import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
 import { swapItemsAt, removeItemAt, moveItem } from '../../utils/array-utils.js';
+import { Form, FormItem } from '../../components/form.tsx';
 
 export default function ProgressionModelsEditor({ content, onContentChanged }) {
   const { t } = useTranslation('musikisum/educandu-plugin-progression-models');
@@ -69,7 +68,7 @@ export default function ProgressionModelsEditor({ content, onContentChanged }) {
   return (
     <div className="EP_Educandu_Progression_Models_Editor">
       <Form labelAlign="left" className="width100">
-        <Form.Item>
+        <FormItem>
           {modelTemplates.length === 0 ? (
             <div className="noModelContainer">{t('noModel')}</div>
           ) : (
@@ -79,17 +78,17 @@ export default function ProgressionModelsEditor({ content, onContentChanged }) {
               onItemMove={handleItemMove}
             />
           )}
-        </Form.Item>
-        <Form.Item>
+        </FormItem>
+        <FormItem>
           <Inspector content={validatedContent} updateContent={updateContent} />
-        </Form.Item>
-        <Form.Item
+        </FormItem>
+        <FormItem
           className="formItemStyle"
           label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
+          columns="editor"
         >
           <ObjectWidthSlider value={width ?? 100} onChange={handleWidthChange} />
-        </Form.Item>
+        </FormItem>
       </Form>
     </div>
   );

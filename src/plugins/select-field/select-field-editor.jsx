@@ -1,4 +1,3 @@
-import { Form } from 'antd';
 import { Radio } from '../../components/radio.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import Info from '../../components/info.jsx';
@@ -8,17 +7,16 @@ import { PlusIcon } from '../../components/icons/icons.tsx';
 import ItemPanel from '../../components/item-panel.jsx';
 import StepSlider from '../../components/step-slider.jsx';
 import { createDefaultItem } from './select-field-utils.js';
-import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import MarkdownInput from '../../components/markdown-input.jsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import { MAXIMUM_MAX_COLUMNS_VALUE, SELECT_FIELD_MODE } from './constants.js';
 import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
 import { swapItemsAt, removeItemAt, replaceItemAt, moveItem } from '../../utils/array-utils.js';
+import { Form, FormItem } from '../../components/form.tsx';
 
 const RadioButton = Radio.Button;
 const RadioGroup = Radio.Group;
-const FormItem = Form.Item;
 
 export default function SelectFieldEditor({ content, onContentChanged }) {
   const droppableIdRef = useRef(useId());
@@ -84,7 +82,7 @@ export default function SelectFieldEditor({ content, onContentChanged }) {
           onMoveDown={handleItemMoveDown}
           onDelete={handleItemDelete}
         >
-          <FormItem label={t('common:label')} {...FORM_ITEM_LAYOUT}>
+          <FormItem label={t('common:label')} columns="editor">
             <MarkdownInput
               inline
               value={item.text}
@@ -99,16 +97,16 @@ export default function SelectFieldEditor({ content, onContentChanged }) {
   return (
     <div>
       <Form labelAlign="left">
-        <FormItem label={t('mode')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('mode')} columns="editor">
           <RadioGroup value={mode} onChange={handleModeChange}>
             <RadioButton value={SELECT_FIELD_MODE.singleSelection}>{t('mode_singleSelection')}</RadioButton>
             <RadioButton value={SELECT_FIELD_MODE.multiSelection}>{t('mode_multiSelection')}</RadioButton>
           </RadioGroup>
         </FormItem>
-        <FormItem label={t('common:label')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:label')} columns="editor">
           <MarkdownInput inline value={label} onChange={handleLabelChange} />
         </FormItem>
-        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('maxColumns')}</Info>} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('maxColumns')}</Info>} columns="editor">
           <StepSlider
             min={1}
             step={1}
@@ -118,7 +116,7 @@ export default function SelectFieldEditor({ content, onContentChanged }) {
             onChange={handleMaxColumnsChange}
           />
         </FormItem>
-        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </FormItem>
         <DragAndDropContainer

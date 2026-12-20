@@ -1,13 +1,11 @@
 import React from 'react';
-import { Form } from 'antd';
 import { Input } from '../../components/input.tsx';
 import classNames from 'classnames';
 import { TEXT_FIELD_MODE } from './constants.js';
 import Markdown from '../../components/markdown.jsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import NeverScrollingTextArea from '../../components/never-scrolling-text-area.jsx';
-
-const FormItem = Form.Item;
+import { Form, FormItem } from '../../components/form.tsx';
 
 export default function TextFieldDisplay({ content, input, canModifyInput, onInputChanged }) {
   const { mode, label, maxLength, width } = content;

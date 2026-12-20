@@ -1,14 +1,13 @@
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
-import { Form } from 'antd';
 import { Modal } from '../../components/modal.tsx';
 import { Spin } from '../../components/spin.tsx';
 import { Button } from '../../components/ui/button.tsx';
-import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { useLocale } from '../../components/locale-context.jsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import React, { Fragment, useCallback, useEffect, useRef, useState } from 'react';
+import { Form, FormItem } from '../../components/form.tsx';
 
 const createEmbeddedEditorUrl = lang =>
   [
@@ -136,16 +135,16 @@ function DiagramNetEditor({ content, onContentChanged }) {
     <div className="DiagramNetEditor">
       <Form layout="horizontal" labelAlign="left">
         {!!image && (
-          <Form.Item label={t('name')} {...FORM_ITEM_LAYOUT}>
+          <FormItem label={t('name')} columns="editor">
             <img className="DiagramNetEditor-preview" src={image} />
-          </Form.Item>
+          </FormItem>
         )}
-        <Form.Item label={image ? '\u00A0' : t('name')} {...FORM_ITEM_LAYOUT} colon={!image}>
+        <FormItem label={image ? '\u00A0' : t('name')} columns="editor" colon={!image}>
           <Button onClick={handleEditClick}>{t('common:edit')}</Button>
-        </Form.Item>
-        <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
-        </Form.Item>
+        </FormItem>
       </Form>
       <Modal
         title={null}

@@ -2,14 +2,13 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import Info from '../../components/info.jsx';
 import { BEHAVIOR, COLOR_PALETTE } from './charts-info.jsx';
-import { Form } from 'antd';
 import { Input } from '../../components/input.tsx';
 import { InputNumber } from '../../components/input-number.tsx';
 import { Radio } from '../../components/radio.tsx';
 import { Alert } from '../../components/alert.tsx';
-import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
+import { FormItem } from '../../components/form.tsx';
 
 export default function VotingLockedEditor({ content = null, onContentChanged = null }) {
   const { t } = useTranslation('musikisum/educandu-plugin-charts');
@@ -20,7 +19,7 @@ export default function VotingLockedEditor({ content = null, onContentChanged = 
   return (
     <React.Fragment>
       <Alert type="info" showIcon message={t('votingLockedHint')} style={{ marginBottom: 16 }} />
-      <Form.Item label={t('colorPalette')} {...FORM_ITEM_LAYOUT}>
+      <FormItem label={t('colorPalette')} columns="editor">
         <Radio.Group
           value={content.colorPalette ?? COLOR_PALETTE.tableau}
           onChange={e => updateContent({ colorPalette: e.target.value })}
@@ -28,11 +27,11 @@ export default function VotingLockedEditor({ content = null, onContentChanged = 
           <Radio.Button value={COLOR_PALETTE.tableau}>{t('colorPaletteTableau')}</Radio.Button>
           <Radio.Button value={COLOR_PALETTE.set2}>{t('colorPaletteSet2')}</Radio.Button>
         </Radio.Group>
-      </Form.Item>
-      <Form.Item
+      </FormItem>
+      <FormItem
         label={t('valueAxis')}
-        {...FORM_ITEM_LAYOUT}
-        validateStatus={axisRangeInvalid ? 'error' : ''}
+        columns="editor"
+        status={axisRangeInvalid ? 'error' : ''}
         help={axisRangeInvalid ? t('axisRangeError') : null}
       >
         <div className="inline-flex gap-2 items-center">
@@ -51,8 +50,8 @@ export default function VotingLockedEditor({ content = null, onContentChanged = 
             style={{ width: 90 }}
           />
         </div>
-      </Form.Item>
-      <Form.Item label={t('behavior')} {...FORM_ITEM_LAYOUT}>
+      </FormItem>
+      <FormItem label={t('behavior')} columns="editor">
         <Radio.Group
           value={content.behavior ?? BEHAVIOR.static}
           onChange={e => updateContent({ behavior: e.target.value })}
@@ -61,17 +60,17 @@ export default function VotingLockedEditor({ content = null, onContentChanged = 
           <Radio.Button value={BEHAVIOR.collapsible}>{t('behavior_collapsible')}</Radio.Button>
           <Radio.Button value={BEHAVIOR.static}>{t('behavior_static')}</Radio.Button>
         </Radio.Group>
-      </Form.Item>
-      <Form.Item label={t('title')} {...FORM_ITEM_LAYOUT}>
+      </FormItem>
+      <FormItem label={t('title')} columns="editor">
         <Input
           placeholder={t('votingResultsTitle')}
           value={content.title ?? ''}
           onChange={e => updateContent({ title: e.target.value })}
         />
-      </Form.Item>
-      <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
+      </FormItem>
+      <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
         <ObjectWidthSlider value={content.width ?? 100} onChange={value => updateContent({ width: value })} />
-      </Form.Item>
+      </FormItem>
     </React.Fragment>
   );
 }

@@ -1,4 +1,3 @@
-import { Form } from 'antd';
 import { Radio } from '../../components/radio.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import Info from '../../components/info.jsx';
@@ -8,7 +7,6 @@ import React, { Fragment, useId, useRef } from 'react';
 import ItemPanel from '../../components/item-panel.jsx';
 import StepSlider from '../../components/step-slider.jsx';
 import CatalogItemEditor from './catalog-item-editor.jsx';
-import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import MarkdownInput from '../../components/markdown-input.jsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
@@ -16,10 +14,10 @@ import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
 import { createDefaultItem, consolidateForDisplayMode } from './catalog-utils.js';
 import { TILES_HOVER_EFFECT, MAX_ALLOWED_TILES_PER_ROW, DISPLAY_MODE } from './constants.js';
 import { swapItemsAt, removeItemAt, replaceItemAt, moveItem } from '../../utils/array-utils.js';
+import { Form, FormItem } from '../../components/form.tsx';
 
 const RadioButton = Radio.Button;
 const RadioGroup = Radio.Group;
-const FormItem = Form.Item;
 
 function CatalogEditor({ content, onContentChanged }) {
   const droppableIdRef = useRef(useId());
@@ -104,13 +102,13 @@ function CatalogEditor({ content, onContentChanged }) {
   return (
     <div className="CatalogEditor">
       <Form layout="horizontal" labelAlign="left">
-        <FormItem label={t('headline')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('headline')} columns="editor">
           <MarkdownInput inline value={title} onChange={handleTitleChange} />
         </FormItem>
-        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </FormItem>
-        <FormItem label={t('common:displayMode')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:displayMode')} columns="editor">
           <RadioGroup value={displayMode} onChange={handleDisplayModeChange}>
             <RadioButton value={DISPLAY_MODE.linkList}>{t('displayMode_linkList')}</RadioButton>
             <RadioButton value={DISPLAY_MODE.imageTiles}>{t('displayMode_imageTiles')}</RadioButton>
@@ -118,7 +116,7 @@ function CatalogEditor({ content, onContentChanged }) {
         </FormItem>
         {displayMode === DISPLAY_MODE.imageTiles && (
           <Fragment>
-            <FormItem label={t('tilesPerRow')} {...FORM_ITEM_LAYOUT}>
+            <FormItem label={t('tilesPerRow')} columns="editor">
               <StepSlider
                 min={1}
                 step={1}
@@ -128,7 +126,7 @@ function CatalogEditor({ content, onContentChanged }) {
                 onChange={handleMaxTilesPerRowChange}
               />
             </FormItem>
-            <FormItem label={t('hoverEffect')} {...FORM_ITEM_LAYOUT}>
+            <FormItem label={t('hoverEffect')} columns="editor">
               <RadioGroup value={imageTilesConfig.hoverEffect} onChange={handleHoverEffectChange}>
                 <RadioButton value={TILES_HOVER_EFFECT.none}>{t('hoverEffect_none')}</RadioButton>
                 <RadioButton value={TILES_HOVER_EFFECT.colorizeZoom}>{t('hoverEffect_colorizeZoom')}</RadioButton>

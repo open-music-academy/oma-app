@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import { Form } from 'antd';
 import { Radio } from '../../components/radio.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
@@ -9,11 +8,11 @@ import UrlInput from '../../components/url-input.jsx';
 import { ensureIsExcluded } from '../../utils/array-utils.js';
 import MarkdownInput from '../../components/markdown-input.jsx';
 import DocumentSelector from '../../components/document-selector.jsx';
-import { FORM_ITEM_LAYOUT, SOURCE_TYPE } from '../../domain/constants.js';
+import { SOURCE_TYPE } from '../../domain/constants.js';
+import { FormItem } from '../../components/form.tsx';
 
 const RadioButton = Radio.Button;
 const RadioGroup = Radio.Group;
-const FormItem = Form.Item;
 
 function CatalogItemEditor({ item, enableImageEditing, onChange }) {
   const { t } = useTranslation('catalog');
@@ -61,22 +60,22 @@ function CatalogItemEditor({ item, enableImageEditing, onChange }) {
 
   return (
     <Fragment>
-      <FormItem label={t('common:title')} {...FORM_ITEM_LAYOUT}>
+      <FormItem label={t('common:title')} columns="editor">
         <MarkdownInput inline value={title} onChange={handleTitleChange} />
       </FormItem>
-      <FormItem label={t('linkSourceType')} {...FORM_ITEM_LAYOUT}>
+      <FormItem label={t('linkSourceType')} columns="editor">
         <RadioGroup value={link.sourceType} onChange={handleLinkSourceTypeChange}>
           <RadioButton value={LINK_SOURCE_TYPE.documentId}>{t('documentLink')}</RadioButton>
           <RadioButton value={LINK_SOURCE_TYPE.sourceUrl}>{t('link')}</RadioButton>
         </RadioGroup>
       </FormItem>
       {link.sourceType === LINK_SOURCE_TYPE.sourceUrl && (
-        <FormItem label={t('linkSource')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('linkSource')} columns="editor">
           <UrlInput value={link.sourceUrl} onChange={handleLinkSourceUrlChange} />
         </FormItem>
       )}
       {link.sourceType === LINK_SOURCE_TYPE.documentId && (
-        <FormItem label={t('common:document')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:document')} columns="editor">
           <div className="u-input-and-button">
             <DocumentSelector
               documentId={link.documentId}
@@ -93,7 +92,7 @@ function CatalogItemEditor({ item, enableImageEditing, onChange }) {
         </FormItem>
       )}
       {!!enableImageEditing && (
-        <FormItem {...FORM_ITEM_LAYOUT} label={t('common:imageSource')}>
+        <FormItem columns="editor" label={t('common:imageSource')}>
           <UrlInput
             value={image.sourceUrl}
             onChange={handleInternalImageUrlChange}
@@ -101,7 +100,7 @@ function CatalogItemEditor({ item, enableImageEditing, onChange }) {
           />
         </FormItem>
       )}
-      <FormItem {...FORM_ITEM_LAYOUT} label={t('common:description')}>
+      <FormItem columns="editor" label={t('common:description')}>
         <MarkdownInput debounced minRows={3} value={link.description} onChange={handleOnLinkDescriptionChange} />
       </FormItem>
     </Fragment>

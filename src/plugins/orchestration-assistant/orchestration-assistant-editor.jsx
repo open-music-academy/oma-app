@@ -1,5 +1,4 @@
 import { nanoid } from 'nanoid';
-import { Form } from 'antd';
 import { Button } from '../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import EditName from './components/edit-name.jsx';
@@ -16,7 +15,6 @@ import instrumentsProvider from './instruments-provider.js';
 import InstrumentEntry from './components/instrument-entry.jsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import EditRangeSliders from './components/edit-range-sliders.jsx';
-import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import InstrumentMarkdownEditor from './components/instrument-markdown-editor.jsx';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
@@ -24,6 +22,7 @@ import { PlusIcon, ListIcon, MinusIcon } from '../../components/icons/icons.tsx'
 import DeleteCustomInstrumentButton from './components/delete-custom-instrument-button.jsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
 import { swapItemsAt, removeItemAt, moveItem } from '../../utils/array-utils.js';
+import { Form, FormItem } from '../../components/form.tsx';
 
 export default function OrchestrationAssistantEditor({ content, onContentChanged }) {
   const { width, instrumentsSelection, customInstrumentsCache } = updateValidation.checkContentAfterUpdate(content);
@@ -340,12 +339,12 @@ export default function OrchestrationAssistantEditor({ content, onContentChanged
           <EditSplitter panelA={dragAndDropContainer} panelB={propContainer} />
         </div>
         <Form labelAlign="left">
-          <Form.Item label={<Info tooltip={t('rangeTt')}>{t('range')}</Info>} {...FORM_ITEM_LAYOUT}>
+          <FormItem label={<Info tooltip={t('rangeTt')}>{t('range')}</Info>} columns="editor">
             <ToneSlider content={content} updateContent={updateContent} />
-          </Form.Item>
-          <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
+          </FormItem>
+          <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
             <ObjectWidthSlider value={width} onChange={handleWidthChange} />
-          </Form.Item>
+          </FormItem>
         </Form>
       </div>
 

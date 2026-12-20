@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Form, Upload } from 'antd';
+import { Upload } from 'antd';
 import { Collapse } from '../../components/collapse.tsx';
 import { Tabs } from '../../components/tabs.tsx';
 import { Input } from '../../components/input.tsx';
@@ -10,7 +10,6 @@ import { Button } from '../../components/ui/button.tsx';
 import { CircleCheckIcon, CircleXIcon, CodeIcon, UploadTrayIcon } from '../../components/icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import Info from '../../components/info.jsx';
-import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import {
@@ -23,6 +22,7 @@ import {
   stripLocalExternalTags
 } from './embedded-html-utils.js';
 import examples from './embedded-html-examples.js';
+import { Form, FormItem } from '../../components/form.tsx';
 
 const SIZE_WARNING_BYTES = 1_000_000;
 
@@ -122,7 +122,7 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
   return (
     <div className="EP_Musikisum_EmbeddedHtml_Editor">
       <Form labelAlign="left">
-        <Form.Item label={t('uploads')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('uploads')} columns="editor">
           <div className="EP_Musikisum_EmbeddedHtml_Editor-uploadRow">
             <Upload
               accept=".html,.htm"
@@ -179,10 +179,10 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
               options={examples.map(e => ({ value: e.key, label: t(`example_${e.key}`) }))}
             />
           </div>
-        </Form.Item>
+        </FormItem>
 
         {showScrollbarWarning ? (
-          <Form.Item {...FORM_ITEM_LAYOUT}>
+          <FormItem columns="editor">
             <Alert
               type="warning"
               showIcon
@@ -193,11 +193,11 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
                 </Button>
               }
             />
-          </Form.Item>
+          </FormItem>
         ) : null}
 
         {!!content.cssOriginal && (
-          <Form.Item {...FORM_ITEM_LAYOUT}>
+          <FormItem columns="editor">
             <Alert
               type="info"
               showIcon
@@ -208,24 +208,24 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
                 </Button>
               }
             />
-          </Form.Item>
+          </FormItem>
         )}
 
         {totalSize > SIZE_WARNING_BYTES && (
-          <Form.Item {...FORM_ITEM_LAYOUT}>
+          <FormItem columns="editor">
             <Alert type="warning" message={t('sizeWarning')} showIcon />
-          </Form.Item>
+          </FormItem>
         )}
 
-        <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
           <ObjectWidthSlider value={content.width} onChange={handleWidthChange} />
-        </Form.Item>
+        </FormItem>
 
-        <Form.Item label={<Info tooltip={t('heightInfo')}>{t('height')}</Info>} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={<Info tooltip={t('heightInfo')}>{t('height')}</Info>} columns="editor">
           <InputNumber min={50} value={content.height} onChange={handleHeightChange} addonAfter="px" />
-        </Form.Item>
+        </FormItem>
 
-        <Form.Item>
+        <FormItem>
           <Collapse
             ghost
             items={[
@@ -293,7 +293,7 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
               }
             ]}
           />
-        </Form.Item>
+        </FormItem>
       </Form>
     </div>
   );

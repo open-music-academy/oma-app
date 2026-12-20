@@ -1,5 +1,4 @@
 import by from 'thenby';
-import { Form } from 'antd';
 import { Radio } from '../../components/radio.tsx';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
@@ -26,9 +25,9 @@ import CopyrightNoticeEditor from '../../components/copyright-notice-editor.jsx'
 import { useMediaDurations } from '../../components/media-player/media-hooks.js';
 import EmptyState, { EMPTY_STATE_STATUS } from '../../components/empty-state.jsx';
 import PlayerSettingsEditor from '../../components/media-player/player-settings-editor.jsx';
-import { FORM_ITEM_LAYOUT, MEDIA_SCREEN_MODE, SOURCE_TYPE } from '../../domain/constants.js';
+import { MEDIA_SCREEN_MODE, SOURCE_TYPE } from '../../domain/constants.js';
+import { Form, FormItem } from '../../components/form.tsx';
 
-const FormItem = Form.Item;
 const RadioButton = Radio.Button;
 const RadioGroup = Radio.Group;
 
@@ -226,7 +225,7 @@ function MediaSlideshowEditor({ content, onContentChanged }) {
 
           {!!chapters.length && (
             <Fragment key={selectedChapterIndex}>
-              <FormItem label={t('common:startTimecode')} {...FORM_ITEM_LAYOUT}>
+              <FormItem label={t('common:startTimecode')} columns="editor">
                 <span className="MediaSlideshowEditor-readonlyValue">
                   {formatMediaPosition({
                     formatPercentage,
@@ -235,7 +234,7 @@ function MediaSlideshowEditor({ content, onContentChanged }) {
                   })}
                 </span>
               </FormItem>
-              <FormItem label={t('common:duration')} {...FORM_ITEM_LAYOUT}>
+              <FormItem label={t('common:duration')} columns="editor">
                 <span className="MediaSlideshowEditor-readonlyValue">
                   {formatMediaPosition({
                     formatPercentage,
@@ -244,7 +243,7 @@ function MediaSlideshowEditor({ content, onContentChanged }) {
                   })}
                 </span>
               </FormItem>
-              <FormItem label={t('common:type')} {...FORM_ITEM_LAYOUT}>
+              <FormItem label={t('common:type')} columns="editor">
                 <RadioGroup value={chapters[selectedChapterIndex].type} onChange={handleChapterTypeChange}>
                   <RadioButton value={CHAPTER_TYPE.image}>{t('chapterType_image')}</RadioButton>
                   <RadioButton value={CHAPTER_TYPE.text}>{t('chapterType_text')}</RadioButton>
@@ -252,7 +251,7 @@ function MediaSlideshowEditor({ content, onContentChanged }) {
               </FormItem>
               {chapters[selectedChapterIndex].type === CHAPTER_TYPE.image && (
                 <Fragment>
-                  <FormItem label={t('common:url')} {...FORM_ITEM_LAYOUT}>
+                  <FormItem label={t('common:url')} columns="editor">
                     <UrlInput
                       value={chapters[selectedChapterIndex].image.sourceUrl}
                       onChange={handleChapterImageSourceUrlChange}
@@ -261,14 +260,14 @@ function MediaSlideshowEditor({ content, onContentChanged }) {
                   </FormItem>
                   <FormItem
                     label={<Info tooltip={<Markdown>{t('imageFitInfoMarkdown')}</Markdown>}>{t('imageFit')}</Info>}
-                    {...FORM_ITEM_LAYOUT}
+                    columns="editor"
                   >
                     <RadioGroup value={chapters[selectedChapterIndex].image.fit} onChange={handleChapterImageFitChange}>
                       <RadioButton value={IMAGE_FIT.cover}>{t('imageFit_cover')}</RadioButton>
                       <RadioButton value={IMAGE_FIT.contain}>{t('imageFit_contain')}</RadioButton>
                     </RadioGroup>
                   </FormItem>
-                  <FormItem label={t('common:copyrightNotice')} {...FORM_ITEM_LAYOUT}>
+                  <FormItem label={t('common:copyrightNotice')} columns="editor">
                     <CopyrightNoticeEditor
                       value={chapters[selectedChapterIndex].image.copyrightNotice}
                       sourceUrl={chapters[selectedChapterIndex].image.sourceUrl}
@@ -278,7 +277,7 @@ function MediaSlideshowEditor({ content, onContentChanged }) {
                 </Fragment>
               )}
               {chapters[selectedChapterIndex].type === CHAPTER_TYPE.text && (
-                <FormItem label={t('common:text')} {...FORM_ITEM_LAYOUT}>
+                <FormItem label={t('common:text')} columns="editor">
                   <MarkdownInput value={chapters[selectedChapterIndex].text} onChange={handleChapterTextChanged} />
                 </FormItem>
               )}

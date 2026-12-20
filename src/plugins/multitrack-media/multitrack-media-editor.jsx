@@ -1,4 +1,3 @@
-import { Form } from 'antd';
 import { Button } from '../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { PlusIcon } from '../../components/icons/icons.tsx';
@@ -19,6 +18,7 @@ import TrackMixerEditor from '../../components/media-player/track-mixer-editor.j
 import PlayerSettingsEditor from '../../components/media-player/player-settings-editor.jsx';
 import DefaultMultitrackMediaPlayer from '../../components/media-player/default-multitrack-media-player.jsx';
 import PreciseMultitrackMediaPlayer from '../../components/media-player/precise-multitrack-media-player.jsx';
+import { Form } from '../../components/form.tsx';
 
 function MultitrackMediaEditor({ content, onContentChanged }) {
   const droppableIdRef = useRef(useId());

@@ -1,5 +1,4 @@
 import React from 'react';
-import { Form } from 'antd';
 import { Radio } from '../../components/radio.tsx';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
@@ -10,11 +9,11 @@ import { ensureIsExcluded } from '../../utils/array-utils.js';
 import MarkdownInput from '../../components/markdown-input.jsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
-import { FORM_ITEM_LAYOUT, SOURCE_TYPE } from '../../domain/constants.js';
+import { SOURCE_TYPE } from '../../domain/constants.js';
 import { useNumberWithUnitFormat } from '../../components/locale-context.jsx';
 import CopyrightNoticeEditor from '../../components/copyright-notice-editor.jsx';
+import { Form, FormItem } from '../../components/form.tsx';
 
-const FormItem = Form.Item;
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
 
@@ -64,10 +63,10 @@ export default function MarkdownWithImageEditor({ content, onContentChanged }) {
   return (
     <div>
       <Form labelAlign="left">
-        <FormItem label={t('common:text')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:text')} columns="editor">
           <MarkdownInput value={text} onChange={handleTextChange} renderAnchors />
         </FormItem>
-        <FormItem label={<Info tooltip={t('textOffsetInfo')}>{t('textOffsetLabel')}</Info>} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={<Info tooltip={t('textOffsetInfo')}>{t('textOffsetLabel')}</Info>} columns="editor">
           <StepSlider
             min={0}
             max={2}
@@ -79,21 +78,21 @@ export default function MarkdownWithImageEditor({ content, onContentChanged }) {
             onChange={handleTextOffsetInEmChange}
           />
         </FormItem>
-        <FormItem {...FORM_ITEM_LAYOUT} label={t('common:imageUrl')}>
+        <FormItem columns="editor" label={t('common:imageUrl')}>
           <UrlInput
             value={image.sourceUrl}
             onChange={handleImageSourceUrlChange}
             allowedSourceTypes={allowedImageSourceTypes}
           />
         </FormItem>
-        <Form.Item label={t('common:copyrightNotice')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:copyrightNotice')} columns="editor">
           <CopyrightNoticeEditor
             value={image.copyrightNotice}
             sourceUrl={image.sourceUrl}
             onChange={handleImageCopyrightNoticeChange}
           />
-        </Form.Item>
-        <FormItem label={t('imagePosition')} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={t('imagePosition')} columns="editor">
           <RadioGroup value={image.position} onChange={handleImagePositionChange}>
             <RadioButton value={IMAGE_POSITION.left}>{t('left')}</RadioButton>
             <RadioButton value={IMAGE_POSITION.right}>{t('right')}</RadioButton>
@@ -102,14 +101,14 @@ export default function MarkdownWithImageEditor({ content, onContentChanged }) {
         <FormItem
           className="ImageEditor-widthInput"
           label={<Info tooltip={t('imageWidthInfo')}>{t('imageWidth')}</Info>}
-          {...FORM_ITEM_LAYOUT}
+          columns="editor"
         >
           <ObjectWidthSlider value={image.width} onChange={handleImageWidthChange} />
         </FormItem>
         <FormItem
           className="ImageEditor-widthInput"
           label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
-          {...FORM_ITEM_LAYOUT}
+          columns="editor"
         >
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </FormItem>

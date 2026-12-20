@@ -1,14 +1,13 @@
 import React from 'react';
-import { Form } from 'antd';
 import { Checkbox } from '../../components/checkbox.tsx';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
 import StepSlider from '../../components/step-slider.jsx';
-import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import MarkdownInput from '../../components/markdown-input.jsx';
 import { MAXIMUM_ALLOWED_UPLOAD_FILE_COUNT } from './constants.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
+import { Form, FormItem } from '../../components/form.tsx';
 
 export default function FileUploadFieldEditor({ content, onContentChanged }) {
   const { t } = useTranslation('fileUploadField');
@@ -38,13 +37,13 @@ export default function FileUploadFieldEditor({ content, onContentChanged }) {
   return (
     <div>
       <Form labelAlign="left">
-        <Form.Item label={t('common:label')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:label')} columns="editor">
           <MarkdownInput inline value={label} onChange={handleLabelChange} />
-        </Form.Item>
-        <Form.Item label={t('allowDragAndDrop')} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={t('allowDragAndDrop')} columns="editor">
           <Checkbox checked={allowDragAndDrop} onChange={handleAllowDragAndDropChange} />
-        </Form.Item>
-        <Form.Item label={<Info tooltip={t('maxCountInfo')}>{t('maxCount')}</Info>} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={<Info tooltip={t('maxCountInfo')}>{t('maxCount')}</Info>} columns="editor">
           <StepSlider
             min={1}
             step={1}
@@ -54,10 +53,10 @@ export default function FileUploadFieldEditor({ content, onContentChanged }) {
             labelsStep={1}
             onChange={handleMaxSizeChange}
           />
-        </Form.Item>
-        <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
+        </FormItem>
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
-        </Form.Item>
+        </FormItem>
       </Form>
     </div>
   );

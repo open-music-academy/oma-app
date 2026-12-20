@@ -2,7 +2,6 @@ import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
 import { PlusIcon } from '../../components/icons/icons.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
-import { Form } from 'antd';
 import { Radio } from '../../components/radio.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { Divider } from '../../components/divider.tsx';
@@ -22,9 +21,9 @@ import MediaVolumeSlider from '../../components/media-player/media-volume-slider
 import MediaRangeSelector from '../../components/media-player/media-range-selector.jsx';
 import MediaRangeReadonlyInput from '../../components/media-player/media-range-readonly-input.jsx';
 import { swapItemsAt, removeItemAt, ensureIsExcluded, moveItem } from '../../utils/array-utils.js';
-import { FORM_ITEM_LAYOUT, FORM_ITEM_LAYOUT_VERTICAL, SOURCE_TYPE } from '../../domain/constants.js';
+import { SOURCE_TYPE } from '../../domain/constants.js';
+import { Form, FormItem } from '../../components/form.tsx';
 
-const FormItem = Form.Item;
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
 
@@ -202,7 +201,7 @@ function EarTrainingEditor({ content, onContentChanged }) {
 
   const renderCopyrightNoticeInput = (index, value, sourceUrl, handleValueChange) => {
     return (
-      <FormItem label={t('common:copyrightNotice')} {...FORM_ITEM_LAYOUT}>
+      <FormItem label={t('common:copyrightNotice')} columns="editor">
         <CopyrightNoticeEditor
           debounced
           value={value}
@@ -227,7 +226,7 @@ function EarTrainingEditor({ content, onContentChanged }) {
         onMoveDown={handleMoveTestDown}
         onDelete={handleDeleteTest}
       >
-        <FormItem label={t('testMode')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('testMode')} columns="editor">
           <RadioGroup value={test.testMode} onChange={event => handleTestModeChange(event, index)}>
             <RadioButton value={TEST_MODE.image}>{t('testModeImage')}</RadioButton>
             <RadioButton value={TEST_MODE.abcCode}>{t('testModeAbcCode')}</RadioButton>
@@ -237,7 +236,7 @@ function EarTrainingEditor({ content, onContentChanged }) {
         {test.testMode === TEST_MODE.image && (
           <Fragment>
             <Divider plain>{t('testQuestion')}</Divider>
-            <FormItem label={t('common:url')} {...FORM_ITEM_LAYOUT}>
+            <FormItem label={t('common:url')} columns="editor">
               <UrlInput
                 value={test.questionImage.sourceUrl}
                 onChange={value => handleQuestionImageSourceUrlChange(value, index)}
@@ -252,7 +251,7 @@ function EarTrainingEditor({ content, onContentChanged }) {
             )}
 
             <Divider plain>{t('testAnswer')}</Divider>
-            <FormItem label={t('common:url')} {...FORM_ITEM_LAYOUT}>
+            <FormItem label={t('common:url')} columns="editor">
               <UrlInput
                 value={test.answerImage.sourceUrl}
                 onChange={value => handleAnswerImageSourceUrlChange(value, index)}
@@ -271,7 +270,7 @@ function EarTrainingEditor({ content, onContentChanged }) {
         {test.testMode === TEST_MODE.abcCode && (
           <Fragment>
             <Divider plain>{t('testQuestion')}</Divider>
-            <FormItem label={t('abcCode')} {...FORM_ITEM_LAYOUT_VERTICAL}>
+            <FormItem label={t('abcCode')} columns="full">
               <AbcInput
                 debounced
                 value={test.questionAbcCode}
@@ -279,7 +278,7 @@ function EarTrainingEditor({ content, onContentChanged }) {
               />
             </FormItem>
             <Divider plain>{t('testAnswer')}</Divider>
-            <FormItem label={t('abcCode')} {...FORM_ITEM_LAYOUT_VERTICAL}>
+            <FormItem label={t('abcCode')} columns="full">
               <AbcInput
                 debounced
                 value={test.answerAbcCode}
@@ -291,7 +290,7 @@ function EarTrainingEditor({ content, onContentChanged }) {
 
         <Divider plain>{t('audio')}</Divider>
 
-        <FormItem label={t('soundMode')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('soundMode')} columns="editor">
           <RadioGroup value={test.soundMode} onChange={event => handleSoundModeChange(event, index)}>
             <RadioButton value={SOUND_MODE.source}>{t('soundModeSource')}</RadioButton>
             <RadioButton value={SOUND_MODE.abcMidi} disabled={test.testMode !== TEST_MODE.abcCode}>
@@ -302,13 +301,13 @@ function EarTrainingEditor({ content, onContentChanged }) {
 
         {test.soundMode === SOUND_MODE.source && (
           <Fragment>
-            <FormItem label={t('common:url')} {...FORM_ITEM_LAYOUT}>
+            <FormItem label={t('common:url')} columns="editor">
               <UrlInput
                 value={test.sourceSound.sourceUrl}
                 onChange={value => handleSourceSoundSourceUrlChange(value, index)}
               />
             </FormItem>
-            <FormItem label={t('common:playbackRange')} {...FORM_ITEM_LAYOUT}>
+            <FormItem label={t('common:playbackRange')} columns="editor">
               <div className="u-input-and-button">
                 <MediaRangeReadonlyInput
                   sourceUrl={test.sourceSound.sourceUrl}
@@ -327,7 +326,7 @@ function EarTrainingEditor({ content, onContentChanged }) {
               test.sourceSound.sourceUrl,
               handleSourceSoundCopyrightNoticeChange
             )}
-            <FormItem label={t('common:initialVolume')} {...FORM_ITEM_LAYOUT}>
+            <FormItem label={t('common:initialVolume')} columns="editor">
               <MediaVolumeSlider
                 value={test.sourceSound.initialVolume}
                 useValueLabel
@@ -340,7 +339,7 @@ function EarTrainingEditor({ content, onContentChanged }) {
         )}
 
         {test.soundMode === SOUND_MODE.abcMidi && (
-          <FormItem label={t('common:initialVolume')} {...FORM_ITEM_LAYOUT}>
+          <FormItem label={t('common:initialVolume')} columns="editor">
             <MediaVolumeSlider
               value={test.abcMidiSound.initialVolume}
               useValueLabel
@@ -363,13 +362,13 @@ function EarTrainingEditor({ content, onContentChanged }) {
   return (
     <div>
       <Form layout="horizontal" labelAlign="left">
-        <FormItem label={t('common:title')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('common:title')} columns="editor">
           <MarkdownInput inline value={content.title} onChange={handleTitleChanged} />
         </FormItem>
-        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
           <ObjectWidthSlider value={content.width} onChange={handleWidthChanged} />
         </FormItem>
-        <FormItem label={t('testsOrder')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('testsOrder')} columns="editor">
           <RadioGroup value={content.testsOrder} onChange={handleTestsOrderChange}>
             <RadioButton value={TESTS_ORDER.given}>{t('testsOrderGiven')}</RadioButton>
             <RadioButton value={TESTS_ORDER.random}>{t('testsOrderRandom')}</RadioButton>

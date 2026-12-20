@@ -10,8 +10,6 @@ import cloneDeep from '../../utils/clone-deep.js';
 import { KeyWhite, KeyWhiteWithBlack } from './custom/keys.jsx';
 import UrlInput from '../../components/url-input.jsx';
 import ItemPanel from '../../components/item-panel.jsx';
-import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
-import { Form } from 'antd';
 import { Slider } from '../../components/slider.tsx';
 import { Input } from '../../components/input.tsx';
 import { Radio } from '../../components/radio.tsx';
@@ -22,9 +20,9 @@ import { useService } from '../../components/container-context.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import { swapItemsAt, removeItemAt } from '../../utils/array-utils.js';
 import { EXERCISE_TYPES, INTERVAL_NAMES, TRIADS, SEVENTH_CHORDS, INVERSIONS } from './custom/constants.js';
+import { Form, FormItem } from '../../components/form.tsx';
 
 export default function PianoEditor({ content, onContentChanged }) {
-  const FormItem = Form.Item;
   const RadioGroup = Radio.Group;
   const RadioButton = Radio.Button;
   const keyRangeSelection = useRef([]);
@@ -333,7 +331,7 @@ export default function PianoEditor({ content, onContentChanged }) {
   };
 
   const renderMidiTrackTitleInput = (value, onChangeHandler) => (
-    <FormItem label={t('common:title')} {...FORM_ITEM_LAYOUT}>
+    <FormItem label={t('common:title')} columns="editor">
       <Input value={value} onChange={onChangeHandler} />
     </FormItem>
   );
@@ -377,7 +375,7 @@ export default function PianoEditor({ content, onContentChanged }) {
 
   const renderKeyRangeSelector = onClickHandler => (
     <React.Fragment>
-      <FormItem label={t('pianoKeyRange')} {...FORM_ITEM_LAYOUT}>
+      <FormItem label={t('pianoKeyRange')} columns="editor">
         <Button variant="outline" onClick={onClickHandler}>
           . . .
         </Button>
@@ -398,7 +396,7 @@ export default function PianoEditor({ content, onContentChanged }) {
 
   const renderNoteRangeSelector = (testIndex, onAfterChangeHandler, noteRange, index) => {
     return (
-      <FormItem label={t('noteRange')} {...FORM_ITEM_LAYOUT}>
+      <FormItem label={t('noteRange')} columns="editor">
         <Slider
           min={0}
           max={51}
@@ -423,7 +421,7 @@ export default function PianoEditor({ content, onContentChanged }) {
   };
 
   const renderClefTypeSelector = (testIndex, clef, onChangeHandler, index) => (
-    <FormItem label={t('clef')} {...FORM_ITEM_LAYOUT}>
+    <FormItem label={t('clef')} columns="editor">
       <RadioGroup value={clef}>
         <RadioButton value="treble" onChange={event => onChangeHandler(event, testIndex, index)}>
           {t('trebleClef')}
@@ -437,7 +435,7 @@ export default function PianoEditor({ content, onContentChanged }) {
 
   const renderIntervalSelector = (checkboxStates, exerciseType, testIndex) => (
     <React.Fragment>
-      <FormItem label={t('intervals')} {...FORM_ITEM_LAYOUT}>
+      <FormItem label={t('intervals')} columns="editor">
         <div>
           <Checkbox
             defaultChecked={checkboxStates.all}
@@ -488,7 +486,7 @@ export default function PianoEditor({ content, onContentChanged }) {
           );
         })}
       </FormItem>
-      <FormItem label={t('largeIntervals')} {...FORM_ITEM_LAYOUT}>
+      <FormItem label={t('largeIntervals')} columns="editor">
         <Checkbox
           defaultChecked={tests[testIndex][`${exerciseType}AllowsLargeIntervals`]}
           onChange={event => {
@@ -499,7 +497,7 @@ export default function PianoEditor({ content, onContentChanged }) {
         </Checkbox>
       </FormItem>
       {exerciseType === EXERCISE_TYPES.interval && (
-        <FormItem label={t('direction')} {...FORM_ITEM_LAYOUT}>
+        <FormItem label={t('direction')} columns="editor">
           <Checkbox
             defaultChecked={tests[testIndex].directionCheckboxStates.up}
             onChange={event => handleDirectionCheckboxStateChanged(event, 'up', testIndex)}
@@ -519,7 +517,7 @@ export default function PianoEditor({ content, onContentChanged }) {
 
   const renderChordSelector = index => (
     <React.Fragment>
-      <FormItem label={t('options')} {...FORM_ITEM_LAYOUT}>
+      <FormItem label={t('options')} columns="editor">
         <Checkbox
           key={id.create()}
           defaultChecked={tests[index].allChordOptions}
@@ -528,7 +526,7 @@ export default function PianoEditor({ content, onContentChanged }) {
           {t('all')}
         </Checkbox>
       </FormItem>
-      <FormItem label={t('chords')} {...FORM_ITEM_LAYOUT}>
+      <FormItem label={t('chords')} columns="editor">
         <div>
           {Object.keys(TRIADS).map(triad => (
             <Checkbox
@@ -541,7 +539,7 @@ export default function PianoEditor({ content, onContentChanged }) {
           ))}
         </div>
       </FormItem>
-      <FormItem label={t('seventhChords')} {...FORM_ITEM_LAYOUT}>
+      <FormItem label={t('seventhChords')} columns="editor">
         {SEVENTH_CHORDS.map(chord => (
           <div key={id.create()}>
             <Checkbox
@@ -553,7 +551,7 @@ export default function PianoEditor({ content, onContentChanged }) {
           </div>
         ))}
       </FormItem>
-      <FormItem label={t('inversions')} {...FORM_ITEM_LAYOUT}>
+      <FormItem label={t('inversions')} columns="editor">
         <div>
           {Object.keys(INVERSIONS).map(inversion => (
             <Checkbox
@@ -566,7 +564,7 @@ export default function PianoEditor({ content, onContentChanged }) {
           ))}
         </div>
       </FormItem>
-      <FormItem label={t('largeIntervals')} {...FORM_ITEM_LAYOUT}>
+      <FormItem label={t('largeIntervals')} columns="editor">
         <Checkbox
           defaultChecked={tests[index][`${tests[index].exerciseType}AllowsLargeIntervals`]}
           onChange={event => {
@@ -580,7 +578,7 @@ export default function PianoEditor({ content, onContentChanged }) {
   );
 
   const renderNoteSequenceTypeSelector = index => (
-    <FormItem label={t('type')} {...FORM_ITEM_LAYOUT}>
+    <FormItem label={t('type')} columns="editor">
       <RadioGroup value={tests[index].isCustomNoteSequence}>
         <RadioButton value={false} onChange={event => handleNoteSequenceTypeChanged(event, index)}>
           {t('random')}
@@ -624,7 +622,7 @@ export default function PianoEditor({ content, onContentChanged }) {
     return (
       <React.Fragment>
         {!tests[index].isCustomNoteSequence && (
-          <FormItem label={t('numberOfNotes')} {...FORM_ITEM_LAYOUT}>
+          <FormItem label={t('numberOfNotes')} columns="editor">
             <Slider
               min={3}
               max={10}
@@ -666,7 +664,7 @@ export default function PianoEditor({ content, onContentChanged }) {
         {renderKeyRangeSelector(toggleSelectorPiano)}
         <Divider>MIDI</Divider>
         {renderMidiTrackTitleInput(midiTrackTitle, handleMidiTrackTitleValueChanged)}
-        <FormItem {...FORM_ITEM_LAYOUT} label={t('common:url')}>
+        <FormItem columns="editor" label={t('common:url')}>
           <UrlInput value={sourceUrl} onChange={handleSourceUrlChange} />
         </FormItem>
         <Divider plain>{t('earTraining')}</Divider>
@@ -681,7 +679,7 @@ export default function PianoEditor({ content, onContentChanged }) {
             onMoveDown={handleMoveTestDown}
             onDelete={handleDeleteTest}
           >
-            <FormItem label={t('exerciseType')} {...FORM_ITEM_LAYOUT}>
+            <FormItem label={t('exerciseType')} columns="editor">
               <RadioGroup onChange={event => handleExerciseTypeValueChanged(event, index)} value={test.exerciseType}>
                 <RadioButton value={EXERCISE_TYPES.interval}>{t('interval')}</RadioButton>
                 <RadioButton value={EXERCISE_TYPES.chord}>{t('chord')}</RadioButton>

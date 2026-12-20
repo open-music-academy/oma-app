@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import prettyBytes from 'pretty-bytes';
-import { Form, Upload } from 'antd';
+import { Upload } from 'antd';
 import { Button } from '../../components/ui/button.tsx';
 import reactDropzoneNs from 'react-dropzone';
 import { useTranslation } from 'react-i18next';
@@ -15,9 +15,9 @@ import { getResourceType } from '../../utils/resource-utils.js';
 import { useService } from '../../components/container-context.js';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import { RESOURCE_TYPE, STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../domain/constants.js';
+import { Form, FormItem } from '../../components/form.tsx';
 
 const ReactDropzone = reactDropzoneNs.default || reactDropzoneNs;
-const FormItem = Form.Item;
 
 const isImageUrl = file => getResourceType(file.name) === RESOURCE_TYPE.image;
 

@@ -2,11 +2,10 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { UploadTrayIcon } from '../../components/icons/icons.tsx';
 import Info from '../../components/info.jsx';
-import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import { CHART_TYPE, AXIS_CHART_TYPES, BEHAVIOR, COLOR_PALETTE } from './charts-info.jsx';
-import { Form, Upload } from 'antd';
+import { Upload } from 'antd';
 import { Input } from '../../components/input.tsx';
 import { InputNumber } from '../../components/input-number.tsx';
 import { Radio } from '../../components/radio.tsx';
@@ -14,6 +13,7 @@ import { Select } from '../../components/select.tsx';
 import { Alert } from '../../components/alert.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { parseChartWorkbook, parseChartText, readFile, getDataRange, MAX_UPLOAD_BYTES } from './charts-utils.js';
+import { FormItem } from '../../components/form.tsx';
 
 const renderLines = text =>
   text.split('\n').map((line, i, arr) => (
@@ -101,7 +101,7 @@ export default function ChartModeEditor({ content = null, onContentChanged = nul
 
   return (
     <React.Fragment>
-      <Form.Item label={t('chartType')} {...FORM_ITEM_LAYOUT}>
+      <FormItem label={t('chartType')} columns="editor">
         <Select value={chartType} onChange={value => updateContent({ chartType: value })} style={{ width: 220 }}>
           {CHART_TYPE_OPTIONS.map(({ value, labelKey }) => (
             <Select.Option key={value} value={value}>
@@ -109,8 +109,8 @@ export default function ChartModeEditor({ content = null, onContentChanged = nul
             </Select.Option>
           ))}
         </Select>
-      </Form.Item>
-      <Form.Item label={<Info tooltip={dataFileTooltip}>{t('dataFile')}</Info>} {...FORM_ITEM_LAYOUT}>
+      </FormItem>
+      <FormItem label={<Info tooltip={dataFileTooltip}>{t('dataFile')}</Info>} columns="editor">
         <div className="inline-flex flex-col gap-2" style={{ width: '100%' }}>
           <Upload accept=".xlsx,.xls,.ods,.csv,.txt" showUploadList={false} beforeUpload={handleFileUpload}>
             <Button variant="outline">
@@ -139,12 +139,12 @@ export default function ChartModeEditor({ content = null, onContentChanged = nul
             </div>
           )}
         </div>
-      </Form.Item>
+      </FormItem>
       {showAxisControls ? (
-        <Form.Item
+        <FormItem
           label={t('valueAxis')}
-          {...FORM_ITEM_LAYOUT}
-          validateStatus={axisRangeInvalid ? 'error' : ''}
+          columns="editor"
+          status={axisRangeInvalid ? 'error' : ''}
           help={axisRangeInvalid ? t('axisRangeError') : null}
         >
           <div className="inline-flex gap-2 items-center">
@@ -168,9 +168,9 @@ export default function ChartModeEditor({ content = null, onContentChanged = nul
               </span>
             )}
           </div>
-        </Form.Item>
+        </FormItem>
       ) : null}
-      <Form.Item label={t('colorPalette')} {...FORM_ITEM_LAYOUT}>
+      <FormItem label={t('colorPalette')} columns="editor">
         <Radio.Group
           value={content.colorPalette ?? COLOR_PALETTE.tableau}
           onChange={e => updateContent({ colorPalette: e.target.value })}
@@ -178,8 +178,8 @@ export default function ChartModeEditor({ content = null, onContentChanged = nul
           <Radio.Button value={COLOR_PALETTE.tableau}>{t('colorPaletteTableau')}</Radio.Button>
           <Radio.Button value={COLOR_PALETTE.set2}>{t('colorPaletteSet2')}</Radio.Button>
         </Radio.Group>
-      </Form.Item>
-      <Form.Item label={t('behavior')} {...FORM_ITEM_LAYOUT}>
+      </FormItem>
+      <FormItem label={t('behavior')} columns="editor">
         <Radio.Group
           value={content.behavior ?? BEHAVIOR.static}
           onChange={e => updateContent({ behavior: e.target.value })}
@@ -188,13 +188,13 @@ export default function ChartModeEditor({ content = null, onContentChanged = nul
           <Radio.Button value={BEHAVIOR.collapsible}>{t('behavior_collapsible')}</Radio.Button>
           <Radio.Button value={BEHAVIOR.static}>{t('behavior_static')}</Radio.Button>
         </Radio.Group>
-      </Form.Item>
-      <Form.Item label={t('title')} {...FORM_ITEM_LAYOUT}>
+      </FormItem>
+      <FormItem label={t('title')} columns="editor">
         <Input value={content.title ?? ''} onChange={e => updateContent({ title: e.target.value })} />
-      </Form.Item>
-      <Form.Item label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} {...FORM_ITEM_LAYOUT}>
+      </FormItem>
+      <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
         <ObjectWidthSlider value={content.width ?? 100} onChange={value => updateContent({ width: value })} />
-      </Form.Item>
+      </FormItem>
     </React.Fragment>
   );
 }
