@@ -125,15 +125,23 @@ function ConfirmDialog({
                   className={cn('mt-[3px] shrink-0 text-[22px]', type === 'info' ? 'text-primary' : 'text-warning')}
                 />
                 <div className="min-w-0 flex-1">
-                  <AlertDialogPrimitive.Title className="text-lg font-medium text-foreground">
+                  <AlertDialogPrimitive.Title
+                    data-slot="modal-title"
+                    data-slot-content
+                    className="text-lg font-medium text-foreground"
+                  >
                     {title}
                   </AlertDialogPrimitive.Title>
-                  <div data-slot="modal-body" className="mt-2">
+                  <div data-slot="modal-body" data-slot-content className="mt-2">
                     {content}
                   </div>
                 </div>
               </div>
-              <div data-slot="modal-footer" className="mt-6 flex flex-wrap items-center justify-end gap-2">
+              <div
+                data-slot="modal-footer"
+                data-slot-content
+                className="mt-6 flex flex-wrap items-center justify-end gap-2"
+              >
                 {type === 'confirm' && (
                   <FooterButton
                     variant="outline"

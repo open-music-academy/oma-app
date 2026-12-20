@@ -65,10 +65,10 @@ export function Popover({
       <PopoverTrigger asChild {...triggerProps} {...hoverProps}>
         {children}
       </PopoverTrigger>
-      <PopoverContent side={side} align={align} {...hoverProps}>
+      <PopoverContent side={side} align={align} data-slot-content {...hoverProps}>
         {!!title && (
           <PopoverHeader>
-            <PopoverTitle>{title}</PopoverTitle>
+            <PopoverTitle data-slot-content>{title}</PopoverTitle>
           </PopoverHeader>
         )}
         {content}

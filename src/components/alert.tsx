@@ -95,10 +95,12 @@ export function Alert({
         </span>
       )}
       <div className="min-w-0 flex-1">
-        <AlertTitle className={cn(hasDescription && 'mb-1')}>{message}</AlertTitle>
-        {hasDescription && <AlertDescription>{description}</AlertDescription>}
+        <AlertTitle data-slot-content className={cn(hasDescription && 'mb-1')}>
+          {message}
+        </AlertTitle>
+        {hasDescription && <AlertDescription data-slot-content>{description}</AlertDescription>}
       </div>
-      {!!action && <div>{action}</div>}
+      {!!action && <div data-slot-content>{action}</div>}
       {!!closable && (
         <button
           type="button"
