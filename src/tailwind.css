@@ -70,6 +70,7 @@
 @source './plugins/gap-genius/gap-genius-editor.jsx';
 @source './plugins/interactive-media/interactive-media-display.jsx';
 @source './plugins/interactive-media/interactive-media-editor.jsx';
+@source './plugins/markdown/markdown-editor.jsx';
 @source './plugins/matching-cards/matching-cards-display.jsx';
 @source './plugins/mei-studio/mei-studio-voice-tools.jsx';
 @source './plugins/pitch-analyzer/analysis-log.jsx';
