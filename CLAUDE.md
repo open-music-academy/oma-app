@@ -17,7 +17,7 @@ Before doing non-trivial work, read the matching file(s) in [docs/analysis/](doc
 
 `oma-app` is the application behind openmusic.academy, the Open Music Academy (OMA), an OER learning platform for music. Since Phase 2 of the modernization it holds everything that used to be separate repositories, with their histories:
 
-- `src/` – the application: the server entry `src/index.js`, the client entry `src/main.js`, the style entry `src/main.less`, server, services, stores, React components and plugins. It was the npm package `@educandu/educandu`; the application shell of `oma-web` (page and homepage templates, header, logo, OMA texts, static files) was merged into it in Phase 2b
+- `src/` – the application: the server entry `src/index.js`, the client entry `src/main.js`, the style entries `src/main.less` (LESS) and `src/tailwind.css` (Tailwind CSS and shadcn/ui), server, services, stores, React components and plugins. It was the npm package `@educandu/educandu`; the application shell of `oma-web` (page and homepage templates, header, logo, OMA texts, static files) was merged into it in Phase 2b
 - `src/plugins/<name>/` – the 11 OMA plugins (`list`, `music-mapping`, `piano`, `charts`, `embedded-html`, `flipbook`, `mei-studio`, `gap-genius`, `orchestration-assistant`, `pitch-analyzer`, `progression-models`), next to the built-in plugins; some have their own `CLAUDE.md`
 - `src/utils/abc-tools/`, `src/utils/multitrack-audio-player/` – MusicXML/ABC conversion and the multitrack audio player, formerly the npm packages `@educandu/abc-tools` and `@educandu/multitrack-audio-player` (Phase 2d)
 - `src/vendor/` – third-party code under its own license (`xml2abc.cjs`, LGPL): keep it unchanged and mark any change in the code; see `src/vendor/README.md`
@@ -36,6 +36,8 @@ The `package.json` scripts call the tasks in `dev-tools/tasks.js` (`node dev-too
 - `pnpm lint` / `pnpm lint:fix` - Run Biome (lint rules and formatting, `biome.json`), checking or fixing
 - `pnpm typecheck` - Run the TypeScript compiler over the `.ts` and `.tsx` files (no output files, under a second)
 - `pnpm services:up` / `pnpm services:down` - MongoDB, MinIO and Maildev in Docker
+- `pnpm ui:add <component…>` - Add shadcn/ui components to `src/components/ui/` with the pinned CLI and `components.json` (see `dev-tools/shadcn.js`); then add the packages it names with pnpm
+- `/ui-sample` (development only) - Ant Design's and shadcn/ui's components side by side (Phase 5)
 
 ### Build
 - `pnpm build` - Build `dist/`: client bundle and CSS in `dist/client/`, translations in `dist/resources.json`, the server compiled file by file into `dist/server/`; no pre-compression
@@ -174,7 +176,7 @@ Workflows may only lint, test and build. Nothing is published or deployed from t
 
 - Tasks: `dev-tools/tasks.js` (plain async functions), run by `dev-tools/run.js` from the `package.json` scripts; the helpers next to them (esbuild, LESS, Docker containers, processes, migrations) were `@educandu/dev-tools`
 - Client: esbuild bundles `src/main.js` into `dist/client/` (metafile in `dist/.meta.json`)
-- Styles: LESS compilation of `src/main.less`, which imports all styles below `src/` with two globs (base styles and components, then plugins)
+- Styles: LESS compilation of `src/main.less` into `main-[hash].css`, which imports all styles below `src/` with two globs (base styles and components, then plugins); Tailwind CSS compilation of `src/tailwind.css` into `tailwind-[hash].css` (`dev-tools/tailwind.js`), with the utilities used by the files its `@source` rules name. Every page links both
 - Translations: the YAML files merged into `dist/resources.json`
 - Server: `src/` compiled file by file into `dist/server/` (`.jsx`, `.ts` and `.tsx` become `.js`), run with plain node and `SERVER_NODE_ARGS` (`dev-tools/node-process.js`); in development tsx runs `src/index.js` directly. Files the server reads at runtime (client build, static files, favicon data, migrations) are resolved from the application root in `src/utils/app-paths.js`, so both work
 - Docker image: the multi-stage `Dockerfile` builds the application inside the image and copies only runtime files into the final stage. Whatever the server reads at runtime outside `dist/` (`src/utils/app-paths.js`) must be copied there; check with `E2E_TARGET=oma-app-image pnpm e2e`
@@ -195,10 +197,13 @@ Required services (Docker containers):
 - **Database**: MongoDB with replica set required
 - **Authentication**: Passport.js with local and SAML strategies
 - **File uploads**: Multer with S3 storage
-- **Styling**: LESS with Ant Design theming
+- **Styling**: LESS with Ant Design theming, being replaced by Tailwind CSS and shadcn/ui (Phase 5, D-058)
+  - OMA's design values (colors, font, radius, control heights) are defined once, as `--oma-*` custom properties in `src/styles/theme.css`. The LESS build and the server's antd theme get them as LESS variables `@oma-*` (`src/utils/design-values.ts`), which the `@edu-*` variables in `src/styles/global-variables.less` use
   - CSS follows SuitCSS naming conventions
   - LESS files placed side-by-side with React components
   - Component parts nested inside parent component class in LESS
+  - shadcn/ui: components in `src/components/ui/` (style `radix-nova`, Tabler icons, `components.json`), added with `pnpm ui:add`, otherwise left as generated. They import each other relatively with the extension and merge classes with `cn` (package `cn`)
+  - Tailwind's rules are all in cascade layers, so the unlayered LESS and antd styles win wherever both apply; Tailwind's global preflight is left out, and `src/styles/ui-base.css` applies it only to elements inside shadcn/ui components (`data-slot`). A file that uses Tailwind classes must be named by an `@source` rule in `src/tailwind.css`
 - **i18n**: i18next with ICU format support (i18next-icu)
   - Translation YAML files co-located with components
   - Namespaced translation structure
