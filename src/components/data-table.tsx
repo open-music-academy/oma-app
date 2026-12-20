@@ -299,12 +299,15 @@ function DataTablePaginationBar({
             </SelectContent>
           </Select>
         </div>
-        <div className="text-sm font-medium text-nowrap">{t('pageOfPages', { page, pageCount })}</div>
-        <div className="flex items-center gap-2">
-          {pageButton(t('firstPage'), 1, page <= 1, <ChevronsLeftIcon />, 'max-lg:hidden')}
-          {pageButton(t('previousPage'), page - 1, page <= 1, <ChevronLeftIcon />)}
-          {pageButton(t('nextPage'), page + 1, page >= pageCount, <ChevronRightIcon />)}
-          {pageButton(t('lastPage'), pageCount, page >= pageCount, <ChevronsRightIcon />, 'max-lg:hidden')}
+        {/* The page number and its buttons stay on one line when the bar wraps */}
+        <div className="flex items-center gap-x-6 lg:gap-x-8">
+          <div className="text-sm font-medium text-nowrap">{t('pageOfPages', { page, pageCount })}</div>
+          <div className="flex items-center gap-2">
+            {pageButton(t('firstPage'), 1, page <= 1, <ChevronsLeftIcon />, 'max-lg:hidden')}
+            {pageButton(t('previousPage'), page - 1, page <= 1, <ChevronLeftIcon />)}
+            {pageButton(t('nextPage'), page + 1, page >= pageCount, <ChevronRightIcon />)}
+            {pageButton(t('lastPage'), pageCount, page >= pageCount, <ChevronsRightIcon />, 'max-lg:hidden')}
+          </div>
         </div>
       </div>
     </div>
