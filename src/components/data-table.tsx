@@ -45,8 +45,8 @@ import type {
 /*
  * A table with TanStack Table (D-055) in shadcn/ui's Data Table look (Phase 5, step 12, D-068), in place of antd's
  * Table. Columns are TanStack's own column definitions; what antd's columns said about the layout goes into `meta`.
- * A column sorts by clicking its header when it has an accessor and a `sortFn` (the registered `text` and `basic`,
- * or a function); the cycle is ascending, descending, unsorted, as in antd, and the header announces it with
+ * A column sorts by clicking its header when it has an accessor and names a `sortFn` (the registered `text` and
+ * `basic`, or a function); the cycle is ascending, descending, unsorted, as in antd, and the header announces it with
  * `aria-sort`. Pagination is controlled by the caller (the page is kept in the address); with `total` the data is
  * one page delivered by the server. Selected rows are given and reported as row ids (`getRowId`).
  */
@@ -161,8 +161,9 @@ function HeaderCell<TData extends RowData>({
   const isGroup = !header.isPlaceholder && header.subHeaders.length > 0;
   const content = <FlexRender header={header} />;
 
-  // Only columns that name a sort function sort by their header; others have an accessor for their value only
-  if (!column.getCanSort() || column.columnDef.sortFn === undefined) {
+  // Only columns that name a sort function sort by their header (TanStack's default column sets 'auto'); other
+  // columns have an accessor for their value only, and tables with their own sorting control name none
+  if (!column.getCanSort() || column.columnDef.sortFn === 'auto') {
     return (
       <TableHead
         colSpan={header.colSpan}
@@ -375,9 +376,9 @@ export function DataTable<TData extends RowData>({
 
   const leadingHeaderCells = (
     <>
-      {!!renderExpandedRow && <TableHead rowSpan={headerGroups.length} className="w-10" />}
+      {!!renderExpandedRow && <TableHead rowSpan={headerGroups.length} data-no-separator className="w-10" />}
       {!!rowSelection && (
-        <TableHead rowSpan={headerGroups.length} className="w-10">
+        <TableHead rowSpan={headerGroups.length} data-no-separator className="w-10">
           <Checkbox
             aria-label={t('selectAllRows')}
             checked={table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() && 'indeterminate')}
@@ -451,7 +452,7 @@ export function DataTable<TData extends RowData>({
           containerClassName={cn('rounded-md border', maxBodyHeight !== undefined && 'overflow-y-auto')}
           containerStyle={maxBodyHeight === undefined ? undefined : { maxHeight: maxBodyHeight }}
         >
-          <TableHeader className={cn(maxBodyHeight !== undefined && 'sticky top-0 z-1 bg-background')}>
+          <TableHeader className={cn(maxBodyHeight !== undefined && 'sticky top-0 z-1')}>
             <TableHeaderRows headerGroups={headerGroups} leadingCells={leadingHeaderCells} />
           </TableHeader>
           <TableBody>
