@@ -269,6 +269,8 @@ function SimpleSelect({
           align={placement.endsWith('Right') ? 'end' : 'start'}
           side={placement.startsWith('top') ? 'top' : 'bottom'}
           className={cn(!popupMatchSelectWidth && 'w-auto')}
+          // Escape closes only the list, as in antd, not a dialog around the select
+          onEscapeKeyDown={event => event.stopPropagation()}
         >
           {allOptions.length === 0 && <NotFound content={notFoundContent} />}
           {entries.map(entry =>
@@ -475,12 +477,28 @@ function ComboboxSelect({
   const hasVisibleItems = showTagItem || visibleEntries.length > 0;
   const showsLabel = !isMultiple && !search && selectedValues.length > 0;
   const showsPlaceholder = !search && selectedValues.length === 0;
-  // As in antd, nothing opens when there is nothing to show and no text for that
-  const isOpen = open && !disabled && (hasVisibleItems || loading || notFoundContent !== null);
+  // As in antd, the select is open (aria-expanded) even when its popup shows nothing: no options and no text for that
+  const isExpanded = open && !disabled;
+  const isOpen = isExpanded && (hasVisibleItems || loading || notFoundContent !== null);
 
-  // cmdk always marks its field as expanded; the field must say whether the list is open (the e2e tests rely on it)
+  // cmdk sets some attributes of its field after the props: it marks the field as always expanded, gives it an own id
+  // and names it by its own empty label. The field must say whether the select is open (the e2e tests rely on it),
+  // keep the id that antd's Form.Item gives it (its label points there) and be named by that label.
+  const { id, 'aria-labelledby': ariaLabelledBy } = ariaProps as { id?: string; 'aria-labelledby'?: string };
   useLayoutEffect(() => {
-    inputRef.current?.setAttribute('aria-expanded', String(isOpen));
+    const input = inputRef.current;
+    if (!input) {
+      return;
+    }
+    input.setAttribute('aria-expanded', String(isExpanded));
+    if (id) {
+      input.id = id;
+    }
+    if (ariaLabelledBy) {
+      input.setAttribute('aria-labelledby', ariaLabelledBy);
+    } else {
+      input.removeAttribute('aria-labelledby');
+    }
   });
 
   const SIZES = {
@@ -513,7 +531,7 @@ function ComboboxSelect({
   if (loading) {
     suffixIcon = <SpinIcon spin />;
   } else if (!isMultiple) {
-    suffixIcon = isOpen ? <SearchIcon /> : <ChevronDownIcon />;
+    suffixIcon = isExpanded ? <SearchIcon /> : <ChevronDownIcon />;
   }
 
   return (
@@ -531,7 +549,7 @@ function ComboboxSelect({
             className={cn(
               'flex w-full min-w-0 cursor-text flex-wrap items-center gap-1 rounded-md border border-input bg-background py-[2px] text-sm text-foreground transition-all',
               'not-has-disabled:hover:border-primary-hover has-focus-visible:border-primary has-focus-visible:ring-2 has-focus-visible:ring-primary-outline has-aria-invalid:border-destructive has-aria-invalid:has-focus-visible:ring-destructive-outline',
-              isOpen && 'border-primary ring-2 ring-primary-outline',
+              isExpanded && 'border-primary ring-2 ring-primary-outline',
               disabled && 'cursor-not-allowed bg-black/4 text-disabled',
               SIZES[size],
               isMultiple && 'ps-1'
@@ -616,6 +634,8 @@ function ComboboxSelect({
             side={placement.startsWith('top') ? 'top' : 'bottom'}
             align={placement.endsWith('Right') ? 'end' : 'start'}
             sideOffset={4}
+            // Escape closes only the list, as in antd, not a dialog around the select
+            onEscapeKeyDown={event => event.stopPropagation()}
             onOpenAutoFocus={event => event.preventDefault()}
             onCloseAutoFocus={event => event.preventDefault()}
             onMouseDown={event => event.preventDefault()}
@@ -625,7 +645,7 @@ function ComboboxSelect({
               }
             }}
             className={cn(
-              'z-50 max-h-64 overflow-y-auto rounded-xl bg-popover p-1 text-popover-foreground shadow-overlay outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
+              'z-1050 max-h-64 overflow-y-auto rounded-xl bg-popover p-1 text-popover-foreground shadow-overlay outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
               popupMatchSelectWidth ? 'w-(--radix-popover-trigger-width)' : 'min-w-(--radix-popover-trigger-width)'
             )}
           >

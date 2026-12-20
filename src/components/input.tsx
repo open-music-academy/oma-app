@@ -81,6 +81,7 @@ export type InputProps = Omit<ComponentProps<'input'>, 'size' | 'prefix'> & {
 };
 
 function InputBase({
+  type = 'text',
   size = 'middle',
   status,
   prefix,
@@ -136,6 +137,8 @@ function InputBase({
       data-slot="input"
       {...statusProps(status)}
       {...props}
+      // antd writes the type always; code finds fields by input[type=text]
+      type={type}
       ref={handleRef}
       onChange={handleChange}
       onKeyDown={handleKeyDown}

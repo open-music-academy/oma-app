@@ -2,7 +2,7 @@ import { cn } from 'cn';
 import { RadioGroup as RadioGroupPrimitive } from 'radix-ui';
 import React, { createContext, useContext, useRef, useState } from 'react';
 import type { ComponentProps, CSSProperties, ReactNode, Ref } from 'react';
-import { RadioGroupItem } from './ui/radio-group.tsx';
+import { RadioDot, RadioGroupItem, radioGroupItemClassName } from './ui/radio-group.tsx';
 
 /*
  * Radio, Radio.Group and Radio.Button with the props of antd's that the application uses (Phase 5, step 9), on
@@ -28,6 +28,7 @@ type GroupContextValue = {
   size: RadioSize;
   disabled: boolean;
   registerItemChange: (key: string, onChange: ((event: RadioChangeEvent) => void) | undefined) => void;
+  isInGroup: boolean;
 };
 
 const GroupContext = createContext<GroupContextValue>({
@@ -35,7 +36,8 @@ const GroupContext = createContext<GroupContextValue>({
   buttonStyle: 'outline',
   size: 'middle',
   disabled: false,
-  registerItemChange: () => {}
+  registerItemChange: () => {},
+  isInGroup: false
 });
 
 const toKey = (value: RadioValue | undefined) => (value === undefined ? '' : JSON.stringify(value));
@@ -108,7 +110,7 @@ function RadioGroup({
   );
 
   return (
-    <GroupContext value={{ optionType, buttonStyle, size, disabled, registerItemChange }}>
+    <GroupContext value={{ optionType, buttonStyle, size, disabled, registerItemChange, isInGroup: true }}>
       <RadioGroupPrimitive.Root
         {...props}
         data-slot="radio-group"
@@ -132,6 +134,8 @@ function RadioGroup({
 
 type RadioItemProps = Omit<ComponentProps<typeof RadioGroupPrimitive.Item>, 'value' | 'onChange'> & {
   value: RadioValue;
+  // Only for a radio outside a group, as in antd
+  checked?: boolean;
   onChange?: (event: RadioChangeEvent) => void;
   children?: ReactNode;
   ref?: Ref<HTMLButtonElement>;
@@ -142,10 +146,43 @@ function useItemChange(value: RadioValue, onChange: RadioItemProps['onChange']) 
   registerItemChange(toKey(value), onChange);
 }
 
-function RadioBase({ value, onChange, children, className, style, disabled, ...props }: RadioItemProps) {
+function RadioBase({
+  value,
+  onChange,
+  checked = false,
+  children,
+  className,
+  style,
+  disabled,
+  ...props
+}: RadioItemProps) {
   const group = useContext(GroupContext);
   useItemChange(value, onChange);
   const isDisabled = disabled ?? group.disabled;
+
+  // A radio outside a group (antd allows it; Radix's item needs a group): a radio button of its own, whose onChange
+  // reports being checked
+  const control = group.isInGroup ? (
+    <RadioGroupItem {...props} value={toKey(value)} disabled={isDisabled} />
+  ) : (
+    <button
+      {...props}
+      type="button"
+      role="radio"
+      aria-checked={checked}
+      data-slot="radio-group-item"
+      data-state={checked ? 'checked' : 'unchecked'}
+      disabled={isDisabled}
+      className={radioGroupItemClassName}
+      onClick={() => {
+        if (!checked) {
+          onChange?.({ target: { value, checked: true }, stopPropagation: () => {}, preventDefault: () => {} });
+        }
+      }}
+    >
+      {!!checked && <RadioDot />}
+    </button>
+  );
 
   return (
     <label
@@ -156,7 +193,7 @@ function RadioBase({ value, onChange, children, className, style, disabled, ...p
       )}
       style={style}
     >
-      <RadioGroupItem {...props} value={toKey(value)} disabled={isDisabled} />
+      {control}
       {children !== undefined && children !== null && <span className="px-2">{children}</span>}
     </label>
   );
