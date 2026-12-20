@@ -1,6 +1,6 @@
 import React from 'react';
-import { Splitter } from 'antd';
 import PropTypes from 'prop-types';
+import { Splitter } from '../../../components/splitter.tsx';
 
 export default function EditSplitter({ panelA = null, panelB = null }) {
   return (

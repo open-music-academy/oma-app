@@ -54,7 +54,9 @@ import {
 import { DOCUMENT_METADATA_MODAL_MODE } from '../document-metadata-modal-utils.js';
 import { ensureKeyIsExcluded, mapObjectValues } from '../../utils/object-utils.js';
 import DocumentInputApiClient from '../../api-clients/document-input-api-client.js';
-import { Breadcrumb, FloatButton, Form } from 'antd';
+import { Form } from 'antd';
+import { Breadcrumb } from '../breadcrumb.tsx';
+import { FloatButton } from '../float-button.tsx';
 import { Modal } from '../modal.tsx';
 import { toast } from 'sonner';
 import { Tooltip } from '../tooltip.tsx';

@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Collapse, Form, Tabs, Upload } from 'antd';
+import { Form, Upload } from 'antd';
+import { Collapse } from '../../components/collapse.tsx';
+import { Tabs } from '../../components/tabs.tsx';
 import { Input } from '../../components/input.tsx';
 import { InputNumber } from '../../components/input-number.tsx';
 import { Select } from '../../components/select.tsx';

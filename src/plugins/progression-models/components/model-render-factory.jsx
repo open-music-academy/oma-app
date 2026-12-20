@@ -9,7 +9,7 @@ import ModelDescription from './model-description.jsx';
 import ModelComposition from '../model-composition.js';
 import cloneDeep from '../../../utils/clone-deep.js';
 import { ArrowUpIcon, ArrowDownIcon } from '../../../components/icons/icons.tsx';
-import { Row, Col, Typography } from 'antd';
+import { Paragraph, Text } from '../../../components/typography.tsx';
 import { Select } from '../../../components/select.tsx';
 import { Radio } from '../../../components/radio.tsx';
 import { Switch } from '../../../components/switch.tsx';
@@ -17,8 +17,6 @@ import { Switch } from '../../../components/switch.tsx';
 import { Tooltip } from '../../../components/tooltip.tsx';
 
 import { Button } from '../../../components/ui/button.tsx';
-
-const { Paragraph, Text } = Typography;
 
 export default function ModelRenderFactory({ index = 0, content = null, updateContent = null }) {
   const { modelTemplates } = content;
@@ -82,8 +80,8 @@ export default function ModelRenderFactory({ index = 0, content = null, updateCo
           </div>
         </div>
         <div className="left">
-          <Row gutter={32} type="flex" justify="space-arround">
-            <Col className="gutter-row" xs={24} sm={12} md={12} lg={8}>
+          <div className="-mx-4 flex flex-row flex-wrap">
+            <div className="gutter-row w-full px-4 min-[576px]:w-1/2 min-[992px]:w-1/3">
               <div className="gutter-box">
                 <Text strong style={{ display: 'block', marginBottom: '10px' }}>
                   {t('modelKey')}
@@ -109,8 +107,8 @@ export default function ModelRenderFactory({ index = 0, content = null, updateCo
                   <div className="marginCorrection-4">{t('showDescription')}</div>
                 </div>
               </div>
-            </Col>
-            <Col className="gutter-row" xs={24} sm={12} md={12} lg={8}>
+            </div>
+            <div className="gutter-row w-full px-4 min-[576px]:w-1/2 min-[992px]:w-1/3">
               <div className="gutter-box">
                 <Text strong className="voiceChangeHeader">
                   {t('transposition')}
@@ -133,8 +131,8 @@ export default function ModelRenderFactory({ index = 0, content = null, updateCo
                   </div>
                 </Radio.Group>
               </div>
-            </Col>
-            <Col className="gutter-row" xs={24} sm={12} md={12} lg={8}>
+            </div>
+            <div className="gutter-row w-full px-4 min-[576px]:w-1/2 min-[992px]:w-1/3">
               <div className="gutter-box">
                 <Text strong className="voiceSwitchHeader">
                   {t('ve')}
@@ -147,8 +145,8 @@ export default function ModelRenderFactory({ index = 0, content = null, updateCo
                   updateContent={updateContent}
                 />
               </div>
-            </Col>
-          </Row>
+            </div>
+          </div>
         </div>
       </div>
       <ModelDescription modelIndex={index} modelTemplates={modelTemplates} updateContent={updateContent} />

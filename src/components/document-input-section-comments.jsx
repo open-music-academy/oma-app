@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import Markdown from './markdown.jsx';
 import routes from '../utils/routes.js';
-import { Collapse } from 'antd';
+import { Collapse } from './collapse.tsx';
 import { Button } from './ui/button.tsx';
 import { useUser } from './user-context.jsx';
 import DeleteButton from './delete-button.jsx';

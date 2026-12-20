@@ -1,4 +1,4 @@
-import { Tabs } from 'antd';
+import { Tabs } from '../tabs.tsx';
 import React, { useState } from 'react';
 import Restricted from '../restricted.js';
 import routes from '../../utils/routes.js';

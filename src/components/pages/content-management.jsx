@@ -1,4 +1,4 @@
-import { Tabs } from 'antd';
+import { Tabs } from '../tabs.tsx';
 import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
 import UserRoleInfo from '../user-role-info.jsx';

@@ -104,11 +104,11 @@
   // antd/rc-slider centers every mark label under its tick (translateX(-50%) as an inline style),
   // which makes the leftmost/rightmost label hang off the slider's own bounds. Left-/right-align
   // just those two instead so they stay within the component.
-  .ant-slider-mark-text:first-child {
+  [data-slot='slider-mark-text']:first-child {
     transform: translateX(0) !important;
   }
 
-  .ant-slider-mark-text:last-child {
+  [data-slot='slider-mark-text']:last-child {
     transform: translateX(-100%) !important;
   }
 }

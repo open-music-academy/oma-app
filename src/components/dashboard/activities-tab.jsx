@@ -1,5 +1,5 @@
 import React from 'react';
-import { Timeline } from 'antd';
+import { Timeline } from '../timeline.tsx';
 import PropTypes from 'prop-types';
 import Spinner from '../spinner.jsx';
 import routes from '../../utils/routes.js';

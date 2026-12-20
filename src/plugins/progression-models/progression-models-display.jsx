@@ -1,5 +1,5 @@
 import React from 'react';
-import { Typography } from 'antd';
+import { Paragraph } from '../../components/typography.tsx';
 import { Divider } from '../../components/divider.tsx';
 import { useTranslation } from 'react-i18next';
 import ModelProvider from './model-provider.js';
@@ -15,7 +15,6 @@ export default function ProgressionModelsDisplay({ content }) {
   const validatedContent = updateValidation.validateContentAfterUpdates(content);
 
   const { t } = useTranslation('musikisum/educandu-plugin-progression-models');
-  const { Paragraph } = Typography;
   const {
     modelTemplates,
     measuresPerLine,

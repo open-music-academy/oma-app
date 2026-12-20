@@ -1,5 +1,5 @@
-import { ColorPicker } from 'antd';
 import { Checkbox } from '../../components/checkbox.tsx';
+import { ColorInput } from '../../components/color-input.tsx';
 import PropTypes from 'prop-types';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
@@ -33,10 +33,6 @@ function MeiStudioVoiceTools({
 
   const handleHiddenVoiceChange = (voiceKey, isHidden) => {
     onHiddenVoicesChange(isHidden ? [...hiddenVoices, voiceKey] : hiddenVoices.filter(key => key !== voiceKey));
-  };
-
-  const handleHighlightColorChange = color => {
-    onHighlightColorChange(color.toHexString());
   };
 
   const voiceMixerTracks = voices.map((voice, index) => ({
@@ -83,7 +79,7 @@ function MeiStudioVoiceTools({
       </div>
       <div className={`${classNamePrefix}-row ${classNamePrefix}-row--inline`}>
         <span>{t('highlightColor')}</span>
-        <ColorPicker value={highlightColor} onChange={handleHighlightColorChange} disabledAlpha />
+        <ColorInput value={highlightColor} aria-label={t('highlightColor')} onChange={onHighlightColorChange} />
       </div>
     </Fragment>
   );

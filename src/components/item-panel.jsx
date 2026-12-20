@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';
-import { Collapse } from 'antd';
+import { Collapse } from './collapse.tsx';
 import { Tooltip } from './tooltip.tsx';
 import { Button } from './ui/button.tsx';
 import DeleteIcon from '../components/icons/general/delete-icon.jsx';

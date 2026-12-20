@@ -2,14 +2,14 @@
   height: 70vh;
   position: relative;
 
-  .ant-tabs {
+  [data-slot='tabs'] {
     height: 100% !important;
 
-    .ant-tabs-content {
+    [data-slot='tabs-content-holder'] {
       height: 100% !important;
       position: unset !important;
 
-      .ant-tabs-tabpane {
+      [data-slot='tabs-content'] {
         height: 100% !important;
       }
     }

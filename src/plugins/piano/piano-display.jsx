@@ -5,7 +5,7 @@ import StopIcon from './icons/stop-icon.jsx';
 import CustomSwitch from './custom/switch.jsx';
 import { useTranslation } from 'react-i18next';
 import BackspaceIcon from './icons/backspace-icon.jsx';
-import { Slider } from 'antd';
+import { Slider } from '../../components/slider.tsx';
 import { Radio } from '../../components/radio.tsx';
 import { InputNumber } from '../../components/input-number.tsx';
 import { Button } from '../../components/ui/button.tsx';

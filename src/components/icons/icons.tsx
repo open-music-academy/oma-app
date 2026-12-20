@@ -40,6 +40,8 @@ import {
   IconChevronUp,
   IconCircle,
   IconCircleCheck,
+  IconCircleCheckFilled,
+  IconCopy,
   IconCircleDashed,
   IconCircleFilled,
   IconCircleSquare,
@@ -277,6 +279,8 @@ export const CheckMarkIcon = createIconFromTablerIconComponent(IconCheck);
 export const ChevronDownIcon = createIconFromTablerIconComponent(IconChevronDown);
 export const ChevronUpIcon = createIconFromTablerIconComponent(IconChevronUp);
 export const CircleCheckIcon = createIconFromTablerIconComponent(IconCircleCheck);
+export const CircleCheckFilledIcon = createIconFromTablerIconComponent(IconCircleCheckFilled);
+export const CopyIcon = createIconFromTablerIconComponent(IconCopy);
 export const CircleXFilledIcon = createIconFromTablerIconComponent(IconCircleXFilled);
 export const CircleXIcon = createIconFromTablerIconComponent(IconCircleX);
 export const ClipboardTextIcon = createIconFromTablerIconComponent(IconClipboardText);

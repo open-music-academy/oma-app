@@ -1,4 +1,4 @@
-import { Tag } from 'antd';
+import { Tag } from '../../components/tag.tsx';
 import { Input } from '../../components/input.tsx';
 import ListItem from './list-item.jsx';
 import { useTranslation } from 'react-i18next';

@@ -4,78 +4,85 @@
  * application's own markup do not use, so pages that have no shadcn/ui component keep the browser's defaults that
  * the LESS styles build on (a global preflight would change them). :where() keeps the specificity at zero, and
  * the layer lets the LESS styles win where both set a property.
+ * A component part that holds the application's content (a panel's body, a card's title, a dialog's body) is marked
+ * with data-slot-content: the rules stop at its children, so that the content keeps the browser's defaults as it did
+ * in antd's components (margins of paragraphs and lists, inline images and icons), Phase 5, step 11. shadcn/ui
+ * components inside the content start a scope of their own. The end selector only matches inside the scope's root, so
+ * the children of a root that is marked itself need the :scope form.
  */
 @layer base {
-  :where([data-slot], [data-slot] *),
-  :where([data-slot], [data-slot] *)::before,
-  :where([data-slot], [data-slot] *)::after,
-  :where([data-slot], [data-slot] *)::backdrop,
-  :where([data-slot], [data-slot] *)::file-selector-button {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    border: 0 solid;
-    border-color: var(--color-border);
-    outline-color: color-mix(in oklab, var(--color-ring) 50%, transparent);
-  }
+  @scope ([data-slot]) to (:scope[data-slot-content] > :not([data-slot]), [data-slot-content] > :not([data-slot])) {
+    :where(:scope, :scope *),
+    :where(:scope, :scope *)::before,
+    :where(:scope, :scope *)::after,
+    :where(:scope, :scope *)::backdrop,
+    :where(:scope, :scope *)::file-selector-button {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border: 0 solid;
+      border-color: var(--color-border);
+      outline-color: color-mix(in oklab, var(--color-ring) 50%, transparent);
+    }
 
-  :where([data-slot], [data-slot] *):is(h1, h2, h3, h4, h5, h6) {
-    font-size: inherit;
-    font-weight: inherit;
-  }
+    :where(:scope, :scope *):is(h1, h2, h3, h4, h5, h6) {
+      font-size: inherit;
+      font-weight: inherit;
+    }
 
-  :where([data-slot], [data-slot] *):is(a) {
-    color: inherit;
-    text-decoration: inherit;
-  }
+    :where(:scope, :scope *):is(a) {
+      color: inherit;
+      text-decoration: inherit;
+    }
 
-  :where([data-slot], [data-slot] *):is(b, strong) {
-    font-weight: bolder;
-  }
+    :where(:scope, :scope *):is(b, strong) {
+      font-weight: bolder;
+    }
 
-  :where([data-slot], [data-slot] *):is(ol, ul, menu) {
-    list-style: none;
-  }
+    :where(:scope, :scope *):is(ol, ul, menu) {
+      list-style: none;
+    }
 
-  :where([data-slot], [data-slot] *):is(img, svg, video, canvas, audio, iframe, embed, object) {
-    display: block;
-    vertical-align: middle;
-  }
+    :where(:scope, :scope *):is(img, svg, video, canvas, audio, iframe, embed, object) {
+      display: block;
+      vertical-align: middle;
+    }
 
-  :where([data-slot], [data-slot] *):is(img, video) {
-    max-width: 100%;
-    height: auto;
-  }
+    :where(:scope, :scope *):is(img, video) {
+      max-width: 100%;
+      height: auto;
+    }
 
-  :where([data-slot], [data-slot] *):is(table) {
-    text-indent: 0;
-    border-color: inherit;
-    border-collapse: collapse;
-  }
+    :where(:scope, :scope *):is(table) {
+      text-indent: 0;
+      border-color: inherit;
+      border-collapse: collapse;
+    }
 
-  :where([data-slot], [data-slot] *):is(button, input, select, optgroup, textarea),
-  :where([data-slot], [data-slot] *)::file-selector-button {
-    font: inherit;
-    font-feature-settings: inherit;
-    font-variation-settings: inherit;
-    letter-spacing: inherit;
-    color: inherit;
-    border-radius: 0;
-    background-color: transparent;
-    opacity: 1;
-  }
+    :where(:scope, :scope *):is(button, input, select, optgroup, textarea),
+    :where(:scope, :scope *)::file-selector-button {
+      font: inherit;
+      font-feature-settings: inherit;
+      font-variation-settings: inherit;
+      letter-spacing: inherit;
+      color: inherit;
+      border-radius: 0;
+      background-color: transparent;
+      opacity: 1;
+    }
 
-  :where([data-slot], [data-slot] *)::placeholder {
-    opacity: 1;
-    color: color-mix(in oklab, currentcolor 50%, transparent);
-  }
+    :where(:scope, :scope *)::placeholder {
+      opacity: 1;
+      color: color-mix(in oklab, currentcolor 50%, transparent);
+    }
 
-  :where([data-slot], [data-slot] *):is(textarea) {
-    resize: vertical;
-  }
+    :where(:scope, :scope *):is(textarea) {
+      resize: vertical;
+    }
 
-  :where([data-slot], [data-slot] *):is(button, input:where([type='button'], [type='reset'], [type='submit'])),
-  :where([data-slot], [data-slot] *)::file-selector-button {
-    appearance: button;
+    :where(:scope, :scope *):is(button, input:where([type='button'], [type='reset'], [type='submit'])),
+    :where(:scope, :scope *)::file-selector-button {
+      appearance: button;
+    }
   }
 }

@@ -14,6 +14,8 @@ const TRASH_TAB_URL = '/content-management?tab=media-trash';
 async function chooseOptionAndClose(page, combobox, searchText, optionText) {
   await chooseOption(page, combobox, optionText, searchText);
   await combobox.press('Escape');
+  // The list lies over the next field; under load a click there landed on a list that was not closed yet
+  await expect(combobox).toHaveAttribute('aria-expanded', 'false');
 }
 
 async function addTags(combobox, tags) {
@@ -22,6 +24,14 @@ async function addTags(combobox, tags) {
     await combobox.press('Enter');
   }
   await combobox.press('Escape');
+}
+
+// Confirms with "Yes" and waits until the dialog is gone: it stays open until the request is done, and while it is
+// open or closing the page behind it is hidden from role queries (a row looked deleted before it was)
+async function confirmWithYes(page) {
+  const dialog = confirmationDialog(page);
+  await dialog.getByRole('button', { name: 'Yes' }).click();
+  await expect(dialog).toBeHidden();
 }
 
 // After an upload, a summary of the created entries is shown.
@@ -189,14 +199,14 @@ test.describe('Media trash', () => {
     await page.goto(MEDIA_TAB_URL);
     await filterMediaCenter(page, tag);
     await clickRowAction(page, mediaRow(page, tag), 'Delete');
-    await confirmationDialog(page).getByRole('button', { name: 'Yes' }).click();
+    await confirmWithYes(page);
     await expect(mediaRow(page, tag)).toHaveCount(0);
     expect(await findMediaLibraryItems({ _id: item._id })).toHaveLength(0);
 
     await page.goto(TRASH_TAB_URL);
     await filterMediaCenter(page, tag);
     await clickRowAction(page, mediaRow(page, tag), 'Restore');
-    await confirmationDialog(page).getByRole('button', { name: 'Yes' }).click();
+    await confirmWithYes(page);
     await expect(mediaRow(page, tag)).toHaveCount(0);
 
     await expect.poll(async () => (await findMediaLibraryItems({ tags: tag })).length).toBe(1);
@@ -214,12 +224,12 @@ test.describe('Media trash', () => {
     await page.goto(MEDIA_TAB_URL);
     await filterMediaCenter(page, tag);
     await clickRowAction(page, mediaRow(page, tag), 'Delete');
-    await confirmationDialog(page).getByRole('button', { name: 'Yes' }).click();
+    await confirmWithYes(page);
 
     await page.goto(TRASH_TAB_URL);
     await filterMediaCenter(page, tag);
     await clickRowAction(page, mediaRow(page, tag), 'Delete');
-    await confirmationDialog(page).getByRole('button', { name: 'Yes' }).click();
+    await confirmWithYes(page);
     await expect(mediaRow(page, tag)).toHaveCount(0);
 
     await expect.poll(async () => (await findMediaTrashItems({ tags: tag })).length).toBe(0);

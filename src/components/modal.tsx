@@ -94,14 +94,20 @@ export function ModalBox({
       )}
       {!!title && (
         <div data-slot="modal-header" className="mb-2 pe-8">
-          <DialogPrimitive.Title className="text-lg font-medium text-foreground">{title}</DialogPrimitive.Title>
+          <DialogPrimitive.Title
+            data-slot="modal-title"
+            data-slot-content
+            className="text-lg font-medium text-foreground"
+          >
+            {title}
+          </DialogPrimitive.Title>
         </div>
       )}
-      <div data-slot="modal-body" className={bodyClassName} style={bodyStyle}>
+      <div data-slot="modal-body" data-slot-content className={bodyClassName} style={bodyStyle}>
         {children}
       </div>
       {footer !== null && footer !== undefined && footer !== false && (
-        <div data-slot="modal-footer" className="mt-3 flex flex-wrap items-center justify-end gap-2">
+        <div data-slot="modal-footer" data-slot-content className="mt-3 flex flex-wrap items-center justify-end gap-2">
           {footer}
         </div>
       )}

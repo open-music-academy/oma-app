@@ -1,4 +1,4 @@
-import { Slider } from 'antd';
+import { Slider } from '../../../components/slider.tsx';
 import PropTypes from 'prop-types';
 import React, { useState, useCallback } from 'react';
 import OrchestrationUtilities from '../orchestration-utilities.jsx';

@@ -97,11 +97,7 @@
   margin-top: 10px;
 
   &.UserAccountsTab-batchProcessingModalSelect--roles {
-    .ant-segmented-thumb {
-      background-color: @edu-primary-color-light !important;
-    }
-
-    .ant-segmented-item-selected {
+    [data-slot='segmented-item'][data-selected] {
       color: @edu-white !important;
       background-color: @edu-primary-color-light !important;
       transition: color 300ms ease;

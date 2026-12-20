@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import Markdown from './markdown.jsx';
-import { Card } from 'antd';
+import { Card } from './card.tsx';
 import { Tooltip } from './tooltip.tsx';
 import routes from '../utils/routes.js';
 import { useTranslation } from 'react-i18next';

@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import Markdown from '../markdown.jsx';
-import { Tabs, Breadcrumb } from 'antd';
+import { Tabs } from '../tabs.tsx';
+import { Breadcrumb } from '../breadcrumb.tsx';
 import EmptyState from '../empty-state.jsx';
 import routes from '../../utils/routes.js';
 import Logger from '../../common/logger.js';
