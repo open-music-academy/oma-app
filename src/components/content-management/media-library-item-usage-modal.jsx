@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import routes from '../../utils/routes.js';
 import slugify from '@sindresorhus/slugify';
-import { Modal } from 'antd';
+import { Modal } from '../modal.tsx';
 import { Spin } from '../spin.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { ExternalLinkIcon, HelpCircleIcon } from '../icons/icons.tsx';

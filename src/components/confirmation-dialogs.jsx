@@ -1,12 +1,12 @@
 import LoginForm from './login-form.jsx';
 import React, { createRef } from 'react';
-import { Modal, Form } from 'antd';
+import { Form } from 'antd';
+import { confirm } from './confirm.tsx';
 import { Checkbox } from './checkbox.tsx';
 import NeverScrollingTextArea from './never-scrolling-text-area.jsx';
 import { maxDocumentRevisionCreatedBecauseLength } from '../domain/validation-constants.js';
 
 const FormItem = Form.Item;
-const confirm = Modal.confirm;
 
 export function confirmDiscardUnsavedChanges(t, onOk, onCancel = () => {}) {
   confirm({

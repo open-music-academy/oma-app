@@ -1,5 +1,5 @@
 import md5 from 'md5';
-import { Modal } from 'antd';
+import { Modal } from './modal.tsx';
 import { Button } from './ui/button.tsx';
 import Markdown from './markdown.jsx';
 import { useTranslation } from 'react-i18next';

@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { Modal } from 'antd';
+import { Modal } from '../modal.tsx';
 import { Input } from '../input.tsx';
 import { Button } from '../ui/button.tsx';
 import DeleteButton from '../delete-button.jsx';

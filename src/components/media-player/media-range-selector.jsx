@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { Modal } from 'antd';
+import { Modal } from '../modal.tsx';
 import { Spin } from '../spin.tsx';
 import { Button } from '../ui/button.tsx';
 import MediaPlayer from './media-player.jsx';

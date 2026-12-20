@@ -1,6 +1,7 @@
 import Info from './info.jsx';
 import PropTypes from 'prop-types';
-import { Form, Modal } from 'antd';
+import { Form } from 'antd';
+import { Modal } from './modal.tsx';
 import Logger from '../common/logger.js';
 import { useIsMounted } from '../ui/hooks.js';
 import { useTranslation } from 'react-i18next';

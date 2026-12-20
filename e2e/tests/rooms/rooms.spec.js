@@ -4,7 +4,7 @@ import { CDN_PROXY_URL } from '../../harness/config.js';
 import { apiClientFor, createUser, signIn, uniqueSuffix } from '../../support/actors.js';
 import { addRoomMembers, createRoom, findRoomRecord } from '../../support/rooms.js';
 import { dashboardUrl, docEditUrl, docUrl, roomUrl } from '../../support/urls.js';
-import { chooseSelectOption, clickButtonWithTooltip, formItem } from '../../support/components.js';
+import { chooseSelectOption, clickButtonWithTooltip, confirmationDialog, formItem } from '../../support/components.js';
 import {
   clickDocumentAction,
   createRoomDocument,
@@ -85,8 +85,7 @@ test.describe('Creating and configuring rooms', () => {
 
     await page.goto(roomUrl(room, 'settings'));
     await page.getByRole('button', { name: 'Delete room' }).click();
-    await page
-      .getByRole('dialog')
+    await confirmationDialog(page)
       .getByRole('button', { name: /Yes|OK|Delete/ })
       .click();
 
@@ -149,8 +148,7 @@ test.describe('Room membership', () => {
     await page.goto(roomUrl(room, 'members'));
     const card = page.locator('.UserCard').filter({ hasText: member.displayName });
     await clickButtonWithTooltip(page, card.getByRole('button'), 'Remove member');
-    await page
-      .getByRole('dialog')
+    await confirmationDialog(page)
       .getByRole('button', { name: /Yes|OK/ })
       .click();
     await expect(page.locator('.UserCard').filter({ hasText: member.displayName })).toHaveCount(0);
@@ -170,8 +168,7 @@ test.describe('Room membership', () => {
 
     await page.goto(roomUrl(room));
     await page.getByText('Cancel room membership').click();
-    await page
-      .getByRole('dialog')
+    await confirmationDialog(page)
       .getByRole('button', { name: /Yes|OK/ })
       .click();
     await expect(page).toHaveURL(/\/dashboard/);

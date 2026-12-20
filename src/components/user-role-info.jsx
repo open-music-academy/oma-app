@@ -1,6 +1,6 @@
 import React from 'react';
 import Markdown from './markdown.jsx';
-import { Modal } from 'antd';
+import { useModal } from './confirm.tsx';
 import { Tooltip } from './tooltip.tsx';
 import { useTranslation } from 'react-i18next';
 import { useService } from './container-context.js';
@@ -10,7 +10,7 @@ import { HelpCircleIcon } from './icons/icons.tsx';
 function UserRoleInfo() {
   const { t } = useTranslation('userRoleInfo');
   const clientConfig = useService(ClientConfig);
-  const [modal, contextHolder] = Modal.useModal();
+  const [modal, contextHolder] = useModal();
 
   const handleInfoIconClick = event => {
     event.stopPropagation();

@@ -1,4 +1,4 @@
-import { Modal } from 'antd';
+import { Modal } from './modal.tsx';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';

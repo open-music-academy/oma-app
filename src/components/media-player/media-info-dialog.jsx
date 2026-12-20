@@ -1,4 +1,4 @@
-import { Modal } from 'antd';
+import { Modal } from '../modal.tsx';
 import PropTypes from 'prop-types';
 import Spinner from '../spinner.jsx';
 import { useTranslation } from 'react-i18next';

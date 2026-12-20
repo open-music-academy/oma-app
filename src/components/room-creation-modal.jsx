@@ -1,4 +1,4 @@
-import { Modal } from 'antd';
+import { Modal } from './modal.tsx';
 import PropTypes from 'prop-types';
 import routes from '../utils/routes.js';
 import Logger from '../common/logger.js';

@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
 import GridSelector from './grid-selector.jsx';
 import { useTranslation } from 'react-i18next';
-import { Collapse, Modal } from 'antd';
+import { Collapse } from 'antd';
+import { Modal } from './modal.tsx';
 import { Button } from './ui/button.tsx';
 import React, { useMemo, useState } from 'react';
 import { useService } from './container-context.js';

@@ -1,4 +1,4 @@
-import { Modal } from 'antd';
+import { Modal } from '../../modal.tsx';
 import PropTypes from 'prop-types';
 import React, { useEffect, useState } from 'react';
 import { useIsMounted } from '../../../ui/hooks.js';

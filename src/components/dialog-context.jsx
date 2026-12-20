@@ -1,4 +1,4 @@
-import { Modal } from 'antd';
+import { useModal } from './confirm.tsx';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import React, { useContext, useMemo } from 'react';
@@ -19,7 +19,7 @@ export function useDialogs() {
 
 export function DialogProvider({ children = null }) {
   const { t } = useTranslation();
-  const [modal, contextHolder] = Modal.useModal();
+  const [modal, contextHolder] = useModal();
   const value = useMemo(() => createDialogsContextValue(modal, t), [modal, t]);
 
   return (
