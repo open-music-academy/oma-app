@@ -2,7 +2,7 @@ import memoizee from 'memoizee';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React, { useState } from 'react';
-import { Radio } from 'antd';
+import { Radio } from './radio.tsx';
 import { Popover } from './popover.tsx';
 import { Button } from './ui/button.tsx';
 import { useTranslation } from 'react-i18next';

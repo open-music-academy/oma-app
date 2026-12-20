@@ -1,6 +1,7 @@
 import LoginForm from './login-form.jsx';
 import React, { createRef } from 'react';
-import { Modal, Checkbox, Form } from 'antd';
+import { Modal, Form } from 'antd';
+import { Checkbox } from './checkbox.tsx';
 import NeverScrollingTextArea from './never-scrolling-text-area.jsx';
 import { maxDocumentRevisionCreatedBecauseLength } from '../domain/validation-constants.js';
 

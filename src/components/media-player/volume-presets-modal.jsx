@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
-import { Input, Modal } from 'antd';
+import { Modal } from 'antd';
+import { Input } from '../input.tsx';
 import { Button } from '../ui/button.tsx';
 import DeleteButton from '../delete-button.jsx';
 import { useTranslation } from 'react-i18next';

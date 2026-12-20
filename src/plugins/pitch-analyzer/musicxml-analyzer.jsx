@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect } from 'react';
-import { Checkbox, InputNumber } from 'antd';
+import { Checkbox } from '../../components/checkbox.tsx';
+import { InputNumber } from '../../components/input-number.tsx';
 
 const NOTE_BASE_PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 

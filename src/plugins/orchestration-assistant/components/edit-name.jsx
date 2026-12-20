@@ -1,4 +1,4 @@
-import { Input } from 'antd';
+import { Input } from '../../../components/input.tsx';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import { useClickOutside } from '../use-click-outside.js';

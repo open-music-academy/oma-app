@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import UrlInput from '../url-input.jsx';
-import { Form, Input, Modal } from 'antd';
+import { Form, Modal } from 'antd';
+import { Input } from '../input.tsx';
 import { useTranslation } from 'react-i18next';
 import MarkdownInput from '../markdown-input.jsx';
 import { useIsMounted } from '../../ui/hooks.js';

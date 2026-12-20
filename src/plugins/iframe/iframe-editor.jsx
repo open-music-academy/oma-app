@@ -1,6 +1,8 @@
 import React from 'react';
 import Info from '../../components/info.jsx';
-import { Form, Input, Checkbox } from 'antd';
+import { Form } from 'antd';
+import { Input } from '../../components/input.tsx';
+import { Checkbox } from '../../components/checkbox.tsx';
 import { useTranslation } from 'react-i18next';
 import StepSlider from '../../components/step-slider.jsx';
 import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';

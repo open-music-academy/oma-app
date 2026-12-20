@@ -1,4 +1,4 @@
-import { Radio } from 'antd';
+import { Radio } from '../../components/radio.tsx';
 import { Tooltip } from '../../components/tooltip.tsx';
 import { TESTS_ORDER } from './constants.js';
 import { useTranslation } from 'react-i18next';

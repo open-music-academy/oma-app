@@ -22,7 +22,9 @@ import { confirmAllOwnedRoomsDelete } from '../confirmation-dialogs.jsx';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import StoragePlanApiClient from '../../api-clients/storage-plan-api-client.js';
 import UserAccountLockedStateEditor from './user-account-locked-state-editor.jsx';
-import { Table, Tabs, Select, Radio, Tag, Modal, Segmented } from 'antd';
+import { Table, Tabs, Tag, Modal, Segmented } from 'antd';
+import { Select } from '../select.tsx';
+import { Radio } from '../radio.tsx';
 import { toast } from 'sonner';
 import { Dropdown } from '../dropdown.tsx';
 

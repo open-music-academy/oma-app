@@ -1,5 +1,5 @@
 import React from 'react';
-import { Checkbox } from 'antd';
+import { Checkbox } from '../../../components/checkbox.tsx';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import Info from '../../../components/info.jsx';

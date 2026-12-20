@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
-import { Form, Radio } from 'antd';
+import { Form } from 'antd';
+import { Radio } from '../../components/radio.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { LINK_SOURCE_TYPE } from './constants.js';

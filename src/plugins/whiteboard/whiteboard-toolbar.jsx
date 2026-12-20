@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import React, { Fragment, useState } from 'react';
 import ColorSwatches from '../../components/color-swatches.tsx';
-import { Radio } from 'antd';
+import { Radio } from '../../components/radio.tsx';
 import { Popover } from '../../components/popover.tsx';
 import { Dropdown } from '../../components/dropdown.tsx';
 import { Tooltip } from '../../components/tooltip.tsx';
@@ -209,18 +209,16 @@ export function WhiteboardToolbar({
     <div className="WhiteboardToolbar">
       <div className="WhiteboardToolbar-group">
         <RadioGroup value={mode} onChange={handleModeChange}>
-          <RadioButton value={MODE.select}>
-            {/* The tooltip is on the icon: antd's radio button passes on no DOM ref (until step 9) */}
-            <Tooltip title={t('selectTooltip')} placement="bottom">
+          <Tooltip title={t('selectTooltip')} placement="bottom">
+            <RadioButton value={MODE.select}>
               <SelectIcon />
-            </Tooltip>
-          </RadioButton>
-          <RadioButton value={MODE.freeDraw}>
-            {/* The tooltip is on the icon: antd's radio button passes on no DOM ref (until step 9) */}
-            <Tooltip title={t('freeDrawTooltip')} placement="bottom">
+            </RadioButton>
+          </Tooltip>
+          <Tooltip title={t('freeDrawTooltip')} placement="bottom">
+            <RadioButton value={MODE.freeDraw}>
               <FreeDrawIcon />
-            </Tooltip>
-          </RadioButton>
+            </RadioButton>
+          </Tooltip>
         </RadioGroup>
         <Tooltip title={t('textTooltip')} placement="bottom">
           <Button variant="outline" onClick={onTextClick} size="icon">

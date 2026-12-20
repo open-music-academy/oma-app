@@ -1,7 +1,9 @@
 import React from 'react';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
-import { Form, InputNumber, Switch } from 'antd';
+import { Form } from 'antd';
+import { InputNumber } from '../../components/input-number.tsx';
+import { Switch } from '../../components/switch.tsx';
 import UrlInput from '../../components/url-input.jsx';
 import MarkdownInput from '../../components/markdown-input.jsx';
 import { ensureAreExcluded } from '../../utils/array-utils.js';

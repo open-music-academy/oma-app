@@ -1,4 +1,5 @@
-import { Input, Tag } from 'antd';
+import { Tag } from 'antd';
+import { Input } from '../../components/input.tsx';
 import ListItem from './list-item.jsx';
 import { useTranslation } from 'react-i18next';
 import React, { useState, useRef, useEffect } from 'react';
@@ -136,7 +137,7 @@ export default function ListDisplay({ content }) {
     if (!inputRef.current) {
       return;
     }
-    filterData(inputRef.current.input.value);
+    filterData(inputRef.current.value);
   }, [selectedTags]);
 
   return (

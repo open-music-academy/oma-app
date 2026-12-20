@@ -9,7 +9,10 @@ import ModelDescription from './model-description.jsx';
 import ModelComposition from '../model-composition.js';
 import cloneDeep from '../../../utils/clone-deep.js';
 import { ArrowUpIcon, ArrowDownIcon } from '../../../components/icons/icons.tsx';
-import { Select, Radio, Row, Col, Typography, Switch } from 'antd';
+import { Row, Col, Typography } from 'antd';
+import { Select } from '../../../components/select.tsx';
+import { Radio } from '../../../components/radio.tsx';
+import { Switch } from '../../../components/switch.tsx';
 
 import { Tooltip } from '../../../components/tooltip.tsx';
 

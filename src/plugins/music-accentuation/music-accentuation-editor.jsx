@@ -1,5 +1,6 @@
 import React from 'react';
-import { Form, Radio } from 'antd';
+import { Form } from 'antd';
+import { Radio } from '../../components/radio.tsx';
 import classNames from 'classnames';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';

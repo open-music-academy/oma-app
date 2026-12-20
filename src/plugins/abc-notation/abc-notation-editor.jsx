@@ -1,5 +1,6 @@
 import React from 'react';
-import { Checkbox, Form } from 'antd';
+import { Form } from 'antd';
+import { Checkbox } from '../../components/checkbox.tsx';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
 import AbcInput from '../../components/abc-input.jsx';

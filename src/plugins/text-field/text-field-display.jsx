@@ -1,5 +1,6 @@
 import React from 'react';
-import { Form, Input } from 'antd';
+import { Form } from 'antd';
+import { Input } from '../../components/input.tsx';
 import classNames from 'classnames';
 import { TEXT_FIELD_MODE } from './constants.js';
 import Markdown from '../../components/markdown.jsx';

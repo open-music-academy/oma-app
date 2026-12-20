@@ -1,7 +1,9 @@
 import React from 'react';
 import Info from './info.jsx';
 import PropTypes from 'prop-types';
-import { Checkbox, Form, Input } from 'antd';
+import { Form } from 'antd';
+import { Checkbox } from './checkbox.tsx';
+import { Input } from './input.tsx';
 import { useTranslation } from 'react-i18next';
 import inputValidators from '../utils/input-validators.js';
 import { roomMetadataProps } from '../ui/default-prop-types.js';

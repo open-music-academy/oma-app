@@ -28,7 +28,12 @@ import permissions, { hasUserPermission } from '../domain/permissions.js';
 import { ensureIsExcluded, ensureIsIncluded } from '../utils/array-utils.js';
 import React, { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { documentExtendedMetadataShape, documentMetadataEditShape } from '../ui/default-prop-types.js';
-import { Form, Input, Modal, Checkbox, Select, InputNumber, Empty, Collapse, Radio } from 'antd';
+import { Form, Modal, Empty, Collapse } from 'antd';
+import { Input } from './input.tsx';
+import { Checkbox } from './checkbox.tsx';
+import { Select } from './select.tsx';
+import { InputNumber } from './input-number.tsx';
+import { Radio } from './radio.tsx';
 import { Tooltip } from './tooltip.tsx';
 import { Button } from './ui/button.tsx';
 import {

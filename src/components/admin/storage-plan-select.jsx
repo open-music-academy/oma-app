@@ -1,5 +1,5 @@
 import React from 'react';
-import { Select } from 'antd';
+import { Select } from '../select.tsx';
 import PropTypes from 'prop-types';
 import prettyBytes from 'pretty-bytes';
 import { useTranslation } from 'react-i18next';

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Input } from 'antd';
+import { Input } from './input.tsx';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import FilterIcon from './icons/general/filter-icon.jsx';

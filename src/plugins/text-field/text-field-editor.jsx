@@ -1,7 +1,9 @@
 import React from 'react';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
-import { Form, InputNumber, Radio } from 'antd';
+import { Form } from 'antd';
+import { InputNumber } from '../../components/input-number.tsx';
+import { Radio } from '../../components/radio.tsx';
 import { TEXT_FIELD_MODE } from './constants.js';
 import { FORM_ITEM_LAYOUT } from '../../domain/constants.js';
 import MarkdownInput from '../../components/markdown-input.jsx';

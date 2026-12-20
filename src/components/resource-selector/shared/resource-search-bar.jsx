@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
-import { Input, Radio } from 'antd';
+import { Input } from '../../input.tsx';
+import { Radio } from '../../radio.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { MEDIA_SEARCH_RESOURCE_TYPE } from '../../../domain/constants.js';

@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
-import { Form, Radio } from 'antd';
+import { Form } from 'antd';
+import { Radio } from '../radio.tsx';
 import React, { memo } from 'react';
 import Markdown from '../markdown.jsx';
 import CustomAlert from '../custom-alert.jsx';

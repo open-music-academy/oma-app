@@ -1,4 +1,4 @@
-import { Input } from 'antd';
+import { Input } from '../input.tsx';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';

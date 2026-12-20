@@ -1,5 +1,5 @@
 import by from 'thenby';
-import { Select } from 'antd';
+import { Select } from '../select.tsx';
 import PropTypes from 'prop-types';
 import { useLocale } from '../locale-context.jsx';
 import React, { useState, useEffect } from 'react';

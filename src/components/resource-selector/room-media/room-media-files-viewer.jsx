@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React, { useRef } from 'react';
-import { Radio } from 'antd';
+import { Radio } from '../../radio.tsx';
 import { Spin } from '../../spin.tsx';
 import { Tooltip } from '../../tooltip.tsx';
 import reactDropzoneNs from 'react-dropzone';
@@ -84,18 +84,16 @@ function RoomMediaFilesViewer({
         </div>
         <div className="RoomMediaFilesViewer-buttonsLineItem RoomMediaFilesViewer-buttonsLineItem--select">
           <RadioGroup value={filesViewerDisplay} onChange={handleFilesViewerDisplayChange}>
-            <RadioButton value={FILES_VIEWER_DISPLAY.list}>
-              {/* The tooltip is on the icon: antd's radio button passes on no DOM ref (until step 9) */}
-              <Tooltip title={t('filesView_list')}>
+            <Tooltip title={t('filesView_list')}>
+              <RadioButton value={FILES_VIEWER_DISPLAY.list}>
                 <ListIcon aria-label="unordered-list" />
-              </Tooltip>
-            </RadioButton>
-            <RadioButton value={FILES_VIEWER_DISPLAY.grid}>
-              {/* The tooltip is on the icon: antd's radio button passes on no DOM ref (until step 9) */}
-              <Tooltip title={t('filesView_grid')}>
+              </RadioButton>
+            </Tooltip>
+            <Tooltip title={t('filesView_grid')}>
+              <RadioButton value={FILES_VIEWER_DISPLAY.grid}>
                 <TableIcon aria-label="table" />
-              </Tooltip>
-            </RadioButton>
+              </RadioButton>
+            </Tooltip>
           </RadioGroup>
         </div>
       </div>

@@ -31,7 +31,11 @@ import MediaLibraryApiClient from '../../api-clients/media-library-api-client.js
 import { roomMediaContextShape, roomShape } from '../../ui/default-prop-types.js';
 import AudioWaveformCanvas from '../../plugins/audio-waveform/audio-waveform-canvas.jsx';
 import { HORIZONTAL_ALIGNMENT, SOURCE_TYPE, VERTICAL_ALIGNMENT } from '../../domain/constants.js';
-import { Checkbox, Form, Input, InputNumber, Radio, Slider, Tabs, Upload } from 'antd';
+import { Form, Slider, Tabs, Upload } from 'antd';
+import { Checkbox } from '../checkbox.tsx';
+import { Input } from '../input.tsx';
+import { InputNumber } from '../input-number.tsx';
+import { Radio } from '../radio.tsx';
 import { toast } from 'sonner';
 import { Button } from '../ui/button.tsx';
 import MediaLibraryMetadataForm from '../resource-selector/media-library/media-library-metadata-form.jsx';

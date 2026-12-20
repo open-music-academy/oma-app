@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect } from 'react';
-import { Checkbox, Radio } from 'antd';
+import { Checkbox } from '../../components/checkbox.tsx';
+import { Radio } from '../../components/radio.tsx';
 import { Alert } from '../../components/alert.tsx';
 import { useUser } from '../../components/user-context.jsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';

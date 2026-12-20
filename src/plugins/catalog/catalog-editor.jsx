@@ -1,4 +1,5 @@
-import { Form, Radio } from 'antd';
+import { Form } from 'antd';
+import { Radio } from '../../components/radio.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';

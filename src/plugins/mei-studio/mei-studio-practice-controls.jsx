@@ -1,4 +1,4 @@
-import { Switch } from 'antd';
+import { Switch } from '../../components/switch.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { Divider } from '../../components/divider.tsx';
 import PropTypes from 'prop-types';

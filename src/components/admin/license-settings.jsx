@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
-import { Form, Input } from 'antd';
+import { Form } from 'antd';
+import { Input } from '../input.tsx';
 import React, { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { settingsLicenseShape } from '../../ui/default-prop-types.js';

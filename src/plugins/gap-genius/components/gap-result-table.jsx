@@ -1,4 +1,4 @@
-import { Switch } from 'antd';
+import { Switch } from '../../../components/switch.tsx';
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import CheckIcon from '../images/check.jsx';

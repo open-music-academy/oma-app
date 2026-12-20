@@ -2,7 +2,8 @@ import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronDownIcon, SearchIcon } from '../../components/icons/icons.tsx';
-import { Badge, Card, Collapse, Descriptions, Input, Segmented, Tag, Typography } from 'antd';
+import { Badge, Card, Collapse, Descriptions, Segmented, Tag, Typography } from 'antd';
+import { Input } from '../../components/input.tsx';
 
 import { Divider } from '../../components/divider.tsx';
 

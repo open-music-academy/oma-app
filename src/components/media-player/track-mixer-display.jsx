@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { Select } from 'antd';
+import { Select } from '../select.tsx';
 import { Button } from '../ui/button.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';

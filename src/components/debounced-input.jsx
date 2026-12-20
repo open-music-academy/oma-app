@@ -1,4 +1,4 @@
-import { Input } from 'antd';
+import { Input } from './input.tsx';
 import PropTypes from 'prop-types';
 import { useDebouncedCallback } from '../ui/hooks.js';
 import React, { useEffect, useRef, useState } from 'react';

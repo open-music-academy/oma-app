@@ -4,7 +4,9 @@ import { useTranslation } from 'react-i18next';
 import GapGeniusUtils from './gap-genius-utils.js';
 import Info from '../../components/info.jsx';
 import EditableInput from './components/editable-input.jsx';
-import { Form, Switch, Radio } from 'antd';
+import { Form } from 'antd';
+import { Switch } from '../../components/switch.tsx';
+import { Radio } from '../../components/radio.tsx';
 import { Tooltip } from '../../components/tooltip.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
@@ -111,15 +113,12 @@ export default function GapGeniusEditor({ content, onContentChanged }) {
           <div className="flexArea">
             <div className="switchContainer">
               <Tooltip title={t('modeRadios')}>
-                {/* antd's radio group passes on no pointer events (until step 9) */}
-                <span className="inline-block">
-                  <RadioGroup
-                    options={radioOptions}
-                    onChange={onGameModeSwitchChange}
-                    optionType="button"
-                    value={footnotes}
-                  />
-                </span>
+                <RadioGroup
+                  options={radioOptions}
+                  onChange={onGameModeSwitchChange}
+                  optionType="button"
+                  value={footnotes}
+                />
               </Tooltip>
             </div>
             <div className="switchContainer" style={{ display: showExample && !footnotes ? 'flex' : 'none' }}>

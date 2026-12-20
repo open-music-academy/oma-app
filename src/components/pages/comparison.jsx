@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import DiffView from '../diff-view.jsx';
 import routes from '../../utils/routes.js';
-import { Select } from 'antd';
+import { Select } from '../select.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import PageTemplate from '../page-template.jsx';

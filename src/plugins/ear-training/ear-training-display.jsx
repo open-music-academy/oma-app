@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { Radio } from 'antd';
+import { Radio } from '../../components/radio.tsx';
 import { Tooltip } from '../../components/tooltip.tsx';
 import { useTranslation } from 'react-i18next';
 import { ArrowsLeftRightIcon } from '../../components/icons/icons.tsx';

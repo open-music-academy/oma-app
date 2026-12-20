@@ -1,6 +1,6 @@
 import by from 'thenby';
 import PropTypes from 'prop-types';
-import { Select } from 'antd';
+import { Select } from './select.tsx';
 import { Button } from './ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';

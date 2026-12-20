@@ -2,7 +2,7 @@ import by from 'thenby';
 import PropTypes from 'prop-types';
 import Spinner from '../spinner.jsx';
 import prettyBytes from 'pretty-bytes';
-import { Select } from 'antd';
+import { Select } from '../select.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import EmptyState from '../empty-state.jsx';
 import Logger from '../../common/logger.js';

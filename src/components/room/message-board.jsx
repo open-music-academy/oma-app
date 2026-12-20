@@ -7,7 +7,7 @@ import DeleteButton from '../delete-button.jsx';
 import { useTranslation } from 'react-i18next';
 import MarkdownInput from '../markdown-input.jsx';
 import { MailIcon, SpinIcon } from '../icons/icons.tsx';
-import { Checkbox } from 'antd';
+import { Checkbox } from '../checkbox.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import { useLoadingState } from '../../ui/hooks.js';

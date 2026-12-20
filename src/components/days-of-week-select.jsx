@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';
 import React, { useMemo, useState } from 'react';
-import { Checkbox } from 'antd';
+import { Checkbox } from './checkbox.tsx';
 import { Popover } from './popover.tsx';
 import { Button } from './ui/button.tsx';
 import { CircleFilledIcon } from './icons/icons.tsx';
