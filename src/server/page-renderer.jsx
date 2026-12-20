@@ -20,11 +20,13 @@ import HtmlDocument from '../components/html-document.jsx';
 import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
 
-// The build writes the client entry and the styles with hashed file names into dist/client/ (one of each)
+// The build writes the client entry and the styles with hashed file names into dist/client/: one script, the
+// Tailwind CSS styles and the LESS styles (the order does not matter: Tailwind's styles are in cascade layers)
 const clientDir = appPaths.clientDir;
+const hashedFiles = pattern => globSync(pattern.replace('[hash]', '[A-Z0-9]'.repeat(8)), { cwd: clientDir });
 const entryPoints = {
-  scripts: globSync(`main-${'[A-Z0-9]'.repeat(8)}.js`, { cwd: clientDir }).map(fileName => `/${fileName}`),
-  styles: globSync(`main-${'[A-Z0-9]'.repeat(8)}.css`, { cwd: clientDir }).map(fileName => `/${fileName}`)
+  scripts: hashedFiles('main-[hash].js').map(fileName => `/${fileName}`),
+  styles: [...hashedFiles('tailwind-[hash].css'), ...hashedFiles('main-[hash].css')].map(fileName => `/${fileName}`)
 };
 
 // Favicon and web manifest links, generated with "pnpm favicon:generate"

@@ -1,0 +1,21 @@
+/*
+ * Tailwind CSS and shadcn/ui (Phase 5). The build writes it to dist/client/tailwind-[hash].css, next to the LESS
+ * styles (src/main.less). All of its rules are in cascade layers (only the custom properties of theme.css are not);
+ * the LESS styles and antd's styles are not, so they win wherever both apply while the two exist side by side
+ * (D-058). Tailwind's global preflight is left out:
+ * src/styles/ui-base.css applies it to shadcn/ui's components only.
+ */
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import './styles/theme.css';
+@import './styles/ui-base.css';
+
+/* The files that use Tailwind's classes */
+@source './components/ui';
+@source './components/pages/ui-sample.tsx';
+
+@custom-variant dark (&:is(.dark *));

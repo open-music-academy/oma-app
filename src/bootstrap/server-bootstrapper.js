@@ -14,6 +14,7 @@ import PluginRegistry from '../plugins/plugin-registry.js';
 import LicenseManager from '../resources/license-manager.js';
 import { appPaths } from '../utils/app-paths.js';
 import ResourceManager from '../resources/resource-manager.js';
+import { parseDesignValues, toLessDeclarations } from '../utils/design-values.ts';
 import { ensurePreResolvedModulesAreLoaded } from '../utils/pre-resolved-modules.js';
 
 const logger = new Logger(import.meta.url);
@@ -57,7 +58,10 @@ export async function createContainer(environmentValues = {}, appConfig = APP_CO
 
   logger.info('Registering theme manager');
   const themeManager = new ThemeManager();
-  const globalVariables = await fs.readFile(appPaths.globalVariablesFile, 'utf8').then(lessVariablesToJson);
+  // The LESS variables build on OMA's design values in theme.css, which come first as LESS variables (D-058)
+  const designValues = await fs.readFile(appPaths.themeFile, 'utf8').then(parseDesignValues);
+  const globalVariablesLess = await fs.readFile(appPaths.globalVariablesFile, 'utf8');
+  const globalVariables = await lessVariablesToJson(toLessDeclarations(designValues) + globalVariablesLess);
   themeManager.setThemeFromLessVariables(globalVariables);
   container.registerInstance(ThemeManager, themeManager);
 

@@ -28,7 +28,7 @@ COPY --from=build /app/migrations ./migrations
 # The files the server reads from src/ at runtime (src/utils/app-paths.js)
 COPY --from=build /app/src/static ./src/static
 COPY --from=build /app/src/favicon/favicon-data.json ./src/favicon/
-COPY --from=build /app/src/styles/global-variables.less ./src/styles/
+COPY --from=build /app/src/styles/global-variables.less /app/src/styles/theme.css ./src/styles/
 COPY --from=build /app/dist ./dist
 # Not root. Production uses port 80 inside the container; Docker lets every user open it
 # (net.ipv4.ip_unprivileged_port_start is 0 in its containers).
