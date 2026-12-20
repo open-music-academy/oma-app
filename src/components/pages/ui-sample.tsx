@@ -1,8 +1,8 @@
 // Development only (Phase 5, step 3): Ant Design's components and shadcn/ui's (style radix-nova, D-052) side by
 // side, for the user's approval of the look before components are migrated. Served at /ui-sample when NODE_ENV is
 // "development" (ui-sample-controller.js); not translated.
-import React, { useEffect, useState } from 'react';
-import { IconPlus, IconTrash } from '@tabler/icons-react';
+import React, { useState } from 'react';
+import { IconCircleXFilled, IconInfoCircleFilled, IconPlus, IconTrash } from '@tabler/icons-react';
 import JsPageTemplate from '../page-template.jsx';
 import { Alert as AntdAlert, Badge as AntdBadge } from 'antd';
 import { Button as AntdButton, Checkbox as AntdCheckbox, Collapse, Dropdown, Form, Input } from 'antd';
@@ -53,15 +53,6 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '.
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs.tsx';
 import { Textarea } from '../ui/textarea.tsx';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip.tsx';
-// shadcn/ui's style radix-vega, for comparison with radix-nova until the style is decided
-import { Button as VegaButton } from '../ui-vega/button.tsx';
-import { Field as VegaField, FieldDescription as VegaFieldDescription } from '../ui-vega/field.tsx';
-import { FieldError as VegaFieldError, FieldLabel as VegaFieldLabel } from '../ui-vega/field.tsx';
-import { Input as VegaInput } from '../ui-vega/input.tsx';
-import { Select as VegaSelect, SelectContent as VegaSelectContent } from '../ui-vega/select.tsx';
-import { SelectItem as VegaSelectItem, SelectTrigger as VegaSelectTrigger } from '../ui-vega/select.tsx';
-import { SelectValue as VegaSelectValue } from '../ui-vega/select.tsx';
-import { Textarea as VegaTextarea } from '../ui-vega/textarea.tsx';
 
 // PageTemplate is JavaScript: TypeScript infers its props from the default values (children = null)
 const PageTemplate = JsPageTemplate as unknown as React.ComponentType<{ children: React.ReactNode }>;
@@ -95,19 +86,17 @@ type ComparisonProps = {
   title: string;
   antd: React.ReactNode;
   shadcn: React.ReactNode;
-  vega?: React.ReactNode;
 };
 
-function Comparison({ title, antd, shadcn, vega = null }: ComparisonProps) {
+function Comparison({ title, antd, shadcn }: ComparisonProps) {
   const columns = [
     { label: 'Ant Design (today)', content: antd },
-    { label: vega ? 'shadcn/ui radix-nova (chosen)' : 'shadcn/ui', content: shadcn },
-    ...(vega ? [{ label: 'shadcn/ui radix-vega (classic)', content: vega }] : [])
+    { label: 'shadcn/ui', content: shadcn }
   ];
   return (
     <section className="mb-10">
       <h2>{title}</h2>
-      <div className={vega ? 'grid grid-cols-1 gap-6 lg:grid-cols-3' : 'grid grid-cols-1 gap-6 md:grid-cols-2'}>
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {columns.map(column => (
           <div key={column.label} className="rounded-lg border border-dashed border-border p-4">
             <div className="mb-3 text-xs uppercase tracking-wide text-muted-foreground">{column.label}</div>
@@ -124,22 +113,6 @@ function Row({ children }: { children: React.ReactNode }) {
 }
 
 function UiSample() {
-  const [useAppFontSize, setUseAppFontSize] = useState(false);
-
-  // shadcn/ui's controls use Tailwind's text-sm (14 px); the application's controls 15.5 px. The variable is set on
-  // the root element, so that the menus and dialogs that open outside this page's elements change as well.
-  useEffect(() => {
-    const rootStyle = document.documentElement.style;
-    if (useAppFontSize) {
-      rootStyle.setProperty('--text-sm', 'var(--oma-font-size)');
-    } else {
-      rootStyle.removeProperty('--text-sm');
-    }
-    return () => {
-      rootStyle.removeProperty('--text-sm');
-    };
-  }, [useAppFontSize]);
-
   const showAntdConfirm = () => {
     Modal.confirm({
       title: 'Delete the document?',
@@ -157,16 +130,8 @@ function UiSample() {
           <h1 className="u-page-title">Ant Design and shadcn/ui</h1>
           <p>
             Development only. Each section shows a component type with Ant Design, as the application looks today, and
-            with shadcn/ui (style radix-nova, the application's primary color, text color, border color and radius).
-            Buttons, text fields, form fields and select also show shadcn/ui's classic style radix-vega.
+            with shadcn/ui (style radix-nova, adapted to Ant Design's look, D-060).
           </p>
-          <div className="mb-10 flex items-center gap-3">
-            <Switch id="ui-sample-font-size" checked={useAppFontSize} onCheckedChange={setUseAppFontSize} />
-            <Label htmlFor="ui-sample-font-size">
-              shadcn/ui's controls with the application's font size (15.5 px instead of 14 px)
-            </Label>
-          </div>
-
           <Comparison
             title="Buttons"
             antd={
@@ -220,35 +185,6 @@ function UiSample() {
                 </Row>
               </>
             }
-            vega={
-              <>
-                <Row>
-                  <VegaButton>Default</VegaButton>
-                  <VegaButton variant="outline">Outline</VegaButton>
-                  <VegaButton variant="secondary">Secondary</VegaButton>
-                  <VegaButton variant="ghost">Ghost</VegaButton>
-                  <VegaButton variant="link">Link</VegaButton>
-                  <VegaButton variant="destructive">Destructive</VegaButton>
-                  <VegaButton disabled>Disabled</VegaButton>
-                </Row>
-                <Row>
-                  <VegaButton size="sm" variant="outline">
-                    Small
-                  </VegaButton>
-                  <VegaButton variant="outline">Default</VegaButton>
-                  <VegaButton size="lg" variant="outline">
-                    Large
-                  </VegaButton>
-                  <VegaButton>
-                    <IconPlus data-icon="inline-start" />
-                    Create
-                  </VegaButton>
-                  <VegaButton variant="outline" size="icon" aria-label="Delete">
-                    <IconTrash />
-                  </VegaButton>
-                </Row>
-              </>
-            }
           />
 
           <Comparison
@@ -269,15 +205,6 @@ function UiSample() {
                 <UiInput aria-invalid defaultValue="An invalid value" />
                 <UiInput disabled defaultValue="Disabled" />
                 <Textarea rows={3} placeholder="Description" />
-              </div>
-            }
-            vega={
-              <div className="grid gap-3">
-                <VegaInput placeholder="Title" />
-                <VegaInput defaultValue="Basics of Harmony" />
-                <VegaInput aria-invalid defaultValue="An invalid value" />
-                <VegaInput disabled defaultValue="Disabled" />
-                <VegaTextarea rows={3} placeholder="Description" />
               </div>
             }
           />
@@ -308,20 +235,6 @@ function UiSample() {
                 </Field>
               </div>
             }
-            vega={
-              <div className="grid gap-6">
-                <VegaField>
-                  <VegaFieldLabel htmlFor="ui-sample-vega-email">Email</VegaFieldLabel>
-                  <VegaInput id="ui-sample-vega-email" placeholder="name@example.com" />
-                  <VegaFieldDescription>We send the confirmation to this address.</VegaFieldDescription>
-                </VegaField>
-                <VegaField data-invalid>
-                  <VegaFieldLabel htmlFor="ui-sample-vega-password">Password</VegaFieldLabel>
-                  <VegaInput id="ui-sample-vega-password" type="password" aria-invalid />
-                  <VegaFieldError>Please enter a password</VegaFieldError>
-                </VegaField>
-              </div>
-            }
           />
 
           <Comparison
@@ -340,20 +253,6 @@ function UiSample() {
                   ))}
                 </SelectContent>
               </Select>
-            }
-            vega={
-              <VegaSelect>
-                <VegaSelectTrigger className="w-60">
-                  <VegaSelectValue placeholder="Choose an instrument" />
-                </VegaSelectTrigger>
-                <VegaSelectContent>
-                  {INSTRUMENTS.map(instrument => (
-                    <VegaSelectItem key={instrument.value} value={instrument.value}>
-                      {instrument.label}
-                    </VegaSelectItem>
-                  ))}
-                </VegaSelectContent>
-              </VegaSelect>
             }
           />
 
@@ -567,15 +466,22 @@ function UiSample() {
             shadcn={
               <>
                 <Row>
-                  <Badge variant="outline">harmony</Badge>
+                  <Badge>harmony</Badge>
                   <Badge variant="secondary">rhythm</Badge>
-                  <Badge>3</Badge>
+                  <span className="relative inline-flex">
+                    <Button variant="outline">Notifications</Button>
+                    <Badge variant="count" className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2">
+                      3
+                    </Badge>
+                  </span>
                 </Row>
                 <div className="grid gap-3">
                   <Alert>
+                    <IconInfoCircleFilled />
                     <AlertTitle>The document is part of a room.</AlertTitle>
                   </Alert>
                   <Alert variant="destructive">
+                    <IconCircleXFilled className="size-[26px]" />
                     <AlertTitle>The file is too large.</AlertTitle>
                     <AlertDescription>Files may have at most 250 MB.</AlertDescription>
                   </Alert>

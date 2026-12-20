@@ -16,8 +16,6 @@
 
 /* The files that use Tailwind's classes */
 @source './components/ui';
-/* shadcn/ui's style radix-vega, only for the comparison on the sample page; removed once the style is decided */
-@source './components/ui-vega';
 @source './components/pages/ui-sample.tsx';
 
 @custom-variant dark (&:is(.dark *));
