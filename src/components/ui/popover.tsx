@@ -12,6 +12,7 @@ function PopoverTrigger({ ...props }: React.ComponentProps<typeof PopoverPrimiti
 
 // Adapted to antd's Popover (D-060): 12 px padding, 10 px radius, overlay shadow, as wide as its content, above
 // its trigger with an arrow
+// z-index: antd's layer for popups (1050), above antd's modals (1000) and the application's sticky content (901), Phase 5, step 9
 function PopoverContent({
   className,
   side = 'top',
@@ -28,7 +29,7 @@ function PopoverContent({
         align={align}
         sideOffset={sideOffset}
         className={cn(
-          'z-50 flex w-fit max-w-80 origin-(--radix-popover-content-transform-origin) flex-col gap-2 rounded-xl bg-popover p-3 text-sm text-popover-foreground shadow-overlay outline-hidden duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
+          'z-1050 flex w-fit max-w-80 origin-(--radix-popover-content-transform-origin) flex-col gap-2 rounded-xl bg-popover p-3 text-sm text-popover-foreground shadow-overlay outline-hidden duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
           className
         )}
         {...props}
