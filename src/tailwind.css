@@ -25,6 +25,7 @@
 @source './components/collapse.tsx';
 @source './components/color-input.tsx';
 @source './components/confirm.tsx';
+@source './components/data-table.tsx';
 @source './components/descriptions.tsx';
 @source './components/divider.tsx';
 @source './components/drawer.tsx';

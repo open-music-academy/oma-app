@@ -1,4 +1,3 @@
-import by from 'thenby';
 import routes from '../../utils/routes.js';
 import Logger from '../../common/logger.js';
 import UsedStorage from '../used-storage.jsx';
@@ -22,7 +21,7 @@ import { confirmAllOwnedRoomsDelete } from '../confirmation-dialogs.jsx';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import StoragePlanApiClient from '../../api-clients/storage-plan-api-client.js';
 import UserAccountLockedStateEditor from './user-account-locked-state-editor.jsx';
-import { Table } from 'antd';
+import { DataTable } from '../data-table.tsx';
 import { Tabs } from '../tabs.tsx';
 import { Tag } from '../tag.tsx';
 import { Segmented } from '../segmented.tsx';
@@ -450,19 +449,19 @@ function UserAccountsTab() {
     }
   };
 
-  const renderDisplayName = (_, item) => {
+  const renderDisplayName = item => {
     return <a href={routes.getUserProfileUrl(item.key)}>{item.displayName}</a>;
   };
 
   const renderConnectedUser = connectedUser => {
-    return connectedUser ? renderDisplayName(connectedUser.displayName, connectedUser) : '';
+    return connectedUser ? renderDisplayName(connectedUser) : '';
   };
 
   const renderEmail = email => {
     return <a href={`mailto:${encodeURI(email)}`}>{email}</a>;
   };
 
-  const renderRole = (_, item) => {
+  const renderRole = item => {
     return (
       <Select
         style={{ width: '100%' }}
@@ -474,7 +473,7 @@ function UserAccountsTab() {
     );
   };
 
-  const renderAccountLockedOn = (_, item) => {
+  const renderAccountLockedOn = item => {
     const userId = item.key;
 
     return (
@@ -485,7 +484,7 @@ function UserAccountsTab() {
     );
   };
 
-  const renderStorage = (_, item) => {
+  const renderStorage = item => {
     const userId = item.key;
 
     return (
@@ -497,11 +496,11 @@ function UserAccountsTab() {
     );
   };
 
-  const renderStorageSpace = (_, item) => {
+  const renderStorageSpace = item => {
     return <UsedStorage usedBytes={item.storage.usedBytes} maxBytes={item.storagePlan?.maxBytes || 0} />;
   };
 
-  const renderReminders = (_, item) => {
+  const renderReminders = item => {
     if (!item.storage.reminders.length) {
       return null;
     }
@@ -517,7 +516,7 @@ function UserAccountsTab() {
     );
   };
 
-  const renderExternalAccountsTableActions = (_, item) => {
+  const renderExternalAccountsTableActions = item => {
     const externalAccountId = item.key;
 
     return (
@@ -527,7 +526,7 @@ function UserAccountsTab() {
     );
   };
 
-  const renderAccountsWithStorageTableActions = (_, item) => {
+  const renderAccountsWithStorageTableActions = item => {
     const userId = item.key;
     const menuItems = [
       {
@@ -578,154 +577,103 @@ function UserAccountsTab() {
     );
   };
 
+  const displayNameColumn = {
+    id: 'displayName',
+    header: () => t('common:displayName'),
+    accessorFn: x => x.displayName,
+    sortFn: 'text',
+    cell: ({ row }) => renderDisplayName(row.original)
+  };
+
+  const emailColumn = {
+    id: 'email',
+    header: () => t('common:email'),
+    accessorFn: x => x.email,
+    sortFn: 'text',
+    cell: ({ row }) => renderEmail(row.original.email)
+  };
+
+  const storageColumn = minScreen => ({
+    id: 'storage',
+    header: () => t('common:storage'),
+    accessorFn: x => x.storagePlan?.name || '',
+    sortFn: 'text',
+    cell: ({ row }) => renderStorage(row.original),
+    meta: { minScreen }
+  });
+
+  const dateColumn = (key, headerKey, minScreen) => ({
+    id: key,
+    header: () => t(headerKey),
+    accessorFn: x => x[key] || '',
+    sortFn: 'basic',
+    cell: ({ row }) => formatDate(row.original[key]),
+    meta: { minScreen }
+  });
+
   const activeAccountsTableColumns = [
+    displayNameColumn,
+    emailColumn,
+    dateColumn('lastLoggedInOn', 'lastLogin', 'lg'),
     {
-      title: () => t('common:displayName'),
-      dataIndex: 'displayName',
-      key: 'displayName',
-      sorter: by(x => x.displayName, { ignoreCase: true }),
-      render: renderDisplayName
+      id: 'accountLockedOn',
+      header: () => t('accountLocked'),
+      accessorFn: x => x.accountLockedOn || '',
+      sortFn: 'basic',
+      cell: ({ row }) => renderAccountLockedOn(row.original),
+      meta: { minScreen: 'md' }
     },
     {
-      title: () => t('common:email'),
-      dataIndex: 'email',
-      key: 'email',
-      render: renderEmail,
-      sorter: by(x => x.email, { ignoreCase: true })
+      id: 'role',
+      header: renderRoleHeader,
+      accessorFn: x => getRoleWeight(x.role),
+      sortFn: 'basic',
+      cell: ({ row }) => renderRole(row.original),
+      meta: { width: 140 }
     },
-    {
-      title: () => t('lastLogin'),
-      dataIndex: 'lastLoggedInOn',
-      key: 'lastLoggedInOn',
-      sorter: by(x => x.lastLoggedInOn || ''),
-      render: lastLoggedInOn => formatDate(lastLoggedInOn),
-      responsive: ['lg']
-    },
-    {
-      title: () => t('accountLocked'),
-      dataIndex: 'accountLockedOn',
-      key: 'accountLockedOn',
-      sorter: by(x => x.accountLockedOn || ''),
-      render: renderAccountLockedOn,
-      responsive: ['md']
-    },
-    {
-      title: renderRoleHeader,
-      dataIndex: 'role',
-      key: 'role',
-      width: 140,
-      sorter: by(x => getRoleWeight(x.role)),
-      render: renderRole
-    },
-    {
-      title: () => t('common:storage'),
-      dataIndex: 'storage',
-      key: 'storage',
-      render: renderStorage,
-      sorter: by(x => x.storagePlan?.name || '', { ignoreCase: true }),
-      responsive: ['lg']
-    }
+    storageColumn('lg')
   ];
 
-  const unconfirmedAccountsTableColumns = [
-    {
-      title: () => t('common:displayName'),
-      dataIndex: 'displayName',
-      key: 'displayName',
-      sorter: by(x => x.displayName, { ignoreCase: true }),
-      render: renderDisplayName
-    },
-    {
-      title: () => t('common:email'),
-      dataIndex: 'email',
-      key: 'email',
-      render: renderEmail,
-      sorter: by(x => x.email, { ignoreCase: true })
-    },
-    {
-      title: () => t('expiryDate'),
-      dataIndex: 'expiresOn',
-      key: 'expiresOn',
-      sorter: by(x => x.expiresOn || ''),
-      render: expiresOn => formatDate(expiresOn),
-      responsive: ['lg']
-    }
-  ];
+  const unconfirmedAccountsTableColumns = [displayNameColumn, emailColumn, dateColumn('expiresOn', 'expiryDate', 'lg')];
 
   const externalAccountsTableColumns = [
     {
-      title: () => t('providerKey'),
-      dataIndex: 'providerKey',
-      key: 'providerKey',
-      sorter: by(x => x.providerKey, { ignoreCase: true })
+      id: 'providerKey',
+      header: () => t('providerKey'),
+      accessorFn: x => x.providerKey,
+      sortFn: 'text'
     },
     {
-      title: () => t('externalUserId'),
-      dataIndex: 'externalUserId',
-      key: 'externalUserId',
-      sorter: by(x => x.externalUserId, { ignoreCase: true })
+      id: 'externalUserId',
+      header: () => t('externalUserId'),
+      accessorFn: x => x.externalUserId,
+      sortFn: 'text'
     },
     {
-      title: () => t('connectedUser'),
-      dataIndex: 'connectedUser',
-      key: 'connectedUser',
-      sorter: by(x => x.connectedUser?.displayName || '', { ignoreCase: true }),
-      render: renderConnectedUser
+      id: 'connectedUser',
+      header: () => t('connectedUser'),
+      accessorFn: x => x.connectedUser?.displayName || '',
+      sortFn: 'text',
+      cell: ({ row }) => renderConnectedUser(row.original.connectedUser)
     },
+    dateColumn('expiresOn', 'expiryDate', 'lg'),
+    dateColumn('lastLoggedInOn', 'lastLogin', 'lg'),
     {
-      title: () => t('expiryDate'),
-      dataIndex: 'expiresOn',
-      key: 'expiresOn',
-      sorter: by(x => x.expiresOn || ''),
-      render: expiresOn => formatDate(expiresOn),
-      responsive: ['lg']
-    },
-    {
-      title: () => t('lastLogin'),
-      dataIndex: 'lastLoggedInOn',
-      key: 'lastLoggedInOn',
-      sorter: by(x => x.lastLoggedInOn || ''),
-      render: lastLoggedInOn => formatDate(lastLoggedInOn),
-      responsive: ['lg']
-    },
-    {
-      title: () => t('common:actions'),
-      dataIndex: 'actions',
-      key: 'actions',
-      render: renderExternalAccountsTableActions,
-      responsive: ['lg']
+      id: 'actions',
+      header: () => t('common:actions'),
+      cell: ({ row }) => renderExternalAccountsTableActions(row.original),
+      meta: { minScreen: 'lg' }
     }
   ];
 
   const accountsWithStorageTableColumns = [
+    displayNameColumn,
+    emailColumn,
+    storageColumn('md'),
     {
-      title: () => t('common:displayName'),
-      dataIndex: 'displayName',
-      key: 'displayName',
-      sorter: by(x => x.displayName, { ignoreCase: true }),
-      render: renderDisplayName
-    },
-    {
-      title: () => t('common:email'),
-      dataIndex: 'email',
-      key: 'email',
-      render: renderEmail,
-      sorter: by(x => x.email, { ignoreCase: true })
-    },
-    {
-      title: () => t('common:storage'),
-      dataIndex: 'storage',
-      key: 'storage',
-      render: renderStorage,
-      sorter: by(x => x.storagePlan?.name || '', { ignoreCase: true }),
-      responsive: ['md']
-    },
-    {
-      title: () => t('storageSpace'),
-      dataIndex: 'storageSpace',
-      key: 'storageSpace',
-      render: renderStorageSpace,
-      sorter: by(x => {
+      id: 'storageSpace',
+      header: () => t('storageSpace'),
+      accessorFn: x => {
         if (!x.storage.usedBytes) {
           return 0;
         }
@@ -735,69 +683,54 @@ function UserAccountsTab() {
         }
 
         return x.storage.usedBytes / x.storagePlan.maxBytes;
-      }),
-      responsive: ['md']
+      },
+      sortFn: 'basic',
+      cell: ({ row }) => renderStorageSpace(row.original),
+      meta: { minScreen: 'md' }
     },
     {
-      title: () => t('reminders'),
-      dataIndex: 'reminders',
-      key: 'reminders',
-      render: renderReminders,
-      sorter: by(x => x.storage.reminders.length),
-      responsive: ['lg']
+      id: 'reminders',
+      header: () => t('reminders'),
+      accessorFn: x => x.storage.reminders.length,
+      sortFn: 'basic',
+      cell: ({ row }) => renderReminders(row.original),
+      meta: { minScreen: 'lg' }
     },
     {
-      title: () => t('common:actions'),
-      dataIndex: 'actions',
-      key: 'actions',
-      render: renderAccountsWithStorageTableActions,
-      responsive: ['lg']
+      id: 'actions',
+      header: () => t('common:actions'),
+      cell: ({ row }) => renderAccountsWithStorageTableActions(row.original),
+      meta: { minScreen: 'lg' }
     }
   ];
 
   const closedAccountsTableColumns = [
+    displayNameColumn,
+    emailColumn,
     {
-      title: () => t('common:displayName'),
-      dataIndex: 'displayName',
-      key: 'displayName',
-      sorter: by(x => x.displayName, { ignoreCase: true }),
-      render: renderDisplayName
-    },
-    {
-      title: () => t('common:email'),
-      dataIndex: 'email',
-      key: 'email',
-      render: renderEmail,
-      sorter: by(x => x.email, { ignoreCase: true })
-    },
-    {
-      title: () => t('accountClosedOn'),
-      dataIndex: 'accountClosedOn',
-      key: 'accountClosedOn',
-      sorter: by(x => x.accountClosedOn),
-      render: renderAccountClosedOn
+      id: 'accountClosedOn',
+      header: () => t('accountClosedOn'),
+      accessorFn: x => x.accountClosedOn,
+      sortFn: 'basic',
+      cell: ({ row }) => renderAccountClosedOn(row.original.accountClosedOn)
     }
   ];
 
   const renderTable = (dataSource, columns, allowSelection) => {
     const rowSelection = allowSelection
-      ? {
-          selectedRowKeys: selectedAccountKeys,
-          onChange: setSelectedAccountKeys,
-          preserveSelectedRowKeys: true
-        }
-      : null;
+      ? { selectedRowIds: selectedAccountKeys, onChange: setSelectedAccountKeys, preserveSelected: true }
+      : undefined;
 
     return (
       <div className="Tabs-tabPane">
-        <Table
-          showSorterTooltip={false}
+        <DataTable
+          getRowId={item => item.key}
           rowSelection={rowSelection}
-          dataSource={dataSource}
+          data={dataSource}
           columns={columns}
-          size="middle"
-          loading={{ size: 'large', spinning: isLoading || isSaving, delay: 500 }}
-          bordered
+          pagination="local"
+          loading={isLoading || isSaving}
+          loadingDelay={500}
         />
       </div>
     );

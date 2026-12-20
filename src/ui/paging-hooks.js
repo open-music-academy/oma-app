@@ -36,9 +36,13 @@ export function usePaging(initialQuery) {
     setPaging(createPaging({ page: current, pageSize }));
   }, []);
 
+  const handlePageChange = useCallback((page, pageSize) => {
+    setPaging(createPaging({ page, pageSize }));
+  }, []);
+
   const adjustPagingToItems = useCallback(items => {
     setPaging(oldPaging => createPaging(adjustValuesToItems(oldPaging.values, items)));
   }, []);
 
-  return { paging, handleAntdTableChange, adjustPagingToItems };
+  return { paging, handleAntdTableChange, handlePageChange, adjustPagingToItems };
 }
