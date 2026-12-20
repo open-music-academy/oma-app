@@ -7,10 +7,11 @@
  * A component part that holds the application's content (a panel's body, a card's title, a dialog's body) is marked
  * with data-slot-content: the rules stop at its children, so that the content keeps the browser's defaults as it did
  * in antd's components (margins of paragraphs and lists, inline images and icons), Phase 5, step 11. shadcn/ui
- * components inside the content start a scope of their own.
+ * components inside the content start a scope of their own. The end selector only matches inside the scope's root, so
+ * the children of a root that is marked itself need the :scope form.
  */
 @layer base {
-  @scope ([data-slot]) to ([data-slot-content] > :not([data-slot])) {
+  @scope ([data-slot]) to (:scope[data-slot-content] > :not([data-slot]), [data-slot-content] > :not([data-slot])) {
     :where(:scope, :scope *),
     :where(:scope, :scope *)::before,
     :where(:scope, :scope *)::after,
