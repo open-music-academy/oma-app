@@ -23,6 +23,9 @@ import {
  * antd, the chosen values as tags before it. Options come from `options` (also grouped) or from Select.Option
  * children, as in antd; onChange and onSelect receive the value and the option. As in antd, a select inside a
  * Form.Item is as wide as the form field, elsewhere as wide as its content.
+ * The outer elements' display is an inline style: the application's LESS sets display on class names it passes to
+ * the components, which antd's equally specific rules (loaded later) overrode unless marked !important; unlayered,
+ * those LESS rules would win over Tailwind's classes, and an !important class would beat their !important ones.
  */
 
 type OptionValue = string | number | boolean | null;
@@ -103,9 +106,11 @@ function optionsFromChildren(children: ReactNode): SelectOption[] {
     });
 }
 
+// An option without a label shows its value, as in antd
 function normalizeOption(option: SelectOption): NormalizedOption {
   const value = option.value ?? null;
-  return { ...option, kind: 'option', value, itemKey: toKey(value) };
+  const label = option.label ?? (value === null ? null : String(value));
+  return { ...option, kind: 'option', value, label, itemKey: toKey(value) };
 }
 
 function normalize(options: SelectOption[]): NormalizedEntry[] {
@@ -234,8 +239,8 @@ function SimpleSelect({
 
   return (
     <div
-      className={cn('group/select relative align-middle', isInFormItem ? 'flex w-full' : 'inline-flex', className)}
-      style={style}
+      className={cn('group/select relative align-middle', isInFormItem && 'w-full', className)}
+      style={{ display: isInFormItem ? 'flex' : 'inline-flex', ...style }}
     >
       <SelectRoot
         value={hasValue ? (selectedOption?.itemKey ?? toKey(rawValue)) : ''}
@@ -258,7 +263,7 @@ function SimpleSelect({
           }
           className={cn(
             'w-full min-w-0',
-            size === 'large' && 'h-10! rounded-lg text-lg',
+            size === 'large' && 'h-10! rounded-lg text-[18px]',
             variant === 'borderless'
               && 'border-transparent not-disabled:hover:border-transparent focus-visible:border-transparent focus-visible:ring-0 data-[state=open]:border-transparent data-[state=open]:ring-0'
           )}
@@ -441,6 +446,11 @@ function ComboboxSelect({
     } else if (event.key === 'Enter' && mode === 'tags' && search.trim()) {
       event.preventDefault();
       addTags([search]);
+      setOpen(true);
+    } else if (event.key === 'Enter' && !open) {
+      // As in antd, Enter opens a closed select (it may have closed when a dialog around it took the focus)
+      event.preventDefault();
+      setOpen(true);
     } else if (event.key === 'Backspace' && isMultiple && !search && selectedValues.length) {
       commit(selectedValues.slice(0, -1));
     }
@@ -520,7 +530,7 @@ function ComboboxSelect({
   const SIZES = {
     small: 'min-h-6 rounded-sm px-[7px]',
     middle: 'min-h-8 px-[11px]',
-    large: 'min-h-10 rounded-lg px-[11px] text-lg'
+    large: 'min-h-10 rounded-lg px-[11px] text-[18px]'
   };
 
   const renderItem = (option: NormalizedOption) => {
@@ -554,8 +564,8 @@ function ComboboxSelect({
     <CommandPrimitive
       shouldFilter={false}
       loop={false}
-      className={cn('group/select relative align-middle', isInFormItem ? 'flex w-full' : 'inline-flex', className)}
-      style={style}
+      className={cn('group/select relative align-middle', isInFormItem && 'w-full', className)}
+      style={{ display: isInFormItem ? 'flex' : 'inline-flex', ...style }}
     >
       <PopoverPrimitive.Root open={isOpen} onOpenChange={setOpen}>
         <PopoverPrimitive.Anchor asChild>
@@ -566,7 +576,7 @@ function ComboboxSelect({
               'flex w-full min-w-0 cursor-text flex-wrap items-center gap-1 rounded-md border border-input bg-background py-[2px] text-sm text-foreground transition-all',
               'not-has-disabled:hover:border-primary-hover has-focus-visible:border-primary has-focus-visible:ring-2 has-focus-visible:ring-primary-outline has-aria-invalid:border-destructive has-aria-invalid:has-focus-visible:ring-destructive-outline',
               isExpanded && 'border-primary ring-2 ring-primary-outline',
-              disabled && 'cursor-not-allowed bg-black/4 text-disabled',
+              disabled && 'cursor-not-allowed bg-transparent text-disabled',
               SIZES[size],
               isMultiple && 'ps-1'
             )}
@@ -660,8 +670,9 @@ function ComboboxSelect({
                 event.preventDefault();
               }
             }}
+            // A closing list ignores the pointer, as in antd: a click on the field below it must not choose its options
             className={cn(
-              'z-1050 max-h-64 overflow-y-auto rounded-xl bg-popover p-1 text-popover-foreground shadow-overlay outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
+              'z-1050 max-h-64 overflow-y-auto rounded-xl bg-popover p-1 text-popover-foreground shadow-overlay outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:pointer-events-none data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
               popupMatchSelectWidth ? 'w-(--radix-popover-trigger-width)' : 'min-w-(--radix-popover-trigger-width)'
             )}
           >
