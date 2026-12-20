@@ -16,18 +16,24 @@
 
 /* The files that use Tailwind's classes */
 @source './components/alert.tsx';
+@source './components/checkbox.tsx';
 @source './components/admin/storage-plans-tab.jsx';
 @source './components/divider.tsx';
 @source './components/dropdown.tsx';
 @source './components/tooltip.tsx';
 @source './components/icons/icon.tsx';
+@source './components/input.tsx';
+@source './components/input-number.tsx';
 @source './components/iteration-panel.jsx';
 @source './components/login-form.jsx';
 @source './components/media-player/volume-presets-modal.jsx';
 @source './components/pages/connect-external-account.jsx';
 @source './components/pages/ui-sample.tsx';
+@source './components/radio.tsx';
 @source './components/sections-display.jsx';
+@source './components/select.tsx';
 @source './components/spin.tsx';
+@source './components/switch.tsx';
 @source './components/ui';
 @source './components/user-steps-form.jsx';
 @source './plugins/charts/chart-mode-editor.jsx';

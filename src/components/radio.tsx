@@ -1,0 +1,198 @@
+import { cn } from 'cn';
+import { RadioGroup as RadioGroupPrimitive } from 'radix-ui';
+import React, { createContext, useContext, useRef, useState } from 'react';
+import type { ComponentProps, CSSProperties, ReactNode, Ref } from 'react';
+import { RadioGroupItem } from './ui/radio-group.tsx';
+
+/*
+ * Radio, Radio.Group and Radio.Button with the props of antd's that the application uses (Phase 5, step 9), on
+ * Radix's RadioGroup: Radio is shadcn/ui's radio in a label with its text, Radio.Button antd's button-style radio
+ * (outline, or solid with buttonStyle="solid"). Radix takes string values only, so the values (strings, numbers,
+ * booleans) are passed as JSON. onChange receives an event whose target holds the new value, as antd's. A tooltip
+ * can wrap a Radio.Button directly: it receives the tooltip's props and ref. The checked look is keyed to
+ * `aria-checked`, because a tooltip trigger sets its own `data-state` on the button.
+ */
+
+type RadioValue = string | number | boolean | null;
+type RadioSize = 'small' | 'middle' | 'large';
+
+export type RadioChangeEvent = {
+  target: { value: RadioValue; checked: true; name?: string };
+  stopPropagation: () => void;
+  preventDefault: () => void;
+};
+
+type GroupContextValue = {
+  optionType: 'default' | 'button';
+  buttonStyle: 'outline' | 'solid';
+  size: RadioSize;
+  disabled: boolean;
+  registerItemChange: (key: string, onChange: ((event: RadioChangeEvent) => void) | undefined) => void;
+};
+
+const GroupContext = createContext<GroupContextValue>({
+  optionType: 'default',
+  buttonStyle: 'outline',
+  size: 'middle',
+  disabled: false,
+  registerItemChange: () => {}
+});
+
+const toKey = (value: RadioValue | undefined) => (value === undefined ? '' : JSON.stringify(value));
+const fromKey = (key: string): RadioValue => JSON.parse(key);
+
+type RadioOption = { label: ReactNode; value: RadioValue; disabled?: boolean };
+
+export type RadioGroupProps = {
+  value?: RadioValue;
+  defaultValue?: RadioValue;
+  onChange?: (event: RadioChangeEvent) => void;
+  options?: (RadioOption | string | number)[];
+  optionType?: 'default' | 'button';
+  buttonStyle?: 'outline' | 'solid';
+  size?: RadioSize;
+  disabled?: boolean;
+  name?: string;
+  className?: string;
+  style?: CSSProperties;
+  children?: ReactNode;
+  id?: string;
+  'aria-label'?: string;
+  'aria-invalid'?: boolean | 'true' | 'false';
+  'aria-describedby'?: string;
+};
+
+function RadioGroup({
+  value,
+  defaultValue,
+  onChange,
+  options,
+  optionType = 'default',
+  buttonStyle = 'outline',
+  size = 'middle',
+  disabled = false,
+  name,
+  className,
+  style,
+  children,
+  ...props
+}: RadioGroupProps) {
+  const [uncontrolledKey, setUncontrolledKey] = useState(toKey(defaultValue));
+  const itemChangeHandlers = useRef(new Map<string, (event: RadioChangeEvent) => void>());
+  const currentKey = value === undefined ? uncontrolledKey : toKey(value);
+
+  const registerItemChange = (key: string, handler: ((event: RadioChangeEvent) => void) | undefined) => {
+    if (handler) {
+      itemChangeHandlers.current.set(key, handler);
+    } else {
+      itemChangeHandlers.current.delete(key);
+    }
+  };
+
+  const handleValueChange = (key: string) => {
+    if (value === undefined) {
+      setUncontrolledKey(key);
+    }
+    const event: RadioChangeEvent = {
+      target: { value: fromKey(key), checked: true, name },
+      stopPropagation: () => {},
+      preventDefault: () => {}
+    };
+    itemChangeHandlers.current.get(key)?.(event);
+    onChange?.(event);
+  };
+
+  const Item = optionType === 'button' ? RadioButton : RadioBase;
+  const normalizedOptions = (options ?? []).map(option =>
+    typeof option === 'object' ? option : { label: option, value: option }
+  );
+
+  return (
+    <GroupContext value={{ optionType, buttonStyle, size, disabled, registerItemChange }}>
+      <RadioGroupPrimitive.Root
+        {...props}
+        data-slot="radio-group"
+        name={name}
+        value={currentKey}
+        disabled={disabled}
+        onValueChange={handleValueChange}
+        className={cn('inline-block align-middle text-sm text-foreground', className)}
+        style={style}
+      >
+        {normalizedOptions.map(option => (
+          <Item key={toKey(option.value)} value={option.value} disabled={option.disabled}>
+            {option.label}
+          </Item>
+        ))}
+        {children}
+      </RadioGroupPrimitive.Root>
+    </GroupContext>
+  );
+}
+
+type RadioItemProps = Omit<ComponentProps<typeof RadioGroupPrimitive.Item>, 'value' | 'onChange'> & {
+  value: RadioValue;
+  onChange?: (event: RadioChangeEvent) => void;
+  children?: ReactNode;
+  ref?: Ref<HTMLButtonElement>;
+};
+
+function useItemChange(value: RadioValue, onChange: RadioItemProps['onChange']) {
+  const { registerItemChange } = useContext(GroupContext);
+  registerItemChange(toKey(value), onChange);
+}
+
+function RadioBase({ value, onChange, children, className, style, disabled, ...props }: RadioItemProps) {
+  const group = useContext(GroupContext);
+  useItemChange(value, onChange);
+  const isDisabled = disabled ?? group.disabled;
+
+  return (
+    <label
+      className={cn(
+        'me-2 inline-flex cursor-pointer items-center align-middle',
+        isDisabled && 'cursor-not-allowed text-disabled',
+        className
+      )}
+      style={style}
+    >
+      <RadioGroupItem {...props} value={toKey(value)} disabled={isDisabled} />
+      {children !== undefined && children !== null && <span className="px-2">{children}</span>}
+    </label>
+  );
+}
+
+const BUTTON_SIZES: Record<RadioSize, string> = {
+  small: 'h-6 px-[7px] first-of-type:rounded-s-sm last-of-type:rounded-e-sm',
+  middle: 'h-8 px-[15px] first-of-type:rounded-s-md last-of-type:rounded-e-md',
+  large: 'h-10 px-[15px] text-lg first-of-type:rounded-s-lg last-of-type:rounded-e-lg'
+};
+
+function RadioButton({ value, onChange, children, className, disabled, ...props }: RadioItemProps) {
+  const group = useContext(GroupContext);
+  useItemChange(value, onChange);
+
+  return (
+    <RadioGroupPrimitive.Item
+      data-slot="radio-button"
+      {...props}
+      value={toKey(value)}
+      disabled={disabled ?? group.disabled}
+      className={cn(
+        'relative -ms-px inline-flex cursor-pointer items-center gap-2 border border-input bg-background align-middle text-sm text-foreground transition-colors outline-none select-none first-of-type:ms-0',
+        'not-disabled:hover:text-primary focus-visible:z-[2] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary-border',
+        'aria-checked:z-[1] aria-checked:border-primary',
+        group.buttonStyle === 'solid'
+          ? 'aria-checked:bg-primary aria-checked:text-primary-foreground aria-checked:not-disabled:hover:border-primary-hover aria-checked:not-disabled:hover:bg-primary-hover aria-checked:not-disabled:hover:text-primary-foreground'
+          : 'aria-checked:text-primary aria-checked:not-disabled:hover:border-primary-hover aria-checked:not-disabled:hover:text-primary-hover',
+        'disabled:cursor-not-allowed disabled:border-input disabled:bg-black/4 disabled:text-disabled aria-checked:disabled:bg-black/15',
+        BUTTON_SIZES[group.size],
+        className
+      )}
+    >
+      {children}
+    </RadioGroupPrimitive.Item>
+  );
+}
+
+export const Radio = Object.assign(RadioBase, { Group: RadioGroup, Button: RadioButton });

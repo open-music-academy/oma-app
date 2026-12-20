@@ -6,7 +6,8 @@ import { Select as SelectPrimitive } from 'radix-ui';
 import { IconChevronUp, IconChevronDown } from '@tabler/icons-react';
 
 // Adapted to antd's Select (D-060): the list opens below the trigger with the trigger's width, antd's arrow, item
-// hover and selected colors, no check mark; the trigger looks and reacts like Input
+// hover and selected colors, no check mark; the trigger looks and reacts like Input; the trigger's icon can be replaced
+// (antd's loading spinner, Phase 5, step 9)
 
 function Select({ ...props }: React.ComponentProps<typeof SelectPrimitive.Root>) {
   return <SelectPrimitive.Root data-slot="select" {...props} />;
@@ -23,10 +24,12 @@ function SelectValue({ ...props }: React.ComponentProps<typeof SelectPrimitive.V
 function SelectTrigger({
   className,
   size = 'default',
+  icon,
   children,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Trigger> & {
   size?: 'sm' | 'default';
+  icon?: React.ReactNode;
 }) {
   return (
     <SelectPrimitive.Trigger
@@ -40,7 +43,7 @@ function SelectTrigger({
     >
       {children}
       <SelectPrimitive.Icon asChild>
-        <IconChevronDown className="pointer-events-none size-5 stroke-[1.5] text-placeholder" />
+        {icon ?? <IconChevronDown className="pointer-events-none size-5 stroke-[1.5] text-placeholder" />}
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );

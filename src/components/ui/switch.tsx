@@ -3,10 +3,12 @@ import { cn } from 'cn';
 import { Switch as SwitchPrimitive } from 'radix-ui';
 
 // Adapted to antd's Switch (D-060): 48.66 × 24.33 px (antd's sizes for the font size 15.5 px), 20.33 px handle with
-// shadow, unchecked color and hover colors, focus outline
+// shadow, unchecked color and hover colors, focus outline; children are rendered in the track (antd's checkedChildren,
+// Phase 5, step 9)
 function Switch({
   className,
   size = 'default',
+  children,
   ...props
 }: React.ComponentProps<typeof SwitchPrimitive.Root> & {
   size?: 'sm' | 'default';
@@ -21,6 +23,7 @@ function Switch({
       )}
       {...props}
     >
+      {children}
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
         className="pointer-events-none block rounded-full bg-background shadow-[0_2px_4px_0_rgba(0,35,11,0.2)] ring-0 transition-transform group-data-[size=default]/switch:size-[20.33px] group-data-[size=sm]/switch:size-3 group-data-[size=default]/switch:data-checked:translate-x-[24.33px] group-data-[size=sm]/switch:data-checked:translate-x-3 dark:data-checked:bg-primary-foreground group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0 dark:data-unchecked:bg-foreground"
