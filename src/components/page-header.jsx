@@ -46,7 +46,7 @@ function PageHeader({ focusContent = null, headerRef = null }) {
   return (
     <header className="PageHeader" style={{ paddingBottom: `${isSticky ? height : 0}px` }}>
       <div ref={observe} className={classNames('PageHeader-container', { 'is-sticky': isSticky })}>
-        <div ref={headerRef} className="DefaultPageHeader-contentWrapper">
+        <div ref={headerRef} className="PageHeader-contentWrapper">
           {!!focusContent && <div>{focusContent}</div>}
           {!focusContent && (
             <div className="PageHeader-content">

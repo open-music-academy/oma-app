@@ -6,7 +6,7 @@ import HeaderLogo from './header-logo.jsx';
 import { useTranslation } from 'react-i18next';
 import ScrollIndicator from './scroll-indicator.jsx';
 import ConsentDialog from './consent-dialog.jsx';
-import DefaultPageFooter from './default-page-footer.jsx';
+import PageFooter from './page-footer.jsx';
 import HomepageTrustFooter from './homepage/homepage-trust-footer.jsx';
 import HomepageDocumentCards from './homepage/homepage-document-cards.jsx';
 import HomepageOerPresentation from './homepage/homepage-oer-presentation.jsx';
@@ -55,7 +55,7 @@ function HomepageTemplate({ children = null }) {
         </section>
         <HomepageTrustFooter />
       </main>
-      <DefaultPageFooter />
+      <PageFooter />
       <ConsentDialog />
     </div>
   );

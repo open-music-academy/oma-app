@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import PageHeader from './page-header.jsx';
 import CustomAlert from './custom-alert.jsx';
 import ConsentDialog from './consent-dialog.jsx';
-import DefaultPageFooter from './default-page-footer.jsx';
+import PageFooter from './page-footer.jsx';
 
 const DEFAULT_PAGE_TEMPLATE_ALERTS = [];
 
@@ -55,7 +55,7 @@ function PageTemplate({
           {children}
         </div>
       </main>
-      {!focusHeader && <DefaultPageFooter />}
+      {!focusHeader && <PageFooter />}
       <ConsentDialog />
     </div>
   );
