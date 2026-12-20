@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 import React from 'react';
 import { describe, expect, it } from 'vitest';
+import { act } from 'react';
+import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { DataTable } from './data-table.tsx';
 import type { DataTableColumn, DataTablePagination } from './data-table.tsx';
@@ -133,5 +135,26 @@ describe('DataTable', () => {
     const cell = bodyRows[0].querySelector('td');
     expect(cell?.textContent).toBe('Nothing here');
     expect(cell?.getAttribute('colspan')).toBe('4');
+  });
+
+  it('keeps the content of cells when the columns are built again in the next render', async () => {
+    // As the application's tables do: columns with new cell functions in every render
+    const createColumns = (): DataTableColumn<Item>[] => [
+      { id: 'name', header: 'Name', cell: ({ row }) => <input aria-label={row.original.name} /> }
+    ];
+    const container = document.createElement('div');
+    const root = createRoot(container);
+    // biome-ignore lint/suspicious/noExplicitAny: React's act environment flag has no type
+    (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
+    try {
+      await act(() => root.render(<DataTable<Item> columns={createColumns()} data={items.slice(0, 1)} />));
+      const input = container.querySelector('input');
+      await act(() => root.render(<DataTable<Item> columns={createColumns()} data={items.slice(0, 1)} />));
+      expect(container.querySelector('input')).toBe(input);
+    } finally {
+      await act(() => root.unmount());
+      // biome-ignore lint/suspicious/noExplicitAny: React's act environment flag has no type
+      delete (globalThis as any).IS_REACT_ACT_ENVIRONMENT;
+    }
   });
 });

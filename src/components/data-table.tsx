@@ -19,7 +19,6 @@ import {
 import {
   createPaginatedRowModel,
   createSortedRowModel,
-  FlexRender,
   rowExpandingFeature,
   rowPaginationFeature,
   rowSelectionFeature,
@@ -125,6 +124,18 @@ type DataTableProps<TData extends RowData> = {
 
 const alwaysTrue = () => true;
 
+/*
+ * A column's header or cell: a value, or a function of its context that is called, not rendered as a component.
+ * TanStack's FlexRender renders a function as a component; the application builds its columns in every render, so
+ * each render would bring a new component type and remount the cell's content (a text field would lose its focus
+ * after every key, a search field its results). Called like antd's `render`, cell functions must not use hooks.
+ */
+function renderTemplate<TContext>(template: unknown, context: TContext): ReactNode {
+  return typeof template === 'function'
+    ? (template as (context: TContext) => ReactNode)(context)
+    : (template as ReactNode);
+}
+
 function applyUpdater<T>(updater: Updater<T>, oldValue: T): T {
   return typeof updater === 'function' ? (updater as (old: T) => T)(oldValue) : updater;
 }
@@ -161,7 +172,7 @@ function HeaderCell<TData extends RowData>({
   const meta = column.columnDef.meta;
   // A placeholder (a column that is not in a group, drawn in the top row) has the column's header as sub-header
   const isGroup = !header.isPlaceholder && header.subHeaders.length > 0;
-  const content = <FlexRender header={header} />;
+  const content = renderTemplate(column.columnDef.header, header.getContext());
 
   // Only columns that name a sort function sort by their header (TanStack's default column sets 'auto'); other
   // columns have an accessor for their value only, and tables with their own sorting control name none
@@ -432,7 +443,7 @@ export function DataTable<TData extends RowData>({
             const meta = cell.column.columnDef.meta;
             return (
               <TableCell key={cell.id} style={getMetaStyle(meta)} className={getColumnClassName(cell.column)}>
-                <FlexRender cell={cell} />
+                {renderTemplate(cell.column.columnDef.cell, cell.getContext())}
               </TableCell>
             );
           })}
