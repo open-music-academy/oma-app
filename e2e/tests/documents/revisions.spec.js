@@ -1,5 +1,5 @@
 import { test, expect, authStateOf, getFixture } from '../../support/test.js';
-import { panelContent, waitUntilSettled } from '../../support/components.js';
+import { confirmationDialog, panelContent, waitUntilSettled } from '../../support/components.js';
 import { apiClientFor } from '../../support/actors.js';
 import { docUrl, revisionUrl } from '../../support/urls.js';
 import {
@@ -76,7 +76,7 @@ test.describe('Version history', () => {
 
     await openHistoryItem(page, doc, 'Version 1');
     await historyItem(page, 'Version 1').getByRole('button', { name: 'undo' }).click();
-    const dialog = page.getByRole('dialog');
+    const dialog = confirmationDialog(page);
     await expect(dialog.getByText(/Do you really want to restore the content of version/)).toBeVisible();
     await dialog.getByRole('textbox').fill('Back to the first version');
     await dialog.getByRole('button', { name: 'Yes' }).click();

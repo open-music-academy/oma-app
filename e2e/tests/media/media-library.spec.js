@@ -1,7 +1,7 @@
 import { test, expect, authStateOf, getFixture } from '../../support/test.js';
 import { apiClientFor, uniqueSuffix } from '../../support/actors.js';
 import { CDN_PROXY_URL } from '../../harness/config.js';
-import { chooseOption, clickButtonWithTooltip } from '../../support/components.js';
+import { chooseOption, clickButtonWithTooltip, confirmationDialog } from '../../support/components.js';
 import { createPublicDocument, saveDocumentChanges } from '../../support/documents.js';
 import { docEditUrl, docUrl, mediaLibraryItemUrl } from '../../support/urls.js';
 import { findMediaLibraryItems, findMediaTrashItems, mediaFile, uploadMediaLibraryItem } from '../../support/media.js';
@@ -189,14 +189,14 @@ test.describe('Media trash', () => {
     await page.goto(MEDIA_TAB_URL);
     await filterMediaCenter(page, tag);
     await clickRowAction(page, mediaRow(page, tag), 'Delete');
-    await page.getByRole('dialog').getByRole('button', { name: 'Yes' }).click();
+    await confirmationDialog(page).getByRole('button', { name: 'Yes' }).click();
     await expect(mediaRow(page, tag)).toHaveCount(0);
     expect(await findMediaLibraryItems({ _id: item._id })).toHaveLength(0);
 
     await page.goto(TRASH_TAB_URL);
     await filterMediaCenter(page, tag);
     await clickRowAction(page, mediaRow(page, tag), 'Restore');
-    await page.getByRole('dialog').getByRole('button', { name: 'Yes' }).click();
+    await confirmationDialog(page).getByRole('button', { name: 'Yes' }).click();
     await expect(mediaRow(page, tag)).toHaveCount(0);
 
     await expect.poll(async () => (await findMediaLibraryItems({ tags: tag })).length).toBe(1);
@@ -214,12 +214,12 @@ test.describe('Media trash', () => {
     await page.goto(MEDIA_TAB_URL);
     await filterMediaCenter(page, tag);
     await clickRowAction(page, mediaRow(page, tag), 'Delete');
-    await page.getByRole('dialog').getByRole('button', { name: 'Yes' }).click();
+    await confirmationDialog(page).getByRole('button', { name: 'Yes' }).click();
 
     await page.goto(TRASH_TAB_URL);
     await filterMediaCenter(page, tag);
     await clickRowAction(page, mediaRow(page, tag), 'Delete');
-    await page.getByRole('dialog').getByRole('button', { name: 'Yes' }).click();
+    await confirmationDialog(page).getByRole('button', { name: 'Yes' }).click();
     await expect(mediaRow(page, tag)).toHaveCount(0);
 
     await expect.poll(async () => (await findMediaTrashItems({ tags: tag })).length).toBe(0);
@@ -265,9 +265,9 @@ test.describe('Media in the document editor', () => {
 
     await selector.locator('input[type="file"]').setInputFiles(mediaFile('e2e-image.svg'));
     // The first upload to the public storage in a session asks to confirm the liability notice.
-    const liabilityDialog = page
-      .getByRole('dialog')
-      .filter({ hasText: 'You are about to save a file to the public storage.' });
+    const liabilityDialog = confirmationDialog(page).filter({
+      hasText: 'You are about to save a file to the public storage.'
+    });
     await expect(liabilityDialog).toBeVisible();
     await liabilityDialog.getByRole('button', { name: 'OK' }).click();
     await selector.getByRole('textbox', { name: /Short description/ }).fill(`E2E inline upload ${tag}`);

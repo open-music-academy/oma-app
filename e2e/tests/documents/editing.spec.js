@@ -1,7 +1,7 @@
 import { test, expect, authStateOf, getFixture } from '../../support/test.js';
 import { apiClientFor, uniqueSuffix } from '../../support/actors.js';
 import { docEditUrl, docUrl } from '../../support/urls.js';
-import { addTags, formItem } from '../../support/components.js';
+import { addTags, confirmationDialog, formItem } from '../../support/components.js';
 import {
   clickDocumentAction,
   clickSectionAction,
@@ -77,7 +77,7 @@ test.describe('Creating and editing documents', () => {
     await expect(sectionWithText(page, 'Section Alpha')).toHaveCount(2);
 
     await clickSectionAction(page, sectionWithText(page, 'Section Beta'), 'Delete');
-    await page.getByRole('dialog').getByRole('button', { name: 'Yes' }).click();
+    await confirmationDialog(page).getByRole('button', { name: 'Yes' }).click();
     await expect(sectionWithText(page, 'Section Beta')).toHaveCount(0);
 
     await saveDocumentChanges(page);
@@ -139,7 +139,7 @@ test.describe('Creating and editing documents', () => {
     await clickSectionAction(page, sectionWithText(page, 'Keep this text'), 'Edit');
     await page.locator('section.SectionDisplay').getByRole('textbox').first().fill('Discarded text');
     await leaveEditMode(page);
-    await page.getByRole('dialog').getByRole('button', { name: 'OK' }).click();
+    await confirmationDialog(page).getByRole('button', { name: 'OK' }).click();
 
     await expect(page.getByText('Keep this text')).toBeVisible();
     await page.reload();

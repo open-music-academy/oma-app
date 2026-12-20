@@ -2,7 +2,7 @@ import { test, expect, authStateOf, getFixture } from '../../support/test.js';
 import { apiClientFor, uniqueSuffix } from '../../support/actors.js';
 import { categoryUrl, docUrl } from '../../support/urls.js';
 import { createPublicDocument } from '../../support/documents.js';
-import { chooseOption } from '../../support/components.js';
+import { chooseOption, confirmationDialog } from '../../support/components.js';
 
 const { categories, users } = getFixture();
 
@@ -112,7 +112,7 @@ test.describe('Document categories', () => {
     await page.goto(CATEGORIES_TAB_URL);
     await page.getByRole('textbox', { name: 'Filter by name' }).fill(category.name);
     await categoryPanel(page, category.name).getByRole('button', { name: 'Delete' }).click();
-    const dialog = page.getByRole('dialog');
+    const dialog = confirmationDialog(page);
     await expect(dialog.getByText(`Do you really want to delete document category "${category.name}"?`)).toBeVisible();
     await dialog.getByRole('button', { name: 'Yes' }).click();
     await expect(categoryPanel(page, category.name)).toHaveCount(0);
