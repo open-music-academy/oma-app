@@ -220,17 +220,77 @@ function isSameValue(expected, actual) {
   return expected === actual || normalizeColors(expected) === normalizeColors(actual);
 }
 
-function baseValuesOf(view, key) {
-  const element = view.base.elements[key];
-  return element ? { ...view.base.common, ...element.values } : null;
+// Splits a computed list value ("a, b(c, d), e") at its top-level commas
+function splitList(value) {
+  const items = [];
+  let depth = 0;
+  let current = '';
+  for (const character of value) {
+    if (character === '(') {
+      depth += 1;
+    } else if (character === ')') {
+      depth -= 1;
+    }
+    if (character === ',' && depth === 0) {
+      items.push(current.trim());
+      current = '';
+    } else {
+      current += character;
+    }
+  }
+  return [...items, current.trim()];
 }
 
-function stateValueOf(view, state, key, property) {
-  const change = view.states[state]?.[key];
-  if (change?.removed) {
-    return '(element missing)';
+const TRANSITION_LISTS = [
+  'transition-property',
+  'transition-duration',
+  'transition-delay',
+  'transition-timing-function',
+  'transition-behavior'
+];
+
+// Makes values that LESS and Tailwind write differently, but that behave the same, equal: LESS's autoprefixer added
+// prefixed properties (-webkit-transform, -webkit-box-shadow) to transition lists, and 0% and 0px are the same
+// background position. Without an outline style the outline's width does not matter (clean-css, which minified the
+// LESS output, turned outline: none into outline: 0).
+function normalizeValues(values) {
+  const normalized = { ...values };
+  if (values['outline-style'] === 'none') {
+    normalized['outline-width'] = '(no outline)';
   }
-  return change?.values[property] ?? baseValuesOf(view, key)?.[property];
+  const transitioned = splitList(values['transition-property'] ?? '');
+  const kept = transitioned.map(name => !/^-(webkit|moz|ms)-/.test(name));
+  if (kept.includes(false)) {
+    for (const property of TRANSITION_LISTS) {
+      const items = splitList(values[property] ?? '');
+      normalized[property] = items.filter((_, index) => kept[index % kept.length] ?? true).join(', ');
+    }
+  }
+  for (const property of ['background-position', 'background-position-x', 'background-position-y']) {
+    normalized[property] = values[property]?.replace(/(^|[\s,])0%/g, '$10px');
+  }
+  return normalized;
+}
+
+// The values of an element in a state ('base', 'hover', 'focus'): null if the element is not there
+function valuesOf(view, state, key) {
+  const element = view.base.elements[key];
+  if (!element) {
+    return null;
+  }
+  const change = state === 'base' ? null : view.states[state]?.[key];
+  if (change?.removed) {
+    return null;
+  }
+  return normalizeValues({ ...view.base.common, ...element.values, ...change?.values });
+}
+
+function differingProperties(expectedValues, actualValues, candidates) {
+  return [...candidates].filter(
+    property =>
+      !isSameValue(expectedValues[property], actualValues[property])
+      && isCompared(property, expectedValues.display, actualValues.display)
+  );
 }
 
 // The differences at rest; also returns the elements and properties that differ
@@ -239,19 +299,15 @@ function compareBase(expected, actual, hintOf) {
   const differing = new Set();
   const keys = new Set([...Object.keys(expected.base.elements), ...Object.keys(actual.base.elements)]);
   for (const key of keys) {
-    const expectedValues = baseValuesOf(expected, key);
-    const actualValues = baseValuesOf(actual, key);
+    const expectedValues = valuesOf(expected, 'base', key);
+    const actualValues = valuesOf(actual, 'base', key);
     if (expectedValues && actualValues) {
-      for (const property of new Set([...Object.keys(expectedValues), ...Object.keys(actualValues)])) {
-        if (
-          !isSameValue(expectedValues[property], actualValues[property])
-          && isCompared(property, expectedValues.display, actualValues.display)
-        ) {
-          differences.push(
-            `[base] ${key} (${hintOf(key)}) ${property}: ${expectedValues[property]} → ${actualValues[property]}`
-          );
-          differing.add(`${key} ${property}`);
-        }
+      const candidates = new Set([...Object.keys(expectedValues), ...Object.keys(actualValues)]);
+      for (const property of differingProperties(expectedValues, actualValues, candidates)) {
+        differences.push(
+          `[base] ${key} (${hintOf(key)}) ${property}: ${expectedValues[property]} → ${actualValues[property]}`
+        );
+        differing.add(`${key} ${property}`);
       }
     } else {
       differences.push(`[base] ${key} (${hintOf(key)}): ${expectedValues ? 'missing' : 'added'}`);
@@ -266,22 +322,22 @@ function compareState(expected, actual, state, differingBase, hintOf) {
   const differences = [];
   const keys = new Set([...Object.keys(expected.states[state]), ...Object.keys(actual.states[state])]);
   for (const key of [...keys].filter(candidate => !differingBase.has(candidate))) {
-    const expectedChange = expected.states[state][key];
-    const actualChange = actual.states[state][key];
-    if (expectedChange?.removed !== actualChange?.removed) {
+    const expectedValues = valuesOf(expected, state, key);
+    const actualValues = valuesOf(actual, state, key);
+    if (!expectedValues !== !actualValues) {
       differences.push(`[${state}] ${key} (${hintOf(key)}): present in one read only`);
-    } else {
-      const properties = new Set([
-        ...Object.keys(expectedChange?.values ?? {}),
-        ...Object.keys(actualChange?.values ?? {})
+    } else if (expectedValues) {
+      const candidates = new Set([
+        ...Object.keys(expected.states[state][key]?.values ?? {}),
+        ...Object.keys(actual.states[state][key]?.values ?? {})
       ]);
-      for (const property of [...properties].filter(name => !differingBase.has(`${key} ${name}`))) {
-        const expectedValue = stateValueOf(expected, state, key, property);
-        const actualValue = stateValueOf(actual, state, key, property);
-        const displays = [stateValueOf(expected, state, key, 'display'), stateValueOf(actual, state, key, 'display')];
-        if (!isSameValue(expectedValue, actualValue) && isCompared(property, ...displays)) {
-          differences.push(`[${state}] ${key} (${hintOf(key)}) ${property}: ${expectedValue} → ${actualValue}`);
-        }
+      const properties = differingProperties(expectedValues, actualValues, candidates).filter(
+        property => !differingBase.has(`${key} ${property}`)
+      );
+      for (const property of properties) {
+        differences.push(
+          `[${state}] ${key} (${hintOf(key)}) ${property}: ${expectedValues[property]} → ${actualValues[property]}`
+        );
       }
     }
   }
