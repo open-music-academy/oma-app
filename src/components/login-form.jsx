@@ -19,6 +19,7 @@ import { ensureFormValuesAfterHydration, submitForm, useAppForm } from './form.t
 import { samlIdentityProviderClientShape } from '../ui/default-prop-types.js';
 import ExternalAccountProviderDialog from './external-account-provider-dialog.jsx';
 import { noop } from '../utils/noop.ts';
+import { panelClassName } from './utility-classes.ts';
 
 const logger = new Logger(import.meta.url);
 
@@ -141,7 +142,7 @@ export default function LoginForm({
 
   return (
     <div className="LoginForm">
-      <div className={classNames('LoginForm-internalLogin', { 'u-panel': showInPanel })}>
+      <div className={classNames('LoginForm-internalLogin', { [panelClassName]: showInPanel })}>
         <form.AppForm>
           <form.Form layout="vertical" hidden={hasBlockingError}>
             <form.AppField name="email" validators={fixedEmail ? {} : { onSubmit: emailSchema }}>

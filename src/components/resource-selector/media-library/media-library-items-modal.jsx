@@ -18,6 +18,7 @@ import MediaLibraryApiClient from '../../../api-clients/media-library-api-client
 import ResourcePreviewWithMetadata from '../shared/resource-preview-with-metadata.jsx';
 import { mediaLibraryItemShape, mediaTrashItemWithOptionalOriginalItemShape } from '../../../ui/default-prop-types.js';
 import { noop } from '../../../utils/noop.ts';
+import { modalClassName } from '../../utility-classes.ts';
 
 const logger = new Logger(import.meta.url);
 
@@ -234,7 +235,7 @@ function MediaLibaryItemsModal({
         centered
         forceRender
         open={isOpen}
-        className="u-modal"
+        className={modalClassName}
         title={getDialogTitle()}
         footer={getDialogFooter()}
         closable={isDialogClosable}

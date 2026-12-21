@@ -11,6 +11,7 @@ import { PLUGIN_GROUP } from '../domain/constants.js';
 import PluginRegistry from '../plugins/plugin-registry.js';
 import PasteFromClipboardIcon from './icons/general/paste-from-clipboard-icon.jsx';
 import { noop } from '../utils/noop.ts';
+import { modalBodyClassName } from './utility-classes.ts';
 
 function isPluginInGroup(plugin, groupKey) {
   const pluginGroups = plugin.info?.getGroups?.() || [PLUGIN_GROUP.other];
@@ -105,7 +106,7 @@ function PluginSelectorDialog({ isOpen = false, onSelect = noop, onCancel = noop
       onCancel={onCancel}
       className="PluginSelectorDialog w-[560px]! max-w-[90vw]!"
     >
-      <div className="u-modal-body">
+      <div className={modalBodyClassName}>
         <Collapse accordion items={collapseItems} activeKey={activeGroupKey} onChange={handleCollapseChange} />
       </div>
     </Modal>

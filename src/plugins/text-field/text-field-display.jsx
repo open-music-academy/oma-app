@@ -6,6 +6,7 @@ import Markdown from '../../components/markdown.jsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import NeverScrollingTextArea from '../../components/never-scrolling-text-area.jsx';
 import { Form, FormItem } from '../../components/form.tsx';
+import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 export default function TextFieldDisplay({ content, input, canModifyInput, onInputChanged }) {
   const { mode, label, maxLength, width } = content;
@@ -29,7 +30,7 @@ export default function TextFieldDisplay({ content, input, canModifyInput, onInp
   }
 
   return (
-    <div className={`u-horizontally-centered u-width-${width}`}>
+    <div className={`mx-auto my-0 ${contentWidthClassName(width)}`}>
       <Form layout="vertical">
         <FormItem label={label ? <Markdown inline>{label}</Markdown> : null}>
           <InputComponent
@@ -37,7 +38,7 @@ export default function TextFieldDisplay({ content, input, canModifyInput, onInp
             maxLength={maxLength || null}
             disabled={!canModifyInput}
             onChange={handleCurrentValueChange}
-            className={classNames({ 'u-readonly-input': !canModifyInput })}
+            className={classNames({ 'text-foreground-secondary! *:text-foreground-secondary!': !canModifyInput })}
           />
         </FormItem>
       </Form>

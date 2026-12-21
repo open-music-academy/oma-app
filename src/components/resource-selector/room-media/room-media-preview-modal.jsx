@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useIsMounted } from '../../../ui/hooks.js';
 import { roomMediaItemShape } from '../../../ui/default-prop-types.js';
 import ResourcePreviewWithMetadata from '../shared/resource-preview-with-metadata.jsx';
+import { modalClassName } from '../../utility-classes.ts';
 
 function RoomMediaPreviewModal({ isOpen = false, file = null, onClose }) {
   const { t } = useTranslation();
@@ -18,7 +19,7 @@ function RoomMediaPreviewModal({ isOpen = false, file = null, onClose }) {
         open={isOpen}
         footer={null}
         closable={false}
-        className="u-modal"
+        className={modalClassName}
         maskClosable={false}
         title={t('common:preview')}
         onCancel={onClose}

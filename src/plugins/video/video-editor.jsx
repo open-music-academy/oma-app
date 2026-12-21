@@ -12,6 +12,7 @@ import MediaRangeSelector from '../../components/media-player/media-range-select
 import { MEDIA_ASPECT_RATIO, SOURCE_TYPE } from '../../domain/constants.js';
 import MediaRangeReadonlyInput from '../../components/media-player/media-range-readonly-input.jsx';
 import { Form, FormItem } from '../../components/form.tsx';
+import { inputAndButtonClassName } from '../../components/utility-classes.ts';
 
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
@@ -61,7 +62,7 @@ function VideoEditor({ content, onContentChanged }) {
           <UrlInput value={sourceUrl} onChange={handleSourceUrlChange} />
         </FormItem>
         <FormItem label={t('common:playbackRange')} columns="editor">
-          <div className="u-input-and-button">
+          <div className={inputAndButtonClassName}>
             <MediaRangeReadonlyInput sourceUrl={sourceUrl} playbackRange={playbackRange} />
             <MediaRangeSelector sourceUrl={sourceUrl} range={playbackRange} onRangeChange={handlePlaybackRangeChange} />
           </div>

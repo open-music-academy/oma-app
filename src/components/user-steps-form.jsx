@@ -18,6 +18,7 @@ import { Button } from './ui/button.tsx';
 import { memoAndTransformProps } from '../ui/react-helper.jsx';
 import { SpinIcon, MoodSmileIcon, ClipboardTextIcon, UserIcon } from './icons/icons.tsx';
 import { noop } from '../utils/noop.ts';
+import { panelClassName } from './utility-classes.ts';
 
 const logger = new Logger(import.meta.url);
 
@@ -245,7 +246,7 @@ function UserStepsForm({
   };
 
   return (
-    <div className="UserStepsForm u-panel">
+    <div className={`UserStepsForm ${panelClassName}`}>
       <div className="mb-[30px] text-center">{title}</div>
       {renderSteps()}
       {currentStepKey === STEP.enterData && renderEnterDataForm()}

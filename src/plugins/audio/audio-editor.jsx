@@ -9,6 +9,7 @@ import MediaVolumeSlider from '../../components/media-player/media-volume-slider
 import MediaRangeSelector from '../../components/media-player/media-range-selector.jsx';
 import MediaRangeReadonlyInput from '../../components/media-player/media-range-readonly-input.jsx';
 import { Form, FormItem } from '../../components/form.tsx';
+import { inputAndButtonClassName } from '../../components/utility-classes.ts';
 
 function AudioEditor({ content, onContentChanged }) {
   const { t } = useTranslation('audio');
@@ -46,7 +47,7 @@ function AudioEditor({ content, onContentChanged }) {
           <UrlInput value={sourceUrl} onChange={handleSourceUrlChange} />
         </FormItem>
         <FormItem label={t('common:playbackRange')} columns="editor">
-          <div className="u-input-and-button">
+          <div className={inputAndButtonClassName}>
             <MediaRangeReadonlyInput sourceUrl={sourceUrl} playbackRange={playbackRange} />
             <MediaRangeSelector sourceUrl={sourceUrl} range={playbackRange} onRangeChange={handlePlaybackRangeChange} />
           </div>

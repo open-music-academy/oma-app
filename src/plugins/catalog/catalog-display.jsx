@@ -9,6 +9,7 @@ import { getAccessibleUrl } from '../../utils/source-utils.js';
 import { useService } from '../../components/container-context.js';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import { TILES_HOVER_EFFECT, LINK_SOURCE_TYPE, DISPLAY_MODE } from './constants.js';
+import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 const getItemLinkUrl = ({ item, cdnRootUrl }) => {
   const link = item.link || {};
@@ -51,9 +52,9 @@ function CatalogDisplay({ content }) {
     const itemClasses = classNames({
       'CatalogDisplay-imageTile overflow-x-hidden text-center': true,
       'CatalogDisplay-imageTile--noLink cursor-not-allowed': !itemLinkUrl,
-      'u-img-color-flip': imageTilesConfig.hoverEffect === TILES_HOVER_EFFECT.colorizeZoom && itemLinkUrl,
-      'u-img-color-flip-hover-disabled':
-        imageTilesConfig.hoverEffect === TILES_HOVER_EFFECT.colorizeZoom && !itemLinkUrl
+      '[filter:grayscale(100%)] [transition:all_0.2s_ease-in-out] hovered:[filter:grayscale(0%)] hovered:[transform:scale(1.05)]':
+        imageTilesConfig.hoverEffect === TILES_HOVER_EFFECT.colorizeZoom && itemLinkUrl,
+      '[filter:grayscale(100%)]': imageTilesConfig.hoverEffect === TILES_HOVER_EFFECT.colorizeZoom && !itemLinkUrl
     });
 
     const itemImage = <img className="CatalogDisplay-imageTileImage max-w-full" src={itemImageUrl} />;
@@ -112,7 +113,7 @@ function CatalogDisplay({ content }) {
 
   return (
     <div className="CatalogDisplay">
-      <div className={`CatalogDisplay-container mx-auto my-0 u-width-${width}`}>
+      <div className={`CatalogDisplay-container mx-auto my-0 ${contentWidthClassName(width)}`}>
         {!!title && (
           <Collapsible width={width} isCollapsible isCollapsed={false} title={<Markdown inline>{title}</Markdown>}>
             {renderItems()}

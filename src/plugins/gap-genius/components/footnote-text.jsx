@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 import React, { useMemo } from 'react';
 import GapGeniusUtils from '../gap-genius-utils.js';
 import Markdown from '../../../components/markdown.jsx';
+import { contentWidthClassName } from '../../../components/utility-classes.ts';
 
 function FootnoteText({ content = null }) {
   const { width, text, footnotes } = content;
@@ -34,7 +35,7 @@ function FootnoteText({ content = null }) {
 
   const area = (
     <React.Fragment>
-      <Markdown renderAnchors className={`u-horizontally-centered u-width-${content.width}`}>
+      <Markdown renderAnchors className={`mx-auto my-0 ${contentWidthClassName(content.width)}`}>
         {createFootnotesText()}
       </Markdown>
       <div style={{ width: `${width}%` }} className="footnote-line">
@@ -42,7 +43,7 @@ function FootnoteText({ content = null }) {
       </div>
       <div className="footnote-content">
         {replacements.map(obj => (
-          <Markdown key={obj.index} renderAnchors className={`u-horizontally-centered u-width-${content.width}`}>
+          <Markdown key={obj.index} renderAnchors className={`mx-auto my-0 ${contentWidthClassName(content.width)}`}>
             {`(${obj.index + 1}) ${obj.list.length === 0 ? '' : obj.list[0]}`}
           </Markdown>
         ))}

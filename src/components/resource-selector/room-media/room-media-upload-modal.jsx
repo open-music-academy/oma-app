@@ -5,6 +5,7 @@ import { useIsMounted } from '../../../ui/hooks.js';
 import FileEditorScreen from '../shared/file-editor-screen.jsx';
 import RoomMediaUploadScreen from './room-media-upload-screen.jsx';
 import { browserFileType } from '../../../ui/default-prop-types.js';
+import { modalClassName } from '../../utility-classes.ts';
 
 function RoomMediaUploadModal({ isOpen, files, onOk, onCancel }) {
   const isMounted = useIsMounted();
@@ -45,7 +46,7 @@ function RoomMediaUploadModal({ isOpen, files, onOk, onCancel }) {
         open={isOpen}
         footer={null}
         closable={false}
-        className="u-modal"
+        className={modalClassName}
         maskClosable={false}
         onCancel={onCancel}
       >

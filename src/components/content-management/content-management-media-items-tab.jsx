@@ -49,6 +49,7 @@ import {
 import MediaLibaryItemsModal, {
   MEDIA_LIBRARY_ITEMS_MODAL_MODE
 } from '../resource-selector/media-library/media-library-items-modal.jsx';
+import { tableWithPaginationClassName } from '../utility-classes.ts';
 
 const logger = new Logger(import.meta.url);
 
@@ -702,7 +703,7 @@ function ContentManagementMediaItemsTab({ tab }) {
         loading={isFetchingItems}
         data={displayedItems}
         pagination={{ page: paging.values.page, pageSize: paging.values.pageSize, onChange: handlePageChange }}
-        className="ContentManagementMediaItemsTab-table u-table-with-pagination"
+        className={`ContentManagementMediaItemsTab-table ${tableWithPaginationClassName}`}
       />
       <MediaLibaryItemsModal
         {...mediaLibraryItemsModalState}

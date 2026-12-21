@@ -12,6 +12,7 @@ import { useService } from '../container-context.js';
 import { maxDocumentCategoryNameLength } from '../../domain/validation-constants.js';
 import { SAVE_DOCUMENT_CATEGORY_RESULT, SOURCE_TYPE } from '../../domain/constants.js';
 import DocumentCategoryApiClient from '../../api-clients/document-category-api-client.js';
+import { inputCountClassName, modalClassName, modalBodyClassName } from '../utility-classes.ts';
 
 function DocumentCategoryMetadataModal({ isOpen, isEditing, initialDocumentCategory, onSave, onClose }) {
   const isMounted = useIsMounted();
@@ -86,7 +87,7 @@ function DocumentCategoryMetadataModal({ isOpen, isEditing, initialDocumentCateg
   };
 
   const renderModalFormNameInputCount = ({ count, maxLength }) => {
-    return <div className="u-input-count">{`${count} / ${maxLength}`}</div>;
+    return <div className={inputCountClassName}>{`${count} / ${maxLength}`}</div>;
   };
 
   return (
@@ -95,7 +96,7 @@ function DocumentCategoryMetadataModal({ isOpen, isEditing, initialDocumentCateg
         width="80%"
         forceRender
         open={isOpen}
-        className="u-modal"
+        className={modalClassName}
         maskClosable={false}
         okText={isEditing ? t('common:save') : t('common:create')}
         cancelText={t('common:cancel')}
@@ -104,7 +105,7 @@ function DocumentCategoryMetadataModal({ isOpen, isEditing, initialDocumentCateg
         onCancel={handleCancel}
       >
         <form.AppForm>
-          <form.Form layout="vertical" className="u-modal-body">
+          <form.Form layout="vertical" className={modalBodyClassName}>
             <form.AppField name="name" validators={{ onChange: nameSchema }}>
               {field => (
                 <field.FormItem label={t('common:name')} required>

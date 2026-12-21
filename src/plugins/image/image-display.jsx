@@ -9,6 +9,7 @@ import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { ReactCompareSlider, styleFitContainer } from 'react-compare-slider';
 import EmptyState, { EMPTY_STATE_STATUS } from '../../components/empty-state.jsx';
 import { EFFECT_TYPE, HOVER_OR_REVEAL_ACTION, ORIENTATION } from './constants.js';
+import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 function ImageDisplay({ content }) {
   const mainImageRef = useRef();
@@ -102,7 +103,7 @@ function ImageDisplay({ content }) {
       ref={hoverEffectCanvasRef}
       className={classNames(
         'ImageDisplay-hoverEffectImage',
-        `u-width-${width}`,
+        contentWidthClassName(width),
         'absolute inset-0 mx-auto my-0 max-w-full',
         shouldApplyHoverEffect ? 'block' : 'hidden'
       )}
@@ -118,7 +119,7 @@ function ImageDisplay({ content }) {
       <ReactCompareSlider
         position={revealEffect.startPosition}
         portrait={revealEffect.orientation === ORIENTATION.vertical}
-        className={`ImageDisplay-mainImage u-width-${width} mx-auto my-0 block max-w-full`}
+        className={`ImageDisplay-mainImage ${contentWidthClassName(width)} mx-auto my-0 block max-w-full`}
         clip={revealEffect.revealAction === HOVER_OR_REVEAL_ACTION.overlay ? 'itemOne' : 'both'}
         itemOne={!!isMainImageLoaded && <img src={effectImageUrl} style={styleFitContainer()} />}
         itemTwo={<img src={imageUrl} ref={mainImageRef} style={styleFitContainer()} />}
@@ -129,7 +130,7 @@ function ImageDisplay({ content }) {
   const renderClipEffect = () => (
     <Fragment>
       <canvas
-        className={`ImageDisplay-mainImage u-width-${width} mx-auto my-0 block max-w-full`}
+        className={`ImageDisplay-mainImage ${contentWidthClassName(width)} mx-auto my-0 block max-w-full`}
         ref={clipEffectCanvasRef}
       />
       <img className="ImageDisplay-clipEffectImage hidden" src={src} ref={mainImageRef} />
@@ -137,10 +138,15 @@ function ImageDisplay({ content }) {
   );
 
   const isMainImageHidden = shouldApplyHoverEffect && hoverEffect.hoverAction === HOVER_OR_REVEAL_ACTION.switch;
-  const mainImageClasses = classNames('ImageDisplay-mainImage', `u-width-${width}`, 'mx-auto my-0 block max-w-full', {
-    'ImageDisplay-mainImage--hoverEffect': shouldApplyHoverEffect,
-    'ImageDisplay-mainImage--hoverEffectHidden invisible': isMainImageHidden
-  });
+  const mainImageClasses = classNames(
+    'ImageDisplay-mainImage',
+    contentWidthClassName(width),
+    'mx-auto my-0 block max-w-full',
+    {
+      'ImageDisplay-mainImage--hoverEffect': shouldApplyHoverEffect,
+      'ImageDisplay-mainImage--hoverEffectHidden invisible': isMainImageHidden
+    }
+  );
 
   const showMainImageCopyright = !shouldApplyHoverEffect;
   const showHoverEffectImageCopyright =
@@ -171,17 +177,17 @@ function ImageDisplay({ content }) {
       {effectType === EFFECT_TYPE.reveal && renderRevealEffect()}
       {effectType === EFFECT_TYPE.clip && renderClipEffect()}
       {!!showMainImageCopyright && (
-        <div className={`u-horizontally-centered u-width-${width}`}>
+        <div className={`mx-auto my-0 ${contentWidthClassName(width)}`}>
           <CopyrightNotice value={copyrightNotice} />
         </div>
       )}
       {!!showHoverEffectImageCopyright && (
-        <div className={`u-horizontally-centered u-width-${width}`}>
+        <div className={`mx-auto my-0 ${contentWidthClassName(width)}`}>
           <CopyrightNotice value={hoverEffect.copyrightNotice} />
         </div>
       )}
       {!!showRevealEffectImageCopyright && (
-        <div className={`u-horizontally-centered u-width-${width}`}>
+        <div className={`mx-auto my-0 ${contentWidthClassName(width)}`}>
           <CopyrightNotice value={revealEffect.copyrightNotice} />
         </div>
       )}

@@ -22,6 +22,7 @@ import {
   createDocumentRevisionComparison,
   SECTION_CHANGE_TYPE
 } from '../../utils/document-revision-comparison-utils.js';
+import { actionButtonClassName, pageTitleClassName } from '../utility-classes.ts';
 
 const { Option } = Select;
 
@@ -146,7 +147,7 @@ function Comparison({ initialState }) {
 
   const renderPanelToolbarAction = action => (
     <Tooltip key={action.key} title={action.tooltip} placement="topRight">
-      <Button variant="ghost" size="icon-sm" className="u-action-button" onClick={action.handleAction}>
+      <Button variant="ghost" size="icon-sm" className={actionButtonClassName} onClick={action.handleAction}>
         {action.icon}
       </Button>
     </Tooltip>
@@ -324,7 +325,7 @@ function Comparison({ initialState }) {
   return (
     <PageTemplate>
       <div className="ComparisonPage">
-        <h1 className="u-page-title">{t('pageNames:comparison')}</h1>
+        <h1 className={pageTitleClassName}>{t('pageNames:comparison')}</h1>
         <div className="ComparisonPage-versionSelectors mx-0 mt-[60px] mb-[40px] grid grid-flow-col gap-5">
           <Select value={oldRevisionId} onChange={setOldRevisionId} optionLabelProp="title">
             {versionedRevisions.map(revision => (

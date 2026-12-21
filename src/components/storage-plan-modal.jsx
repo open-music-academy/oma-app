@@ -8,6 +8,7 @@ import { submitForm, useAppForm } from './form.tsx';
 import { useIsMounted } from '../ui/hooks.js';
 import { useTranslation } from 'react-i18next';
 import { storagePlanShape } from '../ui/default-prop-types.js';
+import { modalBodyClassName, modalClassName } from './utility-classes.ts';
 
 const DEFAULT_STORAGE_PLAN_MODAL_STORAGE_PLAN_NAMES_IN_USE = [];
 
@@ -61,7 +62,7 @@ function StoragePlanModal({
     !!isMounted.current && (
       <Modal
         title={storagePlan?._id ? t('editStoragePlan') : t('newStoragePlan')}
-        className="u-modal"
+        className={modalClassName}
         open={isOpen}
         onOk={handleOk}
         onCancel={onCancel}
@@ -70,7 +71,7 @@ function StoragePlanModal({
         forceRender
       >
         <form.AppForm>
-          <form.Form layout="vertical" className="u-modal-body">
+          <form.Form layout="vertical" className={modalBodyClassName}>
             <form.AppField name="name" validators={{ onChange: nameSchema }}>
               {field => (
                 <field.FormItem label={t('common:name')} required>

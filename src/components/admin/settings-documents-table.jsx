@@ -52,7 +52,7 @@ function SettingsDocumentsTable({ settingsDocuments, onChange }) {
   };
 
   const renderRank = index => (
-    <span className="u-small-button-group">
+    <span className="grid grid-flow-col gap-[3px]">
       <Button variant="outline" size="icon-sm" disabled={index === 0} onClick={() => handleMoveClick(index, -1)}>
         <MoveUpIcon />
       </Button>

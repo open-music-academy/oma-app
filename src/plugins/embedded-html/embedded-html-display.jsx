@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
+import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 const RESIZE_SCRIPT = [
   '<script>',
@@ -64,7 +65,7 @@ export default function EmbeddedHtmlDisplay({ content }) {
 
   return (
     <div className="EP_Musikisum_EmbeddedHtml_Display">
-      <div className={`u-horizontally-centered u-width-${width}`}>
+      <div className={`mx-auto my-0 ${contentWidthClassName(width)}`}>
         <iframe
           ref={iframeRef}
           className="block w-full [border:none]"

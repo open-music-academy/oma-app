@@ -11,6 +11,7 @@ import MediaPlayer from '../../components/media-player/media-player.jsx';
 import { MEDIA_SCREEN_MODE, MULTITRACK_PLAYER_TYPE } from '../../domain/constants.js';
 import DefaultMultitrackMediaPlayer from '../../components/media-player/default-multitrack-media-player.jsx';
 import PreciseMultitrackMediaPlayer from '../../components/media-player/precise-multitrack-media-player.jsx';
+import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 function CombinedMultitrackMediaDisplay({ content }) {
   const isMounted = useIsMounted();
@@ -55,7 +56,7 @@ function CombinedMultitrackMediaDisplay({ content }) {
 
   return (
     <div className="CombinedMultitrackMediaDisplay">
-      <div className={`CombinedMultitrackMediaDisplay-content mx-auto my-0 u-width-${width || 100}`}>
+      <div className={`CombinedMultitrackMediaDisplay-content mx-auto my-0 ${contentWidthClassName(width || 100)}`}>
         {!!canRenderMediaPlayers && !!isMounted && (
           <Fragment>
             <div className={player1Classes}>

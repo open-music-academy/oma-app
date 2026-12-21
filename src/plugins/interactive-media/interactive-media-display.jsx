@@ -21,6 +21,7 @@ import {
   CheckMarkIcon,
   XIcon
 } from '../../components/icons/icons.tsx';
+import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 const RadioGroup = Radio.Group;
 
@@ -217,7 +218,7 @@ function InteractiveMediaDisplay({ content }) {
 
   return (
     <div className="InteractiveMediaDisplay">
-      <div className={`InteractiveMediaDisplay-content u-width-${width || 100} relative mx-auto my-0`}>
+      <div className={`InteractiveMediaDisplay-content ${contentWidthClassName(width || 100)} relative mx-auto my-0`}>
         {!!canRenderMediaPlayer && (
           <Fragment>
             <MediaPlayer

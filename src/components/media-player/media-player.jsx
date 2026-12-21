@@ -21,6 +21,7 @@ import {
   SOURCE_TYPE
 } from '../../domain/constants.js';
 import { noop } from '../../utils/noop.ts';
+import { contentWidthClassName } from '../utility-classes.ts';
 
 const getCurrentPositionInfo = (parts, durationInMilliseconds, playedMilliseconds) => {
   const info = { currentPartIndex: -1, isPartEndReached: false };
@@ -286,7 +287,7 @@ function MediaPlayer({
 
   const playerClasses = classNames(
     'MediaPlayer-player',
-    `u-width-${screenWidth}`,
+    contentWidthClassName(screenWidth),
     { 'MediaPlayer-player--noScreen': noScreen },
     { 'MediaPlayer-player--hidden': noScreen && !!renderControls && !!renderProgressBar },
     { 'MediaPlayer-player--sixteenToNine': aspectRatio === MEDIA_ASPECT_RATIO.sixteenToNine },

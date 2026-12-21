@@ -69,7 +69,7 @@ const markdownBlockWithAnchors = new MarkdownIt()
     permalink: markdownItAnchor.permalink.linkInsideHeader({
       space: '',
       symbol: '',
-      class: 'u-hidden',
+      class: 'invisible',
       placement: 'before'
     })
   })

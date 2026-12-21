@@ -3,6 +3,7 @@ import classNames from 'classnames';
 import Markdown from '../../components/markdown.jsx';
 import { COLOR_INTENSITY, TITLE_POSITION } from './constants.js';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
+import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 function SeparatorDisplay({ content }) {
   const { title, titlePosition, colorIntensity, width } = content;
@@ -13,7 +14,7 @@ function SeparatorDisplay({ content }) {
   const separatorClasses = classNames(
     'SeparatorDisplay',
     'mx-auto my-0 grid items-center',
-    `u-width-${width}`,
+    contentWidthClassName(width),
     { 'SeparatorDisplay--noTitle grid-cols-[1fr_1fr]': !title },
     { 'SeparatorDisplay--titleLeft grid-cols-[50px_auto_1fr]': isTitleLeft },
     { 'SeparatorDisplay--titleRight grid-cols-[1fr_auto_50px]': isTitleRight },

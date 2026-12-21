@@ -7,6 +7,7 @@ import React, { useEffect, useState } from 'react';
 import { useSessionAwareApiClient } from '../ui/api-helper.js';
 import DocumentApiClient from '../api-clients/document-api-client.js';
 import { noop } from '../utils/noop.ts';
+import { inputAndButtonClassName } from './utility-classes.ts';
 
 const { Option } = Select;
 
@@ -89,7 +90,7 @@ function DocumentSelector({
   };
 
   return (
-    <div className="u-input-and-button">
+    <div className={inputAndButtonClassName}>
       <Select
         showSearch
         className=""

@@ -29,7 +29,7 @@ function MediaLibraryEditScreen({ file, onBackClick = noop, onCancelClick = noop
   return (
     <div className="u-resource-selector-screen">
       <h3 className="u-resource-selector-screen-headline">{t('editHeadline')}</h3>
-      <div className="u-overflow-auto">
+      <div className="overflow-auto">
         <div className="u-resource-selector-screen-content-rows">
           <div className="u-resource-selector-screen-file-name">{renderFileName()}</div>
           <div className="u-resource-selector-screen-content-split">

@@ -10,6 +10,7 @@ import ClientConfig from '../bootstrap/client-config.js';
 import React, { useEffect, useState, useMemo } from 'react';
 import CookieAlertIcon from './icons/general/cookie-alert-icon.jsx';
 import { getCookie, setLongLastingCookie } from '../common/cookie.js';
+import { modalClassName, modalBodyClassName } from './utility-classes.ts';
 
 const generateCookieHash = consentTextInAllLanguages => {
   return consentTextInAllLanguages ? md5(JSON.stringify(consentTextInAllLanguages)) : '';
@@ -42,7 +43,7 @@ export default function ConsentDialog() {
       centered
       open={isOpen}
       closable={false}
-      className="u-modal"
+      className={modalClassName}
       title={
         <div>
           <CookieAlertIcon />
@@ -51,7 +52,7 @@ export default function ConsentDialog() {
       }
       footer={<Button onClick={handleAcceptClick}>{t('acceptButton')}</Button>}
     >
-      <div className="u-modal-body">
+      <div className={modalBodyClassName}>
         <Markdown>{settings.consentText?.[uiLanguage] || ''}</Markdown>
       </div>
     </Modal>

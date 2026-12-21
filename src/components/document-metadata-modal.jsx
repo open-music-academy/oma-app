@@ -55,6 +55,7 @@ import {
   getDialogTitle,
   getValidationState
 } from './document-metadata-modal-utils.js';
+import { modalClassName, modalBodyClassName } from './utility-classes.ts';
 
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
@@ -439,7 +440,7 @@ function DocumentMetadataModal({
   return (
     <Modal
       title={getDialogTitle(mode, t)}
-      className="u-modal"
+      className={modalClassName}
       open={isOpen}
       maskClosable={false}
       onCancel={handleModalCancelClick}
@@ -485,7 +486,7 @@ function DocumentMetadataModal({
           )}
         </div>
       )}
-      <Form layout="vertical" onSubmit={handleFinish} className="u-modal-body">
+      <Form layout="vertical" onSubmit={handleFinish} className={modalBodyClassName}>
         <div className={classNames({ hidden: !!showExtendedSaveScreen })}>
           {!!canSelectCloningStrategy && (
             <FormItem label={t('cloningStrategy')}>
@@ -557,7 +558,7 @@ function DocumentMetadataModal({
             <FormItem>
               <Checkbox checked={generateSequence} onChange={handleGenerateSequenceChange}>
                 <Info tooltip={t('sequenceInfo')} iconAfterContent>
-                  <span className="u-label">{t('generateSequence')}</span>
+                  <span className="text-foreground">{t('generateSequence')}</span>
                 </Info>
               </Checkbox>
             </FormItem>
@@ -626,7 +627,7 @@ function DocumentMetadataModal({
                             }
                           >
                             <Info tooltip={t('protectedInfo')} iconAfterContent>
-                              <span className="u-label">{t('common:protected')}</span>
+                              <span className="text-foreground">{t('common:protected')}</span>
                             </Info>
                           </Checkbox>
                         </FormItem>
@@ -636,7 +637,7 @@ function DocumentMetadataModal({
                           <FormItem>
                             <Checkbox checked={publicContext.archived} onChange={handleArchivedChange}>
                               <Info tooltip={t('archivedInfo')} iconAfterContent>
-                                <span className="u-label">{t('common:archived')}</span>
+                                <span className="text-foreground">{t('common:archived')}</span>
                               </Info>
                             </Checkbox>
                           </FormItem>
@@ -657,7 +658,7 @@ function DocumentMetadataModal({
                           <FormItem>
                             <Checkbox checked={publicContext.verified} onChange={handleVerifiedChange}>
                               <Info tooltip={t('verifiedInfo')} iconAfterContent>
-                                <span className="u-label">{t('verified')}</span>
+                                <span className="text-foreground">{t('verified')}</span>
                               </Info>
                             </Checkbox>
                           </FormItem>
@@ -685,7 +686,7 @@ function DocumentMetadataModal({
                   <Checkbox checked={roomContext.draft} onChange={handleDraftChange}>
                     <Info tooltip={t('draftInfo')} iconAfterContent>
                       {' '}
-                      <span className="u-label">{t('draft')}</span>
+                      <span className="text-foreground">{t('draft')}</span>
                     </Info>
                   </Checkbox>
                 </FormItem>
@@ -693,7 +694,7 @@ function DocumentMetadataModal({
               <FormItem>
                 <Checkbox checked={roomContext.inputSubmittingDisabled} onChange={handleInputSubmittingDisabledChange}>
                   <Info tooltip={t('inputSubmittingDisabledInfo')} iconAfterContent>
-                    <span className="u-label">{t('inputSubmittingDisabled')}</span>
+                    <span className="text-foreground">{t('inputSubmittingDisabled')}</span>
                   </Info>
                 </Checkbox>
               </FormItem>

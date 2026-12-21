@@ -21,6 +21,7 @@ import MediaRangeSelector from '../../components/media-player/media-range-select
 import MediaRangeReadonlyInput from '../../components/media-player/media-range-readonly-input.jsx';
 import { swapItemsAt, removeItemAt, ensureIsExcluded, moveItem } from '../../utils/array-utils.js';
 import { Form, FormItem } from '../../components/form.tsx';
+import { inputAndButtonClassName } from '../../components/utility-classes.ts';
 
 function isExternalUrl(url) {
   return !!url && !url.startsWith('cdn:') && !url.startsWith('https://cdn.');
@@ -373,7 +374,7 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
 
         {['audio', 'video'].includes(elem.cardType) && !!elem.sourceUrl && (
           <FormItem label={t('common:playbackRange')} columns="editor">
-            <div className="u-input-and-button">
+            <div className={inputAndButtonClassName}>
               <MediaRangeReadonlyInput sourceUrl={elem.sourceUrl} playbackRange={elem.playbackRange || [0, 1]} />
               <MediaRangeSelector
                 sourceUrl={elem.sourceUrl}

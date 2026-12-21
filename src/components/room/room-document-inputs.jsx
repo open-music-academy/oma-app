@@ -19,6 +19,7 @@ import { confirmDocumentInputDelete } from '../confirmation-dialogs.jsx';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import DocumentInputApiClient from '../../api-clients/document-input-api-client.js';
 import { useRoomMediaContext, useSetRoomMediaContext } from '../room-media-context.jsx';
+import { dangerActionButtonClassName } from '../utility-classes.ts';
 
 const logger = new Logger(import.meta.url);
 
@@ -135,7 +136,7 @@ export default function RoomDocumentInputs({ roomId }) {
             <Button
               variant="ghost"
               size="icon-sm"
-              className="u-action-button u-danger-action-button"
+              className={dangerActionButtonClassName}
               onClick={() => handleDocumentInputDeleteClick(documentInput)}
             >
               <DeleteIcon />

@@ -7,6 +7,7 @@ import { MULTITRACK_PLAYER_TYPE } from '../../domain/constants.js';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import DefaultMultitrackMediaPlayer from '../../components/media-player/default-multitrack-media-player.jsx';
 import PreciseMultitrackMediaPlayer from '../../components/media-player/precise-multitrack-media-player.jsx';
+import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 function MultitrackMediaDisplay({ content }) {
   const clientConfig = useService(ClientConfig);
@@ -30,7 +31,7 @@ function MultitrackMediaDisplay({ content }) {
 
   return (
     <div className="MultitrackMediaDisplay">
-      <div className={`MultitrackMediaDisplay-content u-width-${width || 100} mx-auto my-0`}>
+      <div className={`MultitrackMediaDisplay-content ${contentWidthClassName(width || 100)} mx-auto my-0`}>
         {!!canRenderMediaPlayer && (
           <Fragment>
             {multitrackPlayerType === MULTITRACK_PLAYER_TYPE.default && (

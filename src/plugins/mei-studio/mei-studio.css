@@ -1,5 +1,5 @@
-/* MeiStudio: the rules that are not Tailwind classes (Phase 5b). The copyright notice's margin must win over
-   u-horizontally-centered; the columns and rows get their class names from a prefix (MeiStudioVoiceTools), so the
+/* MeiStudio: the rules that are not Tailwind classes (Phase 5b). The copyright notice's margin-top must win over
+   the element's classes; the columns and rows get their class names from a prefix (MeiStudioVoiceTools), so the
    practice controls and the editor share them here; the slider rules reach into the StepSlider's marks */
 .EP_Musikisum_MeiStudio_Display-copyrightNotice {
   margin-top: var(--oma-page-padding);

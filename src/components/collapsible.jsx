@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { ChevronRightIcon } from './icons/icons.tsx';
 import React, { Fragment, useState } from 'react';
+import { contentWidthClassName } from './utility-classes.ts';
 
 export const COLLAPSIBLE_COLOR = {
   green: 'green',
@@ -73,7 +74,7 @@ export default function Collapsible({
   );
 
   return (
-    <div className={`Collapsible u-width-${width} mx-auto my-0`}>
+    <div className={`Collapsible ${contentWidthClassName(width)} mx-auto my-0`}>
       {!isCollapsible && !title && renderContent({ standalone: true })}
 
       {!isCollapsible && !!title && (

@@ -227,7 +227,7 @@ export function confirmSectionHardDelete(t, onOk, onCancel = () => {}) {
       <div>
         {t('confirmationDialogs:deleteSectionConfirmation')}
         <br />
-        <b className="u-danger">{t('confirmationDialogs:thisActionIsIrreversible')}</b>
+        <b className="text-destructive">{t('confirmationDialogs:thisActionIsIrreversible')}</b>
         <br />
         <br />
         <span>{t('confirmationDialogs:pleaseSpecifyAReason')}:</span>

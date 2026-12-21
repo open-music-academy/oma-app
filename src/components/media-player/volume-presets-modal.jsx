@@ -10,6 +10,7 @@ import React, { useEffect, useState } from 'react';
 import MoveUpIcon from '../icons/general/move-up-icon.jsx';
 import MoveDownIcon from '../icons/general/move-down-icon.jsx';
 import { removeItemAt, swapItemsAt } from '../../utils/array-utils.js';
+import { modalClassName, modalBodyClassName } from '../utility-classes.ts';
 
 function VolumePresetsModal({ volumePresets, isOpen, onOk, onClose }) {
   const { t } = useTranslation('volumePresetsModal');
@@ -98,7 +99,7 @@ function VolumePresetsModal({ volumePresets, isOpen, onOk, onClose }) {
     <Modal
       title={t('modalTitle')}
       open={isOpen}
-      className="u-modal"
+      className={modalClassName}
       onCancel={handleCancel}
       footer={[
         <Button variant="outline" key="cancel" onClick={handleCancel}>
@@ -109,7 +110,7 @@ function VolumePresetsModal({ volumePresets, isOpen, onOk, onClose }) {
         </Button>
       ]}
     >
-      <div className="u-modal-body">
+      <div className={modalBodyClassName}>
         {managedVolumePresets.map(renderVolumePreset)}
         <Button onClick={handleAddClick} size="icon" className="rounded-full">
           <PlusIcon aria-label="plus" />

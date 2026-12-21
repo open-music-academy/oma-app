@@ -14,6 +14,7 @@ import { useSessionAwareApiClient } from '../ui/api-helper.js';
 import { documentRatingShape } from '../ui/default-prop-types.js';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import DocumentRatingApiClient from '../api-clients/document-rating-api-client.js';
+import { modalBodyClassName, modalClassName } from './utility-classes.ts';
 
 const logger = new Logger(import.meta.url);
 
@@ -71,8 +72,8 @@ function RatingDialog({ documentRating, isOpen, onDocumentRatingChange, onClose 
   };
 
   return (
-    <Modal open={isOpen} footer={null} destroyOnClose title={t('title')} className="u-modal" onCancel={onClose}>
-      <div className="u-modal-body">
+    <Modal open={isOpen} footer={null} destroyOnClose title={t('title')} className={modalClassName} onCancel={onClose}>
+      <div className={modalBodyClassName}>
         <Spin spinning={isLoading || isSaving}>
           <div className="mb-2 font-bold">{t('totalRatingHeader')}</div>
           <div className="mb-5">

@@ -8,6 +8,7 @@ import { RESOURCE_TYPE } from '../../domain/constants.js';
 import MediaRangeSelector from '../../components/media-player/media-range-selector.jsx';
 import MediaRangeReadonlyInput from '../../components/media-player/media-range-readonly-input.jsx';
 import { FormItem } from '../../components/form.tsx';
+import { inputAndButtonClassName } from '../../components/utility-classes.ts';
 
 const DEFAULT_MATCHING_CARDS_TILE_EDITOR_PLAYBACK_RANGE = [0, 1];
 
@@ -34,7 +35,7 @@ function MatchingCardsTileEditor({
       </FormItem>
       {!!isMediaSourceType && (
         <FormItem label={t('common:playbackRange')} columns="editor">
-          <div className="u-input-and-button">
+          <div className={inputAndButtonClassName}>
             <MediaRangeReadonlyInput sourceUrl={sourceUrl} playbackRange={playbackRange} />
             <MediaRangeSelector sourceUrl={sourceUrl} range={playbackRange} onRangeChange={onPlaybackRangeChange} />
           </div>

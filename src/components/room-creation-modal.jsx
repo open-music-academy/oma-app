@@ -9,6 +9,7 @@ import { handleApiError } from '../ui/error-helper.js';
 import React, { useState, useRef, useEffect } from 'react';
 import RoomApiClient from '../api-clients/room-api-client.js';
 import { useSessionAwareApiClient } from '../ui/api-helper.js';
+import { modalBodyClassName, modalClassName } from './utility-classes.ts';
 
 const logger = new Logger(import.meta.url);
 
@@ -57,14 +58,14 @@ function RoomCreationModal({ isOpen, onClose }) {
   return (
     <Modal
       title={t('newRoom')}
-      className="u-modal"
+      className={modalClassName}
       onOk={handleOk}
       onCancel={handleCancel}
       maskClosable={false}
       open={isOpen}
       okButtonProps={{ loading }}
     >
-      <div className="u-modal-body">
+      <div className={modalBodyClassName}>
         <RoomMetadataForm formRef={formRef} room={defaultRoom} onSubmit={handleFormSubmitted} />
       </div>
     </Modal>

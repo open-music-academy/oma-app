@@ -9,6 +9,7 @@ import React, { useState, useEffect } from 'react';
 import GapGeniusUtils from '../gap-genius-utils.js';
 import GapGameTextInput from './gap-game-text-input.jsx';
 import cloneDeep from '../../../utils/clone-deep.js';
+import { contentWidthClassName } from '../../../components/utility-classes.ts';
 
 function GapGameText({ content = null }) {
   const { t } = useTranslation('musikisum/educandu-plugin-gap-genius');
@@ -86,7 +87,7 @@ function GapGameText({ content = null }) {
   );
 
   return (
-    <div className={`u-horizontally-centered u-width-${width}`}>
+    <div className={`mx-auto my-0 ${contentWidthClassName(width)}`}>
       <div className="gaptext-content">{createGapGameText()}</div>
       <div className="gaptext-button-area">
         <Tooltip title={t('resultButton')}>

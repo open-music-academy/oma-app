@@ -24,6 +24,7 @@ import { roomDocumentMetadataShape } from '../../ui/default-prop-types.js';
 import React, { Fragment, useCallback, useId, useRef, useState } from 'react';
 import { DOCUMENT_METADATA_MODAL_MODE } from '../document-metadata-modal-utils.js';
 import { ensureIsExcluded, moveItem, swapItemsAt } from '../../utils/array-utils.js';
+import { actionButtonClassName, dangerActionButtonClassName } from '../utility-classes.ts';
 
 function getDocumentsByRoomDictatedOrder(roomDocumentIds, documents) {
   return roomDocumentIds.map(documentId => documents.find(doc => doc._id === documentId)).filter(doc => doc);
@@ -277,7 +278,7 @@ export default function RoomDocuments({
             variant="ghost"
             size="icon-sm"
             disabled={actionButton.disabled}
-            className={classNames('u-action-button', { 'u-danger-action-button': actionButton.danger })}
+            className={actionButton.danger ? dangerActionButtonClassName : actionButtonClassName}
             onClick={() => handleActionButtonClick(doc, docIndex, actionButton)}
           >
             {actionButton.icon}

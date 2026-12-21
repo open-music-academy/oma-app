@@ -15,6 +15,7 @@ import MoveUpIcon from '../../../components/icons/general/move-up-icon.jsx';
 import MoveDownIcon from '../../../components/icons/general/move-down-icon.jsx';
 import { confirmDeleteItem } from '../../../components/confirmation-dialogs.jsx';
 import { noop } from '../../../utils/noop.ts';
+import { actionButtonClassName, dangerActionButtonClassName } from '../../../components/utility-classes.ts';
 
 const DEFAULT_MODEL_PANEL_EXTRA_ACTION_BUTTONS = [];
 
@@ -101,7 +102,7 @@ function ModelPanel({
                 variant="ghost"
                 size="icon-sm"
                 disabled={actionButton.disabled}
-                className={classNames('u-action-button', { 'u-danger-action-button': actionButton.danger })}
+                className={actionButton.danger ? dangerActionButtonClassName : actionButtonClassName}
                 onClick={event => handleActionButtonClick(event, actionButton)}
               >
                 {actionButton.icon}

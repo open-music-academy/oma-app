@@ -30,7 +30,7 @@ function ResourcePreviewScreen({
   return (
     <div className="u-resource-selector-screen">
       <h3 className="u-resource-selector-screen-headline">{t('headline')}</h3>
-      <div className="u-overflow-auto">
+      <div className="overflow-auto">
         {!!renderMediaLibraryMetadata && (
           <div className="ResourcePreviewScreen u-resource-selector-screen-content-rows">
             <div className="u-resource-selector-screen-file-name">{renderFileName()}</div>

@@ -12,6 +12,7 @@ import { MEDIA_SCREEN_MODE, RESOURCE_TYPE } from '../../domain/constants.js';
 import { getAccessibleUrl, getSourceDuration } from '../../utils/source-utils.js';
 import { analyzeMediaUrl, ensureValidMediaPosition } from '../../utils/media-utils.js';
 import { noop } from '../../utils/noop.ts';
+import { modalClassName, modalBodyClassName } from '../utility-classes.ts';
 
 const MINIMUM_LENGTH_IN_MILLISECONDS = 100;
 
@@ -134,7 +135,7 @@ function MediaRangeSelector({ sourceUrl = '', range = DEFAULT_MEDIA_RANGE_SELECT
       <Modal
         width="70%"
         open={isModalOpen}
-        className="u-modal"
+        className={modalClassName}
         title={t('modalTitle')}
         onOk={handleApply}
         okText={t('common:apply')}
@@ -146,7 +147,7 @@ function MediaRangeSelector({ sourceUrl = '', range = DEFAULT_MEDIA_RANGE_SELECT
         destroyOnClose
         centered
       >
-        <div className="u-modal-body">
+        <div className={modalBodyClassName}>
           {!!isRetrievingMediaInfo && (
             <div className="flex min-h-[250px] items-center justify-center">
               <Spin tip={t('loadingMessage')}>&nbsp;</Spin>

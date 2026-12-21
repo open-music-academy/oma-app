@@ -49,6 +49,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '.
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs.tsx';
 import { Textarea } from '../ui/textarea.tsx';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip.tsx';
+import { pageTitleClassName } from '../utility-classes.ts';
 
 // PageTemplate is JavaScript: TypeScript infers its props from the default values (children = null)
 const PageTemplate = JsPageTemplate as unknown as React.ComponentType<{ children: React.ReactNode }>;
@@ -95,7 +96,7 @@ function UiSample() {
     <PageTemplate>
       <TooltipProvider>
         <div className="UiSamplePage">
-          <h1 className="u-page-title">shadcn/ui</h1>
+          <h1 className={pageTitleClassName}>shadcn/ui</h1>
           <p>
             Development only. Each section shows a component type with shadcn/ui (style radix-nova, adapted to Ant
             Design's look, D-060).

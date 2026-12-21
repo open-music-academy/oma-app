@@ -14,6 +14,7 @@ import MatchingCardsTileEditor from './matching-cards-tile-editor.jsx';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import MatchingCardsTileDisplay from './matching-cards-tile-display.jsx';
 import { Form, FormItem } from '../../components/form.tsx';
+import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
@@ -103,7 +104,7 @@ function MatchingCardsEditor({ content, onContentChanged }) {
 
   const previewClasses = classNames(
     'MatchingCardsEditor-preview',
-    `u-width-${width}`,
+    contentWidthClassName(width),
     'mx-auto my-0 grid gap-2.5 p-2.5',
     { 'MatchingCardsEditor-preview--3x3 grid-cols-[0.5fr_1fr_1fr_0.5fr]': size === SIZE.threeByThree },
     { 'MatchingCardsEditor-preview--4x4 grid-cols-[repeat(4,1fr)]': size === SIZE.fourByFour }

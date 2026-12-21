@@ -22,6 +22,7 @@ import {
   createInitialRevealEffect
 } from './image-utils.js';
 import { Form, FormItem } from '../../components/form.tsx';
+import { panelClassName } from '../../components/utility-classes.ts';
 
 const RadioButton = Radio.Button;
 const RadioGroup = Radio.Group;
@@ -181,7 +182,7 @@ function ImageEditor({ content, onContentChanged }) {
         </FormItem>
 
         {effectType !== EFFECT_TYPE.none && (
-          <div className="u-panel">
+          <div className={panelClassName}>
             {effectType === EFFECT_TYPE.hover && (
               <Fragment>
                 <FormItem columns="editor" label={t('common:url')}>

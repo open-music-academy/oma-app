@@ -27,6 +27,7 @@ import IrreversibleActionsSection from '../irreversible-actions-section.jsx';
 import { ContactUserIcon, ContactUserNotAllowedIcon } from '../icons/icons.tsx';
 import { EMAIL_NOTIFICATION_FREQUENCY, SAVE_USER_RESULT } from '../../domain/constants.js';
 import { maxUserShortDescriptionLength, maxUserOrganizationLength } from '../../domain/validation-constants.js';
+import { inputCountClassName } from '../utility-classes.ts';
 
 const logger = new Logger(import.meta.url);
 
@@ -194,7 +195,7 @@ function SettingsTab() {
   }, [accountAccessFormState.forbiddenEmails, accountAccessForm]);
 
   const renderInputCount = ({ count, maxLength }) => {
-    return <div className="u-input-count">{`${count} / ${maxLength}`}</div>;
+    return <div className={inputCountClassName}>{`${count} / ${maxLength}`}</div>;
   };
 
   return (
@@ -204,7 +205,13 @@ function SettingsTab() {
       </div>
       <section className="px-0 py-content">
         <div className="mb-5 grid grid-flow-col items-center gap-content">
-          <Avatar className="u-avatar" shape="circle" size={AVATAR_SIZE} src={gravatarUrl} alt={user.displayName} />
+          <Avatar
+            className="border border-border-light"
+            shape="circle"
+            size={AVATAR_SIZE}
+            src={gravatarUrl}
+            alt={user.displayName}
+          />
           <div>
             <div className="mb-2.5">{t('avatarTitle')}</div>
             <div className="text-(length:--oma-font-size-sm)">{renderAvatarDescription()}</div>

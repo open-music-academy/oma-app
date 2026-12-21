@@ -10,6 +10,7 @@ import { ClickIcon, TagIcon, UserContributionsIcon, SearchIcon } from '../icons/
 import StatisticsSearchRequestsTab from '../statistics/statistics-search-requests-tab.jsx';
 import StatisticsDocumentRequestsTab from '../statistics/statistics-document-requests-tab.jsx';
 import StatisticsUserContributionsTab from '../statistics/statistics-user-contributions-tab.jsx';
+import { pageSubtitleClassName, pageTitleWithSubtitleClassName } from '../utility-classes.ts';
 
 const determineTab = query => Object.values(TAB).find(val => val === query) || Object.keys(TAB)[0];
 
@@ -67,8 +68,8 @@ function Statistics() {
   return (
     <PageTemplate>
       <div className="StatisticsPage">
-        <h1 className="u-page-title-with-subtitle">{t('pageNames:statistics')}</h1>
-        <div className="u-page-subtitle">
+        <h1 className={pageTitleWithSubtitleClassName}>{t('pageNames:statistics')}</h1>
+        <div className={pageSubtitleClassName}>
           <div>{t('pageSubtitle')}</div>
           <UserRoleInfo />
         </div>
