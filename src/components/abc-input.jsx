@@ -104,10 +104,12 @@ function AbcInput({ value = '', minRows = 6, disabled = false, debounced = false
     <Dropdown placement="topLeft" disabled={disabled} items={toolsItems} onSelect={handleToolsItemClick}>
       <Tooltip title={t('toolsButtonTooltip')} placement="left">
         <div
-          className={classNames({
-            'AbcInput-abcToolsButton': true,
-            'is-disabled': disabled
-          })}
+          className={classNames(
+            'flex cursor-pointer items-center justify-center rounded-[5px] bg-[#E8E8E8] px-[9px] py-[3px] text-foreground opacity-45 [transition:all_300ms_ease]',
+            disabled
+              ? 'hovered:cursor-not-allowed active:cursor-not-allowed focus:cursor-not-allowed'
+              : 'hovered:opacity-100 active:opacity-100 focus:opacity-100'
+          )}
         >
           <ToolIcon />
         </div>
@@ -116,7 +118,7 @@ function AbcInput({ value = '', minRows = 6, disabled = false, debounced = false
   );
 
   const renderInput = () => (
-    <div className="AbcInput-textareaContainer" ref={inputContainerRef}>
+    <div className="relative grid" ref={inputContainerRef}>
       <NeverScrollingTextArea
         {...rest}
         value={value}
@@ -127,23 +129,23 @@ function AbcInput({ value = '', minRows = 6, disabled = false, debounced = false
         debouncedApiRef={debouncedInputApiRef}
         onChange={onChange}
       />
-      <div className="AbcInput-abcToolsContainer">{renderToolsButton()}</div>
+      <div className="absolute right-2.5 bottom-2.5 grid grid-flow-col gap-[3px]">{renderToolsButton()}</div>
     </div>
   );
 
   const renderPreview = () => (
-    <div className="AbcInput-previewContainer">
-      <div className="AbcInput-preview">
+    <div className="relative grid pb-5">
+      <div className="wrap-anywhere [word-break:normal]">
         <AbcNotation abcCode={value} />
       </div>
       <Tooltip title={t('common:previewArea')}>
-        <PreviewIcon className="AbcInput-previewWatermark" />
+        <PreviewIcon className="absolute right-0 bottom-0 text-(length:--oma-font-size-xl) opacity-40" />
       </Tooltip>
     </div>
   );
 
   return (
-    <div className="AbcInput">
+    <div className="AbcInput grid">
       <InputAndPreview input={renderInput()} preview={renderPreview()} />
       <ReactDropzone ref={dropzoneRef} onDrop={handleMusixXmlFileSelect} noKeyboard noClick>
         {({ getRootProps, getInputProps }) => (

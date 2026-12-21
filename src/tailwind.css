@@ -14,8 +14,15 @@
 @import './styles/theme.css';
 @import './styles/ui-base.css';
 
+/*
+ * The converted LESS styles (Phase 5b, D-074): plain CSS for what is not a Tailwind class, unlayered, in the order in
+ * which src/main.less loaded the LESS files. This file loads before main.css, so they keep their place in front of the
+ * remaining LESS styles.
+ */
+
 /* The files that use Tailwind's classes */
 @source './components/admin/storage-plans-tab.jsx';
+@source './components/abc-input.jsx';
 @source './components/alert.tsx';
 @source './components/avatar.tsx';
 @source './components/badge.tsx';
@@ -88,3 +95,16 @@
 @source './plugins/progression-models/components/model-render-factory.jsx';
 
 @custom-variant dark (&:is(.dark *));
+
+/* The breakpoints of the former LESS media queries (src/styles/global-variables.less), with their exact limits */
+@custom-variant phone (@media screen and (max-width: 767.99px));
+@custom-variant not-phone (@media screen and (min-width: 768px));
+@custom-variant desktop (@media screen and (min-width: 992px));
+@custom-variant not-desktop (@media screen and (max-width: 991.99px));
+@custom-variant phone-portrait (@media screen and (max-width: 575.99px));
+@custom-variant phone-landscape (@media screen and (min-width: 576px) and (max-width: 767.99px));
+@custom-variant tablet (@media screen and (min-width: 768px) and (max-width: 991.99px));
+
+/* :hover as in the former LESS styles, also on touch devices; Tailwind's hover: applies only where the device can
+   hover, which the shadcn/ui components keep */
+@custom-variant hovered (&:hover);
