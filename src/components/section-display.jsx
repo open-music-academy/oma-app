@@ -27,6 +27,12 @@ import { getSectionElementDataAttributes } from '../utils/document-utils.js';
 import DocumentInputSectionComments from './document-input-section-comments.jsx';
 import { CheckMarkIcon, CircleXFilledIcon, XIcon } from './icons/icons.tsx';
 import { sectionContextShape, sectionInputShape, sectionShape } from '../ui/default-prop-types.js';
+import {
+  actionButtonClassName,
+  dangerActionButtonClassName,
+  modalBodyClassName,
+  modalClassName
+} from './utility-classes.ts';
 
 const BORDER_DISPLAY = {
   permanent: 'permanent',
@@ -296,7 +302,7 @@ function SectionDisplay({
         size="icon-sm"
         key={action.type}
         disabled={!action.isEnabled}
-        className={classNames('u-action-button', { 'u-danger-action-button': action.isEnabled && action.isDangerous })}
+        className={action.isEnabled && action.isDangerous ? dangerActionButtonClassName : actionButtonClassName}
         onClick={action.handleAction}
       >
         {action.icon}
@@ -417,12 +423,12 @@ function SectionDisplay({
 
       <Modal
         footer={null}
-        className="u-modal"
+        className={modalClassName}
         open={isHelpModalOpen}
         onCancel={() => setIsHelpModalOpen(false)}
         destroyOnClose
       >
-        <Markdown className="u-modal-body">{settings.pluginsHelpTexts?.[section.type]?.[uiLanguage]}</Markdown>
+        <Markdown className={modalBodyClassName}>{settings.pluginsHelpTexts?.[section.type]?.[uiLanguage]}</Markdown>
       </Modal>
     </section>
   );

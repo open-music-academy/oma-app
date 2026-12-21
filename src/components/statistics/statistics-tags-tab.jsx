@@ -17,6 +17,7 @@ import React, { Fragment, useCallback, useEffect, useMemo, useState } from 'reac
 import { createSorter, useSorting, useSortingConfiguration } from '../../ui/sorting-hooks.js';
 import { createTextFilter, useFiltering, useFilteringConfiguration } from '../../ui/filtering-hooks.js';
 import { useNumberFormat } from '../locale-context.jsx';
+import { tableWithPaginationClassName } from '../utility-classes.ts';
 
 const TAG_CATEGORY_FILTER = {
   documentsAndMedia: 'documentsAndMedia',
@@ -307,7 +308,7 @@ function StatisticsTagsTab() {
         columns={tableColumns}
         loading={isFetchingItems}
         data={displayedItems}
-        className="u-table-with-pagination"
+        className={tableWithPaginationClassName}
         pagination={{ page: paging.values.page, pageSize: paging.values.pageSize, onChange: handlePageChange }}
         renderExpandedRow={renderExpandedRow}
       />

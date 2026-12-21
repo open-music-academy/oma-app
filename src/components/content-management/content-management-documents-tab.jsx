@@ -22,6 +22,7 @@ import { DOCUMENT_METADATA_MODAL_MODE } from '../document-metadata-modal-utils.j
 import { DOC_VIEW_QUERY_PARAM, SORTING_DIRECTION } from '../../domain/constants.js';
 import DocumentRatingApiClient from '../../api-clients/document-rating-api-client.js';
 import ActionButton, { ActionButtonGroup, ACTION_BUTTON_INTENT } from '../action-button.jsx';
+import { tableWithPaginationClassName } from '../utility-classes.ts';
 
 const SORTING_VALUE = {
   title: 'title',
@@ -384,7 +385,7 @@ function ContentManagementDocumentsTab() {
         data={displayedRows}
         getRowId={row => row.key}
         columns={columns}
-        className="u-table-with-pagination"
+        className={tableWithPaginationClassName}
         pagination={{ page: pagination.page, pageSize: pagination.pageSize, onChange: handlePageChange }}
         loading={fetchingData}
       />

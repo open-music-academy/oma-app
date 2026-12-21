@@ -23,6 +23,7 @@ import { confirmDocumentInputDelete } from './confirmation-dialogs.jsx';
 import { getVersionedDocumentRevisions } from '../utils/document-utils.js';
 import { STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../domain/constants.js';
 import { documentInputShape, documentRevisionShape } from '../ui/default-prop-types.js';
+import { fullsizeDangerActionButtonClassName } from './utility-classes.ts';
 
 const PENDING_ITEM_KEY = 'pending';
 
@@ -169,7 +170,7 @@ function DocumentInputsPanel({
         <Tooltip title={t('common:delete')}>
           <Button
             variant="outline"
-            className="u-danger-action-button-fullsize"
+            className={fullsizeDangerActionButtonClassName}
             onClick={() => handleDocumentInputDeleteClick(entry)}
             size="icon"
           >

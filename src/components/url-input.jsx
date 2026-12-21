@@ -15,6 +15,7 @@ import WikimediaIcon from './icons/wikimedia/wikimedia-icon.jsx';
 import ResourceSelectorDialog from './resource-selector/resource-selector-dialog.jsx';
 import { getSourceType, getPortableUrl, getAccessibleUrl } from '../utils/source-utils.js';
 import { noop } from '../utils/noop.ts';
+import { inputAndButtonClassName } from './utility-classes.ts';
 
 const DEFAULT_URL_INPUT_ALLOWED_SOURCE_TYPES = Object.values(SOURCE_TYPE);
 
@@ -102,7 +103,7 @@ function UrlInput({
     );
   };
 
-  const classes = classNames('UrlInput', 'u-input-and-button', 'relative', {
+  const classes = classNames('UrlInput', inputAndButtonClassName, 'relative', {
     'UrlInput--warning': unsecureUrl,
     '[&_[data-slot=input-addon]]:border-warning-dark! [&_[data-slot=input]]:border-warning-dark!': unsecureUrl
   });

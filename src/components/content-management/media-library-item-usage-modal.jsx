@@ -10,6 +10,7 @@ import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import MediaLibraryApiClient from '../../api-clients/media-library-api-client.js';
 import { getResourceIconByResourceType, getResourceType } from '../../utils/resource-utils.js';
+import { modalClassName, modalBodyClassName } from '../utility-classes.ts';
 
 function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClose }) {
   const [usage, setUsage] = useState(null);
@@ -153,7 +154,7 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClo
   return (
     <Modal
       title={t('title')}
-      className="u-modal"
+      className={modalClassName}
       width="800px"
       open={isOpen}
       onClose={onClose}
@@ -161,7 +162,7 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClo
       footer={null}
       closable
     >
-      <div className="MediaLibraryItemUsageModal u-modal-body">
+      <div className={`MediaLibraryItemUsageModal ${modalBodyClassName}`}>
         {renderItemName()}
         {!!usage && (
           <Fragment>

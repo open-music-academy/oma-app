@@ -23,6 +23,7 @@ import DocumentApiClient from '../../api-clients/document-api-client.js';
 import { ContactUserIcon, ContactUserNotAllowedIcon, PlusIcon } from '../icons/icons.tsx';
 import { useDebouncedFetchingState, useGetCurrentUrl } from '../../ui/hooks.js';
 import { AVATAR_SIZE_BIG, CONTACT_REQUEST_EXPIRATION_IN_DAYS, FAVORITE_TYPE } from '../../domain/constants.js';
+import { modalBodyClassName, modalClassName, pageTitleClassName } from '../utility-classes.ts';
 
 const DOCUMENTS_BATCH_SIZE = 8;
 
@@ -132,7 +133,7 @@ export default function UserProfile({ initialState }) {
           <div className="grid grid-flow-row justify-items-center">
             <div className="rounded-[50%] bg-white p-2.5">
               <Avatar
-                className="u-avatar"
+                className="border border-border-light"
                 shape="circle"
                 size={AVATAR_SIZE_BIG}
                 src={user.avatarUrl}
@@ -155,7 +156,7 @@ export default function UserProfile({ initialState }) {
               <FavoriteToggle type={FAVORITE_TYPE.user} id={user._id} showAsButton />
             </div>
             <div className="relative">
-              <div className="u-page-title">{user.displayName}</div>
+              <div className={pageTitleClassName}>{user.displayName}</div>
             </div>
             <div className="mt-[15px] text-foreground-secondary">{user.organization}</div>
             <section className="mt-[15px] max-w-[700px]">
@@ -195,7 +196,7 @@ export default function UserProfile({ initialState }) {
       {!!viewingUser && (
         <Modal
           centered
-          className="u-modal"
+          className={modalClassName}
           title={t('sendContactRequest')}
           open={isContactRequestModalOpen}
           okText={t('contactRequestModalOkButton')}
@@ -206,7 +207,7 @@ export default function UserProfile({ initialState }) {
           onCancel={handleContactRequestModalCancel}
           destroyOnClose
         >
-          <div className="u-modal-body grid grid-flow-row gap-[30px]">
+          <div className={`${modalBodyClassName} grid grid-flow-row gap-[30px]`}>
             <Markdown>{t('contactRequestModalInfoMarkdown', { displayName: user.displayName })}</Markdown>
             <contactRequestForm.AppForm>
               <contactRequestForm.Form>

@@ -10,6 +10,7 @@ import FlipCard from '../../components/flip-card.jsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import { getRandomizedTilesFromPairs } from './matching-cards-utils.js';
 import MatchingCardsTileDisplay from './matching-cards-tile-display.jsx';
+import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 function MatchingCardsDisplay({ content }) {
   const { size, tilePairs, width } = content;
@@ -29,7 +30,7 @@ function MatchingCardsDisplay({ content }) {
 
   const gridClasses = classNames(
     'MatchingCardsDisplay-grid',
-    `u-width-${width}`,
+    contentWidthClassName(width),
     'mx-auto my-0 grid aspect-[1] gap-2.5 rounded-md bg-background-light p-2.5',
     {
       'MatchingCardsDisplay-grid--3x3 grid-cols-[repeat(3,1fr)] grid-rows-[repeat(3,1fr)]': size === SIZE.threeByThree

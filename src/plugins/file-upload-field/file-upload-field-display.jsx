@@ -16,6 +16,7 @@ import { useService } from '../../components/container-context.js';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import { RESOURCE_TYPE, STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../domain/constants.js';
 import { Form, FormItem } from '../../components/form.tsx';
+import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 const ReactDropzone = reactDropzoneNs.default || reactDropzoneNs;
 
@@ -76,7 +77,7 @@ export default function FileUploadFieldDisplay({ context, content, input, canMod
     );
 
   return (
-    <div className={`FileUploadFieldDisplay u-horizontally-centered u-width-${width}`}>
+    <div className={`FileUploadFieldDisplay mx-auto my-0 ${contentWidthClassName(width)}`}>
       <Form layout="vertical">
         <FormItem label={label ? <Markdown inline>{label}</Markdown> : null}>
           {!!canModifyInput && (

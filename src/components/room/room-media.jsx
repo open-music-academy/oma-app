@@ -23,6 +23,7 @@ import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { getResourceIconByResourceType } from '../../utils/resource-utils.js';
 import { useRoomMediaContext, useSetRoomMediaContext } from '../room-media-context.jsx';
 import PrivateIcon from '../icons/general/private-icon.jsx';
+import { actionButtonClassName, dangerActionButtonClassName } from '../utility-classes.ts';
 
 const logger = new Logger(import.meta.url);
 
@@ -150,7 +151,7 @@ export default function RoomMedia({ roomId }) {
             <Button
               variant="ghost"
               size="icon-sm"
-              className="u-action-button"
+              className={actionButtonClassName}
               onClick={() => handleRoomMediaItemDownloadClick(roomMediaItem)}
             >
               <DownloadIcon />
@@ -161,7 +162,7 @@ export default function RoomMedia({ roomId }) {
               <Button
                 variant="ghost"
                 size="icon-sm"
-                className="u-action-button u-danger-action-button"
+                className={dangerActionButtonClassName}
                 onClick={() => handleRoomMediaItemDeleteClick(roomMediaItem)}
               >
                 <DeleteIcon />

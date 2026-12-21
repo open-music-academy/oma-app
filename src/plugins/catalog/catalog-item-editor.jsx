@@ -10,6 +10,7 @@ import MarkdownInput from '../../components/markdown-input.jsx';
 import DocumentSelector from '../../components/document-selector.jsx';
 import { SOURCE_TYPE } from '../../domain/constants.js';
 import { FormItem } from '../../components/form.tsx';
+import { inputAndButtonClassName } from '../../components/utility-classes.ts';
 
 const RadioButton = Radio.Button;
 const RadioGroup = Radio.Group;
@@ -76,7 +77,7 @@ function CatalogItemEditor({ item, enableImageEditing, onChange }) {
       )}
       {link.sourceType === LINK_SOURCE_TYPE.documentId && (
         <FormItem label={t('common:document')} columns="editor">
-          <div className="u-input-and-button">
+          <div className={inputAndButtonClassName}>
             <DocumentSelector
               documentId={link.documentId}
               onChange={handleLinkDocumentIdChange}

@@ -7,6 +7,7 @@ import { PlusIcon } from '../icons/icons.tsx';
 import DocumentSelector from '../document-selector.jsx';
 import { removeItemAt, replaceItemAt } from '../../utils/array-utils.js';
 import { Form, FormItem } from '../form.tsx';
+import { inputAndButtonClassName } from '../utility-classes.ts';
 
 const MAX_DOCUMENTS_COUNT = 10;
 
@@ -34,16 +35,16 @@ function HomepageDocumentsSettings({ documentIds = DEFAULT_HOMEPAGE_DOCUMENTS_SE
 
   return (
     <Form>
-      <div className="u-list">
+      <div className="grid grid-flow-row gap-[15px]">
         {documentIds.map((documentId, index) => (
           <FormItem key={index} status={getRequiredValidateStatus(documentId)} style={{ marginBottom: 0 }}>
-            <div className="u-input-and-button">
+            <div className={inputAndButtonClassName}>
               <DocumentSelector documentId={documentId} onChange={value => handleDocumentIdChange(index, value)} />
               <DeleteButton onClick={() => handleDeleteClick(index)} />
             </div>
           </FormItem>
         ))}
-        <div className="u-button">
+        <div className="flex items-center">
           <Button disabled={documentIds.length === MAX_DOCUMENTS_COUNT} onClick={() => handleAddClick()}>
             <PlusIcon aria-label="plus" />
             {t('common:addDocument')}

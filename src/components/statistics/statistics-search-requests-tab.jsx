@@ -28,6 +28,7 @@ import {
   useFiltering,
   useFilteringConfiguration
 } from '../../ui/filtering-hooks.js';
+import { tableWithPaginationClassName } from '../utility-classes.ts';
 
 const textFilter = createTextFilter(
   'text',
@@ -296,7 +297,7 @@ function StatisticsSearchRequestsTab() {
         columns={tableColumns}
         loading={isFetchingItems}
         data={displayedItems}
-        className="u-table-with-pagination"
+        className={tableWithPaginationClassName}
         pagination={{ page: paging.values.page, pageSize: paging.values.pageSize, onChange: handlePageChange }}
         renderExpandedRow={renderExpandedRow}
       />

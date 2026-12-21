@@ -8,6 +8,7 @@ import DeleteIcon from '../../../components/icons/general/delete-icon.jsx';
 import MoveUpIcon from '../../../components/icons/general/move-up-icon.jsx';
 import MoveDownIcon from '../../../components/icons/general/move-down-icon.jsx';
 import { confirmDeleteItem } from '../../../components/confirmation-dialogs.jsx';
+import { actionButtonClassName, dangerActionButtonClassName } from '../../../components/utility-classes.ts';
 
 export default function InstrumentEntry({
   index = 0,
@@ -104,9 +105,7 @@ export default function InstrumentEntry({
                 variant="ghost"
                 size="icon-sm"
                 disabled={actionButton.disabled || isDragged || isOtherDragged}
-                className={classNames('u-action-button', {
-                  'u-danger-action-button': actionButton.danger
-                })}
+                className={actionButton.danger ? dangerActionButtonClassName : actionButtonClassName}
                 onClick={event => handleActionButtonClick(event, actionButton)}
               >
                 {actionButton.icon}

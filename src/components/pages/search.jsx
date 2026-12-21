@@ -24,6 +24,7 @@ import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import SearchApiClient from '../../api-clients/search-api-client.js';
 import { ensureIsExcluded, ensureIsIncluded } from '../../utils/array-utils.js';
 import { SEARCH_RESOURCE_TYPE, SORTING_DIRECTION } from '../../domain/constants.js';
+import { pageTitleClassName, tableWithPaginationClassName } from '../utility-classes.ts';
 
 const logger = new Logger(import.meta.url);
 
@@ -257,7 +258,7 @@ function Search() {
   return (
     <PageTemplate>
       <div className="SearchPage">
-        <h1 className="u-page-title">{t('common:search')}</h1>
+        <h1 className={pageTitleClassName}>{t('common:search')}</h1>
 
         <div className="grid grid-cols-[2fr_1fr] gap-[15px] phone:grid-cols-[100%] phone:grid-rows-[1fr_1fr]">
           <div className="grid grid-flow-col grid-cols-[auto_1fr] items-center gap-[15px]">
@@ -325,7 +326,7 @@ function Search() {
           loading={isSearching}
           data={displayedRows}
           emptyText={renderEmptyState()}
-          className="u-table-with-pagination"
+          className={tableWithPaginationClassName}
           pagination={{
             page: pagination.page,
             pageSize: pagination.pageSize,

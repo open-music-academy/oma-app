@@ -4,8 +4,11 @@ import { Input } from './input.tsx';
 import { useTranslation } from 'react-i18next';
 import { displayName } from './form-schemas.ts';
 import { minUserDisplayNameLength, maxUserDisplayNameLength } from '../domain/validation-constants.js';
+import { inputCountClassName } from './utility-classes.ts';
 
-const renderInputCount = ({ count, maxLength }) => <div className="u-input-count">{`${count} / ${maxLength}`}</div>;
+const renderInputCount = ({ count, maxLength }) => (
+  <div className={inputCountClassName}>{`${count} / ${maxLength}`}</div>
+);
 
 // The display name field of a form made with `useAppForm`: required, with the minimum length. `validateOn` is the
 // event that validates it (TanStack's validator key).

@@ -80,7 +80,7 @@ function RoomMetadataForm({ room, editMode = false, formRef, onFieldsChange = no
             <field.FormItem valuePropName="checked">
               <Checkbox>
                 <Info tooltip={t('isCollaborativeInfo')} iconAfterContent>
-                  <span className="u-label">{t('isCollaborativeLabel')}</span>
+                  <span className="text-foreground">{t('isCollaborativeLabel')}</span>
                 </Info>
               </Checkbox>
             </field.FormItem>

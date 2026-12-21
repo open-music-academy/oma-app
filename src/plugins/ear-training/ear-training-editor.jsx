@@ -23,6 +23,7 @@ import MediaRangeReadonlyInput from '../../components/media-player/media-range-r
 import { swapItemsAt, removeItemAt, ensureIsExcluded, moveItem } from '../../utils/array-utils.js';
 import { SOURCE_TYPE } from '../../domain/constants.js';
 import { Form, FormItem } from '../../components/form.tsx';
+import { inputAndButtonClassName } from '../../components/utility-classes.ts';
 
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
@@ -308,7 +309,7 @@ function EarTrainingEditor({ content, onContentChanged }) {
               />
             </FormItem>
             <FormItem label={t('common:playbackRange')} columns="editor">
-              <div className="u-input-and-button">
+              <div className={inputAndButtonClassName}>
                 <MediaRangeReadonlyInput
                   sourceUrl={test.sourceSound.sourceUrl}
                   playbackRange={test.sourceSound.playbackRange}

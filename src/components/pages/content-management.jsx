@@ -11,6 +11,7 @@ import { CategoryIcon, MediaLibraryIcon } from '../icons/icons.tsx';
 import ContentManagementDocumentsTab from '../content-management/content-management-documents-tab.jsx';
 import ContentManagementMediaItemsTab from '../content-management/content-management-media-items-tab.jsx';
 import ContentManagementDocumentCategoriesTab from '../content-management/content-management-document-categories-tab.jsx';
+import { pageSubtitleClassName, pageTitleWithSubtitleClassName } from '../utility-classes.ts';
 
 const determineTab = query => Object.values(TAB).find(val => val === query) || Object.keys(TAB)[0];
 
@@ -68,8 +69,8 @@ function ContentManagement() {
   return (
     <PageTemplate>
       <div className="ContentManagementPage">
-        <h1 className="u-page-title-with-subtitle">{t('pageNames:contentManagement')}</h1>
-        <div className="u-page-subtitle">
+        <h1 className={pageTitleWithSubtitleClassName}>{t('pageNames:contentManagement')}</h1>
+        <div className={pageSubtitleClassName}>
           <div>{t('pageSubtitle')}</div>
           <UserRoleInfo />
         </div>

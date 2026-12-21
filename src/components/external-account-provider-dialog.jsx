@@ -4,6 +4,7 @@ import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { samlIdentityProviderClientShape } from '../ui/default-prop-types.js';
+import { modalClassName, modalBodyClassName } from './utility-classes.ts';
 
 function ExternalAccountProviderDialog({ providers, isOpen, onCancel, onOk }) {
   const { t } = useTranslation('externalAccountProviderDialog');
@@ -31,13 +32,13 @@ function ExternalAccountProviderDialog({ providers, isOpen, onCancel, onOk }) {
   return (
     <Modal
       title={t('title')}
-      className="u-modal"
+      className={modalClassName}
       open={isOpen}
       onOk={handleOk}
       okButtonProps={{ disabled: !selectedProvider }}
       onCancel={handleCancel}
     >
-      <div className="u-modal-body">
+      <div className={modalBodyClassName}>
         <div className="m-0 mb-[25px]">{t('explanation')}</div>
         <div className="grid select-none grid-flow-row gap-2.5">
           {providers.map(provider => (

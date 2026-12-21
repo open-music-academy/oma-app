@@ -23,6 +23,7 @@ import DocumentCategoryMetadataModal from './document-category-metadata-modal.js
 import React, { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import DocumentCategoryApiClient from '../../api-clients/document-category-api-client.js';
 import { ensureIsExcluded, ensureIsIncluded, replaceItem } from '../../utils/array-utils.js';
+import { dangerActionButtonClassName } from '../utility-classes.ts';
 
 function getDefaultMetadataModalState() {
   return {
@@ -161,7 +162,7 @@ function ContentManagementDocumentCategoriesTab() {
           <Button
             variant="ghost"
             size="icon-sm"
-            className="u-action-button u-danger-action-button"
+            className={dangerActionButtonClassName}
             onClick={() => handleRemoveDocumentClick(documentCategory, doc._id)}
           >
             <DeleteIcon />

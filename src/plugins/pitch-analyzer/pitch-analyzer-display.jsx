@@ -17,6 +17,7 @@ import { useService } from '../../components/container-context.js';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import MediaPlayer from '../../components/media-player/media-player.jsx';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
+import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 export default function PitchAnalyzerDisplay({ content }) {
   const { t, i18n } = useTranslation('musikisum/educandu-plugin-pitch-analyzer');
@@ -62,11 +63,11 @@ export default function PitchAnalyzerDisplay({ content }) {
 
   return (
     <div className="EP_Educandu_PitchAnalyzer_Display">
-      <div className={`u-horizontally-centered u-width-${width}`}>
+      <div className={`mx-auto my-0 ${contentWidthClassName(width)}`}>
         <div className="EP_Educandu_PitchAnalyzer_Display-content flex flex-col gap-4">
           {!!hasTaskContent && (
             <div
-              className={`EP_Educandu_PitchAnalyzer_Display-taskSection flex flex-col gap-3 u-horizontally-centered u-width-${taskWidth}`}
+              className={`EP_Educandu_PitchAnalyzer_Display-taskSection flex flex-col gap-3 mx-auto my-0 ${contentWidthClassName(taskWidth)}`}
             >
               {taskMode === TASK_MODE.abcCode && !!taskAbcCode && (
                 <div className="EP_Educandu_PitchAnalyzer_Display-taskNotation overflow-x-auto">

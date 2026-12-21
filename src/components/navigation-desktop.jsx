@@ -169,7 +169,13 @@ function NavigationDesktop() {
         onOpenChange={handleMainMenuOpenChange}
       >
         <div className="grid cursor-pointer grid-flow-col items-center gap-2.5">
-          <Avatar size="large" shape="circle" src={gravatarUrl} alt={user.displayName} className="u-avatar" />
+          <Avatar
+            size="large"
+            shape="circle"
+            src={gravatarUrl}
+            alt={user.displayName}
+            className="border border-border-light"
+          />
           <div>{user.displayName}</div>
           <div className="pr-2.5 text-(length:--oma-font-size-sm) text-foreground-secondary">
             {isMainMenuOpen ? <ChevronUpIcon aria-label="up" /> : <ChevronDownIcon aria-label="down" />}

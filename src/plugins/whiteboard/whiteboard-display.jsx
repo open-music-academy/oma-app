@@ -7,6 +7,7 @@ import { useService } from '../../components/container-context.js';
 import CopyrightNotice from '../../components/copyright-notice.jsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import { getHeightForAspectRatio } from '../../utils/aspect-ratio-utils.js';
+import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 const createInitialData = () => ({ canvasData: null });
 
@@ -29,7 +30,7 @@ export default function WhiteboardDisplay({ content, input, canModifyInput, onIn
   const viewportHeight = getHeightForAspectRatio(viewportWidth, aspectRatio);
 
   return (
-    <div className={`WhiteboardDisplay u-horizontally-centered u-width-${width}`}>
+    <div className={`WhiteboardDisplay mx-auto my-0 ${contentWidthClassName(width)}`}>
       {!!label && (
         <div className="WhiteboardDisplay-label pb-2.5">
           <Markdown inline>{label}</Markdown>

@@ -7,6 +7,7 @@ import MediaRangeSelector from './media-range-selector.jsx';
 import CopyrightNoticeEditor from '../copyright-notice-editor.jsx';
 import MediaRangeReadonlyInput from './media-range-readonly-input.jsx';
 import { FormItem } from '../form.tsx';
+import { inputAndButtonClassName } from '../utility-classes.ts';
 
 function TrackEditor({ content, onContentChange, useName = true, usePlaybackRange = true }) {
   const { t } = useTranslation('trackEditor');
@@ -48,7 +49,7 @@ function TrackEditor({ content, onContentChange, useName = true, usePlaybackRang
       </FormItem>
       {!!usePlaybackRange && (
         <FormItem label={t('common:playbackRange')} columns="editor">
-          <div className="u-input-and-button">
+          <div className={inputAndButtonClassName}>
             <MediaRangeReadonlyInput sourceUrl={sourceUrl} playbackRange={playbackRange} />
             <MediaRangeSelector sourceUrl={sourceUrl} range={playbackRange} onRangeChange={handlePlaybackRangeChange} />
           </div>

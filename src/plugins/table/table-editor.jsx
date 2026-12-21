@@ -7,6 +7,7 @@ import { COLUMN_DISTRIBUTION } from './table-utils.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import { Form, FormItem } from '../../components/form.tsx';
+import { panelClassName } from '../../components/utility-classes.ts';
 
 function TableEditor({ content, onContentChanged }) {
   const { t } = useTranslation('table');
@@ -38,7 +39,7 @@ function TableEditor({ content, onContentChanged }) {
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </FormItem>
       </Form>
-      <div className="u-panel">
+      <div className={panelClassName}>
         <TableDesigner content={content} onContentChange={updateContent} />
       </div>
     </div>

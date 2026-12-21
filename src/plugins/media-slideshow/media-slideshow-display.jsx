@@ -10,6 +10,7 @@ import MediaPlayer from '../../components/media-player/media-player.jsx';
 import React, { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { MEDIA_ASPECT_RATIO, MEDIA_SCREEN_MODE } from '../../domain/constants.js';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
+import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 function MediaSlideshowDisplay({ content }) {
   const { playbackRange, copyrightNotice, width, initialVolume, chapters } = content;
@@ -71,7 +72,7 @@ function MediaSlideshowDisplay({ content }) {
 
   return (
     <div className="MediaSlideshowDisplay">
-      <div className={`MediaSlideshowDisplay-content u-width-${width || 100} relative mx-auto my-0`}>
+      <div className={`MediaSlideshowDisplay-content ${contentWidthClassName(width || 100)} relative mx-auto my-0`}>
         {!!canRenderMediaPlayer && (
           <Fragment>
             <MediaPlayer

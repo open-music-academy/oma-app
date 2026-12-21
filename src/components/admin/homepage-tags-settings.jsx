@@ -24,7 +24,7 @@ function HomepageTagsSettings({ tags = DEFAULT_HOMEPAGE_TAGS_SETTINGS_TAGS, onCh
   };
 
   return (
-    <div className="u-list">
+    <div className="grid grid-flow-row gap-[15px]">
       <TagSelect
         mode="multiple"
         value={tags}

@@ -17,6 +17,7 @@ import AdminSettingsTab from '../admin/admin-settings-tab.jsx';
 import SettingsIcon from '../icons/main-menu/settings-icon.jsx';
 import { confirmDiscardUnsavedChanges } from '../confirmation-dialogs.jsx';
 import TechnicalMaintenanceTab from '../admin/technical-maintenance-tab.jsx';
+import { pageSubtitleClassName, pageTitleWithSubtitleClassName } from '../utility-classes.ts';
 
 const TABS = {
   settings: 'settings',
@@ -99,8 +100,8 @@ function Admin() {
   return (
     <PageTemplate>
       <div className="AdminPage">
-        <h1 className="u-page-title-with-subtitle">{t('pageNames:admin')}</h1>
-        <div className="u-page-subtitle">
+        <h1 className={pageTitleWithSubtitleClassName}>{t('pageNames:admin')}</h1>
+        <div className={pageSubtitleClassName}>
           <div>{t('pageSubtitle')}</div>
           <UserRoleInfo />
         </div>

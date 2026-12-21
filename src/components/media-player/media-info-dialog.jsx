@@ -12,6 +12,7 @@ import React, { Fragment, useEffect, useRef, useState } from 'react';
 import ResourceUrl from '../resource-selector/shared/resource-url.jsx';
 import MediaLibraryApiClient from '../../api-clients/media-library-api-client.js';
 import { getPortableUrl, isMediaLibrarySourceType } from '../../utils/source-utils.js';
+import { modalClassName, modalBodyClassName } from '../utility-classes.ts';
 
 const VIEW = {
   item: 'item',
@@ -120,10 +121,10 @@ export default function MediaInfoDialog({ sourceUrl = null, isOpen, onClose }) {
       open={isOpen}
       onCancel={onClose}
       title={t('title')}
-      className="u-modal"
+      className={modalClassName}
       onClose={handleClose}
     >
-      <div className="u-modal-body">
+      <div className={modalBodyClassName}>
         <div className="min-h-[250px]">
           {currentView === VIEW.error && (
             <EmptyState title={t('common:error')} subtitle={t('errorSubtitle')} status={EMPTY_STATE_STATUS.error} />

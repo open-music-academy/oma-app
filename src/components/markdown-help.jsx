@@ -7,6 +7,7 @@ import { Trans, useTranslation } from 'react-i18next';
 import MarkdownIcon from './icons/markdown/markdown-icon.jsx';
 import React, { Fragment, useCallback, useState } from 'react';
 import { isLetter, splitAroundWords, ZERO_WIDTH_SPACE } from '../utils/string-utils.js';
+import { modalClassName, modalBodyClassName } from './utility-classes.ts';
 
 function MarkdownHelp({ inline = false, small = false, disabled = false }) {
   const { t } = useTranslation('markdownHelp');
@@ -87,7 +88,7 @@ function MarkdownHelp({ inline = false, small = false, disabled = false }) {
   const renderBlockHelp = () => {
     const parts = t('blockHelpMarkdown').replaceAll('<space>', ' ').split('\n\n');
     return (
-      <div className="u-modal-body phone:overflow-x-auto">
+      <div className={`${modalBodyClassName} phone:overflow-x-auto`}>
         <table className="w-full table-fixed border-collapse">
           <thead>
             <tr>
@@ -138,7 +139,7 @@ function MarkdownHelp({ inline = false, small = false, disabled = false }) {
       <Modal
         width="80%"
         footer={null}
-        className="u-modal"
+        className={modalClassName}
         open={isBlockHelpModalOpen}
         onCancel={toggleModal}
         destroyOnClose

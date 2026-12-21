@@ -30,6 +30,7 @@ import {
   DEFAULT_WAVEFORM_PEN_COLOR
 } from './constants.js';
 import { noop } from '../../utils/noop.ts';
+import { modalBodyClassName } from '../../components/utility-classes.ts';
 
 const ReactDropzone = reactDropzoneNs.default || reactDropzoneNs;
 
@@ -271,7 +272,9 @@ function AudioWaveformGeneratorDialog({ isOpen = false, onSelect = noop, onCance
         className="AudioWaveformGeneratorDialog w-auto!"
         okButtonProps={{ disabled: !imageUrl || isGeneratingPeaks, loading: isUploadingFile }}
       >
-        <div className="AudioWaveformGeneratorDialog-body u-modal-body grid grid-cols-[1.5fr_1fr] gap-[50px] phone:grid-cols-[auto] phone:gap-[15px]">
+        <div
+          className={`AudioWaveformGeneratorDialog-body ${modalBodyClassName} grid grid-cols-[1.5fr_1fr] gap-[50px] phone:grid-cols-[auto] phone:gap-[15px]`}
+        >
           <div className="AudioWaveformGeneratorDialog-bodyColumn flex flex-col">
             {!imageUrl && !isGeneratingPeaks && renderDropzone()}
             {!imageUrl && !!isGeneratingPeaks && renderGeneratingPeaks()}

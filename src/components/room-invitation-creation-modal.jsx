@@ -11,6 +11,7 @@ import inputValidators from '../utils/input-validators.js';
 import RoomApiClient from '../api-clients/room-api-client.js';
 import { useSessionAwareApiClient } from '../ui/api-helper.js';
 import NeverScrollingTextArea from './never-scrolling-text-area.jsx';
+import { modalBodyClassName, modalClassName } from './utility-classes.ts';
 
 const logger = new Logger(import.meta.url);
 
@@ -80,7 +81,7 @@ function RoomInvitationCreationModal({ isOpen, onOk, onCancel, roomId }) {
     !!isMounted.current && (
       <Modal
         title={t('sendRoomInvitations')}
-        className="u-modal"
+        className={modalClassName}
         onCancel={handleModalCancel}
         onOk={handleModalOk}
         open={isOpen}
@@ -88,7 +89,7 @@ function RoomInvitationCreationModal({ isOpen, onOk, onCancel, roomId }) {
         forceRender
       >
         <form.AppForm>
-          <form.Form layout="vertical" className="u-modal-body">
+          <form.Form layout="vertical" className={modalBodyClassName}>
             <form.AppField name="emails" validators={{ onChange: validateEmails }}>
               {field => (
                 <field.FormItem

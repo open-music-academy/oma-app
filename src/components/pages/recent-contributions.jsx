@@ -14,6 +14,11 @@ import DocumentBadgesCell from '../document-bagdes-cell.jsx';
 import { SEARCH_RESOURCE_TYPE } from '../../domain/constants.js';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import RecentContributionsApiClient from '../../api-clients/recent-contributions-api-client.js';
+import {
+  pageSubtitleClassName,
+  pageTitleWithSubtitleClassName,
+  tableWithPaginationClassName
+} from '../utility-classes.ts';
 
 const TAB = {
   documents: 'documents',
@@ -167,7 +172,7 @@ function RecentContributions() {
             getRowId={row => row._id}
             data={documents}
             columns={documentTableColumns}
-            className="u-table-with-pagination"
+            className={tableWithPaginationClassName}
             pagination={{
               page: pagination.page,
               pageSize: pagination.pageSize,
@@ -189,7 +194,7 @@ function RecentContributions() {
             getRowId={row => row._id}
             data={mediaLibraryItems}
             columns={mediaLibraryItemsTableColumns}
-            className="u-table-with-pagination"
+            className={tableWithPaginationClassName}
             pagination={{
               page: pagination.page,
               pageSize: pagination.pageSize,
@@ -206,8 +211,8 @@ function RecentContributions() {
   return (
     <PageTemplate>
       <div className="RecentContributionsPage">
-        <h1 className="u-page-title-with-subtitle">{t('pageNames:recentContributions')}</h1>
-        <div className="u-page-subtitle">{t('pageSubtitle')}</div>
+        <h1 className={pageTitleWithSubtitleClassName}>{t('pageNames:recentContributions')}</h1>
+        <div className={pageSubtitleClassName}>{t('pageSubtitle')}</div>
         <Tabs type="line" size="middle" className="Tabs" items={tabsItems} activeKey={tab} onChange={handleTabChange} />
       </div>
     </PageTemplate>

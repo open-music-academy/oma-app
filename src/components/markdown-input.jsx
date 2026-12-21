@@ -15,6 +15,7 @@ import NeverScrollingTextArea from './never-scrolling-text-area.jsx';
 import MarkdownResourceSelector from './markdown-resource-selector.jsx';
 import GithubFlavoredMarkdown from '../common/github-flavored-markdown.js';
 import { noop } from '../utils/noop.ts';
+import { inputCountClassName } from './utility-classes.ts';
 
 function MarkdownInput({
   minRows = 3,
@@ -55,7 +56,7 @@ function MarkdownInput({
 
   const renderCount = () =>
     !!maxLength && (
-      <div className="u-input-count">
+      <div className={inputCountClassName}>
         {value.length} / {maxLength}
       </div>
     );

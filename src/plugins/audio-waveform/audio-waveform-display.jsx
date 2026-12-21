@@ -9,6 +9,7 @@ import { getAccessibleUrl } from '../../utils/source-utils.js';
 import { useService } from '../../components/container-context.js';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import DimensionsProvider from '../../components/dimensions-provider.jsx';
+import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 function AudioWaveformDisplay({ content }) {
   const waveformApiRef = useRef();
@@ -48,7 +49,7 @@ function AudioWaveformDisplay({ content }) {
 
   return (
     <div className="AudioWaveformDisplay">
-      <div className={`AudioWaveformDisplay-dimensionsWrapper relative mx-auto my-0 u-width-${width}`}>
+      <div className={`AudioWaveformDisplay-dimensionsWrapper relative mx-auto my-0 ${contentWidthClassName(width)}`}>
         <DimensionsProvider>
           {({ containerHeight, containerWidth }) => (
             <Fragment>
@@ -69,7 +70,7 @@ function AudioWaveformDisplay({ content }) {
       </div>
       {displayMode === DISPLAY_MODE.interactive && (
         <div
-          className={`AudioWaveformDisplay-controls mx-auto mt-control-wide mb-0 flex justify-between u-width-${width}`}
+          className={`AudioWaveformDisplay-controls mx-auto mt-control-wide mb-0 flex justify-between ${contentWidthClassName(width)}`}
         >
           <Button variant="outline" onClick={handleResetClick}>
             {t('common:reset')}

@@ -7,6 +7,7 @@ import { getAccessibleUrl } from '../../utils/source-utils.js';
 import { useService } from '../../components/container-context.js';
 import CopyrightNotice from '../../components/copyright-notice.jsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
+import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 export default function MarkdownWithImageDisplay({ content }) {
   const clientConfig = useService(ClientConfig);
@@ -18,7 +19,7 @@ export default function MarkdownWithImageDisplay({ content }) {
   const isImageRight = image.position === IMAGE_POSITION.right;
   const imageWrapperClasses = classNames(
     'MarkdownWithImageDisplay-imageWrapper',
-    `u-width-${image.width}`,
+    contentWidthClassName(image.width),
     'pt-[0.5em] pb-[1em] phone:px-0',
     { 'MarkdownWithImageDisplay-imageWrapper--left float-left pr-[2em] pl-0': isImageLeft },
     { 'MarkdownWithImageDisplay-imageWrapper--right float-right pr-0 pl-[2em]': isImageRight },
@@ -26,7 +27,7 @@ export default function MarkdownWithImageDisplay({ content }) {
   );
 
   return (
-    <div className={`MarkdownWithImageDisplay u-horizontally-centered u-width-${width} flow-root phone:grid`}>
+    <div className={`MarkdownWithImageDisplay mx-auto my-0 ${contentWidthClassName(width)} flow-root phone:grid`}>
       <div className={imageWrapperClasses}>
         <img src={imageSrc} className="MarkdownWithImageDisplay-image block w-full" />
         {!!image.copyrightNotice && <CopyrightNotice value={image.copyrightNotice} />}

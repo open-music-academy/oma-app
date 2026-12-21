@@ -10,6 +10,7 @@ import updateValidation from './update-validation.js';
 import Markdown from '../../components/markdown.jsx';
 import Collapse from '../../components/collapsible.jsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
+import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 export default function ProgressionModelsDisplay({ content }) {
   const validatedContent = updateValidation.validateContentAfterUpdates(content);
@@ -101,7 +102,7 @@ export default function ProgressionModelsDisplay({ content }) {
   const abcResult = getPlayableABC();
   const description = getDescription();
   const markdownElem = (
-    <Markdown renderAnchors className="u-horizontally-centered u-width-100">
+    <Markdown renderAnchors className="mx-auto my-0 w-[100%]! phone:w-full!">
       {description}
     </Markdown>
   );
@@ -109,7 +110,7 @@ export default function ProgressionModelsDisplay({ content }) {
 
   return (
     <div className="EP_Educandu_Progression_Models_Display">
-      <div className={`u-horizontally-centered u-width-${content.width}`}>
+      <div className={`mx-auto my-0 ${contentWidthClassName(content.width)}`}>
         {showModelAbc ? <AbcSnippet playableABC={abcResult} /> : null}
         {showModelAbc ? <div className="centered">{getParagraph(abcResult)}</div> : null}
         {showExample ? (

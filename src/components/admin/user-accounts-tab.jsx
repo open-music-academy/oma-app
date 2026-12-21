@@ -34,6 +34,7 @@ import { Dropdown } from '../dropdown.tsx';
 import { Tooltip } from '../tooltip.tsx';
 
 import { Button } from '../ui/button.tsx';
+import { modalClassName } from '../utility-classes.ts';
 
 const logger = new Logger(import.meta.url);
 
@@ -831,7 +832,7 @@ function UserAccountsTab() {
         renderTabBar={() => null}
       />
       <Modal
-        className="u-modal"
+        className={modalClassName}
         okText={t('processAll')}
         open={isBatchProcessingModalOpen}
         title={t('batchProcessingModalTitle')}

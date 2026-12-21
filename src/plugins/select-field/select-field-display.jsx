@@ -7,6 +7,7 @@ import Markdown from '../../components/markdown.jsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import { ensureIsExcluded, ensureIsIncluded } from '../../utils/array-utils.js';
 import { Form, FormItem } from '../../components/form.tsx';
+import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 // The grid's columns from the phone width upwards, by the maximum number of columns (SelectFieldDisplay-grid--N)
 const GRID_COLUMNS_CLASS_NAMES = {
@@ -47,7 +48,7 @@ export default function SelectFieldDisplay({ content, input, canModifyInput, onI
   }
 
   return (
-    <div className={`SelectFieldDisplay u-horizontally-centered u-width-${width}`}>
+    <div className={`SelectFieldDisplay mx-auto my-0 ${contentWidthClassName(width)}`}>
       <Form layout="vertical">
         <FormItem label={label ? <Markdown inline>{label}</Markdown> : null}>
           <div
@@ -66,7 +67,9 @@ export default function SelectFieldDisplay({ content, input, canModifyInput, onI
                 checked={selectedValues.includes(item.key)}
                 onChange={handleSelectionChange}
                 disabled={!canModifyInput}
-                className={classNames('ms-0!', { 'u-readonly-input': !canModifyInput })}
+                className={classNames('ms-0!', {
+                  'text-foreground-secondary! *:text-foreground-secondary!': !canModifyInput
+                })}
               >
                 <Markdown inline>{item.text}</Markdown>
               </InputComponent>

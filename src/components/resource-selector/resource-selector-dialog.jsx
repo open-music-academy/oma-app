@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import ResourceSelector from './resource-selector.jsx';
 import { SOURCE_TYPE } from '../../domain/constants.js';
 import { noop } from '../../utils/noop.ts';
+import { modalClassName } from '../utility-classes.ts';
 
 const DEFAULT_RESOURCE_SELECTOR_DIALOG_ALLOWED_SOURCE_TYPES = Object.values(SOURCE_TYPE);
 
@@ -26,7 +27,7 @@ function ResourceSelectorDialog({
     <Modal
       centered
       width="80%"
-      className="u-modal"
+      className={modalClassName}
       open={isOpen}
       footer={null}
       destroyOnClose

@@ -11,6 +11,7 @@ import CopyrightNotice from '../../components/copyright-notice.jsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import MediaPlayer from '../../components/media-player/media-player.jsx';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
+import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 function MediaAnalysisDisplay({ content }) {
   const mediaPlayerRef = useRef(null);
@@ -193,7 +194,7 @@ function MediaAnalysisDisplay({ content }) {
 
   return (
     <div className="MediaAnalysisDisplay">
-      <div className={`MediaAnalysisDisplay-content u-width-${width || 100} mx-auto my-0`}>
+      <div className={`MediaAnalysisDisplay-content ${contentWidthClassName(width || 100)} mx-auto my-0`}>
         {!!canRenderMediaPlayer && (
           <Fragment>
             <MediaPlayer

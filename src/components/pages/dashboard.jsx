@@ -46,6 +46,7 @@ import {
   roomShape,
   userActivitiesShape
 } from '../../ui/default-prop-types.js';
+import { pageSubtitleClassName, pageTitleClassName } from '../utility-classes.ts';
 
 function Dashboard({ initialState }) {
   const user = useUser();
@@ -306,7 +307,7 @@ function Dashboard({ initialState }) {
         <section className="grid grid-flow-col [align-items:start] [justify-content:start] gap-5 phone:grid-flow-row phone:items-center phone:justify-center phone:justify-items-center phone:gap-2.5">
           <div className="rounded-[50%] bg-white p-2.5">
             <Avatar
-              className="u-avatar"
+              className="border border-border-light"
               shape="circle"
               size={AVATAR_SIZE_BIG}
               src={gravatarUrl}
@@ -314,8 +315,8 @@ function Dashboard({ initialState }) {
             />
           </div>
           <div className="mt-[55px] text-(length:--oma-font-size-sm) text-foreground-secondary phone:mt-0 phone:grid phone:grid-flow-row phone:justify-items-center">
-            <div className="u-page-title">{user.displayName}</div>
-            <div className="u-page-subtitle">
+            <div className={pageTitleClassName}>{user.displayName}</div>
+            <div className={pageSubtitleClassName}>
               <div>
                 {t('rolePrefix')} {t(`common:role_${user.role}`)}
               </div>

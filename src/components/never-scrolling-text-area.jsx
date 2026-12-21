@@ -4,6 +4,7 @@ import classNames from 'classnames';
 import React from 'react';
 import DebouncedInput from './debounced-input.jsx';
 import { HORIZONTAL_ALIGNMENT, VERTICAL_ALIGNMENT } from '../domain/constants.js';
+import { inputCountClassName } from './utility-classes.ts';
 
 const { TextArea } = Input;
 
@@ -63,7 +64,7 @@ function NeverScrollingTextArea({
 
   const renderCount = () =>
     !!textAreaProps.maxLength && (
-      <div className="u-input-count">
+      <div className={inputCountClassName}>
         {(textAreaProps.value || '').length} / {textAreaProps.maxLength}
       </div>
     );

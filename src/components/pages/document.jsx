@@ -105,6 +105,7 @@ import {
   getFavoriteActionTooltip,
   tryBringSectionIntoView
 } from '../../utils/document-utils.js';
+import { modalBodyClassName, modalClassName } from '../utility-classes.ts';
 
 const logger = new Logger(import.meta.url);
 
@@ -1508,7 +1509,7 @@ function Document({ initialState }) {
 
       <Modal
         maskClosable={false}
-        className="u-modal"
+        className={modalClassName}
         okText={t('common:save')}
         canceText={t('common:cancel')}
         open={isExtendedSaveModelOpen}
@@ -1516,7 +1517,11 @@ function Document({ initialState }) {
         onOk={handleExtendedSaveModalSave}
         onCancel={handleExtendedSaveModalCancel}
       >
-        <Form layout="vertical" onSubmit={() => handleEditSave({ isExtendedSave: true })} className="u-modal-body">
+        <Form
+          layout="vertical"
+          onSubmit={() => handleEditSave({ isExtendedSave: true })}
+          className={modalBodyClassName}
+        >
           <FormItem label={t('common:documentRevisionCreatedBecauseLabel')}>
             <NeverScrollingTextArea
               value={revisionCreatedBecause}

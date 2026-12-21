@@ -154,7 +154,7 @@ function StorageTab({ allRoomMediaOverview = null, loading = false, onAllRoomMed
     return (
       <div className="grid grid-flow-col grid-cols-[auto_1fr] items-baseline gap-5">
         <div className="grid grid-flow-col grid-cols-[auto_1fr] items-baseline gap-control-wide">
-          <span className="u-label">{t('common:room')}:</span>
+          <span className="text-foreground">{t('common:room')}:</span>
           <Select
             options={roomOptions}
             value={selectedRoomId}

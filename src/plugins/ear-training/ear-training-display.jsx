@@ -18,6 +18,7 @@ import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import MediaPlayer from '../../components/media-player/media-player.jsx';
 import { ensureIsIncluded, shuffleItems } from '../../utils/array-utils.js';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
+import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 const RadioButton = Radio.Button;
 const RadioGroup = Radio.Group;
@@ -118,7 +119,7 @@ function EarTrainingDisplay({ content }) {
   return (
     <div className="EarTrainingDisplay fa5">
       <div
-        className={`EarTrainingDisplay-contentWrapper mx-auto flex max-w-full flex-col text-center u-width-${width}`}
+        className={`EarTrainingDisplay-contentWrapper mx-auto flex max-w-full flex-col text-center ${contentWidthClassName(width)}`}
       >
         <h3>
           <Markdown inline>{title}</Markdown>

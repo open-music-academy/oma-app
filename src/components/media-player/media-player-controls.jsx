@@ -126,7 +126,7 @@ function MediaPlayerControls({
     case MEDIA_PLAYER_CONTROLS_STATE.loading:
       primaryButton = (
         <Button variant="link" size="icon-lg">
-          <SpinIcon className="u-spin" />
+          <SpinIcon className="animate-[spin_2s_infinite_linear]" />
         </Button>
       );
       disableSecondaryControls = true;

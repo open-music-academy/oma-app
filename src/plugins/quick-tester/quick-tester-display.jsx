@@ -11,6 +11,7 @@ import CardSelector from '../../components/card-selector.jsx';
 import IterationPanel from '../../components/iteration-panel.jsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import { ensureIsIncluded, shuffleItems } from '../../utils/array-utils.js';
+import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 const RadioButton = Radio.Button;
 const RadioGroup = Radio.Group;
@@ -67,7 +68,9 @@ function QuickTesterDisplay({ content }) {
 
   return (
     <div className="QuickTesterDisplay mx-auto my-0">
-      <div className={`QuickTesterDisplay-content mx-auto my-0 flex flex-col items-center u-width-${content.width}`}>
+      <div
+        className={`QuickTesterDisplay-content mx-auto my-0 flex flex-col items-center ${contentWidthClassName(content.width)}`}
+      >
         <Collapsible
           title={<Markdown inline>{content.teaser}</Markdown>}
           isCollapsible

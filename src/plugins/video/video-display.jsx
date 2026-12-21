@@ -5,6 +5,7 @@ import CopyrightNotice from '../../components/copyright-notice.jsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import MediaPlayer from '../../components/media-player/media-player.jsx';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
+import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 function VideoDisplay({ content }) {
   const clientConfig = useService(ClientConfig);
@@ -15,7 +16,7 @@ function VideoDisplay({ content }) {
 
   return (
     <div className="VideoDisplay">
-      <div className={`VideoDisplay-content mx-auto my-0 u-width-${content.width || 100}`}>
+      <div className={`VideoDisplay-content mx-auto my-0 ${contentWidthClassName(content.width || 100)}`}>
         {!!url && (
           <MediaPlayer
             allowDownload={allowDownload}

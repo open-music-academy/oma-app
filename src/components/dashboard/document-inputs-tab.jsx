@@ -12,6 +12,7 @@ import { useDateFormat } from '../locale-context.jsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
 import { documentInputShape } from '../../ui/default-prop-types.js';
 import { confirmDocumentInputDelete } from '../confirmation-dialogs.jsx';
+import { dangerActionButtonClassName } from '../utility-classes.ts';
 
 function DocumentInputsTab({ loading, documentInputs, onDeleteDocumentInput }) {
   const { formatDate } = useDateFormat();
@@ -66,7 +67,7 @@ function DocumentInputsTab({ loading, documentInputs, onDeleteDocumentInput }) {
                       <Button
                         variant="ghost"
                         size="icon-sm"
-                        className="u-action-button u-danger-action-button"
+                        className={dangerActionButtonClassName}
                         onClick={() => handleDocumentInputDeleteClick(documentInput)}
                       >
                         <DeleteIcon />

@@ -9,6 +9,7 @@ import { useService } from '../../components/container-context.js';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import { useIsMounted, useOnComponentUnmount } from '../../ui/hooks.js';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
+import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 function PdfViewerDisplay({ content }) {
   const { sourceUrl, initialPageNumber, showTextOverlay, width, caption } = content;
@@ -63,7 +64,7 @@ function PdfViewerDisplay({ content }) {
 
   return (
     <div className="PdfViewerDisplay">
-      <div className={`PdfViewerDisplay-viewer mx-auto my-0 u-width-${width || 100}`}>
+      <div className={`PdfViewerDisplay-viewer mx-auto my-0 ${contentWidthClassName(width || 100)}`}>
         <PdfDocument
           file={fileObject}
           pageNumber={pageNumber}
@@ -72,7 +73,7 @@ function PdfViewerDisplay({ content }) {
         />
       </div>
       {!!caption && (
-        <div className={`PdfViewerDisplay-caption mx-auto my-0 text-center u-width-${width || 100}`}>
+        <div className={`PdfViewerDisplay-caption mx-auto my-0 text-center ${contentWidthClassName(width || 100)}`}>
           <Markdown inline>{caption}</Markdown>
         </div>
       )}
