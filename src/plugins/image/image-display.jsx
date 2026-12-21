@@ -100,7 +100,12 @@ function ImageDisplay({ content }) {
   const renderHoverEffect = () => (
     <canvas
       ref={hoverEffectCanvasRef}
-      className={`ImageDisplay-hoverEffectImage u-width-${width} absolute inset-0 mx-auto my-0 hidden max-w-full`}
+      className={classNames(
+        'ImageDisplay-hoverEffectImage',
+        `u-width-${width}`,
+        'absolute inset-0 mx-auto my-0 max-w-full',
+        shouldApplyHoverEffect ? 'block' : 'hidden'
+      )}
       onMouseLeave={handleHoverEffectImageMouseLeave}
     />
   );

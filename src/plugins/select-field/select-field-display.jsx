@@ -54,6 +54,8 @@ export default function SelectFieldDisplay({ content, input, canModifyInput, onI
             className={classNames(
               `SelectFieldDisplay-grid SelectFieldDisplay-grid--${maxColumns}`,
               'grid grid-flow-row grid-cols-[1fr] gap-content [align-items:start]',
+              '[&_[data-slot=checkbox]]:[align-self:start]! [&_[data-slot=checkbox]]:[transform:translate(0,3.875px)]!',
+              '[&_[data-slot=radio-group-item]]:[align-self:start]! [&_[data-slot=radio-group-item]]:[transform:translate(0,3.875px)]!',
               GRID_COLUMNS_CLASS_NAMES[maxColumns]
             )}
           >
@@ -64,7 +66,7 @@ export default function SelectFieldDisplay({ content, input, canModifyInput, onI
                 checked={selectedValues.includes(item.key)}
                 onChange={handleSelectionChange}
                 disabled={!canModifyInput}
-                className={classNames({ 'u-readonly-input': !canModifyInput })}
+                className={classNames('ms-0!', { 'u-readonly-input': !canModifyInput })}
               >
                 <Markdown inline>{item.text}</Markdown>
               </InputComponent>

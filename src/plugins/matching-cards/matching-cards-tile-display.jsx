@@ -106,12 +106,18 @@ function MatchingCardsTileDisplay({
     const classes = classNames(
       'MatchingCardsTileDisplay-mediaControlBar',
       'h-[30px] w-full justify-center bg-[#e3e3e3] p-[3px]',
-      isVisible ? 'is-visible flex' : 'hidden'
+      isVisible ? 'is-visible flex' : 'hidden',
+      '[.MatchingCardsTileDisplay-surfaceOverlay:hover>&]:flex!'
     );
 
     return (
       <div className={classes}>
-        <Button variant="outline" size="icon-sm" onClick={handleMediaControlClick}>
+        <Button
+          variant="outline"
+          size="icon-sm"
+          className="flex! items-center justify-center"
+          onClick={handleMediaControlClick}
+        >
           {playMedia ? <StopIcon /> : <PlayIcon />}
         </Button>
       </div>

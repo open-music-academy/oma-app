@@ -1,4 +1,5 @@
-/* ExtendedAspectRatioPicker: the rules that are not Tailwind classes (Phase 5b) */
+/* ExtendedAspectRatioPicker: the rules that are not Tailwind classes (Phase 5b): the larger slider handle on touch
+   devices (a media query with a pseudo element, as in step-slider.css and media-volume-slider.css) */
 @media (pointer: coarse) {
   .ExtendedAspectRatioPicker [data-slot='slider-handle'] {
     transform: scale(1.5) !important;

@@ -61,11 +61,11 @@ function TrackMixerDisplay({
             value={selectedVolumePresetIndex}
             options={volumePresets.map((preset, index) => ({ label: preset.name, value: index }))}
             onSelect={handleVolumePresetOptionSelect}
-            className="TrackMixerDisplay-volumePresetSelector"
+            className="TrackMixerDisplay-volumePresetSelector max-w-[200px] underline"
           />
         </div>
       )}
-      <div className="TrackMixerDisplay-tracks flex flex-wrap">
+      <div className="TrackMixerDisplay-tracks -mt-2.5! -ml-2.5! flex flex-wrap *:mt-2.5! *:ml-2.5!">
         {tracks.map((track, trackIndex) => (
           <div key={track.key} className="w-[60px] select-none">
             <div>

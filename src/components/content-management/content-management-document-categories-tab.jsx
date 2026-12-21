@@ -219,7 +219,8 @@ function ContentManagementDocumentCategoriesTab() {
             label,
             extra,
             key: documentCategory._id,
-            className: 'ContentManagementDocumentCategoriesTab-categoryPanel',
+            className:
+              'ContentManagementDocumentCategoriesTab-categoryPanel [&_[data-slot=collapse-header]]:items-center!',
             children: (
               <div className="ContentManagementDocumentCategoriesTab-categoryDetails">
                 {!!documentCategory.description && (

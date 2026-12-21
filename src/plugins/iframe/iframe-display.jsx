@@ -9,8 +9,9 @@ function IframeDisplay({ content }) {
         src={content.url}
         style={{ height: `${content.height}px` }}
         className={classNames(
-          'Iframe-frame',
+          'Iframe-frame mx-auto my-0 block',
           { 'Iframe-frame--borderVisible': content.isBorderVisible },
+          content.isBorderVisible ? '[border:1px_solid_var(--oma-border-dark)]' : '[border:none]',
           `u-width-${content.width || 100}`
         )}
       />

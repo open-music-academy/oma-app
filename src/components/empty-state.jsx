@@ -61,8 +61,20 @@ function EmptyState({
   }
 
   return (
-    <div className={classNames('EmptyState', { 'EmptyState--compact': compact })}>
-      <Result icon={icon || defaultIcon} title={title} status={status} subTitle={subtitle} extra={actions} />
+    <div
+      className={classNames(
+        'EmptyState [&_[data-slot=result-subtitle]]:mx-auto [&_[data-slot=result-subtitle]]:my-0 [&_[data-slot=result-subtitle]]:max-w-[400px] [&_[data-slot=result-subtitle]]:pt-content [&_[data-slot=result-subtitle]]:text-(length:--oma-font-size-sm)! [&_[data-slot=result-subtitle]]:text-foreground-secondary!',
+        { 'EmptyState--compact': compact }
+      )}
+    >
+      <Result
+        icon={icon || defaultIcon}
+        title={title}
+        status={status}
+        subTitle={subtitle}
+        extra={actions}
+        className={classNames({ 'p-0!': compact })}
+      />
     </div>
   );
 }

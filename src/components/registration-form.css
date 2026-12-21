@@ -1,6 +1,0 @@
-/* RegistrationForm: the rules that are not Tailwind classes (Phase 5b) */
-
-/* Beats the line height of the checkbox label's text-sm */
-.RegistrationForm-termsAndConditionsCheckbox {
-  line-height: initial;
-}

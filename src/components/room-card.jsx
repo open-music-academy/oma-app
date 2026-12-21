@@ -182,7 +182,7 @@ function RoomCard({
 
   return (
     <Card
-      className="RoomCard w-[330px] phone:max-w-[calc(100vw-2*var(--oma-page-padding))]"
+      className="RoomCard w-[330px] phone:max-w-[calc(100vw-2*var(--oma-page-padding))] [&_[data-slot=card-actions]>*]:flex [&_[data-slot=card-actions]>*]:justify-center [&_[data-slot=card-body]]:p-content! [&_[data-slot=card-head]]:px-content! [&_[data-slot=card-head]]:py-0!"
       actions={actions}
       title={renderTitle()}
     >

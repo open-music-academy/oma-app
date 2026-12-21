@@ -89,17 +89,19 @@ function ResourceSelector({
   };
 
   return (
-    <div className="ResourceSelector relative h-[70vh]">
+    <div className="ResourceSelector relative h-[70vh] [&_[data-slot=tabs-content-holder]]:h-full! [&_[data-slot=tabs-content-holder]]:[position:unset]!">
       <Tabs
         size="small"
         activeKey={selectedSourceType || visibleSourceTypes[0] || null}
         onChange={handleSourceTypeTabChange}
         destroyInactiveTabPane
+        className="h-full!"
         items={visibleSourceTypes.map(sourceType => ({
           key: sourceType,
           icon: renderTabIcon(sourceType),
           label: t(`sourceType_${sourceType}`),
-          children: renderTabContent(sourceType)
+          children: renderTabContent(sourceType),
+          className: 'h-full!'
         }))}
       />
     </div>

@@ -1,4 +1,4 @@
-/* UserRoleInfo: the rules that are not Tailwind classes (Phase 5b) */
+/* UserRoleInfo: the rendered Markdown in the help dialog (Phase 5b) */
 .UserRoleInfo-modalContent h1 {
   font-size: var(--oma-font-size-lg);
   font-weight: bold;

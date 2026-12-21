@@ -158,7 +158,7 @@ function DiagramNetEditor({ content, onContentChanged }) {
         styles={{ body: modalBodyStyle }}
         destroyOnClose
         centered
-        className="DiagramNetEditor-modal"
+        className="DiagramNetEditor-modal [&_[data-slot=modal-content]]:p-0!"
       >
         {!!iframeUrl && (
           <Fragment>

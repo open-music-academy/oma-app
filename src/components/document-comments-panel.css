@@ -1,8 +1,0 @@
-/* DocumentCommentsPanel: the rules that are not Tailwind classes (Phase 5b) */
-.DocumentCommentsPanel [data-slot='collapse-header'] {
-  align-items: center !important;
-}
-
-.DocumentCommentsPanel [data-slot='collapse-header-text'] {
-  width: 100%;
-}

@@ -20,7 +20,13 @@ function UsedStorage({ usedBytes = 0, maxBytes = 0, showLabel = false }) {
     <div className="UsedStorage w-full">
       <div className="UsedStorage-progress flex items-baseline">
         {!!showLabel && <span className="mr-[15px] flex-none">{t('label')}:</span>}
-        <Progress strokeLinecap="square" percent={Math.min(100, percent)} status={status} showInfo={false} />
+        <Progress
+          className="mb-0!"
+          strokeLinecap="square"
+          percent={Math.min(100, percent)}
+          status={status}
+          showInfo={false}
+        />
         <span className="shrink-0 pl-2.5">{displayedPercent}</span>
       </div>
       <span className="flex justify-end text-(length:--oma-font-size-xs)">{`${usedSpace} / ${maxSpace}`}</span>

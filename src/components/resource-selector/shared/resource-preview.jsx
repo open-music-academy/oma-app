@@ -89,7 +89,7 @@ function ResourcePreview({ urlOrFile, fullWidth = false, onResourceLoad = noop }
 
   const renderImage = () => (
     <div className="ResourcePreview-image flex justify-center">
-      <img src={sourceUrl} onLoad={handleImageLoad} />
+      <img className="max-h-full max-w-full object-contain" src={sourceUrl} onLoad={handleImageLoad} />
     </div>
   );
 

@@ -188,7 +188,7 @@ function MediaPlayerProgressBar({
     return (
       <Fragment key={part.startPosition}>
         <div
-          className="MediaPlayerProgressBar-mark absolute top-px left-0 h-2 [border-left:1px_dotted_var(--oma-border-dark)] [border-right:1px_dotted_#FFFFFF]"
+          className="MediaPlayerProgressBar-mark absolute top-px left-0 h-2 [border-left:1px_dotted_var(--oma-border-dark)] [border-right:1px_dotted_#FFFFFF] group-hovered/progress:top-0! group-hovered/progress:h-[10px]! group-hovered/progress:p-0!"
           style={{ left: `${leftPx}px` }}
         />
         <div
@@ -209,7 +209,7 @@ function MediaPlayerProgressBar({
   };
 
   const rootClasses = classNames('MediaPlayerProgressBar relative mt-5 mr-0 mb-[30px] ml-0 h-2 w-full px-0 py-px', {
-    'is-enabled': !disabled && isMediaLoaded
+    'is-enabled group/progress hovered:cursor-pointer hovered:p-0!': !disabled && isMediaLoaded
   });
   const interractionOverlayClasses = classNames(
     'MediaPlayerProgressBar-interractionOverlay absolute top-0 left-0 h-2.5 w-full',
@@ -221,7 +221,7 @@ function MediaPlayerProgressBar({
 
   return (
     <div className={rootClasses} ref={progressBarRef}>
-      <div className="MediaPlayerProgressBar-baseBar h-2 w-full bg-background-base px-0 py-px" />
+      <div className="MediaPlayerProgressBar-baseBar h-2 w-full bg-background-base px-0 py-px group-hovered/progress:top-0! group-hovered/progress:h-[10px]! group-hovered/progress:p-0!" />
       {!disabled && !!tooltipState && (
         <div
           className="absolute top-[-40px] z-(--oma-z-overlay) flex flex-col items-center justify-center"
@@ -234,7 +234,7 @@ function MediaPlayerProgressBar({
         </div>
       )}
       <div
-        className="MediaPlayerProgressBar-progress absolute top-px left-0 h-2 bg-[#c0cddd]"
+        className="MediaPlayerProgressBar-progress absolute top-px left-0 h-2 bg-[#c0cddd] group-hovered/progress:top-0! group-hovered/progress:h-[10px]! group-hovered/progress:p-0!"
         style={{ width: `${currentProgressInPx}px` }}
       />
       {!!isMediaLoaded && parts.map(renderPartStart)}

@@ -87,7 +87,7 @@ function TrackMixerEditor({
                 value={selectedVolumePresetIndex}
                 options={volumePresets.map((preset, index) => ({ label: preset.name, value: index }))}
                 onSelect={onSelectedVolumePresetIndexChange}
-                className="TrackMixerEditor-volumePresetSelector"
+                className="TrackMixerEditor-volumePresetSelector w-full"
               />
               <Tooltip title={t('common:edit')}>
                 <Button onClick={handleVolumePresetsSettingsClick} size="icon">
