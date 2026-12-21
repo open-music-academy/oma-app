@@ -1,6 +1,6 @@
 # Architektur – Detailanalyse
 
-Stand: 2026-12-15
+Stand: 2026-12-21
 Commit: HEAD
 
 Ergänzt die Übersicht in [../../CLAUDE.md](../../CLAUDE.md) um Details, die aus der Kurzbeschreibung nicht hervorgehen.
@@ -40,8 +40,8 @@ Das `preventOverrun`-Flag verhindert überlappende Ausführungen. Jobs leben unt
 
 ## SSR + Client-Hydration
 
-- Server rendert React per `ReactDOMServer.renderToString()` in [src/server/page-renderer.jsx](../../src/server/page-renderer.jsx); das umgebende HTML-Dokument kommt aus [src/components/html-document.jsx](../../src/components/html-document.jsx). `PageResolver` liefert nur die Seitenkomponente; Seitenrahmen (`PageTemplate`, `HomepageTemplate`) und `SiteLogo` importieren die Seiten selbst (seit Phase 2c). Ant-Design-Styles werden aus dem CSS-in-JS-Cache extrahiert und in das HTML eingebettet.
-- Globale Daten (User, Settings, Theme, Resources, Licenses) werden per `htmlescape()` in `window.__*__`-Globals serialisiert – XSS-sicher.
+- Server rendert React per `ReactDOMServer.renderToString()` in [src/server/page-renderer.jsx](../../src/server/page-renderer.jsx); das umgebende HTML-Dokument kommt aus [src/components/html-document.jsx](../../src/components/html-document.jsx). `PageResolver` liefert nur die Seitenkomponente; Seitenrahmen (`PageTemplate`, `HomepageTemplate`) und `SiteLogo` importieren die Seiten selbst (seit Phase 2c).
+- Globale Daten (User, Settings, Resources, Licenses) werden per `htmlescape()` in `window.__*__`-Globals serialisiert – XSS-sicher.
 - Client hydriert in [src/bootstrap/client-bootstrapper.js](../../src/bootstrap/client-bootstrapper.js) per `ReactDOMClient.hydrateRoot()`.
 - **Preloader-Pattern:** Wenn `PageComponent.clientPreloader` existiert, wird es vor der Hydration instanziiert und `preload(initialState, request)` aufgerufen.
 - **Kuriosität:** Der globale Key heißt `window.__initalState__` (fehlendes „i"). Typo ist auf Server- und Client-Seite hart verdrahtet – ein Rename muss koordiniert passieren.

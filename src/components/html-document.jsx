@@ -29,7 +29,6 @@ function HtmlDocument({
   title,
   content,
   styles = DEFAULT_HTML_DOCUMENT_STYLES,
-  themeStylesData,
   scripts = DEFAULT_HTML_DOCUMENT_SCRIPTS,
   additionalHeadHtml = ''
 }) {
@@ -44,12 +43,6 @@ function HtmlDocument({
       <link key={index.toString()} rel="stylesheet" href={style.href} />
     ) : (
       <style key={index.toString()} dangerouslySetInnerHTML={{ __html: style.content }} />
-    );
-  });
-
-  const themeStyleElements = themeStylesData.map((styleData, index) => {
-    return (
-      <style key={`theme-${index}`} {...styleData.attributes} dangerouslySetInnerHTML={{ __html: styleData.content }} />
     );
   });
 
@@ -72,7 +65,6 @@ function HtmlDocument({
         />
         {additionalHeadElements}
         {styleElements}
-        {themeStyleElements}
       </head>
       <body>
         <div id="root" dangerouslySetInnerHTML={{ __html: content }} />
@@ -87,12 +79,6 @@ HtmlDocument.propTypes = {
   content: PropTypes.string.isRequired,
   scripts: PropTypes.array,
   styles: PropTypes.array,
-  themeStylesData: PropTypes.arrayOf(
-    PropTypes.shape({
-      attributes: PropTypes.object.isRequired,
-      content: PropTypes.string.isRequired
-    })
-  ).isRequired,
   title: PropTypes.string.isRequired,
   uiLanguage: PropTypes.string.isRequired
 };

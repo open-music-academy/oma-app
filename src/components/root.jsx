@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { ConfigProvider } from 'antd';
 import { Toaster } from './ui/sonner.tsx';
 import { Container } from '../common/di.ts';
 import { UserProvider } from './user-context.jsx';
@@ -20,7 +19,6 @@ function Root({
   notificationsCount,
   container,
   initialState = null,
-  theme,
   settings,
   uiLanguage,
   pageName,
@@ -30,24 +28,22 @@ function Root({
 
   return (
     <ContainerProvider value={container}>
-      <ConfigProvider theme={theme}>
-        <PageNameProvider value={pageName}>
-          <LocaleProvider value={uiLanguage}>
-            <SettingsProvider value={settings}>
-              <RequestProvider value={request}>
-                <UserProvider value={user}>
-                  <NotificationProvider value={notificationsCount}>
-                    <DialogProvider>
-                      <PageComponent initialState={initialState} />
-                    </DialogProvider>
-                    <Toaster />
-                  </NotificationProvider>
-                </UserProvider>
-              </RequestProvider>
-            </SettingsProvider>
-          </LocaleProvider>
-        </PageNameProvider>
-      </ConfigProvider>
+      <PageNameProvider value={pageName}>
+        <LocaleProvider value={uiLanguage}>
+          <SettingsProvider value={settings}>
+            <RequestProvider value={request}>
+              <UserProvider value={user}>
+                <NotificationProvider value={notificationsCount}>
+                  <DialogProvider>
+                    <PageComponent initialState={initialState} />
+                  </DialogProvider>
+                  <Toaster />
+                </NotificationProvider>
+              </UserProvider>
+            </RequestProvider>
+          </SettingsProvider>
+        </LocaleProvider>
+      </PageNameProvider>
     </ContainerProvider>
   );
 }
@@ -60,7 +56,6 @@ Root.propTypes = {
   PageComponent: PropTypes.func.isRequired,
   container: PropTypes.instanceOf(Container).isRequired,
   initialState: PropTypes.any,
-  theme: PropTypes.any.isRequired,
   uiLanguage: PropTypes.string.isRequired
 };
 

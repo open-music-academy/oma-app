@@ -1,7 +1,7 @@
 # Offene Punkte / Beobachtungen
 
-Stand: 2026-12-16
-Commit: 98974d9b
+Stand: 2026-12-21
+Commit: HEAD
 
 Liste von Auffälligkeiten aus der ersten Durchsicht. Keine Bugs, die User melden, sondern Dinge, die einem neuen Entwickler (oder Claude in einer späteren Session) sofort Kontext geben sollen. Einträge bei Erledigung in Abschnitt `## Erledigt` verschieben (mit Commit-Hash).
 
@@ -35,7 +35,6 @@ Subjektive Einschätzung aus der ersten Durchsicht – zu diskutieren, nicht ges
 
 - `[Repo]` **Typo `__initalState__` beheben.** Koordiniertes Rename Server + Client + ggf. aller einbettenden Apps. Nur Kosmetik, aber mit Migrationspfad. → _Code-Stil & Legacy_.
 - `[Repo]` **`boolStringSchema` ausphasen.** Legacy-String-Booleans identifizieren, Clients umstellen, Schema entfernen. → _Code-Stil & Legacy_.
-- `[Beides]` **Ant-Design-Update-Pfad.** Exakt-Pinning auf `5.21.2` blockiert auch uns bei Sicherheitsupdates. Ein Plan für regelmäßige UI-Lib-Updates fehlt. → _Versionen & Pinning_.
 - `[Repo]` **Plugin-Contract verdokumentieren und versionieren.** Relevant, sobald Custom-Plugins in fremden Apps leben (`typeName`-Stabilität + Migrations-Hooks). Für unsere Instanz nur relevant, wenn wir selbst Custom-Plugins entwickeln. → _Dokumentations-Lücken_ / `plugins.md`.
 - `[Beides]` **Markdown-Sanitizing im Detail prüfen.** Audit-Thema: Wenn Nutzer-Input auf unserer Instanz gerendert wird (und das ist Kernfunktion), ist das ein direktes XSS-Risiko. → _Sicherheit_.
 
@@ -66,7 +65,6 @@ Subjektive Einschätzung aus der ersten Durchsicht – zu diskutieren, nicht ges
 ## Versionen & Pinning
 
 - Node: `.node-version` (26.15.0) gilt für fnm, CI (`setup-node`) und das Docker-Image; `engines.node`: `^26.0.0` (Phase 3).
-- Ant Design: exakt auf `5.21.2` gepinnt, Icons auf `5.5.1`. Blockiert ggf. Sicherheitsupdates.
 - React / React-DOM: `~18.2.0` (Patch-Updates ok).
 - `passport-saml`: `^5.1.1`.
 
@@ -90,4 +88,4 @@ Subjektive Einschätzung aus der ersten Durchsicht – zu diskutieren, nicht ges
 
 ## Erledigt
 
-_(leer – hier landen Einträge mit Commit-Hash, wenn sie behoben wurden)_
+- **Ant-Design-Update-Pfad / exaktes Pinning auf `5.21.2`:** erledigt, Ant Design ist seit Phase 5, Schritt 14 (`phase-5-cleanup`) entfernt; die Komponenten sind eigene auf shadcn/ui.

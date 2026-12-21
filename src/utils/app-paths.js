@@ -27,8 +27,5 @@ export const appPaths = {
   resourcesFile: path.join(appRoot, 'dist/resources.json'),
   staticDir: path.join(appRoot, 'src/static'),
   faviconDataFile: path.join(appRoot, 'src/favicon/favicon-data.json'),
-  globalVariablesFile: path.join(appRoot, 'src/styles/global-variables.less'),
-  // OMA's design values (--oma-*), which the LESS variables above build on
-  themeFile: path.join(appRoot, 'src/styles/theme.css'),
   migrationsDir: path.join(appRoot, 'migrations')
 };
