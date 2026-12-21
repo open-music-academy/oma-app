@@ -61,6 +61,7 @@ import { Modal } from '../modal.tsx';
 import { toast } from 'sonner';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
+import { ButtonGroup } from '../button-group.tsx';
 import DocumentCommentApiClient from '../../api-clients/document-comment-api-client.js';
 import { ensurePluginComponentAreLoadedForSections } from '../../utils/plugin-utils.js';
 import { createDocumentInputUploadedFileName } from '../../utils/document-input-utils.js';
@@ -1187,26 +1188,17 @@ function Document({ initialState }) {
         <EditIcon />
         <span>{t('common:editMetadata')}</span>
       </Button>
-      <div className="DocumentPage-focusHeaderButtonGroup">
-        <Button
-          disabled={!isDirty || isSaving}
-          className="DocumentPage-focusHeaderButton DocumentPage-focusHeaderButton--leftOfGroup"
-          onClick={handleEditSave}
-        >
+      <ButtonGroup>
+        <Button disabled={!isDirty || isSaving} className="DocumentPage-focusHeaderButton" onClick={handleEditSave}>
           {isSaving ? <SpinIcon spin aria-label="loading" /> : <SaveIcon />}
           <span>{t('saveChanges')}</span>
         </Button>
         <Tooltip title={t('extendedSaveChanges')}>
-          <Button
-            disabled={!isDirty}
-            className="DocumentPage-focusHeaderButton DocumentPage-focusHeaderButton--rightOfGroup"
-            onClick={handleExtendedSaveModalOpen}
-            size="icon"
-          >
+          <Button disabled={!isDirty} onClick={handleExtendedSaveModalOpen} size="icon">
             <SettingsIcon />
           </Button>
         </Tooltip>
-      </div>
+      </ButtonGroup>
     </FocusHeader>
   );
 

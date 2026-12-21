@@ -20,6 +20,7 @@
 @source './components/avatar.tsx';
 @source './components/badge.tsx';
 @source './components/breadcrumb.tsx';
+@source './components/button-group.tsx';
 @source './components/card.tsx';
 @source './components/checkbox.tsx';
 @source './components/collapse.tsx';
