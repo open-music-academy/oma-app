@@ -1,14 +1,11 @@
 import { Input } from './input.tsx';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import React, { useContext } from 'react';
+import React from 'react';
 import DebouncedInput from './debounced-input.jsx';
-import { FormItemInputContext } from '../utils/pre-resolved-modules.js';
 import { HORIZONTAL_ALIGNMENT, VERTICAL_ALIGNMENT } from '../domain/constants.js';
 
 const { TextArea } = Input;
-
-const EMPTY_OBJECT = {};
 
 const selectSiblingTextarea = (element, selectStart) => {
   const textarea = element.parentNode.querySelector('textarea');
@@ -40,8 +37,6 @@ function NeverScrollingTextArea({
   verticalAlignment = VERTICAL_ALIGNMENT.top,
   ...textAreaProps
 }) {
-  const context = useContext(FormItemInputContext);
-
   const componentClasses = classNames(
     'NeverScrollingTextArea',
     {
@@ -53,8 +48,8 @@ function NeverScrollingTextArea({
       'NeverScrollingTextArea--horizontalAlignmentRight': horizontalAlignment === HORIZONTAL_ALIGNMENT.right,
       'NeverScrollingTextArea--embeddable': embeddable,
       'is-disabled': disabled,
-      'has-error': context.status === 'error',
-      'has-warning': context.status === 'warning'
+      // The own form marks an invalid control (Phase 5, step 10); antd's form context did before
+      'has-error': textAreaProps['aria-invalid'] === true || textAreaProps['aria-invalid'] === 'true'
     },
     className
   );
@@ -69,18 +64,16 @@ function NeverScrollingTextArea({
   return (
     <div className={componentClasses}>
       <div onClick={disabled ? null : handleTopContainerClick} />
-      <FormItemInputContext.Provider value={EMPTY_OBJECT}>
-        {!debounced && <TextArea {...textAreaProps} autoSize={{ minRows }} disabled={disabled} />}
-        {!!debounced && (
-          <DebouncedInput
-            apiRef={debouncedApiRef}
-            {...textAreaProps}
-            autoSize={{ minRows }}
-            disabled={disabled}
-            elementType={TextArea}
-          />
-        )}
-      </FormItemInputContext.Provider>
+      {!debounced && <TextArea {...textAreaProps} autoSize={{ minRows }} disabled={disabled} />}
+      {!!debounced && (
+        <DebouncedInput
+          apiRef={debouncedApiRef}
+          {...textAreaProps}
+          autoSize={{ minRows }}
+          disabled={disabled}
+          elementType={TextArea}
+        />
+      )}
       <div onClick={disabled ? null : handleBottomContainerClick} />
       {renderCount()}
     </div>
