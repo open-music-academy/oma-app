@@ -160,7 +160,7 @@ See [docs/configuration.md](docs/configuration.md) for all configuration options
 
 The suite in `e2e/` is the safety net for the modernization; read [e2e/README.md](e2e/README.md) before changing it.
 
-- Run from the repo root with the pinned Node: `pnpm e2e [--spec path] [--grep title]`. It starts the Docker services and its own environment (ports 3100/10100, database `e2e-educandu-db`, bucket `e2e-educandu-cdn`). Other scripts: `e2e:ui` (Playwright UI mode), `e2e:debug` (Inspector), `e2e:serve`, `e2e:report`, and `e2e:gallery` / `e2e:gallery:update` (screenshot comparison with a local baseline taken from `oma-web`; run it after changes that can affect rendering).
+- Run from the repo root with the pinned Node: `pnpm e2e [--spec path] [--grep title]`. It starts the Docker services and its own environment (ports 3100/10100, database `e2e-educandu-db`, bucket `e2e-educandu-cdn`). Other scripts: `e2e:ui` (Playwright UI mode), `e2e:debug` (Inspector), `e2e:serve`, `e2e:report`, and `e2e:gallery` / `e2e:gallery:update` (screenshot comparison with a local baseline taken from `oma-web`; run it after changes that can affect rendering), and `e2e:styles` / `e2e:styles:update` (computed styles of the same views at three widths, at rest, hovered and focused, against a local baseline taken on `main`; for changes that must not change the look).
 - While iterating: `pnpm e2e:serve` in one terminal, `pnpm e2e --external …` in another.
 - The e2e environment runs the production build: the compiled server with plain node.
 - CI (`.github/workflows/verify.yml`) runs lint with type check, unit tests, build, the Docker image build (not pushed, not run) and `pnpm e2e` as parallel jobs on every push.

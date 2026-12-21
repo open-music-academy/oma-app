@@ -1,0 +1,351 @@
+import path from 'node:path';
+import { gunzipSync, gzipSync } from 'node:zlib';
+import { promises as fs } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { test, authStateOf } from '../support/test.js';
+import {
+  ANONYMOUS,
+  MOBILE,
+  PLUGIN_TYPES,
+  getPages,
+  openGapGeniusEvaluation,
+  openMobileNavigation,
+  openPluginEditor,
+  pluginDocUrls,
+  prepareViewPage,
+  settleView,
+  shortName,
+  waitUntilPluginReady
+} from '../support/views.js';
+
+// Compares the computed styles of every element in the gallery's views with a baseline (Phase 5b, D-074): at three
+// widths, at rest, with :hover forced on all elements and with :focus, :focus-visible and :focus-within forced on all
+// elements. `pnpm e2e:styles:update` takes the baseline (e2e/.baseline/styles/, git-ignored), `pnpm e2e:styles`
+// compares and fails on any difference, naming the element, the state and the property. See e2e/README.md.
+
+const e2eDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const baselineDir = path.resolve(e2eDir, '.baseline/styles');
+const reportDir = path.resolve(e2eDir, '.state/styles');
+const UPDATE = !!process.env.E2E_STYLES_UPDATE;
+
+const WIDTHS = [
+  ['desktop', { viewport: { width: 1280, height: 720 } }],
+  ['tablet', { viewport: { width: 800, height: 1000 } }],
+  ['phone', MOBILE]
+];
+
+// Properties left out: custom properties (Tailwind's --tw-* helpers differ from LESS without any visible effect) and
+// the logical properties, which repeat the physical ones in horizontal writing.
+const EXCLUDED_PROPERTIES = [
+  /^--/,
+  /^(block|inline)-size$/,
+  /-(block|inline)(-|$)/,
+  /^border-(start|end)-(start|end)-radius$/
+];
+
+const STATES = [
+  ['hover', ['hover']],
+  ['focus', ['focus', 'focus-visible', 'focus-within']]
+];
+
+// The statistics tables show the top entries by request count, and the counts depend on the order in which the views
+// are visited (as in the gallery). Their rows are left out.
+function captureOptionsOf(name) {
+  return name.startsWith('page-statistics-') ? { skipSelector: 'table tbody' } : {};
+}
+
+// --- In the page ---------------------------------------------------------------------------------------------------
+
+// Finishes running transitions and stops endless animations at their start, so the values do not depend on timing
+function settleAnimations() {
+  document.body.getBoundingClientRect();
+  for (const animation of document.getAnimations()) {
+    if (animation.effect?.getComputedTiming().endTime === Number.POSITIVE_INFINITY) {
+      animation.pause();
+      animation.currentTime = 0;
+    } else {
+      try {
+        animation.finish();
+      } catch {
+        animation.cancel();
+      }
+    }
+  }
+}
+
+// Reads the computed styles of all elements and of their ::before, ::after and ::placeholder. "base" returns, per
+// element path, only the values that differ from the most common value of each property in the view; a state returns
+// only the values that differ from the base read before it.
+function readStyles({ mode, excluded, skipSelector }) {
+  const excludedPatterns = excluded.map(source => new RegExp(source));
+  const properties = [...getComputedStyle(document.documentElement)].filter(
+    name => !excludedPatterns.some(pattern => pattern.test(name))
+  );
+  const skippedTags = new Set(['HEAD', 'SCRIPT', 'STYLE', 'LINK', 'META', 'TITLE', 'NOSCRIPT', 'TEMPLATE', 'IFRAME']);
+  const skipped = new Set(skipSelector ? document.querySelectorAll(skipSelector) : []);
+
+  // Generated IDs in URLs (media file names) differ between runs, as in the gallery's content normalizer
+  const generatedId = /(?<![A-Za-z0-9])[1-9A-HJ-NP-Za-km-z]{22}(?![A-Za-z0-9])/g;
+  const normalize = value => (value.includes('url(') ? value.replace(generatedId, 'E2EFIXEDID') : value);
+
+  const rows = [];
+  const readRow = (key, hint, style) => {
+    rows.push({ key, hint, values: properties.map(name => normalize(style.getPropertyValue(name))) });
+  };
+  const visit = (element, elementPath) => {
+    const hint = [element.localName, ...[...element.classList].slice(0, 3)].join('.');
+    readRow(elementPath, hint, getComputedStyle(element));
+    for (const pseudo of ['::before', '::after']) {
+      const style = getComputedStyle(element, pseudo);
+      if (style.content !== 'none' && style.content !== 'normal') {
+        readRow(elementPath + pseudo, hint + pseudo, style);
+      }
+    }
+    if ((element.localName === 'input' || element.localName === 'textarea') && element.hasAttribute('placeholder')) {
+      readRow(`${elementPath}::placeholder`, `${hint}::placeholder`, getComputedStyle(element, '::placeholder'));
+    }
+    const counts = {};
+    for (const child of element.children) {
+      const tag = child.localName;
+      counts[tag] = (counts[tag] ?? -1) + 1;
+      if (!skippedTags.has(child.tagName.toUpperCase()) && !skipped.has(child)) {
+        visit(child, `${elementPath}>${tag}:${counts[tag]}`);
+      }
+    }
+  };
+  visit(document.documentElement, 'html');
+
+  if (mode === 'base') {
+    const common = {};
+    properties.forEach((name, index) => {
+      const counts = new Map();
+      for (const row of rows) {
+        counts.set(row.values[index], (counts.get(row.values[index]) ?? 0) + 1);
+      }
+      common[name] = [...counts.entries()].sort((a, b) => b[1] - a[1])[0][0];
+    });
+    const elements = {};
+    window.__omaStyleBase = new Map();
+    for (const row of rows) {
+      const values = {};
+      properties.forEach((name, index) => {
+        if (row.values[index] !== common[name]) {
+          values[name] = row.values[index];
+        }
+      });
+      elements[row.key] = { hint: row.hint, values };
+      window.__omaStyleBase.set(row.key, row.values);
+    }
+    return { properties, common, elements };
+  }
+
+  const changes = {};
+  for (const row of rows) {
+    const base = window.__omaStyleBase.get(row.key);
+    const values = {};
+    properties.forEach((name, index) => {
+      if (!base || row.values[index] !== base[index]) {
+        values[name] = row.values[index];
+      }
+    });
+    if (Object.keys(values).length) {
+      changes[row.key] = { hint: row.hint, values, ...(base ? {} : { added: true }) };
+    }
+  }
+  const readKeys = new Set(rows.map(row => row.key));
+  for (const key of window.__omaStyleBase.keys()) {
+    if (!readKeys.has(key)) {
+      changes[key] = { values: {}, removed: true };
+    }
+  }
+  return changes;
+}
+
+// --- In the test ---------------------------------------------------------------------------------------------------
+
+async function forcePseudoClasses(client, pseudoClasses) {
+  const { root } = await client.send('DOM.getDocument', { depth: 0 });
+  const { nodeIds } = await client.send('DOM.querySelectorAll', { nodeId: root.nodeId, selector: '*' });
+  await Promise.all(
+    nodeIds.map(nodeId => client.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: pseudoClasses }))
+  );
+}
+
+async function readView(page, options) {
+  const excluded = EXCLUDED_PROPERTIES.map(pattern => pattern.source);
+  const client = await page.context().newCDPSession(page);
+  await client.send('DOM.enable');
+  await client.send('CSS.enable');
+
+  await page.evaluate(settleAnimations);
+  const base = await page.evaluate(readStyles, { mode: 'base', excluded, ...options });
+  const states = {};
+  for (const [state, pseudoClasses] of STATES) {
+    await forcePseudoClasses(client, pseudoClasses);
+    await page.evaluate(settleAnimations);
+    states[state] = await page.evaluate(readStyles, { mode: state, excluded, ...options });
+    await forcePseudoClasses(client, []);
+    await page.evaluate(settleAnimations);
+  }
+  await client.detach();
+  return { base, states };
+}
+
+function baseValuesOf(view, key) {
+  const element = view.base.elements[key];
+  return element ? { ...view.base.common, ...element.values } : null;
+}
+
+function stateValueOf(view, state, key, property) {
+  const change = view.states[state]?.[key];
+  if (change?.removed) {
+    return '(element missing)';
+  }
+  return change?.values[property] ?? baseValuesOf(view, key)?.[property];
+}
+
+// The differences at rest; also returns the elements and properties that differ
+function compareBase(expected, actual, hintOf) {
+  const differences = [];
+  const differing = new Set();
+  const keys = new Set([...Object.keys(expected.base.elements), ...Object.keys(actual.base.elements)]);
+  for (const key of keys) {
+    const expectedValues = baseValuesOf(expected, key);
+    const actualValues = baseValuesOf(actual, key);
+    if (expectedValues && actualValues) {
+      for (const property of new Set([...Object.keys(expectedValues), ...Object.keys(actualValues)])) {
+        if (expectedValues[property] !== actualValues[property]) {
+          differences.push(
+            `[base] ${key} (${hintOf(key)}) ${property}: ${expectedValues[property]} → ${actualValues[property]}`
+          );
+          differing.add(`${key} ${property}`);
+        }
+      }
+    } else {
+      differences.push(`[base] ${key} (${hintOf(key)}): ${expectedValues ? 'missing' : 'added'}`);
+      differing.add(key);
+    }
+  }
+  return { differences, differing };
+}
+
+// The differences of one state; values that already differ at rest are not repeated
+function compareState(expected, actual, state, differingBase, hintOf) {
+  const differences = [];
+  const keys = new Set([...Object.keys(expected.states[state]), ...Object.keys(actual.states[state])]);
+  for (const key of [...keys].filter(candidate => !differingBase.has(candidate))) {
+    const expectedChange = expected.states[state][key];
+    const actualChange = actual.states[state][key];
+    if (expectedChange?.removed !== actualChange?.removed) {
+      differences.push(`[${state}] ${key} (${hintOf(key)}): present in one read only`);
+    } else {
+      const properties = new Set([
+        ...Object.keys(expectedChange?.values ?? {}),
+        ...Object.keys(actualChange?.values ?? {})
+      ]);
+      for (const property of [...properties].filter(name => !differingBase.has(`${key} ${name}`))) {
+        const expectedValue = stateValueOf(expected, state, key, property);
+        const actualValue = stateValueOf(actual, state, key, property);
+        if (expectedValue !== actualValue) {
+          differences.push(`[${state}] ${key} (${hintOf(key)}) ${property}: ${expectedValue} → ${actualValue}`);
+        }
+      }
+    }
+  }
+  return differences;
+}
+
+// The differences between two reads of a view, as lines "[state] path (hint) property: expected → actual"
+function compareViews(expected, actual) {
+  const hintOf = key => actual.base.elements[key]?.hint ?? expected.base.elements[key]?.hint ?? '';
+  const { differences, differing } = compareBase(expected, actual, hintOf);
+  for (const [state] of STATES) {
+    differences.push(...compareState(expected, actual, state, differing, hintOf));
+  }
+  return differences;
+}
+
+const MAX_LISTED = 40;
+
+async function check(page, id) {
+  await settleView(page);
+  const view = await readView(page, captureOptionsOf(id.replace(/^[a-z]+-/, '')));
+  const baselineFile = path.resolve(baselineDir, `${id}.json.gz`);
+
+  if (UPDATE) {
+    await fs.mkdir(baselineDir, { recursive: true });
+    await fs.writeFile(baselineFile, gzipSync(JSON.stringify(view)));
+    return;
+  }
+
+  const expected = JSON.parse(
+    gunzipSync(
+      await fs.readFile(baselineFile).catch(() => {
+        throw new Error(`No baseline for ${id}: take one with "pnpm e2e:styles:update" on main`);
+      })
+    )
+  );
+  const differences = compareViews(expected, view);
+  if (differences.length) {
+    await fs.mkdir(reportDir, { recursive: true });
+    await fs.writeFile(path.resolve(reportDir, `${id}.txt`), `${differences.join('\n')}\n`);
+    const listed = differences.slice(0, MAX_LISTED).join('\n');
+    const more = differences.length > MAX_LISTED ? `\n… and ${differences.length - MAX_LISTED} more` : '';
+    throw new Error(
+      `${differences.length} style differences in ${id} (all in e2e/.state/styles/${id}.txt):\n${listed}${more}`
+    );
+  }
+}
+
+// The comparison checks styles, not behavior: known console errors should not stop it.
+test.use({ allowedErrors: [/.*/] });
+
+test.beforeEach(async ({ page }) => {
+  await prepareViewPage(page);
+});
+
+for (const [width, options] of WIDTHS) {
+  test.describe(`Styles ${width}`, () => {
+    test.use(options);
+
+    for (const [name, userKey, url] of getPages()) {
+      test.describe(name, () => {
+        test.use({ storageState: userKey ? authStateOf(userKey) : ANONYMOUS });
+        test(`${width} page ${name}`, async ({ page }) => {
+          await page.goto(url);
+          await check(page, `${width}-page-${name}`);
+        });
+      });
+    }
+
+    test.describe('plugins', () => {
+      test.use({ storageState: authStateOf('editor') });
+
+      for (const pluginType of PLUGIN_TYPES) {
+        test(`${width} plugin ${shortName(pluginType)}`, async ({ page }) => {
+          await page.goto(pluginDocUrls(pluginType).displayUrl);
+          await waitUntilPluginReady(page, pluginType);
+          await check(page, `${width}-plugin-${shortName(pluginType)}-display`);
+
+          await openPluginEditor(page, pluginType);
+          await check(page, `${width}-plugin-${shortName(pluginType)}-editor`);
+        });
+      }
+
+      test(`${width} plugin gap-genius evaluation`, async ({ page }) => {
+        await openGapGeniusEvaluation(page);
+        await check(page, `${width}-plugin-gap-genius-evaluation`);
+      });
+    });
+
+    if (width === 'phone') {
+      test.describe('navigation', () => {
+        test.use({ storageState: authStateOf('user') });
+        test('phone mobile navigation drawer', async ({ page }) => {
+          await openMobileNavigation(page);
+          await check(page, 'phone-mobile-navigation');
+        });
+      });
+    }
+  });
+}

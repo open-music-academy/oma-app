@@ -604,6 +604,14 @@ function runE2eGalleryUpdate() {
   return runPlaywright({ args: [...e2eConfigArgs, '--update-snapshots=all'], env: { E2E_GALLERY: '1' } });
 }
 
+function runE2eStyles() {
+  return runPlaywright({ args: e2eConfigArgs, env: { E2E_STYLES: '1' } });
+}
+
+function runE2eStylesUpdate() {
+  return runPlaywright({ args: e2eConfigArgs, env: { E2E_STYLES: '1', E2E_STYLES_UPDATE: '1' } });
+}
+
 async function startE2eEnvironment() {
   const { startEnvironment } = await import('../e2e/harness/environment.js');
   const stop = await startEnvironment({ log: message => console.log(`[e2e] ${message}`) });
@@ -628,6 +636,13 @@ export const e2eGallery = series(up, runE2eGallery);
 
 // Takes the screenshots as the new baseline
 export const e2eGalleryUpdate = series(up, runE2eGalleryUpdate);
+
+// Computed styles of all pages and plugins at three widths, at rest, hovered and focused, compared with the baseline
+// in e2e/.baseline/styles/ (Phase 5b)
+export const e2eStyles = series(up, runE2eStyles);
+
+// Reads the computed styles as the new baseline
+export const e2eStylesUpdate = series(up, runE2eStylesUpdate);
 
 // HTML report of the last run, including traces of failed tests
 export function e2eReport() {

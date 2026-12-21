@@ -19,6 +19,8 @@ Requirements: Docker. Only the screenshot baseline needs the `oma-web` checkout 
 | `pnpm e2e:serve` | Starts the test environment and keeps it running until Ctrl+C. |
 | `pnpm e2e:gallery` | Compares screenshots of all pages and plugins with the baseline (see below). |
 | `pnpm e2e:gallery:update` | Takes the screenshots as the new baseline. |
+| `pnpm e2e:styles` | Compares the computed styles of the gallery's views with the baseline (see below). |
+| `pnpm e2e:styles:update` | Reads the computed styles as the new baseline. |
 | `pnpm e2e:report` | Opens the HTML report of the last run, with traces of failed tests. |
 
 Arguments for all scripts except `e2eServe` and `e2eReport`:
@@ -48,10 +50,11 @@ Environment variables (the scripts set them from the arguments; Playwright reads
 | `E2E_WORKERS=<n>` | Default number of workers if `--workers` is not given. |
 | `E2E_TARGET=<name>` | Application under test: `oma-app` (default, this repository), `oma-app-image` (its Docker image, built from the `Dockerfile` on every run) or `oma-web` (the frozen checkout next to it, for the screenshot baseline), see `harness/targets.js`. |
 | `E2E_GALLERY=1` | Run the screenshot gallery instead of the tests (set by `pnpm e2e:gallery`). |
+| `E2E_STYLES=1` | Run the style comparison instead of the tests (set by `pnpm e2e:styles`); with `E2E_STYLES_UPDATE=1` it writes the baseline. |
 
 Everything the suite produces goes to `e2e/.state/` (git-ignored): the fixture summary, login
 states, test results with traces and screenshots of failures, and the HTML report. The screenshot
-baseline is kept separately in `e2e/.baseline/` (git-ignored).
+baselines are kept separately in `e2e/.baseline/` (git-ignored).
 
 ## CI
 
@@ -213,6 +216,32 @@ pnpm e2e:report          # expected, actual and diff image of every difference
   - 94 since Phase 5, step 1 (antd 5.29, React 19): sub-pixel shifts of text and icons in buttons, plus
     the mobile menu icon and the date range field 1 px lower, the shadow of the switch knob and a lighter
     "repeat off" icon in the player. A new baseline from `oma-web` shows these differences.
+
+## Style comparison
+
+`styles/` reads the computed styles of every element in the gallery's views (the views are shared in
+`support/views.js`) and compares them with a baseline. It was written for Phase 5b (LESS → Tailwind, D-074), where
+the look must not change, and is useful for any refactoring of styles. It runs on request only, not in CI.
+
+```bash
+pnpm e2e:styles:update   # on main (or a commit with the styles to keep): take the baseline (e2e/.baseline/styles/)
+pnpm e2e:styles          # on the branch: compare; any difference fails the view's test
+```
+
+- **What is read.** Every element of the page (not inside iframes) and its `::before`, `::after` and `::placeholder`,
+  identified by its path of tag names and positions (`html>body:0>div:0>…`), so changed class names don't matter.
+  All properties except custom properties and the logical ones that repeat the physical ones. Each view at three
+  widths: desktop (1280 px), tablet (800 px) and phone (390 px, as a touch device); the open mobile navigation at
+  phone width only.
+- **Three states.** At rest; with `:hover` forced on all elements; with `:focus`, `:focus-visible` and
+  `:focus-within` forced on all elements. The states are forced through the DevTools protocol, so no events fire
+  (no tooltips, no React state). Transitions are finished and endless animations stopped at their start first.
+- **Output.** A failed test lists the differences as `[state] path (tag.classes) property: baseline → actual`; all
+  of them are written to `e2e/.state/styles/<width>-<view>.txt`.
+- **Same content.** The views are prepared as in the gallery (fixed dates and IDs, sorted homepage cards, seeded
+  `Math.random`); generated IDs in URLs are fixed too, and the rows of the statistics tables are left out. Run it
+  without `--external`. Two runs on fresh environments report no differences.
+- 367 views, about 8 minutes with 4 workers; the baseline is about 12 MB.
 
 ## Findings
 
