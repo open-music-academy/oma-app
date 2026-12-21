@@ -11,7 +11,7 @@ Plugin für educandu, das statische Websites (HTML + CSS + JS) in einem sicheren
 ## Naming-Konventionen
 - **typeName:** `musikisum/educandu-plugin-embedded-html`
 - **CSS-Prefix:** `EP_Musikisum_EmbeddedHtml_`
-- **Dateien:** `embedded-html-info.js`, `embedded-html-display.js`, `embedded-html-editor.js`, `embedded-html-controller.js`, `embedded-html.less`, `embedded-html.yml`
+- **Dateien:** `embedded-html-info.js`, `embedded-html-display.js`, `embedded-html-editor.js`, `embedded-html-controller.js`, `embedded-html.css`, `embedded-html.yml`
 
 ## Content-Modell (DB)
 ```js
@@ -64,6 +64,6 @@ Jeder angemeldete User darf das Plugin anlegen.
 1. `embedded-html-info.js` — `validateContent`, `getCdnResources` fertigstellen
 2. `embedded-html-display.js` — srcdoc-Assembly, iframe-Rendering
 3. `embedded-html-editor.js` — Upload-UI: HTML-Upload, Referenz-Erkennung, Asset-Upload-Prompts, Größenwarnung
-4. `embedded-html.less` — Styling für Editor und Display
+4. `embedded-html.css` und Tailwind-Klassen im JSX — Styling für Editor und Display
 5. `embedded-html.yml` — Übersetzungen (de/en)
 6. `embedded-html-controller.js` — prüfen ob nötig, ggf. entfernen

@@ -123,7 +123,7 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
     <div className="EP_Musikisum_EmbeddedHtml_Editor">
       <Form labelAlign="left">
         <FormItem label={t('uploads')} columns="editor">
-          <div className="EP_Musikisum_EmbeddedHtml_Editor-uploadRow">
+          <div className="EP_Musikisum_EmbeddedHtml_Editor-uploadRow flex flex-wrap items-center gap-3">
             <FileButton accept=".html,.htm" onFiles={files => handleHtmlUpload(files[0])}>
               <UploadTrayIcon aria-label="upload" />
               HTML
@@ -147,7 +147,7 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
             <Select
               value={selectedExampleKey}
               placeholder={t('loadExample')}
-              className="EP_Musikisum_EmbeddedHtml_Editor-exampleSelect"
+              className="EP_Musikisum_EmbeddedHtml_Editor-exampleSelect min-w-[160px] flex-[0_1_160px]"
               onChange={handleLoadExample}
               options={examples.map(e => ({ value: e.key, label: t(`example_${e.key}`) }))}
             />
@@ -210,9 +210,9 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
                   </span>
                 ),
                 children: (
-                  <div className="EP_Musikisum_EmbeddedHtml_Editor-sourcePanel">
+                  <div className="EP_Musikisum_EmbeddedHtml_Editor-sourcePanel flex items-start gap-4">
                     <Tabs
-                      className="EP_Musikisum_EmbeddedHtml_Editor-codeTabs"
+                      className="EP_Musikisum_EmbeddedHtml_Editor-codeTabs min-w-0 flex-[0_0_calc(50%-8px)]"
                       items={[
                         {
                           key: 'html',
@@ -222,7 +222,7 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
                               value={content.html}
                               onChange={handleHtmlChange}
                               autoSize={{ minRows: 8, maxRows: 20 }}
-                              className="EP_Musikisum_EmbeddedHtml_Editor-codeArea"
+                              className="EP_Musikisum_EmbeddedHtml_Editor-codeArea w-full"
                             />
                           )
                         },
@@ -234,7 +234,7 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
                               value={content.css}
                               onChange={handleCssChange}
                               autoSize={{ minRows: 8, maxRows: 20 }}
-                              className="EP_Musikisum_EmbeddedHtml_Editor-codeArea"
+                              className="EP_Musikisum_EmbeddedHtml_Editor-codeArea w-full"
                             />
                           )
                         },
@@ -246,18 +246,18 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
                               value={content.js}
                               onChange={handleJsChange}
                               autoSize={{ minRows: 8, maxRows: 20 }}
-                              className="EP_Musikisum_EmbeddedHtml_Editor-codeArea"
+                              className="EP_Musikisum_EmbeddedHtml_Editor-codeArea w-full"
                             />
                           )
                         }
                       ]}
                     />
                     {!!previewSrcDoc && (
-                      <div className="EP_Musikisum_EmbeddedHtml_Editor-previewWrapper">
+                      <div className="EP_Musikisum_EmbeddedHtml_Editor-previewWrapper min-w-0 flex-[0_0_calc(50%-8px)] overflow-hidden rounded-[6px] pt-[62px] [aspect-ratio:1] [background:#fff] [border:none]">
                         <iframe
                           sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
                           srcDoc={previewSrcDoc}
-                          className="EP_Musikisum_EmbeddedHtml_Editor-previewIframe"
+                          className="EP_Musikisum_EmbeddedHtml_Editor-previewIframe block h-[200%] w-[200%] [border:none] [transform-origin:top_left] [transform:scale(0.5)]"
                         />
                       </div>
                     )}

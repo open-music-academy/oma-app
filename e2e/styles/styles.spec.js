@@ -266,12 +266,14 @@ function normalizeValues(values) {
       normalized[property] = items.filter((_, index) => kept[index % kept.length] ?? true).join(', ');
     }
   }
-  // Tailwind's minifier writes the side directions of gradients as angles
+  // Tailwind's minifier writes the side directions of gradients as angles; the LESS minifier wrote a color stop
+  // at 0% as 0 (0px)
   normalized['background-image'] = values['background-image']
     ?.replaceAll('gradient(to top,', 'gradient(0deg,')
     .replaceAll('gradient(to right,', 'gradient(90deg,')
     .replaceAll('gradient(to bottom,', 'gradient(180deg,')
-    .replaceAll('gradient(to left,', 'gradient(270deg,');
+    .replaceAll('gradient(to left,', 'gradient(270deg,')
+    .replace(/(\)) 0px([,)])/g, '$1 0%$2');
   for (const property of ['background-position', 'background-position-x', 'background-position-y']) {
     normalized[property] = values[property]?.replace(/(^|[\s,])0%/g, '$10px');
   }

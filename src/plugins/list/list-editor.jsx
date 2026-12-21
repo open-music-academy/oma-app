@@ -673,7 +673,9 @@ export default function ListEditor({ content, onContentChanged }) {
         </p>
         <p className="mb-1 text-base">{t('uploadCsvFile')}</p>
         <div style={{ display: 'flex', justifyContent: 'center' }}>
-          <p className="EmptyState-buttonSubtext List-buttonSubtext">{t('dragAndDropOrClick')}</p>
+          <p className="EmptyState-buttonSubtext List-buttonSubtext flex max-w-[400px] justify-center">
+            {t('dragAndDropOrClick')}
+          </p>
         </div>
       </div>
     </FormItem>

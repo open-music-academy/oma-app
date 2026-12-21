@@ -15,7 +15,7 @@ function VideoDisplay({ content }) {
 
   return (
     <div className="VideoDisplay">
-      <div className={`VideoDisplay-content u-width-${content.width || 100}`}>
+      <div className={`VideoDisplay-content mx-auto my-0 u-width-${content.width || 100}`}>
         {!!url && (
           <MediaPlayer
             allowDownload={allowDownload}

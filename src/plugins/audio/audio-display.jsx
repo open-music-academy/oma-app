@@ -15,7 +15,7 @@ function AudioDisplay({ content }) {
 
   return (
     <div className="AudioDisplay">
-      <div className={`AudioDisplay-content u-width-${content.width}`}>
+      <div className={`AudioDisplay-content mx-auto my-0 u-width-${content.width}`}>
         {!!url && (
           <MediaPlayer
             allowDownload={allowDownload}

@@ -100,7 +100,7 @@ function ImageDisplay({ content }) {
   const renderHoverEffect = () => (
     <canvas
       ref={hoverEffectCanvasRef}
-      className={`ImageDisplay-hoverEffectImage u-width-${width}`}
+      className={`ImageDisplay-hoverEffectImage u-width-${width} absolute inset-0 mx-auto my-0 hidden max-w-full`}
       onMouseLeave={handleHoverEffectImageMouseLeave}
     />
   );
@@ -113,7 +113,7 @@ function ImageDisplay({ content }) {
       <ReactCompareSlider
         position={revealEffect.startPosition}
         portrait={revealEffect.orientation === ORIENTATION.vertical}
-        className={`ImageDisplay-mainImage u-width-${width}`}
+        className={`ImageDisplay-mainImage u-width-${width} mx-auto my-0 block max-w-full`}
         clip={revealEffect.revealAction === HOVER_OR_REVEAL_ACTION.overlay ? 'itemOne' : 'both'}
         itemOne={!!isMainImageLoaded && <img src={effectImageUrl} style={styleFitContainer()} />}
         itemTwo={<img src={imageUrl} ref={mainImageRef} style={styleFitContainer()} />}
@@ -123,15 +123,18 @@ function ImageDisplay({ content }) {
 
   const renderClipEffect = () => (
     <Fragment>
-      <canvas className={`ImageDisplay-mainImage u-width-${width}`} ref={clipEffectCanvasRef} />
-      <img className="ImageDisplay-clipEffectImage" src={src} ref={mainImageRef} />
+      <canvas
+        className={`ImageDisplay-mainImage u-width-${width} mx-auto my-0 block max-w-full`}
+        ref={clipEffectCanvasRef}
+      />
+      <img className="ImageDisplay-clipEffectImage hidden" src={src} ref={mainImageRef} />
     </Fragment>
   );
 
-  const mainImageClasses = classNames('ImageDisplay-mainImage', `u-width-${width}`, {
+  const isMainImageHidden = shouldApplyHoverEffect && hoverEffect.hoverAction === HOVER_OR_REVEAL_ACTION.switch;
+  const mainImageClasses = classNames('ImageDisplay-mainImage', `u-width-${width}`, 'mx-auto my-0 block max-w-full', {
     'ImageDisplay-mainImage--hoverEffect': shouldApplyHoverEffect,
-    'ImageDisplay-mainImage--hoverEffectHidden':
-      shouldApplyHoverEffect && hoverEffect.hoverAction === HOVER_OR_REVEAL_ACTION.switch
+    'ImageDisplay-mainImage--hoverEffectHidden invisible': isMainImageHidden
   });
 
   const showMainImageCopyright = !shouldApplyHoverEffect;
@@ -150,7 +153,7 @@ function ImageDisplay({ content }) {
   }
 
   return (
-    <div className="ImageDisplay">
+    <div className="ImageDisplay relative">
       {(effectType === EFFECT_TYPE.none || effectType === EFFECT_TYPE.hover) && (
         <img
           ref={mainImageRef}

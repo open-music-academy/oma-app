@@ -119,7 +119,7 @@ export default function InputSection({ abcNotes, onNotesChange }) {
   };
 
   return (
-    <div className="EP_Educandu_PitchAnalyzer_Display-inputSection">
+    <div className="EP_Educandu_PitchAnalyzer_Display-inputSection flex-1">
       <Collapse
         size="small"
         items={[
@@ -127,11 +127,11 @@ export default function InputSection({ abcNotes, onNotesChange }) {
             key: 'abc-input',
             label: t('abcInputLabel'),
             children: (
-              <div className="EP_Educandu_PitchAnalyzer_Display-inputContainer">
+              <div className="EP_Educandu_PitchAnalyzer_Display-inputContainer relative">
                 <TextArea
                   value={inputText}
                   rows={6}
-                  className="EP_Educandu_PitchAnalyzer_Display-textarea"
+                  className="EP_Educandu_PitchAnalyzer_Display-textarea w-full"
                   onChange={handleAbcCodeChange}
                   placeholder={t('abcPlaceholder')}
                 />
@@ -140,7 +140,7 @@ export default function InputSection({ abcNotes, onNotesChange }) {
           }
         ]}
       />
-      <div className="EP_Educandu_PitchAnalyzer_Display-pianoContainer">
+      <div className="EP_Educandu_PitchAnalyzer_Display-pianoContainer mt-4 flex items-center justify-center gap-3 overflow-x-auto">
         <Piano activePcs={activePcs} onKeyPress={handlePianoKeyClick} />
         <button
           type="button"

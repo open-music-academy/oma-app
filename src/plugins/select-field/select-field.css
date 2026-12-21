@@ -1,0 +1,10 @@
+/* SelectFieldDisplay: the rules that are not Tailwind classes (Phase 5b) */
+.SelectFieldDisplay-grid > label {
+  margin-inline-start: 0 !important;
+}
+
+.SelectFieldDisplay-grid [data-slot='checkbox'],
+.SelectFieldDisplay-grid [data-slot='radio-group-item'] {
+  align-self: start !important;
+  transform: translate(0, 3.875px) !important;
+}

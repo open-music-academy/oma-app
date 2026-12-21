@@ -136,7 +136,10 @@ function DiagramNetEditor({ content, onContentChanged }) {
       <Form layout="horizontal" labelAlign="left">
         {!!image && (
           <FormItem label={t('name')} columns="editor">
-            <img className="DiagramNetEditor-preview" src={image} />
+            <img
+              className="DiagramNetEditor-preview max-h-[80px] max-w-[400px] [border:1px_solid_var(--oma-border)]"
+              src={image}
+            />
           </FormItem>
         )}
         <FormItem label={image ? '\u00A0' : t('name')} columns="editor" colon={!image}>

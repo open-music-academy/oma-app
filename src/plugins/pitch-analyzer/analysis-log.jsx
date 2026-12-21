@@ -68,7 +68,7 @@ function AnalysisLogItem({ item, isSelected, dragHandleProps, isDragged, isOther
     >
       <span
         {...dragHandleProps}
-        className="EP_Educandu_PitchAnalyzer_Display-analysisLogItemHandle"
+        className="EP_Educandu_PitchAnalyzer_Display-analysisLogItemHandle flex shrink-0 items-center px-1 text-[#bbb] hovered:text-[#666]"
         onClick={e => e.stopPropagation()}
       >
         <GripVerticalIcon aria-label="holder" />
@@ -81,7 +81,7 @@ function AnalysisLogItem({ item, isSelected, dragHandleProps, isDragged, isOther
         {item.chordValue ? <Text type="secondary">{item.chordValue}</Text> : null}
         {item.comment ? <Text type="secondary">— {item.comment}</Text> : null}
       </div>
-      <span className="EP_Educandu_PitchAnalyzer_Display-analysisLogItemActions">
+      <span className="EP_Educandu_PitchAnalyzer_Display-analysisLogItemActions flex shrink-0 items-center border-l border-l-[#f0f0f0] pl-2">
         <Button
           variant="ghost"
           size="icon-sm"
@@ -226,7 +226,7 @@ export default function AnalysisLog({ pcSetData = null, abcNotes, onSelect, chor
   const isUpdateDisabled = abcNotes.length === 0 || selectedKey === null;
 
   return (
-    <div className="EP_Educandu_PitchAnalyzer_Display-analysisLog">
+    <div className="EP_Educandu_PitchAnalyzer_Display-analysisLog flex flex-col gap-2">
       <div className="inline-flex gap-2 flex-wrap items-center">
         <Input
           value={measure}
@@ -251,8 +251,8 @@ export default function AnalysisLog({ pcSetData = null, abcNotes, onSelect, chor
       </div>
 
       {results.length > 0 && (
-        <div className="EP_Educandu_PitchAnalyzer_Display-analysisLogResults">
-          <div className="EP_Educandu_PitchAnalyzer_Display-analysisLogList">
+        <div className="EP_Educandu_PitchAnalyzer_Display-analysisLogResults flex flex-col">
+          <div className="EP_Educandu_PitchAnalyzer_Display-analysisLogList overflow-hidden rounded-[4px] border border-[#d9d9d9]">
             <DragAndDropContainer
               droppableId="analysis-log"
               items={dragAndDropItems}

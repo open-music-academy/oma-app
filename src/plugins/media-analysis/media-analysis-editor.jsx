@@ -209,6 +209,7 @@ function MediaAnalysisEditor({ content, onContentChanged }) {
 
   const segmentsDropzoneClasses = classNames(
     'MediaAnalysisEditor-segmentsDropzone',
+    'relative rounded-md',
     { 'is-dropping': csvImportDropzone.isDragAccept },
     { 'is-drop-rejected': csvImportDropzone.isDragReject }
   );
@@ -241,7 +242,7 @@ function MediaAnalysisEditor({ content, onContentChanged }) {
                 key: 'export-as-csv',
                 title: t('exportAsCsv'),
                 icon: (
-                  <div className="MediaAnalysisEditor-segmentsActionButton">
+                  <div className="MediaAnalysisEditor-segmentsActionButton text-foreground">
                     <TableExportIcon />
                   </div>
                 )
@@ -250,7 +251,7 @@ function MediaAnalysisEditor({ content, onContentChanged }) {
                 key: 'import-from-csv',
                 title: t('importFromCsv'),
                 icon: (
-                  <div className="MediaAnalysisEditor-segmentsActionButton">
+                  <div className="MediaAnalysisEditor-segmentsActionButton text-foreground">
                     <TableImportIcon />
                   </div>
                 )
@@ -259,7 +260,9 @@ function MediaAnalysisEditor({ content, onContentChanged }) {
             onExtraActionButtonClick={handleExtraActionButtonClick}
           >
             <div className="MediaAnalysisEditor-playerPreview">
-              <div className="MediaAnalysisEditor-playerPreviewLabel">{t('common:preview')}</div>
+              <div className="MediaAnalysisEditor-playerPreviewLabel flex justify-end pb-[5px] text-(length:--oma-font-size-sm) italic">
+                {t('common:preview')}
+              </div>
               {!canRenderMediaPlayer && (
                 <EmptyState
                   title={t('common:cannotPlayMediaEmptyStateTitle')}
@@ -337,7 +340,7 @@ function MediaAnalysisEditor({ content, onContentChanged }) {
               </Fragment>
             )}
           </ItemPanel>
-          <div className="MediaAnalysisEditor-segmentsDropzoneInfo">
+          <div className="MediaAnalysisEditor-segmentsDropzoneInfo absolute right-[1em] bottom-[1.5em] rounded-md">
             <Info tooltip={t('segmentsDropzoneInfo')} />
           </div>
         </div>

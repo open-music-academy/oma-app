@@ -99,14 +99,14 @@ export default function MarkdownWithImageEditor({ content, onContentChanged }) {
           </RadioGroup>
         </FormItem>
         <FormItem
-          className="ImageEditor-widthInput"
+          className="ImageEditor-widthInput mt-5"
           label={<Info tooltip={t('imageWidthInfo')}>{t('imageWidth')}</Info>}
           columns="editor"
         >
           <ObjectWidthSlider value={image.width} onChange={handleImageWidthChange} />
         </FormItem>
         <FormItem
-          className="ImageEditor-widthInput"
+          className="ImageEditor-widthInput mt-5"
           label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
           columns="editor"
         >

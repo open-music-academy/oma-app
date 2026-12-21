@@ -406,9 +406,11 @@ export default function FlipbookPageFlip({
 
   return (
     <div ref={wrapperRef} className="EP_Musikisum_Flipbook_Container">
-      <div className="EP_Musikisum_Flipbook_BookArea">
+      <div className="EP_Musikisum_Flipbook_BookArea relative">
         <div ref={containerRef} className="EP_Musikisum_Flipbook_Book" />
-        {!!isPlaying && !!autoFlip && <div className="EP_Musikisum_Flipbook_PlayingOverlay" />}
+        {!!isPlaying && !!autoFlip && (
+          <div className="EP_Musikisum_Flipbook_PlayingOverlay absolute inset-0 z-10 cursor-default" />
+        )}
       </div>
       {!!(pages.length || showCover) && (
         <div className="EP_Musikisum_Flipbook_Controls">
@@ -416,7 +418,7 @@ export default function FlipbookPageFlip({
             {!!(audioUrl && audioTimecodes?.some(tc => tc !== null)) && (
               <button
                 type="button"
-                className={`EP_Musikisum_Flipbook_AutoFlipBtn${autoFlip ? ' is-active' : ''}`}
+                className={`EP_Musikisum_Flipbook_AutoFlipBtn cursor-pointer rounded-[4px] px-2.5 py-1 text-[13px] hovered:border-[#1677ff] hovered:text-[#1677ff] ${autoFlip ? 'is-active text-[#1677ff] [background:#e6f4ff] [border:1px_solid_#1677ff]' : '[background:none] [border:1px_solid_#d9d9d9]'}`}
                 onClick={() => setAutoFlip(prev => !prev)}
               >
                 {autoFlip ? t('autoFlip') : t('manualFlip')}
@@ -445,15 +447,19 @@ export default function FlipbookPageFlip({
             </button>
           </div>
           <div className="EP_Musikisum_Flipbook_ControlsRight">
-            <button type="button" className="EP_Musikisum_Flipbook_PrintBtn" onClick={handlePrint}>
+            <button
+              type="button"
+              className="EP_Musikisum_Flipbook_PrintBtn cursor-pointer rounded-[4px] px-2.5 py-1 text-[13px] [background:none] [border:1px_solid_#d9d9d9] hovered:border-[#1677ff] hovered:text-[#1677ff]"
+              onClick={handlePrint}
+            >
               {t('printButton')}
             </button>
           </div>
         </div>
       )}
-      <div ref={printContainerRef} className="EP_Musikisum_Flipbook_PrintView" />
+      <div ref={printContainerRef} className="EP_Musikisum_Flipbook_PrintView hidden" />
       {!!audioUrl && (
-        <div className="EP_Musikisum_Flipbook_Audio" style={{ width: `${audioWidth}%` }}>
+        <div className="EP_Musikisum_Flipbook_Audio mx-auto mt-3 mb-0" style={{ width: `${audioWidth}%` }}>
           <MediaPlayer
             sourceUrl={getAccessibleUrl({ url: audioUrl, cdnRootUrl: clientConfig.cdnRootUrl })}
             playbackRange={audioPlaybackRange}

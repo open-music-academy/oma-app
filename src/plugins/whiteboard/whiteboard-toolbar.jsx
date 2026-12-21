@@ -206,8 +206,8 @@ export function WhiteboardToolbar({
   const selectedStrokeWidthItem = strokeWidthMenuItems.find(item => item.key === strokeWidth);
 
   return (
-    <div className="WhiteboardToolbar">
-      <div className="WhiteboardToolbar-group">
+    <div className="WhiteboardToolbar flex flex-row flex-wrap items-center justify-center">
+      <div className="WhiteboardToolbar-group mx-control-wide my-control grid grid-flow-col justify-center gap-control">
         <RadioGroup value={mode} onChange={handleModeChange}>
           <Tooltip title={t('selectTooltip')} placement="bottom">
             <RadioButton value={MODE.select}>
@@ -257,7 +257,7 @@ export function WhiteboardToolbar({
         </Tooltip>
       </div>
 
-      <div className="WhiteboardToolbar-group">
+      <div className="WhiteboardToolbar-group mx-control-wide my-control grid grid-flow-col justify-center gap-control">
         <Tooltip title={t('fontSizeTooltip')} placement="bottom">
           <Dropdown
             placement="top"
@@ -266,9 +266,14 @@ export function WhiteboardToolbar({
             items={fontSizeMenuItems}
             onSelect={handleFontSizeMenuClick}
           >
-            <Button variant="outline" className="WhiteboardToolbar-buttonWithSelection">
+            <Button
+              variant="outline"
+              className="WhiteboardToolbar-buttonWithSelection grid! w-[45px] grid-cols-[1fr_1fr] items-center justify-center p-0!"
+            >
               <FontSizeIcon />
-              <span className="WhiteboardToolbar-buttonWithSelectionText">{selectedFontSizeItem.label}</span>
+              <span className="WhiteboardToolbar-buttonWithSelectionText ms-0! text-(length:--oma-font-size-xs)">
+                {selectedFontSizeItem.label}
+              </span>
             </Button>
           </Dropdown>
         </Tooltip>
@@ -281,9 +286,14 @@ export function WhiteboardToolbar({
             items={strokeWidthMenuItems}
             onSelect={handleStrokeWidthMenuClick}
           >
-            <Button variant="outline" className="WhiteboardToolbar-buttonWithSelection">
+            <Button
+              variant="outline"
+              className="WhiteboardToolbar-buttonWithSelection grid! w-[45px] grid-cols-[1fr_1fr] items-center justify-center p-0!"
+            >
               <StrokeWidthIcon />
-              <span className="WhiteboardToolbar-buttonWithSelectionText">{selectedStrokeWidthItem.label}</span>
+              <span className="WhiteboardToolbar-buttonWithSelectionText ms-0! text-(length:--oma-font-size-xs)">
+                {selectedStrokeWidthItem.label}
+              </span>
             </Button>
           </Dropdown>
         </Tooltip>
@@ -303,9 +313,15 @@ export function WhiteboardToolbar({
           }
         >
           <Tooltip title={t('strokeColorTooltip')} placement="bottom">
-            <Button variant="outline" className="WhiteboardToolbar-buttonWithSelection">
+            <Button
+              variant="outline"
+              className="WhiteboardToolbar-buttonWithSelection grid! w-[45px] grid-cols-[1fr_1fr] items-center justify-center p-0!"
+            >
               <StrokeColorIcon />
-              <div className="WhiteboardToolbar-selectedColor" style={{ backgroundColor: strokeColor }} />
+              <div
+                className="WhiteboardToolbar-selectedColor relative size-[15px] overflow-hidden border border-border-dark"
+                style={{ backgroundColor: strokeColor }}
+              />
             </Button>
           </Tooltip>
         </Popover>
@@ -323,18 +339,28 @@ export function WhiteboardToolbar({
                 width={DEFAULT_COLOR_PICKER_WIDTH}
                 onChange={handleFillColorChange}
               />
-              <Button variant="outline" className="WhiteboardToolbar-removeColor" onClick={handleFillColorRemove}>
+              <Button
+                variant="outline"
+                className="WhiteboardToolbar-removeColor mt-(--oma-control-spacing-wide)"
+                onClick={handleFillColorRemove}
+              >
                 {t('removeFillColor')}
               </Button>
             </Fragment>
           }
         >
           <Tooltip title={t('fillColorTooltip')} placement="bottom">
-            <Button variant="outline" className="WhiteboardToolbar-buttonWithSelection">
+            <Button
+              variant="outline"
+              className="WhiteboardToolbar-buttonWithSelection grid! w-[45px] grid-cols-[1fr_1fr] items-center justify-center p-0!"
+            >
               <FillColorIcon />
-              <div className="WhiteboardToolbar-selectedColor" style={{ backgroundColor: fillColor }}>
+              <div
+                className="WhiteboardToolbar-selectedColor relative size-[15px] overflow-hidden border border-border-dark"
+                style={{ backgroundColor: fillColor }}
+              >
                 {fillColor === TRANSPARENT_FILL_COLOR && (
-                  <div className="WhiteboardToolbar-selectedColorDiagonalLine" />
+                  <div className="WhiteboardToolbar-selectedColorDiagonalLine absolute top-[-2px] left-[-1px] w-[calc(1.414*15px)] origin-top-left border-t border-t-border-dark [transform:rotate(45deg)]" />
                 )}
               </div>
             </Button>

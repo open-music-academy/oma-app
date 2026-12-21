@@ -1,0 +1,4 @@
+/* ImageDisplay: the rules that are not Tailwind classes (Phase 5b) */
+.ImageDisplay-mainImage.ImageDisplay-mainImage--hoverEffect ~ .ImageDisplay-hoverEffectImage {
+  display: block;
+}

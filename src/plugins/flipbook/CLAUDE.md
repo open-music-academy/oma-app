@@ -62,7 +62,7 @@ Jede Seite ist einer von vier Typen:
 - `src/flipbook-page-flip.js` — React-Wrapper um page-flip (imperativer DOM)
 - `src/flipbook-icon.js` — Plugin-Icon (React SVG-Komponente, quadratisches 100×100 viewBox, Farben `#f2f2f2`/`#666` wie educandu Image-Icon)
 - `src/flipbook-icon.svg` — Quell-SVG (Inkscape), wird nicht direkt eingebunden
-- `src/flipbook.less` — Styles, Namespace: `EP_Musikisum_Flipbook_`
+- `src/flipbook.css` (und Tailwind-Klassen im JSX) — Styles, Namespace: `EP_Musikisum_Flipbook_`
 - `src/flipbook.yml` — Übersetzungen EN/DE (→ translations.json, JSON nie manuell bearbeiten)
 - `src/flipbook-info.spec.js` — 21 Vitest-Tests (validateContent, redactContent, getCdnResources)
 

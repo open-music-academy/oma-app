@@ -1,0 +1,10 @@
+/* Iframe: the rules that are not Tailwind classes (Phase 5b) */
+.Iframe .Iframe-frame {
+  display: block;
+  border: none;
+  margin: 0 auto;
+}
+
+.Iframe .Iframe-frame.Iframe-frame--borderVisible {
+  border: 1px solid var(--oma-border-dark);
+}

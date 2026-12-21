@@ -237,7 +237,8 @@ pnpm e2e:styles          # on the branch: compare; any difference fails the view
   `:focus-within` forced on all elements. The states are forced through the DevTools protocol, so no events fire
   (no tooltips, no React state). Transitions are finished and endless animations stopped at their start first.
 - **Same values, other notation.** Values that LESS and Tailwind write differently but that render the same count as
-  equal: `color-mix()` and `rgba()` colors, `0%` and `0px` in background positions, the prefixed properties LESS's
+  equal: `color-mix()` and `rgba()` colors, `0%` and `0px` in background positions and gradient color stops, gradient
+  directions as sides (`to bottom`) and as angles (`180deg`), the prefixed properties LESS's
   autoprefixer added (`-webkit-box-*` outside `display: -webkit-box`, `-webkit-transform` in transition lists), and
   the outline width when there is no outline.
 - **Output.** A failed test lists the differences as `[state] path (tag.classes) property: baseline → actual`; all

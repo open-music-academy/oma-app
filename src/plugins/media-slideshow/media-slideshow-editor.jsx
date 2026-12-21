@@ -164,9 +164,9 @@ function MediaSlideshowEditor({ content, onContentChanged }) {
     }
 
     return (
-      <div className="MediaSlideshow-chapterImageOverlayWrapper">
+      <div className="MediaSlideshow-chapterImageOverlayWrapper size-full">
         <div
-          className="MediaSlideshow-chapterImageOverlay"
+          className="MediaSlideshow-chapterImageOverlay flex size-full items-center justify-center bg-center bg-no-repeat"
           style={{ backgroundImage: cssUrl(imageUrl), backgroundSize: imageFit }}
         />
       </div>
@@ -176,7 +176,7 @@ function MediaSlideshowEditor({ content, onContentChanged }) {
   const allowedImageSourceTypes = ensureIsExcluded(Object.values(SOURCE_TYPE), SOURCE_TYPE.youtube);
 
   return (
-    <div className="MediaSlideshowEditor">
+    <div className="MediaSlideshowEditor relative">
       <Form layout="horizontal" labelAlign="left">
         <ItemPanel header={t('common:track')}>
           <TrackEditor content={content} useName={false} onContentChange={handleTrackContentChange} />
@@ -188,7 +188,9 @@ function MediaSlideshowEditor({ content, onContentChanged }) {
 
         <ItemPanel header={t('common:segments')}>
           <div className="MediaSlideshowEditor-playerPreview">
-            <div className="MediaSlideshowEditor-playerPreviewLabel">{t('common:preview')}</div>
+            <div className="MediaSlideshowEditor-playerPreviewLabel flex justify-end pb-[5px] text-(length:--oma-font-size-sm) italic">
+              {t('common:preview')}
+            </div>
             {!canRenderMediaPlayer && (
               <EmptyState
                 title={t('common:cannotPlayMediaEmptyStateTitle')}
@@ -226,7 +228,7 @@ function MediaSlideshowEditor({ content, onContentChanged }) {
           {!!chapters.length && (
             <Fragment key={selectedChapterIndex}>
               <FormItem label={t('common:startTimecode')} columns="editor">
-                <span className="MediaSlideshowEditor-readonlyValue">
+                <span className="MediaSlideshowEditor-readonlyValue pl-2.5">
                   {formatMediaPosition({
                     formatPercentage,
                     position: chapters[selectedChapterIndex].startPosition,
@@ -235,7 +237,7 @@ function MediaSlideshowEditor({ content, onContentChanged }) {
                 </span>
               </FormItem>
               <FormItem label={t('common:duration')} columns="editor">
-                <span className="MediaSlideshowEditor-readonlyValue">
+                <span className="MediaSlideshowEditor-readonlyValue pl-2.5">
                   {formatMediaPosition({
                     formatPercentage,
                     position: selectedChapterFraction,

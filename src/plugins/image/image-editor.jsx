@@ -253,21 +253,21 @@ function ImageEditor({ content, onContentChanged }) {
             )}
 
             {effectType === EFFECT_TYPE.clip && (
-              <div className="ImageEditor-clipEffect">
+              <div className="ImageEditor-clipEffect flex flex-col items-center">
                 {!!currentImageSource && (
                   <Fragment>
-                    <div className="ImageEditor-clipEffectHint">{t('clipEffectHint')}</div>
+                    <div className="ImageEditor-clipEffectHint pb-content">{t('clipEffectHint')}</div>
                     <RegionSelector region={clipEffect.region} onChange={handleClipRegionChanged}>
                       <img
                         src={currentImageSource}
-                        className="ImageEditor-clipEffectImage"
+                        className="ImageEditor-clipEffectImage w-full"
                         id="clipEffectImage"
                         onLoad={handleClipEffectImageLoad}
                       />
                     </RegionSelector>
                   </Fragment>
                 )}
-                <div className="ImageEditor-clipEffectRegion">
+                <div className="ImageEditor-clipEffectRegion grid auto-cols-max grid-flow-col items-center gap-5 pt-content">
                   <div>
                     {t('clippedWidth')}: {`${clipSizeInPx.width} px`}
                   </div>
@@ -281,7 +281,7 @@ function ImageEditor({ content, onContentChanged }) {
         )}
 
         <FormItem
-          className="ImageEditor-widthInput"
+          className="ImageEditor-widthInput mt-5"
           label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
           columns="editor"
         >

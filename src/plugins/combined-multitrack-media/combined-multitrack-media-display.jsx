@@ -55,7 +55,7 @@ function CombinedMultitrackMediaDisplay({ content }) {
 
   return (
     <div className="CombinedMultitrackMediaDisplay">
-      <div className={`CombinedMultitrackMediaDisplay-content u-width-${width || 100}`}>
+      <div className={`CombinedMultitrackMediaDisplay-content mx-auto my-0 u-width-${width || 100}`}>
         {!!canRenderMediaPlayers && !!isMounted && (
           <Fragment>
             <div className={player1Classes}>
@@ -70,7 +70,7 @@ function CombinedMultitrackMediaDisplay({ content }) {
                 customUnderControlsContent={
                   <Fragment>
                     {!!note && (
-                      <div className="CombinedMultitrackMediaDisplay-note">
+                      <div className="CombinedMultitrackMediaDisplay-note pt-[25px] pb-2.5">
                         <Markdown inline>{note}</Markdown>
                       </div>
                     )}

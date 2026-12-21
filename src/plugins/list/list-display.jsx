@@ -107,7 +107,7 @@ export default function ListDisplay({ content }) {
   const renderSearchBar = () => (
     <React.Fragment>
       <div>{`${t('searchWithin')}:`}</div>
-      <div className="List-checkableTags">
+      <div className="List-checkableTags flex w-full max-w-[900px] flex-wrap gap-y-2">
         {tagsData
           .filter(tag => !tag.includes('track-title-'))
           .map((tag, index) => (
@@ -141,7 +141,7 @@ export default function ListDisplay({ content }) {
   }, [selectedTags]);
 
   return (
-    <div className="List-Display">
+    <div className="List-Display flex flex-col gap-4 px-6 py-2 [border-top:none]">
       {listName !== '' ? <h1>{listName}</h1> : null}
       {renderSearch ? renderSearchBar() : null}
       <div>

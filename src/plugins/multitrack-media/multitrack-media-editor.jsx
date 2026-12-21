@@ -186,7 +186,9 @@ function MultitrackMediaEditor({ content, onContentChanged }) {
 
         <ItemPanel header={t('common:trackMixer')}>
           <div className="MultitrackMediaEditor-trackMixerPreview">
-            <div className="MultitrackMediaEditor-trackMixerPreviewLabel">{t('common:preview')}</div>
+            <div className="MultitrackMediaEditor-trackMixerPreviewLabel flex justify-end pb-[5px] text-(length:--oma-font-size-sm) italic">
+              {t('common:preview')}
+            </div>
             {multitrackPlayerType === MULTITRACK_PLAYER_TYPE.default && (
               <DefaultMultitrackMediaPlayer
                 allowLoop

@@ -1,0 +1,98 @@
+/* MediaAnalysis: the rules that are not Tailwind classes (Phase 5b): the chapter pointers (drawn with ::after), the
+   chapter texts (Markdown, whose own overflow rule they override), the player preview and the drop zone's states on
+   the collapse panel */
+.MediaAnalysisDisplay-chapterPointerTop {
+  position: relative;
+}
+
+.MediaAnalysisDisplay-chapterPointerTop:hover {
+  cursor: pointer;
+  background-color: var(--oma-background-medium);
+}
+
+.MediaAnalysisDisplay-chapterPointerTop:hover::after,
+.MediaAnalysisDisplay-chapterPointerTop.is-visible::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: calc(50% - 9px);
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-bottom: 9px solid var(--oma-text-secondary);
+}
+
+.MediaAnalysisDisplay-chapterPointerBottom {
+  position: relative;
+}
+
+.MediaAnalysisDisplay-chapterPointerBottom.is-visible::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 9px);
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-top: 9px solid var(--oma-text-secondary);
+}
+
+.MediaAnalysisDisplay-viewedChapterInfoText {
+  height: 25px;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.MediaAnalysisDisplay-viewedChapterInfoText.is-expanded {
+  height: unset;
+  display: block;
+  -webkit-line-clamp: unset;
+  -webkit-box-orient: unset;
+  overflow: unset;
+}
+
+.MediaAnalysisEditor-playerPreview {
+  padding: var(--oma-content-padding) !important;
+  margin: calc(-1 * var(--oma-content-padding)) !important;
+  margin-bottom: 40px !important;
+  background-color: var(--oma-background-light) !important;
+  border-bottom: 1px solid var(--oma-border) !important;
+  border-top: none !important;
+  margin-top: 20px;
+  border-top: 1px solid var(--oma-border);
+}
+
+.MediaAnalysisEditor-segmentsDropzone.is-dropping [data-slot='collapse'] {
+  position: relative;
+  border: 1px dashed var(--oma-primary);
+  background-color: var(--oma-background-light);
+  border-style: solid;
+  border-radius: var(--oma-radius);
+  border-color: var(--oma-success);
+  box-shadow: 0px 0px var(--oma-box-shadow-blur) var(--oma-success);
+}
+
+.MediaAnalysisEditor-segmentsDropzone.is-dropping [data-slot='collapse']::after {
+  content: '';
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.6;
+  position: absolute;
+  border-radius: var(--oma-radius);
+  background-color: var(--oma-background-light);
+}
+
+.MediaAnalysisEditor-segmentsDropzone.is-drop-rejected [data-slot='collapse'] {
+  position: relative;
+  border: 1px dashed var(--oma-primary);
+  background-color: var(--oma-background-light);
+  border-style: solid;
+  border-radius: var(--oma-radius);
+  border-color: var(--oma-error);
+  box-shadow: 0px 0px var(--oma-box-shadow-blur) var(--oma-error);
+}

@@ -1,0 +1,10 @@
+/* MultitrackMediaEditor: the rules that are not Tailwind classes (Phase 5b): the track mixer preview around the
+   player */
+.MultitrackMediaEditor-trackMixerPreview {
+  padding: var(--oma-content-padding);
+  margin: calc(-1 * var(--oma-content-padding));
+  margin-bottom: 40px;
+  background-color: var(--oma-background-light);
+  border-bottom: 1px solid var(--oma-border);
+  border-top: none;
+}

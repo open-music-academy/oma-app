@@ -14,11 +14,11 @@ function MusicXmlViewerDisplay({ content }) {
 
   return (
     <div className="MusicXmlViewerDisplay">
-      <div className={`MusicXmlViewerDisplay-viewer u-width-${width || 100}`}>
+      <div className={`MusicXmlViewerDisplay-viewer mx-auto my-0 u-width-${width || 100}`}>
         <MusicXmlDocument url={actualUrl} zoom={zoom} />
       </div>
       {!!caption && (
-        <div className={`MusicXmlViewerDisplay-caption u-width-${width || 100}`}>
+        <div className={`MusicXmlViewerDisplay-caption mx-auto my-0 text-center u-width-${width || 100}`}>
           <Markdown inline>{caption}</Markdown>
         </div>
       )}

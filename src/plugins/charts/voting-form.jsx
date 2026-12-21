@@ -92,7 +92,7 @@ export default function VotingForm({ content = null, input = null, canModifyInpu
         <Alert type="success" showIcon message={t('votingSubmittedHint')} />
         {content.questions.map(question => (
           <div key={question.key}>
-            <div className="EP_Musikisum_Charts_Display-questionText">{question.text}</div>
+            <div className="EP_Musikisum_Charts_Display-questionText mb-[6px] font-bold">{question.text}</div>
             {(question.multipleChoice ?? false) ? (
               <Checkbox.Group value={displayData[question.key] || []} disabled>
                 <div className="inline-flex flex-col gap-2">
@@ -170,7 +170,7 @@ export default function VotingForm({ content = null, input = null, canModifyInpu
 
         return (
           <div key={question.key}>
-            <div className="EP_Musikisum_Charts_Display-questionText">{question.text}</div>
+            <div className="EP_Musikisum_Charts_Display-questionText mb-[6px] font-bold">{question.text}</div>
             {isMultiple ? (
               <Checkbox.Group value={currentValues} onChange={values => handleCheckboxVote(question.key, values)}>
                 <div className="inline-flex flex-col gap-2">

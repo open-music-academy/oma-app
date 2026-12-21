@@ -1,0 +1,53 @@
+/* MusicAccentuation: the rules that are not Tailwind classes (Phase 5b): the color schemes, which the display passes
+   to Collapsible */
+.MusicAccentuation-colorScheme {
+  border-radius: var(--oma-radius);
+  border: 1px solid var(--oma-border);
+  background-color: var(--oma-background-base);
+}
+
+.MusicAccentuation-colorScheme.MusicAccentuation-colorScheme--editor {
+  width: 100px;
+  height: 30px;
+  padding-left: 10px;
+}
+
+.MusicAccentuation-colorScheme.MusicAccentuation-colorScheme--red {
+  background-color: var(--oma-banner-red);
+  border-color: var(--oma-banner-red-border);
+}
+
+.MusicAccentuation-colorScheme.MusicAccentuation-colorScheme--orange {
+  background-color: var(--oma-banner-orange);
+  border-color: var(--oma-banner-orange-border);
+}
+
+.MusicAccentuation-colorScheme.MusicAccentuation-colorScheme--pink {
+  background-color: var(--oma-banner-pink);
+  border-color: var(--oma-banner-pink-border);
+}
+
+.MusicAccentuation-colorScheme.MusicAccentuation-colorScheme--lila {
+  background-color: var(--oma-banner-lila);
+  border-color: var(--oma-banner-lila-border);
+}
+
+.MusicAccentuation-colorScheme.MusicAccentuation-colorScheme--yellow {
+  background-color: var(--oma-banner-yellow);
+  border-color: var(--oma-banner-yellow-border);
+}
+
+.MusicAccentuation-colorScheme.MusicAccentuation-colorScheme--green {
+  background-color: var(--oma-banner-green);
+  border-color: var(--oma-banner-green-border);
+}
+
+.MusicAccentuation-colorScheme.MusicAccentuation-colorScheme--khaki {
+  background-color: var(--oma-banner-khaki);
+  border-color: var(--oma-banner-khaki-border);
+}
+
+.MusicAccentuation-colorScheme.MusicAccentuation-colorScheme--blue {
+  background-color: var(--oma-banner-blue);
+  border-color: var(--oma-banner-blue-border);
+}

@@ -1,0 +1,76 @@
+/* TableDisplay and TableDesignerMenu: the rules that are not Tailwind classes (Phase 5b). The table shows the
+   document's data, so its rules stay plain CSS */
+.TableDisplay {
+  overflow-x: auto;
+}
+
+.TableDisplay-table {
+  margin: 0 auto;
+  border-collapse: collapse;
+}
+
+.TableDisplay-cell {
+  text-align: left;
+  font-weight: normal;
+  color: var(--oma-text);
+  border: 1px solid var(--oma-border);
+  padding: 5px;
+}
+
+.TableDisplay-cell.TableDisplay-cell--header {
+  background-color: color-mix(in srgb, var(--oma-primary) 20%, transparent);
+}
+
+.TableDisplay-cell.TableDisplay-cell--body {
+  background-color: #FFFFFF;
+}
+
+.TableDisplay-cell.TableDisplay-cell--verticalAlignmentTop {
+  vertical-align: top;
+}
+
+.TableDisplay-cell.TableDisplay-cell--verticalAlignmentMiddle {
+  vertical-align: middle;
+}
+
+.TableDisplay-cell.TableDisplay-cell--verticalAlignmentBottom {
+  vertical-align: bottom;
+}
+
+.TableDisplay-cell.TableDisplay-cell--horizontalAlignmentLeft {
+  text-align: left;
+}
+
+.TableDisplay-cell.TableDisplay-cell--horizontalAlignmentCenter {
+  text-align: center;
+}
+
+.TableDisplay-cell.TableDisplay-cell--horizontalAlignmentRight {
+  text-align: right;
+}
+
+/* #F2C7B8 is lighten(@edu-secondary-color-dark, 10%) as LESS computed it */
+.TableDesignerMenu .TableDesignerMenu-dot {
+  display: block;
+  border-radius: 50%;
+  transition: all 0.2s ease-in-out;
+  background-color: #F2C7B8;
+}
+
+.TableDesignerMenu .TableDesignerMenu-dot.TableDesignerMenu-dot--normal {
+  width: 10px;
+  height: 10px;
+}
+
+.TableDesignerMenu .TableDesignerMenu-dot.TableDesignerMenu-dot--zooming {
+  width: 6px;
+  height: 6px;
+}
+
+.TableDesignerMenu:hover .TableDesignerMenu-dot {
+  background-color: var(--oma-secondary-dark);
+}
+
+.TableDesignerMenu:hover .TableDesignerMenu-dot.TableDesignerMenu-dot--zooming {
+  transform: scale(1.5);
+}

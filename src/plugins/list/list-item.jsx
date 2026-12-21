@@ -77,11 +77,11 @@ function ListItem({ itemArray, isCC0Music, customLabels, firstTrackDataIndex = -
       }
     }
 
-    return <div className="List-Track">{tracksArray}</div>;
+    return <div className="List-Track flex flex-col items-center gap-[0.8rem] pl-10">{tracksArray}</div>;
   };
 
   const renderInfos = () => (
-    <div className="List-listItemInfos">
+    <div className="List-listItemInfos [border-bottom:1px_solid_hsl(0,0%,75%)]">
       <ul style={{ listStyle: 'none' }}>
         {customLabels
           .filter(
@@ -105,7 +105,7 @@ function ListItem({ itemArray, isCC0Music, customLabels, firstTrackDataIndex = -
   return (
     <React.Fragment>
       <div
-        className="List-listItem"
+        className="List-listItem rounded-[5px] px-4 py-[2px] font-bold hovered:cursor-pointer hovered:bg-[#f2f2f2]"
         style={{ backgroundColor: isClicked ? 'hsl(0, 0%, 94%)' : 'white' }}
         onClick={() => setIsClicked(!isClicked)}
       >

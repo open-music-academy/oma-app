@@ -7,25 +7,35 @@ import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 function SeparatorDisplay({ content }) {
   const { title, titlePosition, colorIntensity, width } = content;
 
+  const isTitleLeft = !!title && titlePosition === TITLE_POSITION.left;
+  const isTitleRight = !!title && titlePosition === TITLE_POSITION.right;
+
   const separatorClasses = classNames(
     'SeparatorDisplay',
+    'mx-auto my-0 grid items-center',
     `u-width-${width}`,
-    { 'SeparatorDisplay--noTitle': !title },
-    { 'SeparatorDisplay--titleLeft': !!title && titlePosition === TITLE_POSITION.left },
-    { 'SeparatorDisplay--titleRight': !!title && titlePosition === TITLE_POSITION.right }
+    { 'SeparatorDisplay--noTitle grid-cols-[1fr_1fr]': !title },
+    { 'SeparatorDisplay--titleLeft grid-cols-[50px_auto_1fr]': isTitleLeft },
+    { 'SeparatorDisplay--titleRight grid-cols-[1fr_auto_50px]': isTitleRight },
+    { 'grid-cols-[1fr_auto_1fr]': !!title && !isTitleLeft && !isTitleRight }
   );
+
+  const isLineLight = colorIntensity === COLOR_INTENSITY.light;
+  const isLineDark = colorIntensity === COLOR_INTENSITY.dark;
 
   const separatorLineClasses = classNames(
     'SeparatorDisplay-line',
-    { 'SeparatorDisplay-line--light': colorIntensity === COLOR_INTENSITY.light },
-    { 'SeparatorDisplay-line--dark': colorIntensity === COLOR_INTENSITY.dark }
+    'h-px',
+    { 'SeparatorDisplay-line--light bg-border-light': isLineLight },
+    { 'SeparatorDisplay-line--dark bg-border-dark': isLineDark },
+    { 'bg-border': !isLineLight && !isLineDark }
   );
 
   return (
     <div className={separatorClasses}>
       <div className={separatorLineClasses} />
       {!!title && (
-        <div className="SeparatorDisplay-title">
+        <div className="SeparatorDisplay-title mx-2.5 my-0 text-foreground">
           <Markdown>{title}</Markdown>
         </div>
       )}

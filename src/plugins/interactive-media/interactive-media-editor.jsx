@@ -194,7 +194,7 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
   };
 
   const renderAnswer = (answer, index) => (
-    <div className="InteractiveMediaEditor-answer" key={index}>
+    <div className="InteractiveMediaEditor-answer mb-content grid grid-cols-[1fr_auto_auto] items-center" key={index}>
       <MarkdownInput
         inline
         value={answer}
@@ -219,7 +219,7 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
   );
 
   return (
-    <div className="InteractiveMediaEditor">
+    <div className="InteractiveMediaEditor relative">
       <Form layout="horizontal" labelAlign="left">
         <ItemPanel header={t('common:track')}>
           <TrackEditor content={content} useName={false} onContentChange={handleTrackContentChange} />
@@ -239,7 +239,9 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
 
         <ItemPanel header={t('common:segments')}>
           <div className="InteractiveMediaEditor-playerPreview">
-            <div className="InteractiveMediaEditor-playerPreviewLabel">{t('common:preview')}</div>
+            <div className="InteractiveMediaEditor-playerPreviewLabel flex justify-end pb-[5px] text-(length:--oma-font-size-sm) italic">
+              {t('common:preview')}
+            </div>
             {!canRenderMediaPlayer && (
               <EmptyState
                 title={t('common:cannotPlayMediaEmptyStateTitle')}

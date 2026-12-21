@@ -34,10 +34,12 @@ function CatalogDisplay({ content }) {
     const itemTitle = item.title ? <Markdown inline>{item.title}</Markdown> : `[${t('noTitle')}]`;
 
     return (
-      <li key={index.toString()} className="CatalogDisplay-linkListItem">
+      <li key={index.toString()} className="CatalogDisplay-linkListItem mx-0 my-[5px] flex flex-col">
         {!itemLinkUrl && itemTitle}
         {!!itemLinkUrl && <a href={itemLinkUrl}>{itemTitle}</a>}
-        <Markdown className="CatalogDisplay-itemLinkDescription">{item.link.description}</Markdown>
+        <Markdown className="CatalogDisplay-itemLinkDescription text-left text-(length:--oma-font-size-sm) text-foreground-secondary-dark">
+          {item.link.description}
+        </Markdown>
       </li>
     );
   };
@@ -47,16 +49,16 @@ function CatalogDisplay({ content }) {
     const itemImageUrl = getAccessibleUrl({ url: item.image.sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl });
 
     const itemClasses = classNames({
-      'CatalogDisplay-imageTile': true,
-      'CatalogDisplay-imageTile--noLink': !itemLinkUrl,
+      'CatalogDisplay-imageTile overflow-x-hidden text-center': true,
+      'CatalogDisplay-imageTile--noLink cursor-not-allowed': !itemLinkUrl,
       'u-img-color-flip': imageTilesConfig.hoverEffect === TILES_HOVER_EFFECT.colorizeZoom && itemLinkUrl,
       'u-img-color-flip-hover-disabled':
         imageTilesConfig.hoverEffect === TILES_HOVER_EFFECT.colorizeZoom && !itemLinkUrl
     });
 
-    const itemImage = <img className="CatalogDisplay-imageTileImage" src={itemImageUrl} />;
+    const itemImage = <img className="CatalogDisplay-imageTileImage max-w-full" src={itemImageUrl} />;
     const itemTitle = (
-      <Markdown className="CatalogDisplay-imageTileTitle" inline>
+      <Markdown className="CatalogDisplay-imageTileTitle block text-inherit" inline>
         {item.title}
       </Markdown>
     );
@@ -75,7 +77,7 @@ function CatalogDisplay({ content }) {
             {itemTitle}
           </a>
         )}
-        <Markdown className="CatalogDisplay-itemLinkDescription CatalogDisplay-itemLinkDescription--centered">
+        <Markdown className="CatalogDisplay-itemLinkDescription CatalogDisplay-itemLinkDescription--centered text-center text-(length:--oma-font-size-sm) text-foreground-secondary-dark">
           {item.link.description}
         </Markdown>
       </li>
@@ -83,13 +85,13 @@ function CatalogDisplay({ content }) {
   };
 
   const renderLinkListItems = () => {
-    return <ol className="CatalogDisplay-linkList">{items.map(renderLinkListItem)}</ol>;
+    return <ol className="CatalogDisplay-linkList m-0 p-0 [list-style:none]">{items.map(renderLinkListItem)}</ol>;
   };
 
   const renderImageTileItems = () => {
     return (
       <ol
-        className="CatalogDisplay-imageTiles"
+        className="CatalogDisplay-imageTiles m-0 grid gap-5 p-0 [align-items:start] [list-style:none] phone:grid-cols-[1fr]!"
         style={{ gridTemplateColumns: `repeat(${imageTilesConfig.maxTilesPerRow}, 1fr)` }}
       >
         {items.map(renderImageTileItem)}
@@ -110,7 +112,7 @@ function CatalogDisplay({ content }) {
 
   return (
     <div className="CatalogDisplay">
-      <div className={`CatalogDisplay-container u-width-${width}`}>
+      <div className={`CatalogDisplay-container mx-auto my-0 u-width-${width}`}>
         {!!title && (
           <Collapsible width={width} isCollapsible isCollapsed={false} title={<Markdown inline>{title}</Markdown>}>
             {renderItems()}

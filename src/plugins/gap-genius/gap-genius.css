@@ -1,0 +1,137 @@
+/* GapGenius: the rules that are not Tailwind classes (Phase 5b) */
+.EP_Educandu_Gap_Genius_Display .footnote-line {
+  margin: 20px auto;
+}
+
+.EP_Educandu_Gap_Genius_Display .footnote-line .line {
+  width: 33%;
+  margin-left: 0;
+}
+
+.EP_Educandu_Gap_Genius_Display .gaptext-content {
+  line-height: 2.5em;
+}
+
+.EP_Educandu_Gap_Genius_Display .gaptext-button-area {
+  border-top: 1px solid gray;
+  margin: 40px 0;
+  padding-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.EP_Educandu_Gap_Genius_Display .gaptext-evaluation-area {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.EP_Educandu_Gap_Genius_Display .left {
+  flex-grow: 1;
+  padding-right: 20px;
+  border-right: 1px solid #DB6F6F;
+}
+
+.EP_Educandu_Gap_Genius_Display .left > table {
+  width: 100%;
+}
+
+.EP_Educandu_Gap_Genius_Display .right {
+  padding-left: 20px;
+  width: 30%;
+  min-width: 150px;
+  flex-shrink: 0;
+}
+
+.EP_Educandu_Gap_Genius_Display .colHead {
+  text-align: left;
+  width: 33%;
+  border-bottom: 1px solid gray;
+  padding: 2px 6px;
+}
+
+.EP_Educandu_Gap_Genius_Display .colBody {
+  padding: 2px 6px;
+}
+
+.EP_Educandu_Gap_Genius_Display .footnote-content {
+  margin-top: 0;
+  margin-left: 10px;
+  font-size: 0.8em;
+  line-height: initial;
+}
+
+.EP_Educandu_Gap_Genius_Display .checkAndCrossTd {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.EP_Educandu_Gap_Genius_Editor [data-slot='input']:disabled {
+  color: #DB6F6F !important;
+}
+
+.EP_Educandu_Gap_Genius_Editor .messageArea {
+  color: var(--oma-success);
+  font-weight: bold;
+}
+
+.EP_Educandu_Gap_Genius_Editor .antFlex {
+  max-width: 100%;
+}
+
+.EP_Educandu_Gap_Genius_Editor .antBtn {
+  width: 30% !important;
+}
+
+.EP_Educandu_Gap_Genius_Editor .antBtn.errorColor {
+  background-color: var(--oma-error);
+}
+
+.EP_Educandu_Gap_Genius_Editor .antBtn.errorColor:hover {
+  background-color: #bd4d2b !important;
+}
+
+.EP_Educandu_Gap_Genius_Editor .antBtn span {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.EP_Educandu_Gap_Genius_Editor .editable-input-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.EP_Educandu_Gap_Genius_Editor .text-editable-input {
+  flex-grow: 1;
+}
+
+.EP_Educandu_Gap_Genius_Editor .text-editable-input-display {
+  cursor: pointer;
+  flex-grow: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-wrap: break-word;
+}
+
+.EP_Educandu_Gap_Genius_Editor .flexArea {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.EP_Educandu_Gap_Genius_Editor .switchContainer {
+  display: flex;
+}
+
+.EP_Educandu_Gap_Genius_Editor .switchlabelLeft {
+  margin-right: 6px;
+}
+
+.EP_Educandu_Gap_Genius_Editor .switchlabelRight {
+  margin-left: 6px;
+}

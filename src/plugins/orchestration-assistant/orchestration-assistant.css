@@ -1,0 +1,314 @@
+/* Orchestration assistant: the rules that are not Tailwind classes (Phase 5b); #bfbfbf is @grey-6, #262626 @grey-9 */
+.EP_Educandu_Orchestration_Assistant_Display .orchester-grid {
+  display: grid;
+  grid-template-rows: repeat(auto-fit, auto);
+  grid-auto-flow: row;
+  width: 100%;
+  max-width: 100%;
+  gap: 0;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.EP_Educandu_Orchestration_Assistant_Display .lightGray {
+  color: var(--oma-text-secondary-dark);
+}
+
+.EP_Educandu_Orchestration_Assistant_Display .note-cell,
+.EP_Educandu_Orchestration_Assistant_Display .instrument-cell {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.EP_Educandu_Orchestration_Assistant_Display .instrument-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.EP_Educandu_Orchestration_Assistant_Display .instrument-label {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 16px;
+  line-height: 16px;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.EP_Educandu_Orchestration_Assistant_Display .instrument {
+  font-size: smaller;
+  text-align: center;
+  margin-bottom: 12px;
+  padding: 0;
+}
+
+.EP_Educandu_Orchestration_Assistant_Display .toneName-grid {
+  margin: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: auto;
+  width: max-content;
+  gap: 0;
+  box-sizing: border-box;
+  text-align: center;
+  width: 100%;
+}
+
+.EP_Educandu_Orchestration_Assistant_Display .instrumentDescription {
+  background-color: white;
+  line-height: normal;
+  color: black;
+  text-align: left;
+  padding: 6px;
+  white-space: normal;
+}
+
+.EP_Educandu_Orchestration_Assistant_Display .instrumentDescription > h1 {
+  margin-top: 12px;
+}
+
+.EP_Educandu_Orchestration_Assistant_Display .instrumentDescription > p {
+  padding: 0;
+  margin: 0;
+  margin-bottom: 6px;
+  position: relative;
+  white-space: wrap;
+}
+
+.EP_Educandu_Orchestration_Assistant_Display .instrumentDescription > table {
+  margin: 12px;
+  max-width: 95%;
+}
+
+.EP_Educandu_Orchestration_Assistant_Display .instrumentDescription img {
+  margin: 12px;
+  max-width: 95%;
+}
+
+.EP_Educandu_Orchestration_Assistant_Display .octave-info-container {
+  margin-top: 16px;
+  padding: 6px;
+  border: 1px solid #bfbfbf;
+  border-radius: 6px;
+  position: relative;
+  line-height: normal;
+}
+
+.EP_Educandu_Orchestration_Assistant_Display .octave-info-container > p {
+  line-height: normal !important;
+  margin-bottom: 6px;
+}
+
+.EP_Educandu_Orchestration_Assistant_Display .octave-info {
+  font-size: var(--oma-font-size);
+}
+
+.EP_Educandu_Orchestration_Assistant_Display .octave-info h1 {
+  font-size: var(--oma-heading-1-size);
+  margin: 0 auto 10px 0;
+  color: #262626;
+}
+
+.EP_Educandu_Orchestration_Assistant_Display .oc-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 25px;
+  height: 25px;
+  text-align: center;
+  vertical-align: baseline;
+  cursor: pointer;
+  font-size: 1.2rem;
+  background-color: var(--oma-banner-red);
+  border: 1px solid var(--oma-banner-red-border);
+  color: white;
+  z-index: 999;
+}
+
+.EP_Educandu_Orchestration_Assistant_Display .instrumentDescription {
+  cursor: default;
+}
+
+.EP_Educandu_Orchestration_Assistant_Display .note-highligted {
+  background-color: var(--oma-banner-orange);
+}
+
+.EP_Educandu_Orchestration_Assistant_Display .octave-line {
+  margin-top: 12px;
+  display: grid;
+  width: 100%;
+  max-width: 100%;
+  gap: 0;
+  box-sizing: border-box;
+}
+
+.EP_Educandu_Orchestration_Assistant_Display .octave-line-marker {
+  height: 4px;
+  background-color: var(--oma-primary);
+}
+
+.EP_Educandu_Orchestration_Assistant_Editor .edit-wrapper {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.EP_Educandu_Orchestration_Assistant_Editor .edit-container {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding-bottom: 16px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid #bfbfbf;
+}
+
+.EP_Educandu_Orchestration_Assistant_Editor .instruments-list {
+  width: 100%;
+  flex: 1;
+  min-width: 0;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.EP_Educandu_Orchestration_Assistant_Editor .instrument-entry {
+  cursor: grab;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 6px;
+  width: 100%;
+}
+
+.EP_Educandu_Orchestration_Assistant_Editor .dadActionButtons {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.EP_Educandu_Orchestration_Assistant_Editor .instrument-name {
+  cursor: pointer;
+}
+
+.EP_Educandu_Orchestration_Assistant_Editor .instrumentText {
+  margin-top: 26px;
+  min-height: 200px;
+}
+
+.EP_Educandu_Orchestration_Assistant_Editor .selected-item {
+  background-color: var(--oma-background-base);
+}
+
+.EP_Educandu_Orchestration_Assistant_Editor .prop-container {
+  flex: 2;
+  min-width: 0;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.EP_Educandu_Orchestration_Assistant_Editor .prop-container-header {
+  margin-bottom: 36px;
+  display: flex;
+  gap: 6px;
+}
+
+.EP_Educandu_Orchestration_Assistant_Editor .prop-container-header > :last-child {
+  margin-left: auto;
+}
+
+.EP_Educandu_Orchestration_Assistant_Editor .editor-top-info {
+  margin-left: 12px;
+}
+
+.EP_Educandu_Orchestration_Assistant_Editor .prop-container-inspector {
+  display: flex;
+  gap: 36px;
+  padding-top: 36px;
+  margin-left: 20.5px;
+  border-top: 1px solid gray;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.EP_Educandu_Orchestration_Assistant_Editor .prop-container-inspector-child {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.EP_Educandu_Orchestration_Assistant_Editor .delete-button-inspector-child {
+  margin-left: auto;
+}
+
+.EP_Educandu_Orchestration_Assistant_Editor .edit-set-select {
+  max-width: 200px;
+}
+
+.EP_Educandu_Orchestration_Assistant_Editor .prop-container-slider {
+  margin: 36px 0;
+}
+
+.EP_Educandu_Orchestration_Assistant_Editor .prop-container-slider-child {
+  max-width: 100%;
+  margin-left: 20.5px;
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  align-items: center;
+}
+
+@media (max-width: 860px) {
+  .EP_Educandu_Orchestration_Assistant_Editor .edit-container {
+    flex-direction: column;
+  }
+
+  .EP_Educandu_Orchestration_Assistant_Editor .instruments-list,
+  .EP_Educandu_Orchestration_Assistant_Editor .prop-container {
+    width: 100%;
+    flex: none;
+  }
+
+  .EP_Educandu_Orchestration_Assistant_Editor .section-container {
+    display: block;
+  }
+
+  .EP_Educandu_Orchestration_Assistant_Editor .prop-container-header {
+    flex-direction: column;
+  }
+
+  .EP_Educandu_Orchestration_Assistant_Editor .prop-container-header > :last-child {
+    margin-left: 0 !important;
+  }
+
+  .EP_Educandu_Orchestration_Assistant_Editor .editor-top-info {
+    margin-left: 12px;
+  }
+
+  .EP_Educandu_Orchestration_Assistant_Editor .prop-container-inspector {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .EP_Educandu_Orchestration_Assistant_Editor .prop-container-inspector-child {
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+
+  .EP_Educandu_Orchestration_Assistant_Editor .edit-set-select {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}

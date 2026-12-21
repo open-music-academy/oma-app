@@ -8,6 +8,15 @@ import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import { ensureIsExcluded, ensureIsIncluded } from '../../utils/array-utils.js';
 import { Form, FormItem } from '../../components/form.tsx';
 
+// The grid's columns from the phone width upwards, by the maximum number of columns (SelectFieldDisplay-grid--N)
+const GRID_COLUMNS_CLASS_NAMES = {
+  1: 'not-phone:grid-cols-[repeat(1,1fr)]',
+  2: 'not-phone:grid-cols-[repeat(2,1fr)]',
+  3: 'not-phone:grid-cols-[repeat(3,1fr)]',
+  4: 'not-phone:grid-cols-[repeat(4,1fr)]',
+  5: 'not-phone:grid-cols-[repeat(5,1fr)]'
+};
+
 export default function SelectFieldDisplay({ content, input, canModifyInput, onInputChanged }) {
   const { mode, label, maxColumns, width, items } = content;
   const { data } = input;
@@ -41,7 +50,13 @@ export default function SelectFieldDisplay({ content, input, canModifyInput, onI
     <div className={`SelectFieldDisplay u-horizontally-centered u-width-${width}`}>
       <Form layout="vertical">
         <FormItem label={label ? <Markdown inline>{label}</Markdown> : null}>
-          <div className={`SelectFieldDisplay-grid SelectFieldDisplay-grid--${maxColumns}`}>
+          <div
+            className={classNames(
+              `SelectFieldDisplay-grid SelectFieldDisplay-grid--${maxColumns}`,
+              'grid grid-flow-row grid-cols-[1fr] gap-content [align-items:start]',
+              GRID_COLUMNS_CLASS_NAMES[maxColumns]
+            )}
+          >
             {items.map(item => (
               <InputComponent
                 key={item.key}

@@ -385,7 +385,7 @@ function TableDesignerMenu({
   return (
     <Dropdown onOpenChange={handleDropdownOpenChange} items={items} onSelect={handleMenuItemClick}>
       <a
-        className="TableDesignerMenu"
+        className="TableDesignerMenu flex size-[14px] items-center justify-center bg-transparent"
         onMouseOver={() => setIsMouseOver(true)}
         onMouseLeave={() => setIsMouseOver(false)}
       >

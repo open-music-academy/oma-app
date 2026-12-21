@@ -1,0 +1,60 @@
+/* InteractiveMedia: the rules that are not Tailwind classes (Phase 5b); the preview and the progress bar are part of
+   the media player's area, the check mark is a Button whose own states it overrides, and the progress bar's
+   !important margins must keep winning over CardSelector's */
+.InteractiveMediaEditor-playerPreview {
+  padding: var(--oma-content-padding) !important;
+  margin: calc(-1 * var(--oma-content-padding)) !important;
+  margin-bottom: 40px !important;
+  background-color: var(--oma-background-light) !important;
+  border-bottom: 1px solid var(--oma-border) !important;
+  border-top: none !important;
+  margin-top: 20px;
+  border-top: 1px solid var(--oma-border);
+}
+
+.InteractiveMediaEditor-answerCheckmark {
+  color: var(--oma-disabled);
+}
+
+.InteractiveMediaEditor-answerCheckmark:disabled {
+  color: var(--oma-disabled);
+}
+
+.InteractiveMediaEditor-answerCheckmark:hover,
+.InteractiveMediaEditor-answerCheckmark:active,
+.InteractiveMediaEditor-answerCheckmark.is-active {
+  color: var(--oma-success) !important;
+}
+
+@media screen and (max-width: 767.99px) {
+  .InteractiveMediaDisplay-overlayChapterControlsButton > span:not(.anticon) {
+    display: none;
+  }
+}
+
+.InteractiveMediaDisplay-chaptersProgressBar {
+  padding: 20px 0 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: calc(-1 * var(--oma-control-spacing)) !important;
+  margin-left: calc(-1 * var(--oma-control-spacing)) !important;
+}
+
+.InteractiveMediaDisplay-chaptersProgressBar > * {
+  margin-top: var(--oma-control-spacing) !important;
+  margin-left: var(--oma-control-spacing) !important;
+}
+
+.InteractiveMediaDisplay-chaptersProgressBarCards {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: calc(-1 * var(--oma-control-spacing-wide)) !important;
+  margin-left: calc(-1 * var(--oma-control-spacing-wide)) !important;
+}
+
+.InteractiveMediaDisplay-chaptersProgressBarCards > * {
+  margin-top: var(--oma-control-spacing-wide) !important;
+  margin-left: var(--oma-control-spacing-wide) !important;
+}

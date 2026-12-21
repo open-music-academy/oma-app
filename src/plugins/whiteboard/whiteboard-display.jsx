@@ -31,7 +31,7 @@ export default function WhiteboardDisplay({ content, input, canModifyInput, onIn
   return (
     <div className={`WhiteboardDisplay u-horizontally-centered u-width-${width}`}>
       {!!label && (
-        <div className="WhiteboardDisplay-label">
+        <div className="WhiteboardDisplay-label pb-2.5">
           <Markdown inline>{label}</Markdown>
         </div>
       )}

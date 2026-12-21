@@ -14,17 +14,21 @@ export default function MarkdownWithImageDisplay({ content }) {
 
   const imageSrc = getAccessibleUrl({ url: image.sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl });
 
+  const isImageLeft = image.position === IMAGE_POSITION.left;
+  const isImageRight = image.position === IMAGE_POSITION.right;
   const imageWrapperClasses = classNames(
     'MarkdownWithImageDisplay-imageWrapper',
     `u-width-${image.width}`,
-    { 'MarkdownWithImageDisplay-imageWrapper--left': image.position === IMAGE_POSITION.left },
-    { 'MarkdownWithImageDisplay-imageWrapper--right': image.position === IMAGE_POSITION.right }
+    'pt-[0.5em] pb-[1em] phone:px-0',
+    { 'MarkdownWithImageDisplay-imageWrapper--left float-left pr-[2em] pl-0': isImageLeft },
+    { 'MarkdownWithImageDisplay-imageWrapper--right float-right pr-0 pl-[2em]': isImageRight },
+    { 'px-[2em]': !isImageLeft && !isImageRight }
   );
 
   return (
-    <div className={`MarkdownWithImageDisplay u-horizontally-centered u-width-${width}`}>
+    <div className={`MarkdownWithImageDisplay u-horizontally-centered u-width-${width} flow-root phone:grid`}>
       <div className={imageWrapperClasses}>
-        <img src={imageSrc} className="MarkdownWithImageDisplay-image" />
+        <img src={imageSrc} className="MarkdownWithImageDisplay-image block w-full" />
         {!!image.copyrightNotice && <CopyrightNotice value={image.copyrightNotice} />}
       </div>
       <Markdown style={{ paddingTop: `${textOffsetInEm}em` }} renderAnchors>

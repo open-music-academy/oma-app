@@ -249,7 +249,7 @@ export default function MusicMappingDisplay({ content }) {
   });
 
   return (
-    <div className="EP_Educandu_Example_Display" role="region" aria-label={t('ariaExerciseRegion')}>
+    <div className="EP_Educandu_Example_Display w-full" role="region" aria-label={t('ariaExerciseRegion')}>
       <div
         style={{
           display: 'flex',
