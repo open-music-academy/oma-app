@@ -32,6 +32,7 @@
 @source './components/drawer.tsx';
 @source './components/dropdown.tsx';
 @source './components/empty.tsx';
+@source './components/file-button.tsx';
 @source './components/float-button.tsx';
 @source './components/form.tsx';
 @source './components/icons/icon.tsx';
