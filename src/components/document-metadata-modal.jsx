@@ -39,6 +39,7 @@ import { InputNumber } from './input-number.tsx';
 import { Radio } from './radio.tsx';
 import { Tooltip } from './tooltip.tsx';
 import { Button } from './ui/button.tsx';
+import { ButtonGroup } from './button-group.tsx';
 import {
   maxDocumentRevisionCreatedBecauseLength,
   maxDocumentShortDescriptionLength
@@ -453,28 +454,23 @@ function DocumentMetadataModal({
             {t('common:cancel')}
           </Button>
         ),
-        <Button
-          key="save"
-          className={classNames('DocumentMetadataModal-saveButton', {
-            'DocumentMetadataModal-saveButton--withExtension':
-              !!canSaveThroughExtendedSaveScreen && !showExtendedSaveScreen
-          })}
-          onClick={handleModalSaveClick}
-          disabled={isSaving}
-        >
-          {isSaving ? <SpinIcon spin aria-label="loading" /> : null}
-          {getDialogOkButtonText(mode, t)}
-        </Button>,
-        !!canSaveThroughExtendedSaveScreen && !showExtendedSaveScreen && (
-          <Tooltip title={t('extendedSaveTooltip')} key="extendedSave">
-            <Button
-              className="DocumentMetadataModal-extendedSaveButton"
-              onClick={handleModalExtendedSaveClick}
-              size="icon"
-            >
-              <SettingsIcon />
+        !!canSaveThroughExtendedSaveScreen && !showExtendedSaveScreen ? (
+          <ButtonGroup key="save">
+            <Button onClick={handleModalSaveClick} disabled={isSaving}>
+              {isSaving ? <SpinIcon spin aria-label="loading" /> : null}
+              {getDialogOkButtonText(mode, t)}
             </Button>
-          </Tooltip>
+            <Tooltip title={t('extendedSaveTooltip')}>
+              <Button onClick={handleModalExtendedSaveClick} size="icon">
+                <SettingsIcon />
+              </Button>
+            </Tooltip>
+          </ButtonGroup>
+        ) : (
+          <Button key="save" onClick={handleModalSaveClick} disabled={isSaving}>
+            {isSaving ? <SpinIcon spin aria-label="loading" /> : null}
+            {getDialogOkButtonText(mode, t)}
+          </Button>
         )
       ]}
     >
