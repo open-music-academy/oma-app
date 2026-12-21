@@ -1,9 +1,8 @@
 /*
  * OMA's design values and the theme of shadcn/ui (Phase 5, D-052, D-058).
  *
- * The --oma-* properties are defined only here. The LESS build gets them as LESS variables (@oma-primary and so
- * on), which src/styles/global-variables.less assigns to its @edu-* variables, and the server reads them for the
- * antd theme the same way (src/utils/design-values.ts). Keep each value on one line, as "--oma-name: value;".
+ * The --oma-* properties are defined only here; the components use them through Tailwind's theme names below or
+ * as var(--oma-*) in their plain CSS.
  */
 :root {
   --oma-font-family: 'Lato', sans-serif;

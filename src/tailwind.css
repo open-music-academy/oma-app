@@ -1,9 +1,8 @@
 /*
- * Tailwind CSS and shadcn/ui (Phase 5). The build writes it to dist/client/tailwind-[hash].css, next to the LESS
- * styles (src/main.less). All of its rules are in cascade layers (only the custom properties of theme.css are not);
- * the LESS styles and antd's styles are not, so they win wherever both apply while the two exist side by side
- * (D-058). Tailwind's global preflight is left out:
- * src/styles/ui-base.css applies it to shadcn/ui's components only.
+ * All styles of the application: Tailwind CSS and shadcn/ui (Phase 5), and the plain CSS files next to the
+ * components. The build writes them to dist/client/tailwind-[hash].css. Tailwind's rules are in cascade layers (only
+ * the custom properties of theme.css are not); the plain CSS is not, so it wins wherever both apply (D-058).
+ * Tailwind's global preflight is left out: src/styles/ui-base.css applies it to shadcn/ui's components only.
  */
 @layer theme, base, components, utilities;
 
@@ -15,9 +14,8 @@
 @import './styles/ui-base.css';
 
 /*
- * The converted LESS styles (Phase 5b, D-074): plain CSS for what is not a Tailwind class, unlayered, in the order in
- * which src/main.less loaded the LESS files. This file loads before main.css, so they keep their place in front of the
- * remaining LESS styles.
+ * The plain CSS (Phase 5b, D-074): what is not a Tailwind class, unlayered, in the order in which the former
+ * src/main.less loaded the LESS files they were converted from. A new file goes next to the files of its folder.
  */
 /* src/components/ (with the styles of libraries that their LESS files imported) */
 @import './components/action-button.css';
@@ -138,6 +136,9 @@
 @import './plugins/pitch-analyzer/pitch-analyzer.css';
 @import './plugins/select-field/select-field.css';
 @import './plugins/table/table.css';
+
+/* Last: the icon reset, which came after the LESS styles */
+@import './styles/icon-reset.css';
 
 /* The files that use Tailwind's classes */
 @source './components/abc-input.jsx';
@@ -417,7 +418,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* The breakpoints of the former LESS media queries (src/styles/global-variables.less), with their exact limits */
+/* The breakpoints of the former LESS media queries, with their exact limits */
 @custom-variant phone (@media screen and (max-width: 767.99px));
 @custom-variant not-phone (@media screen and (min-width: 768px));
 @custom-variant desktop (@media screen and (min-width: 992px));

@@ -17,7 +17,7 @@ Before doing non-trivial work, read the matching file(s) in [docs/analysis/](doc
 
 `oma-app` is the application behind openmusic.academy, the Open Music Academy (OMA), an OER learning platform for music. Since Phase 2 of the modernization it holds everything that used to be separate repositories, with their histories:
 
-- `src/` – the application: the server entry `src/index.js`, the client entry `src/main.js`, the style entries `src/main.less` (LESS) and `src/tailwind.css` (Tailwind CSS and shadcn/ui), server, services, stores, React components and plugins. It was the npm package `@educandu/educandu`; the application shell of `oma-web` (page and homepage templates, header, logo, OMA texts, static files) was merged into it in Phase 2b
+- `src/` – the application: the server entry `src/index.js`, the client entry `src/main.js`, the style entry `src/tailwind.css` (Tailwind CSS, shadcn/ui and the plain CSS files), server, services, stores, React components and plugins. It was the npm package `@educandu/educandu`; the application shell of `oma-web` (page and homepage templates, header, logo, OMA texts, static files) was merged into it in Phase 2b
 - `src/plugins/<name>/` – the 11 OMA plugins (`list`, `music-mapping`, `piano`, `charts`, `embedded-html`, `flipbook`, `mei-studio`, `gap-genius`, `orchestration-assistant`, `pitch-analyzer`, `progression-models`), next to the built-in plugins; some have their own `CLAUDE.md`
 - `src/utils/abc-tools/`, `src/utils/multitrack-audio-player/` – MusicXML/ABC conversion and the multitrack audio player, formerly the npm packages `@educandu/abc-tools` and `@educandu/multitrack-audio-player` (Phase 2d)
 - `src/vendor/` – third-party code under its own license (`xml2abc.cjs`, LGPL): keep it unchanged and mark any change in the code; see `src/vendor/README.md`
@@ -104,10 +104,10 @@ Specs that use the database need the `mongo-test` container: `pnpm mongo:test:up
   - `{name}-display.jsx` - Component for displaying content to users
   - `{name}-editor.jsx` - Component for editing content
   - `{name}-icon.jsx` - Plugin icon component
-  - `{name}.less` - Plugin-specific styles (optional)
+  - `{name}.css` - Plugin-specific plain CSS (optional), imported in `src/tailwind.css`
   - `{name}.yml` - Plugin-specific translations (optional)
 - `plugin-registry.js` - Lists all plugins (`builtInPluginInfos`): educandu's (markdown, image, video, audio, abc-notation, ear-training, interactive-media, etc.) and the 11 OMA plugins
-- The `plugins` list in `src/bootstrap/app-config.js` enables plugins and sets the order in which they are offered (`annotation` is not enabled; `OMA_DISABLED_PLUGINS` disables more); styles and translations in a plugin folder are picked up by the globs of `src/main.less` and the translation build (`buildTranslations` in `dev-tools/tasks.js`)
+- The `plugins` list in `src/bootstrap/app-config.js` enables plugins and sets the order in which they are offered (`annotation` is not enabled; `OMA_DISABLED_PLUGINS` disables more); translations in a plugin folder are picked up by the translation build (`buildTranslations` in `dev-tools/tasks.js`); its CSS file and the files that use Tailwind classes must be named in `src/tailwind.css` (`@import`, `@source`)
 - Plugin type names (for example `musikisum/educandu-plugin-charts`), CSS class names and translation namespaces are stored in documents or used by existing content: never change them
 
 **UI/API Layer**
@@ -174,9 +174,9 @@ Workflows may only lint, test and build. Nothing is published or deployed from t
 
 ### Build System
 
-- Tasks: `dev-tools/tasks.js` (plain async functions), run by `dev-tools/run.js` from the `package.json` scripts; the helpers next to them (esbuild, LESS, Docker containers, processes, migrations) were `@educandu/dev-tools`
+- Tasks: `dev-tools/tasks.js` (plain async functions), run by `dev-tools/run.js` from the `package.json` scripts; the helpers next to them (esbuild, Tailwind CSS, Docker containers, processes, migrations) were `@educandu/dev-tools`
 - Client: esbuild bundles `src/main.js` into `dist/client/` (metafile in `dist/.meta.json`)
-- Styles: LESS compilation of `src/main.less` into `main-[hash].css`, which imports all styles below `src/` with two globs (base styles and components, then plugins); Tailwind CSS compilation of `src/tailwind.css` into `tailwind-[hash].css` (`dev-tools/tailwind.js`), with the utilities used by the files its `@source` rules name. Every page links both
+- Styles: Tailwind CSS compilation of `src/tailwind.css` into `tailwind-[hash].css` (`dev-tools/tailwind.js`): the theme, the utilities used by the files its `@source` rules name, and the plain CSS files it imports. Every page links it
 - Translations: the YAML files merged into `dist/resources.json`
 - Server: `src/` compiled file by file into `dist/server/` (`.jsx`, `.ts` and `.tsx` become `.js`), run with plain node and `SERVER_NODE_ARGS` (`dev-tools/node-process.js`); in development tsx runs `src/index.js` directly. Files the server reads at runtime (client build, static files, favicon data, migrations) are resolved from the application root in `src/utils/app-paths.js`, so both work
 - Docker image: the multi-stage `Dockerfile` builds the application inside the image and copies only runtime files into the final stage. Whatever the server reads at runtime outside `dist/` (`src/utils/app-paths.js`) must be copied there; check with `E2E_TARGET=oma-app-image pnpm e2e`
@@ -197,14 +197,13 @@ Required services (Docker containers):
 - **Database**: MongoDB with replica set required
 - **Authentication**: Passport.js with local and SAML strategies
 - **File uploads**: Multer with S3 storage
-- **Styling**: LESS and Tailwind CSS with shadcn/ui; Ant Design was removed in Phase 5 (step 14), the LESS files move to Tailwind in Phase 5b (D-058)
-  - OMA's design values (colors, font, radius, control heights) are defined once, as `--oma-*` custom properties in `src/styles/theme.css`. The LESS build gets them as LESS variables `@oma-*` (`src/utils/design-values.ts`), which the `@edu-*` variables in `src/styles/global-variables.less` use
+- **Styling**: Tailwind CSS with shadcn/ui, and plain CSS where classes don't fit; Ant Design was removed in Phase 5 (step 14), LESS in Phase 5b (D-058, D-074)
+  - OMA's design values (colors, font, radius, control heights) are defined once, as `--oma-*` custom properties in `src/styles/theme.css`, with Tailwind theme names for colors and some spacings (`bg-primary`, `p-content`). `cn` knows only Tailwind's own names: it takes an unknown `text-<name>` for a color and drops the other color class, so font sizes have no names (`text-(length:--oma-font-size-sm)`), and spacings in classes that `cn` merges are written with the variable (`p-(--oma-control-spacing)`)
   - CSS follows SuitCSS naming conventions
-  - LESS files placed side-by-side with React components
-  - Component parts nested inside parent component class in LESS
+  - A rule on one class of a component (with its states, breakpoints and modifiers) is written as Tailwind classes in the JSX, next to the class name, which stays as a hook; descendant and sibling rules, element rules, rendered Markdown, drawn plugin parts and other libraries' markup are plain CSS in a file next to the component (`{name}.css`), nested inside the component's class and imported unlayered in `src/tailwind.css`, in the order of the former LESS build. The breakpoint variants `phone`, `not-phone`, `desktop`, `not-desktop`, `tablet`, `phone-portrait`, `phone-landscape` keep the former media queries; `hovered:` is `:hover` also on touch devices (Tailwind's `hover:` is not)
   - shadcn/ui: components in `src/components/ui/` (style `radix-nova`, Tabler icons, `components.json`), added with `pnpm ui:add`, then adapted to Ant Design's look, which the application keeps (D-060; each file says what was changed in a comment, and the colors, radii and font sizes come from `src/styles/theme.css`). They import each other relatively with the extension and merge classes with `cn` (package `cn`)
   - Icons: Tabler (`@tabler/icons-react`) and the application's own SVG icons (`src/components/icons/`), both rendered by `Icon` (`src/components/icons/icon.tsx`). The Tabler icons in use are defined once in `src/components/icons/icons.tsx` (1em, stroke 2); add new ones there. An icon that names a control (an icon-only button) gets an `aria-label`; the icons that replaced Ant Design's keep antd's names for now (for example `plus`), which the e2e tests use
-  - Tailwind's rules are all in cascade layers, so the unlayered LESS styles win wherever both apply (the element rules in `src/styles/elements.less` therefore leave out elements with `data-slot`); Tailwind's global preflight is left out, and `src/styles/ui-base.css` applies it only to elements inside shadcn/ui components (`data-slot`); it stops at the children of a part marked `data-slot-content` (a panel body, a dialog body, a card title), so the application's content inside a component keeps the browser's defaults. A file that uses Tailwind classes must be named by an `@source` rule in `src/tailwind.css`
+  - Tailwind's rules are all in cascade layers, so the unlayered plain CSS wins wherever both apply (the element rules in `src/styles/elements.css` therefore leave out elements with `data-slot`; the icon reset `src/styles/icon-reset.css` beats classes on icons); Tailwind's global preflight is left out, and `src/styles/ui-base.css` applies it only to elements inside shadcn/ui components (`data-slot`); it stops at the children of a part marked `data-slot-content` (a panel body, a dialog body, a card title), so the application's content inside a component keeps the browser's defaults. A file that uses Tailwind classes must be named by an `@source` rule in `src/tailwind.css`
 - **i18n**: i18next with ICU format support (i18next-icu)
   - Translation YAML files co-located with components
   - Namespaced translation structure

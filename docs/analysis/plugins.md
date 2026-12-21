@@ -1,6 +1,6 @@
 # Plugin-System – Analyse
 
-Stand: 2026-12-16
+Stand: 2026-12-21
 Commit: HEAD
 
 ## Registrierung
@@ -41,7 +41,7 @@ Im Plugin-Ordner (`src/plugins/<name>/`):
 - `<name>-display.js` – Display-Komponente.
 - `<name>-editor.js` – Editor-Komponente.
 - `<name>-icon.js` – Icon.
-- `<name>.less` – Styles, optional, wird vom Build mit eingezogen.
+- `<name>.css` – Styles als reines CSS, optional; muss in `src/tailwind.css` importiert werden (`@import`), ebenso brauchen Dateien mit Tailwind-Klassen dort eine `@source`-Zeile.
 - `<name>.yml` – Übersetzungen, optional, wird in `dist/resources.json` gemerged.
 
 ## Caching / Preload
@@ -50,7 +50,7 @@ Im Plugin-Ordner (`src/plugins/<name>/`):
 
 ## Neues Plugin hinzufügen
 
-Info-Klasse in `builtInPluginInfos` in [src/plugins/plugin-registry.js](../../src/plugins/plugin-registry.js) eintragen und den `typeName` in die Liste `plugins` in [src/bootstrap/app-config.js](../../src/bootstrap/app-config.js) aufnehmen. Styles (`*.less`) und Übersetzungen (`*.yml`) im Plugin-Ordner werden über die Globs in `src/main.less` bzw. den Übersetzungs-Build (`buildTranslations` in `dev-tools/tasks.js`) automatisch eingesammelt.
+Info-Klasse in `builtInPluginInfos` in [src/plugins/plugin-registry.js](../../src/plugins/plugin-registry.js) eintragen und den `typeName` in die Liste `plugins` in [src/bootstrap/app-config.js](../../src/bootstrap/app-config.js) aufnehmen. Übersetzungen (`*.yml`) im Plugin-Ordner sammelt der Übersetzungs-Build (`buildTranslations` in `dev-tools/tasks.js`) automatisch ein; CSS-Dateien und Dateien mit Tailwind-Klassen werden in `src/tailwind.css` eingetragen.
 
 Die früheren `customResolvers` (Custom-Plugins, Page-Template, Homepage-Template, Site-Logo) gibt es seit Phase 2b nicht mehr (D-036): Seit Phase 2c importieren die Seiten in `src/components/pages/` `PageTemplate`, `HomepageTemplate` und `SiteLogo` aus `src/components/` direkt; [src/domain/page-resolver.js](../../src/domain/page-resolver.js) liefert nur noch die Seitenkomponente.
 

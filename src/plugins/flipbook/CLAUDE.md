@@ -11,7 +11,7 @@ Natives FlipBook-Plugin für die Open Music Academy, gebaut mit dem Educandu-Plu
 
 ## Referenz-Plugin
 - **Pfad:** C:\dev\educandu-plugin-embedded-html
-- Vollständig implementiertes Plugin mit gleicher Struktur (Info-Klasse, Editor, Display, LESS, Übersetzungen EN/DE)
+- Vollständig implementiertes Plugin mit gleicher Struktur (Info-Klasse, Editor, Display, Styles, Übersetzungen EN/DE)
 
 ## Bibliothek
 - **page-flip** v2.0.7 (npm: `page-flip`, NICHT `react-pageflip` – das ist veraltet)

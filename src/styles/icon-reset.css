@@ -1,0 +1,32 @@
+/*
+ * The icon reset that antd's ConfigProvider added to every page (until Phase 5, step 14), unlayered and imported last
+ * in src/tailwind.css, after all of the application's plain CSS, as it came after the LESS styles before (Phase 5b).
+ * The own Icon (src/components/icons/icon.tsx) sets the same values with Tailwind classes, but those are in cascade
+ * layers; this reset decides which rules on icons apply (for example .Info-icon's vertical-align never did). Dropping
+ * it would change the look of icons, so it stays until that is decided.
+ */
+.anticon {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  font-style: normal;
+  line-height: 0;
+  text-align: center;
+  text-transform: none;
+  vertical-align: -0.125em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  > * {
+    line-height: 1;
+  }
+
+  svg {
+    display: inline-block;
+  }
+
+  .anticon-icon {
+    display: block;
+  }
+}
