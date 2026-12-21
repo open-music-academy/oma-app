@@ -18,7 +18,7 @@ function DocumentCategory({ initialState }) {
     const url = routes.getDocUrl({ id: doc._id, slug: doc.slug });
 
     return (
-      <div key={doc._id} className="DocumentCategoryPage-document">
+      <div key={doc._id} className="px-0 py-[5px]">
         <a href={url}>{doc.title}</a>
       </div>
     );
@@ -31,17 +31,19 @@ function DocumentCategory({ initialState }) {
   return (
     <PageTemplate>
       <div className="DocumentCategoryPage">
-        <div className="DocumentCategoryPage-header">
+        <div className="mx-auto my-0 w-fit">
           <DocumentCategoryDisplay bordered documentCategory={currentDocumentCategory} />
         </div>
 
-        <div className="DocumentCategoryPage-content">
-          <section className="DocumentCategoryPage-section">
+        <div className="text-center">
+          <section className="mx-0 my-[60px]">
             <Markdown>{currentDocumentCategory.description}</Markdown>
           </section>
 
-          <section className="DocumentCategoryPage-section">
-            <div className="DocumentCategoryPage-sectionHeadline">{t('common:documentCategoryDocumentListHeader')}</div>
+          <section className="mx-0 my-[60px]">
+            <div className="mx-0 mt-[30px] mb-[15px] text-center font-bold text-(length:--oma-heading-4-size) text-foreground first-of-type:mt-0">
+              {t('common:documentCategoryDocumentListHeader')}
+            </div>
             {!currentDocumentCategory.documents.length && (
               <EmptyState
                 icon={<DocumentIcon />}
@@ -53,9 +55,11 @@ function DocumentCategory({ initialState }) {
           </section>
 
           {!!otherDocumentCategories.length && (
-            <section className="DocumentCategoryPage-section">
-              <div className="DocumentCategoryPage-sectionHeadline">{t('otherDocumentCategories')}</div>
-              <div className="DocumentCategoryPage-otherCategories">
+            <section className="mx-0 my-[60px]">
+              <div className="mx-0 mt-[30px] mb-[15px] text-center font-bold text-(length:--oma-heading-4-size) text-foreground first-of-type:mt-0">
+                {t('otherDocumentCategories')}
+              </div>
+              <div className="DocumentCategoryPage-otherCategories flex flex-wrap justify-center">
                 {otherDocumentCategories.map(renderOtherDocumentCategory)}
               </div>
             </section>

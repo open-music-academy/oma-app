@@ -45,16 +45,21 @@ function DocumentInputsTab({ loading, documentInputs, onDeleteDocumentInput }) {
               ).length;
 
               return (
-                <div key={documentInput._id} className="DocumentInputsTab-input">
-                  <div className="DocumentInputsTab-inputMetadata">
-                    <div className="DocumentInputsTab-inputDate">{formatDate(documentInput.createdOn)}</div>
+                <div
+                  key={documentInput._id}
+                  className="flex justify-between p-2.5 hovered:rounded-md hovered:bg-background-light"
+                >
+                  <div className="grid grid-flow-col gap-2.5 truncate">
+                    <div className="w-[150px] text-(length:--oma-font-size-sm) text-foreground-secondary">
+                      {formatDate(documentInput.createdOn)}
+                    </div>
                     <a href={url}>{documentInput.documentTitle}</a>
                   </div>
-                  <div className="DocumentInputsTab-actions">
+                  <div className="ml-2.5 grid grid-flow-col gap-[15px]">
                     <Tooltip title={t('common:totalCommentsNumberTooltip')}>
-                      <div className="DocumentInputsTab-comments">
+                      <div className="grid grid-flow-col items-center gap-[5px]">
                         <MessageDotsIcon aria-label="comment" shape="square" size="large" />
-                        <div className="DocumentInputsTab-commentsCount">{commentsCount}</div>
+                        <div className="m-comments-count cursor-help">{commentsCount}</div>
                       </div>
                     </Tooltip>
                     <Tooltip title={t('common:delete')}>

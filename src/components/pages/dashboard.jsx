@@ -217,7 +217,7 @@ function Dashboard({ initialState }) {
       label: customLabel || t(`common:dashboardTab_${tabKey}`),
       children: (
         <div>
-          <div className="DashboardPage-tabHelp">
+          <div className="grid h-5 grid-flow-col [justify-content:end] gap-[7px] text-(length:--oma-font-size-sm)">
             {!!helpUrl && (
               <Fragment>
                 <HelpIcon />
@@ -302,9 +302,9 @@ function Dashboard({ initialState }) {
 
   return (
     <PageTemplate contentHeader={<div className="DashboardPage-contentHeader" />}>
-      <div className="DashboardPage">
-        <section className="DashboardPage-profile">
-          <div className="DashboardPage-profileAvatar">
+      <div className="DashboardPage mt-[75px]">
+        <section className="grid grid-flow-col [align-items:start] [justify-content:start] gap-5 phone:grid-flow-row phone:items-center phone:justify-center phone:justify-items-center phone:gap-2.5">
+          <div className="rounded-[50%] bg-white p-2.5">
             <Avatar
               className="u-avatar"
               shape="circle"
@@ -313,7 +313,7 @@ function Dashboard({ initialState }) {
               alt={user.displayName}
             />
           </div>
-          <div className="DashboardPage-profileInfo">
+          <div className="mt-[55px] text-(length:--oma-font-size-sm) text-foreground-secondary phone:mt-0 phone:grid phone:grid-flow-row phone:justify-items-center">
             <div className="u-page-title">{user.displayName}</div>
             <div className="u-page-subtitle">
               <div>

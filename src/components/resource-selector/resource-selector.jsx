@@ -89,7 +89,7 @@ function ResourceSelector({
   };
 
   return (
-    <div className="ResourceSelector">
+    <div className="ResourceSelector relative h-[70vh]">
       <Tabs
         size="small"
         activeKey={selectedSourceType || visibleSourceTypes[0] || null}

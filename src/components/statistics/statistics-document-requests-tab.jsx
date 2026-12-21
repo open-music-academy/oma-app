@@ -206,9 +206,9 @@ function StatisticsDocumentRequestsTab() {
 
   const renderColumnTitleWithCountSubtitle = ({ title, count = 0 }) => {
     return (
-      <div className="StatisticsDocumentRequestsTab-titleCell">
+      <div className="leading-narrow-em">
         <div>{title}</div>
-        <div className="StatisticsDocumentRequestsTab-titleCellSubtitle">({formatNumber(count)})</div>
+        <div className="text-(length:--oma-font-size-xs) text-foreground-secondary">({formatNumber(count)})</div>
       </div>
     );
   };
@@ -216,7 +216,7 @@ function StatisticsDocumentRequestsTab() {
   const renderDocument = item => {
     const documentUrl = routes.getDocUrl({ id: item.documentId, slug: item.documentSlug });
     return (
-      <a href={documentUrl} className="StatisticsDocumentRequestsTab-documentTitleCell">
+      <a href={documentUrl} className="StatisticsDocumentRequestsTab-documentTitleCell line-clamp-1">
         {item.documentTitle}
       </a>
     );
@@ -263,26 +263,26 @@ function StatisticsDocumentRequestsTab() {
           disabled={isFetchingItems}
           value={getTextFilterValue('text')}
           placeholder={t('titlePlaceholder')}
-          className="StatisticsDocumentRequestsTab-textFilter"
+          className="[grid-area:text]"
           onChange={event => handleTextFilterChange('text', event.target.value)}
         />
         <DateRangeField
           allowClear
           disabled={isFetchingItems}
           disabledDate={determineDisabledDate}
-          className="StatisticsDocumentRequestsTab-registerDateFilter"
+          className="[grid-area:registerDate]"
           placeholder={[t('common:fromDate'), t('common:untilDate')]}
           value={getDateRangeFilterValues(['registeredFrom', 'registeredUntil'])}
           onChange={newValues => handleDateRangeFilterChange(['registeredFrom', 'registeredUntil'], newValues)}
         />
-        <div className="StatisticsDocumentRequestsTab-daysOfWeekFilter">
+        <div className="[grid-area:daysOfWeek]">
           <DaysOfWeekSelect
             disabled={isFetchingItems}
             value={getTextFilterValue('daysOfWeek')}
             onChange={newValue => handleTextFilterChange('daysOfWeek', newValue)}
           />
         </div>
-        <div className="StatisticsDocumentRequestsTab-sortingSelector">
+        <div className="grid [justify-content:end] [grid-area:sorting]">
           <MultiSortingSelector
             size="large"
             options={sortingSelectorOptions}
@@ -292,7 +292,7 @@ function StatisticsDocumentRequestsTab() {
           />
         </div>
       </div>
-      <div className="StatisticsDocumentRequestsTab-csvExportButton">
+      <div className="mb-2.5 text-right">
         <Tooltip title={t('exportAsCsv')}>
           <Button variant="outline" disabled={isFetchingItems} onClick={handleExportToCsvButtonClick} size="icon">
             <TableExportIcon />

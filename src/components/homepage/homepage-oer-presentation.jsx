@@ -16,9 +16,9 @@ function HomepageOerPresentation() {
   const logInUrl = routes.getLoginUrl({ currentUrl: getCurrentUrl() });
 
   return (
-    <div className="HomepageOerPresentation">
-      <div className="HomepageOerPresentation-headline">{t('headline')}</div>
-      <div className="HomepageOerPresentation-description">
+    <div className="HomepageOerPresentation grid grid-flow-row place-items-center gap-[50px]">
+      <div className="text-center font-light text-(length:--oma-heading-1-size) leading-[160%]">{t('headline')}</div>
+      <div className="max-w-narrow text-center leading-[160%]">
         <Markdown>{t('descriptionMarkdown')}</Markdown>
       </div>
       <div className="HomepageOerPresentation-button">

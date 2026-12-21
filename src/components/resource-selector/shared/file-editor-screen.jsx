@@ -32,7 +32,7 @@ function FileEditorScreen({ file, onBackClick, onCancelClick, onApplyClick }) {
     <div className="u-resource-selector-screen">
       <h3 className="u-resource-selector-screen-headline">{t('headline')}</h3>
       <div className="u-resource-selector-screen-content">
-        <div className="FileEditorScreen">
+        <div className="FileEditorScreen h-full overflow-hidden">
           <ImageEditor file={file} editorRef={imageEditorRef} onCrop={handleImageEditorCrop} />
         </div>
       </div>

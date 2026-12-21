@@ -259,15 +259,15 @@ function Search() {
       <div className="SearchPage">
         <h1 className="u-page-title">{t('common:search')}</h1>
 
-        <div className="SearchPage-controls">
-          <div className="SearchPage-searchBar">
+        <div className="grid grid-cols-[2fr_1fr] gap-[15px] phone:grid-cols-[100%] phone:grid-rows-[1fr_1fr]">
+          <div className="grid grid-flow-col grid-cols-[auto_1fr] items-center gap-[15px]">
             <span>{t('searchLabel')}:</span>
             <SearchBar initialValue={searchText} onSearch={setSearchText} placeholder="" />
           </div>
           <SortingSelector size="large" sorting={sorting} options={sortingOptions} onChange={handleSortingChange} />
         </div>
 
-        <div className="SearchPage-filters">
+        <div className="mt-[40px] mb-[30px] grid">
           <Collapse
             defaultActiveKey="filters"
             items={[
@@ -275,8 +275,8 @@ function Search() {
                 key: 'filters',
                 label: t('filtersLabel'),
                 children: (
-                  <div className="SearchPage-filtersContainer">
-                    <div className="SearchPage-filtersRow">
+                  <div className="px-0 py-2.5">
+                    <div className="mb-content grid grid-cols-[auto_1fr] [align-items:start] gap-[calc(2*var(--oma-control-spacing-wide))] phone:grid-cols-[100%] phone:grid-rows-[auto_auto]">
                       <RadioGroup
                         value={searchResourceType}
                         disabled={isSearching}
@@ -292,17 +292,20 @@ function Search() {
                         <RadioButton value={SEARCH_RESOURCE_TYPE.any}>{t('common:resourceType_any')}</RadioButton>
                       </RadioGroup>
                       <FilterInput
-                        className="SearchPage-textFilter"
+                        className="block min-w-[200px]!"
                         value={textFilter}
                         onChange={handleTextFilterChange}
                         placeholder={t('textFilterPlaceholder')}
                       />
                     </div>
-                    <div className="SearchPage-selectedTags">
+                    <div className="flex flex-wrap items-baseline">
                       {renderSelectedTags()}
                       <TagSelector tags={unselectedTags} onSelect={handleSelectTag} />
                       {selectedTags.length > 1 && (
-                        <a className="SearchPage-deselectTagsLink" onClick={handleDeselectTagsClick}>
+                        <a
+                          className="pl-2.5 text-(length:--oma-font-size-sm) select-none"
+                          onClick={handleDeselectTagsClick}
+                        >
                           <CloseIcon />
                           {t('common:removeAll')}
                         </a>

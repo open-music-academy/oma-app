@@ -1,0 +1,6 @@
+/* StatisticsUserContributionsTab: the rules that are not Tailwind classes (Phase 5b) */
+
+/* text-decoration stays here: the a element rule would beat a class */
+.StatisticsUserContributionsTab-userNameCell {
+  text-decoration: none;
+}

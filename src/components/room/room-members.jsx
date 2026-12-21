@@ -106,11 +106,11 @@ export default function RoomMembers({
       )}
       {!showEmptyState && (
         <Fragment>
-          <Button className="RoomMembers-inviteMemberButton" onClick={handleCreateInvitationButtonClick}>
+          <Button className="mb-5 ml-auto flex!" onClick={handleCreateInvitationButtonClick}>
             <MailIcon aria-label="mail" />
             {inviteMemberButtonText}
           </Button>
-          <div className="RoomMembers-members">
+          <div className="RoomMembers-members flex flex-row flex-wrap items-start phone:flex-col phone:items-center">
             {members.map(renderMember)}
             {invitations.map(renderInvitation)}
           </div>

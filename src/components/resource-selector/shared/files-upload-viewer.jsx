@@ -40,12 +40,7 @@ function FilesUploadViewer({
 
   const renderItemName = (item, itemIndex) => {
     return (
-      <div
-        className={classNames('FilesUploadViewer-itemName', {
-          'is-selected': items.length > 1 && previewedItemIndex === itemIndex
-        })}
-        onClick={() => handleItemClick(itemIndex)}
-      >
+      <div className="truncate hovered:cursor-pointer" onClick={() => handleItemClick(itemIndex)}>
         {item.file.name}
       </div>
     );
@@ -66,9 +61,10 @@ function FilesUploadViewer({
     return (
       <div className="FilesUploadViewer-item">
         <div
-          className={classNames('FilesUploadViewer-itemRow', {
-            'is-selected': items.length > 1 && previewedItemIndex === itemIndex
-          })}
+          className={classNames(
+            'grid auto-cols-auto grid-flow-col grid-cols-[auto_1fr_auto] items-center gap-control-wide overflow-hidden p-[5px] [justify-content:start]',
+            items.length > 1 && previewedItemIndex === itemIndex && 'bg-background-base'
+          )}
         >
           {(item.status === FILE_UPLOAD_STATUS.pristine || item.status === FILE_UPLOAD_STATUS.processed) && (
             <FileIcon className="FilesUploadViewer-itemIcon" />
@@ -103,26 +99,33 @@ function FilesUploadViewer({
           )}
         </div>
         {!!item.errorMessage && previewedItemIndex === itemIndex && (
-          <div className="FilesUploadViewer-itemError">{item.errorMessage}</div>
+          <div className="pl-[30px] text-(length:--oma-font-size-sm) text-destructive">{item.errorMessage}</div>
         )}
       </div>
     );
   };
 
   return (
-    <div className={classNames('FilesUploadViewer', { 'FilesUploadViewer--compact': compact })}>
+    <div
+      className={classNames(
+        'FilesUploadViewer grid gap-[15px] overflow-auto',
+        compact
+          ? 'mx-auto my-0 h-auto max-w-[600px] grid-cols-none grid-rows-[auto]'
+          : 'h-full grid-cols-[1fr_1fr] phone:grid-cols-none phone:grid-rows-[auto]'
+      )}
+    >
       <div
         className={classNames(
-          'FilesUploadViewer-itemsContainer',
-          { 'FilesUploadViewer-itemsContainer--compact': compact },
-          { 'FilesUploadViewer-itemsContainer--singleItem': compact && items.length === 1 }
+          'overflow-x-hidden overflow-y-auto rounded-md phone:overflow-visible phone:[border:none]',
+          compact && 'max-h-[30vh] phone:max-h-none',
+          compact && items.length === 1 ? '[background-color:unset] [border:none]' : 'border border-border bg-white'
         )}
       >
         {items.map((item, index) => (
           <div key={index.toString()}>{renderItem(item, index)}</div>
         ))}
       </div>
-      <div className="FilesUploadViewer-previewContainer">
+      <div className="grid items-center">
         {!!canRenderItem(items[previewedItemIndex]) && (
           <Fragment>
             <ResourcePreviewWithMetadata
@@ -130,7 +133,7 @@ function FilesUploadViewer({
               size={items[previewedItemIndex].file.size}
             />
             {!!items[previewedItemIndex].createdMediaLibraryItem && (
-              <div className="FilesUploadViewer-previewContainerMetadata">
+              <div className="mx-auto my-0 w-full max-w-[400px]">
                 <MediaLibraryMetadataDisplay mediaLibraryItem={items[previewedItemIndex].createdMediaLibraryItem} />
               </div>
             )}

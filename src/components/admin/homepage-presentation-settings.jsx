@@ -46,8 +46,8 @@ function HomepagePresentationSettings({ settings = DEFAULT_HOMEPAGE_PRESENTATION
   const renderInputsForLanguage = languageCode => {
     const settingsItem = settings[languageCode];
     return (
-      <div className="HomepagePresentationSettings-group" key={languageCode}>
-        <div className="HomepagePresentationSettings-groupLanguage">
+      <div key={languageCode}>
+        <div className="mb-[15px]">
           <LanguageIcon language={languageCode} />
         </div>
         <FormItem columns="full" label={t('videoSourceUrl')}>
@@ -72,7 +72,11 @@ function HomepagePresentationSettings({ settings = DEFAULT_HOMEPAGE_PRESENTATION
     );
   };
 
-  return <Form className="HomepagePresentationSettings">{supportedUiLanguages.map(renderInputsForLanguage)}</Form>;
+  return (
+    <Form className="HomepagePresentationSettings grid gap-10">
+      {supportedUiLanguages.map(renderInputsForLanguage)}
+    </Form>
+  );
 }
 
 HomepagePresentationSettings.propTypes = {

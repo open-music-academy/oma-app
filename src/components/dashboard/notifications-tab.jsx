@@ -85,20 +85,25 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
     }
 
     return (
-      <div className="NotificationsTab-notification" key={notificationGroup.notificationIds[0]}>
-        <div className="NotificationsTab-notificationContent">
-          <div className="NotificationsTab-notificationContentIcon">{icon}</div>
-          <div className="NotificationsTab-notificationContentText">
-            <div className="NotificationsTab-notificationContentTextMain">
-              <span className="NotificationsTab-notificationDescription">{description}:</span>
-              {!href && <span className="NotificationsTab-notificationMissingDataTitle">{title}</span>}
+      <div
+        className="NotificationsTab-notification flex w-full justify-between rounded-md border border-x-[5px] border-border-light"
+        key={notificationGroup.notificationIds[0]}
+      >
+        <div className="grid grid-flow-col gap-[15px] p-content">
+          <div className="flex items-center text-[25px]">{icon}</div>
+          <div className="grid grid-flow-row gap-[5px]">
+            <div className="flex flex-wrap">
+              <span className="pr-content">{description}:</span>
+              {!href && (
+                <span className="pointer-events-none cursor-default text-foreground-secondary italic">{title}</span>
+              )}
               {!!href && (
-                <span className="NotificationsTab-notificationLink">
+                <span className="line-clamp-1 text-foreground underline hovered:no-underline active:no-underline">
                   <a href={href}>{title}</a>
                 </span>
               )}
             </div>
-            <span className="NotificationsTab-notificationContentTextSecondary">
+            <span className="text-(length:--oma-font-size-sm) text-foreground-secondary">
               {formatDate(notificationGroup.lastCreatedOn)}
             </span>
           </div>
@@ -106,7 +111,7 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
         <Tooltip title={t('remove')}>
           <Button
             variant="ghost"
-            className="NotificationsTab-notificationRemoveButton"
+            className="NotificationsTab-notificationRemoveButton h-full! rounded-l-none! p-(--oma-content-padding) hovered:bg-background-light!"
             onClick={() => onRemoveNotificationGroup(notificationGroup)}
           >
             <CloseIcon />
@@ -117,7 +122,7 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
   };
 
   const renderNotificationGroups = () => {
-    return <div className="NotificationsTab-notifications">{notificationGroups.map(renderNotificationGroup)}</div>;
+    return <div className="grid grid-flow-row gap-[15px]">{notificationGroups.map(renderNotificationGroup)}</div>;
   };
 
   const showEmptyState = !notificationGroups.length;
@@ -139,7 +144,7 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
           <Button
             variant="outline"
             disabled={!notificationGroups.length}
-            className="NotificationsTab-removeAllNotificationsButton"
+            className="mb-page ml-auto flex!"
             onClick={onRemoveNotifications}
           >
             <CloseIcon />

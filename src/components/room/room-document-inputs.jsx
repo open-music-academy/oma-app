@@ -99,26 +99,36 @@ export default function RoomDocumentInputs({ roomId }) {
       roomMediaContext?.singleRoomMediaOverview.roomStorage.usedBytesPerDocumentInput[documentInput._id] || 0;
 
     return (
-      <div key={documentInput._id} className="RoomDocumentInputs-input">
-        <div className="RoomDocumentInputs-inputMetadata">
-          <div className="RoomDocumentInputs-inputDate">{formatDate(documentInput.createdOn)}</div>
-          <div className="RoomDocumentInputs-inputLinks">
-            <a href={url} className="RoomDocumentInputs-inputLink">
+      <div
+        key={documentInput._id}
+        className="flex items-start justify-between p-2.5 hovered:rounded-md hovered:bg-background-light"
+      >
+        <div className="grid grid-flow-col gap-2.5">
+          <div className="w-[150px] text-(length:--oma-font-size-sm) text-foreground-secondary">
+            {formatDate(documentInput.createdOn)}
+          </div>
+          <div className="grid grid-flow-row">
+            <a href={url} className="truncate">
               {documentInput.documentTitle}
             </a>
-            <a href={userProfileUrl} className="RoomDocumentInputs-inputLink RoomDocumentInputs-inputLink--user">
+            <a
+              href={userProfileUrl}
+              className="RoomDocumentInputs-inputLink RoomDocumentInputs-inputLink--user truncate"
+            >
               {documentInput.createdBy.displayName}
             </a>
           </div>
         </div>
-        <div className="RoomDocumentInputs-actions">
+        <div className="ml-2.5 grid grid-flow-col gap-[15px]">
           <Tooltip title={t('storageSpaceTooltip')}>
-            <div className="RoomDocumentInputs-actionsStorage">{prettyBytes(usedBytes, { locale: uiLocale })}</div>
+            <div className="flex cursor-help items-center text-(length:--oma-font-size-xs)">
+              {prettyBytes(usedBytes, { locale: uiLocale })}
+            </div>
           </Tooltip>
           <Tooltip title={t('common:totalCommentsNumberTooltip')}>
-            <div className="RoomDocumentInputs-commentsGroup">
+            <div className="grid grid-flow-col items-center gap-[5px]">
               <MessageDotsIcon aria-label="comment" shape="square" size="large" />
-              <div className="RoomDocumentInputs-commentsCount">{commentsCount}</div>
+              <div className="m-comments-count cursor-help">{commentsCount}</div>
             </div>
           </Tooltip>
           <Tooltip title={t('common:delete')}>

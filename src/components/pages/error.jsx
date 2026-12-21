@@ -59,7 +59,7 @@ function ErrorPage({ initialState }) {
     <PageTemplate fullScreen>
       <div className="ErrorPage">
         <EmptyState icon={icon} title={title} subtitle={subtitle} status={status} />
-        <div className="ErrorPage-buttons">
+        <div className="grid grid-flow-col justify-center gap-[15px]">
           <Button onClick={handleBackClick}>
             <ArrowLeftIcon aria-label="arrow-left" />
             {t('common:back')}
@@ -70,7 +70,7 @@ function ErrorPage({ initialState }) {
           </Button>
         </div>
         {!!error.stack && (
-          <div className="ErrorPage-errorDetails">
+          <div className="mt-[100px] grid grid-flow-row gap-5 [font-family:var(--oma-code-font-family)] text-(length:--oma-font-size-sm) leading-normal-em">
             <div>Message: {error.message}</div>
             <div>{error.stack}</div>
           </div>

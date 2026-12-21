@@ -117,35 +117,51 @@ function MediaLibrarySearchScreen({
     onFilesDrop(allowedFiles);
   };
 
-  const getFilesViewerClasses = isDragActive =>
-    classNames(
-      'MediaLibrarySearchScreen-filesViewer',
-      { 'is-dropping': isDragActive && !isLoading },
-      { 'is-drop-rejected': isDragActive && isLoading }
+  const getFilesViewerClasses = isDragActive => {
+    const isDropping = isDragActive && !isLoading;
+    const isDropRejected = isDragActive && isLoading;
+    return classNames(
+      'relative overflow-hidden rounded-md border',
+      isDropping && 'border-success',
+      isDropRejected && 'border-destructive',
+      !isDropping && !isDropRejected && 'border-border',
+      (isDropping || isDropRejected) && 'bg-background-light',
+      isDropping
+        && "[box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-success)] after:absolute after:inset-0 after:rounded-md after:bg-background-light after:opacity-60 after:content-['']",
+      isDropRejected && '[box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-error)]'
     );
+  };
 
-  const getNoSearchClasses = isDragActive =>
-    classNames(
-      'MediaLibrarySearchScreen-noSearch',
-      { 'is-dropping': isDragActive && !isLoading },
-      { 'is-drop-rejected': isDragActive && isLoading }
+  const getNoSearchClasses = isDragActive => {
+    const isDropping = isDragActive && !isLoading;
+    const isDropRejected = isDragActive && isLoading;
+    return classNames(
+      'relative grid h-full overflow-auto rounded-md border bg-background-light',
+      isDropping || isDropRejected ? 'border-solid' : 'border-dashed',
+      isDropping && 'border-success',
+      isDropRejected && 'border-destructive',
+      !isDropping && !isDropRejected && 'border-primary',
+      isDropping
+        && "[box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-success)] after:absolute after:inset-0 after:rounded-md after:bg-background-light after:opacity-60 after:content-['']",
+      isDropRejected && '[box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-error)]'
     );
+  };
 
   const showEmptyState = !initialUrl;
 
   return (
-    <div className={classNames('MediaLibrarySearchScreen', { 'is-hidden': isHidden })}>
+    <div className={classNames('MediaLibrarySearchScreen relative h-full w-full', isHidden && 'invisible')}>
       <div className="u-resource-selector-screen">
         <div className="MediaLibrarySearchScreen-searchBar">
           <ResourceSearchBar isLoading={isLoading} initialSearchParams={searchParams} onSearch={handleSearch} />
         </div>
         {currentScreen === SCREEN.search && (
-          <div className="MediaLibrarySearchScreen-searchContent u-resource-selector-screen-content">
+          <div className="u-resource-selector-screen-content grid">
             <ReactDropzone ref={dropzoneRef} noClick noKeyboard onDrop={handleFilesDrop}>
               {({ getRootProps, getInputProps, isDragActive }) => (
                 <div {...getRootProps({ className: getFilesViewerClasses(isDragActive) })}>
                   <input {...getInputProps()} hidden />
-                  <div className="MediaLibrarySearchScreen-filesViewerContent">
+                  <div className="h-full overflow-auto">
                     <FilesGridViewer
                       files={files}
                       searchTerm={searchParams.searchTerm}
@@ -160,7 +176,7 @@ function MediaLibrarySearchScreen({
                     />
                   </div>
                   {!!isLoading && (
-                    <div className={classNames('MediaLibrarySearchScreen-filesViewerOverlay')}>
+                    <div className="absolute inset-0 grid content-center justify-center bg-[color-mix(in_srgb,var(--oma-background-light)_60%,transparent)]">
                       <Spin size="large" />
                     </div>
                   )}

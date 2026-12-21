@@ -57,22 +57,27 @@ function FilesListViewer({
     const Icon = getResourceIconByUrl({ url: row.key });
     return (
       <Tooltip title={name}>
-        <div className="FilesListViewer-fileNameCell">
+        <div className="flex items-center">
           <Icon />
-          <div className="FilesListViewer-fileName">{name}</div>
+          <div className="ml-2.5 truncate">{name}</div>
         </div>
       </Tooltip>
     );
   };
 
   const renderActions = row => {
-    const classes = classNames('FilesListViewer-actions', { 'are-visible': selectedFileUrl === row.key });
+    const classes =
+      selectedFileUrl === row.key
+        ? 'grid auto-cols-max grid-flow-col items-center gap-control [justify-content:end]'
+        : 'hidden';
+    const actionClasses =
+      'flex h-[22px] w-[22px] items-center justify-center rounded-md bg-white [box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border)] hovered:[box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border-dark)] active:[box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border-dark)]';
 
     return (
       <div className={classes}>
         <Tooltip title={t('common:preview')}>
           <a
-            className="FilesListViewer-action FilesListViewer-action--preview"
+            className={classNames('FilesListViewer-action', actionClasses)}
             onClick={event => handlePreviewFileClick(event, row)}
           >
             <PreviewIcon />
@@ -81,7 +86,7 @@ function FilesListViewer({
         {!!canDelete && (
           <Tooltip title={t('common:delete')}>
             <a
-              className="FilesListViewer-action FilesListViewer-action--delete"
+              className={classNames('FilesListViewer-action FilesListViewer-action--delete', actionClasses)}
               onClick={event => handleDeleteFileClick(event, row)}
             >
               <DeleteIcon />
@@ -148,7 +153,7 @@ function FilesListViewer({
   });
 
   return (
-    <div className="FilesListViewer">
+    <div className="FilesListViewer h-full">
       <DimensionsProvider>
         {({ containerHeight }) => (
           <DataTable

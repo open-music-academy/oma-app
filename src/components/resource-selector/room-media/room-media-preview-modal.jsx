@@ -24,10 +24,10 @@ function RoomMediaPreviewModal({ isOpen = false, file = null, onClose }) {
         onCancel={onClose}
       >
         <div className="RoomMediaPreviewModal">
-          <div className="RoomMediaPreviewModal-preview">
+          <div className="p-5">
             {!!file && <ResourcePreviewWithMetadata urlOrFile={file.url} size={file.size} showName showUrl />}
           </div>
-          <div className="RoomMediaPreviewModal-buttons">
+          <div className="mt-5 text-right">
             <Button onClick={onClose}>{t('common:ok')}</Button>
           </div>
         </div>

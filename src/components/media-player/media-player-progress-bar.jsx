@@ -180,13 +180,17 @@ function MediaPlayerProgressBar({
     }
 
     const leftPx = progressBarWidthInPx * part.startPosition;
-    const markTextClasses = classNames('MediaPlayerProgressBar-markText', {
-      'MediaPlayerProgressBar-markText--clickable': !disabled && allowPartClick
-    });
+    const markTextClasses = classNames(
+      'absolute top-[15px] text-center text-(length:--oma-font-size-xs) text-foreground',
+      !disabled && allowPartClick ? 'cursor-pointer' : 'cursor-default'
+    );
 
     return (
       <Fragment key={part.startPosition}>
-        <div className="MediaPlayerProgressBar-mark" style={{ left: `${leftPx}px` }} />
+        <div
+          className="MediaPlayerProgressBar-mark absolute top-px left-0 h-2 [border-left:1px_dotted_var(--oma-border-dark)] [border-right:1px_dotted_#FFFFFF]"
+          style={{ left: `${leftPx}px` }}
+        />
         <div
           className={markTextClasses}
           style={{ width: `${MARK_TIMECODE_WIDTH_IN_PX}px`, left: `${leftPx - MARK_TIMECODE_WIDTH_IN_PX / 2}px` }}
@@ -204,27 +208,35 @@ function MediaPlayerProgressBar({
     );
   };
 
-  const rootClasses = classNames('MediaPlayerProgressBar', { 'is-enabled': !disabled && isMediaLoaded });
-  const interractionOverlayClasses = classNames('MediaPlayerProgressBar-interractionOverlay', {
-    'is-disabled': disabled
+  const rootClasses = classNames('MediaPlayerProgressBar relative mt-5 mr-0 mb-[30px] ml-0 h-2 w-full px-0 py-px', {
+    'is-enabled': !disabled && isMediaLoaded
   });
+  const interractionOverlayClasses = classNames(
+    'MediaPlayerProgressBar-interractionOverlay absolute top-0 left-0 h-2.5 w-full',
+    disabled && 'hovered:cursor-not-allowed'
+  );
 
   const currentProgressInPx =
     !disabled && isMediaLoaded ? (playedMilliseconds / durationInMilliseconds) * progressBarWidthInPx : 0;
 
   return (
     <div className={rootClasses} ref={progressBarRef}>
-      <div className="MediaPlayerProgressBar-baseBar" />
+      <div className="MediaPlayerProgressBar-baseBar h-2 w-full bg-background-base px-0 py-px" />
       {!disabled && !!tooltipState && (
         <div
-          className="MediaPlayerProgressBar-progressTooltip"
+          className="absolute top-[-40px] z-(--oma-z-overlay) flex flex-col items-center justify-center"
           style={{ width: `${TOOLTIP_WIDTH_IN_PX}px`, left: `${tooltipState.left}px` }}
         >
-          <div className="MediaPlayerProgressBar-progressTooltipText">{tooltipState.title}</div>
-          <div className="MediaPlayerProgressBar-progressTooltipArrow" />
+          <div className="rounded-md bg-tooltip px-2 py-1 text-(length:--oma-font-size-sm) text-white">
+            {tooltipState.title}
+          </div>
+          <div className="[border-left:5px_solid_transparent] [border-right:5px_solid_transparent] [border-top:5px_solid_var(--oma-tooltip-background)]" />
         </div>
       )}
-      <div className="MediaPlayerProgressBar-progress" style={{ width: `${currentProgressInPx}px` }} />
+      <div
+        className="MediaPlayerProgressBar-progress absolute top-px left-0 h-2 bg-[#c0cddd]"
+        style={{ width: `${currentProgressInPx}px` }}
+      />
       {!!isMediaLoaded && parts.map(renderPartStart)}
       <div
         className={interractionOverlayClasses}

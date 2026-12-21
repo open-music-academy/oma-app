@@ -1,0 +1,10 @@
+/* RoomDocumentInputs: the rules that are not Tailwind classes (Phase 5b): the filter input (an Input with classes of
+   its own) and the color of the user link, which the a element rule would win over as a class */
+.RoomDocumentInputs-textFilter {
+  max-width: 300px;
+  margin-bottom: 30px;
+}
+
+.RoomDocumentInputs-inputLink.RoomDocumentInputs-inputLink--user {
+  color: var(--oma-text-secondary);
+}

@@ -200,9 +200,9 @@ function RoomMediaUploadScreen({
     <div className="u-resource-selector-screen">
       <h3 className="u-resource-selector-screen-headline">{t('headline')}</h3>
       <div className="u-resource-selector-screen-content">
-        <div className="RoomMediaUploadScreen">
+        <div className="RoomMediaUploadScreen grid h-full grid-cols-[100%] grid-rows-[auto_auto_1fr]">
           {!!roomMediaContext && (
-            <div className="RoomMediaUploadScreen-usedStorage">
+            <div className="mb-5">
               <UsedStorage
                 usedBytes={roomMediaContext.singleRoomMediaOverview.usedBytes}
                 maxBytes={roomMediaContext.singleRoomMediaOverview.storagePlan?.maxBytes || 0}
@@ -210,7 +210,7 @@ function RoomMediaUploadScreen({
               />
             </div>
           )}
-          <div className="RoomMediaUploadScreen-uploadStageHeadline">{getUploadStageHeadline()}</div>
+          <div className="mb-5">{getUploadStageHeadline()}</div>
           <FilesUploadViewer
             items={uploadItems}
             canEdit={currentStage === STAGE.uploadNotStarted}
@@ -222,7 +222,7 @@ function RoomMediaUploadScreen({
         </div>
       </div>
       <div>
-        <div className="RoomMediaUploadScreen-imageOptimizationCheckbox">
+        <div className="grid h-(--oma-control-height-sm) text-(length:--oma-font-size-sm) [justify-content:end]">
           {currentStage !== STAGE.uploadFinished && (
             <Checkbox
               checked={optimizeImages}

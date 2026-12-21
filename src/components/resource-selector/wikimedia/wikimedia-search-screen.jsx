@@ -70,12 +70,12 @@ function WikimediaSearchScreen({
   const showEmptyState = !initialUrl;
 
   return (
-    <div className={classNames('WikimediaSearchScreen', { 'is-hidden': isHidden })}>
+    <div className={classNames('WikimediaSearchScreen relative h-full w-full', isHidden && 'invisible')}>
       <div className="u-resource-selector-screen">
         <ResourceSearchBar isLoading={isLoading} initialSearchParams={searchParams} onSearch={handleSearch} />
         {currentScreen === SCREEN.search && (
-          <div className="WikimediaSearchScreen-filesViewer">
-            <div className="WikimediaSearchScreen-filesViewerContent">
+          <div className="mx-0 my-content h-full overflow-hidden rounded-md border border-border">
+            <div className="h-full overflow-auto">
               <WikimediaFilesViewer
                 files={files}
                 isLoading={isLoading}
@@ -92,7 +92,7 @@ function WikimediaSearchScreen({
           </div>
         )}
         {currentScreen !== SCREEN.search && (
-          <div className="WikimediaSearchScreen-noSearch">
+          <div className="m-content grid items-center overflow-auto">
             {!!showEmptyState && (
               <EmptyState
                 icon={<SearchIcon aria-label="search" />}

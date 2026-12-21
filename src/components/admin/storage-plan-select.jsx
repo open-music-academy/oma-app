@@ -25,7 +25,7 @@ function StoragePlanSelect({
     return (
       <div key={plan._id}>
         <div>{plan.name}</div>
-        <div className="StoragePlanSelect-size">{prettyBytes(plan.maxBytes, { locale })}</div>
+        <div className="text-[75%]">{prettyBytes(plan.maxBytes, { locale })}</div>
       </div>
     );
   };
@@ -34,7 +34,7 @@ function StoragePlanSelect({
     <Select
       allowClear
       value={value}
-      className="StoragePlanSelect"
+      className="StoragePlanSelect w-full"
       placeholder={t('selectPlan')}
       options={options}
       optionRender={renderOption}

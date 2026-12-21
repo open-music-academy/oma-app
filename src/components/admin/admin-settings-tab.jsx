@@ -205,14 +205,14 @@ function AdminSettingsTab({ onDirtyStateChange }) {
     <div className="AdminSettingsTab">
       <Spin size="large" spinning={isLoading} delay={500}>
         <Collapse
-          className="AdminSettingsTab-collapse"
+          className="mt-[30px]! first-of-type:mt-0!"
           items={[
             {
               key: 'panel',
               label: t('announcementHeader'),
               children: (
                 <Fragment>
-                  <div className="AdminSettingsTab-collapseInfo">{t('announcementInfo')}</div>
+                  <div className="mb-[30px] italic">{t('announcementInfo')}</div>
                   <AnnouncementSettings announcement={settings.announcement} onChange={handleAnnouncementChange} />
                 </Fragment>
               )
@@ -220,14 +220,14 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="AdminSettingsTab-collapse"
+          className="mt-[30px]! first-of-type:mt-0!"
           items={[
             {
               key: 'consent',
               label: t('consentHeader'),
               children: (
                 <Fragment>
-                  <div className="AdminSettingsTab-collapseInfo">{t('consentInfo')}</div>
+                  <div className="mb-[30px] italic">{t('consentInfo')}</div>
                   <MarkdownSettingInSupportedLanguages
                     settingValue={settings.consentText}
                     onChange={handleConsentTextChange}
@@ -238,14 +238,14 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="AdminSettingsTab-collapse"
+          className="mt-[30px]! first-of-type:mt-0!"
           items={[
             {
               key: 'documentCategories',
               label: t('documentCategoriesPageHeader'),
               children: (
                 <Fragment>
-                  <div className="AdminSettingsTab-collapseInfo">{t('documentCategoriesPageInfo')}</div>
+                  <div className="mb-[30px] italic">{t('documentCategoriesPageInfo')}</div>
                   <SpecialPageSettings
                     settings={settings.documentCategoriesPage}
                     onChange={handleDocumentCategoriesPageChange}
@@ -256,14 +256,14 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="AdminSettingsTab-collapse"
+          className="mt-[30px]! first-of-type:mt-0!"
           items={[
             {
               key: 'helpPage',
               label: t('helpPageHeader'),
               children: (
                 <Fragment>
-                  <div className="AdminSettingsTab-collapseInfo">{t('helpPageInfo')}</div>
+                  <div className="mb-[30px] italic">{t('helpPageInfo')}</div>
                   <SpecialPageSettings settings={settings.helpPage} onChange={handleHelpPageChange} />
                 </Fragment>
               )
@@ -271,14 +271,14 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="AdminSettingsTab-collapse"
+          className="mt-[30px]! first-of-type:mt-0!"
           items={[
             {
               key: 'termsPage',
               label: t('termsPageHeader'),
               children: (
                 <Fragment>
-                  <div className="AdminSettingsTab-collapseInfo">{t('termsPageInfo')}</div>
+                  <div className="mb-[30px] italic">{t('termsPageInfo')}</div>
                   <SpecialPageSettings settings={settings.termsPage} onChange={handleTermsPageChange} />
                 </Fragment>
               )
@@ -286,14 +286,14 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="AdminSettingsTab-collapse"
+          className="mt-[30px]! first-of-type:mt-0!"
           items={[
             {
               key: 'footerLinks',
               label: t('footerLinksHeader'),
               children: (
                 <Fragment>
-                  <div className="AdminSettingsTab-collapseInfo">{t('footerLinksInfo')}</div>
+                  <div className="mb-[30px] italic">{t('footerLinksInfo')}</div>
                   <FooterLinksSettings footerLinks={settings.footerLinks} onChange={handleFooterLinksChange} />
                 </Fragment>
               )
@@ -301,14 +301,14 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="AdminSettingsTab-collapse"
+          className="mt-[30px]! first-of-type:mt-0!"
           items={[
             {
               key: 'homepageTags',
               label: t('homepageTagsHeader'),
               children: (
                 <Fragment>
-                  <div className="AdminSettingsTab-collapseInfo">{t('homepageTagsInfo')}</div>
+                  <div className="mb-[30px] italic">{t('homepageTagsInfo')}</div>
                   <HomepageTagsSettings tags={settings.homepageTags} onChange={handleHomepageTagsChange} />
                 </Fragment>
               )
@@ -316,14 +316,14 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="AdminSettingsTab-collapse"
+          className="mt-[30px]! first-of-type:mt-0!"
           items={[
             {
               key: 'homepageDocuments',
               label: t('homepageDocumentsHeader'),
               children: (
                 <Fragment>
-                  <div className="AdminSettingsTab-collapseInfo">{t('homepageDocumentsInfo')}</div>
+                  <div className="mb-[30px] italic">{t('homepageDocumentsInfo')}</div>
                   <HomepageDocumentsSettings
                     documentIds={settings.homepageDocuments}
                     onChange={handleHomepageDocumentsChange}
@@ -334,14 +334,14 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="AdminSettingsTab-collapse"
+          className="mt-[30px]! first-of-type:mt-0!"
           items={[
             {
               key: 'homepagePresentation',
               label: t('homepagePresentationHeader'),
               children: (
                 <Fragment>
-                  <div className="AdminSettingsTab-collapseInfo">{t('homepagePresentationInfo')}</div>
+                  <div className="mb-[30px] italic">{t('homepagePresentationInfo')}</div>
                   <HomepagePresentationSettings
                     settings={settings.homepagePresentation}
                     onChange={handleHomepagePresentationChange}
@@ -352,14 +352,14 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="AdminSettingsTab-collapse"
+          className="mt-[30px]! first-of-type:mt-0!"
           items={[
             {
               key: 'homepageTrustLogos',
               label: t('homepageTrustLogosHeader'),
               children: (
                 <Fragment>
-                  <div className="AdminSettingsTab-collapseInfo">{t('homepageTrustLogosInfo')}</div>
+                  <div className="mb-[30px] italic">{t('homepageTrustLogosInfo')}</div>
                   <HomepageTrustLogosSettings
                     settings={settings.homepageTrustLogos}
                     onChange={handleHomepageTrustLogosChange}
@@ -370,14 +370,14 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="AdminSettingsTab-collapse"
+          className="mt-[30px]! first-of-type:mt-0!"
           items={[
             {
               key: 'dashboardHelpLinks',
               label: t('dashboardHelpLinksHeader'),
               children: (
                 <Fragment>
-                  <div className="AdminSettingsTab-collapseInfo">{t('dashboardHelpLinksInfo')}</div>
+                  <div className="mb-[30px] italic">{t('dashboardHelpLinksInfo')}</div>
                   <Tabs
                     type="line"
                     size="small"
@@ -385,7 +385,7 @@ function AdminSettingsTab({ onDirtyStateChange }) {
                       key: tabKey,
                       label: t(`common:dashboardTab_${tabKey}`),
                       children: (
-                        <div className="AdminSettingsTab-collapseTabPane">
+                        <div className="p-2.5">
                           <DashboardHelpLinksSettings
                             settings={settings.dashboardHelpLinks?.[tabKey]}
                             onChange={value => handleDashboardHelpLinksChange(tabKey, value)}
@@ -400,15 +400,15 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="AdminSettingsTab-collapse"
+          className="mt-[30px]! first-of-type:mt-0!"
           items={[
             {
               key: 'templateDocument',
               label: t('templateDocumentHeader'),
               children: (
                 <Fragment>
-                  <div className="AdminSettingsTab-collapseInfo">{t('templateDocumentInfo')}</div>
-                  <div className="AdminSettingsTab-templateDocument">
+                  <div className="mb-[30px] italic">{t('templateDocumentInfo')}</div>
+                  <div className="flex w-full flex-col justify-stretch">
                     <DocumentSelector
                       documentId={settings.templateDocument?.documentId}
                       onChange={handleTemplateDocumentChange}
@@ -420,14 +420,14 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="AdminSettingsTab-collapse"
+          className="mt-[30px]! first-of-type:mt-0!"
           items={[
             {
               key: 'plugisHelpTexts',
               label: t('pluginsHelpTextsHeader'),
               children: (
                 <Fragment>
-                  <div className="AdminSettingsTab-collapseInfo">{t('pluginsHelpTextsInfo')}</div>
+                  <div className="mb-[30px] italic">{t('pluginsHelpTextsInfo')}</div>
                   <Tabs
                     type="line"
                     size="small"
@@ -435,7 +435,7 @@ function AdminSettingsTab({ onDirtyStateChange }) {
                       key: plugin.name,
                       label: plugin.info.getDisplayName(t),
                       children: (
-                        <div className="AdminSettingsTab-collapseTabPane">
+                        <div className="p-2.5">
                           <MarkdownSettingInSupportedLanguages
                             settingValue={settings.pluginsHelpTexts?.[plugin.name]}
                             onChange={value => handlePluginHelpTextChange(plugin.name, value)}
@@ -450,25 +450,21 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="AdminSettingsTab-collapse"
+          className="mt-[30px]! first-of-type:mt-0!"
           items={[
             {
               key: 'license',
               label: t('licenseHeader'),
               children: (
                 <Fragment>
-                  <div className="AdminSettingsTab-collapseInfo">{t('licenseInfo')}</div>
+                  <div className="mb-[30px] italic">{t('licenseInfo')}</div>
                   <LicenseSettings license={settings.license} onChange={handleLicenseChange} />
                 </Fragment>
               )
             }
           ]}
         />
-        <Button
-          onClick={handleSaveButtonClick}
-          className="AdminSettingsTab-saveButton"
-          disabled={isLoading || !isDirty || isSaving}
-        >
+        <Button onClick={handleSaveButtonClick} className="mt-[30px]" disabled={isLoading || !isDirty || isSaving}>
           {isSaving ? <SpinIcon spin aria-label="loading" /> : null}
           {t('common:save')}
         </Button>

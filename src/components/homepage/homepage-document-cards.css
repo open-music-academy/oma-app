@@ -1,0 +1,36 @@
+/* HomepageDocumentCards: the rules that are not Tailwind classes (Phase 5b) */
+.HomepageDocumentCards-cards > * {
+  margin-top: 25px !important;
+  margin-left: 25px !important;
+}
+
+@media screen and (max-width: 767.99px) {
+  .HomepageDocumentCards-cards > * {
+    margin-top: 15px !important;
+    margin-left: 15px !important;
+  }
+}
+
+/* Three cards per row (the former mixin m-row-card(3)) */
+.HomepageDocumentCards-cards .DocumentCard {
+  width: calc((var(--oma-content-width-wide) - 2 * 25px - 2 * var(--oma-page-padding)) / 3) !important;
+}
+
+.HomepageDocumentCards-cards .DocumentCard [data-slot='card-head'] {
+  padding: 0 var(--oma-content-padding) !important;
+}
+
+.HomepageDocumentCards-cards .DocumentCard [data-slot='card-body'] {
+  padding: var(--oma-content-padding) !important;
+}
+
+.HomepageDocumentCards-cards .DocumentCard [data-slot='card-actions'] > * {
+  display: flex !important;
+  justify-content: center !important;
+}
+
+@media screen and (max-width: 767.99px) {
+  .HomepageDocumentCards-cards .DocumentCard {
+    max-width: calc(100vw - 2 * var(--oma-page-padding));
+  }
+}

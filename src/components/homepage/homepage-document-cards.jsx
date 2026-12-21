@@ -24,9 +24,9 @@ function HomepageDocumentCards() {
   }
 
   return (
-    <div className="HomepageDocumentCards">
-      <div className="HomepageDocumentCards-headline">{t('headline')}</div>
-      <div className="HomepageDocumentCards-cards">
+    <div className="HomepageDocumentCards grid grid-flow-row place-items-center gap-[50px]">
+      <div className="text-center font-light text-(length:--oma-heading-1-size) leading-[160%]">{t('headline')}</div>
+      <div className="HomepageDocumentCards-cards flex flex-row flex-wrap items-start mt-[-25px]! ml-[-25px]! phone:flex-col phone:items-center phone:mt-[-15px]! phone:ml-[-15px]! justify-center">
         {documents.map(doc => (
           <DocumentCard doc={doc} key={doc._id} />
         ))}

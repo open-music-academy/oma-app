@@ -24,9 +24,9 @@ function ResourcePreviewWithMetadata({ urlOrFile, size = null, showName = false,
     <div className="ResourcePreviewWithMetadata u-resource-selector-screen-content-rows">
       {!!showName && <div className="u-resource-selector-screen-file-name">{fileName}</div>}
 
-      <div className="ResourcePreviewWithMetadata-preview">
+      <div className="mx-auto my-0 grid w-fit grid-flow-row items-center justify-center gap-control-wide rounded-md border border-border-light bg-white p-content">
         <ResourcePreview urlOrFile={urlOrFile} onResourceLoad={setResourceData} />
-        <div className="ResourcePreviewWithMetadata-metadata">
+        <div className="flex flex-wrap justify-between pt-[5px] text-(length:--oma-font-size-sm) text-foreground-secondary">
           <div>{mimeTypeHelper.localizeCategory(category, t)}</div>
           {typeof size === 'number' && <div>{prettyBytes(size)}</div>}
           {resourceData.resourceType === RESOURCE_TYPE.image && (

@@ -65,10 +65,10 @@ function RoomMembershipConfirmation({ initialState }) {
   return (
     <PageTemplate fullScreen>
       <div className="RoomMembershipConfirmationPage">
-        <div className="RoomMembershipConfirmationPage-title">
+        <div className="mb-8 text-center">
           <SiteLogo readonly />
         </div>
-        <div className="RoomMembershipConfirmationPage-message">
+        <div className="grid grid-flow-row justify-items-center gap-5">
           {!invalidInvitationReason && !!fetchingConfirmation && <Spinner tip={t('spinnerMessage')} />}
           {!invalidInvitationReason && !fetchingConfirmation && renderSuccessMessage()}
           {invalidInvitationReason === INVALID_ROOM_INVITATION_REASON.token && renderInvalidMessage(t('invalidToken'))}

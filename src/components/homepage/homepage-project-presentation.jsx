@@ -56,9 +56,9 @@ function HomepageProjectPresentation({ logo }) {
 
   const renderFeature = (feature, index) => {
     return (
-      <div className="HomepageProjectPresentation-feature" key={index}>
-        <div className="HomepageProjectPresentation-featureIcon">{feature.icon}</div>
-        <div className="HomepageProjectPresentation-featureLabel">{feature.label}</div>
+      <div className="grid grid-flow-col items-center gap-content" key={index}>
+        <div className="text-[length:calc(2*var(--oma-font-size))]">{feature.icon}</div>
+        <div className="line-clamp-3">{feature.label}</div>
       </div>
     );
   };
@@ -66,8 +66,8 @@ function HomepageProjectPresentation({ logo }) {
   return (
     <div className="HomepageProjectPresentation">
       {!!videoSourceUrl && (
-        <div className="HomepageProjectPresentation-videoWrapper">
-          <div className="HomepageProjectPresentation-video">
+        <div className="flex aspect-[16/9] items-center justify-center bg-[url('/images/homepage-video-icons.svg')] bg-contain bg-no-repeat">
+          <div className="w-[60%] rounded-[15px] border-[14px] border-primary phone:border-[7px]">
             <MediaPlayer
               renderControls={() => null}
               renderProgressBar={() => null}
@@ -77,14 +77,14 @@ function HomepageProjectPresentation({ logo }) {
           </div>
         </div>
       )}
-      <div className="HomepageProjectPresentation-details">
+      <div className="grid grid-flow-row place-items-center gap-[50px]">
         {logo}
 
-        <div className="HomepageProjectPresentation-description">
+        <div className="max-w-narrow text-center leading-[160%]">
           <Markdown>{t('descriptionMarkdown')}</Markdown>
         </div>
 
-        <div className="HomepageProjectPresentation-features">{features.map(renderFeature)}</div>
+        <div className="grid grid-cols-[1fr_1fr] justify-items-start gap-5">{features.map(renderFeature)}</div>
 
         {!!aboutDocumentUrl && (
           <Button variant="outline" size="lg" onClick={handleLearnMoreClick}>

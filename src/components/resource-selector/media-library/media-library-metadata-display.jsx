@@ -24,7 +24,7 @@ function MediaLibraryMetadataDisplay({ mediaLibraryItem }) {
   const renderAllRightsReserved = () => <i>{t('common:allRightsReserved')}</i>;
 
   return (
-    <div className="MediaLibraryMetadataDisplay">
+    <div className="MediaLibraryMetadataDisplay grid grid-flow-row gap-content p-content">
       <div>
         <b>{t('common:shortDescription')}</b>
         <div>{mediaLibraryItem.shortDescription || renderMissingData()}</div>

@@ -120,7 +120,10 @@ export default function Room({ initialState }) {
 
   const renderLeaveRoomLink = () => {
     return (
-      <a className="RoomPage-leaveRoomLink" onClick={handleLeaveRoomClick}>
+      <a
+        className="grid auto-cols-max grid-flow-col items-center gap-control pl-control-wide"
+        onClick={handleLeaveRoomClick}
+      >
         <RoomExitedIcon />
         {t('cancelRoomMembership')}
       </a>
@@ -140,7 +143,7 @@ export default function Room({ initialState }) {
       );
     }
 
-    return <Markdown className="RoomPage-overview">{room.overview}</Markdown>;
+    return <Markdown className="mb-[50px]">{room.overview}</Markdown>;
   };
 
   const renderRoomView = () => {
@@ -249,13 +252,13 @@ export default function Room({ initialState }) {
               }
             ]}
           />
-          <div className="RoomPage-title">
+          <div className="flex justify-between pb-[5px] font-bold text-(length:--oma-heading-1-size)">
             <div>{room.name}</div>
-            <div className="RoomPage-titleFavoriteToggle">
+            <div className="ml-control-wide">
               <FavoriteToggle type={FAVORITE_TYPE.room} id={room._id} showAsButton />
             </div>
           </div>
-          <div className="RoomPage-subtitle">
+          <div className="flex justify-between text-(length:--oma-font-size-sm) text-foreground-secondary">
             {renderSubtitleLink()}
             {viewMode !== VIEW_MODE.owner && renderLeaveRoomLink()}
           </div>

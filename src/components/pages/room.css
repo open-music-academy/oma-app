@@ -1,0 +1,14 @@
+/* RoomPage: the rules that are not Tailwind classes (Phase 5b) */
+
+/* color and text-decoration stay here: the a element rule would beat classes */
+.RoomPage-subtitleLink {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.RoomPage-subtitleLink:hover,
+.RoomPage-subtitleLink:active,
+.RoomPage-subtitleLink:visited {
+  color: inherit;
+  text-decoration: none;
+}

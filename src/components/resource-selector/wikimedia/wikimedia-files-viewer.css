@@ -1,0 +1,11 @@
+/* WikimediaFilesViewer: the rules that are not Tailwind classes (Phase 5b). The link's color and text decoration
+   stay here: the a element rule (src/styles/elements.css) sets them too */
+.WikimediaFilesViewer-file {
+  text-decoration: none;
+  color: var(--oma-text);
+}
+
+.WikimediaFilesViewer-file:hover,
+.WikimediaFilesViewer-file:active {
+  text-decoration: none;
+}

@@ -152,21 +152,21 @@ function StorageTab({ allRoomMediaOverview = null, loading = false, onAllRoomMed
     );
 
     return (
-      <div className="StorageTab-roomSelectContainer">
-        <div className="StorageTab-roomSelectField">
+      <div className="grid grid-flow-col grid-cols-[auto_1fr] items-baseline gap-5">
+        <div className="grid grid-flow-col grid-cols-[auto_1fr] items-baseline gap-control-wide">
           <span className="u-label">{t('common:room')}:</span>
           <Select
             options={roomOptions}
             value={selectedRoomId}
             onChange={setSelectedRoomId}
             popupMatchSelectWidth={false}
-            className="StorageTab-roomSelect"
+            className="w-[400px] phone:w-[200px]"
           />
         </div>
         <Tooltip title={t('roomSelectDetailsTooltip')}>
-          <div className="StorageTab-roomSelectDetails">
+          <div className="grid cursor-help grid-flow-col [justify-content:start] gap-control text-destructive">
             <InputsIcon />
-            <div className="StorageTab-roomSelectDetailsText">
+            <div className="text-(length:--oma-font-size-xs) whitespace-nowrap">
               {prettyBytes(usedBytesByDocumentInputMediaItems, { locale: uiLocale })}
             </div>
           </div>
@@ -184,12 +184,12 @@ function StorageTab({ allRoomMediaOverview = null, loading = false, onAllRoomMed
           <EmptyState icon={<PrivateIcon />} title={t('emptyStateTitle')} subtitle={t('emptyStateSubtitle')} />
         )}
 
-        <section className="StorageTab-content">
+        <section className="px-0 py-content">
           {!!loading && <Spinner />}
 
           {!loading && !showEmptyState && (
             <Fragment>
-              <div className="StorageTab-planName">
+              <div className="mb-5 block">
                 {!allRoomMediaOverview?.storagePlan && t('noStoragePlan')}
                 {!!allRoomMediaOverview?.storagePlan && (
                   <div>
@@ -199,7 +199,7 @@ function StorageTab({ allRoomMediaOverview = null, loading = false, onAllRoomMed
               </div>
               {/* biome-ignore lint/complexity/noUselessFragments: kept as accepted by ESLint */}
               <Fragment>
-                <div className="StorageTab-usedStorage">
+                <div className="mb-5 flex w-full items-baseline">
                   <UsedStorage
                     usedBytes={allRoomMediaOverview.usedBytes}
                     maxBytes={allRoomMediaOverview.storagePlan?.maxBytes}
@@ -208,7 +208,7 @@ function StorageTab({ allRoomMediaOverview = null, loading = false, onAllRoomMed
                 </div>
                 {!!selectedRoomId && (
                   <Fragment>
-                    <div className="StorageTab-fileViewer">
+                    <div className="h-[600px]">
                       <RoomMediaFilesViewer
                         canDelete
                         files={files}

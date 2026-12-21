@@ -1,0 +1,18 @@
+/* BrowserNotSupported: plain CSS, not Tailwind classes (Phase 5b): the page is shown to old browsers, which may not
+   support the cascade layers that Tailwind's classes are in */
+.BrowserNotSupported-headerContainer {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+
+.BrowserNotSupported-mainContainer {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+
+.BrowserNotSupported-column {
+  display: flex;
+  flex-direction: column;
+}

@@ -85,25 +85,25 @@ function DocumentsTab({ documents, loading }) {
         )}
 
         {!loading && !showNoDataEmptyState && (
-          <div className="DocumentsTab-documentsPanel">
-            <div className="DocumentsTab-filters">
-              <FilterInput value={filterText} className="DocumentsTab-textFilter" onChange={handleFilterChange} />
+          <div className="grid grid-flow-row gap-page">
+            <div className="DocumentsTab-filters flex flex-wrap items-baseline mt-[calc(-1*var(--oma-content-padding))]! ml-[calc(-1*var(--oma-content-padding))]!">
+              <FilterInput value={filterText} className="max-w-[300px]" onChange={handleFilterChange} />
               <Checkbox checked={ownDocumentsOnly} onChange={handleOwnDocumentsOnlyChange}>
                 {t('ownDocumentOnly')}
               </Checkbox>
             </div>
             <div>
               {!!displayedDocuments.length && (
-                <span className="DocumentsTab-counter">
+                <span className="mb-content flex justify-end text-(length:--oma-font-size-sm)">
                   {t('documentsCount', { count: displayedDocuments.length })}
                 </span>
               )}
-              <div className="DocumentsTab-documents">
+              <div className="DocumentsTab-documents flex flex-row flex-wrap items-start mt-[-25px]! ml-[-25px]! phone:flex-col phone:items-center phone:mt-[-15px]! phone:ml-[-15px]!">
                 {pageDocuments.map(doc => (
                   <DocumentCard key={doc._id} doc={doc} />
                 ))}
                 {!!showNoMatchingDataEmptyState && (
-                  <div className="DocumentsTab-filterEmptyState">
+                  <div className="mx-auto my-0 w-full">
                     <EmptyState
                       icon={<FilterIcon />}
                       title={t('common:filterResultEmptyStateTitle')}
@@ -118,7 +118,7 @@ function DocumentsTab({ documents, loading }) {
               pageSize={PAGE_SIZE}
               current={currentPage}
               onChange={handlePageChange}
-              className="DocumentsTab-pagination"
+              className="ml-auto"
               total={displayedDocuments.length}
             />
           </div>

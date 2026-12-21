@@ -96,8 +96,10 @@ export default function RoomSettings({ room, onChange }) {
 
   return (
     <div className="RoomSettings">
-      <div className="RoomSettings-headline">{t('contentHeadline')}</div>
-      <section className="RoomSettings-section">
+      <div className="mx-0 mt-[30px] mb-[15px] font-bold text-(length:--oma-heading-4-size) text-foreground first-of-type:mt-0">
+        {t('contentHeadline')}
+      </div>
+      <section className="px-0 py-content">
         <contentForm.AppForm>
           <contentForm.Form layout="vertical">
             <contentForm.AppField name="overview">
@@ -113,8 +115,10 @@ export default function RoomSettings({ room, onChange }) {
           {t('common:update')}
         </Button>
       </section>
-      <div className="RoomSettings-headline">{t('metadataHeadline')}</div>
-      <section className="RoomSettings-section">
+      <div className="mx-0 mt-[30px] mb-[15px] font-bold text-(length:--oma-heading-4-size) text-foreground first-of-type:mt-0">
+        {t('metadataHeadline')}
+      </div>
+      <section className="px-0 py-content">
         <RoomMetadataForm
           editMode
           room={room}
@@ -127,7 +131,7 @@ export default function RoomSettings({ room, onChange }) {
         </Button>
       </section>
       <IrreversibleActionsSection
-        className="RoomSettings-irreversibleActionsSection"
+        className="mt-[40px]!"
         actions={[
           {
             name: t('deleteTitle'),

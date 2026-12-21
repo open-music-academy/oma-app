@@ -186,11 +186,7 @@ function StoragePlansTab() {
         loading={isLoading}
         loadingDelay={500}
       />
-      <Button
-        className="StoragePlansTab-newStoragePlanButton rounded-full"
-        size="icon-lg"
-        onClick={handleNewStoragePlanClick}
-      >
+      <Button className="mt-[30px] rounded-full" size="icon-lg" onClick={handleNewStoragePlanClick}>
         <PlusIcon aria-label="plus" />
       </Button>
       <StoragePlanModal

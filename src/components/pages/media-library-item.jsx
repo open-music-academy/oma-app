@@ -46,21 +46,21 @@ function MediaLibraryItem({ initialState }) {
   return (
     <PageTemplate>
       <div className="MediaLibraryItemPage">
-        <div className="MediaLibraryItemPage-title">{t('title')}</div>
-        <div className="MediaLibraryItemPage-resource">
+        <div className="mb-[50px] flex pb-[5px] font-bold text-(length:--oma-heading-1-size)">{t('title')}</div>
+        <div className="rounded-md border border-border p-content">
           <ResourcePreview urlOrFile={accessibleUrl} fullWidth onResourceLoad={setResourceData} />
         </div>
-        <div className="MediaLibraryItemPage-info">
-          <div className="MediaLibraryItemPage-infoName">{mediaLibraryItem.name}</div>
-          <div className="MediaLibraryItemPage-infoDescription">{mediaLibraryItem.shortDescription}</div>
+        <div className="mx-auto my-[40px] max-w-[600px]">
+          <div className="mb-5 flex justify-center font-bold">{mediaLibraryItem.name}</div>
+          <div className="mb-5 flex justify-center">{mediaLibraryItem.shortDescription}</div>
 
-          <div className="MediaLibraryItemPage-infoSections">
-            <div className="MediaLibraryItemPage-infoSection">
+          <div className="mx-0 my-[30px]">
+            <div className="mx-0 my-[5px] grid grid-flow-col grid-cols-[minmax(100px,1fr)_3fr]">
               <div>{t('common:size')}:</div>
               <div>{prettyBytes(mediaLibraryItem.size)}</div>
             </div>
             {!!hasDimensions && (
-              <div className="MediaLibraryItemPage-infoSection">
+              <div className="mx-0 my-[5px] grid grid-flow-col grid-cols-[minmax(100px,1fr)_3fr]">
                 <div>{t('common:size')}:</div>
                 <div>
                   {resourceData.width}&nbsp;⨉&nbsp;{resourceData.height}&nbsp;px
@@ -68,12 +68,12 @@ function MediaLibraryItem({ initialState }) {
               </div>
             )}
             {!!hasDuration && (
-              <div className="MediaLibraryItemPage-infoSection">
+              <div className="mx-0 my-[5px] grid grid-flow-col grid-cols-[minmax(100px,1fr)_3fr]">
                 <div>{t('common:duration')}:</div>
                 {formatMediaPosition({ position: 1, duration: resourceData.durationInMilliseconds, formatPercentage })}
               </div>
             )}
-            <div className="MediaLibraryItemPage-infoSection">
+            <div className="mx-0 my-[5px] grid grid-flow-col grid-cols-[minmax(100px,1fr)_3fr]">
               <div>{t('created')}:</div>
               <div>
                 {formatDate(mediaLibraryItem.createdOn)},{' '}
@@ -81,7 +81,7 @@ function MediaLibraryItem({ initialState }) {
               </div>
             </div>
             {!!hasUpdateDate && (
-              <div className="MediaLibraryItemPage-infoSection">
+              <div className="mx-0 my-[5px] grid grid-flow-col grid-cols-[minmax(100px,1fr)_3fr]">
                 <div>{t('updated')}:</div>
                 <div>
                   {formatDate(mediaLibraryItem.updatedOn)},{' '}
@@ -90,17 +90,17 @@ function MediaLibraryItem({ initialState }) {
               </div>
             )}
             {!!languageNames && (
-              <div className="MediaLibraryItemPage-infoSection">
+              <div className="mx-0 my-[5px] grid grid-flow-col grid-cols-[minmax(100px,1fr)_3fr]">
                 <div>{t('common:languages')}:</div>
                 <div>{languageNames}</div>
               </div>
             )}
-            <div className="MediaLibraryItemPage-infoSection">
+            <div className="mx-0 my-[5px] grid grid-flow-col grid-cols-[minmax(100px,1fr)_3fr]">
               <div>{t('common:licenses')}:</div>
               {!mediaLibraryItem.allRightsReserved && <div>{mediaLibraryItem.licenses.join(', ')}</div>}
               {!!mediaLibraryItem.allRightsReserved && <div>{t('common:allRightsReserved')}</div>}
             </div>
-            <div className="MediaLibraryItemPage-infoSection">
+            <div className="mx-0 my-[5px] grid grid-flow-col grid-cols-[minmax(100px,1fr)_3fr]">
               <div>{t('common:tags')}:</div>
               <div>{mediaLibraryItem.tags.join(', ')}</div>
             </div>

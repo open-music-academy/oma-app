@@ -47,21 +47,19 @@ function TechnicalMaintenanceTab() {
     <div className="TechnicalMaintenanceTab">
       <Spin size="large" spinning={isLoading} delay={500}>
         {Object.values(BATCH_TYPE).map(batchType => (
-          <section key={batchType} className="TechnicalMaintenanceTab-section">
-            <div className="TechnicalMaintenanceTab-sectionHeader">{t(`batchSectionHeader_${batchType}`)}</div>
-            <div className="TechnicalMaintenanceTab-sectionInfo">
-              <span className="TechnicalMaintenanceTab-sectionInfoIcon">
+          <section key={batchType} className="not-last:mb-[75px]">
+            <div className="mb-[5px] font-bold">{t(`batchSectionHeader_${batchType}`)}</div>
+            <div className="mb-[25px] text-(length:--oma-font-size-sm)">
+              <span className="pr-2 text-(length:--oma-font-size) text-warning-dark">
                 <WarningIcon />
               </span>
               {t(`batchSectionInfo_${batchType}`)}
             </div>
-            <div className="TechnicalMaintenanceTab-sectionDescription">
-              {t(`batchSectionDescription_${batchType}`)}
-            </div>
-            <div className="TechnicalMaintenanceTab-button">
+            <div className="pb-[15px]">{t(`batchSectionDescription_${batchType}`)}</div>
+            <div className="flex flex-col [align-items:end]">
               <Button onClick={() => handleStartBatchClick(batchType)}>{t('start')}</Button>
               {!!latestBatches[batchType] && (
-                <div className="TechnicalMaintenanceTab-buttonSubtext">
+                <div className="mt-[5px] text-(length:--oma-font-size-sm)">
                   {t('lastExecution')}:&nbsp;
                   <a href={routes.getBatchUrl(latestBatches[batchType]._id)}>
                     {formatDate(latestBatches[batchType].createdOn)}
