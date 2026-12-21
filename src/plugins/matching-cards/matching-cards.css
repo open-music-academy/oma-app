@@ -1,0 +1,10 @@
+/* MatchingCards: the rules that are not Tailwind classes (Phase 5b) */
+.MatchingCardsTileDisplay-surfaceOverlay:hover > .MatchingCardsTileDisplay-mediaControlBar {
+  display: flex;
+}
+
+.MatchingCardsTileDisplay-mediaControlBar button {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+}

@@ -1,0 +1,4 @@
+/* AbcNotation: the rules that are not Tailwind classes (Phase 5b). The pitch analyzer uses AbcNotation-player too */
+.AbcNotation-player {
+  margin-top: 15px;
+}

@@ -86,9 +86,9 @@ function TableDesigner({ content, onContentChange }) {
       <div
         key={getDesignerCellKey(designerCell)}
         style={getDesignerCellStyle(designerCell)}
-        className="TableDesigner-gridCell TableDesigner-gridCell--tableHeader"
+        className="TableDesigner-gridCell TableDesigner-gridCell--tableHeader grid items-center justify-items-stretch text-center h-5 w-5"
       >
-        <div className="TableDesigner-headerCellMenuContainer">
+        <div className="TableDesigner-headerCellMenuContainer flex items-center justify-center">
           <TableDesignerMenu
             canDeleteRow={rowCount > 1}
             canDeleteColumn={columnCount > 1}
@@ -106,9 +106,9 @@ function TableDesigner({ content, onContentChange }) {
       <div
         key={getDesignerCellKey(designerCell)}
         style={getDesignerCellStyle(designerCell)}
-        className="TableDesigner-gridCell TableDesigner-gridCell--rowHeader"
+        className="TableDesigner-gridCell TableDesigner-gridCell--rowHeader grid items-center justify-items-stretch text-center w-5"
       >
-        <div className="TableDesigner-headerCellMenuContainer">
+        <div className="TableDesigner-headerCellMenuContainer flex items-center justify-center">
           <TableDesignerMenu
             canDeleteRow={rowCount > 1}
             canDeleteColumn={columnCount > 1}
@@ -126,9 +126,9 @@ function TableDesigner({ content, onContentChange }) {
       <div
         key={getDesignerCellKey(designerCell)}
         style={getDesignerCellStyle(designerCell)}
-        className="TableDesigner-gridCell TableDesigner-gridCell--columnHeader"
+        className="TableDesigner-gridCell TableDesigner-gridCell--columnHeader grid items-center justify-items-stretch text-center h-5"
       >
-        <div className="TableDesigner-headerCellMenuContainer">
+        <div className="TableDesigner-headerCellMenuContainer flex items-center justify-center">
           <TableDesignerMenu
             canDeleteRow={rowCount > 1}
             canDeleteColumn={columnCount > 1}
@@ -146,15 +146,26 @@ function TableDesigner({ content, onContentChange }) {
       activeDesignerCellMenu
       && isCellAffected(designerCell, activeDesignerCellMenu.rowIndex, activeDesignerCellMenu.columnIndex);
 
-    const classes = classNames({
-      'is-active': isCellActive,
-      'TableDesigner-gridCell': true,
-      'TableDesigner-gridCell--content': true,
-      'TableDesigner-gridCell--firstInRow': designerCell.isFirstInRow,
-      'TableDesigner-gridCell--firstInColumn': designerCell.isFirstInColumn,
-      'TableDesigner-gridCell--cellTypeHeader': designerCell.cellType === CELL_TYPE.header,
-      'TableDesigner-gridCell--cellTypeBody': designerCell.cellType === CELL_TYPE.body
-    });
+    const isHeaderCell = designerCell.cellType === CELL_TYPE.header;
+    const isBodyCell = designerCell.cellType === CELL_TYPE.body;
+
+    const classes = classNames(
+      {
+        'is-active': isCellActive,
+        'TableDesigner-gridCell': true,
+        'TableDesigner-gridCell--content': true,
+        'TableDesigner-gridCell--firstInRow': designerCell.isFirstInRow,
+        'TableDesigner-gridCell--firstInColumn': designerCell.isFirstInColumn,
+        'TableDesigner-gridCell--cellTypeHeader': isHeaderCell,
+        'TableDesigner-gridCell--cellTypeBody': isBodyCell
+      },
+      'relative grid items-stretch justify-items-stretch border-r border-b border-solid border-border',
+      designerCell.isFirstInRow ? 'border-l' : 'border-l-0',
+      designerCell.isFirstInColumn ? 'border-t' : 'border-t-0',
+      isHeaderCell ? 'bg-[color-mix(in_srgb,var(--oma-primary)_20%,transparent)]' : 'bg-white',
+      isHeaderCell && isCellActive && 'bg-[color-mix(in_srgb,var(--oma-secondary-light)_66%,transparent)]!',
+      isBodyCell && isCellActive && 'bg-[color-mix(in_srgb,var(--oma-secondary-light)_33%,transparent)]!'
+    );
 
     return (
       <div key={getDesignerCellKey(designerCell)} className={classes} style={getDesignerCellStyle(designerCell)}>
@@ -167,7 +178,7 @@ function TableDesigner({ content, onContentChange }) {
           minRows={1}
           embeddable
         />
-        <div className="TableDesigner-contentCellMenuContainer">
+        <div className="TableDesigner-contentCellMenuContainer absolute top-0 right-0">
           <TableDesignerMenu
             canDeleteRow={!designerCell.isConnected && !(designerCell.isFirstInColumn && designerCell.isLastInColumn)}
             canDeleteColumn={!designerCell.isConnected && !(designerCell.isFirstInRow && designerCell.isLastInRow)}
@@ -198,7 +209,10 @@ function TableDesigner({ content, onContentChange }) {
 
   return (
     <div className="TableDesigner">
-      <div className="TableDesigner-grid" style={getDesignerGridStyle(rowCount, columnCount)}>
+      <div
+        className="TableDesigner-grid mt-[-20px] mr-0 mb-0 ml-[-20px] grid w-[calc(100%+20px)]"
+        style={getDesignerGridStyle(rowCount, columnCount)}
+      >
         {designerCells.map(designerCell => renderDesignerGridCell(designerCell))}
       </div>
     </div>

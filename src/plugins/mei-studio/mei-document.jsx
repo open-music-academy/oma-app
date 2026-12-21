@@ -300,8 +300,11 @@ function MeiDocument({
     t
   ]);
 
+  // min-w-0: Verovio's SVG has a fixed pixel width, so without it, block/grid/flex ancestors up the tree (e.g. the
+  // page grid) treat it as non-shrinkable content and refuse to size below it, blowing up the whole page's width on
+  // narrow viewports instead of just wrapping/scrolling locally here.
   return (
-    <div className="EP_Musikisum_MeiStudio_Document">
+    <div className="EP_Musikisum_MeiStudio_Document relative min-w-0 overflow-x-hidden">
       {!!showResizeHint && (
         <Alert
           type="info"
@@ -309,18 +312,22 @@ function MeiDocument({
           closable
           message={t('resizeHint')}
           onClose={() => setShowResizeHint(false)}
-          className="EP_Musikisum_MeiStudio_Document-resizeHint"
+          className="EP_Musikisum_MeiStudio_Document-resizeHint mb-(--oma-content-padding)"
         />
       )}
       {!!isLoading && (
-        <div className="EP_Musikisum_MeiStudio_Document-spinner">
+        <div className="EP_Musikisum_MeiStudio_Document-spinner absolute inset-0 flex items-center justify-center bg-[color-mix(in_srgb,var(--oma-background-light)_60%,transparent)]">
           <Spin size="large" />
         </div>
       )}
       {!!hasError && (
-        <div className="EP_Musikisum_MeiStudio_Document-error">
+        <div className="EP_Musikisum_MeiStudio_Document-error italic">
           <div>{t('renderError')}</div>
-          {!!errorDetails && <div className="EP_Musikisum_MeiStudio_Document-errorDetails">{errorDetails}</div>}
+          {!!errorDetails && (
+            <div className="EP_Musikisum_MeiStudio_Document-errorDetails mt-1 text-[12px] not-italic opacity-[0.65]">
+              {errorDetails}
+            </div>
+          )}
         </div>
       )}
       <div ref={divRef} />

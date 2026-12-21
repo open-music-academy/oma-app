@@ -1,0 +1,231 @@
+/* PitchAnalyzer: the rules that are not Tailwind classes (Phase 5b): the task image (the copyright notice can hold
+   images too), the analysis log's items (their states override each other in this order), the drag handle's cursor
+   (the drag-and-drop library sets one on the handle in an unlayered rule of its own), the reset button's states and
+   the drawn piano */
+.EP_Educandu_PitchAnalyzer_Display-taskImage img {
+  max-width: 100%;
+  height: auto;
+}
+
+.EP_Educandu_PitchAnalyzer_Display-analysisLogItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f0f0;
+  background: #fff;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.EP_Educandu_PitchAnalyzer_Display-analysisLogItem:last-child {
+  border-bottom: none;
+}
+
+.EP_Educandu_PitchAnalyzer_Display-analysisLogItem:hover {
+  background: #fafafa;
+}
+
+.EP_Educandu_PitchAnalyzer_Display-analysisLogItem--selected {
+  background-color: #e6f4ff;
+}
+
+.EP_Educandu_PitchAnalyzer_Display-analysisLogItem--selected:hover {
+  background-color: #bae0ff;
+}
+
+.EP_Educandu_PitchAnalyzer_Display-analysisLogItem.is-dragged {
+  border: 1px solid #91caff;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.EP_Educandu_PitchAnalyzer_Display-analysisLogItem.is-other-dragged {
+  opacity: 0.6;
+}
+
+.EP_Educandu_PitchAnalyzer_Display-analysisLogItemHandle {
+  cursor: grab;
+}
+
+.EP_Educandu_PitchAnalyzer_Display-analysisLogItemHandle:active {
+  cursor: grabbing;
+}
+
+.EP_Educandu_PitchAnalyzer_Display-resetButton {
+  width: 50px;
+  height: 80px;
+  flex-shrink: 0;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: rgba(0, 0, 0, 0.45);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.EP_Educandu_PitchAnalyzer_Display-resetButton:hover:not(:disabled) {
+  background: #f44336;
+  border-color: #f44336;
+  color: #fff;
+}
+
+.EP_Educandu_PitchAnalyzer_Display-resetButton:active:not(:disabled) {
+  background: #b71c1c;
+  border-color: #b71c1c;
+  color: #fff;
+}
+
+.EP_Educandu_PitchAnalyzer_Display-resetButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.EP_Educandu_Piano {
+  flex: 0 1 500px;
+  min-width: 0;
+}
+
+.EP_Educandu_Piano-keyboard {
+  position: relative;
+  display: flex;
+  height: 160px;
+  width: 100%;
+}
+
+.EP_Educandu_Piano-whiteKey {
+  flex: 1;
+  background: linear-gradient(to bottom, #fff 0%, #f5f5f5 100%);
+  border: 1px solid #ccc;
+  border-radius: 0 0 4px 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 8px;
+  transition: background 0.1s, border-color 0.1s;
+}
+
+.EP_Educandu_Piano-whiteKey[data-active] {
+  background: linear-gradient(to bottom, #fff 0%, #f5f5f5 100%);
+  border-color: #ccc;
+}
+
+.EP_Educandu_Piano-whiteKey:hover {
+  background: linear-gradient(to bottom, #e8f5e9 0%, #c8e6c9 100%);
+}
+
+.EP_Educandu_Piano-whiteKey:active {
+  background: linear-gradient(to bottom, #c8e6c9 0%, #a5d6a7 100%);
+}
+
+.EP_Educandu_Piano-whiteKey[data-active]:hover {
+  background: linear-gradient(to bottom, #ffcdd2 0%, #ef9a9a 100%);
+  border-color: #ef9a9a;
+}
+
+.EP_Educandu_Piano-whiteKey[data-active]:active {
+  background: linear-gradient(to bottom, #ef9a9a 0%, #e57373 100%);
+}
+
+.EP_Educandu_Piano-keyLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: #666;
+  user-select: none;
+}
+
+.EP_Educandu_Piano-blackKeys {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  pointer-events: none;
+}
+
+.EP_Educandu_Piano-blackKey {
+  position: absolute;
+  width: 9%;
+  height: 100%;
+  display: flex;
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.EP_Educandu_Piano-blackKeyLeft,
+.EP_Educandu_Piano-blackKeyRight {
+  width: 50%;
+  height: 100%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4px;
+  transition: background 0.1s;
+}
+
+.EP_Educandu_Piano-blackKeyLeft {
+  background: linear-gradient(to bottom, #333 0%, #000 100%);
+  border-radius: 0 0 0 3px;
+  border-right: 1px solid #555;
+}
+
+.EP_Educandu_Piano-blackKeyLeft:hover {
+  background: linear-gradient(to bottom, #2e7d32 0%, #1b5e20 100%);
+}
+
+.EP_Educandu_Piano-blackKeyLeft:active {
+  background: linear-gradient(to bottom, #388e3c 0%, #2e7d32 100%);
+}
+
+.EP_Educandu_Piano-blackKeyLeft[data-active] {
+  background: linear-gradient(to bottom, #333 0%, #000 100%);
+}
+
+.EP_Educandu_Piano-blackKeyLeft[data-active]:hover {
+  background: linear-gradient(to bottom, #c62828 0%, #b71c1c 100%);
+}
+
+.EP_Educandu_Piano-blackKeyLeft[data-active]:active {
+  background: linear-gradient(to bottom, #b71c1c 0%, #7f0000 100%);
+}
+
+.EP_Educandu_Piano-blackKeyRight {
+  background: linear-gradient(to bottom, #222 0%, #000 100%);
+  border-radius: 0 0 3px 0;
+}
+
+.EP_Educandu_Piano-blackKeyRight:hover {
+  background: linear-gradient(to bottom, #2e7d32 0%, #1b5e20 100%);
+}
+
+.EP_Educandu_Piano-blackKeyRight:active {
+  background: linear-gradient(to bottom, #388e3c 0%, #2e7d32 100%);
+}
+
+.EP_Educandu_Piano-blackKeyRight[data-active] {
+  background: linear-gradient(to bottom, #222 0%, #000 100%);
+}
+
+.EP_Educandu_Piano-blackKeyRight[data-active]:hover {
+  background: linear-gradient(to bottom, #c62828 0%, #b71c1c 100%);
+}
+
+.EP_Educandu_Piano-blackKeyRight[data-active]:active {
+  background: linear-gradient(to bottom, #b71c1c 0%, #7f0000 100%);
+}
+
+.EP_Educandu_Piano-blackKeyLabel {
+  font-size: 8px;
+  font-weight: 500;
+  color: #ddd;
+  user-select: none;
+}

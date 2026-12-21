@@ -169,9 +169,14 @@ function AudioWaveformGeneratorDialog({ isOpen = false, onSelect = noop, onCance
 
   const getDropzoneClasses = isDragActive =>
     classNames(
-      'AudioWaveformGeneratorDialog-dropzone',
-      { 'is-dropping': isDragActive && !isGeneratingPeaks },
-      { 'is-drop-rejected': isDragActive && isGeneratingPeaks }
+      'AudioWaveformGeneratorDialog-dropzone relative grid flex-[1_0_auto] rounded-md border bg-background-light',
+      isDragActive ? 'border-solid' : 'border-dashed border-primary',
+      isDragActive
+        && !isGeneratingPeaks
+        && "is-dropping border-success [box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-success)] after:absolute after:inset-0 after:rounded-md after:bg-background-light after:opacity-60 after:content-['']",
+      isDragActive
+        && isGeneratingPeaks
+        && 'is-drop-rejected border-destructive [box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-error)]'
     );
 
   const renderDropzone = () => {
@@ -179,7 +184,7 @@ function AudioWaveformGeneratorDialog({ isOpen = false, onSelect = noop, onCance
       <ReactDropzone ref={dropzoneRef} noClick noKeyboard onDrop={fs => fs.length && handleFileDrop(fs[0])}>
         {({ getRootProps, getInputProps, isDragActive }) => (
           <div {...getRootProps({ className: getDropzoneClasses(isDragActive) })}>
-            <div className="AudioWaveformGeneratorDialog-dropzoneContent">
+            <div className="AudioWaveformGeneratorDialog-dropzoneContent grid content-around p-content">
               <input {...getInputProps()} hidden />
               <EmptyState
                 compact
@@ -192,7 +197,7 @@ function AudioWaveformGeneratorDialog({ isOpen = false, onSelect = noop, onCance
                   onClick: handleSearchAudioFileButtonClick
                 }}
               />
-              <div className="AudioWaveformGeneratorDialog-dropzoneContentDivider">
+              <div className="AudioWaveformGeneratorDialog-dropzoneContentDivider min-w-[80%]">
                 <Divider plain>{t('common:or')}</Divider>
               </div>
               <EmptyState
@@ -215,7 +220,7 @@ function AudioWaveformGeneratorDialog({ isOpen = false, onSelect = noop, onCance
 
   const renderGeneratingPeaks = () => {
     return (
-      <div className="AudioWaveformGeneratorDialog-generatingPeaksSpinner">
+      <div className="AudioWaveformGeneratorDialog-generatingPeaksSpinner grid flex-[1_0_auto] content-center justify-center bg-[color-mix(in_srgb,var(--oma-background-light)_60%,transparent)]">
         <Spin size="large" />
       </div>
     );
@@ -223,9 +228,9 @@ function AudioWaveformGeneratorDialog({ isOpen = false, onSelect = noop, onCance
 
   const renderGeneratedWafevorm = () => {
     return (
-      <div className="AudioWaveformGeneratorDialog-generatedWaveform">
+      <div className="AudioWaveformGeneratorDialog-generatedWaveform flex-[1_0_auto]">
         <div
-          className="AudioWaveformGeneratorDialog-generatedWaveformImage"
+          className="AudioWaveformGeneratorDialog-generatedWaveformImage grid h-[250px] items-center justify-items-center bg-contain bg-center bg-no-repeat"
           style={{ backgroundImage: cssUrl(imageUrl) }}
         />
         <Button variant="outline" onClick={handleRegenerateImageButtonClick}>
@@ -237,16 +242,16 @@ function AudioWaveformGeneratorDialog({ isOpen = false, onSelect = noop, onCance
 
   const renderColorPickers = () => {
     return (
-      <div className="AudioWaveformGeneratorDialog-colorPickers">
-        <div className="AudioWaveformGeneratorDialog-colorPicker">
+      <div className="AudioWaveformGeneratorDialog-colorPickers mt-[30px] grid auto-cols-max grid-flow-col gap-control-wide phone:grid-flow-row phone:place-content-start">
+        <div className="AudioWaveformGeneratorDialog-colorPicker grid grid-flow-col place-content-between place-items-center gap-[5px]">
           <span>{t('penColor')}: </span>
           <ColorPicker color={waveformPenColor} onChange={setWaveformPenColor} inline />
         </div>
-        <div className="AudioWaveformGeneratorDialog-colorPicker">
+        <div className="AudioWaveformGeneratorDialog-colorPicker grid grid-flow-col place-content-between place-items-center gap-[5px]">
           <span>{t('baselineColor')}: </span>
           <ColorPicker color={waveformBaselineColor} onChange={setWaveformBaselineColor} inline />
         </div>
-        <div className="AudioWaveformGeneratorDialog-colorPicker">
+        <div className="AudioWaveformGeneratorDialog-colorPicker grid grid-flow-col place-content-between place-items-center gap-[5px]">
           <span>{t('backgroundColor')}: </span>
           <ColorPicker color={waveformBackgroundColor} onChange={setWaveformBackgroundColor} inline />
         </div>
@@ -266,8 +271,8 @@ function AudioWaveformGeneratorDialog({ isOpen = false, onSelect = noop, onCance
         className="AudioWaveformGeneratorDialog"
         okButtonProps={{ disabled: !imageUrl || isGeneratingPeaks, loading: isUploadingFile }}
       >
-        <div className="AudioWaveformGeneratorDialog-body u-modal-body">
-          <div className="AudioWaveformGeneratorDialog-bodyColumn">
+        <div className="AudioWaveformGeneratorDialog-body u-modal-body grid grid-cols-[1.5fr_1fr] gap-[50px] phone:grid-cols-[auto] phone:gap-[15px]">
+          <div className="AudioWaveformGeneratorDialog-bodyColumn flex flex-col">
             {!imageUrl && !isGeneratingPeaks && renderDropzone()}
             {!imageUrl && !!isGeneratingPeaks && renderGeneratingPeaks()}
             {!!imageUrl && renderGeneratedWafevorm()}

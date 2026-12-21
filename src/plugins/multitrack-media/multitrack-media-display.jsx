@@ -30,7 +30,7 @@ function MultitrackMediaDisplay({ content }) {
 
   return (
     <div className="MultitrackMediaDisplay">
-      <div className={`MultitrackMediaDisplay-content u-width-${width || 100}`}>
+      <div className={`MultitrackMediaDisplay-content u-width-${width || 100} mx-auto my-0`}>
         {!!canRenderMediaPlayer && (
           <Fragment>
             {multitrackPlayerType === MULTITRACK_PLAYER_TYPE.default && (

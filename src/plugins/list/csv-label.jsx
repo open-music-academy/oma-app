@@ -108,10 +108,15 @@ function CustomCSVLabel({
     <div
       style={{ marginBottom: index < arrayLength - 1 ? '-0.3rem' : '1rem' }}
       {...dragHandleProps}
-      className={classNames('ItemPanel', 'List-TemplateItem', {
-        'is-dragged': isDragged,
-        'is-other-dragged': isOtherDragged
-      })}
+      className={classNames(
+        'ItemPanel',
+        'List-TemplateItem',
+        'flex items-center rounded-[5px] bg-[hsl(0,0%,97.5%)] pr-2',
+        {
+          'is-dragged': isDragged,
+          'is-other-dragged': isOtherDragged
+        }
+      )}
     >
       {children}
       <div>{renderActionButtons()}</div>

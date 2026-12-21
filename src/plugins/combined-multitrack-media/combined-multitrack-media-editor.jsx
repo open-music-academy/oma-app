@@ -168,7 +168,7 @@ function CombinedMultitrackMediaEditor({ content, onContentChanged }) {
   return (
     <div className="CombinedMultitrackMediaEditor">
       <Form layout="horizontal" labelAlign="left">
-        <div className="CombinedMultitrackMediaEditor-warning">
+        <div className="CombinedMultitrackMediaEditor-warning mb-10 grid grid-flow-col items-center gap-2.5 pb-2.5 text-(length:--oma-font-size-sm) italic [border-bottom:1px_solid_var(--oma-border)] [justify-content:start]">
           <WarningIcon className="CombinedMultitrackMediaEditor-warningIcon" />
           {t('common:playerNotSupportedOnIOS')}
         </div>

@@ -21,15 +21,19 @@ function AudioWaveformDisplay({ content }) {
 
   const url = getAccessibleUrl({ url: sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl });
 
-  const imageClasses = classNames({
-    'AudioWaveformDisplay-image': true,
-    'AudioWaveformDisplay-image--hidden': displayMode === DISPLAY_MODE.interactive && !isResolved
-  });
+  const isImageHidden = displayMode === DISPLAY_MODE.interactive && !isResolved;
+  const imageClasses = classNames(
+    'AudioWaveformDisplay-image block max-w-full',
+    isImageHidden
+      ? 'AudioWaveformDisplay-image--hidden invisible opacity-0 [transition:opacity_300ms_ease,visibility_300ms_step-end]'
+      : 'visible opacity-100 [transition:opacity_300ms_ease,visibility_300ms_step-start]'
+  );
 
-  const userLayerClasses = classNames({
-    'AudioWaveformDisplay-userLayer': true,
-    'AudioWaveformDisplay-userLayer--active': displayMode === DISPLAY_MODE.interactive
-  });
+  const isUserLayerActive = displayMode === DISPLAY_MODE.interactive;
+  const userLayerClasses = classNames(
+    'AudioWaveformDisplay-userLayer absolute top-0 left-0',
+    isUserLayerActive ? 'AudioWaveformDisplay-userLayer--active block [transition:opacity_300ms_ease]' : 'hidden'
+  );
 
   const userLayerOpacity = isResolved ? opacityWhenResolved : 1;
 
@@ -44,7 +48,7 @@ function AudioWaveformDisplay({ content }) {
 
   return (
     <div className="AudioWaveformDisplay">
-      <div className={`AudioWaveformDisplay-dimensionsWrapper u-width-${width}`}>
+      <div className={`AudioWaveformDisplay-dimensionsWrapper relative mx-auto my-0 u-width-${width}`}>
         <DimensionsProvider>
           {({ containerHeight, containerWidth }) => (
             <Fragment>
@@ -64,7 +68,9 @@ function AudioWaveformDisplay({ content }) {
         </DimensionsProvider>
       </div>
       {displayMode === DISPLAY_MODE.interactive && (
-        <div className={`AudioWaveformDisplay-controls u-width-${width}`}>
+        <div
+          className={`AudioWaveformDisplay-controls mx-auto mt-control-wide mb-0 flex justify-between u-width-${width}`}
+        >
           <Button variant="outline" onClick={handleResetClick}>
             {t('common:reset')}
           </Button>

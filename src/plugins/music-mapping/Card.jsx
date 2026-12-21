@@ -123,7 +123,11 @@ function Card({ elem, mediaNumber = null, onClick = noop, isSelected = false }) 
   };
 
   const renderEnlargeButton = () => (
-    <button type="button" className="MusicMapping-card-enlargeBtn" onClick={handleEnlargeClick}>
+    <button
+      type="button"
+      className="MusicMapping-card-enlargeBtn absolute top-1 right-1 z-5 flex size-7 cursor-pointer items-center justify-center rounded-[4px] bg-[rgba(0,0,0,0.45)] text-[#fff] text-[14px] [border:none] [transition:background-color_0.15s_ease] hovered:bg-[rgba(0,0,0,0.7)]"
+      onClick={handleEnlargeClick}
+    >
       <ArrowsMaximizeIcon aria-label="expand" />
     </button>
   );
@@ -135,13 +139,17 @@ function Card({ elem, mediaNumber = null, onClick = noop, isSelected = false }) 
     return (
       <Popover
         content={
-          <div className="MusicMapping-card-copyrightPopover">
+          <div className="MusicMapping-card-copyrightPopover max-w-[300px] text-[0.85rem]">
             <Markdown inline>{copyrightNotice}</Markdown>
           </div>
         }
         trigger="click"
       >
-        <button type="button" className="MusicMapping-card-infoBtn" onClick={stopPropagation}>
+        <button
+          type="button"
+          className="MusicMapping-card-infoBtn absolute bottom-1 right-1 z-5 flex size-7 cursor-pointer items-center justify-center rounded-[4px] bg-[rgba(0,0,0,0.45)] text-[#fff] text-[14px] [border:none] [transition:background-color_0.15s_ease] hovered:bg-[rgba(0,0,0,0.7)]"
+          onClick={stopPropagation}
+        >
           <InfoIcon aria-label="info-circle" />
         </button>
       </Popover>
@@ -150,9 +158,13 @@ function Card({ elem, mediaNumber = null, onClick = noop, isSelected = false }) 
 
   const renderAudioCard = () => (
     <div id={cardId} className={cardClassName} style={cardStyle} onClick={onClick} {...ariaProps}>
-      <div className="MusicMapping-card-content" style={contentStyle}>
-        <div className="MusicMapping-card-mediaWrapper">
-          {!!mediaNumber && <div className="MusicMapping-card-mediaPreview">Audio {mediaNumber}</div>}
+      <div className="MusicMapping-card-content relative" style={contentStyle}>
+        <div className="MusicMapping-card-mediaWrapper relative">
+          {!!mediaNumber && (
+            <div className="MusicMapping-card-mediaPreview mx-auto my-0 flex items-center justify-center rounded-[8px] bg-background-light px-4 py-2 font-semibold text-[1rem] text-foreground">
+              Audio {mediaNumber}
+            </div>
+          )}
           {renderInfoButton()}
         </div>
         <div className="MusicMapping-card-controls" onClick={stopPropagation}>
@@ -170,14 +182,14 @@ function Card({ elem, mediaNumber = null, onClick = noop, isSelected = false }) 
         </div>
         {text !== '' ? <p style={{ margin: '0.5rem 0 0 0' }}>{text}</p> : null}
       </div>
-      <div className="MusicMapping-clickArea" />
+      <div className="MusicMapping-clickArea w-10 shrink-0 cursor-pointer rounded-none bg-[#e8e8e8] [transition:background-color_0.15s_ease] hovered:bg-[#ade488]" />
     </div>
   );
 
   const renderTextCard = () => (
     <div id={cardId} className={cardClassName} style={cardStyle} onClick={onClick} {...ariaProps}>
-      <div className="MusicMapping-card-content" style={contentStyle}>
-        <div className="MusicMapping-card-mediaWrapper">
+      <div className="MusicMapping-card-content relative" style={contentStyle}>
+        <div className="MusicMapping-card-mediaWrapper relative">
           {text !== '' ? (
             <div ref={textWrapperRef} style={textWrapperStyle}>
               {text}
@@ -186,7 +198,7 @@ function Card({ elem, mediaNumber = null, onClick = noop, isSelected = false }) 
           {isTextOverflowing ? renderEnlargeButton() : null}
         </div>
       </div>
-      <div className="MusicMapping-clickArea" />
+      <div className="MusicMapping-clickArea w-10 shrink-0 cursor-pointer rounded-none bg-[#e8e8e8] [transition:background-color_0.15s_ease] hovered:bg-[#ade488]" />
       <Modal
         open={previewVisible}
         footer={null}
@@ -202,8 +214,8 @@ function Card({ elem, mediaNumber = null, onClick = noop, isSelected = false }) 
 
   const renderImageCard = () => (
     <div id={cardId} className={cardClassName} style={cardStyle} onClick={onClick} {...ariaProps}>
-      <div className="MusicMapping-card-content" style={contentStyle}>
-        <div className="MusicMapping-card-mediaWrapper">
+      <div className="MusicMapping-card-content relative" style={contentStyle}>
+        <div className="MusicMapping-card-mediaWrapper relative">
           <img
             src={accessibleUrl}
             alt={text || ''}
@@ -214,7 +226,7 @@ function Card({ elem, mediaNumber = null, onClick = noop, isSelected = false }) 
         </div>
         {text !== '' ? <p style={{ margin: '0.5rem 0 0 0' }}>{text}</p> : null}
       </div>
-      <div className="MusicMapping-clickArea" />
+      <div className="MusicMapping-clickArea w-10 shrink-0 cursor-pointer rounded-none bg-[#e8e8e8] [transition:background-color_0.15s_ease] hovered:bg-[#ade488]" />
       <Modal
         open={previewVisible}
         footer={null}
@@ -223,7 +235,11 @@ function Card({ elem, mediaNumber = null, onClick = noop, isSelected = false }) 
         width="auto"
         className="MusicMapping-previewModal"
       >
-        <img src={accessibleUrl} alt={text || ''} className="MusicMapping-previewModal-image" />
+        <img
+          src={accessibleUrl}
+          alt={text || ''}
+          className="MusicMapping-previewModal-image max-h-[85vh] max-w-[85vw] object-contain"
+        />
       </Modal>
     </div>
   );
@@ -236,8 +252,8 @@ function Card({ elem, mediaNumber = null, onClick = noop, isSelected = false }) 
       onClick={onClick}
       {...ariaProps}
     >
-      <div className="MusicMapping-card-content" style={contentStyle}>
-        <div className="MusicMapping-card-mediaWrapper" onClick={stopPropagation}>
+      <div className="MusicMapping-card-content relative" style={contentStyle}>
+        <div className="MusicMapping-card-mediaWrapper relative" onClick={stopPropagation}>
           {!!accessibleUrl && !previewVisible && (
             <MediaPlayer
               sourceUrl={accessibleUrl}
@@ -255,7 +271,7 @@ function Card({ elem, mediaNumber = null, onClick = noop, isSelected = false }) 
         </div>
         {text !== '' ? <p style={{ margin: '0.5rem 0 0 0' }}>{text}</p> : null}
       </div>
-      <div className="MusicMapping-clickArea" />
+      <div className="MusicMapping-clickArea w-10 shrink-0 cursor-pointer rounded-none bg-[#e8e8e8] [transition:background-color_0.15s_ease] hovered:bg-[#ade488]" />
       <Modal
         open={previewVisible}
         footer={null}
@@ -289,7 +305,7 @@ function Card({ elem, mediaNumber = null, onClick = noop, isSelected = false }) 
       onClick={onClick}
       {...ariaProps}
     >
-      <div className="MusicMapping-card-content" style={contentStyle}>
+      <div className="MusicMapping-card-content relative" style={contentStyle}>
         <div onClick={stopPropagation}>
           {!!abcCode && <AbcNotation abcCode={abcCode} onRender={setAbcRenderResult} />}
           {!!playMidi && !!abcRenderResult && (
@@ -300,7 +316,7 @@ function Card({ elem, mediaNumber = null, onClick = noop, isSelected = false }) 
         </div>
         {text !== '' ? <p style={{ margin: '0.5rem 0 0 0' }}>{text}</p> : null}
       </div>
-      <div className="MusicMapping-clickArea" />
+      <div className="MusicMapping-clickArea w-10 shrink-0 cursor-pointer rounded-none bg-[#e8e8e8] [transition:background-color_0.15s_ease] hovered:bg-[#ade488]" />
     </div>
   );
 

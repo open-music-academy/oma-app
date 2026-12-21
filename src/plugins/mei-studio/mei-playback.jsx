@@ -144,7 +144,7 @@ function MeiPlayback({
   if (controlsState) {
     return (
       <div className="EP_Musikisum_MeiStudio_Playback">
-        <div className="EP_Musikisum_MeiStudio_Playback-controls">
+        <div className="EP_Musikisum_MeiStudio_Playback-controls rounded-md bg-background-light p-[15px]">
           <MediaPlayerProgressBar disabled />
           <MediaPlayerControls
             allowLoop

@@ -91,7 +91,7 @@ function MatchingCardsTileDisplay({
       case RESOURCE_TYPE.video:
         return renderMediaPlayer(MEDIA_SCREEN_MODE.video);
       case RESOURCE_TYPE.image:
-        return <img className="MatchingCardsTileDisplay-image" src={accessibleUrl} />;
+        return <img className="MatchingCardsTileDisplay-image max-w-full" src={accessibleUrl} />;
       default:
         return null;
     }
@@ -102,9 +102,12 @@ function MatchingCardsTileDisplay({
       return null;
     }
 
-    const classes = classNames('MatchingCardsTileDisplay-mediaControlBar', {
-      'is-visible': isTouchDevice() || !!playMedia
-    });
+    const isVisible = isTouchDevice() || !!playMedia;
+    const classes = classNames(
+      'MatchingCardsTileDisplay-mediaControlBar',
+      'h-[30px] w-full justify-center bg-[#e3e3e3] p-[3px]',
+      isVisible ? 'is-visible flex' : 'hidden'
+    );
 
     return (
       <div className={classes}>
@@ -119,13 +122,15 @@ function MatchingCardsTileDisplay({
     <div className="MatchingCardsTileDisplay">
       <div>
         {!!text && (
-          <div className="MatchingCardsTileDisplay-markdown">
+          <div className="MatchingCardsTileDisplay-markdown flex justify-center p-2 text-center phone:text-(length:--oma-font-size-sm)">
             <Markdown>{text}</Markdown>
           </div>
         )}
         {!!accessibleUrl && renderMedia()}
       </div>
-      <div className="MatchingCardsTileDisplay-surfaceOverlay">{!!canTogglePlayMedia && renderMediaControlBar()}</div>
+      <div className="MatchingCardsTileDisplay-surfaceOverlay absolute inset-0 flex items-end">
+        {!!canTogglePlayMedia && renderMediaControlBar()}
+      </div>
     </div>
   );
 }

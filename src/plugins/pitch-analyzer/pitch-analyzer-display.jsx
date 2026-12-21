@@ -63,13 +63,13 @@ export default function PitchAnalyzerDisplay({ content }) {
   return (
     <div className="EP_Educandu_PitchAnalyzer_Display">
       <div className={`u-horizontally-centered u-width-${width}`}>
-        <div className="EP_Educandu_PitchAnalyzer_Display-content">
+        <div className="EP_Educandu_PitchAnalyzer_Display-content flex flex-col gap-4">
           {!!hasTaskContent && (
             <div
-              className={`EP_Educandu_PitchAnalyzer_Display-taskSection u-horizontally-centered u-width-${taskWidth}`}
+              className={`EP_Educandu_PitchAnalyzer_Display-taskSection flex flex-col gap-3 u-horizontally-centered u-width-${taskWidth}`}
             >
               {taskMode === TASK_MODE.abcCode && !!taskAbcCode && (
-                <div className="EP_Educandu_PitchAnalyzer_Display-taskNotation">
+                <div className="EP_Educandu_PitchAnalyzer_Display-taskNotation overflow-x-auto">
                   <AbcNotation abcCode={taskAbcCode} onRender={setTaskRenderResult} />
                 </div>
               )}
@@ -83,14 +83,14 @@ export default function PitchAnalyzerDisplay({ content }) {
                 </div>
               )}
               {!!hasDescriptionOrAudio && (
-                <div className="EP_Educandu_PitchAnalyzer_Display-taskDescriptionContainer">
+                <div className="EP_Educandu_PitchAnalyzer_Display-taskDescriptionContainer flex flex-col overflow-hidden rounded-[0_4px_4px_0] border-l-[3px] border-l-[#d9d9d9] bg-[#f6f8fa]">
                   {taskAudioType === TASK_AUDIO_TYPE.abcPlayer && taskMode === TASK_MODE.abcCode && (
-                    <div className="EP_Educandu_PitchAnalyzer_Display-taskAudioPlayer">
+                    <div className="EP_Educandu_PitchAnalyzer_Display-taskAudioPlayer border-b border-b-[#d9d9d9]">
                       <AbcPlayer renderResult={taskRenderResult} />
                     </div>
                   )}
                   {taskAudioType === TASK_AUDIO_TYPE.urlAudio && !!taskAudioSourceUrl && (
-                    <div className="EP_Educandu_PitchAnalyzer_Display-taskAudioPlayer">
+                    <div className="EP_Educandu_PitchAnalyzer_Display-taskAudioPlayer border-b border-b-[#d9d9d9]">
                       <MediaPlayer
                         sourceUrl={getAccessibleUrl({ url: taskAudioSourceUrl, cdnRootUrl: clientConfig.cdnRootUrl })}
                         screenMode={MEDIA_SCREEN_MODE.none}
@@ -104,7 +104,7 @@ export default function PitchAnalyzerDisplay({ content }) {
                     </div>
                   )}
                   {!!taskDescription && (
-                    <div className="EP_Educandu_PitchAnalyzer_Display-taskDescription">
+                    <div className="EP_Educandu_PitchAnalyzer_Display-taskDescription px-4 py-3">
                       <Markdown>{taskDescription}</Markdown>
                     </div>
                   )}
@@ -113,12 +113,14 @@ export default function PitchAnalyzerDisplay({ content }) {
             </div>
           )}
 
-          <div className="EP_Educandu_PitchAnalyzer_Display-previewSection">
-            <div className="EP_Educandu_PitchAnalyzer_Display-previewContainer">
-              <div className="EP_Educandu_PitchAnalyzer_Display-preview">
+          <div className="EP_Educandu_PitchAnalyzer_Display-previewSection flex-1">
+            <div className="EP_Educandu_PitchAnalyzer_Display-previewContainer relative min-h-[100px] rounded-[4px] border border-[#d9d9d9] bg-[#fafafa] p-4">
+              <div className="EP_Educandu_PitchAnalyzer_Display-preview overflow-x-auto">
                 <AbcNotation abcCode={getFullAbcCode()} onRender={setLastRenderResult} />
               </div>
-              <div className="EP_Educandu_PitchAnalyzer_Display-previewLabel">{t('preview')}</div>
+              <div className="EP_Educandu_PitchAnalyzer_Display-previewLabel absolute top-2 right-2 text-[11px] text-[#999] uppercase">
+                {t('preview')}
+              </div>
             </div>
           </div>
 
@@ -133,13 +135,17 @@ export default function PitchAnalyzerDisplay({ content }) {
           <PcSetView data={pcSetData} defaultOpen={false} />
 
           {!!chordMatch && (
-            <div className="EP_Educandu_PitchAnalyzer_Display-chordMatch">
-              <span className="EP_Educandu_PitchAnalyzer_Display-chordMatchLabel">{t('chordMatchLabel')}:</span>
+            <div className="EP_Educandu_PitchAnalyzer_Display-chordMatch flex items-center gap-2 rounded-[4px] border border-[#b7eb8f] bg-[#f0f9eb] px-[14px] py-2 text-[14px]">
+              <span className="EP_Educandu_PitchAnalyzer_Display-chordMatchLabel shrink-0 font-semibold text-[#52c41a]">
+                {t('chordMatchLabel')}:
+              </span>
               {!!chordLabelText && (
-                <span className="EP_Educandu_PitchAnalyzer_Display-chordMatchValue">{chordLabelText}</span>
+                <span className="EP_Educandu_PitchAnalyzer_Display-chordMatchValue text-[#262626] [word-break:break-word]">
+                  {chordLabelText}
+                </span>
               )}
               {!!chordValueText && (
-                <span className="EP_Educandu_PitchAnalyzer_Display-chordMatchValue EP_Educandu_PitchAnalyzer_Display-chordMatchValue--secondary">
+                <span className="EP_Educandu_PitchAnalyzer_Display-chordMatchValue EP_Educandu_PitchAnalyzer_Display-chordMatchValue--secondary text-[#8c8c8c] [word-break:break-word]">
                   {chordValueText}
                 </span>
               )}

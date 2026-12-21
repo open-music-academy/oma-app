@@ -44,9 +44,9 @@ function MediaSlideshowDisplay({ content }) {
     }
 
     return (
-      <div className="MediaSlideshow-chapterImageOverlayWrapper">
+      <div className="MediaSlideshow-chapterImageOverlayWrapper size-full">
         <div
-          className="MediaSlideshow-chapterImageOverlay"
+          className="MediaSlideshow-chapterImageOverlay flex size-full items-center justify-center bg-center bg-no-repeat"
           style={{ backgroundImage: cssUrl(imageUrl), backgroundSize: imageFit }}
         />
       </div>
@@ -55,7 +55,7 @@ function MediaSlideshowDisplay({ content }) {
 
   const renderPlayingChapterText = () => {
     return (
-      <div className="MediaSlideshow-chapterTextOverlayWrapper">
+      <div className="MediaSlideshow-chapterTextOverlayWrapper grid size-full items-center justify-center justify-items-stretch overflow-auto bg-background-light p-content">
         <Markdown>{chapters[playingChapterIndex].text}</Markdown>
       </div>
     );
@@ -71,7 +71,7 @@ function MediaSlideshowDisplay({ content }) {
 
   return (
     <div className="MediaSlideshowDisplay">
-      <div className={`MediaSlideshowDisplay-content u-width-${width || 100}`}>
+      <div className={`MediaSlideshowDisplay-content u-width-${width || 100} relative mx-auto my-0`}>
         {!!canRenderMediaPlayer && (
           <Fragment>
             <MediaPlayer

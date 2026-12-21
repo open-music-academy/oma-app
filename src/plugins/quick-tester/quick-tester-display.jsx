@@ -66,21 +66,21 @@ function QuickTesterDisplay({ content }) {
   }));
 
   return (
-    <div className="QuickTesterDisplay">
-      <div className={`QuickTesterDisplay-content u-width-${content.width}`}>
+    <div className="QuickTesterDisplay mx-auto my-0">
+      <div className={`QuickTesterDisplay-content mx-auto my-0 flex flex-col items-center u-width-${content.width}`}>
         <Collapsible
           title={<Markdown inline>{content.teaser}</Markdown>}
           isCollapsible
           isCollapsed
           icon={<QuickTesterIcon />}
         >
-          <div className="QuickTesterDisplay-content">
+          <div className="QuickTesterDisplay-content mx-auto my-0 flex flex-col items-center">
             <Markdown tag="div" inline>
               {content.title}
             </Markdown>
             {testCards.length > 1 && (
-              <div className="QuickTesterDisplay-controlPanel">
-                <div className="QuickTesterDisplay-cards">
+              <div className="QuickTesterDisplay-controlPanel mt-[15px] flex w-full items-start justify-between p-[5px]">
+                <div className="QuickTesterDisplay-cards mr-control-wide mb-[5px]">
                   <CardSelector
                     cards={testCards}
                     selectedCardIndex={currentTestIndex}
@@ -90,7 +90,10 @@ function QuickTesterDisplay({ content }) {
                   />
                   {content.testsOrder === TESTS_ORDER.random && (
                     <Tooltip title={t('common:randomizedTests')}>
-                      <ArrowsLeftRightIcon aria-label="swap" className="QuickTesterDisplay-randomTestsIcon" />
+                      <ArrowsLeftRightIcon
+                        aria-label="swap"
+                        className="QuickTesterDisplay-randomTestsIcon ml-[5px] text-(length:--oma-font-size-xs)"
+                      />
                     </Tooltip>
                   )}
                 </div>
@@ -103,19 +106,19 @@ function QuickTesterDisplay({ content }) {
                 />
               </div>
             )}
-            <div className="QuickTesterDisplay-test">
+            <div className="QuickTesterDisplay-test mt-[15px] flex min-h-[200px] w-full items-center justify-center rounded-md border border-border-light text-center">
               {!isCurrentTestAnswerVisible && <Markdown>{tests?.[currentTestIndex]?.question}</Markdown>}
               {!!isCurrentTestAnswerVisible && <Markdown>{tests?.[currentTestIndex]?.answer}</Markdown>}
             </div>
             <RadioGroup
-              className="QuickTesterDisplay-radioGroup"
+              className="QuickTesterDisplay-radioGroup mt-[15px]! flex"
               value={isCurrentTestAnswerVisible}
               onChange={handleAnswerVisibilityChange}
             >
-              <RadioButton className="QuickTesterDisplay-radioButton" value={false}>
+              <RadioButton className="QuickTesterDisplay-radioButton flex select-none justify-center" value={false}>
                 {t('common:question')}
               </RadioButton>
-              <RadioButton className="QuickTesterDisplay-radioButton" value>
+              <RadioButton className="QuickTesterDisplay-radioButton flex select-none justify-center" value>
                 {t('common:answer')}
               </RadioButton>
             </RadioGroup>

@@ -30,8 +30,13 @@ function MatchingCardsDisplay({ content }) {
   const gridClasses = classNames(
     'MatchingCardsDisplay-grid',
     `u-width-${width}`,
-    { 'MatchingCardsDisplay-grid--3x3': size === SIZE.threeByThree },
-    { 'MatchingCardsDisplay-grid--4x4': size === SIZE.fourByFour }
+    'mx-auto my-0 grid aspect-[1] gap-2.5 rounded-md bg-background-light p-2.5',
+    {
+      'MatchingCardsDisplay-grid--3x3 grid-cols-[repeat(3,1fr)] grid-rows-[repeat(3,1fr)]': size === SIZE.threeByThree
+    },
+    {
+      'MatchingCardsDisplay-grid--4x4 grid-cols-[repeat(4,1fr)] grid-rows-[repeat(4,1fr)]': size === SIZE.fourByFour
+    }
   );
 
   const handleTileClick = tile => {
@@ -122,13 +127,13 @@ function MatchingCardsDisplay({ content }) {
   };
 
   return (
-    <div className="MatchingCardsDisplay">
+    <div className="MatchingCardsDisplay flex flex-col">
       <div className={gridClasses}>{tiles.map(renderTile)}</div>
       <Tooltip title={t('common:reset')}>
         <Button
           variant="outline"
           onClick={handleResetClick}
-          className="MatchingCardsDisplay-resetButton rounded-full"
+          className="MatchingCardsDisplay-resetButton mx-auto mt-[15px] mb-0 block rounded-full"
           size="icon"
         >
           <UndoIcon aria-label="undo" />

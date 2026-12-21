@@ -337,8 +337,8 @@ export default function PianoEditor({ content, onContentChanged }) {
   );
 
   const renderSelectorPiano = () => (
-    <div className="Piano-selectorPianoContainer">
-      <div className="Piano-selectorPianoWrapper">
+    <div className="Piano-selectorPianoContainer relative z-2 mx-auto my-0 flex w-full [flex-flow:row_nowrap] justify-center border-collapse">
+      <div className="Piano-selectorPianoWrapper absolute flex flex-col items-center gap-4 rounded-[9px] [border:1px_solid_lightgrey] bg-white p-4">
         <div>{t('keyRangeSelectionText')}</div>
         <div className="Piano-selectorPiano">
           {pianoLayout.map((elem, index) => {
@@ -452,7 +452,7 @@ export default function PianoEditor({ content, onContentChanged }) {
                 defaultChecked={
                   checkboxStates[interval] === true || checkboxStates[interval].minor || checkboxStates[interval].major
                 }
-                className="Piano-checkbox"
+                className="Piano-checkbox min-w-24"
                 interval={interval}
                 onChange={event => handleIntervalCheckboxStateChanged(event, exerciseType, checkboxStates, testIndex)}
               >

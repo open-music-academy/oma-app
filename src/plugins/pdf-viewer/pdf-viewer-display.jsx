@@ -63,7 +63,7 @@ function PdfViewerDisplay({ content }) {
 
   return (
     <div className="PdfViewerDisplay">
-      <div className={`PdfViewerDisplay-viewer u-width-${width || 100}`}>
+      <div className={`PdfViewerDisplay-viewer mx-auto my-0 u-width-${width || 100}`}>
         <PdfDocument
           file={fileObject}
           pageNumber={pageNumber}
@@ -72,13 +72,17 @@ function PdfViewerDisplay({ content }) {
         />
       </div>
       {!!caption && (
-        <div className={`PdfViewerDisplay-caption u-width-${width || 100}`}>
+        <div className={`PdfViewerDisplay-caption mx-auto my-0 text-center u-width-${width || 100}`}>
           <Markdown inline>{caption}</Markdown>
         </div>
       )}
       <MiniPager currentPage={pageNumber} totalPages={pdf?.numPages || 0} onNavigate={setPageNumber} />
       {!!downloadUrl && !!fileName && (
-        <a className="PdfViewerDisplay-downloadLink" download={fileName} href={downloadUrl}>
+        <a
+          className="PdfViewerDisplay-downloadLink mx-auto my-0 block text-center text-(length:--oma-font-size-xs)"
+          download={fileName}
+          href={downloadUrl}
+        >
           {t('downloadLinkText')}
         </a>
       )}

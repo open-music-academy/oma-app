@@ -140,7 +140,7 @@ export default function ChartsDisplay({ content, input, canModifyInput, onInputC
             return (
               <div key={question.key}>
                 {multipleQuestions ? (
-                  <div className="EP_Musikisum_Charts_Display-questionText">{question.text}</div>
+                  <div className="EP_Musikisum_Charts_Display-questionText mb-[6px] font-bold">{question.text}</div>
                 ) : null}
                 <Bar
                   data={chartData}
@@ -184,7 +184,7 @@ export default function ChartsDisplay({ content, input, canModifyInput, onInputC
 
     return (
       <div
-        className={`EP_Musikisum_Charts_Display${!canModifyInput && !hasVoteData ? ' EP_Musikisum_Charts_Display-votingForm' : ''}`}
+        className={`EP_Musikisum_Charts_Display${!canModifyInput && !hasVoteData ? ' EP_Musikisum_Charts_Display-votingForm rounded-[15px] px-4 py-3 [border-left:3px_solid_#EAA58D]' : ''}`}
       >
         <VotingForm content={content} input={input} canModifyInput={canModifyInput} onInputChanged={onInputChanged} />
       </div>
@@ -202,7 +202,7 @@ export default function ChartsDisplay({ content, input, canModifyInput, onInputC
   const chartContent = hasData ? (
     <ChartComponent data={buildChartJsData(chartData, chartType, content.colorPalette)} options={options} />
   ) : (
-    <div className="EP_Musikisum_Charts_Display-empty">{t('noData')}</div>
+    <div className="EP_Musikisum_Charts_Display-empty text-[rgba(0,0,0,0.45)] italic">{t('noData')}</div>
   );
 
   return (

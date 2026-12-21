@@ -55,7 +55,7 @@ Es wird unter dem npm-Scope `@musikisum` veröffentlicht.
 | `src/chart-icon.js` | Custom SVG-Icon (aus Inkscape bereinigt, nutzt currentColor) |
 | `src/charts.yml` | Übersetzungsschlüssel (Quelle!) |
 | `src/translations.json` | Generiert aus charts.yml — nie direkt bearbeiten! |
-| `src/charts.less` | Plugin-CSS |
+| `src/charts.css` | Plugin-CSS (der Rest als Tailwind-Klassen im JSX) |
 | `test-app/src/index.js` | Lokale Test-App-Konfiguration |
 | `gulpfile.js` | Build, Serve, Test, Release |
 
@@ -361,7 +361,7 @@ delegiert an `VotingLockedEditor`.
 `readFile` (mit `onError`-Callback), `collectLatestVotes` (mit `sections ?? {}`-Guard),
 `getDataRange`, `MAX_UPLOAD_BYTES`.
 
-**`src/charts.less`:** Entfernt orangenen Rand für alle `--noInput`-Wrappers (chart-Mode,
+**`src/charts.css`:** Entfernt orangenen Rand für alle `--noInput`-Wrappers (chart-Mode,
 locked voting, öffentlicher Bereich). Aktive Abstimmung im Raum behält den Rahmen
 (TODO: Rand wird derzeit noch nicht angezeigt — siehe Offene Probleme).
 

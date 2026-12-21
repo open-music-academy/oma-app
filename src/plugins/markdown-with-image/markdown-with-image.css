@@ -1,0 +1,14 @@
+/* MarkdownWithImageDisplay: the rules that are not Tailwind classes (Phase 5b): media elements and the Markdown in
+   the rendered text */
+.MarkdownWithImageDisplay video,
+.MarkdownWithImageDisplay audio {
+  display: grid;
+  min-width: 200px;
+  width: -webkit-fill-available;
+  width: -moz-available;
+  width: fill-available;
+}
+
+.MarkdownWithImageDisplay .Markdown {
+  overflow-x: unset;
+}

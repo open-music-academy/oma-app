@@ -111,7 +111,7 @@ export default function MusicXmlAnalyzer({ parsedScore, onNotesChange }) {
   };
 
   return (
-    <div className="EP_Educandu_PitchAnalyzer_Display-musicXmlAnalyzer">
+    <div className="EP_Educandu_PitchAnalyzer_Display-musicXmlAnalyzer mt-2 flex flex-col gap-2">
       <Checkbox.Group
         options={parsedScore.voices.map(v => ({ label: v.label, value: v.id }))}
         value={[...selectedVoices]}

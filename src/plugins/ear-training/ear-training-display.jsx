@@ -85,7 +85,7 @@ function EarTrainingDisplay({ content }) {
       });
 
       return (
-        <div className="EarTrainingDisplay-soundPlayer">
+        <div className="EarTrainingDisplay-soundPlayer mx-auto mt-5">
           {!!url && (
             <MediaPlayer
               allowDownload={allowDownload}
@@ -104,7 +104,7 @@ function EarTrainingDisplay({ content }) {
     }
 
     return (
-      <div className="EarTrainingDisplay-soundPlayer">
+      <div className="EarTrainingDisplay-soundPlayer mx-auto mt-5">
         <AbcPlayer renderResult={renderResultForAnswer} initialVolume={currentTest.abcMidiSound.initialVolume} />
       </div>
     );
@@ -117,30 +117,36 @@ function EarTrainingDisplay({ content }) {
 
   return (
     <div className="EarTrainingDisplay fa5">
-      <div className={`EarTrainingDisplay-contentWrapper u-width-${width}`}>
+      <div
+        className={`EarTrainingDisplay-contentWrapper mx-auto flex max-w-full flex-col text-center u-width-${width}`}
+      >
         <h3>
           <Markdown inline>{title}</Markdown>
         </h3>
         {!!tests.length && (
-          <div className="EarTrainingDisplay-test">
+          <div className="EarTrainingDisplay-test my-[15px] rounded-md p-2.5 [border:1px_solid_var(--oma-border)]">
             {currentTest.testMode === TEST_MODE.image && (
               <Fragment>
-                <div className="EarTrainingDisplay-images">
+                <div className="EarTrainingDisplay-images grid grid-cols-[1fr] grid-rows-[1fr] items-center justify-items-center">
                   <img
-                    className={classNames({
-                      'EarTrainingDisplay-image': true,
-                      'EarTrainingDisplay-image--visible': isCurrentTestAnswerVisible
-                    })}
+                    className={classNames(
+                      'EarTrainingDisplay-image max-w-full [grid-column:1] [grid-row:1]',
+                      isCurrentTestAnswerVisible
+                        ? 'EarTrainingDisplay-image--visible visible opacity-100 [transition:opacity_300ms_ease,visibility_300ms_step-start]'
+                        : 'invisible opacity-0 [transition:opacity_300ms_ease,visibility_300ms_step-end]'
+                    )}
                     src={getAccessibleUrl({
                       url: currentTest.answerImage.sourceUrl,
                       cdnRootUrl: clientConfig.cdnRootUrl
                     })}
                   />
                   <img
-                    className={classNames({
-                      'EarTrainingDisplay-image': true,
-                      'EarTrainingDisplay-image--visible': !isCurrentTestAnswerVisible
-                    })}
+                    className={classNames(
+                      'EarTrainingDisplay-image max-w-full [grid-column:1] [grid-row:1]',
+                      !isCurrentTestAnswerVisible
+                        ? 'EarTrainingDisplay-image--visible visible opacity-100 [transition:opacity_300ms_ease,visibility_300ms_step-start]'
+                        : 'invisible opacity-0 [transition:opacity_300ms_ease,visibility_300ms_step-end]'
+                    )}
                     src={getAccessibleUrl({
                       url: currentTest.questionImage.sourceUrl,
                       cdnRootUrl: clientConfig.cdnRootUrl
@@ -157,14 +163,20 @@ function EarTrainingDisplay({ content }) {
               </Fragment>
             )}
             {currentTest.testMode === TEST_MODE.abcCode && (
-              <div className="EarTrainingDisplay-testAbcWrapper">
+              <div className="EarTrainingDisplay-testAbcWrapper grid">
                 <div
-                  className={classNames('EarTrainingDisplay-testAbc', { 'is-visible': !isCurrentTestAnswerVisible })}
+                  className={classNames(
+                    'EarTrainingDisplay-testAbc [grid-column:1] [grid-row:1]',
+                    !isCurrentTestAnswerVisible ? 'is-visible visible' : 'invisible'
+                  )}
                 >
                   <AbcNotation abcCode={currentTest.questionAbcCode} />
                 </div>
                 <div
-                  className={classNames('EarTrainingDisplay-testAbc', { 'is-visible': !!isCurrentTestAnswerVisible })}
+                  className={classNames(
+                    'EarTrainingDisplay-testAbc [grid-column:1] [grid-row:1]',
+                    !!isCurrentTestAnswerVisible ? 'is-visible visible' : 'invisible'
+                  )}
                 >
                   <AbcNotation abcCode={currentTest.answerAbcCode} onRender={setRenderResultForAnswer} />
                 </div>
@@ -176,10 +188,10 @@ function EarTrainingDisplay({ content }) {
               value={isCurrentTestAnswerVisible}
               onChange={handleAnswerVisibilityChange}
             >
-              <RadioButton className="EarTrainingDisplay-radioButton" value={false}>
+              <RadioButton className="EarTrainingDisplay-radioButton flex select-none justify-center" value={false}>
                 {t('common:question')}
               </RadioButton>
-              <RadioButton className="EarTrainingDisplay-radioButton" value>
+              <RadioButton className="EarTrainingDisplay-radioButton flex select-none justify-center" value>
                 {t('common:answer')}
               </RadioButton>
             </RadioGroup>

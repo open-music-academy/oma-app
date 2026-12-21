@@ -98,9 +98,9 @@ function QuickTesterEditor({ content, onContentChanged }) {
           onMoveDown={handleMoveTestDown}
           onDelete={handleDeleteTest}
         >
-          <div className="QuickTesterEditor-testContent">
+          <div className="QuickTesterEditor-testContent grid grid-flow-row gap-2.5">
             <div>
-              <span className="QuickTesterEditor-testContentLabel">{t('common:question')}</span>
+              <span className="QuickTesterEditor-testContentLabel mb-[5px] block">{t('common:question')}</span>
               <MarkdownInput
                 preview
                 debounced
@@ -109,7 +109,7 @@ function QuickTesterEditor({ content, onContentChanged }) {
               />
             </div>
             <div>
-              <span className="QuickTesterEditor-testContentLabel">{t('common:answer')}</span>
+              <span className="QuickTesterEditor-testContentLabel mb-[5px] block">{t('common:answer')}</span>
               <MarkdownInput
                 preview
                 debounced

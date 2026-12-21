@@ -425,15 +425,18 @@ export function WhiteboardCanvas({
     <div className="WhiteboardCanvas">
       <div
         ref={dimensionsContainerRef}
-        className={classNames('WhiteboardCanvas-dimensionsContainer', { 'is-disabled': disabled })}
+        className={classNames('WhiteboardCanvas-dimensionsContainer relative', {
+          'is-disabled cursor-not-allowed': disabled
+        })}
         style={{ height: canvasViewportInfo.height }}
       >
         <div
           ref={parentRef}
           className={classNames(
-            'WhiteboardCanvas-canvasContainer',
-            { 'WhiteboardCanvas-canvasContainer--withBorder': isBorderVisible },
-            { 'is-disabled': disabled }
+            'WhiteboardCanvas-canvasContainer absolute top-0 border bg-contain bg-center bg-no-repeat',
+            { 'WhiteboardCanvas-canvasContainer--withBorder border-border-dark': isBorderVisible },
+            { 'border-transparent': !isBorderVisible },
+            { 'is-disabled pointer-events-none': disabled }
           )}
           style={{
             left: canvasViewportInfo.offset,

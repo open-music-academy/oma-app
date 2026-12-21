@@ -9,7 +9,7 @@ function AbcNotationDisplay({ content }) {
 
   return (
     <div className="AbcNotation">
-      <div className={`AbcNotation-wrapper u-width-${content.width}`}>
+      <div className={`AbcNotation-wrapper mx-auto my-0 max-w-full u-width-${content.width}`}>
         <AbcNotation abcCode={content.abcCode} onRender={setLastRenderResult} />
         {!!content.playMidi && (
           <div className="AbcNotation-player">

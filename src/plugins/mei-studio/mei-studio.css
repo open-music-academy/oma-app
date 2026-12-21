@@ -1,0 +1,65 @@
+/* MeiStudio: the rules that are not Tailwind classes (Phase 5b). The copyright notice's margin must win over
+   u-horizontally-centered; the columns and rows get their class names from a prefix (MeiStudioVoiceTools), so the
+   practice controls and the editor share them here; the slider rules reach into the StepSlider's marks */
+.EP_Musikisum_MeiStudio_Display-copyrightNotice {
+  margin-top: var(--oma-page-padding);
+}
+
+.EP_Musikisum_MeiStudio_PracticeControls-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 100px;
+}
+
+.EP_Musikisum_MeiStudio_PracticeControls-column {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.EP_Musikisum_MeiStudio_PracticeControls-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.EP_Musikisum_MeiStudio_PracticeControls-row--inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+/* antd/rc-slider centers every mark label under its tick (translateX(-50%) as an inline style), which makes the
+   leftmost/rightmost label hang off the slider's own bounds. Left-/right-align just those two instead so they stay
+   within the component. */
+.EP_Musikisum_MeiStudio_Editor [data-slot='slider-mark-text']:first-child {
+  transform: translateX(0) !important;
+}
+
+.EP_Musikisum_MeiStudio_Editor [data-slot='slider-mark-text']:last-child {
+  transform: translateX(-100%) !important;
+}
+
+/* Each lives inside a FormItem (label=' ', colon=false) so it inherits the same left offset and inter-item spacing as
+   every labeled Form.Item around it - only the layout *within* that wrapper is custom here, because
+   FORM_ITEM_LAYOUT's wrapper column is wide (fits a full-width slider), which would otherwise leave a large empty gap
+   after small controls (a Checkbox list, a color swatch) instead of sitting right next to their label. */
+.EP_Musikisum_MeiStudio_Editor-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 100px;
+}
+
+.EP_Musikisum_MeiStudio_Editor-column {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.EP_Musikisum_MeiStudio_Editor-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

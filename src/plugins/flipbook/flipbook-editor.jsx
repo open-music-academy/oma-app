@@ -309,10 +309,10 @@ export default function FlipbookEditor({ content, onContentChanged }) {
         onOk={handleSaveTimecodes}
         onCancel={() => setTimecodeModalOpen(false)}
       >
-        <div className="EP_Musikisum_Flipbook_TimecodeModal">
+        <div className="EP_Musikisum_Flipbook_TimecodeModal flex flex-col gap-2 px-0 py-2">
           {pages.map((page, index) => (
-            <div key={page.key} className="EP_Musikisum_Flipbook_TimecodeRow">
-              <span className="EP_Musikisum_Flipbook_TimecodeLabel">
+            <div key={page.key} className="EP_Musikisum_Flipbook_TimecodeRow flex items-center gap-3">
+              <span className="EP_Musikisum_Flipbook_TimecodeLabel min-w-[64px] text-[#555]">
                 {t('page')} {index + 1}
               </span>
               <Input

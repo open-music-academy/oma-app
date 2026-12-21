@@ -36,16 +36,18 @@ function MeiStudioPracticeControls({
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="EP_Musikisum_MeiStudio_PracticeControls">
+    <div className="EP_Musikisum_MeiStudio_PracticeControls mt-content">
       <Button variant="ghost" size="sm" onClick={() => setIsOpen(previousValue => !previousValue)}>
         <SettingsIcon aria-label="setting" />
         {t('practiceControls')}
       </Button>
       {!!isOpen && (
-        <div className="EP_Musikisum_MeiStudio_PracticeControls-panel">
-          <div className="EP_Musikisum_MeiStudio_PracticeControls-hint">{t('practiceControlsRerenderHint')}</div>
-          <div className="EP_Musikisum_MeiStudio_PracticeControls-group">
-            <div className="EP_Musikisum_MeiStudio_PracticeControls-groupTitle">{t('playbackSettings')}</div>
+        <div className="EP_Musikisum_MeiStudio_PracticeControls-panel mt-1 flex max-w-full flex-col gap-6 rounded-md px-7 py-6 [border:1px_solid_var(--oma-border)]">
+          <div className="EP_Musikisum_MeiStudio_PracticeControls-hint text-[12px] italic opacity-[0.65]">
+            {t('practiceControlsRerenderHint')}
+          </div>
+          <div className="EP_Musikisum_MeiStudio_PracticeControls-group flex flex-col gap-3.5">
+            <div className="EP_Musikisum_MeiStudio_PracticeControls-groupTitle font-bold">{t('playbackSettings')}</div>
             <div className="EP_Musikisum_MeiStudio_PracticeControls-row">
               <Info tooltip={t('tempoInfo')} iconAfterContent>
                 {t('tempo')}
@@ -72,8 +74,10 @@ function MeiStudioPracticeControls({
           {!!playbackEnabled && !!voices.length && (
             <Fragment>
               <Divider />
-              <div className="EP_Musikisum_MeiStudio_PracticeControls-group">
-                <div className="EP_Musikisum_MeiStudio_PracticeControls-groupTitle">{t('earTrainingTools')}</div>
+              <div className="EP_Musikisum_MeiStudio_PracticeControls-group flex flex-col gap-3.5">
+                <div className="EP_Musikisum_MeiStudio_PracticeControls-groupTitle font-bold">
+                  {t('earTrainingTools')}
+                </div>
                 <MeiStudioVoiceTools
                   classNamePrefix="EP_Musikisum_MeiStudio_PracticeControls"
                   voices={voices}

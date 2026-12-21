@@ -35,7 +35,7 @@ function MatchingCardsEditor({ content, onContentChanged }) {
     return (
       <Button
         key={index}
-        className="MatchingCardsEditor-tileButton"
+        className="MatchingCardsEditor-tileButton mr-2.5"
         variant={
           TILE_BUTTON_VARIANTS[selectedTilesPairIndex === index ? 'selected' : 'other'][
             isTileDataMissing ? 'missing' : 'complete'
@@ -104,8 +104,9 @@ function MatchingCardsEditor({ content, onContentChanged }) {
   const previewClasses = classNames(
     'MatchingCardsEditor-preview',
     `u-width-${width}`,
-    { 'MatchingCardsEditor-preview--3x3': size === SIZE.threeByThree },
-    { 'MatchingCardsEditor-preview--4x4': size === SIZE.fourByFour }
+    'mx-auto my-0 grid gap-2.5 p-2.5',
+    { 'MatchingCardsEditor-preview--3x3 grid-cols-[0.5fr_1fr_1fr_0.5fr]': size === SIZE.threeByThree },
+    { 'MatchingCardsEditor-preview--4x4 grid-cols-[repeat(4,1fr)]': size === SIZE.fourByFour }
   );
 
   return (
@@ -118,14 +119,14 @@ function MatchingCardsEditor({ content, onContentChanged }) {
           </RadioGroup>
         </FormItem>
         <FormItem
-          className="ImageEditor-widthInput"
+          className="ImageEditor-widthInput mt-5"
           label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
           columns="editor"
         >
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </FormItem>
         <FormItem label={t('tilePairs')} columns="editor">
-          <div className="MatchingCardsEditor-tileButtonGroup">
+          <div className="MatchingCardsEditor-tileButtonGroup flex flex-wrap">
             {tilePairs.map((pair, index) => renderTileButton(index))}
           </div>
         </FormItem>
@@ -139,9 +140,9 @@ function MatchingCardsEditor({ content, onContentChanged }) {
 
       <Divider plain>{t('preview')}</Divider>
       <div className={previewClasses}>
-        <div className="MatchingCardsEditor-previewTile MatchingCardsEditor-previewTile--empty" />
-        <div className="MatchingCardsEditor-previewTile">
-          <div className="MatchingCardsEditor-previewTileFace">
+        <div className="MatchingCardsEditor-previewTile MatchingCardsEditor-previewTile--empty [aspect-ratio:unset]" />
+        <div className="MatchingCardsEditor-previewTile aspect-[1]">
+          <div className="MatchingCardsEditor-previewTileFace relative size-full">
             <FlipCardFace
               content={
                 <MatchingCardsTileDisplay
@@ -153,8 +154,8 @@ function MatchingCardsEditor({ content, onContentChanged }) {
             />
           </div>
         </div>
-        <div className="MatchingCardsEditor-previewTile">
-          <div className="MatchingCardsEditor-previewTileFace">
+        <div className="MatchingCardsEditor-previewTile aspect-[1]">
+          <div className="MatchingCardsEditor-previewTileFace relative size-full">
             <FlipCardFace
               content={
                 <MatchingCardsTileDisplay
@@ -166,7 +167,7 @@ function MatchingCardsEditor({ content, onContentChanged }) {
             />
           </div>
         </div>
-        <div className="MatchingCardsEditor-previewTile MatchingCardsEditor-previewTile--empty" />
+        <div className="MatchingCardsEditor-previewTile MatchingCardsEditor-previewTile--empty [aspect-ratio:unset]" />
       </div>
     </div>
   );

@@ -62,10 +62,17 @@ export default function FileUploadFieldDisplay({ context, content, input, canMod
 
   const getDropzoneClasses = isDragActive =>
     classNames(
-      'FileUploadFieldDisplay-dropzone',
-      { 'is-hidden': !allowDragAndDrop },
-      { 'is-dropping': allowDragAndDrop && isDragActive && canAcceptFiles },
-      { 'is-drop-rejected': allowDragAndDrop && isDragActive && !canAcceptFiles }
+      'FileUploadFieldDisplay-dropzone relative rounded-md border bg-background-light',
+      allowDragAndDrop ? 'grid' : 'is-hidden hidden',
+      allowDragAndDrop && isDragActive ? 'border-solid' : 'border-dashed border-primary',
+      allowDragAndDrop
+        && isDragActive
+        && canAcceptFiles
+        && "is-dropping border-success [box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-success)] after:absolute after:inset-0 after:rounded-md after:bg-background-light after:opacity-60 after:content-['']",
+      allowDragAndDrop
+        && isDragActive
+        && !canAcceptFiles
+        && 'is-drop-rejected border-destructive [box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-error)]'
     );
 
   return (
@@ -106,12 +113,12 @@ export default function FileUploadFieldDisplay({ context, content, input, canMod
           )}
           <UploadList items={uploadListItems} disabled={!canModifyInput} onRemove={handleRemove} />
           {!!canModifyInput && !allowDragAndDrop && (
-            <div className="FileUploadFieldDisplay-noDragAndDropControls">
+            <div className="FileUploadFieldDisplay-noDragAndDropControls mt-2">
               <Button variant="outline" disabled={!canAcceptFiles} onClick={handleUploadButtonClick}>
                 <CloudUploadIcon aria-label="cloud-upload" />
                 {t('addFile')}
               </Button>
-              <div className="FileUploadFieldDisplay-uploadLimitInfo">
+              <div className="FileUploadFieldDisplay-uploadLimitInfo mt-[3px] text-(length:--oma-font-size-sm)">
                 {t('common:uploadLimitInfo', {
                   limit: prettyBytes(STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES),
                   maxFiles: maxCount

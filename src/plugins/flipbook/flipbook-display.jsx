@@ -20,7 +20,7 @@ export default function FlipbookDisplay({ content }) {
   } = content;
 
   return (
-    <div className="EP_Musikisum_Flipbook_Display">
+    <div className="EP_Musikisum_Flipbook_Display overflow-hidden">
       <div className={`u-horizontally-centered u-width-${width}`}>
         {pages.length || showCover ? (
           <FlipbookPageFlip
@@ -36,7 +36,7 @@ export default function FlipbookDisplay({ content }) {
             audioTimecodes={audioTimecodes}
           />
         ) : (
-          <p className="EP_Musikisum_Flipbook_Empty">{t('noPages')}</p>
+          <p className="EP_Musikisum_Flipbook_Empty px-0 py-8 text-center text-[#999]">{t('noPages')}</p>
         )}
       </div>
     </div>

@@ -83,9 +83,11 @@ function MediaAnalysisDisplay({ content }) {
     const title = (
       <div
         key={chapter.key}
-        className={classNames('MediaAnalysisDisplay-chapterSegment', {
-          'MediaAnalysisDisplay-chapterSegment--interactive': canRenderMediaPlayer
-        })}
+        className={classNames(
+          'MediaAnalysisDisplay-chapterSegment',
+          'truncate px-[5px] text-center [border-left:1px_dotted_#FFFFFF] [border-right:1px_dotted_var(--oma-border-dark)] first-of-type:[border-left:none] last-of-type:[border-right:none]',
+          canRenderMediaPlayer ? 'MediaAnalysisDisplay-chapterSegment--interactive cursor-pointer' : 'cursor-default'
+        )}
         style={{
           width: `${widthInPercentage}%`,
           backgroundColor: `${chapter.color}`,
@@ -137,22 +139,30 @@ function MediaAnalysisDisplay({ content }) {
 
   const renderChapters = () => {
     return (
-      <div className="MediaAnalysisDisplay-chapters">
-        <div className="MediaAnalysisDisplay-chapterSegments">{chapters.map(renderChapterSegment)}</div>
+      <div className="MediaAnalysisDisplay-chapters relative mt-2.5 grid">
+        <div className="MediaAnalysisDisplay-chapterSegments flex h-10 overflow-x-hidden leading-[40px]">
+          {chapters.map(renderChapterSegment)}
+        </div>
 
         {chapters.some(chapter => chapter.text) && (
           <Fragment>
-            <div className="MediaAnalysisDisplay-chapterPointersTop">{chapters.map(renderChapterPointerTop)}</div>
-            <div className="MediaAnalysisDisplay-viewedChapterInfoContainer">
-              <div className="MediaAnalysisDisplay-viewedChapterInfoContent">
+            <div className="MediaAnalysisDisplay-chapterPointersTop flex h-[18px]">
+              {chapters.map(renderChapterPointerTop)}
+            </div>
+            <div className="MediaAnalysisDisplay-viewedChapterInfoContainer flex flex-col overflow-hidden p-[5px] [border:1px_solid_var(--oma-border-light)]">
+              <div className="MediaAnalysisDisplay-viewedChapterInfoContent grid overflow-hidden">
                 {chapters.map((chapter, index) => (
                   <div
                     key={chapter.key}
-                    className={classNames('MediaAnalysisDisplay-viewedChapterInfo', {
-                      'is-visible': index === viewingChapterIndex
-                    })}
+                    className={classNames(
+                      'MediaAnalysisDisplay-viewedChapterInfo',
+                      'overflow-hidden [grid-column:1] [grid-row:1]',
+                      index === viewingChapterIndex ? 'is-visible visible' : 'invisible'
+                    )}
                   >
-                    <div className="MediaAnalysisDisplay-viewedChapterInfoTitle">{chapter.title}</div>
+                    <div className="MediaAnalysisDisplay-viewedChapterInfoTitle mb-2.5 truncate text-center font-bold">
+                      {chapter.title}
+                    </div>
                     <Markdown
                       className={classNames('MediaAnalysisDisplay-viewedChapterInfoText', {
                         'is-expanded': areTextsExpanded
@@ -163,11 +173,16 @@ function MediaAnalysisDisplay({ content }) {
                   </div>
                 ))}
               </div>
-              <a onClick={handleChaptersTextsToggleClick} className="MediaAnalysisDisplay-viewedChapterInfoExpand">
+              <a
+                onClick={handleChaptersTextsToggleClick}
+                className="MediaAnalysisDisplay-viewedChapterInfoExpand m-[auto_0_0_auto] text-(length:--oma-font-size-sm) select-none"
+              >
                 {areTextsExpanded ? t('common:less') : t('common:more')}
               </a>
             </div>
-            <div className="MediaAnalysisDisplay-chapterPointersBottom">{chapters.map(renderChapterPointerBottom)}</div>
+            <div className="MediaAnalysisDisplay-chapterPointersBottom flex h-[9px]">
+              {chapters.map(renderChapterPointerBottom)}
+            </div>
           </Fragment>
         )}
       </div>
@@ -178,7 +193,7 @@ function MediaAnalysisDisplay({ content }) {
 
   return (
     <div className="MediaAnalysisDisplay">
-      <div className={`MediaAnalysisDisplay-content u-width-${width || 100}`}>
+      <div className={`MediaAnalysisDisplay-content u-width-${width || 100} mx-auto my-0`}>
         {!!canRenderMediaPlayer && (
           <Fragment>
             <MediaPlayer

@@ -110,18 +110,18 @@ function InteractiveMediaDisplay({ content }) {
 
     return (
       <Radio value={index} key={index}>
-        <div className="InteractiveMediaDisplay-overlayChapterAnswer">
+        <div className="InteractiveMediaDisplay-overlayChapterAnswer grid auto-cols-max grid-flow-col items-center gap-control-wide">
           <Markdown tag="div" inline>
             {answer}
           </Markdown>
-          <div className="InteractiveMediaDisplay-answerMark">
+          <div className="InteractiveMediaDisplay-answerMark w-5">
             {!!isCorrectAnswerSelected && (
-              <div className="InteractiveMediaDisplay-correctAnswerMark">
+              <div className="InteractiveMediaDisplay-correctAnswerMark text-success">
                 <CheckMarkIcon aria-label="check" />
               </div>
             )}
             {!!isIncorrectAnswerSelected && (
-              <div className="InteractiveMediaDisplay-incorrectAnswerMark">
+              <div className="InteractiveMediaDisplay-incorrectAnswerMark text-destructive">
                 <XIcon aria-label="close" />
               </div>
             )}
@@ -136,14 +136,18 @@ function InteractiveMediaDisplay({ content }) {
       return null;
     }
 
-    const controlsClasses = classNames('InteractiveMediaDisplay-overlayChapterControls', {
-      'is-fullscreen': isFullscreen
-    });
+    const controlsClasses = classNames(
+      'InteractiveMediaDisplay-overlayChapterControls',
+      'grid flex-none auto-cols-max grid-flow-col items-center gap-control-wide [justify-content:end]',
+      { 'is-fullscreen m-[0_40px_40px_0]': isFullscreen }
+    );
 
     return (
-      <div className="InteractiveMediaDisplay-overlay">
-        <div className="InteractiveMediaDisplay-overlayChapterTitle">{chapters[interactingChapterIndex].title}</div>
-        <div className="InteractiveMediaDisplay-overlayChapterContent">
+      <div className="InteractiveMediaDisplay-overlay flex size-full flex-col items-stretch overflow-auto bg-background-light p-content">
+        <div className="InteractiveMediaDisplay-overlayChapterTitle flex-none text-(length:--oma-font-size-sm)">
+          {chapters[interactingChapterIndex].title}
+        </div>
+        <div className="InteractiveMediaDisplay-overlayChapterContent mx-auto my-0 flex w-[70%] flex-auto flex-col items-center justify-center p-[15px] phone:w-full">
           <Markdown>{chapters[interactingChapterIndex].text}</Markdown>
           <RadioGroup
             onChange={handleAnswerIndexChange}
@@ -213,7 +217,7 @@ function InteractiveMediaDisplay({ content }) {
 
   return (
     <div className="InteractiveMediaDisplay">
-      <div className={`InteractiveMediaDisplay-content u-width-${width || 100}`}>
+      <div className={`InteractiveMediaDisplay-content u-width-${width || 100} relative mx-auto my-0`}>
         {!!canRenderMediaPlayer && (
           <Fragment>
             <MediaPlayer

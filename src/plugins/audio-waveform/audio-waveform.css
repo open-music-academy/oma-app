@@ -1,0 +1,4 @@
+/* AudioWaveform: the rules that are not Tailwind classes (Phase 5b) */
+.AudioWaveformGeneratorDialog {
+  width: auto !important;
+}

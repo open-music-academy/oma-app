@@ -48,8 +48,11 @@ export default function MusicAccentuationEditor({ content, onContentChanged }) {
   const renderIconRadio = iconValue => {
     return (
       <Radio key={iconValue} className="MusicAccentuationEditor-iconRadio" value={iconValue}>
-        <div className="MusicAccentuationEditor-iconRadioLabel">
-          <MusicAccentuationIconRenderer className="MusicAccentuationEditor-iconRadioIcon" icon={iconValue} />
+        <div className="MusicAccentuationEditor-iconRadioLabel grid grid-flow-col place-content-start items-center gap-2.5 pl-[5px]">
+          <MusicAccentuationIconRenderer
+            className="MusicAccentuationEditor-iconRadioIcon min-w-[25px] text-[1.5em]"
+            icon={iconValue}
+          />
           {t(`icon_${iconValue}`)}
         </div>
       </Radio>
@@ -64,7 +67,11 @@ export default function MusicAccentuationEditor({ content, onContentChanged }) {
     );
 
     return (
-      <Radio key={colorSchemeValue} className="MusicAccentuationEditor-colorSchemeRadio" value={colorSchemeValue}>
+      <Radio
+        key={colorSchemeValue}
+        className="MusicAccentuationEditor-colorSchemeRadio grid grid-flow-col items-center"
+        value={colorSchemeValue}
+      >
         <div className={colorBlockClassName} />
       </Radio>
     );
@@ -101,13 +108,17 @@ export default function MusicAccentuationEditor({ content, onContentChanged }) {
           <MarkdownInput value={title} onChange={handleTitleChange} inline />
         </FormItem>
         <FormItem label={t('icon')} columns="editor">
-          <RadioGroup className="MusicAccentuationEditor-radioGroup" value={icon} onChange={handleIconChange}>
+          <RadioGroup
+            className="MusicAccentuationEditor-radioGroup grid grid-cols-[1fr_1fr] place-items-start gap-2.5 phone:grid-flow-row phone:grid-cols-[auto]"
+            value={icon}
+            onChange={handleIconChange}
+          >
             {sortedIcons.map(renderIconRadio)}
           </RadioGroup>
         </FormItem>
         <FormItem label={t('colorScheme')} columns="editor">
           <RadioGroup
-            className="MusicAccentuationEditor-radioGroup"
+            className="MusicAccentuationEditor-radioGroup grid grid-cols-[1fr_1fr] place-items-start gap-2.5 phone:grid-flow-row phone:grid-cols-[auto]"
             value={colorScheme}
             onChange={handleColorSchemeChange}
           >
