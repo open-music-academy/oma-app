@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Upload } from 'antd';
+import { FileButton } from '../../components/file-button.tsx';
 import { Collapse } from '../../components/collapse.tsx';
 import { Tabs } from '../../components/tabs.tsx';
 import { Input } from '../../components/input.tsx';
@@ -124,45 +124,18 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
       <Form labelAlign="left">
         <FormItem label={t('uploads')} columns="editor">
           <div className="EP_Musikisum_EmbeddedHtml_Editor-uploadRow">
-            <Upload
-              accept=".html,.htm"
-              showUploadList={false}
-              beforeUpload={file => {
-                handleHtmlUpload(file);
-                return false;
-              }}
-            >
-              <Button variant="outline">
-                <UploadTrayIcon aria-label="upload" />
-                HTML
-              </Button>
-            </Upload>
-            <Upload
-              accept=".css"
-              showUploadList={false}
-              beforeUpload={file => {
-                handleCssUpload(file);
-                return false;
-              }}
-            >
-              <Button variant="outline">
-                <UploadTrayIcon aria-label="upload" />
-                CSS
-              </Button>
-            </Upload>
-            <Upload
-              accept=".js"
-              showUploadList={false}
-              beforeUpload={file => {
-                handleJsUpload(file);
-                return false;
-              }}
-            >
-              <Button variant="outline">
-                <UploadTrayIcon aria-label="upload" />
-                JS
-              </Button>
-            </Upload>
+            <FileButton accept=".html,.htm" onFiles={files => handleHtmlUpload(files[0])}>
+              <UploadTrayIcon aria-label="upload" />
+              HTML
+            </FileButton>
+            <FileButton accept=".css" onFiles={files => handleCssUpload(files[0])}>
+              <UploadTrayIcon aria-label="upload" />
+              CSS
+            </FileButton>
+            <FileButton accept=".js" onFiles={files => handleJsUpload(files[0])}>
+              <UploadTrayIcon aria-label="upload" />
+              JS
+            </FileButton>
             {hasContent ? (
               <CircleCheckIcon aria-label="check-circle" className="EP_Musikisum_EmbeddedHtml_Editor-check" />
             ) : null}

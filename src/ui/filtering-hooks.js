@@ -89,12 +89,9 @@ export function useFiltering(initialQuery, filteringConfiguration) {
     [filtering]
   );
 
-  const getRangePickerFilterValues = useCallback(
+  const getDateRangeFilterValues = useCallback(
     ([filterName1, filterName2]) => {
-      return [
-        filtering.values[filterName1] ? dayjs(filtering.values[filterName1]) : null,
-        filtering.values[filterName2] ? dayjs(filtering.values[filterName2]) : null
-      ];
+      return [filtering.values[filterName1] ?? null, filtering.values[filterName2] ?? null];
     },
     [filtering]
   );
@@ -113,8 +110,8 @@ export function useFiltering(initialQuery, filteringConfiguration) {
       setFiltering(oldFiltering =>
         createFiltering(filteringConfiguration, {
           ...oldFiltering.values,
-          [filterName1]: value?.[0]?.startOf('date').toDate() ?? null,
-          [filterName2]: value?.[1]?.endOf('date').toDate() ?? null
+          [filterName1]: value?.[0] ? dayjs(value[0]).startOf('date').toDate() : null,
+          [filterName2]: value?.[1] ? dayjs(value[1]).endOf('date').toDate() : null
         })
       );
     },
@@ -137,7 +134,7 @@ export function useFiltering(initialQuery, filteringConfiguration) {
     filtering,
     getTextFilterValue,
     getDateFilterValuesAsMilliseconds,
-    getRangePickerFilterValues,
+    getDateRangeFilterValues,
     handleTextFilterChange,
     handleDateRangeFilterChange,
     filterItems

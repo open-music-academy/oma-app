@@ -1,5 +1,5 @@
 import { Checkbox } from '../../components/checkbox.tsx';
-import { ColorInput } from '../../components/color-input.tsx';
+import ColorPicker from '../../components/color-picker.jsx';
 import PropTypes from 'prop-types';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
@@ -79,7 +79,13 @@ function MeiStudioVoiceTools({
       </div>
       <div className={`${classNamePrefix}-row ${classNamePrefix}-row--inline`}>
         <span>{t('highlightColor')}</span>
-        <ColorInput value={highlightColor} aria-label={t('highlightColor')} onChange={onHighlightColorChange} />
+        <ColorPicker
+          inline
+          allowCustomColor
+          color={highlightColor}
+          aria-label={t('highlightColor')}
+          onChange={onHighlightColorChange}
+        />
       </div>
     </Fragment>
   );

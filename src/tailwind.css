@@ -23,9 +23,10 @@
 @source './components/card.tsx';
 @source './components/checkbox.tsx';
 @source './components/collapse.tsx';
-@source './components/color-input.tsx';
+@source './components/color-picker.jsx';
 @source './components/confirm.tsx';
 @source './components/data-table.tsx';
+@source './components/date-range-field.tsx';
 @source './components/descriptions.tsx';
 @source './components/divider.tsx';
 @source './components/drawer.tsx';
@@ -63,6 +64,7 @@
 @source './components/tooltip.tsx';
 @source './components/typography.tsx';
 @source './components/ui';
+@source './components/upload-list.tsx';
 @source './components/user-steps-form.jsx';
 @source './plugins/charts/chart-mode-editor.jsx';
 @source './plugins/charts/charts-display.jsx';
@@ -72,6 +74,7 @@
 @source './plugins/gap-genius/gap-genius-editor.jsx';
 @source './plugins/interactive-media/interactive-media-display.jsx';
 @source './plugins/interactive-media/interactive-media-editor.jsx';
+@source './plugins/list/list-editor.jsx';
 @source './plugins/markdown/markdown-editor.jsx';
 @source './plugins/matching-cards/matching-cards-display.jsx';
 @source './plugins/mei-studio/mei-studio-voice-tools.jsx';

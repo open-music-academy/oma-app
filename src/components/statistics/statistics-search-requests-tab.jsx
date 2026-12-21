@@ -10,7 +10,7 @@ import SortingSelector from '../sorting-selector.jsx';
 import { objectsToCsv } from '../../utils/csv-utils.js';
 import HttpClient from '../../api-clients/http-client.ts';
 import { SORTING_DIRECTION } from '../../domain/constants.js';
-import { DatePicker } from 'antd';
+import { DateRangeField } from '../date-range-field.tsx';
 import { DataTable } from '../data-table.tsx';
 import { Tag } from '../tag.tsx';
 import { Tooltip } from '../tooltip.tsx';
@@ -28,8 +28,6 @@ import {
   useFiltering,
   useFilteringConfiguration
 } from '../../ui/filtering-hooks.js';
-
-const { RangePicker } = DatePicker;
 
 const textFilter = createTextFilter(
   'text',
@@ -87,7 +85,7 @@ const sortingParams = {
 function StatisticsSearchRequestsTab() {
   const formatNumber = useNumberFormat();
   const httpClient = useService(HttpClient);
-  const { dateFormat, formatDate } = useDateFormat();
+  const { formatDate } = useDateFormat();
   const { t } = useTranslation('statisticsSearchRequestsTab');
   const statisticsApiClient = useSessionAwareApiClient(StatisticsApiClient);
   const [isFetchingItems, setIsFetchingItems] = useDebouncedFetchingState(true);
@@ -105,7 +103,7 @@ function StatisticsSearchRequestsTab() {
   const {
     filtering,
     getTextFilterValue,
-    getRangePickerFilterValues,
+    getDateRangeFilterValues,
     handleTextFilterChange,
     handleDateRangeFilterChange,
     filterItems
@@ -192,8 +190,8 @@ function StatisticsSearchRequestsTab() {
     URL.revokeObjectURL(url);
   };
 
-  const determineDisabledDate = dayjsValue => {
-    return dayjsValue.isAfter(new Date());
+  const determineDisabledDate = date => {
+    return date > new Date();
   };
 
   const renderColumnTitleWithCountSubtitle = ({ title, count = 0 }) => {
@@ -268,15 +266,13 @@ function StatisticsSearchRequestsTab() {
           className="StatisticsSearchRequestsTab-textFilter"
           onChange={event => handleTextFilterChange('text', event.target.value)}
         />
-        <RangePicker
+        <DateRangeField
           allowClear
-          allowEmpty
-          format={dateFormat}
           disabled={isFetchingItems}
           disabledDate={determineDisabledDate}
           className="StatisticsSearchRequestsTab-registeredDateFilter"
           placeholder={[t('common:fromDate'), t('common:untilDate')]}
-          value={getRangePickerFilterValues(['registeredFrom', 'registeredUntil'])}
+          value={getDateRangeFilterValues(['registeredFrom', 'registeredUntil'])}
           onChange={newValues => handleDateRangeFilterChange(['registeredFrom', 'registeredUntil'], newValues)}
         />
         <div className="StatisticsSearchRequestsTab-sortingSelector">

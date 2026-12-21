@@ -31,7 +31,7 @@ import MediaLibraryApiClient from '../../api-clients/media-library-api-client.js
 import { roomMediaContextShape, roomShape } from '../../ui/default-prop-types.js';
 import AudioWaveformCanvas from '../../plugins/audio-waveform/audio-waveform-canvas.jsx';
 import { HORIZONTAL_ALIGNMENT, SOURCE_TYPE, VERTICAL_ALIGNMENT } from '../../domain/constants.js';
-import { Upload } from 'antd';
+import { FileButton } from '../file-button.tsx';
 import { Form, FormItem, submitForm } from '../form.tsx';
 import { Slider } from '../slider.tsx';
 import { Tabs } from '../tabs.tsx';
@@ -114,7 +114,7 @@ function Tests({ initialState }) {
   const [mediaLibraryLanguages, setMediaLibraryLanguages] = useState([]);
   const [mediaLibraryLicenses, setMediaLibraryLicenses] = useState([]);
   const [mediaLibraryTags, setMediaLibraryTags] = useState([]);
-  const [mediaLibraryFileList, setMediaLibraryFileList] = useState([]);
+  const [mediaLibraryFile, setMediaLibraryFile] = useState(null);
   const handleMediaLibraryTagSuggestionsNeeded = searchText => {
     return mediaLibraryApiClient.getMediaLibraryTagSuggestions(searchText).catch(error => {
       console.error(error);
@@ -123,7 +123,7 @@ function Tests({ initialState }) {
   };
   const handleMediaLibraryUploadClick = async () => {
     const newItem = await mediaLibraryApiClient.createMediaLibraryItem({
-      file: mediaLibraryFileList[0].originFileObj,
+      file: mediaLibraryFile,
       shortDescription: mediaLibraryShortDescription,
       languages: mediaLibraryLanguages,
       licenses: mediaLibraryLicenses,
@@ -487,17 +487,13 @@ function Tests({ initialState }) {
                       onSuggestionsNeeded={handleMediaLibraryTagSuggestionsNeeded}
                     />
                     <div>File:</div>
-                    <Upload
-                      maxCount={1}
-                      multiple={false}
-                      fileList={mediaLibraryFileList}
-                      onChange={({ fileList }) => setMediaLibraryFileList(fileList)}
-                    >
-                      <Button variant="outline">
+                    <div>
+                      <FileButton onFiles={files => setMediaLibraryFile(files[0])}>
                         <UploadTrayIcon aria-label="upload" />
                         Select file
-                      </Button>
-                    </Upload>
+                      </FileButton>
+                      {!!mediaLibraryFile && <span> {mediaLibraryFile.name}</span>}
+                    </div>
                     <div>&nbsp;</div>
                     <Button onClick={handleMediaLibraryUploadClick}>Upload</Button>
                   </div>

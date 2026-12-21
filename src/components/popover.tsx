@@ -15,6 +15,8 @@ type PopoverProps = {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   disabled?: boolean;
+  // Classes for the floating panel, for example to let it grow wider than its default maximum
+  contentClassName?: string;
   // One element that renders a DOM element and passes on its ref and event handlers
   children: ReactElement;
 };
@@ -32,6 +34,7 @@ export function Popover({
   open,
   onOpenChange,
   disabled = false,
+  contentClassName,
   children,
   ...triggerProps
 }: PopoverProps) {
@@ -65,7 +68,7 @@ export function Popover({
       <PopoverTrigger asChild {...triggerProps} {...hoverProps}>
         {children}
       </PopoverTrigger>
-      <PopoverContent side={side} align={align} data-slot-content {...hoverProps}>
+      <PopoverContent side={side} align={align} className={contentClassName} data-slot-content {...hoverProps}>
         {!!title && (
           <PopoverHeader>
             <PopoverTitle data-slot-content>{title}</PopoverTitle>
