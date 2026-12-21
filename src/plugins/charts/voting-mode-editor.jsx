@@ -4,7 +4,7 @@ import { UploadTrayIcon, SpinIcon } from '../../components/icons/icons.tsx';
 import uniqueId from '../../utils/unique-id.js';
 import { useService } from '../../components/container-context.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
-import { Upload } from 'antd';
+import { FileButton } from '../../components/file-button.tsx';
 import { InputNumber } from '../../components/input-number.tsx';
 import { Radio } from '../../components/radio.tsx';
 import { Alert } from '../../components/alert.tsx';
@@ -129,12 +129,10 @@ export default function VotingModeEditor({ content = null, context = null, onCon
       </FormItem>
       <FormItem label={t('dataFile')} columns="editor">
         <div className="inline-flex flex-col gap-2" style={{ width: '100%' }}>
-          <Upload accept=".xlsx,.xls,.ods,.csv,.txt" showUploadList={false} beforeUpload={handleFileUpload}>
-            <Button variant="outline">
-              <UploadTrayIcon aria-label="upload" />
-              {t('chooseFile')}
-            </Button>
-          </Upload>
+          <FileButton accept=".xlsx,.xls,.ods,.csv,.txt" onFiles={files => handleFileUpload(files[0])}>
+            <UploadTrayIcon aria-label="upload" />
+            {t('chooseFile')}
+          </FileButton>
           {!!uploadResult
             && (uploadResult.error ? (
               <Alert type="error" showIcon message={t(uploadResult.error)} />

@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import Papa from 'papaparse';
 import jschardet from 'jschardet';
 import CSVLabel from './csv-label.jsx';
@@ -9,7 +10,7 @@ import cloneDeep from '../../utils/clone-deep.js';
 import UrlInput from '../../components/url-input.jsx';
 import React, { useRef, useId, useEffect, useState } from 'react';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
-import { Upload } from 'antd';
+import * as reactDropzoneNs from 'react-dropzone';
 import { Radio } from '../../components/radio.tsx';
 import { Input } from '../../components/input.tsx';
 import { Switch } from '../../components/switch.tsx';
@@ -21,8 +22,8 @@ import { swapItemsAt, removeItemAt, moveItem } from '../../utils/array-utils.js'
 import { CloudUploadIcon, TrashIcon, DownloadIcon, PlusIcon } from '../../components/icons/icons.tsx';
 import { Form, FormItem } from '../../components/form.tsx';
 
-const { Dragger } = Upload;
 const logger = new Logger(import.meta.url);
+const useDropzone = reactDropzoneNs.default?.useDropzone || reactDropzoneNs.useDropzone;
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
 
@@ -151,8 +152,9 @@ export default function ListEditor({ content, onContentChanged }) {
     onContentChanged({ ...newContent, csvData: cleaned });
   };
 
-  // customRequest also provides onError
-  const customRequest = ({ file, onSuccess }) => {
+  // Parses the CSV file with the detected encoding; additionalContent (the list name of a dropped file) is stored
+  // in the same change
+  const parseCsvFile = (file, additionalContent, onSuccess) => {
     Papa.parse(file, {
       encoding: encodingRef.current,
       complete: result => {
@@ -164,7 +166,7 @@ export default function ListEditor({ content, onContentChanged }) {
         const csvDataLabels = displayData.shift();
         displayData.sort((a, b) => a[0].localeCompare(b[0]));
         displayData.splice(0, 0, csvDataLabels);
-        updateContent({ csvData: displayData });
+        updateContent({ ...additionalContent, csvData: displayData });
         onSuccess();
       },
       error: error => {
@@ -174,57 +176,60 @@ export default function ListEditor({ content, onContentChanged }) {
     });
   };
 
-  const props = {
-    name: 'file',
-    maxCount: 1,
-    // Detect encoding of csv file. Prevents upload if no encoding is identified. If identified, pass encoding to papaparse in customRequest.
-    beforeUpload: file => {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = event => {
-          try {
-            const arrayBuffer = event.target.result;
+  // Detect encoding of csv file. Prevents the import if no encoding is identified. If identified, pass encoding to
+  // papaparse in parseCsvFile.
+  const detectCsvEncoding = file => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = event => {
+        try {
+          const arrayBuffer = event.target.result;
 
-            // ArrayBuffer manuell in eine Binärzeichenkette konvertieren
-            let binaryString = '';
-            const bytes = new Uint8Array(arrayBuffer);
-            for (let i = 0; i < bytes.length; i += 1) {
-              binaryString += String.fromCharCode(bytes[i]);
-            }
-
-            // Erkennung der Kodierung mit jschardet
-            const encoding = jschardet.detect(binaryString)?.encoding;
-            if (!encoding) {
-              reject(new Error('No encoding detected'));
-              return;
-            }
-            encodingRef.current = encoding;
-            resolve();
-          } catch (error) {
-            logger.error('Fehler bei der Kodierungserkennung:', error);
-            reject(error);
+          // ArrayBuffer manuell in eine Binärzeichenkette konvertieren
+          let binaryString = '';
+          const bytes = new Uint8Array(arrayBuffer);
+          for (let i = 0; i < bytes.length; i += 1) {
+            binaryString += String.fromCharCode(bytes[i]);
           }
-        };
 
-        reader.readAsArrayBuffer(file);
-      });
-    },
-    customRequest,
-    onChange(info) {
-      const { status } = info.file;
-      if (status === 'done') {
-        logger.info(`${info.file.name} file uploaded successfully.`);
-      } else if (status === 'error') {
-        logger.error(`${info.file.name} file upload failed.`);
-      }
-    },
-    onDrop(e) {
-      const filename = e.dataTransfer.files[0].name;
-      const extensionIndex = filename.lastIndexOf('.');
-      const filenameWithoutExtension = filename.substring(0, extensionIndex);
-      updateContent({ listName: filenameWithoutExtension });
+          // Erkennung der Kodierung mit jschardet
+          const encoding = jschardet.detect(binaryString)?.encoding;
+          if (!encoding) {
+            reject(new Error('No encoding detected'));
+            return;
+          }
+          encodingRef.current = encoding;
+          resolve();
+        } catch (error) {
+          logger.error('Fehler bei der Kodierungserkennung:', error);
+          reject(error);
+        }
+      };
+
+      reader.readAsArrayBuffer(file);
+    });
+  };
+
+  // A dropped file (not a chosen one) also names the list, as with antd's Dragger before (Phase 5, step 13)
+  const handleCsvFile = async (file, isDropped) => {
+    const extensionIndex = file.name.lastIndexOf('.');
+    const additionalContent = isDropped ? { listName: file.name.substring(0, extensionIndex) } : {};
+    try {
+      await detectCsvEncoding(file);
+      parseCsvFile(file, additionalContent, () => logger.info(`${file.name} file uploaded successfully.`));
+    } catch {
+      logger.error(`${file.name} file upload failed.`);
     }
   };
+
+  const csvDropzone = useDropzone({
+    multiple: false,
+    onDrop: (acceptedFiles, _rejectedFiles, event) => {
+      if (acceptedFiles[0]) {
+        handleCsvFile(acceptedFiles[0], event?.type === 'drop');
+      }
+    }
+  });
 
   function getNextTrackNumber(headerRow) {
     const trackTitleHeaders = headerRow.filter(h => h.startsWith('track-title-'));
@@ -654,15 +659,23 @@ export default function ListEditor({ content, onContentChanged }) {
 
   const renderDragger = () => (
     <FormItem label={t('csvImport')} columns="editor">
-      <Dragger {...props}>
-        <p className="ant-upload-drag-icon">
+      <div
+        {...csvDropzone.getRootProps({
+          className: cn(
+            'cursor-pointer rounded-lg border border-dashed border-border bg-black/2 p-4 text-center transition-colors hover:border-primary-hover focus-visible:border-primary focus-visible:outline-none',
+            csvDropzone.isDragActive && 'border-primary-hover'
+          )
+        })}
+      >
+        <input {...csvDropzone.getInputProps()} />
+        <p className="mb-4 text-5xl leading-none text-primary">
           <CloudUploadIcon aria-label="cloud-upload" />
         </p>
-        <p className="ant-upload-text">{t('uploadCsvFile')}</p>
+        <p className="mb-1 text-base">{t('uploadCsvFile')}</p>
         <div style={{ display: 'flex', justifyContent: 'center' }}>
           <p className="EmptyState-buttonSubtext List-buttonSubtext">{t('dragAndDropOrClick')}</p>
         </div>
-      </Dragger>
+      </div>
     </FormItem>
   );
 

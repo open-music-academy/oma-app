@@ -5,13 +5,12 @@ import Info from '../../components/info.jsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import { CHART_TYPE, AXIS_CHART_TYPES, BEHAVIOR, COLOR_PALETTE } from './charts-info.jsx';
-import { Upload } from 'antd';
+import { FileButton } from '../../components/file-button.tsx';
 import { Input } from '../../components/input.tsx';
 import { InputNumber } from '../../components/input-number.tsx';
 import { Radio } from '../../components/radio.tsx';
 import { Select } from '../../components/select.tsx';
 import { Alert } from '../../components/alert.tsx';
-import { Button } from '../../components/ui/button.tsx';
 import { parseChartWorkbook, parseChartText, readFile, getDataRange, MAX_UPLOAD_BYTES } from './charts-utils.js';
 import { FormItem } from '../../components/form.tsx';
 
@@ -112,12 +111,10 @@ export default function ChartModeEditor({ content = null, onContentChanged = nul
       </FormItem>
       <FormItem label={<Info tooltip={dataFileTooltip}>{t('dataFile')}</Info>} columns="editor">
         <div className="inline-flex flex-col gap-2" style={{ width: '100%' }}>
-          <Upload accept=".xlsx,.xls,.ods,.csv,.txt" showUploadList={false} beforeUpload={handleFileUpload}>
-            <Button variant="outline">
-              <UploadTrayIcon aria-label="upload" />
-              {t('chooseFile')}
-            </Button>
-          </Upload>
+          <FileButton accept=".xlsx,.xls,.ods,.csv,.txt" onFiles={files => handleFileUpload(files[0])}>
+            <UploadTrayIcon aria-label="upload" />
+            {t('chooseFile')}
+          </FileButton>
           {!!uploadResult && (
             <div className="inline-flex flex-col gap-2" style={{ width: '100%' }}>
               {uploadResult.error ? (

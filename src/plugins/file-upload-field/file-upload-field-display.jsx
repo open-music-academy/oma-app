@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import prettyBytes from 'pretty-bytes';
-import { Upload } from 'antd';
+import { UploadList } from '../../components/upload-list.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import reactDropzoneNs from 'react-dropzone';
 import { useTranslation } from 'react-i18next';
@@ -19,8 +19,6 @@ import { Form, FormItem } from '../../components/form.tsx';
 
 const ReactDropzone = reactDropzoneNs.default || reactDropzoneNs;
 
-const isImageUrl = file => getResourceType(file.name) === RESOURCE_TYPE.image;
-
 export default function FileUploadFieldDisplay({ context, content, input, canModifyInput, onInputChanged }) {
   const dropzoneRef = useRef();
   const clientConfig = useService(ClientConfig);
@@ -33,21 +31,19 @@ export default function FileUploadFieldDisplay({ context, content, input, canMod
   const maximumAddableFiles = Math.max(0, maxCount - files.length);
   const canAcceptFiles = !isPreview && canModifyInput && maximumAddableFiles > 0;
 
-  const fileList = useMemo(
+  const uploadListItems = useMemo(
     () =>
       files.map(file => ({
-        uid: file.key,
+        key: file.key,
         name: file.name,
-        status: 'done',
-        url: getAccessibleUrl({ url: file.url, cdnRootUrl: clientConfig.cdnRootUrl })
+        url: getAccessibleUrl({ url: file.url, cdnRootUrl: clientConfig.cdnRootUrl }),
+        isImage: getResourceType(file.name) === RESOURCE_TYPE.image
       })),
     [files, clientConfig]
   );
 
-  const handleChange = ({ file }) => {
-    if (file.status === 'removed') {
-      onInputChanged(data, { removeFiles: [file.uid] });
-    }
+  const handleRemove = fileKey => {
+    onInputChanged(data, { removeFiles: [fileKey] });
   };
 
   const handleFileDrop = newFiles => {
@@ -108,15 +104,7 @@ export default function FileUploadFieldDisplay({ context, content, input, canMod
               )}
             </ReactDropzone>
           )}
-          <Upload
-            multiple
-            listType="picture"
-            maxCount={maxCount}
-            fileList={fileList}
-            onChange={handleChange}
-            isImageUrl={isImageUrl}
-            disabled={!canModifyInput}
-          />
+          <UploadList items={uploadListItems} disabled={!canModifyInput} onRemove={handleRemove} />
           {!!canModifyInput && !allowDragAndDrop && (
             <div className="FileUploadFieldDisplay-noDragAndDropControls">
               <Button variant="outline" disabled={!canAcceptFiles} onClick={handleUploadButtonClick}>
