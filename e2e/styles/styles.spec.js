@@ -191,6 +191,15 @@ async function readView(page, options) {
   return { base, states };
 }
 
+// LESS's autoprefixer added the properties of the old flexbox (-webkit-box-align and so on) next to the new ones; they
+// only take effect with display: -webkit-box (line clamping), so elsewhere they are not compared.
+const OLD_FLEXBOX_PROPERTY = /^-webkit-box-/;
+const OLD_FLEXBOX_DISPLAY = /^-webkit-(inline-)?box$/;
+
+function isCompared(property, ...displays) {
+  return !OLD_FLEXBOX_PROPERTY.test(property) || displays.some(display => OLD_FLEXBOX_DISPLAY.test(display ?? ''));
+}
+
 function baseValuesOf(view, key) {
   const element = view.base.elements[key];
   return element ? { ...view.base.common, ...element.values } : null;
@@ -214,7 +223,10 @@ function compareBase(expected, actual, hintOf) {
     const actualValues = baseValuesOf(actual, key);
     if (expectedValues && actualValues) {
       for (const property of new Set([...Object.keys(expectedValues), ...Object.keys(actualValues)])) {
-        if (expectedValues[property] !== actualValues[property]) {
+        if (
+          expectedValues[property] !== actualValues[property]
+          && isCompared(property, expectedValues.display, actualValues.display)
+        ) {
           differences.push(
             `[base] ${key} (${hintOf(key)}) ${property}: ${expectedValues[property]} → ${actualValues[property]}`
           );
@@ -246,7 +258,8 @@ function compareState(expected, actual, state, differingBase, hintOf) {
       for (const property of [...properties].filter(name => !differingBase.has(`${key} ${name}`))) {
         const expectedValue = stateValueOf(expected, state, key, property);
         const actualValue = stateValueOf(actual, state, key, property);
-        if (expectedValue !== actualValue) {
+        const displays = [stateValueOf(expected, state, key, 'display'), stateValueOf(actual, state, key, 'display')];
+        if (expectedValue !== actualValue && isCompared(property, ...displays)) {
           differences.push(`[${state}] ${key} (${hintOf(key)}) ${property}: ${expectedValue} → ${actualValue}`);
         }
       }
