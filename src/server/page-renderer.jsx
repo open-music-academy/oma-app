@@ -12,12 +12,9 @@ import requestUtils from '../utils/request-utils.js';
 import PageResolver from '../domain/page-resolver.js';
 import ServerConfig from '../bootstrap/server-config.js';
 import ClientConfig from '../bootstrap/client-config.js';
-import ThemeManager from '../resources/theme-manager.js';
 import LicenseManager from '../resources/license-manager.js';
 import ResourceManager from '../resources/resource-manager.js';
-import pageRendererUtils from '../utils/page-renderer-utils.js';
 import HtmlDocument from '../components/html-document.jsx';
-import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
 
 // The build writes the client entry and the styles with hashed file names into dist/client/: one script, the
@@ -39,7 +36,6 @@ class PageRenderer {
     ClientConfig,
     ClientDataMappingService,
     ResourceManager,
-    ThemeManager,
     LicenseManager,
     PageResolver
   ];
@@ -50,7 +46,6 @@ class PageRenderer {
     clientConfig,
     clientDataMappingService,
     resourceManager,
-    themeManager,
     licenseManager,
     pageResolver
   ) {
@@ -59,24 +54,14 @@ class PageRenderer {
     this.clientConfig = clientConfig;
     this.clientDataMappingService = clientDataMappingService;
     this.resourceManager = resourceManager;
-    this.themeManager = themeManager;
     this.licenseManager = licenseManager;
     this.pageResolver = pageResolver;
   }
 
   renderHtml({ uiLanguage, title, styles, scripts, ContentRoot, contentProps, additionalHeadHtml }) {
-    const cache = createCache();
+    const content = ReactDOMServer.renderToString(<ContentRoot {...contentProps} />);
 
-    const content = ReactDOMServer.renderToString(
-      <StyleProvider cache={cache}>
-        <ContentRoot {...contentProps} />
-      </StyleProvider>
-    );
-
-    const themeText = extractStyle(cache);
-    const themeStylesData = pageRendererUtils.parseThemeText(themeText);
-
-    const pageProps = { uiLanguage, title, content, styles, themeStylesData, scripts, additionalHeadHtml };
+    const pageProps = { uiLanguage, title, content, styles, scripts, additionalHeadHtml };
     const page = ReactDOMServer.renderToStaticMarkup(<HtmlDocument {...pageProps} />);
 
     return `<!DOCTYPE html>${EOL}${page}${EOL}`;
@@ -106,7 +91,6 @@ class PageRenderer {
     const user = this.clientDataMappingService.mapWebsiteUser(req.user);
     const notificationsCount = req.notificationsCount;
     const resources = this.resourceManager.getResources();
-    const theme = this.themeManager.getTheme();
     const licenses = this.licenseManager.getLicenses();
 
     const PageComponent = this.pageResolver.getCachedPageComponent(pageName);
@@ -117,7 +101,6 @@ class PageRenderer {
       notificationsCount,
       container,
       initialState: cloneDeep(initialState),
-      theme: cloneDeep(theme),
       uiLanguage,
       pageName,
       settings: cloneDeep(settings),
@@ -134,7 +117,6 @@ class PageRenderer {
       `window.__resources__=${htmlescape(resources)};`,
       `window.__initalState__=${htmlescape(initialState)};`,
       `window.__clientconfig__=${htmlescape(clientConfig)};`,
-      `window.__theme__=${htmlescape(theme)};`,
       `window.__licenses__=${htmlescape(licenses)};`
     ].join('');
 

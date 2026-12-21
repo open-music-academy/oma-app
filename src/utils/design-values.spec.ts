@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { appPaths } from './app-paths.js';
-import { parseDesignValues, toLessDeclarations, toLessGlobalVars } from './design-values.ts';
+import path from 'node:path';
+import { parseDesignValues, toLessGlobalVars } from './design-values.ts';
 
 describe('design-values', () => {
   describe('parseDesignValues', () => {
@@ -17,8 +17,8 @@ describe('design-values', () => {
       );
     });
 
-    it('finds the values the LESS variables and the antd theme need in theme.css', () => {
-      const values = parseDesignValues(readFileSync(appPaths.themeFile, 'utf8'));
+    it('finds the values the LESS variables need in theme.css', () => {
+      const values = parseDesignValues(readFileSync(path.resolve('src/styles/theme.css'), 'utf8'));
       expect(values).toMatchObject({ 'primary': '#6D8BB1', 'radius': '8px', 'control-height': '32px' });
     });
   });
@@ -26,14 +26,6 @@ describe('design-values', () => {
   describe('toLessGlobalVars', () => {
     it('prefixes the names', () => {
       expect(toLessGlobalVars({ primary: '#6D8BB1' })).toEqual({ 'oma-primary': '#6D8BB1' });
-    });
-  });
-
-  describe('toLessDeclarations', () => {
-    it('writes one declaration per line', () => {
-      expect(toLessDeclarations({ primary: '#6D8BB1', radius: '8px' })).toBe(
-        '@oma-primary: #6D8BB1;\n@oma-radius: 8px;\n'
-      );
     });
   });
 });

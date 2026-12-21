@@ -37,7 +37,7 @@ The `package.json` scripts call the tasks in `dev-tools/tasks.js` (`node dev-too
 - `pnpm typecheck` - Run the TypeScript compiler over the `.ts` and `.tsx` files (no output files, under a second)
 - `pnpm services:up` / `pnpm services:down` - MongoDB, MinIO and Maildev in Docker
 - `pnpm ui:add <component…>` - Add shadcn/ui components to `src/components/ui/` with the pinned CLI and `components.json` (see `dev-tools/shadcn.js`); then add the packages it names with pnpm. Existing (adapted) components are kept unless `--overwrite` is given
-- `/ui-sample` (development only) - Ant Design's and shadcn/ui's components side by side (Phase 5)
+- `/ui-sample` (development only) - shadcn/ui's components in the application's look (Phase 5)
 
 ### Build
 - `pnpm build` - Build `dist/`: client bundle and CSS in `dist/client/`, translations in `dist/resources.json`, the server compiled file by file into `dist/server/`; no pre-compression
@@ -60,7 +60,7 @@ Specs that use the database need the `mongo-test` container: `pnpm mongo:test:up
 
 **Bootstrap Layer** (`src/bootstrap/`)
 - `server-bootstrapper.js` - Creates and configures the DI container, registers all services, stores, managers
-- `client-bootstrapper.js` - Hydrates React app on client, sets up client-side DI container with managers (resources, theme, licenses, plugins), preloads modules and page components
+- `client-bootstrapper.js` - Hydrates React app on client, sets up client-side DI container with managers (resources, licenses, plugins), preloads the page component
 - `server-config.js` - Validates and manages server configuration using a Zod schema
 - `client-config.js` - Manages client-side configuration subset
 
@@ -124,7 +124,7 @@ Specs that use the database need the `mongo-test` container: `pnpm mongo:test:up
    - Dependencies declared via static `dependencies` property on class
    - Complex instances (Database, Cdn, etc.) manually instantiated in in `server-bootstrapper.js` (server-side) or `client-bootstrapper.js` (client-side) and registered via `container.registerInstance()`
    - Detects circular dependencies automatically
-3. **Client Hydration**: Server renders initial HTML with data in `window.__*__` globals (user, settings, resources, theme, etc.), then `client-bootstrapper.js` hydrates React app using `ReactDOMClient.hydrateRoot()`
+3. **Client Hydration**: Server renders initial HTML with data in `window.__*__` globals (user, settings, resources, licenses, etc.), then `client-bootstrapper.js` hydrates React app using `ReactDOMClient.hydrateRoot()`
 4. **Migrations**: Database migrations in `migrations/` directory, managed by umzug
 5. **Resources**: i18n translations in YAML files (`src/**/*.yml`), merged by the build into `dist/resources.json`, which the server reads at startup
    - Translations use namespaced structure (namespace as top-level key)
@@ -193,18 +193,18 @@ Required services (Docker containers):
 ### Key Technical Details
 
 - **Node.js version**: 26 (`.node-version`). The server runs with `--no-experimental-global-navigator` (see `dev-tools/node-process.js`). The native addons `canvas`, `@napi-rs/canvas` and `gl`, which only optional dependencies wanted for running fabric, pdf.js and OpenSheetMusicDisplay in Node, are not installed (`overrides` in `pnpm-workspace.yaml`)
-- **React**: ~19.3.1 (server-side and client-side rendering). Function components take their defaults as default parameters (`defaultProps` is ignored); optional callbacks default to `noop` (`src/utils/noop.ts`), other non-primitive defaults to a module constant, so that their identity stays the same between renders. antd's static methods needed `@ant-design/v5-patch-for-react-19` (imported first in `src/main.js`); the application's own dialogs (`src/components/modal.tsx`, `confirm.tsx`) and sonner have replaced them (Phase 5), the patch goes with antd
+- **React**: ~19.3.1 (server-side and client-side rendering). Function components take their defaults as default parameters (`defaultProps` is ignored); optional callbacks default to `noop` (`src/utils/noop.ts`), other non-primitive defaults to a module constant, so that their identity stays the same between renders.
 - **Database**: MongoDB with replica set required
 - **Authentication**: Passport.js with local and SAML strategies
 - **File uploads**: Multer with S3 storage
-- **Styling**: LESS with Ant Design theming, being replaced by Tailwind CSS and shadcn/ui (Phase 5, D-058)
-  - OMA's design values (colors, font, radius, control heights) are defined once, as `--oma-*` custom properties in `src/styles/theme.css`. The LESS build and the server's antd theme get them as LESS variables `@oma-*` (`src/utils/design-values.ts`), which the `@edu-*` variables in `src/styles/global-variables.less` use
+- **Styling**: LESS and Tailwind CSS with shadcn/ui; Ant Design was removed in Phase 5 (step 14), the LESS files move to Tailwind in Phase 5b (D-058)
+  - OMA's design values (colors, font, radius, control heights) are defined once, as `--oma-*` custom properties in `src/styles/theme.css`. The LESS build gets them as LESS variables `@oma-*` (`src/utils/design-values.ts`), which the `@edu-*` variables in `src/styles/global-variables.less` use
   - CSS follows SuitCSS naming conventions
   - LESS files placed side-by-side with React components
   - Component parts nested inside parent component class in LESS
-  - shadcn/ui: components in `src/components/ui/` (style `radix-nova`, Tabler icons, `components.json`), added with `pnpm ui:add`, then adapted to Ant Design's look so that both fit together while the application is migrated (D-060; each file says what was changed in a comment, and the colors, radii and font sizes come from `src/styles/theme.css`). They import each other relatively with the extension and merge classes with `cn` (package `cn`)
+  - shadcn/ui: components in `src/components/ui/` (style `radix-nova`, Tabler icons, `components.json`), added with `pnpm ui:add`, then adapted to Ant Design's look, which the application keeps (D-060; each file says what was changed in a comment, and the colors, radii and font sizes come from `src/styles/theme.css`). They import each other relatively with the extension and merge classes with `cn` (package `cn`)
   - Icons: Tabler (`@tabler/icons-react`) and the application's own SVG icons (`src/components/icons/`), both rendered by `Icon` (`src/components/icons/icon.tsx`). The Tabler icons in use are defined once in `src/components/icons/icons.tsx` (1em, stroke 2); add new ones there. An icon that names a control (an icon-only button) gets an `aria-label`; the icons that replaced Ant Design's keep antd's names for now (for example `plus`), which the e2e tests use
-  - Tailwind's rules are all in cascade layers, so the unlayered LESS and antd styles win wherever both apply (the element rules in `src/styles/elements.less` therefore leave out elements with `data-slot`); Tailwind's global preflight is left out, and `src/styles/ui-base.css` applies it only to elements inside shadcn/ui components (`data-slot`); it stops at the children of a part marked `data-slot-content` (a panel body, a dialog body, a card title), so the application's content inside a component keeps the browser's defaults. A file that uses Tailwind classes must be named by an `@source` rule in `src/tailwind.css`
+  - Tailwind's rules are all in cascade layers, so the unlayered LESS styles win wherever both apply (the element rules in `src/styles/elements.less` therefore leave out elements with `data-slot`); Tailwind's global preflight is left out, and `src/styles/ui-base.css` applies it only to elements inside shadcn/ui components (`data-slot`); it stops at the children of a part marked `data-slot-content` (a panel body, a dialog body, a card title), so the application's content inside a component keeps the browser's defaults. A file that uses Tailwind classes must be named by an `@source` rule in `src/tailwind.css`
 - **i18n**: i18next with ICU format support (i18next-icu)
   - Translation YAML files co-located with components
   - Namespaced translation structure

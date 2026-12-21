@@ -27,8 +27,9 @@ export function FileButton({ accept, multiple = false, disabled, onFiles, childr
     }
   };
 
+  // In an inline-block wrapper, as antd's Upload had: in a flex column the button keeps its own width
   return (
-    <>
+    <span data-slot="file-button" className="inline-block">
       <input
         ref={inputRef}
         type="file"
@@ -42,6 +43,6 @@ export function FileButton({ accept, multiple = false, disabled, onFiles, childr
       <Button variant="outline" disabled={disabled} {...buttonProps} onClick={() => inputRef.current?.click()}>
         {children}
       </Button>
-    </>
+    </span>
   );
 }

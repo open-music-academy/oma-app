@@ -1,13 +1,9 @@
-// Development only (Phase 5, step 3): Ant Design's components and shadcn/ui's (style radix-nova, D-052) side by
-// side, for the user's approval of the look before components are migrated. Served at /ui-sample when NODE_ENV is
+// Development only (Phase 5, step 3): shadcn/ui's components (style radix-nova, D-052), shown beside Ant Design's
+// for the user's approval of the look before components were migrated; since antd was removed (step 14) alone. Served at /ui-sample when NODE_ENV is
 // "development" (ui-sample-controller.js); not translated.
-import React, { useState } from 'react';
+import React from 'react';
 import { IconCircleXFilled, IconInfoCircleFilled, IconPlus, IconTrash } from '@tabler/icons-react';
 import JsPageTemplate from '../page-template.jsx';
-import { Alert as AntdAlert, Badge as AntdBadge } from 'antd';
-import { Button as AntdButton, Checkbox as AntdCheckbox, Collapse, Dropdown, Form, Input } from 'antd';
-import { Modal, Popover as AntdPopover, Radio, Select as AntdSelect, Spin, Switch as AntdSwitch } from 'antd';
-import { Table as AntdTable, Tabs as AntdTabs, Tag, Tooltip as AntdTooltip } from 'antd';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion.tsx';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert.tsx';
 import {
@@ -75,35 +71,17 @@ const TABLE_COLUMNS = [
   { title: 'Last update', dataIndex: 'updated', key: 'updated' }
 ];
 
-const DROPDOWN_ITEMS = [
-  { key: 'edit', label: 'Edit' },
-  { key: 'duplicate', label: 'Duplicate' },
-  { type: 'divider' as const },
-  { key: 'delete', label: 'Delete', danger: true }
-];
-
 type ComparisonProps = {
   title: string;
-  antd: React.ReactNode;
   shadcn: React.ReactNode;
 };
 
-function Comparison({ title, antd, shadcn }: ComparisonProps) {
-  const columns = [
-    { label: 'Ant Design (today)', content: antd },
-    { label: 'shadcn/ui', content: shadcn }
-  ];
+// Since Phase 5, step 14 (antd removed) only the shadcn/ui side of the comparison is left
+function Comparison({ title, shadcn }: ComparisonProps) {
   return (
     <section className="mb-10">
       <h2>{title}</h2>
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {columns.map(column => (
-          <div key={column.label} className="rounded-lg border border-dashed border-border p-4">
-            <div className="mb-3 text-xs uppercase tracking-wide text-muted-foreground">{column.label}</div>
-            {column.content}
-          </div>
-        ))}
-      </div>
+      <div className="rounded-lg border border-dashed border-border p-4">{shadcn}</div>
     </section>
   );
 }
@@ -113,49 +91,17 @@ function Row({ children }: { children: React.ReactNode }) {
 }
 
 function UiSample() {
-  const showAntdConfirm = () => {
-    Modal.confirm({
-      title: 'Delete the document?',
-      content: 'The document and all its revisions are deleted. This cannot be undone.',
-      okText: 'Delete',
-      okButtonProps: { danger: true },
-      cancelText: 'Cancel'
-    });
-  };
-
   return (
     <PageTemplate>
       <TooltipProvider>
         <div className="UiSamplePage">
-          <h1 className="u-page-title">Ant Design and shadcn/ui</h1>
+          <h1 className="u-page-title">shadcn/ui</h1>
           <p>
-            Development only. Each section shows a component type with Ant Design, as the application looks today, and
-            with shadcn/ui (style radix-nova, adapted to Ant Design's look, D-060).
+            Development only. Each section shows a component type with shadcn/ui (style radix-nova, adapted to Ant
+            Design's look, D-060).
           </p>
           <Comparison
             title="Buttons"
-            antd={
-              <>
-                <Row>
-                  <AntdButton type="primary">Primary</AntdButton>
-                  <AntdButton>Default</AntdButton>
-                  <AntdButton type="dashed">Dashed</AntdButton>
-                  <AntdButton type="text">Text</AntdButton>
-                  <AntdButton type="link">Link</AntdButton>
-                  <AntdButton danger>Danger</AntdButton>
-                  <AntdButton disabled>Disabled</AntdButton>
-                </Row>
-                <Row>
-                  <AntdButton size="small">Small</AntdButton>
-                  <AntdButton>Middle</AntdButton>
-                  <AntdButton size="large">Large</AntdButton>
-                  <AntdButton type="primary" icon={<IconPlus size={16} />}>
-                    Create
-                  </AntdButton>
-                  <AntdButton icon={<IconTrash size={16} />} />
-                </Row>
-              </>
-            }
             shadcn={
               <>
                 <Row>
@@ -189,15 +135,6 @@ function UiSample() {
 
           <Comparison
             title="Text fields"
-            antd={
-              <div className="grid gap-3">
-                <Input placeholder="Title" />
-                <Input defaultValue="Basics of Harmony" />
-                <Input status="error" defaultValue="An invalid value" />
-                <Input disabled defaultValue="Disabled" />
-                <Input.TextArea rows={3} placeholder="Description" />
-              </div>
-            }
             shadcn={
               <div className="grid gap-3">
                 <UiInput placeholder="Title" />
@@ -211,16 +148,6 @@ function UiSample() {
 
           <Comparison
             title="Form fields with label, help and validation"
-            antd={
-              <Form layout="vertical">
-                <Form.Item label="Email" extra="We send the confirmation to this address.">
-                  <Input placeholder="name@example.com" />
-                </Form.Item>
-                <Form.Item label="Password" validateStatus="error" help="Please enter a password">
-                  <Input.Password />
-                </Form.Item>
-              </Form>
-            }
             shadcn={
               <div className="grid gap-6">
                 <Field>
@@ -239,7 +166,6 @@ function UiSample() {
 
           <Comparison
             title="Select"
-            antd={<AntdSelect className="w-60" placeholder="Choose an instrument" options={INSTRUMENTS} />}
             shadcn={
               <Select>
                 <SelectTrigger className="w-60">
@@ -258,23 +184,6 @@ function UiSample() {
 
           <Comparison
             title="Checkbox, radio buttons and switch"
-            antd={
-              <>
-                <Row>
-                  <AntdCheckbox defaultChecked>Public</AntdCheckbox>
-                  <AntdCheckbox>Archived</AntdCheckbox>
-                </Row>
-                <Row>
-                  <Radio.Group
-                    defaultValue="private"
-                    options={['private', 'public'].map(value => ({ value, label: value }))}
-                  />
-                </Row>
-                <Row>
-                  <AntdSwitch defaultChecked /> Notifications
-                </Row>
-              </>
-            }
             shadcn={
               <>
                 <Row>
@@ -303,19 +212,6 @@ function UiSample() {
 
           <Comparison
             title="Tooltip, popover and menu"
-            antd={
-              <Row>
-                <AntdTooltip title="Show version history">
-                  <AntdButton>Tooltip</AntdButton>
-                </AntdTooltip>
-                <AntdPopover title="Licenses" content="CC BY-SA 4.0 and two more">
-                  <AntdButton>Popover</AntdButton>
-                </AntdPopover>
-                <Dropdown menu={{ items: DROPDOWN_ITEMS }} trigger={['click']}>
-                  <AntdButton>Menu</AntdButton>
-                </Dropdown>
-              </Row>
-            }
             shadcn={
               <Row>
                 <Tooltip>
@@ -350,7 +246,6 @@ function UiSample() {
 
           <Comparison
             title="Dialog and confirmation"
-            antd={<AntdDialogs onConfirm={showAntdConfirm} />}
             shadcn={
               <Row>
                 <Dialog>
@@ -397,14 +292,6 @@ function UiSample() {
 
           <Comparison
             title="Tabs"
-            antd={
-              <AntdTabs
-                items={[
-                  { key: 'activities', label: 'Activities', children: 'The latest changes to your documents.' },
-                  { key: 'settings', label: 'Settings', children: 'Your profile and notifications.' }
-                ]}
-              />
-            }
             shadcn={
               <Tabs defaultValue="activities">
                 <TabsList>
@@ -419,14 +306,6 @@ function UiSample() {
 
           <Comparison
             title="Collapse and accordion"
-            antd={
-              <Collapse
-                items={[
-                  { key: 'announcement', label: 'Announcement', children: 'Shown on every page.' },
-                  { key: 'help', label: 'Help links', children: 'Shown on the dashboard.' }
-                ]}
-              />
-            }
             shadcn={
               <Accordion type="single" collapsible>
                 <AccordionItem value="announcement">
@@ -443,26 +322,6 @@ function UiSample() {
 
           <Comparison
             title="Tags, badges and alerts"
-            antd={
-              <>
-                <Row>
-                  <Tag>harmony</Tag>
-                  <Tag color="blue">rhythm</Tag>
-                  <AntdBadge count={3}>
-                    <AntdButton>Notifications</AntdButton>
-                  </AntdBadge>
-                </Row>
-                <div className="grid gap-3">
-                  <AntdAlert type="info" message="The document is part of a room." showIcon />
-                  <AntdAlert
-                    type="error"
-                    message="The file is too large."
-                    description="Files may have at most 250 MB."
-                    showIcon
-                  />
-                </div>
-              </>
-            }
             shadcn={
               <>
                 <Row>
@@ -492,7 +351,6 @@ function UiSample() {
 
           <Comparison
             title="Table"
-            antd={<AntdTable dataSource={TABLE_ROWS} columns={TABLE_COLUMNS} pagination={false} size="middle" />}
             shadcn={
               <Table>
                 <TableHeader>
@@ -517,11 +375,6 @@ function UiSample() {
 
           <Comparison
             title="Loading"
-            antd={
-              <Row>
-                <Spin />
-              </Row>
-            }
             shadcn={
               <Row>
                 <Spinner className="size-6" />
@@ -531,30 +384,6 @@ function UiSample() {
         </div>
       </TooltipProvider>
     </PageTemplate>
-  );
-}
-
-function AntdDialogs({ onConfirm }: { onConfirm: () => void }) {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <Row>
-      <AntdButton onClick={() => setIsOpen(true)}>Dialog</AntdButton>
-      <Modal
-        open={isOpen}
-        title="New document category"
-        okText="Create"
-        onOk={() => setIsOpen(false)}
-        onCancel={() => setIsOpen(false)}
-      >
-        <p>The category groups documents on its own page.</p>
-        <Form layout="vertical">
-          <Form.Item label="Name">
-            <Input />
-          </Form.Item>
-        </Form>
-      </Modal>
-      <AntdButton onClick={onConfirm}>Confirmation</AntdButton>
-    </Row>
   );
 }
 

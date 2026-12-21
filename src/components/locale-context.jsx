@@ -5,29 +5,21 @@ import relativeTime from 'dayjs/plugin/relativeTime.js';
 import localizedFormat from 'dayjs/plugin/localizedFormat.js';
 import memoizee from 'memoizee';
 import PropTypes from 'prop-types';
-import { ConfigProvider } from 'antd';
-import enUSNs from 'antd/lib/locale/en_US.js';
-import deDENs from 'antd/lib/locale/de_DE.js';
 import { I18nextProvider } from 'react-i18next';
 import { useService } from './container-context.js';
 import { NO_BREAK_SPACE } from '../utils/string-utils.js';
 import { setLongLastingCookie } from '../common/cookie.js';
 import ResourceManager from '../resources/resource-manager.js';
 import { UI_LANGUAGE_COOKIE_NAME } from '../domain/constants.js';
-import React, { useState, useMemo, useEffect, useContext } from 'react';
-import { SUPPORTED_UI_LANGUAGES, UI_LANGUAGE_EN, UI_LANGUAGE_DE, getLocale } from '../resources/ui-language.js';
+import React, { useMemo, useEffect, useContext } from 'react';
+import { SUPPORTED_UI_LANGUAGES, getLocale } from '../resources/ui-language.js';
 
 dayjs.extend(duration);
 dayjs.extend(relativeTime);
 dayjs.extend(localizedFormat);
 
-// localization for AntD DatePicker components
+// Set for antd's DatePicker (removed in Phase 5); kept as it was, since it is global (see issues.md)
 dayjs.locale('de');
-
-const antLocales = {
-  enUS: enUSNs.default || enUSNs,
-  deDE: deDENs.default || deDENs
-};
 
 const localeContext = React.createContext();
 
@@ -35,17 +27,6 @@ const ActualLocaleProvider = localeContext.Provider;
 
 function createI18n(resourceManager, uiLanguage) {
   return resourceManager.createI18n(uiLanguage);
-}
-
-function determineAntdLocale(uiLanguage) {
-  switch (uiLanguage) {
-    case UI_LANGUAGE_EN:
-      return antLocales.enUS;
-    case UI_LANGUAGE_DE:
-      return antLocales.deDE;
-    default:
-      throw new Error(`No locale data for language ${uiLanguage}!`);
-  }
 }
 
 function setUiLanguageCookie(uiLanguage) {
@@ -61,7 +42,6 @@ const createUiLanguageAndLocale = memoizee(uiLanguage => {
 export function LocaleProvider({ value, children = null }) {
   const resourceManager = useService(ResourceManager);
   const i18n = useMemo(() => createI18n(resourceManager, value), [resourceManager, value]);
-  const [antdLocale, setAntdLocale] = useState(determineAntdLocale(i18n.language));
 
   useEffect(() => {
     if (i18n && i18n.language !== value) {
@@ -75,16 +55,13 @@ export function LocaleProvider({ value, children = null }) {
         throw new Error(`Not a supported language: ${newUiLanguage}!`);
       }
       setUiLanguageCookie(newUiLanguage);
-      setAntdLocale(determineAntdLocale(newUiLanguage));
     });
     return () => i18n.off('languageChanged');
   }, [i18n]);
 
   return (
     <ActualLocaleProvider value={i18n.language}>
-      <I18nextProvider i18n={i18n}>
-        <ConfigProvider locale={antdLocale}>{children}</ConfigProvider>
-      </I18nextProvider>
+      <I18nextProvider i18n={i18n}>{children}</I18nextProvider>
     </ActualLocaleProvider>
   );
 }

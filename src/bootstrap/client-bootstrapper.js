@@ -5,11 +5,9 @@ import { Container } from '../common/di.ts';
 import ClientConfig from './client-config.js';
 import ReactDOMClient from 'react-dom/client';
 import PageResolver from '../domain/page-resolver.js';
-import ThemeManager from '../resources/theme-manager.js';
 import PluginRegistry from '../plugins/plugin-registry.js';
 import LicenseManager from '../resources/license-manager.js';
 import ResourceManager from '../resources/resource-manager.js';
-import { ensurePreResolvedModulesAreLoaded } from '../utils/pre-resolved-modules.js';
 
 const logger = new Logger(import.meta.url);
 
@@ -29,10 +27,6 @@ export async function hydrateApp() {
   resourceManager.setResources(window.__resources__);
   container.registerInstance(ResourceManager, resourceManager);
 
-  const themeManager = new ThemeManager();
-  themeManager.setTheme(window.__theme__);
-  container.registerInstance(ThemeManager, themeManager);
-
   const licenseManager = new LicenseManager();
   licenseManager.setLicenses(window.__licenses__);
   container.registerInstance(LicenseManager, licenseManager);
@@ -45,7 +39,7 @@ export async function hydrateApp() {
   container.registerInstance(PluginRegistry, pluginRegistry);
 
   logger.info('Preloading modules');
-  await Promise.all([ensurePreResolvedModulesAreLoaded(), pageResolver.ensurePageIsCached(pageName)]);
+  await pageResolver.ensurePageIsCached(pageName);
 
   const PageComponent = pageResolver.getCachedPageComponent(pageName);
 
@@ -64,7 +58,6 @@ export async function hydrateApp() {
     pageName,
     container,
     initialState,
-    theme: window.__theme__,
     PageComponent
   };
 

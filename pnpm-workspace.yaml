@@ -9,8 +9,7 @@ allowBuilds:
   esbuild: true
   midi-player-js: false
 
-# Versions forced for every package that depends on them. rc-resize-observer: formerly yarn's
-# "resolutions" (oma-web pinned it).
+# Versions forced for every package that depends on them.
 # canvas, @napi-rs/canvas and gl ("-": not installed) are native addons that only optional dependencies
 # bring in: canvas for fabric and jsdom when they run in Node, @napi-rs/canvas for pdfjs-dist in Node, gl for
 # opensheetmusicdisplay's rendering in Node. The app draws on the client only, where the browser provides
@@ -19,4 +18,3 @@ overrides:
   '@napi-rs/canvas': '-'
   canvas: '-'
   gl: '-'
-  rc-resize-observer: 1.4.0
