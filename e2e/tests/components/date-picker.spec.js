@@ -5,11 +5,15 @@ import { uploadMediaLibraryItem } from '../../support/media.js';
 
 // Behavior of date pickers that must stay the same when the component library changes (D-054). The media
 // library filters its entries by a range of creation dates and keeps the range in the address (as the local
-// start of the first day and the local end of the last day, in milliseconds).
+// start of the first day and the local end of the last day, in milliseconds). Since Phase 5, step 13 the two
+// ends are buttons named by their placeholders and showing the date (antd's were text fields; dates are picked,
+// not typed, since then).
 
 const { users } = getFixture();
 
 const MEDIA_TAB_URL = '/content-management?tab=media-library';
+
+const rangeEnd = (filter, placeholder) => filter.getByRole('button', { name: placeholder });
 
 test.use({ storageState: authStateOf('editor') });
 
@@ -43,7 +47,7 @@ test.describe('Date picker', () => {
     await expect(row).toBeVisible();
 
     const filter = page.locator('.ContentManagementMediaItemsTab-filter--creationDate');
-    await filter.getByPlaceholder('From date').click();
+    await rangeEnd(filter, 'From date').click();
     await chooseCalendarDay(page, days.firstOfMonth);
     await chooseCalendarDay(page, days.today);
 
@@ -53,8 +57,8 @@ test.describe('Date picker', () => {
 
     // A range in the past, given in the address, is shown in the picker and hides the new entry.
     await page.goto(`${MEDIA_TAB_URL}&text=${tag}&createdFrom=${days.pastStart}&createdUntil=${days.pastEnd}`);
-    await expect(filter.getByPlaceholder('From date')).toHaveValue(/2020/);
-    await expect(filter.getByPlaceholder('To date')).toHaveValue(/2020/);
+    await expect(rangeEnd(filter, 'From date')).toHaveText(/2020/);
+    await expect(rangeEnd(filter, 'To date')).toHaveText(/2020/);
     await expect(page.getByRole('textbox', { name: 'Filter by name, tag or user' })).toHaveValue(tag);
     await expect(row).toHaveCount(0);
   });
