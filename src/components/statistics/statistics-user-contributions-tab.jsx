@@ -11,13 +11,13 @@ import SortingSelector from '../sorting-selector.jsx';
 import { objectsToCsv } from '../../utils/csv-utils.js';
 import HttpClient from '../../api-clients/http-client.ts';
 import { SORTING_DIRECTION } from '../../domain/constants.js';
-import { DatePicker } from 'antd';
+import { DateRangeField } from '../date-range-field.tsx';
 import { DataTable } from '../data-table.tsx';
 import { Spin } from '../spin.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
-import { useDateFormat, useNumberFormat } from '../locale-context.jsx';
+import { useNumberFormat } from '../locale-context.jsx';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import StatisticsApiClient from '../../api-clients/statistics-api-client.js';
 import { useDebouncedFetchingState, useInitialQuery } from '../../ui/hooks.js';
@@ -28,8 +28,6 @@ import {
   useFiltering,
   useFilteringConfiguration
 } from '../../ui/filtering-hooks.js';
-
-const { RangePicker } = DatePicker;
 
 const textFilter = createTextFilter(
   'text',
@@ -85,7 +83,6 @@ const sortingParams = {
 };
 
 function StatisticsUserContributionsTab() {
-  const { dateFormat } = useDateFormat();
   const formatNumber = useNumberFormat();
   const httpClient = useService(HttpClient);
   const { t } = useTranslation('statisticsUserContributionsTab');
@@ -106,7 +103,7 @@ function StatisticsUserContributionsTab() {
     filtering,
     getTextFilterValue,
     getDateFilterValuesAsMilliseconds,
-    getRangePickerFilterValues,
+    getDateRangeFilterValues,
     handleTextFilterChange,
     handleDateRangeFilterChange,
     filterItems
@@ -238,8 +235,8 @@ function StatisticsUserContributionsTab() {
     URL.revokeObjectURL(url);
   };
 
-  const determineDisabledDate = dayjsValue => {
-    return dayjsValue.isAfter(new Date());
+  const determineDisabledDate = date => {
+    return date > new Date();
   };
 
   const renderColumnTitleWithCountSubtitle = ({ title, count = 0, distinct = false }) => {
@@ -366,15 +363,13 @@ function StatisticsUserContributionsTab() {
           className="StatisticsUserContributionsTab-textFilter"
           onChange={event => handleTextFilterChange('text', event.target.value)}
         />
-        <RangePicker
+        <DateRangeField
           allowClear
-          allowEmpty
-          format={dateFormat}
           disabled={isFetchingItems}
           disabledDate={determineDisabledDate}
           className="StatisticsUserContributionsTab-contributedDateFilter"
           placeholder={[t('common:fromDate'), t('common:untilDate')]}
-          value={getRangePickerFilterValues(['contributedFrom', 'contributedUntil'])}
+          value={getDateRangeFilterValues(['contributedFrom', 'contributedUntil'])}
           onChange={newValues => handleDateRangeFilterChange(['contributedFrom', 'contributedUntil'], newValues)}
         />
         <div className="StatisticsUserContributionsTab-sortingSelector">

@@ -10,14 +10,14 @@ import { useService } from '../container-context.js';
 import { objectsToCsv } from '../../utils/csv-utils.js';
 import DaysOfWeekSelect from '../days-of-week-select.jsx';
 import HttpClient from '../../api-clients/http-client.ts';
-import { DatePicker } from 'antd';
+import { DateRangeField } from '../date-range-field.tsx';
 import { DataTable } from '../data-table.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import MultiSortingSelector from '../multi-sorting-selector.jsx';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
-import { useDateFormat, useNumberFormat } from '../locale-context.jsx';
+import { useNumberFormat } from '../locale-context.jsx';
 import { DAY_OF_WEEK, SORTING_DIRECTION } from '../../domain/constants.js';
 import StatisticsApiClient from '../../api-clients/statistics-api-client.js';
 import { useDebouncedFetchingState, useInitialQuery } from '../../ui/hooks.js';
@@ -28,8 +28,6 @@ import {
   useFiltering,
   useFilteringConfiguration
 } from '../../ui/filtering-hooks.js';
-
-const { RangePicker } = DatePicker;
 
 const textFilter = createTextFilter(
   'text',
@@ -75,7 +73,6 @@ const sortingParams = {
 
 function StatisticsDocumentRequestsTab() {
   const formatNumber = useNumberFormat();
-  const { dateFormat } = useDateFormat();
   const httpClient = useService(HttpClient);
   const { t } = useTranslation('statisticsDocumentRequestsTab');
   const statisticsApiClient = useSessionAwareApiClient(StatisticsApiClient);
@@ -96,7 +93,7 @@ function StatisticsDocumentRequestsTab() {
     filtering,
     getTextFilterValue,
     getDateFilterValuesAsMilliseconds,
-    getRangePickerFilterValues,
+    getDateRangeFilterValues,
     handleTextFilterChange,
     handleDateRangeFilterChange,
     filterItems
@@ -203,8 +200,8 @@ function StatisticsDocumentRequestsTab() {
     URL.revokeObjectURL(url);
   };
 
-  const determineDisabledDate = dayjsValue => {
-    return dayjsValue.isAfter(new Date());
+  const determineDisabledDate = date => {
+    return date > new Date();
   };
 
   const renderColumnTitleWithCountSubtitle = ({ title, count = 0 }) => {
@@ -269,15 +266,13 @@ function StatisticsDocumentRequestsTab() {
           className="StatisticsDocumentRequestsTab-textFilter"
           onChange={event => handleTextFilterChange('text', event.target.value)}
         />
-        <RangePicker
+        <DateRangeField
           allowClear
-          allowEmpty
-          format={dateFormat}
           disabled={isFetchingItems}
           disabledDate={determineDisabledDate}
           className="StatisticsDocumentRequestsTab-registerDateFilter"
           placeholder={[t('common:fromDate'), t('common:untilDate')]}
-          value={getRangePickerFilterValues(['registeredFrom', 'registeredUntil'])}
+          value={getDateRangeFilterValues(['registeredFrom', 'registeredUntil'])}
           onChange={newValues => handleDateRangeFilterChange(['registeredFrom', 'registeredUntil'], newValues)}
         />
         <div className="StatisticsDocumentRequestsTab-daysOfWeekFilter">

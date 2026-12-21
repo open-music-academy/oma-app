@@ -17,7 +17,7 @@ import MediaUsageSelect from '../media-usage-select.jsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
 import { handleApiError } from '../../ui/error-helper.js';
 import { InfoIcon, RestoreIcon } from '../icons/icons.tsx';
-import { DatePicker } from 'antd';
+import { DateRangeField } from '../date-range-field.tsx';
 import { DataTable } from '../data-table.tsx';
 import { toast } from 'sonner';
 import { Button } from '../ui/button.tsx';
@@ -49,8 +49,6 @@ import {
 import MediaLibaryItemsModal, {
   MEDIA_LIBRARY_ITEMS_MODAL_MODE
 } from '../resource-selector/media-library/media-library-items-modal.jsx';
-
-const { RangePicker } = DatePicker;
 
 const logger = new Logger(import.meta.url);
 
@@ -205,7 +203,7 @@ function getMediaLibraryItemUsageModalDefaultState() {
 function ContentManagementMediaItemsTab({ tab }) {
   const user = useUser();
   const [allItems, setAllItems] = useState([]);
-  const { dateFormat, formatDate } = useDateFormat();
+  const { formatDate } = useDateFormat();
   const [displayedItems, setDisplayedItems] = useState([]);
   const [selectedItemKeys, setSelectedItemKeys] = useState([]);
   const { t } = useTranslation('contentManagementMediaItemsTab');
@@ -237,7 +235,7 @@ function ContentManagementMediaItemsTab({ tab }) {
   const {
     filtering,
     getTextFilterValue,
-    getRangePickerFilterValues,
+    getDateRangeFilterValues,
     handleTextFilterChange,
     handleDateRangeFilterChange,
     filterItems
@@ -432,8 +430,8 @@ function ContentManagementMediaItemsTab({ tab }) {
     setMediaLibraryItemUsageModalState(getMediaLibraryItemUsageModalDefaultState());
   };
 
-  const determineDisabledDate = dayjsValue => {
-    return dayjsValue.isAfter(new Date());
+  const determineDisabledDate = date => {
+    return date > new Date();
   };
 
   const renderItem = item => {
@@ -595,15 +593,13 @@ function ContentManagementMediaItemsTab({ tab }) {
         {!!filteringConfiguration.filtersByName.createdFrom && !!filteringConfiguration.filtersByName.createdUntil && (
           <div className="ContentManagementMediaItemsTab-filter ContentManagementMediaItemsTab-filter--creationDate">
             <div>{t('common:creationDate')}</div>
-            <RangePicker
+            <DateRangeField
               allowClear
-              allowEmpty
-              format={dateFormat}
               disabled={isFetchingItems}
               disabledDate={determineDisabledDate}
               className="ContentManagementMediaItemsTab-filterControl"
               placeholder={[t('common:fromDate'), t('common:untilDate')]}
-              value={getRangePickerFilterValues(['createdFrom', 'createdUntil'])}
+              value={getDateRangeFilterValues(['createdFrom', 'createdUntil'])}
               onChange={newValues => handleDateRangeFilterChange(['createdFrom', 'createdUntil'], newValues)}
             />
           </div>
@@ -611,15 +607,13 @@ function ContentManagementMediaItemsTab({ tab }) {
         {!!filteringConfiguration.filtersByName.updatedFrom && !!filteringConfiguration.filtersByName.updatedUntil && (
           <div className="ContentManagementMediaItemsTab-filter ContentManagementMediaItemsTab-filter--updateDate">
             <div>{t('common:updateDate')}</div>
-            <RangePicker
+            <DateRangeField
               allowClear
-              allowEmpty
-              format={dateFormat}
               disabled={isFetchingItems}
               disabledDate={determineDisabledDate}
               className="ContentManagementMediaItemsTab-filterControl"
               placeholder={[t('common:fromDate'), t('common:untilDate')]}
-              value={getRangePickerFilterValues(['updatedFrom', 'updatedUntil'])}
+              value={getDateRangeFilterValues(['updatedFrom', 'updatedUntil'])}
               onChange={newValues => handleDateRangeFilterChange(['updatedFrom', 'updatedUntil'], newValues)}
             />
           </div>
@@ -627,15 +621,13 @@ function ContentManagementMediaItemsTab({ tab }) {
         {!!filteringConfiguration.filtersByName.deletedFrom && !!filteringConfiguration.filtersByName.deletedUntil && (
           <div className="ContentManagementMediaItemsTab-filter ContentManagementMediaItemsTab-filter--deletionDate">
             <div>{t('common:deletionDate')}</div>
-            <RangePicker
+            <DateRangeField
               allowClear
-              allowEmpty
-              format={dateFormat}
               disabled={isFetchingItems}
               disabledDate={determineDisabledDate}
               className="ContentManagementMediaItemsTab-filterControl"
               placeholder={[t('common:fromDate'), t('common:untilDate')]}
-              value={getRangePickerFilterValues(['deletedFrom', 'deletedUntil'])}
+              value={getDateRangeFilterValues(['deletedFrom', 'deletedUntil'])}
               onChange={newValues => handleDateRangeFilterChange(['deletedFrom', 'deletedUntil'], newValues)}
             />
           </div>
@@ -643,15 +635,13 @@ function ContentManagementMediaItemsTab({ tab }) {
         {!!filteringConfiguration.filtersByName.expiresFrom && !!filteringConfiguration.filtersByName.expiresUntil && (
           <div className="ContentManagementMediaItemsTab-filter ContentManagementMediaItemsTab-filter--expirationDate">
             <div>{t('common:expirationDate')}</div>
-            <RangePicker
+            <DateRangeField
               allowClear
-              allowEmpty
-              format={dateFormat}
               disabled={isFetchingItems}
               disabledDate={determineDisabledDate}
               className="ContentManagementMediaItemsTab-filterControl"
               placeholder={[t('common:fromDate'), t('common:untilDate')]}
-              value={getRangePickerFilterValues(['expiresFrom', 'expiresUntil'])}
+              value={getDateRangeFilterValues(['expiresFrom', 'expiresUntil'])}
               onChange={newValues => handleDateRangeFilterChange(['expiresFrom', 'expiresUntil'], newValues)}
             />
           </div>

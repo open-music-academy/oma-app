@@ -29,6 +29,7 @@ import {
   IconBrush,
   IconBucketDroplet,
   IconBuildingBank,
+  IconCalendar,
   IconCaretLeftFilled,
   IconCaretRightFilled,
   IconCategory2,
@@ -63,6 +64,7 @@ import {
   IconExternalLink,
   IconEye,
   IconEyeOff,
+  IconFile,
   IconFileSearch,
   IconGripVertical,
   IconHeart,
@@ -210,6 +212,8 @@ export const TextIcon = createIconFromTablerIconComponent(IconTypography);
 export const RestoreIcon = createIconFromTablerIconComponent(IconRestore);
 export const ContactUserIcon = createIconFromTablerIconComponent(IconSend);
 export const ArrowIcon = createIconFromTablerIconComponent(IconArrowRight);
+export const CalendarIcon = createIconFromTablerIconComponent(IconCalendar);
+export const FileIcon = createIconFromTablerIconComponent(IconFile);
 export const FreeDrawIcon = createIconFromTablerIconComponent(IconBallpen);
 export const RectangleIcon = createIconFromTablerIconComponent(IconSquare);
 export const DownloadIcon = createIconFromTablerIconComponent(IconDownload);
