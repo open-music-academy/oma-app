@@ -200,6 +200,26 @@ function isCompared(property, ...displays) {
   return !OLD_FLEXBOX_PROPERTY.test(property) || displays.some(display => OLD_FLEXBOX_DISPLAY.test(display ?? ''));
 }
 
+// color-mix() (the former LESS fade()) computes to color(srgb r g b / a), LESS's colors to rgb() and rgba(). Both are
+// compared as rgba() with whole channels and the alpha rounded to three places.
+const RGB_COLOR = /rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)/g;
+const SRGB_COLOR = /color\(srgb ([\d.e-]+) ([\d.e-]+) ([\d.e-]+)(?: \/ ([\d.]+))?\)/g;
+
+function canonicalColor(red, green, blue, alpha) {
+  const channels = [red, green, blue].map(channel => Math.round(Number(channel)));
+  return `rgba(${channels.join(', ')}, ${Math.round(Number(alpha ?? 1) * 1000) / 1000})`;
+}
+
+function normalizeColors(value) {
+  return value
+    ?.replace(RGB_COLOR, (_, red, green, blue, alpha) => canonicalColor(red, green, blue, alpha))
+    .replace(SRGB_COLOR, (_, red, green, blue, alpha) => canonicalColor(red * 255, green * 255, blue * 255, alpha));
+}
+
+function isSameValue(expected, actual) {
+  return expected === actual || normalizeColors(expected) === normalizeColors(actual);
+}
+
 function baseValuesOf(view, key) {
   const element = view.base.elements[key];
   return element ? { ...view.base.common, ...element.values } : null;
@@ -224,7 +244,7 @@ function compareBase(expected, actual, hintOf) {
     if (expectedValues && actualValues) {
       for (const property of new Set([...Object.keys(expectedValues), ...Object.keys(actualValues)])) {
         if (
-          expectedValues[property] !== actualValues[property]
+          !isSameValue(expectedValues[property], actualValues[property])
           && isCompared(property, expectedValues.display, actualValues.display)
         ) {
           differences.push(
@@ -259,7 +279,7 @@ function compareState(expected, actual, state, differingBase, hintOf) {
         const expectedValue = stateValueOf(expected, state, key, property);
         const actualValue = stateValueOf(actual, state, key, property);
         const displays = [stateValueOf(expected, state, key, 'display'), stateValueOf(actual, state, key, 'display')];
-        if (expectedValue !== actualValue && isCompared(property, ...displays)) {
+        if (!isSameValue(expectedValue, actualValue) && isCompared(property, ...displays)) {
           differences.push(`[${state}] ${key} (${hintOf(key)}) ${property}: ${expectedValue} → ${actualValue}`);
         }
       }
