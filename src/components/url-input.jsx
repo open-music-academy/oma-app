@@ -102,7 +102,10 @@ function UrlInput({
     );
   };
 
-  const classes = classNames('UrlInput', 'u-input-and-button', 'relative', { 'UrlInput--warning': unsecureUrl });
+  const classes = classNames('UrlInput', 'u-input-and-button', 'relative', {
+    'UrlInput--warning': unsecureUrl,
+    '[&_[data-slot=input-addon]]:border-warning-dark! [&_[data-slot=input]]:border-warning-dark!': unsecureUrl
+  });
 
   return (
     <div className={classes}>

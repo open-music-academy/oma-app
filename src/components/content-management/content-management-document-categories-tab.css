@@ -1,4 +1,0 @@
-/* ContentManagementDocumentCategoriesTab: the rules that are not Tailwind classes (Phase 5b) */
-.ContentManagementDocumentCategoriesTab-categoryPanel [data-slot='collapse-header'] {
-  align-items: center !important;
-}

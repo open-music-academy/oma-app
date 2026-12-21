@@ -38,7 +38,7 @@ function MultiSortingSelector({ sortings, defaultSorting, options, size = 'middl
           />
         </Fragment>
       ))}
-      <div className="MultiSortingSelector-sorterButtons grid grid-flow-col gap-2.5 px-[15px] py-[5px] [justify-content:start]">
+      <div className="MultiSortingSelector-sorterButtons [&_button]:text-(length:--oma-font-size-xs)! grid grid-flow-col gap-2.5 px-[15px] py-[5px] [justify-content:start]">
         <Button variant="outline" size="sm" onClick={handleAddSorterClick}>
           <PlusIcon aria-label="plus" />
           {t('addSorterButton')}

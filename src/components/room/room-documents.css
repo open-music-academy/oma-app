@@ -1,7 +1,0 @@
-/* RoomDocuments: the rules that are not Tailwind classes (Phase 5b): the create button, a Button with classes of its
-   own */
-.RoomDocuments-createDocumentButton {
-  margin-left: auto;
-  margin-bottom: 20px;
-  display: flex !important;
-}

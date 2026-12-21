@@ -153,7 +153,7 @@ function NavigationDesktop() {
       key,
       icon,
       label: (
-        <div className="NavigationDesktop-menuLabel grid grid-flow-col items-baseline gap-control-wide">
+        <div className="NavigationDesktop-menuLabel [&_[data-slot=badge-count]]:text-(length:--oma-font-size-xs)! grid grid-flow-col items-baseline gap-control-wide">
           <div>{label}</div>
           {badge}
         </div>

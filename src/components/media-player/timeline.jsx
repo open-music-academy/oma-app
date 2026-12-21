@@ -345,7 +345,7 @@ function Timeline({
         {...nonTouchOnlyHoverHandlers}
       >
         {parts.length <= 1 && (
-          <div className="Timeline-markersBarPlaceholder flex w-full items-center bg-background-light pl-[5px] text-(length:--oma-font-size-sm) italic hovered:hidden">
+          <div className="Timeline-markersBarPlaceholder flex w-full items-center bg-background-light pl-[5px] text-(length:--oma-font-size-sm) italic hovered:hidden [.Timeline-markersBar:hover_&]:hidden">
             {isTouchDevice() ? t('markersBarPlaceholderTouch') : t('markersBarPlaceholderNonTouch')}
           </div>
         )}

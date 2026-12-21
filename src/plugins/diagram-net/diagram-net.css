@@ -1,4 +1,0 @@
-/* DiagramNet: the rules that are not Tailwind classes (Phase 5b) */
-.DiagramNetEditor-modal [data-slot='modal-content'] {
-  padding: 0 !important;
-}

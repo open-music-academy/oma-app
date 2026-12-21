@@ -1,6 +1,0 @@
-/* UserAccountsTab: the rules that are not Tailwind classes (Phase 5b) */
-.UserAccountsTab-batchProcessingModalSelect.UserAccountsTab-batchProcessingModalSelect--roles [data-slot='segmented-item'][data-selected] {
-  color: #FFFFFF !important;
-  background-color: var(--oma-primary) !important;
-  transition: color 300ms ease;
-}

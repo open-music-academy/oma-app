@@ -352,7 +352,7 @@ function SectionDisplay({
   const sectionClasses = classNames(
     'SectionDisplay relative min-h-[50px] bg-white p-content',
     {
-      'SectionDisplay--hoverable': borderDisplay === BORDER_DISPLAY.hoverable,
+      'SectionDisplay--hoverable [&:hover_.SectionDisplay-toolbar]:flex': borderDisplay === BORDER_DISPLAY.hoverable,
       'SectionDisplay--allowsInput': allowsInput
     },
     getSectionBorderClasses({ borderDisplay, allowsInput, isDragged, isOtherSectionDragged })

@@ -182,7 +182,11 @@ export default function RoomMedia({ roomId }) {
         {!!roomMediaItems.length && (
           <Fragment>
             <div className="mb-[30px] grid grid-cols-[1fr_auto] grid-rows-[auto] items-center gap-[15px] phone:grid-cols-[100%] phone:grid-rows-[repeat(1,auto)]">
-              <FilterInput className="RoomMedia-textFilter" value={filterText} onChange={handleFilterTextChange} />
+              <FilterInput
+                className="RoomMedia-textFilter w-full max-w-[300px] phone:max-w-none"
+                value={filterText}
+                onChange={handleFilterTextChange}
+              />
               <Button disabled={!filteredRoomMediaItems.length} onClick={handleRoomMediaItemsDownloadClick}>
                 <DownloadIcon />
                 {t('downloadAll')}

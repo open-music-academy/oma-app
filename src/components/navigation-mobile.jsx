@@ -85,7 +85,7 @@ function NavigationMobile() {
         expandIconPosition="end"
         expandIcon={renderExpandIcon}
         onChange={handleLanguageCollapseChange}
-        className="NavigationMobile-drawerLanguageItem w-full"
+        className="NavigationMobile-drawerLanguageItem w-full [&_[data-slot=collapse-header]]:p-0!"
         items={[
           {
             key: 'language-panel',
@@ -125,7 +125,7 @@ function NavigationMobile() {
           <div
             key={key}
             onClick={onClick}
-            className="NavigationMobile-drawerContentItem grid w-full grid-flow-col place-content-start items-center gap-content px-0 py-2.5"
+            className="NavigationMobile-drawerContentItem [&_[data-slot=badge-count]]:text-(length:--oma-font-size-xs)! grid w-full grid-flow-col place-content-start items-center gap-content px-0 py-2.5"
           >
             {icon}
             {label}

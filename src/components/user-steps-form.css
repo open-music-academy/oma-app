@@ -1,4 +1,0 @@
-/* UserStepsForm: the rules that are not Tailwind classes (Phase 5b) */
-.UserStepsForm [data-slot='result'] {
-  padding: 0 !important;
-}

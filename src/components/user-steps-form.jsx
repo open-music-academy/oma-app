@@ -210,6 +210,7 @@ function UserStepsForm({
 
   const renderCompletedMessage = () => (
     <Result
+      className="p-0!"
       status="success"
       title={completedMessageTitle}
       subTitle={completedMessageSubtitle}

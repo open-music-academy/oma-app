@@ -157,7 +157,7 @@ export default function RoomDocumentInputs({ roomId }) {
         {!showEmptyState && (
           <Fragment>
             <FilterInput
-              className="RoomDocumentInputs-textFilter"
+              className="RoomDocumentInputs-textFilter mb-[30px] max-w-[300px]"
               value={filterText}
               onChange={handleFilterTextChange}
             />

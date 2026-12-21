@@ -302,7 +302,7 @@ function DocumentCommentsPanel({
   }
 
   return (
-    <div className="DocumentCommentsPanel">
+    <div className="DocumentCommentsPanel [&_[data-slot=collapse-header-text]]:w-full [&_[data-slot=collapse-header]]:items-center!">
       {!!isLoading && <Spinner />}
 
       {!isLoading && !!showEmptyState && (

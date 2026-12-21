@@ -82,7 +82,7 @@ function PluginSelectorDialog({ isOpen = false, onSelect = noop, onCancel = noop
       <div>
         <Button variant="outline" onClick={onPasteFromClipboard} className="PluginSelectorDialog-pasteButton">
           <PasteFromClipboardIcon />
-          <span>{t('common:pasteFromClipboard')}</span>
+          <span className="phone:hidden">{t('common:pasteFromClipboard')}</span>
         </Button>
       </div>
       <div className="grid auto-cols-max grid-flow-col items-center gap-control">

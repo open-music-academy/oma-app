@@ -111,7 +111,15 @@ function UserCard({
   }
 
   return (
-    <Card className="UserCard w-[241.25px] phone:max-w-[calc(100vw-2*var(--oma-page-padding))]" actions={actions}>
+    <Card
+      className={classNames(
+        'UserCard w-[241.25px] phone:max-w-[calc(100vw-2*var(--oma-page-padding))]',
+        '[&_[data-slot=card-head]]:px-(--oma-content-padding)! [&_[data-slot=card-head]]:py-0!',
+        '[&_[data-slot=card-body]]:p-(--oma-content-padding)!',
+        '[&_[data-slot=card-actions]>*]:flex [&_[data-slot=card-actions]>*]:justify-center'
+      )}
+      actions={actions}
+    >
       <div
         className={classNames(
           'grid h-[210px] grid-rows-[auto_auto_1fr] items-center gap-[5px] overflow-hidden',
