@@ -4,3 +4,34 @@
 // the working directory; "../src/" only exists relative to this file, so node_modules is never matched.
 @import '../src/!(plugins)/**/*.less';
 @import '../src/plugins/**/*.less';
+
+// The icon reset that antd's ConfigProvider added to every page, unlayered and after the LESS styles (until Phase 5,
+// step 14). The own Icon (src/components/icons/icon.tsx) sets the same values with Tailwind classes, but those are in
+// cascade layers and lose to any LESS rule; LESS rules on icons (for example .Info-icon's vertical-align) never
+// applied while antd's reset came after them. Kept here, last, so that the icons look as before; Phase 5b moves the
+// LESS rules to Tailwind and can drop it.
+.anticon {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  font-style: normal;
+  line-height: 0;
+  text-align: center;
+  text-transform: none;
+  vertical-align: -0.125em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  > * {
+    line-height: 1;
+  }
+
+  svg {
+    display: inline-block;
+  }
+
+  .anticon-icon {
+    display: block;
+  }
+}
