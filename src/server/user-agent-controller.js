@@ -4,7 +4,7 @@ import { PAGE_NAME } from '../domain/page-name.js';
 
 const logger = new Logger(import.meta.url);
 
-// The build targets this version, see dev-tools/esbuild.js and dev-tools/less.js
+// The build targets this version, see dev-tools/esbuild.js
 const MIN_SAFARI_VERSION = { major: 16, minor: 4 };
 
 class UserAgentController {

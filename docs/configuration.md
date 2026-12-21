@@ -93,4 +93,4 @@ The unit tests (`src/test-helper.js`) start the container with their own values 
 
 ## Styles
 
-`src/main.less` is the LESS entry; it imports all styles below `src/` (base styles and components, then the plugins). `src/tailwind.css` is the entry of Tailwind CSS and shadcn/ui (Phase 5). OMA's design values (colors, font, radius, control heights) are defined once, as `--oma-*` custom properties in `src/styles/theme.css`; the LESS variables in `src/styles/global-variables.less` build on them.
+`src/tailwind.css` is the only style entry: Tailwind CSS and shadcn/ui (Phase 5), and the plain CSS files next to the components and plugins, which it imports (Phase 5b). OMA's design values (colors, font, radius, control heights) are defined once, as `--oma-*` custom properties in `src/styles/theme.css`.

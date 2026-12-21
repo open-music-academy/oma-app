@@ -8,7 +8,6 @@ import { promises as fs, watch } from 'node:fs';
 import { spawn } from 'node:child_process';
 import realFavicon from 'gulp-real-favicon';
 import { cliArgs } from './cli.js';
-import { less } from './less.js';
 import { tailwind } from './tailwind.js';
 import { addShadcnComponents } from './shadcn.js';
 import { biome } from './biome.js';
@@ -18,7 +17,6 @@ import { getEnvAsString } from './env.js';
 import { typescript } from './typescript.js';
 import { compressFiles } from './compression.js';
 import { mergeYamlFilesToJson } from './helpers.js';
-import { parseDesignValues, toLessGlobalVars } from '../src/utils/design-values.ts';
 import { MongoContainer } from './mongo-container.js';
 import { MinioContainer } from './minio-container.js';
 import { MaildevContainer } from './maildev-container.js';
@@ -132,10 +130,6 @@ export async function cleanCss() {
   await deleteFiles('dist/client/**/*.{css,css.br,css.gz,css.map,css.map.br,css.map.gz}');
 }
 
-export async function cleanTailwindCss() {
-  await deleteFiles('dist/client/tailwind-*.css');
-}
-
 export async function cleanJs() {
   await deleteFiles('dist/client/**/*.{js,js.br,js.gz,js.map,js.map.br,js.map.gz}');
 }
@@ -179,28 +173,14 @@ export function uiAdd() {
   );
 }
 
-// The LESS styles (main-[hash].css). OMA's design values are defined in src/styles/theme.css and come in as
-// global variables (D-058).
-export async function buildLessCss() {
-  const designValues = parseDesignValues(await fs.readFile('./src/styles/theme.css', 'utf8'));
-  await less.compile({
-    inputFile: './src/main.less',
-    outputFile: './dist/client/[name]-[hash].css',
-    optimize: true,
-    globalVars: toLessGlobalVars(designValues)
-  });
-}
-
 // Tailwind CSS with shadcn/ui (tailwind-[hash].css); its classes are in the files that src/tailwind.css names
-export async function buildTailwindCss() {
+export async function buildCss() {
   await tailwind.compile({
     inputFile: './src/tailwind.css',
     outputFile: './dist/client/tailwind-[hash].css',
     minify: true
   });
 }
-
-export const buildCss = parallel(buildLessCss, buildTailwindCss);
 
 // The client bundle; the metafile (bundle contents, for comparisons) goes next to dist/client/, not into it
 export async function buildJs() {
@@ -670,10 +650,7 @@ function watchSources(extensions, task) {
 export async function dev() {
   isInWatchMode = true;
   await serve();
-  watchSources(
-    ['.js', '.jsx', '.ts', '.tsx', '.json'],
-    series(cleanJs, buildJs, cleanTailwindCss, buildTailwindCss, restartServer)
-  );
-  watchSources(['.less', '.css'], series(cleanCss, buildCss, restartServer));
+  watchSources(['.js', '.jsx', '.ts', '.tsx', '.json'], series(cleanJs, buildJs, cleanCss, buildCss, restartServer));
+  watchSources(['.css'], series(cleanCss, buildCss, restartServer));
   watchSources(['.yml'], series(buildTranslations, restartServer));
 }
