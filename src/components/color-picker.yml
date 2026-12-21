@@ -1,0 +1,7 @@
+colorPicker:
+  customColor:
+    en: Custom color
+    de: Eigene Farbe
+  hexValue:
+    en: Hexadecimal color value
+    de: Hexadezimaler Farbwert
