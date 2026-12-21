@@ -1,0 +1,9 @@
+/* ImageEditor: the rules that are not Tailwind classes (Phase 5b). The image plugin's editor
+   (src/plugins/image/image-editor.jsx) uses the same root class name, so the rule stays global */
+.ImageEditor {
+  height: 100%;
+  padding: 4px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  grid-template-columns: 100%;
+}

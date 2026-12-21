@@ -64,23 +64,21 @@ function DocumentInputSectionComments({ documentInputId, sectionKey, initialComm
     const isOwnComment = comment.createdBy._id === user?._id;
 
     return (
-      <div className="DocumentInputSectionComments-comment" key={comment.key}>
-        <div className="DocumentInputSectionComments-metadata">
+      <div className="relative mx-content mt-0 mb-[45px] last-of-type:mb-content" key={comment.key}>
+        <div className="flex justify-between text-(length:--oma-font-size-sm)">
           <a href={userUrl}>{comment.createdBy.displayName}</a>
-          <div className="DocumentInputSectionComments-date">{formatDate(comment.createdOn)}</div>
+          <div className="italic">{formatDate(comment.createdOn)}</div>
         </div>
         {!comment.deletedOn && (
-          <div className="DocumentInputSectionComments-text">
+          <div className="mx-0 my-[5px] rounded-md bg-background-light p-content">
             <Markdown>{comment.text}</Markdown>
           </div>
         )}
         {!!comment.deletedOn && (
-          <div className="DocumentInputSectionComments-text DocumentInputSectionComments-text--deleted">
-            {t('commentDeleted')}
-          </div>
+          <div className="mx-0 my-[5px] rounded-md bg-background-light p-content italic">{t('commentDeleted')}</div>
         )}
         {!!isOwnComment && (
-          <div className="DocumentInputSectionComments-commentDeleteButton">
+          <div className="absolute right-[-25px] bottom-0">
             <DeleteButton onClick={() => handleDeleteOwnCommentClick(comment)} disabled={comment.deletedOn} />
           </div>
         )}
@@ -93,7 +91,7 @@ function DocumentInputSectionComments({ documentInputId, sectionKey, initialComm
     const showAsLoading = !isPostingDisabled && isPostingComment;
 
     return (
-      <div className="DocumentInputSectionComments-postComment">
+      <div className="mx-content my-0">
         <MarkdownInput
           preview
           value={currentComment}
@@ -103,7 +101,7 @@ function DocumentInputSectionComments({ documentInputId, sectionKey, initialComm
           onChange={handleCurrentCommentChange}
         />
         <Button
-          className="DocumentInputSectionComments-postCommentButton"
+          className="mt-5 ml-auto flex!"
           onClick={handlePostCommentClick}
           disabled={isPostingDisabled || showAsLoading}
         >
@@ -116,9 +114,9 @@ function DocumentInputSectionComments({ documentInputId, sectionKey, initialComm
 
   const renderCollapseHeader = () => {
     return (
-      <div className="DocumentInputSectionComments-collapseHeader">
+      <div className="flex justify-between">
         {t('comments')}
-        <div className="DocumentInputSectionComments-collapseHeaderComments">
+        <div className="grid items-center">
           <div className="m-comments-count">{comments.length}</div>
         </div>
       </div>
@@ -126,7 +124,7 @@ function DocumentInputSectionComments({ documentInputId, sectionKey, initialComm
   };
 
   return (
-    <div className="DocumentInputSectionComments">
+    <div className="DocumentInputSectionComments mx-0 my-2.5">
       <Collapse
         items={[
           {

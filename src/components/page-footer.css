@@ -1,0 +1,4 @@
+/* PageFooter: the rules that are not Tailwind classes (Phase 5b) */
+.PageFooter-link {
+  text-decoration: none;
+}

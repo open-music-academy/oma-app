@@ -1,0 +1,11 @@
+/* CardSelector: the rules that are not Tailwind classes (Phase 5b). The negative margin stays here, so that the
+   plugins' unlayered !important margins on it (InteractiveMediaDisplay) still win, as they did in LESS */
+.CardSelector {
+  margin-top: calc(-1 * var(--oma-control-spacing)) !important;
+  margin-left: calc(-1 * var(--oma-control-spacing)) !important;
+}
+
+.CardSelector > * {
+  margin-top: var(--oma-control-spacing) !important;
+  margin-left: var(--oma-control-spacing) !important;
+}

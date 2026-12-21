@@ -1,0 +1,99 @@
+/* Markdown: the rules that are not Tailwind classes (Phase 5b) */
+.Markdown {
+  overflow-x: hidden;
+  word-break: break-word;
+}
+
+.Markdown blockquote {
+  display: grid;
+  background: #FFFFFF;
+  padding: 15px 20px 15px 45px;
+  margin: 40px 80px;
+  position: relative;
+  border-left: 15px solid color-mix(in srgb, var(--oma-primary) 50%, transparent);
+  border-right: 2px solid color-mix(in srgb, var(--oma-primary) 50%, transparent);
+  box-shadow: 2px 2px 15px var(--oma-border);
+}
+
+@media only screen and (max-width: 576px) {
+  .Markdown blockquote {
+    margin: 40px 0;
+  }
+}
+
+.Markdown blockquote::before {
+  content: "\201C";
+  line-height: 60px;
+  font-family: Georgia, serif;
+  font-size: 60px;
+  font-weight: bold;
+  color: color-mix(in srgb, var(--oma-primary) 20%, transparent);
+  position: absolute;
+  left: 10px;
+  top: 5px;
+}
+
+.Markdown blockquote::after {
+  content: "";
+}
+
+.Markdown blockquote > *:last-child {
+  margin-bottom: 0;
+}
+
+.Markdown table {
+  border-collapse: collapse;
+  margin: 1em 0;
+  width: 100%;
+}
+
+.Markdown .table-cell {
+  padding: 0.5em 1em;
+  text-align: left;
+  color: var(--oma-text);
+  border: 1px solid color-mix(in srgb, var(--oma-primary) 50%, transparent);
+}
+
+.Markdown th {
+  padding: 0.5em 1em;
+  text-align: left;
+  color: var(--oma-text);
+  border: 1px solid color-mix(in srgb, var(--oma-primary) 50%, transparent);
+  font-weight: bold;
+  background-color: color-mix(in srgb, var(--oma-primary) 20%, transparent);
+}
+
+.Markdown td {
+  padding: 0.5em 1em;
+  text-align: left;
+  color: var(--oma-text);
+  border: 1px solid color-mix(in srgb, var(--oma-primary) 50%, transparent);
+  font-weight: normal;
+}
+
+.Markdown ol,
+.Markdown dl,
+.Markdown ul {
+  overflow: hidden;
+  padding-left: 2.5em;
+  list-style-position: outside;
+}
+
+.Markdown hr {
+  display: block;
+  height: 1px;
+  border: 0;
+  border-top: 1px solid var(--oma-border-dark);
+  margin: 2em 0;
+  padding: 0;
+}
+
+.Markdown img,
+.Markdown video,
+.Markdown audio {
+  max-width: 100%;
+}
+
+.Markdown > *:last-child:not(blockquote) {
+  margin-bottom: 0;
+}

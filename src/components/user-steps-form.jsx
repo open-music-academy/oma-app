@@ -166,7 +166,7 @@ function UserStepsForm({
         <enterDataForm.AppForm>
           <enterDataForm.Form layout="vertical">{renderEnterDataFormContent(enterDataForm)}</enterDataForm.Form>
         </enterDataForm.AppForm>
-        <div className="UserStepsForm-button">
+        <div className="mt-(--oma-control-height)">
           <Button size="lg" onClick={handleEnterDataButtonClick} className="w-full">
             {enterDataFormButtonText}
           </Button>
@@ -182,8 +182,8 @@ function UserStepsForm({
     );
     return (
       <div>
-        <div className="UserStepsForm-verificationMessageWrapper">
-          <Markdown className="UserStepsForm-verificationMessage">
+        <div className="mb-[50px]">
+          <Markdown className="text-center">
             {t('verificationMessage', { validityInMinutes: formatDuration(codeExpirationInMinutes, 'minutes') })}
           </Markdown>
           {verificationMessageDisclaimer}
@@ -199,7 +199,7 @@ function UserStepsForm({
             </enterCodeForm.AppField>
           </enterCodeForm.Form>
         </enterCodeForm.AppForm>
-        <div className="UserStepsForm-button">
+        <div className="mt-(--oma-control-height)">
           <Button size="lg" onClick={handleEnterCodeButtonClick} className="w-full">
             {t('common:confirm')}
           </Button>
@@ -222,7 +222,7 @@ function UserStepsForm({
   );
 
   const renderStepTitel = step => (
-    <span className={classNames({ 'UserStepsForm-step': true, 'is-selected': currentStepKey === step.key })}>
+    <span className={classNames('text-(length:--oma-font-size-sm)!', { 'font-bold': currentStepKey === step.key })}>
       {t(step.translationKey)}
     </span>
   );
@@ -237,7 +237,7 @@ function UserStepsForm({
       status: step.status
     }));
     return (
-      <div className="UserStepsForm-steps">
+      <div className="mb-[50px]">
         <Steps items={stepItems} labelPlacement="vertical" size="small" />
       </div>
     );
@@ -245,7 +245,7 @@ function UserStepsForm({
 
   return (
     <div className="UserStepsForm u-panel">
-      <div className="UserStepsForm-title">{title}</div>
+      <div className="mb-[30px] text-center">{title}</div>
       {renderSteps()}
       {currentStepKey === STEP.enterData && renderEnterDataForm()}
       {currentStepKey === STEP.enterCode && renderEnterCodeForm()}

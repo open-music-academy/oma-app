@@ -90,11 +90,10 @@ function UrlInput({
   };
 
   const renderInputPrefix = () => {
-    const classes = classNames(
-      'UrlInput-prefix',
-      { 'UrlInput-prefix--error': sourceType === SOURCE_TYPE.unsupported },
-      { 'UrlInput-prefix--warning': unsecureUrl }
-    );
+    const classes = classNames('w-[15px]', {
+      'text-warning-dark': unsecureUrl,
+      'text-destructive': sourceType === SOURCE_TYPE.unsupported && !unsecureUrl
+    });
 
     return (
       <Tooltip title={t(`tooltip_${sourceType}`)}>
@@ -103,7 +102,7 @@ function UrlInput({
     );
   };
 
-  const classes = classNames('UrlInput', 'u-input-and-button', { 'UrlInput--warning': unsecureUrl });
+  const classes = classNames('UrlInput', 'u-input-and-button', 'relative', { 'UrlInput--warning': unsecureUrl });
 
   return (
     <div className={classes}>
@@ -117,7 +116,11 @@ function UrlInput({
       <Button disabled={disabled} onClick={handleSelectButtonClick}>
         {t('common:select')}
       </Button>
-      {!!unsecureUrl && <div className="UrlInput-warning">{t('unsecureUrl')}</div>}
+      {!!unsecureUrl && (
+        <div className="absolute bottom-[-1.6em] text-(length:--oma-font-size-sm) text-warning-dark">
+          {t('unsecureUrl')}
+        </div>
+      )}
       <ResourceSelectorDialog
         url={value}
         isOpen={isDialogOpen}

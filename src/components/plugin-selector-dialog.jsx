@@ -78,14 +78,14 @@ function PluginSelectorDialog({ isOpen = false, onSelect = noop, onCancel = noop
   });
 
   const renderFooter = () => (
-    <div className="PluginSelectorDialog-footer">
+    <div className="flex justify-between">
       <div>
         <Button variant="outline" onClick={onPasteFromClipboard} className="PluginSelectorDialog-pasteButton">
           <PasteFromClipboardIcon />
           <span>{t('common:pasteFromClipboard')}</span>
         </Button>
       </div>
-      <div className="PluginSelectorDialog-footerButtonGroup">
+      <div className="grid auto-cols-max grid-flow-col items-center gap-control">
         <Button variant="outline" onClick={onCancel}>
           {t('common:cancel')}
         </Button>
@@ -103,7 +103,7 @@ function PluginSelectorDialog({ isOpen = false, onSelect = noop, onCancel = noop
       title={t('title')}
       footer={renderFooter()}
       onCancel={onCancel}
-      className="PluginSelectorDialog"
+      className="PluginSelectorDialog w-[560px]! max-w-[90vw]!"
     >
       <div className="u-modal-body">
         <Collapse accordion items={collapseItems} activeKey={activeGroupKey} onChange={handleCollapseChange} />

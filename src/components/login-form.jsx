@@ -160,19 +160,21 @@ export default function LoginForm({
             />
           </form.Form>
         </form.AppForm>
-        {!hasBlockingError && !!hasLoginFailed && <div className="LoginForm-errorMessage">{t('loginFailed')}</div>}
+        {!hasBlockingError && !!hasLoginFailed && (
+          <div className="text-destructive leading-[initial]">{t('loginFailed')}</div>
+        )}
         {!hasBlockingError && !!showPasswordReset && (
-          <div className="LoginForm-alternativeActionLink">
+          <div className="mt-content text-right text-(length:--oma-font-size-sm)">
             <a href={routes.getResetPasswordUrl()}>{t('forgotPassword')}</a>
           </div>
         )}
         {!hasBlockingError && !!showRegistration && (
-          <div className="LoginForm-alternativeActionLink">
+          <div className="mt-content text-right text-(length:--oma-font-size-sm)">
             <a href={routes.getRegisterUrl()}>{t('registrationLink')}</a>
           </div>
         )}
         {!hasBlockingError && !!showLoginButtons && (
-          <div className="LoginForm-loginButton">
+          <div className="mt-(--oma-control-height-lg)">
             <Button size="lg" onClick={handleLoginButtonClick} className="w-full">
               {t('common:logIn')}
             </Button>

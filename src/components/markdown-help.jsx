@@ -15,7 +15,12 @@ function MarkdownHelp({ inline = false, small = false, disabled = false }) {
 
   if (inline) {
     const inlineHelp = (
-      <div className={classNames('MarkdownHelp', 'MarkdownHelp--inline', { 'is-disabled': disabled })}>
+      <div
+        className={classNames(
+          'MarkdownHelp grid content-center justify-center',
+          disabled ? 'cursor-not-allowed' : 'cursor-pointer'
+        )}
+      >
         <MarkdownIcon />
       </div>
     );
@@ -33,10 +38,13 @@ function MarkdownHelp({ inline = false, small = false, disabled = false }) {
 
   const blockHelp = (
     <div
-      className={classNames('MarkdownHelp', 'MarkdownHelp--block', {
-        'MarkdownHelp--small': small,
-        'is-disabled': disabled
-      })}
+      className={classNames(
+        'MarkdownHelp grid cursor-pointer content-center justify-center bg-secondary-light text-foreground opacity-45 [transition:all_300ms_ease]',
+        small ? 'rounded-[2px] px-1 py-px text-(length:--oma-font-size-sm)' : 'rounded-[5px] px-[9px] py-[3px]',
+        disabled
+          ? 'hovered:cursor-not-allowed active:cursor-not-allowed focus:cursor-not-allowed'
+          : 'hovered:opacity-100 active:opacity-100 focus:opacity-100'
+      )}
       onClick={toggleModal}
     >
       <MarkdownIcon />
@@ -59,7 +67,7 @@ function MarkdownHelp({ inline = false, small = false, disabled = false }) {
               {lineIndex !== 0 && <br />}
               {tokens.map((token, tokenIndex) => (
                 <Fragment key={tokenIndex.toString()}>
-                  {tokenIndex !== 0 && <span className="MarkdownHelp-spaceIndicator">•</span>}
+                  {tokenIndex !== 0 && <span className="opacity-25">•</span>}
                   {tokenIndex !== 0 && !!token && ZERO_WIDTH_SPACE}
                   {splitAroundWords(token).map((word, wordIndex) => (
                     <Fragment key={wordIndex.toString()}>
@@ -79,30 +87,32 @@ function MarkdownHelp({ inline = false, small = false, disabled = false }) {
   const renderBlockHelp = () => {
     const parts = t('blockHelpMarkdown').replaceAll('<space>', ' ').split('\n\n');
     return (
-      <div className="MarkdownHelp-blockHelpContent u-modal-body">
-        <table className="MarkdownHelp-blockHelpTable">
+      <div className="u-modal-body phone:overflow-x-auto">
+        <table className="w-full table-fixed border-collapse">
           <thead>
             <tr>
-              <th className="MarkdownHelp-blockHelpTableHeaderCell">
-                <p className="MarkdownHelp-blockHelpTableHeader">{t('blockHelpTableHeaderLeft')}</p>
-                <p className="MarkdownHelp-blockHelpTableHeaderAnnotation">
+              <th className="border-b border-b-foreground pb-2 text-left align-text-bottom">
+                <p className="mb-0 font-bold [font-size:150%]">{t('blockHelpTableHeaderLeft')}</p>
+                <p className="mb-0 font-normal italic [font-size:85%]">
                   <Trans
                     t={t}
                     i18nKey="blockHelpTableHeaderAnnotation"
-                    components={[<span key="space-indicator" className="MarkdownHelp-spaceIndicator" />]}
+                    components={[<span key="space-indicator" className="opacity-25" />]}
                   />
                 </p>
               </th>
-              <th className="MarkdownHelp-blockHelpTableHeaderCell">
-                <p className="MarkdownHelp-blockHelpTableHeader">{t('blockHelpTableHeaderRight')}</p>
+              <th className="border-b border-b-foreground pb-2 text-left align-text-bottom">
+                <p className="mb-0 font-bold [font-size:150%]">{t('blockHelpTableHeaderRight')}</p>
               </th>
             </tr>
           </thead>
           <tbody>
             {parts.map((part, index) => (
               <tr key={index.toString()}>
-                <td className="MarkdownHelp-blockHelpTableCell">{renderMarkdownCode(part)}</td>
-                <td className="MarkdownHelp-blockHelpTableCell">
+                <td className="MarkdownHelp-blockHelpTableCell w-1/2 py-2 pr-[25px] pl-0 align-text-bottom">
+                  {renderMarkdownCode(part)}
+                </td>
+                <td className="MarkdownHelp-blockHelpTableCell w-1/2 py-2 pr-[25px] pl-0 align-text-bottom">
                   <Markdown>{part}</Markdown>
                 </td>
               </tr>
@@ -110,7 +120,7 @@ function MarkdownHelp({ inline = false, small = false, disabled = false }) {
           </tbody>
           <tfoot>
             <tr>
-              <td colSpan="2" className="MarkdownHelp-blockHelpTableFooterCell">
+              <td colSpan="2" className="border-t border-t-foreground pt-2 text-left align-text-bottom [font-size:85%]">
                 <Markdown>{t('blockHelpTableFoot')}</Markdown>
               </td>
             </tr>

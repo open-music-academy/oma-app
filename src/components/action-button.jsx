@@ -13,7 +13,9 @@ export const ACTION_BUTTON_INTENT = {
 };
 
 export function ActionButtonGroup({ children = null }) {
-  return <span className="ActionButtonGroup">{children}</span>;
+  return (
+    <span className="ActionButtonGroup grid auto-cols-max grid-flow-col items-center gap-control">{children}</span>
+  );
 }
 
 ActionButtonGroup.propTypes = {
@@ -28,16 +30,24 @@ function ActionButton({
   overlay = false,
   disabled = false
 }) {
-  const classes = classNames({
-    'ActionButton': true,
-    'ActionButton--default': intent === ACTION_BUTTON_INTENT.default,
-    'ActionButton--info': intent === ACTION_BUTTON_INTENT.info,
-    'ActionButton--success': intent === ACTION_BUTTON_INTENT.success,
-    'ActionButton--warning': intent === ACTION_BUTTON_INTENT.warning,
-    'ActionButton--error': intent === ACTION_BUTTON_INTENT.error,
-    'ActionButton--disabled': !!disabled,
-    'ActionButton--overlay': overlay
-  });
+  const classes = classNames(
+    {
+      'ActionButton': true,
+      'ActionButton--default': intent === ACTION_BUTTON_INTENT.default,
+      'ActionButton--info': intent === ACTION_BUTTON_INTENT.info,
+      'ActionButton--success': intent === ACTION_BUTTON_INTENT.success,
+      'ActionButton--warning': intent === ACTION_BUTTON_INTENT.warning,
+      'ActionButton--error': intent === ACTION_BUTTON_INTENT.error,
+      'ActionButton--disabled': !!disabled
+    },
+    'inline-flex items-center justify-center hovered:rounded-md active:rounded-md',
+    overlay
+      ? 'size-[calc(var(--oma-control-height-sm)-2px)] rounded-md bg-white opacity-90 [box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border)]'
+      : 'size-(--oma-control-height-sm)',
+    disabled
+      ? 'hovered:bg-transparent hovered:[box-shadow:none] active:bg-transparent active:[box-shadow:none]'
+      : 'hovered:bg-white hovered:[box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border-dark)] active:bg-white active:[box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border-dark)]'
+  );
 
   const handleClick = event => {
     if (!disabled) {

@@ -1,0 +1,8 @@
+/* NavigationMobile: the rules that are not Tailwind classes (Phase 5b) */
+.NavigationMobile-drawerContentItem [data-slot='badge-count'] {
+  font-size: var(--oma-font-size-xs) !important;
+}
+
+.NavigationMobile-drawerLanguageItem [data-slot='collapse-header'] {
+  padding: 0 !important;
+}

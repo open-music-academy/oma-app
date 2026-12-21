@@ -6,17 +6,25 @@ import { InfoIcon } from './icons/icons.tsx';
 
 function Info({ children = null, iconAfterContent = false, tooltip = null, className = '' }) {
   return (
-    <span className={`Info ${className}`}>
+    <span className={`Info relative ${className}`}>
       {!!iconAfterContent && children}
       {!!tooltip && (
         <Tooltip title={tooltip}>
           <InfoIcon
             aria-label="info-circle"
-            className={classNames('Info-icon', 'Info-icon--help', { 'Info-icon--afterContent': iconAfterContent })}
+            className={classNames(
+              'left-[calc(-1*(var(--oma-font-size)+5px))] h-full text-secondary-dark! cursor-help!',
+              iconAfterContent ? 'mx-control my-0 [position:initial]' : 'absolute'
+            )}
           />
         </Tooltip>
       )}
-      {!tooltip && <InfoIcon aria-label="info-circle" className="Info-icon" />}
+      {!tooltip && (
+        <InfoIcon
+          aria-label="info-circle"
+          className="absolute left-[calc(-1*(var(--oma-font-size)+5px))] h-full text-secondary-dark!"
+        />
+      )}
       {!iconAfterContent && children}
     </span>
   );

@@ -1,0 +1,16 @@
+/* StepSlider: a larger handle and touch area on touch screens (the former mixin m-antd-slider-mobile-enhancements) */
+@media (pointer: coarse) {
+  .StepSlider [data-slot='slider-handle'] {
+    transform: scale(1.5) !important;
+  }
+
+  .StepSlider [data-slot='slider-handle']::before {
+    content: '' !important;
+    position: absolute !important;
+    inset-inline-start: -17px !important;
+    inset-block-start: -17px !important;
+    width: 34px !important;
+    height: 34px !important;
+    background-color: transparent !important;
+  }
+}

@@ -1,0 +1,13 @@
+/* DocumentCard: the rules that are not Tailwind classes (Phase 5b) */
+.DocumentCard [data-slot='card-head'] {
+  padding: 0 var(--oma-content-padding) !important;
+}
+
+.DocumentCard [data-slot='card-body'] {
+  padding: var(--oma-content-padding) !important;
+}
+
+.DocumentCard [data-slot='card-actions'] > * {
+  display: flex;
+  justify-content: center;
+}

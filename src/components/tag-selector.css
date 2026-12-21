@@ -1,0 +1,11 @@
+/* TagSelector: the rules that are not Tailwind classes (Phase 5b) */
+
+/* The link's element rule sets color and text-decoration too */
+.TagSelector-link {
+  color: var(--oma-text);
+  text-decoration: none;
+}
+
+.TagSelector-link.is-active {
+  color: #FFFFFF;
+}

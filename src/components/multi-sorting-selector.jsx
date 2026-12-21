@@ -27,7 +27,9 @@ function MultiSortingSelector({ sortings, defaultSorting, options, size = 'middl
     <div className="MultiSortingSelector">
       {sortings.map((sorting, sortingsIndex) => (
         <Fragment key={sortingsIndex}>
-          {sortingsIndex > 0 && <div className="MultiSortingSelector-sortersSeparator">{t('sortersJoiningText')}</div>}
+          {sortingsIndex > 0 && (
+            <div className="pl-[15px] text-(length:--oma-font-size-xs)">{t('sortersJoiningText')}</div>
+          )}
           <SortingSelector
             size={size}
             options={options}
@@ -36,7 +38,7 @@ function MultiSortingSelector({ sortings, defaultSorting, options, size = 'middl
           />
         </Fragment>
       ))}
-      <div className="MultiSortingSelector-sorterButtons">
+      <div className="MultiSortingSelector-sorterButtons grid grid-flow-col gap-2.5 px-[15px] py-[5px] [justify-content:start]">
         <Button variant="outline" size="sm" onClick={handleAddSorterClick}>
           <PlusIcon aria-label="plus" />
           {t('addSorterButton')}

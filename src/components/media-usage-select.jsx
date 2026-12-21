@@ -20,6 +20,12 @@ const mapToStringMemoized = memoizee(usageFilterMapToUsageFilterValue, { max: 1 
 
 const defaultPopoverOptionValues = usageFilterValueToUsageFilterMap('');
 
+const usageOptionDisplayIconColorClasses = {
+  i: 'text-foreground-secondary',
+  y: 'text-success',
+  n: 'text-destructive'
+};
+
 function MediaUsageSelect({ value = '', onChange = noop, disabled = false }) {
   const { t } = useTranslation('mediaUsageSelect');
   const optionValues = stringToMapMemoized(value);
@@ -43,15 +49,17 @@ function MediaUsageSelect({ value = '', onChange = noop, disabled = false }) {
   };
 
   const renderUsageOptionDisplay = optionKey => {
-    const iconClasses = classNames([
-      'MediaUsageSelect-usageOptionDisplayIcon',
-      `MediaUsageSelect-usageOptionDisplayIcon--${optionValues[optionKey]}`,
-      { 'is-disabled': disabled }
-    ]);
+    const iconClasses = classNames(
+      'text-(length:--oma-font-size-sm)',
+      disabled ? 'text-disabled' : usageOptionDisplayIconColorClasses[optionValues[optionKey]]
+    );
 
     return (
-      <div key={optionKey} className="MediaUsageSelect-usageOptionDisplay">
-        <div className="MediaUsageSelect-usageOptionDisplayLetter">{optionKey}</div>
+      <div
+        key={optionKey}
+        className="grid grid-flow-col grid-cols-[repeat(2,auto)] grid-rows-[auto] items-center gap-px"
+      >
+        <div className="font-bold">{optionKey}</div>
         <div className={iconClasses}>
           <CircleFilledIcon />
         </div>
@@ -60,12 +68,10 @@ function MediaUsageSelect({ value = '', onChange = noop, disabled = false }) {
   };
 
   const renderUsageOptionEditor = optionKey => (
-    <div key={optionKey} className="MediaUsageSelect-usageOptionEditor">
-      <div className="MediaUsageSelect-usageOptionEditorLetter">{optionKey}</div>
-      <div className="MediaUsageSelect-usageOptionEditorOptionText">
-        {t(`usageOptionEditorOptionText_${optionKey}`)}
-      </div>
-      <div className="MediaUsageSelect-usageOptionEditorRadioGroup">
+    <div key={optionKey} className="mb-[25px] grid grid-cols-[auto_1fr] grid-rows-[auto_auto] gap-x-5 gap-y-[3px]">
+      <div className="col-[1] row-[1/3] text-(length:--oma-font-size-xxl)">{optionKey}</div>
+      <div className="col-[2] row-[1] font-bold">{t(`usageOptionEditorOptionText_${optionKey}`)}</div>
+      <div className="col-[2] row-[2]">
         <Radio.Group
           name={optionKey}
           disabled={disabled}
@@ -81,15 +87,15 @@ function MediaUsageSelect({ value = '', onChange = noop, disabled = false }) {
   );
 
   const renderEditorPopoverTitle = () => {
-    return <div className="MediaUsageSelect-editorPopoverTitle">{t('editorPopoverTitle')}</div>;
+    return <div className="p-control-wide text-(length:--oma-font-size-lg)">{t('editorPopoverTitle')}</div>;
   };
 
   const renderEditorPopoverContent = () => {
     return (
-      <div className="MediaUsageSelect-editorPopoverContent">
-        <div className="MediaUsageSelect-editorPopoverStartingPhrase">{t('usageOptionStartingPhrase')}</div>
+      <div className="p-control-wide">
+        <div className="mb-[25px]">{t('usageOptionStartingPhrase')}</div>
         <div>{MEDIA_USAGE_KEYS.map(renderUsageOptionEditor)}</div>
-        <div className="MediaUsageSelect-editorPopoverCloseButton">
+        <div className="mt-[25px] text-right">
           <Button onClick={applyEditorPopoverChanges}>{t('common:apply')}</Button>
         </div>
       </div>
@@ -106,8 +112,14 @@ function MediaUsageSelect({ value = '', onChange = noop, disabled = false }) {
         content={renderEditorPopoverContent()}
         onOpenChange={handleEditorPopoverOpenChange}
       >
-        <Button className="MediaUsageSelect-usageOptionsButton" disabled={disabled} variant="outline">
-          <div className="MediaUsageSelect-usageOptions">{MEDIA_USAGE_KEYS.map(renderUsageOptionDisplay)}</div>
+        <Button
+          className="w-full justify-start! hovered:[color:unset]! focus:[color:unset]! active:[color:unset]!"
+          disabled={disabled}
+          variant="outline"
+        >
+          <div className="grid grid-flow-col grid-cols-[repeat(8,auto)] grid-rows-[auto] gap-2.5">
+            {MEDIA_USAGE_KEYS.map(renderUsageOptionDisplay)}
+          </div>
         </Button>
       </Popover>
     </div>

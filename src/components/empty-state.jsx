@@ -35,7 +35,7 @@ function EmptyState({
           {button.icon || null}
           {button.text}
         </Button>
-        {!!button.subtext && <div className="EmptyState-buttonSubtext">{button.subtext}</div>}
+        {!!button.subtext && <div className="mt-[5px] text-(length:--oma-font-size-sm)">{button.subtext}</div>}
       </div>
     );
   }

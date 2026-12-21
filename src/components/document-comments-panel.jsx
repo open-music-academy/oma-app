@@ -147,21 +147,24 @@ function DocumentCommentsPanel({
   const renderComment = comment => {
     const userUrl = routes.getUserProfileUrl(comment.createdBy._id);
     return (
-      <div className="DocumentCommentsPanel-comment" key={comment._id}>
-        <div className="DocumentCommentsPanel-metadata">
+      <div
+        className="relative m-content mb-[calc(3*var(--oma-content-padding))] last-of-type:mb-content"
+        key={comment._id}
+      >
+        <div className="flex justify-between text-(length:--oma-font-size-sm)">
           <a href={userUrl}>{comment.createdBy.displayName}</a>
-          <div className="DocumentCommentsPanel-date">{formatDate(comment.createdOn)}</div>
+          <div className="italic">{formatDate(comment.createdOn)}</div>
         </div>
         {!comment.deletedOn && (
-          <div className="DocumentCommentsPanel-text">
+          <div className="mx-0 my-[5px] rounded-md bg-background-light p-content">
             <Markdown>{comment.text}</Markdown>
           </div>
         )}
         {!!comment.deletedOn && (
-          <div className="DocumentCommentsPanel-text DocumentCommentsPanel-text--deleted">{t('commentDeleted')}</div>
+          <div className="mx-0 my-[5px] rounded-md bg-background-light p-content italic">{t('commentDeleted')}</div>
         )}
         <Restricted to={permissions.DELETE_PUBLIC_CONTENT}>
-          <div className="DocumentCommentsPanel-commentDeleteButton">
+          <div className="absolute right-[-25px] bottom-0">
             <DeleteButton onClick={() => handleDeleteCommentClick(comment)} disabled={comment.deletedOn} />
           </div>
         </Restricted>
@@ -171,13 +174,10 @@ function DocumentCommentsPanel({
 
   const renderTopicHeader = topic => {
     return (
-      <div className="DocumentCommentsPanel-topicHeader">
-        <div className="DocumentCommentsPanel-topicInputPrefix">{t('topicHeaderPrefix')}:</div>
+      <div className="flex items-center">
+        <div className="mr-2.5 font-bold whitespace-nowrap">{t('topicHeaderPrefix')}:</div>
         {topic === editedTopic && (
-          <div
-            className="DocumentCommentsPanel-topicInput DocumentCommentsPanel-topicInput--edit"
-            onClick={handleTopicInputClick}
-          >
+          <div className="mr-2.5 w-full px-0 py-[5px]" onClick={handleTopicInputClick}>
             <MarkdownInput
               inline
               value={editedTopicNewText}
@@ -199,7 +199,7 @@ function DocumentCommentsPanel({
 
     if (topic === editedTopic) {
       return (
-        <div className="DocumentCommentsPanel-editTopicButtonsGroup">
+        <div className="grid auto-cols-max grid-flow-col items-center gap-control">
           <Button variant="outline" disabled={isRenamingTopic} onClick={handleCancelEditedTopicClick} size="icon">
             <XIcon aria-label="close" />
           </Button>
@@ -236,7 +236,7 @@ function DocumentCommentsPanel({
     const showAsLoading = !isPostingDisabled && isSavingComment;
     return (
       <Restricted to={permissions.CREATE_CONTENT}>
-        <div className="DocumentCommentsPanel-comment">
+        <div className="relative m-content mb-[calc(3*var(--oma-content-padding))] last-of-type:mb-content">
           <MarkdownInput
             preview
             value={currentComment}
@@ -247,7 +247,7 @@ function DocumentCommentsPanel({
             onChange={handleCurrentCommentChange}
           />
           <Button
-            className="DocumentCommentsPanel-postCommentButton"
+            className="mt-5 ml-auto flex!"
             onClick={handlePostCommentClick}
             disabled={isPostingDisabled || showAsLoading}
           >
@@ -282,9 +282,9 @@ function DocumentCommentsPanel({
     collapseItems.push({
       key: NEW_TOPIC_PANEL_KEY,
       label: (
-        <div className="DocumentCommentsPanel-topicHeader">
-          <div className="DocumentCommentsPanel-topicInputPrefix">{t('newTopicHeaderPrefix')}:</div>
-          <div className="DocumentCommentsPanel-topicInput" onClick={handleTopicInputClick}>
+        <div className="flex items-center">
+          <div className="mr-2.5 font-bold whitespace-nowrap">{t('newTopicHeaderPrefix')}:</div>
+          <div className="w-full px-0 py-[5px]" onClick={handleTopicInputClick}>
             <MarkdownInput
               inline
               autoFocus
@@ -332,7 +332,7 @@ function DocumentCommentsPanel({
             items={collapseItems}
           />
           {!!userCanWriteComments && !shouldShowNewTopicPanel && (
-            <Button className="DocumentCommentsPanel-newTopicButton" onClick={handleNewTopicButtonClick}>
+            <Button className="mt-5" onClick={handleNewTopicButtonClick}>
               {t('addNewTopicButtonText')}
             </Button>
           )}

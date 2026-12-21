@@ -8,7 +8,7 @@ function DocumentBadgesCell({ publicContext }) {
   const { t } = useTranslation('documentBadgesCell');
 
   return (
-    <div className="DocumentBadgesCell">
+    <div className="DocumentBadgesCell grid auto-cols-max grid-flow-col items-center gap-control">
       {!!publicContext.archived && (
         <Tooltip title={t('archivedDocumentBadge')}>
           <InboxIcon aria-label="inbox" className="u-large-badge" />

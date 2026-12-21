@@ -1,0 +1,8 @@
+/* MarkdownHelp: the rules that are not Tailwind classes (Phase 5b) */
+.MarkdownHelp-blockHelpTableCell img {
+  vertical-align: text-top;
+}
+
+.MarkdownHelp-blockHelpTableCell blockquote {
+  margin: 0;
+}

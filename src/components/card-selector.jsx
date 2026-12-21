@@ -16,12 +16,20 @@ function CardSelector({
   const renderCard = (card, index) => {
     const isSelected = selectedCardIndex === index;
     const isVisited = visitedCardIndices.includes(index);
-    const classes = classNames({
-      'CardSelector-card': true,
-      'is-disabled': disabled,
-      'is-selected': !disabled && isSelected,
-      'is-visited': !disabled && (isVisited || (treatSelectedCardAsVisited && isSelected))
-    });
+    const showAsSelected = !disabled && isSelected;
+    const showAsVisited = !disabled && (isVisited || (treatSelectedCardAsVisited && isSelected));
+    const classes = classNames(
+      'flex h-[30px] w-[20px] select-none items-center justify-center rounded-md border text-(length:--oma-font-size-xs)',
+      disabled ? 'cursor-not-allowed text-disabled' : 'cursor-pointer hovered:border-primary',
+      disabled && 'border-disabled',
+      showAsSelected
+        && 'border-primary [box-shadow:0_0_0_var(--oma-outline-width)_color-mix(in_srgb,var(--oma-primary)_20%,transparent)]',
+      showAsVisited && !showAsSelected && 'border-[#c0cddd]',
+      !disabled && !showAsSelected && !showAsVisited && 'border-border',
+      disabled && 'bg-background-light',
+      showAsVisited && 'bg-[#e1e7ef]',
+      !disabled && !showAsVisited && 'bg-background-base'
+    );
 
     return (
       <Tooltip title={card.tooltip} key={index}>
@@ -32,7 +40,7 @@ function CardSelector({
     );
   };
 
-  return <div className="CardSelector">{cards.map(renderCard)}</div>;
+  return <div className="CardSelector flex flex-wrap items-center">{cards.map(renderCard)}</div>;
 }
 
 CardSelector.propTypes = {

@@ -1,0 +1,6 @@
+/* SectionDisplay: the rules that are not Tailwind classes (Phase 5b) */
+
+/* Shows the toolbar of a section with a hoverable border, which is hidden otherwise */
+.SectionDisplay.SectionDisplay--hoverable:hover .SectionDisplay-toolbar {
+  display: flex;
+}

@@ -65,7 +65,7 @@ function NavigationMobile() {
 
   const renderDrawerTitle = () => {
     return (
-      <div className="NavigationMobile-drawerTitle">
+      <div className="flex justify-between">
         <b>{user?.displayName || t('common:hello')}</b>
         <Button variant="ghost" onClick={handleDrawerClose} size="icon">
           <XIcon aria-label="close" />
@@ -85,24 +85,25 @@ function NavigationMobile() {
         expandIconPosition="end"
         expandIcon={renderExpandIcon}
         onChange={handleLanguageCollapseChange}
-        className="NavigationMobile-drawerLanguageItem"
+        className="NavigationMobile-drawerLanguageItem w-full"
         items={[
           {
             key: 'language-panel',
             label: (
-              <div className="NavigationMobile-drawerContentItem">
+              <div className="NavigationMobile-drawerContentItem grid w-full grid-flow-col place-content-start items-center gap-content px-0 py-2.5">
                 <LanguageIcon />
                 {t('common:language')}
               </div>
             ),
             children: (
-              <div className="NavigationMobile-drawerContentItemChildren">
+              <div className="grid grid-flow-row place-items-start gap-2.5 pl-content">
                 {languagesData.map(languageData => (
                   <div
                     key={languageData.code}
-                    className={classNames('NavigationMobile-languageMenuItem', {
-                      'is-selected': languageData.code === selectedLanguageCode
-                    })}
+                    className={classNames(
+                      'w-full p-2.5',
+                      languageData.code === selectedLanguageCode && 'rounded-md bg-background-light'
+                    )}
                     onClick={() => handleLanguageChange(languageData.code)}
                   >
                     {languageData.name}
@@ -121,7 +122,11 @@ function NavigationMobile() {
       .filter(item => item.showWhen)
       .map(({ key, label, icon, badge, onClick }) => {
         return (
-          <div key={key} onClick={onClick} className="NavigationMobile-drawerContentItem">
+          <div
+            key={key}
+            onClick={onClick}
+            className="NavigationMobile-drawerContentItem grid w-full grid-flow-col place-content-start items-center gap-content px-0 py-2.5"
+          >
             {icon}
             {label}
             {badge}
@@ -130,7 +135,7 @@ function NavigationMobile() {
       });
 
     return (
-      <div className="NavigationMobile-drawerContentItems">
+      <div className="mb-[15px] grid grid-flow-row place-items-start gap-2.5">
         {items}
         {renderLanguageItem()}
       </div>
@@ -154,7 +159,7 @@ function NavigationMobile() {
   };
 
   return (
-    <div className="NavigationMobile">
+    <div className="NavigationMobile grid items-center justify-items-end">
       <Button variant="link" onClick={handleMenuClick} size="icon">
         <MenuIcon />
       </Button>
@@ -165,9 +170,9 @@ function NavigationMobile() {
         title={renderDrawerTitle()}
         onClose={handleDrawerClose}
       >
-        <div className="NavigationMobile-drawerContent">
+        <div className="flex h-full flex-col justify-between">
           <div>
-            <div className="NavigationMobile-drawerContentSearch">
+            <div className="mb-10">
               <SearchBar onSearch={handleSearch} autoFocus />
             </div>
             {renderDrawerItems()}

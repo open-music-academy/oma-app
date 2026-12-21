@@ -1,0 +1,20 @@
+/* NeverScrollingTextArea: the rules that are not Tailwind classes (Phase 5b) */
+.NeverScrollingTextArea textarea {
+  resize: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background-color: inherit !important;
+}
+
+.NeverScrollingTextArea.NeverScrollingTextArea--horizontalAlignmentLeft textarea {
+  text-align: left;
+}
+
+.NeverScrollingTextArea.NeverScrollingTextArea--horizontalAlignmentCenter textarea {
+  text-align: center;
+}
+
+.NeverScrollingTextArea.NeverScrollingTextArea--horizontalAlignmentRight textarea {
+  text-align: right;
+}

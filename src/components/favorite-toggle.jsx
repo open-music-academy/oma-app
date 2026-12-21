@@ -56,7 +56,11 @@ function FavoriteToggle({ type, id, useTooltip = true, showAsButton = false, dis
     }
   };
 
-  const classes = classNames('FavoriteToggle', { 'is-set': isSet }, { 'is-disabled': disabled });
+  const classes = classNames(
+    'FavoriteToggle flex justify-center text-[20px]',
+    disabled ? 'cursor-not-allowed text-border' : 'cursor-pointer',
+    !disabled && isSet && 'text-secondary-dark'
+  );
 
   const renderFavoriteIcon = () => (
     <div className={classes} onClick={handleClick}>

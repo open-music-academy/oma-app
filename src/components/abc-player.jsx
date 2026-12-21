@@ -106,7 +106,7 @@ function AbcPlayer({ renderResult = null, initialVolume = 1 }) {
   if (controlsState) {
     return (
       <div className="AbcPlayer">
-        <div className="AbcPlayer-controls">
+        <div className="rounded-md bg-background-light p-[15px]">
           <MediaPlayerProgressBar disabled />
           <MediaPlayerControls
             allowLoop

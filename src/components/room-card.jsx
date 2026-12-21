@@ -59,9 +59,9 @@ function RoomCard({
     const title = isDeletedRoom ? t('common:roomNotAvailable') : roomName;
 
     const classes = classNames(
-      'RoomCard-title',
-      { 'RoomCard-title--deletedRoom': isDeletedRoom },
-      { 'RoomCard-title--disabledNavigation': !userAccessibleRoom }
+      'truncate text-left text-(length:--oma-font-size) font-bold',
+      isDeletedRoom && 'pointer-events-none italic',
+      isDeletedRoom || !userAccessibleRoom ? 'cursor-default text-foreground-secondary' : 'cursor-pointer'
     );
 
     return (
@@ -74,7 +74,7 @@ function RoomCard({
   const renderUserAction = (isCollaborative, tooltip) => {
     return (
       <Tooltip title={tooltip}>
-        <div className="RoomCard-helpAction">
+        <div className="cursor-help">
           {isCollaborative ? <UsersGroupIcon aria-label="team" /> : <UserIcon aria-label="user" />}
         </div>
       </Tooltip>
@@ -84,7 +84,7 @@ function RoomCard({
   const renderInfoAction = tooltip => {
     return (
       <Tooltip title={tooltip}>
-        <div className="RoomCard-helpAction">
+        <div className="cursor-help">
           <InfoIcon aria-label="info-circle" />
         </div>
       </Tooltip>
@@ -112,7 +112,7 @@ function RoomCard({
     actions.push(
       renderUserAction(
         userAccessibleRoom.isCollaborative,
-        <div className="RoomCard-infoTooltip">
+        <div className="grid grid-flow-row">
           {!!userAccessibleRoom.isCollaborative && <div>{t('collaborativeRoom')}</div>}
           <div>{t('createdByUser', { user: userAccessibleRoom.owner?.displayName })}</div>
           <div>{!userAccessibleRoom.isCollaborative && t('hasCountMembers', { count: membersCount })}</div>
@@ -123,7 +123,7 @@ function RoomCard({
 
     actions.push(
       renderInfoAction(
-        <div className="RoomCard-infoTooltip">
+        <div className="grid grid-flow-row">
           {!!favoriteRoom && <div>{t('common:favoritedByTooltip', { count: favoriteRoom.favoritedByCount })}</div>}
           <div>{t('createdOnDate', { date: formatDate(userAccessibleRoom.createdOn) })}</div>
           <div>{t('updatedOnDate', { date: formatDate(userAccessibleRoom.updatedOn) })}</div>
@@ -137,7 +137,7 @@ function RoomCard({
     actions.push(
       renderUserAction(
         roomInvitation.room?.isCollaborative,
-        <div className="RoomCard-infoTooltip">
+        <div className="grid grid-flow-row">
           {!!roomInvitation.room?.isCollaborative && <div>{t('collaborativeRoom')}</div>}
           <div>{t('createdByUser', { user: roomInvitation.room?.owner?.displayName })}</div>
         </div>
@@ -146,7 +146,7 @@ function RoomCard({
 
     actions.push(
       renderInfoAction(
-        <div className="RoomCard-infoTooltip">
+        <div className="grid grid-flow-row">
           <div>{t('common:invitedOnDate', { date: formatDate(roomInvitation.sentOn) })}</div>
           <div>
             <Markdown>{t('invitationValidUntilDate', { date: formatDate(roomInvitation.expiresOn) })}</Markdown>
@@ -175,16 +175,20 @@ function RoomCard({
   }
 
   const contentClasses = classNames(
-    'RoomCard-content',
-    { 'RoomCard-content--deletedRoom': isDeletedRoom },
-    { 'RoomCard-content--disabledNavigation': !userAccessibleRoom }
+    'line-clamp-3 h-[70px]',
+    isDeletedRoom && 'pointer-events-none italic',
+    isDeletedRoom || !userAccessibleRoom ? 'cursor-default text-foreground-secondary' : 'cursor-pointer'
   );
 
   return (
-    <Card className="RoomCard" actions={actions} title={renderTitle()}>
+    <Card
+      className="RoomCard w-[330px] phone:max-w-[calc(100vw-2*var(--oma-page-padding))]"
+      actions={actions}
+      title={renderTitle()}
+    >
       <div className={contentClasses} onClick={handleCardClick}>
-        <div className="RoomCard-details">
-          <div className="RoomCard-description">
+        <div className="text-(length:--oma-font-size-sm)">
+          <div className="line-clamp-3">
             {userAccessibleRoom?.shortDescription || roomInvitation?.room?.shortDescription}
           </div>
         </div>

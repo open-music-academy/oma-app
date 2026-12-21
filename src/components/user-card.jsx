@@ -62,7 +62,7 @@ function UserCard({
   const renderInfoAction = info => {
     return (
       <Tooltip title={info} key="info">
-        <div className="UserCard-helpAction">
+        <div className="cursor-help">
           <InfoIcon aria-label="info-circle" />
         </div>
       </Tooltip>
@@ -96,7 +96,7 @@ function UserCard({
   if (roomInvitation) {
     actions.push(
       renderInfoAction(
-        <div className="UserCard-infoTooltip">
+        <div className="grid grid-flow-row">
           <div>{t('common:invitedOnDate', { date: formatDate(roomInvitation.sentOn) })}</div>
           <div>{t('invitationExpiresOnDate', { date: formatDate(roomInvitation.expiresOn) })}</div>
         </div>
@@ -111,26 +111,29 @@ function UserCard({
   }
 
   return (
-    <Card className="UserCard" actions={actions}>
+    <Card className="UserCard w-[241.25px] phone:max-w-[calc(100vw-2*var(--oma-page-padding))]" actions={actions}>
       <div
-        className={classNames('UserCard-content', { 'UserCard-content--noAccount': !accessibleUser })}
+        className={classNames(
+          'grid h-[210px] grid-rows-[auto_auto_1fr] items-center gap-[5px] overflow-hidden',
+          accessibleUser ? 'cursor-pointer' : 'cursor-default'
+        )}
         onClick={handleCardClick}
       >
         <Avatar
           shape="circle"
           size={AVATAR_SIZE}
-          className="UserCard-avatar u-avatar"
+          className="u-avatar m-[0_auto]!"
           src={avatarUrl || urlUtils.getGravatarUrl()}
         />
-        <div className="UserCard-title">
+        <div className="truncate text-center font-bold">
           {accessibleUser?.displayName}
           {roomInvitation?.email}
         </div>
-        <div className="UserCard-details">
+        <div className="line-clamp-3 text-center text-(length:--oma-font-size-sm)">
           {!!accessibleUser
             && !accessibleUser.accounClosedOn
             && (accessibleUser.shortDescription || accessibleUser.organization)}
-          <div className="UserCard-detailsMissingData">
+          <div className="pointer-events-none cursor-default text-foreground-secondary italic">
             {!!accessibleUser?.accountClosedOn && t('common:accountClosed')}
             {!!roomInvitation && t('pendingInvitation')}
           </div>

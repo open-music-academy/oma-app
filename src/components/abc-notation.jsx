@@ -23,7 +23,7 @@ function AbcNotation({ abcCode = '', onRender = noop }) {
 
   return (
     <div className="AbcNotation">
-      <div className="AbcNotation-notes" ref={abcContainerRef} />
+      <div className="text-black" ref={abcContainerRef} />
     </div>
   );
 }

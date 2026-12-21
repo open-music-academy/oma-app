@@ -1,0 +1,1024 @@
+/*
+ * Utility classes (u-…), set by components and plugins (Phase 5b: plain CSS, formerly utilities.less). The width
+ * classes u-width-0 to u-width-100 are put together from stored section widths, so all of them stay.
+ * #2F2F2F is darken(@edu-text-color, 20%) as LESS computed it.
+ */
+.u-width-0 {
+  width: 0% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-0 {
+    width: 100% !important;
+  }
+}
+.u-width-1 {
+  width: 1% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-1 {
+    width: 100% !important;
+  }
+}
+.u-width-2 {
+  width: 2% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-2 {
+    width: 100% !important;
+  }
+}
+.u-width-3 {
+  width: 3% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-3 {
+    width: 100% !important;
+  }
+}
+.u-width-4 {
+  width: 4% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-4 {
+    width: 100% !important;
+  }
+}
+.u-width-5 {
+  width: 5% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-5 {
+    width: 100% !important;
+  }
+}
+.u-width-6 {
+  width: 6% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-6 {
+    width: 100% !important;
+  }
+}
+.u-width-7 {
+  width: 7% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-7 {
+    width: 100% !important;
+  }
+}
+.u-width-8 {
+  width: 8% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-8 {
+    width: 100% !important;
+  }
+}
+.u-width-9 {
+  width: 9% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-9 {
+    width: 100% !important;
+  }
+}
+.u-width-10 {
+  width: 10% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-10 {
+    width: 100% !important;
+  }
+}
+.u-width-11 {
+  width: 11% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-11 {
+    width: 100% !important;
+  }
+}
+.u-width-12 {
+  width: 12% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-12 {
+    width: 100% !important;
+  }
+}
+.u-width-13 {
+  width: 13% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-13 {
+    width: 100% !important;
+  }
+}
+.u-width-14 {
+  width: 14% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-14 {
+    width: 100% !important;
+  }
+}
+.u-width-15 {
+  width: 15% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-15 {
+    width: 100% !important;
+  }
+}
+.u-width-16 {
+  width: 16% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-16 {
+    width: 100% !important;
+  }
+}
+.u-width-17 {
+  width: 17% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-17 {
+    width: 100% !important;
+  }
+}
+.u-width-18 {
+  width: 18% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-18 {
+    width: 100% !important;
+  }
+}
+.u-width-19 {
+  width: 19% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-19 {
+    width: 100% !important;
+  }
+}
+.u-width-20 {
+  width: 20% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-20 {
+    width: 100% !important;
+  }
+}
+.u-width-21 {
+  width: 21% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-21 {
+    width: 100% !important;
+  }
+}
+.u-width-22 {
+  width: 22% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-22 {
+    width: 100% !important;
+  }
+}
+.u-width-23 {
+  width: 23% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-23 {
+    width: 100% !important;
+  }
+}
+.u-width-24 {
+  width: 24% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-24 {
+    width: 100% !important;
+  }
+}
+.u-width-25 {
+  width: 25% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-25 {
+    width: 100% !important;
+  }
+}
+.u-width-26 {
+  width: 26% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-26 {
+    width: 100% !important;
+  }
+}
+.u-width-27 {
+  width: 27% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-27 {
+    width: 100% !important;
+  }
+}
+.u-width-28 {
+  width: 28% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-28 {
+    width: 100% !important;
+  }
+}
+.u-width-29 {
+  width: 29% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-29 {
+    width: 100% !important;
+  }
+}
+.u-width-30 {
+  width: 30% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-30 {
+    width: 100% !important;
+  }
+}
+.u-width-31 {
+  width: 31% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-31 {
+    width: 100% !important;
+  }
+}
+.u-width-32 {
+  width: 32% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-32 {
+    width: 100% !important;
+  }
+}
+.u-width-33 {
+  width: 33% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-33 {
+    width: 100% !important;
+  }
+}
+.u-width-34 {
+  width: 34% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-34 {
+    width: 100% !important;
+  }
+}
+.u-width-35 {
+  width: 35% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-35 {
+    width: 100% !important;
+  }
+}
+.u-width-36 {
+  width: 36% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-36 {
+    width: 100% !important;
+  }
+}
+.u-width-37 {
+  width: 37% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-37 {
+    width: 100% !important;
+  }
+}
+.u-width-38 {
+  width: 38% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-38 {
+    width: 100% !important;
+  }
+}
+.u-width-39 {
+  width: 39% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-39 {
+    width: 100% !important;
+  }
+}
+.u-width-40 {
+  width: 40% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-40 {
+    width: 100% !important;
+  }
+}
+.u-width-41 {
+  width: 41% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-41 {
+    width: 100% !important;
+  }
+}
+.u-width-42 {
+  width: 42% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-42 {
+    width: 100% !important;
+  }
+}
+.u-width-43 {
+  width: 43% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-43 {
+    width: 100% !important;
+  }
+}
+.u-width-44 {
+  width: 44% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-44 {
+    width: 100% !important;
+  }
+}
+.u-width-45 {
+  width: 45% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-45 {
+    width: 100% !important;
+  }
+}
+.u-width-46 {
+  width: 46% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-46 {
+    width: 100% !important;
+  }
+}
+.u-width-47 {
+  width: 47% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-47 {
+    width: 100% !important;
+  }
+}
+.u-width-48 {
+  width: 48% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-48 {
+    width: 100% !important;
+  }
+}
+.u-width-49 {
+  width: 49% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-49 {
+    width: 100% !important;
+  }
+}
+.u-width-50 {
+  width: 50% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-50 {
+    width: 100% !important;
+  }
+}
+.u-width-51 {
+  width: 51% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-51 {
+    width: 100% !important;
+  }
+}
+.u-width-52 {
+  width: 52% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-52 {
+    width: 100% !important;
+  }
+}
+.u-width-53 {
+  width: 53% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-53 {
+    width: 100% !important;
+  }
+}
+.u-width-54 {
+  width: 54% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-54 {
+    width: 100% !important;
+  }
+}
+.u-width-55 {
+  width: 55% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-55 {
+    width: 100% !important;
+  }
+}
+.u-width-56 {
+  width: 56% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-56 {
+    width: 100% !important;
+  }
+}
+.u-width-57 {
+  width: 57% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-57 {
+    width: 100% !important;
+  }
+}
+.u-width-58 {
+  width: 58% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-58 {
+    width: 100% !important;
+  }
+}
+.u-width-59 {
+  width: 59% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-59 {
+    width: 100% !important;
+  }
+}
+.u-width-60 {
+  width: 60% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-60 {
+    width: 100% !important;
+  }
+}
+.u-width-61 {
+  width: 61% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-61 {
+    width: 100% !important;
+  }
+}
+.u-width-62 {
+  width: 62% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-62 {
+    width: 100% !important;
+  }
+}
+.u-width-63 {
+  width: 63% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-63 {
+    width: 100% !important;
+  }
+}
+.u-width-64 {
+  width: 64% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-64 {
+    width: 100% !important;
+  }
+}
+.u-width-65 {
+  width: 65% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-65 {
+    width: 100% !important;
+  }
+}
+.u-width-66 {
+  width: 66% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-66 {
+    width: 100% !important;
+  }
+}
+.u-width-67 {
+  width: 67% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-67 {
+    width: 100% !important;
+  }
+}
+.u-width-68 {
+  width: 68% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-68 {
+    width: 100% !important;
+  }
+}
+.u-width-69 {
+  width: 69% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-69 {
+    width: 100% !important;
+  }
+}
+.u-width-70 {
+  width: 70% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-70 {
+    width: 100% !important;
+  }
+}
+.u-width-71 {
+  width: 71% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-71 {
+    width: 100% !important;
+  }
+}
+.u-width-72 {
+  width: 72% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-72 {
+    width: 100% !important;
+  }
+}
+.u-width-73 {
+  width: 73% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-73 {
+    width: 100% !important;
+  }
+}
+.u-width-74 {
+  width: 74% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-74 {
+    width: 100% !important;
+  }
+}
+.u-width-75 {
+  width: 75% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-75 {
+    width: 100% !important;
+  }
+}
+.u-width-76 {
+  width: 76% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-76 {
+    width: 100% !important;
+  }
+}
+.u-width-77 {
+  width: 77% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-77 {
+    width: 100% !important;
+  }
+}
+.u-width-78 {
+  width: 78% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-78 {
+    width: 100% !important;
+  }
+}
+.u-width-79 {
+  width: 79% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-79 {
+    width: 100% !important;
+  }
+}
+.u-width-80 {
+  width: 80% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-80 {
+    width: 100% !important;
+  }
+}
+.u-width-81 {
+  width: 81% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-81 {
+    width: 100% !important;
+  }
+}
+.u-width-82 {
+  width: 82% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-82 {
+    width: 100% !important;
+  }
+}
+.u-width-83 {
+  width: 83% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-83 {
+    width: 100% !important;
+  }
+}
+.u-width-84 {
+  width: 84% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-84 {
+    width: 100% !important;
+  }
+}
+.u-width-85 {
+  width: 85% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-85 {
+    width: 100% !important;
+  }
+}
+.u-width-86 {
+  width: 86% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-86 {
+    width: 100% !important;
+  }
+}
+.u-width-87 {
+  width: 87% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-87 {
+    width: 100% !important;
+  }
+}
+.u-width-88 {
+  width: 88% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-88 {
+    width: 100% !important;
+  }
+}
+.u-width-89 {
+  width: 89% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-89 {
+    width: 100% !important;
+  }
+}
+.u-width-90 {
+  width: 90% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-90 {
+    width: 100% !important;
+  }
+}
+.u-width-91 {
+  width: 91% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-91 {
+    width: 100% !important;
+  }
+}
+.u-width-92 {
+  width: 92% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-92 {
+    width: 100% !important;
+  }
+}
+.u-width-93 {
+  width: 93% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-93 {
+    width: 100% !important;
+  }
+}
+.u-width-94 {
+  width: 94% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-94 {
+    width: 100% !important;
+  }
+}
+.u-width-95 {
+  width: 95% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-95 {
+    width: 100% !important;
+  }
+}
+.u-width-96 {
+  width: 96% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-96 {
+    width: 100% !important;
+  }
+}
+.u-width-97 {
+  width: 97% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-97 {
+    width: 100% !important;
+  }
+}
+.u-width-98 {
+  width: 98% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-98 {
+    width: 100% !important;
+  }
+}
+.u-width-99 {
+  width: 99% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-99 {
+    width: 100% !important;
+  }
+}
+.u-width-100 {
+  width: 100% !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-width-100 {
+    width: 100% !important;
+  }
+}
+.u-img-color-flip {
+  filter: grayscale(100%);
+  transition: all 0.2s ease-in-out;
+}
+.u-img-color-flip:hover {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+.u-img-color-flip-hover-disabled {
+  filter: grayscale(100%);
+}
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.u-spin {
+  animation: spin 2s infinite linear;
+}
+.u-danger {
+  color: var(--oma-error);
+}
+.u-hidden {
+  visibility: hidden;
+}
+.u-input-and-button {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: 1fr auto;
+  gap: 5px;
+}
+.u-input-and-button > :first-child {
+  min-width: 0;
+}
+.u-dropdown-icon {
+  margin-right: 8px;
+}
+.u-page-title {
+  font-weight: bold;
+  color: #000000;
+  font-size: var(--oma-font-size-page-title);
+  line-height: 51px;
+}
+.u-page-title-with-subtitle {
+  font-weight: bold;
+  color: #000000;
+  font-size: var(--oma-font-size-page-title);
+  line-height: 51px;
+  margin-bottom: 0;
+}
+.u-page-subtitle {
+  color: var(--oma-text-secondary);
+  font-size: var(--oma-font-size-sm);
+  display: grid;
+  gap: 5px;
+  grid-auto-flow: column;
+  justify-content: start;
+}
+.u-label {
+  color: var(--oma-text);
+}
+.u-badge {
+  cursor: help;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--oma-font-size-xs);
+  color: var(--oma-text-secondary) !important;
+  background-color: var(--oma-background-base) !important;
+  border-radius: 50%;
+}
+.u-large-badge {
+  cursor: help;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--oma-font-size-xs);
+  color: var(--oma-text-secondary) !important;
+  background-color: var(--oma-background-base) !important;
+  border-radius: 50%;
+  font-size: var(--oma-font-size-lg);
+}
+.u-modal {
+  max-width: calc(var(--oma-content-width-wide) * 2) !important;
+}
+@media screen and (max-width: 767.99px) {
+  .u-modal {
+    max-width: 95% !important;
+  }
+}
+.u-modal-body {
+  margin: 20px 0 !important;
+}
+.u-panel {
+  margin: 0;
+  width: 100%;
+  padding: 24px;
+  position: relative;
+  border-radius: 8px;
+  border: 1px solid var(--oma-border-dark);
+}
+.u-panel > *:first-child {
+  margin-top: 0;
+}
+.u-panel > *:last-child {
+  margin-bottom: 0;
+}
+.u-horizontally-centered {
+  margin: 0 auto;
+}
+.u-avatar {
+  border: 1px solid var(--oma-border-light);
+}
+.u-input-count {
+  position: absolute;
+  bottom: -1.5em;
+  right: 10px;
+  font-size: var(--oma-font-size-xs);
+  color: var(--oma-text-secondary);
+}
+.u-clickable {
+  cursor: pointer;
+}
+.u-small-button-group {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 3px;
+}
+.u-button {
+  display: flex;
+  align-items: center;
+}
+.u-list {
+  display: grid;
+  grid-auto-flow: row;
+  gap: 15px;
+}
+.u-action-button {
+  line-height: 26px;
+  height: 26px !important;
+  width: 26px !important;
+  color: #2F2F2F !important;
+}
+.u-action-button:disabled {
+  border-radius: 8px !important;
+  color: var(--oma-disabled) !important;
+}
+.u-action-button:hover {
+  background-color: #FFFFFF !important;
+}
+.u-danger-action-button {
+  line-height: 26px;
+  height: 26px !important;
+  width: 26px !important;
+  color: #2F2F2F !important;
+}
+.u-danger-action-button:disabled {
+  border-radius: 8px !important;
+  color: var(--oma-disabled) !important;
+}
+.u-danger-action-button:hover {
+  background-color: #FFFFFF !important;
+}
+.u-danger-action-button:hover {
+  color: var(--oma-error) !important;
+}
+.u-danger-action-button-fullsize {
+  line-height: 26px;
+  height: 26px !important;
+  width: 26px !important;
+  color: #2F2F2F !important;
+  height: 32px !important;
+  width: 32px !important;
+}
+.u-danger-action-button-fullsize:disabled {
+  border-radius: 8px !important;
+  color: var(--oma-disabled) !important;
+}
+.u-danger-action-button-fullsize:hover {
+  background-color: #FFFFFF !important;
+}
+.u-danger-action-button-fullsize:hover {
+  color: var(--oma-error) !important;
+}
+.u-overflow-auto {
+  overflow: auto;
+}
+.u-full-height {
+  height: 100%;
+}
+.u-readonly-input {
+  color: var(--oma-text-secondary) !important;
+}
+.u-readonly-input > * {
+  color: var(--oma-text-secondary) !important;
+}
+.u-table-with-pagination {
+  margin-bottom: 50px;
+}
+@media screen and (max-width: 767.99px) {
+  .u-table-with-pagination {
+    margin-bottom: 80px;
+  }
+}

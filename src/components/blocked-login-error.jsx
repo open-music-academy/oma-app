@@ -41,9 +41,9 @@ export default function BlockedLoginError({ type }) {
   }
 
   return (
-    <div className="BlockedLoginError">
+    <div className="BlockedLoginError flex flex-col items-center justify-center text-center text-destructive">
       {!!mainMessage && <div className="BlockedLoginError-mainMessage">{mainMessage}</div>}
-      {!!contactAdminMessage && <div className="BlockedLoginError-contactAdminMessage">{contactAdminMessage}</div>}
+      {!!contactAdminMessage && <div className="mt-5">{contactAdminMessage}</div>}
     </div>
   );
 }

@@ -89,7 +89,7 @@ function NavigationDesktop() {
   };
 
   const renderNotificationsIndicator = () => (
-    <div className="NavigationDesktop-menuNotificationsIndicator">
+    <div className="pr-2.5">
       <Tooltip title={t('common:notificationsTooltip', { count: notificationsCount })}>
         <a href={routes.getDashboardUrl({ tab: 'notifications' })}>
           <Badge dot offset={[-2, 2]} count={notificationsCount}>
@@ -118,9 +118,9 @@ function NavigationDesktop() {
         open={isLanguageMenuOpen}
         onOpenChange={handleLanguageMenuOpenChange}
       >
-        <div className="NavigationDesktop-menuButton">
+        <div className="grid cursor-pointer grid-flow-col items-center gap-2.5">
           {selectedLanguageCode.toUpperCase()}
-          <div className="NavigationDesktop-menuChevron">
+          <div className="pr-2.5 text-(length:--oma-font-size-sm) text-foreground-secondary">
             {isLanguageMenuOpen ? <ChevronUpIcon aria-label="up" /> : <ChevronDownIcon aria-label="down" />}
           </div>
         </div>
@@ -153,7 +153,7 @@ function NavigationDesktop() {
       key,
       icon,
       label: (
-        <div className="NavigationDesktop-menuLabel">
+        <div className="NavigationDesktop-menuLabel grid grid-flow-col items-baseline gap-control-wide">
           <div>{label}</div>
           {badge}
         </div>
@@ -168,10 +168,10 @@ function NavigationDesktop() {
         open={isMainMenuOpen}
         onOpenChange={handleMainMenuOpenChange}
       >
-        <div className="NavigationDesktop-menuButton">
+        <div className="grid cursor-pointer grid-flow-col items-center gap-2.5">
           <Avatar size="large" shape="circle" src={gravatarUrl} alt={user.displayName} className="u-avatar" />
           <div>{user.displayName}</div>
-          <div className="NavigationDesktop-menuChevron">
+          <div className="pr-2.5 text-(length:--oma-font-size-sm) text-foreground-secondary">
             {isMainMenuOpen ? <ChevronUpIcon aria-label="up" /> : <ChevronDownIcon aria-label="down" />}
           </div>
         </div>
@@ -186,17 +186,25 @@ function NavigationDesktop() {
   );
 
   return (
-    <div className="NavigationDesktop">
+    <div className="NavigationDesktop grid grid-cols-[1fr_auto] items-center justify-items-end gap-5">
       <div
-        className={classNames('NavigationDesktop-searchBar', { 'is-active': isSearchBarActive })}
+        className={classNames(
+          'NavigationDesktop-searchBar relative [transition:width_0.4s_ease]',
+          isSearchBarActive ? 'w-[80%]' : 'w-[35px] hovered:w-[80%]'
+        )}
         onClick={handleSearchClick}
       >
         <SearchBar onSearch={handleSearch} size="medium" onBlur={handleSearchBarBlur} />
-        <div className="NavigationDesktop-searchBarMask">
+        <div
+          className={classNames(
+            'absolute inset-0 w-[35px] justify-center rounded-md bg-white pr-[5px] text-foreground hovered:w-0',
+            isSearchBarActive ? 'hidden' : 'flex'
+          )}
+        >
           <SearchIcon aria-label="search" />
         </div>
       </div>
-      <div className="NavigationDesktop-menu">
+      <div className="grid grid-flow-col items-center gap-5">
         {!!user && renderNotificationsIndicator()}
         {renderLanguageMenu()}
         {user ? renderMainMenu() : renderAnonymousUserComponent()}

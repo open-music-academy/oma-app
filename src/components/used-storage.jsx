@@ -17,13 +17,13 @@ function UsedStorage({ usedBytes = 0, maxBytes = 0, showLabel = false }) {
   const usedSpace = prettyBytes(usedBytes, { locale: uiLocale });
 
   return (
-    <div className="UsedStorage">
-      <div className="UsedStorage-progress">
-        {!!showLabel && <span className="UsedStorage-progressLabel">{t('label')}:</span>}
+    <div className="UsedStorage w-full">
+      <div className="UsedStorage-progress flex items-baseline">
+        {!!showLabel && <span className="mr-[15px] flex-none">{t('label')}:</span>}
         <Progress strokeLinecap="square" percent={Math.min(100, percent)} status={status} showInfo={false} />
-        <span className="UserStorage-progressPercentage">{displayedPercent}</span>
+        <span className="shrink-0 pl-2.5">{displayedPercent}</span>
       </div>
-      <span className="UsedStorage-occupiedSpace">{`${usedSpace} / ${maxSpace}`}</span>
+      <span className="flex justify-end text-(length:--oma-font-size-xs)">{`${usedSpace} / ${maxSpace}`}</span>
     </div>
   );
 }

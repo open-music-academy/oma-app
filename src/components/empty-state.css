@@ -1,0 +1,13 @@
+/* EmptyState: the rules that are not Tailwind classes (Phase 5b) */
+.EmptyState [data-slot='result-subtitle'] {
+  max-width: 400px;
+  margin: 0 auto;
+  text-align: center;
+  padding-top: var(--oma-content-padding);
+  color: var(--oma-text-secondary) !important;
+  font-size: var(--oma-font-size-sm) !important;
+}
+
+.EmptyState.EmptyState--compact [data-slot='result'] {
+  padding: 0 !important;
+}

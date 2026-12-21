@@ -22,12 +22,12 @@ function ColorSwatches({ color = null, colors, width, onChange }: ColorSwatchesP
         type="button"
         title={swatchColor}
         aria-pressed={isSelected}
-        className="ColorSwatches-swatch"
+        className="m-[0_0_1px] block h-[24px] w-[40px] cursor-pointer p-[0_0_0_8px] [border:none] first:rounded-[2px_2px_0_0] last:rounded-[0_0_2px_2px] focus-visible:[outline:2px_solid_var(--oma-primary)] focus-visible:outline-offset-1"
         style={{ backgroundColor: swatchColor, color: getContrastingTextColor(swatchColor) }}
         onClick={() => onChange(swatchColor)}
       >
         {isSelected && (
-          <svg className="ColorSwatches-check" viewBox="0 0 24 24" aria-hidden="true">
+          <svg className="block size-[24px] fill-current" viewBox="0 0 24 24" aria-hidden="true">
             <path d={CHECK_ICON_PATH} />
           </svg>
         )}
@@ -36,9 +36,12 @@ function ColorSwatches({ color = null, colors, width, onChange }: ColorSwatchesP
   };
 
   return (
-    <div className="ColorSwatches" style={{ width }}>
+    <div
+      className="ColorSwatches box-border flex h-[240px] flex-wrap content-start overflow-y-scroll rounded-[2px] bg-[#fff] p-[16px_0_6px_16px] [box-shadow:0_2px_10px_rgba(0,0,0,0.12),0_2px_5px_rgba(0,0,0,0.16)]"
+      style={{ width }}
+    >
       {colors.map(columnColors => (
-        <div key={columnColors.join()} className="ColorSwatches-column">
+        <div key={columnColors.join()} className="mr-2.5 w-[40px] pb-2.5">
           {columnColors.map(renderSwatch)}
         </div>
       ))}

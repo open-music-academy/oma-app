@@ -37,20 +37,27 @@ function NeverScrollingTextArea({
   verticalAlignment = VERTICAL_ALIGNMENT.top,
   ...textAreaProps
 }) {
+  // The own form marks an invalid control (Phase 5, step 10); antd's form context did before
+  const hasError = textAreaProps['aria-invalid'] === true || textAreaProps['aria-invalid'] === 'true';
   const componentClasses = classNames(
-    'NeverScrollingTextArea',
+    'NeverScrollingTextArea relative grid grid-flow-row rounded-md border border-solid bg-white [transition:border-color_0.3s,box-shadow_0.3s]',
     {
-      'NeverScrollingTextArea--verticalAlignmentTop': verticalAlignment === VERTICAL_ALIGNMENT.top,
-      'NeverScrollingTextArea--verticalAlignmentMiddle': verticalAlignment === VERTICAL_ALIGNMENT.middle,
-      'NeverScrollingTextArea--verticalAlignmentBottom': verticalAlignment === VERTICAL_ALIGNMENT.bottom,
+      'grid-rows-[0_auto_1fr]': verticalAlignment === VERTICAL_ALIGNMENT.top,
+      'grid-rows-[1fr_auto_1fr]': verticalAlignment === VERTICAL_ALIGNMENT.middle,
+      'grid-rows-[1fr_auto_0]': verticalAlignment === VERTICAL_ALIGNMENT.bottom,
       'NeverScrollingTextArea--horizontalAlignmentLeft': horizontalAlignment === HORIZONTAL_ALIGNMENT.left,
       'NeverScrollingTextArea--horizontalAlignmentCenter': horizontalAlignment === HORIZONTAL_ALIGNMENT.center,
       'NeverScrollingTextArea--horizontalAlignmentRight': horizontalAlignment === HORIZONTAL_ALIGNMENT.right,
-      'NeverScrollingTextArea--embeddable': embeddable,
-      'is-disabled': disabled,
-      // The own form marks an invalid control (Phase 5, step 10); antd's form context did before
-      'has-error': textAreaProps['aria-invalid'] === true || textAreaProps['aria-invalid'] === 'true'
+      '[border:none]! [box-shadow:none]! [outline:none]! bg-inherit!': embeddable
     },
+    disabled && 'cursor-not-allowed border-border-light [outline:none]',
+    !disabled && 'cursor-text [outline:0]',
+    !disabled
+      && !hasError
+      && 'border-border hovered:border-primary focus-within:border-primary focus-within:[box-shadow:0_0_0_var(--oma-outline-width)_color-mix(in_srgb,var(--oma-primary)_20%,transparent)]',
+    !disabled
+      && hasError
+      && 'border-destructive focus-within:[box-shadow:0_0_0_var(--oma-outline-width)_color-mix(in_srgb,var(--oma-error)_20%,transparent)]',
     className
   );
 

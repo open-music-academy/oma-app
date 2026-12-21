@@ -44,16 +44,18 @@ function DaysOfWeekSelect({ value = '', onChange = noop, disabled = false }) {
 
   const renderDayOfWeekDisplayItem = dayOfWeek => {
     const isSelected = currentDisplayValues.includes(dayOfWeek);
-    const iconClasses = classNames({
-      'DaysOfWeekSelect-displayIcon': true,
-      'DaysOfWeekSelect-displayIcon--on': isSelected,
-      'DaysOfWeekSelect-displayIcon--off': !isSelected,
-      'is-disabled': disabled
-    });
+    const iconClasses = classNames(
+      'text-(length:--oma-font-size-sm)',
+      disabled && 'text-disabled',
+      !disabled && (isSelected ? 'text-success' : 'text-destructive')
+    );
 
     return (
-      <div key={dayOfWeek} className="DaysOfWeekSelect-displayItem">
-        <div className="DaysOfWeekSelect-displayLetter">{dayOfWeekLabels[dayOfWeek]}</div>
+      <div
+        key={dayOfWeek}
+        className="grid grid-flow-col grid-cols-[repeat(2,auto)] grid-rows-[auto] items-center gap-[2px]"
+      >
+        <div className="font-bold">{dayOfWeekLabels[dayOfWeek]}</div>
         <div className={iconClasses}>
           <CircleFilledIcon />
         </div>
@@ -62,23 +64,23 @@ function DaysOfWeekSelect({ value = '', onChange = noop, disabled = false }) {
   };
 
   const renderEditorTitle = () => {
-    return <div className="DaysOfWeekSelect-editorTitle">{t('editorTitle')}</div>;
+    return <div className="p-control-wide text-(length:--oma-font-size-lg)">{t('editorTitle')}</div>;
   };
 
   const renderEditorContent = () => {
     return (
-      <div className="DaysOfWeekSelect-editorContent">
-        <div className="DaysOfWeekSelect-editorSubtitle">{t('editorSubtitle')}</div>
-        <div className="DaysOfWeekSelect-editorControls">
+      <div className="p-control-wide">
+        <div className="mb-[25px]">{t('editorSubtitle')}</div>
+        <div className="mb-[25px]">
           <Checkbox.Group
             disabled={disabled}
             value={currentEditorValues}
             options={daysOfWeekEditorOptions}
-            className="DaysOfWeekSelect-editorCheckboxes"
+            className="flex flex-wrap"
             onChange={handleEditorSelectedValuesChange}
           />
         </div>
-        <div className="DaysOfWeekSelect-editorCloseButton">
+        <div className="mt-[25px] text-right">
           <Button onClick={applyEditorChanges}>{t('common:apply')}</Button>
         </div>
       </div>
@@ -95,8 +97,14 @@ function DaysOfWeekSelect({ value = '', onChange = noop, disabled = false }) {
         content={renderEditorContent()}
         onOpenChange={handleEditorOpenChange}
       >
-        <Button className="DaysOfWeekSelect-mainButton" disabled={disabled} variant="outline">
-          <div className="DaysOfWeekSelect-display">{ALL_VALUES.map(renderDayOfWeekDisplayItem)}</div>
+        <Button
+          className="w-full justify-start! hovered:[color:unset]! focus:[color:unset]! active:[color:unset]!"
+          disabled={disabled}
+          variant="outline"
+        >
+          <div className="grid grid-flow-col grid-cols-[repeat(7,auto)] grid-rows-[auto] gap-2.5">
+            {ALL_VALUES.map(renderDayOfWeekDisplayItem)}
+          </div>
         </Button>
       </Popover>
     </div>

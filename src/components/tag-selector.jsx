@@ -45,20 +45,24 @@ function TagSelector({ tags, onSelect }) {
     setIsActive(false);
   };
 
-  const linkClasses = classNames({
-    'TagSelector-link': true,
-    'is-active': isActive
-  });
+  const linkClasses = classNames(
+    'TagSelector-link m-[3px_var(--oma-control-spacing)_3px_0] flex items-center rounded-[22px] px-4 py-[3px] text-(length:--oma-font-size-sm) select-none',
+    isActive ? 'is-active bg-primary' : 'bg-background-base hovered:bg-[#E8E8E8]'
+  );
 
   return (
-    <div className="TagSelector" ref={relativeElemRef}>
+    <div className="TagSelector relative" ref={relativeElemRef}>
       <a className={linkClasses} onClick={handleClick}>
         {t('linkText')}
       </a>
       {!!isActive && (
-        <div ref={absoluteElemRef} className="TagSelector-selectWrapper" style={{ left: selectLeftOffset }}>
+        <div
+          ref={absoluteElemRef}
+          className="absolute top-(--oma-control-height) z-(--oma-z-overlay)"
+          style={{ left: selectLeftOffset }}
+        >
           <Select
-            className="TagSelector-select"
+            className="w-[200px]"
             autoFocus
             defaultOpen
             showSearch

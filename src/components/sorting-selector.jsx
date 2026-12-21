@@ -22,11 +22,14 @@ function SortingSelector({ sorting, options, size = 'middle', onChange }) {
     onChange({ value: key, direction: sorting.direction });
   };
 
-  const sortingSelectorClasses = classNames({
-    'SortingSelector': true,
-    'SortingSelector--small': size === 'small',
-    'SortingSelector--large': size === 'large'
-  });
+  const sortingSelectorClasses = classNames(
+    'SortingSelector relative flex items-center px-content text-foreground underline select-none hovered:no-underline active:no-underline',
+    {
+      'h-(--oma-control-height-sm)': size === 'small',
+      'h-(--oma-control-height-lg)': size === 'large',
+      'h-(--oma-control-height)': size !== 'small' && size !== 'large'
+    }
+  );
 
   const items = options.map(option => ({
     key: option.value,
@@ -45,12 +48,20 @@ function SortingSelector({ sorting, options, size = 'middle', onChange }) {
 
       {sorting.direction === 'asc' && (
         <Tooltip placement="top" title={t('changeSortingDirectionDescending')}>
-          <ArrowUpIcon aria-label="arrow-up" className="SortingSelector-direction" onClick={handleUpArrowClick} />
+          <ArrowUpIcon
+            aria-label="arrow-up"
+            className="SortingSelector-direction px-2.5 py-0"
+            onClick={handleUpArrowClick}
+          />
         </Tooltip>
       )}
       {sorting.direction === 'desc' && (
         <Tooltip placement="top" title={t('changeSortingDirectionAscending')}>
-          <ArrowDownIcon aria-label="arrow-down" className="SortingSelector-direction" onClick={handleDownArrowClick} />
+          <ArrowDownIcon
+            aria-label="arrow-down"
+            className="SortingSelector-direction px-2.5 py-0"
+            onClick={handleDownArrowClick}
+          />
         </Tooltip>
       )}
     </div>

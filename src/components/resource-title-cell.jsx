@@ -29,7 +29,7 @@ function ResourceTitleCell({
       url={url}
       documentRating={documentRating}
       subtext={
-        <div className="ResourceTitleCell">
+        <div className="ResourceTitleCell grid grid-flow-row gap-[5px]">
           <div>
             <span>{`${t('common:createdOnDateBy', { date: formatDate(createdOn) })} `}</span>
             <a href={routes.getUserProfileUrl(createdBy._id)}>{createdBy.displayName}</a>
@@ -45,7 +45,7 @@ function ResourceTitleCell({
             </div>
           )}
           {!!expiresOn && (
-            <div className="ResourceTitleCell-warningSubtext">
+            <div className="font-bold text-warning-dark">
               <span>{`${t('expiresOn', { date: formatDate(expiresOn) })} `}</span>
             </div>
           )}

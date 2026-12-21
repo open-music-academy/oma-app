@@ -1,4 +1,7 @@
-.m-page-content {
+// The mixins of the remaining LESS files (Phase 5b). Defined with () so that they write no rules of their own; the
+// parts in use outside LESS moved to src/styles/shared.css.
+
+.m-page-content() {
   padding: @edu-page-content-padding;
 
   @media @edu-media-phone {
@@ -6,16 +9,16 @@
   }
 }
 
-.m-fullscreen {
+.m-fullscreen() {
   padding-bottom: 20vh;
 }
 
-.m-page-content-fullscreen {
+.m-page-content-fullscreen() {
   .m-page-content;
   .m-fullscreen;
 }
 
-.m-icon-button {
+.m-icon-button() {
   & > span:not(.anticon) {
     @media @edu-media-phone {
       display: none;
@@ -23,13 +26,13 @@
   }
 }
 
-.m-no-spinner-background {
+.m-no-spinner-background() {
   &::before {
     display: none !important;
   }
 }
 
-.m-grouped-button {
+.m-grouped-button() {
   margin-right: @edu-control-spacing-base;
 
   &:last-child {
@@ -37,13 +40,13 @@
   }
 }
 
-.m-hide-browser-keyboard-focus {
+.m-hide-browser-keyboard-focus() {
   outline: none !important; // Removes user agent black border when focused by keyboard
 }
 
 // Mixin for the Slider component (src/components/slider.tsx) to increase the touch area and size of the handle.
 // The thumb (data-slot slider-handle) has no size and draws its 10 px handle around its center:
-.m-antd-slider-mobile-enhancements {
+.m-antd-slider-mobile-enhancements() {
   @media (pointer:coarse) {
     @slider-handle-size: 10px;
     @slider-handle-touch-margin: 12px;
@@ -65,22 +68,22 @@
   }
 }
 
-.m-narrow-fullscreen-page-content {
+.m-narrow-fullscreen-page-content() {
   margin: 0 auto;
   max-width: 360px;
 }
 
-.m-medium-fullscreen-page-content {
+.m-medium-fullscreen-page-content() {
   margin: 0 auto;
   max-width: 480px;
 }
 
-.m-horizontally-centered {
+.m-horizontally-centered() {
   margin-left: auto;
   margin-right: auto;
 }
 
-.m-overflow-ellipsis {
+.m-overflow-ellipsis() {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -93,7 +96,7 @@
   overflow: hidden;
 }
 
-.m-line-clamp-none {
+.m-line-clamp-none() {
   display: block;
   -webkit-line-clamp: unset;
   -webkit-box-orient: unset;
@@ -106,84 +109,84 @@
   border-radius: 50%;
 }
 
-.m-box-shadow {
+.m-box-shadow() {
   border-radius: @edu-border-radius-base;
   box-shadow: 0px 0px @edu-box-shadow-base @edu-border-color-base;
 }
 
-.m-box-shadow-dark {
+.m-box-shadow-dark() {
   border-radius: @edu-border-radius-base;
   box-shadow: 0px 0px @edu-box-shadow-base @edu-border-color-dark;
 }
 
-.m-border-glow-success {
+.m-border-glow-success() {
   border-color: @edu-success-color;
   box-shadow: 0px 0px @edu-box-shadow-base @edu-success-color;
 }
 
-.m-border-glow-error {
+.m-border-glow-error() {
   border-color: @edu-error-color;
   box-shadow: 0px 0px @edu-box-shadow-base @edu-error-color;
 }
 
-.m-control-border-transition {
+.m-control-border-transition() {
   transition: border-color @edu-animation-duration-slow, box-shadow @edu-animation-duration-slow;
 }
 
-.m-control-border-base {
+.m-control-border-base() {
   .m-control-border-transition;
   border: 1px solid @edu-border-color-base;
   border-radius: @edu-border-radius-base;
   outline: @edu-outline-blur-size;
 }
 
-.m-control-border-disabled {
+.m-control-border-disabled() {
   .m-control-border-transition;
   border: 1px solid @edu-border-color-light;
   outline: none;
 }
 
-.m-control-border-hover {
+.m-control-border-hover() {
   .m-control-border-transition;
   border-color: @edu-border-color-active;
 }
 
-.m-control-border-focus {
+.m-control-border-focus() {
   .m-control-border-transition;
   border-color: @edu-border-color-active;
   box-shadow: 0 0 0 @edu-outline-width fade(@edu-border-color-active, @edu-outline-fade);
 }
 
-.m-control-border-warning {
+.m-control-border-warning() {
   .m-control-border-transition;
   border-color: @edu-warning-color;
 }
 
-.m-control-border-warning-focus {
+.m-control-border-warning-focus() {
   .m-control-border-transition;
   border-color: @edu-warning-color;
   box-shadow: 0 0 0 @edu-outline-width fade(@edu-warning-color, @edu-outline-fade);
 }
 
-.m-control-border-error {
+.m-control-border-error() {
   .m-control-border-transition;
   border-color: @edu-error-color;
 }
 
-.m-control-border-error-focus {
+.m-control-border-error-focus() {
   .m-control-border-transition;
   border-color: @edu-error-color;
   box-shadow: 0 0 0 @edu-outline-width fade(@edu-error-color, @edu-outline-fade);
 }
 
-.m-dropzone {
+.m-dropzone() {
   position: relative;
   border-radius: @edu-border-radius-base;
   border: 1px dashed @edu-border-color-active;
   background-color: @edu-background-color-light;
 }
 
-.m-dropzone-active {
+.m-dropzone-active() {
   border-style: solid;
   border-radius: @edu-border-radius-base;
   .m-border-glow-success;
@@ -198,13 +201,13 @@
   }
 }
 
-.m-dropzone-error {
+.m-dropzone-error() {
   border-style: solid;
   border-radius: @edu-border-radius-base;
   .m-border-glow-error;
 }
 
-.m-section-headline {
+.m-section-headline() {
   margin: 30px 0 15px 0;
   color: @edu-text-color;
   font-weight: bold;
@@ -215,13 +218,13 @@
   }
 }
 
-.m-content-headline {
+.m-content-headline() {
   font-size: @edu-heading-4-size;
   font-weight: bold;
   margin-bottom: 20px;
 }
 
-.m-section-content {
+.m-section-content() {
   padding: @edu-content-padding 0;
 }
 
@@ -235,7 +238,7 @@
   }
 }
 
-.m-card {
+.m-card() {
   width: 255px;
   min-height: 255px;
 }
@@ -262,7 +265,7 @@
   }
 }
 
-.m-card-wrapper {
+.m-card-wrapper() {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -276,7 +279,7 @@
   }
 }
 
-.m-control-group {
+.m-control-group() {
   display: grid;
   align-items: center;
   grid-auto-flow: column;
@@ -284,12 +287,12 @@
   gap: @edu-control-spacing-base;
 }
 
-.m-control-group-wide {
+.m-control-group-wide() {
   .m-control-group;
   gap: @edu-control-spacing-wide;
 }
 
-.m-textarea-button {
+.m-textarea-button() {
   cursor: pointer;
   padding: 3px 9px;
   opacity: 0.45;
@@ -305,14 +308,14 @@
   }
 }
 
-.m-textarea-button-small {
+.m-textarea-button-small() {
   .m-textarea-button;
   font-size: @edu-font-size-sm;
   padding: 1px 4px;
   border-radius: 2px;
 }
 
-.m-textarea-button-disabled {
+.m-textarea-button-disabled() {
 
   &:hover,
   &:active,
@@ -322,7 +325,7 @@
   }
 }
 
-.m-mask {
+.m-mask() {
   position: absolute;
   top: 0;
   left: 0;
@@ -342,7 +345,7 @@
   }
 }
 
-.m-video-play-icon {
+.m-video-play-icon() {
   .m-box-shadow;
   display: flex;
   align-items: center;
@@ -358,23 +361,14 @@
   }
 }
 
-@keyframes fade-in-animation {
-  0% {
-    opacity: 0;
-  }
 
-  100% {
-    opacity: 1;
-  }
-}
-
-.m-media-player-no-screen {
+.m-media-player-no-screen() {
   padding: 15px;
   border-radius: @edu-border-radius-base;
   background-color: @edu-background-color-light;
 }
 
-.m-video-play-overlay {
+.m-video-play-overlay() {
   .m-mask;
   opacity: 0;
   display: flex;
@@ -384,16 +378,16 @@
   animation: fade-in-animation 300ms ease-in 300ms forwards;
 }
 
-.m-user-form-title {
+.m-user-form-title() {
   text-align: center;
   margin-bottom: 32px;
 }
 
-.m-user-form-submit-button {
+.m-user-form-submit-button() {
   margin-top: @edu-control-height-base;
 }
 
-.m-plugin-media-preview {
+.m-plugin-media-preview() {
   padding: @edu-content-padding;
   margin: -@edu-content-padding;
   margin-bottom: 40px;
@@ -402,7 +396,7 @@
   border-top: none;
 }
 
-.m-plugin-media-preview-label {
+.m-plugin-media-preview-label() {
   display: flex;
   justify-content: flex-end;
   font-style: italic;
@@ -410,34 +404,34 @@
   padding-bottom: 5px;
 }
 
-.m-homepage-section {
+.m-homepage-section() {
   display: grid;
   grid-auto-flow: row;
   gap: 50px;
   place-items: center
 }
 
-.m-homepage-headline {
+.m-homepage-headline() {
   font-weight: 300;
   text-align: center;
   font-size: @edu-heading-1-size;
   line-height: 160%;
 }
 
-.m-homepage-description {
+.m-homepage-description() {
   max-width: @edu-content-width-narrow;
   line-height: 160%;
   text-align: center;
 }
 
-.m-data-unavailable {
+.m-data-unavailable() {
   cursor: default;
   font-style: italic;
   pointer-events: none;
   color: @edu-text-color-secondary;
 }
 
-.m-comments-count {
+.m-comments-count() {
   color: @edu-white;
   padding: 4px;
   height: 20px;

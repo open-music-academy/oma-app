@@ -66,7 +66,7 @@ function CreditsFooter({ doc = null, revision = null }) {
   );
 
   return (
-    <div className="CreditsFooter">
+    <div className="CreditsFooter mt-5 block border-t border-t-border-dark pt-5">
       {!!isMounted && (
         <p>
           {!!showLicense && !!settings.license?.name && !!settings.license?.url && (

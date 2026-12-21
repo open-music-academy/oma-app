@@ -1,0 +1,4 @@
+/* InputAndPreview: the rules that are not Tailwind classes (Phase 5b) */
+.InputAndPreview-preview .InputAndPreview-preview--inline {
+  min-height: var(--oma-control-height);
+}
