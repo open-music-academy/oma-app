@@ -9,12 +9,12 @@ function UploadButton({ maxFiles = 1, uploadLimit = null, ...buttonProps }) {
   const { t } = useTranslation();
 
   return (
-    <span className="UploadButton">
+    <span className="UploadButton inline-grid grid-flow-col items-baseline gap-2.5">
       <Button variant="outline" {...buttonProps}>
         <UploadIcon />
         {t('common:upload')}
       </Button>
-      <span className="UploadButton-uploadLimitInfo">
+      <span className="text-(length:--oma-font-size-sm)">
         {t('common:uploadLimitInfo', { limit: uploadLimit ? prettyBytes(uploadLimit) : 'none', maxFiles })}
       </span>
     </span>

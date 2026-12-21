@@ -58,31 +58,35 @@ function RoomMediaFilesViewer({
     onFilesViewerDisplayChange(value);
   };
 
-  const getFilesViewerClasses = isDragActive =>
-    classNames({
-      'RoomMediaFilesViewer-filesViewer': true,
-      'is-dropping': isDragActive && !isLoading,
-      'is-drop-rejected': isDragActive && isLoading
-    });
+  const getFilesViewerClasses = isDragActive => {
+    const isDropping = isDragActive && !isLoading;
+    const isDropRejected = isDragActive && isLoading;
+    return classNames(
+      'relative mx-0 my-5 overflow-hidden rounded-md border',
+      isDropping && 'border-success',
+      isDropRejected && 'border-destructive',
+      !isDropping && !isDropRejected && 'border-border',
+      (isDropping || isDropRejected) && 'bg-background-light',
+      isDropping
+        && "[box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-success)] after:absolute after:inset-0 after:rounded-md after:bg-background-light after:opacity-60 after:content-['']",
+      isDropRejected && '[box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-error)]'
+    );
+  };
 
   const getFilesViewerContentClasses = () =>
-    classNames({
-      'RoomMediaFilesViewer-filesViewerContent': true,
-      'RoomMediaFilesViewer-filesViewerContent--gridView': filesViewerDisplay === FILES_VIEWER_DISPLAY.grid,
-      'RoomMediaFilesViewer-filesViewerContent--listView': filesViewerDisplay === FILES_VIEWER_DISPLAY.list
-    });
+    classNames('h-full', filesViewerDisplay === FILES_VIEWER_DISPLAY.grid && 'overflow-auto');
 
   const FilesViewer = filesViewerDisplay === FILES_VIEWER_DISPLAY.grid ? FilesGridViewer : FilesListViewer;
 
   const showEmptyState = !files.length;
 
   return (
-    <div className="RoomMediaFilesViewer">
-      <div className="RoomMediaFilesViewer-buttonsLine">
-        <div className="RoomMediaFilesViewer-buttonsLineItem">
+    <div className="RoomMediaFilesViewer grid h-full grid-cols-[100%] grid-rows-[auto_1fr] overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between">
+        <div className="mt-control w-full max-w-[500px]">
           {customFilter || <FilterInput value={filterText} onChange={handleFilterTextChange} />}
         </div>
-        <div className="RoomMediaFilesViewer-buttonsLineItem RoomMediaFilesViewer-buttonsLineItem--select">
+        <div className="mt-control w-auto max-w-[500px]">
           <RadioGroup value={filesViewerDisplay} onChange={handleFilesViewerDisplayChange}>
             <Tooltip title={t('filesView_list')}>
               <RadioButton value={FILES_VIEWER_DISPLAY.list}>
@@ -102,14 +106,14 @@ function RoomMediaFilesViewer({
           <div {...getRootProps({ className: getFilesViewerClasses(isDragActive) })}>
             <input {...getInputProps()} hidden />
             {!!isLoading && (
-              <div className="RoomMediaFilesViewer-filesViewerContent">
-                <div className="RoomMediaFilesViewer-filesViewerOverlay">
+              <div className="h-full">
+                <div className="absolute inset-0 grid content-center justify-center bg-[color-mix(in_srgb,var(--oma-background-light)_60%,transparent)]">
                   <Spin size="large" />
                 </div>
               </div>
             )}
             {!isLoading && !!showEmptyState && (
-              <div className="RoomMediaFilesViewer-filesViewerContent RoomMediaFilesViewer-filesViewerContent--empty">
+              <div className="flex h-full flex-col items-center justify-center">
                 <EmptyState
                   icon={filterText ? <FilterIcon /> : <CloudUploadIcon aria-label="cloud-upload" />}
                   title={filterText ? t('common:filterResultEmptyStateTitle') : t('emptyStateTitle')}

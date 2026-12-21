@@ -76,13 +76,13 @@ function TrackMixerEditor({
 
   return (
     <div className="TrackMixerEditor">
-      <div className="TrackMixerEditor-tracks">
-        <div className="TrackMixerEditor-volumesColumn">
-          <div className="TrackMixerEditor-volumePresets">
-            <div className="TrackMixerEditor-volumePresetsLabel">
+      <div className="grid grid-cols-[auto_1fr] [align-items:end] [border-right:1px_dashed_var(--oma-border-dark)]">
+        <div className="pr-content [border-right:1px_dashed_var(--oma-border-dark)]">
+          <div className="flex flex-col">
+            <div className="flex pl-5">
               <Info tooltip={t('volumePresetInfo')}>{t('common:volumePreset')}:</Info>
             </div>
-            <div className="TrackMixerEditor-volumePresetsSetup">
+            <div className="mx-0 mt-[5px] mb-[30px] grid grid-cols-[1fr_auto] gap-[5px]">
               <Select
                 value={selectedVolumePresetIndex}
                 options={volumePresets.map((preset, index) => ({ label: preset.name, value: index }))}
@@ -98,35 +98,39 @@ function TrackMixerEditor({
           </div>
 
           {trackInfos.map(trackInfo => (
-            <div className="TrackMixerEditor-trackNameAndVolume" key={trackInfo.key}>
-              <div className="TrackMixerEditor-trackName">{trackInfo.name}</div>
-              <div className="TrackMixerEditor-trackVolume">
+            <div className="grid h-[35px] auto-cols-max grid-flow-col items-center gap-control" key={trackInfo.key}>
+              <div className="w-[100px] truncate text-end">{trackInfo.name}</div>
+              <div className="text-(length:--oma-font-size-sm)">
                 <MediaVolumeSlider value={trackInfo.volume} onChange={trackInfo.handleVolumeChange} useValueLabel />
               </div>
             </div>
           ))}
         </div>
-        <div className="TrackMixerEditor-barsColumn">
-          <div className="TrackMixerEditor-barsColumnLabel">{t('trackDurations')}</div>
+        <div>
+          <div className="flex justify-end pr-[5px] text-(length:--oma-font-size-sm) italic phone-portrait:hidden">
+            {t('trackDurations')}
+          </div>
           <DimensionsProvider>
             {({ containerWidth }) =>
               trackInfos.map(trackInfo => (
-                <div className="TrackMixerEditor-barRow" key={trackInfo.key}>
+                <div className="relative flex h-[35px] flex-col justify-center" key={trackInfo.key}>
                   {!!trackInfo.trackDurationInMs && (
                     <div
-                      className={classNames({
-                        'TrackMixerEditor-bar': true,
-                        'TrackMixerEditor-bar--secondaryTrack': !trackInfo.isMainTrack
-                      })}
+                      className={classNames(
+                        'absolute left-0 flex h-[18px] items-center justify-end overflow-x-hidden px-1 py-0 text-[10.8px] text-white',
+                        trackInfo.isMainTrack ? 'bg-secondary-dark' : 'bg-primary'
+                      )}
                       style={{ width: `${trackInfo.getBarWidth(containerWidth)}px` }}
                     >
                       {formatMillisecondsAsDuration(trackInfo.trackDurationInMs, { millisecondsLength: 1 })}
                     </div>
                   )}
                   {!trackInfo.trackDurationInMs && (
-                    <span className="TrackMixerEditor-barPlaceholderText">{t('noTrack')}</span>
+                    <span className="pl-[5px] text-(length:--oma-font-size-xs) text-foreground-secondary">
+                      {t('noTrack')}
+                    </span>
                   )}
-                  <div className="TrackMixerEditor-barOverflow" />
+                  <div className="absolute right-[-10px] h-[18px] w-2.5 [background:linear-gradient(to_left,#FFFFFF,transparent)]" />
                 </div>
               ))
             }

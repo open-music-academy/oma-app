@@ -124,7 +124,7 @@ export default function MediaInfoDialog({ sourceUrl = null, isOpen, onClose }) {
       onClose={handleClose}
     >
       <div className="u-modal-body">
-        <div className="MediaInfoDialog-body">
+        <div className="min-h-[250px]">
           {currentView === VIEW.error && (
             <EmptyState title={t('common:error')} subtitle={t('errorSubtitle')} status={EMPTY_STATE_STATUS.error} />
           )}
@@ -138,7 +138,7 @@ export default function MediaInfoDialog({ sourceUrl = null, isOpen, onClose }) {
           )}
           {currentView === VIEW.item && (
             <Fragment>
-              <div className="MediaInfoDialog-itemMetadata">
+              <div className="grid grid-flow-row gap-content">
                 <div>
                   <b>{t('common:name')}</b>
                   <div>{currentItem.resolvedItem.name}</div>
@@ -156,7 +156,7 @@ export default function MediaInfoDialog({ sourceUrl = null, isOpen, onClose }) {
                   </div>
                 </div>
               </div>
-              <div className="MediaInfoDialog-itemUrl">
+              <div className="truncate">
                 <ResourceUrl url={currentItem.resolvedItem.url} />
               </div>
             </Fragment>

@@ -17,10 +17,10 @@ function Login({ initialState }) {
   return (
     <PageTemplate fullScreen>
       <div className="LoginPage">
-        <div className="LoginPage-title">
+        <div className="mb-8 text-center">
           <SiteLogo readonly />
         </div>
-        <div className="LoginPage-form">
+        <div className="mx-auto my-0 max-w-[360px] pb-[120px]">
           <LoginForm
             name="login-page-login-form"
             redirect={request.query.redirect}

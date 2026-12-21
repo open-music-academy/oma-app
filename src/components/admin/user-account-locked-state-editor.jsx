@@ -23,7 +23,9 @@ function UserAccountLockedStateEditor({ userAccountLockedOn = PropTypes.null, on
         onChange={handleAccountLockedStateChange}
       />
       {!!userAccountLockedOn && (
-        <div className="UserAccountLockedStateEditor-date">{formatDate(userAccountLockedOn)}</div>
+        <div className="text-(length:--oma-font-size-xs) text-foreground-secondary">
+          {formatDate(userAccountLockedOn)}
+        </div>
       )}
     </div>
   );

@@ -320,11 +320,13 @@ function MediaPlayer({
           onReady={onReady}
         />
         {screenMode === MEDIA_SCREEN_MODE.audio && (
-          <div className="MediaPlayer-playerAudioScreenOverlay">
+          <div className="absolute inset-0 flex cursor-default items-center justify-center bg-white text-[100px] text-foreground-secondary phone:text-[50px]">
             <AudioIcon />
           </div>
         )}
-        {!!customScreenOverlay && <div className="MediaPlayer-playerCustomScreenOverlay">{customScreenOverlay}</div>}
+        {!!customScreenOverlay && (
+          <div className="absolute inset-0 flex cursor-default items-center justify-center">{customScreenOverlay}</div>
+        )}
       </div>
 
       <div className={underPlayerContentClasses}>

@@ -138,9 +138,9 @@ function Comparison({ initialState }) {
   };
 
   const renderSelectOption = revision => (
-    <span className="ComparisonPage-selectItemHeader">
+    <span className="grid grid-flow-row gap-[2px] px-0 py-[2px]">
       <div>{revision.versionText}</div>
-      <div className="ComparisonPage-selectItemHeaderSubtext">{formatDate(revision.createdOn)}</div>
+      <div className="text-foreground-secondary">{formatDate(revision.createdOn)}</div>
     </span>
   );
 
@@ -153,10 +153,10 @@ function Comparison({ initialState }) {
   );
 
   const renderPanel = ({ id, info, actions, content }) => (
-    <section key={id} id={id} className="ComparisonPage-panel">
-      <div className="ComparisonPage-panelToolbar">
-        <div className="ComparisonPage-panelToolbarInfo">{info}</div>
-        <div className="ComparisonPage-panelToolbarButtons">{actions.map(renderPanelToolbarAction)}</div>
+    <section key={id} id={id} className="min-h-[50px] rounded-md border border-border bg-white">
+      <div className="flex justify-between rounded-t-md bg-background-base p-[calc(var(--oma-content-padding)/2)]">
+        <div className="flex-[1_1_100%]">{info}</div>
+        <div className="grid grid-flow-col gap-[3px]">{actions.map(renderPanelToolbarAction)}</div>
       </div>
       <div className="ComparisonPage-panelToolbarContent">{content}</div>
     </section>
@@ -196,7 +196,11 @@ function Comparison({ initialState }) {
   };
 
   const renderSectionMissingInfo = () => {
-    return <div className="ComparisonPage-sectionMissingInfo">{t('nonExistentSection')}</div>;
+    return (
+      <div className="grid h-full items-center justify-items-center text-(length:--oma-font-size-sm) italic">
+        {t('nonExistentSection')}
+      </div>
+    );
   };
 
   const renderSectionMovementInfo = sectionComparison => {
@@ -206,7 +210,11 @@ function Comparison({ initialState }) {
       targetElement?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
     return (
-      <div id={sectionComparison.key} className="ComparisonPage-sectionMovementInfo" key={sectionComparison.key}>
+      <div
+        id={sectionComparison.key}
+        className="text-center text-(length:--oma-font-size-sm) italic"
+        key={sectionComparison.key}
+      >
         <Trans
           t={t}
           i18nKey="sectionMovementInfo"
@@ -225,7 +233,7 @@ function Comparison({ initialState }) {
         targetElement?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       };
       return (
-        <div className="ComparisonPage-sectionMovementBackInfo">
+        <div className="pt-[calc(var(--oma-content-padding)/2)] text-center text-(length:--oma-font-size-sm) italic">
           <Trans
             t={t}
             i18nKey="sectionMovementInfoBack"
@@ -240,7 +248,7 @@ function Comparison({ initialState }) {
 
   const renderMetadataComparison = metadataComparison => {
     const panelContent = (
-      <div className="ComparisonPage-metadataPanelContent">
+      <div className="p-content">
         <DiffView diff={metadataComparison.diff} />
       </div>
     );
@@ -281,9 +289,8 @@ function Comparison({ initialState }) {
       || sectionComparison.changeType === SECTION_CHANGE_TYPE.removed;
 
     const comparisonClasses = classNames({
-      'ComparisonPage-sectionComparison': true,
-      'ComparisonPage-sectionComparison--diff': displayMode === DISPLAY_MODE.text,
-      'ComparisonPage-sectionComparison--split': displayMode === DISPLAY_MODE.preview || isAddOrRemove
+      'p-content': displayMode === DISPLAY_MODE.text,
+      'grid grid-flow-col grid-cols-[1fr_1fr]': displayMode === DISPLAY_MODE.preview || isAddOrRemove
     });
 
     const panelContent = (
@@ -318,7 +325,7 @@ function Comparison({ initialState }) {
     <PageTemplate>
       <div className="ComparisonPage">
         <h1 className="u-page-title">{t('pageNames:comparison')}</h1>
-        <div className="ComparisonPage-versionSelectors">
+        <div className="ComparisonPage-versionSelectors mx-0 mt-[60px] mb-[40px] grid grid-flow-col gap-5">
           <Select value={oldRevisionId} onChange={setOldRevisionId} optionLabelProp="title">
             {versionedRevisions.map(revision => (
               <Option key={revision._id} value={revision._id} title={revision.versionText}>
@@ -335,7 +342,7 @@ function Comparison({ initialState }) {
           </Select>
         </div>
         {!!comparison && (
-          <div className="ComparisonPage-comparison">
+          <div className="grid grid-flow-row grid-cols-[1fr] gap-5">
             {renderMetadataComparison(comparison.metadata)}
             {comparison.sections.map(renderSectionComparison)}
           </div>

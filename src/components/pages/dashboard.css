@@ -1,0 +1,13 @@
+/* DashboardPage: the rules that are not Tailwind classes (Phase 5b). The content header stays here with its
+   background images, like the homepage's header (homepage-template.css) */
+.DashboardPage-contentHeader {
+  position: absolute;
+  left: 0;
+  height: 140px;
+  width: 100%;
+  background:
+    url('./images/homepage-hero-right.svg') right top no-repeat,
+    url('./images/homepage-hero-left.svg') left top no-repeat;
+  background-color: var(--oma-primary);
+  z-index: var(--oma-z-background);
+}

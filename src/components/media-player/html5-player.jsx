@@ -305,14 +305,20 @@ function Htlm5Player({
   );
 
   return (
-    <div className="Html5Player" onClick={isPlaying ? triggerPause : triggerPlay}>
+    <div className="Html5Player relative h-full" onClick={isPlaying ? triggerPause : triggerPlay}>
       <video ref={plyrRef} />
       {!audioOnly && !isPlaying && !!clickToPlay && (
-        <div className="Html5Player-playOverlay" onClick={triggerPlay}>
+        <div
+          className="Html5Player-playOverlay absolute inset-0 flex items-center justify-center opacity-0 [animation:fade-in-animation_300ms_ease-in_300ms_forwards] [background:rgba(0,0,0,0.7)]"
+          onClick={triggerPlay}
+        >
           {!wasPlayTriggeredOnce && (
-            <div className="Html5Player-posterImage" style={{ backgroundImage: `url(${posterImageUrl})` }} />
+            <div
+              className="absolute inset-0 bg-cover bg-center"
+              style={{ backgroundImage: `url(${posterImageUrl})` }}
+            />
           )}
-          <div className="Html5Player-playOverlayIcon">
+          <div className="Html5Player-playOverlayIcon flex items-center justify-center rounded-[50%] text-[60px] text-white opacity-90 [box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border)]">
             <PlayCircleIcon aria-label="play-circle" />
           </div>
         </div>

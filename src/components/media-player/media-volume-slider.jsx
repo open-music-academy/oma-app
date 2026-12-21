@@ -38,7 +38,9 @@ function MediaVolumeSlider({
   };
 
   return (
-    <div className={`MediaVolumeSlider MediaVolumeSlider--${orientation}`}>
+    <div
+      className={`MediaVolumeSlider flex items-center ${orientation === ORIENTATION.vertical ? 'flex-col-reverse' : 'flex-row'}`}
+    >
       {!!useButton && (
         <Button variant="link" disabled={disabled} onClick={handleVolumeButtonClick} size="icon">
           {value === 0 ? <MuteIcon /> : <VolumeIcon />}
@@ -55,10 +57,10 @@ function MediaVolumeSlider({
         vertical={orientation === ORIENTATION.vertical}
         tooltip={disabled || useValueLabel ? { open: false } : { formatter: percentageFormatter }}
       />
-      {!!useValueLabel && <div className="MediaVolumeSlider-sliderValueLabel">{percentageFormatter(value)}</div>}
+      {!!useValueLabel && <div className="flex w-[50px] justify-end">{percentageFormatter(value)}</div>}
       {!!showIOSWarning && (
         <Tooltip title={t('iOSWarning')}>
-          <WarningIcon className="MediaVolumeSlider-warningIcon" />
+          <WarningIcon className="ml-2.5 text-warning-dark!" />
         </Tooltip>
       )}
     </div>

@@ -100,13 +100,13 @@ function FavoritesTab({ favorites, loading }) {
         <Fragment>
           {!!displayData.favoriteUsersStates.length && (
             <Fragment>
-              <div className="FavoriteTab-headline">
+              <div className="mx-0 mt-[30px] mb-[15px] grid grid-flow-col [justify-content:start] gap-[5px] font-bold text-(length:--oma-heading-4-size) text-foreground first-of-type:mt-0">
                 {t('favoriteUsers')}
-                <div className="FavoriteTab-headlineCounter">
+                <div className="text-foreground-secondary">
                   {`(${displayData.favoriteUsersStates.filter(item => item.isFavorite).length})`}
                 </div>
               </div>
-              <section className="FavoritesTab-cards">
+              <section className="FavoritesTab-cards px-0 py-content flex flex-row flex-wrap items-start mt-[-25px]! ml-[-25px]! phone:flex-col phone:items-center phone:mt-[-15px]! phone:ml-[-15px]!">
                 {displayData.favoriteUsersStates.map(renderFavoriteUserState)}
                 {!displayData.favoriteUsersStates.length && (
                   <div className="FavoritesTab-noContent">{t('sectionPlaceholder')}</div>
@@ -117,13 +117,13 @@ function FavoritesTab({ favorites, loading }) {
 
           {!!displayData.favoriteRoomsStates.length && (
             <Fragment>
-              <div className="FavoriteTab-headline">
+              <div className="mx-0 mt-[30px] mb-[15px] grid grid-flow-col [justify-content:start] gap-[5px] font-bold text-(length:--oma-heading-4-size) text-foreground first-of-type:mt-0">
                 {t('favoriteRooms')}
-                <div className="FavoriteTab-headlineCounter">
+                <div className="text-foreground-secondary">
                   {`(${displayData.favoriteRoomsStates.filter(item => item.isFavorite).length})`}
                 </div>
               </div>
-              <section className="FavoritesTab-cards">
+              <section className="FavoritesTab-cards px-0 py-content flex flex-row flex-wrap items-start mt-[-25px]! ml-[-25px]! phone:flex-col phone:items-center phone:mt-[-15px]! phone:ml-[-15px]!">
                 {displayData.favoriteRoomsStates.map(renderFavoriteRoomState)}
                 {!displayData.favoriteRoomsStates.length && (
                   <div className="FavoritesTab-noContent">{t('sectionPlaceholder')}</div>
@@ -134,13 +134,13 @@ function FavoritesTab({ favorites, loading }) {
 
           {!!displayData.favoriteDocumentsStates.length && (
             <Fragment>
-              <div className="FavoriteTab-headline">
+              <div className="mx-0 mt-[30px] mb-[15px] grid grid-flow-col [justify-content:start] gap-[5px] font-bold text-(length:--oma-heading-4-size) text-foreground first-of-type:mt-0">
                 {t('favoriteDocuments')}
-                <div className="FavoriteTab-headlineCounter">
+                <div className="text-foreground-secondary">
                   {`(${displayData.favoriteDocumentsStates.filter(item => item.isFavorite).length})`}
                 </div>
               </div>
-              <section className="FavoritesTab-cards">
+              <section className="FavoritesTab-cards px-0 py-content flex flex-row flex-wrap items-start mt-[-25px]! ml-[-25px]! phone:flex-col phone:items-center phone:mt-[-15px]! phone:ml-[-15px]!">
                 {displayData.favoriteDocumentsStates.map(renderFavoriteDocumentState)}
                 {!displayData.favoriteDocumentsStates.length && (
                   <div className="FavoritesTab-noContent">{t('sectionPlaceholder')}</div>

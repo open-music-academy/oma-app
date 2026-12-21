@@ -246,7 +246,7 @@ export default function RoomDocuments({
         key: 'publish',
         title: t('common:publish'),
         icon: (
-          <div className="RoomDocuments-documentActionButtonsPublish">
+          <div className="text-foreground">
             <PublishDocumentIcon />
           </div>
         ),
@@ -299,8 +299,8 @@ export default function RoomDocuments({
           const url = routes.getDocUrl({ id: doc._id, slug: doc.slug });
 
           return (
-            <div key={doc._id} className="RoomDocuments-document">
-              <div className="RoomDocuments-documentTitle">
+            <div key={doc._id} className="grid grid-cols-[1fr_auto] items-center gap-control-wide rounded-md p-2.5">
+              <div className="truncate pr-2.5">
                 <a href={url}>{doc.title}</a>
               </div>
             </div>
@@ -316,20 +316,23 @@ export default function RoomDocuments({
     const actionButtons = renderDocumentActionButtons({ doc, docIndex, docs: roomDocuments });
 
     const classes = classNames(
-      'RoomDocuments-document',
-      'RoomDocuments-document--withActionButtons',
-      { 'is-dragged': isDragged },
-      { 'is-hidden': isHidden },
-      { 'is-other-dragged': isOtherDragged }
+      'grid-cols-[1fr_auto] items-center gap-control-wide rounded-md p-2.5',
+      isHidden ? 'hidden' : 'grid',
+      isDragged && 'bg-background-light',
+      isOtherDragged ? 'opacity-60 hovered:bg-inherit' : 'hovered:bg-background-light'
     );
 
     return (
       <div key={doc._id} className={classes} {...dragHandleProps}>
-        <div className="RoomDocuments-documentTitle">
+        <div className="truncate pr-2.5">
           <a href={url}>{doc.title}</a>
         </div>
-        <div className="RoomDocuments-documentActionButtons">
-          {!!doc.roomContext.draft && <div className="RoomDocuments-documentDraftLabel">{t('common:draft')}</div>}
+        <div className="flex items-center">
+          {!!doc.roomContext.draft && (
+            <div className="mr-2.5 rounded-md bg-background-base px-2 py-[2px] text-(length:--oma-font-size-sm) italic">
+              {t('common:draft')}
+            </div>
+          )}
           {actionButtons}
         </div>
       </div>
@@ -359,7 +362,9 @@ export default function RoomDocuments({
 
   return (
     <section className="RoomDocuments">
-      <div className="RoomDocuments-headline">{t('headline')}</div>
+      <div className="mx-0 mt-[30px] mb-[15px] font-bold text-(length:--oma-heading-4-size) text-foreground first-of-type:mt-0">
+        {t('headline')}
+      </div>
       {!canManageDocuments && renderNonDraftDocumentsAsReadOnly()}
 
       {!!canManageDocuments && (

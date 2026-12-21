@@ -1,0 +1,9 @@
+/* FilesUploadViewer: the rules that are not Tailwind classes (Phase 5b). The icons' colors stay here: the icon reset
+   (.anticon in src/main.less) sets color as well */
+.FilesUploadViewer-itemIcon.FilesUploadViewer-itemIcon--success {
+  color: var(--oma-success);
+}
+
+.FilesUploadViewer-itemIcon.FilesUploadViewer-itemIcon--error {
+  color: var(--oma-error);
+}

@@ -123,10 +123,14 @@ export default function UserProfile({ initialState }) {
 
   return (
     <Fragment>
-      <PageTemplate contentHeader={<div className="UserProfilePage-contentHeader" />}>
-        <div className="UserProfilePage">
-          <div className="UserProfilePage-profile">
-            <div className="UserProfilePage-profileAvatar">
+      <PageTemplate
+        contentHeader={
+          <div className="absolute left-0 z-(--oma-z-background) h-[180px] w-full [background:url(./images/homepage-hero-right.svg)_right_top_no-repeat,url(./images/homepage-hero-left.svg)_left_top_no-repeat_var(--oma-primary)]" />
+        }
+      >
+        <div className="UserProfilePage mt-[75px]">
+          <div className="grid grid-flow-row justify-items-center">
+            <div className="rounded-[50%] bg-white p-2.5">
               <Avatar
                 className="u-avatar"
                 shape="circle"
@@ -135,7 +139,7 @@ export default function UserProfile({ initialState }) {
                 alt={user.displayName}
               />
             </div>
-            <div className="UserProfilePage-profileButtons">
+            <div className="ml-auto grid grid-flow-col gap-control-wide">
               {!user.accountClosedOn && (
                 <Tooltip title={getContactUserTooltip()}>
                   <Button
@@ -150,25 +154,33 @@ export default function UserProfile({ initialState }) {
               )}
               <FavoriteToggle type={FAVORITE_TYPE.user} id={user._id} showAsButton />
             </div>
-            <div className="UserProfilePage-profileTitle">
+            <div className="relative">
               <div className="u-page-title">{user.displayName}</div>
             </div>
-            <div className="UserProfilePage-profileOrganization">{user.organization}</div>
-            <section className="UserProfilePage-profileOverview">
+            <div className="mt-[15px] text-foreground-secondary">{user.organization}</div>
+            <section className="mt-[15px] max-w-[700px]">
               <Markdown>{user.profileOverview}</Markdown>
             </section>
           </div>
 
-          {!!user.accountClosedOn && <div className="UserProfilePage-accountClosed">{t('common:accountClosed')}</div>}
+          {!!user.accountClosedOn && (
+            <div className="pointer-events-none flex cursor-default justify-center font-bold text-(length:--oma-font-size-xl) text-foreground-secondary italic">
+              {t('common:accountClosed')}
+            </div>
+          )}
 
           {!!fetchingDocuments && <Spinner />}
 
           {!fetchingDocuments && !!documents.length && (
-            <section className="UserProfilePage-section">
-              <div className="UserProfilePage-sectionHeadline">{t('documentsHeadline')}</div>
-              <div className="UserProfilePage-sectionCards">{documents.map(renderDocumentCard)}</div>
+            <section className="mt-[50px]">
+              <div className="mx-0 mt-[30px] mb-[15px] font-bold text-(length:--oma-heading-4-size) text-foreground first-of-type:mt-0">
+                {t('documentsHeadline')}
+              </div>
+              <div className="UserProfilePage-sectionCards flex flex-row flex-wrap items-start px-0 py-content phone:flex-col phone:items-center">
+                {documents.map(renderDocumentCard)}
+              </div>
               {!!nextBatchSize && (
-                <div className="UserProfilePage-sectionMoreButton">
+                <div className="px-0 pt-0 pb-content phone:pl-[20px]">
                   <Button onClick={handleMoreDocumentsClick}>
                     <PlusIcon aria-label="plus" />
                     {t('moreButton', { count: nextBatchSize })}
@@ -194,7 +206,7 @@ export default function UserProfile({ initialState }) {
           onCancel={handleContactRequestModalCancel}
           destroyOnClose
         >
-          <div className="u-modal-body UserProfilePage-contactRequestModalContent">
+          <div className="u-modal-body grid grid-flow-row gap-[30px]">
             <Markdown>{t('contactRequestModalInfoMarkdown', { displayName: user.displayName })}</Markdown>
             <contactRequestForm.AppForm>
               <contactRequestForm.Form>

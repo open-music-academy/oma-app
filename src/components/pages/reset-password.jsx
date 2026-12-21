@@ -42,11 +42,11 @@ function ResetPassword() {
 
   return (
     <PageTemplate fullScreen>
-      <div className="ResetPasswordPage">
-        <div className="ResetPasswordPage-title">
+      <div className="ResetPasswordPage pb-[150px]">
+        <div className="mb-8 text-center">
           <SiteLogo readonly />
         </div>
-        <div className="ResetPasswordPage-form">
+        <div className="mx-auto my-0 max-w-[360px]">
           <UserStepsForm
             title={t('formTitle')}
             enterDataFormDefaultValues={{ email: user?.email || '', password: '' }}
@@ -58,11 +58,11 @@ function ResetPassword() {
             )}
             enterDataFormButtonText={t('requestPasswordReset')}
             verificationMessageDisclaimer={
-              <div className="ResetPasswordPage-disclaimer">
-                <div className="ResetPasswordPage-disclaimerIcon">
+              <div className="mt-[25px] flex items-baseline">
+                <div className="text-(length:--oma-font-size) text-warning-dark">
                   <WarningIcon />
                 </div>
-                <div className="ResetPasswordPage-disclaimerText">{t('requestDisclaimer')}</div>
+                <div className="text-center text-(length:--oma-font-size-sm) italic">{t('requestDisclaimer')}</div>
               </div>
             }
             codeExpirationInMinutes={PENDING_PASSWORD_RESET_REQUEST_EXPIRATION_IN_MINUTES}

@@ -65,7 +65,7 @@ function ResourcePreview({ urlOrFile, fullWidth = false, onResourceLoad = noop }
   };
 
   const renderAudio = () => {
-    const classes = classNames('ResourcePreview-mediaPlayer', { 'ResourcePreview-mediaPlayer--fullWidth': fullWidth });
+    const classes = classNames('max-w-full items-center justify-center', fullWidth ? 'block' : 'flex');
 
     return (
       <div className={classes}>
@@ -82,35 +82,41 @@ function ResourcePreview({ urlOrFile, fullWidth = false, onResourceLoad = noop }
   };
 
   const renderVideo = () => (
-    <div className="ResourcePreview-mediaPlayer">
+    <div className="flex max-w-full items-center justify-center">
       <MediaPlayer allowDownload allowLoop allowPlaybackRate sourceUrl={sourceUrl} onDuration={handleMediaLoad} />
     </div>
   );
 
   const renderImage = () => (
-    <div className="ResourcePreview-image">
+    <div className="ResourcePreview-image flex justify-center">
       <img src={sourceUrl} onLoad={handleImageLoad} />
     </div>
   );
 
   const renderPdf = () => (
-    <div className="ResourcePreview-pdf">
+    <div className="flex flex-col">
       <PdfDocument file={pdfFile} pageNumber={pdfPageNumber} onLoadSuccess={handlePdfLoad} />
       <MiniPager currentPage={pdfPageNumber} totalPages={pdf?.numPages || 0} onNavigate={setPdfPageNumber} />
     </div>
   );
 
   const renderGenericFile = () => (
-    <div className="ResourcePreview-icon">
+    <div className="block text-[length:12em]">
       <FileUnknownFilledIcon />
     </div>
   );
 
+  const getHeightClass = () => {
+    if (fullWidth || resourceType === RESOURCE_TYPE.video) {
+      return 'h-auto';
+    }
+    return resourceType === RESOURCE_TYPE.pdf ? 'h-full' : 'h-[280px]';
+  };
+
   const classes = classNames(
-    'ResourcePreview',
-    { 'ResourcePreview--fullWidth': fullWidth },
-    { 'ResourcePreview--pdf': resourceType === RESOURCE_TYPE.pdf },
-    { 'ResourcePreview--video': resourceType === RESOURCE_TYPE.video }
+    'ResourcePreview min-w-[180px] justify-center overflow-hidden bg-transparent',
+    getHeightClass(),
+    fullWidth ? 'block w-full [max-width:unset]' : 'flex max-w-[360px]'
   );
 
   return (

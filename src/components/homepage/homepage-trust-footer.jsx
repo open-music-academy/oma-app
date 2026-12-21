@@ -21,16 +21,22 @@ function HomepageTrustFooter() {
     const logoUrl = getAccessibleUrl({ url: item.logoUrl, cdnRootUrl: clientConfig.cdnRootUrl });
 
     return (
-      <a key={index} className="HomepageTrustFooter-logo" href={item.institutionUrl} target="_blank" rel="noreferrer">
-        <div className="HomepageTrustFooter-logoImage" style={{ backgroundImage: cssUrl(logoUrl) }} />
+      <a
+        key={index}
+        className="mx-[15px] my-0 h-[60px] w-[150px]"
+        href={item.institutionUrl}
+        target="_blank"
+        rel="noreferrer"
+      >
+        <div className="size-full bg-contain bg-center bg-no-repeat" style={{ backgroundImage: cssUrl(logoUrl) }} />
       </a>
     );
   };
 
   return (
-    <div className="HomepageTrustFooter">
+    <div className="HomepageTrustFooter grid w-full grid-flow-row place-items-center gap-[15px] bg-background-trust-footer px-0 py-page phone:p-[calc(var(--oma-page-padding)/2)]">
       {t('supportedBy')}
-      <div className="HomepageTrustFooter-content">{homepageTrustLogos.map(renderTrustLogo)}</div>
+      <div className="flex flex-wrap items-center justify-center">{homepageTrustLogos.map(renderTrustLogo)}</div>
     </div>
   );
 }

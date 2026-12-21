@@ -111,11 +111,11 @@ function MediaRangeSelector({ sourceUrl = '', range = DEFAULT_MEDIA_RANGE_SELECT
   }
 
   const renderFooter = () => (
-    <div className="MediaRangeSelector-footer">
+    <div className="flex flex-wrap justify-between">
       <Button variant="outline" onClick={handleSetMaxRange}>
         {t('clearRange')}
       </Button>
-      <div className="MediaRangeSelector-footerGroup">
+      <div className="MediaRangeSelector-footerGroup flex pt-2.5">
         <Button variant="outline" onClick={handleCancel}>
           {t('common:cancel')}
         </Button>
@@ -148,16 +148,16 @@ function MediaRangeSelector({ sourceUrl = '', range = DEFAULT_MEDIA_RANGE_SELECT
       >
         <div className="u-modal-body">
           {!!isRetrievingMediaInfo && (
-            <div className="MediaRangeSelector-noMedia">
+            <div className="flex min-h-[250px] items-center justify-center">
               <Spin tip={t('loadingMessage')}>&nbsp;</Spin>
             </div>
           )}
           {!isRetrievingMediaInfo && !currentMediaInfo && (
-            <div className="MediaRangeSelector-noMedia">{t('errorMessage')}</div>
+            <div className="flex min-h-[250px] items-center justify-center">{t('errorMessage')}</div>
           )}
           {!isRetrievingMediaInfo && !!currentMediaInfo && (
             <Fragment>
-              <div className="MediaRangeSelector-player">
+              <div className="bg-background-light pt-[15px] pr-5 pb-2.5 pl-5">
                 <MediaPlayer
                   allowLoop
                   allowPartClick
@@ -170,10 +170,10 @@ function MediaRangeSelector({ sourceUrl = '', range = DEFAULT_MEDIA_RANGE_SELECT
                   onProgress={handleProgress}
                 />
               </div>
-              <div className="MediaRangeSelector-selector">
-                <div className="MediaRangeSelector-selectorQuickSelect">
+              <div className="mt-[30px] mb-[15px] grid grid-flow-row place-content-center gap-content">
+                <div className="MediaRangeSelector-selectorQuickSelect mb-5 flex flex-wrap items-baseline">
                   <span>{t('selectRangeLabel')}</span>
-                  <div className="MediaRangeSelector-selectorQuickSelectButtons">
+                  <div className="grid grid-flow-col gap-control-wide">
                     <Button
                       variant="outline"
                       onClick={handleSetAsStartClick}
@@ -190,8 +190,8 @@ function MediaRangeSelector({ sourceUrl = '', range = DEFAULT_MEDIA_RANGE_SELECT
                     </Button>
                   </div>
                 </div>
-                <div className="MediaRangeSelector-selectorFineTunning">
-                  <div className="MediaRangeSelector-selectorFineTunningInput">
+                <div className="grid grid-flow-row place-content-center gap-content">
+                  <div className="MediaRangeSelector-selectorFineTunningInput mb-control flex flex-wrap items-center justify-between">
                     <span>
                       <b>{t('startTime')}:</b>
                     </span>
@@ -202,7 +202,7 @@ function MediaRangeSelector({ sourceUrl = '', range = DEFAULT_MEDIA_RANGE_SELECT
                       onValueChange={handleStartFineTunningValueChange}
                     />
                   </div>
-                  <div className="MediaRangeSelector-selectorFineTunningInput">
+                  <div className="MediaRangeSelector-selectorFineTunningInput mb-control flex flex-wrap items-center justify-between">
                     <span>
                       <b>{t('endTime')}:</b>
                     </span>

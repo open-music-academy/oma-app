@@ -1,0 +1,22 @@
+/* UserProfilePage: the rules that are not Tailwind classes (Phase 5b) */
+.UserProfilePage-sectionCards {
+  margin-top: -25px !important;
+  margin-left: -25px !important;
+}
+
+.UserProfilePage-sectionCards > * {
+  margin-top: 25px !important;
+  margin-left: 25px !important;
+}
+
+@media screen and (max-width: 767.99px) {
+  .UserProfilePage-sectionCards {
+    margin-top: -15px !important;
+    margin-left: -15px !important;
+  }
+
+  .UserProfilePage-sectionCards > * {
+    margin-top: 15px !important;
+    margin-left: 15px !important;
+  }
+}

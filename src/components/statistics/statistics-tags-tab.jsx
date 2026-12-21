@@ -189,7 +189,7 @@ function StatisticsTagsTab() {
 
     if (!entry || entry.isLoading) {
       return (
-        <div className="StatisticsTagsTab-expandedRow StatisticsTagsTab-expandedRow--loading">
+        <div className="grid justify-center px-0 py-[100px]">
           <Spin />
         </div>
       );
@@ -197,18 +197,18 @@ function StatisticsTagsTab() {
 
     if (entry.hasError) {
       return (
-        <div className="StatisticsTagsTab-expandedRow StatisticsTagsTab-expandedRow--error">
+        <div className="grid justify-center px-0 py-[15px] font-bold text-destructive">
           {t('tagDetailsErrorMessage')}
         </div>
       );
     }
 
     return (
-      <div className="StatisticsTagsTab-expandedRow StatisticsTagsTab-expandedRow--data">
+      <div className="text-(length:--oma-font-size-sm)">
         {!!entry.tagDetails.documents.length && (
           <Fragment>
-            <div className="StatisticsTagsTab-expandedRowHeader">{t('documents')}:</div>
-            <ul className="StatisticsTagsTab-documentList">
+            <div className="mb-[5px] font-bold not-first:mt-5">{t('documents')}:</div>
+            <ul className="m-0 list-none p-0">
               {entry.tagDetails.documents.map(doc => (
                 <li key={doc._id}>
                   <a href={routes.getDocUrl({ id: doc._id, slug: doc.slug })}>{doc.title}</a>
@@ -219,8 +219,8 @@ function StatisticsTagsTab() {
         )}
         {!!entry.tagDetails.mediaLibraryItems.length && (
           <Fragment>
-            <div className="StatisticsTagsTab-expandedRowHeader">{t('mediaLibraryItems')}:</div>
-            <ul className="StatisticsTagsTab-documentList">
+            <div className="mb-[5px] font-bold not-first:mt-5">{t('mediaLibraryItems')}:</div>
+            <ul className="m-0 list-none p-0">
               {entry.tagDetails.mediaLibraryItems.map(item => (
                 <li key={item._id}>
                   <a href={routes.getMediaLibraryItemUrl(item._id)}>{item.name}</a>
@@ -231,12 +231,12 @@ function StatisticsTagsTab() {
         )}
         {!!entry.tagDetails.companionTags.length && (
           <Fragment>
-            <div className="StatisticsTagsTab-expandedRowHeader">{t('companionTags')}:</div>
-            <div className="StatisticsTagsTab-companionTags">
+            <div className="mb-[5px] font-bold not-first:mt-5">{t('companionTags')}:</div>
+            <div className="leading-[200%]">
               {entry.tagDetails.companionTags.map(ctag => (
-                <span key={ctag.tag} className="StatisticsTagsTab-companionTag">
+                <span key={ctag.tag} className="whitespace-nowrap not-last:mr-[15px]">
                   <Tag>{ctag.tag}</Tag>
-                  <span className="StatisticsTagsTab-companionTagFrequency">({ctag.count})</span>
+                  <span className="text-(length:--oma-font-size-xs)">({ctag.count})</span>
                 </span>
               ))}
             </div>
@@ -248,9 +248,9 @@ function StatisticsTagsTab() {
 
   const renderColumnTitleWithCountSubtitle = ({ title, count = 0 }) => {
     return (
-      <div className="StatisticsTagsTab-titleCell">
+      <div className="leading-narrow-em">
         <div>{title}</div>
-        <div className="StatisticsTagsTab-titleCellSubtitle">({formatNumber(count)})</div>
+        <div className="text-(length:--oma-font-size-xs) text-foreground-secondary">({formatNumber(count)})</div>
       </div>
     );
   };
@@ -278,22 +278,22 @@ function StatisticsTagsTab() {
 
   return (
     <div className="StatisticsTagsTab">
-      <div className="StatisticsTagsTab-filters">
+      <div className="mb-[40px] grid grid-cols-[2fr_1fr_auto] grid-rows-[auto] items-center gap-[15px] phone:grid-cols-[100%] phone:grid-rows-[repeat(3,auto)]">
         <FilterInput
           disabled={isFetchingItems}
           value={getTextFilterValue('text')}
           placeholder={t('textFilterPlaceholder')}
-          className="StatisticsTagsTab-textFilter"
+          className="w-full"
           onChange={event => handleTextFilterChange('text', event.target.value)}
         />
         <Select
           disabled={isFetchingItems}
           options={tagCategoryFilterOptions}
           value={getTextFilterValue('tagCategory')}
-          className="StatisticsTagsTab-tagCategoryFilter"
+          className="min-w-[220px]"
           onChange={newValue => handleTextFilterChange('tagCategory', newValue)}
         />
-        <div className="StatisticsTagsTab-sortingSelector">
+        <div className="grid [justify-content:end]">
           <SortingSelector
             size="large"
             options={sortingSelectorOptions}

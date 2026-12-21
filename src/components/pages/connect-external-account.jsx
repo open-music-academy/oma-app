@@ -55,18 +55,16 @@ function ConnectExternalAccount() {
   return (
     <PageTemplate fullScreen>
       <div className="ConnectExternalAccountPage">
-        <div className="ConnectExternalAccountPage-title">
+        <div className="mb-8 text-center">
           <SiteLogo readonly />
         </div>
         {currentView === VIEW.choices && (
-          <div className="ConnectExternalAccountPage-choicesView">
-            <div className="ConnectExternalAccountPage-viewTitle">
+          <div className="mx-auto my-0 max-w-[480px]">
+            <div className="mb-8 text-center">
               <h2>{t('welcomeBack')}</h2>
             </div>
-            <div className="ConnectExternalAccountPage-description">
-              {t('choicesDescription', { appName: appNameCompound })}
-            </div>
-            <div className="ConnectExternalAccountPage-choices">
+            <div className="mb-8">{t('choicesDescription', { appName: appNameCompound })}</div>
+            <div className="mb-8 grid grid-flow-row gap-control-wide">
               <Button size="lg" onClick={handleLoginChoiceClick} className="w-full">
                 {t('choicesLogin')}
               </Button>
@@ -86,7 +84,7 @@ function ConnectExternalAccount() {
           </div>
         )}
         {currentView === VIEW.login && (
-          <div className="ConnectExternalAccountPage-loginView">
+          <div className="mx-auto my-0 max-w-[360px] pb-[120px]">
             <LoginForm
               name="connect-external-account-page-login-form"
               onLoginSucceeded={handleLoginSucceeded}
@@ -95,7 +93,7 @@ function ConnectExternalAccount() {
               showPasswordReset
               showLoginButtons
             />
-            <div className="ConnectExternalAccountPage-backButton">
+            <div className="mt-control-wide">
               <Button variant="outline" size="lg" onClick={handleBackButtonClick} className="w-full">
                 {t('common:back')}
               </Button>
@@ -103,9 +101,9 @@ function ConnectExternalAccount() {
           </div>
         )}
         {currentView === VIEW.register && (
-          <div className="ConnectExternalAccountPage-registerView">
+          <div className="mx-auto my-0 max-w-[360px]">
             <RegistrationForm />
-            <div className="ConnectExternalAccountPage-backButton">
+            <div className="mt-control-wide">
               <Button variant="outline" size="lg" onClick={handleBackButtonClick} className="w-full">
                 {t('common:back')}
               </Button>

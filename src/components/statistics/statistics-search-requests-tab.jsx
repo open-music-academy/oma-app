@@ -196,9 +196,9 @@ function StatisticsSearchRequestsTab() {
 
   const renderColumnTitleWithCountSubtitle = ({ title, count = 0 }) => {
     return (
-      <div className="StatisticsSearchRequestsTab-titleCell">
+      <div className="leading-narrow-em">
         <div>{title}</div>
-        <div className="StatisticsSearchRequestsTab-titleCellSubtitle">({formatNumber(count)})</div>
+        <div className="text-(length:--oma-font-size-xs) text-foreground-secondary">({formatNumber(count)})</div>
       </div>
     );
   };
@@ -206,9 +206,9 @@ function StatisticsSearchRequestsTab() {
   const renderExpandedRow = row => {
     const searchTokens = [...tokenizeForSearch(row.query).allTokens];
     return (
-      <div className="StatisticsSearchRequestsTab-expandedRow">
-        <div className="StatisticsSearchRequestsTab-expandedRowHeader">{t('searchTokens')}:</div>
-        <div className="StatisticsSearchRequestsTab-searchTokenList">
+      <div className="text-(length:--oma-font-size-sm)">
+        <div className="mb-[5px] font-bold not-first:mt-5">{t('searchTokens')}:</div>
+        <div className="m-0 list-none p-0">
           {!searchTokens.length && <i>({t('noSearchTokens')})</i>}
           {!!searchTokens.length
             && searchTokens.map(token => (
@@ -223,7 +223,7 @@ function StatisticsSearchRequestsTab() {
 
   const renderQuery = query => {
     return (
-      <span title={query} className="StatisticsSearchRequestsTab-queryCell">
+      <span title={query} className="line-clamp-1 [text-decoration:none]">
         {query}
       </span>
     );
@@ -258,24 +258,24 @@ function StatisticsSearchRequestsTab() {
 
   return (
     <div className="StatisticsSearchRequestsTab">
-      <div className="StatisticsSearchRequestsTab-filters">
+      <div className="mb-[40px] grid grid-cols-[2fr_1fr_auto] grid-rows-[auto] items-center gap-[15px] phone:grid-cols-[100%] phone:grid-rows-[repeat(3,auto)]">
         <FilterInput
           disabled={isFetchingItems}
           value={getTextFilterValue('text')}
           placeholder={t('textFilterPlaceholder')}
-          className="StatisticsSearchRequestsTab-textFilter"
+          className="w-full"
           onChange={event => handleTextFilterChange('text', event.target.value)}
         />
         <DateRangeField
           allowClear
           disabled={isFetchingItems}
           disabledDate={determineDisabledDate}
-          className="StatisticsSearchRequestsTab-registeredDateFilter"
+          className="min-w-[320px]"
           placeholder={[t('common:fromDate'), t('common:untilDate')]}
           value={getDateRangeFilterValues(['registeredFrom', 'registeredUntil'])}
           onChange={newValues => handleDateRangeFilterChange(['registeredFrom', 'registeredUntil'], newValues)}
         />
-        <div className="StatisticsSearchRequestsTab-sortingSelector">
+        <div className="grid [justify-content:end]">
           <SortingSelector
             size="large"
             options={sortingSelectorOptions}
@@ -284,7 +284,7 @@ function StatisticsSearchRequestsTab() {
           />
         </div>
       </div>
-      <div className="StatisticsSearchRequestsTab-csvExportButton">
+      <div className="mb-2.5 text-right">
         <Tooltip title={t('exportAsCsv')}>
           <Button variant="outline" disabled={isFetchingItems} onClick={handleExportToCsvButtonClick} size="icon">
             <TableExportIcon />

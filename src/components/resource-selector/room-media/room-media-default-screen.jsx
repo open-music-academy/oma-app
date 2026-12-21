@@ -39,8 +39,8 @@ function RoomMediaDefaultScreen({
 
   const renderStorageInfo = () => {
     return roomMediaContext ? (
-      <div className="RoomMediaDefaultScreen-alertPrivateStorage">
-        <div className="RoomMediaDefaultScreen-alertPrivateStorageUsage">
+      <div className="flex flex-wrap">
+        <div className="ml-[5px] grow">
           <UsedStorage
             usedBytes={roomMediaContext.singleRoomMediaOverview.usedBytes}
             maxBytes={roomMediaContext.singleRoomMediaOverview.storagePlan?.maxBytes || 0}
@@ -52,7 +52,7 @@ function RoomMediaDefaultScreen({
   };
 
   return (
-    <div className="RoomMediaDefaultScreen">
+    <div className="RoomMediaDefaultScreen grid h-full grid-cols-[100%] grid-rows-[1fr_auto_auto]">
       <RoomMediaFilesViewer
         files={files}
         isLoading={isLoading}
@@ -69,7 +69,7 @@ function RoomMediaDefaultScreen({
         onFilterTextChange={onFilterTextChange}
         onFilesViewerDisplayChange={onFilesViewerDisplayChange}
       />
-      <div className="RoomMediaDefaultScreen-storageInfo">{renderStorageInfo()}</div>
+      <div className="mb-5 min-h-[40px]">{renderStorageInfo()}</div>
       <div className="u-resource-selector-screen-footer">
         <UploadButton uploadLimit={STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES} onClick={handleUploadButtonClick} />
         <div className="u-resource-selector-screen-footer-buttons">

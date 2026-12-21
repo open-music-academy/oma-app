@@ -52,7 +52,7 @@ function TrackMixerDisplay({
   return (
     <div className="TrackMixerDisplay">
       {volumePresets.length > 1 && (
-        <div className="TrackMixerDisplay-volumePreset">
+        <div className="mb-2.5 flex items-center justify-end">
           <span>{`${t('common:volumePreset')}:`}</span>
           <Select
             variant="borderless"
@@ -65,17 +65,17 @@ function TrackMixerDisplay({
           />
         </div>
       )}
-      <div className="TrackMixerDisplay-tracks">
+      <div className="TrackMixerDisplay-tracks flex flex-wrap">
         {tracks.map((track, trackIndex) => (
-          <div key={track.key} className="TrackMixerDisplay-track">
-            <div className="TrackMixerDisplay-trackVolume">
+          <div key={track.key} className="w-[60px] select-none">
+            <div>
               <MediaVolumeSlider
                 orientation="vertical"
                 value={volumes[trackIndex]}
                 onChange={newValue => handleVolumeChange(newValue, track.key, trackIndex)}
               />
               {tracks.length > 1 && (
-                <div className="TrackMixerDisplay-trackSolo">
+                <div className="TrackMixerDisplay-trackSolo flex w-full justify-center">
                   <Button
                     variant="link"
                     disabled={!!currentSoloTrackKey && currentSoloTrackKey !== track.key}
@@ -87,7 +87,7 @@ function TrackMixerDisplay({
                 </div>
               )}
             </div>
-            <div className="TrackMixerDisplay-trackName">
+            <div className="line-clamp-2 text-center text-[length:75%] leading-narrow-em">
               {track.name || t('trackNumberLabel', { trackNumber: trackIndex + 1 })}
             </div>
           </div>

@@ -241,9 +241,9 @@ function StatisticsUserContributionsTab() {
 
   const renderColumnTitleWithCountSubtitle = ({ title, count = 0, distinct = false }) => {
     return (
-      <div className="StatisticsUserContributionsTab-titleCell">
+      <div className="leading-narrow-em">
         <div>{title}</div>
-        <div className="StatisticsUserContributionsTab-titleCellSubtitle">
+        <div className="text-(length:--oma-font-size-xs) text-foreground-secondary">
           ({distinct ? t('distinctCount', { count: formatNumber(count) }) : formatNumber(count)})
         </div>
       </div>
@@ -262,8 +262,8 @@ function StatisticsUserContributionsTab() {
 
     return (
       <Fragment>
-        <div className="StatisticsUserContributionsTab-expandedRowHeader">{header}:</div>
-        <ul className="StatisticsUserContributionsTab-documentList">
+        <div className="mb-[5px] font-bold not-first:mt-5">{header}:</div>
+        <ul className="m-0 list-none p-0">
           {documentIds.map(documentId => (
             <li key={documentId}>{renderDocumentLink(documentId)}</li>
           ))}
@@ -280,7 +280,7 @@ function StatisticsUserContributionsTab() {
 
     if (!entry || entry.isLoading) {
       return (
-        <div className="StatisticsUserContributionsTab-expandedRow StatisticsUserContributionsTab-expandedRow--loading">
+        <div className="grid justify-center px-0 py-[100px]">
           <Spin />
         </div>
       );
@@ -288,14 +288,14 @@ function StatisticsUserContributionsTab() {
 
     if (entry.hasError) {
       return (
-        <div className="StatisticsUserContributionsTab-expandedRow StatisticsUserContributionsTab-expandedRow--error">
+        <div className="grid justify-center px-0 py-[15px] font-bold text-destructive">
           {t('tagDetailsErrorMessage')}
         </div>
       );
     }
 
     return (
-      <div className="StatisticsUserContributionsTab-expandedRow StatisticsUserContributionsTab-expandedRow--data">
+      <div className="text-(length:--oma-font-size-sm)">
         {renderDocumentList(entry.contributions.documentsCreated, t('createdDocumentsCountColumnHeader'))}
         {renderDocumentList(entry.contributions.ownDocumentsContributedTo, t('ownEditedDocumentsCountSortingHeader'))}
         {renderDocumentList(
@@ -309,7 +309,7 @@ function StatisticsUserContributionsTab() {
   const renderUser = item => {
     const userProfileUrl = routes.getUserProfileUrl(item.userId);
     return (
-      <a href={userProfileUrl} className="StatisticsUserContributionsTab-userNameCell">
+      <a href={userProfileUrl} className="StatisticsUserContributionsTab-userNameCell line-clamp-1">
         {item.userDisplayName}
       </a>
     );
@@ -355,24 +355,24 @@ function StatisticsUserContributionsTab() {
 
   return (
     <div className="StatisticsUserContributionsTab">
-      <div className="StatisticsUserContributionsTab-filters">
+      <div className="mb-[40px] grid grid-cols-[2fr_1fr_auto] grid-rows-[auto] items-center gap-[15px] phone:grid-cols-[100%] phone:grid-rows-[repeat(3,auto)]">
         <FilterInput
           disabled={isFetchingItems}
           value={getTextFilterValue('text')}
           placeholder={t('userNamePlaceholder')}
-          className="StatisticsUserContributionsTab-textFilter"
+          className="w-full min-w-[150px]!"
           onChange={event => handleTextFilterChange('text', event.target.value)}
         />
         <DateRangeField
           allowClear
           disabled={isFetchingItems}
           disabledDate={determineDisabledDate}
-          className="StatisticsUserContributionsTab-contributedDateFilter"
+          className="min-w-[320px]"
           placeholder={[t('common:fromDate'), t('common:untilDate')]}
           value={getDateRangeFilterValues(['contributedFrom', 'contributedUntil'])}
           onChange={newValues => handleDateRangeFilterChange(['contributedFrom', 'contributedUntil'], newValues)}
         />
-        <div className="StatisticsUserContributionsTab-sortingSelector">
+        <div className="grid [justify-content:end]">
           <SortingSelector
             size="large"
             options={sortingSelectorOptions}
@@ -381,7 +381,7 @@ function StatisticsUserContributionsTab() {
           />
         </div>
       </div>
-      <div className="StatisticsUserContributionsTab-csvExportButton">
+      <div className="mb-2.5 text-right">
         <Tooltip title={t('exportAsCsv')}>
           <Button variant="outline" disabled={isFetchingItems} onClick={handleExportToCsvButtonClick} size="icon">
             <TableExportIcon />

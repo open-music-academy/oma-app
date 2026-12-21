@@ -44,14 +44,20 @@ function ActivitiesTab({ activities, loading }) {
     }
 
     return {
-      label: <span className="ActivitiesTab-activityLabel">{formatDate(timestamp)}</span>,
-      dot: <div className="ActivitiesTab-activityIcon">{icon}</div>,
+      label: (
+        <span className="text-(length:--oma-font-size-sm) text-foreground-secondary">{formatDate(timestamp)}</span>
+      ),
+      dot: <div className="text-(length:--oma-font-size-xl) text-foreground">{icon}</div>,
       children: (
-        <div className="ActivitiesTab-activity">
-          <span className="ActivitiesTab-activityDescription">{description}: </span>
-          {!!isDeprecated && <span className="ActivitiesTab-activityDeprecatedTitle">{deprecatedTitle}</span>}
+        <div className="truncate">
+          <span className="mr-[5px]">{description}: </span>
+          {!!isDeprecated && (
+            <span className="pointer-events-none cursor-default text-foreground-secondary italic">
+              {deprecatedTitle}
+            </span>
+          )}
           {!isDeprecated && (
-            <span className="ActivitiesTab-activityLink">
+            <span className="text-foreground underline hovered:no-underline active:no-underline">
               <a href={href}>{title}</a>
             </span>
           )}
@@ -192,7 +198,7 @@ function ActivitiesTab({ activities, loading }) {
       )}
 
       {!loading && !showEmptyState && (
-        <div className="ActivitiesTab-timeline">
+        <div className="ActivitiesTab-timeline phone:px-content phone:py-0">
           <Timeline mode="left" items={timelineItems} />
         </div>
       )}

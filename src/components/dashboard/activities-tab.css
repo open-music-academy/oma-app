@@ -1,0 +1,30 @@
+/* ActivitiesTab: the rules that are not Tailwind classes (Phase 5b) */
+.ActivitiesTab-timeline [data-slot='timeline-item'][data-last] [data-slot='timeline-item-tail'] {
+  display: none;
+}
+
+.ActivitiesTab-timeline [data-slot='timeline-item-label'] {
+  width: 140px !important;
+}
+
+.ActivitiesTab-timeline [data-slot='timeline-item-tail'],
+.ActivitiesTab-timeline [data-slot='timeline-item-head'] {
+  inset-inline-start: 170px !important;
+}
+
+.ActivitiesTab-timeline [data-slot='timeline-item-content'] {
+  inset-inline-start: 170px !important;
+  width: 80% !important;
+}
+
+@media screen and (max-width: 767.99px) {
+  .ActivitiesTab-timeline [data-slot='timeline-item-label'] {
+    display: none;
+  }
+
+  .ActivitiesTab-timeline [data-slot='timeline-item-tail'],
+  .ActivitiesTab-timeline [data-slot='timeline-item-head'],
+  .ActivitiesTab-timeline [data-slot='timeline-item-content'] {
+    inset-inline-start: 0 !important;
+  }
+}

@@ -86,9 +86,9 @@ function RoomsTab({ rooms = DEFAULT_ROOMS_TAB_ROOMS, roomInvitations = DEFAULT_R
       {!loading && (
         <Fragment>
           {!showOwnedRoomsEmptyState && (
-            <div className="RoomsTab-controls">
-              <div className="RoomsTab-filters">
-                <FilterInput className="RoomsTab-textFilter" value={filterText} onChange={handleFilterTextChange} />
+            <div className="mb-page grid grid-flow-col justify-between gap-[15px] phone:grid-flow-row phone:justify-center">
+              <div className="grid grid-flow-col items-center gap-control-wide">
+                <FilterInput className="mr-2.5 max-w-[300px]" value={filterText} onChange={handleFilterTextChange} />
                 <Tooltip title={includeHiddenRooms ? t('excludeHiddenRoomsTooltip') : t('includeHiddenRoomsTooltip')}>
                   <Switch
                     checkedChildren={<EyeIcon aria-label="eye" />}
@@ -105,7 +105,9 @@ function RoomsTab({ rooms = DEFAULT_ROOMS_TAB_ROOMS, roomInvitations = DEFAULT_R
             </div>
           )}
 
-          <div className="RoomsTab-roomsGroupHeadline">{t('ownedRoomsHeadline')}</div>
+          <div className="mx-0 mt-[30px] mb-[15px] font-bold text-(length:--oma-heading-4-size) text-foreground first-of-type:mt-0">
+            {t('ownedRoomsHeadline')}
+          </div>
           {!!showOwnedRoomsEmptyState && (
             <EmptyState
               icon={<RoomCreatedIcon />}
@@ -119,12 +121,12 @@ function RoomsTab({ rooms = DEFAULT_ROOMS_TAB_ROOMS, roomInvitations = DEFAULT_R
             />
           )}
           {!showOwnedRoomsEmptyState && (
-            <section className="RoomsTab-roomsGroup">
+            <section className="RoomsTab-roomsGroup px-0 py-content flex flex-row flex-wrap items-start mt-[-25px]! ml-[-25px]! phone:flex-col phone:items-center phone:mt-[-15px]! phone:ml-[-15px]!">
               {displayData.filteredOwnedRooms.map(room => (
                 <RoomCard key={room._id} room={room} useHidden />
               ))}
               {!displayData.filteredOwnedRooms.length && (
-                <div className="RoomsTab-roomsGroupFilterEmptyState">
+                <div className="mx-auto my-0 w-full">
                   <EmptyState
                     icon={<FilterIcon />}
                     title={t('multipleFiltersResultEmptyStateTitle')}
@@ -135,7 +137,9 @@ function RoomsTab({ rooms = DEFAULT_ROOMS_TAB_ROOMS, roomInvitations = DEFAULT_R
             </section>
           )}
 
-          <div className="RoomsTab-roomsGroupHeadline">{t('memberRoomsHeadline')}</div>
+          <div className="mx-0 mt-[30px] mb-[15px] font-bold text-(length:--oma-heading-4-size) text-foreground first-of-type:mt-0">
+            {t('memberRoomsHeadline')}
+          </div>
           {!!showMemberRoomsEmptyState && (
             <EmptyState
               icon={<RoomJoinedIcon />}
@@ -144,7 +148,7 @@ function RoomsTab({ rooms = DEFAULT_ROOMS_TAB_ROOMS, roomInvitations = DEFAULT_R
             />
           )}
           {!showMemberRoomsEmptyState && (
-            <section className="RoomsTab-roomsGroup">
+            <section className="RoomsTab-roomsGroup px-0 py-content flex flex-row flex-wrap items-start mt-[-25px]! ml-[-25px]! phone:flex-col phone:items-center phone:mt-[-15px]! phone:ml-[-15px]!">
               {displayData.filteredMemberOfRooms.map(room => (
                 <RoomCard key={room._id} room={room} useHidden />
               ))}
@@ -152,7 +156,7 @@ function RoomsTab({ rooms = DEFAULT_ROOMS_TAB_ROOMS, roomInvitations = DEFAULT_R
                 <RoomCard key={invitation._id} roomInvitation={invitation} />
               ))}
               {!displayData.filteredMemberOfRooms.length && !displayData.filteredRoomInvitations.length && (
-                <div className="RoomsTab-roomsGroupFilterEmptyState">
+                <div className="mx-auto my-0 w-full">
                   <EmptyState
                     icon={<FilterIcon />}
                     title={t('multipleFiltersResultEmptyStateTitle')}

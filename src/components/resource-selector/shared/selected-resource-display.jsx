@@ -43,25 +43,25 @@ function SelectedResourceDisplay({ urlOrFile, actions = null, footer = null }) {
   };
 
   return (
-    <div className="SelectedResourceDisplay">
+    <div className="SelectedResourceDisplay flex flex-col items-center justify-center gap-2 text-center">
       <div>
-        <div className="SelectedResourceDisplay-title">{t('currentlySelectedFile')}:</div>
+        <div className="font-bold">{t('currentlySelectedFile')}:</div>
         {!!subtitle && (
-          <div className="SelectedResourceDisplay-subtitleWrapper">
+          <div className="grid grid-flow-col gap-[5px] text-start">
             {!!isUrl && (
               <Tooltip title={t('common:copyUrlToClipboard')}>
                 <LinkIcon aria-label="link" onClick={handleCopyToClipboardClick} />
               </Tooltip>
             )}
-            <div className="SelectedResourceDisplay-subtitle">
+            <div className="text-(length:--oma-font-size-sm)">
               <BreakIntoWords>{subtitle}</BreakIntoWords>
             </div>
           </div>
         )}
       </div>
       <ResourcePreview urlOrFile={urlOrFile} />
-      {!!actions && <div className="SelectedResourceDisplay-actions">{actions}</div>}
-      {!!footer && <div className="SelectedResourceDisplay-footer">{footer}</div>}
+      {!!actions && <div className="grid grid-flow-col place-items-center gap-2.5">{actions}</div>}
+      {!!footer && <div className="mt-2.5 text-(length:--oma-font-size-sm)">{footer}</div>}
     </div>
   );
 }

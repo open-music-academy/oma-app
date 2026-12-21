@@ -437,16 +437,16 @@ function ContentManagementMediaItemsTab({ tab }) {
   const renderItem = item => {
     return (
       <div>
-        <div className="ContentManagementMediaItemsTab-iconAndName">
+        <div className="grid grid-flow-col grid-cols-[auto_1fr] grid-rows-[auto] gap-2.5">
           <div>
             <ResourceTypeIcon searchResourceType={item.mediaLibraryItem.resourceType} />
           </div>
-          <div className="ContentManagementMediaItemsTab-name" title={item.mediaLibraryItem.name}>
+          <div className="line-clamp-1" title={item.mediaLibraryItem.name}>
             {item.mediaLibraryItem.name}
           </div>
         </div>
         {!!isLibraryTab && (
-          <div className="ContentManagementMediaItemsTab-datesAndUsers">
+          <div className="text-[0.9em] text-foreground-secondary phone:hidden">
             <span>{`${t('common:createdOnDateBy', { date: formatDate(item.mediaLibraryItem.createdOn, 'L') })} `}</span>
             <a href={routes.getUserProfileUrl(item.mediaLibraryItem.createdBy._id)}>
               {item.mediaLibraryItem.createdBy.displayName}
@@ -459,7 +459,7 @@ function ContentManagementMediaItemsTab({ tab }) {
           </div>
         )}
         {!!isTrashTab && (
-          <div className="ContentManagementMediaItemsTab-datesAndUsers">
+          <div className="text-[0.9em] text-foreground-secondary phone:hidden">
             <span>{`${t('common:deletedOnDateBy', { date: formatDate(item.mediaTrashItem.createdOn, 'L') })} `}</span>
             <a href={routes.getUserProfileUrl(item.mediaTrashItem.createdBy._id)}>
               {item.mediaTrashItem.createdBy.displayName}
@@ -468,7 +468,7 @@ function ContentManagementMediaItemsTab({ tab }) {
             <span>{`${t('common:expiresOnDate', { date: formatDate(item.mediaTrashItem.expiresOn, 'L') })} `}</span>
           </div>
         )}
-        <div className="ContentManagementMediaItemsTab-tags">
+        <div className="phone:hidden">
           <TagsExpander tags={item.mediaLibraryItem.tags} initialTagCount={5} small />
         </div>
       </div>
@@ -547,26 +547,26 @@ function ContentManagementMediaItemsTab({ tab }) {
   ];
 
   const filterClassName = isTrashTab
-    ? 'ContentManagementMediaItemsTab-filters ContentManagementMediaItemsTab-filters--mediaTrashItems'
-    : 'ContentManagementMediaItemsTab-filters ContentManagementMediaItemsTab-filters--mediaLibraryItems';
+    ? 'grid grid-cols-[repeat(3,1fr)] grid-rows-[repeat(2,auto)] gap-[20px_40px] [grid-template-areas:"text_license_usage"_"creationDate_deletionDate_expirationDate"] tablet:grid-cols-[repeat(2,1fr)] tablet:grid-rows-[repeat(3,auto)] tablet:[grid-template-areas:"text_creationDate"_"license_deletionDate"_"usage_expirationDate"] phone:grid-cols-[1fr] phone:grid-rows-[repeat(6,auto)] phone:gap-[20px_0] phone:[grid-template-areas:"text"_"creationDate"_"deletionDate"_"expirationDate"_"license"_"usage"]'
+    : 'grid grid-cols-[repeat(3,1fr)] grid-rows-[repeat(2,auto)] gap-[20px_40px] [grid-template-areas:"text_text_license"_"creationDate_updateDate_usage"] tablet:grid-cols-[repeat(2,1fr)] tablet:grid-rows-[repeat(3,auto)] tablet:[grid-template-areas:"text_text"_"creationDate_license"_"updateDate_usage"] phone:grid-cols-[1fr] phone:grid-rows-[repeat(5,auto)] phone:gap-[20px_0] phone:[grid-template-areas:"text"_"creationDate"_"updateDate"_"license"_"usage"]';
 
   return (
     <div className="ContentManagementMediaItemsTab">
       <div className={filterClassName}>
         {!!filteringConfiguration.filtersByName.text && (
-          <div className="ContentManagementMediaItemsTab-filter ContentManagementMediaItemsTab-filter--text">
+          <div className="[grid-area:text]">
             <div>{t('textFilterLabel')}</div>
             <FilterInput
               disabled={isFetchingItems}
               value={getTextFilterValue('text')}
               placeholder={t('textFilterPlaceholder')}
-              className="ContentManagementMediaItemsTab-filterControl"
+              className="w-full"
               onChange={event => handleTextFilterChange('text', event.target.value)}
             />
           </div>
         )}
         {!!filteringConfiguration.filtersByName.license && (
-          <div className="ContentManagementMediaItemsTab-filter ContentManagementMediaItemsTab-filter--license">
+          <div className="[grid-area:license]">
             <div>{t('common:license')}</div>
             <LicenseSelect
               allowClear
@@ -574,30 +574,30 @@ function ContentManagementMediaItemsTab({ tab }) {
               disabled={isFetchingItems}
               value={getTextFilterValue('license')}
               placeholder={t('licenseFilterPlaceholder')}
-              className="ContentManagementMediaItemsTab-filterControl"
+              className="w-full"
               onChange={newValue => handleTextFilterChange('license', newValue)}
             />
           </div>
         )}
         {!!filteringConfiguration.filtersByName.usage && (
-          <div className="ContentManagementMediaItemsTab-filter ContentManagementMediaItemsTab-filter--usage">
+          <div className="[grid-area:usage]">
             <div>{t('common:usage')}</div>
             <MediaUsageSelect
               disabled={isFetchingItems}
               value={getTextFilterValue('usage')}
-              className="ContentManagementMediaItemsTab-filterControl"
+              className="w-full"
               onChange={newValue => handleTextFilterChange('usage', newValue)}
             />
           </div>
         )}
         {!!filteringConfiguration.filtersByName.createdFrom && !!filteringConfiguration.filtersByName.createdUntil && (
-          <div className="ContentManagementMediaItemsTab-filter ContentManagementMediaItemsTab-filter--creationDate">
+          <div className="ContentManagementMediaItemsTab-filter--creationDate [grid-area:creationDate]">
             <div>{t('common:creationDate')}</div>
             <DateRangeField
               allowClear
               disabled={isFetchingItems}
               disabledDate={determineDisabledDate}
-              className="ContentManagementMediaItemsTab-filterControl"
+              className="w-full"
               placeholder={[t('common:fromDate'), t('common:untilDate')]}
               value={getDateRangeFilterValues(['createdFrom', 'createdUntil'])}
               onChange={newValues => handleDateRangeFilterChange(['createdFrom', 'createdUntil'], newValues)}
@@ -605,13 +605,13 @@ function ContentManagementMediaItemsTab({ tab }) {
           </div>
         )}
         {!!filteringConfiguration.filtersByName.updatedFrom && !!filteringConfiguration.filtersByName.updatedUntil && (
-          <div className="ContentManagementMediaItemsTab-filter ContentManagementMediaItemsTab-filter--updateDate">
+          <div className="[grid-area:updateDate]">
             <div>{t('common:updateDate')}</div>
             <DateRangeField
               allowClear
               disabled={isFetchingItems}
               disabledDate={determineDisabledDate}
-              className="ContentManagementMediaItemsTab-filterControl"
+              className="w-full"
               placeholder={[t('common:fromDate'), t('common:untilDate')]}
               value={getDateRangeFilterValues(['updatedFrom', 'updatedUntil'])}
               onChange={newValues => handleDateRangeFilterChange(['updatedFrom', 'updatedUntil'], newValues)}
@@ -619,13 +619,13 @@ function ContentManagementMediaItemsTab({ tab }) {
           </div>
         )}
         {!!filteringConfiguration.filtersByName.deletedFrom && !!filteringConfiguration.filtersByName.deletedUntil && (
-          <div className="ContentManagementMediaItemsTab-filter ContentManagementMediaItemsTab-filter--deletionDate">
+          <div className="[grid-area:deletionDate]">
             <div>{t('common:deletionDate')}</div>
             <DateRangeField
               allowClear
               disabled={isFetchingItems}
               disabledDate={determineDisabledDate}
-              className="ContentManagementMediaItemsTab-filterControl"
+              className="w-full"
               placeholder={[t('common:fromDate'), t('common:untilDate')]}
               value={getDateRangeFilterValues(['deletedFrom', 'deletedUntil'])}
               onChange={newValues => handleDateRangeFilterChange(['deletedFrom', 'deletedUntil'], newValues)}
@@ -633,13 +633,13 @@ function ContentManagementMediaItemsTab({ tab }) {
           </div>
         )}
         {!!filteringConfiguration.filtersByName.expiresFrom && !!filteringConfiguration.filtersByName.expiresUntil && (
-          <div className="ContentManagementMediaItemsTab-filter ContentManagementMediaItemsTab-filter--expirationDate">
+          <div className="[grid-area:expirationDate]">
             <div>{t('common:expirationDate')}</div>
             <DateRangeField
               allowClear
               disabled={isFetchingItems}
               disabledDate={determineDisabledDate}
-              className="ContentManagementMediaItemsTab-filterControl"
+              className="w-full"
               placeholder={[t('common:fromDate'), t('common:untilDate')]}
               value={getDateRangeFilterValues(['expiresFrom', 'expiresUntil'])}
               onChange={newValues => handleDateRangeFilterChange(['expiresFrom', 'expiresUntil'], newValues)}
@@ -647,7 +647,7 @@ function ContentManagementMediaItemsTab({ tab }) {
           </div>
         )}
       </div>
-      <div className="ContentManagementMediaItemsTab-sorting">
+      <div className="mx-0 my-5 grid [justify-content:end]">
         <SortingSelector
           size="large"
           sorting={sorting.sortingSelectorSorting}
@@ -655,8 +655,8 @@ function ContentManagementMediaItemsTab({ tab }) {
           onChange={handleSortingSelectorChange}
         />
       </div>
-      <div className="ContentManagementMediaItemsTab-buttons">
-        <div className="ContentManagementMediaItemsTab-buttonsLeft">
+      <div className="mx-0 my-5 grid grid-flow-col grid-cols-[repeat(2,auto)] grid-rows-[auto] gap-control-wide phone:grid-flow-row phone:grid-cols-[auto] phone:grid-rows-[repeat(2,auto)] phone:justify-stretch">
+        <div className="grid grid-flow-col grid-cols-[repeat(2,auto)] grid-rows-[auto] [justify-content:start] gap-control-wide phone:grid-flow-row phone:grid-cols-[auto] phone:grid-rows-[repeat(2,auto)] phone:justify-stretch">
           {!!isLibraryTab && hasUserPermission(user, permissions.DELETE_PUBLIC_CONTENT) && (
             <Button
               variant="destructive-solid"
@@ -687,7 +687,7 @@ function ContentManagementMediaItemsTab({ tab }) {
             </Button>
           )}
         </div>
-        <div className="ContentManagementMediaItemsTab-buttonsRight">
+        <div className="grid [justify-content:end] phone:justify-stretch">
           {!!isLibraryTab && (
             <Button disabled={isFetchingItems} onClick={handleCreateMediaLibraryItemsClick}>
               {t('common:create')}

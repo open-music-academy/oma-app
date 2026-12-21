@@ -199,22 +199,24 @@ function SettingsTab() {
 
   return (
     <div className="AccountSettingsTab">
-      <div className="AccountSettingsTab-headline">{t('userProfileHeadline')}</div>
-      <section className="AccountSettingsTab-section">
-        <div className="AccountSettingsTab-avatar">
+      <div className="mx-0 mt-[30px] mb-[15px] font-bold text-(length:--oma-heading-4-size) text-foreground first-of-type:mt-0">
+        {t('userProfileHeadline')}
+      </div>
+      <section className="px-0 py-content">
+        <div className="mb-5 grid grid-flow-col items-center gap-content">
           <Avatar className="u-avatar" shape="circle" size={AVATAR_SIZE} src={gravatarUrl} alt={user.displayName} />
           <div>
-            <div className="AccountSettingsTab-avatarTitle">{t('avatarTitle')}</div>
-            <div className="AccountSettingsTab-avatarDescription">{renderAvatarDescription()}</div>
+            <div className="mb-2.5">{t('avatarTitle')}</div>
+            <div className="text-(length:--oma-font-size-sm)">{renderAvatarDescription()}</div>
           </div>
         </div>
 
         <userProfileForm.AppForm>
           <userProfileForm.Form layout="vertical">
-            <DisplayNameField form={userProfileForm} name="displayName" className="AccountSettingsTab-input" />
+            <DisplayNameField form={userProfileForm} name="displayName" className="max-w-[50%] phone:max-w-none" />
             <userProfileForm.AppField name="organization">
               {field => (
-                <field.FormItem label={t('organization')} className="AccountSettingsTab-input">
+                <field.FormItem label={t('organization')} className="max-w-[50%] phone:max-w-none">
                   <Input
                     type="text"
                     maxLength={maxUserOrganizationLength}
@@ -226,7 +228,7 @@ function SettingsTab() {
             <userProfileForm.AppField name="shortDescription">
               {field => (
                 <field.FormItem
-                  className="AccountSettingsTab-input"
+                  className="max-w-[50%] phone:max-w-none"
                   label={
                     <Info tooltip={t('common:shortDescriptionInfo')} iconAfterContent>
                       {t('common:shortDescription')}
@@ -253,14 +255,16 @@ function SettingsTab() {
         </userProfileForm.AppForm>
       </section>
 
-      <div className="AccountSettingsTab-headline">{t('accountAccessHeadline')}</div>
-      <section className="AccountSettingsTab-section">
+      <div className="mx-0 mt-[30px] mb-[15px] font-bold text-(length:--oma-heading-4-size) text-foreground first-of-type:mt-0">
+        {t('accountAccessHeadline')}
+      </div>
+      <section className="px-0 py-content">
         <accountAccessForm.AppForm>
           <accountAccessForm.Form layout="vertical">
             <EmailField
               form={accountAccessForm}
               name="email"
-              className="AccountSettingsTab-input"
+              className="max-w-[50%] phone:max-w-none"
               emailsInUse={accountAccessFormState.forbiddenEmails}
             />
             <FormItem>
@@ -275,8 +279,10 @@ function SettingsTab() {
         </accountAccessForm.AppForm>
       </section>
 
-      <div className="AccountSettingsTab-headline">{t('notificationSettingsHeadline')}</div>
-      <section className="AccountSettingsTab-section">
+      <div className="mx-0 mt-[30px] mb-[15px] font-bold text-(length:--oma-heading-4-size) text-foreground first-of-type:mt-0">
+        {t('notificationSettingsHeadline')}
+      </div>
+      <section className="px-0 py-content">
         <notificationSettingsForm.AppForm>
           <notificationSettingsForm.Form layout="vertical">
             <notificationSettingsForm.AppField name="emailNotificationFrequency">
@@ -303,7 +309,7 @@ function SettingsTab() {
       </section>
 
       <IrreversibleActionsSection
-        className="AccountSettingsTab-irreversibleActionsSection"
+        className="mt-[15px]!"
         actions={[
           {
             name: t('closeAccount'),

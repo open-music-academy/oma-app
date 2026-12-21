@@ -369,10 +369,10 @@ function ContentManagementDocumentsTab() {
 
   return (
     <div className="ContentManagementDocumentsTab">
-      <div className="ContentManagementDocumentsTab-controls">
+      <div className="mb-10 grid grid-cols-[2fr_1fr_auto] grid-rows-[auto] items-center gap-[15px] phone:grid-cols-[100%] phone:grid-rows-[repeat(3,auto)]">
         <FilterInput
           size="large"
-          className="ContentManagementDocumentsTab-filter"
+          className="w-full"
           value={filter}
           onChange={handleFilterChange}
           placeholder={t('filterPlaceholder')}

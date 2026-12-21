@@ -49,7 +49,7 @@ function RoomMediaUploadModal({ isOpen, files, onOk, onCancel }) {
         maskClosable={false}
         onCancel={onCancel}
       >
-        <div className="RoomMediaUploadModal">
+        <div className="RoomMediaUploadModal relative h-[70vh]">
           {currentEditedFileIndex === -1 && (
             <RoomMediaUploadScreen
               canGoBack={false}

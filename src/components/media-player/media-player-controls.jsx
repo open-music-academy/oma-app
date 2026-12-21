@@ -77,8 +77,8 @@ function MediaPlayerControls({
     return MEDIA_PLAYBACK_RATES.map(rate => ({
       key: rate.toString(),
       label: (
-        <div className="MediaPlayerControls-playbackRateItem">
-          <div className="MediaPlayerControls-playbackRateItemSelection">
+        <div className="grid auto-cols-max grid-flow-col items-center gap-control">
+          <div className="w-3 text-(length:--oma-font-size-sm) leading-[12px]">
             {rate === playbackRate && <CheckMarkIcon aria-label="check" />}
           </div>
           {rate === DEFAULT_MEDIA_PLAYBACK_RATE ? t('normal') : formatNumber(rate)}
@@ -101,7 +101,7 @@ function MediaPlayerControls({
   };
 
   const renderMediaPlaybackRate = () => {
-    return <span className="MediaPlayerControls-playbackRate">x {formatNumber(playbackRate)}</span>;
+    return <span className="text-(length:--oma-font-size-sm)">x {formatNumber(playbackRate)}</span>;
   };
 
   let primaryButton;
@@ -151,22 +151,22 @@ function MediaPlayerControls({
       throw new Error(`Invalid media player control state '${state}'`);
   }
 
-  const mainClasses = classNames('MediaPlayerControls', {
+  const mainClasses = classNames('MediaPlayerControls flex items-start justify-between', {
     'MediaPlayerControls--noScreen': screenMode === MEDIA_SCREEN_MODE.none
   });
 
   return (
     <div id={componentInstanceId} className={mainClasses}>
-      <div className="MediaPlayerControls-controlsGroup">
+      <div className="MediaPlayerControls-controlsGroup flex flex-wrap items-center justify-start">
         {primaryButton}
         {!isIOS && (
-          <div className="MediaPlayerControls-volumeControls">
+          <div className="mr-[15px] phone-portrait:hidden">
             <MediaVolumeSlider value={volume} disabled={disableSecondaryControls} onChange={onVolumeChange} />
           </div>
         )}
-        <div className="MediaPlayerControls-timeDisplay">{renderTimeDisplay()}</div>
+        <div className="MediaPlayerControls-timeDisplay px-[6px] py-0">{renderTimeDisplay()}</div>
       </div>
-      <div className="MediaPlayerControls-controlsGroup">
+      <div className="MediaPlayerControls-controlsGroup flex flex-wrap items-center justify-start">
         <div>
           {!!allowPlaybackRate && (
             <Dropdown

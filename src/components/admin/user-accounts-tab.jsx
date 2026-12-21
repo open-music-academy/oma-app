@@ -59,7 +59,7 @@ const getRoleWeight = role => roleWeights.get(role) ?? Number.MAX_VALUE;
 
 const getRoleOptions = t => {
   return Object.values(ROLE).map(role => ({
-    label: <div className="UserAccountsTab-roleSegmentOption">{t(`common:role_${role}`)}</div>,
+    label: <div className="grid grid-flow-row text-(length:--oma-font-size-sm)">{t(`common:role_${role}`)}</div>,
     value: role
   }));
 };
@@ -506,7 +506,7 @@ function UserAccountsTab() {
     }
 
     return (
-      <ol className="UserAccountsTab-reminders">
+      <ol className="m-0 p-0 text-(length:--oma-font-size-sm) [list-style:none]">
         {item.storage.reminders.map(reminder => (
           <li key={reminder.timestamp}>
             {formatDate(reminder.timestamp)} ({usersById.get(reminder.createdBy)?.displayName || t('common:unknown')})
@@ -520,7 +520,7 @@ function UserAccountsTab() {
     const externalAccountId = item.key;
 
     return (
-      <div className="UserAccountsTab-actions">
+      <div className="flex items-center justify-center">
         <DeleteButton onClick={() => handleRemoveExternalAccountClick(externalAccountId)} />
       </div>
     );
@@ -546,7 +546,7 @@ function UserAccountsTab() {
       key: 'deleteRooms',
       label: (
         <Tooltip title={t('deleteRoomsTooltip')}>
-          <div className="UserAccountsTab-deleteAction" onClick={() => handleDeleteAllOwnedRoomsClick(userId)}>
+          <div className="text-destructive" onClick={() => handleDeleteAllOwnedRoomsClick(userId)}>
             {t('deleteRooms')}
           </div>
         </Tooltip>
@@ -554,7 +554,7 @@ function UserAccountsTab() {
     });
 
     return (
-      <div className="UserAccountsTab-actions">
+      <div className="flex items-center justify-center">
         <Dropdown items={menuItems} placement="bottomRight">
           <Button variant="link" size="icon">
             <SettingsIcon />
@@ -570,7 +570,7 @@ function UserAccountsTab() {
 
   const renderRoleHeader = () => {
     return (
-      <span className="UserAccountsTab-roleInfoHeader">
+      <span className="inline-grid grid-flow-col gap-[0.5em]">
         <span>{t('role')}</span>
         <UserRoleInfo />
       </span>
@@ -770,7 +770,7 @@ function UserAccountsTab() {
   return (
     <div className="UserAccountsTab">
       {!!selectedAccountKeys.length && (
-        <div className="UserAccountsTab-selectedItems">
+        <div className="flex flex-wrap items-baseline pb-[calc(2*var(--oma-content-padding))]">
           {selectedAccountKeys.map(key => (
             <Tag
               key={key}
@@ -783,22 +783,28 @@ function UserAccountsTab() {
             </Tag>
           ))}
           {!!selectedAccountKeys.length && (
-            <a className="UserAccountsTab-selectedItemsLink" onClick={() => handleProcessAllSelectedItems()}>
+            <a
+              className="inline-grid grid-flow-col gap-1 pl-3 text-(length:--oma-font-size-sm) select-none"
+              onClick={() => handleProcessAllSelectedItems()}
+            >
               <EditIcon />
               <span>{t('processAll')}</span>
             </a>
           )}
           {selectedAccountKeys.length > 1 && (
-            <a className="UserAccountsTab-selectedItemsLink" onClick={() => setSelectedAccountKeys([])}>
+            <a
+              className="inline-grid grid-flow-col gap-1 pl-3 text-(length:--oma-font-size-sm) select-none"
+              onClick={() => setSelectedAccountKeys([])}
+            >
               <CloseIcon />
               <span>{t('common:removeAll')}</span>
             </a>
           )}
         </div>
       )}
-      <div className="UserAccountsTab-tableHeader">
+      <div className="grid grid-cols-[auto_1fr] grid-rows-[auto] justify-items-end gap-control-wide">
         <RadioGroup
-          className="UserAccountsTab-tableSwitcher UserAccountsTab-tableSwitcher--wide"
+          className="col-1 row-1 block! not-desktop:hidden!"
           options={options}
           value={currentTable}
           onChange={event => setCurrentTable(event.target.value)}
@@ -806,14 +812,14 @@ function UserAccountsTab() {
           buttonStyle="solid"
         />
         <Select
-          className="UserAccountsTab-tableSwitcher UserAccountsTab-tableSwitcher--narrow"
+          className="col-1 row-1 hidden! min-w-[200px] not-desktop:block!"
           options={options}
           value={currentTable}
           onChange={value => setCurrentTable(value)}
         />
         <FilterInput
           value={filterText}
-          className="UserAccountsTab-filter"
+          className="col-2 row-1 max-w-[320px]"
           onChange={event => setFilterText(event.target.value)}
         />
       </div>
@@ -833,8 +839,8 @@ function UserAccountsTab() {
         onOk={handleBatchProcessingModalOk}
         onCancel={handleBatchProcessingModalCancel}
       >
-        <div className="UserAccountsTab-batchProcessingModalContent">
-          <div className="UserAccountsTab-batchProcessingModalHeader">
+        <div className="mx-0 my-page">
+          <div className="mb-2.5">
             {t('batchProcessingModalHeader', { selectedItemCount: selectedAccountKeys.length })}
           </div>
           <RadioGroup
@@ -849,20 +855,20 @@ function UserAccountsTab() {
           </RadioGroup>
           {currentBatchActionType === BATCH_ACTION_TYPE.assignRole && (
             <Fragment>
-              <div className="UserAccountsTab-batchProcessingModalSelectHeader">
+              <div className="mt-5">
                 {t('batchProcessingModalRoleSelectHeader', { selectedItemCount: selectedAccountKeys.length })}
               </div>
-              <div className="UserAccountsTab-batchProcessingModalSelect UserAccountsTab-batchProcessingModalSelect--roles">
+              <div className="UserAccountsTab-batchProcessingModalSelect UserAccountsTab-batchProcessingModalSelect--roles mt-2.5">
                 <Segmented options={getRoleOptions(t)} value={currentBatchRole} onChange={setCurrentBatchRole} />
               </div>
             </Fragment>
           )}
           {currentBatchActionType === BATCH_ACTION_TYPE.assignStoragePlan && (
             <Fragment>
-              <div className="UserAccountsTab-batchProcessingModalSelectHeader">
+              <div className="mt-5">
                 {t('batchProcessingModalStoragePlanSelectHeader', { selectedItemCount: selectedAccountKeys.length })}
               </div>
-              <div className="UserAccountsTab-batchProcessingModalSelect">
+              <div className="mt-2.5">
                 <StoragePlanSelect
                   storagePlans={storagePlans}
                   value={currentBatchStoragePlan}

@@ -35,9 +35,7 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClo
   }, [mediaLibraryItemName, isOpen, mediaLibraryApiClient]);
 
   const renderNotUsed = () => {
-    return (
-      <div className="MediaLibraryItemUsageModal-usage MediaLibraryItemUsageModal-usage--none">{t('notUsed')}</div>
-    );
+    return <div className="text-(length:--oma-font-size-sm) italic">{t('notUsed')}</div>;
   };
 
   const renderPublicUsages = links => {
@@ -48,7 +46,7 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClo
     return (
       <Fragment>
         {links.map(link => (
-          <div key={link.key} className="MediaLibraryItemUsageModal-usage MediaLibraryItemUsageModal-usage--link">
+          <div key={link.key} className="line-clamp-1 text-(length:--oma-font-size-sm)">
             <ExternalLinkIcon />
             &nbsp;
             <a title={link.text} href={link.href} target="_blank" rel="noreferrer noopener">
@@ -102,7 +100,7 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClo
     }
 
     return (
-      <div className="MediaLibraryItemUsageModal-usage">
+      <div className="text-(length:--oma-font-size-sm)">
         <Trans t={t} i18nKey="settingsUsageDetails" values={{ count: settingCount }} components={[<b key="bold" />]} />
       </div>
     );
@@ -114,7 +112,7 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClo
     }
 
     return (
-      <div className="MediaLibraryItemUsageModal-usage">
+      <div className="text-(length:--oma-font-size-sm)">
         <Trans t={t} i18nKey="privateUsageDetails" values={privateUsage} components={[<b key="bold" />]} />
       </div>
     );
@@ -128,7 +126,7 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClo
     const resourceType = getResourceType(mediaLibraryItemName);
     const Icon = getResourceIconByResourceType({ resourceType });
     return (
-      <div className="MediaLibraryItemUsageModal-itemName">
+      <div className="mt-[calc(2*var(--oma-content-padding))] line-clamp-1 text-center font-bold">
         <Icon />
         &nbsp;
         {mediaLibraryItemName}
@@ -138,13 +136,13 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClo
 
   const renderSubtitle = (text, tooltipText = null) => {
     return (
-      <div className="MediaLibraryItemUsageModal-sectionSubtitle">
+      <div className="mt-control-wide text-(length:--oma-font-size-sm) font-bold">
         {text}
         {!!tooltipText && (
           <Fragment>
             &nbsp;&nbsp;
             <Tooltip title={tooltipText}>
-              <HelpCircleIcon aria-label="question-circle" className="MediaLibraryItemUsageModal-infoIcon" />
+              <HelpCircleIcon aria-label="question-circle" className="cursor-help! text-secondary-dark!" />
             </Tooltip>
           </Fragment>
         )}
@@ -167,7 +165,9 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClo
         {renderItemName()}
         {!!usage && (
           <Fragment>
-            <div className="MediaLibraryItemUsageModal-sectionTitle">{t('publicUsage')}</div>
+            <div className="mt-[calc(2*var(--oma-content-padding))] mb-control-wide [border-bottom:1px_solid_var(--oma-primary-dark)] font-bold text-primary-dark">
+              {t('publicUsage')}
+            </div>
             {renderSubtitle(t('nonArchivedDocuments'), t('nonArchivedDocumentsTooltip'))}
             {renderDocuments(usage.publicUsage.nonArchivedDocuments)}
             {renderSubtitle(t('nonArchivedDocumentsWithHistory'), t('nonArchivedDocumentsWithHistoryTooltip'))}
@@ -180,12 +180,14 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClo
             {renderUsers(usage.publicUsage.users)}
             {renderSubtitle(t('settings'))}
             {renderSettingCount(usage.publicUsage.settingCount)}
-            <div className="MediaLibraryItemUsageModal-sectionTitle">{t('privateUsage')}</div>
+            <div className="mt-[calc(2*var(--oma-content-padding))] mb-control-wide [border-bottom:1px_solid_var(--oma-primary-dark)] font-bold text-primary-dark">
+              {t('privateUsage')}
+            </div>
             {renderPrivateUsage(usage.privateUsage)}
           </Fragment>
         )}
         {!usage && (
-          <div className="MediaLibraryItemUsageModal-spinner">
+          <div className="grid min-h-[400px]">
             <Spin size="large">&nbsp;</Spin>
           </div>
         )}

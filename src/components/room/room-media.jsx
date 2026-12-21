@@ -128,19 +128,24 @@ export default function RoomMedia({ roomId }) {
     const Icon = getResourceIconByResourceType({ resourceType: roomMediaItem.resourceType });
 
     return (
-      <div key={roomMediaItem._id} className="RoomMedia-item">
-        <div className="RoomMedia-itemMetadata">
-          <div className="RoomMedia-itemIcon">
+      <div
+        key={roomMediaItem._id}
+        className="flex items-start justify-between p-2.5 hovered:rounded-md hovered:bg-background-light"
+      >
+        <div className="grid grid-flow-col gap-2.5">
+          <div className="w-4">
             <Icon />
           </div>
-          <div className="RoomMedia-itemName">
-            <a href={roomMediaItem.url} className="RoomMedia-itemLink">
+          <div className="grid">
+            <a href={roomMediaItem.url} className="RoomMedia-itemLink truncate">
               {roomMediaItem.name}
             </a>
           </div>
         </div>
-        <div className="RoomMedia-itemActions">
-          <div className="RoomMedia-itemSize">{prettyBytes(roomMediaItem.size, { locale: uiLocale })}</div>
+        <div className="ml-2.5 grid grid-flow-col gap-[3px]">
+          <div className="flex items-center px-[15px] py-0 text-(length:--oma-font-size-xs)">
+            {prettyBytes(roomMediaItem.size, { locale: uiLocale })}
+          </div>
           <Tooltip title={t('common:download')}>
             <Button
               variant="ghost"
@@ -176,7 +181,7 @@ export default function RoomMedia({ roomId }) {
         )}
         {!!roomMediaItems.length && (
           <Fragment>
-            <div className="RoomMedia-controls">
+            <div className="mb-[30px] grid grid-cols-[1fr_auto] grid-rows-[auto] items-center gap-[15px] phone:grid-cols-[100%] phone:grid-rows-[repeat(1,auto)]">
               <FilterInput className="RoomMedia-textFilter" value={filterText} onChange={handleFilterTextChange} />
               <Button disabled={!filteredRoomMediaItems.length} onClick={handleRoomMediaItemsDownloadClick}>
                 <DownloadIcon />

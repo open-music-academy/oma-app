@@ -61,13 +61,15 @@ function TimecodeFineTunningInput({ value, lowerLimit, upperLimit, disabled = fa
   };
 
   return (
-    <div className="TimecodeFineTunningInput">
-      <div className="TimecodeFineTunningInput-value">
+    <div className="TimecodeFineTunningInput grid grid-flow-col place-content-start items-center gap-control-wide">
+      <div className="relative w-[120px]">
         {!isEditing && <div>{valueAsDuration}</div>}
         {!!isEditing && <Input value={valueAsDuration} onChange={handleInputChange} onPressEnter={handleSaveClick} />}
-        {!!isInvalid && <div className="TimecodeFineTunningInput-valueInvalidMessage">{t('invalidValue')}</div>}
+        {!!isInvalid && (
+          <div className="absolute text-(length:--oma-font-size-xs) text-destructive">{t('invalidValue')}</div>
+        )}
       </div>
-      <div className="TimecodeFineTunningInput-controls">
+      <div className="grid w-[70px] grid-flow-col gap-control">
         {!isEditing && (
           <Button variant="outline" disabled={disabled} onClick={handleEditClick} size="icon">
             <EditIcon />

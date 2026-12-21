@@ -352,18 +352,21 @@ function YoutubePlayer({
   );
 
   return (
-    <div className="YoutubePlayer" onClick={isPlaying ? triggerPause : triggerPlay}>
+    <div className="YoutubePlayer relative h-full" onClick={isPlaying ? triggerPause : triggerPlay}>
       <video ref={plyrRef} />
       {!audioOnly && !isPlaying && !!clickToPlay && (
-        <div className="YoutubePlayer-playOverlay" onClick={triggerPlay}>
+        <div
+          className="absolute inset-0 flex items-center justify-center opacity-0 [animation:fade-in-animation_300ms_ease-in_300ms_forwards] [background:rgba(0,0,0,0.7)]"
+          onClick={triggerPlay}
+        >
           {!!posterOrThumbnailImageUrl && !wasPlayTriggeredOnce && (
             <div
-              className="YoutubePlayer-posterImage"
+              className="absolute inset-0 flex items-center justify-center bg-cover bg-center"
               style={{ backgroundImage: `url(${posterOrThumbnailImageUrl})` }}
             />
           )}
           {!!sourceDurationInMs && (
-            <div className="YoutubePlayer-playIcon">
+            <div className="YoutubePlayer-playIcon flex items-center justify-center rounded-[50%] text-[60px] text-white opacity-90 [box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border)]">
               <PlayCircleIcon aria-label="play-circle" />
             </div>
           )}

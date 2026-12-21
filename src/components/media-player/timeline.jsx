@@ -245,9 +245,9 @@ function Timeline({
       <div
         key={marker.key}
         style={{ left: `${marker.left - MARKER_WIDTH_IN_PX / 2}px` }}
-        className="Timeline-marker Timeline-marker--draggable"
+        className="absolute bottom-[2px] cursor-col-resize text-primary"
       >
-        {!!dragState && <div className="Timeline-markerTimecode">{markerText}</div>}
+        {!!dragState && <div className="text-[length:75%]">{markerText}</div>}
         <div {...{ [dragStartTriggerPropName]: event => handleDragStart(event, index) }}>
           <PinIcon />
         </div>
@@ -270,15 +270,11 @@ function Timeline({
     return (
       <div
         key="new-marker"
-        className="Timeline-marker Timeline-marker--new"
+        className="absolute bottom-[2px] text-border-dark"
         style={{ left: `${newMarkerState.left - MARKER_WIDTH_IN_PX / 2}px` }}
       >
         <div
-          className={classNames(
-            'Timeline-markerTimecode',
-            { 'Timeline-markerTimecode--valid': newMarkerState.isInBounds },
-            { 'Timeline-markerTimecode--invalid': !newMarkerState.isInBounds }
-          )}
+          className={classNames('text-[length:75%]', newMarkerState.isInBounds ? 'text-success' : 'text-destructive')}
         >
           {markerText}
         </div>
@@ -290,9 +286,10 @@ function Timeline({
 
   const renderSegment = (segment, index) => {
     const style = { width: `${segment.width}px` };
-    const classes = classNames('Timeline-segment', {
-      'is-selected': index === selectedPartIndex && timelineState.segments.length > 1
-    });
+    const classes = classNames(
+      'truncate text-center leading-[30px] [border-left:1px_dotted_#FFFFFF] [border-right:1px_dotted_var(--oma-border-dark)] first-of-type:[border-left:none] last-of-type:[border-right:none] hovered:cursor-pointer hovered:[box-shadow:0px_-2px_2px_var(--oma-border)]',
+      index === selectedPartIndex && timelineState.segments.length > 1 && '[box-shadow:0px_-2px_2px_var(--oma-border)]'
+    );
 
     if (segment.color) {
       style.backgroundColor = segment.color;
@@ -307,14 +304,22 @@ function Timeline({
   };
 
   const renderNewSegmentStart = () => {
-    return <div className="Timeline-newSegmentStart" style={{ left: `${newMarkerState.left}px` }} />;
+    return (
+      <div
+        className="absolute h-[30px] [border-right:1px_dotted_#FFFFFF]"
+        style={{ left: `${newMarkerState.left}px` }}
+      />
+    );
   };
 
   const renderDeleteSegment = (segment, index) => {
     const style = { width: `${segment.width}px` };
-    const classes = classNames('Timeline-deleteSegment', {
-      'is-selected': index === selectedPartIndex && timelineState.segments.length > 1
-    });
+    const classes = classNames(
+      'flex items-center justify-center [border-right:1px_dotted_var(--oma-border)] last-of-type:[border-right:none]',
+      index === selectedPartIndex && timelineState.segments.length > 1
+        ? 'bg-[#f2f2f2] [box-shadow:0px_2px_10px_var(--oma-border)]'
+        : 'bg-background-light'
+    );
 
     return (
       <div key={segment.key} className={classes} style={style}>
@@ -330,21 +335,28 @@ function Timeline({
     : { onMouseMove: handleMarkersBarMouseMove, onMouseLeave: handleMarkersBarMouseLeave };
 
   return (
-    <div className={classNames('Timeline', { 'is-dragging': !!dragState })} ref={timelineRef}>
-      <div className="Timeline-markersBar" onClick={handleMarkersBarClick} {...nonTouchOnlyHoverHandlers}>
+    <div
+      className={classNames('Timeline mx-0 my-5 flex select-none flex-col', { 'is-dragging': !!dragState })}
+      ref={timelineRef}
+    >
+      <div
+        className="Timeline-markersBar relative flex h-[30px] hovered:bg-background-light"
+        onClick={handleMarkersBarClick}
+        {...nonTouchOnlyHoverHandlers}
+      >
         {parts.length <= 1 && (
-          <div className="Timeline-markersBarPlaceholder">
+          <div className="Timeline-markersBarPlaceholder flex w-full items-center bg-background-light pl-[5px] text-(length:--oma-font-size-sm) italic hovered:hidden">
             {isTouchDevice() ? t('markersBarPlaceholderTouch') : t('markersBarPlaceholderNonTouch')}
           </div>
         )}
         {timelineState.markers.map(renderExistingMarker)}
         {!!newMarkerState && renderNewMarker()}
       </div>
-      <div className="Timeline-segmentsBarWrapper">
+      <div className="relative">
         {!!newMarkerState && renderNewSegmentStart()}
-        <div className="Timeline-segmentsBar">{timelineState.segments.map(renderSegment)}</div>
+        <div className="flex h-[30px] bg-primary text-white">{timelineState.segments.map(renderSegment)}</div>
       </div>
-      <div className="Timeline-deletionBar">{timelineState.segments.map(renderDeleteSegment)}</div>
+      <div className="flex h-[30px]">{timelineState.segments.map(renderDeleteSegment)}</div>
     </div>
   );
 }

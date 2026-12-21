@@ -52,23 +52,31 @@ function MediaLibraryFilesDropzone({
     onFilesDrop(allowedFiles);
   };
 
-  const getPreviewAreaClasses = isDragActive =>
-    classNames(
-      'MediaLibraryFilesDropzone',
-      { 'MediaLibraryFilesDropzone--error': !!uploadItems.some(item => item.errorMessage) },
-      { 'is-dropping': !readOnly && isDragActive },
-      { 'is-drop-rejected': readOnly && isDragActive }
+  const getPreviewAreaClasses = isDragActive => {
+    const hasError = uploadItems.some(item => item.errorMessage);
+    const isDropping = !readOnly && isDragActive;
+    const isDropRejected = readOnly && isDragActive;
+    return classNames(
+      'MediaLibraryFilesDropzone relative grid rounded-md border bg-background-light',
+      isDropping || isDropRejected ? 'border-solid' : 'border-dashed',
+      isDropping && 'border-success',
+      !isDropping && (isDropRejected || hasError) && 'border-destructive',
+      !isDropping && !isDropRejected && !hasError && 'border-primary',
+      isDropping
+        && "[box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-success)] after:absolute after:inset-0 after:rounded-md after:bg-background-light after:opacity-60 after:content-['']",
+      isDropRejected && '[box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-error)]'
     );
+  };
 
   return (
     <ReactDropzone ref={dropzoneRef} onDrop={handleFilesDrop} noKeyboard noClick>
       {({ getRootProps, getInputProps, isDragActive }) => (
         <div {...getRootProps({ className: getPreviewAreaClasses(isDragActive) })}>
-          <div className="MediaLibraryFilesDropzone-content">
+          <div className="grid content-around p-content">
             <input {...getInputProps()} hidden />
             {!!uploadItems.length && (
               <div>
-                <div className="MediaLibraryFilesDropzone-title">
+                <div className="mb-[15px] text-center">
                   {t('common:mediaFilesSelectedForUpload', { fileCount: uploadItems.length })}
                 </div>
                 <FilesUploadViewer
@@ -80,7 +88,7 @@ function MediaLibraryFilesDropzone({
                   onEditItemClick={handleUploadViewerEditItemClick}
                   onItemClick={handleUploadViewerItemClick}
                 />
-                <div className="MediaLibraryFilesDropzone-clearButton">
+                <div className="mt-[15px] flex justify-center">
                   <Button variant="outline" disabled={readOnly} onClick={onClear}>
                     <DeleteIcon />
                     {t('clearDropzone', { count: uploadItems.count })}

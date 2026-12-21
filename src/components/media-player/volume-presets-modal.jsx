@@ -67,7 +67,10 @@ function VolumePresetsModal({ volumePresets, isOpen, onOk, onClose }) {
 
   const renderVolumePreset = (preset, index) => {
     return (
-      <div key={index} className="VolumePresetsModal">
+      <div
+        key={index}
+        className="VolumePresetsModal mx-0 my-[15px] grid grid-cols-[auto_auto_1fr_auto] items-center gap-[5px]"
+      >
         <Button variant="outline" disabled={index === 0} onClick={() => handleMoveUpClick(index)} size="icon">
           <MoveUpIcon />
         </Button>

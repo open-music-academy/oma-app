@@ -43,7 +43,10 @@ function DashboardHelpLinksSettings({ settings = DEFAULT_DASHBOARD_HELP_LINKS_SE
   return (
     <div className="DashboardHelpLinksSettings">
       {displayList.map(item => (
-        <div key={item.key} className="DashboardHelpLinksSettings-languageRow">
+        <div
+          key={item.key}
+          className="mb-[calc(2*var(--oma-control-spacing-wide))] grid grid-cols-[auto_1fr] gap-control-wide last-of-type:mb-0"
+        >
           <LanguageIcon language={item.language} />
           <DocumentSelector
             documentId={item.documentId}

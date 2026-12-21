@@ -30,10 +30,10 @@ function ResourceUrl({ url }) {
   };
 
   return (
-    <div className="ResourceUrl">
+    <div className="ResourceUrl mt-[30px] grid grid-flow-col place-content-center items-baseline gap-control-wide text-(length:--oma-font-size-sm) text-foreground-secondary">
       <Tooltip title={t('common:copyUrlToClipboard')}>
         <a onClick={handleCopyUrlToClipboardClick}>
-          <div className="ResourceUrl-icon">
+          <div className="text-(length:--oma-font-size) text-[#494949]">
             <LinkIcon aria-label="link" />
           </div>
         </a>

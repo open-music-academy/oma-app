@@ -46,8 +46,8 @@ function ResourceSearchBar({ isLoading, initialSearchParams, onSearch }) {
   };
 
   return (
-    <div className="ResourceSearchBar">
-      <div className="ResourceSearchBar-input">
+    <div className="ResourceSearchBar flex flex-wrap justify-center">
+      <div className="w-full max-w-[500px]">
         <Input
           allowClear
           value={typedInSearchTerm}

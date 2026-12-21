@@ -1,0 +1,16 @@
+/* TrackMixerDisplay: the rules that are not Tailwind classes (Phase 5b): the gaps of the wrapping tracks (mixin
+   m-fake-flex-gap) and the volume preset selector, a Select with classes of its own */
+.TrackMixerDisplay-tracks {
+  margin-top: -10px !important;
+  margin-left: -10px !important;
+}
+
+.TrackMixerDisplay-tracks > * {
+  margin-top: 10px !important;
+  margin-left: 10px !important;
+}
+
+.TrackMixerDisplay-volumePresetSelector {
+  text-decoration: underline;
+  max-width: 200px;
+}

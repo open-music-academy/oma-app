@@ -75,14 +75,14 @@ export default function MessageBoard({ roomId, initialMessages, canManageMessage
     const sortedMessages = messages.sort(by(msg => msg.createdOn, 'desc'));
 
     return (
-      <div className="MessageBoard-messages">
+      <div className="mt-10 grid grid-flow-row gap-[30px]">
         {sortedMessages.map(msg => (
-          <div key={msg.key} className="MessageBoard-message">
-            <div className="MessageBoard-messageHeadline">
+          <div key={msg.key} className="rounded-md border border-border">
+            <div className="flex justify-between rounded-t-md bg-background-base p-[7.5px]">
               <div>{formatDate(msg.createdOn)}</div>
-              <div className="MessageBoard-messageHeadlineIcons">
+              <div className="grid grid-flow-col items-center gap-[5px]">
                 {!!msg.emailNotification && (
-                  <div className="MessageBoard-messageIcon">
+                  <div className="flex justify-end text-(length:--oma-font-size-sm) text-foreground-secondary hovered:cursor-help">
                     <Tooltip title={t('emailNotificationIconTooltip')}>
                       <MailIcon aria-label="mail" />
                     </Tooltip>
@@ -91,7 +91,7 @@ export default function MessageBoard({ roomId, initialMessages, canManageMessage
                 {!!canManageMessages && <DeleteButton onClick={() => handleDeleteMessageClick(msg)} />}
               </div>
             </div>
-            <div className="MessageBoard-messageText">
+            <div className="p-content">
               <Markdown>{msg.text}</Markdown>
             </div>
           </div>
@@ -102,14 +102,14 @@ export default function MessageBoard({ roomId, initialMessages, canManageMessage
 
   const renderNewMessagePostingSection = () => {
     return (
-      <div className="MessageBoard-postingSection">
+      <div className="MessageBoard-postingSection grid grid-flow-row gap-[15px]">
         <MarkdownInput
           preview
           value={newMessageText}
           disabled={isPostingNewMessage}
           onChange={handleNewMessageTextChange}
         />
-        <div className="MessageBoard-postingSectionControls">
+        <div className="ml-auto">
           <Checkbox
             checked={newMessageEmailNotification}
             disabled={isPostingNewMessage}
@@ -133,8 +133,10 @@ export default function MessageBoard({ roomId, initialMessages, canManageMessage
   }
 
   return (
-    <section className="MessageBoard">
-      <div className="MessageBoard-headline">{t('headline')}</div>
+    <section className="MessageBoard mt-[60px]">
+      <div className="mx-0 mt-[30px] mb-[15px] font-bold text-(length:--oma-heading-4-size) text-foreground first-of-type:mt-0">
+        {t('headline')}
+      </div>
 
       {!!canManageMessages && (
         <Fragment>

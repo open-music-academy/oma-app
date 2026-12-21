@@ -90,7 +90,7 @@ function PlayerSettingsEditor({
     <Fragment>
       {!!useMultitrackPlayerType && (
         <FormItem label={t('multitrackPlayerType')} columns="editor">
-          <div className="PlayerSettingsEditor-playerTypeValue">
+          <div>
             <RadioGroup
               defaultValue={MULTITRACK_PLAYER_TYPE.default}
               value={multitrackPlayerType}
@@ -99,23 +99,23 @@ function PlayerSettingsEditor({
               <RadioButton value={MULTITRACK_PLAYER_TYPE.default}>{t('multitrackPlayerType_default')}</RadioButton>
               <RadioButton value={MULTITRACK_PLAYER_TYPE.precise}>{t('multitrackPlayerType_precise')}</RadioButton>
             </RadioGroup>
-            <div className="PlayerSettingsEditor-playerTypeValueInfo">
+            <div className="pt-2.5 text-(length:--oma-font-size-sm) italic">
               {multitrackPlayerType === MULTITRACK_PLAYER_TYPE.default
                 ? t('multitrackPlayerTypeInfo_default')
                 : t('multitrackPlayerTypeInfo_precise')}
             </div>
-            <div className="PlayerSettingsEditor-playerTypeValueWarning">
+            <div className="grid grid-cols-[auto_1fr] gap-x-2.5 gap-y-[5px] pt-2.5 text-(length:--oma-font-size-sm) italic [align-items:start]">
               {multitrackPlayerType === MULTITRACK_PLAYER_TYPE.default && (
                 <Fragment>
-                  <WarningIcon className="PlayerSettingsEditor-playerTypeValueWarningIcon" />
+                  <WarningIcon className="pt-[3px] text-warning-dark!" />
                   <div>{t('multitrackPlayerTypeWarning1_default')}</div>
-                  <WarningIcon className="PlayerSettingsEditor-playerTypeValueWarningIcon" />
+                  <WarningIcon className="pt-[3px] text-warning-dark!" />
                   <div>{t('multitrackPlayerTypeWarning2_default')}</div>
                 </Fragment>
               )}
               {multitrackPlayerType === MULTITRACK_PLAYER_TYPE.precise && (
                 <Fragment>
-                  <WarningIcon className="PlayerSettingsEditor-playerTypeValueWarningIcon" />
+                  <WarningIcon className="pt-[3px] text-warning-dark!" />
                   <div>{t('multitrackPlayerTypeWarning_precise')}</div>
                 </Fragment>
               )}

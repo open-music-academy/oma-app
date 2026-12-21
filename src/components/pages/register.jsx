@@ -7,10 +7,10 @@ function Register() {
   return (
     <PageTemplate fullScreen>
       <div className="RegisterPage">
-        <div className="RegisterPage-title">
+        <div className="mb-8 text-center">
           <SiteLogo readonly />
         </div>
-        <div className="RegisterPage-form">
+        <div className="mx-auto my-0 max-w-[360px]">
           <RegistrationForm />
         </div>
       </div>

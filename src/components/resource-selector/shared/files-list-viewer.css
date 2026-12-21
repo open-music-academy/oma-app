@@ -1,0 +1,29 @@
+/* FilesListViewer: the rules that are not Tailwind classes (Phase 5b). The rows are DataTable's (their own hover
+   background must not win over the selection), and the actions are links, whose color and text decoration the a
+   element rule (src/styles/elements.css) sets too */
+.FilesListViewer-row {
+  cursor: pointer;
+  user-select: none;
+}
+
+.FilesListViewer-row.is-selected {
+  background-color: var(--oma-background-base);
+}
+
+.FilesListViewer-action {
+  text-decoration: none;
+}
+
+.FilesListViewer-action:hover,
+.FilesListViewer-action:active {
+  text-decoration: none;
+}
+
+.FilesListViewer-action.FilesListViewer-action--delete {
+  color: var(--oma-error);
+}
+
+.FilesListViewer-action.FilesListViewer-action--delete:hover,
+.FilesListViewer-action.FilesListViewer-action--delete:active {
+  color: var(--oma-error);
+}

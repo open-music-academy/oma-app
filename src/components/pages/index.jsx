@@ -20,7 +20,7 @@ function Index({ initialState }) {
 
   const renderTag = tag => {
     return (
-      <div key={tag} className="IndexPage-searchesTag">
+      <div key={tag} className="m-[5px]">
         <Tag className="Tag Tag--clickableInverted" onClick={() => handleTagClick(tag)}>
           {tag}
         </Tag>
@@ -30,15 +30,17 @@ function Index({ initialState }) {
 
   return (
     <HomepageTemplate>
-      <div className="IndexPage">
+      <div className="IndexPage mb-8">
         <SearchBar onSearch={handleSearch} autoFocus />
         {!!documentsCount && !!mediaItemsCount && (
-          <div className="IndexPage-infoText">{t('infoText', { documentsCount, mediaItemsCount })}</div>
+          <div className="mx-0 mt-[7px] mb-[30px] text-center font-light">
+            {t('infoText', { documentsCount, mediaItemsCount })}
+          </div>
         )}
         {!!tags?.length && (
-          <div className="IndexPage-searchesWrapper">
-            <div className="IndexPage-searchesLabel">{t('recommendedSearches')}:</div>
-            <div className="IndexPage-searches">{tags.map(renderTag)}</div>
+          <div className="mt-5 flex items-baseline justify-start phone:flex-wrap">
+            <div className="mr-2.5 mb-2.5 flex-[1_0_auto] text-inherit">{t('recommendedSearches')}:</div>
+            <div className="flex flex-wrap items-baseline px-2.5 py-0">{tags.map(renderTag)}</div>
           </div>
         )}
       </div>

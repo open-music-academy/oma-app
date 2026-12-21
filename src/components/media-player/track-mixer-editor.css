@@ -1,0 +1,5 @@
+/* TrackMixerEditor: the rules that are not Tailwind classes (Phase 5b): the volume preset selector, a Select with
+   classes of its own */
+.TrackMixerEditor-volumePresetSelector {
+  width: 100%;
+}

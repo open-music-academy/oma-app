@@ -1,0 +1,4 @@
+/* Timeline: the rules that are not Tailwind classes (Phase 5b) */
+.Timeline-markersBar:hover .Timeline-markersBarPlaceholder {
+  display: none;
+}

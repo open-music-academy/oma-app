@@ -143,7 +143,7 @@ function createPageAlerts({
   if (view === VIEW.edit && hasPendingTemplateSectionKeys) {
     alerts.push({
       message: (
-        <div className="DocumentPage-alertWithButton ">
+        <div className="DocumentPage-alertWithButton flex flex-wrap items-center justify-between">
           <Markdown>{t('proposedSectionsAlertMarkdown')}</Markdown>
           <Button variant="outline" onClick={handleApplyAllPendingSections}>
             {t('applyAll')}
@@ -164,7 +164,7 @@ function createPageAlerts({
 
     alerts.push({
       message: (
-        <div className="DocumentPage-alertWithButton ">
+        <div className="DocumentPage-alertWithButton flex flex-wrap items-center justify-between">
           <div>
             {t('archiveAlert')}
             {redirectMarkdown}{' '}
@@ -1178,9 +1178,9 @@ function Document({ initialState }) {
 
   const renderEditFocusHeader = () => (
     <FocusHeader title={t('editDocument')} onClose={handleEditClose}>
-      <div className="DocumentPage-focusHeaderDirtyInfo">
+      <div className="flex items-center phone-portrait:hidden">
         <div>{isDirty ? <CloudUploadIcon aria-label="cloud-upload" /> : <CloudIcon aria-label="cloud" />}</div>
-        <div className="DocumentPage-focusHeaderDirtyInfoText">
+        <div className="mr-control-wide ml-control text-(length:--oma-font-size-sm) italic not-desktop:hidden">
           {isDirty ? t('statusIconTooltipDirty') : t('statusIconTooltipSaved')}
         </div>
       </div>
@@ -1206,7 +1206,7 @@ function Document({ initialState }) {
 
   const renderHistoryFocusHeader = () => (
     <FocusHeader title={t('history')} onClose={handleHistoryClose}>
-      <div className="DocumentPage-focusHeaderInfo">
+      <div className="ml-auto grid grid-flow-col gap-2.5">
         <EyeIcon aria-label="eye" />
         {focusHeaderHistoryInfo}
       </div>
@@ -1216,7 +1216,7 @@ function Document({ initialState }) {
   const renderInputsFocusHeader = () => (
     <FocusHeader title={t('inputs')} onClose={handleInputsClose}>
       {!!selectedDocumentInput && (
-        <div className="DocumentPage-focusHeaderInfo">
+        <div className="ml-auto grid grid-flow-col gap-2.5">
           <EyeIcon aria-label="eye" />
           {focusHeaderInputInfo ? (
             <span>
@@ -1281,9 +1281,9 @@ function Document({ initialState }) {
     }
 
     return (
-      <div className="DocumentPage-documentCategoryAndRatingArea">
+      <div className="grid grid-cols-[1fr_auto] grid-rows-[auto] [align-items:start] gap-2.5 px-content py-0">
         {!!documentCategories.length && (
-          <div className="DocumentPage-documentCategoryLinks">
+          <div className="flex flex-wrap justify-start gap-2.5">
             {documentCategories.map(documentCategory => (
               <Tooltip
                 key={documentCategory._id}
@@ -1300,7 +1300,7 @@ function Document({ initialState }) {
           </div>
         )}
         {!!documentRating && (
-          <div className="DocumentPage-documentRating">
+          <div className="DocumentPage-documentRating [grid-column:2] [grid-row:1]">
             <Tooltip title={user ? t('starRatingTooltipLoggedIn') : t('starRatingTooltipAnonymous')}>
               <a onClick={handleDocumentRatingClick}>
                 <DocumentRating value={documentRating.averageRatingValue} totalCount={documentRating.ratingsCount} />
@@ -1318,7 +1318,7 @@ function Document({ initialState }) {
     }
 
     return (
-      <div className="DocumentPage-detailedDocumentCategoryArea">
+      <div className="grid grid-flow-row gap-2.5">
         {documentCategories.map(documentCategory => (
           <div key={documentCategory._id} {...{ [DATA_ATTRIBUTE_DOCUMENT_CATEGORY_ID]: documentCategory._id }}>
             <DocumentCategoryDisplay documentCategory={documentCategory} bordered detailed />
@@ -1332,8 +1332,8 @@ function Document({ initialState }) {
     <RoomMediaContextProvider context={initialState.roomMediaContext}>
       <PageTemplate alerts={alerts} focusHeader={renderFocusHeader()} headerRef={headerRef} contentRef={pageRef}>
         <div
-          className={classNames('DocumentPage', {
-            'DocumentPage--sidePanelView': (view === VIEW.history || view === VIEW.inputs) && !isSidePanelMinimized
+          className={classNames('DocumentPage grid', {
+            'grid-cols-[1fr_350px]': (view === VIEW.history || view === VIEW.inputs) && !isSidePanelMinimized
           })}
         >
           <div className="DocumentPage-document">
@@ -1385,8 +1385,8 @@ function Document({ initialState }) {
             {view === VIEW.display && renderDetailedDocumentCategoryArea()}
 
             {view === VIEW.comments && !!isMounted.current && (
-              <section ref={commentsSectionRef} className="DocumentPage-commentsSection">
-                <div className="DocumentPage-commentsSectionHeader">{t('comments')}</div>
+              <section ref={commentsSectionRef} className="mx-0 my-[60px]">
+                <div className="mb-5 font-bold text-(length:--oma-heading-4-size)">{t('comments')}</div>
                 <DocumentCommentsPanel
                   documentComments={documentComments}
                   isLoading={fetchingInitialComments}
@@ -1403,9 +1403,9 @@ function Document({ initialState }) {
       {(view === VIEW.history || view === VIEW.inputs) && (
         <div
           style={{ ...sidePanelPositionInPx }}
-          className={classNames('DocumentPage-sidePanel', { 'is-minimized': isSidePanelMinimized })}
+          className={classNames('fixed right-0', isSidePanelMinimized ? 'w-[25px]' : 'w-[350px]')}
         >
-          <div className="DocumentPage-sidePanelContentWrapper">
+          <div className="grid h-[inherit] grid-cols-[auto_1fr]">
             <div className="DocumentPage-sidePanelContentToggle" onClick={handleSidePanelToggleClick}>
               {isSidePanelMinimized ? (
                 <ArrowLeftIcon aria-label="arrow-left" />
@@ -1413,7 +1413,7 @@ function Document({ initialState }) {
                 <ArrowRightIcon aria-label="arrow-right" />
               )}
             </div>
-            <div className="DocumentPage-sidePanelContent">
+            <div className="overflow-auto rounded-md border-l border-l-border bg-white [box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border)]">
               {view === VIEW.history && (
                 <DocumentVersionHistory
                   canRestore={userCanRestoreDocumentRevisions}
@@ -1445,7 +1445,10 @@ function Document({ initialState }) {
       {!!actionsPanelPositionInPx && view === VIEW.display && (
         <Fragment>
           {!!isVerifiedDocument && (
-            <div className="DocumentPage-verifiedBadge" style={{ ...verifiedBadgePositionInPx }}>
+            <div
+              className="DocumentPage-verifiedBadge fixed flex h-(--oma-control-height-lg) w-(--oma-control-height-lg) justify-center rounded-md bg-white text-[23px] text-primary"
+              style={{ ...verifiedBadgePositionInPx }}
+            >
               <Tooltip title={t('common:verifiedDocumentBadge')} placement="left">
                 <ShieldCheckIcon aria-label="safety-certificate" />
               </Tooltip>

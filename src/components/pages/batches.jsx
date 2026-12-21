@@ -154,22 +154,22 @@ function Batches({ initialState }) {
     let statusMessage;
     switch (overallBatchStatus) {
       case STATUS.pending:
-        statusClasses = 'BatchesPage-status BatchesPage-status--pending';
+        statusClasses = '';
         statusMessage =
           batch.progress % 1 !== 0
             ? t('progressMessage', { progress: batch.progress })
             : localizeStatus(STATUS.pending, t);
         break;
       case STATUS.warning:
-        statusClasses = 'BatchesPage-status BatchesPage-status--warning';
+        statusClasses = 'font-bold text-warning-dark';
         statusMessage = localizeStatus(STATUS.warning, t);
         break;
       case STATUS.error:
-        statusClasses = 'BatchesPage-status BatchesPage-status--error';
+        statusClasses = 'font-bold text-destructive';
         statusMessage = localizeStatus(STATUS.error, t);
         break;
       case STATUS.success:
-        statusClasses = 'BatchesPage-status BatchesPage-status--success';
+        statusClasses = 'font-bold text-success';
         statusMessage = localizeStatus(STATUS.success, t);
         break;
       default:
@@ -250,14 +250,13 @@ function Batches({ initialState }) {
       case STATUS.warning:
         return (
           <span>
-            <AlertTriangleIcon aria-label="warning" className="BatchesPage-warningIcon" /> {taskItem.localizedStatus}
+            <AlertTriangleIcon aria-label="warning" className="text-warning-dark" /> {taskItem.localizedStatus}
           </span>
         );
       case STATUS.error:
         return (
           <span>
-            <AlertCircleIcon aria-label="exclamation-circle" className="BatchesPage-errorIcon" />{' '}
-            {taskItem.localizedStatus}
+            <AlertCircleIcon aria-label="exclamation-circle" className="text-destructive" /> {taskItem.localizedStatus}
           </span>
         );
       default:
@@ -323,7 +322,7 @@ function Batches({ initialState }) {
     <PageTemplate>
       <div className="BatchesPage">
         <h1>{t('pageNames:batches')}</h1>
-        <div className="BatchesPage-batchInfo">
+        <div className="mb-5">
           {batchInfos.map((info, index) => (
             <Fragment key={index.toString()}>
               {index !== 0 && <span> | </span>}
@@ -332,7 +331,7 @@ function Batches({ initialState }) {
           ))}
         </div>
         {!!isMounted.current && (
-          <div className="BatchesPage-batchInfo">
+          <div className="mb-5">
             <div>
               {t('common:status')}: {renderBatchStatus()}
             </div>
@@ -349,7 +348,7 @@ function Batches({ initialState }) {
         )}
         {!!batch.errors.length && (
           <List
-            className="BatchesPage-batchErrorsList"
+            className="mb-5"
             size="small"
             header={t('batchErrors')}
             dataSource={batch.errors}

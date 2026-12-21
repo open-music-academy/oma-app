@@ -12,7 +12,9 @@ export default function LanguageIcon({ language }) {
 
   return (
     <Tooltip title={languageName}>
-      <div className="LanguageIcon">{language.toUpperCase()}</div>
+      <div className="LanguageIcon flex size-8 cursor-help items-center justify-center rounded-[50%] border border-foreground-secondary text-(length:--oma-font-size-xs) text-foreground-secondary">
+        {language.toUpperCase()}
+      </div>
     </Tooltip>
   );
 }

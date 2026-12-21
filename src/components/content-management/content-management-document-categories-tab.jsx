@@ -150,8 +150,11 @@ function ContentManagementDocumentCategoriesTab() {
   const renderDocument = (documentCategory, doc) => {
     const url = routes.getDocUrl({ id: doc._id, slug: doc.slug });
     return (
-      <div key={doc._id} className="ContentManagementDocumentCategoriesTab-categoryDocument">
-        <div key={doc._id} className="ContentManagementDocumentCategoriesTab-categoryDocumentTitle">
+      <div
+        key={doc._id}
+        className="ContentManagementDocumentCategoriesTab-categoryDocument grid grid-cols-[1fr_auto] items-center gap-control-wide p-2.5 hovered:rounded-md hovered:bg-background-light"
+      >
+        <div key={doc._id} className="truncate pr-2.5">
           <a href={url}>{doc.title}</a>
         </div>
         <Tooltip title={t('removeDocumentTooltip', { name: documentCategory.name })}>
@@ -172,7 +175,7 @@ function ContentManagementDocumentCategoriesTab() {
     return (
       <div>
         {documentCategory.documents.map(doc => renderDocument(documentCategory, doc))}
-        <div className="ContentManagementDocumentCategoriesTab-categoryDocumentSelector">
+        <div className="p-2.5">
           <DocumentSelector
             useSelectButton
             selectButtonText={t('common:addDocument')}
@@ -187,7 +190,7 @@ function ContentManagementDocumentCategoriesTab() {
     const label = <DocumentCategoryDisplay documentCategory={documentCategory} />;
 
     const extra = (
-      <div className="ContentManagementDocumentCategoriesTab-categoryPanelButtonsGroup">
+      <div className="grid auto-cols-max grid-flow-col items-center gap-control">
         <Button
           variant="outline"
           title={t('common:edit')}
@@ -210,7 +213,7 @@ function ContentManagementDocumentCategoriesTab() {
     return (
       <Collapse
         key={documentCategory._id}
-        className="ContentManagementDocumentCategoriesTab-categoryCollapse"
+        className="ContentManagementDocumentCategoriesTab-categoryCollapse not-first:mt-2.5"
         items={[
           {
             label,
@@ -220,17 +223,15 @@ function ContentManagementDocumentCategoriesTab() {
             children: (
               <div className="ContentManagementDocumentCategoriesTab-categoryDetails">
                 {!!documentCategory.description && (
-                  <div className="ContentManagementDocumentCategoriesTab-categoryDescription">
+                  <div className="mb-[calc(2*var(--oma-content-padding))]">
                     <Markdown>{documentCategory.description}</Markdown>
                   </div>
                 )}
 
-                <div className="ContentManagementDocumentCategoriesTab-categoryDetailsHeader">
-                  {t('common:documentCategoryDocumentListHeader')}
-                </div>
+                <div className="mb-content font-bold">{t('common:documentCategoryDocumentListHeader')}</div>
                 {renderDocuments(documentCategory)}
 
-                <div className="ContentManagementDocumentCategoriesTab-categoryDetailsFooter">
+                <div className="mt-[calc(3*var(--oma-content-padding))] flex justify-between text-(length:--oma-font-size-sm) text-foreground-secondary">
                   <div>
                     <div>
                       <span>{`${t('common:createdOnDateBy', { date: formatDate(documentCategory.createdOn) })} `}</span>
@@ -276,10 +277,10 @@ function ContentManagementDocumentCategoriesTab() {
 
       {!fetchingData && !showEmptyState && (
         <Fragment>
-          <div className="ContentManagementDocumentCategoriesTab-controls">
+          <div className="mb-10 grid grid-cols-[2fr_1fr_auto] grid-rows-[auto] items-center gap-[15px] phone:grid-cols-[100%] phone:grid-rows-[repeat(1,auto)]">
             <FilterInput
               size="large"
-              className="ContentManagementDocumentCategoriesTab-filter"
+              className="w-full"
               value={filter}
               onChange={handleFilterChange}
               placeholder={t('filterPlaceholder')}
@@ -290,9 +291,7 @@ function ContentManagementDocumentCategoriesTab() {
               {t('common:create')}
             </Button>
           </div>
-          <div className="ContentManagementDocumentCategoriesTab-categories">
-            {displayedDocumentCategories.map(renderDocumentCategory)}
-          </div>
+          <div className="min-h-[50px]">{displayedDocumentCategories.map(renderDocumentCategory)}</div>
         </Fragment>
       )}
 

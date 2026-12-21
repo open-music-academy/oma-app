@@ -1,0 +1,13 @@
+/* ResourceSelector: the rules that are not Tailwind classes (Phase 5b): the parts of its Tabs */
+.ResourceSelector [data-slot='tabs'] {
+  height: 100% !important;
+}
+
+.ResourceSelector [data-slot='tabs'] [data-slot='tabs-content-holder'] {
+  height: 100% !important;
+  position: unset !important;
+}
+
+.ResourceSelector [data-slot='tabs'] [data-slot='tabs-content-holder'] [data-slot='tabs-content'] {
+  height: 100% !important;
+}

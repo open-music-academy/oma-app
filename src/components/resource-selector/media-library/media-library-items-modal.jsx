@@ -125,7 +125,7 @@ function MediaLibaryItemsModal({
   const getDialogContent = () => {
     if (isVisible && mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.create) {
       return (
-        <div className="MediaLibaryItemsModal MediaLibaryItemsModal--createMode">
+        <div className="MediaLibaryItemsModal relative h-[70vh]">
           <MediaLibraryUploadScreen
             canCancel={!isFinishedUploading}
             canGoBack={false}
@@ -142,12 +142,12 @@ function MediaLibaryItemsModal({
     if (isVisible && mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.preview) {
       return (
         <div className="MediaLibaryItemsModal">
-          <div className="MediaLibaryItemsModal-name">{mediaLibraryItem.name}</div>
-          <div className="MediaLibaryItemsModal-splitView">
+          <div className="mb-[25px] truncate text-center text-(length:--oma-font-size-lg)">{mediaLibraryItem.name}</div>
+          <div className="grid grid-flow-col grid-cols-[repeat(2,1fr)] grid-rows-[auto] gap-5 phone:grid-flow-row phone:grid-cols-[auto] phone:grid-rows-[repeat(2,auto)]">
             <ResourcePreviewWithMetadata urlOrFile={mediaLibraryItem.url} size={mediaLibraryItem.size} />
             <MediaLibraryMetadataDisplay mediaLibraryItem={mediaLibraryItem} />
           </div>
-          <div className="MediaLibaryItemsModal-url">
+          <div className="mt-[25px] truncate text-center">
             <ResourceUrl url={mediaLibraryItem.url} />
           </div>
         </div>
@@ -157,12 +157,12 @@ function MediaLibaryItemsModal({
     if (isVisible && mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.trashPreview) {
       return (
         <div className="MediaLibaryItemsModal">
-          <div className="MediaLibaryItemsModal-name">{mediaLibraryItem.name}</div>
-          <div className="MediaLibaryItemsModal-splitView">
+          <div className="mb-[25px] truncate text-center text-(length:--oma-font-size-lg)">{mediaLibraryItem.name}</div>
+          <div className="grid grid-flow-col grid-cols-[repeat(2,1fr)] grid-rows-[auto] gap-5 phone:grid-flow-row phone:grid-cols-[auto] phone:grid-rows-[repeat(2,auto)]">
             <ResourcePreviewWithMetadata urlOrFile={mediaTrashItem.url} size={mediaTrashItem.size} />
             <MediaLibraryMetadataDisplay mediaLibraryItem={mediaLibraryItem} />
           </div>
-          <div className="MediaLibaryItemsModal-url">
+          <div className="mt-[25px] truncate text-center">
             <ResourceUrl url={mediaTrashItem.url} />
           </div>
         </div>
@@ -172,8 +172,8 @@ function MediaLibaryItemsModal({
     if (isVisible && mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.update) {
       return (
         <div className="MediaLibaryItemsModal">
-          <div className="MediaLibaryItemsModal-name">{mediaLibraryItem.name}</div>
-          <div className="MediaLibaryItemsModal-splitView">
+          <div className="mb-[25px] truncate text-center text-(length:--oma-font-size-lg)">{mediaLibraryItem.name}</div>
+          <div className="grid grid-flow-col grid-cols-[repeat(2,1fr)] grid-rows-[auto] gap-5 phone:grid-flow-row phone:grid-cols-[auto] phone:grid-rows-[repeat(2,auto)]">
             <ResourcePreviewWithMetadata urlOrFile={mediaLibraryItem.url} size={mediaLibraryItem.size} />
             <MediaLibraryMetadataForm
               formRef={updateFormRef}
@@ -192,7 +192,7 @@ function MediaLibaryItemsModal({
   const getDialogFooter = () => {
     if (isVisible && mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.create && isFinishedUploading) {
       return (
-        <div className="MediaLibaryItemsModal-footer">
+        <div className="grid grid-flow-col gap-control [justify-content:end]">
           <Button onClick={onClose}>{t('common:ok')}</Button>
         </div>
       );
@@ -202,14 +202,14 @@ function MediaLibaryItemsModal({
       && (mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.preview || mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.trashPreview)
     ) {
       return (
-        <div className="MediaLibaryItemsModal-footer">
+        <div className="grid grid-flow-col gap-control [justify-content:end]">
           <Button onClick={onClose}>{t('common:ok')}</Button>
         </div>
       );
     }
     if (isVisible && mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.update) {
       return (
-        <div className="MediaLibaryItemsModal-footer">
+        <div className="grid grid-flow-col gap-control [justify-content:end]">
           <Button variant="outline" onClick={onClose}>
             {t('common:cancel')}
           </Button>
