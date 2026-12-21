@@ -1,0 +1,4 @@
+/* UsedStorage: the rules that are not Tailwind classes (Phase 5b) */
+.UsedStorage-progress [data-slot='progress'] {
+  margin-bottom: 0 !important;
+}

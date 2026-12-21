@@ -1,0 +1,39 @@
+/* The multitrack media players (src/components/media-player/*-multitrack-media-player.jsx) */
+.MultitrackMediaPlayer {
+  position: relative;
+}
+
+.MultitrackMediaPlayer.MultitrackMediaPlayer--noScreen {
+  padding: var(--oma-content-padding);
+  border-radius: var(--oma-radius);
+  background-color: var(--oma-background-light);
+}
+
+.MultitrackMediaPlayer-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: color-mix(in srgb, var(--oma-background-light) 80%, transparent);
+}
+
+.MultitrackMediaPlayer-overlay.MultitrackMediaPlayer-overlay--bordered {
+  border: 1px solid var(--oma-border);
+  border-radius: var(--oma-radius);
+}
+
+.MultitrackMediaPlayer-errorMessage {
+  text-align: center;
+  color: var(--oma-error);
+}
+
+/* darken(@edu-background-color-base, 10%) */
+.MultitrackMediaPlayer-trackMixerDisplay {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #D7D7D7;
+}

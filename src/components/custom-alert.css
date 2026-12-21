@@ -1,0 +1,38 @@
+/* CustomAlert: the rules that are not Tailwind classes (Phase 5b); they sit on the Alert component (src/components/
+   alert.tsx) and win over its own classes */
+.CustomAlert {
+  padding: var(--oma-content-padding);
+  border-radius: var(--oma-radius);
+  border: none;
+  min-height: 50px;
+  color: var(--oma-text) !important;
+}
+
+.CustomAlert + .CustomAlert {
+  margin-top: 12px;
+}
+
+.CustomAlert.CustomAlert--success {
+  background-color: var(--oma-banner-green);
+  border-color: var(--oma-banner-green-border);
+}
+
+.CustomAlert.CustomAlert--info {
+  background-color: var(--oma-banner-blue);
+  border-color: var(--oma-banner-blue-border);
+}
+
+.CustomAlert.CustomAlert--warning {
+  background-color: var(--oma-banner-orange);
+  border-color: var(--oma-banner-orange-border);
+}
+
+.CustomAlert.CustomAlert--error {
+  background-color: var(--oma-banner-red);
+  border-color: var(--oma-banner-red-border);
+}
+
+.CustomAlert.CustomAlert--banner {
+  border: none;
+  border-radius: 0;
+}

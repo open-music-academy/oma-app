@@ -13,10 +13,10 @@ const INSTALL_DIR = '/var/simplesamlphp';
 const configDir = path.resolve(e2eDir, 'saml-idp');
 const keysDir = path.resolve(stateDir, 'saml-idp');
 
-// Not for the screenshot comparison: with an identity provider, the login page shows one more button than in
+// Not for the screenshot and style comparisons: with an identity provider, the login page shows one more button than in
 // the baseline. oma-web does not know the local identity provider.
 export function isSamlIdpEnabled() {
-  return !process.env.E2E_GALLERY && getTarget().name !== 'oma-web';
+  return !process.env.E2E_GALLERY && !process.env.E2E_STYLES && getTarget().name !== 'oma-web';
 }
 
 function createCertificate(name) {

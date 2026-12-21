@@ -18,6 +18,14 @@ type RegionSelectorProps = {
 const CORNERS = ['nw', 'ne', 'sw', 'se'] as const;
 type Corner = (typeof CORNERS)[number];
 
+// Half the size of a corner (8 px) outside the region
+const CORNER_CLASSES: Record<Corner, string> = {
+  nw: '-top-1 -left-1 cursor-nw-resize',
+  ne: '-top-1 -right-1 cursor-ne-resize',
+  sw: '-bottom-1 -left-1 cursor-sw-resize',
+  se: '-right-1 -bottom-1 cursor-se-resize'
+};
+
 const limit = (value: number, max = 100) => Math.max(0, Math.min(max, value));
 
 function getOppositeCorner({ x, y, width, height }: Region, corner: Corner): Point {
@@ -91,7 +99,7 @@ function RegionSelector({ region, onChange, children }: RegionSelectorProps) {
 
   return (
     <div
-      className="RegionSelector"
+      className="RegionSelector relative inline-block touch-none"
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerEnd}
@@ -100,7 +108,8 @@ function RegionSelector({ region, onChange, children }: RegionSelectorProps) {
       onMouseDown={event => event.preventDefault()}
     >
       <div
-        className="RegionSelector-region"
+        // Light and dark dashes, so the region is visible on every image
+        className="RegionSelector-region absolute cursor-move [border:2px_dashed_rgba(0,0,0,0.5)] [outline:2px_dashed_rgba(255,255,255,0.5)]"
         style={{
           left: `${region.x}%`,
           top: `${region.y}%`,
@@ -109,7 +118,11 @@ function RegionSelector({ region, onChange, children }: RegionSelectorProps) {
         }}
       >
         {CORNERS.map(corner => (
-          <div key={corner} data-corner={corner} className={`RegionSelector-corner RegionSelector-corner--${corner}`} />
+          <div
+            key={corner}
+            data-corner={corner}
+            className={`absolute size-2 [border:1px_solid_rgba(255,255,255,0.5)] [outline:1px_solid_rgba(0,0,0,0.5)] ${CORNER_CLASSES[corner]}`}
+          />
         ))}
       </div>
       {children}

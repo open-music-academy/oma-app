@@ -17,14 +17,14 @@ function PageTemplate({
   headerRef = null,
   contentRef = null
 }) {
-  const contentAreaClasses = classNames({
-    'PageTemplate-contentArea': true,
-    'PageTemplate-contentArea--fullScreen': fullScreen
-  });
-  const contentClasses = classNames({
-    'PageTemplate-content': true,
-    'PageTemplate-content--fullScreen': fullScreen
-  });
+  const contentAreaClasses = classNames(
+    'relative z-(--oma-z-content) flex flex-[1_0_0%]',
+    fullScreen ? 'flex-row items-center' : 'flex-col items-start'
+  );
+  const contentClasses = classNames(
+    'mx-auto my-0 w-full min-w-(--oma-min-page-width) p-page phone:p-[calc(var(--oma-page-padding)/2)]',
+    fullScreen ? 'max-w-narrow pb-[20vh]' : 'max-w-wide'
+  );
 
   const renderAlert = (alert, index) => {
     const shouldRenderAlert = !fullScreen || alert.showInFullScreen;
@@ -46,12 +46,12 @@ function PageTemplate({
   };
 
   return (
-    <div className="PageTemplate">
+    <div className="PageTemplate relative z-(--oma-z-base) m-0 flex min-h-screen min-w-(--oma-min-page-width) max-w-[100vw] flex-col p-0">
       <PageHeader focusContent={focusHeader} headerRef={headerRef} />
       <main className={contentAreaClasses}>
         {contentHeader}
         <div className={contentClasses} ref={contentRef}>
-          {!!alerts?.length && <div className="PageTemplate-contentAlerts">{alerts.map(renderAlert)}</div>}
+          {!!alerts?.length && <div className="pb-5">{alerts.map(renderAlert)}</div>}
           {children}
         </div>
       </main>

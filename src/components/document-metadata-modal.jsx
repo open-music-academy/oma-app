@@ -475,18 +475,18 @@ function DocumentMetadataModal({
       ]}
     >
       {mode === DOCUMENT_METADATA_MODAL_MODE.publish && (
-        <div className="DocumentMetadataModal-infoContent">
+        <div className="rounded-md border border-(--oma-banner-yellow) bg-[#fbf2d0] p-content text-(length:--oma-font-size-sm)">
           <Markdown>{t('publishingInfoMarkdown')}</Markdown>
           {!!internalCdnResourcesCount && (
-            <div className="DocumentMetadataModal-infoContentWarning">
-              <WarningIcon className="DocumentMetadataModal-infoContentWarningIcon" />
+            <div className="mt-[15px] grid grid-flow-col [justify-content:start] gap-[15px]">
+              <WarningIcon className="text-warning-dark!" />
               <div>{t('publishingInfoWarning', { count: internalCdnResourcesCount })}</div>
             </div>
           )}
         </div>
       )}
       <Form layout="vertical" onSubmit={handleFinish} className="u-modal-body">
-        <div className={classNames('DocumentMetadataModal-formContent', { 'is-hidden': !!showExtendedSaveScreen })}>
+        <div className={classNames({ hidden: !!showExtendedSaveScreen })}>
           {!!canSelectCloningStrategy && (
             <FormItem label={t('cloningStrategy')}>
               <Select
@@ -701,7 +701,7 @@ function DocumentMetadataModal({
           )}
         </div>
 
-        <div className={classNames('DocumentMetadataModal-formContent', { 'is-hidden': !showExtendedSaveScreen })}>
+        <div className={classNames({ hidden: !showExtendedSaveScreen })}>
           <FormItem label={t('common:documentRevisionCreatedBecauseLabel')}>
             <NeverScrollingTextArea
               value={revisionCreatedBecause}

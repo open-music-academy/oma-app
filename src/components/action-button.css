@@ -1,0 +1,65 @@
+/* ActionButton: the rules that are not Tailwind classes (Phase 5b); its link (a) gets color, cursor and
+   text-decoration from the element rules too, so these stay plain CSS */
+.ActionButton {
+  text-decoration: none;
+}
+
+.ActionButton:hover,
+.ActionButton:active {
+  text-decoration: none;
+}
+
+.ActionButton.ActionButton--default {
+  color: var(--oma-text);
+}
+
+.ActionButton.ActionButton--default:hover,
+.ActionButton.ActionButton--default:active {
+  color: var(--oma-text);
+}
+
+.ActionButton.ActionButton--info {
+  color: var(--oma-primary);
+}
+
+.ActionButton.ActionButton--info:hover,
+.ActionButton.ActionButton--info:active {
+  color: var(--oma-primary);
+}
+
+.ActionButton.ActionButton--success {
+  color: var(--oma-success);
+}
+
+.ActionButton.ActionButton--success:hover,
+.ActionButton.ActionButton--success:active {
+  color: var(--oma-success);
+}
+
+.ActionButton.ActionButton--warning {
+  color: var(--oma-warning-dark);
+}
+
+.ActionButton.ActionButton--warning:hover,
+.ActionButton.ActionButton--warning:active {
+  color: var(--oma-warning-dark);
+}
+
+.ActionButton.ActionButton--error {
+  color: var(--oma-error);
+}
+
+.ActionButton.ActionButton--error:hover,
+.ActionButton.ActionButton--error:active {
+  color: var(--oma-error);
+}
+
+.ActionButton.ActionButton--disabled {
+  color: var(--oma-disabled);
+}
+
+.ActionButton.ActionButton--disabled:hover,
+.ActionButton.ActionButton--disabled:active {
+  color: var(--oma-disabled);
+  cursor: not-allowed;
+}

@@ -105,9 +105,9 @@ function SectionsDisplay({
 
   const renderSectionDivider = ({ insertIndex, isDragged }) => {
     return (
-      <div className={classNames('SectionsDisplay-divider', { 'is-hidden': isDragged })}>
+      <div className={classNames('flex justify-center p-5', { invisible: isDragged })}>
         <Button
-          className="SectionsDisplay-dividerButton rounded-full"
+          className="flex! h-[21px]! w-[21px]! min-w-[unset]! items-center justify-center rounded-full text-(length:--oma-font-size-sm)! [transition:none]!"
           onClick={() => handleNewSectionClick(insertIndex)}
           size="icon"
         >

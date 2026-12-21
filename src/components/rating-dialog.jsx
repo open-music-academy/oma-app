@@ -74,15 +74,15 @@ function RatingDialog({ documentRating, isOpen, onDocumentRatingChange, onClose 
     <Modal open={isOpen} footer={null} destroyOnClose title={t('title')} className="u-modal" onCancel={onClose}>
       <div className="u-modal-body">
         <Spin spinning={isLoading || isSaving}>
-          <div className="RatingDialog-header">{t('totalRatingHeader')}</div>
-          <div className="RatingDialog-documentRatingAverage">
+          <div className="mb-2 font-bold">{t('totalRatingHeader')}</div>
+          <div className="mb-5">
             <DocumentRating
               oneLine
               value={documentRating.averageRatingValue}
               totalCount={documentRating.ratingsCount}
             />
           </div>
-          <div className="RatingDialog-documentRatingDrillDown">
+          <div className="grid grid-flow-row grid-cols-[auto_1fr_auto] grid-rows-[repeat(5,auto)] gap-x-2.5 gap-y-0 text-(length:--oma-font-size-sm)">
             {documentRating.ratingsCountPerValue.map((value, index) => (
               <Fragment key={index}>
                 <div>{t('stars', { starCount: index + 1 })}</div>
@@ -101,13 +101,13 @@ function RatingDialog({ documentRating, isOpen, onDocumentRatingChange, onClose 
           {!!user && (
             <Fragment>
               <Divider />
-              <div className="RatingDialog-header">{t('userRatingHeader')}</div>
-              <div className="RatingDialog-userRatingExplanation">{t('userRatingExplanation')}</div>
-              <div className="RatingDialog-userRating">
+              <div className="mb-2 font-bold">{t('userRatingHeader')}</div>
+              <div className="mb-[25px]">{t('userRatingExplanation')}</div>
+              <div className="RatingDialog-userRating grid grid-flow-col grid-cols-[repeat(3,auto)] grid-rows-[auto] [align-items:end] gap-2.5 [justify-content:start]">
                 <div>
                   <StarRating value={userRatingValue} onChange={handleUserRatingValueChange} />
                 </div>
-                <div className="RatingDialog-userRatingValue">
+                <div className="text-(length:--oma-font-size-sm)">
                   ({userRatingValue ? t('stars', { starCount: userRatingValue }) : t('noUserRating')})
                 </div>
                 <div>

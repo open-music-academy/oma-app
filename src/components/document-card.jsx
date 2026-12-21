@@ -28,9 +28,10 @@ function DocumentCard({ doc = null, favoriteDocument = null, onToggleFavorite = 
   const renderTitle = () => {
     const title = userAccessibleDocument?.title || t('common:documentNotAvailable');
 
-    const classes = classNames('DocumentCard-title', {
-      'DocumentCard-title--deletedDocument': !userAccessibleDocument
-    });
+    const classes = classNames(
+      'truncate text-left font-bold text-(length:--oma-font-size)',
+      userAccessibleDocument ? 'cursor-pointer' : 'pointer-events-none cursor-default text-foreground-secondary italic'
+    );
 
     return (
       <div className={classes} onClick={handleCardClick}>
@@ -42,7 +43,7 @@ function DocumentCard({ doc = null, favoriteDocument = null, onToggleFavorite = 
   const renderUserAction = tooltip => {
     return (
       <Tooltip title={tooltip}>
-        <div className="DocumentCard-helpAction">
+        <div className="cursor-help">
           <UserIcon aria-label="user" />
         </div>
       </Tooltip>
@@ -52,7 +53,7 @@ function DocumentCard({ doc = null, favoriteDocument = null, onToggleFavorite = 
   const renderInfoAction = tooltip => {
     return (
       <Tooltip title={tooltip}>
-        <div className="DocumentCard-helpAction">
+        <div className="cursor-help">
           <InfoIcon aria-label="info-circle" />
         </div>
       </Tooltip>
@@ -76,7 +77,7 @@ function DocumentCard({ doc = null, favoriteDocument = null, onToggleFavorite = 
 
     actions.push(
       renderUserAction(
-        <div className="DocumentCard-infoTooltip">
+        <div className="grid grid-flow-row">
           <div>
             {t('common:contributionsBy')} {contributors}.
           </div>
@@ -91,7 +92,7 @@ function DocumentCard({ doc = null, favoriteDocument = null, onToggleFavorite = 
 
     actions.push(
       renderInfoAction(
-        <div className="DocumentCard-infoTooltip">
+        <div className="grid grid-flow-row">
           {!!favoriteDocument && (
             <div>{t('common:favoritedByTooltip', { count: favoriteDocument.favoritedByCount })}</div>
           )}
@@ -102,15 +103,20 @@ function DocumentCard({ doc = null, favoriteDocument = null, onToggleFavorite = 
     );
   }
 
-  const contentClasses = classNames('DocumentCard-content', {
-    'DocumentCard-content--deletedDocument': !userAccessibleDocument
-  });
+  const contentClasses = classNames(
+    'line-clamp-3 h-[70px]',
+    userAccessibleDocument ? 'cursor-pointer' : 'pointer-events-none cursor-default text-foreground-secondary italic'
+  );
 
   return (
-    <Card className="DocumentCard" actions={actions} title={renderTitle()}>
+    <Card
+      className="DocumentCard w-[calc((var(--oma-content-width-wide)-25px-2*var(--oma-page-padding))/2)] phone:max-w-[calc(100vw-2*var(--oma-page-padding))]"
+      actions={actions}
+      title={renderTitle()}
+    >
       <div className={contentClasses} onClick={handleCardClick}>
-        <div className="DocumentCard-details">
-          <div className="DocumentCard-description">{userAccessibleDocument?.shortDescription}</div>
+        <div className="text-(length:--oma-font-size-sm)">
+          <div className="line-clamp-3">{userAccessibleDocument?.shortDescription}</div>
         </div>
       </div>
     </Card>

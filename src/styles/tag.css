@@ -1,0 +1,52 @@
+/* Tags (Tag, src/components/tag.tsx), with the class names set by their users */
+.Tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 16px !important;
+  border-radius: 22px !important;
+  background-color: var(--oma-background-base) !important;
+  font-size: var(--oma-font-size-sm);
+  margin: 3px var(--oma-control-spacing) 3px 0 !important;
+  border: none !important;
+}
+
+.Tag.Tag--small {
+  padding: 0 6px !important;
+  border-radius: 6px !important;
+  font-size: var(--oma-font-size-xs);
+}
+
+.Tag:last-of-type {
+  margin-right: 0;
+}
+
+/* darken(@edu-background-color-base, 3%) */
+.Tag.Tag--clickable:hover {
+  cursor: pointer;
+  background-color: #E8E8E8 !important;
+}
+
+/* lighten(@edu-primary-color-light, 10%) and 15% */
+.Tag.Tag--clickableInverted {
+  color: #FFFFFF;
+  background-color: #8EA5C3 !important;
+}
+
+.Tag.Tag--clickableInverted:hover {
+  cursor: pointer;
+  background-color: #9FB3CC !important;
+}
+
+.Tag.Tag--selected {
+  color: #FFFFFF;
+  background-color: var(--oma-primary) !important;
+}
+
+.Tag.Tag--selected > [data-slot='tag-close-icon'] {
+  color: #FFFFFF;
+}
+
+.Tag.Tag--selected [data-slot='tag-close-icon'] {
+  padding-left: 3px;
+}

@@ -48,6 +48,65 @@
   --oma-overlay-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
   --oma-mask: rgba(0, 0, 0, 0.45);
 
+  /* The values of the former @edu-* LESS variables (src/styles/global-variables.less, Phase 5b, D-074) that are not
+     covered above. Plain CSS uses them as var(--oma-…), Tailwind classes through the theme below */
+  --oma-text-secondary-dark: #7B7B7B;
+  --oma-secondary-light: #F5E3D6;
+  --oma-secondary-dark: #EAA58D;
+  --oma-background-base: #F0F0F0;
+  --oma-background-medium: #F2F5F8;
+  --oma-background-trust-footer: #ECF0F4;
+  --oma-border-dark: #BCBCBC;
+  --oma-warning-dark: #FA8C16;
+  --oma-banner-red: #FFA1A1;
+  --oma-banner-red-border: #ED9191;
+  --oma-banner-orange: #FECEA8;
+  --oma-banner-orange-border: #EAB896;
+  --oma-banner-pink: #F4D6CC;
+  --oma-banner-pink-border: #E2BCB5;
+  --oma-banner-lila: #D9D4E8;
+  --oma-banner-lila-border: #CCC7DD;
+  --oma-banner-yellow: #F9ECB9;
+  --oma-banner-yellow-border: #EFDFB1;
+  --oma-banner-green: #DEE9BF;
+  --oma-banner-green-border: #D3DDB3;
+  --oma-banner-khaki: #D8D8D0;
+  --oma-banner-khaki-border: #CCCCC4;
+  --oma-banner-blue: #C5DCDD;
+  --oma-banner-blue-border: #BCD3D3;
+  --oma-code-font-family: monospace;
+  --oma-font-size-xs: calc(var(--oma-font-size) - 4px);
+  --oma-font-size-sm: calc(var(--oma-font-size) - 2px);
+  --oma-font-size-lg: calc(var(--oma-font-size) + 2px);
+  --oma-font-size-xl: calc(var(--oma-font-size) + 4px);
+  --oma-font-size-xxl: calc(var(--oma-font-size) + 8px);
+  --oma-font-size-page-title: 34px;
+  /* round(15.5px × 1.6, 1.45, 1.3, 1.2, 1.1, 1) as LESS computed them */
+  --oma-heading-1-size: 25px;
+  --oma-heading-2-size: 22px;
+  --oma-heading-3-size: 20px;
+  --oma-heading-4-size: 19px;
+  --oma-heading-5-size: 17px;
+  --oma-heading-6-size: 16px;
+  --oma-heading-font-weight: 500;
+  --oma-line-height: 1.57em;
+  --oma-line-height-narrow: 1.33em;
+  --oma-page-padding: 30px;
+  --oma-content-padding: 15px;
+  --oma-control-spacing: 5px;
+  --oma-control-spacing-wide: 10px;
+  --oma-min-page-width: 200px;
+  --oma-content-width-wide: 1100px;
+  --oma-content-width-narrow: 800px;
+  --oma-box-shadow-blur: 8px;
+  --oma-outline-width: 2px;
+  /* Layers; they stay below 1000, where the overlays of the UI components begin */
+  --oma-z-background: -1;
+  --oma-z-base: 0;
+  --oma-z-content: 1;
+  --oma-z-overlay: 900;
+  --oma-z-sticky-content: 901;
+
   /* shadcn/ui's theme variables: its defaults (style radix-nova, base color neutral), with OMA's primary blue,
      text, border and error colors and border radius (D-052); the components are adapted to antd's look (D-060) */
   --background: oklch(1 0 0);
@@ -127,6 +186,26 @@
   --color-tooltip: var(--oma-tooltip-background);
   --color-mask: var(--oma-mask);
   --shadow-overlay: var(--oma-overlay-shadow);
+  /* The former @edu-* values (Phase 5b): colors, line heights, spacing and widths. Font sizes have no names here:
+     cn takes an unknown text-* name for a color and drops the other color class, so classes name them as
+     text-(length:--oma-font-size-sm) */
+  --color-foreground-secondary: var(--oma-text-secondary);
+  --color-foreground-secondary-dark: var(--oma-text-secondary-dark);
+  --color-secondary-light: var(--oma-secondary-light);
+  --color-secondary-dark: var(--oma-secondary-dark);
+  --color-background-base: var(--oma-background-base);
+  --color-background-medium: var(--oma-background-medium);
+  --color-background-trust-footer: var(--oma-background-trust-footer);
+  --color-border-dark: var(--oma-border-dark);
+  --color-warning-dark: var(--oma-warning-dark);
+  --leading-normal-em: var(--oma-line-height);
+  --leading-narrow-em: var(--oma-line-height-narrow);
+  --spacing-page: var(--oma-page-padding);
+  --spacing-content: var(--oma-content-padding);
+  --spacing-control: var(--oma-control-spacing);
+  --spacing-control-wide: var(--oma-control-spacing-wide);
+  --container-wide: var(--oma-content-width-wide);
+  --container-narrow: var(--oma-content-width-narrow);
   /* antd's radii: borderRadiusSM 6 px, borderRadius 8 px, borderRadiusLG 10 px */
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);

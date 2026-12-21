@@ -26,6 +26,8 @@
     "e2e:serve": "node dev-tools/run.js e2eServe",
     "e2e:gallery": "node dev-tools/run.js e2eGallery",
     "e2e:gallery:update": "node dev-tools/run.js e2eGalleryUpdate",
+    "e2e:styles": "node dev-tools/run.js e2eStyles",
+    "e2e:styles:update": "node dev-tools/run.js e2eStylesUpdate",
     "e2e:report": "node dev-tools/run.js e2eReport",
     "services:up": "node dev-tools/run.js up",
     "services:down": "node dev-tools/run.js down",

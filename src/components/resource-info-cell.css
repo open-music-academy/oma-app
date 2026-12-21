@@ -1,0 +1,6 @@
+/* ResourceInfoCell: the rules that are not Tailwind classes (Phase 5b) */
+
+/* The title can be a link, whose element rule sets text-decoration */
+.ResourceInfoCell-title {
+  text-decoration: none;
+}

@@ -21,7 +21,10 @@ function ResourceInfoCell({
     <Fragment>
       {!!verified && (
         <Tooltip title={t('common:verifiedDocumentBadge')}>
-          <ShieldCheckIcon aria-label="safety-certificate" className="ResourceInfoCell-badge" />
+          <ShieldCheckIcon
+            aria-label="safety-certificate"
+            className="pr-2.5 text-(length:--oma-font-size-lg) text-primary!"
+          />
         </Tooltip>
       )}
       {title}
@@ -29,20 +32,20 @@ function ResourceInfoCell({
   );
 
   const titleElement = url ? (
-    <a className="ResourceInfoCell-title" href={url} onClick={onTitleClick}>
+    <a className="ResourceInfoCell-title text-[1.25em] font-bold" href={url} onClick={onTitleClick}>
       {titleContent}
     </a>
   ) : (
-    <span className="ResourceInfoCell-title">{titleContent}</span>
+    <span className="ResourceInfoCell-title text-[1.25em] font-bold">{titleContent}</span>
   );
 
   return (
     <div className="ResourceInfoCell">
-      <div className="ResourceInfoCell-content">
+      <div className="block w-full">
         <div>
           {titleElement}
           {!!documentRating && (
-            <div className="ResourceInfoCell-documentRating">
+            <div className="mb-[0.4em]">
               <DocumentRating
                 small
                 oneLine
@@ -51,8 +54,12 @@ function ResourceInfoCell({
               />
             </div>
           )}
-          {!!shortDescription && <div className="ResourceInfoCell-description">{shortDescription}</div>}
-          <div className="ResourceInfoCell-subtext">{subtext}</div>
+          {!!shortDescription && (
+            <div className="mt-[0.2em] text-[color-mix(in_srgb,var(--oma-text)_80%,transparent)]">
+              {shortDescription}
+            </div>
+          )}
+          <div className="mt-[0.75em] text-[0.9em] text-foreground-secondary">{subtext}</div>
         </div>
       </div>
     </div>

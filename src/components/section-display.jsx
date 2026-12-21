@@ -34,6 +34,28 @@ const BORDER_DISPLAY = {
   none: 'none'
 };
 
+// A white circle with a shadow, darker when hovered
+const OVERLAY_BUTTON_CLASSES =
+  'mx-[7px] my-0 block! size-10! rounded-[50%]! bg-white! [box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border)]! hovered:[box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border-dark)]!';
+
+// The border of each display mode; the left border of a section that allows input only shows without a border display
+function getSectionBorderClasses({ borderDisplay, allowsInput, isDragged, isOtherSectionDragged }) {
+  switch (borderDisplay) {
+    case BORDER_DISPLAY.permanent:
+      return classNames(
+        'rounded-md pt-[60px] hovered:[border:1px_solid_var(--oma-border-dark)]',
+        isDragged ? '[border:1px_solid_var(--oma-border-dark)]' : '[border:1px_dotted_var(--oma-border-dark)]',
+        isOtherSectionDragged && 'opacity-60'
+      );
+    case BORDER_DISPLAY.hoverable:
+      return 'rounded-md pt-[60px] [border:1px_dotted_transparent] first-of-type:mt-content hovered:[border:1px_solid_var(--oma-border-dark)]';
+    default:
+      return allowsInput
+        ? 'rounded-[15px] [border-color:transparent_transparent_transparent_var(--oma-secondary-dark)] [border-style:dotted_dotted_dotted_solid] [border-width:1px_1px_1px_3px]'
+        : 'rounded-md [border:1px_dotted_transparent]';
+  }
+}
+
 const createComponents = registeredPlugin => ({
   editorComponent: registeredPlugin?.editorComponent || null,
   displayComponent: registeredPlugin?.displayComponent || null
@@ -99,10 +121,10 @@ function SectionDisplay({
   const renderActionTooltip = (action, shortcutParts = []) => {
     const macOSShortcutParts = shortcutParts.map(part => macOSKeyMappings[part] || part);
     return (
-      <div className="SectionDisplay-actionTooltip">
+      <div className="flex flex-col">
         <div>{t(`common:${action}`)}</div>
         {!!shortcutParts.length && (
-          <div className="SectionDisplay-actionTooltipSubtext">
+          <div className="mt-[5px] text-(length:--oma-font-size-sm)">
             <div>Windows: {composeShortcutText(shortcutParts)}</div>
             <div>Mac: {composeShortcutText(macOSShortcutParts)}</div>
           </div>
@@ -298,7 +320,9 @@ function SectionDisplay({
     if (!section.revision) {
       return null;
     }
-    return <span className="SectionDisplay-sectionRevision">{`${t('common:version')}: ${section.revision}`}</span>;
+    return (
+      <span className="text-(length:--oma-font-size-sm) text-foreground-secondary phone:hidden">{`${t('common:version')}: ${section.revision}`}</span>
+    );
   };
 
   const handleSectionClick = event => {
@@ -324,20 +348,21 @@ function SectionDisplay({
     borderDisplay = BORDER_DISPLAY.none;
   }
 
-  const sectionClasses = classNames({
-    'SectionDisplay': true,
-    'SectionDisplay--permanent': borderDisplay === BORDER_DISPLAY.permanent,
-    'SectionDisplay--hoverable': borderDisplay === BORDER_DISPLAY.hoverable,
-    'SectionDisplay--allowsInput': !!registeredPlugin?.info.allowsInput,
-    'is-dragged': isDragged,
-    'is-other-section-dragged': isOtherSectionDragged
-  });
+  const allowsInput = !!registeredPlugin?.info.allowsInput;
+  const sectionClasses = classNames(
+    'SectionDisplay relative min-h-[50px] bg-white p-content',
+    {
+      'SectionDisplay--hoverable': borderDisplay === BORDER_DISPLAY.hoverable,
+      'SectionDisplay--allowsInput': allowsInput
+    },
+    getSectionBorderClasses({ borderDisplay, allowsInput, isDragged, isOtherSectionDragged })
+  );
 
-  const sectionToolbarClasses = classNames({
-    'SectionDisplay-toolbar': true,
-    'SectionDisplay-toolbar--hoverable': borderDisplay === BORDER_DISPLAY.hoverable,
-    'is-editing': isEditing
-  });
+  const sectionToolbarClasses = classNames(
+    'SectionDisplay-toolbar absolute top-0 left-0 w-full justify-between rounded-t-md p-[calc(var(--oma-content-padding)/2)]',
+    borderDisplay === BORDER_DISPLAY.hoverable ? 'hidden' : 'flex',
+    isEditing ? 'is-editing bg-secondary-light' : 'bg-background-base'
+  );
 
   return (
     <section className={sectionClasses} {...getSectionElementDataAttributes(section)} onClick={handleSectionClick}>
@@ -345,26 +370,32 @@ function SectionDisplay({
 
       {borderDisplay !== BORDER_DISPLAY.none && (
         <div className={sectionToolbarClasses}>
-          <div className="SectionDisplay-toolbarInfo" {...dragHandleProps}>
+          <div className="flex-[1_1_100%]" {...dragHandleProps}>
             {renderSectionType()}
-            {!!section.revision && <span className="SectionDisplay-sectionRevisionSeparator">|</span>}
+            {!!section.revision && (
+              <span className="px-[3px] text-(length:--oma-font-size-sm) text-foreground-secondary phone:hidden">
+                |
+              </span>
+            )}
             {renderSectionRevision()}
           </div>
-          <div className="SectionDisplay-toolbarButtons">{toolbarActions.map(renderToolbarAction)}</div>
+          <div className="SectionDisplay-toolbarButtons grid grid-flow-col gap-[3px]">
+            {toolbarActions.map(renderToolbarAction)}
+          </div>
         </div>
       )}
 
       {!!isPending && (
         <Fragment>
-          <div className="SectionDisplay-overlay" />
-          <div className="SectionDisplay-overlay SectionDisplay-overlay--withButtons">
+          <div className="absolute inset-0 z-(--oma-z-overlay) flex items-center justify-center rounded-md bg-background-base opacity-70" />
+          <div className="absolute inset-0 z-(--oma-z-overlay) flex items-center justify-center rounded-md bg-transparent opacity-100">
             <Tooltip title={t('common:apply')}>
               <Button
                 variant="link"
                 onClick={onPendingSectionApply}
-                className="SectionDisplay-overlayButton SectionDisplay-overlayButton--apply"
+                className={`${OVERLAY_BUTTON_CLASSES} text-success!`}
               >
-                <div className="SectionDisplay-overlayButtonIcon">
+                <div className="flex justify-center text-center text-[140%] leading-[70%]">
                   <CheckMarkIcon aria-label="check" />
                 </div>
               </Button>
@@ -373,9 +404,9 @@ function SectionDisplay({
               <Button
                 variant="link"
                 onClick={onPendingSectionDiscard}
-                className="SectionDisplay-overlayButton SectionDisplay-overlayButton--discard"
+                className={`${OVERLAY_BUTTON_CLASSES} text-destructive!`}
               >
-                <div className="SectionDisplay-overlayButtonIcon">
+                <div className="flex justify-center text-center text-[140%] leading-[70%]">
                   <XIcon aria-label="close" />
                 </div>
               </Button>

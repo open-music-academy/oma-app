@@ -20,7 +20,7 @@ export default function SearchBar({ initialValue = '', autoFocus = false, onSear
   };
 
   return (
-    <div className="SearchBar">
+    <div className="SearchBar block">
       <Input
         size="large"
         ref={inputRef}
@@ -30,7 +30,7 @@ export default function SearchBar({ initialValue = '', autoFocus = false, onSear
         onChange={handleSearchInputChange}
         autoFocus={autoFocus}
         suffix={
-          <div className="SearchBar-suffix">
+          <div className="text-border-dark">
             <SearchIcon aria-label="search" />
           </div>
         }

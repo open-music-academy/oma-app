@@ -1,0 +1,5 @@
+/* UrlInput: the rules that are not Tailwind classes (Phase 5b) */
+.UrlInput.UrlInput--warning [data-slot='input-addon'],
+.UrlInput.UrlInput--warning [data-slot='input'] {
+  border-color: var(--oma-warning-dark);
+}

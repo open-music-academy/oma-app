@@ -1,0 +1,14 @@
+/* RoomCard: the rules that are not Tailwind classes (Phase 5b) */
+.RoomCard [data-slot='card-head'] {
+  padding: 0 var(--oma-content-padding) !important;
+}
+
+.RoomCard [data-slot='card-body'] {
+  padding: var(--oma-content-padding) !important;
+}
+
+/* align-items: centerce (invalid, ignored by the browser) is left out */
+.RoomCard [data-slot='card-actions'] > * {
+  display: flex;
+  justify-content: center;
+}

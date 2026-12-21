@@ -5,7 +5,7 @@ import { SEARCH_RESOURCE_TYPE } from '../domain/constants.js';
 
 function ResourceTypeCell({ searchResourceType }) {
   return (
-    <div className="ResourceTypeCell">
+    <div className="ResourceTypeCell text-(length:--oma-font-size-xxl)">
       <RsourceTypeIcon searchResourceType={searchResourceType} />
     </div>
   );

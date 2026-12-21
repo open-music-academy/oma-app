@@ -38,21 +38,20 @@ function ExternalAccountProviderDialog({ providers, isOpen, onCancel, onOk }) {
       onCancel={handleCancel}
     >
       <div className="u-modal-body">
-        <div className="ExternalAccountProviderDialog-explanation">{t('explanation')}</div>
-        <div className="ExternalAccountProviderDialog-providers">
+        <div className="m-0 mb-[25px]">{t('explanation')}</div>
+        <div className="grid select-none grid-flow-row gap-2.5">
           {providers.map(provider => (
             <div
               key={provider.key}
               onClick={() => handleProviderChange(provider, false)}
               onDoubleClick={() => handleProviderChange(provider, true)}
-              className={classNames('ExternalAccountProviderDialog-provider', {
-                'is-selected': selectedProvider === provider
-              })}
-            >
-              {!!provider.logoUrl && (
-                <img className="ExternalAccountProviderDialog-providerLogo" src={provider.logoUrl} />
+              className={classNames(
+                'grid cursor-pointer grid-cols-[auto_1fr] items-center justify-items-start gap-2.5 rounded-md p-2.5 hovered:[box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border)]',
+                selectedProvider === provider && 'bg-background-base'
               )}
-              <div className="ExternalAccountProviderDialog-providerName">{provider.displayName}</div>
+            >
+              {!!provider.logoUrl && <img className="col-1 h-12 w-12 object-contain" src={provider.logoUrl} />}
+              <div className="col-2">{provider.displayName}</div>
             </div>
           ))}
         </div>

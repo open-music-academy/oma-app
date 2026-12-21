@@ -19,19 +19,21 @@ export function FlipCardFace({
 }) {
   const faceStyle = color ? { backgroundColor: color } : null;
 
+  const isFrontOrBack = faceType === FACE_TYPE.front || faceType === FACE_TYPE.back;
   const classes = classNames(
-    'FlipCard-face',
-    { 'FlipCard-face--front': faceType === FACE_TYPE.front },
-    { 'FlipCard-face--back': faceType === FACE_TYPE.back },
-    { 'is-locked': locked },
-    { 'is-highlighted': highlighted }
+    'absolute flex h-full w-full select-none items-center overflow-hidden rounded-md backface-hidden',
+    highlighted ? 'border-2 border-success' : 'border border-border-light',
+    faceType === FACE_TYPE.back ? 'bg-[#9fb3cc]' : 'bg-white',
+    faceType === FACE_TYPE.front && '[transform:rotateY(180deg)]',
+    locked ? 'cursor-default' : isFrontOrBack && 'cursor-pointer',
+    !locked && !highlighted && isFrontOrBack && 'hovered:border-border-dark'
   );
 
   return (
     <div className={classes} style={faceStyle}>
-      <div className="FlipCard-faceContent">{content}</div>
+      <div className="m-auto">{content}</div>
       {/* Ensures card face is not revealed in browser print or screenshot tools */}
-      {!!hidden && <div className="FlipCard-hiddenOverlay" />}
+      {!!hidden && <div className="absolute inset-0 bg-inherit" />}
     </div>
   );
 }
@@ -52,10 +54,13 @@ function FlipCard({
     }
   };
 
-  const contentClasses = classNames('FlipCard-content', { 'is-flipped': flipped }, { 'is-highlighted': highlighted });
+  const contentClasses = classNames(
+    'relative h-full w-full transform-3d [transition:transform_0.8s]',
+    flipped && '[transform:rotateY(180deg)]'
+  );
 
   return (
-    <div className="FlipCard" onClick={handleClick}>
+    <div className="FlipCard relative perspective-[600px]" onClick={handleClick}>
       <div className={contentClasses}>
         <FlipCardFace
           content={backContent}

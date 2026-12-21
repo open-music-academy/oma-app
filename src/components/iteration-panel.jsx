@@ -17,7 +17,7 @@ function IterationPanel({
   const { t } = useTranslation();
 
   return (
-    <div className="IterationPanel">
+    <div className="IterationPanel grid auto-cols-max grid-flow-col [align-content:start] items-center gap-control">
       <Tooltip title={t('common:reset')}>
         <Button variant="outline" disabled={disabled} onClick={onResetClick} size="icon" className="rounded-full">
           <ChevronLeftPipeIcon />

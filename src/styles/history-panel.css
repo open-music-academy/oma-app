@@ -1,0 +1,70 @@
+/* The history of a document and of its inputs (document-version-history.jsx, document-inputs-panel.jsx) */
+.HistoryPanel {
+  display: grid;
+  gap: 30px;
+  grid-auto-flow: row;
+  padding: 30px 15px 0 30px;
+}
+
+.HistoryPanel-item [data-slot='collapse-header'] {
+  padding: 0 !important;
+}
+
+.HistoryPanel-item [data-slot='collapse-content-box'] {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.HistoryPanel-itemDot.HistoryPanel-itemDot--circle {
+  border-radius: 50%;
+  height: 10px;
+  width: 10px;
+  border: 2px solid var(--oma-border-light);
+}
+
+.HistoryPanel-itemDot.HistoryPanel-itemDot--icon {
+  color: var(--oma-text);
+}
+
+.HistoryPanel-itemHeader {
+  display: grid;
+  gap: 2px;
+  grid-auto-flow: row;
+}
+
+.HistoryPanel-itemHeaderText.is-open-panel {
+  font-weight: bold;
+}
+
+.HistoryPanel-itemHeaderSubtext {
+  color: var(--oma-text-secondary);
+  font-size: var(--oma-font-size-sm);
+}
+
+.HistoryPanel-itemContentRow {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--oma-font-size-sm);
+}
+
+.HistoryPanel-itemContentRowValue {
+  margin-left: 5px;
+  color: var(--oma-text-secondary);
+}
+
+.HistoryPanel-itemContentRowValue.HistoryPanel-itemContentRowValue--withoutLabel {
+  margin-left: 0;
+}
+
+.HistoryPanel-itemActions {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+  grid-auto-flow: column;
+  justify-content: start;
+}
+
+.HistoryPanel-itemInfo {
+  margin-top: 10px;
+  font-size: var(--oma-font-size-sm);
+}

@@ -1,0 +1,8 @@
+/* NavigationDesktop: the rules that are not Tailwind classes (Phase 5b) */
+.NavigationDesktop-menuLabel [data-slot='badge-count'] {
+  font-size: var(--oma-font-size-xs) !important;
+}
+
+.NavigationDesktop-anonymousUserLink {
+  text-decoration: none;
+}

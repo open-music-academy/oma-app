@@ -15,11 +15,7 @@ function ExtendedAspectRatioPicker({ value = EXTENDED_ASPECT_RATIO.sixteenToNine
       allValues.map((val, index) => {
         const isFirstOrLast = index === 0 || index === allValues.length - 1;
         const isSpecial = val === EXTENDED_ASPECT_RATIO.sixteenToNine || val === EXTENDED_ASPECT_RATIO.fourToThree;
-        const classes = classNames({
-          'ExtendedAspectRatioPicker-mark': true,
-          'ExtendedAspectRatioPicker-mark--special': isSpecial,
-          'ExtendedAspectRatioPicker-mark--firstOrLast': isFirstOrLast
-        });
+        const classes = classNames(isSpecial && 'font-bold', !isSpecial && !isFirstOrLast && 'phone:hidden');
 
         return [
           index,
@@ -37,14 +33,14 @@ function ExtendedAspectRatioPicker({ value = EXTENDED_ASPECT_RATIO.sixteenToNine
     const height = getHeightForAspectRatio(width, val);
 
     return (
-      <div className="ExtendedAspectRatioPicker-toolTip">
-        <div className="ExtendedAspectRatioPicker-toolTipExampleBox">
+      <div className="text-white">
+        <div className="mb-[5px] grid h-[70px] w-[70px] items-center justify-items-center border border-[rgba(255,255,255,0.5)] border-dotted p-1">
           <div
             style={{ width: `${width}%`, height: `${height}%` }}
-            className="ExtendedAspectRatioPicker-toolTipExample"
+            className="border border-white bg-[rgba(255,255,255,0.25)]"
           />
         </div>
-        <div className="ExtendedAspectRatioPicker-toolTipLabel">{val}</div>
+        <div className="text-center">{val}</div>
       </div>
     );
   };

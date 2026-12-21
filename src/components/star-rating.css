@@ -1,0 +1,12 @@
+/* StarRating: the rules that are not Tailwind classes (Phase 5b) */
+.StarRating [data-slot='rate-star'] {
+  cursor: unset !important;
+}
+
+.StarRating [data-slot='rate-star']:not(:last-child) {
+  margin-inline-end: 1px !important;
+}
+
+.StarRating.StarRating--small [data-slot='rate-star'] {
+  font-size: var(--oma-font-size);
+}

@@ -45,18 +45,25 @@ function PageHeader({ focusContent = null, headerRef = null }) {
 
   return (
     <header className="PageHeader" style={{ paddingBottom: `${isSticky ? height : 0}px` }}>
-      <div ref={observe} className={classNames('PageHeader-container', { 'is-sticky': isSticky })}>
-        <div ref={headerRef} className="PageHeader-contentWrapper">
+      <div
+        ref={observe}
+        className={classNames(
+          'PageHeader-container z-(--oma-z-sticky-content) bg-white',
+          isSticky
+            && 'is-sticky fixed top-0 right-0 left-0 rounded-none [box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border)] [transition:all_300ms_ease]'
+        )}
+      >
+        <div ref={headerRef} className="p-page phone:p-[calc(var(--oma-page-padding)/2)]">
           {!!focusContent && <div>{focusContent}</div>}
           {!focusContent && (
-            <div className="PageHeader-content">
+            <div className="grid grid-cols-[auto_1fr] items-center justify-items-start bg-white">
               <div className="PageHeader-logo">
                 <HeaderLogo />
               </div>
-              <div className="PageHeader-navigation PageHeader-navigation--desktop">
+              <div className="PageHeader-navigation--desktop w-full phone:hidden">
                 <NavigationDesktop />
               </div>
-              <div className="PageHeader-navigation PageHeader-navigation--mobile">
+              <div className="PageHeader-navigation--mobile hidden w-full phone:block">
                 <NavigationMobile />
               </div>
             </div>
@@ -67,7 +74,7 @@ function PageHeader({ focusContent = null, headerRef = null }) {
               banner
               type={settings.announcement.type}
               message={<Markdown>{settings.announcement.text}</Markdown>}
-              className="PageHeader-announcement"
+              className="mt-page!"
               onClose={handleAnnouncementClose}
             />
           )}

@@ -33,7 +33,7 @@ const renderIcon = type => {
       break;
   }
 
-  return <Icon className="CustomAlert-icon" />;
+  return <Icon className="text-[1.5em] text-foreground!" />;
 };
 
 function CustomAlert({

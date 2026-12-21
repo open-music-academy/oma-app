@@ -57,15 +57,12 @@ function ColorPicker({
     swatches
   );
 
-  const pickerClasses = classNames({
-    'ColorPicker': true,
-    'ColorPicker--inline': inline
-  });
+  const pickerClasses = classNames('ColorPicker', inline ? 'inline-block align-middle' : 'block');
 
-  const currentColorClasses = classNames({
-    'ColorPicker-currentColor': true,
-    'ColorPicker-currentColor--inline': inline
-  });
+  const currentColorClasses = classNames(
+    'ColorPicker-currentColor box-border block cursor-pointer border border-border p-0 [transition:all_300ms_ease] hovered:border-primary',
+    inline ? 'h-[24px] w-[48px] rounded-[3px]' : 'h-[30px] w-[72px] rounded-[4px]'
+  );
 
   return (
     <div className={pickerClasses}>

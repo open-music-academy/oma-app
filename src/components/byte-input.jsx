@@ -54,12 +54,12 @@ function ByteInput({ value = 0, onChange = noop }) {
 
   return (
     <NumberAndUnitInput
-      className="ByteInput"
+      className="ByteInput flex"
       value={{ number: lastValueInUnit, unit: lastUnit }}
       unitOptions={unitOptions}
       onChange={handleChange}
-      numberFieldProps={{ className: 'ByteInput-numberField' }}
-      unitFieldProps={{ className: 'ByteInput-unitField' }}
+      numberFieldProps={{ className: 'inline-block w-[120px]' }}
+      unitFieldProps={{ className: 'ml-control! inline-block w-[80px]!' }}
     />
   );
 }

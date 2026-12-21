@@ -8,11 +8,15 @@ function IrreversibleActionsSection({ actions, className = '' }) {
 
   return (
     <section>
-      <div className={`IrreversibleActionsSection-headline ${className}`}>{t('title')}</div>
-      <div className="IrreversibleActionsSection-content">
+      <div
+        className={`mx-0 mt-[30px] mb-[15px] font-bold text-(length:--oma-heading-4-size) text-destructive first-of-type:mt-0 ${className}`}
+      >
+        {t('title')}
+      </div>
+      <div className="grid grid-flow-row gap-content px-0! py-content!">
         {actions.map((action, index) => (
-          <div key={index} className="IrreversibleActionsSection-action">
-            <div className="IrreversibleActionsSection-actionTitle">{action.name}</div>
+          <div key={index} className="grid grid-flow-row gap-content">
+            <div className="font-bold">{action.name}</div>
             <div>{action.description}</div>
             <div>
               <Button variant="destructive-solid" onClick={action.button.onClick || (() => {})}>

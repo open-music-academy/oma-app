@@ -5,10 +5,9 @@ import classNames from 'classnames';
 import { StarIcon } from './icons/icons.tsx';
 
 function StarRating({ value = null, small = false, allowHalf = false, onChange = null }) {
-  const classes = classNames({
-    'StarRating': true,
+  const classes = classNames('StarRating inline-block leading-[100%]', {
     'StarRating--small': small,
-    'StarRating--interactive': !!onChange
+    'cursor-pointer': !!onChange
   });
   return (
     <div className={classes}>

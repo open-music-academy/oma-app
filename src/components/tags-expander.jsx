@@ -9,10 +9,12 @@ function TagsExpander({ tags, initialTagCount = 10, small = false }) {
 
   const showExpander = tags.length > initialTagCount + 1;
   const tagClassName = small ? 'Tag Tag--small' : 'Tag';
-  const componentClassName = small ? 'TagsExpander TagsExpander--small' : 'TagsExpander';
+  const componentClassName = small
+    ? 'TagsExpander flex flex-wrap justify-start text-(length:--oma-font-size-sm)'
+    : 'TagsExpander flex flex-wrap justify-start';
   const expandLinkClassName = small
-    ? 'TagsExpander-expandLink TagsExpander-expandLink--small'
-    : 'TagsExpander-expandLink';
+    ? 'inline-block h-5 m-[3px] p-[3px] text-[0.9em]'
+    : 'inline-block h-5 m-[3px_3px_3px_12px] p-[3px] text-[0.9em]';
 
   return (
     <div className={componentClassName}>

@@ -1,0 +1,4 @@
+/* MultiSortingSelector: the rules that are not Tailwind classes (Phase 5b) */
+.MultiSortingSelector-sorterButtons button {
+  font-size: var(--oma-font-size-xs) !important;
+}

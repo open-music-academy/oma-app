@@ -1,0 +1,5 @@
+/* DocumentCategoryDisplay: the rules that are not Tailwind classes (Phase 5b); the component can be a link (a), which
+   gets its color from the element rules */
+.DocumentCategoryDisplay.DocumentCategoryDisplay--bordered {
+  color: var(--oma-primary-dark);
+}

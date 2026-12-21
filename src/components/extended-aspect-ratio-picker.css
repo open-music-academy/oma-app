@@ -1,0 +1,16 @@
+/* ExtendedAspectRatioPicker: the rules that are not Tailwind classes (Phase 5b) */
+@media (pointer: coarse) {
+  .ExtendedAspectRatioPicker [data-slot='slider-handle'] {
+    transform: scale(1.5) !important;
+  }
+
+  .ExtendedAspectRatioPicker [data-slot='slider-handle']::before {
+    content: '' !important;
+    position: absolute !important;
+    inset-inline-start: -17px !important;
+    inset-block-start: -17px !important;
+    width: 34px !important;
+    height: 34px !important;
+    background-color: transparent !important;
+  }
+}

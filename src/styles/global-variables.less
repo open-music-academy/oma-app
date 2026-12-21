@@ -3,11 +3,11 @@
 
 // Font families
 @edu-font-family: @oma-font-family;
-@edu-code-family: monospace;
+@edu-code-family: @oma-code-font-family;
 
 // Font sizes
 @edu-font-size-base: @oma-font-size;
-@edu-font-size-page-title: 34px;
+@edu-font-size-page-title: @oma-font-size-page-title;
 @edu-font-size-xxl: @edu-font-size-base + 8px;
 @edu-font-size-xl: @edu-font-size-base + 4px;
 @edu-font-size-lg: @edu-font-size-base + 2px;
@@ -19,48 +19,47 @@
 @edu-heading-4-size: round(@edu-font-size-base * 1.20);
 @edu-heading-5-size: round(@edu-font-size-base * 1.10);
 @edu-heading-6-size: round(@edu-font-size-base * 1.00);
-@edu-heading-font-weight: 500;
+@edu-heading-font-weight: @oma-heading-font-weight;
 
 // Layering
-// (should stay below 1000 as the antd layers begin there)
-@edu-z-index-background-layer: -1;
-@edu-z-index-base-layer: 0;
-@edu-z-index-content-layer: 1;
-@edu-z-index-overlay-layer: 900;
-@edu-z-index-sticky-content-layer: 901;
+@edu-z-index-background-layer: @oma-z-background;
+@edu-z-index-base-layer: @oma-z-base;
+@edu-z-index-content-layer: @oma-z-content;
+@edu-z-index-overlay-layer: @oma-z-overlay;
+@edu-z-index-sticky-content-layer: @oma-z-sticky-content;
 
 // Layout
-@edu-page-content-padding: 30px;
-@edu-control-spacing-base: 5px;
-@edu-control-spacing-wide: 10px;
-@edu-content-padding: 15px;
-@edu-min-page-width: 200px;
-@edu-content-width-wide: 1100px;
-@edu-content-width-narrow: 800px;
+@edu-page-content-padding: @oma-page-padding;
+@edu-control-spacing-base: @oma-control-spacing;
+@edu-control-spacing-wide: @oma-control-spacing-wide;
+@edu-content-padding: @oma-content-padding;
+@edu-min-page-width: @oma-min-page-width;
+@edu-content-width-wide: @oma-content-width-wide;
+@edu-content-width-narrow: @oma-content-width-narrow;
 @edu-control-height-base: @oma-control-height;
 @edu-control-height-lg: @oma-control-height-lg;
 @edu-control-height-sm: @oma-control-height-sm;
-@edu-line-height-base: 1.57em;
-@edu-line-height-narrow: 1.33em;
+@edu-line-height-base: @oma-line-height;
+@edu-line-height-narrow: @oma-line-height-narrow;
 
 // Colors
 @edu-white: #FFFFFF;
 @edu-black: #000000;
 @edu-primary-color-light: @oma-primary;
 @edu-primary-color-dark: @oma-primary-dark;
-@edu-secondary-color-light: #F5E3D6;
-@edu-secondary-color-dark: #EAA58D;
+@edu-secondary-color-light: @oma-secondary-light;
+@edu-secondary-color-dark: @oma-secondary-dark;
 @edu-text-color: @oma-text;
 @edu-text-color-secondary: @oma-text-secondary;
-@edu-text-color-secondary-dark: #7b7b7b;
+@edu-text-color-secondary-dark: @oma-text-secondary-dark;
 @edu-text-color-page-title: @edu-black;
 @edu-disabled-color: @oma-disabled;
 @edu-disabled-background-color: transparent;
-@edu-background-color-base: #F0F0F0;
-@edu-background-color-medium: #F2F5F8;
+@edu-background-color-base: @oma-background-base;
+@edu-background-color-medium: @oma-background-medium;
 @edu-background-color-light: @oma-background-light;
-@edu-background-color-trust-footer: #ECF0F4;
-@edu-border-color-dark: #BCBCBC;
+@edu-background-color-trust-footer: @oma-background-trust-footer;
+@edu-border-color-dark: @oma-border-dark;
 @edu-border-color-base: @oma-border;
 @edu-border-color-light: @oma-border-light;
 @edu-border-color-active: @edu-primary-color-light;
@@ -68,7 +67,7 @@
 @edu-tooltip-background-color: @oma-tooltip-background;
 @edu-success-color: @oma-success;
 @edu-error-color: @oma-error;
-@edu-warning-color: #FA8C16;
+@edu-warning-color: @oma-warning-dark;
 @edu-info-color: @edu-primary-color-light;
 @edu-link-color: @edu-text-color;
 @edu-link-hover-color: @edu-text-color;
@@ -79,26 +78,26 @@
 @edu-selection-background-color: @edu-background-color-base;
 // Colors - outline
 @edu-outline-blur-size: 0;
-@edu-outline-width: 2px;
+@edu-outline-width: @oma-outline-width;
 @edu-outline-color: @edu-primary-color-dark;
 @edu-outline-fade: 20%;
 // Colors - banners
-@edu-banner-red-background-color: #FFA1A1;
-@edu-banner-red-border-color: #ED9191;
-@edu-banner-orange-background-color: #FECEA8;
-@edu-banner-orange-border-color: #EAB896;
-@edu-banner-pink-background-color: #F4D6CC;
-@edu-banner-pink-border-color: #E2BCB5;
-@edu-banner-lila-background-color: #D9D4E8;
-@edu-banner-lila-border-color: #CCC7DD;
-@edu-banner-yellow-background-color: #F9ECB9;
-@edu-banner-yellow-border-color: #EFDFB1;
-@edu-banner-green-background-color: #DEE9BF;
-@edu-banner-green-border-color: #D3DDB3;
-@edu-banner-khaki-background-color: #D8D8D0;
-@edu-banner-khaki-border-color: #CCCCC4;
-@edu-banner-blue-background-color: #C5DCDD;
-@edu-banner-blue-border-color: #BCD3D3;
+@edu-banner-red-background-color: @oma-banner-red;
+@edu-banner-red-border-color: @oma-banner-red-border;
+@edu-banner-orange-background-color: @oma-banner-orange;
+@edu-banner-orange-border-color: @oma-banner-orange-border;
+@edu-banner-pink-background-color: @oma-banner-pink;
+@edu-banner-pink-border-color: @oma-banner-pink-border;
+@edu-banner-lila-background-color: @oma-banner-lila;
+@edu-banner-lila-border-color: @oma-banner-lila-border;
+@edu-banner-yellow-background-color: @oma-banner-yellow;
+@edu-banner-yellow-border-color: @oma-banner-yellow-border;
+@edu-banner-green-background-color: @oma-banner-green;
+@edu-banner-green-border-color: @oma-banner-green-border;
+@edu-banner-khaki-background-color: @oma-banner-khaki;
+@edu-banner-khaki-border-color: @oma-banner-khaki-border;
+@edu-banner-blue-background-color: @oma-banner-blue;
+@edu-banner-blue-border-color: @oma-banner-blue-border;
 
 // Animation
 @edu-animation-duration-slow: 0.3s;
@@ -109,7 +108,7 @@
 @edu-border-radius-base: @oma-radius;
 
 // Box shadows
-@edu-box-shadow-base: 8px;
+@edu-box-shadow-base: @oma-box-shadow-blur;
 
 // Responsiveness
 @edu-breakpoint-xs: 480px;

@@ -6,7 +6,7 @@ function LoadingSection() {
   const { t } = useTranslation('loadingSection');
 
   return (
-    <div className="LoadingSection">
+    <div className="LoadingSection grid items-center justify-items-center p-content">
       <Spin tip={t('messageTitle')} size="large">
         &nbsp;
       </Spin>

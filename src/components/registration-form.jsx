@@ -95,7 +95,7 @@ function RegistrationForm() {
             </field.FormItem>
           )}
         </form.AppField>
-        <div className="RegistrationForm-alternativeActionLink">
+        <div className="text-right text-(length:--oma-font-size-sm)">
           <a href={routes.getLoginUrl({ currentUrl: getCurrentUrl(), suppressRedirect: true })}>
             {t('common:logInAlternative')}
           </a>

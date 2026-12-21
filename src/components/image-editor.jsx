@@ -143,14 +143,14 @@ function ImageEditor({ file, editorRef, onCrop = noop }) {
 
   return (
     <div className="ImageEditor">
-      <div className="ImageEditor-imageWrapper">
+      <div className="h-full overflow-hidden">
         <DimensionsProvider>
           {({ containerHeight }) => (
             <img className="ImageEditor-image" ref={cropperImageRef} style={{ height: containerHeight }} />
           )}
         </DimensionsProvider>
       </div>
-      <div className="ImageEditor-controls">
+      <div className="text-center">
         <Tooltip title={t('common:reset')}>
           <Button variant="link" onClick={() => handleCropperAction('reset')} size="icon">
             <RefreshIcon aria-label="sync" />

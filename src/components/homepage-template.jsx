@@ -17,38 +17,40 @@ function HomepageTemplate({ children = null }) {
   const { t } = useTranslation('oma');
 
   return (
-    <div className="HomepageTemplate">
-      <main className="HomepageTemplate-main">
+    <div className="HomepageTemplate flex w-full min-w-(--oma-min-page-width) flex-col items-center justify-center">
+      <main className="w-full">
         <section className="HomepageTemplate-aboveFold">
-          <div className="HomepageTemplate-pageHeader" ref={headerRef}>
+          <div className="col-1 row-1" ref={headerRef}>
             <PageHeader />
           </div>
           <div className="HomepageTemplate-aboveFoldContentWrapper">
-            <div className="HomepageTemplate-aboveFoldContent">
-              <div className="HomepageTemplate-logo">
+            <div className="grid w-full max-w-narrow grid-flow-row [align-content:start] gap-content p-page phone:p-[calc(var(--oma-page-padding)/2)]">
+              <div className="HomepageTemplate-logo mt-auto mb-5 flex flex-col items-center">
                 <SiteLogo inverted />
-                <div className="HomepageTemplate-subtitle">{t('homepageSubtitle')}</div>
+                <div className="mt-2.5 text-center font-light text-(length:--oma-font-size-xl) text-white phone:text-(length:--oma-font-size-lg)">
+                  {t('homepageSubtitle')}
+                </div>
               </div>
-              <div className="HomepageTemplate-children">{children}</div>
+              <div className="text-white">{children}</div>
             </div>
           </div>
-          <div className="HomepageTemplate-readMoreButton">
+          <div className="col-1 row-2 mb-[100px] h-20 w-20 [align-self:end] justify-self-center phone:mb-10 phone:h-10 phone:w-10 [@media_screen_and_(max-height:500px)]:hidden [@media_screen_and_(max-width:375px)]:hidden">
             <ScrollIndicator headerRef={headerRef} />
           </div>
         </section>
-        <section className="HomepageTemplate-underFold">
-          <div className="HomepageTemplate-underFoldStripe HomepageTemplate-underFoldStripe--documents">
-            <div className="HomepageTemplate-underFoldStripeContent">
+        <section className="z-(--oma-z-background) grid w-full grid-flow-row place-items-center">
+          <div className="w-full bg-background-medium p-page">
+            <div className="mx-auto my-0 w-full max-w-wide">
               <HomepageDocumentCards />
             </div>
           </div>
-          <div className="HomepageTemplate-underFoldStripe HomepageTemplate-underFoldStripe--project">
-            <div className="HomepageTemplate-underFoldStripeContent">
+          <div className="w-full bg-[url(./images/homepage-documents-transition.svg)] bg-size-[100%_auto] bg-position-[top_left] bg-no-repeat p-page pb-[calc(3*var(--oma-page-padding))]">
+            <div className="mx-auto my-0 w-full max-w-wide">
               <HomepageProjectPresentation logo={<HeaderLogo width={300} />} />
             </div>
           </div>
-          <div className="HomepageTemplate-underFoldStripe HomepageTemplate-underFoldStripe--oer">
-            <div className="HomepageTemplate-underFoldStripeContent">
+          <div className="w-full bg-[#F8FBFE] p-page py-[calc(3*var(--oma-page-padding))]">
+            <div className="mx-auto my-0 w-full max-w-wide">
               <HomepageOerPresentation />
             </div>
           </div>

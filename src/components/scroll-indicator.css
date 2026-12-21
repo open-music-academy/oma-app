@@ -1,0 +1,49 @@
+/* ScrollIndicator: the rules that are not Tailwind classes (Phase 5b) */
+@keyframes bounce {
+  0%,
+  70%,
+  100% {
+    transform: translateY(0);
+  }
+
+  5% {
+    transform: translateY(-15px);
+  }
+
+  10% {
+    transform: translateY(0);
+  }
+
+  15% {
+    transform: translateY(-10px);
+  }
+
+  20% {
+    transform: translateY(0);
+  }
+
+  25% {
+    transform: translateY(-5px);
+  }
+
+  30% {
+    transform: translateY(0);
+  }
+}
+
+/* The element rule of links sets the cursor too */
+.ScrollIndicator {
+  cursor: pointer;
+}
+
+.ScrollIndicator > svg {
+  width: 100%;
+}
+
+.ScrollIndicator:active .ScrollIndicator-circle {
+  fill: rgba(255, 255, 255, 0.3);
+}
+
+.ScrollIndicator:active .ScrollIndicator-chevron {
+  stroke: rgba(255, 255, 255, 0.9);
+}

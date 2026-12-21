@@ -22,6 +22,37 @@ const galleryProject = {
   use: chromium
 };
 
+// The style comparison (styles/, Phase 5b) also only runs on request: `pnpm e2e:styles` compares the computed styles
+// of the gallery's views with the baseline in e2e/.baseline/styles/ (git-ignored), `pnpm e2e:styles:update` replaces
+// it.
+const stylesProject = {
+  name: 'styles',
+  testDir: './styles',
+  expect: { timeout: 20000 },
+  use: chromium
+};
+
+function getProjects() {
+  if (process.env.E2E_GALLERY) {
+    return [galleryProject];
+  }
+  if (process.env.E2E_STYLES) {
+    return [stylesProject];
+  }
+  // Tests that change global settings run after all other tests (project dependency), so their
+  // announcement or footer links don't disturb other tests. Filtered runs skip the dependency.
+  return [
+    { name: 'chromium', testDir: './tests', testIgnore: GLOBAL_SETTINGS_TESTS, use: chromium },
+    {
+      name: 'global-settings',
+      testDir: './tests',
+      testMatch: GLOBAL_SETTINGS_TESTS,
+      dependencies: ['chromium'],
+      use: chromium
+    }
+  ];
+}
+
 export default defineConfig({
   outputDir: './.state/test-results',
   globalSetup: './harness/global-setup.js',
@@ -40,18 +71,5 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     video: 'off'
   },
-  // Tests that change global settings run after all other tests (project dependency), so their
-  // announcement or footer links don't disturb other tests. Filtered runs skip the dependency.
-  projects: process.env.E2E_GALLERY
-    ? [galleryProject]
-    : [
-        { name: 'chromium', testDir: './tests', testIgnore: GLOBAL_SETTINGS_TESTS, use: chromium },
-        {
-          name: 'global-settings',
-          testDir: './tests',
-          testMatch: GLOBAL_SETTINGS_TESTS,
-          dependencies: ['chromium'],
-          use: chromium
-        }
-      ]
+  projects: getProjects()
 });

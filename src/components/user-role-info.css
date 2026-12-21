@@ -1,0 +1,14 @@
+/* UserRoleInfo: the rules that are not Tailwind classes (Phase 5b) */
+.UserRoleInfo-modalContent h1 {
+  font-size: var(--oma-font-size-lg);
+  font-weight: bold;
+  margin: 2em 0 0.5em 0;
+}
+
+.UserRoleInfo-modalContent hr {
+  margin: 2em 0 0.25em 0;
+}
+
+.UserRoleInfo-modalContent hr + * {
+  font-size: var(--oma-font-size-sm);
+}

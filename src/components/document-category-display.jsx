@@ -27,37 +27,32 @@ function DocumentCategoryDisplay({
   const getDocumentCategoryUrl = () =>
     routes.getDocumentCategoryUrl({ id: documentCategory._id, slug: slugify(documentCategory.name) });
 
-  const rootClasses = classNames({
-    'DocumentCategoryDisplay': true,
-    'DocumentCategoryDisplay--bordered': bordered,
-    'DocumentCategoryDisplay--detailed': detailed,
-    'DocumentCategoryDisplay--minimizable': minimizable
-  });
+  const rootClasses = classNames(
+    'DocumentCategoryDisplay grid grid-flow-col',
+    detailed ? 'grid-cols-[40px_1fr] [align-items:start] gap-[10px]' : 'grid-cols-[20px_1fr] items-center gap-[5px]',
+    bordered
+      && 'DocumentCategoryDisplay--bordered rounded-md border border-primary-dark bg-[color-mix(in_srgb,var(--oma-primary-dark)_10%,transparent)] px-5',
+    bordered && (detailed ? 'py-[15px]' : 'py-2.5'),
+    minimizable && 'phone:gap-0'
+  );
 
-  const iconClasses = classNames({
-    'DocumentCategoryDisplay-icon': true,
-    'DocumentCategoryDisplay-icon--detailed': detailed
-  });
+  const iconClasses = classNames('block', detailed ? 'max-h-[40px] max-w-[40px]' : 'max-h-[20px] max-w-[20px]');
 
-  const nameClasses = classNames({
-    'DocumentCategoryDisplay-name': true,
-    'DocumentCategoryDisplay-name--detailed': detailed,
-    'DocumentCategoryDisplay-name--minimizable': minimizable
-  });
+  const nameClasses = classNames(detailed && 'font-bold', minimizable && 'phone:hidden');
 
   const renderContent = () => {
     return (
       <Fragment>
-        <div className="DocumentCategoryDisplay-iconContainer">
+        <div className="grid min-h-[20px] items-center">
           {!!iconUrl && <img src={iconUrl} className={iconClasses} />}
         </div>
         <div>
           <div className={nameClasses}>{documentCategory.name}</div>
           {!!detailed && !!documentCategory.description && (
-            <Markdown className="DocumentCategoryDisplay-description">{documentCategory.description}</Markdown>
+            <Markdown className="mt-5">{documentCategory.description}</Markdown>
           )}
           {!!detailed && (
-            <div className="DocumentCategoryDisplay-documentCategoryPageLink">
+            <div className="mt-5 text-right text-(length:--oma-font-size-sm)">
               <a href={getDocumentCategoryUrl()}>
                 {t('navigateToDocumentCategoryPage', { documentCategoryName: documentCategory.name })}
               </a>
