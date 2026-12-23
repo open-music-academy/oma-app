@@ -91,7 +91,7 @@ test.describe('Protection, verification and review', () => {
     await userPage.goto(docUrl(doc));
     const editAction = await findDocumentAction(userPage, 'This document cannot be edited because it is protected');
     await expect(editAction).toBeDisabled();
-    // It also looks disabled (Phase 5a fixes; antd 5.21 drew it like an enabled one)
+    // It also looks disabled (FloatButton since the Phase 5a fixes, the document page's styles before)
     await expect(editAction).toHaveCSS('cursor', 'not-allowed');
     await userContext.close();
 

@@ -8,9 +8,10 @@ import { Tooltip } from './tooltip.tsx';
  * Floating buttons with the props of antd's FloatButton that the application uses (Phase 5, step 11): square icon
  * buttons stacked in a white group with a shadow, fixed at the bottom right unless the group's style places it
  * elsewhere, each with an optional tooltip and badge dot, in antd's sizes (40 px buttons with a 32 px hover area).
- * A disabled button has a gray icon, the "not allowed" cursor and no hover background (Phase 5a fixes; antd 5.21 drew it
- * like an enabled one), and its tooltip still says why. The parts are marked with data-slot (float-button-group,
- * float-button, float-button-body) for the application's styles.
+ * A disabled button has its icon in the secondary text color, the "not allowed" cursor and no hover background, and its
+ * tooltip still says why (Phase 5a fixes): the document page's styles did this for its buttons before, antd 5.21 drew
+ * a disabled button like an enabled one. The parts are marked with data-slot (float-button-group, float-button,
+ * float-button-body) for the application's styles.
  */
 
 type FloatButtonProps = {
@@ -37,7 +38,7 @@ function FloatButton({ icon, tooltip, badge, disabled = false, onClick, classNam
           data-slot-content
           className={cn(
             'm-auto w-[20.25px] text-center text-[20.25px] leading-none',
-            disabled ? 'text-border' : 'text-foreground'
+            disabled ? 'text-foreground-secondary' : 'text-foreground'
           )}
         >
           {icon}

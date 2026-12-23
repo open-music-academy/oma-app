@@ -25,14 +25,8 @@
   height: fit-content !important;
 }
 
-.DocumentPage-actionsPanelWrapper button:disabled {
-  cursor: not-allowed;
-}
-
-.DocumentPage-actionsPanelWrapper button:disabled:hover > * {
-  background-color: transparent !important;
-}
-
+/* A disabled action's icon, also the favorite toggle's (its own disabled color is lighter); FloatButton draws the
+   rest of the disabled look */
 .DocumentPage-actionsPanelWrapper button:disabled .anticon {
   color: var(--oma-text-secondary);
 }
