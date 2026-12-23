@@ -1,0 +1,79 @@
+import React from 'react';
+import { FloatButton } from '../../../float-button.tsx';
+import { FavoriteIcon, InputsIcon, PencilIcon, PublishDocumentIcon } from '../../../icons/icons.tsx';
+import { Playground, Sample, SampleSection, SampleState, SampleStates, boolean, number } from '../sample.tsx';
+
+// The group is fixed at the bottom right of the window; here it stays in its place in the page
+const IN_PLACE = { position: 'static' } as const;
+
+const BUTTONS = [
+  { key: 'favorite', icon: <FavoriteIcon />, tooltip: 'Add to favorites' },
+  { key: 'publish', icon: <PublishDocumentIcon />, tooltip: 'Publish' },
+  { key: 'inputs', icon: <InputsIcon />, tooltip: 'Inputs' },
+  { key: 'edit', icon: <PencilIcon />, tooltip: 'Edit' }
+];
+
+export default function FloatButtonSample() {
+  return (
+    <Sample
+      title="FloatButton"
+      source="src/components/float-button.tsx"
+      description="shown in place here; in the application the group is fixed at the bottom right"
+    >
+      <SampleSection title="States">
+        <SampleStates>
+          <SampleState label="Group with tooltips">
+            <FloatButton.Group style={IN_PLACE}>
+              {BUTTONS.slice(0, 3).map(button => (
+                <FloatButton key={button.key} icon={button.icon} tooltip={button.tooltip} />
+              ))}
+            </FloatButton.Group>
+          </SampleState>
+          <SampleState label="Single button">
+            <FloatButton.Group style={IN_PLACE}>
+              <FloatButton icon={<PencilIcon />} tooltip="Edit" />
+            </FloatButton.Group>
+          </SampleState>
+          <SampleState label="With a badge dot">
+            <FloatButton.Group style={IN_PLACE}>
+              <FloatButton icon={<InputsIcon />} tooltip="Unsaved inputs" badge={{ dot: true }} />
+            </FloatButton.Group>
+          </SampleState>
+          <SampleState label="Disabled">
+            <FloatButton.Group style={IN_PLACE}>
+              <FloatButton icon={<FavoriteIcon />} tooltip="Log in to add favorites" disabled />
+              <FloatButton icon={<PencilIcon />} tooltip="Edit" />
+            </FloatButton.Group>
+          </SampleState>
+        </SampleStates>
+      </SampleSection>
+      <SampleSection title="Playground">
+        <Playground
+          controls={{
+            count: number(3, { min: 1, max: 4 }),
+            tooltip: boolean(true),
+            badge: boolean(),
+            disabled: boolean()
+          }}
+        >
+          {({ count, tooltip, badge, disabled }) => (
+            <FloatButton.Group style={IN_PLACE}>
+              {BUTTONS.slice(0, count).map((button, index) => {
+                const isLast = index === count - 1;
+                return (
+                  <FloatButton
+                    key={button.key}
+                    icon={button.icon}
+                    tooltip={tooltip ? button.tooltip : undefined}
+                    badge={badge && isLast ? { dot: true } : undefined}
+                    disabled={disabled && isLast}
+                  />
+                );
+              })}
+            </FloatButton.Group>
+          )}
+        </Playground>
+      </SampleSection>
+    </Sample>
+  );
+}

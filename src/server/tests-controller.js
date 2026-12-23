@@ -95,14 +95,21 @@ class TestsController {
   }
   // biome-ignore-end lint/correctness/noUnreachable lint/suspicious/noConsole: carried over from an eslint-disable comment
 
+  // Development only (D-072): the page and its API are not served in production
   registerPages(router) {
-    router.get('/tests', needsPermission(permissions.MANAGE_SETUP), (req, res) => this.handleGetTestsPage(req, res));
+    if (process.env.NODE_ENV === 'development') {
+      router.get('/tests', needsPermission(permissions.MANAGE_SETUP), (req, res) => this.handleGetTestsPage(req, res));
+    }
   }
 
   registerApi(router) {
-    router.post('/api/v1/tests/create-document-requests/:year', needsPermission(permissions.MANAGE_SETUP), (req, res) =>
-      this.handlePostCreateDocumentRequests(req, res)
-    );
+    if (process.env.NODE_ENV === 'development') {
+      router.post(
+        '/api/v1/tests/create-document-requests/:year',
+        needsPermission(permissions.MANAGE_SETUP),
+        (req, res) => this.handlePostCreateDocumentRequests(req, res)
+      );
+    }
   }
 }
 

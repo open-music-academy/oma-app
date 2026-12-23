@@ -5,11 +5,13 @@ import { Tabs as TabsPrimitive } from 'radix-ui';
 
 // Adapted to antd's Tabs (D-060): the default variant "line" is antd's (tabs 32 px apart, 12 px high padding, a
 // line under the whole list, the active tab in the primary color with a 2 px bar); "segmented" is shadcn/ui's default.
+// `orientation` is also passed to Radix, so that the arrow keys follow it (Phase 5a).
 function Tabs({ className, orientation = 'horizontal', ...props }: React.ComponentProps<typeof TabsPrimitive.Root>) {
   return (
     <TabsPrimitive.Root
       data-slot="tabs"
       data-orientation={orientation}
+      orientation={orientation}
       className={cn('group/tabs flex gap-4 data-horizontal:flex-col', className)}
       {...props}
     />

@@ -68,3 +68,23 @@ test.describe('Statistics', () => {
     await context.close();
   });
 });
+
+// The tests page and its API exist in development only (D-072): the production build answers them like any unknown URL,
+// also for an admin (the API would fill the database with test data). Unknown URLs get the error page with status 200.
+test.describe('Development pages', () => {
+  test.use({ storageState: authStateOf('admin') });
+
+  const answer = async response => ({
+    status: response.status(),
+    isErrorPage: (await response.text()).includes('__pageName__="error"')
+  });
+
+  test('the tests page and its API are not served', async ({ page }) => {
+    const unknownPage = await answer(await page.request.get('/e2e-unknown-page'));
+    expect(unknownPage.isErrorPage).toBe(true);
+    expect(await answer(await page.request.get('/tests'))).toEqual(unknownPage);
+
+    const unknownApi = await answer(await page.request.post('/api/v1/e2e-unknown-api'));
+    expect(await answer(await page.request.post('/api/v1/tests/create-document-requests/2023'))).toEqual(unknownApi);
+  });
+});

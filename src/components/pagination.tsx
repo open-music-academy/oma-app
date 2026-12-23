@@ -1,12 +1,13 @@
 import { cn } from 'cn';
 import React from 'react';
-import type { ReactNode } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
 import { ChevronLeftIcon, ChevronRightIcon } from './icons/icons.tsx';
 
 /*
  * Page links with the props of antd's Pagination that the application uses (Phase 5, step 11), in antd's look and
  * with its choice of pages: all pages up to 7, otherwise the first and the last page, two pages on each side of the
- * current one and "•••" to jump 5 pages. Texts as antd's without a locale (English, I-025).
+ * current one and "•••" to jump 5 pages. Texts as antd's without a locale (English, I-025). As in antd, the page
+ * numbers and the jumps are tab stops chosen with Enter (B-017).
  */
 
 type PaginationProps = {
@@ -58,6 +59,10 @@ function getPages(current: number, pageCount: number): (number | 'jump-prev' | '
 const ITEM =
   'inline-block h-8 min-w-8 me-2 cursor-pointer rounded-lg text-center align-middle leading-[30px] select-none';
 
+// The page numbers and the jumps, which antd made focusable list items
+const FOCUSABLE_ITEM =
+  'outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-primary-border';
+
 function Pagination({
   current = 1,
   pageSize = 10,
@@ -75,6 +80,12 @@ function Pagination({
     const target = Math.min(Math.max(page, 1), pageCount);
     if (target !== current) {
       onChange?.(target, pageSize);
+    }
+  };
+
+  const handleItemKeyDown = (event: KeyboardEvent<HTMLLIElement>, page: number) => {
+    if (event.key === 'Enter') {
+      goTo(page);
     }
   };
 
@@ -103,14 +114,17 @@ function Pagination({
           <li
             key={page}
             title={String(page)}
+            tabIndex={0}
             className={cn(
               ITEM,
+              FOCUSABLE_ITEM,
               'border border-transparent bg-white transition-all',
               page === current
                 ? 'border-primary font-medium text-primary hover:border-primary-hover hover:text-primary-hover'
                 : 'hover:bg-black/6 active:bg-black/15'
             )}
             onClick={() => goTo(page)}
+            onKeyDown={event => handleItemKeyDown(event, page)}
           >
             <a className="block px-1.5 text-inherit no-underline">{page}</a>
           </li>
@@ -118,14 +132,18 @@ function Pagination({
           <li
             key={page}
             title={page === 'jump-prev' ? 'Previous 5 Pages' : 'Next 5 Pages'}
-            className={cn(ITEM, 'group/jump leading-8')}
+            tabIndex={0}
+            className={cn(ITEM, FOCUSABLE_ITEM, 'group/jump leading-8')}
             onClick={() => goTo(page === 'jump-prev' ? current - 5 : current + 5)}
+            onKeyDown={event => handleItemKeyDown(event, page === 'jump-prev' ? current - 5 : current + 5)}
           >
             <span className="relative block">
-              <span className="absolute inset-0 m-auto text-[13.5px] text-primary opacity-0 transition-all group-hover/jump:opacity-100">
+              <span className="absolute inset-0 m-auto text-[13.5px] text-primary opacity-0 transition-all group-hover/jump:opacity-100 group-focus-visible/jump:opacity-100">
                 {page === 'jump-prev' ? '«' : '»'}
               </span>
-              <span className="block tracking-[2px] text-disabled transition-all group-hover/jump:opacity-0">•••</span>
+              <span className="block tracking-[2px] text-disabled transition-all group-hover/jump:opacity-0 group-focus-visible/jump:opacity-0">
+                •••
+              </span>
             </span>
           </li>
         )

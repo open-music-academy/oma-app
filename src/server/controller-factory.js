@@ -15,7 +15,7 @@ import RevisionController from './revision-controller.js';
 import PdfJsApiController from './pdfjs-api-controller.js';
 import DashboardController from './dashboard-controller.js';
 import UserAgentController from './user-agent-controller.js';
-import UiSampleController from './ui-sample-controller.js';
+import TestsController from './tests-controller.js';
 import ComparisonController from './comparison-controller.js';
 import StatisticsController from './statistics-controller.js';
 import MediaTrashController from './media-trash-controller.js';
@@ -55,7 +55,7 @@ const pageAndApiControllers = [
   MediaTrashController,
   NotificationController,
   RecentContributionsController,
-  UiSampleController
+  TestsController
 ];
 
 const finalMiddlewareControllers = [ErrorController];
