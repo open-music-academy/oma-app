@@ -60,8 +60,8 @@ test.describe('Controls in section editors', () => {
     const { doc, section } = await openPluginEditor(page, 'audio-waveform');
     await formItem(section, /^Waveform color$/)
       .locator('.ColorPicker-currentColor')
-      .hover();
-    // While the popover opens, it moves away from the pointer and would close again
+      .click();
+    // The palette opens on click (Phase 5a fixes; on hover before); it is chosen once its opening animation is over
     const swatch = page.getByTitle('#1890ff').filter({ visible: true });
     await waitUntilSettled(swatch);
     await swatch.click();
