@@ -44,7 +44,7 @@ export default function TagSample() {
           </SampleState>
           <SampleState label="Closable">
             <Tag closable>Violin</Tag>
-            <Tag closable closeIcon={<IconX aria-label="remove" />}>
+            <Tag closable closeIcon={<IconX aria-label="Remove" />}>
               Cello
             </Tag>
           </SampleState>

@@ -102,7 +102,7 @@ test.describe('Creating and editing documents', () => {
     await expect(page.getByText('The section was copied to the clipboard.')).toBeVisible();
 
     await page.goto(docEditUrl(target));
-    await page.getByRole('button', { name: 'plus' }).last().click();
+    await page.getByRole('button', { name: 'Insert section' }).last().click();
     await page
       .getByRole('dialog', { name: 'Add section' })
       .getByRole('button', { name: 'Paste from clipboard' })

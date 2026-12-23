@@ -38,7 +38,7 @@ function FileEditorScreen({ file, onBackClick, onCancelClick, onApplyClick }) {
       </div>
       <div className="u-resource-selector-screen-footer">
         <Button variant="outline" onClick={handleBackClick}>
-          <IconArrowLeft aria-label="arrow-left" />
+          <IconArrowLeft />
           {t('common:back')}
         </Button>
         <div className="u-resource-selector-screen-footer-buttons">

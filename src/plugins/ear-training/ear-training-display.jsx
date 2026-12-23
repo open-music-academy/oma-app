@@ -210,7 +210,7 @@ function EarTrainingDisplay({ content }) {
               />
               {content.testsOrder === TESTS_ORDER.random && (
                 <Tooltip title={t('common:randomizedTests')}>
-                  <IconArrowsLeftRight aria-label="swap" className="EarTrainingDisplay-randomTestsIcon" />
+                  <IconArrowsLeftRight aria-label="Randomized order" className="EarTrainingDisplay-randomTestsIcon" />
                 </Tooltip>
               )}
             </div>

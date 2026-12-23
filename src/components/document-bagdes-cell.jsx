@@ -15,28 +15,28 @@ function DocumentBadgesCell({ publicContext }) {
     <div className="DocumentBadgesCell grid auto-cols-max grid-flow-col items-center gap-control">
       {!!publicContext.archived && (
         <Tooltip title={t('archivedDocumentBadge')}>
-          <span role="img" aria-label="inbox" className={largeBadgeClassName}>
+          <span role="img" aria-label="Archived" className={largeBadgeClassName}>
             <IconInbox />
           </span>
         </Tooltip>
       )}
       {!!publicContext.verified && (
         <Tooltip title={t('common:verifiedDocumentBadge')}>
-          <span role="img" aria-label="safety-certificate" className={largeBadgeClassName}>
+          <span role="img" aria-label="Verified" className={largeBadgeClassName}>
             <IconShieldCheck />
           </span>
         </Tooltip>
       )}
       {!!publicContext.protected && (
         <Tooltip title={t('protectedDocumentBadge')}>
-          <span role="img" aria-label="key" className={largeBadgeClassName}>
+          <span role="img" aria-label="Protected" className={largeBadgeClassName}>
             <IconKey />
           </span>
         </Tooltip>
       )}
       {!!publicContext.allowedEditors.length && (
         <Tooltip title={t('allowedEditorsBadge')}>
-          <span role="img" aria-label="team" className={largeBadgeClassName}>
+          <span role="img" aria-label="Allowed editors" className={largeBadgeClassName}>
             <IconUsersGroup />
           </span>
         </Tooltip>

@@ -167,7 +167,7 @@ function MultitrackMediaEditor({ content, onContentChanged }) {
         />
 
         <Button onClick={handleAddTrackButtonClick}>
-          <IconPlus aria-label="plus" />
+          <IconPlus />
           {t('common:addTrack')}
         </Button>
 

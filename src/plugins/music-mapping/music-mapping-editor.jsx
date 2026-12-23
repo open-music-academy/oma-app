@@ -460,7 +460,7 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
       )}
 
       <Button onClick={handleAddButtonClick}>
-        <IconPlus aria-label="plus" />
+        <IconPlus />
         {t('addElement')}
       </Button>
     </div>

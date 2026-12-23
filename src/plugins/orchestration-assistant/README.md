@@ -2,9 +2,9 @@
 
 Information about musical instruments, orchestration and instrumentation: timbre, playing techniques, notation, ensemble combinations and common repertoire, for music theory, arranging and composition.
 
-## Names that existing content depends on
+## Names
 
-Never change these: documents store the type name, and the CSS classes and translation namespace are used by existing content.
+Documents store the type name: never change it. The translation namespace is the type name. The CSS classes are internal (no content uses them: Markdown is rendered without HTML, embedded HTML runs in its own frame) and are being replaced by Tailwind classes (D-078).
 
 - Type name and translation namespace: `musikisum/educandu-plugin-orchestration-assistant`
 - CSS classes: `EP_Educandu_Orchestration_Assistant_*`

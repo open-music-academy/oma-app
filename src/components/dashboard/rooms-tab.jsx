@@ -91,15 +91,15 @@ function RoomsTab({ rooms = DEFAULT_ROOMS_TAB_ROOMS, roomInvitations = DEFAULT_R
                 <FilterInput className="mr-2.5 max-w-[300px]" value={filterText} onChange={handleFilterTextChange} />
                 <Tooltip title={includeHiddenRooms ? t('excludeHiddenRoomsTooltip') : t('includeHiddenRoomsTooltip')}>
                   <Switch
-                    checkedChildren={<IconEye aria-label="eye" />}
-                    unCheckedChildren={<IconEyeOff aria-label="eye-invisible" />}
+                    checkedChildren={<IconEye />}
+                    unCheckedChildren={<IconEyeOff />}
                     checked={includeHiddenRooms}
                     onChange={handleIncludeHiddenRoomsChange}
                   />
                 </Tooltip>
               </div>
               <Button onClick={handleCreateRoomClick}>
-                <IconPlus aria-label="plus" />
+                <IconPlus />
                 {t('common:createRoom')}
               </Button>
             </div>
@@ -115,7 +115,7 @@ function RoomsTab({ rooms = DEFAULT_ROOMS_TAB_ROOMS, roomInvitations = DEFAULT_R
               subtitle={t('ownedRoomsEmptyStateSubtitle')}
               button={{
                 text: t('common:createRoom'),
-                icon: <IconPlus aria-label="plus" />,
+                icon: <IconPlus />,
                 onClick: handleCreateRoomClick
               }}
             />

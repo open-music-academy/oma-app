@@ -107,11 +107,12 @@ function SectionsDisplay({
     return (
       <div className={classNames('flex justify-center p-5', { invisible: isDragged })}>
         <Button
+          aria-label="Insert section"
           className="flex! h-[21px]! w-[21px]! min-w-[unset]! items-center justify-center rounded-full text-(length:--oma-font-size-sm)! [transition:none]!"
           onClick={() => handleNewSectionClick(insertIndex)}
           size="icon"
         >
-          <IconPlus aria-label="plus" />
+          <IconPlus />
         </Button>
       </div>
     );
@@ -143,7 +144,7 @@ function SectionsDisplay({
           title={t('emptyStateTitle')}
           subtitle={t('emptyStateSubtitle')}
           button={{
-            icon: <IconPlus aria-label="plus" />,
+            icon: <IconPlus />,
             text: t('emptyStateButton'),
             onClick: () => handleNewSectionClick(0)
           }}

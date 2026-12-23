@@ -84,7 +84,7 @@ export default function RoomMembers({
     );
   };
 
-  const roomMembersIcon = roomIsCollaborative ? <IconUsersGroup aria-label="team" /> : <IconUser aria-label="user" />;
+  const roomMembersIcon = roomIsCollaborative ? <IconUsersGroup /> : <IconUser />;
   const inviteMemberButtonText = roomIsCollaborative ? t('inviteCollaboratorsButton') : t('inviteMembersButton');
   const emptyStateTitle = roomIsCollaborative ? t('collaboratorsEmptyStateTitle') : t('membersEmptyStateTitle');
 
@@ -99,7 +99,7 @@ export default function RoomMembers({
           subtitle={t('membersEmptyStateSubtitle')}
           button={{
             text: inviteMemberButtonText,
-            icon: <IconMail aria-label="mail" />,
+            icon: <IconMail />,
             onClick: handleCreateInvitationButtonClick
           }}
         />
@@ -107,7 +107,7 @@ export default function RoomMembers({
       {!showEmptyState && (
         <Fragment>
           <Button className="mb-5 ml-auto flex!" onClick={handleCreateInvitationButtonClick}>
-            <IconMail aria-label="mail" />
+            <IconMail />
             {inviteMemberButtonText}
           </Button>
           <div className="RoomMembers-members flex flex-row flex-wrap items-start phone:flex-col phone:items-center">

@@ -186,8 +186,13 @@ function StoragePlansTab() {
         loading={isLoading}
         loadingDelay={500}
       />
-      <Button className="mt-[30px] rounded-full" size="icon-lg" onClick={handleNewStoragePlanClick}>
-        <IconPlus aria-label="plus" />
+      <Button
+        aria-label="New storage plan"
+        className="mt-[30px] rounded-full"
+        size="icon-lg"
+        onClick={handleNewStoragePlanClick}
+      >
+        <IconPlus />
       </Button>
       <StoragePlanModal
         isLoading={isSaving}

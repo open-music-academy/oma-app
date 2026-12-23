@@ -90,8 +90,8 @@ function TrackMixerEditor({
                 className="TrackMixerEditor-volumePresetSelector w-full"
               />
               <Tooltip title={t('common:edit')}>
-                <Button onClick={handleVolumePresetsSettingsClick} size="icon">
-                  <IconSettings aria-label="setting" />
+                <Button aria-label="Volume presets" onClick={handleVolumePresetsSettingsClick} size="icon">
+                  <IconSettings />
                 </Button>
               </Tooltip>
             </div>

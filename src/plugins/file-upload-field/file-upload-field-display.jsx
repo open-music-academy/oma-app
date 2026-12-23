@@ -86,7 +86,7 @@ export default function FileUploadFieldDisplay({ context, content, input, canMod
                 <div {...getRootProps({ className: getDropzoneClasses(isDragActive) })}>
                   <input {...getInputProps()} hidden />
                   <EmptyState
-                    icon={<IconCloudUpload aria-label="cloud-upload" />}
+                    icon={<IconCloudUpload />}
                     title={
                       maxCount === 1
                         ? t('common:mediaUploadEmptyStateTitle')
@@ -116,7 +116,7 @@ export default function FileUploadFieldDisplay({ context, content, input, canMod
           {!!canModifyInput && !allowDragAndDrop && (
             <div className="FileUploadFieldDisplay-noDragAndDropControls mt-2">
               <Button variant="outline" disabled={!canAcceptFiles} onClick={handleUploadButtonClick}>
-                <IconCloudUpload aria-label="cloud-upload" />
+                <IconCloudUpload />
                 {t('addFile')}
               </Button>
               <div className="FileUploadFieldDisplay-uploadLimitInfo mt-[3px] text-(length:--oma-font-size-sm)">

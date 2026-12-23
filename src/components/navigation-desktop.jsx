@@ -93,7 +93,7 @@ function NavigationDesktop() {
       <Tooltip title={t('common:notificationsTooltip', { count: notificationsCount })}>
         <a href={routes.getDashboardUrl({ tab: 'notifications' })}>
           <Badge dot offset={[-2, 2]} count={notificationsCount}>
-            <IconBell aria-label="bell" />
+            <IconBell aria-label="Notifications" />
           </Badge>
         </a>
       </Tooltip>
@@ -121,7 +121,7 @@ function NavigationDesktop() {
         <div className="grid cursor-pointer grid-flow-col items-center gap-2.5">
           {selectedLanguageCode.toUpperCase()}
           <div className="pr-2.5 text-(length:--oma-font-size-sm) text-foreground-secondary">
-            {isLanguageMenuOpen ? <IconChevronUp aria-label="up" /> : <IconChevronDown aria-label="down" />}
+            {isLanguageMenuOpen ? <IconChevronUp /> : <IconChevronDown />}
           </div>
         </div>
       </Dropdown>
@@ -178,7 +178,7 @@ function NavigationDesktop() {
           />
           <div>{user.displayName}</div>
           <div className="pr-2.5 text-(length:--oma-font-size-sm) text-foreground-secondary">
-            {isMainMenuOpen ? <IconChevronUp aria-label="up" /> : <IconChevronDown aria-label="down" />}
+            {isMainMenuOpen ? <IconChevronUp /> : <IconChevronDown />}
           </div>
         </div>
       </Dropdown>
@@ -207,7 +207,7 @@ function NavigationDesktop() {
             isSearchBarActive ? 'hidden' : 'flex'
           )}
         >
-          <IconSearch aria-label="search" />
+          <IconSearch />
         </div>
       </div>
       <div className="grid grid-flow-col items-center gap-5">

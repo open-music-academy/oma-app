@@ -132,12 +132,13 @@ function MatchingCardsDisplay({ content }) {
       <div className={gridClasses}>{tiles.map(renderTile)}</div>
       <Tooltip title={t('common:reset')}>
         <Button
+          aria-label="Reset"
           variant="outline"
           onClick={handleResetClick}
           className="MatchingCardsDisplay-resetButton mx-auto mt-[15px] mb-0 block rounded-full"
           size="icon"
         >
-          <IconArrowBackUp aria-label="undo" />
+          <IconArrowBackUp />
         </Button>
       </Tooltip>
     </div>

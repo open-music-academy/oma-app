@@ -84,7 +84,7 @@ export default function MessageBoard({ roomId, initialMessages, canManageMessage
                 {!!msg.emailNotification && (
                   <div className="flex justify-end text-(length:--oma-font-size-sm) text-foreground-secondary hovered:cursor-help">
                     <Tooltip title={t('emailNotificationIconTooltip')}>
-                      <IconMail aria-label="mail" />
+                      <IconMail aria-label="Email notification" />
                     </Tooltip>
                   </div>
                 )}
@@ -120,7 +120,7 @@ export default function MessageBoard({ roomId, initialMessages, canManageMessage
             </Info>
           </Checkbox>
           <Button disabled={!newMessageText.trim().length || isPostingNewMessage} onClick={handlePostNewMessageClick}>
-            {isPostingNewMessage ? <IconLoader2 spin aria-label="loading" /> : null}
+            {isPostingNewMessage ? <IconLoader2 spin /> : null}
             {t('postMessageButtonText')}
           </Button>
         </div>

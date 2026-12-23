@@ -299,7 +299,7 @@ function SimpleSelect({
         <button
           type="button"
           tabIndex={-1}
-          aria-label="close-circle"
+          aria-label="Clear"
           className="absolute end-[11px] top-1/2 flex -translate-y-1/2 cursor-pointer items-center bg-background text-placeholder opacity-0 group-hover/select:opacity-100 hover:text-black/45"
           onClick={handleClear}
         >
@@ -601,7 +601,7 @@ function ComboboxSelect({
                     <button
                       type="button"
                       tabIndex={-1}
-                      aria-label="close"
+                      aria-label="Remove"
                       className="flex cursor-pointer items-center text-xs text-black/45 hover:text-black/85"
                       onMouseDown={event => event.stopPropagation()}
                       onClick={() => commit(selectedValues.filter(v => v !== selectedValue))}
@@ -651,7 +651,7 @@ function ComboboxSelect({
               <button
                 type="button"
                 tabIndex={-1}
-                aria-label="close-circle"
+                aria-label="Clear"
                 className="absolute end-[11px] top-1/2 flex -translate-y-1/2 cursor-pointer items-center bg-background text-placeholder opacity-0 group-hover/select:opacity-100 hover:text-black/45"
                 onMouseDown={event => event.stopPropagation()}
                 onClick={handleClear}

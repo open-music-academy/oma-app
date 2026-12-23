@@ -7,7 +7,7 @@ import { clickMenuItem } from '../../support/menu.js';
 
 async function fillLoginForm(page, { email, password }) {
   await page.getByLabel('Email address').fill(email);
-  await page.getByLabel('Password').fill(password);
+  await page.getByRole('textbox', { name: 'Password' }).fill(password);
   await page.getByRole('button', { name: 'Log in', exact: true }).click();
 }
 
@@ -57,7 +57,7 @@ test.describe('Registration', () => {
 
     await page.goto('/register');
     await page.getByLabel('Email address').fill(email);
-    await page.getByLabel('Password').fill(password);
+    await page.getByRole('textbox', { name: 'Password' }).fill(password);
     await page.getByLabel('Display name').fill(displayName);
     await page.getByRole('checkbox').check();
     await page.getByRole('button', { name: 'Create account' }).click();
@@ -84,7 +84,7 @@ test.describe('Registration', () => {
 
       await page.goto('/register');
       await page.getByLabel('Email address').fill(email);
-      await page.getByLabel('Password').fill(`e2e-register-${suffix}`);
+      await page.getByRole('textbox', { name: 'Password' }).fill(`e2e-register-${suffix}`);
       await page.getByLabel('Display name').fill(`E2E New ${suffix}`);
       await page.getByRole('checkbox').check();
       await page.getByRole('button', { name: 'Create account' }).click();
@@ -101,7 +101,7 @@ test.describe('Registration', () => {
 
     await page.goto('/register');
     await page.getByLabel('Email address').fill(user.email);
-    await page.getByLabel('Password').fill('e2e-some-password');
+    await page.getByRole('textbox', { name: 'Password' }).fill('e2e-some-password');
     await page.getByLabel('Display name').fill('E2E Duplicate');
     await page.getByRole('checkbox').check();
     await page.getByRole('button', { name: 'Create account' }).click();

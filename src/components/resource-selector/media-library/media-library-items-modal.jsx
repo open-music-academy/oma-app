@@ -215,7 +215,7 @@ function MediaLibaryItemsModal({
             {t('common:cancel')}
           </Button>
           <Button onClick={handleUpdateSaveClick} disabled={isUpdating}>
-            {isUpdating ? <IconLoader2 spin aria-label="loading" /> : null}
+            {isUpdating ? <IconLoader2 spin /> : null}
             {t('common:save')}
           </Button>
         </div>

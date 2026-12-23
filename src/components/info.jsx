@@ -11,7 +11,7 @@ function Info({ children = null, iconAfterContent = false, tooltip = null, class
       {!!tooltip && (
         <Tooltip title={tooltip}>
           <IconInfoCircle
-            aria-label="info-circle"
+            aria-label="Info"
             className={classNames(
               'text-secondary-dark! cursor-help!',
               iconAfterContent
@@ -23,7 +23,7 @@ function Info({ children = null, iconAfterContent = false, tooltip = null, class
       )}
       {!tooltip && (
         <IconInfoCircle
-          aria-label="info-circle"
+          aria-label="Info"
           className="absolute inset-y-0 left-[calc(-1*(var(--oma-font-size)+5px))] my-auto text-secondary-dark!"
         />
       )}

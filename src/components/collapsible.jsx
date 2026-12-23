@@ -93,7 +93,6 @@ export default function Collapsible({
             {renderIcon({ standalone: false })}
             {title}
             <IconChevronRight
-              aria-label="right"
               className={classNames(
                 'mr-0 ml-auto inline-block text-(length:--oma-font-size-sm) [transition:all_0.3s_ease]',
                 isExpanded && '[transform:rotate(90deg)]'

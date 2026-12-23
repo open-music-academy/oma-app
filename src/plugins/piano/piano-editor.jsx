@@ -638,7 +638,7 @@ export default function PianoEditor({ content, onContentChanged }) {
         {!!tests[index].isCustomNoteSequence && renderCustomNoteSequencePanels(index)}
         {!!tests[index].isCustomNoteSequence && (
           <Button onClick={() => handleAddCustomNoteSequenceButtonClick(index)}>
-            <IconPlus aria-label="plus" />
+            <IconPlus />
             {t('addCustomNoteSequence')}
           </Button>
         )}
@@ -698,7 +698,7 @@ export default function PianoEditor({ content, onContentChanged }) {
       </Form>
 
       <Button onClick={handleAddTestButtonClick}>
-        <IconPlus aria-label="plus" />
+        <IconPlus />
         {t('earTraining:addTest')}
       </Button>
     </div>

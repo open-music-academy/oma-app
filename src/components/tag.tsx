@@ -53,7 +53,7 @@ function Tag({ children, closable = false, closeIcon, onClose, onClick, classNam
           className="ms-[3px] cursor-pointer text-[11.5px] text-black/45 transition-all hover:text-foreground"
           onClick={handleCloseClick}
         >
-          {closeIcon ?? <IconX aria-label="close" />}
+          {closeIcon ?? <IconX aria-label="Close" />}
         </span>
       )}
     </span>

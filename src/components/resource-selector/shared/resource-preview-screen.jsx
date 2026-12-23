@@ -48,7 +48,7 @@ function ResourcePreviewScreen({
 
       <div className="u-resource-selector-screen-footer">
         <Button variant="outline" onClick={onBackClick}>
-          <IconArrowLeft aria-label="arrow-left" />
+          <IconArrowLeft />
           {t('common:back')}
         </Button>
         <div className="u-resource-selector-screen-footer-buttons">

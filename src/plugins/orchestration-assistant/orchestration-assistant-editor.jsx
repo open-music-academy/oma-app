@@ -277,20 +277,20 @@ export default function OrchestrationAssistantEditor({ content, onContentChanged
           <Info tooltip={t('selectionInfo')} />
         </div>
         <Button onClick={() => setOpen(true)}>
-          <IconList aria-label="unordered-list" />
+          <IconList />
           {t('addButton')}
         </Button>
         <Button onClick={handleSetTuttiClick}>
-          <IconPlus aria-label="plus" />
+          <IconPlus />
           {t('tuttiButton')}
         </Button>
         <Button onClick={handleSetTactetClick}>
-          <IconMinus aria-label="minus" />
+          <IconMinus />
           {t('tacetButton')}
         </Button>
         <EditSetSelect modalSelections={modalSelections} handleInstrumentSetSelect={handleInstrumentSetSelect} />
         <Button onClick={handleNewCustomInstrumentClick}>
-          <IconPlus aria-label="plus" />
+          <IconPlus />
           {t('newInstrumentButton')}
         </Button>
       </div>

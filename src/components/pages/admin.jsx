@@ -87,7 +87,7 @@ function Admin() {
     },
     {
       key: TABS.technicalMaintenance,
-      icon: <IconTool aria-label="tool" />,
+      icon: <IconTool />,
       label: t('technicalMaintenanceTabTitle'),
       children: (
         <div className="Tabs-tabPane">

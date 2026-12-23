@@ -7,7 +7,8 @@ import { IconEyeOff, IconEye } from './icons/icons.tsx';
 import { minUserPasswordLength } from '../domain/validation-constants.js';
 import { noop } from '../utils/noop.ts';
 
-const renderIcon = isVisible => (isVisible ? <IconEye aria-label="eye" /> : <IconEyeOff aria-label="eye-invisible" />);
+const renderIcon = isVisible =>
+  isVisible ? <IconEye aria-label="Hide password" /> : <IconEyeOff aria-label="Show password" />;
 
 // The password field of a form made with `useAppForm`: required, and unless `skipLengthValidation` is set, a valid
 // new password (length and pattern). `validateOn` is the event that validates it (TanStack's validator key).

@@ -79,7 +79,7 @@ function MediaPlayerControls({
       label: (
         <div className="grid auto-cols-max grid-flow-col items-center gap-control">
           <div className="w-3 text-(length:--oma-font-size-sm) leading-[12px]">
-            {rate === playbackRate && <IconCheck aria-label="check" />}
+            {rate === playbackRate && <IconCheck />}
           </div>
           {rate === DEFAULT_MEDIA_PLAYBACK_RATE ? t('normal') : formatNumber(rate)}
         </div>

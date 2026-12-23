@@ -76,7 +76,7 @@ function DocumentVersionHistory({
     if (isSelectedDocumentRevision) {
       return (
         <div className="HistoryPanel-itemDot HistoryPanel-itemDot--icon">
-          <IconEye aria-label="eye" />
+          <IconEye aria-label="Selected" />
         </div>
       );
     }
@@ -101,37 +101,44 @@ function DocumentVersionHistory({
     return (
       <div className="HistoryPanel-itemActions">
         <Tooltip title={t('common:permalinkButtonTooltip')}>
-          <Button variant="outline" onClick={() => handlePermalinkButtonClick(documentRevision)} size="icon">
-            <IconLink aria-label="link" />
+          <Button
+            aria-label="Copy permalink"
+            variant="outline"
+            onClick={() => handlePermalinkButtonClick(documentRevision)}
+            size="icon"
+          >
+            <IconLink />
           </Button>
         </Tooltip>
         {!!canRestore && (
           <Tooltip title={t('restoreButtonToltip')}>
             <Button
+              aria-label="Restore"
               variant="outline"
               disabled={documentRevision.isLatestVersion}
               onClick={() => handleRestoreButtonClick(documentRevision)}
               size="icon"
             >
-              <IconArrowBackUp aria-label="undo" />
+              <IconArrowBackUp />
             </Button>
           </Tooltip>
         )}
         {!documentRevision.isLatestVersion && (
           <Tooltip title={t('compareToLatestTooltip')}>
             <Button
+              aria-label="Compare with latest version"
               variant="outline"
               disabled={documentRevision.isLatestVersion}
               onClick={() => handleCompareToLatestButtonClick(documentRevision)}
               size="icon"
             >
-              <IconArrowsLeftRight aria-label="swap" />
+              <IconArrowsLeftRight />
             </Button>
           </Tooltip>
         )}
         <Tooltip title={t('viewButtonTooltip')}>
-          <Button variant="outline" onClick={() => onViewClick(documentRevision._id)} size="icon">
-            <IconEye aria-label="eye" />
+          <Button aria-label="View" variant="outline" onClick={() => onViewClick(documentRevision._id)} size="icon">
+            <IconEye />
           </Button>
         </Tooltip>
       </div>

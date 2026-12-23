@@ -34,7 +34,7 @@ function ResourceUrl({ url }) {
       <Tooltip title={t('common:copyUrlToClipboard')}>
         <a onClick={handleCopyUrlToClipboardClick}>
           <div className="text-(length:--oma-font-size) text-[#494949]">
-            <IconLink aria-label="link" />
+            <IconLink aria-label="Copy URL" />
           </div>
         </a>
       </Tooltip>

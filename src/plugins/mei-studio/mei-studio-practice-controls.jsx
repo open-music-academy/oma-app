@@ -38,7 +38,7 @@ function MeiStudioPracticeControls({
   return (
     <div className="EP_Musikisum_MeiStudio_PracticeControls mt-content">
       <Button variant="ghost" size="sm" onClick={() => setIsOpen(previousValue => !previousValue)}>
-        <IconSettings aria-label="setting" />
+        <IconSettings />
         {t('practiceControls')}
       </Button>
       {!!isOpen && (

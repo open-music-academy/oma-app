@@ -52,8 +52,8 @@ function UserCard({
   const renderEmailAction = () => {
     return (
       <Tooltip title={t('sendEmailTo', { email: userEmail })} key="email">
-        <a href={`mailto:${encodeURIComponent(userEmail)}`}>
-          <IconMail aria-label="mail" />
+        <a aria-label="Send email" href={`mailto:${encodeURIComponent(userEmail)}`}>
+          <IconMail />
         </a>
       </Tooltip>
     );
@@ -63,7 +63,7 @@ function UserCard({
     return (
       <Tooltip title={info} key="info">
         <div className="cursor-help">
-          <IconInfoCircle aria-label="info-circle" />
+          <IconInfoCircle aria-label="Info" />
         </div>
       </Tooltip>
     );

@@ -42,133 +42,107 @@ export const menuGroupInfos = {
 export const menuItemInfos = {
   [DESIGNER_CELL_ACTION.convertAllToHeaderCells]: {
     translationKey: 'cellAction_convertAllToHeaderCells',
-    icon: IconBucketDroplet,
-    iconLabel: 'bg-colors'
+    icon: IconBucketDroplet
   },
   [DESIGNER_CELL_ACTION.convertAllToBodyCells]: {
     translationKey: 'cellAction_convertAllToBodyCells',
-    icon: IconBucketDroplet,
-    iconLabel: 'bg-colors'
+    icon: IconBucketDroplet
   },
   [DESIGNER_CELL_ACTION.convertToHeaderRow]: {
     translationKey: 'cellAction_convertToHeaderRow',
-    icon: IconBucketDroplet,
-    iconLabel: 'bg-colors'
+    icon: IconBucketDroplet
   },
   [DESIGNER_CELL_ACTION.convertToBodyRow]: {
     translationKey: 'cellAction_convertToBodyRow',
-    icon: IconBucketDroplet,
-    iconLabel: 'bg-colors'
+    icon: IconBucketDroplet
   },
   [DESIGNER_CELL_ACTION.convertToHeaderColumn]: {
     translationKey: 'cellAction_convertToHeaderColumn',
-    icon: IconBucketDroplet,
-    iconLabel: 'bg-colors'
+    icon: IconBucketDroplet
   },
   [DESIGNER_CELL_ACTION.convertToBodyColumn]: {
     translationKey: 'cellAction_convertToBodyColumn',
-    icon: IconBucketDroplet,
-    iconLabel: 'bg-colors'
+    icon: IconBucketDroplet
   },
   [DESIGNER_CELL_ACTION.convertToHeaderCell]: {
     translationKey: 'cellAction_convertToHeaderCell',
-    icon: IconBucketDroplet,
-    iconLabel: 'bg-colors'
+    icon: IconBucketDroplet
   },
   [DESIGNER_CELL_ACTION.convertToBodyCell]: {
     translationKey: 'cellAction_convertToBodyCell',
-    icon: IconBucketDroplet,
-    iconLabel: 'bg-colors'
+    icon: IconBucketDroplet
   },
   [DESIGNER_CELL_ACTION.insertRowBefore]: {
     translationKey: 'cellAction_insertRowBefore',
-    icon: IconRowInsertTop,
-    iconLabel: 'insert-row-above'
+    icon: IconRowInsertTop
   },
   [DESIGNER_CELL_ACTION.insertRowAfter]: {
     translationKey: 'cellAction_insertRowAfter',
-    icon: IconRowInsertBottom,
-    iconLabel: 'insert-row-below'
+    icon: IconRowInsertBottom
   },
   [DESIGNER_CELL_ACTION.deleteRow]: {
     translationKey: 'cellAction_deleteRow',
-    icon: IconRowRemove,
-    iconLabel: 'delete-row'
+    icon: IconRowRemove
   },
   [DESIGNER_CELL_ACTION.insertColumnBefore]: {
     translationKey: 'cellAction_insertColumnBefore',
-    icon: IconColumnInsertLeft,
-    iconLabel: 'insert-row-left'
+    icon: IconColumnInsertLeft
   },
   [DESIGNER_CELL_ACTION.insertColumnAfter]: {
     translationKey: 'cellAction_insertColumnAfter',
-    icon: IconColumnInsertRight,
-    iconLabel: 'insert-row-right'
+    icon: IconColumnInsertRight
   },
   [DESIGNER_CELL_ACTION.deleteColumn]: {
     translationKey: 'cellAction_deleteColumn',
-    icon: IconColumnRemove,
-    iconLabel: 'delete-column'
+    icon: IconColumnRemove
   },
   [DESIGNER_CELL_ACTION.connectToRowBefore]: {
     translationKey: 'cellAction_connectToRowBefore',
-    icon: IconArrowsJoin2,
-    iconLabel: 'merge-cells'
+    icon: IconArrowsJoin2
   },
   [DESIGNER_CELL_ACTION.connectToRowAfter]: {
     translationKey: 'cellAction_connectToRowAfter',
-    icon: IconArrowsJoin2,
-    iconLabel: 'merge-cells'
+    icon: IconArrowsJoin2
   },
   [DESIGNER_CELL_ACTION.connectToColumnBefore]: {
     translationKey: 'cellAction_connectToColumnBefore',
-    icon: IconArrowsJoin2,
-    iconLabel: 'merge-cells'
+    icon: IconArrowsJoin2
   },
   [DESIGNER_CELL_ACTION.connectToColumnAfter]: {
     translationKey: 'cellAction_connectToColumnAfter',
-    icon: IconArrowsJoin2,
-    iconLabel: 'merge-cells'
+    icon: IconArrowsJoin2
   },
   [DESIGNER_CELL_ACTION.disconnectAllCells]: {
     translationKey: 'cellAction_disconnectAllCells',
-    icon: IconArrowsSplit2,
-    iconLabel: 'split-cells'
+    icon: IconArrowsSplit2
   },
   [DESIGNER_CELL_ACTION.disconnectCell]: {
     translationKey: 'cellAction_disconnectCell',
-    icon: IconArrowsSplit2,
-    iconLabel: 'split-cells'
+    icon: IconArrowsSplit2
   },
   [DESIGNER_CELL_ACTION.setVerticalAlignmentToTop]: {
     translationKey: 'cellAction_setVerticalAlignmentToTop',
-    icon: IconLayoutAlignTop,
-    iconLabel: 'vertical-align-top'
+    icon: IconLayoutAlignTop
   },
   [DESIGNER_CELL_ACTION.setVerticalAlignmentToMiddle]: {
     translationKey: 'cellAction_setVerticalAlignmentToMiddle',
-    icon: IconLayoutAlignMiddle,
-    iconLabel: 'vertical-align-middle'
+    icon: IconLayoutAlignMiddle
   },
   [DESIGNER_CELL_ACTION.setVerticalAlignmentToBottom]: {
     translationKey: 'cellAction_setVerticalAlignmentToBottom',
-    icon: IconLayoutAlignBottom,
-    iconLabel: 'vertical-align-bottom'
+    icon: IconLayoutAlignBottom
   },
   [DESIGNER_CELL_ACTION.setHorizontalAlignmentToLeft]: {
     translationKey: 'cellAction_setHorizontalAlignmentToLeft',
-    icon: IconAlignLeft,
-    iconLabel: 'align-left'
+    icon: IconAlignLeft
   },
   [DESIGNER_CELL_ACTION.setHorizontalAlignmentToCenter]: {
     translationKey: 'cellAction_setHorizontalAlignmentToCenter',
-    icon: IconAlignCenter,
-    iconLabel: 'align-center'
+    icon: IconAlignCenter
   },
   [DESIGNER_CELL_ACTION.setHorizontalAlignmentToRight]: {
     translationKey: 'cellAction_setHorizontalAlignmentToRight',
-    icon: IconAlignRight,
-    iconLabel: 'align-right'
+    icon: IconAlignRight
   }
 };
 
@@ -203,12 +177,12 @@ function TableDesignerMenu({
 
   const createMenuActionGroupItem = ({ groupName, children, disabled = false }) => {
     const menuGroupInfo = menuGroupInfos[groupName];
-    const { icon: IconComponent, iconLabel } = menuGroupInfo;
+    const { icon: IconComponent } = menuGroupInfo;
 
     return {
       key: groupName,
       label: t(menuGroupInfo.translationKey),
-      icon: IconComponent ? <IconComponent aria-label={iconLabel} /> : null,
+      icon: IconComponent ? <IconComponent /> : null,
       children,
       disabled
     };
@@ -216,11 +190,11 @@ function TableDesignerMenu({
 
   const createMenuActionItem = ({ action, disabled = false }) => {
     const menuItemInfo = menuItemInfos[action];
-    const { icon: IconComponent, iconLabel } = menuItemInfo;
+    const { icon: IconComponent } = menuItemInfo;
     return {
       key: action,
       label: t(menuItemInfo.translationKey),
-      icon: <IconComponent aria-label={iconLabel} />,
+      icon: <IconComponent />,
       disabled
     };
   };

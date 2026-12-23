@@ -74,9 +74,7 @@ function RoomCard({
   const renderUserAction = (isCollaborative, tooltip) => {
     return (
       <Tooltip title={tooltip}>
-        <div className="cursor-help">
-          {isCollaborative ? <IconUsersGroup aria-label="team" /> : <IconUser aria-label="user" />}
-        </div>
+        <div className="cursor-help">{isCollaborative ? <IconUsersGroup /> : <IconUser />}</div>
       </Tooltip>
     );
   };
@@ -85,7 +83,7 @@ function RoomCard({
     return (
       <Tooltip title={tooltip}>
         <div className="cursor-help">
-          <IconInfoCircle aria-label="info-circle" />
+          <IconInfoCircle aria-label="Info" />
         </div>
       </Tooltip>
     );
@@ -158,7 +156,7 @@ function RoomCard({
     actions.push(
       <Tooltip title={t('acceptRoomInvitation')}>
         <div onClick={handleAcceptInvitationClick}>
-          <IconMail aria-label="mail" />
+          <IconMail aria-label="Accept invitation" />
         </div>
       </Tooltip>
     );
@@ -168,7 +166,7 @@ function RoomCard({
     actions.push(
       <Tooltip title={isHiddenRoom ? t('showRoomTooltip') : t('hideRoomTooltip')}>
         <div onClick={handleHiddenRoomToggle}>
-          {isHiddenRoom ? <IconEyeOff aria-label="eye-invisible" /> : <IconEye aria-label="eye" />}
+          {isHiddenRoom ? <IconEyeOff aria-label="Show room" /> : <IconEye aria-label="Hide room" />}
         </div>
       </Tooltip>
     );

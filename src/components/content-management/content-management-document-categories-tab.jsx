@@ -270,7 +270,7 @@ function ContentManagementDocumentCategoriesTab() {
           title={t('emptyStateTitle')}
           subtitle={t('emptyStateSubtitle')}
           button={{
-            icon: <IconPlus aria-label="plus" />,
+            icon: <IconPlus />,
             text: t('emptyStateButton'),
             onClick: handleCreateDocumentCategoryClick
           }}
@@ -289,7 +289,7 @@ function ContentManagementDocumentCategoriesTab() {
             />
             <div />
             <Button onClick={handleCreateDocumentCategoryClick}>
-              <IconPlus aria-label="plus" />
+              <IconPlus />
               {t('common:create')}
             </Button>
           </div>

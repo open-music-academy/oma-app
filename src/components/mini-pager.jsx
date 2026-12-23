@@ -15,35 +15,44 @@ const itemClassName = 'inline-block p-(--oma-control-spacing)';
 function MiniPager({ currentPage = 1, totalPages = 0, onNavigate = noop }) {
   return (
     <div className="MiniPager text-center">
-      <Button variant="link" className={itemClassName} disabled={currentPage <= 1} onClick={() => onNavigate(1)}>
-        <IconPlayerTrackPrevFilled aria-label="backward" />
+      <Button
+        aria-label="First page"
+        variant="link"
+        className={itemClassName}
+        disabled={currentPage <= 1}
+        onClick={() => onNavigate(1)}
+      >
+        <IconPlayerTrackPrevFilled />
       </Button>
       <Button
+        aria-label="Previous page"
         variant="link"
         className={itemClassName}
         disabled={currentPage <= 1}
         onClick={() => onNavigate(currentPage - 1)}
       >
-        <IconCaretLeftFilled aria-label="caret-left" />
+        <IconCaretLeftFilled />
       </Button>
       <span className={itemClassName}>
         {currentPage}&nbsp;/&nbsp;{totalPages}
       </span>
       <Button
+        aria-label="Next page"
         variant="link"
         className={itemClassName}
         disabled={currentPage >= totalPages}
         onClick={() => onNavigate(currentPage + 1)}
       >
-        <IconCaretRightFilled aria-label="caret-right" />
+        <IconCaretRightFilled />
       </Button>
       <Button
+        aria-label="Last page"
         variant="link"
         className={itemClassName}
         disabled={currentPage >= totalPages}
         onClick={() => onNavigate(totalPages)}
       >
-        <IconPlayerTrackNextFilled aria-label="forward" />
+        <IconPlayerTrackNextFilled />
       </Button>
     </div>
   );

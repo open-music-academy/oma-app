@@ -89,13 +89,13 @@ function RoomMediaFilesViewer({
         <div className="mt-control w-auto max-w-[500px]">
           <RadioGroup value={filesViewerDisplay} onChange={handleFilesViewerDisplayChange}>
             <Tooltip title={t('filesView_list')}>
-              <RadioButton value={FILES_VIEWER_DISPLAY.list}>
-                <IconList aria-label="unordered-list" />
+              <RadioButton aria-label="List" value={FILES_VIEWER_DISPLAY.list}>
+                <IconList />
               </RadioButton>
             </Tooltip>
             <Tooltip title={t('filesView_grid')}>
-              <RadioButton value={FILES_VIEWER_DISPLAY.grid}>
-                <IconTable aria-label="table" />
+              <RadioButton aria-label="Grid" value={FILES_VIEWER_DISPLAY.grid}>
+                <IconTable />
               </RadioButton>
             </Tooltip>
           </RadioGroup>
@@ -115,7 +115,7 @@ function RoomMediaFilesViewer({
             {!isLoading && !!showEmptyState && (
               <div className="flex h-full flex-col items-center justify-center">
                 <EmptyState
-                  icon={filterText ? <FilterIcon /> : <IconCloudUpload aria-label="cloud-upload" />}
+                  icon={filterText ? <FilterIcon /> : <IconCloudUpload />}
                   title={filterText ? t('common:filterResultEmptyStateTitle') : t('emptyStateTitle')}
                   subtitle={filterText ? t('common:searchOrFilterResultEmptyStateSubtitle') : t('emptyStateSubtitle')}
                 />

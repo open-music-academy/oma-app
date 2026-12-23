@@ -243,7 +243,7 @@ function Inspector({ content = DEFAULT_INSPECTOR_CONTENT, updateContent = null }
       <div className="inspectorItemContainer">
         <div className="inspectorUnit">
           <Button className="inspectorElement elementWidth" onClick={handleAddModelButtonClick}>
-            <IconPlus aria-label="plus" />
+            <IconPlus />
             {t('addModel')}
           </Button>
         </div>

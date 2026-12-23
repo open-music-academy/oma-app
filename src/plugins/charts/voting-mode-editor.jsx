@@ -130,7 +130,7 @@ export default function VotingModeEditor({ content = null, context = null, onCon
       <FormItem label={t('dataFile')} columns="editor">
         <div className="inline-flex flex-col gap-2" style={{ width: '100%' }}>
           <FileButton accept=".xlsx,.xls,.ods,.csv,.txt" onFiles={files => handleFileUpload(files[0])}>
-            <IconUpload aria-label="upload" />
+            <IconUpload />
             {t('chooseFile')}
           </FileButton>
           {!!uploadResult
@@ -210,7 +210,7 @@ export default function VotingModeEditor({ content = null, context = null, onCon
             disabled={context.isPreview || isFetchingCount}
             onClick={handleFetchSubmissionCount}
           >
-            {isFetchingCount ? <IconLoader2 spin aria-label="loading" /> : null}
+            {isFetchingCount ? <IconLoader2 spin /> : null}
             {t('votingRefreshCount')}
           </Button>
           {submissionCount !== null && <span>{t('votingSubmissionCount', { count: submissionCount })}</span>}
@@ -218,7 +218,7 @@ export default function VotingModeEditor({ content = null, context = null, onCon
       </FormItem>
       <FormItem columns="editor">
         <Button variant="destructive-solid" disabled={context.isPreview || isLocking} onClick={handleLockVoting}>
-          {isLocking ? <IconLoader2 spin aria-label="loading" /> : null}
+          {isLocking ? <IconLoader2 spin /> : null}
           {t('votingLockButton')}
         </Button>
       </FormItem>

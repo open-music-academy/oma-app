@@ -31,7 +31,7 @@ export const getCommonNavigationMenuItems = ({ t, user, notificationsCount, help
       label: t('common:notifications'),
       icon: (
         <div>
-          <IconBell aria-label="bell" />
+          <IconBell />
         </div>
       ),
       badge: (

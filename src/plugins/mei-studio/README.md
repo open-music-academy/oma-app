@@ -2,9 +2,9 @@
 
 Imports MEI (Music Encoding Initiative) files and displays the notation (rendered with verovio, which needs a patch, see decision D-025), with playback and practice controls.
 
-## Names that existing content depends on
+## Names
 
-Never change these: documents store the type name, and the CSS classes and translation namespace are used by existing content.
+Documents store the type name: never change it. The translation namespace is the type name. The CSS classes are internal (no content uses them: Markdown is rendered without HTML, embedded HTML runs in its own frame) and are being replaced by Tailwind classes (D-078).
 
 - Type name and translation namespace: `musikisum/educandu-plugin-mei-studio`
 - CSS classes: `EP_Musikisum_MeiStudio_*`

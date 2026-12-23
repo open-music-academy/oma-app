@@ -1180,7 +1180,7 @@ function Document({ initialState }) {
   const renderEditFocusHeader = () => (
     <FocusHeader title={t('editDocument')} onClose={handleEditClose}>
       <div className="flex items-center phone-portrait:hidden">
-        <div>{isDirty ? <IconCloudUpload aria-label="cloud-upload" /> : <IconCloud aria-label="cloud" />}</div>
+        <div>{isDirty ? <IconCloudUpload /> : <IconCloud />}</div>
         <div className="mr-control-wide ml-control text-(length:--oma-font-size-sm) italic not-desktop:hidden">
           {isDirty ? t('statusIconTooltipDirty') : t('statusIconTooltipSaved')}
         </div>
@@ -1191,7 +1191,7 @@ function Document({ initialState }) {
       </Button>
       <ButtonGroup>
         <Button disabled={!isDirty || isSaving} className="DocumentPage-focusHeaderButton" onClick={handleEditSave}>
-          {isSaving ? <IconLoader2 spin aria-label="loading" /> : <SaveIcon />}
+          {isSaving ? <IconLoader2 spin /> : <SaveIcon />}
           <span>{t('saveChanges')}</span>
         </Button>
         <Tooltip title={t('extendedSaveChanges')}>
@@ -1208,7 +1208,7 @@ function Document({ initialState }) {
   const renderHistoryFocusHeader = () => (
     <FocusHeader title={t('history')} onClose={handleHistoryClose}>
       <div className="ml-auto grid grid-flow-col items-center gap-2.5">
-        <IconEye aria-label="eye" />
+        <IconEye />
         {focusHeaderHistoryInfo}
       </div>
     </FocusHeader>
@@ -1218,7 +1218,7 @@ function Document({ initialState }) {
     <FocusHeader title={t('inputs')} onClose={handleInputsClose}>
       {!!selectedDocumentInput && (
         <div className="ml-auto grid grid-flow-col items-center gap-2.5">
-          <IconEye aria-label="eye" />
+          <IconEye />
           {focusHeaderInputInfo ? (
             <span>
               <Trans
@@ -1408,11 +1408,7 @@ function Document({ initialState }) {
         >
           <div className="grid h-[inherit] grid-cols-[auto_1fr]">
             <div className="DocumentPage-sidePanelContentToggle" onClick={handleSidePanelToggleClick}>
-              {isSidePanelMinimized ? (
-                <IconArrowLeft aria-label="arrow-left" />
-              ) : (
-                <IconArrowRight aria-label="arrow-right" />
-              )}
+              {isSidePanelMinimized ? <IconArrowLeft /> : <IconArrowRight />}
             </div>
             <div className="overflow-auto rounded-md border-l border-l-border bg-white [box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border)]">
               {view === VIEW.history && (
@@ -1451,7 +1447,7 @@ function Document({ initialState }) {
               style={{ ...verifiedBadgePositionInPx }}
             >
               <Tooltip title={t('common:verifiedDocumentBadge')} placement="left">
-                <IconShieldCheck aria-label="safety-certificate" />
+                <IconShieldCheck aria-label="Verified" />
               </Tooltip>
             </div>
           )}

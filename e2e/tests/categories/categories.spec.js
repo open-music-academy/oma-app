@@ -52,7 +52,7 @@ test.describe('Document categories', () => {
     const name = `E2E Cat ${uniqueSuffix()}`;
 
     await page.goto(CATEGORIES_TAB_URL);
-    await page.getByRole('button', { name: 'plus Create' }).click();
+    await page.getByRole('button', { name: 'Create', exact: true }).click();
     const dialog = page.getByRole('dialog', { name: 'New document category' });
     await dialog.getByRole('textbox', { name: 'Name' }).fill(name);
     await dialog.getByRole('textbox', { name: 'Description' }).fill('Category **created** in the UI.');
@@ -127,7 +127,7 @@ test.describe('Document categories', () => {
   test('category names must be unique', async ({ page }) => {
     test.fail();
     await page.goto(CATEGORIES_TAB_URL);
-    await page.getByRole('button', { name: 'plus Create' }).click();
+    await page.getByRole('button', { name: 'Create', exact: true }).click();
     const dialog = page.getByRole('dialog', { name: 'New document category' });
     await dialog.getByRole('textbox', { name: 'Name' }).fill(categories.theory.name);
     await dialog.getByRole('button', { name: 'Create' }).click();

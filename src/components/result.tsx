@@ -26,10 +26,10 @@ type ResultProps = {
 };
 
 const STATUS_ICONS = {
-  success: <IconCircleCheckFilled aria-label="check-circle" />,
-  error: <IconCircleXFilled aria-label="close-circle" />,
-  info: <IconInfoCircleFilled aria-label="exclamation-circle" />,
-  warning: <IconAlertCircleFilled aria-label="warning" />
+  success: <IconCircleCheckFilled aria-label="Success" />,
+  error: <IconCircleXFilled aria-label="Error" />,
+  info: <IconInfoCircleFilled aria-label="Info" />,
+  warning: <IconAlertCircleFilled aria-label="Warning" />
 };
 
 const STATUS_COLORS = {

@@ -34,8 +34,8 @@ function EditableInput({ line = null, footnotes = false, onSave = null }) {
         onBlur={handleSave}
       />
       <Tooltip title={t('saveButtonText')}>
-        <Button onClick={handleSave} size="icon">
-          <IconCheck aria-label="check" />
+        <Button aria-label="Save" onClick={handleSave} size="icon">
+          <IconCheck />
         </Button>
       </Tooltip>
     </React.Fragment>
@@ -47,8 +47,8 @@ function EditableInput({ line = null, footnotes = false, onSave = null }) {
         )}
       </div>
       <Tooltip title={t('inputButtonText')}>
-        <Button variant="link" onClick={() => setEditing(true)} size="icon">
-          <IconPencil aria-label="edit" />
+        <Button aria-label="Edit" variant="link" onClick={() => setEditing(true)} size="icon">
+          <IconPencil />
         </Button>
       </Tooltip>
     </React.Fragment>

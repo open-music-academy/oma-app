@@ -240,7 +240,7 @@ function RoomMediaUploadScreen({
         >
           {!!canGoBack && (
             <Button variant="outline" onClick={onBackClick} disabled={currentStage === STAGE.uploading}>
-              <IconArrowLeft aria-label="arrow-left" />
+              <IconArrowLeft />
               {t('common:back')}
             </Button>
           )}
@@ -255,7 +255,7 @@ function RoomMediaUploadScreen({
                 onClick={handleStartUploadClick}
                 disabled={uploadItems.every(item => !!item.errorMessage) || currentStage === STAGE.uploading}
               >
-                {currentStage === STAGE.uploading ? <IconLoader2 spin aria-label="loading" /> : null}
+                {currentStage === STAGE.uploading ? <IconLoader2 spin /> : null}
                 {t('startUpload')}
               </Button>
             )}

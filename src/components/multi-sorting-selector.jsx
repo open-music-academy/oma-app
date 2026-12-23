@@ -40,7 +40,7 @@ function MultiSortingSelector({ sortings, defaultSorting, options, size = 'middl
       ))}
       <div className="MultiSortingSelector-sorterButtons [&_button]:text-(length:--oma-font-size-xs)! grid grid-flow-col gap-2.5 px-[15px] py-[5px] [justify-content:start]">
         <Button variant="outline" size="sm" onClick={handleAddSorterClick}>
-          <IconPlus aria-label="plus" />
+          <IconPlus />
           {t('addSorterButton')}
         </Button>
         <Button variant="outline" size="sm" onClick={handleResetClick}>

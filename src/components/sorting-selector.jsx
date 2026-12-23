@@ -49,7 +49,7 @@ function SortingSelector({ sorting, options, size = 'middle', onChange }) {
       {sorting.direction === 'asc' && (
         <Tooltip placement="top" title={t('changeSortingDirectionDescending')}>
           <IconArrowUp
-            aria-label="arrow-up"
+            aria-label="Sort descending"
             className="SortingSelector-direction px-2.5 py-0"
             onClick={handleUpArrowClick}
           />
@@ -58,7 +58,7 @@ function SortingSelector({ sorting, options, size = 'middle', onChange }) {
       {sorting.direction === 'desc' && (
         <Tooltip placement="top" title={t('changeSortingDirectionAscending')}>
           <IconArrowDown
-            aria-label="arrow-down"
+            aria-label="Sort ascending"
             className="SortingSelector-direction px-2.5 py-0"
             onClick={handleDownArrowClick}
           />

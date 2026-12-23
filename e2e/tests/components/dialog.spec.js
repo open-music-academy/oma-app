@@ -19,7 +19,7 @@ test.use({ storageState: authStateOf('editor') });
 test.describe('Dialog', () => {
   test('takes the focus, closes with Escape and with Cancel, and gives the focus back', async ({ page }) => {
     await page.goto(CATEGORIES_TAB_URL);
-    const createButton = page.getByRole('button', { name: 'plus Create' });
+    const createButton = page.getByRole('button', { name: 'Create', exact: true });
     const dialog = page.getByRole('dialog', { name: 'New document category' });
 
     await createButton.click();

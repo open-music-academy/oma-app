@@ -8,8 +8,8 @@ import { IconChevronRight } from './icons/icons.tsx';
  * shadcn/ui's Accordion as adapted to antd's (D-060). Not Radix's Accordion: Radix unmounts a closed panel's content,
  * antd renders it at the first opening and keeps it (a form, a player or an editor inside keeps its state). As in
  * antd, the header is an element with the role "button" (its extra part holds buttons), opened by a click or Enter,
- * and the arrow is an image named "collapsed" or "expanded"; with `collapsible: 'icon'` or `'header'` only the arrow or
- * the header text toggles the panel. In accordion mode one panel is open at a time, and the panels are tabs.
+ * and the arrow is decorative; with `collapsible: 'icon'` or `'header'` only the arrow or the header text toggles the
+ * panel (the arrow then takes the header text as its name). In accordion mode one panel is open at a time, and the panels are tabs.
  * The parts are marked with data-slot (collapse, collapse-item, collapse-header, collapse-expand-icon,
  * collapse-header-text, collapse-extra, collapse-content, collapse-content-box) for the application's styles.
  */
@@ -218,6 +218,7 @@ function Collapse({
         const itemCollapsible = item.collapsible ?? collapsible;
         const isDisabled = itemCollapsible === 'disabled';
         const contentId = `${baseId}-${key}`;
+        const labelId = `${contentId}-label`;
         const isLast = index === panels.length - 1;
 
         const toggleProps = {
@@ -239,7 +240,6 @@ function Collapse({
           expandIcon({ isActive })
         ) : (
           <IconChevronRight
-            aria-label={isActive ? 'expanded' : 'collapsed'}
             className={cn('text-[13.5px] transition-transform duration-300', isActive && 'rotate-90')}
           />
         );
@@ -272,11 +272,13 @@ function Collapse({
                     isPartToggle && 'cursor-pointer'
                   )}
                   {...(isPartToggle ? toggleProps : {})}
+                  {...(itemCollapsible === 'icon' ? { 'aria-labelledby': labelId } : {})}
                 >
                   {icon}
                 </div>
               )}
               <span
+                id={labelId}
                 data-slot="collapse-header-text"
                 data-slot-content
                 className={cn('me-auto', itemCollapsible === 'header' ? 'flex-none cursor-pointer' : 'flex-auto')}

@@ -231,7 +231,7 @@ test.describe('Private room content', () => {
     await signIn(page, owner);
 
     await page.goto(docEditUrl(doc));
-    await page.getByRole('button', { name: 'plus' }).first().click();
+    await page.getByRole('button', { name: 'Insert section' }).first().click();
     const addSectionDialog = page.getByRole('dialog', { name: 'Add section' });
     await addSectionDialog.getByText('Image', { exact: true }).click();
     await addSectionDialog.getByRole('button', { name: 'OK' }).click();

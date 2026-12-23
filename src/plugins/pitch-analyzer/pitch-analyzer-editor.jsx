@@ -195,7 +195,7 @@ export default function PitchAnalyzerEditor({ content, onContentChanged }) {
         <FormItem label={t('chordMapLabel')} columns="editor">
           <div className="inline-flex gap-2 flex-wrap items-center">
             <Button variant="outline" onClick={handleChordMapUploadClick}>
-              <IconUpload aria-label="upload" />
+              <IconUpload />
               {t('chordMapUploadLabel')}
             </Button>
             {!!chordMap && (

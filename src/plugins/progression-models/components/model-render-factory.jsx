@@ -115,11 +115,21 @@ export default function ModelRenderFactory({ index = 0, content = null, updateCo
                 </Text>
                 <Tooltip title={showTooltipText('transposition')}>
                   <div className="buttons">
-                    <Button variant="outline" className="button" onClick={() => onArrowButtonClick('up', index)}>
-                      <IconArrowUp aria-label="arrow-up" />
+                    <Button
+                      aria-label="Move up"
+                      variant="outline"
+                      className="button"
+                      onClick={() => onArrowButtonClick('up', index)}
+                    >
+                      <IconArrowUp />
                     </Button>
-                    <Button variant="outline" className="button" onClick={() => onArrowButtonClick('down', index)}>
-                      <IconArrowDown aria-label="arrow-down" />
+                    <Button
+                      aria-label="Move down"
+                      variant="outline"
+                      className="button"
+                      onClick={() => onArrowButtonClick('down', index)}
+                    >
+                      <IconArrowDown />
                     </Button>
                   </div>
                 </Tooltip>

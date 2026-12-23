@@ -57,7 +57,7 @@ function HomepageTrustLogosSettings({ settings = DEFAULT_HOMEPAGE_TRUST_LOGOS_SE
         <FormItem columns="full" label={t('institutionUrl')}>
           <DebouncedInput
             value={rowItem.institutionUrl}
-            addonBefore={<IconWorld aria-label="global" />}
+            addonBefore={<IconWorld />}
             onChange={event => handleInstitutionUrlChange(rowItem.key, event)}
           />
         </FormItem>
@@ -82,8 +82,8 @@ function HomepageTrustLogosSettings({ settings = DEFAULT_HOMEPAGE_TRUST_LOGOS_SE
   );
 
   const renderActionsTitle = () => (
-    <Button size="icon-sm" onClick={() => handleAddClick()}>
-      <IconPlus aria-label="plus" />
+    <Button aria-label="Add" size="icon-sm" onClick={() => handleAddClick()}>
+      <IconPlus />
     </Button>
   );
 

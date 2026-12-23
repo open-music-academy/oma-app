@@ -41,7 +41,7 @@ function UrlInput({
       case SOURCE_TYPE.none:
         return null;
       case SOURCE_TYPE.youtube:
-        return <IconBrandYoutube aria-label="youtube" />;
+        return <IconBrandYoutube aria-label="YouTube" />;
       case SOURCE_TYPE.wikimedia:
         return <WikimediaIcon />;
       case SOURCE_TYPE.mediaLibrary:
@@ -49,9 +49,9 @@ function UrlInput({
       case SOURCE_TYPE.roomMedia:
         return <PrivateIcon />;
       case SOURCE_TYPE.external:
-        return unsecureUrl ? <IconAlertTriangle aria-label="warning" /> : <IconWorld aria-label="global" />;
+        return unsecureUrl ? <IconAlertTriangle aria-label="Warning" /> : <IconWorld aria-label="External link" />;
       default:
-        return <IconAlertTriangle aria-label="warning" />;
+        return <IconAlertTriangle aria-label="Warning" />;
     }
   }, [sourceType, unsecureUrl]);
 

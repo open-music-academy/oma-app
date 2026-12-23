@@ -27,7 +27,7 @@ function SelectDialog({
       {t('dialogReturn')}
     </Button>,
     <Button key="submit" onClick={onOk} disabled={loading}>
-      {loading ? <IconLoader2 spin aria-label="loading" /> : null}
+      {loading ? <IconLoader2 spin /> : null}
       {t('dialogSubmit')}
     </Button>
   ];

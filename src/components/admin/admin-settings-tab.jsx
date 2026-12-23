@@ -465,7 +465,7 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Button onClick={handleSaveButtonClick} className="mt-[30px]" disabled={isLoading || !isDirty || isSaving}>
-          {isSaving ? <IconLoader2 spin aria-label="loading" /> : null}
+          {isSaving ? <IconLoader2 spin /> : null}
           {t('common:save')}
         </Button>
       </Spin>

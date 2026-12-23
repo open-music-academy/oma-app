@@ -94,7 +94,7 @@ function QuickTesterDisplay({ content }) {
                   {content.testsOrder === TESTS_ORDER.random && (
                     <Tooltip title={t('common:randomizedTests')}>
                       <IconArrowsLeftRight
-                        aria-label="swap"
+                        aria-label="Randomized order"
                         className="QuickTesterDisplay-randomTestsIcon ml-[5px] text-(length:--oma-font-size-xs)"
                       />
                     </Tooltip>

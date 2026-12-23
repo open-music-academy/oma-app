@@ -203,6 +203,7 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
       />
       <Tooltip title={t('markCorrectAnswer')}>
         <Button
+          aria-label="Correct answer"
           variant="link"
           className={classNames('InteractiveMediaEditor-answerCheckmark', {
             'is-active': chapters[selectedChapterIndex].correctAnswerIndex === index
@@ -211,7 +212,7 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
           onClick={() => handleChapterAnswerMarkClick(index)}
           size="icon"
         >
-          <IconCheck aria-label="check" />
+          <IconCheck />
         </Button>
       </Tooltip>
       <DeleteButton onClick={() => handleChapterAnswerDeleteClick(index)} />
@@ -322,12 +323,13 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
                 {(chapters?.[selectedChapterIndex].answers || []).map(renderAnswer)}
                 <Tooltip title={t('addAnswer')}>
                   <Button
+                    aria-label="Add answer"
                     size="icon-sm"
                     disabled={!selectedChapterFraction}
                     onClick={handleNewChapterAnswerClick}
                     className="rounded-full"
                   >
-                    <IconPlus aria-label="plus" />
+                    <IconPlus />
                   </Button>
                 </Tooltip>
               </FormItem>
