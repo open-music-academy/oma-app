@@ -266,7 +266,7 @@ function Dashboard({ initialState }) {
     }),
     createTabItem({
       tabKey: DASHBOARD_TAB_KEY.notifications,
-      icon: <IconBell aria-label="bell" />,
+      icon: <IconBell />,
       customLabel: (
         <Tooltip title={notificationsCount ? t('common:notificationsTooltip', { count: notificationsCount }) : null}>
           <Badge dot offset={[5, 0]} count={notificationsCount}>

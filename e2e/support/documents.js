@@ -111,5 +111,5 @@ export async function saveDocumentChanges(page) {
 }
 
 export async function leaveEditMode(page) {
-  await editModeHeader(page).getByRole('button', { name: 'close' }).click();
+  await editModeHeader(page).getByRole('button', { name: 'Close' }).click();
 }

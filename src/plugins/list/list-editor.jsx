@@ -380,7 +380,7 @@ export default function ListEditor({ content, onContentChanged }) {
             updateContent({ csvData: newCsvData });
           }}
         >
-          <IconPlus aria-label="plus" />
+          <IconPlus />
           {t('property')}
         </Button>
       </FormItem>
@@ -515,11 +515,11 @@ export default function ListEditor({ content, onContentChanged }) {
       <Divider plain>{csvData.length > 1 ? t('editItem') : t('noItemsYet')}</Divider>
 
       <FormItem columns="editor">
-        <Button onClick={handleAddItem} size="icon">
-          <IconPlus aria-label="plus" />
+        <Button aria-label="Add item" onClick={handleAddItem} size="icon">
+          <IconPlus />
         </Button>
-        <Button style={{ marginLeft: '0.5rem' }} onClick={handleDeleteItem} size="icon">
-          <IconTrash aria-label="delete" />
+        <Button aria-label="Delete item" style={{ marginLeft: '0.5rem' }} onClick={handleDeleteItem} size="icon">
+          <IconTrash />
         </Button>
       </FormItem>
 
@@ -650,7 +650,7 @@ export default function ListEditor({ content, onContentChanged }) {
             updateContent({ csvData: newCsvData });
           }}
         >
-          <IconPlus aria-label="plus" />
+          <IconPlus />
           Audio
         </Button>
       ) : null}
@@ -669,7 +669,7 @@ export default function ListEditor({ content, onContentChanged }) {
       >
         <input {...csvDropzone.getInputProps()} />
         <p className="mb-4 text-5xl leading-none text-primary">
-          <IconCloudUpload aria-label="cloud-upload" />
+          <IconCloudUpload />
         </p>
         <p className="mb-1 text-base">{t('uploadCsvFile')}</p>
         <div style={{ display: 'flex', justifyContent: 'center' }}>
@@ -726,7 +726,7 @@ export default function ListEditor({ content, onContentChanged }) {
         {csvData.length < 2 && csvData[0].length === 0 && renderDragger()}
         <FormItem label={t('csvExport')} columns="editor">
           <Button variant="outline" onClick={downloadCSV}>
-            <IconDownload aria-label="download" />
+            <IconDownload />
             Download CSV
           </Button>
         </FormItem>
@@ -760,7 +760,7 @@ export default function ListEditor({ content, onContentChanged }) {
                 updateContent({ csvData: [[t('newProperty'), t('newProperty')]] });
               }}
             >
-              <IconPlus aria-label="plus" />
+              <IconPlus />
               {t('createNewList')}
             </Button>
           </FormItem>

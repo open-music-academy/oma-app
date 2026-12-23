@@ -39,19 +39,19 @@ const createDefaultSteps = () => [
   {
     key: STEP.enterData,
     status: STEP_STATE.wait,
-    icon: <IconUser aria-label="user" />,
+    icon: <IconUser />,
     translationKey: 'step_enterData'
   },
   {
     key: STEP.enterCode,
     status: STEP_STATE.wait,
-    icon: <IconClipboardText aria-label="solution" />,
+    icon: <IconClipboardText />,
     translationKey: 'step_enterCode'
   },
   {
     key: STEP.completed,
     status: STEP_STATE.wait,
-    icon: <IconMoodSmile aria-label="smile" />,
+    icon: <IconMoodSmile />,
     translationKey: 'step_completed'
   }
 ];
@@ -229,8 +229,7 @@ function UserStepsForm({
     </span>
   );
 
-  const renderStepIcon = step =>
-    isLoading && currentStepKey === step.key ? <IconLoader2 spin aria-label="loading" /> : step.icon;
+  const renderStepIcon = step => (isLoading && currentStepKey === step.key ? <IconLoader2 spin /> : step.icon);
 
   const renderSteps = () => {
     const stepItems = steps.map(step => ({

@@ -219,7 +219,7 @@ export default function RoomDocuments({
         className="RoomDocuments-createDocumentButton mb-[20px] ml-auto flex!"
         onClick={() => handleNewDocumentClick()}
       >
-        <IconPlus aria-label="plus" />
+        <IconPlus />
         {t('common:createDocument')}
       </Button>
     );
@@ -380,7 +380,7 @@ export default function RoomDocuments({
               subtitle={t('emptyStateSubtitle')}
               button={{
                 text: t('common:createDocument'),
-                icon: <IconPlus aria-label="plus" />,
+                icon: <IconPlus />,
                 onClick: () => handleNewDocumentClick()
               }}
             />

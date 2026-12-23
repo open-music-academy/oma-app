@@ -95,7 +95,7 @@ function WikimediaSearchScreen({
           <div className="m-content grid items-center overflow-auto">
             {!!showEmptyState && (
               <EmptyState
-                icon={<IconSearch aria-label="search" />}
+                icon={<IconSearch />}
                 title={t('emptyStateTitle')}
                 subtitle={t('common:mediaLibraryEmptyStateSubtitle')}
               />

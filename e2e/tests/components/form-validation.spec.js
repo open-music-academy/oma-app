@@ -8,7 +8,7 @@ test.describe('Form validation', () => {
     await page.goto('/login');
     const form = page.getByRole('main');
     const email = form.getByRole('textbox', { name: 'Email address' });
-    const password = form.getByLabel('Password');
+    const password = form.getByRole('textbox', { name: 'Password' });
 
     // The login form validates when it is submitted.
     const submit = form.getByRole('button', { name: 'Log in', exact: true });

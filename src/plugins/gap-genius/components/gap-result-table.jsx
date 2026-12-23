@@ -40,8 +40,8 @@ function GapResultTable({ tester = null, results = null }) {
               <Switch
                 checked={hideResult}
                 onChange={() => setHideResult(!hideResult)}
-                checkedChildren={<IconEye aria-label="eye" />}
-                unCheckedChildren={<IconEyeOff aria-label="eye-invisible" />}
+                checkedChildren={<IconEye />}
+                unCheckedChildren={<IconEyeOff />}
               />
             </div>
           </th>

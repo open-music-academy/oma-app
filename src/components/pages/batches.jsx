@@ -250,13 +250,13 @@ function Batches({ initialState }) {
       case STATUS.warning:
         return (
           <span>
-            <IconAlertTriangle aria-label="warning" /> {taskItem.localizedStatus}
+            <IconAlertTriangle /> {taskItem.localizedStatus}
           </span>
         );
       case STATUS.error:
         return (
           <span>
-            <IconAlertCircle aria-label="exclamation-circle" /> {taskItem.localizedStatus}
+            <IconAlertCircle /> {taskItem.localizedStatus}
           </span>
         );
       default:

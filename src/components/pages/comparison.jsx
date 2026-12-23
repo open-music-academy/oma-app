@@ -272,7 +272,7 @@ function Comparison({ initialState }) {
       {
         key: 'textDisplay',
         tooltip: t('tooltipTextDisplay'),
-        icon: <IconAlignLeft aria-label="align-left" />,
+        icon: <IconAlignLeft />,
         isVisible: displayMode === DISPLAY_MODE.preview,
         handleAction: () => handleSectionDisplayModeChange(sectionComparison.key, DISPLAY_MODE.text)
       },

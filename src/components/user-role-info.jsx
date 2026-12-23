@@ -30,7 +30,7 @@ function UserRoleInfo() {
       {contextHolder}
       <Tooltip title={t('common:openHelp')}>
         <IconHelpCircle
-          aria-label="question-circle"
+          aria-label="Help"
           className="cursor-pointer! text-secondary-dark!"
           onClick={handleInfoIconClick}
         />

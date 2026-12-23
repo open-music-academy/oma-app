@@ -120,7 +120,7 @@ function WikimediaFilesViewer({
       {!!showSearchResultEmptyState && (
         <div className="m-auto flex h-full items-center [justify-content:stretch]">
           <EmptyState
-            icon={<IconSearch aria-label="search" />}
+            icon={<IconSearch />}
             title={t('common:searchResultEmptyStateTitle', { text: searchTerm })}
             subtitle={t('common:searchOrFilterResultEmptyStateSubtitle')}
           />

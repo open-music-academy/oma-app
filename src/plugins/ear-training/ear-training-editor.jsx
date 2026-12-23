@@ -384,7 +384,7 @@ function EarTrainingEditor({ content, onContentChanged }) {
       </Form>
 
       <Button onClick={handleAddButtonClick}>
-        <IconPlus aria-label="plus" />
+        <IconPlus />
         {t('addTest')}
       </Button>
     </div>

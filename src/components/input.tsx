@@ -207,7 +207,7 @@ function InputBase({
         <button
           type="button"
           tabIndex={-1}
-          aria-label="close-circle"
+          aria-label="Clear"
           className={cn(
             'flex shrink-0 cursor-pointer items-center text-placeholder hover:text-black/45',
             (length === 0 || props.disabled || props.readOnly) && 'invisible'
@@ -362,7 +362,7 @@ export type PasswordProps = Omit<InputProps, 'type' | 'suffix'> & {
 };
 
 function defaultIconRender(visible: boolean) {
-  return visible ? <IconEye aria-label="eye" /> : <IconEyeOff aria-label="eye-invisible" />;
+  return visible ? <IconEye aria-label="Hide password" /> : <IconEyeOff aria-label="Show password" />;
 }
 
 function Password({ iconRender = defaultIconRender, ...props }: PasswordProps) {

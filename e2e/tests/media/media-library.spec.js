@@ -37,7 +37,7 @@ async function confirmWithYes(page) {
 // After an upload, a summary of the created entries is shown.
 async function confirmCreatedEntries(page) {
   const summary = page.getByRole('dialog', { name: 'Created media center entries' });
-  await expect(summary.getByRole('img', { name: 'check' }).first()).toBeVisible();
+  await expect(summary.getByRole('img', { name: 'Uploaded' }).first()).toBeVisible();
   await summary.getByRole('button', { name: 'OK' }).click();
   await expect(summary).toBeHidden();
 }
@@ -244,7 +244,7 @@ test.describe('Media in the document editor', () => {
     const editor = await apiClientFor(users.editor);
     const doc = await createPublicDocument(editor);
     await page.goto(docEditUrl(doc));
-    await page.getByRole('button', { name: 'plus' }).first().click();
+    await page.getByRole('button', { name: 'Insert section' }).first().click();
     const addSectionDialog = page.getByRole('dialog', { name: 'Add section' });
     await addSectionDialog.getByText('Image', { exact: true }).click();
     await addSectionDialog.getByRole('button', { name: 'OK' }).click();

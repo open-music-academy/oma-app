@@ -200,15 +200,21 @@ function DocumentCommentsPanel({
     if (topic === editedTopic) {
       return (
         <div className="grid auto-cols-max grid-flow-col items-center gap-control">
-          <Button variant="outline" disabled={isRenamingTopic} onClick={handleCancelEditedTopicClick} size="icon">
-            <IconX aria-label="close" />
+          <Button
+            aria-label="Cancel"
+            variant="outline"
+            disabled={isRenamingTopic}
+            onClick={handleCancelEditedTopicClick}
+            size="icon"
+          >
+            <IconX />
           </Button>
           <Button
             onClick={handleSaveEditedTopicClick}
             disabled={editedTopicNewText.trim().length === 0 || isRenamingTopic}
             size="icon"
           >
-            {isRenamingTopic ? <IconLoader2 spin aria-label="loading" /> : <IconDeviceFloppy aria-label="save" />}
+            {isRenamingTopic ? <IconLoader2 spin /> : <IconDeviceFloppy />}
           </Button>
         </div>
       );
@@ -251,7 +257,7 @@ function DocumentCommentsPanel({
             onClick={handlePostCommentClick}
             disabled={isPostingDisabled || showAsLoading}
           >
-            {showAsLoading ? <IconLoader2 spin aria-label="loading" /> : null}
+            {showAsLoading ? <IconLoader2 spin /> : null}
             {t('common:postCommentButtonText')}
           </Button>
         </div>

@@ -189,7 +189,7 @@ function AudioWaveformGeneratorDialog({ isOpen = false, onSelect = noop, onCance
               <input {...getInputProps()} hidden />
               <EmptyState
                 compact
-                icon={<IconSearch aria-label="search" />}
+                icon={<IconSearch />}
                 title={t('searchAudioFileEmptyStateTitle')}
                 subtitle={t('searchAudioFileEmptyStateSubtitle')}
                 button={{
@@ -203,7 +203,7 @@ function AudioWaveformGeneratorDialog({ isOpen = false, onSelect = noop, onCance
               </div>
               <EmptyState
                 compact
-                icon={<IconCloudUpload aria-label="cloud-upload" />}
+                icon={<IconCloudUpload />}
                 title={t('uploadAudioFileEmptyStateTitle')}
                 subtitle={t('common:mediaUploadEmptyStateSubtitle')}
                 button={{

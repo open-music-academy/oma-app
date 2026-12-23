@@ -61,7 +61,7 @@ function PluginSelectorDialog({ isOpen = false, onSelect = noop, onCancel = noop
   const collapseItems = pluginItemGroups.map(group => {
     const gridSelectorItems = group.plugins.map(plugin => ({
       key: plugin.name,
-      icon: plugin.info.getIcon?.(t) || <IconQuestionMark aria-label="question" />,
+      icon: plugin.info.getIcon?.(t) || <IconQuestionMark />,
       label: plugin.info.getDisplayName(t)
     }));
 

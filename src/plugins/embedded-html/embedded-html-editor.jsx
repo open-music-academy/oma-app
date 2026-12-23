@@ -125,23 +125,21 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
         <FormItem label={t('uploads')} columns="editor">
           <div className="EP_Musikisum_EmbeddedHtml_Editor-uploadRow flex flex-wrap items-center gap-3">
             <FileButton accept=".html,.htm" onFiles={files => handleHtmlUpload(files[0])}>
-              <IconUpload aria-label="upload" />
+              <IconUpload />
               HTML
             </FileButton>
             <FileButton accept=".css" onFiles={files => handleCssUpload(files[0])}>
-              <IconUpload aria-label="upload" />
+              <IconUpload />
               CSS
             </FileButton>
             <FileButton accept=".js" onFiles={files => handleJsUpload(files[0])}>
-              <IconUpload aria-label="upload" />
+              <IconUpload />
               JS
             </FileButton>
-            {hasContent ? (
-              <IconCircleCheck aria-label="check-circle" className="EP_Musikisum_EmbeddedHtml_Editor-check" />
-            ) : null}
+            {hasContent ? <IconCircleCheck className="EP_Musikisum_EmbeddedHtml_Editor-check" /> : null}
             {hasContent ? (
               <Button variant="outline" size="icon-sm" onClick={handleClear} title={t('clearContent')}>
-                <IconCircleX aria-label="close-circle" />
+                <IconCircleX />
               </Button>
             ) : null}
             <Select
@@ -206,7 +204,7 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
                 key: 'source',
                 label: (
                   <span>
-                    <IconCode aria-label="code" /> {t('sourceCode')}
+                    <IconCode /> {t('sourceCode')}
                   </span>
                 ),
                 children: (

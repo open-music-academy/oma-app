@@ -46,7 +46,7 @@ function HomepageDocumentsSettings({ documentIds = DEFAULT_HOMEPAGE_DOCUMENTS_SE
         ))}
         <div className="flex items-center">
           <Button disabled={documentIds.length === MAX_DOCUMENTS_COUNT} onClick={() => handleAddClick()}>
-            <IconPlus aria-label="plus" />
+            <IconPlus />
             {t('common:addDocument')}
           </Button>
         </div>

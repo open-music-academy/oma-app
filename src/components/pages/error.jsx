@@ -29,26 +29,26 @@ function ErrorPage({ initialState }) {
   switch (error?.status) {
     case HTTP_STATUS.notFound:
       status = EMPTY_STATE_STATUS.info;
-      icon = <IconFileSearch aria-label="file-search" />;
+      icon = <IconFileSearch />;
       title = t('notFoundEmptyStateTitle');
       subtitle = t('notFoundEmptyStateSubtitle');
       break;
     case HTTP_STATUS.badRequest:
       status = EMPTY_STATE_STATUS.error;
-      icon = <IconAlertCircleFilled aria-label="exclamation-circle" />;
+      icon = <IconAlertCircleFilled />;
       title = t('badRequestEmptyStateTitle');
       subtitle = t('badRequestEmptyStateSubtitle');
       break;
     case HTTP_STATUS.unauthorized:
     case HTTP_STATUS.forbidden:
-      icon = <IconBan aria-label="stop" />;
+      icon = <IconBan />;
       status = EMPTY_STATE_STATUS.error;
       title = t('unauthorizedEmptyStateTitle');
       subtitle = t('unauthorizedEmptyStateSubtitle');
       break;
     case HTTP_STATUS.internalServerError:
     default:
-      icon = <IconAlertCircleFilled aria-label="exclamation-circle" />;
+      icon = <IconAlertCircleFilled />;
       status = EMPTY_STATE_STATUS.error;
       title = t('internalErrorEmptyStateTitle');
       subtitle = t('internalErrorEmptyStateSubtitle');
@@ -61,11 +61,11 @@ function ErrorPage({ initialState }) {
         <EmptyState icon={icon} title={title} subtitle={subtitle} status={status} />
         <div className="grid grid-flow-col justify-center gap-[15px]">
           <Button onClick={handleBackClick}>
-            <IconArrowLeft aria-label="arrow-left" />
+            <IconArrowLeft />
             {t('common:back')}
           </Button>
           <Button variant="outline" onClick={handleHomeClick}>
-            <IconHome aria-label="home" />
+            <IconHome />
             {t('homeButton')}
           </Button>
         </div>

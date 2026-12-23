@@ -70,13 +70,16 @@ function FilesUploadViewer({
             <IconFile className="FilesUploadViewer-itemIcon" />
           )}
           {item.status === FILE_UPLOAD_STATUS.uploading && (
-            <IconLoader2 spin aria-label="loading" className="FilesUploadViewer-itemIcon" />
+            <IconLoader2 spin aria-label="Uploading" className="FilesUploadViewer-itemIcon" />
           )}
           {item.status === FILE_UPLOAD_STATUS.succeededUpload && (
-            <IconCheck aria-label="check" className="FilesUploadViewer-itemIcon FilesUploadViewer-itemIcon--success" />
+            <IconCheck
+              aria-label="Uploaded"
+              className="FilesUploadViewer-itemIcon FilesUploadViewer-itemIcon--success"
+            />
           )}
           {(item.status === FILE_UPLOAD_STATUS.failedValidation || item.status === FILE_UPLOAD_STATUS.failedUpload) && (
-            <IconX aria-label="close" className="FilesUploadViewer-itemIcon FilesUploadViewer-itemIcon--error" />
+            <IconX aria-label="Failed" className="FilesUploadViewer-itemIcon FilesUploadViewer-itemIcon--error" />
           )}
           {renderItemName(item, itemIndex)}
           {!!canRenderEditButton && (

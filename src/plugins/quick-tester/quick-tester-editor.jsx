@@ -148,7 +148,7 @@ function QuickTesterEditor({ content, onContentChanged }) {
         onItemMove={handleMoveTest}
       />
       <Button onClick={handleAddButtonClick}>
-        <IconPlus aria-label="plus" />
+        <IconPlus />
         {t('addTest')}
       </Button>
     </div>

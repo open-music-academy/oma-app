@@ -279,7 +279,7 @@ function PreciseMultitrackMediaPlayer({
       {overlayStates.includes(currentPlayer?.state) && (
         <div className="MultitrackMediaPlayer-overlay MultitrackMediaPlayer-overlay--bordered">
           <Button size="lg" onClick={handleLoadClick} disabled={currentPlayer?.state === STATE.loading}>
-            {currentPlayer?.state === STATE.loading ? <IconLoader2 spin aria-label="loading" /> : <LoadMusicIcon />}
+            {currentPlayer?.state === STATE.loading ? <IconLoader2 spin /> : <LoadMusicIcon />}
             {t('loadButtonText')}
           </Button>
         </div>

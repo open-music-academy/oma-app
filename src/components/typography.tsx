@@ -79,7 +79,7 @@ function Paragraph({ children, className, copyable }: ParagraphProps) {
             )}
             onClick={handleCopyClick}
           >
-            {isCopied ? <IconCheck aria-label="check" /> : <IconCopy aria-label="copy" />}
+            {isCopied ? <IconCheck /> : <IconCopy />}
           </button>
         </Tooltip>
       )}

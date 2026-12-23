@@ -17,7 +17,7 @@ function UserAccountLockedStateEditor({ userAccountLockedOn = PropTypes.null, on
     <div className="UserAccountLockedStateEditor">
       <Switch
         size="small"
-        checkedChildren={<IconCheck aria-label="check" />}
+        checkedChildren={<IconCheck />}
         unCheckedChildren={<CloseIcon />}
         checked={!!userAccountLockedOn}
         onChange={handleAccountLockedStateChange}

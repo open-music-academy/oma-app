@@ -112,8 +112,8 @@ function VolumePresetsModal({ volumePresets, isOpen, onOk, onClose }) {
     >
       <div className={modalBodyClassName}>
         {managedVolumePresets.map(renderVolumePreset)}
-        <Button onClick={handleAddClick} size="icon" className="rounded-full">
-          <IconPlus aria-label="plus" />
+        <Button aria-label="Add" onClick={handleAddClick} size="icon" className="rounded-full">
+          <IconPlus />
         </Button>
       </div>
     </Modal>

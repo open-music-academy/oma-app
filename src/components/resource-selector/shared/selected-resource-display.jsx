@@ -50,7 +50,7 @@ function SelectedResourceDisplay({ urlOrFile, actions = null, footer = null }) {
           <div className="grid grid-flow-col gap-[5px] text-start">
             {!!isUrl && (
               <Tooltip title={t('common:copyUrlToClipboard')}>
-                <IconLink aria-label="link" onClick={handleCopyToClipboardClick} />
+                <IconLink aria-label="Copy URL" onClick={handleCopyToClipboardClick} />
               </Tooltip>
             )}
             <div className="text-(length:--oma-font-size-sm)">

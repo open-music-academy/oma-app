@@ -87,8 +87,8 @@ test.describe('Global settings', () => {
     await page.goto(adminUrl('settings'));
     const panel = await openSettingsPanel(page, 'Global: Footer links');
     const englishTable = panel.locator('table').first();
-    await englishTable.getByRole('button', { name: 'plus' }).click();
-    // The plus button adds an editable row: link title and a document search.
+    await englishTable.getByRole('button', { name: 'Add' }).click();
+    // The Add button adds an editable row: link title and a document search.
     const row = englishTable.getByRole('row').last();
     await row.getByRole('textbox').fill(linkTitle);
     await chooseOption(page, row.getByRole('combobox'), title, title);

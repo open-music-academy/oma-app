@@ -67,7 +67,7 @@ export function UploadList({ items, onRemove, disabled = false }: UploadListProp
               className="text-black/45"
               onClick={() => onRemove?.(item.key)}
             >
-              <IconTrash aria-label="delete" />
+              <IconTrash />
             </Button>
           )}
         </li>

@@ -124,11 +124,12 @@ function Card({ elem, mediaNumber = null, onClick = noop, isSelected = false }) 
 
   const renderEnlargeButton = () => (
     <button
+      aria-label="Enlarge"
       type="button"
       className="MusicMapping-card-enlargeBtn absolute top-1 right-1 z-5 flex size-7 cursor-pointer items-center justify-center rounded-[4px] bg-[rgba(0,0,0,0.45)] text-[#fff] text-[14px] [border:none] [transition:background-color_0.15s_ease] hovered:bg-[rgba(0,0,0,0.7)]"
       onClick={handleEnlargeClick}
     >
-      <IconArrowsMaximize aria-label="expand" />
+      <IconArrowsMaximize />
     </button>
   );
 
@@ -146,11 +147,12 @@ function Card({ elem, mediaNumber = null, onClick = noop, isSelected = false }) 
         trigger="click"
       >
         <button
+          aria-label="Info"
           type="button"
           className="MusicMapping-card-infoBtn absolute bottom-1 right-1 z-5 flex size-7 cursor-pointer items-center justify-center rounded-[4px] bg-[rgba(0,0,0,0.45)] text-[#fff] text-[14px] [border:none] [transition:background-color_0.15s_ease] hovered:bg-[rgba(0,0,0,0.7)]"
           onClick={stopPropagation}
         >
-          <IconInfoCircle aria-label="info-circle" />
+          <IconInfoCircle />
         </button>
       </Popover>
     );

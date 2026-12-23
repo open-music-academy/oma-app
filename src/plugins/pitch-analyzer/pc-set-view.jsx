@@ -16,7 +16,6 @@ import { Divider } from '../../components/divider.tsx';
 function renderExpandIcon({ isActive }) {
   return (
     <IconChevronDown
-      aria-label="down"
       style={{
         fontSize: 12,
         transform: `rotate(${isActive ? 180 : 0}deg)`,
@@ -130,7 +129,7 @@ function PcSetDetailsPanel({ data = null, superSets, subSets }) {
           allowClear
           value={filter}
           onChange={e => setFilter(e.target.value)}
-          prefix={<IconSearch aria-label="search" />}
+          prefix={<IconSearch />}
           placeholder={t('filterPlaceholder')}
           style={{ maxWidth: 360, borderRadius: 10 }}
         />

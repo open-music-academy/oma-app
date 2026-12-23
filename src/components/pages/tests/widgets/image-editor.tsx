@@ -33,7 +33,7 @@ export default function ImageEditorWidget() {
             setIsCropped(false);
           }}
         >
-          <IconUpload aria-label="upload" />
+          <IconUpload />
           Select an image
         </FileButton>
         <Button variant="outline" disabled={!file} onClick={handleDownloadClick}>

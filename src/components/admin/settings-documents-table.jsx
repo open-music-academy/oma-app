@@ -82,8 +82,8 @@ function SettingsDocumentsTable({ settingsDocuments, onChange }) {
   const renderActions = index => <DeleteButton onClick={() => handleDeleteClick(index)} />;
 
   const renderActionsTitle = () => (
-    <Button size="icon-sm" onClick={() => handleAddClick()}>
-      <IconPlus aria-label="plus" />
+    <Button aria-label="Add" size="icon-sm" onClick={() => handleAddClick()}>
+      <IconPlus />
     </Button>
   );
 

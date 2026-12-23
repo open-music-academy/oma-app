@@ -104,7 +104,7 @@ export function Alert({
       {!!closable && (
         <button
           type="button"
-          aria-label="close"
+          aria-label="Close"
           className="inline-flex cursor-pointer text-xs text-muted-foreground hover:text-foreground"
           onClick={handleCloseClick}
         >

@@ -182,7 +182,7 @@ export default function UserProfile({ initialState }) {
               {!!nextBatchSize && (
                 <div className="px-0 pt-0 pb-content phone:pl-[20px]">
                   <Button onClick={handleMoreDocumentsClick}>
-                    <IconPlus aria-label="plus" />
+                    <IconPlus />
                     {t('moreButton', { count: nextBatchSize })}
                   </Button>
                 </div>

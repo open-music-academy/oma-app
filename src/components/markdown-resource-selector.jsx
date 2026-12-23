@@ -37,7 +37,7 @@ function MarkdownResourceSelector({ small = false, disabled = false, onUrlSelect
           : 'hovered:opacity-100 active:opacity-100 focus:opacity-100'
       )}
     >
-      <IconLink aria-label="link" />
+      <IconLink aria-label="Insert resource link" />
     </div>
   );
 

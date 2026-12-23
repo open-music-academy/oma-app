@@ -30,7 +30,7 @@ async function logInAtIdentityProvider(page, { username, password }) {
 async function connectToAccount(page, user) {
   await page.getByRole('button', { name: 'Connect to an existing account' }).click();
   await page.getByLabel('Email address').fill(user.email);
-  await page.getByLabel('Password').fill(user.password);
+  await page.getByRole('textbox', { name: 'Password' }).fill(user.password);
   await page.getByRole('button', { name: 'Log in', exact: true }).click();
 }
 

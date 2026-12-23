@@ -118,12 +118,12 @@ function InteractiveMediaDisplay({ content }) {
           <div className="InteractiveMediaDisplay-answerMark w-5">
             {!!isCorrectAnswerSelected && (
               <div className="InteractiveMediaDisplay-correctAnswerMark text-success">
-                <IconCheck aria-label="check" />
+                <IconCheck aria-label="Correct" />
               </div>
             )}
             {!!isIncorrectAnswerSelected && (
               <div className="InteractiveMediaDisplay-incorrectAnswerMark text-destructive">
-                <IconX aria-label="close" />
+                <IconX aria-label="Incorrect" />
               </div>
             )}
           </div>

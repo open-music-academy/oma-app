@@ -197,7 +197,7 @@ function MediaLibrarySearchScreen({
                       {!!showEmptyState && (
                         <EmptyState
                           compact
-                          icon={<IconSearch aria-label="search" />}
+                          icon={<IconSearch />}
                           title={t('emptyStateTitle')}
                           subtitle={t('common:mediaLibraryEmptyStateSubtitle')}
                         />
@@ -227,7 +227,7 @@ function MediaLibrarySearchScreen({
                   option2={
                     <EmptyState
                       compact
-                      icon={<IconCloudUpload aria-label="cloud-upload" />}
+                      icon={<IconCloudUpload />}
                       title={
                         initialUrl
                           ? t('common:mediaUploadAlternativeTitle')

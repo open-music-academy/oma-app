@@ -115,13 +115,13 @@ describe('DateRangeField', () => {
 
   it('clears both ends', async () => {
     await render({ allowClear: true, value: [new Date(2026, 11, 1), new Date(2026, 11, 2)] });
-    await click(element.querySelector('button[aria-label="close-circle"]') as HTMLButtonElement);
+    await click(element.querySelector('button[aria-label="Clear"]') as HTMLButtonElement);
     expect(changes).toEqual([[null, null]]);
   });
 
   it('offers no clear button without a value, and opens no calendar when disabled', async () => {
     await render({ allowClear: true, disabled: true });
-    expect(element.querySelector('button[aria-label="close-circle"]')).toBeNull();
+    expect(element.querySelector('button[aria-label="Clear"]')).toBeNull();
     await click(half('From date'));
     expect(day(new Date().toLocaleDateString('en-US'))).toBeNull();
   });

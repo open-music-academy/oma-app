@@ -67,8 +67,8 @@ function NavigationMobile() {
     return (
       <div className="flex justify-between">
         <b>{user?.displayName || t('common:hello')}</b>
-        <Button variant="ghost" onClick={handleDrawerClose} size="icon">
-          <IconX aria-label="close" />
+        <Button aria-label="Close" variant="ghost" onClick={handleDrawerClose} size="icon">
+          <IconX />
         </Button>
       </div>
     );
@@ -76,8 +76,7 @@ function NavigationMobile() {
 
   const renderLanguageItem = () => {
     const languagesData = supportedUiLanguages.map(l => languageDataProvider.getLanguageData(l, l));
-    const renderExpandIcon = () =>
-      isLanguageMenuExpanded ? <IconChevronUp aria-label="up" /> : <IconChevronDown aria-label="down" />;
+    const renderExpandIcon = () => (isLanguageMenuExpanded ? <IconChevronUp /> : <IconChevronDown />);
 
     return (
       <Collapse

@@ -11,9 +11,9 @@ Displays pages as an interactive book with a page-flip animation.
 
 Developer notes (German, partly out of date): [CLAUDE.md](CLAUDE.md).
 
-## Names that existing content depends on
+## Names
 
-Never change these: documents store the type name, and the CSS classes and translation namespace are used by existing content.
+Documents store the type name: never change it. The translation namespace is the type name. The CSS classes are internal (no content uses them: Markdown is rendered without HTML, embedded HTML runs in its own frame) and are being replaced by Tailwind classes (D-078).
 
 - Type name and translation namespace: `musikisum/educandu-plugin-flipbook`
 - CSS classes: `EP_Musikisum_Flipbook_*`

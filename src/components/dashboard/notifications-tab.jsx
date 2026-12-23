@@ -132,11 +132,7 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
       {!!loading && <Spinner />}
 
       {!loading && !!showEmptyState && (
-        <EmptyState
-          icon={<IconBell aria-label="bell" />}
-          title={t('emptyStateTitle')}
-          subtitle={t('emptyStateSubtitle')}
-        />
+        <EmptyState icon={<IconBell />} title={t('emptyStateTitle')} subtitle={t('emptyStateSubtitle')} />
       )}
 
       {!loading && !showEmptyState && (

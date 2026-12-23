@@ -168,7 +168,7 @@ export function DateRangeField({
               <button
                 type="button"
                 tabIndex={-1}
-                aria-label="close-circle"
+                aria-label="Clear"
                 className="absolute inset-0 flex cursor-pointer items-center bg-background opacity-0 group-hover/date-range:opacity-100 hover:text-black/45"
                 onClick={handleClear}
               >

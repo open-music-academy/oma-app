@@ -12,8 +12,8 @@ function FocusHeader({ title, children = null, onClose = noop }) {
         {children}
       </div>
       <div>
-        <Button variant="link" onClick={onClose} size="icon">
-          <IconX aria-label="close" />
+        <Button aria-label="Close" variant="link" onClick={onClose} size="icon">
+          <IconX />
         </Button>
       </div>
     </div>

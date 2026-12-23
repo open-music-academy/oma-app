@@ -98,7 +98,7 @@ function MediaLibraryFilesDropzone({
             )}
             {!uploadItems.length && (
               <EmptyState
-                icon={<IconCloudUpload aria-label="cloud-upload" />}
+                icon={<IconCloudUpload />}
                 title={
                   uploadItems.length
                     ? t('common:mediaUploadAlternativeTitle')

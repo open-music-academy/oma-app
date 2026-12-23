@@ -89,7 +89,7 @@ export function ModalBox({
           className="absolute top-4 right-4 text-black/45 hover:text-foreground"
           onClick={onClose}
         >
-          <IconX aria-label="close" className="text-[22px]" />
+          <IconX className="text-[22px]" />
         </Button>
       )}
       {!!title && (
@@ -130,7 +130,7 @@ export function FooterButton({
   const { loading = false, disabled = false, className } = buttonProps ?? {};
   return (
     <Button variant={variant} className={className} disabled={disabled || loading} onClick={onClick}>
-      {loading ? <IconLoader2 spin aria-label="loading" /> : null}
+      {loading ? <IconLoader2 spin /> : null}
       {children}
     </Button>
   );

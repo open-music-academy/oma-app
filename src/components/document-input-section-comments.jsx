@@ -105,7 +105,7 @@ function DocumentInputSectionComments({ documentInputId, sectionKey, initialComm
           onClick={handlePostCommentClick}
           disabled={isPostingDisabled || showAsLoading}
         >
-          {showAsLoading ? <IconLoader2 spin aria-label="loading" /> : null}
+          {showAsLoading ? <IconLoader2 spin /> : null}
           {t('common:postCommentButtonText')}
         </Button>
       </div>

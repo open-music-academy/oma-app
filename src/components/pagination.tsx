@@ -108,7 +108,7 @@ function Pagination({
 
   return (
     <ul data-slot="pagination" className={cn('m-0 flex list-none flex-wrap p-0 text-sm text-foreground', className)}>
-      {arrow('Previous Page', current - 1, current <= 1, <IconChevronLeft aria-label="left" />)}
+      {arrow('Previous Page', current - 1, current <= 1, <IconChevronLeft />)}
       {getPages(current, pageCount).map(page =>
         typeof page === 'number' ? (
           <li
@@ -148,7 +148,7 @@ function Pagination({
           </li>
         )
       )}
-      {arrow('Next Page', current + 1, current >= pageCount, <IconChevronRight aria-label="right" />)}
+      {arrow('Next Page', current + 1, current >= pageCount, <IconChevronRight />)}
     </ul>
   );
 }

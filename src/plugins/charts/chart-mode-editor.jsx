@@ -112,7 +112,7 @@ export default function ChartModeEditor({ content = null, onContentChanged = nul
       <FormItem label={<Info tooltip={dataFileTooltip}>{t('dataFile')}</Info>} columns="editor">
         <div className="inline-flex flex-col gap-2" style={{ width: '100%' }}>
           <FileButton accept=".xlsx,.xls,.ods,.csv,.txt" onFiles={files => handleFileUpload(files[0])}>
-            <IconUpload aria-label="upload" />
+            <IconUpload />
             {t('chooseFile')}
           </FileButton>
           {!!uploadResult && (

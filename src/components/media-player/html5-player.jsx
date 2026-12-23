@@ -319,7 +319,7 @@ function Htlm5Player({
             />
           )}
           <div className="Html5Player-playOverlayIcon flex items-center justify-center rounded-[50%] text-[60px] text-white opacity-90 [box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border)]">
-            <PlayCircleIcon aria-label="play-circle" />
+            <PlayCircleIcon aria-label="Play" />
           </div>
         </div>
       )}

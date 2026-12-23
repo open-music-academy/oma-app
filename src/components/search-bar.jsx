@@ -31,7 +31,7 @@ export default function SearchBar({ initialValue = '', autoFocus = false, onSear
         autoFocus={autoFocus}
         suffix={
           <div className="text-border-dark">
-            <IconSearch aria-label="search" />
+            <IconSearch />
           </div>
         }
         {...params}

@@ -112,7 +112,7 @@ function DocumentInputsPanel({
     if (entry._id === selectedDocumentInputId) {
       return (
         <div className="HistoryPanel-itemDot HistoryPanel-itemDot--icon">
-          <IconEye aria-label="eye" />
+          <IconEye aria-label="Selected" />
         </div>
       );
     }
@@ -153,18 +153,24 @@ function DocumentInputsPanel({
     return (
       <div className="HistoryPanel-itemActions">
         <Tooltip title={t('common:permalinkButtonTooltip')}>
-          <Button variant="outline" onClick={() => handlePermalinkButtonClick(entry)} size="icon">
-            <IconLink aria-label="link" />
+          <Button
+            aria-label="Copy permalink"
+            variant="outline"
+            onClick={() => handlePermalinkButtonClick(entry)}
+            size="icon"
+          >
+            <IconLink />
           </Button>
         </Tooltip>
         <Tooltip title={t('viewButtonTooltip')}>
           <Button
+            aria-label="View"
             variant="outline"
             disabled={hasPendingInputChanges}
             onClick={() => onViewClick(entry._id)}
             size="icon"
           >
-            <IconEye aria-label="eye" />
+            <IconEye />
           </Button>
         </Tooltip>
         <Tooltip title={t('common:delete')}>

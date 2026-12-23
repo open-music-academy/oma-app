@@ -149,7 +149,7 @@ export default function InputSection({ abcNotes, onNotesChange }) {
           onClick={handleDeleteAll}
           disabled={abcNotes.length === 0}
         >
-          <IconTrash aria-label="delete" />
+          <IconTrash />
         </button>
       </div>
     </div>

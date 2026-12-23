@@ -125,7 +125,7 @@ export default function SelectFieldEditor({ content, onContentChanged }) {
           onItemMove={handleItemMove}
         />
         <Button onClick={handleItemAdd}>
-          <IconPlus aria-label="plus" />
+          <IconPlus />
           {t('addItem')}
         </Button>
       </Form>

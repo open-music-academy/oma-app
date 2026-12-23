@@ -43,7 +43,7 @@ function Statistics() {
       },
       {
         key: TAB.searchRequests,
-        icon: <IconSearch aria-label="search" />,
+        icon: <IconSearch />,
         label: t('searchRequestsTabTitle'),
         children: (
           <div className="Tabs-tabPane">

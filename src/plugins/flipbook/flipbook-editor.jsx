@@ -355,7 +355,7 @@ export default function FlipbookEditor({ content, onContentChanged }) {
       <div className="EP_Musikisum_Flipbook_AddButtons">
         {PAGE_TYPES.map(type => (
           <Button variant="outline" key={type} onClick={() => handleAddPage(type)}>
-            <IconPlus aria-label="plus" />
+            <IconPlus />
             {t(`addPage_${type}`)}
           </Button>
         ))}

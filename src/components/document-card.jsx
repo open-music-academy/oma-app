@@ -44,7 +44,7 @@ function DocumentCard({ doc = null, favoriteDocument = null, onToggleFavorite = 
     return (
       <Tooltip title={tooltip}>
         <div className="cursor-help">
-          <IconUser aria-label="user" />
+          <IconUser aria-label="User" />
         </div>
       </Tooltip>
     );
@@ -54,7 +54,7 @@ function DocumentCard({ doc = null, favoriteDocument = null, onToggleFavorite = 
     return (
       <Tooltip title={tooltip}>
         <div className="cursor-help">
-          <IconInfoCircle aria-label="info-circle" />
+          <IconInfoCircle aria-label="Info" />
         </div>
       </Tooltip>
     );

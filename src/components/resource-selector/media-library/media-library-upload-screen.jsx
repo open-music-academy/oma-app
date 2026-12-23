@@ -239,7 +239,7 @@ function MediaLibraryUploadScreen({
         <div className="u-resource-selector-screen-footer">
           {!!canGoBack && (
             <Button variant="outline" onClick={onBackClick}>
-              <IconArrowLeft aria-label="arrow-left" />
+              <IconArrowLeft />
               {t('common:back')}
             </Button>
           )}
@@ -298,7 +298,7 @@ function MediaLibraryUploadScreen({
       >
         {!!canGoBack && (
           <Button variant="outline" onClick={onBackClick} disabled={isCurrentlyUploading}>
-            <IconArrowLeft aria-label="arrow-left" />
+            <IconArrowLeft />
             {t('common:back')}
           </Button>
         )}
@@ -310,7 +310,7 @@ function MediaLibraryUploadScreen({
             onClick={handleUploadClick}
             disabled={uploadItems.every(item => !!item.errorMessage) || isCurrentlyUploading}
           >
-            {isCurrentlyUploading ? <IconLoader2 spin aria-label="loading" /> : null}
+            {isCurrentlyUploading ? <IconLoader2 spin /> : null}
             {uploadButtonText || t('common:upload')}
           </Button>
         </div>

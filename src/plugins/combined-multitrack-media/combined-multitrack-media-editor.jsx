@@ -208,7 +208,7 @@ function CombinedMultitrackMediaEditor({ content, onContentChanged }) {
         />
 
         <Button onClick={handleAddPlayer2TrackButtonClick}>
-          <IconPlus aria-label="plus" />
+          <IconPlus />
           {t('addPlayer2Track')}
         </Button>
 

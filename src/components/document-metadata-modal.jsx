@@ -458,7 +458,7 @@ function DocumentMetadataModal({
         !!canSaveThroughExtendedSaveScreen && !showExtendedSaveScreen ? (
           <ButtonGroup key="save">
             <Button onClick={handleModalSaveClick} disabled={isSaving}>
-              {isSaving ? <IconLoader2 spin aria-label="loading" /> : null}
+              {isSaving ? <IconLoader2 spin /> : null}
               {getDialogOkButtonText(mode, t)}
             </Button>
             <Tooltip title={t('extendedSaveTooltip')}>
@@ -469,7 +469,7 @@ function DocumentMetadataModal({
           </ButtonGroup>
         ) : (
           <Button key="save" onClick={handleModalSaveClick} disabled={isSaving}>
-            {isSaving ? <IconLoader2 spin aria-label="loading" /> : null}
+            {isSaving ? <IconLoader2 spin /> : null}
             {getDialogOkButtonText(mode, t)}
           </Button>
         )

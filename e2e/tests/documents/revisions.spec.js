@@ -55,7 +55,7 @@ test.describe('Version history', () => {
     await versionOneHeader.click();
     // As in openHistoryItem: a click on the entry's buttons right at the start of its animation can be lost
     await waitUntilSettled(await panelContent(versionOneHeader));
-    await historyItem(page, 'Version 1').getByRole('button', { name: 'eye' }).click();
+    await historyItem(page, 'Version 1').getByRole('button', { name: 'View' }).click();
     await expect(page.getByText('First version text')).toBeVisible();
     await expect(page.getByText('Second version text')).toHaveCount(0);
   });
@@ -65,7 +65,7 @@ test.describe('Version history', () => {
 
     await openHistoryItem(page, doc, 'Version 1');
     const popupPromise = page.waitForEvent('popup');
-    await historyItem(page, 'Version 1').getByRole('button', { name: 'swap' }).click();
+    await historyItem(page, 'Version 1').getByRole('button', { name: 'Compare with latest version' }).click();
     const comparison = await popupPromise;
 
     await expect(comparison).toHaveURL(new RegExp(`/comparison/${doc._id}\\?oldId=\\w+&newId=\\w+`));
@@ -78,7 +78,7 @@ test.describe('Version history', () => {
     const { editor, doc } = await createDocumentWithTwoRevisions();
 
     await openHistoryItem(page, doc, 'Version 1');
-    await historyItem(page, 'Version 1').getByRole('button', { name: 'undo' }).click();
+    await historyItem(page, 'Version 1').getByRole('button', { name: 'Restore' }).click();
     const dialog = confirmationDialog(page);
     await expect(dialog.getByText(/Do you really want to restore the content of version/)).toBeVisible();
     await dialog.getByRole('textbox').fill('Back to the first version');

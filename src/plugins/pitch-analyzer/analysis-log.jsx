@@ -71,7 +71,7 @@ function AnalysisLogItem({ item, isSelected, dragHandleProps, isDragged, isOther
         className="EP_Educandu_PitchAnalyzer_Display-analysisLogItemHandle flex shrink-0 items-center px-1 text-[#bbb] hovered:text-[#666]"
         onClick={e => e.stopPropagation()}
       >
-        <IconGripVertical aria-label="holder" />
+        <IconGripVertical aria-label="Drag" />
       </span>
       <div className="inline-flex gap-2 flex-wrap items-center" style={{ flex: 1 }}>
         {item.measure ? <Text strong>{item.measure}</Text> : null}
@@ -83,6 +83,7 @@ function AnalysisLogItem({ item, isSelected, dragHandleProps, isDragged, isOther
       </div>
       <span className="EP_Educandu_PitchAnalyzer_Display-analysisLogItemActions flex shrink-0 items-center border-l border-l-[#f0f0f0] pl-2">
         <Button
+          aria-label="Delete"
           variant="ghost"
           size="icon-sm"
           onClick={e => {
@@ -91,7 +92,7 @@ function AnalysisLogItem({ item, isSelected, dragHandleProps, isDragged, isOther
           }}
           className="text-destructive"
         >
-          <IconTrash aria-label="delete" />
+          <IconTrash />
         </Button>
       </span>
     </div>
@@ -241,11 +242,11 @@ export default function AnalysisLog({ pcSetData = null, abcNotes, onSelect, chor
           style={{ width: 260 }}
         />
         <Button variant="outline" disabled={isSaveDisabled} onClick={handleSave}>
-          <IconDeviceFloppy aria-label="save" />
+          <IconDeviceFloppy />
           {t('saveResultLabel')}
         </Button>
         <Button variant="outline" disabled={isUpdateDisabled} onClick={handleUpdate}>
-          <IconArrowForwardUp aria-label="redo" />
+          <IconArrowForwardUp />
           {t('updateResultLabel')}
         </Button>
       </div>
@@ -261,11 +262,11 @@ export default function AnalysisLog({ pcSetData = null, abcNotes, onSelect, chor
           </div>
           <div className="inline-flex gap-2 items-center" style={{ marginTop: 8 }}>
             <Button variant="outline" onClick={() => downloadJson(results, 'analyse.json', t('saveSuccessMessage'))}>
-              <IconDownload aria-label="download" />
+              <IconDownload />
               {t('downloadAnalysisLabel')}
             </Button>
             <Button variant="outline" onClick={handleImportClick}>
-              <IconUpload aria-label="upload" />
+              <IconUpload />
               {t('importAnalysisLabel')}
             </Button>
           </div>
@@ -274,7 +275,7 @@ export default function AnalysisLog({ pcSetData = null, abcNotes, onSelect, chor
 
       {results.length === 0 && (
         <Button variant="outline" onClick={handleImportClick}>
-          <IconUpload aria-label="upload" />
+          <IconUpload />
           {t('importAnalysisLabel')}
         </Button>
       )}

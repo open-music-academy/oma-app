@@ -109,8 +109,8 @@ const PLUGIN_CASES = {
   'benewagner/educandu-plugin-music-mapping': {
     shows: 'E2E question for fast tempo',
     edit: custom(async (editor, marker) => {
-      // The item panels only expand through their arrow icon.
-      await editor.locator('.ItemPanel').first().getByRole('img', { name: 'collapsed' }).click();
+      // The item panels only expand through their arrow, a button named after the panel's title.
+      await editor.locator('.ItemPanel').first().getByRole('button', { expanded: false }).first().click();
       await formItem(editor, exactLabel('Text')).first().getByRole('textbox').fill(marker);
     })
   },

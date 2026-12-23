@@ -208,7 +208,7 @@ export default function Room({ initialState }) {
     },
     {
       key: TAB_KEYS.members,
-      icon: room.isCollaborative ? <IconUsersGroup aria-label="team" /> : <IconUser aria-label="user" />,
+      icon: room.isCollaborative ? <IconUsersGroup /> : <IconUser />,
       label: getMembersTabTitle(),
       children: (
         <div className="Tabs-tabPane">

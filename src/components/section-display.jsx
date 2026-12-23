@@ -237,7 +237,7 @@ function SectionDisplay({
     if (!section.content) {
       return (
         <EmptyState
-          icon={<IconCircleXFilled aria-label="close-circle" />}
+          icon={<IconCircleXFilled />}
           title={t('deletedSectionEmptyStateTitle')}
           subtitle={section.deletedBecause}
           status={EMPTY_STATE_STATUS.error}
@@ -397,23 +397,25 @@ function SectionDisplay({
           <div className="absolute inset-0 z-(--oma-z-overlay) flex items-center justify-center rounded-md bg-transparent opacity-100">
             <Tooltip title={t('common:apply')}>
               <Button
+                aria-label="Apply"
                 variant="link"
                 onClick={onPendingSectionApply}
                 className={`${OVERLAY_BUTTON_CLASSES} text-success!`}
               >
                 <div className="flex justify-center text-center text-[140%] leading-[70%]">
-                  <IconCheck aria-label="check" />
+                  <IconCheck />
                 </div>
               </Button>
             </Tooltip>
             <Tooltip title={t('common:discard')}>
               <Button
+                aria-label="Discard"
                 variant="link"
                 onClick={onPendingSectionDiscard}
                 className={`${OVERLAY_BUTTON_CLASSES} text-destructive!`}
               >
                 <div className="flex justify-center text-center text-[140%] leading-[70%]">
-                  <IconX aria-label="close" />
+                  <IconX />
                 </div>
               </Button>
             </Tooltip>

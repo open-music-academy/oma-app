@@ -81,7 +81,7 @@ test.describe('Smoke: public pages for anonymous visitors', () => {
   test('login page shows the form', async ({ page }) => {
     await page.goto('/login');
     await expect(page.getByLabel('Email address')).toBeVisible();
-    await expect(page.getByLabel('Password')).toBeVisible();
+    await expect(page.getByRole('textbox', { name: 'Password' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Log in', exact: true })).toBeVisible();
   });
 
