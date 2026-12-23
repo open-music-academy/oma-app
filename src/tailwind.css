@@ -245,7 +245,8 @@
 @source './components/pages/room.jsx';
 @source './components/pages/search.jsx';
 @source './components/pages/statistics.jsx';
-@source './components/pages/ui-sample.tsx';
+@source './components/pages/tests.tsx';
+@source './components/pages/tests/';
 @source './components/pages/user-profile.jsx';
 @source './components/pagination.tsx';
 @source './components/plugin-selector-dialog.jsx';

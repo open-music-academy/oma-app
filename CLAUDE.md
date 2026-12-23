@@ -37,7 +37,7 @@ The `package.json` scripts call the tasks in `dev-tools/tasks.js` (`node dev-too
 - `pnpm typecheck` - Run the TypeScript compiler over the `.ts` and `.tsx` files (no output files, under a second)
 - `pnpm services:up` / `pnpm services:down` - MongoDB, MinIO and Maildev in Docker
 - `pnpm ui:add <component…>` - Add shadcn/ui components to `src/components/ui/` with the pinned CLI and `components.json` (see `dev-tools/shadcn.js`); then add the packages it names with pnpm. Existing (adapted) components are kept unless `--overwrite` is given
-- `/ui-sample` (development only) - shadcn/ui's components in the application's look (Phase 5)
+- `/tests` (development only, for admins) - the application's components, one tab each, in their states and in a playground of their main props, plus widgets for larger parts (`src/components/pages/tests.tsx`, tabs listed in `src/components/pages/tests/entries.ts`; Phase 5a, D-072). A new component gets a sample in `src/components/pages/tests/samples/`
 
 ### Build
 - `pnpm build` - Build `dist/`: client bundle and CSS in `dist/client/`, translations in `dist/resources.json`, the server compiled file by file into `dist/server/`; no pre-compression
