@@ -164,6 +164,13 @@ export function Select(props: SelectProps) {
 }
 
 function SimpleSelect({
+  // Only for ComboboxSelect; kept out of the props passed to the DOM
+  mode: _mode,
+  showSearch: _showSearch,
+  onSearch: _onSearch,
+  filterOption: _filterOption,
+  optionFilterProp: _optionFilterProp,
+  tokenSeparators: _tokenSeparators,
   value,
   defaultValue,
   onChange,
@@ -303,6 +310,9 @@ function SimpleSelect({
 }
 
 function ComboboxSelect({
+  // Read by Select to choose this variant, or not supported here; kept out of the props passed to the DOM
+  showSearch: _showSearch,
+  variant: _variant,
   value,
   defaultValue,
   onChange,
