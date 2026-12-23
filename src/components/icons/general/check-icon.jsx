@@ -1,7 +1,7 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
 
-export function CheckIconComponent() {
+export function CheckIconComponent(props) {
   return (
     <svg
       width="1.2em"
@@ -9,6 +9,7 @@ export function CheckIconComponent() {
       viewBox="0 0 1000 1000"
       style={{ enableBackground: 'new 0 0 1000 1000' }}
       role="img"
+      {...props}
     >
       <path
         style={{

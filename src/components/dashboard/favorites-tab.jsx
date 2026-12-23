@@ -6,7 +6,7 @@ import UserCard from '../user-card.jsx';
 import EmptyState from '../empty-state.jsx';
 import DocumentCard from '../document-card.jsx';
 import { useTranslation } from 'react-i18next';
-import { FavoriteIcon } from '../icons/icons.tsx';
+import { IconHeart } from '../icons/icons.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import { FAVORITE_TYPE } from '../../domain/constants.js';
 import React, { Fragment, useEffect, useRef, useState } from 'react';
@@ -94,7 +94,7 @@ function FavoritesTab({ favorites, loading }) {
     <div className="FavoritesTab">
       {!!loading && <Spinner />}
       {!loading && !hasData && (
-        <EmptyState icon={<FavoriteIcon />} title={t('emptyStateTitle')} subtitle={t('emptyStateSubtitle')} />
+        <EmptyState icon={<IconHeart />} title={t('emptyStateTitle')} subtitle={t('emptyStateSubtitle')} />
       )}
       {!loading && !!hasData && (
         <Fragment>

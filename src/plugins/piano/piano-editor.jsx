@@ -2,7 +2,7 @@ import * as ut from './custom/utils.js';
 import PianoInfo from './piano-info.jsx';
 import { useTranslation } from 'react-i18next';
 import { pianoLayout } from './custom/piano.jsx';
-import { PlusIcon } from '../../components/icons/icons.tsx';
+import { IconPlus } from '../../components/icons/icons.tsx';
 import id from '../../utils/unique-id.js';
 import AbcEditorItem from './custom/abc-editor-item.jsx';
 import React, { useState, useRef, useEffect } from 'react';
@@ -638,7 +638,7 @@ export default function PianoEditor({ content, onContentChanged }) {
         {!!tests[index].isCustomNoteSequence && renderCustomNoteSequencePanels(index)}
         {!!tests[index].isCustomNoteSequence && (
           <Button onClick={() => handleAddCustomNoteSequenceButtonClick(index)}>
-            <PlusIcon aria-label="plus" />
+            <IconPlus aria-label="plus" />
             {t('addCustomNoteSequence')}
           </Button>
         )}
@@ -698,7 +698,7 @@ export default function PianoEditor({ content, onContentChanged }) {
       </Form>
 
       <Button onClick={handleAddTestButtonClick}>
-        <PlusIcon aria-label="plus" />
+        <IconPlus aria-label="plus" />
         {t('earTraining:addTest')}
       </Button>
     </div>

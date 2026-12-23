@@ -3,12 +3,12 @@ import { Badge } from './badge.tsx';
 import routes from '../utils/routes.js';
 import HelpIcon from './icons/main-menu/help-icon.jsx';
 import UsersIcon from './icons/main-menu/users-icon.jsx';
-import SettingsIcon from './icons/main-menu/settings-icon.jsx';
+import IconSettings from './icons/main-menu/settings-icon.jsx';
 import DashboardIcon from './icons/main-menu/dashboard-icon.jsx';
 import AdministrationIcon from './icons/main-menu/administration-icon.jsx';
 import permissions, { hasUserPermission } from '../domain/permissions.js';
 import RecentContributionsIcon from './icons/main-menu/recent-contributions-icon.jsx';
-import { ContentManagementIcon, CategoryIcon, StatisticsIcon, BellIcon } from './icons/icons.tsx';
+import { IconZoomScan, IconCategory2, IconReportSearch, IconBell } from './icons/icons.tsx';
 
 export const getCommonNavigationMenuItems = ({ t, user, notificationsCount, helpPage, documentCategoriesPage }) => {
   return [
@@ -31,7 +31,7 @@ export const getCommonNavigationMenuItems = ({ t, user, notificationsCount, help
       label: t('common:notifications'),
       icon: (
         <div>
-          <BellIcon aria-label="bell" />
+          <IconBell aria-label="bell" />
         </div>
       ),
       badge: (
@@ -63,7 +63,7 @@ export const getCommonNavigationMenuItems = ({ t, user, notificationsCount, help
       label: t('common:settings'),
       icon: (
         <div>
-          <SettingsIcon />
+          <IconSettings />
         </div>
       ),
       badge: null,
@@ -91,7 +91,7 @@ export const getCommonNavigationMenuItems = ({ t, user, notificationsCount, help
       label: documentCategoriesPage?.linkTitle,
       icon: (
         <div>
-          <CategoryIcon />
+          <IconCategory2 />
         </div>
       ),
       badge: null,
@@ -105,7 +105,7 @@ export const getCommonNavigationMenuItems = ({ t, user, notificationsCount, help
       label: t('pageNames:contentManagement'),
       icon: (
         <div>
-          <ContentManagementIcon />
+          <IconZoomScan />
         </div>
       ),
       badge: null,
@@ -119,7 +119,7 @@ export const getCommonNavigationMenuItems = ({ t, user, notificationsCount, help
       label: t('pageNames:statistics'),
       icon: (
         <div>
-          <StatisticsIcon />
+          <IconReportSearch />
         </div>
       ),
       badge: null,

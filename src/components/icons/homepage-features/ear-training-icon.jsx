@@ -1,9 +1,16 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
 
-export function EarTrainingIconComponent() {
+export function EarTrainingIconComponent(props) {
   return (
-    <svg width="1em" height="1em" viewBox="0 0 1000 1000" style={{ enableBackground: 'new 0 0 1000 1000' }} role="img">
+    <svg
+      width="1em"
+      height="1em"
+      viewBox="0 0 1000 1000"
+      style={{ enableBackground: 'new 0 0 1000 1000' }}
+      role="img"
+      {...props}
+    >
       <path
         d="M493.3 265c67.8 0 123 55.2 123 123 0 8.1 6.6 14.7 14.7 14.7s14.7-6.6 14.7-14.7c0-84-68.3-152.3-152.3-152.3C409.3 235.7 341 304 341 388v240.9c0 8.1 6.6 14.7 14.7 14.7s14.7-6.6 14.7-14.7v-98.1c18.8-9 40.7-9.1 59.7.2 16.5 8 28.9 22 34.9 39.4 7.6 21.9 1.6 47.1-15.7 65.8-15.2 16.5-37.6 39.1-57.6 53-6.7 4.6-8.3 13.8-3.7 20.4 2.8 4.1 7.4 6.3 12.1 6.3 2.9 0 5.8-.9 8.4-2.6 22.2-15.4 46.2-39.6 62.4-57.2 24.6-26.7 33-63.2 21.9-95.3-8.6-24.8-26.3-44.7-49.8-56.1-23-11.2-48.8-12.8-72.5-5.3V388c-.2-67.8 55-123 122.8-123z"
         style={{ fill: 'currentColor' }}

@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import React, { useMemo, useRef } from 'react';
 import uniqueId from '../../utils/unique-id.js';
 import Markdown from '../../components/markdown.jsx';
-import { CloudUploadIcon } from '../../components/icons/icons.tsx';
+import { IconCloudUpload } from '../../components/icons/icons.tsx';
 import EmptyState from '../../components/empty-state.jsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { getAccessibleUrl } from '../../utils/source-utils.js';
@@ -86,7 +86,7 @@ export default function FileUploadFieldDisplay({ context, content, input, canMod
                 <div {...getRootProps({ className: getDropzoneClasses(isDragActive) })}>
                   <input {...getInputProps()} hidden />
                   <EmptyState
-                    icon={<CloudUploadIcon aria-label="cloud-upload" />}
+                    icon={<IconCloudUpload aria-label="cloud-upload" />}
                     title={
                       maxCount === 1
                         ? t('common:mediaUploadEmptyStateTitle')
@@ -116,7 +116,7 @@ export default function FileUploadFieldDisplay({ context, content, input, canMod
           {!!canModifyInput && !allowDragAndDrop && (
             <div className="FileUploadFieldDisplay-noDragAndDropControls mt-2">
               <Button variant="outline" disabled={!canAcceptFiles} onClick={handleUploadButtonClick}>
-                <CloudUploadIcon aria-label="cloud-upload" />
+                <IconCloudUpload aria-label="cloud-upload" />
                 {t('addFile')}
               </Button>
               <div className="FileUploadFieldDisplay-uploadLimitInfo mt-[3px] text-(length:--oma-font-size-sm)">

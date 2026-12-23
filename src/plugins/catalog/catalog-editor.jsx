@@ -2,7 +2,7 @@ import { Radio } from '../../components/radio.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
-import { PlusIcon } from '../../components/icons/icons.tsx';
+import { IconPlus } from '../../components/icons/icons.tsx';
 import React, { Fragment, useId, useRef } from 'react';
 import ItemPanel from '../../components/item-panel.jsx';
 import StepSlider from '../../components/step-slider.jsx';
@@ -140,7 +140,7 @@ function CatalogEditor({ content, onContentChanged }) {
           onItemMove={handleItemMove}
         />
         <Button onClick={handleItemAdd}>
-          <PlusIcon aria-label="plus" />
+          <IconPlus aria-label="plus" />
           {t('addItem')}
         </Button>
       </Form>

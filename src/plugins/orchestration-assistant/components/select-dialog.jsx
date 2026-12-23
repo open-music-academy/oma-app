@@ -1,5 +1,5 @@
 import React from 'react';
-import { SpinIcon } from '../../../components/icons/icons.tsx';
+import { IconLoader2 } from '../../../components/icons/icons.tsx';
 import PropTypes from 'prop-types';
 import { Modal } from '../../../components/modal.tsx';
 import { Button } from '../../../components/ui/button.tsx';
@@ -27,7 +27,7 @@ function SelectDialog({
       {t('dialogReturn')}
     </Button>,
     <Button key="submit" onClick={onOk} disabled={loading}>
-      {loading ? <SpinIcon spin aria-label="loading" /> : null}
+      {loading ? <IconLoader2 spin aria-label="loading" /> : null}
       {t('dialogSubmit')}
     </Button>
   ];

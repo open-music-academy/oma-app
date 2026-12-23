@@ -6,7 +6,7 @@ import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import EmptyState from '../empty-state.jsx';
 import routes from '../../utils/routes.js';
-import { InputsIcon, MessageDotsIcon } from '../icons/icons.tsx';
+import { IconTextCaption, IconMessageDots } from '../icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import { useDateFormat } from '../locale-context.jsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
@@ -31,7 +31,7 @@ function DocumentInputsTab({ loading, documentInputs, onDeleteDocumentInput }) {
 
         {!loading && !!showNoDataEmptyState && (
           <EmptyState
-            icon={<InputsIcon />}
+            icon={<IconTextCaption />}
             title={t('emptyStateTitle')}
             subtitle={<Markdown>{t('emptyStateSubtitle')}</Markdown>}
           />
@@ -59,7 +59,7 @@ function DocumentInputsTab({ loading, documentInputs, onDeleteDocumentInput }) {
                   <div className="ml-2.5 grid grid-flow-col gap-[15px]">
                     <Tooltip title={t('common:totalCommentsNumberTooltip')}>
                       <div className="grid grid-flow-col items-center gap-[5px]">
-                        <MessageDotsIcon aria-label="comment" shape="square" size="large" />
+                        <IconMessageDots aria-label="comment" />
                         <div className="m-comments-count cursor-help">{commentsCount}</div>
                       </div>
                     </Tooltip>

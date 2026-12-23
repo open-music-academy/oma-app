@@ -4,7 +4,7 @@ import slugify from '@sindresorhus/slugify';
 import { Modal } from '../modal.tsx';
 import { Spin } from '../spin.tsx';
 import { Tooltip } from '../tooltip.tsx';
-import { ExternalLinkIcon, HelpCircleIcon } from '../icons/icons.tsx';
+import { IconExternalLink, IconHelpCircle } from '../icons/icons.tsx';
 import { Trans, useTranslation } from 'react-i18next';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import React, { Fragment, useEffect, useRef, useState } from 'react';
@@ -48,7 +48,7 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClo
       <Fragment>
         {links.map(link => (
           <div key={link.key} className="line-clamp-1 text-(length:--oma-font-size-sm)">
-            <ExternalLinkIcon />
+            <IconExternalLink />
             &nbsp;
             <a title={link.text} href={link.href} target="_blank" rel="noreferrer noopener">
               {link.text}
@@ -143,7 +143,7 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClo
           <Fragment>
             &nbsp;&nbsp;
             <Tooltip title={tooltipText}>
-              <HelpCircleIcon aria-label="question-circle" className="cursor-help! text-secondary-dark!" />
+              <IconHelpCircle aria-label="question-circle" className="cursor-help! text-secondary-dark!" />
             </Tooltip>
           </Fragment>
         )}

@@ -1,6 +1,6 @@
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
-import { PlusIcon } from '../../components/icons/icons.tsx';
+import { IconPlus } from '../../components/icons/icons.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import { Radio } from '../../components/radio.tsx';
 import { Button } from '../../components/ui/button.tsx';
@@ -384,7 +384,7 @@ function EarTrainingEditor({ content, onContentChanged }) {
       </Form>
 
       <Button onClick={handleAddButtonClick}>
-        <PlusIcon aria-label="plus" />
+        <IconPlus aria-label="plus" />
         {t('addTest')}
       </Button>
     </div>

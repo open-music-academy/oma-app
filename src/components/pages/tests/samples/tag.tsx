@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Tag } from '../../../tag.tsx';
-import { TagIcon, XIcon } from '../../../icons/icons.tsx';
+import { IconTag, IconX } from '../../../icons/icons.tsx';
 import { Playground, Sample, SampleSection, SampleState, SampleStates, boolean, text } from '../sample.tsx';
 
 const GENRES = ['Baroque', 'Classical', 'Romantic', 'Jazz'];
@@ -44,7 +44,7 @@ export default function TagSample() {
           </SampleState>
           <SampleState label="Closable">
             <Tag closable>Violin</Tag>
-            <Tag closable closeIcon={<XIcon aria-label="remove" />}>
+            <Tag closable closeIcon={<IconX aria-label="remove" />}>
               Cello
             </Tag>
           </SampleState>
@@ -55,7 +55,7 @@ export default function TagSample() {
           </SampleState>
           <SampleState label="With an icon">
             <Tag>
-              <TagIcon /> Lesson
+              <IconTag /> Lesson
             </Tag>
           </SampleState>
           <SampleState label="Checkable">

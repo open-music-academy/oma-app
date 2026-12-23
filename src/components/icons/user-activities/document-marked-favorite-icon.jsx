@@ -1,9 +1,9 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
 
-export function DocumentMarkedFavoriteIconComponent() {
+export function DocumentMarkedFavoriteIconComponent(props) {
   return (
-    <svg width="1em" height="1em" viewBox="0 0 1000 1000" style={{ enableBackground: 'new 0 0 1000 1000' }}>
+    <svg width="1em" height="1em" viewBox="0 0 1000 1000" style={{ enableBackground: 'new 0 0 1000 1000' }} {...props}>
       <path
         style={{ fill: 'none', stroke: 'currentColor', strokeWidth: 60, strokeLinecap: 'round', strokeMiterlimit: 10 }}
         d="M705.84 636.95v108.13m-3.13 73.03v23.94c0 39.42-31.96 71.38-71.38 71.38H188.28c-39.42 0-71.38-31.96-71.38-71.38v-684.1c0-39.42 31.96-71.38 71.38-71.38h443.04c39.42 0 71.38 31.96 74.51 71.38v16.04"

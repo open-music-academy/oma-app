@@ -7,7 +7,7 @@ import routes from '../../utils/routes.js';
 import Logger from '../../common/logger.js';
 import { useUser } from '../user-context.jsx';
 import RoomMedia from '../room/room-media.jsx';
-import { InputsIcon, UsersGroupIcon, UserIcon } from '../icons/icons.tsx';
+import { IconTextCaption, IconUsersGroup, IconUser } from '../icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
 import RoomMembers from '../room/room-members.jsx';
@@ -23,7 +23,7 @@ import { FAVORITE_TYPE } from '../../domain/constants.js';
 import PrivateIcon from '../icons/general/private-icon.jsx';
 import React, { Fragment, useMemo, useState } from 'react';
 import { confirmLeaveRoom } from '../confirmation-dialogs.jsx';
-import SettingsIcon from '../icons/main-menu/settings-icon.jsx';
+import IconSettings from '../icons/main-menu/settings-icon.jsx';
 import RoomApiClient from '../../api-clients/room-api-client.js';
 import RoomDocumentInputs from '../room/room-document-inputs.jsx';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
@@ -197,7 +197,7 @@ export default function Room({ initialState }) {
     },
     {
       key: TAB_KEYS.documentInputs,
-      icon: <InputsIcon />,
+      icon: <IconTextCaption />,
       label: t('roomDocumentInputsTitle'),
       children: (
         <div className="Tabs-tabPane">
@@ -208,7 +208,7 @@ export default function Room({ initialState }) {
     },
     {
       key: TAB_KEYS.members,
-      icon: room.isCollaborative ? <UsersGroupIcon aria-label="team" /> : <UserIcon aria-label="user" />,
+      icon: room.isCollaborative ? <IconUsersGroup aria-label="team" /> : <IconUser aria-label="user" />,
       label: getMembersTabTitle(),
       children: (
         <div className="Tabs-tabPane">
@@ -225,7 +225,7 @@ export default function Room({ initialState }) {
     },
     {
       key: TAB_KEYS.settings,
-      icon: <SettingsIcon />,
+      icon: <IconSettings />,
       label: t('common:settings'),
       children: (
         <div className="Tabs-tabPane">

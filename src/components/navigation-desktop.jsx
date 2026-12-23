@@ -17,7 +17,7 @@ import { useNotificationsCount } from './notification-context.jsx';
 import { getCommonNavigationMenuItems } from './navigation-utils.jsx';
 import { useGetCurrentUrl, useScrollTopOffset } from '../ui/hooks.js';
 import LanguageDataProvider from '../localization/language-data-provider.js';
-import { BellIcon, ChevronDownIcon, SearchIcon, ChevronUpIcon } from './icons/icons.tsx';
+import { IconBell, IconChevronDown, IconSearch, IconChevronUp } from './icons/icons.tsx';
 
 function NavigationDesktop() {
   const user = useUser();
@@ -93,7 +93,7 @@ function NavigationDesktop() {
       <Tooltip title={t('common:notificationsTooltip', { count: notificationsCount })}>
         <a href={routes.getDashboardUrl({ tab: 'notifications' })}>
           <Badge dot offset={[-2, 2]} count={notificationsCount}>
-            <BellIcon aria-label="bell" />
+            <IconBell aria-label="bell" />
           </Badge>
         </a>
       </Tooltip>
@@ -121,7 +121,7 @@ function NavigationDesktop() {
         <div className="grid cursor-pointer grid-flow-col items-center gap-2.5">
           {selectedLanguageCode.toUpperCase()}
           <div className="pr-2.5 text-(length:--oma-font-size-sm) text-foreground-secondary">
-            {isLanguageMenuOpen ? <ChevronUpIcon aria-label="up" /> : <ChevronDownIcon aria-label="down" />}
+            {isLanguageMenuOpen ? <IconChevronUp aria-label="up" /> : <IconChevronDown aria-label="down" />}
           </div>
         </div>
       </Dropdown>
@@ -178,7 +178,7 @@ function NavigationDesktop() {
           />
           <div>{user.displayName}</div>
           <div className="pr-2.5 text-(length:--oma-font-size-sm) text-foreground-secondary">
-            {isMainMenuOpen ? <ChevronUpIcon aria-label="up" /> : <ChevronDownIcon aria-label="down" />}
+            {isMainMenuOpen ? <IconChevronUp aria-label="up" /> : <IconChevronDown aria-label="down" />}
           </div>
         </div>
       </Dropdown>
@@ -203,11 +203,11 @@ function NavigationDesktop() {
         <SearchBar onSearch={handleSearch} size="medium" onBlur={handleSearchBarBlur} />
         <div
           className={classNames(
-            'absolute inset-0 w-[35px] justify-center rounded-md bg-white pr-[5px] text-foreground hovered:w-0',
+            'absolute inset-0 w-[35px] items-center justify-center rounded-md bg-white pr-[5px] text-foreground hovered:w-0',
             isSearchBarActive ? 'hidden' : 'flex'
           )}
         >
-          <SearchIcon aria-label="search" />
+          <IconSearch aria-label="search" />
         </div>
       </div>
       <div className="grid grid-flow-col items-center gap-5">

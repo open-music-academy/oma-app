@@ -10,7 +10,7 @@ import SectionDisplay from '../section-display.jsx';
 import { useRequest } from '../request-context.js';
 import { useService } from '../container-context.js';
 import { useDateFormat } from '../locale-context.jsx';
-import { AlignLeftIcon } from '../icons/icons.tsx';
+import { IconAlignLeft } from '../icons/icons.tsx';
 import { Trans, useTranslation } from 'react-i18next';
 import PreviewIcon from '../icons/general/preview-icon.jsx';
 import PluginRegistry from '../../plugins/plugin-registry.js';
@@ -272,7 +272,7 @@ function Comparison({ initialState }) {
       {
         key: 'textDisplay',
         tooltip: t('tooltipTextDisplay'),
-        icon: <AlignLeftIcon aria-label="align-left" />,
+        icon: <IconAlignLeft aria-label="align-left" />,
         isVisible: displayMode === DISPLAY_MODE.preview,
         handleAction: () => handleSectionDisplayModeChange(sectionComparison.key, DISPLAY_MODE.text)
       },

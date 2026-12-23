@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import type { ComponentProps } from 'react';
 import { Segmented } from '../../../segmented.tsx';
-import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon } from '../../../icons/icons.tsx';
+import { IconAlignCenter, IconAlignLeft, IconAlignRight } from '../../../icons/icons.tsx';
 import { Playground, Sample, SampleSection, SampleState, SampleStates, boolean, number } from '../sample.tsx';
 
 type SegmentedOptions = ComponentProps<typeof Segmented>['options'];
@@ -9,9 +9,9 @@ type SegmentedOptions = ComponentProps<typeof Segmented>['options'];
 const INSTRUMENTS = ['Piano', 'Violin', 'Cello', 'Flute', 'Harp'];
 
 const ALIGNMENTS: SegmentedOptions = [
-  { value: 'left', label: <AlignLeftIcon aria-label="Left" /> },
-  { value: 'center', label: <AlignCenterIcon aria-label="Center" /> },
-  { value: 'right', label: <AlignRightIcon aria-label="Right" /> }
+  { value: 'left', label: <IconAlignLeft aria-label="Left" /> },
+  { value: 'center', label: <IconAlignCenter aria-label="Center" /> },
+  { value: 'right', label: <IconAlignRight aria-label="Right" /> }
 ];
 
 const WITH_DISABLED: SegmentedOptions = [

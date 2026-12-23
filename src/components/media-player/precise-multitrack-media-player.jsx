@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import deepEqual from 'fast-deep-equal';
 import Logger from '../../common/logger.js';
 import { useTranslation } from 'react-i18next';
-import { LoadMusicIcon, SpinIcon } from '../icons/icons.tsx';
+import { LoadMusicIcon, IconLoader2 } from '../icons/icons.tsx';
 import { handleError } from '../../ui/error-helper.js';
 import TrackMixerDisplay from './track-mixer-display.jsx';
 import { useOnComponentUnmount } from '../../ui/hooks.js';
@@ -279,7 +279,7 @@ function PreciseMultitrackMediaPlayer({
       {overlayStates.includes(currentPlayer?.state) && (
         <div className="MultitrackMediaPlayer-overlay MultitrackMediaPlayer-overlay--bordered">
           <Button size="lg" onClick={handleLoadClick} disabled={currentPlayer?.state === STATE.loading}>
-            {currentPlayer?.state === STATE.loading ? <SpinIcon spin aria-label="loading" /> : <LoadMusicIcon />}
+            {currentPlayer?.state === STATE.loading ? <IconLoader2 spin aria-label="loading" /> : <LoadMusicIcon />}
             {t('loadButtonText')}
           </Button>
         </div>

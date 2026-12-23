@@ -1,7 +1,7 @@
 import React from 'react';
 import { Button } from './ui/button.tsx';
 import PropTypes from 'prop-types';
-import { XIcon } from './icons/icons.tsx';
+import { IconX } from './icons/icons.tsx';
 import { noop } from '../utils/noop.ts';
 
 function FocusHeader({ title, children = null, onClose = noop }) {
@@ -13,7 +13,7 @@ function FocusHeader({ title, children = null, onClose = noop }) {
       </div>
       <div>
         <Button variant="link" onClick={onClose} size="icon">
-          <XIcon aria-label="close" />
+          <IconX aria-label="close" />
         </Button>
       </div>
     </div>

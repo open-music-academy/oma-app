@@ -1,9 +1,16 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
 
-export function RecentContributionsIconComponent() {
+export function RecentContributionsIconComponent(props) {
   return (
-    <svg width="1em" height="1em" viewBox="0 0 1000 1000" style={{ enableBackground: 'new 0 0 1000 1000' }} role="img">
+    <svg
+      width="1em"
+      height="1em"
+      viewBox="0 0 1000 1000"
+      style={{ enableBackground: 'new 0 0 1000 1000' }}
+      role="img"
+      {...props}
+    >
       <path
         d="M915.83 260.45v520.42c0 37.37-30.29 67.66-67.66 67.66H369.23c-37.37 0-67.66-30.29-67.66-67.66V104c0-37.37 30.29-67.66 67.66-67.66h331.82l214.78 224.11z"
         style={{

@@ -5,21 +5,21 @@ import { useStableCallback } from '../../ui/hooks.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { CELL_TYPE, DESIGNER_CELL_ACTION, DESIGNER_CELL_TYPE } from './table-utils.js';
 import {
-  RowInsertTopIcon,
-  RowInsertBottomIcon,
-  RowRemoveIcon,
-  ColumnInsertLeftIcon,
-  ColumnInsertRightIcon,
-  ColumnRemoveIcon,
-  ArrowsJoinIcon,
-  ArrowsSplitIcon,
-  FillColorIcon,
-  LayoutAlignTopIcon,
-  LayoutAlignMiddleIcon,
-  LayoutAlignBottomIcon,
-  AlignLeftIcon,
-  AlignCenterIcon,
-  AlignRightIcon
+  IconRowInsertTop,
+  IconRowInsertBottom,
+  IconRowRemove,
+  IconColumnInsertLeft,
+  IconColumnInsertRight,
+  IconColumnRemove,
+  IconArrowsJoin2,
+  IconArrowsSplit2,
+  IconBucketDroplet,
+  IconLayoutAlignTop,
+  IconLayoutAlignMiddle,
+  IconLayoutAlignBottom,
+  IconAlignLeft,
+  IconAlignCenter,
+  IconAlignRight
 } from '../../components/icons/icons.tsx';
 import { noop } from '../../utils/noop.ts';
 
@@ -42,132 +42,132 @@ export const menuGroupInfos = {
 export const menuItemInfos = {
   [DESIGNER_CELL_ACTION.convertAllToHeaderCells]: {
     translationKey: 'cellAction_convertAllToHeaderCells',
-    icon: FillColorIcon,
+    icon: IconBucketDroplet,
     iconLabel: 'bg-colors'
   },
   [DESIGNER_CELL_ACTION.convertAllToBodyCells]: {
     translationKey: 'cellAction_convertAllToBodyCells',
-    icon: FillColorIcon,
+    icon: IconBucketDroplet,
     iconLabel: 'bg-colors'
   },
   [DESIGNER_CELL_ACTION.convertToHeaderRow]: {
     translationKey: 'cellAction_convertToHeaderRow',
-    icon: FillColorIcon,
+    icon: IconBucketDroplet,
     iconLabel: 'bg-colors'
   },
   [DESIGNER_CELL_ACTION.convertToBodyRow]: {
     translationKey: 'cellAction_convertToBodyRow',
-    icon: FillColorIcon,
+    icon: IconBucketDroplet,
     iconLabel: 'bg-colors'
   },
   [DESIGNER_CELL_ACTION.convertToHeaderColumn]: {
     translationKey: 'cellAction_convertToHeaderColumn',
-    icon: FillColorIcon,
+    icon: IconBucketDroplet,
     iconLabel: 'bg-colors'
   },
   [DESIGNER_CELL_ACTION.convertToBodyColumn]: {
     translationKey: 'cellAction_convertToBodyColumn',
-    icon: FillColorIcon,
+    icon: IconBucketDroplet,
     iconLabel: 'bg-colors'
   },
   [DESIGNER_CELL_ACTION.convertToHeaderCell]: {
     translationKey: 'cellAction_convertToHeaderCell',
-    icon: FillColorIcon,
+    icon: IconBucketDroplet,
     iconLabel: 'bg-colors'
   },
   [DESIGNER_CELL_ACTION.convertToBodyCell]: {
     translationKey: 'cellAction_convertToBodyCell',
-    icon: FillColorIcon,
+    icon: IconBucketDroplet,
     iconLabel: 'bg-colors'
   },
   [DESIGNER_CELL_ACTION.insertRowBefore]: {
     translationKey: 'cellAction_insertRowBefore',
-    icon: RowInsertTopIcon,
+    icon: IconRowInsertTop,
     iconLabel: 'insert-row-above'
   },
   [DESIGNER_CELL_ACTION.insertRowAfter]: {
     translationKey: 'cellAction_insertRowAfter',
-    icon: RowInsertBottomIcon,
+    icon: IconRowInsertBottom,
     iconLabel: 'insert-row-below'
   },
   [DESIGNER_CELL_ACTION.deleteRow]: {
     translationKey: 'cellAction_deleteRow',
-    icon: RowRemoveIcon,
+    icon: IconRowRemove,
     iconLabel: 'delete-row'
   },
   [DESIGNER_CELL_ACTION.insertColumnBefore]: {
     translationKey: 'cellAction_insertColumnBefore',
-    icon: ColumnInsertLeftIcon,
+    icon: IconColumnInsertLeft,
     iconLabel: 'insert-row-left'
   },
   [DESIGNER_CELL_ACTION.insertColumnAfter]: {
     translationKey: 'cellAction_insertColumnAfter',
-    icon: ColumnInsertRightIcon,
+    icon: IconColumnInsertRight,
     iconLabel: 'insert-row-right'
   },
   [DESIGNER_CELL_ACTION.deleteColumn]: {
     translationKey: 'cellAction_deleteColumn',
-    icon: ColumnRemoveIcon,
+    icon: IconColumnRemove,
     iconLabel: 'delete-column'
   },
   [DESIGNER_CELL_ACTION.connectToRowBefore]: {
     translationKey: 'cellAction_connectToRowBefore',
-    icon: ArrowsJoinIcon,
+    icon: IconArrowsJoin2,
     iconLabel: 'merge-cells'
   },
   [DESIGNER_CELL_ACTION.connectToRowAfter]: {
     translationKey: 'cellAction_connectToRowAfter',
-    icon: ArrowsJoinIcon,
+    icon: IconArrowsJoin2,
     iconLabel: 'merge-cells'
   },
   [DESIGNER_CELL_ACTION.connectToColumnBefore]: {
     translationKey: 'cellAction_connectToColumnBefore',
-    icon: ArrowsJoinIcon,
+    icon: IconArrowsJoin2,
     iconLabel: 'merge-cells'
   },
   [DESIGNER_CELL_ACTION.connectToColumnAfter]: {
     translationKey: 'cellAction_connectToColumnAfter',
-    icon: ArrowsJoinIcon,
+    icon: IconArrowsJoin2,
     iconLabel: 'merge-cells'
   },
   [DESIGNER_CELL_ACTION.disconnectAllCells]: {
     translationKey: 'cellAction_disconnectAllCells',
-    icon: ArrowsSplitIcon,
+    icon: IconArrowsSplit2,
     iconLabel: 'split-cells'
   },
   [DESIGNER_CELL_ACTION.disconnectCell]: {
     translationKey: 'cellAction_disconnectCell',
-    icon: ArrowsSplitIcon,
+    icon: IconArrowsSplit2,
     iconLabel: 'split-cells'
   },
   [DESIGNER_CELL_ACTION.setVerticalAlignmentToTop]: {
     translationKey: 'cellAction_setVerticalAlignmentToTop',
-    icon: LayoutAlignTopIcon,
+    icon: IconLayoutAlignTop,
     iconLabel: 'vertical-align-top'
   },
   [DESIGNER_CELL_ACTION.setVerticalAlignmentToMiddle]: {
     translationKey: 'cellAction_setVerticalAlignmentToMiddle',
-    icon: LayoutAlignMiddleIcon,
+    icon: IconLayoutAlignMiddle,
     iconLabel: 'vertical-align-middle'
   },
   [DESIGNER_CELL_ACTION.setVerticalAlignmentToBottom]: {
     translationKey: 'cellAction_setVerticalAlignmentToBottom',
-    icon: LayoutAlignBottomIcon,
+    icon: IconLayoutAlignBottom,
     iconLabel: 'vertical-align-bottom'
   },
   [DESIGNER_CELL_ACTION.setHorizontalAlignmentToLeft]: {
     translationKey: 'cellAction_setHorizontalAlignmentToLeft',
-    icon: AlignLeftIcon,
+    icon: IconAlignLeft,
     iconLabel: 'align-left'
   },
   [DESIGNER_CELL_ACTION.setHorizontalAlignmentToCenter]: {
     translationKey: 'cellAction_setHorizontalAlignmentToCenter',
-    icon: AlignCenterIcon,
+    icon: IconAlignCenter,
     iconLabel: 'align-center'
   },
   [DESIGNER_CELL_ACTION.setHorizontalAlignmentToRight]: {
     translationKey: 'cellAction_setHorizontalAlignmentToRight',
-    icon: AlignRightIcon,
+    icon: IconAlignRight,
     iconLabel: 'align-right'
   }
 };

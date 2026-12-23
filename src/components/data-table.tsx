@@ -8,13 +8,13 @@ import type { CSSProperties, ReactNode } from 'react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table.tsx';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select.tsx';
 import {
-  ArrowDownIcon,
-  ArrowsDownUpIcon,
-  ArrowUpIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  ChevronsLeftIcon,
-  ChevronsRightIcon
+  IconArrowDown,
+  IconArrowsDownUp,
+  IconArrowUp,
+  IconChevronLeft,
+  IconChevronRight,
+  IconChevronsLeft,
+  IconChevronsRight
 } from './icons/icons.tsx';
 import {
   createPaginatedRowModel,
@@ -154,12 +154,12 @@ function getMetaStyle(meta: DataTableColumnMeta | undefined): CSSProperties | un
 
 function SortIcon({ direction }: { direction: false | 'asc' | 'desc' }) {
   if (direction === 'asc') {
-    return <ArrowUpIcon className="shrink-0" />;
+    return <IconArrowUp className="shrink-0" />;
   }
   if (direction === 'desc') {
-    return <ArrowDownIcon className="shrink-0" />;
+    return <IconArrowDown className="shrink-0" />;
   }
-  return <ArrowsDownUpIcon className="shrink-0 text-muted-foreground" />;
+  return <IconArrowsDownUp className="shrink-0" />;
 }
 
 function HeaderCell<TData extends RowData>({
@@ -303,10 +303,10 @@ function DataTablePaginationBar({
         <div className="flex items-center gap-x-6 lg:gap-x-8">
           <div className="text-sm font-medium text-nowrap">{t('pageOfPages', { page, pageCount })}</div>
           <div className="flex items-center gap-2">
-            {pageButton(t('firstPage'), 1, page <= 1, <ChevronsLeftIcon />, 'max-lg:hidden')}
-            {pageButton(t('previousPage'), page - 1, page <= 1, <ChevronLeftIcon />)}
-            {pageButton(t('nextPage'), page + 1, page >= pageCount, <ChevronRightIcon />)}
-            {pageButton(t('lastPage'), pageCount, page >= pageCount, <ChevronsRightIcon />, 'max-lg:hidden')}
+            {pageButton(t('firstPage'), 1, page <= 1, <IconChevronsLeft />, 'max-lg:hidden')}
+            {pageButton(t('previousPage'), page - 1, page <= 1, <IconChevronLeft />)}
+            {pageButton(t('nextPage'), page + 1, page >= pageCount, <IconChevronRight />)}
+            {pageButton(t('lastPage'), pageCount, page >= pageCount, <IconChevronsRight />, 'max-lg:hidden')}
           </div>
         </div>
       </div>
@@ -428,7 +428,7 @@ export function DataTable<TData extends RowData>({
                   aria-expanded={isExpanded}
                   onClick={row.getToggleExpandedHandler()}
                 >
-                  <ChevronRightIcon className={cn('transition-transform', isExpanded && 'rotate-90')} />
+                  <IconChevronRight className={cn('transition-transform', isExpanded && 'rotate-90')} />
                 </Button>
               )}
             </TableCell>

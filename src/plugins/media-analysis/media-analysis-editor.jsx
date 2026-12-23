@@ -24,7 +24,7 @@ import { usePercentageFormat } from '../../components/locale-context.jsx';
 import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
 import EmptyState, { EMPTY_STATE_STATUS } from '../../components/empty-state.jsx';
 import { useMediaDurations } from '../../components/media-player/media-hooks.js';
-import { TableExportIcon, TableImportIcon } from '../../components/icons/icons.tsx';
+import { IconTableDown, IconTableImport } from '../../components/icons/icons.tsx';
 import { formatMediaPosition, shouldDisableVideo } from '../../utils/media-utils.js';
 import PlayerSettingsEditor from '../../components/media-player/player-settings-editor.jsx';
 import TimecodeFineTunningInput from '../../components/media-player/timecode-fine-tunning-input.jsx';
@@ -243,7 +243,7 @@ function MediaAnalysisEditor({ content, onContentChanged }) {
                 title: t('exportAsCsv'),
                 icon: (
                   <div className="MediaAnalysisEditor-segmentsActionButton text-foreground">
-                    <TableExportIcon />
+                    <IconTableDown />
                   </div>
                 )
               },
@@ -252,7 +252,7 @@ function MediaAnalysisEditor({ content, onContentChanged }) {
                 title: t('importFromCsv'),
                 icon: (
                   <div className="MediaAnalysisEditor-segmentsActionButton text-foreground">
-                    <TableImportIcon />
+                    <IconTableImport />
                   </div>
                 )
               }

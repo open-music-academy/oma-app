@@ -1,9 +1,16 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
 
-export function AnalysisIconComponent() {
+export function AnalysisIconComponent(props) {
   return (
-    <svg width="1em" height="1em" viewBox="0 0 1000 1000" style={{ enableBackground: 'new 0 0 1000 1000' }} role="img">
+    <svg
+      width="1em"
+      height="1em"
+      viewBox="0 0 1000 1000"
+      style={{ enableBackground: 'new 0 0 1000 1000' }}
+      role="img"
+      {...props}
+    >
       <path
         d="M147 562.5c-6.5-.1-11.8-5.4-11.8-11.9V437.4c0-6.5 5.3-11.9 11.8-11.9 6.5.1 11.8 5.4 11.8 11.9v113.2c0 6.5-5.3 11.8-11.8 11.9"
         style={{ fill: 'currentColor' }}

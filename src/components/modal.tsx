@@ -2,7 +2,7 @@ import { cn } from 'cn';
 import { createPortal } from 'react-dom';
 import { Dialog as DialogPrimitive } from 'radix-ui';
 import { Button } from './ui/button.tsx';
-import { SpinIcon, XIcon } from './icons/icons.tsx';
+import { IconLoader2, IconX } from './icons/icons.tsx';
 import React, { Activity, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, MouseEvent, ReactElement, ReactNode } from 'react';
 
@@ -89,7 +89,7 @@ export function ModalBox({
           className="absolute top-4 right-4 text-black/45 hover:text-foreground"
           onClick={onClose}
         >
-          <XIcon aria-label="close" className="text-[22px]" />
+          <IconX aria-label="close" className="text-[22px]" />
         </Button>
       )}
       {!!title && (
@@ -130,7 +130,7 @@ export function FooterButton({
   const { loading = false, disabled = false, className } = buttonProps ?? {};
   return (
     <Button variant={variant} className={className} disabled={disabled || loading} onClick={onClick}>
-      {loading ? <SpinIcon spin aria-label="loading" /> : null}
+      {loading ? <IconLoader2 spin aria-label="loading" /> : null}
       {children}
     </Button>
   );

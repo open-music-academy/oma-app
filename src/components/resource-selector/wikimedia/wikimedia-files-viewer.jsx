@@ -5,7 +5,7 @@ import { Spin } from '../../spin.tsx';
 import { Tooltip } from '../../tooltip.tsx';
 import EmptyState from '../../empty-state.jsx';
 import { useTranslation } from 'react-i18next';
-import { SearchIcon } from '../../icons/icons.tsx';
+import { IconSearch } from '../../icons/icons.tsx';
 import useInfiniteScroll from 'react-infinite-scroll-hook';
 import PreviewIcon from '../../icons/general/preview-icon.jsx';
 import WikimediaIcon from '../../icons/wikimedia/wikimedia-icon.jsx';
@@ -120,7 +120,7 @@ function WikimediaFilesViewer({
       {!!showSearchResultEmptyState && (
         <div className="m-auto flex h-full items-center [justify-content:stretch]">
           <EmptyState
-            icon={<SearchIcon aria-label="search" />}
+            icon={<IconSearch aria-label="search" />}
             title={t('common:searchResultEmptyStateTitle', { text: searchTerm })}
             subtitle={t('common:searchOrFilterResultEmptyStateSubtitle')}
           />

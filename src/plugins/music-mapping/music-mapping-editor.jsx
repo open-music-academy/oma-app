@@ -1,7 +1,7 @@
 import React, { useRef, useId, useEffect, useState } from 'react';
 import ItemPanel from './custom-item-panel.jsx';
 import { useTranslation } from 'react-i18next';
-import { PlusIcon } from '../../components/icons/icons.tsx';
+import { IconPlus } from '../../components/icons/icons.tsx';
 import MusicMappingInfo from './music-mapping-info.jsx';
 import { Radio } from '../../components/radio.tsx';
 import { Input } from '../../components/input.tsx';
@@ -460,7 +460,7 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
       )}
 
       <Button onClick={handleAddButtonClick}>
-        <PlusIcon aria-label="plus" />
+        <IconPlus aria-label="plus" />
         {t('addElement')}
       </Button>
     </div>

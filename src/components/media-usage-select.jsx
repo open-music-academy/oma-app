@@ -6,7 +6,7 @@ import { Radio } from './radio.tsx';
 import { Popover } from './popover.tsx';
 import { Button } from './ui/button.tsx';
 import { useTranslation } from 'react-i18next';
-import { CircleFilledIcon } from './icons/icons.tsx';
+import { IconCircleFilled } from './icons/icons.tsx';
 import {
   MEDIA_USAGE_KEYS,
   MEDIA_USAGE_FILTER_CRITERIA_VALUES,
@@ -61,7 +61,7 @@ function MediaUsageSelect({ value = '', onChange = noop, disabled = false }) {
       >
         <div className="font-bold">{optionKey}</div>
         <div className={iconClasses}>
-          <CircleFilledIcon />
+          <IconCircleFilled />
         </div>
       </div>
     );

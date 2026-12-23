@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 import MarkdownInput from './markdown-input.jsx';
 import { useDateFormat } from './locale-context.jsx';
 import React, { Fragment, useEffect, useState } from 'react';
-import { SpinIcon } from './icons/icons.tsx';
+import { IconLoader2 } from './icons/icons.tsx';
 import { useSessionAwareApiClient } from '../ui/api-helper.js';
 import { documentInputSectionCommentShape } from '../ui/default-prop-types.js';
 import DocumentInputApiClient from '../api-clients/document-input-api-client.js';
@@ -105,7 +105,7 @@ function DocumentInputSectionComments({ documentInputId, sectionKey, initialComm
           onClick={handlePostCommentClick}
           disabled={isPostingDisabled || showAsLoading}
         >
-          {showAsLoading ? <SpinIcon spin aria-label="loading" /> : null}
+          {showAsLoading ? <IconLoader2 spin aria-label="loading" /> : null}
           {t('common:postCommentButtonText')}
         </Button>
       </div>

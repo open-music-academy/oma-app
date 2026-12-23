@@ -1,9 +1,9 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
 
-export function AudioIconComponent() {
+export function AudioIconComponent(props) {
   return (
-    <svg height="1em" style={{ enableBackground: 'new 0 0 1000 1000' }} width="1em" viewBox="0 0 1000 1000">
+    <svg height="1em" style={{ enableBackground: 'new 0 0 1000 1000' }} width="1em" viewBox="0 0 1000 1000" {...props}>
       <path
         style={{ display: 'inline', fill: 'currentColor', strokeWidth: '2' }}
         d="M504.12 170.814 170.156 383.93H70.293c-20.57 0-37.243 16.674-37.243 37.244v136.81c0 20.57 16.673 37.243 37.243 37.243h99.863L504.12 810.973c32.26 18.533 72.49-4.767 72.49-41.97V212.785c0-37.204-40.23-60.503-72.49-41.97z"

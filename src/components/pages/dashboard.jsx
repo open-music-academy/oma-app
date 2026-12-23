@@ -13,7 +13,7 @@ import { Tabs } from '../tabs.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import RoomIcon from '../icons/general/room-icon.jsx';
 import StorageTab from '../dashboard/storage-tab.jsx';
-import FileIcon from '../icons/general/file-icon.jsx';
+import IconFile from '../icons/general/file-icon.jsx';
 import { useSettings } from '../settings-context.js';
 import SettingsTab from '../dashboard/settings-tab.jsx';
 import HelpIcon from '../icons/main-menu/help-icon.jsx';
@@ -22,9 +22,9 @@ import DocumentsTab from '../dashboard/documents-tab.jsx';
 import ActivitiesTab from '../dashboard/activities-tab.jsx';
 import HistoryIcon from '../icons/general/history-icon.jsx';
 import PrivateIcon from '../icons/general/private-icon.jsx';
-import { FavoriteIcon, InputsIcon, BellIcon } from '../icons/icons.tsx';
+import { IconHeart, IconTextCaption, IconBell } from '../icons/icons.tsx';
 import { useDebouncedFetchingState } from '../../ui/hooks.js';
-import SettingsIcon from '../icons/main-menu/settings-icon.jsx';
+import IconSettings from '../icons/main-menu/settings-icon.jsx';
 import React, { Fragment, useCallback, useState } from 'react';
 import UserApiClient from '../../api-clients/user-api-client.js';
 import RoomApiClient from '../../api-clients/room-api-client.js';
@@ -240,7 +240,7 @@ function Dashboard({ initialState }) {
     }),
     createTabItem({
       tabKey: DASHBOARD_TAB_KEY.favorites,
-      icon: <FavoriteIcon />,
+      icon: <IconHeart />,
       content: <FavoritesTab favorites={favorites} loading={fetchingFavorites} />
     }),
     createTabItem({
@@ -250,12 +250,12 @@ function Dashboard({ initialState }) {
     }),
     createTabItem({
       tabKey: DASHBOARD_TAB_KEY.documents,
-      icon: <FileIcon />,
+      icon: <IconFile />,
       content: <DocumentsTab documents={documents} loading={fetchingDocuments} />
     }),
     createTabItem({
       tabKey: DASHBOARD_TAB_KEY.documentInputs,
-      icon: <InputsIcon />,
+      icon: <IconTextCaption />,
       content: (
         <DocumentInputsTab
           documentInputs={documentInputs}
@@ -266,7 +266,7 @@ function Dashboard({ initialState }) {
     }),
     createTabItem({
       tabKey: DASHBOARD_TAB_KEY.notifications,
-      icon: <BellIcon aria-label="bell" />,
+      icon: <IconBell aria-label="bell" />,
       customLabel: (
         <Tooltip title={notificationsCount ? t('common:notificationsTooltip', { count: notificationsCount }) : null}>
           <Badge dot offset={[5, 0]} count={notificationsCount}>
@@ -296,7 +296,7 @@ function Dashboard({ initialState }) {
     }),
     createTabItem({
       tabKey: DASHBOARD_TAB_KEY.settings,
-      icon: <SettingsIcon />,
+      icon: <IconSettings />,
       content: <SettingsTab />
     })
   ];

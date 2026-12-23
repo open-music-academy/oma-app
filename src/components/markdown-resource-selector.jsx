@@ -2,7 +2,7 @@ import { Tooltip } from './tooltip.tsx';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';
-import { LinkIcon } from './icons/icons.tsx';
+import { IconLink } from './icons/icons.tsx';
 import React, { Fragment, useState } from 'react';
 import ResourceSelectorDialog from './resource-selector/resource-selector-dialog.jsx';
 import { noop } from '../utils/noop.ts';
@@ -37,7 +37,7 @@ function MarkdownResourceSelector({ small = false, disabled = false, onUrlSelect
           : 'hovered:opacity-100 active:opacity-100 focus:opacity-100'
       )}
     >
-      <LinkIcon aria-label="link" />
+      <IconLink aria-label="link" />
     </div>
   );
 

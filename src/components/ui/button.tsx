@@ -6,10 +6,11 @@ import { Slot } from 'radix-ui';
 // Adapted to antd's buttons (D-060): variants default = antd's primary, outline = antd's default, ghost = antd's
 // text, destructive = antd's danger, destructive-solid = antd's primary danger; antd's heights, padding, radii,
 // shadows, hover and disabled colors; the background fills the border box, as in antd. Icons are 1em large, in the
-// button's font size, as in antd (step 5); the HTML type is "button" unless given, as in antd (a native button would
+// button's font size, as in antd (step 5); the rule sizes Tabler's icons only, the application's own SVG icons keep
+// their sizes (Phase 5c, D-078); the HTML type is "button" unless given, as in antd (a native button would
 // submit its form).
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md border border-transparent text-sm font-normal whitespace-nowrap transition-all outline-none select-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-primary-border disabled:cursor-not-allowed disabled:border-border disabled:bg-transparent disabled:text-disabled disabled:shadow-none aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&>svg:not([class*='size-'])]:size-[1em]",
+  "group/button inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md border border-transparent text-sm font-normal whitespace-nowrap transition-all outline-none select-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-primary-border disabled:cursor-not-allowed disabled:border-border disabled:bg-transparent disabled:text-disabled disabled:shadow-none aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&>svg.tabler-icon:not([class*='size-'])]:size-[1em]",
   {
     variants: {
       variant: {

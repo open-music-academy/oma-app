@@ -3,7 +3,7 @@ import { ButtonGroup } from '../../../button-group.tsx';
 import { Dropdown } from '../../../dropdown.tsx';
 import type { DropdownItem } from '../../../dropdown.tsx';
 import { Button } from '../../../ui/button.tsx';
-import { ChevronDownIcon, PencilIcon, PlusIcon, TrashIcon } from '../../../icons/icons.tsx';
+import { IconChevronDown, IconPencil, IconPlus, IconTrash } from '../../../icons/icons.tsx';
 import { Playground, Sample, SampleSection, SampleState, SampleStates, boolean, choice, number } from '../sample.tsx';
 
 const VARIANTS = ['outline', 'default', 'secondary', 'destructive'] as const;
@@ -36,7 +36,7 @@ export default function ButtonGroupSample() {
               <Button>Save</Button>
               <Dropdown items={SAVE_OPTIONS}>
                 <Button size="icon" aria-label="More save options">
-                  <ChevronDownIcon />
+                  <IconChevronDown />
                 </Button>
               </Dropdown>
             </ButtonGroup>
@@ -44,13 +44,13 @@ export default function ButtonGroupSample() {
           <SampleState label="Icon buttons">
             <ButtonGroup>
               <Button variant="outline" size="icon" aria-label="Add">
-                <PlusIcon />
+                <IconPlus />
               </Button>
               <Button variant="outline" size="icon" aria-label="Edit">
-                <PencilIcon />
+                <IconPencil />
               </Button>
               <Button variant="outline" size="icon" aria-label="Delete">
-                <TrashIcon />
+                <IconTrash />
               </Button>
             </ButtonGroup>
           </SampleState>

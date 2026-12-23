@@ -3,7 +3,7 @@ import { Dropdown } from '../../../dropdown.tsx';
 import type { DropdownItem } from '../../../dropdown.tsx';
 import type { Placement } from '../../../placement.ts';
 import { Button } from '../../../ui/button.tsx';
-import { ChevronDownIcon, CopyIcon, DownloadIcon, PencilIcon, SettingsIcon, TrashIcon } from '../../../icons/icons.tsx';
+import { IconChevronDown, IconCopy, IconDownload, IconPencil, IconSettings, IconTrash } from '../../../icons/icons.tsx';
 import { Playground, Sample, SampleSection, SampleState, SampleStates, boolean, choice } from '../sample.tsx';
 
 const PLACEMENTS = [
@@ -24,11 +24,11 @@ const PLAIN_ITEMS: DropdownItem[] = [
 ];
 
 const ICON_ITEMS: DropdownItem[] = [
-  { key: 'edit', label: 'Edit', icon: <PencilIcon /> },
-  { key: 'duplicate', label: 'Duplicate', icon: <CopyIcon /> },
-  { key: 'download', label: 'Download', icon: <DownloadIcon /> },
+  { key: 'edit', label: 'Edit', icon: <IconPencil /> },
+  { key: 'duplicate', label: 'Duplicate', icon: <IconCopy /> },
+  { key: 'download', label: 'Download', icon: <IconDownload /> },
   { type: 'divider' },
-  { key: 'delete', label: 'Delete', icon: <TrashIcon />, danger: true }
+  { key: 'delete', label: 'Delete', icon: <IconTrash />, danger: true }
 ];
 
 const DISABLED_ITEMS: DropdownItem[] = [
@@ -67,7 +67,7 @@ function DropdownDemo({
       <Dropdown items={items} placement={placement} disabled={disabled} onSelect={setChosenKey}>
         <Button variant="outline" disabled={disabled}>
           {label}
-          <ChevronDownIcon />
+          <IconChevronDown />
         </Button>
       </Dropdown>
       <span className="text-xs text-foreground-secondary">Chosen: {chosenKey ?? '–'}</span>
@@ -109,13 +109,13 @@ export default function DropdownSample() {
         >
           {({ placement, icons, danger, submenu, disabled }) => {
             const items: DropdownItem[] = [
-              { key: 'settings', label: 'Settings', icon: icons ? <SettingsIcon /> : undefined },
-              { key: 'duplicate', label: 'Duplicate', icon: icons ? <CopyIcon /> : undefined },
+              { key: 'settings', label: 'Settings', icon: icons ? <IconSettings /> : undefined },
+              { key: 'duplicate', label: 'Duplicate', icon: icons ? <IconCopy /> : undefined },
               ...(submenu ? SUBMENU_ITEMS.slice(1) : []),
               ...(danger
                 ? [
                     { type: 'divider' } as const,
-                    { key: 'delete', label: 'Delete', icon: icons ? <TrashIcon /> : undefined, danger: true }
+                    { key: 'delete', label: 'Delete', icon: icons ? <IconTrash /> : undefined, danger: true }
                   ]
                 : [])
             ];

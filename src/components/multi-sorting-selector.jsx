@@ -1,7 +1,7 @@
 import { Button } from './ui/button.tsx';
 import PropTypes from 'prop-types';
 import React, { Fragment } from 'react';
-import { ResetIcon, PlusIcon } from './icons/icons.tsx';
+import { IconArrowBackUp, IconPlus } from './icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import SortingSelector from './sorting-selector.jsx';
 import { replaceItemAt } from '../utils/array-utils.js';
@@ -40,11 +40,11 @@ function MultiSortingSelector({ sortings, defaultSorting, options, size = 'middl
       ))}
       <div className="MultiSortingSelector-sorterButtons [&_button]:text-(length:--oma-font-size-xs)! grid grid-flow-col gap-2.5 px-[15px] py-[5px] [justify-content:start]">
         <Button variant="outline" size="sm" onClick={handleAddSorterClick}>
-          <PlusIcon aria-label="plus" />
+          <IconPlus aria-label="plus" />
           {t('addSorterButton')}
         </Button>
         <Button variant="outline" size="sm" onClick={handleResetClick}>
-          <ResetIcon />
+          <IconArrowBackUp />
           {t('resetSortersButton')}
         </Button>
       </div>

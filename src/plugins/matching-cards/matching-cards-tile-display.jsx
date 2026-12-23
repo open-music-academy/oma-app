@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { useIsMounted } from '../../ui/hooks.js';
 import Markdown from '../../components/markdown.jsx';
-import { StopIcon } from '../../components/icons/icons.tsx';
+import { IconSquareFilled } from '../../components/icons/icons.tsx';
 import { isTouchDevice } from '../../ui/browser-helper.js';
 import React, { useEffect, useRef, useState } from 'react';
 import ClientConfig from '../../bootstrap/client-config.js';
@@ -118,7 +118,7 @@ function MatchingCardsTileDisplay({
           className="flex! items-center justify-center"
           onClick={handleMediaControlClick}
         >
-          {playMedia ? <StopIcon /> : <PlayIcon />}
+          {playMedia ? <IconSquareFilled /> : <PlayIcon />}
         </Button>
       </div>
     );

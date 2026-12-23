@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { UploadTrayIcon, SpinIcon } from '../../components/icons/icons.tsx';
+import { IconUpload, IconLoader2 } from '../../components/icons/icons.tsx';
 import uniqueId from '../../utils/unique-id.js';
 import { useService } from '../../components/container-context.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
@@ -130,7 +130,7 @@ export default function VotingModeEditor({ content = null, context = null, onCon
       <FormItem label={t('dataFile')} columns="editor">
         <div className="inline-flex flex-col gap-2" style={{ width: '100%' }}>
           <FileButton accept=".xlsx,.xls,.ods,.csv,.txt" onFiles={files => handleFileUpload(files[0])}>
-            <UploadTrayIcon aria-label="upload" />
+            <IconUpload aria-label="upload" />
             {t('chooseFile')}
           </FileButton>
           {!!uploadResult
@@ -210,7 +210,7 @@ export default function VotingModeEditor({ content = null, context = null, onCon
             disabled={context.isPreview || isFetchingCount}
             onClick={handleFetchSubmissionCount}
           >
-            {isFetchingCount ? <SpinIcon spin aria-label="loading" /> : null}
+            {isFetchingCount ? <IconLoader2 spin aria-label="loading" /> : null}
             {t('votingRefreshCount')}
           </Button>
           {submissionCount !== null && <span>{t('votingSubmissionCount', { count: submissionCount })}</span>}
@@ -218,7 +218,7 @@ export default function VotingModeEditor({ content = null, context = null, onCon
       </FormItem>
       <FormItem columns="editor">
         <Button variant="destructive-solid" disabled={context.isPreview || isLocking} onClick={handleLockVoting}>
-          {isLocking ? <SpinIcon spin aria-label="loading" /> : null}
+          {isLocking ? <IconLoader2 spin aria-label="loading" /> : null}
           {t('votingLockButton')}
         </Button>
       </FormItem>

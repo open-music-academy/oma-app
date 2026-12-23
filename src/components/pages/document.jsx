@@ -40,16 +40,16 @@ import { useDebouncedFetchingState, useIsMounted } from '../../ui/hooks.js';
 import permissions, { hasUserPermission } from '../../domain/permissions.js';
 import { isRoomOwnerOrInvitedCollaborator } from '../../utils/room-utils.js';
 import {
-  InputsIcon,
-  PublishDocumentIcon,
-  SettingsIcon,
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  CloudIcon,
-  CloudUploadIcon,
-  EyeIcon,
-  ShieldCheckIcon,
-  SpinIcon
+  IconTextCaption,
+  IconWorldUpload,
+  IconSettings,
+  IconArrowLeft,
+  IconArrowRight,
+  IconCloud,
+  IconCloudUpload,
+  IconEye,
+  IconShieldCheck,
+  IconLoader2
 } from '../icons/icons.tsx';
 import { DOCUMENT_METADATA_MODAL_MODE } from '../document-metadata-modal-utils.js';
 import { ensureKeyIsExcluded, mapObjectValues } from '../../utils/object-utils.js';
@@ -1180,7 +1180,7 @@ function Document({ initialState }) {
   const renderEditFocusHeader = () => (
     <FocusHeader title={t('editDocument')} onClose={handleEditClose}>
       <div className="flex items-center phone-portrait:hidden">
-        <div>{isDirty ? <CloudUploadIcon aria-label="cloud-upload" /> : <CloudIcon aria-label="cloud" />}</div>
+        <div>{isDirty ? <IconCloudUpload aria-label="cloud-upload" /> : <IconCloud aria-label="cloud" />}</div>
         <div className="mr-control-wide ml-control text-(length:--oma-font-size-sm) italic not-desktop:hidden">
           {isDirty ? t('statusIconTooltipDirty') : t('statusIconTooltipSaved')}
         </div>
@@ -1191,12 +1191,12 @@ function Document({ initialState }) {
       </Button>
       <ButtonGroup>
         <Button disabled={!isDirty || isSaving} className="DocumentPage-focusHeaderButton" onClick={handleEditSave}>
-          {isSaving ? <SpinIcon spin aria-label="loading" /> : <SaveIcon />}
+          {isSaving ? <IconLoader2 spin aria-label="loading" /> : <SaveIcon />}
           <span>{t('saveChanges')}</span>
         </Button>
         <Tooltip title={t('extendedSaveChanges')}>
           <Button disabled={!isDirty} onClick={handleExtendedSaveModalOpen} size="icon">
-            <SettingsIcon />
+            <IconSettings />
           </Button>
         </Tooltip>
       </ButtonGroup>
@@ -1207,8 +1207,8 @@ function Document({ initialState }) {
 
   const renderHistoryFocusHeader = () => (
     <FocusHeader title={t('history')} onClose={handleHistoryClose}>
-      <div className="ml-auto grid grid-flow-col gap-2.5">
-        <EyeIcon aria-label="eye" />
+      <div className="ml-auto grid grid-flow-col items-center gap-2.5">
+        <IconEye aria-label="eye" />
         {focusHeaderHistoryInfo}
       </div>
     </FocusHeader>
@@ -1217,8 +1217,8 @@ function Document({ initialState }) {
   const renderInputsFocusHeader = () => (
     <FocusHeader title={t('inputs')} onClose={handleInputsClose}>
       {!!selectedDocumentInput && (
-        <div className="ml-auto grid grid-flow-col gap-2.5">
-          <EyeIcon aria-label="eye" />
+        <div className="ml-auto grid grid-flow-col items-center gap-2.5">
+          <IconEye aria-label="eye" />
           {focusHeaderInputInfo ? (
             <span>
               <Trans
@@ -1409,9 +1409,9 @@ function Document({ initialState }) {
           <div className="grid h-[inherit] grid-cols-[auto_1fr]">
             <div className="DocumentPage-sidePanelContentToggle" onClick={handleSidePanelToggleClick}>
               {isSidePanelMinimized ? (
-                <ArrowLeftIcon aria-label="arrow-left" />
+                <IconArrowLeft aria-label="arrow-left" />
               ) : (
-                <ArrowRightIcon aria-label="arrow-right" />
+                <IconArrowRight aria-label="arrow-right" />
               )}
             </div>
             <div className="overflow-auto rounded-md border-l border-l-border bg-white [box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border)]">
@@ -1451,7 +1451,7 @@ function Document({ initialState }) {
               style={{ ...verifiedBadgePositionInPx }}
             >
               <Tooltip title={t('common:verifiedDocumentBadge')} placement="left">
-                <ShieldCheckIcon aria-label="safety-certificate" />
+                <IconShieldCheck aria-label="safety-certificate" />
               </Tooltip>
             </div>
           )}
@@ -1466,7 +1466,7 @@ function Document({ initialState }) {
                 <FloatButton
                   icon={
                     <div className="DocumentPage-actionsPanelWrapperPublishAction">
-                      <PublishDocumentIcon />
+                      <IconWorldUpload size="1.1em" stroke={1} />
                     </div>
                   }
                   tooltip={t('common:publish')}
@@ -1497,7 +1497,7 @@ function Document({ initialState }) {
                 <FloatButton
                   className={classNames('DocumentPage-inputsPanelButton', { 'is-animated': hasPendingInputChanges })}
                   badge={{ dot: hasPendingInputChanges }}
-                  icon={<InputsIcon />}
+                  icon={<IconTextCaption />}
                   tooltip={t('inputsActionTooltip')}
                   onClick={handleInputsOpen}
                 />

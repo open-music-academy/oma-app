@@ -1,6 +1,6 @@
 import React from 'react';
 import { Button } from '../../../ui/button.tsx';
-import { PlusIcon, TrashIcon } from '../../../icons/icons.tsx';
+import { IconPlus, IconTrash } from '../../../icons/icons.tsx';
 import { Playground, Sample, SampleSection, SampleState, SampleStates, boolean, choice, text } from '../sample.tsx';
 
 const VARIANTS = ['default', 'outline', 'secondary', 'ghost', 'destructive', 'destructive-solid', 'link'] as const;
@@ -37,11 +37,11 @@ export default function ButtonSample() {
           </SampleState>
           <SampleState label="With an icon">
             <Button>
-              <PlusIcon />
+              <IconPlus />
               Create
             </Button>
             <Button variant="outline" size="icon" aria-label="Delete">
-              <TrashIcon />
+              <IconTrash />
             </Button>
           </SampleState>
         </SampleStates>
@@ -58,7 +58,7 @@ export default function ButtonSample() {
         >
           {({ children, variant, size, disabled, icon }) => (
             <Button variant={variant} size={size} disabled={disabled}>
-              {icon ? <PlusIcon /> : null}
+              {icon ? <IconPlus /> : null}
               {children}
             </Button>
           )}

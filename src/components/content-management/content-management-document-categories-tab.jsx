@@ -6,7 +6,7 @@ import EmptyState from '../empty-state.jsx';
 import routes from '../../utils/routes.js';
 import FilterInput from '../filter-input.jsx';
 import { useTranslation } from 'react-i18next';
-import { CategoryIcon, PlusIcon } from '../icons/icons.tsx';
+import { IconCategory2, IconPlus } from '../icons/icons.tsx';
 import { Collapse } from '../collapse.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
@@ -266,11 +266,11 @@ function ContentManagementDocumentCategoriesTab() {
 
       {!fetchingData && !!showEmptyState && (
         <EmptyState
-          icon={<CategoryIcon />}
+          icon={<IconCategory2 />}
           title={t('emptyStateTitle')}
           subtitle={t('emptyStateSubtitle')}
           button={{
-            icon: <PlusIcon aria-label="plus" />,
+            icon: <IconPlus aria-label="plus" />,
             text: t('emptyStateButton'),
             onClick: handleCreateDocumentCategoryClick
           }}
@@ -289,7 +289,7 @@ function ContentManagementDocumentCategoriesTab() {
             />
             <div />
             <Button onClick={handleCreateDocumentCategoryClick}>
-              <PlusIcon aria-label="plus" />
+              <IconPlus aria-label="plus" />
               {t('common:create')}
             </Button>
           </div>

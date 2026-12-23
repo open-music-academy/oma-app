@@ -1,9 +1,16 @@
 import React from 'react';
 import { Icon } from '../../components/icons/icon.tsx';
 
-export function MatchingCardsIconComponent() {
+export function MatchingCardsIconComponent(props) {
   return (
-    <svg width="1em" height="1em" viewBox="0 0 1000 1000" style={{ enableBackground: 'new 0 0 1000 1000' }} role="img">
+    <svg
+      width="1em"
+      height="1em"
+      viewBox="0 0 1000 1000"
+      style={{ enableBackground: 'new 0 0 1000 1000' }}
+      role="img"
+      {...props}
+    >
       <path
         style={{
           fill: '#f2f2f2',

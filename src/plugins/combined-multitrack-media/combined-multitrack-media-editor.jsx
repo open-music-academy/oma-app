@@ -1,7 +1,7 @@
 import { Button } from '../../components/ui/button.tsx';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
-import { PlusIcon } from '../../components/icons/icons.tsx';
+import { IconPlus } from '../../components/icons/icons.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import ItemPanel from '../../components/item-panel.jsx';
 import ClientConfig from '../../bootstrap/client-config.js';
@@ -208,7 +208,7 @@ function CombinedMultitrackMediaEditor({ content, onContentChanged }) {
         />
 
         <Button onClick={handleAddPlayer2TrackButtonClick}>
-          <PlusIcon aria-label="plus" />
+          <IconPlus aria-label="plus" />
           {t('addPlayer2Track')}
         </Button>
 

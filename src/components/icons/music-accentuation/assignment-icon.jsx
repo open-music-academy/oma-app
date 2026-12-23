@@ -1,9 +1,16 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
 
-export function AssignmentIconComponent() {
+export function AssignmentIconComponent(props) {
   return (
-    <svg width="1em" height="1em" viewBox="0 0 1000 1000" style={{ enableBackground: 'new 0 0 1000 1000' }} role="img">
+    <svg
+      width="1em"
+      height="1em"
+      viewBox="0 0 1000 1000"
+      style={{ enableBackground: 'new 0 0 1000 1000' }}
+      role="img"
+      {...props}
+    >
       <path
         d="M745.1 131.5h-47.5v-7.4c0-26.8-21.2-48.8-47.7-50V46.9C649.9 21 628.9 0 603 0H397c-25.8 0-46.9 21-46.9 46.9V74c-26.5 1.2-47.7 23.2-47.7 50v7.4h-47.5c-49.5 0-89.8 40.3-89.8 89.8V910c0 49.5 40.3 89.8 89.8 89.8h490.3c49.5 0 89.8-40.3 89.8-89.8V221.3c0-49.5-40.3-89.8-89.9-89.8zm-402.7-7.4c0-5.6 4.5-10.1 10.1-10.1h17.7c11 0 20-9 20-20V46.9c0-3.8 3.1-6.9 6.9-6.9H603c3.8 0 6.9 3.1 6.9 6.9V94c0 11 9 20 20 20h17.7c5.6 0 10.1 4.5 10.1 10.1v51.1c0 5.6-4.5 10.1-10.1 10.1H352.4c-5.6 0-10.1-4.5-10.1-10.1v-51.1zM795 910.2c0 27.5-22.4 49.8-49.8 49.8H254.9c-27.5 0-49.8-22.4-49.8-49.8V221.3c0-27.5 22.4-49.8 49.8-49.8h47.5v3.7c0 27.6 22.5 50.1 50.1 50.1h295.1c27.6 0 50.1-22.5 50.1-50.1v-3.7h47.5c27.5 0 49.8 22.4 49.8 49.8v688.9z"
         style={{ fill: 'currentColor' }}

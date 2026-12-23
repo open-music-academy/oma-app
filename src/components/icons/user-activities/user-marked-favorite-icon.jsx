@@ -1,9 +1,9 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
 
-export function UserMarkedFavoriteIconComponent() {
+export function UserMarkedFavoriteIconComponent(props) {
   return (
-    <svg width="1em" height="1em" viewBox="0 0 1000 1000" style={{ enableBackground: 'new 0 0 1000 1000' }}>
+    <svg width="1em" height="1em" viewBox="0 0 1000 1000" style={{ enableBackground: 'new 0 0 1000 1000' }} {...props}>
       <g
         style={{
           fill: 'currentColor',

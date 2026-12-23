@@ -66,8 +66,11 @@ p:where(:not([data-slot])) {
   margin-top: 0;
 }
 
-*,
-::after,
-::before {
-  box-sizing: border-box;
+/* In the base layer, as in Tailwind's preflight, so that the box-sizing classes win (Phase 5c, D-078) */
+@layer base {
+  *,
+  ::after,
+  ::before {
+    box-sizing: border-box;
+  }
 }

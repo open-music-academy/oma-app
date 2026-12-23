@@ -1,9 +1,16 @@
 import React from 'react';
 import { Icon } from '../../components/icons/icon.tsx';
 
-export function FileUploadFieldIconComponent() {
+export function FileUploadFieldIconComponent(props) {
   return (
-    <svg width="1em" height="1em" viewBox="0 0 1000 1000" style={{ enableBackground: 'new 0 0 1000 1000' }} role="img">
+    <svg
+      width="1em"
+      height="1em"
+      viewBox="0 0 1000 1000"
+      style={{ enableBackground: 'new 0 0 1000 1000' }}
+      role="img"
+      {...props}
+    >
       <path
         d="m687.73 299.38-212.7-200.9c-12.57-11.85-32.24-11.87-44.81.02L217.53 299.4c-13.09 12.36-13.68 33.01-1.3 46.11 12.39 13.11 33.04 13.69 46.11 1.3l157.67-148.92v463.03c0 18.01 14.61 32.61 32.61 32.61s32.61-14.61 32.61-32.61V197.89l157.68 148.94a32.601 32.601 0 0 0 22.41 8.89c8.66 0 17.29-3.42 23.72-10.21 12.37-13.11 11.78-33.75-1.31-46.13z"
         style={{ fill: '#666' }}

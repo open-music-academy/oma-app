@@ -27,7 +27,7 @@
 
 /* A disabled action's icon, also the favorite toggle's (its own disabled color is lighter); FloatButton draws the
    rest of the disabled look */
-.DocumentPage-actionsPanelWrapper button:disabled .anticon {
+.DocumentPage-actionsPanelWrapper button:disabled svg {
   color: var(--oma-text-secondary);
 }
 
@@ -46,7 +46,7 @@
 }
 
 @media screen and (max-width: 767.99px) {
-  .DocumentPage-focusHeaderButton > span:not(.anticon) {
+  .DocumentPage-focusHeaderButton > span {
     display: none;
   }
 }

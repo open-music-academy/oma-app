@@ -1,9 +1,16 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
 
-export function MultitrackIconComponent() {
+export function MultitrackIconComponent(props) {
   return (
-    <svg width="1em" height="1em" viewBox="0 0 1000 1000" style={{ enableBackground: 'new 0 0 1000 1000' }} role="img">
+    <svg
+      width="1em"
+      height="1em"
+      viewBox="0 0 1000 1000"
+      style={{ enableBackground: 'new 0 0 1000 1000' }}
+      role="img"
+      {...props}
+    >
       <path
         d="M821.7 62.9c16.6 0 30.2 13.5 30.2 30.2V907c0 16.6-13.5 30.2-30.2 30.2H178.3c-16.6 0-30.2-13.5-30.2-30.2V93.1c0-16.6 13.5-30.2 30.2-30.2h643.4m0-27H178.3c-31.5 0-57.2 25.6-57.2 57.2V907c0 31.5 25.6 57.2 57.2 57.2h643.4c31.5 0 57.2-25.6 57.2-57.2V93.1c0-31.5-25.7-57.2-57.2-57.2z"
         style={{ fill: '#6f6f6e' }}

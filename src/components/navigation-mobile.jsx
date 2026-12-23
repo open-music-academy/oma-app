@@ -15,7 +15,7 @@ import MenuIcon from './icons/main-menu/menu-icon.jsx';
 import LanguageIcon from './icons/main-menu/language-icon.jsx';
 import { useNotificationsCount } from './notification-context.jsx';
 import { getCommonNavigationMenuItems } from './navigation-utils.jsx';
-import { XIcon, ChevronDownIcon, ChevronUpIcon } from './icons/icons.tsx';
+import { IconX, IconChevronDown, IconChevronUp } from './icons/icons.tsx';
 import LanguageDataProvider from '../localization/language-data-provider.js';
 
 function NavigationMobile() {
@@ -68,7 +68,7 @@ function NavigationMobile() {
       <div className="flex justify-between">
         <b>{user?.displayName || t('common:hello')}</b>
         <Button variant="ghost" onClick={handleDrawerClose} size="icon">
-          <XIcon aria-label="close" />
+          <IconX aria-label="close" />
         </Button>
       </div>
     );
@@ -77,7 +77,7 @@ function NavigationMobile() {
   const renderLanguageItem = () => {
     const languagesData = supportedUiLanguages.map(l => languageDataProvider.getLanguageData(l, l));
     const renderExpandIcon = () =>
-      isLanguageMenuExpanded ? <ChevronUpIcon aria-label="up" /> : <ChevronDownIcon aria-label="down" />;
+      isLanguageMenuExpanded ? <IconChevronUp aria-label="up" /> : <IconChevronDown aria-label="down" />;
 
     return (
       <Collapse

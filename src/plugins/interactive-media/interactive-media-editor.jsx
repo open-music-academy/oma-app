@@ -12,7 +12,7 @@ import DeleteButton from '../../components/delete-button.jsx';
 import MarkdownInput from '../../components/markdown-input.jsx';
 import InteractiveMediaInfo from './interactive-media-info.jsx';
 import { getAccessibleUrl } from '../../utils/source-utils.js';
-import { CheckMarkIcon, PlusIcon } from '../../components/icons/icons.tsx';
+import { IconCheck, IconPlus } from '../../components/icons/icons.tsx';
 import Timeline from '../../components/media-player/timeline.jsx';
 import { useService } from '../../components/container-context.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
@@ -211,7 +211,7 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
           onClick={() => handleChapterAnswerMarkClick(index)}
           size="icon"
         >
-          <CheckMarkIcon aria-label="check" />
+          <IconCheck aria-label="check" />
         </Button>
       </Tooltip>
       <DeleteButton onClick={() => handleChapterAnswerDeleteClick(index)} />
@@ -327,7 +327,7 @@ function InteractiveMediaEditor({ content, onContentChanged }) {
                     onClick={handleNewChapterAnswerClick}
                     className="rounded-full"
                   >
-                    <PlusIcon aria-label="plus" />
+                    <IconPlus aria-label="plus" />
                   </Button>
                 </Tooltip>
               </FormItem>

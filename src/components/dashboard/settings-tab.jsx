@@ -24,7 +24,7 @@ import { Switch } from '../switch.tsx';
 import { toast } from 'sonner';
 import { Button } from '../ui/button.tsx';
 import IrreversibleActionsSection from '../irreversible-actions-section.jsx';
-import { ContactUserIcon, ContactUserNotAllowedIcon } from '../icons/icons.tsx';
+import { IconSend, IconSendOff } from '../icons/icons.tsx';
 import { EMAIL_NOTIFICATION_FREQUENCY, SAVE_USER_RESULT } from '../../domain/constants.js';
 import { maxUserShortDescriptionLength, maxUserOrganizationLength } from '../../domain/validation-constants.js';
 import { inputCountClassName } from '../utility-classes.ts';
@@ -302,7 +302,7 @@ function SettingsTab() {
             <notificationSettingsForm.AppField name="allowContactRequestEmails">
               {field => (
                 <field.FormItem label={t('allowContactRequestEmails')} valuePropName="checked">
-                  <Switch checkedChildren={<ContactUserIcon />} unCheckedChildren={<ContactUserNotAllowedIcon />} />
+                  <Switch checkedChildren={<IconSend />} unCheckedChildren={<IconSendOff />} />
                 </field.FormItem>
               )}
             </notificationSettingsForm.AppField>

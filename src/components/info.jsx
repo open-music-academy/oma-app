@@ -2,7 +2,7 @@ import React from 'react';
 import { Tooltip } from './tooltip.tsx';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { InfoIcon } from './icons/icons.tsx';
+import { IconInfoCircle } from './icons/icons.tsx';
 
 function Info({ children = null, iconAfterContent = false, tooltip = null, className = '' }) {
   return (
@@ -10,19 +10,21 @@ function Info({ children = null, iconAfterContent = false, tooltip = null, class
       {!!iconAfterContent && children}
       {!!tooltip && (
         <Tooltip title={tooltip}>
-          <InfoIcon
+          <IconInfoCircle
             aria-label="info-circle"
             className={classNames(
-              'left-[calc(-1*(var(--oma-font-size)+5px))] h-full text-secondary-dark! cursor-help!',
-              iconAfterContent ? 'mx-control my-0 [position:initial]' : 'absolute'
+              'text-secondary-dark! cursor-help!',
+              iconAfterContent
+                ? 'mx-control my-0'
+                : 'absolute inset-y-0 left-[calc(-1*(var(--oma-font-size)+5px))] my-auto'
             )}
           />
         </Tooltip>
       )}
       {!tooltip && (
-        <InfoIcon
+        <IconInfoCircle
           aria-label="info-circle"
-          className="absolute left-[calc(-1*(var(--oma-font-size)+5px))] h-full text-secondary-dark!"
+          className="absolute inset-y-0 left-[calc(-1*(var(--oma-font-size)+5px))] my-auto text-secondary-dark!"
         />
       )}
       {!iconAfterContent && children}

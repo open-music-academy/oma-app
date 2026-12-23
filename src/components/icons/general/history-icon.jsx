@@ -1,9 +1,16 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
 
-export function HistoryIconComponent() {
+export function HistoryIconComponent(props) {
   return (
-    <svg width="1em" height="1em" viewBox="0 0 1000 1000" style={{ enableBackground: 'new 0 0 1000 1000' }} role="img">
+    <svg
+      width="1em"
+      height="1em"
+      viewBox="0 0 1000 1000"
+      style={{ enableBackground: 'new 0 0 1000 1000' }}
+      role="img"
+      {...props}
+    >
       <path
         d="M931.808 367.844c72.962 238.016-61.57 489.887-300.516 562.573-238.946 72.687-491.785-61.334-564.747-299.35-60.732-198.105 22.3-405.82 189.62-511.82 33.705-21.357 70.827-38.576 110.883-50.754 238.946-72.687 491.785 61.334 564.76 299.35Z"
         style={{ strokeWidth: 2, fill: 'none', fillOpacity: 1 }}

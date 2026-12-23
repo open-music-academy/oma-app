@@ -1,9 +1,9 @@
 import React from 'react';
 import { Icon } from '../../components/icons/icon.tsx';
 
-export function EarTrainingIconComponent() {
+export function EarTrainingIconComponent(props) {
   return (
-    <svg height="1em" style={{ enableBackground: 'new 0 0 1000 1000' }} width="1em" viewBox="0 0 1000 1000">
+    <svg height="1em" style={{ enableBackground: 'new 0 0 1000 1000' }} width="1em" viewBox="0 0 1000 1000" {...props}>
       <path
         style={{ fill: '#f2f2f2' }}
         d="M496.69 33.45c-176.96 0-320.92 143.94-320.92 320.85 0 54.62-1.38 144.3-2.71 231.05-1.17 77.09-2.3 149.92-2.3 189.45 0 105.72 86.04 191.74 191.78 191.74 68.53 0 113.55-40.08 160.55-142.97 27.18-59.46 73.18-97.41 121.88-137.59 84.88-70.05 172.65-142.47 172.65-331.69 0-176.9-143.97-320.84-320.93-320.84z"

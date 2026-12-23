@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../locale-context.jsx';
-import { PlusIcon } from '../icons/icons.tsx';
+import { IconPlus } from '../icons/icons.tsx';
 import EditIcon from '../icons/general/edit-icon.jsx';
 import SortingSelector from '../sorting-selector.jsx';
 import StoragePlanModal from '../storage-plan-modal.jsx';
@@ -187,7 +187,7 @@ function StoragePlansTab() {
         loadingDelay={500}
       />
       <Button className="mt-[30px] rounded-full" size="icon-lg" onClick={handleNewStoragePlanClick}>
-        <PlusIcon aria-label="plus" />
+        <IconPlus aria-label="plus" />
       </Button>
       <StoragePlanModal
         isLoading={isSaving}

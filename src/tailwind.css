@@ -97,9 +97,6 @@
 @import './plugins/pitch-analyzer/pitch-analyzer.css';
 @import './plugins/table/table.css';
 
-/* Last: the icon reset, which came after the LESS styles */
-@import './styles/icon-reset.css';
-
 /* The files that use Tailwind's classes */
 @source './common/github-flavored-markdown.js';
 @source './components/abc-input.jsx';

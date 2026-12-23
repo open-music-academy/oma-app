@@ -4,7 +4,7 @@ import { Input } from '../input.tsx';
 import { Button } from '../ui/button.tsx';
 import DeleteButton from '../delete-button.jsx';
 import { useTranslation } from 'react-i18next';
-import { PlusIcon } from '../icons/icons.tsx';
+import { IconPlus } from '../icons/icons.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import React, { useEffect, useState } from 'react';
 import MoveUpIcon from '../icons/general/move-up-icon.jsx';
@@ -113,7 +113,7 @@ function VolumePresetsModal({ volumePresets, isOpen, onOk, onClose }) {
       <div className={modalBodyClassName}>
         {managedVolumePresets.map(renderVolumePreset)}
         <Button onClick={handleAddClick} size="icon" className="rounded-full">
-          <PlusIcon aria-label="plus" />
+          <IconPlus aria-label="plus" />
         </Button>
       </div>
     </Modal>

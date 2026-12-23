@@ -5,7 +5,7 @@ import routes from '../../utils/routes.js';
 import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
 import UserRoleInfo from '../user-role-info.jsx';
-import { ToolIcon } from '../icons/icons.tsx';
+import { IconTool } from '../icons/icons.tsx';
 import { useRequest } from '../request-context.js';
 import { useBeforeunload } from 'react-beforeunload';
 import permissions from '../../domain/permissions.js';
@@ -14,7 +14,7 @@ import PrivateIcon from '../icons/general/private-icon.jsx';
 import UserAccountsTab from '../admin/user-accounts-tab.jsx';
 import StoragePlansTab from '../admin/storage-plans-tab.jsx';
 import AdminSettingsTab from '../admin/admin-settings-tab.jsx';
-import SettingsIcon from '../icons/main-menu/settings-icon.jsx';
+import IconSettings from '../icons/main-menu/settings-icon.jsx';
 import { confirmDiscardUnsavedChanges } from '../confirmation-dialogs.jsx';
 import TechnicalMaintenanceTab from '../admin/technical-maintenance-tab.jsx';
 import { pageSubtitleClassName, pageTitleWithSubtitleClassName } from '../utility-classes.ts';
@@ -57,7 +57,7 @@ function Admin() {
   const items = [
     {
       key: TABS.settings,
-      icon: <SettingsIcon />,
+      icon: <IconSettings />,
       label: t('common:settings'),
       children: (
         <div className="Tabs-tabPane">
@@ -87,7 +87,7 @@ function Admin() {
     },
     {
       key: TABS.technicalMaintenance,
-      icon: <ToolIcon aria-label="tool" />,
+      icon: <IconTool aria-label="tool" />,
       label: t('technicalMaintenanceTabTitle'),
       children: (
         <div className="Tabs-tabPane">

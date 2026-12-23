@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import PropTypes from 'prop-types';
 import { Modal } from '../../components/modal.tsx';
 import { Popover } from '../../components/popover.tsx';
-import { ArrowsMaximizeIcon, InfoIcon } from '../../components/icons/icons.tsx';
+import { IconArrowsMaximize, IconInfoCircle } from '../../components/icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import Markdown from '../../components/markdown.jsx';
 import ClientConfig from '../../bootstrap/client-config.js';
@@ -128,7 +128,7 @@ function Card({ elem, mediaNumber = null, onClick = noop, isSelected = false }) 
       className="MusicMapping-card-enlargeBtn absolute top-1 right-1 z-5 flex size-7 cursor-pointer items-center justify-center rounded-[4px] bg-[rgba(0,0,0,0.45)] text-[#fff] text-[14px] [border:none] [transition:background-color_0.15s_ease] hovered:bg-[rgba(0,0,0,0.7)]"
       onClick={handleEnlargeClick}
     >
-      <ArrowsMaximizeIcon aria-label="expand" />
+      <IconArrowsMaximize aria-label="expand" />
     </button>
   );
 
@@ -150,7 +150,7 @@ function Card({ elem, mediaNumber = null, onClick = noop, isSelected = false }) 
           className="MusicMapping-card-infoBtn absolute bottom-1 right-1 z-5 flex size-7 cursor-pointer items-center justify-center rounded-[4px] bg-[rgba(0,0,0,0.45)] text-[#fff] text-[14px] [border:none] [transition:background-color_0.15s_ease] hovered:bg-[rgba(0,0,0,0.7)]"
           onClick={stopPropagation}
         >
-          <InfoIcon aria-label="info-circle" />
+          <IconInfoCircle aria-label="info-circle" />
         </button>
       </Popover>
     );

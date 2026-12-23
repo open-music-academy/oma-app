@@ -1,7 +1,12 @@
 import React from 'react';
 import { Button } from './ui/button.tsx';
 import PropTypes from 'prop-types';
-import { PlayerTrackPrevIcon, CaretLeftIcon, CaretRightIcon, PlayerTrackNextIcon } from './icons/icons.tsx';
+import {
+  IconPlayerTrackPrevFilled,
+  IconCaretLeftFilled,
+  IconCaretRightFilled,
+  IconPlayerTrackNextFilled
+} from './icons/icons.tsx';
 import { noop } from '../utils/noop.ts';
 
 // The padding names the variable: cn does not know the theme's spacing names and would keep the Button's px-[15px]
@@ -11,7 +16,7 @@ function MiniPager({ currentPage = 1, totalPages = 0, onNavigate = noop }) {
   return (
     <div className="MiniPager text-center">
       <Button variant="link" className={itemClassName} disabled={currentPage <= 1} onClick={() => onNavigate(1)}>
-        <PlayerTrackPrevIcon aria-label="backward" />
+        <IconPlayerTrackPrevFilled aria-label="backward" />
       </Button>
       <Button
         variant="link"
@@ -19,7 +24,7 @@ function MiniPager({ currentPage = 1, totalPages = 0, onNavigate = noop }) {
         disabled={currentPage <= 1}
         onClick={() => onNavigate(currentPage - 1)}
       >
-        <CaretLeftIcon aria-label="caret-left" />
+        <IconCaretLeftFilled aria-label="caret-left" />
       </Button>
       <span className={itemClassName}>
         {currentPage}&nbsp;/&nbsp;{totalPages}
@@ -30,7 +35,7 @@ function MiniPager({ currentPage = 1, totalPages = 0, onNavigate = noop }) {
         disabled={currentPage >= totalPages}
         onClick={() => onNavigate(currentPage + 1)}
       >
-        <CaretRightIcon aria-label="caret-right" />
+        <IconCaretRightFilled aria-label="caret-right" />
       </Button>
       <Button
         variant="link"
@@ -38,7 +43,7 @@ function MiniPager({ currentPage = 1, totalPages = 0, onNavigate = noop }) {
         disabled={currentPage >= totalPages}
         onClick={() => onNavigate(totalPages)}
       >
-        <PlayerTrackNextIcon aria-label="forward" />
+        <IconPlayerTrackNextFilled aria-label="forward" />
       </Button>
     </div>
   );

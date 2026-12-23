@@ -1,9 +1,9 @@
 import React from 'react';
 import { Icon } from '../../components/icons/icon.tsx';
 
-export function GapGeniusIconComponent() {
+export function GapGeniusIconComponent(props) {
   return (
-    <svg width="1em" height="1em" viewBox="0 0 1000 1000">
+    <svg width="1em" height="1em" viewBox="0 0 1000 1000" {...props}>
       <path
         fill="#666"
         d="M694.24 896.52H98.51c-29.67 0-53.81-24.14-53.81-53.81V511.89c0-29.67 24.14-53.81 53.81-53.81h73.22c9.9 0 17.92 8.02 17.92 17.92s-8.02 17.92-17.92 17.92H98.51c-9.9 0-17.96 8.06-17.96 17.96V842.7c0 9.9 8.06 17.96 17.96 17.96h595.73c9.9 0 17.96-8.06 17.96-17.96V511.88c0-9.9-8.06-17.96-17.96-17.96H623.3c-9.9 0-17.92-8.02-17.92-17.92s8.02-17.92 17.92-17.92h70.94c29.67 0 53.81 24.14 53.81 53.81v330.82c0 29.67-24.14 53.81-53.81 53.81z"

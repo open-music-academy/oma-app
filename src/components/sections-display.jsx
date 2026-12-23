@@ -3,9 +3,9 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import EmptyState from './empty-state.jsx';
 import { useTranslation } from 'react-i18next';
-import { PlusIcon } from './icons/icons.tsx';
+import { IconPlus } from './icons/icons.tsx';
 import SectionDisplay from './section-display.jsx';
-import FileIcon from './icons/general/file-icon.jsx';
+import IconFile from './icons/general/file-icon.jsx';
 import PluginSelectorDialog from './plugin-selector-dialog.jsx';
 import DragAndDropContainer from './drag-and-drop-container.jsx';
 import React, { Fragment, memo, useId, useRef, useState } from 'react';
@@ -111,7 +111,7 @@ function SectionsDisplay({
           onClick={() => handleNewSectionClick(insertIndex)}
           size="icon"
         >
-          <PlusIcon aria-label="plus" />
+          <IconPlus aria-label="plus" />
         </Button>
       </div>
     );
@@ -139,11 +139,11 @@ function SectionsDisplay({
     <Fragment>
       {!!showEmptyState && (
         <EmptyState
-          icon={<FileIcon />}
+          icon={<IconFile />}
           title={t('emptyStateTitle')}
           subtitle={t('emptyStateSubtitle')}
           button={{
-            icon: <PlusIcon aria-label="plus" />,
+            icon: <IconPlus aria-label="plus" />,
             text: t('emptyStateButton'),
             onClick: () => handleNewSectionClick(0)
           }}

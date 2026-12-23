@@ -1,9 +1,16 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
 
-export function GamificationIconComponent() {
+export function GamificationIconComponent(props) {
   return (
-    <svg width="1em" height="1em" viewBox="0 0 1000 1000" style={{ enableBackground: 'new 0 0 1000 1000' }} role="img">
+    <svg
+      width="1em"
+      height="1em"
+      viewBox="0 0 1000 1000"
+      style={{ enableBackground: 'new 0 0 1000 1000' }}
+      role="img"
+      {...props}
+    >
       <path
         d="M631.5 808.1c-101.9 0-197.2-50.4-254.7-134.7l-9.8-14.3 229.7-159L365.8 343l9.7-14.4c57.4-85.6 153.2-136.8 256.1-136.8 169.9 0 308.1 138.2 308.1 308.1 0 170-138.3 308.2-308.2 308.2zM415.9 667.8c51.7 66.3 131 105.4 215.6 105.4 150.7 0 273.2-122.6 273.2-273.2S782.1 226.8 631.5 226.8c-85.5 0-165.4 39.8-217 107.2l243.9 165.9-242.5 167.9z"
         style={{ fill: 'currentColor' }}

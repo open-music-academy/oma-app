@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next';
 import FavoriteToggle from './favorite-toggle.jsx';
 import { useDateFormat } from './locale-context.jsx';
 import { AVATAR_SIZE, FAVORITE_TYPE } from '../domain/constants.js';
-import { InfoIcon, MailIcon } from './icons/icons.tsx';
+import { IconInfoCircle, IconMail } from './icons/icons.tsx';
 import { favoriteUserShape, roomInvitationShape, roomMemberShape } from '../ui/default-prop-types.js';
 import { noop } from '../utils/noop.ts';
 
@@ -53,7 +53,7 @@ function UserCard({
     return (
       <Tooltip title={t('sendEmailTo', { email: userEmail })} key="email">
         <a href={`mailto:${encodeURIComponent(userEmail)}`}>
-          <MailIcon aria-label="mail" />
+          <IconMail aria-label="mail" />
         </a>
       </Tooltip>
     );
@@ -63,7 +63,7 @@ function UserCard({
     return (
       <Tooltip title={info} key="info">
         <div className="cursor-help">
-          <InfoIcon aria-label="info-circle" />
+          <IconInfoCircle aria-label="info-circle" />
         </div>
       </Tooltip>
     );

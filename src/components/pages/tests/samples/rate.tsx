@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Rate } from '../../../rate.tsx';
-import { FavoriteIcon, StarIcon } from '../../../icons/icons.tsx';
+import { IconHeart, IconStarFilled } from '../../../icons/icons.tsx';
 import { Playground, Sample, SampleSection, SampleState, SampleStates, boolean, number } from '../sample.tsx';
 
 // Rate keeps no value of its own: a rating changes only through value and onChange
@@ -23,7 +23,7 @@ function ControlledRate({
   return (
     <div className="flex flex-col items-center gap-2">
       <Rate
-        character={<StarIcon />}
+        character={<IconStarFilled />}
         count={count}
         allowHalf={allowHalf}
         allowClear={allowClear}
@@ -52,7 +52,7 @@ export default function RateSample() {
             <ControlledRate initialValue={2.5} allowHalf showValue />
           </SampleState>
           <SampleState label="Disabled">
-            <Rate character={<StarIcon />} value={4} disabled />
+            <Rate character={<IconStarFilled />} value={4} disabled />
           </SampleState>
           <SampleState label="Not clearable">
             <ControlledRate initialValue={2} allowClear={false} showValue />
@@ -61,7 +61,7 @@ export default function RateSample() {
             <ControlledRate initialValue={7} count={10} />
           </SampleState>
           <SampleState label="Another character">
-            <Rate character={<FavoriteIcon />} value={2} disabled />
+            <Rate character={<IconHeart />} value={2} disabled />
           </SampleState>
         </SampleStates>
       </SampleSection>

@@ -1,6 +1,6 @@
 import { Button } from '../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
-import { PlusIcon } from '../../components/icons/icons.tsx';
+import { IconPlus } from '../../components/icons/icons.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import ItemPanel from '../../components/item-panel.jsx';
 import ClientConfig from '../../bootstrap/client-config.js';
@@ -167,7 +167,7 @@ function MultitrackMediaEditor({ content, onContentChanged }) {
         />
 
         <Button onClick={handleAddTrackButtonClick}>
-          <PlusIcon aria-label="plus" />
+          <IconPlus aria-label="plus" />
           {t('common:addTrack')}
         </Button>
 

@@ -5,7 +5,7 @@
 }
 
 @media screen and (max-width: 767.99px) {
-  .DeleteButton > span:not(.anticon) {
+  .DeleteButton > span {
     display: none;
   }
 }

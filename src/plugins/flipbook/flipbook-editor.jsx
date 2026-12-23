@@ -5,7 +5,7 @@ import { Input } from '../../components/input.tsx';
 import { Select } from '../../components/select.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
-import { PlusIcon } from '../../components/icons/icons.tsx';
+import { IconPlus } from '../../components/icons/icons.tsx';
 import Info from '../../components/info.jsx';
 import UrlInput from '../../components/url-input.jsx';
 import ItemPanel from '../../components/item-panel.jsx';
@@ -355,7 +355,7 @@ export default function FlipbookEditor({ content, onContentChanged }) {
       <div className="EP_Musikisum_Flipbook_AddButtons">
         {PAGE_TYPES.map(type => (
           <Button variant="outline" key={type} onClick={() => handleAddPage(type)}>
-            <PlusIcon aria-label="plus" />
+            <IconPlus aria-label="plus" />
             {t(`addPage_${type}`)}
           </Button>
         ))}

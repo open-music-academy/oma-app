@@ -11,7 +11,7 @@ import { useSetUser, useUser } from './user-context.jsx';
 import React, { Fragment, useEffect, useState } from 'react';
 import UserApiClient from '../api-clients/user-api-client.js';
 import { useSessionAwareApiClient } from '../ui/api-helper.js';
-import { FavoriteIcon, FavoriteIconFilled } from './icons/icons.tsx';
+import { IconHeart, IconHeartFilled } from './icons/icons.tsx';
 import { noop } from '../utils/noop.ts';
 
 const logger = new Logger(import.meta.url);
@@ -64,13 +64,13 @@ function FavoriteToggle({ type, id, useTooltip = true, showAsButton = false, dis
 
   const renderFavoriteIcon = () => (
     <div className={classes} onClick={handleClick}>
-      {isSet ? <FavoriteIconFilled /> : <FavoriteIcon />}
+      {isSet ? <IconHeartFilled /> : <IconHeart />}
     </div>
   );
 
   const renderFavoriteButton = () => (
     <Button variant="outline" onClick={handleClick} size="icon">
-      <div className={classes}>{isSet ? <FavoriteIconFilled /> : <FavoriteIcon />}</div>
+      <div className={classes}>{isSet ? <IconHeartFilled /> : <IconHeart />}</div>
     </Button>
   );
 

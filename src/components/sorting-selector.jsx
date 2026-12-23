@@ -5,7 +5,7 @@ import { Dropdown } from './dropdown.tsx';
 import { Tooltip } from './tooltip.tsx';
 import { useTranslation } from 'react-i18next';
 import { SORTING_DIRECTION } from '../domain/constants.js';
-import { ArrowDownIcon, ArrowUpIcon } from './icons/icons.tsx';
+import { IconArrowDown, IconArrowUp } from './icons/icons.tsx';
 
 function SortingSelector({ sorting, options, size = 'middle', onChange }) {
   const { t } = useTranslation('sortingSelector');
@@ -48,7 +48,7 @@ function SortingSelector({ sorting, options, size = 'middle', onChange }) {
 
       {sorting.direction === 'asc' && (
         <Tooltip placement="top" title={t('changeSortingDirectionDescending')}>
-          <ArrowUpIcon
+          <IconArrowUp
             aria-label="arrow-up"
             className="SortingSelector-direction px-2.5 py-0"
             onClick={handleUpArrowClick}
@@ -57,7 +57,7 @@ function SortingSelector({ sorting, options, size = 'middle', onChange }) {
       )}
       {sorting.direction === 'desc' && (
         <Tooltip placement="top" title={t('changeSortingDirectionAscending')}>
-          <ArrowDownIcon
+          <IconArrowDown
             aria-label="arrow-down"
             className="SortingSelector-direction px-2.5 py-0"
             onClick={handleDownArrowClick}

@@ -2,7 +2,7 @@ import React from 'react';
 import { Collapse } from '../../../collapse.tsx';
 import type { CollapseItem } from '../../../collapse.tsx';
 import { Button } from '../../../ui/button.tsx';
-import { PencilIcon } from '../../../icons/icons.tsx';
+import { IconPencil } from '../../../icons/icons.tsx';
 import { Playground, Sample, SampleSection, SampleState, SampleStates, boolean, choice } from '../sample.tsx';
 
 const ITEMS: CollapseItem[] = [
@@ -16,7 +16,7 @@ const ITEMS_WITH_EXTRA: CollapseItem[] = ITEMS.map(item => ({
   extra: (
     // The header toggles the panel on a click, so the button stops the click
     <Button size="icon-xs" variant="ghost" aria-label="Edit" onClick={event => event.stopPropagation()}>
-      <PencilIcon />
+      <IconPencil />
     </Button>
   )
 }));

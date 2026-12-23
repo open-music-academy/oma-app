@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import React, { Fragment, useEffect, useState } from 'react';
 import RoomApiClient from '../../api-clients/room-api-client.js';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
-import { MailIcon, UsersGroupIcon, UserIcon } from '../icons/icons.tsx';
+import { IconMail, IconUsersGroup, IconUser } from '../icons/icons.tsx';
 import RoomInvitationCreationModal from '../room-invitation-creation-modal.jsx';
 import { roomInvitationShape, roomMemberShape } from '../../ui/default-prop-types.js';
 import { confirmRoomMemberDelete, confirmRoomInvitationDelete } from '../confirmation-dialogs.jsx';
@@ -84,7 +84,7 @@ export default function RoomMembers({
     );
   };
 
-  const roomMembersIcon = roomIsCollaborative ? <UsersGroupIcon aria-label="team" /> : <UserIcon aria-label="user" />;
+  const roomMembersIcon = roomIsCollaborative ? <IconUsersGroup aria-label="team" /> : <IconUser aria-label="user" />;
   const inviteMemberButtonText = roomIsCollaborative ? t('inviteCollaboratorsButton') : t('inviteMembersButton');
   const emptyStateTitle = roomIsCollaborative ? t('collaboratorsEmptyStateTitle') : t('membersEmptyStateTitle');
 
@@ -99,7 +99,7 @@ export default function RoomMembers({
           subtitle={t('membersEmptyStateSubtitle')}
           button={{
             text: inviteMemberButtonText,
-            icon: <MailIcon aria-label="mail" />,
+            icon: <IconMail aria-label="mail" />,
             onClick: handleCreateInvitationButtonClick
           }}
         />
@@ -107,7 +107,7 @@ export default function RoomMembers({
       {!showEmptyState && (
         <Fragment>
           <Button className="mb-5 ml-auto flex!" onClick={handleCreateInvitationButtonClick}>
-            <MailIcon aria-label="mail" />
+            <IconMail aria-label="mail" />
             {inviteMemberButtonText}
           </Button>
           <div className="RoomMembers-members flex flex-row flex-wrap items-start phone:flex-col phone:items-center">

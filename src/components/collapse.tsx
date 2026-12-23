@@ -1,7 +1,7 @@
 import { cn } from 'cn';
 import React, { Children, isValidElement, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, ReactElement, ReactNode } from 'react';
-import { ChevronRightIcon } from './icons/icons.tsx';
+import { IconChevronRight } from './icons/icons.tsx';
 
 /*
  * Collapsible panels with the props of antd's Collapse that the application uses (Phase 5, step 11), in the look of
@@ -238,7 +238,7 @@ function Collapse({
         const icon = expandIcon ? (
           expandIcon({ isActive })
         ) : (
-          <ChevronRightIcon
+          <IconChevronRight
             aria-label={isActive ? 'expanded' : 'collapsed'}
             className={cn('text-[13.5px] transition-transform duration-300', isActive && 'rotate-90')}
           />

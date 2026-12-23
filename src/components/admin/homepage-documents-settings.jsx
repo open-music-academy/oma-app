@@ -3,7 +3,7 @@ import React, { memo } from 'react';
 import { Button } from '../ui/button.tsx';
 import DeleteButton from '../delete-button.jsx';
 import { useTranslation } from 'react-i18next';
-import { PlusIcon } from '../icons/icons.tsx';
+import { IconPlus } from '../icons/icons.tsx';
 import DocumentSelector from '../document-selector.jsx';
 import { removeItemAt, replaceItemAt } from '../../utils/array-utils.js';
 import { Form, FormItem } from '../form.tsx';
@@ -46,7 +46,7 @@ function HomepageDocumentsSettings({ documentIds = DEFAULT_HOMEPAGE_DOCUMENTS_SE
         ))}
         <div className="flex items-center">
           <Button disabled={documentIds.length === MAX_DOCUMENTS_COUNT} onClick={() => handleAddClick()}>
-            <PlusIcon aria-label="plus" />
+            <IconPlus aria-label="plus" />
             {t('common:addDocument')}
           </Button>
         </div>

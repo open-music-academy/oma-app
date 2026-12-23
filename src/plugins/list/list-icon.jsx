@@ -1,9 +1,9 @@
 import React from 'react';
 import { Icon } from '../../components/icons/icon.tsx';
 
-export function ListIconIconComponent() {
+export function ListIconIconComponent(props) {
   return (
-    <svg width="1em" height="1em" viewBox="0 0 1000 1000">
+    <svg width="1em" height="1em" viewBox="0 0 1000 1000" {...props}>
       <g fill="#f2f2f2">
         <path d="M864.3 852.3c0 39.08-31.68 70.75-70.75 70.75H292.73c-39.08 0-70.75-31.68-70.75-70.75V144.51c0-39.08 31.68-70.75 70.75-70.75h364.8L864.3 289.59" />
         <path

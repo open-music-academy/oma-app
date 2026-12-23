@@ -1,7 +1,7 @@
 import { cn } from 'cn';
 import React from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
-import { ChevronLeftIcon, ChevronRightIcon } from './icons/icons.tsx';
+import { IconChevronLeft, IconChevronRight } from './icons/icons.tsx';
 
 /*
  * Page links with the props of antd's Pagination that the application uses (Phase 5, step 11), in antd's look and
@@ -108,7 +108,7 @@ function Pagination({
 
   return (
     <ul data-slot="pagination" className={cn('m-0 flex list-none flex-wrap p-0 text-sm text-foreground', className)}>
-      {arrow('Previous Page', current - 1, current <= 1, <ChevronLeftIcon aria-label="left" />)}
+      {arrow('Previous Page', current - 1, current <= 1, <IconChevronLeft aria-label="left" />)}
       {getPages(current, pageCount).map(page =>
         typeof page === 'number' ? (
           <li
@@ -148,7 +148,7 @@ function Pagination({
           </li>
         )
       )}
-      {arrow('Next Page', current + 1, current >= pageCount, <ChevronRightIcon aria-label="right" />)}
+      {arrow('Next Page', current + 1, current >= pageCount, <IconChevronRight aria-label="right" />)}
     </ul>
   );
 }

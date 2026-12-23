@@ -5,7 +5,7 @@ import { Button } from '../../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import UsedStorage from '../../used-storage.jsx';
 import { useLocale } from '../../locale-context.jsx';
-import { ArrowLeftIcon, SpinIcon } from '../../icons/icons.tsx';
+import { IconArrowLeft, IconLoader2 } from '../../icons/icons.tsx';
 import { FILE_UPLOAD_STATUS } from '../shared/constants.js';
 import { replaceItemAt } from '../../../utils/array-utils.js';
 import React, { useCallback, useEffect, useState } from 'react';
@@ -240,7 +240,7 @@ function RoomMediaUploadScreen({
         >
           {!!canGoBack && (
             <Button variant="outline" onClick={onBackClick} disabled={currentStage === STAGE.uploading}>
-              <ArrowLeftIcon aria-label="arrow-left" />
+              <IconArrowLeft aria-label="arrow-left" />
               {t('common:back')}
             </Button>
           )}
@@ -255,7 +255,7 @@ function RoomMediaUploadScreen({
                 onClick={handleStartUploadClick}
                 disabled={uploadItems.every(item => !!item.errorMessage) || currentStage === STAGE.uploading}
               >
-                {currentStage === STAGE.uploading ? <SpinIcon spin aria-label="loading" /> : null}
+                {currentStage === STAGE.uploading ? <IconLoader2 spin aria-label="loading" /> : null}
                 {t('startUpload')}
               </Button>
             )}

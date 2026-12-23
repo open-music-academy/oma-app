@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { UploadTrayIcon } from '../../components/icons/icons.tsx';
+import { IconUpload } from '../../components/icons/icons.tsx';
 import Info from '../../components/info.jsx';
 import { upgradeContent } from './content-updater.js';
 import { TASK_MODE, TASK_AUDIO_TYPE } from './constants.js';
@@ -195,7 +195,7 @@ export default function PitchAnalyzerEditor({ content, onContentChanged }) {
         <FormItem label={t('chordMapLabel')} columns="editor">
           <div className="inline-flex gap-2 flex-wrap items-center">
             <Button variant="outline" onClick={handleChordMapUploadClick}>
-              <UploadTrayIcon aria-label="upload" />
+              <IconUpload aria-label="upload" />
               {t('chordMapUploadLabel')}
             </Button>
             {!!chordMap && (

@@ -2,7 +2,7 @@ import { cn } from 'cn';
 import { createRoot } from 'react-dom/client';
 import { AlertDialog as AlertDialogPrimitive } from 'radix-ui';
 import { FooterButton } from './modal.tsx';
-import { AlertCircleFilledIcon, InfoCircleFilledIcon } from './icons/icons.tsx';
+import { IconAlertCircleFilled, IconInfoCircleFilled } from './icons/icons.tsx';
 import React, { useMemo, useRef, useState } from 'react';
 import type { ReactElement, ReactNode } from 'react';
 
@@ -91,7 +91,7 @@ function ConfirmDialog({
     }
   };
 
-  const Icon = type === 'info' ? InfoCircleFilledIcon : AlertCircleFilledIcon;
+  const Icon = type === 'info' ? IconInfoCircleFilled : IconAlertCircleFilled;
 
   return (
     <AlertDialogPrimitive.Root open={open}>
@@ -121,14 +121,8 @@ function ConfirmDialog({
               className="rounded-xl bg-popover px-6 py-5 text-sm text-popover-foreground shadow-overlay"
             >
               <div className="flex gap-3">
-                {/* The color sits on a wrapper: antd's unlayered .anticon rule sets color: inherit on the icon */}
-                <span
-                  className={cn(
-                    'mt-[3px] shrink-0 self-start text-[22px] leading-none',
-                    type === 'info' ? 'text-primary' : 'text-warning'
-                  )}
-                >
-                  <Icon />
+                <span className="mt-[3px] shrink-0 self-start text-[22px] leading-none">
+                  <Icon className={type === 'info' ? 'text-primary' : 'text-warning'} />
                 </span>
                 <div className="min-w-0 flex-1">
                   <AlertDialogPrimitive.Title

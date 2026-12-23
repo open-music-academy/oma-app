@@ -12,15 +12,15 @@ import PauseIcon from '../icons/media-player/pause-icon.jsx';
 import { formatMillisecondsAsDuration } from '../../utils/media-utils.js';
 import { MEDIA_SCREEN_MODE, DEFAULT_MEDIA_PLAYBACK_RATE, MEDIA_PLAYBACK_RATES } from '../../domain/constants.js';
 import {
-  DownloadIcon,
-  EnterFullscreenIcon,
-  ExitFullscreenIcon,
-  InfoIcon,
-  PlaybackRateIcon,
-  RepeatIcon,
-  RepeatOffIcon,
-  SpinIcon,
-  CheckMarkIcon
+  IconDownload,
+  IconMaximize,
+  IconMinimize,
+  IconInfoCircle,
+  IconBrandSpeedtest,
+  IconRepeat,
+  IconRepeatOff,
+  IconLoader2,
+  IconCheck
 } from '../icons/icons.tsx';
 import { noop } from '../../utils/noop.ts';
 
@@ -79,7 +79,7 @@ function MediaPlayerControls({
       label: (
         <div className="grid auto-cols-max grid-flow-col items-center gap-control">
           <div className="w-3 text-(length:--oma-font-size-sm) leading-[12px]">
-            {rate === playbackRate && <CheckMarkIcon aria-label="check" />}
+            {rate === playbackRate && <IconCheck aria-label="check" />}
           </div>
           {rate === DEFAULT_MEDIA_PLAYBACK_RATE ? t('normal') : formatNumber(rate)}
         </div>
@@ -126,7 +126,7 @@ function MediaPlayerControls({
     case MEDIA_PLAYER_CONTROLS_STATE.loading:
       primaryButton = (
         <Button variant="link" size="icon-lg">
-          <SpinIcon className="animate-[spin_2s_infinite_linear]" />
+          <IconLoader2 className="animate-[spin_2s_infinite_linear]" />
         </Button>
       );
       disableSecondaryControls = true;
@@ -177,7 +177,7 @@ function MediaPlayerControls({
               onSelect={handlePlaybackRateMenuItemClick}
             >
               <Button variant="link" disabled={disableSecondaryControls}>
-                {playbackRate === DEFAULT_MEDIA_PLAYBACK_RATE ? <PlaybackRateIcon /> : null}
+                {playbackRate === DEFAULT_MEDIA_PLAYBACK_RATE ? <IconBrandSpeedtest /> : null}
                 {playbackRate === DEFAULT_MEDIA_PLAYBACK_RATE ? null : renderMediaPlaybackRate()}
               </Button>
             </Dropdown>
@@ -189,27 +189,27 @@ function MediaPlayerControls({
               onClick={handleLoopToggleButtonClick}
               size="icon"
             >
-              {loopMedia ? <RepeatIcon /> : <RepeatOffIcon />}
+              {loopMedia ? <IconRepeat /> : <IconRepeatOff />}
             </Button>
           )}
           {!!allowMediaInfo && (
             <Button variant="link" disabled={disableSecondaryControls} onClick={onShowMediaInfoClick} size="icon">
-              <InfoIcon />
+              <IconInfoCircle />
             </Button>
           )}
           {!!allowDownload && (
             <Button variant="link" disabled={disableSecondaryControls} onClick={onDownloadClick} size="icon">
-              <DownloadIcon />
+              <IconDownload />
             </Button>
           )}
           {!!allowFullscreen && !isFullscreen && (
             <Button variant="link" onClick={handleFullscreenButtonClick} size="icon">
-              <EnterFullscreenIcon />
+              <IconMaximize />
             </Button>
           )}
           {!!allowFullscreen && !!isFullscreen && (
             <Button variant="link" onClick={handleFullscreenButtonClick} size="icon">
-              <ExitFullscreenIcon />
+              <IconMinimize />
             </Button>
           )}
         </div>

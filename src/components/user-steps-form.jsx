@@ -16,7 +16,7 @@ import { Result } from './result.tsx';
 import { Input } from './input.tsx';
 import { Button } from './ui/button.tsx';
 import { memoAndTransformProps } from '../ui/react-helper.jsx';
-import { SpinIcon, MoodSmileIcon, ClipboardTextIcon, UserIcon } from './icons/icons.tsx';
+import { IconLoader2, IconMoodSmile, IconClipboardText, IconUser } from './icons/icons.tsx';
 import { noop } from '../utils/noop.ts';
 import { panelClassName } from './utility-classes.ts';
 
@@ -39,19 +39,19 @@ const createDefaultSteps = () => [
   {
     key: STEP.enterData,
     status: STEP_STATE.wait,
-    icon: <UserIcon aria-label="user" />,
+    icon: <IconUser aria-label="user" />,
     translationKey: 'step_enterData'
   },
   {
     key: STEP.enterCode,
     status: STEP_STATE.wait,
-    icon: <ClipboardTextIcon aria-label="solution" />,
+    icon: <IconClipboardText aria-label="solution" />,
     translationKey: 'step_enterCode'
   },
   {
     key: STEP.completed,
     status: STEP_STATE.wait,
-    icon: <MoodSmileIcon aria-label="smile" />,
+    icon: <IconMoodSmile aria-label="smile" />,
     translationKey: 'step_completed'
   }
 ];
@@ -230,7 +230,7 @@ function UserStepsForm({
   );
 
   const renderStepIcon = step =>
-    isLoading && currentStepKey === step.key ? <SpinIcon spin aria-label="loading" /> : step.icon;
+    isLoading && currentStepKey === step.key ? <IconLoader2 spin aria-label="loading" /> : step.icon;
 
   const renderSteps = () => {
     const stepItems = steps.map(step => ({

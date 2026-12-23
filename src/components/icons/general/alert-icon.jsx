@@ -1,9 +1,15 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
 
-export function AlertIconComponent() {
+export function AlertIconComponent(props) {
   return (
-    <svg height="1.2em" style={{ enableBackground: 'new 0 0 1000 1000' }} width="1.2em" viewBox="0 0 1000 1000">
+    <svg
+      height="1.2em"
+      style={{ enableBackground: 'new 0 0 1000 1000' }}
+      width="1.2em"
+      viewBox="0 0 1000 1000"
+      {...props}
+    >
       <path
         style={{ fill: 'none' }}
         d="M933.66 500c0 239.51-194.16 433.66-433.66 433.66S66.34 739.51 66.34 500 260.49 66.34 500 66.34c71.97 0 139.85 17.53 199.6 48.56 75.74 39.34 138.41 100.37 179.78 174.86 34.59 62.27 54.28 133.95 54.28 210.24z"

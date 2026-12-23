@@ -13,7 +13,7 @@ import { Tooltip } from './tooltip.tsx';
 import { Button } from './ui/button.tsx';
 import { getVersionedDocumentRevisions } from '../utils/document-utils.js';
 import { ensureIsExcluded, ensureIsIncluded } from '../utils/array-utils.js';
-import { EyeIcon, LinkIcon, ArrowsLeftRightIcon, UndoIcon } from './icons/icons.tsx';
+import { IconEye, IconLink, IconArrowsLeftRight, IconArrowBackUp } from './icons/icons.tsx';
 
 function DocumentVersionHistory({
   documentRevisions,
@@ -76,7 +76,7 @@ function DocumentVersionHistory({
     if (isSelectedDocumentRevision) {
       return (
         <div className="HistoryPanel-itemDot HistoryPanel-itemDot--icon">
-          <EyeIcon aria-label="eye" />
+          <IconEye aria-label="eye" />
         </div>
       );
     }
@@ -102,7 +102,7 @@ function DocumentVersionHistory({
       <div className="HistoryPanel-itemActions">
         <Tooltip title={t('common:permalinkButtonTooltip')}>
           <Button variant="outline" onClick={() => handlePermalinkButtonClick(documentRevision)} size="icon">
-            <LinkIcon aria-label="link" />
+            <IconLink aria-label="link" />
           </Button>
         </Tooltip>
         {!!canRestore && (
@@ -113,7 +113,7 @@ function DocumentVersionHistory({
               onClick={() => handleRestoreButtonClick(documentRevision)}
               size="icon"
             >
-              <UndoIcon aria-label="undo" />
+              <IconArrowBackUp aria-label="undo" />
             </Button>
           </Tooltip>
         )}
@@ -125,13 +125,13 @@ function DocumentVersionHistory({
               onClick={() => handleCompareToLatestButtonClick(documentRevision)}
               size="icon"
             >
-              <ArrowsLeftRightIcon aria-label="swap" />
+              <IconArrowsLeftRight aria-label="swap" />
             </Button>
           </Tooltip>
         )}
         <Tooltip title={t('viewButtonTooltip')}>
           <Button variant="outline" onClick={() => onViewClick(documentRevision._id)} size="icon">
-            <EyeIcon aria-label="eye" />
+            <IconEye aria-label="eye" />
           </Button>
         </Tooltip>
       </div>

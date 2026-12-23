@@ -6,8 +6,8 @@ import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
 import React, { useEffect, useState } from 'react';
 import { useRequest } from '../request-context.js';
-import FileIcon from '../icons/general/file-icon.jsx';
-import { MediaLibraryIcon } from '../icons/icons.tsx';
+import IconFile from '../icons/general/file-icon.jsx';
+import { IconBuildingBank } from '../icons/icons.tsx';
 import ResourceTypeCell from '../resource-type-cell.jsx';
 import ResourceTitleCell from '../resource-title-cell.jsx';
 import DocumentBadgesCell from '../document-bagdes-cell.jsx';
@@ -164,7 +164,7 @@ function RecentContributions() {
   const tabsItems = [
     {
       key: TAB.documents,
-      icon: <FileIcon />,
+      icon: <IconFile />,
       label: t('documentsTabTitle'),
       children: (
         <div className="Tabs-tabPane">
@@ -186,7 +186,7 @@ function RecentContributions() {
     },
     {
       key: TAB.mediaLibraryItems,
-      icon: <MediaLibraryIcon />,
+      icon: <IconBuildingBank />,
       label: t('mediaLibraryTabTitle'),
       children: (
         <div className="Tabs-tabPane">

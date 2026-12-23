@@ -1,7 +1,7 @@
 import React from 'react';
 import { Result } from '../../../result.tsx';
 import { Button } from '../../../ui/button.tsx';
-import { MoodSmileIcon } from '../../../icons/icons.tsx';
+import { IconMoodSmile } from '../../../icons/icons.tsx';
 import { Playground, Sample, SampleSection, SampleState, SampleStates, boolean, choice, text } from '../sample.tsx';
 
 const STATUSES = ['success', 'error', 'info', 'warning'] as const;
@@ -37,7 +37,7 @@ export default function ResultSample() {
             />
           </SampleState>
           <SampleState label="A custom icon">
-            <Result className="w-full" icon={<MoodSmileIcon />} title="Well played" />
+            <Result className="w-full" icon={<IconMoodSmile />} title="Well played" />
           </SampleState>
         </SampleStates>
       </SampleSection>
@@ -55,7 +55,7 @@ export default function ResultSample() {
             <Result
               className="w-full"
               status={status}
-              icon={customIcon ? <MoodSmileIcon /> : undefined}
+              icon={customIcon ? <IconMoodSmile /> : undefined}
               title={title}
               subTitle={subTitle}
               extra={extra ? EXTRA : undefined}

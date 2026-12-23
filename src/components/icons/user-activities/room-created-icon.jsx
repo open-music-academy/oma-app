@@ -1,9 +1,9 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
 
-export function RoomCreatedIconComponent() {
+export function RoomCreatedIconComponent(props) {
   return (
-    <svg height="1em" style={{ enableBackground: 'new 0 0 1000 1000' }} width="1em" viewBox="0 0 1000 1000">
+    <svg height="1em" style={{ enableBackground: 'new 0 0 1000 1000' }} width="1em" viewBox="0 0 1000 1000" {...props}>
       <path
         style={{
           fill: 'none',

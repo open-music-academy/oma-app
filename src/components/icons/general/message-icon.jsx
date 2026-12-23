@@ -1,9 +1,16 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
 
-export function MessageIconComponent() {
+export function MessageIconComponent(props) {
   return (
-    <svg width="1em" height="1em" viewBox="0 0 1000 1000" style={{ enableBackground: 'new 0 0 1000 1000' }} role="img">
+    <svg
+      width="1em"
+      height="1em"
+      viewBox="0 0 1000 1000"
+      style={{ enableBackground: 'new 0 0 1000 1000' }}
+      role="img"
+      {...props}
+    >
       <path
         d="M230.772 48.188h539.141c100.204 0 181.423 89.976 181.423 200.95v327.276c0 110.989-81.232 200.95-181.423 200.95H396.87c-1.077 0-2.077.46-2.79 1.351C348.247 835.59 274.074 928.11 252.39 955.16c-2.31 2.875-6.553 1.193-6.787-2.644l-10.926-171.112c-.142-2.271-1.855-4.039-3.919-4.039v0c-100.19 0-181.422-89.961-181.422-200.95V249.138c.013-110.974 81.232-200.95 181.435-200.95Z"
         style={{

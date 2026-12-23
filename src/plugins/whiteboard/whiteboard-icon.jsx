@@ -1,9 +1,16 @@
 import React from 'react';
 import { Icon } from '../../components/icons/icon.tsx';
 
-export function WhiteboardIconComponent() {
+export function WhiteboardIconComponent(props) {
   return (
-    <svg width="1em" height="1em" viewBox="0 0 1000 1000" style={{ enableBackground: 'new 0 0 1000 1000' }} role="img">
+    <svg
+      width="1em"
+      height="1em"
+      viewBox="0 0 1000 1000"
+      style={{ enableBackground: 'new 0 0 1000 1000' }}
+      role="img"
+      {...props}
+    >
       <path
         d="M918.02 830.71H81.98c-35.29 0-63.9-29.45-63.9-65.78V235.07c0-36.33 28.61-65.78 63.9-65.78h836.05c35.29 0 63.9 29.45 63.9 65.78v529.86c0 36.33-28.61 65.78-63.91 65.78z"
         style={{ fill: '#f2f2f2' }}

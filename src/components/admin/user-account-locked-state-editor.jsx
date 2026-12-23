@@ -1,7 +1,7 @@
 import React from 'react';
 import { Switch } from '../switch.tsx';
 import PropTypes from 'prop-types';
-import { CheckMarkIcon } from '../icons/icons.tsx';
+import { IconCheck } from '../icons/icons.tsx';
 import { useDateFormat } from '../locale-context.jsx';
 import CloseIcon from '../icons/general/close-icon.jsx';
 
@@ -17,7 +17,7 @@ function UserAccountLockedStateEditor({ userAccountLockedOn = PropTypes.null, on
     <div className="UserAccountLockedStateEditor">
       <Switch
         size="small"
-        checkedChildren={<CheckMarkIcon aria-label="check" />}
+        checkedChildren={<IconCheck aria-label="check" />}
         unCheckedChildren={<CloseIcon />}
         checked={!!userAccountLockedOn}
         onChange={handleAccountLockedStateChange}

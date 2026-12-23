@@ -13,7 +13,7 @@ import FilesGridViewer from '../shared/files-grid-viewer.jsx';
 import FilesListViewer from '../shared/files-list-viewer.jsx';
 import { FILES_VIEWER_DISPLAY } from '../../../domain/constants.js';
 import { roomMediaItemShape } from '../../../ui/default-prop-types.js';
-import { CloudUploadIcon, TableIcon, ListIcon } from '../../icons/icons.tsx';
+import { IconCloudUpload, IconTable, IconList } from '../../icons/icons.tsx';
 import { noop } from '../../../utils/noop.ts';
 
 const RadioGroup = Radio.Group;
@@ -90,12 +90,12 @@ function RoomMediaFilesViewer({
           <RadioGroup value={filesViewerDisplay} onChange={handleFilesViewerDisplayChange}>
             <Tooltip title={t('filesView_list')}>
               <RadioButton value={FILES_VIEWER_DISPLAY.list}>
-                <ListIcon aria-label="unordered-list" />
+                <IconList aria-label="unordered-list" />
               </RadioButton>
             </Tooltip>
             <Tooltip title={t('filesView_grid')}>
               <RadioButton value={FILES_VIEWER_DISPLAY.grid}>
-                <TableIcon aria-label="table" />
+                <IconTable aria-label="table" />
               </RadioButton>
             </Tooltip>
           </RadioGroup>
@@ -115,7 +115,7 @@ function RoomMediaFilesViewer({
             {!isLoading && !!showEmptyState && (
               <div className="flex h-full flex-col items-center justify-center">
                 <EmptyState
-                  icon={filterText ? <FilterIcon /> : <CloudUploadIcon aria-label="cloud-upload" />}
+                  icon={filterText ? <FilterIcon /> : <IconCloudUpload aria-label="cloud-upload" />}
                   title={filterText ? t('common:filterResultEmptyStateTitle') : t('emptyStateTitle')}
                   subtitle={filterText ? t('common:searchOrFilterResultEmptyStateSubtitle') : t('emptyStateSubtitle')}
                 />

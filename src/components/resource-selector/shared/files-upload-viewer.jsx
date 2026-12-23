@@ -3,10 +3,10 @@ import classNames from 'classnames';
 import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FILE_UPLOAD_STATUS } from './constants.js';
-import FileIcon from '../../icons/general/file-icon.jsx';
+import IconFile from '../../icons/general/file-icon.jsx';
 import EditIcon from '../../icons/general/edit-icon.jsx';
 import { mediaLibraryItemShape } from '../../../ui/default-prop-types.js';
-import { CheckMarkIcon, XIcon, SpinIcon } from '../../icons/icons.tsx';
+import { IconCheck, IconX, IconLoader2 } from '../../icons/icons.tsx';
 import ResourcePreviewWithMetadata from '../shared/resource-preview-with-metadata.jsx';
 import MediaLibraryMetadataDisplay from '../media-library/media-library-metadata-display.jsx';
 import ActionButton, { ACTION_BUTTON_INTENT, ActionButtonGroup } from '../../action-button.jsx';
@@ -67,19 +67,16 @@ function FilesUploadViewer({
           )}
         >
           {(item.status === FILE_UPLOAD_STATUS.pristine || item.status === FILE_UPLOAD_STATUS.processed) && (
-            <FileIcon className="FilesUploadViewer-itemIcon" />
+            <IconFile className="FilesUploadViewer-itemIcon" />
           )}
           {item.status === FILE_UPLOAD_STATUS.uploading && (
-            <SpinIcon spin aria-label="loading" className="FilesUploadViewer-itemIcon" />
+            <IconLoader2 spin aria-label="loading" className="FilesUploadViewer-itemIcon" />
           )}
           {item.status === FILE_UPLOAD_STATUS.succeededUpload && (
-            <CheckMarkIcon
-              aria-label="check"
-              className="FilesUploadViewer-itemIcon FilesUploadViewer-itemIcon--success"
-            />
+            <IconCheck aria-label="check" className="FilesUploadViewer-itemIcon FilesUploadViewer-itemIcon--success" />
           )}
           {(item.status === FILE_UPLOAD_STATUS.failedValidation || item.status === FILE_UPLOAD_STATUS.failedUpload) && (
-            <XIcon aria-label="close" className="FilesUploadViewer-itemIcon FilesUploadViewer-itemIcon--error" />
+            <IconX aria-label="close" className="FilesUploadViewer-itemIcon FilesUploadViewer-itemIcon--error" />
           )}
           {renderItemName(item, itemIndex)}
           {!!canRenderEditButton && (

@@ -2,10 +2,10 @@ import { cn } from 'cn';
 import React from 'react';
 import type { ReactNode } from 'react';
 import {
-  AlertCircleFilledIcon,
-  CircleCheckFilledIcon,
-  CircleXFilledIcon,
-  InfoCircleFilledIcon
+  IconAlertCircleFilled,
+  IconCircleCheckFilled,
+  IconCircleXFilled,
+  IconInfoCircleFilled
 } from './icons/icons.tsx';
 
 /*
@@ -26,10 +26,10 @@ type ResultProps = {
 };
 
 const STATUS_ICONS = {
-  success: <CircleCheckFilledIcon aria-label="check-circle" />,
-  error: <CircleXFilledIcon aria-label="close-circle" />,
-  info: <InfoCircleFilledIcon aria-label="exclamation-circle" />,
-  warning: <AlertCircleFilledIcon aria-label="warning" />
+  success: <IconCircleCheckFilled aria-label="check-circle" />,
+  error: <IconCircleXFilled aria-label="close-circle" />,
+  info: <IconInfoCircleFilled aria-label="exclamation-circle" />,
+  warning: <IconAlertCircleFilled aria-label="warning" />
 };
 
 const STATUS_COLORS = {

@@ -4,7 +4,7 @@ import { toast } from 'sonner';
 import { Tooltip } from '../../tooltip.tsx';
 import { useTranslation } from 'react-i18next';
 import Logger from '../../../common/logger.js';
-import { LinkIcon } from '../../icons/icons.tsx';
+import { IconLink } from '../../icons/icons.tsx';
 import ResourcePreview from './resource-preview.jsx';
 import BreakIntoWords from '../../break-into-words.tsx';
 import { useService } from '../../container-context.js';
@@ -50,7 +50,7 @@ function SelectedResourceDisplay({ urlOrFile, actions = null, footer = null }) {
           <div className="grid grid-flow-col gap-[5px] text-start">
             {!!isUrl && (
               <Tooltip title={t('common:copyUrlToClipboard')}>
-                <LinkIcon aria-label="link" onClick={handleCopyToClipboardClick} />
+                <IconLink aria-label="link" onClick={handleCopyToClipboardClick} />
               </Tooltip>
             )}
             <div className="text-(length:--oma-font-size-sm)">

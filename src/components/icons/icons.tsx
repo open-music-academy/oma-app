@@ -1,342 +1,191 @@
 import React from 'react';
-import type { CSSProperties } from 'react';
+import * as Tabler from '@tabler/icons-react';
 import type { Icon as TablerIconComponent } from '@tabler/icons-react';
-import {
-  IconAlertCircle,
-  IconAlertCircleFilled,
-  IconAlertTriangle,
-  IconAlignCenter,
-  IconAlignLeft,
-  IconAlignRight,
-  IconArrowAutofitHeight,
-  IconArrowAutofitWidth,
-  IconArrowBackUp,
-  IconArrowDown,
-  IconArrowForwardUp,
-  IconArrowLeft,
-  IconArrowRight,
-  IconArrowUp,
-  IconArrowsDownUp,
-  IconArrowsJoin2,
-  IconArrowsLeftRight,
-  IconArrowsMaximize,
-  IconArrowsSplit2,
-  IconBallpen,
-  IconBan,
-  IconBell,
-  IconBrandSpeedtest,
-  IconBrandYoutube,
-  IconBrush,
-  IconBucketDroplet,
-  IconBuildingBank,
-  IconCalendar,
-  IconCaretLeftFilled,
-  IconCaretRightFilled,
-  IconCategory2,
-  IconCheck,
-  IconChevronDown,
-  IconChevronLeft,
-  IconChevronLeftPipe,
-  IconChevronRight,
-  IconChevronsLeft,
-  IconChevronsRight,
-  IconChevronUp,
-  IconCircle,
-  IconCircleCheck,
-  IconCircleCheckFilled,
-  IconCopy,
-  IconCircleDashed,
-  IconCircleFilled,
-  IconCircleSquare,
-  IconCircleX,
-  IconCircleXFilled,
-  IconClick,
-  IconClipboardText,
-  IconCloud,
-  IconCloudUpload,
-  IconCode,
-  IconColumnInsertLeft,
-  IconColumnInsertRight,
-  IconColumnRemove,
-  IconDeviceFloppy,
-  IconDownload,
-  IconEraser,
-  IconExternalLink,
-  IconEye,
-  IconEyeOff,
-  IconFile,
-  IconFileSearch,
-  IconGripVertical,
-  IconHeart,
-  IconHelpCircle,
-  IconHome,
-  IconInbox,
-  IconInfoCircle,
-  IconInfoCircleFilled,
-  IconKey,
-  IconLayoutAlignBottom,
-  IconLayoutAlignMiddle,
-  IconLayoutAlignTop,
-  IconLink,
-  IconList,
-  IconLoader2,
-  IconMail,
-  IconMaximize,
-  IconMessageDots,
-  IconMinimize,
-  IconMinus,
-  IconMoodSmile,
-  IconPencil,
-  IconPlayerPlay,
-  IconPlayerPlayFilled,
-  IconPlayerTrackNextFilled,
-  IconPlayerTrackPrevFilled,
-  IconPlus,
-  IconQuestionMark,
-  IconRefresh,
-  IconRepeat,
-  IconRepeatOff,
-  IconReportSearch,
-  IconRestore,
-  IconRotate,
-  IconRotateClockwise,
-  IconRowInsertBottom,
-  IconRowInsertTop,
-  IconRowRemove,
-  IconRuler3,
-  IconSearch,
-  IconSend,
-  IconSendOff,
-  IconSettings,
-  IconShieldCheck,
-  IconSourceCode,
-  IconSquare,
-  IconSquareFilled,
-  IconStarFilled,
-  IconTable,
-  IconTableDown,
-  IconTableImport,
-  IconTag,
-  IconTextCaption,
-  IconTextResize,
-  IconTool,
-  IconTrash,
-  IconTriangle,
-  IconTypography,
-  IconUpload,
-  IconUser,
-  IconUserEdit,
-  IconUsersGroup,
-  IconWorld,
-  IconWorldUpload,
-  IconX,
-  IconZoomIn,
-  IconZoomOut,
-  IconZoomScan
-} from '@tabler/icons-react';
-import { Icon } from './icon.tsx';
-import type { IconProps } from './icon.tsx';
+import type { CSSProperties } from 'react';
+import { getIconSvgProps, Icon } from './icon.tsx';
+import type { IconSvgProps } from './icon.tsx';
 import LineIconComponent from './svgs/line-icon-component.jsx';
 
-export type AppIconProps = Omit<IconProps, 'component'>;
+/*
+ * The icons the application uses (Phase 5, D-053): Tabler's, under Tabler's names (Phase 5c, D-078), and a few of its
+ * own. Add new ones here. A Tabler icon here is Tabler's component with the application's defaults: 1em in size,
+ * Tabler's default stroke of 2 (close to the weight of Ant Design's outlined icons, which they replaced), and the
+ * attributes of an icon (`getIconSvgProps`): hidden from assistive technology unless it has an `aria-label`.
+ */
 
-type TablerIconOptions = {
+export type AppIconProps = Omit<IconSvgProps, 'stroke'> & {
+  spin?: boolean;
   // Default 1em
-  size?: string;
+  size?: string | number;
   // Default 2
   stroke?: number;
-  // Fills an outline icon with the text color
-  filled?: boolean;
 };
 
-type CombinedTablerIconOptions = {
-  filled?: boolean;
-  scaleOuter?: number;
-  scaleInner?: number;
-};
-
-function createIconFromSvgComponent(SvgComponent: React.ComponentType) {
-  function SvgIcon(props: AppIconProps) {
-    return <Icon component={SvgComponent} {...props} />;
-  }
-  return SvgIcon;
-}
-
-// Tabler's default stroke; close to the weight of Ant Design's outlined icons, which these replaced
 const DEFAULT_STROKE = 2;
 
-// The SVG is hidden from assistive technology, as antd's was: the icon's span is the image.
-function createIconFromTablerIconComponent(
-  TablerIcon: TablerIconComponent,
-  { size = '1em', stroke = DEFAULT_STROKE, filled = false }: TablerIconOptions = {}
-) {
-  function TablerSvg() {
-    return <TablerIcon size={size} stroke={stroke} aria-hidden {...(filled ? { fill: 'currentColor' } : {})} />;
+function tablerIcon(TablerIcon: TablerIconComponent) {
+  function AppIcon({ size = '1em', stroke = DEFAULT_STROKE, ...props }: AppIconProps) {
+    return <TablerIcon size={size} stroke={stroke} {...getIconSvgProps(props)} />;
   }
-  return createIconFromSvgComponent(TablerSvg);
+  AppIcon.displayName = TablerIcon.displayName;
+  return AppIcon;
 }
 
-function createIconFromTablerIconComponents(
-  TablerIconOuter: TablerIconComponent,
-  TablerIconInner: TablerIconComponent,
-  { filled = false, scaleOuter = 1, scaleInner = 1 }: CombinedTablerIconOptions = {}
+// Two Tabler icons drawn over each other, each scaled
+function combinedTablerIcon(
+  Outer: TablerIconComponent,
+  Inner: TablerIconComponent,
+  scaleOuter: number,
+  scaleInner: number
 ) {
-  const fill = filled ? { fill: 'currentColor' } : {};
   const layer = (scale: number): CSSProperties => ({ gridRow: 1, gridColumn: 1, transform: `scale(${scale})` });
-  function TablerSvg() {
+  function CombinedSvg({ className, ...props }: IconSvgProps) {
     return (
-      <div style={{ display: 'grid' }} aria-hidden>
-        <TablerIconOuter size="1em" stroke={DEFAULT_STROKE} style={layer(scaleOuter)} {...fill} />
-        <TablerIconInner size="1em" stroke={DEFAULT_STROKE} style={layer(scaleInner)} {...fill} />
-      </div>
+      <span className={className} style={{ display: 'inline-grid' }} {...(props as object)}>
+        <Outer size="1em" stroke={DEFAULT_STROKE} style={layer(scaleOuter)} />
+        <Inner size="1em" stroke={DEFAULT_STROKE} style={layer(scaleInner)} />
+      </span>
     );
   }
-  return createIconFromSvgComponent(TablerSvg);
+  return function CombinedIcon(props: Omit<IconSvgProps, 'stroke'> & { spin?: boolean }) {
+    return <Icon component={CombinedSvg as never} {...props} />;
+  };
 }
 
-export const TagIcon = createIconFromTablerIconComponent(IconTag);
-export const ToolIcon = createIconFromTablerIconComponent(IconTool);
-export const LineIcon = createIconFromSvgComponent(LineIconComponent);
-export const ClickIcon = createIconFromTablerIconComponent(IconClick);
-export const SpinIcon = createIconFromTablerIconComponent(IconLoader2);
-export const SelectIcon = createIconFromTablerIconComponent(IconClick);
-export const CircleIcon = createIconFromTablerIconComponent(IconCircle);
-export const EraserIcon = createIconFromTablerIconComponent(IconEraser);
-export const RepeatIcon = createIconFromTablerIconComponent(IconRepeat);
-export const SquareIcon = createIconFromTablerIconComponent(IconSquare);
-export const FavoriteIcon = createIconFromTablerIconComponent(IconHeart);
-export const InfoIcon = createIconFromTablerIconComponent(IconInfoCircle);
-export const InfoCircleFilledIcon = createIconFromTablerIconComponent(IconInfoCircleFilled);
-export const StarIcon = createIconFromTablerIconComponent(IconStarFilled);
-export const TextIcon = createIconFromTablerIconComponent(IconTypography);
-export const RestoreIcon = createIconFromTablerIconComponent(IconRestore);
-export const ContactUserIcon = createIconFromTablerIconComponent(IconSend);
-export const ArrowIcon = createIconFromTablerIconComponent(IconArrowRight);
-export const CalendarIcon = createIconFromTablerIconComponent(IconCalendar);
-export const FileIcon = createIconFromTablerIconComponent(IconFile);
-export const FreeDrawIcon = createIconFromTablerIconComponent(IconBallpen);
-export const RectangleIcon = createIconFromTablerIconComponent(IconSquare);
-export const DownloadIcon = createIconFromTablerIconComponent(IconDownload);
-export const ResetIcon = createIconFromTablerIconComponent(IconArrowBackUp);
-export const StopIcon = createIconFromTablerIconComponent(IconSquareFilled);
-export const StrokeColorIcon = createIconFromTablerIconComponent(IconBrush);
-export const TriangleIcon = createIconFromTablerIconComponent(IconTriangle);
-export const SettingsIcon = createIconFromTablerIconComponent(IconSettings);
-export const InputsIcon = createIconFromTablerIconComponent(IconTextCaption);
-export const ShapeIcon = createIconFromTablerIconComponent(IconCircleSquare);
-export const CategoryIcon = createIconFromTablerIconComponent(IconCategory2);
-export const StrokeWidthIcon = createIconFromTablerIconComponent(IconRuler3);
-export const FontSizeIcon = createIconFromTablerIconComponent(IconTextResize);
-export const RepeatOffIcon = createIconFromTablerIconComponent(IconRepeatOff);
-export const SourceCodeIcon = createIconFromTablerIconComponent(IconSourceCode);
-export const TableExportIcon = createIconFromTablerIconComponent(IconTableDown);
-export const StatisticsIcon = createIconFromTablerIconComponent(IconReportSearch);
-export const ExitFullscreenIcon = createIconFromTablerIconComponent(IconMinimize);
-export const FillColorIcon = createIconFromTablerIconComponent(IconBucketDroplet);
-export const ChevronLeftIcon = createIconFromTablerIconComponent(IconChevronLeft);
-export const TableImportIcon = createIconFromTablerIconComponent(IconTableImport);
-export const EnterFullscreenIcon = createIconFromTablerIconComponent(IconMaximize);
-export const ArrowsDownUpIcon = createIconFromTablerIconComponent(IconArrowsDownUp);
-export const ChevronRightIcon = createIconFromTablerIconComponent(IconChevronRight);
-export const ChevronsLeftIcon = createIconFromTablerIconComponent(IconChevronsLeft);
-export const ChevronsRightIcon = createIconFromTablerIconComponent(IconChevronsRight);
-export const MediaLibraryIcon = createIconFromTablerIconComponent(IconBuildingBank);
-export const ExternalLinkIcon = createIconFromTablerIconComponent(IconExternalLink);
-export const CircleFilledIcon = createIconFromTablerIconComponent(IconCircleFilled);
-export const ContentManagementIcon = createIconFromTablerIconComponent(IconZoomScan);
-export const UserContributionsIcon = createIconFromTablerIconComponent(IconUserEdit);
-export const PlaybackRateIcon = createIconFromTablerIconComponent(IconBrandSpeedtest);
-export const ContactUserNotAllowedIcon = createIconFromTablerIconComponent(IconSendOff);
-export const ChevronLeftPipeIcon = createIconFromTablerIconComponent(IconChevronLeftPipe);
-export const FavoriteIconFilled = createIconFromTablerIconComponent(IconHeart, { filled: true });
-export const PublishDocumentIcon = createIconFromTablerIconComponent(IconWorldUpload, { size: '1.1em', stroke: 1 });
-// The play button over a video: a circle (styled by the player) with a filled triangle
-export const PlayCircleIcon = createIconFromTablerIconComponents(IconCircle, IconPlayerPlayFilled, {
-  scaleOuter: 1.33,
-  scaleInner: 0.55
-});
-export const LoadMusicIcon = createIconFromTablerIconComponents(IconCircleDashed, IconPlayerPlay, {
-  scaleOuter: 1.5,
-  scaleInner: 0.7
-});
+export const IconAlertCircle = tablerIcon(Tabler.IconAlertCircle);
+export const IconAlertCircleFilled = tablerIcon(Tabler.IconAlertCircleFilled);
+export const IconAlertTriangle = tablerIcon(Tabler.IconAlertTriangle);
+export const IconAlignCenter = tablerIcon(Tabler.IconAlignCenter);
+export const IconAlignLeft = tablerIcon(Tabler.IconAlignLeft);
+export const IconAlignRight = tablerIcon(Tabler.IconAlignRight);
+export const IconArrowAutofitHeight = tablerIcon(Tabler.IconArrowAutofitHeight);
+export const IconArrowAutofitWidth = tablerIcon(Tabler.IconArrowAutofitWidth);
+export const IconArrowBackUp = tablerIcon(Tabler.IconArrowBackUp);
+export const IconArrowDown = tablerIcon(Tabler.IconArrowDown);
+export const IconArrowForwardUp = tablerIcon(Tabler.IconArrowForwardUp);
+export const IconArrowLeft = tablerIcon(Tabler.IconArrowLeft);
+export const IconArrowRight = tablerIcon(Tabler.IconArrowRight);
+export const IconArrowUp = tablerIcon(Tabler.IconArrowUp);
+export const IconArrowsDownUp = tablerIcon(Tabler.IconArrowsDownUp);
+export const IconArrowsJoin2 = tablerIcon(Tabler.IconArrowsJoin2);
+export const IconArrowsLeftRight = tablerIcon(Tabler.IconArrowsLeftRight);
+export const IconArrowsMaximize = tablerIcon(Tabler.IconArrowsMaximize);
+export const IconArrowsSplit2 = tablerIcon(Tabler.IconArrowsSplit2);
+export const IconBallpen = tablerIcon(Tabler.IconBallpen);
+export const IconBan = tablerIcon(Tabler.IconBan);
+export const IconBell = tablerIcon(Tabler.IconBell);
+export const IconBrandSpeedtest = tablerIcon(Tabler.IconBrandSpeedtest);
+export const IconBrandYoutube = tablerIcon(Tabler.IconBrandYoutube);
+export const IconBrush = tablerIcon(Tabler.IconBrush);
+export const IconBucketDroplet = tablerIcon(Tabler.IconBucketDroplet);
+export const IconBuildingBank = tablerIcon(Tabler.IconBuildingBank);
+export const IconCalendar = tablerIcon(Tabler.IconCalendar);
+export const IconCaretLeftFilled = tablerIcon(Tabler.IconCaretLeftFilled);
+export const IconCaretRightFilled = tablerIcon(Tabler.IconCaretRightFilled);
+export const IconCategory2 = tablerIcon(Tabler.IconCategory2);
+export const IconCheck = tablerIcon(Tabler.IconCheck);
+export const IconChevronDown = tablerIcon(Tabler.IconChevronDown);
+export const IconChevronLeft = tablerIcon(Tabler.IconChevronLeft);
+export const IconChevronLeftPipe = tablerIcon(Tabler.IconChevronLeftPipe);
+export const IconChevronRight = tablerIcon(Tabler.IconChevronRight);
+export const IconChevronUp = tablerIcon(Tabler.IconChevronUp);
+export const IconChevronsLeft = tablerIcon(Tabler.IconChevronsLeft);
+export const IconChevronsRight = tablerIcon(Tabler.IconChevronsRight);
+export const IconCircle = tablerIcon(Tabler.IconCircle);
+export const IconCircleCheck = tablerIcon(Tabler.IconCircleCheck);
+export const IconCircleCheckFilled = tablerIcon(Tabler.IconCircleCheckFilled);
+export const IconCircleFilled = tablerIcon(Tabler.IconCircleFilled);
+export const IconCircleSquare = tablerIcon(Tabler.IconCircleSquare);
+export const IconCircleX = tablerIcon(Tabler.IconCircleX);
+export const IconCircleXFilled = tablerIcon(Tabler.IconCircleXFilled);
+export const IconClick = tablerIcon(Tabler.IconClick);
+export const IconClipboardText = tablerIcon(Tabler.IconClipboardText);
+export const IconCloud = tablerIcon(Tabler.IconCloud);
+export const IconCloudUpload = tablerIcon(Tabler.IconCloudUpload);
+export const IconCode = tablerIcon(Tabler.IconCode);
+export const IconColumnInsertLeft = tablerIcon(Tabler.IconColumnInsertLeft);
+export const IconColumnInsertRight = tablerIcon(Tabler.IconColumnInsertRight);
+export const IconColumnRemove = tablerIcon(Tabler.IconColumnRemove);
+export const IconCopy = tablerIcon(Tabler.IconCopy);
+export const IconDeviceFloppy = tablerIcon(Tabler.IconDeviceFloppy);
+export const IconDownload = tablerIcon(Tabler.IconDownload);
+export const IconEraser = tablerIcon(Tabler.IconEraser);
+export const IconExternalLink = tablerIcon(Tabler.IconExternalLink);
+export const IconEye = tablerIcon(Tabler.IconEye);
+export const IconEyeOff = tablerIcon(Tabler.IconEyeOff);
+export const IconFile = tablerIcon(Tabler.IconFile);
+export const IconFileSearch = tablerIcon(Tabler.IconFileSearch);
+export const IconGripVertical = tablerIcon(Tabler.IconGripVertical);
+export const IconHeart = tablerIcon(Tabler.IconHeart);
+export const IconHeartFilled = tablerIcon(Tabler.IconHeartFilled);
+export const IconHelpCircle = tablerIcon(Tabler.IconHelpCircle);
+export const IconHome = tablerIcon(Tabler.IconHome);
+export const IconInbox = tablerIcon(Tabler.IconInbox);
+export const IconInfoCircle = tablerIcon(Tabler.IconInfoCircle);
+export const IconInfoCircleFilled = tablerIcon(Tabler.IconInfoCircleFilled);
+export const IconKey = tablerIcon(Tabler.IconKey);
+export const IconLayoutAlignBottom = tablerIcon(Tabler.IconLayoutAlignBottom);
+export const IconLayoutAlignMiddle = tablerIcon(Tabler.IconLayoutAlignMiddle);
+export const IconLayoutAlignTop = tablerIcon(Tabler.IconLayoutAlignTop);
+export const IconLink = tablerIcon(Tabler.IconLink);
+export const IconList = tablerIcon(Tabler.IconList);
+export const IconLoader2 = tablerIcon(Tabler.IconLoader2);
+export const IconMail = tablerIcon(Tabler.IconMail);
+export const IconMaximize = tablerIcon(Tabler.IconMaximize);
+export const IconMessageDots = tablerIcon(Tabler.IconMessageDots);
+export const IconMinimize = tablerIcon(Tabler.IconMinimize);
+export const IconMinus = tablerIcon(Tabler.IconMinus);
+export const IconMoodSmile = tablerIcon(Tabler.IconMoodSmile);
+export const IconPencil = tablerIcon(Tabler.IconPencil);
+export const IconPlayerTrackNextFilled = tablerIcon(Tabler.IconPlayerTrackNextFilled);
+export const IconPlayerTrackPrevFilled = tablerIcon(Tabler.IconPlayerTrackPrevFilled);
+export const IconPlus = tablerIcon(Tabler.IconPlus);
+export const IconQuestionMark = tablerIcon(Tabler.IconQuestionMark);
+export const IconRefresh = tablerIcon(Tabler.IconRefresh);
+export const IconRepeat = tablerIcon(Tabler.IconRepeat);
+export const IconRepeatOff = tablerIcon(Tabler.IconRepeatOff);
+export const IconReportSearch = tablerIcon(Tabler.IconReportSearch);
+export const IconRestore = tablerIcon(Tabler.IconRestore);
+export const IconRotate = tablerIcon(Tabler.IconRotate);
+export const IconRotateClockwise = tablerIcon(Tabler.IconRotateClockwise);
+export const IconRowInsertBottom = tablerIcon(Tabler.IconRowInsertBottom);
+export const IconRowInsertTop = tablerIcon(Tabler.IconRowInsertTop);
+export const IconRowRemove = tablerIcon(Tabler.IconRowRemove);
+export const IconRuler3 = tablerIcon(Tabler.IconRuler3);
+export const IconSearch = tablerIcon(Tabler.IconSearch);
+export const IconSend = tablerIcon(Tabler.IconSend);
+export const IconSendOff = tablerIcon(Tabler.IconSendOff);
+export const IconSettings = tablerIcon(Tabler.IconSettings);
+export const IconShieldCheck = tablerIcon(Tabler.IconShieldCheck);
+export const IconSourceCode = tablerIcon(Tabler.IconSourceCode);
+export const IconSquare = tablerIcon(Tabler.IconSquare);
+export const IconSquareFilled = tablerIcon(Tabler.IconSquareFilled);
+export const IconStarFilled = tablerIcon(Tabler.IconStarFilled);
+export const IconTable = tablerIcon(Tabler.IconTable);
+export const IconTableDown = tablerIcon(Tabler.IconTableDown);
+export const IconTableImport = tablerIcon(Tabler.IconTableImport);
+export const IconTag = tablerIcon(Tabler.IconTag);
+export const IconTextCaption = tablerIcon(Tabler.IconTextCaption);
+export const IconTextResize = tablerIcon(Tabler.IconTextResize);
+export const IconTool = tablerIcon(Tabler.IconTool);
+export const IconTrash = tablerIcon(Tabler.IconTrash);
+export const IconTriangle = tablerIcon(Tabler.IconTriangle);
+export const IconTypography = tablerIcon(Tabler.IconTypography);
+export const IconUpload = tablerIcon(Tabler.IconUpload);
+export const IconUser = tablerIcon(Tabler.IconUser);
+export const IconUserEdit = tablerIcon(Tabler.IconUserEdit);
+export const IconUsersGroup = tablerIcon(Tabler.IconUsersGroup);
+export const IconWorld = tablerIcon(Tabler.IconWorld);
+export const IconWorldUpload = tablerIcon(Tabler.IconWorldUpload);
+export const IconX = tablerIcon(Tabler.IconX);
+export const IconZoomIn = tablerIcon(Tabler.IconZoomIn);
+export const IconZoomOut = tablerIcon(Tabler.IconZoomOut);
+export const IconZoomScan = tablerIcon(Tabler.IconZoomScan);
 
-// In place of Ant Design's icons (Phase 5, D-053). Where one gave a control its accessible name, the control passes
-// antd's name for it as `aria-label` (for example "plus").
-export const AlertCircleFilledIcon = createIconFromTablerIconComponent(IconAlertCircleFilled);
-export const AlertCircleIcon = createIconFromTablerIconComponent(IconAlertCircle);
-export const AlertTriangleIcon = createIconFromTablerIconComponent(IconAlertTriangle);
-export const AlignCenterIcon = createIconFromTablerIconComponent(IconAlignCenter);
-export const AlignLeftIcon = createIconFromTablerIconComponent(IconAlignLeft);
-export const AlignRightIcon = createIconFromTablerIconComponent(IconAlignRight);
-export const ArrowAutofitHeightIcon = createIconFromTablerIconComponent(IconArrowAutofitHeight);
-export const ArrowAutofitWidthIcon = createIconFromTablerIconComponent(IconArrowAutofitWidth);
-export const ArrowDownIcon = createIconFromTablerIconComponent(IconArrowDown);
-export const ArrowLeftIcon = createIconFromTablerIconComponent(IconArrowLeft);
-export const ArrowRightIcon = createIconFromTablerIconComponent(IconArrowRight);
-export const ArrowsJoinIcon = createIconFromTablerIconComponent(IconArrowsJoin2);
-export const ArrowsLeftRightIcon = createIconFromTablerIconComponent(IconArrowsLeftRight);
-export const ArrowsMaximizeIcon = createIconFromTablerIconComponent(IconArrowsMaximize);
-export const ArrowsSplitIcon = createIconFromTablerIconComponent(IconArrowsSplit2);
-export const ArrowUpIcon = createIconFromTablerIconComponent(IconArrowUp);
-export const BanIcon = createIconFromTablerIconComponent(IconBan);
-export const BellIcon = createIconFromTablerIconComponent(IconBell);
-export const BrandYoutubeIcon = createIconFromTablerIconComponent(IconBrandYoutube);
-export const CaretLeftIcon = createIconFromTablerIconComponent(IconCaretLeftFilled);
-export const CaretRightIcon = createIconFromTablerIconComponent(IconCaretRightFilled);
-export const CheckMarkIcon = createIconFromTablerIconComponent(IconCheck);
-export const ChevronDownIcon = createIconFromTablerIconComponent(IconChevronDown);
-export const ChevronUpIcon = createIconFromTablerIconComponent(IconChevronUp);
-export const CircleCheckIcon = createIconFromTablerIconComponent(IconCircleCheck);
-export const CircleCheckFilledIcon = createIconFromTablerIconComponent(IconCircleCheckFilled);
-export const CopyIcon = createIconFromTablerIconComponent(IconCopy);
-export const CircleXFilledIcon = createIconFromTablerIconComponent(IconCircleXFilled);
-export const CircleXIcon = createIconFromTablerIconComponent(IconCircleX);
-export const ClipboardTextIcon = createIconFromTablerIconComponent(IconClipboardText);
-export const CloudIcon = createIconFromTablerIconComponent(IconCloud);
-export const CloudUploadIcon = createIconFromTablerIconComponent(IconCloudUpload);
-export const CodeIcon = createIconFromTablerIconComponent(IconCode);
-export const ColumnInsertLeftIcon = createIconFromTablerIconComponent(IconColumnInsertLeft);
-export const ColumnInsertRightIcon = createIconFromTablerIconComponent(IconColumnInsertRight);
-export const ColumnRemoveIcon = createIconFromTablerIconComponent(IconColumnRemove);
-export const DeviceFloppyIcon = createIconFromTablerIconComponent(IconDeviceFloppy);
-export const EyeIcon = createIconFromTablerIconComponent(IconEye);
-export const EyeOffIcon = createIconFromTablerIconComponent(IconEyeOff);
-export const FileSearchIcon = createIconFromTablerIconComponent(IconFileSearch);
-export const GripVerticalIcon = createIconFromTablerIconComponent(IconGripVertical);
-export const HelpCircleIcon = createIconFromTablerIconComponent(IconHelpCircle);
-export const HouseIcon = createIconFromTablerIconComponent(IconHome);
-export const InboxIcon = createIconFromTablerIconComponent(IconInbox);
-export const KeyIcon = createIconFromTablerIconComponent(IconKey);
-export const LayoutAlignBottomIcon = createIconFromTablerIconComponent(IconLayoutAlignBottom);
-export const LayoutAlignMiddleIcon = createIconFromTablerIconComponent(IconLayoutAlignMiddle);
-export const LayoutAlignTopIcon = createIconFromTablerIconComponent(IconLayoutAlignTop);
-export const LinkIcon = createIconFromTablerIconComponent(IconLink);
-export const ListIcon = createIconFromTablerIconComponent(IconList);
-export const MailIcon = createIconFromTablerIconComponent(IconMail);
-export const MessageDotsIcon = createIconFromTablerIconComponent(IconMessageDots);
-export const MinusIcon = createIconFromTablerIconComponent(IconMinus);
-export const MoodSmileIcon = createIconFromTablerIconComponent(IconMoodSmile);
-export const PencilIcon = createIconFromTablerIconComponent(IconPencil);
-export const PlayerTrackNextIcon = createIconFromTablerIconComponent(IconPlayerTrackNextFilled);
-export const PlayerTrackPrevIcon = createIconFromTablerIconComponent(IconPlayerTrackPrevFilled);
-export const PlusIcon = createIconFromTablerIconComponent(IconPlus);
-export const QuestionMarkIcon = createIconFromTablerIconComponent(IconQuestionMark);
-export const RedoIcon = createIconFromTablerIconComponent(IconArrowForwardUp);
-export const RefreshIcon = createIconFromTablerIconComponent(IconRefresh);
-export const RotateLeftIcon = createIconFromTablerIconComponent(IconRotate);
-export const RotateRightIcon = createIconFromTablerIconComponent(IconRotateClockwise);
-export const RowInsertBottomIcon = createIconFromTablerIconComponent(IconRowInsertBottom);
-export const RowInsertTopIcon = createIconFromTablerIconComponent(IconRowInsertTop);
-export const RowRemoveIcon = createIconFromTablerIconComponent(IconRowRemove);
-export const SearchIcon = createIconFromTablerIconComponent(IconSearch);
-export const ShieldCheckIcon = createIconFromTablerIconComponent(IconShieldCheck);
-export const TableIcon = createIconFromTablerIconComponent(IconTable);
-export const TrashIcon = createIconFromTablerIconComponent(IconTrash);
-export const UndoIcon = createIconFromTablerIconComponent(IconArrowBackUp);
-export const UploadTrayIcon = createIconFromTablerIconComponent(IconUpload);
-export const UserIcon = createIconFromTablerIconComponent(IconUser);
-export const UsersGroupIcon = createIconFromTablerIconComponent(IconUsersGroup);
-export const WorldIcon = createIconFromTablerIconComponent(IconWorld);
-export const XIcon = createIconFromTablerIconComponent(IconX);
-export const ZoomInIcon = createIconFromTablerIconComponent(IconZoomIn);
-export const ZoomOutIcon = createIconFromTablerIconComponent(IconZoomOut);
+// The play button over a video: a circle (styled by the player) with a filled triangle
+export const PlayCircleIcon = combinedTablerIcon(Tabler.IconCircle, Tabler.IconPlayerPlayFilled, 1.33, 0.55);
+export const LoadMusicIcon = combinedTablerIcon(Tabler.IconCircleDashed, Tabler.IconPlayerPlay, 1.5, 0.7);
+
+export function LineIcon(props: Omit<IconSvgProps, 'stroke'> & { spin?: boolean }) {
+  return <Icon component={LineIconComponent} {...props} />;
+}

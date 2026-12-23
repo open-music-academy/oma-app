@@ -1,9 +1,9 @@
 import React from 'react';
 import { Icon } from '../../../components/icons/icon.tsx';
 
-export function Satzmodell1IconComponent() {
+export function Satzmodell1IconComponent(props) {
   return (
-    <svg width={980.451} height={980.451}>
+    <svg width={980.451} height={980.451} {...props}>
       <g stroke="#666" strokeLinecap="round" strokeLinejoin="round" strokeMiterlimit={10}>
         <path
           fill="none"

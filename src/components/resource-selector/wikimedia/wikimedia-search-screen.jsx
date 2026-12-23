@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import React, { useState } from 'react';
 import EmptyState from '../../empty-state.jsx';
 import { useTranslation } from 'react-i18next';
-import { SearchIcon } from '../../icons/icons.tsx';
+import { IconSearch } from '../../icons/icons.tsx';
 import WikimediaFilesViewer from './wikimedia-files-viewer.jsx';
 import ResourceSearchBar from '../shared/resource-search-bar.jsx';
 import { wikimediaFileShape } from '../../../ui/default-prop-types.js';
@@ -95,7 +95,7 @@ function WikimediaSearchScreen({
           <div className="m-content grid items-center overflow-auto">
             {!!showEmptyState && (
               <EmptyState
-                icon={<SearchIcon aria-label="search" />}
+                icon={<IconSearch aria-label="search" />}
                 title={t('emptyStateTitle')}
                 subtitle={t('common:mediaLibraryEmptyStateSubtitle')}
               />
