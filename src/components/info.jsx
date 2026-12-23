@@ -13,8 +13,10 @@ function Info({ children = null, iconAfterContent = false, tooltip = null, class
           <IconInfoCircle
             aria-label="info-circle"
             className={classNames(
-              'left-[calc(-1*(var(--oma-font-size)+5px))] h-full text-secondary-dark! cursor-help!',
-              iconAfterContent ? 'mx-control my-0 [position:initial]' : 'absolute'
+              'text-secondary-dark! cursor-help!',
+              iconAfterContent
+                ? 'mx-control my-0'
+                : 'absolute inset-y-0 left-[calc(-1*(var(--oma-font-size)+5px))] my-auto'
             )}
           />
         </Tooltip>
@@ -22,7 +24,7 @@ function Info({ children = null, iconAfterContent = false, tooltip = null, class
       {!tooltip && (
         <IconInfoCircle
           aria-label="info-circle"
-          className="absolute left-[calc(-1*(var(--oma-font-size)+5px))] h-full text-secondary-dark!"
+          className="absolute inset-y-0 left-[calc(-1*(var(--oma-font-size)+5px))] my-auto text-secondary-dark!"
         />
       )}
       {!iconAfterContent && children}
