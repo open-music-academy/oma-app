@@ -859,7 +859,7 @@ function UserAccountsTab() {
               <div className="mt-5">
                 {t('batchProcessingModalRoleSelectHeader', { selectedItemCount: selectedAccountKeys.length })}
               </div>
-              <div className="UserAccountsTab-batchProcessingModalSelect UserAccountsTab-batchProcessingModalSelect--roles mt-2.5 [&_[data-slot=segmented-item][data-selected]]:bg-primary! [&_[data-slot=segmented-item][data-selected]]:text-white! [&_[data-slot=segmented-item][data-selected]]:[transition:color_300ms_ease]!">
+              <div className="UserAccountsTab-batchProcessingModalSelect UserAccountsTab-batchProcessingModalSelect--roles mt-2.5 [&_[data-slot=segmented-thumb]]:bg-primary! [&_[data-slot=segmented-item][data-state=active]]:text-white! [&_[data-slot=segmented-item][data-state=active]]:[transition:color_300ms_ease]!">
                 <Segmented options={getRoleOptions(t)} value={currentBatchRole} onChange={setCurrentBatchRole} />
               </div>
             </Fragment>
