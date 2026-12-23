@@ -117,10 +117,10 @@ function ImageDisplay({ content }) {
 
     return (
       <ReactCompareSlider
-        position={revealEffect.startPosition}
+        defaultPosition={revealEffect.startPosition}
         portrait={revealEffect.orientation === ORIENTATION.vertical}
         className={`ImageDisplay-mainImage ${contentWidthClassName(width)} mx-auto my-0 block max-w-full`}
-        clip={revealEffect.revealAction === HOVER_OR_REVEAL_ACTION.overlay ? 'itemOne' : 'both'}
+        clip={revealEffect.revealAction === HOVER_OR_REVEAL_ACTION.overlay ? 'itemOne' : 'all'}
         itemOne={!!isMainImageLoaded && <img src={effectImageUrl} style={styleFitContainer()} />}
         itemTwo={<img src={imageUrl} ref={mainImageRef} style={styleFitContainer()} />}
       />

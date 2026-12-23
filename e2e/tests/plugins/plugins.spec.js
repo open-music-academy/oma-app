@@ -170,6 +170,71 @@ test.describe('Plugin display', () => {
   });
 });
 
+// B-016: the reveal effect covers part of the main image with the effect image, up to the start position.
+test.describe('Image reveal effect', () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  const startPosition = 30;
+
+  for (const revealAction of ['switch', 'overlay']) {
+    for (const orientation of ['horizontal', 'vertical']) {
+      test(`shows the effect image up to the start position (${revealAction}, ${orientation})`, async ({ page }) => {
+        const editorClient = await apiClientFor(fixture.users.editor);
+        const sections = pluginSections(fixture, 'image');
+        sections[1].content = {
+          ...sections[1].content,
+          effectType: 'reveal',
+          revealEffect: {
+            sourceUrl: fixture.media.image2.portableUrl,
+            copyrightNotice: '',
+            revealAction,
+            startPosition,
+            orientation
+          }
+        };
+        const doc = await createPublicDocument(editorClient, {
+          title: `E2E Reveal ${revealAction} ${orientation}`,
+          sections
+        });
+
+        await page.goto(docUrl(doc));
+        const section = pluginSection(page);
+        const mainImage = section.locator(`img[src$="${fixture.media.image.name}"]`);
+        await expect(mainImage).toBeVisible();
+        await expect(section.locator(`img[src$="${fixture.media.image2.name}"]`)).toBeVisible();
+        await mainImage.scrollIntoViewIfNeeded();
+
+        // Which image is on top at a point along the slider's axis. clip-path also clips hit testing,
+        // so the topmost element at a point is the image that is visible there.
+        const imageAt = fraction =>
+          mainImage.evaluate(
+            (img, { fraction: f, vertical, mainName, effectName }) => {
+              const box = img.getBoundingClientRect();
+              // Off the axis, keep away from the handle button in the middle.
+              const x = box.left + box.width * (vertical ? 0.2 : f);
+              const y = box.top + box.height * (vertical ? f : 0.2);
+              const src = document.elementFromPoint(x, y)?.getAttribute('src') ?? '';
+              if (src.endsWith(mainName)) {
+                return 'main';
+              }
+              return src.endsWith(effectName) ? 'effect' : `other: ${src}`;
+            },
+            {
+              fraction,
+              vertical: orientation === 'vertical',
+              mainName: fixture.media.image.name,
+              effectName: fixture.media.image2.name
+            }
+          );
+
+        expect(await imageAt(0.15)).toBe('effect');
+        expect(await imageAt(0.45)).toBe('main');
+        expect(await imageAt(0.85)).toBe('main');
+      });
+    }
+  }
+});
+
 test.describe('Plugin editing', () => {
   test.use({ storageState: authStateOf('editor') });
 
