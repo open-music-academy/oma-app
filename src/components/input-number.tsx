@@ -1,7 +1,7 @@
 import { cn } from 'cn';
 import React, { useEffect, useRef, useState } from 'react';
 import type { ChangeEvent, CSSProperties, FocusEvent, KeyboardEvent, ReactNode, Ref } from 'react';
-import { ChevronDownIcon, ChevronUpIcon } from './icons/icons.tsx';
+import { IconChevronDown, IconChevronUp } from './icons/icons.tsx';
 import { useFormItemAriaProps } from './form-item-context.ts';
 
 /*
@@ -174,7 +174,7 @@ export function InputNumber({
       onMouseDown={event => event.preventDefault()}
       onClick={() => stepBy(direction)}
     >
-      {direction === 1 ? <ChevronUpIcon /> : <ChevronDownIcon />}
+      {direction === 1 ? <IconChevronUp /> : <IconChevronDown />}
     </button>
   );
 

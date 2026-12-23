@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import Logger from '../../../common/logger.js';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useRef, useState } from 'react';
-import { SpinIcon } from '../../icons/icons.tsx';
+import { IconLoader2 } from '../../icons/icons.tsx';
 import ResourceUrl from '../shared/resource-url.jsx';
 import { submitForm } from '../../form.tsx';
 import { Modal } from '../../modal.tsx';
@@ -215,7 +215,7 @@ function MediaLibaryItemsModal({
             {t('common:cancel')}
           </Button>
           <Button onClick={handleUpdateSaveClick} disabled={isUpdating}>
-            {isUpdating ? <SpinIcon spin aria-label="loading" /> : null}
+            {isUpdating ? <IconLoader2 spin aria-label="loading" /> : null}
             {t('common:save')}
           </Button>
         </div>

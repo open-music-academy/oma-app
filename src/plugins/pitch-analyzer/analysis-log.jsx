@@ -7,12 +7,12 @@ import { toast } from 'sonner';
 import { Button } from '../../components/ui/button.tsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
 import {
-  TrashIcon,
-  DownloadIcon,
-  GripVerticalIcon,
-  RedoIcon,
-  DeviceFloppyIcon,
-  UploadTrayIcon
+  IconTrash,
+  IconDownload,
+  IconGripVertical,
+  IconArrowForwardUp,
+  IconDeviceFloppy,
+  IconUpload
 } from '../../components/icons/icons.tsx';
 
 async function downloadJson(data, fileName, successMessage) {
@@ -71,7 +71,7 @@ function AnalysisLogItem({ item, isSelected, dragHandleProps, isDragged, isOther
         className="EP_Educandu_PitchAnalyzer_Display-analysisLogItemHandle flex shrink-0 items-center px-1 text-[#bbb] hovered:text-[#666]"
         onClick={e => e.stopPropagation()}
       >
-        <GripVerticalIcon aria-label="holder" />
+        <IconGripVertical aria-label="holder" />
       </span>
       <div className="inline-flex gap-2 flex-wrap items-center" style={{ flex: 1 }}>
         {item.measure ? <Text strong>{item.measure}</Text> : null}
@@ -91,7 +91,7 @@ function AnalysisLogItem({ item, isSelected, dragHandleProps, isDragged, isOther
           }}
           className="text-destructive"
         >
-          <TrashIcon aria-label="delete" />
+          <IconTrash aria-label="delete" />
         </Button>
       </span>
     </div>
@@ -241,11 +241,11 @@ export default function AnalysisLog({ pcSetData = null, abcNotes, onSelect, chor
           style={{ width: 260 }}
         />
         <Button variant="outline" disabled={isSaveDisabled} onClick={handleSave}>
-          <DeviceFloppyIcon aria-label="save" />
+          <IconDeviceFloppy aria-label="save" />
           {t('saveResultLabel')}
         </Button>
         <Button variant="outline" disabled={isUpdateDisabled} onClick={handleUpdate}>
-          <RedoIcon aria-label="redo" />
+          <IconArrowForwardUp aria-label="redo" />
           {t('updateResultLabel')}
         </Button>
       </div>
@@ -261,11 +261,11 @@ export default function AnalysisLog({ pcSetData = null, abcNotes, onSelect, chor
           </div>
           <div className="inline-flex gap-2 items-center" style={{ marginTop: 8 }}>
             <Button variant="outline" onClick={() => downloadJson(results, 'analyse.json', t('saveSuccessMessage'))}>
-              <DownloadIcon aria-label="download" />
+              <IconDownload aria-label="download" />
               {t('downloadAnalysisLabel')}
             </Button>
             <Button variant="outline" onClick={handleImportClick}>
-              <UploadTrayIcon aria-label="upload" />
+              <IconUpload aria-label="upload" />
               {t('importAnalysisLabel')}
             </Button>
           </div>
@@ -274,7 +274,7 @@ export default function AnalysisLog({ pcSetData = null, abcNotes, onSelect, chor
 
       {results.length === 0 && (
         <Button variant="outline" onClick={handleImportClick}>
-          <UploadTrayIcon aria-label="upload" />
+          <IconUpload aria-label="upload" />
           {t('importAnalysisLabel')}
         </Button>
       )}

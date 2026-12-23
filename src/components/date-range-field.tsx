@@ -7,7 +7,7 @@ import React, { useRef, useState } from 'react';
 import { Calendar } from './ui/calendar.tsx';
 import { useDateFormat, useLocale } from './locale-context.jsx';
 import { Popover, PopoverAnchor, PopoverContent } from './ui/popover.tsx';
-import { ArrowIcon, CalendarIcon, CircleXFilledIcon } from './icons/icons.tsx';
+import { IconArrowRight, IconCalendar, IconCircleXFilled } from './icons/icons.tsx';
 
 export type DateRange = [Date | null, Date | null];
 
@@ -158,13 +158,12 @@ export function DateRangeField({
           )}
         >
           {renderHalf('from')}
-          {/* The color on a wrapper: an unlayered rule on the icon's .anticon class beats a Tailwind class on it */}
-          <span className="flex shrink-0 items-center text-placeholder">
-            <ArrowIcon />
+          <span className="flex shrink-0 items-center">
+            <IconArrowRight className="text-placeholder" />
           </span>
           {renderHalf('until')}
           <span className="relative flex shrink-0 items-center text-placeholder">
-            <CalendarIcon className={cn(allowClear && hasValue && !disabled && 'group-hover/date-range:opacity-0')} />
+            <IconCalendar className={cn(allowClear && hasValue && !disabled && 'group-hover/date-range:opacity-0')} />
             {!!allowClear && hasValue && !disabled && (
               <button
                 type="button"
@@ -173,7 +172,7 @@ export function DateRangeField({
                 className="absolute inset-0 flex cursor-pointer items-center bg-background opacity-0 group-hover/date-range:opacity-100 hover:text-black/45"
                 onClick={handleClear}
               >
-                <CircleXFilledIcon />
+                <IconCircleXFilled />
               </button>
             )}
           </span>

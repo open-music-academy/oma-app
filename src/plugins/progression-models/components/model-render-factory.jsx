@@ -8,7 +8,7 @@ import ModelProperties from './model-properties.jsx';
 import ModelDescription from './model-description.jsx';
 import ModelComposition from '../model-composition.js';
 import cloneDeep from '../../../utils/clone-deep.js';
-import { ArrowUpIcon, ArrowDownIcon } from '../../../components/icons/icons.tsx';
+import { IconArrowUp, IconArrowDown } from '../../../components/icons/icons.tsx';
 import { Paragraph, Text } from '../../../components/typography.tsx';
 import { Select } from '../../../components/select.tsx';
 import { Radio } from '../../../components/radio.tsx';
@@ -116,10 +116,10 @@ export default function ModelRenderFactory({ index = 0, content = null, updateCo
                 <Tooltip title={showTooltipText('transposition')}>
                   <div className="buttons">
                     <Button variant="outline" className="button" onClick={() => onArrowButtonClick('up', index)}>
-                      <ArrowUpIcon aria-label="arrow-up" />
+                      <IconArrowUp aria-label="arrow-up" />
                     </Button>
                     <Button variant="outline" className="button" onClick={() => onArrowButtonClick('down', index)}>
-                      <ArrowDownIcon aria-label="arrow-down" />
+                      <IconArrowDown aria-label="arrow-down" />
                     </Button>
                   </div>
                 </Tooltip>

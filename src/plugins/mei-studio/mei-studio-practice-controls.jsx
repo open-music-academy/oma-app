@@ -3,7 +3,7 @@ import { Button } from '../../components/ui/button.tsx';
 import { Divider } from '../../components/divider.tsx';
 import PropTypes from 'prop-types';
 import Info from '../../components/info.jsx';
-import { SettingsIcon } from '../../components/icons/icons.tsx';
+import { IconSettings } from '../../components/icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { Fragment, useState } from 'react';
 import StepSlider from '../../components/step-slider.jsx';
@@ -38,7 +38,7 @@ function MeiStudioPracticeControls({
   return (
     <div className="EP_Musikisum_MeiStudio_PracticeControls mt-content">
       <Button variant="ghost" size="sm" onClick={() => setIsOpen(previousValue => !previousValue)}>
-        <SettingsIcon aria-label="setting" />
+        <IconSettings aria-label="setting" />
         {t('practiceControls')}
       </Button>
       {!!isOpen && (

@@ -12,7 +12,7 @@ import PreviewIcon from './icons/general/preview-icon.jsx';
 import { handleError, handleWarning } from '../ui/error-helper.js';
 import NeverScrollingTextArea from './never-scrolling-text-area.jsx';
 import { convertMusicXmlToAbc, transposeAbc } from '../utils/abc-tools/index.js';
-import { ArrowsDownUpIcon, SourceCodeIcon, ToolIcon } from './icons/icons.tsx';
+import { IconArrowsDownUp, IconSourceCode, IconTool } from './icons/icons.tsx';
 import { noop } from '../utils/noop.ts';
 
 const ReactDropzone = reactDropzoneNs.default || reactDropzoneNs;
@@ -83,12 +83,12 @@ function AbcInput({ value = '', minRows = 6, disabled = false, debounced = false
     {
       key: 'import-music-xml',
       label: t('importMusicXmlLabel'),
-      icon: <SourceCodeIcon />
+      icon: <IconSourceCode />
     },
     {
       key: 'transpose',
       label: t('transposeLabel'),
-      icon: <ArrowsDownUpIcon />,
+      icon: <IconArrowsDownUp />,
       disabled: !value,
       children: TRANSPOSITION_HALF_STEPS.map(halfSteps => ({
         key: `transpose-child|${halfSteps}`,
@@ -111,7 +111,7 @@ function AbcInput({ value = '', minRows = 6, disabled = false, debounced = false
               : 'hovered:opacity-100 active:opacity-100 focus:opacity-100'
           )}
         >
-          <ToolIcon />
+          <IconTool />
         </div>
       </Tooltip>
     </Dropdown>

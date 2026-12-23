@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import React, { memo } from 'react';
 import DeleteButton from '../delete-button.jsx';
 import { useTranslation } from 'react-i18next';
-import { PlusIcon } from '../icons/icons.tsx';
+import { IconPlus } from '../icons/icons.tsx';
 import { DataTable } from '../data-table.tsx';
 import { Input } from '../input.tsx';
 import { Button } from '../ui/button.tsx';
@@ -83,7 +83,7 @@ function SettingsDocumentsTable({ settingsDocuments, onChange }) {
 
   const renderActionsTitle = () => (
     <Button size="icon-sm" onClick={() => handleAddClick()}>
-      <PlusIcon aria-label="plus" />
+      <IconPlus aria-label="plus" />
     </Button>
   );
 

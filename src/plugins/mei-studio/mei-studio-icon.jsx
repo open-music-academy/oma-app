@@ -1,9 +1,9 @@
 import React from 'react';
 import { Icon } from '../../components/icons/icon.tsx';
 
-export function MeiStudioIconComponent() {
+export function MeiStudioIconComponent(props) {
   return (
-    <svg height="1em" style={{ enableBackground: 'new 0 0 1000 1000' }} width="1em" viewBox="0 0 1000 1000">
+    <svg height="1em" style={{ enableBackground: 'new 0 0 1000 1000' }} width="1em" viewBox="0 0 1000 1000" {...props}>
       <path
         d="M748.5 798.54c0 39.08-31.68 70.75-70.75 70.75H176.93c-39.08 0-70.75-31.68-70.75-70.75V90.75c0-39.08 31.68-70.75 70.75-70.75h364.8L748.5 235.83"
         style={{

@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
 import { HTTP_STATUS } from '../../domain/constants.js';
 import EmptyState, { EMPTY_STATE_STATUS } from '../empty-state.jsx';
-import { ArrowLeftIcon, AlertCircleFilledIcon, FileSearchIcon, HouseIcon, BanIcon } from '../icons/icons.tsx';
+import { IconArrowLeft, IconAlertCircleFilled, IconFileSearch, IconHome, IconBan } from '../icons/icons.tsx';
 
 function ErrorPage({ initialState }) {
   const { t } = useTranslation('error');
@@ -29,26 +29,26 @@ function ErrorPage({ initialState }) {
   switch (error?.status) {
     case HTTP_STATUS.notFound:
       status = EMPTY_STATE_STATUS.info;
-      icon = <FileSearchIcon aria-label="file-search" />;
+      icon = <IconFileSearch aria-label="file-search" />;
       title = t('notFoundEmptyStateTitle');
       subtitle = t('notFoundEmptyStateSubtitle');
       break;
     case HTTP_STATUS.badRequest:
       status = EMPTY_STATE_STATUS.error;
-      icon = <AlertCircleFilledIcon aria-label="exclamation-circle" />;
+      icon = <IconAlertCircleFilled aria-label="exclamation-circle" />;
       title = t('badRequestEmptyStateTitle');
       subtitle = t('badRequestEmptyStateSubtitle');
       break;
     case HTTP_STATUS.unauthorized:
     case HTTP_STATUS.forbidden:
-      icon = <BanIcon aria-label="stop" />;
+      icon = <IconBan aria-label="stop" />;
       status = EMPTY_STATE_STATUS.error;
       title = t('unauthorizedEmptyStateTitle');
       subtitle = t('unauthorizedEmptyStateSubtitle');
       break;
     case HTTP_STATUS.internalServerError:
     default:
-      icon = <AlertCircleFilledIcon aria-label="exclamation-circle" />;
+      icon = <IconAlertCircleFilled aria-label="exclamation-circle" />;
       status = EMPTY_STATE_STATUS.error;
       title = t('internalErrorEmptyStateTitle');
       subtitle = t('internalErrorEmptyStateSubtitle');
@@ -61,11 +61,11 @@ function ErrorPage({ initialState }) {
         <EmptyState icon={icon} title={title} subtitle={subtitle} status={status} />
         <div className="grid grid-flow-col justify-center gap-[15px]">
           <Button onClick={handleBackClick}>
-            <ArrowLeftIcon aria-label="arrow-left" />
+            <IconArrowLeft aria-label="arrow-left" />
             {t('common:back')}
           </Button>
           <Button variant="outline" onClick={handleHomeClick}>
-            <HouseIcon aria-label="home" />
+            <IconHome aria-label="home" />
             {t('homeButton')}
           </Button>
         </div>

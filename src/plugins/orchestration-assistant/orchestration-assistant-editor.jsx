@@ -18,7 +18,7 @@ import EditRangeSliders from './components/edit-range-sliders.jsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import InstrumentMarkdownEditor from './components/instrument-markdown-editor.jsx';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
-import { PlusIcon, ListIcon, MinusIcon } from '../../components/icons/icons.tsx';
+import { IconPlus, IconList, IconMinus } from '../../components/icons/icons.tsx';
 import DeleteCustomInstrumentButton from './components/delete-custom-instrument-button.jsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
 import { swapItemsAt, removeItemAt, moveItem } from '../../utils/array-utils.js';
@@ -277,20 +277,20 @@ export default function OrchestrationAssistantEditor({ content, onContentChanged
           <Info tooltip={t('selectionInfo')} />
         </div>
         <Button onClick={() => setOpen(true)}>
-          <ListIcon aria-label="unordered-list" />
+          <IconList aria-label="unordered-list" />
           {t('addButton')}
         </Button>
         <Button onClick={handleSetTuttiClick}>
-          <PlusIcon aria-label="plus" />
+          <IconPlus aria-label="plus" />
           {t('tuttiButton')}
         </Button>
         <Button onClick={handleSetTactetClick}>
-          <MinusIcon aria-label="minus" />
+          <IconMinus aria-label="minus" />
           {t('tacetButton')}
         </Button>
         <EditSetSelect modalSelections={modalSelections} handleInstrumentSetSelect={handleInstrumentSetSelect} />
         <Button onClick={handleNewCustomInstrumentClick}>
-          <PlusIcon aria-label="plus" />
+          <IconPlus aria-label="plus" />
           {t('newInstrumentButton')}
         </Button>
       </div>

@@ -18,7 +18,7 @@ import ClientConfig from '../../../bootstrap/client-config.js';
 import ResourceSearchBar from '../shared/resource-search-bar.jsx';
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { useSessionAwareApiClient } from '../../../ui/api-helper.js';
-import { CloudUploadIcon, SearchIcon } from '../../icons/icons.tsx';
+import { IconCloudUpload, IconSearch } from '../../icons/icons.tsx';
 import SelectedResourceDisplay from '../shared/selected-resource-display.jsx';
 import permissions, { hasUserPermission } from '../../../domain/permissions.js';
 import MediaLibraryApiClient from '../../../api-clients/media-library-api-client.js';
@@ -197,7 +197,7 @@ function MediaLibrarySearchScreen({
                       {!!showEmptyState && (
                         <EmptyState
                           compact
-                          icon={<SearchIcon aria-label="search" />}
+                          icon={<IconSearch aria-label="search" />}
                           title={t('emptyStateTitle')}
                           subtitle={t('common:mediaLibraryEmptyStateSubtitle')}
                         />
@@ -227,7 +227,7 @@ function MediaLibrarySearchScreen({
                   option2={
                     <EmptyState
                       compact
-                      icon={<CloudUploadIcon aria-label="cloud-upload" />}
+                      icon={<IconCloudUpload aria-label="cloud-upload" />}
                       title={
                         initialUrl
                           ? t('common:mediaUploadAlternativeTitle')

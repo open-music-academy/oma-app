@@ -10,7 +10,7 @@ import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../locale-context.jsx';
 import { useIsMounted } from '../../ui/hooks.js';
-import { DownloadIcon } from '../icons/icons.tsx';
+import { IconDownload } from '../icons/icons.tsx';
 import { useService } from '../container-context.js';
 import FilterIcon from '../icons/general/filter-icon.jsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
@@ -154,7 +154,7 @@ export default function RoomMedia({ roomId }) {
               className={actionButtonClassName}
               onClick={() => handleRoomMediaItemDownloadClick(roomMediaItem)}
             >
-              <DownloadIcon />
+              <IconDownload />
             </Button>
           </Tooltip>
           {!!canDelete && (
@@ -189,7 +189,7 @@ export default function RoomMedia({ roomId }) {
                 onChange={handleFilterTextChange}
               />
               <Button disabled={!filteredRoomMediaItems.length} onClick={handleRoomMediaItemsDownloadClick}>
-                <DownloadIcon />
+                <IconDownload />
                 {t('downloadAll')}
               </Button>
             </div>

@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { Tooltip } from './tooltip.tsx';
 import { Button } from './ui/button.tsx';
 import { useTranslation } from 'react-i18next';
-import { ChevronLeftIcon, ChevronLeftPipeIcon, ChevronRightIcon } from './icons/icons.tsx';
+import { IconChevronLeft, IconChevronLeftPipe, IconChevronRight } from './icons/icons.tsx';
 
 function IterationPanel({
   itemCount,
@@ -20,7 +20,7 @@ function IterationPanel({
     <div className="IterationPanel grid auto-cols-max grid-flow-col [align-content:start] items-center gap-control">
       <Tooltip title={t('common:reset')}>
         <Button variant="outline" disabled={disabled} onClick={onResetClick} size="icon" className="rounded-full">
-          <ChevronLeftPipeIcon />
+          <IconChevronLeftPipe />
         </Button>
       </Tooltip>
       <Button
@@ -30,7 +30,7 @@ function IterationPanel({
         size="icon"
         className="rounded-full"
       >
-        <ChevronLeftIcon />
+        <IconChevronLeft />
       </Button>
       <Button
         variant="outline"
@@ -39,7 +39,7 @@ function IterationPanel({
         size="icon"
         className="rounded-full"
       >
-        <ChevronRightIcon />
+        <IconChevronRight />
       </Button>
     </div>
   );

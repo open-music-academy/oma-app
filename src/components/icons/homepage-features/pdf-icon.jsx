@@ -1,9 +1,16 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
 
-export function PdfIconComponent() {
+export function PdfIconComponent(props) {
   return (
-    <svg width="1em" height="1em" viewBox="0 0 1000 1000" style={{ enableBackground: 'new 0 0 1000 1000' }} role="img">
+    <svg
+      width="1em"
+      height="1em"
+      viewBox="0 0 1000 1000"
+      style={{ enableBackground: 'new 0 0 1000 1000' }}
+      role="img"
+      {...props}
+    >
       <path
         d="M845.4 296.9 654.9 98c-2.9-3-7-4.8-11.2-4.8H307.6c-44.5 0-80.7 36.2-80.7 80.7v365.9c0 8.6 7 15.5 15.5 15.5 8.6 0 15.5-7 15.5-15.5V173.9c0-27.4 22.3-49.7 49.7-49.7h309.3v129c0 45.4 37 82.4 82.4 82.4h119.4V826c0 27.4-22.3 49.7-49.7 49.7H341.8c-8.6 0-15.5 7-15.5 15.5 0 8.6 7 15.5 15.5 15.5H769c44.5 0 80.7-36.2 80.7-80.7V307.6c.1-4-1.5-7.8-4.3-10.7zm-197.5-43.6V135.6l162 169.1H699.3c-28.3-.1-51.4-23.1-51.4-51.4z"
         style={{ fill: 'currentColor' }}

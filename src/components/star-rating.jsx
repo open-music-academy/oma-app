@@ -2,7 +2,7 @@ import React from 'react';
 import { Rate } from './rate.tsx';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { StarIcon } from './icons/icons.tsx';
+import { IconStarFilled } from './icons/icons.tsx';
 
 function StarRating({ value = null, small = false, allowHalf = false, onChange = null }) {
   const classes = classNames(
@@ -19,7 +19,7 @@ function StarRating({ value = null, small = false, allowHalf = false, onChange =
         allowClear={false}
         disabled={!onChange}
         allowHalf={allowHalf}
-        character={<StarIcon />}
+        character={<IconStarFilled />}
         onChange={onChange}
       />
     </div>

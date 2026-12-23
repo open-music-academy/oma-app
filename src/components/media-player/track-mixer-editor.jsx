@@ -7,7 +7,7 @@ import { Select } from '../select.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
-import { SettingsIcon } from '../icons/icons.tsx';
+import { IconSettings } from '../icons/icons.tsx';
 import { useMediaDurations } from './media-hooks.js';
 import MediaVolumeSlider from './media-volume-slider.jsx';
 import DimensionsProvider from '../dimensions-provider.jsx';
@@ -91,7 +91,7 @@ function TrackMixerEditor({
               />
               <Tooltip title={t('common:edit')}>
                 <Button onClick={handleVolumePresetsSettingsClick} size="icon">
-                  <SettingsIcon aria-label="setting" />
+                  <IconSettings aria-label="setting" />
                 </Button>
               </Tooltip>
             </div>

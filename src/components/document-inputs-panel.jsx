@@ -8,7 +8,7 @@ import EmptyState from './empty-state.jsx';
 import { useUser } from './user-context.jsx';
 import CustomAlert from './custom-alert.jsx';
 import urlUtils from '../utils/url-utils.js';
-import { InputsIcon, EyeIcon, LinkIcon } from './icons/icons.tsx';
+import { IconTextCaption, IconEye, IconLink } from './icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import EditIcon from './icons/general/edit-icon.jsx';
 import { useDateFormat } from './locale-context.jsx';
@@ -112,7 +112,7 @@ function DocumentInputsPanel({
     if (entry._id === selectedDocumentInputId) {
       return (
         <div className="HistoryPanel-itemDot HistoryPanel-itemDot--icon">
-          <EyeIcon aria-label="eye" />
+          <IconEye aria-label="eye" />
         </div>
       );
     }
@@ -154,7 +154,7 @@ function DocumentInputsPanel({
       <div className="HistoryPanel-itemActions">
         <Tooltip title={t('common:permalinkButtonTooltip')}>
           <Button variant="outline" onClick={() => handlePermalinkButtonClick(entry)} size="icon">
-            <LinkIcon aria-label="link" />
+            <IconLink aria-label="link" />
           </Button>
         </Tooltip>
         <Tooltip title={t('viewButtonTooltip')}>
@@ -164,7 +164,7 @@ function DocumentInputsPanel({
             onClick={() => onViewClick(entry._id)}
             size="icon"
           >
-            <EyeIcon aria-label="eye" />
+            <IconEye aria-label="eye" />
           </Button>
         </Tooltip>
         <Tooltip title={t('common:delete')}>
@@ -237,7 +237,7 @@ function DocumentInputsPanel({
       {!!loading && <Spinner />}
       {!loading && !timelineEntries.length && (
         <EmptyState
-          icon={<InputsIcon />}
+          icon={<IconTextCaption />}
           title={t('emptyStateTitle')}
           subtitle={t(inputSubmittingDisabled ? 'emptyStateSubtitleDisabled' : 'emptyStateSubtitle')}
         />

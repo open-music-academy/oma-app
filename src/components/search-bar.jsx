@@ -2,7 +2,7 @@ import { Input } from './input.tsx';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import React, { useState, useRef } from 'react';
-import { SearchIcon } from './icons/icons.tsx';
+import { IconSearch } from './icons/icons.tsx';
 
 export default function SearchBar({ initialValue = '', autoFocus = false, onSearch, ...params }) {
   const inputRef = useRef();
@@ -31,7 +31,7 @@ export default function SearchBar({ initialValue = '', autoFocus = false, onSear
         autoFocus={autoFocus}
         suffix={
           <div className="text-border-dark">
-            <SearchIcon aria-label="search" />
+            <IconSearch aria-label="search" />
           </div>
         }
         {...params}

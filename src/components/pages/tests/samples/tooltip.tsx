@@ -1,7 +1,7 @@
 import React from 'react';
 import { Tooltip } from '../../../tooltip.tsx';
 import { Button } from '../../../ui/button.tsx';
-import { InfoIcon } from '../../../icons/icons.tsx';
+import { IconInfoCircle } from '../../../icons/icons.tsx';
 import { Playground, Sample, SampleSection, SampleState, SampleStates, boolean, choice, text } from '../sample.tsx';
 
 const SIDES = ['top', 'bottom', 'left', 'right'] as const;
@@ -44,7 +44,7 @@ export default function TooltipSample() {
           </SampleState>
           <SampleState label="On an icon and on text">
             <Tooltip title="More about this lesson">
-              <InfoIcon className="text-lg" aria-label="Information" />
+              <IconInfoCircle className="text-lg" aria-label="Information" />
             </Tooltip>
             <Tooltip title="A sequence of whole and half steps">
               <span className="underline decoration-dotted">Scale</span>

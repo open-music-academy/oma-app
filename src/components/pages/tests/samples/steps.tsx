@@ -2,23 +2,17 @@ import React from 'react';
 import type { ComponentProps } from 'react';
 import { Steps } from '../../../steps.tsx';
 import type { StepItem } from '../../../steps.tsx';
-import {
-  CircleCheckIcon,
-  CloudUploadIcon,
-  PencilIcon,
-  PublishDocumentIcon,
-  SettingsIcon
-} from '../../../icons/icons.tsx';
+import { IconCircleCheck, IconCloudUpload, IconPencil, IconWorldUpload, IconSettings } from '../../../icons/icons.tsx';
 import { Playground, Sample, SampleSection, SampleState, boolean, number } from '../sample.tsx';
 
 type StepStatus = NonNullable<StepItem['status']>;
 
 const STEPS = [
-  { title: 'Upload', icon: <CloudUploadIcon /> },
-  { title: 'Edit', icon: <PencilIcon /> },
-  { title: 'Settings', icon: <SettingsIcon /> },
-  { title: 'Review', icon: <CircleCheckIcon /> },
-  { title: 'Publish', icon: <PublishDocumentIcon /> }
+  { title: 'Upload', icon: <IconCloudUpload /> },
+  { title: 'Edit', icon: <IconPencil /> },
+  { title: 'Settings', icon: <IconSettings /> },
+  { title: 'Review', icon: <IconCircleCheck /> },
+  { title: 'Publish', icon: <IconWorldUpload size="1.1em" stroke={1} /> }
 ];
 
 function itemsAt(count: number, current: number, isError: boolean): StepItem[] {

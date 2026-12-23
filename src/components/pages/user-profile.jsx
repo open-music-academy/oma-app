@@ -20,7 +20,7 @@ import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import React, { Fragment, useEffect, useState } from 'react';
 import DocumentApiClient from '../../api-clients/document-api-client.js';
-import { ContactUserIcon, ContactUserNotAllowedIcon, PlusIcon } from '../icons/icons.tsx';
+import { IconSend, IconSendOff, IconPlus } from '../icons/icons.tsx';
 import { useDebouncedFetchingState, useGetCurrentUrl } from '../../ui/hooks.js';
 import { AVATAR_SIZE_BIG, CONTACT_REQUEST_EXPIRATION_IN_DAYS, FAVORITE_TYPE } from '../../domain/constants.js';
 import { modalBodyClassName, modalClassName, pageTitleClassName } from '../utility-classes.ts';
@@ -116,8 +116,7 @@ export default function UserProfile({ initialState }) {
       : t('sendContactRequest');
   };
 
-  const getContactUserIcon = () =>
-    user.allowContactRequestEmails ? <ContactUserIcon /> : <ContactUserNotAllowedIcon />;
+  const getContactUserIcon = () => (user.allowContactRequestEmails ? <IconSend /> : <IconSendOff />);
 
   const notShownDocumentsCount = Math.max(documents.length - visibleDocumentsCount, 0);
   const nextBatchSize = Math.min(DOCUMENTS_BATCH_SIZE, notShownDocumentsCount);
@@ -183,7 +182,7 @@ export default function UserProfile({ initialState }) {
               {!!nextBatchSize && (
                 <div className="px-0 pt-0 pb-content phone:pl-[20px]">
                   <Button onClick={handleMoreDocumentsClick}>
-                    <PlusIcon aria-label="plus" />
+                    <IconPlus aria-label="plus" />
                     {t('moreButton', { count: nextBatchSize })}
                   </Button>
                 </div>

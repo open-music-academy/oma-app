@@ -4,7 +4,7 @@ import { Tooltip } from '../../components/tooltip.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { useIsMounted } from '../../ui/hooks.js';
-import { UndoIcon } from '../../components/icons/icons.tsx';
+import { IconArrowBackUp } from '../../components/icons/icons.tsx';
 import React, { useEffect, useState } from 'react';
 import FlipCard from '../../components/flip-card.jsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
@@ -137,7 +137,7 @@ function MatchingCardsDisplay({ content }) {
           className="MatchingCardsDisplay-resetButton mx-auto mt-[15px] mb-0 block rounded-full"
           size="icon"
         >
-          <UndoIcon aria-label="undo" />
+          <IconArrowBackUp aria-label="undo" />
         </Button>
       </Tooltip>
     </div>

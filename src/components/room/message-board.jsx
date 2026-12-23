@@ -6,7 +6,7 @@ import EmptyState from '../empty-state.jsx';
 import DeleteButton from '../delete-button.jsx';
 import { useTranslation } from 'react-i18next';
 import MarkdownInput from '../markdown-input.jsx';
-import { MailIcon, SpinIcon } from '../icons/icons.tsx';
+import { IconMail, IconLoader2 } from '../icons/icons.tsx';
 import { Checkbox } from '../checkbox.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
@@ -84,7 +84,7 @@ export default function MessageBoard({ roomId, initialMessages, canManageMessage
                 {!!msg.emailNotification && (
                   <div className="flex justify-end text-(length:--oma-font-size-sm) text-foreground-secondary hovered:cursor-help">
                     <Tooltip title={t('emailNotificationIconTooltip')}>
-                      <MailIcon aria-label="mail" />
+                      <IconMail aria-label="mail" />
                     </Tooltip>
                   </div>
                 )}
@@ -120,7 +120,7 @@ export default function MessageBoard({ roomId, initialMessages, canManageMessage
             </Info>
           </Checkbox>
           <Button disabled={!newMessageText.trim().length || isPostingNewMessage} onClick={handlePostNewMessageClick}>
-            {isPostingNewMessage ? <SpinIcon spin aria-label="loading" /> : null}
+            {isPostingNewMessage ? <IconLoader2 spin aria-label="loading" /> : null}
             {t('postMessageButtonText')}
           </Button>
         </div>

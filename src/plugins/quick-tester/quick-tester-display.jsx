@@ -2,7 +2,7 @@ import { Radio } from '../../components/radio.tsx';
 import { Tooltip } from '../../components/tooltip.tsx';
 import { TESTS_ORDER } from './constants.js';
 import { useTranslation } from 'react-i18next';
-import { ArrowsLeftRightIcon } from '../../components/icons/icons.tsx';
+import { IconArrowsLeftRight } from '../../components/icons/icons.tsx';
 import React, { useEffect, useState } from 'react';
 import Markdown from '../../components/markdown.jsx';
 import QuickTesterIcon from './quick-tester-icon.jsx';
@@ -93,7 +93,7 @@ function QuickTesterDisplay({ content }) {
                   />
                   {content.testsOrder === TESTS_ORDER.random && (
                     <Tooltip title={t('common:randomizedTests')}>
-                      <ArrowsLeftRightIcon
+                      <IconArrowsLeftRight
                         aria-label="swap"
                         className="QuickTesterDisplay-randomTestsIcon ml-[5px] text-(length:--oma-font-size-xs)"
                       />

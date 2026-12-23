@@ -4,7 +4,7 @@ import { submitForm } from '../../form.tsx';
 import { Button } from '../../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import urlUtils from '../../../utils/url-utils.js';
-import { ArrowLeftIcon } from '../../icons/icons.tsx';
+import { IconArrowLeft } from '../../icons/icons.tsx';
 import { useService } from '../../container-context.js';
 import ClientConfig from '../../../bootstrap/client-config.js';
 import { getAccessibleUrl } from '../../../utils/source-utils.js';
@@ -40,7 +40,7 @@ function MediaLibraryEditScreen({ file, onBackClick = noop, onCancelClick = noop
       </div>
       <div className="u-resource-selector-screen-footer">
         <Button variant="outline" onClick={onBackClick}>
-          <ArrowLeftIcon aria-label="arrow-left" />
+          <IconArrowLeft aria-label="arrow-left" />
           {t('common:back')}
         </Button>
         <div className="u-resource-selector-screen-footer-buttons">

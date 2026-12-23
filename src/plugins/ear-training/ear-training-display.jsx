@@ -2,7 +2,7 @@ import classNames from 'classnames';
 import { Radio } from '../../components/radio.tsx';
 import { Tooltip } from '../../components/tooltip.tsx';
 import { useTranslation } from 'react-i18next';
-import { ArrowsLeftRightIcon } from '../../components/icons/icons.tsx';
+import { IconArrowsLeftRight } from '../../components/icons/icons.tsx';
 import Markdown from '../../components/markdown.jsx';
 import AbcPlayer from '../../components/abc-player.jsx';
 import AbcNotation from '../../components/abc-notation.jsx';
@@ -210,7 +210,7 @@ function EarTrainingDisplay({ content }) {
               />
               {content.testsOrder === TESTS_ORDER.random && (
                 <Tooltip title={t('common:randomizedTests')}>
-                  <ArrowsLeftRightIcon aria-label="swap" className="EarTrainingDisplay-randomTestsIcon" />
+                  <IconArrowsLeftRight aria-label="swap" className="EarTrainingDisplay-randomTestsIcon" />
                 </Tooltip>
               )}
             </div>

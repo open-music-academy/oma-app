@@ -1,7 +1,7 @@
 import { cn } from 'cn';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
-import { ChevronLeftIcon, ChevronRightIcon } from './icons/icons.tsx';
+import { IconChevronLeft, IconChevronRight } from './icons/icons.tsx';
 import { Tabs as TabsRoot, TabsContent, TabsList, TabsTrigger } from './ui/tabs.tsx';
 
 /*
@@ -71,7 +71,7 @@ function TabsScrollButton({ direction, onClick }: { direction: 'start' | 'end'; 
           : 'right-0 justify-end bg-linear-to-l from-background from-60% to-transparent'
       )}
     >
-      {direction === 'start' ? <ChevronLeftIcon /> : <ChevronRightIcon />}
+      {direction === 'start' ? <IconChevronLeft /> : <IconChevronRight />}
     </button>
   );
 }

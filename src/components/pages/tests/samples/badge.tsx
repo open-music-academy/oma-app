@@ -1,6 +1,6 @@
 import React from 'react';
 import { Badge } from '../../../badge.tsx';
-import { BellIcon } from '../../../icons/icons.tsx';
+import { IconBell } from '../../../icons/icons.tsx';
 import { Playground, Sample, SampleSection, SampleState, SampleStates, boolean, choice, number } from '../sample.tsx';
 
 function Square() {
@@ -34,10 +34,10 @@ export default function BadgeSample() {
           </SampleState>
           <SampleState label="Dot">
             <Badge dot count={1}>
-              <BellIcon className="text-xl" />
+              <IconBell className="text-xl" />
             </Badge>
             <Badge dot count={1} offset={[-2, 2]}>
-              <BellIcon className="text-xl" />
+              <IconBell className="text-xl" />
             </Badge>
           </SampleState>
           <SampleState label="Small">

@@ -1,9 +1,16 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
 
-export function AdministrationIconComponent() {
+export function AdministrationIconComponent(props) {
   return (
-    <svg width="1em" height="1em" viewBox="0 0 1000 1000" style={{ enableBackground: 'new 0 0 1000 1000' }} role="img">
+    <svg
+      width="1em"
+      height="1em"
+      viewBox="0 0 1000 1000"
+      style={{ enableBackground: 'new 0 0 1000 1000' }}
+      role="img"
+      {...props}
+    >
       <circle cx={789.51} cy={500} r={114.48} style={{ fill: 'currentColor' }} />
       <circle cx={789.51} cy={882.52} r={114.48} style={{ fill: 'currentColor' }} />
       <circle cx={789.51} cy={117.48} r={114.48} style={{ fill: 'currentColor' }} />

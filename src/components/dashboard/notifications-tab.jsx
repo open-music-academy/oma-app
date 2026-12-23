@@ -5,7 +5,7 @@ import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import routes from '../../utils/routes.js';
 import EmptyState from '../empty-state.jsx';
-import { InputsIcon, BellIcon } from '../icons/icons.tsx';
+import { IconTextCaption, IconBell } from '../icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import { useDateFormat } from '../locale-context.jsx';
 import CloseIcon from '../icons/general/close-icon.jsx';
@@ -65,7 +65,7 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
     }
 
     if (notificationGroup.eventType === EVENT_TYPE.documentInputCreated) {
-      icon = <InputsIcon />;
+      icon = <IconTextCaption />;
       const documentTitle = notificationGroup.eventParams.document?.title;
       title = documentInputNotAvailable ? t('documentInputNotAvailable') : documentTitle;
       href = documentInputNotAvailable
@@ -133,7 +133,7 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
 
       {!loading && !!showEmptyState && (
         <EmptyState
-          icon={<BellIcon aria-label="bell" />}
+          icon={<IconBell aria-label="bell" />}
           title={t('emptyStateTitle')}
           subtitle={t('emptyStateSubtitle')}
         />

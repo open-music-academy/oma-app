@@ -1,6 +1,6 @@
 import React from 'react';
 
-function LineIconComponent() {
+function LineIconComponent(props) {
   return (
     <svg
       height="1em"
@@ -12,6 +12,7 @@ function LineIconComponent() {
       fill="none"
       strokeLinecap="round"
       strokeLinejoin="round"
+      {...props}
     >
       <path d="M4 12l16 0" />
     </svg>

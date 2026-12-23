@@ -1,7 +1,7 @@
 import { cn } from 'cn';
 import React, { useState } from 'react';
 import type { CSSProperties, MouseEvent, ReactNode } from 'react';
-import { XIcon } from './icons/icons.tsx';
+import { IconX } from './icons/icons.tsx';
 
 /*
  * A tag with the props of antd's Tag that the application uses (Phase 5, step 11), in antd's look: small text on a
@@ -53,7 +53,7 @@ function Tag({ children, closable = false, closeIcon, onClose, onClick, classNam
           className="ms-[3px] cursor-pointer text-[11.5px] text-black/45 transition-all hover:text-foreground"
           onClick={handleCloseClick}
         >
-          {closeIcon ?? <XIcon aria-label="close" />}
+          {closeIcon ?? <IconX aria-label="close" />}
         </span>
       )}
     </span>

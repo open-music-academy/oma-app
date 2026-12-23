@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronDownIcon, SearchIcon } from '../../components/icons/icons.tsx';
+import { IconChevronDown, IconSearch } from '../../components/icons/icons.tsx';
 import { Text } from '../../components/typography.tsx';
 import { Badge } from '../../components/badge.tsx';
 import { Card } from '../../components/card.tsx';
@@ -15,7 +15,7 @@ import { Divider } from '../../components/divider.tsx';
 
 function renderExpandIcon({ isActive }) {
   return (
-    <ChevronDownIcon
+    <IconChevronDown
       aria-label="down"
       style={{
         fontSize: 12,
@@ -130,7 +130,7 @@ function PcSetDetailsPanel({ data = null, superSets, subSets }) {
           allowClear
           value={filter}
           onChange={e => setFilter(e.target.value)}
-          prefix={<SearchIcon aria-label="search" />}
+          prefix={<IconSearch aria-label="search" />}
           placeholder={t('filterPlaceholder')}
           style={{ maxWidth: 360, borderRadius: 10 }}
         />

@@ -9,7 +9,7 @@ import { useUser } from './user-context.jsx';
 import cloneDeep from '../utils/clone-deep.js';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from './locale-context.jsx';
-import { SettingsIcon, SpinIcon } from './icons/icons.tsx';
+import { IconSettings, IconLoader2 } from './icons/icons.tsx';
 import { useService } from './container-context.js';
 import { useSettings } from './settings-context.js';
 import DocumentSelector from './document-selector.jsx';
@@ -458,18 +458,18 @@ function DocumentMetadataModal({
         !!canSaveThroughExtendedSaveScreen && !showExtendedSaveScreen ? (
           <ButtonGroup key="save">
             <Button onClick={handleModalSaveClick} disabled={isSaving}>
-              {isSaving ? <SpinIcon spin aria-label="loading" /> : null}
+              {isSaving ? <IconLoader2 spin aria-label="loading" /> : null}
               {getDialogOkButtonText(mode, t)}
             </Button>
             <Tooltip title={t('extendedSaveTooltip')}>
               <Button onClick={handleModalExtendedSaveClick} size="icon">
-                <SettingsIcon />
+                <IconSettings />
               </Button>
             </Tooltip>
           </ButtonGroup>
         ) : (
           <Button key="save" onClick={handleModalSaveClick} disabled={isSaving}>
-            {isSaving ? <SpinIcon spin aria-label="loading" /> : null}
+            {isSaving ? <IconLoader2 spin aria-label="loading" /> : null}
             {getDialogOkButtonText(mode, t)}
           </Button>
         )

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from './ui/button.tsx';
-import { FileIcon, TrashIcon } from './icons/icons.tsx';
+import { IconFile, IconTrash } from './icons/icons.tsx';
 
 export type UploadListItem = {
   key: string;
@@ -46,10 +46,7 @@ export function UploadList({ items, onRemove, disabled = false }: UploadListProp
             {item.isImage ? (
               <img src={item.url} alt={item.name} className="size-12 object-contain" />
             ) : (
-              // The color on a wrapper: an unlayered rule on the icon's .anticon class beats a Tailwind class on it
-              <span className="flex text-[26px] text-primary">
-                <FileIcon />
-              </span>
+              <IconFile className="text-[26px] text-primary" />
             )}
           </a>
           <a
@@ -70,7 +67,7 @@ export function UploadList({ items, onRemove, disabled = false }: UploadListProp
               className="text-black/45"
               onClick={() => onRemove?.(item.key)}
             >
-              <TrashIcon aria-label="delete" />
+              <IconTrash aria-label="delete" />
             </Button>
           )}
         </li>

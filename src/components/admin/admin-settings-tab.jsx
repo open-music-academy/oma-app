@@ -21,7 +21,7 @@ import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import SettingsApiClient from '../../api-clients/settings-api-client.js';
 import HomepageDocumentsSettings from './homepage-documents-settings.jsx';
 import React, { useState, useCallback, useEffect, Fragment } from 'react';
-import { SpinIcon } from '../icons/icons.tsx';
+import { IconLoader2 } from '../icons/icons.tsx';
 import DashboardHelpLinksSettings from './dashboard-help-links-settings.jsx';
 import HomepageTrustLogosSettings from './homepage-trust-logos-settings.jsx';
 import HomepagePresentationSettings from './homepage-presentation-settings.jsx';
@@ -465,7 +465,7 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Button onClick={handleSaveButtonClick} className="mt-[30px]" disabled={isLoading || !isDirty || isSaving}>
-          {isSaving ? <SpinIcon spin aria-label="loading" /> : null}
+          {isSaving ? <IconLoader2 spin aria-label="loading" /> : null}
           {t('common:save')}
         </Button>
       </Spin>

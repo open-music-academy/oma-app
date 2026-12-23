@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import ImageEditor from '../../image-editor.jsx';
 import React, { useRef, useState } from 'react';
-import { ArrowLeftIcon } from '../../icons/icons.tsx';
+import { IconArrowLeft } from '../../icons/icons.tsx';
 import { confirmExitFileEditor } from '../../confirmation-dialogs.jsx';
 
 function FileEditorScreen({ file, onBackClick, onCancelClick, onApplyClick }) {
@@ -38,7 +38,7 @@ function FileEditorScreen({ file, onBackClick, onCancelClick, onApplyClick }) {
       </div>
       <div className="u-resource-selector-screen-footer">
         <Button variant="outline" onClick={handleBackClick}>
-          <ArrowLeftIcon aria-label="arrow-left" />
+          <IconArrowLeft aria-label="arrow-left" />
           {t('common:back')}
         </Button>
         <div className="u-resource-selector-screen-footer-buttons">

@@ -6,7 +6,7 @@ import Logger from '../../../common/logger.js';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../../locale-context.jsx';
 import { usePermission } from '../../../ui/hooks.js';
-import { ArrowLeftIcon, SpinIcon } from '../../icons/icons.tsx';
+import { IconArrowLeft, IconLoader2 } from '../../icons/icons.tsx';
 import permissions from '../../../domain/permissions.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { FILE_UPLOAD_STATUS } from '../shared/constants.js';
@@ -239,7 +239,7 @@ function MediaLibraryUploadScreen({
         <div className="u-resource-selector-screen-footer">
           {!!canGoBack && (
             <Button variant="outline" onClick={onBackClick}>
-              <ArrowLeftIcon aria-label="arrow-left" />
+              <IconArrowLeft aria-label="arrow-left" />
               {t('common:back')}
             </Button>
           )}
@@ -298,7 +298,7 @@ function MediaLibraryUploadScreen({
       >
         {!!canGoBack && (
           <Button variant="outline" onClick={onBackClick} disabled={isCurrentlyUploading}>
-            <ArrowLeftIcon aria-label="arrow-left" />
+            <IconArrowLeft aria-label="arrow-left" />
             {t('common:back')}
           </Button>
         )}
@@ -310,7 +310,7 @@ function MediaLibraryUploadScreen({
             onClick={handleUploadClick}
             disabled={uploadItems.every(item => !!item.errorMessage) || isCurrentlyUploading}
           >
-            {isCurrentlyUploading ? <SpinIcon spin aria-label="loading" /> : null}
+            {isCurrentlyUploading ? <IconLoader2 spin aria-label="loading" /> : null}
             {uploadButtonText || t('common:upload')}
           </Button>
         </div>

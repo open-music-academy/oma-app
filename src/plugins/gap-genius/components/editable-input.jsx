@@ -4,7 +4,7 @@ import { Tooltip } from '../../../components/tooltip.tsx';
 import { Button } from '../../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect } from 'react';
-import { PencilIcon, CheckMarkIcon } from '../../../components/icons/icons.tsx';
+import { IconPencil, IconCheck } from '../../../components/icons/icons.tsx';
 
 function EditableInput({ line = null, footnotes = false, onSave = null }) {
   const { t } = useTranslation('musikisum/educandu-plugin-gap-genius');
@@ -35,7 +35,7 @@ function EditableInput({ line = null, footnotes = false, onSave = null }) {
       />
       <Tooltip title={t('saveButtonText')}>
         <Button onClick={handleSave} size="icon">
-          <CheckMarkIcon aria-label="check" />
+          <IconCheck aria-label="check" />
         </Button>
       </Tooltip>
     </React.Fragment>
@@ -48,7 +48,7 @@ function EditableInput({ line = null, footnotes = false, onSave = null }) {
       </div>
       <Tooltip title={t('inputButtonText')}>
         <Button variant="link" onClick={() => setEditing(true)} size="icon">
-          <PencilIcon aria-label="edit" />
+          <IconPencil aria-label="edit" />
         </Button>
       </Tooltip>
     </React.Fragment>

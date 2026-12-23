@@ -7,7 +7,7 @@ import FilterInput from '../filter-input.jsx';
 import { Spin } from '../spin.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
-import { InputsIcon, MessageDotsIcon } from '../icons/icons.tsx';
+import { IconTextCaption, IconMessageDots } from '../icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import FilterIcon from '../icons/general/filter-icon.jsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
@@ -128,7 +128,7 @@ export default function RoomDocumentInputs({ roomId }) {
           </Tooltip>
           <Tooltip title={t('common:totalCommentsNumberTooltip')}>
             <div className="grid grid-flow-col items-center gap-[5px]">
-              <MessageDotsIcon aria-label="comment" shape="square" size="large" />
+              <IconMessageDots aria-label="comment" shape="square" size="large" />
               <div className="m-comments-count cursor-help">{commentsCount}</div>
             </div>
           </Tooltip>
@@ -153,7 +153,7 @@ export default function RoomDocumentInputs({ roomId }) {
     <div className="RoomDocumentInputs">
       <Spin spinning={isLoading || isSaving}>
         {!!showEmptyState && (
-          <EmptyState icon={<InputsIcon />} title={t('emptyStateTitle')} subtitle={t('emptyStateSubtitle')} />
+          <EmptyState icon={<IconTextCaption />} title={t('emptyStateTitle')} subtitle={t('emptyStateSubtitle')} />
         )}
         {!showEmptyState && (
           <Fragment>

@@ -16,7 +16,7 @@ import ResourceTypeIcon from '../resource-type-icon.jsx';
 import MediaUsageSelect from '../media-usage-select.jsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
 import { handleApiError } from '../../ui/error-helper.js';
-import { InfoIcon, RestoreIcon } from '../icons/icons.tsx';
+import { IconInfoCircle, IconRestore } from '../icons/icons.tsx';
 import { DateRangeField } from '../date-range-field.tsx';
 import { DataTable } from '../data-table.tsx';
 import { toast } from 'sonner';
@@ -484,7 +484,7 @@ function ContentManagementMediaItemsTab({ tab }) {
         <ActionButtonGroup>
           <ActionButton
             title={t('common:usageOverview')}
-            icon={<InfoIcon />}
+            icon={<IconInfoCircle />}
             intent={ACTION_BUTTON_INTENT.info}
             onClick={() => handleViewItemUsageClick(item)}
           />
@@ -514,7 +514,7 @@ function ContentManagementMediaItemsTab({ tab }) {
             <Fragment>
               <ActionButton
                 title={t('common:restore')}
-                icon={<RestoreIcon />}
+                icon={<IconRestore />}
                 intent={ACTION_BUTTON_INTENT.success}
                 onClick={() => handleRestoreMediaTrashItemClick(item)}
               />
@@ -683,7 +683,7 @@ function ContentManagementMediaItemsTab({ tab }) {
               disabled={isFetchingItems || !selectedItemKeys.length}
               onClick={handleRestoreSelectedMediaTrashItemsClick}
             >
-              <RestoreIcon />
+              <IconRestore />
               {t('restoreItems')}
             </Button>
           )}

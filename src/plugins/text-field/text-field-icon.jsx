@@ -1,9 +1,16 @@
 import React from 'react';
 import { Icon } from '../../components/icons/icon.tsx';
 
-export function TextFieldIconComponent() {
+export function TextFieldIconComponent(props) {
   return (
-    <svg width="1em" height="1em" viewBox="0 0 1000 1000" style={{ enableBackground: 'new 0 0 1000 1000' }} role="img">
+    <svg
+      width="1em"
+      height="1em"
+      viewBox="0 0 1000 1000"
+      style={{ enableBackground: 'new 0 0 1000 1000' }}
+      role="img"
+      {...props}
+    >
       <path
         d="M916.9 731.21H82.49c-33.3 0-60.29-26.11-60.29-58.32V327.1c0-32.21 26.99-58.32 60.29-58.32H916.9c33.3 0 60.29 26.11 60.29 58.32v345.8c0 32.21-26.99 58.31-60.29 58.31z"
         style={{ fill: '#f2f2f2' }}

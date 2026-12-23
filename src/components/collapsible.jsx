@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { ChevronRightIcon } from './icons/icons.tsx';
+import { IconChevronRight } from './icons/icons.tsx';
 import React, { Fragment, useState } from 'react';
 import { contentWidthClassName } from './utility-classes.ts';
 
@@ -92,7 +92,7 @@ export default function Collapsible({
           <a className={headerClasses} onClick={handleHeaderClick}>
             {renderIcon({ standalone: false })}
             {title}
-            <ChevronRightIcon
+            <IconChevronRight
               aria-label="right"
               className={classNames(
                 'mr-0 ml-auto inline-block text-(length:--oma-font-size-sm) [transition:all_0.3s_ease]',

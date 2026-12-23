@@ -6,8 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
-import FileIcon from '../icons/general/file-icon.jsx';
-import { PublishDocumentIcon, PlusIcon } from '../icons/icons.tsx';
+import IconFile from '../icons/general/file-icon.jsx';
+import { IconWorldUpload, IconPlus } from '../icons/icons.tsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
 import MoveUpIcon from '../icons/general/move-up-icon.jsx';
 import MoveDownIcon from '../icons/general/move-down-icon.jsx';
@@ -219,7 +219,7 @@ export default function RoomDocuments({
         className="RoomDocuments-createDocumentButton mb-[20px] ml-auto flex!"
         onClick={() => handleNewDocumentClick()}
       >
-        <PlusIcon aria-label="plus" />
+        <IconPlus aria-label="plus" />
         {t('common:createDocument')}
       </Button>
     );
@@ -251,7 +251,7 @@ export default function RoomDocuments({
         title: t('common:publish'),
         icon: (
           <div className="text-foreground">
-            <PublishDocumentIcon />
+            <IconWorldUpload size="1.1em" stroke={1} />
           </div>
         ),
         rendered: canPublishDocuments
@@ -375,12 +375,12 @@ export default function RoomDocuments({
         <Fragment>
           {!!showEmptyState && (
             <EmptyState
-              icon={<FileIcon />}
+              icon={<IconFile />}
               title={t('emptyStateTitle')}
               subtitle={t('emptyStateSubtitle')}
               button={{
                 text: t('common:createDocument'),
-                icon: <PlusIcon aria-label="plus" />,
+                icon: <IconPlus aria-label="plus" />,
                 onClick: () => handleNewDocumentClick()
               }}
             />

@@ -1,12 +1,12 @@
 import React from 'react';
 import { Card } from '../../../card.tsx';
-import { PencilIcon, SettingsIcon, TrashIcon } from '../../../icons/icons.tsx';
+import { IconPencil, IconSettings, IconTrash } from '../../../icons/icons.tsx';
 import { Playground, Sample, SampleSection, SampleState, SampleStates, boolean, choice, text } from '../sample.tsx';
 
 const ACTIONS = [
-  <PencilIcon key="edit" aria-label="Edit" />,
-  <SettingsIcon key="settings" aria-label="Settings" />,
-  <TrashIcon key="delete" aria-label="Delete" />
+  <IconPencil key="edit" aria-label="Edit" />,
+  <IconSettings key="settings" aria-label="Settings" />,
+  <IconTrash key="delete" aria-label="Delete" />
 ];
 
 export default function CardSample() {

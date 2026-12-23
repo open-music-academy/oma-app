@@ -6,7 +6,7 @@ import { Modal } from './modal.tsx';
 import { Button } from './ui/button.tsx';
 import React, { useMemo, useState } from 'react';
 import { useService } from './container-context.js';
-import { QuestionMarkIcon } from './icons/icons.tsx';
+import { IconQuestionMark } from './icons/icons.tsx';
 import { PLUGIN_GROUP } from '../domain/constants.js';
 import PluginRegistry from '../plugins/plugin-registry.js';
 import PasteFromClipboardIcon from './icons/general/paste-from-clipboard-icon.jsx';
@@ -61,7 +61,7 @@ function PluginSelectorDialog({ isOpen = false, onSelect = noop, onCancel = noop
   const collapseItems = pluginItemGroups.map(group => {
     const gridSelectorItems = group.plugins.map(plugin => ({
       key: plugin.name,
-      icon: plugin.info.getIcon?.(t) || <QuestionMarkIcon aria-label="question" />,
+      icon: plugin.info.getIcon?.(t) || <IconQuestionMark aria-label="question" />,
       label: plugin.info.getDisplayName(t)
     }));
 

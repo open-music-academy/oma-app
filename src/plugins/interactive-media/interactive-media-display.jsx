@@ -15,11 +15,11 @@ import MediaPlayer from '../../components/media-player/media-player.jsx';
 import { ensureIsIncluded, replaceItemAt } from '../../utils/array-utils.js';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
 import {
-  ChevronLeftIcon,
-  ChevronLeftPipeIcon,
-  ChevronRightIcon,
-  CheckMarkIcon,
-  XIcon
+  IconChevronLeft,
+  IconChevronLeftPipe,
+  IconChevronRight,
+  IconCheck,
+  IconX
 } from '../../components/icons/icons.tsx';
 import { contentWidthClassName } from '../../components/utility-classes.ts';
 
@@ -118,12 +118,12 @@ function InteractiveMediaDisplay({ content }) {
           <div className="InteractiveMediaDisplay-answerMark w-5">
             {!!isCorrectAnswerSelected && (
               <div className="InteractiveMediaDisplay-correctAnswerMark text-success">
-                <CheckMarkIcon aria-label="check" />
+                <IconCheck aria-label="check" />
               </div>
             )}
             {!!isIncorrectAnswerSelected && (
               <div className="InteractiveMediaDisplay-incorrectAnswerMark text-destructive">
-                <XIcon aria-label="close" />
+                <IconX aria-label="close" />
               </div>
             )}
           </div>
@@ -163,7 +163,7 @@ function InteractiveMediaDisplay({ content }) {
         <div className={controlsClasses}>
           {interactingChapterIndex === chapters.length - 1 && (
             <Button onClick={handleResetChaptersClick} className="InteractiveMediaDisplay-overlayChapterControlsButton">
-              <ChevronLeftPipeIcon />
+              <IconChevronLeftPipe />
               <span>{t('common:reset')}</span>
             </Button>
           )}
@@ -173,13 +173,13 @@ function InteractiveMediaDisplay({ content }) {
             onClick={handleReplayChapterClick}
             className="InteractiveMediaDisplay-overlayChapterControlsButton"
           >
-            <ChevronLeftIcon />
+            <IconChevronLeft />
             <span>{t('replay')}</span>
           </Button>
 
           {interactingChapterIndex < chapters.length - 1 && (
             <Button onClick={handleNextChapterClick} className="InteractiveMediaDisplay-overlayChapterControlsButton">
-              <ChevronRightIcon />
+              <IconChevronRight />
               <span>{t('continue')}</span>
             </Button>
           )}

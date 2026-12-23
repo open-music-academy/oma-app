@@ -9,7 +9,7 @@ import cloneDeep from '../../utils/clone-deep.js';
 import DebouncedInput from '../debounced-input.jsx';
 import MoveUpIcon from '../icons/general/move-up-icon.jsx';
 import MoveDownIcon from '../icons/general/move-down-icon.jsx';
-import { WorldIcon, PlusIcon } from '../icons/icons.tsx';
+import { IconWorld, IconPlus } from '../icons/icons.tsx';
 import { removeItemAt, swapItemsAt } from '../../utils/array-utils.js';
 import { settingsHomepageTrustLogoShape } from '../../ui/default-prop-types.js';
 import { Form, FormItem } from '../form.tsx';
@@ -57,7 +57,7 @@ function HomepageTrustLogosSettings({ settings = DEFAULT_HOMEPAGE_TRUST_LOGOS_SE
         <FormItem columns="full" label={t('institutionUrl')}>
           <DebouncedInput
             value={rowItem.institutionUrl}
-            addonBefore={<WorldIcon aria-label="global" />}
+            addonBefore={<IconWorld aria-label="global" />}
             onChange={event => handleInstitutionUrlChange(rowItem.key, event)}
           />
         </FormItem>
@@ -83,7 +83,7 @@ function HomepageTrustLogosSettings({ settings = DEFAULT_HOMEPAGE_TRUST_LOGOS_SE
 
   const renderActionsTitle = () => (
     <Button size="icon-sm" onClick={() => handleAddClick()}>
-      <PlusIcon aria-label="plus" />
+      <IconPlus aria-label="plus" />
     </Button>
   );
 

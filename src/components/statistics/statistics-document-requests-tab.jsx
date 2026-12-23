@@ -4,7 +4,7 @@ import deepEqual from 'fast-deep-equal';
 import routes from '../../utils/routes.js';
 import FilterInput from '../filter-input.jsx';
 import { useTranslation } from 'react-i18next';
-import { TableExportIcon } from '../icons/icons.tsx';
+import { IconTableDown } from '../icons/icons.tsx';
 import { usePaging } from '../../ui/paging-hooks.js';
 import { useService } from '../container-context.js';
 import { objectsToCsv } from '../../utils/csv-utils.js';
@@ -296,7 +296,7 @@ function StatisticsDocumentRequestsTab() {
       <div className="mb-2.5 text-right">
         <Tooltip title={t('exportAsCsv')}>
           <Button variant="outline" disabled={isFetchingItems} onClick={handleExportToCsvButtonClick} size="icon">
-            <TableExportIcon />
+            <IconTableDown />
           </Button>
         </Tooltip>
       </div>

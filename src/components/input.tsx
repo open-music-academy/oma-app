@@ -1,7 +1,7 @@
 import { cn } from 'cn';
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import type { ChangeEvent, ComponentProps, KeyboardEvent, ReactNode, Ref } from 'react';
-import { CircleXFilledIcon, EyeIcon, EyeOffIcon } from './icons/icons.tsx';
+import { IconCircleXFilled, IconEye, IconEyeOff } from './icons/icons.tsx';
 import { useFormItem } from './form-item-context.ts';
 
 /*
@@ -214,7 +214,7 @@ function InputBase({
           )}
           onClick={handleClear}
         >
-          <CircleXFilledIcon />
+          <IconCircleXFilled />
         </button>
       )}
       {!!showCount && (
@@ -362,7 +362,7 @@ export type PasswordProps = Omit<InputProps, 'type' | 'suffix'> & {
 };
 
 function defaultIconRender(visible: boolean) {
-  return visible ? <EyeIcon aria-label="eye" /> : <EyeOffIcon aria-label="eye-invisible" />;
+  return visible ? <IconEye aria-label="eye" /> : <IconEyeOff aria-label="eye-invisible" />;
 }
 
 function Password({ iconRender = defaultIconRender, ...props }: PasswordProps) {

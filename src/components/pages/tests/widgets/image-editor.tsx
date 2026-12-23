@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import JsImageEditor from '../../../image-editor.jsx';
 import { Button } from '../../../ui/button.tsx';
 import { FileButton } from '../../../file-button.tsx';
-import { UploadTrayIcon } from '../../../icons/icons.tsx';
+import { IconUpload } from '../../../icons/icons.tsx';
 import { Sample } from '../sample.tsx';
 import { Toolbar, untyped } from './widget-helpers.tsx';
 
@@ -33,7 +33,7 @@ export default function ImageEditorWidget() {
             setIsCropped(false);
           }}
         >
-          <UploadTrayIcon aria-label="upload" />
+          <IconUpload aria-label="upload" />
           Select an image
         </FileButton>
         <Button variant="outline" disabled={!file} onClick={handleDownloadClick}>

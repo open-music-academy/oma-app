@@ -1,9 +1,9 @@
 import React from 'react';
 import { Icon } from '../../components/icons/icon.tsx';
 
-export function SatzmodellIconComponent() {
+export function SatzmodellIconComponent(props) {
   return (
-    <svg width="1em" height="1em" viewBox="0 0 1000 1000">
+    <svg width="1em" height="1em" viewBox="0 0 1000 1000" {...props}>
       <path
         fill="#666"
         d="M363.99 341.21V26.58c0-11.6-9.4-21.01-21.01-21.01s-21.01 9.4-21.01 21.01v258.19c-33.97-16.34-83.76-16-132.37 4.34C116.37 319.76 73.56 384.18 94 433c20.43 48.82 96.36 63.55 169.6 32.91 63.96-26.77 104.7-79.3 100.39-124.7z"

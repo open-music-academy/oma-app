@@ -1,9 +1,16 @@
 import React from 'react';
 import { Icon } from '../../components/icons/icon.tsx';
 
-export function TableOfContentsIconComponent() {
+export function TableOfContentsIconComponent(props) {
   return (
-    <svg width="1em" height="1em" viewBox="0 0 1000 1000" style={{ enableBackground: 'new 0 0 1000 1000' }} role="img">
+    <svg
+      width="1em"
+      height="1em"
+      viewBox="0 0 1000 1000"
+      style={{ enableBackground: 'new 0 0 1000 1000' }}
+      role="img"
+      {...props}
+    >
       <path
         d="M973.72 875.45H26.28c-3.95 0-7.16-3.21-7.16-7.16V131.71c0-3.95 3.21-7.16 7.16-7.16h947.43c3.95 0 7.16 3.21 7.16 7.16v736.58c.01 3.96-3.2 7.16-7.15 7.16z"
         style={{

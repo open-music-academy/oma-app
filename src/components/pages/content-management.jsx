@@ -4,10 +4,10 @@ import PageTemplate from '../page-template.jsx';
 import UserRoleInfo from '../user-role-info.jsx';
 import React, { useMemo, useState } from 'react';
 import { useRequest } from '../request-context.js';
-import FileIcon from '../icons/general/file-icon.jsx';
+import IconFile from '../icons/general/file-icon.jsx';
 import { TAB } from '../content-management/constants.js';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
-import { CategoryIcon, MediaLibraryIcon } from '../icons/icons.tsx';
+import { IconCategory2, IconBuildingBank } from '../icons/icons.tsx';
 import ContentManagementDocumentsTab from '../content-management/content-management-documents-tab.jsx';
 import ContentManagementMediaItemsTab from '../content-management/content-management-media-items-tab.jsx';
 import ContentManagementDocumentCategoriesTab from '../content-management/content-management-document-categories-tab.jsx';
@@ -24,7 +24,7 @@ function ContentManagement() {
     () => [
       {
         key: TAB.documents,
-        icon: <FileIcon />,
+        icon: <IconFile />,
         label: t('documentsTabTitle'),
         children: (
           <div className="Tabs-tabPane">
@@ -34,7 +34,7 @@ function ContentManagement() {
       },
       {
         key: TAB.documentCategories,
-        icon: <CategoryIcon />,
+        icon: <IconCategory2 />,
         label: t('documentCategoriesTabTitle'),
         children: (
           <div className="Tabs-tabPane">
@@ -44,7 +44,7 @@ function ContentManagement() {
       },
       {
         key: TAB.mediaLibrary,
-        icon: <MediaLibraryIcon />,
+        icon: <IconBuildingBank />,
         label: t('mediaLibraryTabTitle'),
         children: (
           <div className="Tabs-tabPane">

@@ -1,7 +1,7 @@
 import React from 'react';
 import { List } from '../../../list.tsx';
 import { Button } from '../../../ui/button.tsx';
-import { TrashIcon } from '../../../icons/icons.tsx';
+import { IconTrash } from '../../../icons/icons.tsx';
 import {
   Playground,
   Sample,
@@ -36,7 +36,7 @@ function renderLessonWithAction(lesson: string) {
     <List.Item key={lesson}>
       <span>{lesson}</span>
       <Button size="icon-sm" variant="ghost" aria-label="Delete">
-        <TrashIcon />
+        <IconTrash />
       </Button>
     </List.Item>
   );

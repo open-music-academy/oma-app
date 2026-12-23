@@ -15,7 +15,7 @@ import { useDateFormat } from './locale-context.jsx';
 import WriteIcon from './icons/general/write-icon.jsx';
 import CommentIcon from './icons/general/comment-icon.jsx';
 import React, { useState, useEffect, Fragment } from 'react';
-import { XIcon, DeviceFloppyIcon, SpinIcon } from './icons/icons.tsx';
+import { IconX, IconDeviceFloppy, IconLoader2 } from './icons/icons.tsx';
 import { documentCommentShape } from '../ui/default-prop-types.js';
 import { confirmDocumentCommentDelete } from './confirmation-dialogs.jsx';
 import permissions, { hasUserPermission } from '../domain/permissions.js';
@@ -201,14 +201,14 @@ function DocumentCommentsPanel({
       return (
         <div className="grid auto-cols-max grid-flow-col items-center gap-control">
           <Button variant="outline" disabled={isRenamingTopic} onClick={handleCancelEditedTopicClick} size="icon">
-            <XIcon aria-label="close" />
+            <IconX aria-label="close" />
           </Button>
           <Button
             onClick={handleSaveEditedTopicClick}
             disabled={editedTopicNewText.trim().length === 0 || isRenamingTopic}
             size="icon"
           >
-            {isRenamingTopic ? <SpinIcon spin aria-label="loading" /> : <DeviceFloppyIcon aria-label="save" />}
+            {isRenamingTopic ? <IconLoader2 spin aria-label="loading" /> : <IconDeviceFloppy aria-label="save" />}
           </Button>
         </div>
       );
@@ -251,7 +251,7 @@ function DocumentCommentsPanel({
             onClick={handlePostCommentClick}
             disabled={isPostingDisabled || showAsLoading}
           >
-            {showAsLoading ? <SpinIcon spin aria-label="loading" /> : null}
+            {showAsLoading ? <IconLoader2 spin aria-label="loading" /> : null}
             {t('common:postCommentButtonText')}
           </Button>
         </div>

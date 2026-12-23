@@ -1,9 +1,15 @@
 import React from 'react';
 import { Icon } from '../../../components/icons/icon.tsx';
 
-export function PianoIconComponent() {
+export function PianoIconComponent(props) {
   return (
-    <svg width="1.2em" height="1.2em" style={{ enableBackground: 'new 0 0 1000 1000' }} viewBox="0 0 1000 1000">
+    <svg
+      width="1.2em"
+      height="1.2em"
+      style={{ enableBackground: 'new 0 0 1000 1000' }}
+      viewBox="0 0 1000 1000"
+      {...props}
+    >
       <path
         d="M949.33 756.29H50.67c-19.5 0-35.31-15.81-35.31-35.31V279.02c0-19.5 15.81-35.31 35.31-35.31h898.66c19.5 0 35.31 15.81 35.31 35.31v441.97c0 19.49-15.81 35.3-35.31 35.3z"
         style={{

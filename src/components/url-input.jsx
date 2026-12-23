@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import React, { useMemo, useState } from 'react';
 import DebouncedInput from './debounced-input.jsx';
 import { useService } from './container-context.js';
-import { MediaLibraryIcon, WorldIcon, AlertTriangleIcon, BrandYoutubeIcon } from './icons/icons.tsx';
+import { IconBuildingBank, IconWorld, IconAlertTriangle, IconBrandYoutube } from './icons/icons.tsx';
 import { SOURCE_TYPE } from '../domain/constants.js';
 import ClientConfig from '../bootstrap/client-config.js';
 import PrivateIcon from './icons/general/private-icon.jsx';
@@ -41,17 +41,17 @@ function UrlInput({
       case SOURCE_TYPE.none:
         return null;
       case SOURCE_TYPE.youtube:
-        return <BrandYoutubeIcon aria-label="youtube" />;
+        return <IconBrandYoutube aria-label="youtube" />;
       case SOURCE_TYPE.wikimedia:
         return <WikimediaIcon />;
       case SOURCE_TYPE.mediaLibrary:
-        return <MediaLibraryIcon />;
+        return <IconBuildingBank />;
       case SOURCE_TYPE.roomMedia:
         return <PrivateIcon />;
       case SOURCE_TYPE.external:
-        return unsecureUrl ? <AlertTriangleIcon aria-label="warning" /> : <WorldIcon aria-label="global" />;
+        return unsecureUrl ? <IconAlertTriangle aria-label="warning" /> : <IconWorld aria-label="global" />;
       default:
-        return <AlertTriangleIcon aria-label="warning" />;
+        return <IconAlertTriangle aria-label="warning" />;
     }
   }, [sourceType, unsecureUrl]);
 

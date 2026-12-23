@@ -7,7 +7,7 @@ import reactDropzoneNs from 'react-dropzone';
 import EmptyState from '../../empty-state.jsx';
 import { Trans, useTranslation } from 'react-i18next';
 import { useService } from '../../container-context.js';
-import { CloudUploadIcon } from '../../icons/icons.tsx';
+import { IconCloudUpload } from '../../icons/icons.tsx';
 import DeleteIcon from '../../icons/general/delete-icon.jsx';
 import { FILE_UPLOAD_STATUS } from '../shared/constants.js';
 import ClientConfig from '../../../bootstrap/client-config.js';
@@ -98,7 +98,7 @@ function MediaLibraryFilesDropzone({
             )}
             {!uploadItems.length && (
               <EmptyState
-                icon={<CloudUploadIcon aria-label="cloud-upload" />}
+                icon={<IconCloudUpload aria-label="cloud-upload" />}
                 title={
                   uploadItems.length
                     ? t('common:mediaUploadAlternativeTitle')

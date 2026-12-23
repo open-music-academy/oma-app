@@ -1,9 +1,16 @@
 import React from 'react';
 import { Icon } from '../../components/icons/icon.tsx';
 
-export function MarkdownWithImageIconComponent() {
+export function MarkdownWithImageIconComponent(props) {
   return (
-    <svg width="1em" height="1em" viewBox="0 0 1000 1000" style={{ enableBackground: 'new 0 0 1000 1000' }} role="img">
+    <svg
+      width="1em"
+      height="1em"
+      viewBox="0 0 1000 1000"
+      style={{ enableBackground: 'new 0 0 1000 1000' }}
+      role="img"
+      {...props}
+    >
       <g transform="translate(17.357 -8.984) scale(.59198)">
         <path
           d="M940.76 866.84H59.24c-15.57-18.928-3.203-53.11-7.16-78.245V179.9c18.928-15.57 53.11-3.203 78.245-7.16H940.77c15.57 18.928 3.203 53.11 7.16 78.245V859.68l-2.104 5.065z"

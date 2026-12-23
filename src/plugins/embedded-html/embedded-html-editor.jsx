@@ -7,7 +7,7 @@ import { InputNumber } from '../../components/input-number.tsx';
 import { Select } from '../../components/select.tsx';
 import { Alert } from '../../components/alert.tsx';
 import { Button } from '../../components/ui/button.tsx';
-import { CircleCheckIcon, CircleXIcon, CodeIcon, UploadTrayIcon } from '../../components/icons/icons.tsx';
+import { IconCircleCheck, IconCircleX, IconCode, IconUpload } from '../../components/icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import Info from '../../components/info.jsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
@@ -125,23 +125,23 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
         <FormItem label={t('uploads')} columns="editor">
           <div className="EP_Musikisum_EmbeddedHtml_Editor-uploadRow flex flex-wrap items-center gap-3">
             <FileButton accept=".html,.htm" onFiles={files => handleHtmlUpload(files[0])}>
-              <UploadTrayIcon aria-label="upload" />
+              <IconUpload aria-label="upload" />
               HTML
             </FileButton>
             <FileButton accept=".css" onFiles={files => handleCssUpload(files[0])}>
-              <UploadTrayIcon aria-label="upload" />
+              <IconUpload aria-label="upload" />
               CSS
             </FileButton>
             <FileButton accept=".js" onFiles={files => handleJsUpload(files[0])}>
-              <UploadTrayIcon aria-label="upload" />
+              <IconUpload aria-label="upload" />
               JS
             </FileButton>
             {hasContent ? (
-              <CircleCheckIcon aria-label="check-circle" className="EP_Musikisum_EmbeddedHtml_Editor-check" />
+              <IconCircleCheck aria-label="check-circle" className="EP_Musikisum_EmbeddedHtml_Editor-check" />
             ) : null}
             {hasContent ? (
               <Button variant="outline" size="icon-sm" onClick={handleClear} title={t('clearContent')}>
-                <CircleXIcon aria-label="close-circle" />
+                <IconCircleX aria-label="close-circle" />
               </Button>
             ) : null}
             <Select
@@ -206,7 +206,7 @@ export default function EmbeddedHtmlEditor({ content, onContentChanged }) {
                 key: 'source',
                 label: (
                   <span>
-                    <CodeIcon aria-label="code" /> {t('sourceCode')}
+                    <IconCode aria-label="code" /> {t('sourceCode')}
                   </span>
                 ),
                 children: (

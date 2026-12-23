@@ -17,7 +17,7 @@ import ClientConfig from '../../bootstrap/client-config.js';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import { useService } from '../../components/container-context.js';
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import { CloudUploadIcon, SearchIcon } from '../../components/icons/icons.tsx';
+import { IconCloudUpload, IconSearch } from '../../components/icons/icons.tsx';
 import { IMAGE_OPTIMIZATION_THRESHOLD_WIDTH } from '../../domain/constants.js';
 import { createWaveformImageUrl, extractPeaks } from './audio-waveform-utils.js';
 import MediaLibraryApiClient from '../../api-clients/media-library-api-client.js';
@@ -189,7 +189,7 @@ function AudioWaveformGeneratorDialog({ isOpen = false, onSelect = noop, onCance
               <input {...getInputProps()} hidden />
               <EmptyState
                 compact
-                icon={<SearchIcon aria-label="search" />}
+                icon={<IconSearch aria-label="search" />}
                 title={t('searchAudioFileEmptyStateTitle')}
                 subtitle={t('searchAudioFileEmptyStateSubtitle')}
                 button={{
@@ -203,7 +203,7 @@ function AudioWaveformGeneratorDialog({ isOpen = false, onSelect = noop, onCance
               </div>
               <EmptyState
                 compact
-                icon={<CloudUploadIcon aria-label="cloud-upload" />}
+                icon={<IconCloudUpload aria-label="cloud-upload" />}
                 title={t('uploadAudioFileEmptyStateTitle')}
                 subtitle={t('common:mediaUploadEmptyStateSubtitle')}
                 button={{

@@ -1,9 +1,9 @@
 import React from 'react';
 import { Icon } from '../../components/icons/icon.tsx';
 
-export function OrchestrationIconComponent() {
+export function OrchestrationIconComponent(props) {
   return (
-    <svg width="1.2em" height="1.2em" viewBox="0 -150 1200 1200">
+    <svg width="1.2em" height="1.2em" viewBox="0 -150 1200 1200" {...props}>
       <g transform="translate(6.766 29.882)">
         <rect
           width={357.025}

@@ -11,7 +11,7 @@ import { handleApiError } from '../../ui/error-helper.js';
 import React, { Fragment, useEffect, useState } from 'react';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import BatchApiClient from '../../api-clients/batch-api-client.js';
-import { AlertTriangleIcon, AlertCircleIcon } from '../icons/icons.tsx';
+import { IconAlertTriangle, IconAlertCircle } from '../icons/icons.tsx';
 import { BATCH_TYPE, CDN_RESOURCES_CONSOLIDATION_TYPE } from '../../domain/constants.js';
 import {
   documentValidationBatchDetailsShape,
@@ -250,13 +250,13 @@ function Batches({ initialState }) {
       case STATUS.warning:
         return (
           <span>
-            <AlertTriangleIcon aria-label="warning" className="text-warning-dark" /> {taskItem.localizedStatus}
+            <IconAlertTriangle aria-label="warning" /> {taskItem.localizedStatus}
           </span>
         );
       case STATUS.error:
         return (
           <span>
-            <AlertCircleIcon aria-label="exclamation-circle" className="text-destructive" /> {taskItem.localizedStatus}
+            <IconAlertCircle aria-label="exclamation-circle" /> {taskItem.localizedStatus}
           </span>
         );
       default:

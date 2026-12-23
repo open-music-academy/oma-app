@@ -14,7 +14,7 @@ import RoomApiClient from '../api-clients/room-api-client.js';
 import UserApiClient from '../api-clients/user-api-client.js';
 import { useSessionAwareApiClient } from '../ui/api-helper.js';
 import { favoriteRoomShape, roomInvitationBasicShape, roomShape } from '../ui/default-prop-types.js';
-import { EyeOffIcon, EyeIcon, InfoIcon, MailIcon, UsersGroupIcon, UserIcon } from './icons/icons.tsx';
+import { IconEyeOff, IconEye, IconInfoCircle, IconMail, IconUsersGroup, IconUser } from './icons/icons.tsx';
 import { noop } from '../utils/noop.ts';
 
 function RoomCard({
@@ -75,7 +75,7 @@ function RoomCard({
     return (
       <Tooltip title={tooltip}>
         <div className="cursor-help">
-          {isCollaborative ? <UsersGroupIcon aria-label="team" /> : <UserIcon aria-label="user" />}
+          {isCollaborative ? <IconUsersGroup aria-label="team" /> : <IconUser aria-label="user" />}
         </div>
       </Tooltip>
     );
@@ -85,7 +85,7 @@ function RoomCard({
     return (
       <Tooltip title={tooltip}>
         <div className="cursor-help">
-          <InfoIcon aria-label="info-circle" />
+          <IconInfoCircle aria-label="info-circle" />
         </div>
       </Tooltip>
     );
@@ -158,7 +158,7 @@ function RoomCard({
     actions.push(
       <Tooltip title={t('acceptRoomInvitation')}>
         <div onClick={handleAcceptInvitationClick}>
-          <MailIcon aria-label="mail" />
+          <IconMail aria-label="mail" />
         </div>
       </Tooltip>
     );
@@ -168,7 +168,7 @@ function RoomCard({
     actions.push(
       <Tooltip title={isHiddenRoom ? t('showRoomTooltip') : t('hideRoomTooltip')}>
         <div onClick={handleHiddenRoomToggle}>
-          {isHiddenRoom ? <EyeOffIcon aria-label="eye-invisible" /> : <EyeIcon aria-label="eye" />}
+          {isHiddenRoom ? <IconEyeOff aria-label="eye-invisible" /> : <IconEye aria-label="eye" />}
         </div>
       </Tooltip>
     );

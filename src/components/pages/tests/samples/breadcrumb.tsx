@@ -1,7 +1,7 @@
 import React from 'react';
 import { Breadcrumb } from '../../../breadcrumb.tsx';
 import type { BreadcrumbItem } from '../../../breadcrumb.tsx';
-import { HouseIcon } from '../../../icons/icons.tsx';
+import { IconHome } from '../../../icons/icons.tsx';
 import { Playground, Sample, SampleSection, SampleState, SampleStates, boolean, number } from '../sample.tsx';
 
 // Anchors that are not on the page, so that a click neither leaves the page nor scrolls it
@@ -15,7 +15,7 @@ const LEVELS = [
 
 const HOME_ICON_TITLE = (
   <span className="inline-flex items-center gap-1">
-    <HouseIcon />
+    <IconHome />
     Home
   </span>
 );

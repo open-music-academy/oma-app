@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Input } from '../../../input.tsx';
 import type { InputSize } from '../../../input.tsx';
-import { LinkIcon, MailIcon, SearchIcon, UserIcon } from '../../../icons/icons.tsx';
+import { IconLink, IconMail, IconSearch, IconUser } from '../../../icons/icons.tsx';
 import { Playground, Sample, SampleSection, SampleState, SampleStates, boolean, choice, text } from '../sample.tsx';
 
 const SIZES: readonly InputSize[] = ['small', 'middle', 'large'];
@@ -43,7 +43,7 @@ function ControlledInput({ kind, placeholder, size, status, disabled, allowClear
         status={statusProp}
         disabled={disabled}
         allowClear={allowClear}
-        prefix={prefix ? <UserIcon /> : undefined}
+        prefix={prefix ? <IconUser /> : undefined}
         value={value}
         onChange={event => setValue(event.target.value)}
       />
@@ -84,12 +84,12 @@ export default function InputSample() {
             ))}
           </SampleState>
           <SampleState label="Prefix and suffix">
-            <Input prefix={<SearchIcon />} placeholder="Search lessons" />
-            <Input prefix={<MailIcon />} suffix="@example.com" placeholder="Name" />
+            <Input prefix={<IconSearch />} placeholder="Search lessons" />
+            <Input prefix={<IconMail />} suffix="@example.com" placeholder="Name" />
           </SampleState>
           <SampleState label="Addons">
             <Input addonBefore="https://" addonAfter=".org" defaultValue="music" />
-            <Input addonBefore={<LinkIcon />} placeholder="Link" />
+            <Input addonBefore={<IconLink />} placeholder="Link" />
           </SampleState>
           <SampleState label="Clearable, with a count">
             <Input allowClear defaultValue="Clear me" />

@@ -1,7 +1,7 @@
 import { cn } from 'cn';
 import React, { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
-import { CheckMarkIcon, CopyIcon } from './icons/icons.tsx';
+import { IconCheck, IconCopy } from './icons/icons.tsx';
 import { Tooltip } from './tooltip.tsx';
 
 /*
@@ -79,7 +79,7 @@ function Paragraph({ children, className, copyable }: ParagraphProps) {
             )}
             onClick={handleCopyClick}
           >
-            {isCopied ? <CheckMarkIcon aria-label="check" /> : <CopyIcon aria-label="copy" />}
+            {isCopied ? <IconCheck aria-label="check" /> : <IconCopy aria-label="copy" />}
           </button>
         </Tooltip>
       )}

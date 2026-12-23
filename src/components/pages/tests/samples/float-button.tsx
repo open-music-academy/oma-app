@@ -1,16 +1,16 @@
 import React from 'react';
 import { FloatButton } from '../../../float-button.tsx';
-import { FavoriteIcon, InputsIcon, PencilIcon, PublishDocumentIcon } from '../../../icons/icons.tsx';
+import { IconHeart, IconTextCaption, IconPencil, IconWorldUpload } from '../../../icons/icons.tsx';
 import { Playground, Sample, SampleSection, SampleState, SampleStates, boolean, number } from '../sample.tsx';
 
 // The group is fixed at the bottom right of the window; here it stays in its place in the page
 const IN_PLACE = { position: 'static' } as const;
 
 const BUTTONS = [
-  { key: 'favorite', icon: <FavoriteIcon />, tooltip: 'Add to favorites' },
-  { key: 'publish', icon: <PublishDocumentIcon />, tooltip: 'Publish' },
-  { key: 'inputs', icon: <InputsIcon />, tooltip: 'Inputs' },
-  { key: 'edit', icon: <PencilIcon />, tooltip: 'Edit' }
+  { key: 'favorite', icon: <IconHeart />, tooltip: 'Add to favorites' },
+  { key: 'publish', icon: <IconWorldUpload size="1.1em" stroke={1} />, tooltip: 'Publish' },
+  { key: 'inputs', icon: <IconTextCaption />, tooltip: 'Inputs' },
+  { key: 'edit', icon: <IconPencil />, tooltip: 'Edit' }
 ];
 
 export default function FloatButtonSample() {
@@ -31,18 +31,18 @@ export default function FloatButtonSample() {
           </SampleState>
           <SampleState label="Single button">
             <FloatButton.Group style={IN_PLACE}>
-              <FloatButton icon={<PencilIcon />} tooltip="Edit" />
+              <FloatButton icon={<IconPencil />} tooltip="Edit" />
             </FloatButton.Group>
           </SampleState>
           <SampleState label="With a badge dot">
             <FloatButton.Group style={IN_PLACE}>
-              <FloatButton icon={<InputsIcon />} tooltip="Unsaved inputs" badge={{ dot: true }} />
+              <FloatButton icon={<IconTextCaption />} tooltip="Unsaved inputs" badge={{ dot: true }} />
             </FloatButton.Group>
           </SampleState>
           <SampleState label="Disabled">
             <FloatButton.Group style={IN_PLACE}>
-              <FloatButton icon={<FavoriteIcon />} tooltip="Log in to add favorites" disabled />
-              <FloatButton icon={<PencilIcon />} tooltip="Edit" />
+              <FloatButton icon={<IconHeart />} tooltip="Log in to add favorites" disabled />
+              <FloatButton icon={<IconPencil />} tooltip="Edit" />
             </FloatButton.Group>
           </SampleState>
         </SampleStates>

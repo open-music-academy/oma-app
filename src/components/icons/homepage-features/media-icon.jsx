@@ -1,9 +1,16 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
 
-export function MediaIconComponent() {
+export function MediaIconComponent(props) {
   return (
-    <svg width="1em" height="1em" viewBox="0 0 1000 1000" style={{ enableBackground: 'new 0 0 1000 1000' }} role="img">
+    <svg
+      width="1em"
+      height="1em"
+      viewBox="0 0 1000 1000"
+      style={{ enableBackground: 'new 0 0 1000 1000' }}
+      role="img"
+      {...props}
+    >
       <path
         d="M500 907.4C275.4 907.4 92.6 724.6 92.6 500S275.4 92.6 500 92.6 907.4 275.4 907.4 500 724.6 907.4 500 907.4zm0-778.7c-204.7 0-371.3 166.6-371.3 371.3S295.3 871.3 500 871.3 871.3 704.7 871.3 500 704.7 128.7 500 128.7z"
         style={{ fill: 'currentColor' }}

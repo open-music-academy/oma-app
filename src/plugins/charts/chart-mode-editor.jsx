@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { UploadTrayIcon } from '../../components/icons/icons.tsx';
+import { IconUpload } from '../../components/icons/icons.tsx';
 import Info from '../../components/info.jsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
@@ -112,7 +112,7 @@ export default function ChartModeEditor({ content = null, onContentChanged = nul
       <FormItem label={<Info tooltip={dataFileTooltip}>{t('dataFile')}</Info>} columns="editor">
         <div className="inline-flex flex-col gap-2" style={{ width: '100%' }}>
           <FileButton accept=".xlsx,.xls,.ods,.csv,.txt" onFiles={files => handleFileUpload(files[0])}>
-            <UploadTrayIcon aria-label="upload" />
+            <IconUpload aria-label="upload" />
             {t('chooseFile')}
           </FileButton>
           {!!uploadResult && (

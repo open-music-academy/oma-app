@@ -4,7 +4,7 @@ import { toast } from 'sonner';
 import { Tooltip } from '../../tooltip.tsx';
 import Logger from '../../../common/logger.js';
 import { useTranslation } from 'react-i18next';
-import { LinkIcon } from '../../icons/icons.tsx';
+import { IconLink } from '../../icons/icons.tsx';
 import LiteralUrlLink from '../../literal-url-link.jsx';
 import { useService } from '../../container-context.js';
 import { handleError } from '../../../ui/error-helper.js';
@@ -34,7 +34,7 @@ function ResourceUrl({ url }) {
       <Tooltip title={t('common:copyUrlToClipboard')}>
         <a onClick={handleCopyUrlToClipboardClick}>
           <div className="text-(length:--oma-font-size) text-[#494949]">
-            <LinkIcon aria-label="link" />
+            <IconLink aria-label="link" />
           </div>
         </a>
       </Tooltip>

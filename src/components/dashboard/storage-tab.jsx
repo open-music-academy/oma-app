@@ -7,7 +7,7 @@ import { Tooltip } from '../tooltip.tsx';
 import EmptyState from '../empty-state.jsx';
 import Logger from '../../common/logger.js';
 import UsedStorage from '../used-storage.jsx';
-import { InputsIcon } from '../icons/icons.tsx';
+import { IconTextCaption } from '../icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../locale-context.jsx';
 import { handleApiError } from '../../ui/error-helper.js';
@@ -165,7 +165,7 @@ function StorageTab({ allRoomMediaOverview = null, loading = false, onAllRoomMed
         </div>
         <Tooltip title={t('roomSelectDetailsTooltip')}>
           <div className="grid cursor-help grid-flow-col [justify-content:start] gap-control text-destructive">
-            <InputsIcon />
+            <IconTextCaption />
             <div className="text-(length:--oma-font-size-xs) whitespace-nowrap">
               {prettyBytes(usedBytesByDocumentInputMediaItems, { locale: uiLocale })}
             </div>

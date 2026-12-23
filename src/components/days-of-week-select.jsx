@@ -5,7 +5,7 @@ import React, { useMemo, useState } from 'react';
 import { Checkbox } from './checkbox.tsx';
 import { Popover } from './popover.tsx';
 import { Button } from './ui/button.tsx';
-import { CircleFilledIcon } from './icons/icons.tsx';
+import { IconCircleFilled } from './icons/icons.tsx';
 import { DAY_OF_WEEK } from '../domain/constants.js';
 import { noop } from '../utils/noop.ts';
 
@@ -57,7 +57,7 @@ function DaysOfWeekSelect({ value = '', onChange = noop, disabled = false }) {
       >
         <div className="font-bold">{dayOfWeekLabels[dayOfWeek]}</div>
         <div className={iconClasses}>
-          <CircleFilledIcon />
+          <IconCircleFilled />
         </div>
       </div>
     );

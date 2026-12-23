@@ -3,7 +3,7 @@ import { Button } from '../../components/ui/button.tsx';
 import Info from '../../components/info.jsx';
 import React, { useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { PlusIcon } from '../../components/icons/icons.tsx';
+import { IconPlus } from '../../components/icons/icons.tsx';
 import ItemPanel from '../../components/item-panel.jsx';
 import StepSlider from '../../components/step-slider.jsx';
 import { createDefaultItem } from './select-field-utils.js';
@@ -125,7 +125,7 @@ export default function SelectFieldEditor({ content, onContentChanged }) {
           onItemMove={handleItemMove}
         />
         <Button onClick={handleItemAdd}>
-          <PlusIcon aria-label="plus" />
+          <IconPlus aria-label="plus" />
           {t('addItem')}
         </Button>
       </Form>

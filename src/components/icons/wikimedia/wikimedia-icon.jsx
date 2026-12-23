@@ -1,7 +1,7 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
 
-export function WikimediaIconComponent() {
+export function WikimediaIconComponent(props) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -9,6 +9,7 @@ export function WikimediaIconComponent() {
       width="1em"
       height="1em"
       viewBox="0 0 1000 1000"
+      {...props}
     >
       <defs>
         <clipPath id="clippath">

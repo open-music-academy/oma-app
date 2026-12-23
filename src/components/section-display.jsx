@@ -25,7 +25,7 @@ import EmptyState, { EMPTY_STATE_STATUS } from './empty-state.jsx';
 import CopyToClipboardIcon from './icons/general/copy-to-clipboard-icon.jsx';
 import { getSectionElementDataAttributes } from '../utils/document-utils.js';
 import DocumentInputSectionComments from './document-input-section-comments.jsx';
-import { CheckMarkIcon, CircleXFilledIcon, XIcon } from './icons/icons.tsx';
+import { IconCheck, IconCircleXFilled, IconX } from './icons/icons.tsx';
 import { sectionContextShape, sectionInputShape, sectionShape } from '../ui/default-prop-types.js';
 import {
   actionButtonClassName,
@@ -237,7 +237,7 @@ function SectionDisplay({
     if (!section.content) {
       return (
         <EmptyState
-          icon={<CircleXFilledIcon aria-label="close-circle" />}
+          icon={<IconCircleXFilled aria-label="close-circle" />}
           title={t('deletedSectionEmptyStateTitle')}
           subtitle={section.deletedBecause}
           status={EMPTY_STATE_STATUS.error}
@@ -402,7 +402,7 @@ function SectionDisplay({
                 className={`${OVERLAY_BUTTON_CLASSES} text-success!`}
               >
                 <div className="flex justify-center text-center text-[140%] leading-[70%]">
-                  <CheckMarkIcon aria-label="check" />
+                  <IconCheck aria-label="check" />
                 </div>
               </Button>
             </Tooltip>
@@ -413,7 +413,7 @@ function SectionDisplay({
                 className={`${OVERLAY_BUTTON_CLASSES} text-destructive!`}
               >
                 <div className="flex justify-center text-center text-[140%] leading-[70%]">
-                  <XIcon aria-label="close" />
+                  <IconX aria-label="close" />
                 </div>
               </Button>
             </Tooltip>

@@ -9,22 +9,22 @@ import { Tooltip } from '../../components/tooltip.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { DEFAULT_COLOR_SWATCHES, DEFAULT_COLOR_PICKER_WIDTH } from '../../domain/constants.js';
 import {
-  ArrowIcon,
-  CircleIcon,
-  DownloadIcon,
-  EraserIcon,
-  FillColorIcon,
-  FontSizeIcon,
-  FreeDrawIcon,
+  IconArrowRight,
+  IconCircle,
+  IconDownload,
+  IconEraser,
+  IconBucketDroplet,
+  IconTextResize,
+  IconBallpen,
   LineIcon,
-  RectangleIcon,
-  ResetIcon,
-  SelectIcon,
-  ShapeIcon,
-  StrokeColorIcon,
-  StrokeWidthIcon,
-  TextIcon,
-  TriangleIcon
+  IconSquare,
+  IconArrowBackUp,
+  IconClick,
+  IconCircleSquare,
+  IconBrush,
+  IconRuler3,
+  IconTypography,
+  IconTriangle
 } from '../../components/icons/icons.tsx';
 
 const RadioGroup = Radio.Group;
@@ -74,19 +74,19 @@ const shapeMenuItems = [
   },
   {
     key: SHAPE_TYPE.arrow,
-    label: <ArrowIcon />
+    label: <IconArrowRight />
   },
   {
     key: SHAPE_TYPE.circle,
-    label: <CircleIcon />
+    label: <IconCircle />
   },
   {
     key: SHAPE_TYPE.triangle,
-    label: <TriangleIcon />
+    label: <IconTriangle />
   },
   {
     key: SHAPE_TYPE.rectangle,
-    label: <RectangleIcon />
+    label: <IconSquare />
   }
 ];
 
@@ -211,18 +211,18 @@ export function WhiteboardToolbar({
         <RadioGroup value={mode} onChange={handleModeChange}>
           <Tooltip title={t('selectTooltip')} placement="bottom">
             <RadioButton value={MODE.select}>
-              <SelectIcon />
+              <IconClick />
             </RadioButton>
           </Tooltip>
           <Tooltip title={t('freeDrawTooltip')} placement="bottom">
             <RadioButton value={MODE.freeDraw}>
-              <FreeDrawIcon />
+              <IconBallpen />
             </RadioButton>
           </Tooltip>
         </RadioGroup>
         <Tooltip title={t('textTooltip')} placement="bottom">
           <Button variant="outline" onClick={onTextClick} size="icon">
-            <TextIcon />
+            <IconTypography />
           </Button>
         </Tooltip>
         <Tooltip title={t('shapeTooltip')} placement="bottom">
@@ -234,25 +234,25 @@ export function WhiteboardToolbar({
             onSelect={handleShapeMenuClick}
           >
             <Button variant="outline" size="icon">
-              <ShapeIcon />
+              <IconCircleSquare />
             </Button>
           </Dropdown>
         </Tooltip>
         <Tooltip title={t('eraseTooltip')} placement="bottom">
           <Button variant="outline" onClick={onEraseClick} disabled={mode === MODE.freeDraw} size="icon">
-            <EraserIcon />
+            <IconEraser />
           </Button>
         </Tooltip>
 
         <Tooltip title={t('resetTooltip')} placement="bottom">
           <Button variant="outline" onClick={onResetClick} size="icon">
-            <ResetIcon />
+            <IconArrowBackUp />
           </Button>
         </Tooltip>
 
         <Tooltip title={t('exportImageTooltip')} placement="bottom">
           <Button variant="outline" onClick={onExportImageClick} size="icon">
-            <DownloadIcon />
+            <IconDownload />
           </Button>
         </Tooltip>
       </div>
@@ -270,7 +270,7 @@ export function WhiteboardToolbar({
               variant="outline"
               className="WhiteboardToolbar-buttonWithSelection grid! w-[45px] grid-cols-[1fr_1fr] items-center justify-center p-0!"
             >
-              <FontSizeIcon />
+              <IconTextResize />
               <span className="WhiteboardToolbar-buttonWithSelectionText ms-0! text-(length:--oma-font-size-xs)">
                 {selectedFontSizeItem.label}
               </span>
@@ -290,7 +290,7 @@ export function WhiteboardToolbar({
               variant="outline"
               className="WhiteboardToolbar-buttonWithSelection grid! w-[45px] grid-cols-[1fr_1fr] items-center justify-center p-0!"
             >
-              <StrokeWidthIcon />
+              <IconRuler3 />
               <span className="WhiteboardToolbar-buttonWithSelectionText ms-0! text-(length:--oma-font-size-xs)">
                 {selectedStrokeWidthItem.label}
               </span>
@@ -317,7 +317,7 @@ export function WhiteboardToolbar({
               variant="outline"
               className="WhiteboardToolbar-buttonWithSelection grid! w-[45px] grid-cols-[1fr_1fr] items-center justify-center p-0!"
             >
-              <StrokeColorIcon />
+              <IconBrush />
               <div
                 className="WhiteboardToolbar-selectedColor relative size-[15px] overflow-hidden border border-border-dark"
                 style={{ backgroundColor: strokeColor }}
@@ -354,7 +354,7 @@ export function WhiteboardToolbar({
               variant="outline"
               className="WhiteboardToolbar-buttonWithSelection grid! w-[45px] grid-cols-[1fr_1fr] items-center justify-center p-0!"
             >
-              <FillColorIcon />
+              <IconBucketDroplet />
               <div
                 className="WhiteboardToolbar-selectedColor relative size-[15px] overflow-hidden border border-border-dark"
                 style={{ backgroundColor: fillColor }}

@@ -19,7 +19,7 @@ import { Button } from '../../components/ui/button.tsx';
 import { Divider } from '../../components/divider.tsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
 import { swapItemsAt, removeItemAt, moveItem } from '../../utils/array-utils.js';
-import { CloudUploadIcon, TrashIcon, DownloadIcon, PlusIcon } from '../../components/icons/icons.tsx';
+import { IconCloudUpload, IconTrash, IconDownload, IconPlus } from '../../components/icons/icons.tsx';
 import { Form, FormItem } from '../../components/form.tsx';
 
 const logger = new Logger(import.meta.url);
@@ -380,7 +380,7 @@ export default function ListEditor({ content, onContentChanged }) {
             updateContent({ csvData: newCsvData });
           }}
         >
-          <PlusIcon aria-label="plus" />
+          <IconPlus aria-label="plus" />
           {t('property')}
         </Button>
       </FormItem>
@@ -516,10 +516,10 @@ export default function ListEditor({ content, onContentChanged }) {
 
       <FormItem columns="editor">
         <Button onClick={handleAddItem} size="icon">
-          <PlusIcon aria-label="plus" />
+          <IconPlus aria-label="plus" />
         </Button>
         <Button style={{ marginLeft: '0.5rem' }} onClick={handleDeleteItem} size="icon">
-          <TrashIcon aria-label="delete" />
+          <IconTrash aria-label="delete" />
         </Button>
       </FormItem>
 
@@ -650,7 +650,7 @@ export default function ListEditor({ content, onContentChanged }) {
             updateContent({ csvData: newCsvData });
           }}
         >
-          <PlusIcon aria-label="plus" />
+          <IconPlus aria-label="plus" />
           Audio
         </Button>
       ) : null}
@@ -669,7 +669,7 @@ export default function ListEditor({ content, onContentChanged }) {
       >
         <input {...csvDropzone.getInputProps()} />
         <p className="mb-4 text-5xl leading-none text-primary">
-          <CloudUploadIcon aria-label="cloud-upload" />
+          <IconCloudUpload aria-label="cloud-upload" />
         </p>
         <p className="mb-1 text-base">{t('uploadCsvFile')}</p>
         <div style={{ display: 'flex', justifyContent: 'center' }}>
@@ -726,7 +726,7 @@ export default function ListEditor({ content, onContentChanged }) {
         {csvData.length < 2 && csvData[0].length === 0 && renderDragger()}
         <FormItem label={t('csvExport')} columns="editor">
           <Button variant="outline" onClick={downloadCSV}>
-            <DownloadIcon aria-label="download" />
+            <IconDownload aria-label="download" />
             Download CSV
           </Button>
         </FormItem>
@@ -760,7 +760,7 @@ export default function ListEditor({ content, onContentChanged }) {
                 updateContent({ csvData: [[t('newProperty'), t('newProperty')]] });
               }}
             >
-              <PlusIcon aria-label="plus" />
+              <IconPlus aria-label="plus" />
               {t('createNewList')}
             </Button>
           </FormItem>

@@ -6,7 +6,7 @@ import React, { useMemo, useState } from 'react';
 import { TAB } from '../statistics/constants.js';
 import { useRequest } from '../request-context.js';
 import StatisticsTagsTab from '../statistics/statistics-tags-tab.jsx';
-import { ClickIcon, TagIcon, UserContributionsIcon, SearchIcon } from '../icons/icons.tsx';
+import { IconClick, IconTag, IconUserEdit, IconSearch } from '../icons/icons.tsx';
 import StatisticsSearchRequestsTab from '../statistics/statistics-search-requests-tab.jsx';
 import StatisticsDocumentRequestsTab from '../statistics/statistics-document-requests-tab.jsx';
 import StatisticsUserContributionsTab from '../statistics/statistics-user-contributions-tab.jsx';
@@ -23,7 +23,7 @@ function Statistics() {
     () => [
       {
         key: TAB.tags,
-        icon: <TagIcon />,
+        icon: <IconTag />,
         label: t('tagsTabTitle'),
         children: (
           <div className="Tabs-tabPane">
@@ -33,7 +33,7 @@ function Statistics() {
       },
       {
         key: TAB.documentRequests,
-        icon: <ClickIcon />,
+        icon: <IconClick />,
         label: t('documentRequestsTabTitle'),
         children: (
           <div className="Tabs-tabPane">
@@ -43,7 +43,7 @@ function Statistics() {
       },
       {
         key: TAB.searchRequests,
-        icon: <SearchIcon aria-label="search" />,
+        icon: <IconSearch aria-label="search" />,
         label: t('searchRequestsTabTitle'),
         children: (
           <div className="Tabs-tabPane">
@@ -53,7 +53,7 @@ function Statistics() {
       },
       {
         key: TAB.userContributions,
-        icon: <UserContributionsIcon />,
+        icon: <IconUserEdit />,
         label: t('userContributionsTabTitle'),
         children: (
           <div className="Tabs-tabPane">

@@ -1,9 +1,9 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
 
-export function RoomMarkedFavoriteIconComponent() {
+export function RoomMarkedFavoriteIconComponent(props) {
   return (
-    <svg width="1em" height="1em" viewBox="0 0 1000 1000" style={{ enableBackground: 'new 0 0 1000 1000' }}>
+    <svg width="1em" height="1em" viewBox="0 0 1000 1000" style={{ enableBackground: 'new 0 0 1000 1000' }} {...props}>
       <path
         d="M520.14 963.09 91.47 913.43V86.57l428.67-49.66c17.39-2.01 32.68 11.31 32.68 28.49v869.2c-.01 17.18-15.29 30.51-32.68 28.49z"
         style={{ fill: 'none', stroke: 'currentColor', strokeWidth: 60, strokeLinecap: 'round', strokeMiterlimit: 10 }}

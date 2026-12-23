@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { Collapse } from '../../components/collapse.tsx';
 import { Input } from '../../components/input.tsx';
 import { useTranslation } from 'react-i18next';
-import { TrashIcon } from '../../components/icons/icons.tsx';
+import { IconTrash } from '../../components/icons/icons.tsx';
 import React, { useRef, useState, useEffect } from 'react';
 
 const { TextArea } = Input;
@@ -149,7 +149,7 @@ export default function InputSection({ abcNotes, onNotesChange }) {
           onClick={handleDeleteAll}
           disabled={abcNotes.length === 0}
         >
-          <TrashIcon aria-label="delete" />
+          <IconTrash aria-label="delete" />
         </button>
       </div>
     </div>

@@ -1,6 +1,5 @@
-/* EmbeddedHtml: the rule that is not a Tailwind class (Phase 5b). On an icon: the icon reset
-   (src/styles/icon-reset.css) comes later and sets the color, as it did before */
+/* EmbeddedHtml: the rule that is not a Tailwind class (Phase 5b). On an icon; its color (#52c41a) never applied
+   while antd's icon reset existed, so it is left out (Phase 5c, D-078) */
 .EP_Musikisum_EmbeddedHtml_Editor-check {
   font-size: 18px;
-  color: #52c41a;
 }

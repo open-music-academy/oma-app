@@ -1,9 +1,9 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
 
-export function FileVideoIconComponent() {
+export function FileVideoIconComponent(props) {
   return (
-    <svg height="1em" style={{ enableBackground: 'new 0 0 1000 1000' }} width="1em" viewBox="0 0 1000 1000">
+    <svg height="1em" style={{ enableBackground: 'new 0 0 1000 1000' }} width="1em" viewBox="0 0 1000 1000" {...props}>
       <path
         style={{ display: 'inline', fill: 'currentColor', strokeWidth: '1.07229' }}
         d="M628.616 596.045 434.275 457.173c-21.22-15.162-50.709 0-50.709 26.088v277.744c0 26.079 29.488 41.251 50.709 26.09l194.341-138.873c17.886-12.792 17.886-39.385 0-52.177z"

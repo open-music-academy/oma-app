@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Popover as PopoverPrimitive } from 'radix-ui';
 import React, { Children, isValidElement, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, FocusEvent, KeyboardEvent, MouseEvent, ReactElement, ReactNode, Ref } from 'react';
-import { CheckMarkIcon, ChevronDownIcon, CircleXFilledIcon, SearchIcon, SpinIcon, XIcon } from './icons/icons.tsx';
+import { IconCheck, IconChevronDown, IconCircleXFilled, IconSearch, IconLoader2, IconX } from './icons/icons.tsx';
 import {
   Select as SelectRoot,
   SelectContent,
@@ -262,7 +262,7 @@ function SimpleSelect({
           icon={
             loading ? (
               <span className="flex size-5 items-center justify-center text-placeholder">
-                <SpinIcon spin />
+                <IconLoader2 spin />
               </span>
             ) : undefined
           }
@@ -303,7 +303,7 @@ function SimpleSelect({
           className="absolute end-[11px] top-1/2 flex -translate-y-1/2 cursor-pointer items-center bg-background text-placeholder opacity-0 group-hover/select:opacity-100 hover:text-black/45"
           onClick={handleClear}
         >
-          <CircleXFilledIcon />
+          <IconCircleXFilled />
         </button>
       )}
     </div>
@@ -555,16 +555,16 @@ function ComboboxSelect({
         <span className="min-w-0 flex-1 truncate">
           {optionRender ? optionRender({ data: option, label: option.label, value: option.value }) : option.label}
         </span>
-        {!!isMultiple && isSelected && <CheckMarkIcon className="text-primary" />}
+        {!!isMultiple && isSelected && <IconCheck />}
       </CommandPrimitive.Item>
     );
   };
 
   let suffixIcon: ReactNode;
   if (loading) {
-    suffixIcon = <SpinIcon spin />;
+    suffixIcon = <IconLoader2 spin />;
   } else if (!isMultiple) {
-    suffixIcon = isExpanded ? <SearchIcon /> : <ChevronDownIcon />;
+    suffixIcon = isExpanded ? <IconSearch /> : <IconChevronDown />;
   }
 
   return (
@@ -606,7 +606,7 @@ function ComboboxSelect({
                       onMouseDown={event => event.stopPropagation()}
                       onClick={() => commit(selectedValues.filter(v => v !== selectedValue))}
                     >
-                      <XIcon />
+                      <IconX />
                     </button>
                   )}
                 </span>
@@ -656,7 +656,7 @@ function ComboboxSelect({
                 onMouseDown={event => event.stopPropagation()}
                 onClick={handleClear}
               >
-                <CircleXFilledIcon />
+                <IconCircleXFilled />
               </button>
             )}
           </div>

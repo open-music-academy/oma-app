@@ -1,13 +1,13 @@
 import React from 'react';
 import { Tabs } from '../../../tabs.tsx';
 import type { TabsItem } from '../../../tabs.tsx';
-import { FileIcon, LoadMusicIcon, PlayCircleIcon } from '../../../icons/icons.tsx';
+import { IconFile, LoadMusicIcon, PlayCircleIcon } from '../../../icons/icons.tsx';
 import { Playground, Sample, SampleSection, SampleState, SampleStates, boolean, choice, number } from '../sample.tsx';
 
 const SECTIONS = [
   { key: 'score', label: 'Score', icon: <LoadMusicIcon />, text: 'The score of the piece.' },
   { key: 'recording', label: 'Recording', icon: <PlayCircleIcon />, text: 'A recording of the piece.' },
-  { key: 'notes', label: 'Notes', icon: <FileIcon />, text: 'Notes on the form and the harmony.' }
+  { key: 'notes', label: 'Notes', icon: <IconFile />, text: 'Notes on the form and the harmony.' }
 ];
 
 const MANY_INSTRUMENTS = [
