@@ -263,13 +263,20 @@ function resizeTextArea(textarea: HTMLTextAreaElement, autoSize: AutoSize) {
     + Number.parseFloat(computed.borderTopWidth)
     + Number.parseFloat(computed.borderBottomWidth);
 
-  // At height 0 the scroll height is the content's (with padding); at 'auto' it would be at least the default two rows
+  // At height 0 the scroll height is the content's (with padding); at 'auto' it would be at least the default two rows.
+  // The box's transition would animate the height instead of setting it, so that the scroll height read at "0" would
+  // still be the old height and the field would never shrink: it is switched off while the height is set
+  const { transition } = textarea.style;
+  textarea.style.transition = 'none';
   textarea.style.height = '0px';
   const contentHeight =
     textarea.scrollHeight + Number.parseFloat(computed.borderTopWidth) + Number.parseFloat(computed.borderBottomWidth);
   const height = Math.min(Math.max(contentHeight, minRows * lineHeight + extra), maxRows * lineHeight + extra);
   textarea.style.height = `${height}px`;
   textarea.style.overflowY = contentHeight > height ? 'auto' : 'hidden';
+  // Reading the height applies it without a transition before the transition comes back
+  textarea.getBoundingClientRect();
+  textarea.style.transition = transition;
 }
 
 function TextArea({
