@@ -308,7 +308,7 @@ function DocumentCommentsPanel({
   }
 
   return (
-    <div className="DocumentCommentsPanel [&_[data-slot=collapse-header-text]]:w-full [&_[data-slot=collapse-header]]:items-center!">
+    <div className="DocumentCommentsPanel">
       {!!isLoading && <Spinner />}
 
       {!isLoading && !!showEmptyState && (
@@ -332,6 +332,7 @@ function DocumentCommentsPanel({
         <Fragment>
           <Collapse
             accordion
+            headerAlign="center"
             onChange={handleCollapseChange}
             className="DocumentCommentsPanel"
             activeKey={expandedTopic}

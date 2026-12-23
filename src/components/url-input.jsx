@@ -104,8 +104,7 @@ function UrlInput({
   };
 
   const classes = classNames('UrlInput', inputAndButtonClassName, 'relative', {
-    'UrlInput--warning': unsecureUrl,
-    '[&_[data-slot=input-addon]]:border-warning-dark! [&_[data-slot=input]]:border-warning-dark!': unsecureUrl
+    'UrlInput--warning': unsecureUrl
   });
 
   return (
@@ -114,6 +113,7 @@ function UrlInput({
         value={value}
         disabled={disabled}
         onBlur={handleInputBlur}
+        status={unsecureUrl ? 'warning' : undefined}
         addonBefore={renderInputPrefix()}
         onChange={handleDebouncedInputValueChange}
       />

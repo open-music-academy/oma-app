@@ -110,7 +110,8 @@ function DocumentCard({ doc = null, favoriteDocument = null, onToggleFavorite = 
 
   return (
     <Card
-      className="DocumentCard w-[calc((var(--oma-content-width-wide)-25px-2*var(--oma-page-padding))/2)] phone:max-w-[calc(100vw-2*var(--oma-page-padding))] [&_[data-slot=card-head]]:px-content! [&_[data-slot=card-head]]:py-0! [&_[data-slot=card-body]]:p-content! [&_[data-slot=card-actions]>*]:flex [&_[data-slot=card-actions]>*]:justify-center"
+      className="DocumentCard w-[calc((var(--oma-content-width-wide)-25px-2*var(--oma-page-padding))/2)] phone:max-w-[calc(100vw-2*var(--oma-page-padding))]"
+      variant="tile"
       actions={actions}
       title={renderTitle()}
     >

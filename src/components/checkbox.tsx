@@ -11,6 +11,7 @@ import { Checkbox as CheckboxBox } from './ui/checkbox.tsx';
  * The outer elements' display is an inline style: the application's LESS sets display on class names it passes to
  * the components, which antd's equally specific rules (loaded later) overrode unless marked !important; unlayered,
  * those LESS rules would win over Tailwind's classes, and an !important class would beat their !important ones.
+ * The application's own prop `align="firstLine"` puts the box at the first line of a label with several lines.
  */
 
 type CheckboxValue = string | number | boolean;
@@ -38,6 +39,7 @@ export type CheckboxProps = {
   name?: string;
   title?: string;
   autoFocus?: boolean;
+  align?: 'center' | 'firstLine';
   ref?: Ref<HTMLButtonElement>;
   'aria-label'?: string;
   'aria-invalid'?: boolean | 'true' | 'false';
@@ -73,6 +75,7 @@ function CheckboxBase(props: CheckboxProps) {
     name,
     title,
     autoFocus,
+    align = 'center',
     ref
   } = props;
   const group = useContext(GroupContext);
@@ -110,6 +113,7 @@ function CheckboxBase(props: CheckboxProps) {
       onCheckedChange={handleCheckedChange}
       onBlur={onBlur}
       onFocus={onFocus}
+      className={align === 'firstLine' ? 'self-start translate-y-[3.875px]' : undefined}
     />
   );
 

@@ -6,7 +6,8 @@ import type { KeyboardEvent, MouseEvent, ReactNode } from 'react';
  * A star rating with the props of antd's Rate that the application uses (Phase 5, step 11), in antd's look: five
  * 20 px stars in yellow on light gray, half stars with `allowHalf`, a preview of the value under the pointer, the arrow
  * keys change the value. As in antd, each star is a radio button. The stars are marked with data-slot="rate-star"
- * for the application's styles.
+ * for the application's styles. The application's own props: `size="small"` draws the stars in the text size,
+ * `variant="compact"` puts them 1 px apart and leaves the cursor to the surrounding element (the star rating).
  */
 
 type RateProps = {
@@ -16,6 +17,8 @@ type RateProps = {
   allowClear?: boolean;
   disabled?: boolean;
   character?: ReactNode;
+  size?: 'default' | 'small';
+  variant?: 'default' | 'compact';
   onChange?: (value: number) => void;
   className?: string;
 };
@@ -27,9 +30,12 @@ function Rate({
   allowClear = true,
   disabled = false,
   character,
+  size = 'default',
+  variant = 'default',
   onChange,
   className
 }: RateProps) {
+  const isCompact = variant === 'compact';
   const [hoverValue, setHoverValue] = useState<number | null>(null);
   const currentValue = value ?? 0;
   const shownValue = hoverValue ?? currentValue;
@@ -76,7 +82,12 @@ function Rate({
           <li
             key={index}
             data-slot="rate-star"
-            className={cn('relative inline-block not-last:me-2', disabled ? 'cursor-default' : 'cursor-pointer')}
+            className={cn(
+              'relative inline-block',
+              size === 'small' && 'text-(length:--oma-font-size)',
+              isCompact ? 'not-last:me-px' : 'not-last:me-2',
+              !isCompact && (disabled ? 'cursor-default' : 'cursor-pointer')
+            )}
           >
             <div
               role="radio"

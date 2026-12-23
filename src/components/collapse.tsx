@@ -12,6 +12,8 @@ import { IconChevronRight } from './icons/icons.tsx';
  * panel (the arrow then takes the header text as its name). In accordion mode one panel is open at a time, and the panels are tabs.
  * The parts are marked with data-slot (collapse, collapse-item, collapse-header, collapse-expand-icon,
  * collapse-header-text, collapse-extra, collapse-content, collapse-content-box) for the application's styles.
+ * The application's own props: `headerAlign="center"` centers the arrow, text and extra part vertically (antd aligns
+ * them at the top), `flushHeader` leaves out the header's padding.
  */
 
 type CollapseKey = string | number;
@@ -42,6 +44,8 @@ type CollapseProps = {
   collapsible?: Collapsible;
   expandIconPosition?: 'start' | 'end';
   expandIcon?: (props: ExpandIconProps) => ReactNode;
+  headerAlign?: 'start' | 'center';
+  flushHeader?: boolean;
   className?: string;
   style?: CSSProperties;
 };
@@ -174,6 +178,8 @@ function Collapse({
   collapsible,
   expandIconPosition = 'start',
   expandIcon,
+  headerAlign = 'start',
+  flushHeader = false,
   className,
   style
 }: CollapseProps) {
@@ -254,8 +260,9 @@ function Collapse({
             <div
               data-slot="collapse-header"
               className={cn(
-                'relative flex flex-nowrap items-start leading-[1.57] outline-none transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary-border',
-                isSmall ? 'py-2 ps-2 pe-3' : 'px-4 py-3',
+                'relative flex flex-nowrap leading-[1.57] outline-none transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary-border',
+                headerAlign === 'center' ? 'items-center' : 'items-start',
+                !flushHeader && (isSmall ? 'py-2 ps-2 pe-3' : 'px-4 py-3'),
                 isPartToggle ? 'cursor-default' : 'cursor-pointer',
                 isDisabled && 'cursor-not-allowed text-disabled'
               )}

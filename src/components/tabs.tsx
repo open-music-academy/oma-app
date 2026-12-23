@@ -13,7 +13,8 @@ import { Tabs as TabsRoot, TabsContent, TabsList, TabsTrigger } from './ui/tabs.
  * Unlike antd's, a tab list wider than its box scrolls instead of moving the remaining tabs into a menu: a chevron
  * button at each edge shows that there are hidden tabs in that direction and scrolls the list by most of its width
  * (step 15, D-071), and the selected tab is scrolled into view. The buttons are for the pointer only; the keyboard
- * reaches every tab with the arrow keys, and the browser scrolls the focused tab into view.
+ * reaches every tab with the arrow keys, and the browser scrolls the focused tab into view. The application's own
+ * prop `fill` makes the tabs as high as their box and the panels as high as the rest (the resource selector).
  */
 
 // The width of a scroll button; a tab scrolled into view keeps this distance from the edge
@@ -37,6 +38,7 @@ type TabsProps = {
   type?: 'line';
   size?: 'small' | 'middle';
   destroyInactiveTabPane?: boolean;
+  fill?: boolean;
   renderTabBar?: () => ReactNode;
   className?: string;
   style?: CSSProperties;
@@ -83,6 +85,7 @@ function Tabs({
   onChange,
   size = 'middle',
   destroyInactiveTabPane = false,
+  fill = false,
   renderTabBar,
   className,
   style
@@ -162,7 +165,7 @@ function Tabs({
       value={selectedKey}
       onValueChange={handleValueChange}
       activationMode="manual"
-      className={cn('gap-0 text-sm text-foreground', className)}
+      className={cn('gap-0 text-sm text-foreground', fill && 'h-full', className)}
       style={style}
     >
       {!isTabBarHidden && (
@@ -198,7 +201,7 @@ function Tabs({
           {scrollState.canScrollEnd && <TabsScrollButton direction="end" onClick={() => scrollBy('end')} />}
         </div>
       )}
-      <div data-slot="tabs-content-holder" className="min-h-0 w-full flex-auto">
+      <div data-slot="tabs-content-holder" className={cn('min-h-0 w-full flex-auto', fill && 'h-full')}>
         {items.map(item => {
           const isSelected = item.key === selectedKey;
           const isKept = !destroyInactiveTabPane && (visitedKeys.includes(item.key) || item.forceRender);

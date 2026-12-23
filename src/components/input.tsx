@@ -25,7 +25,9 @@ const BOX_STATES =
 // The same states for a wrapper, reacting to the field inside it
 const WRAPPER_STATES =
   'not-has-disabled:hover:border-primary-hover has-focus-visible:border-primary has-focus-visible:ring-2 has-focus-visible:ring-primary-outline has-disabled:cursor-not-allowed has-disabled:bg-transparent has-disabled:text-disabled has-aria-invalid:border-destructive has-aria-invalid:has-focus-visible:ring-destructive-outline';
-const WARNING = 'border-warning not-disabled:hover:border-warning focus-visible:border-warning';
+// The warning status in the application's darker warning color (antd's was lighter), also on the addons; the URL input
+// marks an insecure URL with it
+const WARNING = 'border-warning-dark not-disabled:hover:border-warning-dark focus-visible:border-warning-dark';
 // Large controls use antd's fontSizeLG, derived from 15.5 px: 18 px
 const SIZES: Record<InputSize, string> = {
   small: 'h-6 rounded-sm px-[7px]',
@@ -71,13 +73,14 @@ function useValueLength(value: unknown, defaultValue: unknown) {
   return [length, setUncontrolledLength] as const;
 }
 
-function Addon({ children, side }: { children: ReactNode; side: 'before' | 'after' }) {
+function Addon({ children, side, isWarning }: { children: ReactNode; side: 'before' | 'after'; isWarning: boolean }) {
   return (
     <span
       data-slot="input-addon"
       className={cn(
         'flex shrink-0 items-center border border-input bg-black/2 px-[11px] text-sm text-foreground',
-        side === 'before' ? 'rounded-s-md border-e-0' : 'rounded-e-md border-s-0'
+        side === 'before' ? 'rounded-s-md border-e-0' : 'rounded-e-md border-s-0',
+        isWarning && 'border-warning-dark'
       )}
     >
       {children}
@@ -236,9 +239,17 @@ function InputBase({
       className={cn('w-full items-stretch', className)}
       style={{ display: 'flex', ...style }}
     >
-      {!!addonBefore && <Addon side="before">{addonBefore}</Addon>}
+      {!!addonBefore && (
+        <Addon side="before" isWarning={status === 'warning'}>
+          {addonBefore}
+        </Addon>
+      )}
       {field}
-      {!!addonAfter && <Addon side="after">{addonAfter}</Addon>}
+      {!!addonAfter && (
+        <Addon side="after" isWarning={status === 'warning'}>
+          {addonAfter}
+        </Addon>
+      )}
     </span>
   );
 }
