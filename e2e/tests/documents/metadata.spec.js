@@ -89,9 +89,10 @@ test.describe('Protection, verification and review', () => {
     const userContext = await browser.newContext({ storageState: authStateOf('user') });
     const userPage = await newPageIn(userContext);
     await userPage.goto(docUrl(doc));
-    await expect(
-      await findDocumentAction(userPage, 'This document cannot be edited because it is protected')
-    ).toBeDisabled();
+    const editAction = await findDocumentAction(userPage, 'This document cannot be edited because it is protected');
+    await expect(editAction).toBeDisabled();
+    // It also looks disabled (FloatButton since the Phase 5a fixes, the document page's styles before)
+    await expect(editAction).toHaveCSS('cursor', 'not-allowed');
     await userContext.close();
 
     const user = await apiClientFor(users.user);

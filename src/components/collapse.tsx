@@ -132,6 +132,8 @@ function PanelContent({
     animation.onfinish = () => {
       element.style.overflow = '';
       if (!isActive) {
+        // At once, not with the next render: in the frame between, the panel would be open again without its animation
+        element.hidden = true;
         setIsHidden(true);
       }
     };

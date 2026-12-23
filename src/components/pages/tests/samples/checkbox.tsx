@@ -70,16 +70,20 @@ export default function CheckboxSample() {
             <Checkbox aria-label="Select the lesson" />
             <Checkbox aria-label="Select the lesson" defaultChecked />
           </SampleState>
-          <SampleState label="Group with options">
+          <SampleState label="Group, one option disabled">
             <Checkbox.Group options={OPTIONS} defaultValue={['major']} />
           </SampleState>
-          <SampleState label="Group with children">
-            <Checkbox.Group defaultValue={['Violin']}>
-              {INSTRUMENTS.map(instrument => (
-                <Checkbox key={instrument} value={instrument}>
-                  {instrument}
-                </Checkbox>
-              ))}
+          {/* Checkboxes as children in a layout of their own, as in the voting form of the charts plugin, where the
+              options not chosen are disabled once the maximum number of choices is reached */}
+          <SampleState label="Group, vertical, at most two">
+            <Checkbox.Group defaultValue={['Violin', 'Cello']}>
+              <div className="inline-flex flex-col gap-2">
+                {INSTRUMENTS.map(instrument => (
+                  <Checkbox key={instrument} value={instrument} disabled={!['Violin', 'Cello'].includes(instrument)}>
+                    {instrument}
+                  </Checkbox>
+                ))}
+              </div>
             </Checkbox.Group>
           </SampleState>
           <SampleState label="Group, disabled">

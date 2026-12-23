@@ -181,4 +181,27 @@ test.describe('User administration', () => {
     await expect(userPage.getByText('Your role: Editor')).toBeVisible();
     await userContext.close();
   });
+
+  test('an administrator assigns a role to the selected users', async ({ page }) => {
+    const user = await createUser();
+
+    await page.goto(adminUrl('user-accounts'));
+    await page.getByPlaceholder(/filter/i).fill(user.email);
+    const row = page.getByRole('row').filter({ hasText: user.email });
+    await row.getByRole('checkbox').check();
+    await page.getByText('Execute action for all').click();
+    const dialog = page.getByRole('dialog', { name: 'Execute action for multiple user accounts' });
+
+    // The roles are a segmented control (Segmented, shadcn/ui's tab strip since the Phase 5a fixes): a click chooses
+    // one, and the arrow keys move the choice
+    const roles = dialog.getByRole('tablist', { name: 'segmented control' });
+    await expect(roles.getByRole('tab', { name: 'User', exact: true })).toHaveAttribute('aria-selected', 'true');
+    await roles.getByRole('tab', { name: 'Maintainer', exact: true }).click();
+    await expect(roles.getByRole('tab', { name: 'Maintainer', exact: true })).toHaveAttribute('aria-selected', 'true');
+    await page.keyboard.press('ArrowLeft');
+    await expect(roles.getByRole('tab', { name: 'Editor', exact: true })).toHaveAttribute('aria-selected', 'true');
+
+    await dialog.getByRole('button', { name: 'Execute action for all' }).click();
+    await expect.poll(async () => (await findUserRecord(user._id)).role).toBe('editor');
+  });
 });

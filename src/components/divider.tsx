@@ -14,10 +14,11 @@ type DividerProps = {
   style?: CSSProperties;
 };
 
+// With the separator's own variant, so that they replace its full width (data-horizontal:w-full would win otherwise)
 const LINE_WIDTHS = {
-  left: ['w-[5%]', 'w-[95%]'],
-  center: ['w-1/2', 'w-1/2'],
-  right: ['w-[95%]', 'w-[5%]']
+  left: ['data-horizontal:w-[5%]', 'data-horizontal:w-[95%]'],
+  center: ['data-horizontal:w-1/2', 'data-horizontal:w-1/2'],
+  right: ['data-horizontal:w-[95%]', 'data-horizontal:w-[5%]']
 };
 
 // A horizontal line between parts of a page, optionally with a title in it; in place of antd's Divider (Phase 5,

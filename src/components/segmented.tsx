@@ -1,12 +1,16 @@
 import { cn } from 'cn';
-import React, { useId } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { Tabs, TabsList, TabsTrigger } from './ui/tabs.tsx';
 
 /*
  * A segmented control with the props of antd's Segmented that the application uses (Phase 5, step 11): a row of
- * options on a gray track, the chosen one on white. As in antd, each option is a radio button in a radio group (the
- * arrow keys move the choice). The parts are marked with data-slot (segmented, segmented-item) and the chosen item
- * with data-selected, for the application's styles.
+ * options on a gray track, the chosen one on white. Since the Phase 5a fixes it is shadcn/ui's tab strip (the
+ * "segmented" variant of ui/tabs.tsx, without panels; the arrow keys move the choice), decided by the user. As in
+ * antd, a white thumb slides from the old choice to the new one; it is measured from the chosen tab, and until then
+ * (server rendering) the tab draws its own background. Without motion (prefers-reduced-motion) it jumps. The parts
+ * are marked with data-slot (segmented, segmented-item, segmented-thumb) for the application's styles; the chosen
+ * item has data-state="active".
  */
 
 type SegmentedOption = { label?: ReactNode; value: string | number; disabled?: boolean } | string | number;
@@ -18,51 +22,76 @@ type SegmentedProps = {
   className?: string;
 };
 
+type Thumb = { left: number; width: number };
+
 function normalize(option: SegmentedOption) {
   return typeof option === 'object' ? option : { label: String(option), value: option, disabled: false };
 }
 
 function Segmented({ options, value, onChange, className }: SegmentedProps) {
-  const name = useId();
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const [thumb, setThumb] = useState<Thumb | null>(null);
+  const normalizedOptions = options.map(normalize);
+  // Radix' tabs have string values; the options may have numbers
+  const activeKey = value === undefined ? '' : String(value);
+  // The callers create their options on every render: the thumb is measured again when the values change
+  const optionKeys = normalizedOptions.map(option => String(option.value)).join('\n');
+
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list) {
+      return undefined;
+    }
+    const measure = () => {
+      const active = list.querySelector<HTMLElement>('[data-slot="segmented-item"][data-state="active"]');
+      const next = active ? { left: active.offsetLeft, width: active.offsetWidth } : null;
+      setThumb(previous =>
+        previous && next && previous.left === next.left && previous.width === next.width ? previous : next
+      );
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [activeKey, optionKeys]);
+
+  const handleValueChange = (key: string) => {
+    const option = normalizedOptions.find(item => String(item.value) === key);
+    if (option) {
+      onChange?.(option.value);
+    }
+  };
+
   return (
-    <div
+    <Tabs
       data-slot="segmented"
-      role="radiogroup"
-      aria-label="segmented control"
-      className={cn('inline-block rounded-lg bg-[#F5F5F5] p-0.5 text-sm text-black/65 transition-all', className)}
+      value={activeKey}
+      onValueChange={handleValueChange}
+      className={cn('inline-flex max-w-full', className)}
     >
-      <div className="relative flex w-full flex-row items-stretch justify-items-start">
-        {options.map(normalize).map(option => {
-          const isSelected = option.value === value;
-          return (
-            <label
-              key={String(option.value)}
-              data-slot="segmented-item"
-              data-selected={isSelected ? '' : undefined}
-              className={cn(
-                'relative cursor-pointer rounded-md text-center transition-colors has-focus-visible:outline-2 has-focus-visible:outline-primary-border',
-                isSelected
-                  ? 'bg-white text-foreground shadow-[0_1px_2px_0_rgba(0,0,0,0.03),0_1px_6px_-1px_rgba(0,0,0,0.02),0_2px_4px_0_rgba(0,0,0,0.02)]'
-                  : 'hover:bg-black/6 hover:text-foreground',
-                option.disabled && 'cursor-not-allowed text-disabled hover:bg-transparent hover:text-disabled'
-              )}
-            >
-              <input
-                type="radio"
-                name={name}
-                className="pointer-events-none absolute start-0 top-0 size-0 opacity-0"
-                checked={isSelected}
-                disabled={option.disabled}
-                onChange={() => onChange?.(option.value)}
-              />
-              <div data-slot-content className="min-h-7 truncate px-[11px] leading-7">
-                {option.label}
-              </div>
-            </label>
-          );
-        })}
-      </div>
-    </div>
+      <TabsList ref={listRef} variant="segmented" aria-label="segmented control" className="relative max-w-full">
+        {!!thumb && (
+          <span
+            aria-hidden="true"
+            data-slot="segmented-thumb"
+            className="pointer-events-none absolute start-0 top-[3px] bottom-[3px] rounded-md bg-background shadow-sm transition-[translate,width] duration-300 ease-in-out motion-reduce:transition-none"
+            style={{ translate: `${thumb.left}px 0`, width: thumb.width }}
+          />
+        )}
+        {normalizedOptions.map(option => (
+          <TabsTrigger
+            key={String(option.value)}
+            data-slot="segmented-item"
+            value={String(option.value)}
+            disabled={option.disabled}
+            // On the thumb, the chosen tab has no background and shadow of its own
+            className={cn('z-1', !!thumb && 'data-active:bg-transparent! data-active:shadow-none!')}
+          >
+            {option.label}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+    </Tabs>
   );
 }
 

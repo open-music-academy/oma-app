@@ -93,7 +93,7 @@ export default function SelectSample() {
           <SampleState label="Grouped options">
             <Select aria-label="Instrument" className="w-48" options={GROUPED} placeholder="Choose an instrument" />
           </SampleState>
-          <SampleState label="Select.Option children">
+          <SampleState label="Single, a value chosen (options as Select.Option)">
             <Select aria-label="Key" className="w-48" defaultValue="g">
               <Select.Option value="c">C major</Select.Option>
               <Select.Option value="g">G major</Select.Option>

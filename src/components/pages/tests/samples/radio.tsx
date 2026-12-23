@@ -65,7 +65,7 @@ export default function RadioSample() {
               ))}
             </Radio.Group>
           </SampleState>
-          <SampleState label="Group with options">
+          <SampleState label="Group, one option disabled">
             <Radio.Group options={OPTIONS} defaultValue="beginner" />
           </SampleState>
           <SampleState label="Disabled">

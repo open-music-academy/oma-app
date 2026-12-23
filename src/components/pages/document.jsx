@@ -1340,7 +1340,7 @@ function Document({ initialState }) {
           <div className="DocumentPage-document">
             {!!room && (
               <Breadcrumb
-                className="Breadcrumbs pb-[calc(3*var(--oma-content-padding))]! text-(length:--oma-font-size-sm)! [&_[data-slot=breadcrumb-link]:hover]:[background-color:unset]!"
+                className="Breadcrumbs pb-[calc(3*var(--oma-content-padding))]! text-(length:--oma-font-size-sm)!"
                 items={[
                   {
                     title: t('common:roomsBreadcrumbPart'),

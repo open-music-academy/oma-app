@@ -5,6 +5,7 @@ import React from 'react';
 import DebouncedInput from './debounced-input.jsx';
 import { HORIZONTAL_ALIGNMENT, VERTICAL_ALIGNMENT } from '../domain/constants.js';
 import { inputCountClassName } from './utility-classes.ts';
+import { useFormItem } from './form-item-context.ts';
 
 const { TextArea } = Input;
 
@@ -38,8 +39,12 @@ function NeverScrollingTextArea({
   verticalAlignment = VERTICAL_ALIGNMENT.top,
   ...textAreaProps
 }) {
-  // The own form marks an invalid control (Phase 5, step 10); antd's form context did before
-  const hasError = textAreaProps['aria-invalid'] === true || textAreaProps['aria-invalid'] === 'true';
+  // The own form marks an invalid control (Phase 5, step 10), and an item with status "error" tells the controls in it;
+  // antd's form context did both before. The inner text area has no border of its own here, so the box shows it
+  const formItem = useFormItem();
+  const ariaInvalid = textAreaProps['aria-invalid'];
+  const hasError =
+    ariaInvalid === true || ariaInvalid === 'true' || (ariaInvalid === undefined && formItem?.status === 'error');
   const componentClasses = classNames(
     'NeverScrollingTextArea relative grid grid-flow-row rounded-md border border-solid bg-white [transition:border-color_0.3s,box-shadow_0.3s]',
     {

@@ -16,9 +16,10 @@ const HEX_INPUT_CLASS_NAME =
   'h-8 w-28 min-w-0 rounded-md border border-input bg-background px-[11px] py-1 text-sm text-foreground uppercase transition-all outline-none not-disabled:hover:border-primary-hover focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary-outline';
 
 /*
- * A color field that opens OMA's swatch palette. With allowCustomColor (free color mode, only where any color is
- * allowed), the panel also offers a color area with a hue slider and a hexadecimal field below the swatches, and it
- * opens on click instead of on hover, so that dragging in the area cannot close it. The colors are "#rrggbb".
+ * A color field that opens OMA's swatch palette on click. With allowCustomColor (free color mode, only where any color
+ * is allowed), the panel also offers a color area with a hue slider and a hexadecimal field below the swatches. The
+ * panel opened on hover in the old app (antd's default); both modes now open on click, which also works on touch
+ * screens and cannot close the panel while the pointer drags in the area (Phase 5a fixes). The colors are "#rrggbb".
  */
 function ColorPicker({
   color = null,
@@ -66,12 +67,7 @@ function ColorPicker({
 
   return (
     <div className={pickerClasses}>
-      <Popover
-        content={picker}
-        placement={placement}
-        trigger={allowCustomColor ? 'click' : 'hover'}
-        contentClassName="max-w-none"
-      >
+      <Popover content={picker} placement={placement} trigger="click" contentClassName="max-w-none">
         <button
           type="button"
           aria-label={ariaLabel ?? undefined}

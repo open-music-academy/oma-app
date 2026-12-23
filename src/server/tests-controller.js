@@ -1,24 +1,17 @@
-import dayjs from 'dayjs';
-import { ObjectId } from 'mongodb';
-import Database from '../stores/database.js';
 import PageRenderer from './page-renderer.jsx';
 import permissions from '../domain/permissions.js';
 import { PAGE_NAME } from '../domain/page-name.js';
 import RoomService from '../services/room-service.js';
-import { getDayOfWeek } from '../utils/date-utils.js';
-import DocumentService from '../services/document-service.js';
 import needsPermission from '../domain/needs-permission-middleware.js';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
 
 class TestsController {
-  static dependencies = [PageRenderer, DocumentService, RoomService, ClientDataMappingService, Database];
+  static dependencies = [PageRenderer, RoomService, ClientDataMappingService];
 
-  constructor(pageRenderer, documentService, roomService, clientDataMappingService, database) {
+  constructor(pageRenderer, roomService, clientDataMappingService) {
     this.pageRenderer = pageRenderer;
-    this.documentService = documentService;
     this.roomService = roomService;
     this.clientDataMappingService = clientDataMappingService;
-    this.database = database;
   }
 
   async handleGetTestsPage(req, res) {
@@ -47,68 +40,10 @@ class TestsController {
     return this.pageRenderer.sendPage(req, res, PAGE_NAME.tests, initialState);
   }
 
-  async handlePostCreateDocumentRequests(req, res) {
-    const year = Number.parseInt(req.params.year, 10);
-    await this.createTestDocumentRequests(year);
-    return res.send({});
-  }
-
-  // biome-ignore-start lint/correctness/noUnreachable lint/suspicious/noConsole: carried over from an eslint-disable comment
-  async createTestDocumentRequests(year) {
-    const getRandomInt = (min, max) => Math.floor(Math.random() * (max - min + 1) + min);
-
-    const ENTRIES_PER_DAY = 10000;
-    const TEN_HOURS_IN_MS = 10 * 60 * 60 * 1000;
-
-    const documents = await this.database.documents
-      .find({ roomContext: null }, { projection: { _id: 1, revision: 1 } })
-      .toArray();
-
-    let dayCounter = 1;
-    let eightOClock = dayjs(new Date(year, 0, 1, 8));
-    while (eightOClock.year() === year) {
-      console.log(`[DAY ${dayCounter}]: ${eightOClock.format('MM/DD/YYYY')}`);
-
-      const recordsToInsert = [];
-
-      for (let i = 0; i < ENTRIES_PER_DAY; i += 1) {
-        const offset = getRandomInt(0, TEN_HOURS_IN_MS);
-        const document = documents[getRandomInt(0, documents.length - 1)];
-        const registeredOn = eightOClock.add(offset, 'milliseconds').toDate();
-        const registeredOnDayOfWeek = getDayOfWeek(registeredOn);
-        recordsToInsert.push({
-          _id: new ObjectId(),
-          documentId: document._id,
-          documentRevisionId: document.revision,
-          isWriteRequest: getRandomInt(0, 5) === 5,
-          isLoggedInRequest: getRandomInt(0, 3) !== 3,
-          registeredOn,
-          registeredOnDayOfWeek
-        });
-      }
-
-      await this.database.documentRequests.insertMany(recordsToInsert);
-
-      eightOClock = eightOClock.add(1, 'day');
-      dayCounter += 1;
-    }
-  }
-  // biome-ignore-end lint/correctness/noUnreachable lint/suspicious/noConsole: carried over from an eslint-disable comment
-
-  // Development only (D-072): the page and its API are not served in production
+  // Development only (D-072): the page is not served in production
   registerPages(router) {
     if (process.env.NODE_ENV === 'development') {
       router.get('/tests', needsPermission(permissions.MANAGE_SETUP), (req, res) => this.handleGetTestsPage(req, res));
-    }
-  }
-
-  registerApi(router) {
-    if (process.env.NODE_ENV === 'development') {
-      router.post(
-        '/api/v1/tests/create-document-requests/:year',
-        needsPermission(permissions.MANAGE_SETUP),
-        (req, res) => this.handlePostCreateDocumentRequests(req, res)
-      );
     }
   }
 }

@@ -256,20 +256,28 @@ export type TextAreaProps = ComponentProps<'textarea'> & {
 function resizeTextArea(textarea: HTMLTextAreaElement, autoSize: AutoSize) {
   const { minRows = 1, maxRows = Number.POSITIVE_INFINITY } = typeof autoSize === 'object' ? autoSize : {};
   const computed = window.getComputedStyle(textarea);
-  const lineHeight = Number.parseFloat(computed.lineHeight) || Number.parseFloat(computed.fontSize) * 1.5715;
-  const extra =
-    Number.parseFloat(computed.paddingTop)
-    + Number.parseFloat(computed.paddingBottom)
-    + Number.parseFloat(computed.borderTopWidth)
-    + Number.parseFloat(computed.borderBottomWidth);
+  const padding = Number.parseFloat(computed.paddingTop) + Number.parseFloat(computed.paddingBottom);
+  const extra = padding + Number.parseFloat(computed.borderTopWidth) + Number.parseFloat(computed.borderBottomWidth);
+  // A row as antd measured it: the scroll height of one row (with the padding, in whole pixels) without the padding,
+  // 24.4 instead of 24.36 px, so that a field at its minimum is as high as in the old app (54.4 px for two rows)
+  const lineHeight =
+    Math.round((Number.parseFloat(computed.lineHeight) || Number.parseFloat(computed.fontSize) * 1.5715) + padding)
+    - padding;
 
-  // At height 0 the scroll height is the content's (with padding); at 'auto' it would be at least the default two rows
+  // At height 0 the scroll height is the content's (with padding); at 'auto' it would be at least the default two rows.
+  // The box's transition would animate the height instead of setting it, so that the scroll height read at "0" would
+  // still be the old height and the field would never shrink: it is switched off while the height is set
+  const { transition } = textarea.style;
+  textarea.style.transition = 'none';
   textarea.style.height = '0px';
   const contentHeight =
     textarea.scrollHeight + Number.parseFloat(computed.borderTopWidth) + Number.parseFloat(computed.borderBottomWidth);
   const height = Math.min(Math.max(contentHeight, minRows * lineHeight + extra), maxRows * lineHeight + extra);
   textarea.style.height = `${height}px`;
   textarea.style.overflowY = contentHeight > height ? 'auto' : 'hidden';
+  // Reading the height applies it without a transition before the transition comes back
+  textarea.getBoundingClientRect();
+  textarea.style.transition = transition;
 }
 
 function TextArea({

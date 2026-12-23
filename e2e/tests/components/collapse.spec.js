@@ -22,4 +22,38 @@ test.describe('Collapse', () => {
     await expect(header).toHaveAttribute('aria-expanded', 'false');
     await expect(content.getByRole('textbox').first()).toBeHidden();
   });
+
+  test('a closing panel does not show its content again at the end', async ({ page }) => {
+    await page.goto(adminUrl('settings'));
+    const header = page.getByRole('button', { name: /Global: Announcement/ });
+    await header.click();
+    const content = await panelContent(header);
+    await expect(content.getByRole('textbox').first()).toBeVisible();
+    await expect.poll(() => content.evaluate(element => element.getAnimations().length)).toBe(0);
+
+    // Every frame until the panel is hidden: once its animation is over, it must not be open for a frame (Phase 5a
+    // fixes; the hidden attribute came one render later)
+    const openFramesAfterAnimation = await content.evaluate(
+      element =>
+        new Promise(resolve => {
+          const frames = [];
+          let wasAnimated = false;
+          const check = () => {
+            const isAnimated = element.getAnimations().length > 0;
+            wasAnimated ||= isAnimated;
+            if (wasAnimated && !isAnimated && !element.hidden && element.offsetHeight > 0) {
+              frames.push(element.offsetHeight);
+            }
+            if (element.hidden || frames.length > 10) {
+              resolve(frames);
+            } else {
+              requestAnimationFrame(check);
+            }
+          };
+          document.querySelector(`[aria-controls="${element.id}"]`).click();
+          requestAnimationFrame(check);
+        })
+    );
+    expect(openFramesAfterAnimation).toEqual([]);
+  });
 });

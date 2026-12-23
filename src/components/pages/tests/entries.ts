@@ -45,16 +45,13 @@ import DrawerSample from './samples/drawer.tsx';
 import ConfirmSample from './samples/confirm.tsx';
 import UrlInputWidget from './widgets/url-input.tsx';
 import ImageEditorWidget from './widgets/image-editor.tsx';
-import MediaLibraryWidget from './widgets/media-library.tsx';
 import MediaTimelineWidget from './widgets/media-timeline.tsx';
 import MarkdownInputWidget from './widgets/markdown-input.tsx';
 import DebouncedInputWidget from './widgets/debounced-input.tsx';
 import DocumentRatingWidget from './widgets/document-rating.tsx';
-import DocumentRequestsWidget from './widgets/document-requests.tsx';
 import ResourceSelectorWidget from './widgets/resource-selector.tsx';
 import DaysOfWeekSelectWidget from './widgets/days-of-week-select.tsx';
 import MusicXmlDocumentWidget from './widgets/music-xml-document.tsx';
-import WikimediaApiClientWidget from './widgets/wikimedia-api-client.tsx';
 import AudioWaveformCanvasWidget from './widgets/audio-waveform-canvas.tsx';
 import NeverScrollingTextAreaWidget from './widgets/never-scrolling-text-area.tsx';
 import MediaLibraryMetadataFormWidget from './widgets/media-library-metadata-form.tsx';
@@ -62,7 +59,8 @@ import MediaLibraryMetadataFormWidget from './widgets/media-library-metadata-for
 /*
  * The tabs of the tests page, in groups. The key is the tab's `?tab=` value in the URL. Samples (`samples/`) show
  * one of the application's components in its states and a playground; widgets (`widgets/`) try out larger parts of
- * the application; the tools fill the local database or query external services.
+ * the application. Only UI components: tools that filled the local database or queried external services were removed
+ * (Phase 5a fixes, D-077).
  */
 export type TestsEntry = { key: string; title: string; Component: ComponentType };
 
@@ -162,14 +160,6 @@ export const TESTS_GROUPS: TestsGroup[] = [
       { key: 'NeverScrollingTextArea', title: 'NeverScrollingTextArea', Component: NeverScrollingTextAreaWidget },
       { key: 'ResourceSelector', title: 'ResourceSelector', Component: ResourceSelectorWidget },
       { key: 'UrlInput', title: 'UrlInput', Component: UrlInputWidget }
-    ]
-  },
-  {
-    title: 'Tools',
-    entries: [
-      { key: 'DocumentRequests', title: 'Document requests', Component: DocumentRequestsWidget },
-      { key: 'MediaLibrary', title: 'Media library upload', Component: MediaLibraryWidget },
-      { key: 'WikimediaApiClient', title: 'Wikimedia search', Component: WikimediaApiClientWidget }
     ]
   },
   { title: 'shadcn/ui', entries: SHADCN_UI_ENTRIES }
