@@ -81,6 +81,7 @@ export type SelectProps = {
   id?: string;
   ref?: Ref<HTMLElement>;
   'aria-label'?: string;
+  'aria-labelledby'?: string;
   'aria-invalid'?: boolean | 'true' | 'false';
   'aria-describedby'?: string;
   'aria-required'?: boolean | 'true' | 'false';
