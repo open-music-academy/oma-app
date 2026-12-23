@@ -14,8 +14,8 @@ describe('tests-controller', () => {
   beforeEach(() => {
     pageRenderer = { sendPage: sandbox.stub() };
     roomService = { getRoomsOwnedByUser: sandbox.stub().resolves([]) };
-    router = { get: sandbox.stub(), post: sandbox.stub() };
-    sut = new TestsController(pageRenderer, {}, roomService, {}, {});
+    router = { get: sandbox.stub() };
+    sut = new TestsController(pageRenderer, roomService, {});
   });
 
   afterEach(() => {
@@ -46,15 +46,6 @@ describe('tests-controller', () => {
         { room: null, roomMediaContext: null }
       ]);
     });
-
-    it('serves the API behind a permission check', () => {
-      sut.registerApi(router);
-
-      expect(router.post.callCount).toBe(1);
-      const [path, permissionMiddleware] = router.post.firstCall.args;
-      expect(path).toBe('/api/v1/tests/create-document-requests/:year');
-      expect(permissionMiddleware).toBeTypeOf('function');
-    });
   });
 
   describe('in production', () => {
@@ -65,11 +56,6 @@ describe('tests-controller', () => {
     it('does not serve the tests page', () => {
       sut.registerPages(router);
       expect(router.get.callCount).toBe(0);
-    });
-
-    it('does not serve the API', () => {
-      sut.registerApi(router);
-      expect(router.post.callCount).toBe(0);
     });
   });
 });

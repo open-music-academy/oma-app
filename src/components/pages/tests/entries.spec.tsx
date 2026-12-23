@@ -12,9 +12,9 @@ import { TooltipProvider } from '../../ui/tooltip.tsx';
 import { TESTS_GROUPS } from './entries.ts';
 
 // The tests page is never part of the e2e suite (it is served in development only), so this renders each tab once,
-// with the real translations, to notice a sample that no longer renders. Widgets and tools need the application's
-// services and are left out.
-const GROUPS_WITHOUT_SERVICES = TESTS_GROUPS.filter(group => !['Widgets', 'Tools'].includes(group.title));
+// with the real translations, to notice a sample that no longer renders. The widgets need the application's services
+// and are left out.
+const GROUPS_WITHOUT_SERVICES = TESTS_GROUPS.filter(group => group.title !== 'Widgets');
 
 // The JavaScript provider's inferred props allow no children
 const TestLocaleProvider = LocaleProvider as React.ComponentType<{ value: string; children: React.ReactNode }>;

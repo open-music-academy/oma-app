@@ -79,12 +79,9 @@ test.describe('Development pages', () => {
     isErrorPage: (await response.text()).includes('__pageName__="error"')
   });
 
-  test('the tests page and its API are not served', async ({ page }) => {
+  test('the tests page is not served', async ({ page }) => {
     const unknownPage = await answer(await page.request.get('/e2e-unknown-page'));
     expect(unknownPage.isErrorPage).toBe(true);
     expect(await answer(await page.request.get('/tests'))).toEqual(unknownPage);
-
-    const unknownApi = await answer(await page.request.post('/api/v1/e2e-unknown-api'));
-    expect(await answer(await page.request.post('/api/v1/tests/create-document-requests/2023'))).toEqual(unknownApi);
   });
 });
