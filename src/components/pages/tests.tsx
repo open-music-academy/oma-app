@@ -62,7 +62,8 @@ function Tests({ initialState }: TestsProps) {
               onValueChange={handleActiveKeyChange}
               className="flex-row items-start gap-8 phone:flex-col"
             >
-              <nav className="sticky top-4 flex max-h-[calc(100vh-2rem)] w-56 shrink-0 flex-col gap-2 phone:static phone:max-h-80 phone:w-full">
+              {/* Below the application's header, which is fixed at the top once the page scrolls */}
+              <nav className="sticky top-28 flex max-h-[calc(100vh-8rem)] w-56 shrink-0 flex-col gap-2 phone:static phone:max-h-80 phone:w-full">
                 <Input
                   allowClear
                   placeholder="Filter"
