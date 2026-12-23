@@ -128,7 +128,7 @@ export default function RoomDocumentInputs({ roomId }) {
           </Tooltip>
           <Tooltip title={t('common:totalCommentsNumberTooltip')}>
             <div className="grid grid-flow-col items-center gap-[5px]">
-              <IconMessageDots aria-label="comment" shape="square" size="large" />
+              <IconMessageDots aria-label="comment" />
               <div className="m-comments-count cursor-help">{commentsCount}</div>
             </div>
           </Tooltip>
