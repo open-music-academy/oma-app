@@ -18,13 +18,12 @@ import UserApiClient from '../../api-clients/user-api-client.js';
 import RoomApiClient from '../../api-clients/room-api-client.js';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import { confirmAllOwnedRoomsDelete } from '../confirmation-dialogs.jsx';
-import React, { Fragment, useCallback, useEffect, useState } from 'react';
+import React, { Fragment, useCallback, useEffect, useId, useState } from 'react';
 import StoragePlanApiClient from '../../api-clients/storage-plan-api-client.js';
 import UserAccountLockedStateEditor from './user-account-locked-state-editor.jsx';
 import { DataTable } from '../data-table.tsx';
 import { Tabs } from '../tabs.tsx';
 import { Tag } from '../tag.tsx';
-import { Segmented } from '../segmented.tsx';
 import { Modal } from '../modal.tsx';
 import { Select } from '../select.tsx';
 import { Radio } from '../radio.tsx';
@@ -64,6 +63,8 @@ const getRoleOptions = t => {
     value: role
   }));
 };
+
+const getBatchRoleOptions = t => Object.values(ROLE).map(role => ({ label: t(`common:role_${role}`), value: role }));
 
 const DEFAULT_BATCH_ROLE = ROLE.user;
 const DEFAULT_BATCH_ACTION_TYPE = BATCH_ACTION_TYPE.assignRole;
@@ -157,6 +158,7 @@ function UserAccountsTab() {
   const [closedAccountsTableItems, setClosedAccountsTableItems] = useState([]);
   const [activeAccountsTableItems, setActiveAccountsTableItems] = useState([]);
   const [currentBatchRole, setCurrentBatchRole] = useState(DEFAULT_BATCH_ROLE);
+  const batchRoleHeaderId = useId();
   const [externalAccountsTableItems, setExternalAccountsTableItems] = useState([]);
   const [unconfirmedAccountsTableItems, setPendingAccountsTableItems] = useState([]);
   const [isBatchProcessingModalOpen, setIsBatchProcessingModalOpen] = useState(false);
@@ -856,11 +858,17 @@ function UserAccountsTab() {
           </RadioGroup>
           {currentBatchActionType === BATCH_ACTION_TYPE.assignRole && (
             <Fragment>
-              <div className="mt-5">
+              <div id={batchRoleHeaderId} className="mt-5">
                 {t('batchProcessingModalRoleSelectHeader', { selectedItemCount: selectedAccountKeys.length })}
               </div>
-              <div className="UserAccountsTab-batchProcessingModalSelect UserAccountsTab-batchProcessingModalSelect--roles mt-2.5 [&_[data-slot=segmented-thumb]]:bg-primary! [&_[data-slot=segmented-item][data-state=active]]:text-white! [&_[data-slot=segmented-item][data-state=active]]:[transition:color_300ms_ease]!">
-                <Segmented options={getRoleOptions(t)} value={currentBatchRole} onChange={setCurrentBatchRole} />
+              <div className="UserAccountsTab-batchProcessingModalSelect UserAccountsTab-batchProcessingModalSelect--roles mt-2.5">
+                <Select
+                  aria-labelledby={batchRoleHeaderId}
+                  className="w-full"
+                  options={getBatchRoleOptions(t)}
+                  value={currentBatchRole}
+                  onChange={setCurrentBatchRole}
+                />
               </div>
             </Fragment>
           )}

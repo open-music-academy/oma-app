@@ -192,14 +192,11 @@ test.describe('User administration', () => {
     await page.getByText('Execute action for all').click();
     const dialog = page.getByRole('dialog', { name: 'Execute action for multiple user accounts' });
 
-    // The roles are a segmented control (Segmented, shadcn/ui's tab strip since the Phase 5a fixes): a click chooses
-    // one, and the arrow keys move the choice
-    const roles = dialog.getByRole('tablist', { name: 'segmented control' });
-    await expect(roles.getByRole('tab', { name: 'User', exact: true })).toHaveAttribute('aria-selected', 'true');
-    await roles.getByRole('tab', { name: 'Maintainer', exact: true }).click();
-    await expect(roles.getByRole('tab', { name: 'Maintainer', exact: true })).toHaveAttribute('aria-selected', 'true');
-    await page.keyboard.press('ArrowLeft');
-    await expect(roles.getByRole('tab', { name: 'Editor', exact: true })).toHaveAttribute('aria-selected', 'true');
+    // The roles are a select, named by the text above it
+    const roles = dialog.getByRole('combobox', { name: 'Select the role you want to assign.' });
+    await expect(dialog.getByText('User', { exact: true })).toBeVisible();
+    await chooseOption(page, roles, /^Editor$/);
+    await expect(dialog.getByText('Editor', { exact: true })).toBeVisible();
 
     await dialog.getByRole('button', { name: 'Execute action for all' }).click();
     await expect.poll(async () => (await findUserRecord(user._id)).role).toBe('editor');
