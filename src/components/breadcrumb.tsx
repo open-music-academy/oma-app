@@ -4,8 +4,10 @@ import type { ReactNode } from 'react';
 
 /*
  * A breadcrumb trail with the props of antd's Breadcrumb that the application uses (Phase 5, step 11): items with a
- * title and an optional link, separated by "/", the last one in the text color, as in antd. The links are marked with
- * data-slot="breadcrumb-link" for the application's styles.
+ * title and an optional link, separated by "/", the last one in the text color, as in antd. The links look like the
+ * other links on a page (underlined, without the underline on hover), not like antd's with a background on hover,
+ * which the application's pages removed anyway (Phase 5a fixes); they keep antd's height of 24 px. The links are
+ * marked with data-slot="breadcrumb-link" for the application's styles.
  */
 
 export type BreadcrumbItem = { title?: ReactNode; href?: string };
@@ -27,7 +29,7 @@ function Breadcrumb({ items = NO_ITEMS, className }: BreadcrumbProps) {
                   <a
                     data-slot="breadcrumb-link"
                     href={item.href}
-                    className="-mx-1 inline-block h-6 rounded-md px-1 text-inherit underline transition-colors hover:no-underline active:no-underline hover:bg-black/6 hover:text-foreground"
+                    className="inline-block h-6 text-inherit underline hover:no-underline active:no-underline"
                   >
                     {item.title}
                   </a>
