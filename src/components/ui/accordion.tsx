@@ -6,7 +6,8 @@ import { Accordion as AccordionPrimitive } from 'radix-ui';
 import { IconChevronRight } from '@tabler/icons-react';
 
 // Adapted to antd's Collapse (D-060): a bordered box on a light background, items 12 × 16 px padded with the arrow on
-// the left, the open content on white
+// the left, the open content on white. The content's inner box keeps its own height (Phase 5a fixes): shadcn/ui pinned
+// it to Radix' measured height, which came out too small and cut off the bottom; the animation runs on the outer box
 
 function Accordion({ className, ...props }: React.ComponentProps<typeof AccordionPrimitive.Root>) {
   return (
@@ -58,7 +59,7 @@ function AccordionContent({ className, children, ...props }: React.ComponentProp
     >
       <div
         className={cn(
-          'h-(--radix-accordion-content-height) p-4 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4',
+          'p-4 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4',
           className
         )}
       >
