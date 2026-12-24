@@ -39,6 +39,11 @@ export default function FloatButtonSample() {
               <FloatButton icon={<IconTextCaption />} tooltip="Unsaved inputs" badge={{ dot: true }} />
             </FloatButton.Group>
           </SampleState>
+          <SampleState label="Blinking three times (pending input)">
+            <FloatButton.Group style={IN_PLACE}>
+              <FloatButton icon={<IconTextCaption />} tooltip="Unsaved inputs" badge={{ dot: true }} blink />
+            </FloatButton.Group>
+          </SampleState>
           <SampleState label="Disabled">
             <FloatButton.Group style={IN_PLACE}>
               <FloatButton icon={<IconHeart />} tooltip="Log in to add favorites" disabled />
@@ -53,10 +58,11 @@ export default function FloatButtonSample() {
             count: number(3, { min: 1, max: 4 }),
             tooltip: boolean(true),
             badge: boolean(),
-            disabled: boolean()
+            disabled: boolean(),
+            blink: boolean()
           }}
         >
-          {({ count, tooltip, badge, disabled }) => (
+          {({ count, tooltip, badge, disabled, blink }) => (
             <FloatButton.Group style={IN_PLACE}>
               {BUTTONS.slice(0, count).map((button, index) => {
                 const isLast = index === count - 1;
@@ -67,6 +73,7 @@ export default function FloatButtonSample() {
                     tooltip={tooltip ? button.tooltip : undefined}
                     badge={badge && isLast ? { dot: true } : undefined}
                     disabled={disabled && isLast}
+                    blink={blink && isLast}
                   />
                 );
               })}

@@ -1,23 +1,22 @@
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import Markdown from '../markdown.tsx';
 import routes from '../../utils/routes.js';
 import Logger from '../../common/logger.js';
 import { useUser } from '../user-context.jsx';
-import FocusHeader from '../focus-header.jsx';
+import JsFocusHeader from '../focus-header.jsx';
 import RatingDialog from '../rating-dialog.jsx';
-import PageTemplate from '../page-template.jsx';
+import JsPageTemplate from '../page-template.jsx';
 import uniqueId from '../../utils/unique-id.js';
 import { ALERT_TYPE } from '../custom-alert.tsx';
-import CreditsFooter from '../credits-footer.jsx';
+import JsCreditsFooter from '../credits-footer.jsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import { useRequest } from '../request-context.js';
 import DocumentRating from '../document-rating.tsx';
-import FavoriteToggle from '../favorite-toggle.jsx';
+import JsFavoriteToggle from '../favorite-toggle.jsx';
 import EditIcon from '../icons/general/edit-icon.jsx';
 import SaveIcon from '../icons/general/save-icon.jsx';
 import { useService } from '../container-context.js';
-import SectionsDisplay from '../sections-display.jsx';
+import JsSectionsDisplay from '../sections-display.jsx';
 import { useBeforeunload } from 'react-beforeunload';
 import { Trans, useTranslation } from 'react-i18next';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
@@ -28,10 +27,10 @@ import PluginRegistry from '../../plugins/plugin-registry.js';
 import DocumentInputsPanel from '../document-inputs-panel.tsx';
 import DuplicateIcon from '../icons/general/duplicate-icon.jsx';
 import DocumentCommentsPanel from '../document-comments-panel.jsx';
-import DocumentMetadataModal from '../document-metadata-modal.jsx';
+import JsDocumentMetadataModal from '../document-metadata-modal.jsx';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import DocumentVersionHistory from '../document-version-history.tsx';
-import { RoomMediaContextProvider } from '../room-media-context.jsx';
+import { RoomMediaContextProvider as JsRoomMediaContextProvider } from '../room-media-context.jsx';
 import NeverScrollingTextArea from '../never-scrolling-text-area.tsx';
 import DocumentCategoryDisplay from '../document-category-display.jsx';
 import { handleApiError, handleError } from '../../ui/error-helper.js';
@@ -66,6 +65,8 @@ import DocumentCommentApiClient from '../../api-clients/document-comment-api-cli
 import { ensurePluginComponentAreLoadedForSections } from '../../utils/plugin-utils.js';
 import { createDocumentInputUploadedFileName } from '../../utils/document-input-utils.js';
 import React, { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { ChangeEvent, ComponentType, CSSProperties, ReactNode, RefObject } from 'react';
+import type { TFunction } from 'i18next';
 import { supportsClipboardPaste, tryBringElementIntoView } from '../../ui/browser-helper.js';
 import { maxDocumentRevisionCreatedBecauseLength } from '../../domain/validation-constants.js';
 import { DOC_VIEW_QUERY_PARAM, FAVORITE_TYPE, STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../domain/constants.js';
@@ -82,14 +83,6 @@ import {
   createNewSectionFromClipboardText,
   redactSectionContent
 } from '../../services/section-helper.js';
-import {
-  documentCategoryShape,
-  documentRatingShape,
-  documentShape,
-  roomMediaContextShape,
-  roomShape,
-  sectionShape
-} from '../../ui/default-prop-types.js';
 import {
   confirmDiscardUnsavedChanges,
   confirmDocumentRevisionRestoration,
@@ -109,6 +102,136 @@ import { modalBodyClassName, modalClassName } from '../utility-classes.ts';
 
 const logger = new Logger(import.meta.url);
 
+type UserRef = { _id: string; displayName: string };
+
+type Section = { key: string; revision?: string; type: string; content: unknown };
+
+type DocumentData = {
+  _id: string;
+  revision: string;
+  title: string;
+  slug: string;
+  shortDescription: string;
+  language: string;
+  tags: string[];
+  sections: Section[];
+  publicContext?: {
+    archived?: boolean;
+    archiveRedirectionDocumentId?: string | null;
+    verified?: boolean;
+    review?: string;
+  } | null;
+  roomContext?: { inputSubmittingDisabled?: boolean } | null;
+};
+
+type DocumentRevision = DocumentData & { documentId: string; order: number; createdOn: string; createdBy: UserRef };
+
+type DocumentInput = { _id: string; documentRevisionId: string; createdOn: string; createdBy: UserRef };
+
+type DocumentCategory = { _id: string; name: string };
+
+type DocumentRatingData = { averageRatingValue: number | null; ratingsCount: number };
+
+type Room = { _id: string; slug: string; name: string; ownedBy: string };
+
+type PageUser = { _id: string; displayName: string } | null;
+
+type PendingFile = { key: string; name: string; size: number; type: string; url: string };
+
+type PendingSectionInput = { data: unknown; files: PendingFile[]; comments: unknown[] };
+
+type PendingDocumentInput = {
+  sections: Record<string, PendingSectionInput>;
+  pendingFileMap: Record<string, File>;
+  pendingFilesSize: number;
+};
+
+type FileOperations = { removeFiles?: string[]; addFiles?: [string, File][] };
+
+type FixedPosition = { top: number; right: number | 'unset'; left: number | 'unset' };
+
+type PageAlert = { message: ReactNode; type?: string };
+
+type DocumentMetadataModalState = {
+  isOpen: boolean;
+  mode: string;
+  allowDraftInRoomContext?: boolean;
+  documentToClone?: DocumentData;
+  initialDocumentMetadata: Record<string, unknown>;
+};
+
+type InitialState = {
+  doc: DocumentData;
+  documentCategories: DocumentCategory[];
+  documentRating: DocumentRatingData | null;
+  templateSections?: Section[];
+  room: Room | null;
+  roomMediaContext?: unknown;
+};
+
+// JavaScript modules whose inferred types are too narrow (their optional props and arguments)
+const PageTemplate = JsPageTemplate as unknown as ComponentType<{
+  alerts: PageAlert[];
+  focusHeader: ReactNode;
+  headerRef: RefObject<HTMLDivElement | null>;
+  contentRef: RefObject<HTMLDivElement | null>;
+  children: ReactNode;
+}>;
+const FocusHeader = JsFocusHeader as unknown as ComponentType<{
+  title: string;
+  onClose: () => boolean | void;
+  children?: ReactNode;
+}>;
+const FavoriteToggle = JsFavoriteToggle as unknown as ComponentType<{
+  type: string;
+  id: string;
+  useTooltip?: boolean;
+  disabled?: boolean;
+}>;
+const RoomMediaContextProvider = JsRoomMediaContextProvider as unknown as ComponentType<{
+  context: unknown;
+  children: ReactNode;
+}>;
+const SectionsDisplay = JsSectionsDisplay as unknown as ComponentType<{
+  documentInput: DocumentInput | PendingDocumentInput;
+  sections: Section[];
+  pendingSectionKeys: string[];
+  editedSectionKeys: string[];
+  canEdit: boolean;
+  canModifyInputs: boolean;
+  canHardDelete: boolean;
+  canCopyToClipboard: boolean;
+  onPendingSectionApply: (index: number) => void;
+  onPendingSectionDiscard: (index: number) => void;
+  onSectionContentChange: (index: number, newContent: unknown) => void;
+  onSectionInputChange: (sectionKey: string, newData: unknown, fileOperations?: FileOperations) => void;
+  onSectionCopyToClipboard: (index: number) => Promise<void>;
+  onSectionPasteFromClipboard: (index: number) => Promise<boolean>;
+  onSectionMove: (sourceIndex: number, destinationIndex: number) => void;
+  onSectionInsert: (pluginType: string, index: number) => void;
+  onSectionDuplicate: (index: number) => void;
+  onSectionDelete: (index: number) => void;
+  onSectionHardDelete: (index: number) => void;
+  onSectionEditEnter: (index: number) => void;
+  onSectionEditLeave: (index: number) => void;
+}>;
+const CreditsFooter = JsCreditsFooter as unknown as ComponentType<{
+  doc: DocumentData | null;
+  revision: DocumentRevision | null;
+}>;
+const DocumentMetadataModal = JsDocumentMetadataModal as unknown as ComponentType<
+  DocumentMetadataModalState & {
+    onSave: (updatedDocuments: DocumentData[]) => void;
+    onClose: () => void;
+  }
+>;
+const getDocUrl = routes.getDocUrl as unknown as (args: {
+  id: string;
+  slug?: string;
+  view?: string | null;
+  templateDocumentId?: string | null;
+}) => string;
+
 const VIEW = {
   display: 'display',
   edit: DOC_VIEW_QUERY_PARAM.edit,
@@ -119,9 +242,9 @@ const VIEW = {
 
 const DATA_ATTRIBUTE_DOCUMENT_CATEGORY_ID = 'data-document-category-id';
 
-const createPendingSectionInput = () => ({ data: null, files: [], comments: [] });
+const createPendingSectionInput = (): PendingSectionInput => ({ data: null, files: [], comments: [] });
 
-const createPendingDocumentInput = sections => {
+const createPendingDocumentInput = (sections: Section[]): PendingDocumentInput => {
   return {
     sections: Object.fromEntries(sections.map(section => [section.key, createPendingSectionInput()])),
     pendingFileMap: {},
@@ -137,14 +260,22 @@ function createPageAlerts({
   handleApplyAllPendingSections,
   handleUnarchiveClick,
   t
+}: {
+  doc: DocumentData;
+  docRevision?: DocumentRevision | null;
+  view: string;
+  hasPendingTemplateSectionKeys: boolean;
+  handleApplyAllPendingSections: () => void;
+  handleUnarchiveClick?: () => void;
+  t: TFunction;
 }) {
-  const alerts = [];
+  const alerts: PageAlert[] = [];
   const review = docRevision ? docRevision.publicContext?.review : doc.publicContext?.review;
 
   if (view === VIEW.edit && hasPendingTemplateSectionKeys) {
     alerts.push({
       message: (
-        <div className="DocumentPage-alertWithButton flex flex-wrap items-center justify-between">
+        <div className="-mt-2.5 -ml-2.5 flex flex-wrap items-center justify-between *:mt-2.5 *:ml-2.5">
           <Markdown>{t('proposedSectionsAlertMarkdown')}</Markdown>
           <Button variant="outline" onClick={handleApplyAllPendingSections}>
             {t('applyAll')}
@@ -156,7 +287,7 @@ function createPageAlerts({
 
   if ((view === VIEW.display || view === VIEW.comments) && doc.publicContext?.archived) {
     const documentUrl = doc.publicContext.archiveRedirectionDocumentId
-      ? routes.getDocUrl({ id: doc.publicContext.archiveRedirectionDocumentId })
+      ? getDocUrl({ id: doc.publicContext.archiveRedirectionDocumentId })
       : null;
 
     const redirectMarkdown = doc.publicContext.archiveRedirectionDocumentId ? (
@@ -165,7 +296,7 @@ function createPageAlerts({
 
     alerts.push({
       message: (
-        <div className="DocumentPage-alertWithButton flex flex-wrap items-center justify-between">
+        <div className="-mt-2.5 -ml-2.5 flex flex-wrap items-center justify-between *:mt-2.5 *:ml-2.5">
           <div>
             {t('archiveAlert')}
             {redirectMarkdown}{' '}
@@ -186,11 +317,19 @@ function createPageAlerts({
   return alerts;
 }
 
-function isRoomDocumentViewedByRoomOwner({ room, user }) {
+function isRoomDocumentViewedByRoomOwner({ room, user }: { room: Room | null; user: PageUser }) {
   return !!room && room.ownedBy === user?._id;
 }
 
-function getDocumentMetadataModalStateForUpdateMode({ doc, room, user }) {
+function getDocumentMetadataModalStateForUpdateMode({
+  doc,
+  room,
+  user
+}: {
+  doc: DocumentData;
+  room: Room | null;
+  user: PageUser;
+}): DocumentMetadataModalState {
   return {
     isOpen: false,
     mode: DOCUMENT_METADATA_MODAL_MODE.update,
@@ -199,7 +338,7 @@ function getDocumentMetadataModalStateForUpdateMode({ doc, room, user }) {
   };
 }
 
-const determineInitialViewState = request => {
+const determineInitialViewState = (request: { query: Record<string, string | undefined> }) => {
   const requestView = Object.values(VIEW).find(v => v === request.query.view);
   if (!requestView) {
     return { preSetView: null, view: VIEW.display };
@@ -211,11 +350,19 @@ const determineInitialViewState = request => {
 class DocumentPreloader {
   static dependencies = [PluginRegistry];
 
-  constructor(pluginRegistry) {
+  pluginRegistry: PluginRegistry;
+
+  constructor(pluginRegistry: PluginRegistry) {
     this.pluginRegistry = pluginRegistry;
   }
 
-  preload({ initialState, request }) {
+  preload({
+    initialState,
+    request
+  }: {
+    initialState: InitialState & { templateSections: Section[] };
+    request: { query: Record<string, string | undefined> };
+  }) {
     const startsInEditMode = determineInitialViewState(request).view === VIEW.edit;
     return ensurePluginComponentAreLoadedForSections({
       sections: [...initialState.doc.sections, ...initialState.templateSections],
@@ -225,13 +372,13 @@ class DocumentPreloader {
   }
 }
 
-function Document({ initialState }) {
-  const user = useUser();
-  const pageRef = useRef(null);
+function Document({ initialState }: { initialState: InitialState }) {
+  const user = useUser() as PageUser;
+  const pageRef = useRef<HTMLDivElement>(null);
   const request = useRequest();
-  const headerRef = useRef(null);
+  const headerRef = useRef<HTMLDivElement>(null);
   const isMounted = useIsMounted();
-  const commentsSectionRef = useRef(null);
+  const commentsSectionRef = useRef<HTMLElement>(null);
   const { t } = useTranslation('document');
   const pluginRegistry = useService(PluginRegistry);
   const documentApiClient = useSessionAwareApiClient(DocumentApiClient);
@@ -258,40 +405,40 @@ function Document({ initialState }) {
   const [isDirty, setIsDirty] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [doc, setDoc] = useState(initialState.doc);
-  const [lastViewInfo, setLastViewInfo] = useState(null);
-  const [documentInputs, setDocumentInputs] = useState([]);
-  const [documentComments, setDocumentComments] = useState([]);
-  const [editedSectionKeys, setEditedSectionKeys] = useState([]);
+  const [lastViewInfo, setLastViewInfo] = useState<{ view: string; sectionKeyToScrollTo: string | null } | null>(null);
+  const [documentInputs, setDocumentInputs] = useState<DocumentInput[]>([]);
+  const [documentComments, setDocumentComments] = useState<unknown[]>([]);
+  const [editedSectionKeys, setEditedSectionKeys] = useState<string[]>([]);
   const [isRatingDialogOpen, setIsRatingDialogOpen] = useState(false);
   const [isSidePanelMinimized, setIsSidePanelMinimized] = useState(false);
-  const [sidePanelPositionInPx, setSidePanelPositionInPx] = useState(null);
-  const [selectedDocumentInput, setSelectedDocumentInput] = useState(null);
+  const [sidePanelPositionInPx, setSidePanelPositionInPx] = useState<{ top: number; height: number } | null>(null);
+  const [selectedDocumentInput, setSelectedDocumentInput] = useState<DocumentInput | null>(null);
   const [revisionCreatedBecause, setRevisionCreatedBecause] = useState('');
   const [view, setView] = useState(determineInitialViewState(request).view);
   const [hasPendingInputChanges, setHasPendingInputChanges] = useState(false);
-  const [currentDocumentRevisions, setCurrentDocumentRevisions] = useState([]);
-  const [inputsPanelPositionInPx, setInputsPanelPositionInPx] = useState(null);
+  const [currentDocumentRevisions, setCurrentDocumentRevisions] = useState<DocumentRevision[]>([]);
+  const [inputsPanelPositionInPx, setInputsPanelPositionInPx] = useState<FixedPosition | null>(null);
   const [isExtendedSaveModelOpen, setIsExtendedSaveModalOpen] = useState(false);
   const [isCurrentInputSubmitted, setIsCurrentInputSubmitted] = useState(false);
-  const [actionsPanelPositionInPx, setActionsPanelPositionInPx] = useState(null);
-  const [verifiedBadgePositionInPx, setVerifiedBadgePositionInPx] = useState(null);
+  const [actionsPanelPositionInPx, setActionsPanelPositionInPx] = useState<FixedPosition | null>(null);
+  const [verifiedBadgePositionInPx, setVerifiedBadgePositionInPx] = useState<FixedPosition | null>(null);
   const [documentRating, setDocumentRating] = useState(initialState.documentRating);
   const [initialDocumentInputsFetched, setInitialDocumentInputsFetched] = useState(false);
-  const [inputsSelectedDocumentRevision, setInputsSelectedDocumentRevision] = useState(null);
+  const [inputsSelectedDocumentRevision, setInputsSelectedDocumentRevision] = useState<DocumentRevision | null>(null);
   const [fetchingDocumentInputs, setFetchingDocumentInputs] = useDebouncedFetchingState(true);
   const [preSetView, setPreSetView] = useState(determineInitialViewState(request).preSetView);
   const [initialDocumentCommentsFetched, setInitialDocumentCommentsFetched] = useState(false);
-  const [historySelectedDocumentRevision, setHistorySelectedDocumentRevision] = useState(null);
+  const [historySelectedDocumentRevision, setHistorySelectedDocumentRevision] = useState<DocumentRevision | null>(null);
   const [initialDocumentRevisionsFetched, setInitialDocumentRevisionsFetched] = useState(false);
   const [fetchingInitialComments, setFetchingInitialComments] = useDebouncedFetchingState(true);
-  const [currentSections, setCurrentSections] = useState(() => cloneDeep(getInitialSections()));
+  const [currentSections, setCurrentSections] = useState<Section[]>(() => cloneDeep(getInitialSections()));
   const [pendingDocumentInput, setPendingDocumentInput] = useState(() =>
     createPendingDocumentInput(getInitialSections())
   );
-  const [pendingTemplateSectionKeys, setPendingTemplateSectionKeys] = useState(
+  const [pendingTemplateSectionKeys, setPendingTemplateSectionKeys] = useState<string[]>(
     (initialState.templateSections || []).map(s => s.key)
   );
-  const [documentMetadataModalState, setDocumentMetadataModalState] = useState(
+  const [documentMetadataModalState, setDocumentMetadataModalState] = useState<DocumentMetadataModalState>(
     getDocumentMetadataModalStateForUpdateMode({ doc, room, user })
   );
 
@@ -320,7 +467,7 @@ function Document({ initialState }) {
       metadata: documentMetadata
     });
 
-    window.location = routes.getDocUrl({ id: doc._id, slug: doc.slug });
+    window.location.href = getDocUrl({ id: doc._id, slug: doc.slug });
   }, [doc, documentApiClient]);
 
   const [alerts, setAlerts] = useState(
@@ -359,13 +506,13 @@ function Document({ initialState }) {
     };
   }, [selectedDocumentInput, documentInputs]);
 
-  useBeforeunload(event => {
+  useBeforeunload((event: BeforeUnloadEvent) => {
     if (isDirty) {
       event.preventDefault();
     }
   });
 
-  const switchView = (newView, sectionsToDisplay) => {
+  const switchView = (newView: string, sectionsToDisplay: Section[]) => {
     const shouldPreserveInputs = [view, newView].includes(VIEW.inputs);
 
     setLastViewInfo({ view, sectionKeyToScrollTo: findCurrentlyWorkedOnSectionKey() });
@@ -381,8 +528,9 @@ function Document({ initialState }) {
 
   const revisionToShow = historySelectedDocumentRevision || inputsSelectedDocumentRevision || null;
   const documentToShow = revisionToShow ? null : doc;
-  const titleToShow = (documentToShow || revisionToShow).title;
-  const inputSubmittingDisabled = (documentToShow || revisionToShow).roomContext?.inputSubmittingDisabled || false;
+  const shownDocument = (documentToShow || revisionToShow) as DocumentData;
+  const titleToShow = shownDocument.title;
+  const inputSubmittingDisabled = shownDocument.roomContext?.inputSubmittingDisabled || false;
 
   const ensureActionsPanelPosition = useCallback(() => {
     if (view !== VIEW.display) {
@@ -390,13 +538,13 @@ function Document({ initialState }) {
     }
 
     const windowWidth = Math.min(window.innerWidth, window.outerWidth);
-    const pageBoundingRect = pageRef.current.getBoundingClientRect();
+    const pageBoundingRect = (pageRef.current as HTMLDivElement).getBoundingClientRect();
 
     const fixedItemsLeftOffset = 40;
     const reservedFixedItemsWidth = 40;
     const left = pageBoundingRect.left + pageBoundingRect.width + fixedItemsLeftOffset;
 
-    const fixedItemsPosition = {
+    const fixedItemsPosition: FixedPosition = {
       top: 130,
       right: left + reservedFixedItemsWidth >= windowWidth ? 0 : 'unset',
       left: left + reservedFixedItemsWidth >= windowWidth ? 'unset' : left
@@ -433,7 +581,7 @@ function Document({ initialState }) {
       return;
     }
 
-    const headerBoundingRect = headerRef.current.getBoundingClientRect();
+    const headerBoundingRect = (headerRef.current as HTMLDivElement).getBoundingClientRect();
 
     const verticalPadding = 10;
     const top = headerBoundingRect.height + verticalPadding;
@@ -465,7 +613,8 @@ function Document({ initialState }) {
 
   useEffect(() => {
     if (view !== VIEW.comments && lastViewInfo?.view !== VIEW.comments && lastViewInfo?.sectionKeyToScrollTo) {
-      setTimeout(() => tryBringSectionIntoView(lastViewInfo.sectionKeyToScrollTo), 500);
+      const { sectionKeyToScrollTo } = lastViewInfo;
+      setTimeout(() => tryBringSectionIntoView(sectionKeyToScrollTo), 500);
     }
 
     if (view === VIEW.comments) {
@@ -504,7 +653,7 @@ function Document({ initialState }) {
         ? await documentInputApiClient.getDocumentInputsByDocumentId(doc._id)
         : await documentInputApiClient.getDocumentInputsByDocumentIdAndUserId({
             documentId: doc._id,
-            createdByUserId: user._id
+            createdByUserId: user?._id
           });
 
       const { documentRevisions } = await documentApiClient.getDocumentRevisions(doc._id);
@@ -575,7 +724,7 @@ function Document({ initialState }) {
 
   useEffect(() => {
     const viewQueryValue = view === VIEW.display ? null : view;
-    history.replaceState(null, '', routes.getDocUrl({ id: doc._id, slug: doc.slug, view: viewQueryValue }));
+    history.replaceState(null, '', getDocUrl({ id: doc._id, slug: doc.slug, view: viewQueryValue }));
   }, [user, doc._id, doc.slug, view]);
 
   const handleEditMetadataOpen = () => {
@@ -625,12 +774,12 @@ function Document({ initialState }) {
     });
   };
 
-  const handleDocumentMetadataModalSave = updatedDocuments => {
+  const handleDocumentMetadataModalSave = (updatedDocuments: DocumentData[]) => {
     setDocumentMetadataModalState(prev => ({ ...prev, isOpen: false }));
 
     if (documentMetadataModalState.mode === DOCUMENT_METADATA_MODAL_MODE.update) {
       if (!doc.publicContext?.archived && updatedDocuments[0].publicContext?.archived) {
-        window.location = routes.getDocUrl({
+        window.location.href = getDocUrl({
           id: updatedDocuments[0]._id,
           slug: updatedDocuments[0].slug
         });
@@ -641,7 +790,7 @@ function Document({ initialState }) {
     }
 
     if (documentMetadataModalState.mode === DOCUMENT_METADATA_MODAL_MODE.clone) {
-      window.location = routes.getDocUrl({
+      window.location.href = getDocUrl({
         id: updatedDocuments[0]._id,
         slug: updatedDocuments[0].slug,
         view: DOC_VIEW_QUERY_PARAM.edit,
@@ -650,7 +799,7 @@ function Document({ initialState }) {
     }
 
     if (documentMetadataModalState.mode === DOCUMENT_METADATA_MODAL_MODE.publish) {
-      window.location = routes.getDocUrl({
+      window.location.href = getDocUrl({
         id: updatedDocuments[0]._id,
         slug: updatedDocuments[0].slug,
         view: null,
@@ -663,7 +812,7 @@ function Document({ initialState }) {
     setDocumentMetadataModalState(prev => ({ ...prev, isOpen: false }));
   };
 
-  const handleDocumentCategoryClick = documentCategory => {
+  const handleDocumentCategoryClick = (documentCategory: DocumentCategory) => {
     tryBringElementIntoView(`[${DATA_ATTRIBUTE_DOCUMENT_CATEGORY_ID}="${documentCategory._id}"]`);
   };
 
@@ -671,7 +820,7 @@ function Document({ initialState }) {
     setIsRatingDialogOpen(true);
   };
 
-  const handleDocumentRatingChange = updatedDocumentRating => {
+  const handleDocumentRatingChange = (updatedDocumentRating: DocumentRatingData) => {
     setDocumentRating(updatedDocumentRating);
   };
 
@@ -683,15 +832,15 @@ function Document({ initialState }) {
     switchView(VIEW.edit, cloneDeep(doc.sections));
   };
 
-  const handleRevisionCreatedBecauseChange = event => {
+  const handleRevisionCreatedBecauseChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
     const { value } = event.target;
     setRevisionCreatedBecause(value);
   };
 
-  const handleEditSave = async ({ isExtendedSave } = {}) => {
+  const handleEditSave = async ({ isExtendedSave = false }: { isExtendedSave?: boolean } = {}) => {
     try {
       setIsSaving(true);
-      const updatedDoc = await documentApiClient.updateDocumentSections({
+      const updatedDoc: DocumentData = await documentApiClient.updateDocumentSections({
         documentId: doc._id,
         sections: currentSections
           .filter(s => !pendingTemplateSectionKeys.includes(s.key))
@@ -708,7 +857,7 @@ function Document({ initialState }) {
         throw new Error('Updated sections do not match existing sections');
       }
 
-      const newPendingTemplateSectionKeys = [];
+      const newPendingTemplateSectionKeys: string[] = [];
       const mergedSections = currentSections.map(currentSection => {
         const updatedSection = updatedDoc.sections.find(s => s.key === currentSection.key);
         if (updatedSection) {
@@ -802,47 +951,50 @@ function Document({ initialState }) {
     return true;
   };
 
-  const handleSectionInputChange = useCallback((sectionKey, newData, fileOperations) => {
-    setPendingDocumentInput(oldDocumentInput => {
-      let newFiles = [...oldDocumentInput.sections[sectionKey].files];
-      const newFileMap = { ...oldDocumentInput.pendingFileMap };
-      for (const fileKey of fileOperations?.removeFiles || []) {
-        const fileToDelete = newFiles.find(x => x.key === fileKey);
-        if (fileToDelete) {
-          newFiles = newFiles.filter(x => x !== fileToDelete);
-          delete newFileMap[createDocumentInputUploadedFileName(sectionKey, fileToDelete.key)];
-        }
-      }
-      for (const [fileKey, fileObject] of fileOperations?.addFiles || []) {
-        const file = {
-          key: fileKey,
-          name: fileObject.name,
-          size: fileObject.size,
-          type: fileObject.type || 'application/octet-stream',
-          url: URL.createObjectURL(fileObject)
-        };
-        newFiles.push(file);
-        newFileMap[createDocumentInputUploadedFileName(sectionKey, fileKey)] = fileObject;
-      }
-      return {
-        ...oldDocumentInput,
-        sections: {
-          ...oldDocumentInput.sections,
-          [sectionKey]: {
-            ...oldDocumentInput.sections[sectionKey],
-            data: newData,
-            files: newFiles
+  const handleSectionInputChange = useCallback(
+    (sectionKey: string, newData: unknown, fileOperations?: FileOperations) => {
+      setPendingDocumentInput(oldDocumentInput => {
+        let newFiles = [...oldDocumentInput.sections[sectionKey].files];
+        const newFileMap = { ...oldDocumentInput.pendingFileMap };
+        for (const fileKey of fileOperations?.removeFiles || []) {
+          const fileToDelete = newFiles.find(x => x.key === fileKey);
+          if (fileToDelete) {
+            newFiles = newFiles.filter(x => x !== fileToDelete);
+            delete newFileMap[createDocumentInputUploadedFileName(sectionKey, fileToDelete.key)];
           }
-        },
-        pendingFileMap: newFileMap,
-        pendingFilesSize: Object.values(newFileMap).reduce((accu, file) => accu + file.size, 0)
-      };
-    });
-    setHasPendingInputChanges(true);
-  }, []);
+        }
+        for (const [fileKey, fileObject] of fileOperations?.addFiles || []) {
+          const file: PendingFile = {
+            key: fileKey,
+            name: fileObject.name,
+            size: fileObject.size,
+            type: fileObject.type || 'application/octet-stream',
+            url: URL.createObjectURL(fileObject)
+          };
+          newFiles.push(file);
+          newFileMap[createDocumentInputUploadedFileName(sectionKey, fileKey)] = fileObject;
+        }
+        return {
+          ...oldDocumentInput,
+          sections: {
+            ...oldDocumentInput.sections,
+            [sectionKey]: {
+              ...oldDocumentInput.sections[sectionKey],
+              data: newData,
+              files: newFiles
+            }
+          },
+          pendingFileMap: newFileMap,
+          pendingFilesSize: Object.values(newFileMap).reduce((accu, file) => accu + file.size, 0)
+        };
+      });
+      setHasPendingInputChanges(true);
+    },
+    []
+  );
 
   const handleSectionContentChange = useCallback(
-    (index, newContent) => {
+    (index: number, newContent: unknown) => {
       const modifiedSection = {
         ...currentSections[index],
         content: newContent
@@ -856,7 +1008,7 @@ function Document({ initialState }) {
   );
 
   const handleSectionMove = useCallback(
-    (sourceIndex, destinationIndex) => {
+    (sourceIndex: number, destinationIndex: number) => {
       const reorderedSections = moveItem(currentSections, sourceIndex, destinationIndex);
       setCurrentSections(reorderedSections);
       setIsDirty(true);
@@ -865,7 +1017,7 @@ function Document({ initialState }) {
   );
 
   const handleSectionInsert = useCallback(
-    (pluginType, index) => {
+    (pluginType: string, index: number) => {
       const plugin = pluginRegistry.getRegisteredPlugin(pluginType);
       const newSection = {
         key: uniqueId.create(),
@@ -885,7 +1037,7 @@ function Document({ initialState }) {
   );
 
   const handleSectionDuplicate = useCallback(
-    index => {
+    (index: number) => {
       const originalSection = currentSections[index];
       const duplicatedSection = cloneDeep(originalSection);
       duplicatedSection.key = uniqueId.create();
@@ -903,7 +1055,7 @@ function Document({ initialState }) {
   );
 
   const handleSectionCopyToClipboard = useCallback(
-    async index => {
+    async (index: number) => {
       const originalSection = currentSections[index];
       const clipboardText = createClipboardTextForSection(originalSection, request.hostInfo.origin);
       try {
@@ -917,7 +1069,7 @@ function Document({ initialState }) {
   );
 
   const handleSectionPasteFromClipboard = useCallback(
-    async index => {
+    async (index: number) => {
       if (!supportsClipboardPaste()) {
         toast.error(t('common:clipboardPasteNotSupported'), { duration: 10000 });
         return false;
@@ -927,6 +1079,9 @@ function Document({ initialState }) {
         const targetRoomId = room?._id || null;
         const clipboardText = await window.navigator.clipboard.readText();
         const newSection = createNewSectionFromClipboardText(clipboardText, request.hostInfo.origin);
+        if (!newSection) {
+          throw new Error('The clipboard holds no section');
+        }
         const plugin = pluginRegistry.getRegisteredPlugin(newSection.type);
         if (!plugin) {
           throw new Error(`Plugin '${newSection.type}' is not a registered plugin`);
@@ -950,7 +1105,7 @@ function Document({ initialState }) {
   );
 
   const handleSectionDelete = useCallback(
-    index => {
+    (index: number) => {
       confirmSectionDelete(t, () => {
         const section = currentSections[index];
         const reducedSections = removeItemAt(currentSections, index);
@@ -967,7 +1122,7 @@ function Document({ initialState }) {
   );
 
   const handleSectionEditEnter = useCallback(
-    index => {
+    (index: number) => {
       const section = currentSections[index];
       setEditedSectionKeys(keys => ensureIsIncluded(keys, section.key));
       setPendingDocumentInput(oldInputs => ({
@@ -979,7 +1134,7 @@ function Document({ initialState }) {
   );
 
   const handleSectionEditLeave = useCallback(
-    index => {
+    (index: number) => {
       const section = currentSections[index];
       setEditedSectionKeys(keys => ensureIsExcluded(keys, section.key));
     },
@@ -987,7 +1142,7 @@ function Document({ initialState }) {
   );
 
   const handlePendingSectionApply = useCallback(
-    index => {
+    (index: number) => {
       const appliedSectionKey = currentSections[index].key;
       setPendingTemplateSectionKeys(prevKeys => ensureIsExcluded(prevKeys, appliedSectionKey));
       setIsDirty(true);
@@ -996,7 +1151,7 @@ function Document({ initialState }) {
   );
 
   const handlePendingSectionDiscard = useCallback(
-    index => {
+    (index: number) => {
       const discardedSection = currentSections[index];
       setCurrentSections(prevSections => ensureIsExcluded(prevSections, discardedSection));
       setPendingDocumentInput(oldInputs => ({
@@ -1012,39 +1167,59 @@ function Document({ initialState }) {
     setIsSidePanelMinimized(!isSidePanelMinimized);
   };
 
-  const handleViewDocumentRevisionClick = documentRevisionId => {
-    const documentRevisionToView = currentDocumentRevisions.find(r => r._id === documentRevisionId);
+  const handleViewDocumentRevisionClick = (documentRevisionId: string) => {
+    const documentRevisionToView = currentDocumentRevisions.find(r => r._id === documentRevisionId) as DocumentRevision;
     setHistorySelectedDocumentRevision(documentRevisionToView);
     setCurrentSections(documentRevisionToView.sections);
     setHasPendingInputChanges(false);
     setPendingDocumentInput(createPendingDocumentInput(documentRevisionToView.sections));
   };
 
-  const handleRestoreDocumentRevisionClick = ({ documentRevisionId, documentId }) => {
-    confirmDocumentRevisionRestoration(t, historySelectedDocumentRevision, async ({ revisionRestoredBecause }) => {
-      try {
-        const { document: updatedDoc, documentRevisions } = await documentApiClient.restoreDocumentRevision({
-          documentId,
-          revisionId: documentRevisionId,
-          revisionRestoredBecause
-        });
-        const latestDocumentRevision = documentRevisions[documentRevisions.length - 1];
+  const handleRestoreDocumentRevisionClick = ({
+    documentRevisionId,
+    documentId
+  }: {
+    documentRevisionId: string;
+    documentId: string;
+  }) => {
+    confirmDocumentRevisionRestoration(
+      t,
+      historySelectedDocumentRevision,
+      async ({ revisionRestoredBecause }: { revisionRestoredBecause: string }) => {
+        try {
+          const { document: updatedDoc, documentRevisions } = await documentApiClient.restoreDocumentRevision({
+            documentId,
+            revisionId: documentRevisionId,
+            revisionRestoredBecause
+          });
+          const latestDocumentRevision = documentRevisions[documentRevisions.length - 1];
 
-        setDoc(updatedDoc);
-        setCurrentSections(updatedDoc.sections);
-        setCurrentDocumentRevisions(documentRevisions);
-        setHistorySelectedDocumentRevision(latestDocumentRevision);
-        setHasPendingInputChanges(false);
-        setPendingDocumentInput(createPendingDocumentInput(latestDocumentRevision.sections));
-      } catch (error) {
-        handleApiError({ error, logger, t });
-        throw error;
+          setDoc(updatedDoc);
+          setCurrentSections(updatedDoc.sections);
+          setCurrentDocumentRevisions(documentRevisions);
+          setHistorySelectedDocumentRevision(latestDocumentRevision);
+          setHasPendingInputChanges(false);
+          setPendingDocumentInput(createPendingDocumentInput(latestDocumentRevision.sections));
+        } catch (error) {
+          handleApiError({ error, logger, t });
+          throw error;
+        }
       }
-    });
+    );
   };
 
   const hardDeleteSection = useCallback(
-    async ({ revisionId, section, reason, deleteAllRevisions }) => {
+    async ({
+      revisionId,
+      section,
+      reason,
+      deleteAllRevisions
+    }: {
+      revisionId: string;
+      section: Section;
+      reason: string;
+      deleteAllRevisions: boolean;
+    }) => {
       const documentId = doc._id;
       const sectionKey = section.key;
       const sectionRevision = section.revision;
@@ -1063,7 +1238,8 @@ function Document({ initialState }) {
 
         const { documentRevisions } = await documentApiClient.getDocumentRevisions(documentId);
         const latestDocumentRevision = documentRevisions[documentRevisions.length - 1];
-        const newSelectedDocumentRevision = documentRevisions.find(r => r._id === revisionId) || latestDocumentRevision;
+        const newSelectedDocumentRevision =
+          documentRevisions.find((r: DocumentRevision) => r._id === revisionId) || latestDocumentRevision;
 
         setCurrentDocumentRevisions(documentRevisions);
         setHistorySelectedDocumentRevision(newSelectedDocumentRevision);
@@ -1080,17 +1256,21 @@ function Document({ initialState }) {
   );
 
   const handleSectionHardDelete = useCallback(
-    index => {
-      confirmSectionHardDelete(t, async ({ reason, deleteAllRevisions }) => {
-        const revisionId = historySelectedDocumentRevision._id;
-        const section = historySelectedDocumentRevision.sections[index];
-        await hardDeleteSection({ revisionId, section, reason, deleteAllRevisions });
-      });
+    (index: number) => {
+      confirmSectionHardDelete(
+        t,
+        async ({ reason, deleteAllRevisions }: { reason: string; deleteAllRevisions: boolean }) => {
+          const selectedRevision = historySelectedDocumentRevision as DocumentRevision;
+          const revisionId = selectedRevision._id;
+          const section = selectedRevision.sections[index];
+          await hardDeleteSection({ revisionId, section, reason, deleteAllRevisions });
+        }
+      );
     },
     [hardDeleteSection, historySelectedDocumentRevision, t]
   );
 
-  const handleDocumentCommentPostClick = async ({ topic, text }) => {
+  const handleDocumentCommentPostClick = async ({ topic, text }: { topic: string; text: string }) => {
     try {
       await documentCommentApiClient.addDocumentComment({ documentId: doc._id, topic, text });
       await fetchDataForCommentsView();
@@ -1099,7 +1279,13 @@ function Document({ initialState }) {
     }
   };
 
-  const handleDocumentCommentsTopicChangeClick = async ({ oldTopic, newTopic }) => {
+  const handleDocumentCommentsTopicChangeClick = async ({
+    oldTopic,
+    newTopic
+  }: {
+    oldTopic: string;
+    newTopic: string;
+  }) => {
     try {
       await documentCommentApiClient.updateDocumentCommentsTopic({ documentId: doc._id, oldTopic, newTopic });
       await fetchDataForCommentsView();
@@ -1108,7 +1294,7 @@ function Document({ initialState }) {
     }
   };
 
-  const handleDocumentCommentDeleteClick = async documentCommentId => {
+  const handleDocumentCommentDeleteClick = async (documentCommentId: string) => {
     try {
       await documentCommentApiClient.deleteDocumentComment({ documentCommentId });
       await fetchDataForCommentsView();
@@ -1118,10 +1304,12 @@ function Document({ initialState }) {
   };
 
   const handleViewDocumentInputClick = useCallback(
-    inputId => {
-      const newSelectedInput = documentInputs.find(x => x._id === inputId);
+    (inputId: string) => {
+      const newSelectedInput = documentInputs.find(x => x._id === inputId) as DocumentInput;
       setSelectedDocumentInput(newSelectedInput);
-      const revision = currentDocumentRevisions.find(x => x._id === newSelectedInput.documentRevisionId);
+      const revision = currentDocumentRevisions.find(
+        x => x._id === newSelectedInput.documentRevisionId
+      ) as DocumentRevision;
       setInputsSelectedDocumentRevision(revision);
       setCurrentSections(revision.sections);
       setPendingDocumentInput(createPendingDocumentInput(revision.sections));
@@ -1130,7 +1318,7 @@ function Document({ initialState }) {
     [documentInputs, currentDocumentRevisions]
   );
 
-  const handleDeleteDocumentInputClick = async inputId => {
+  const handleDeleteDocumentInputClick = async (inputId: string) => {
     try {
       await documentInputApiClient.hardDeleteDocumentInput(inputId);
       await fetchDataForInputsView();
@@ -1140,13 +1328,13 @@ function Document({ initialState }) {
   };
 
   const handleInputSubmit = async () => {
-    let isSubmitted;
+    let isSubmitted: boolean;
     try {
       await documentInputApiClient.createDocumentInput({
         ...pendingDocumentInput,
         documentId: doc._id,
         documentRevisionId: doc.revision,
-        sections: mapObjectValues(pendingDocumentInput.sections, oldSectionInput => ({
+        sections: mapObjectValues(pendingDocumentInput.sections, (oldSectionInput: PendingSectionInput) => ({
           ...oldSectionInput,
           files: oldSectionInput.files.map(file => ({
             ...file,
@@ -1185,14 +1373,14 @@ function Document({ initialState }) {
           {isDirty ? t('statusIconTooltipDirty') : t('statusIconTooltipSaved')}
         </div>
       </div>
-      <Button variant="outline" className="DocumentPage-focusHeaderButton" onClick={handleEditMetadataOpen}>
+      <Button variant="outline" onClick={handleEditMetadataOpen}>
         <EditIcon />
-        <span>{t('common:editMetadata')}</span>
+        <span className="phone:hidden">{t('common:editMetadata')}</span>
       </Button>
       <ButtonGroup>
-        <Button disabled={!isDirty || isSaving} className="DocumentPage-focusHeaderButton" onClick={handleEditSave}>
+        <Button disabled={!isDirty || isSaving} onClick={() => handleEditSave()}>
           {isSaving ? <IconLoader2 spin /> : <SaveIcon />}
-          <span>{t('saveChanges')}</span>
+          <span className="phone:hidden">{t('saveChanges')}</span>
         </Button>
         <Tooltip title={t('extendedSaveChanges')}>
           <Button disabled={!isDirty} onClick={handleExtendedSaveModalOpen} size="icon">
@@ -1239,10 +1427,9 @@ function Document({ initialState }) {
             variant="outline"
             onClick={handleInputClear}
             disabled={!hasPendingInputChanges || inputSubmittingDisabled}
-            className="DocumentPage-focusHeaderButton"
           >
             <DeleteIcon />
-            <span>{t('clearInput')}</span>
+            <span className="phone:hidden">{t('clearInput')}</span>
           </Button>
           <Button
             disabled={
@@ -1250,11 +1437,10 @@ function Document({ initialState }) {
               || inputSubmittingDisabled
               || pendingDocumentInput.pendingFilesSize > STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES
             }
-            className="DocumentPage-focusHeaderButton"
             onClick={handleInputSubmit}
           >
             <UploadIcon />
-            <span>{t('submitInput')}</span>
+            <span className="phone:hidden">{t('submitInput')}</span>
           </Button>
         </Fragment>
       )}
@@ -1290,10 +1476,7 @@ function Document({ initialState }) {
                 key={documentCategory._id}
                 title={t('documentCategoryTooltip', { documentCategoryName: documentCategory.name })}
               >
-                <a
-                  className="DocumentPage-documentCategoryLink"
-                  onClick={() => handleDocumentCategoryClick(documentCategory)}
-                >
+                <a className="no-underline" onClick={() => handleDocumentCategoryClick(documentCategory)}>
                   <DocumentCategoryDisplay documentCategory={documentCategory} bordered minimizable />
                 </a>
               </Tooltip>
@@ -1301,7 +1484,7 @@ function Document({ initialState }) {
           </div>
         )}
         {!!documentRating && (
-          <div className="DocumentPage-documentRating [grid-column:2] [grid-row:1]">
+          <div className="[grid-column:2] [grid-row:1]">
             <Tooltip title={user ? t('starRatingTooltipLoggedIn') : t('starRatingTooltipAnonymous')}>
               <a onClick={handleDocumentRatingClick}>
                 <DocumentRating value={documentRating.averageRatingValue} totalCount={documentRating.ratingsCount} />
@@ -1333,14 +1516,14 @@ function Document({ initialState }) {
     <RoomMediaContextProvider context={initialState.roomMediaContext}>
       <PageTemplate alerts={alerts} focusHeader={renderFocusHeader()} headerRef={headerRef} contentRef={pageRef}>
         <div
-          className={classNames('DocumentPage grid', {
+          className={classNames('grid', {
             'grid-cols-[1fr_350px]': (view === VIEW.history || view === VIEW.inputs) && !isSidePanelMinimized
           })}
         >
-          <div className="DocumentPage-document">
+          <div>
             {!!room && (
               <Breadcrumb
-                className="Breadcrumbs pb-[calc(3*var(--oma-content-padding))] text-(length:--oma-font-size-sm) leading-[1.5714]"
+                className="pb-[calc(3*var(--oma-content-padding))] text-(length:--oma-font-size-sm) leading-[1.5714]"
                 items={[
                   {
                     title: t('common:roomsBreadcrumbPart'),
@@ -1407,7 +1590,10 @@ function Document({ initialState }) {
           className={classNames('fixed right-0', isSidePanelMinimized ? 'w-[25px]' : 'w-[350px]')}
         >
           <div className="grid h-[inherit] grid-cols-[auto_1fr]">
-            <div className="DocumentPage-sidePanelContentToggle" onClick={handleSidePanelToggleClick}>
+            <div
+              className="z-(--oma-z-sticky-content) mt-2.5 flex h-[30px] w-[25px] cursor-pointer justify-center rounded-l-md border border-border bg-white [border-right:none]"
+              onClick={handleSidePanelToggleClick}
+            >
               {isSidePanelMinimized ? <IconArrowLeft /> : <IconArrowRight />}
             </div>
             <div className="overflow-auto rounded-md border-l border-l-border bg-white [box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border)]">
@@ -1443,7 +1629,7 @@ function Document({ initialState }) {
         <Fragment>
           {!!isVerifiedDocument && (
             <div
-              className="DocumentPage-verifiedBadge fixed flex h-(--oma-control-height-lg) w-(--oma-control-height-lg) justify-center rounded-md bg-white text-[23px] text-primary"
+              className="fixed flex h-(--oma-control-height-lg) w-(--oma-control-height-lg) justify-center rounded-md bg-white text-[23px] text-primary"
               style={{ ...verifiedBadgePositionInPx }}
             >
               <Tooltip title={t('common:verifiedDocumentBadge')} placement="left">
@@ -1451,7 +1637,7 @@ function Document({ initialState }) {
               </Tooltip>
             </div>
           )}
-          <div className="DocumentPage-actionsPanelWrapper">
+          <div role="group" aria-label="Document actions">
             <FloatButton.Group shape="square" style={{ ...actionsPanelPositionInPx }}>
               <FloatButton
                 disabled={!user}
@@ -1461,7 +1647,7 @@ function Document({ initialState }) {
               {!!userCanPublishDocument && (
                 <FloatButton
                   icon={
-                    <div className="DocumentPage-actionsPanelWrapperPublishAction">
+                    <div>
                       <IconWorldUpload size="1.1em" stroke={1} />
                     </div>
                   }
@@ -1491,7 +1677,7 @@ function Document({ initialState }) {
             {!!userCanManageInputs && (
               <FloatButton.Group shape="square" style={{ ...inputsPanelPositionInPx }}>
                 <FloatButton
-                  className={classNames('DocumentPage-inputsPanelButton', { 'is-animated': hasPendingInputChanges })}
+                  blink={hasPendingInputChanges}
                   badge={{ dot: hasPendingInputChanges }}
                   icon={<IconTextCaption />}
                   tooltip={t('inputsActionTooltip')}
@@ -1507,7 +1693,6 @@ function Document({ initialState }) {
         maskClosable={false}
         className={modalClassName}
         okText={t('common:save')}
-        canceText={t('common:cancel')}
         open={isExtendedSaveModelOpen}
         title={t('extendedSaveChanges')}
         onOk={handleExtendedSaveModalSave}
@@ -1544,17 +1729,6 @@ function Document({ initialState }) {
     </RoomMediaContextProvider>
   );
 }
-
-Document.propTypes = {
-  initialState: PropTypes.shape({
-    doc: documentShape.isRequired,
-    documentCategories: PropTypes.arrayOf(documentCategoryShape),
-    documentRating: documentRatingShape,
-    templateSections: PropTypes.arrayOf(sectionShape),
-    room: roomShape,
-    roomMediaContext: roomMediaContextShape
-  }).isRequired
-};
 
 Document.clientPreloader = DocumentPreloader;
 

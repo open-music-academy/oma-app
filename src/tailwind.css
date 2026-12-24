@@ -35,7 +35,6 @@
 @import './components/media-player/media-player.css';
 @import './components/media-player/youtube-player.css';
 @import './components/pages/browser-not-supported.css';
-@import './components/pages/document.css';
 @import './components/resource-selector/wikimedia/wikimedia-files-viewer.css';
 @import './components/resource-selector/shared/files-grid-viewer.css';
 @import './components/resource-selector/shared/files-list-viewer.css';
@@ -198,7 +197,7 @@
 @source './components/pages/content-management.jsx';
 @source './components/pages/dashboard.tsx';
 @source './components/pages/document-category.jsx';
-@source './components/pages/document.jsx';
+@source './components/pages/document.tsx';
 @source './components/pages/error.jsx';
 @source './components/pages/index.jsx';
 @source './components/pages/login.jsx';

@@ -4,7 +4,7 @@ export { default as indexPage } from '../components/pages/index.jsx';
 export { default as loginPage } from '../components/pages/login.jsx';
 export { default as searchPage } from '../components/pages/search.jsx';
 export { default as registerPage } from '../components/pages/register.jsx';
-export { default as documentPage } from '../components/pages/document.jsx';
+export { default as documentPage } from '../components/pages/document.tsx';
 export { default as revisionPage } from '../components/pages/revision.jsx';
 export { default as dashboardPage } from '../components/pages/dashboard.tsx';
 export { default as userProfilePage } from '../components/pages/user-profile.tsx';

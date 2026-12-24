@@ -82,7 +82,7 @@ export function clickSectionAction(page, section, tooltipText) {
   return clickButtonWithTooltip(page, section.locator('.SectionDisplay-toolbarButtons button'), tooltipText);
 }
 
-const documentActionButtons = page => page.locator('.DocumentPage-actionsPanelWrapper').getByRole('button');
+const documentActionButtons = page => page.getByRole('group', { name: 'Document actions' }).getByRole('button');
 
 export function clickDocumentAction(page, tooltipText) {
   return clickButtonWithTooltip(page, documentActionButtons(page), tooltipText);
