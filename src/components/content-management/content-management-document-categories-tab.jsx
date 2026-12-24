@@ -214,14 +214,14 @@ function ContentManagementDocumentCategoriesTab() {
     return (
       <Collapse
         key={documentCategory._id}
+        headerAlign="center"
         className="ContentManagementDocumentCategoriesTab-categoryCollapse not-first:mt-2.5"
         items={[
           {
             label,
             extra,
             key: documentCategory._id,
-            className:
-              'ContentManagementDocumentCategoriesTab-categoryPanel [&_[data-slot=collapse-header]]:items-center!',
+            className: 'ContentManagementDocumentCategoriesTab-categoryPanel',
             children: (
               <div className="ContentManagementDocumentCategoriesTab-categoryDetails">
                 {!!documentCategory.description && (

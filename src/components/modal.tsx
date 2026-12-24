@@ -18,8 +18,9 @@ import type { CSSProperties, MouseEvent, ReactElement, ReactNode } from 'react';
  *
  * Escape, the close button and a click on the mask (unless `maskClosable` is false) call `onCancel`; the parent closes
  * the dialog. The default footer has antd's buttons Cancel and OK; antd had no locale set here, so their texts are
- * English (I-025). `className` and `style` go to the dialog box, as antd's; LESS reaches its parts by their
- * `data-slot` (`modal-content`, `modal-header`, `modal-body`, `modal-footer`).
+ * English (I-025). `className` and `style` go to the dialog box, as antd's; its parts are marked with `data-slot`
+ * (`modal-content`, `modal-header`, `modal-body`, `modal-footer`). The application's own prop `flush` leaves out the
+ * box's padding (for content that fills the box, such as the diagram editor's frame).
  */
 
 type ButtonProps = { disabled?: boolean; loading?: boolean; className?: string };
@@ -42,6 +43,7 @@ export type ModalProps = {
   maskClosable?: boolean;
   destroyOnClose?: boolean;
   forceRender?: boolean;
+  flush?: boolean;
   className?: string;
   style?: CSSProperties;
   styles?: { body?: CSSProperties };
@@ -66,7 +68,8 @@ export function ModalBox({
   closable,
   onClose,
   bodyStyle,
-  bodyClassName
+  bodyClassName,
+  isFlush = false
 }: {
   title?: ReactNode;
   children?: ReactNode;
@@ -75,11 +78,15 @@ export function ModalBox({
   onClose: (event: MouseEvent<HTMLButtonElement>) => void;
   bodyStyle?: CSSProperties;
   bodyClassName?: string;
+  isFlush?: boolean;
 }) {
   return (
     <div
       data-slot="modal-content"
-      className="relative rounded-xl bg-popover px-6 py-5 text-sm text-popover-foreground shadow-overlay"
+      className={cn(
+        'relative rounded-xl bg-popover text-sm text-popover-foreground shadow-overlay',
+        !isFlush && 'px-6 py-5'
+      )}
     >
       {!!closable && (
         <Button
@@ -157,6 +164,7 @@ export function Modal({
   maskClosable = true,
   destroyOnClose = false,
   forceRender = false,
+  flush = false,
   className,
   style,
   styles = NO_STYLES,
@@ -233,6 +241,7 @@ export function Modal({
       closable={closable}
       onClose={handleCancel}
       bodyStyle={styles.body}
+      isFlush={flush}
     >
       {children}
     </ModalBox>

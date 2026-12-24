@@ -141,6 +141,8 @@ type RadioItemProps = Omit<ComponentProps<typeof RadioGroupPrimitive.Item>, 'val
   checked?: boolean;
   onChange?: (event: RadioChangeEvent) => void;
   children?: ReactNode;
+  // The application's own: 'firstLine' puts the radio at the first line of a label with several lines
+  align?: 'center' | 'firstLine';
   ref?: Ref<HTMLButtonElement>;
 };
 
@@ -157,16 +159,18 @@ function RadioBase({
   className,
   style,
   disabled,
+  align = 'center',
   ...props
 }: RadioItemProps) {
   const group = useContext(GroupContext);
   useItemChange(value, onChange);
   const isDisabled = disabled ?? group.disabled;
+  const alignClassName = align === 'firstLine' ? 'self-start translate-y-[3.875px]' : undefined;
 
   // A radio outside a group (antd allows it; Radix's item needs a group): a radio button of its own, whose onChange
   // reports being checked
   const control = group.isInGroup ? (
-    <RadioGroupItem {...props} value={toKey(value)} disabled={isDisabled} />
+    <RadioGroupItem {...props} value={toKey(value)} disabled={isDisabled} className={alignClassName} />
   ) : (
     <button
       {...props}
@@ -176,7 +180,7 @@ function RadioBase({
       data-slot="radio-group-item"
       data-state={checked ? 'checked' : 'unchecked'}
       disabled={isDisabled}
-      className={radioGroupItemClassName}
+      className={cn(radioGroupItemClassName, alignClassName)}
       onClick={() => {
         if (!checked) {
           onChange?.({ target: { value, checked: true }, stopPropagation: () => {}, preventDefault: () => {} });

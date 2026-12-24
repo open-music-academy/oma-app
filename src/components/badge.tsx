@@ -6,7 +6,8 @@ import type { ComponentProps, CSSProperties, ReactNode } from 'react';
  * A badge with the props of antd's Badge that the application uses (Phase 5, step 11): a count or a dot in the error
  * color, at the top right corner of its children (moved by `offset`, as in antd) or on its own. As in antd, a count of
  * 0 shows nothing, a number above 99 shows "99+", and `style` applies to the count. The count is marked with
- * data-slot="badge-count" for the application's styles. antd's rolling digits are left out. Other props and the ref go
+ * data-slot="badge-count" for the application's styles. A small count has the application's extra small text size
+ * (antd's had the normal one). antd's rolling digits are left out. Other props and the ref go
  * to the outer element, so that the badge can be the trigger of a tooltip.
  */
 
@@ -58,10 +59,10 @@ function Badge({
         data-slot="badge-count"
         className={cn(
           position,
-          'inline-flex justify-center bg-destructive text-[13.5px] font-normal whitespace-nowrap text-white shadow-[0_0_0_1px_#fff] transition-[background]',
+          'inline-flex justify-center bg-destructive font-normal whitespace-nowrap text-white shadow-[0_0_0_1px_#fff] transition-[background]',
           size === 'small'
-            ? 'h-[15.5px] min-w-[15.5px] rounded-[7.75px] leading-[15.5px]'
-            : 'h-[22px] min-w-[22px] rounded-[11px] leading-[22px]',
+            ? 'h-[15.5px] min-w-[15.5px] rounded-[7.75px] text-(length:--oma-font-size-xs) leading-[15.5px]'
+            : 'h-[22px] min-w-[22px] rounded-[11px] text-[13.5px] leading-[22px]',
           isMultipleWords && 'px-2',
           !hasChildren && 'block'
         )}
