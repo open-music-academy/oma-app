@@ -27,7 +27,7 @@ function ContentManagement() {
         icon: <IconFile />,
         label: t('documentsTabTitle'),
         children: (
-          <div className="Tabs-tabPane">
+          <div className="pt-[30px]">
             <ContentManagementDocumentsTab />
           </div>
         )
@@ -37,7 +37,7 @@ function ContentManagement() {
         icon: <IconCategory2 />,
         label: t('documentCategoriesTabTitle'),
         children: (
-          <div className="Tabs-tabPane">
+          <div className="pt-[30px]">
             <ContentManagementDocumentCategoriesTab />
           </div>
         )
@@ -47,7 +47,7 @@ function ContentManagement() {
         icon: <IconBuildingBank />,
         label: t('mediaLibraryTabTitle'),
         children: (
-          <div className="Tabs-tabPane">
+          <div className="pt-[30px]">
             <ContentManagementMediaItemsTab tab={TAB.mediaLibrary} />
           </div>
         )
@@ -57,7 +57,7 @@ function ContentManagement() {
         icon: <DeleteIcon />,
         label: t('mediaTrashTabTitle'),
         children: (
-          <div className="Tabs-tabPane">
+          <div className="pt-[30px]">
             <ContentManagementMediaItemsTab tab={TAB.mediaTrash} />
           </div>
         )
@@ -77,7 +77,7 @@ function ContentManagement() {
         <Tabs
           type="line"
           size="middle"
-          className="Tabs"
+          className="pt-[50px]"
           items={tabItems}
           activeKey={currentTab}
           destroyInactiveTabPane

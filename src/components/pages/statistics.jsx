@@ -26,7 +26,7 @@ function Statistics() {
         icon: <IconTag />,
         label: t('tagsTabTitle'),
         children: (
-          <div className="Tabs-tabPane">
+          <div className="pt-[30px]">
             <StatisticsTagsTab />
           </div>
         )
@@ -36,7 +36,7 @@ function Statistics() {
         icon: <IconClick />,
         label: t('documentRequestsTabTitle'),
         children: (
-          <div className="Tabs-tabPane">
+          <div className="pt-[30px]">
             <StatisticsDocumentRequestsTab />
           </div>
         )
@@ -46,7 +46,7 @@ function Statistics() {
         icon: <IconSearch />,
         label: t('searchRequestsTabTitle'),
         children: (
-          <div className="Tabs-tabPane">
+          <div className="pt-[30px]">
             <StatisticsSearchRequestsTab />
           </div>
         )
@@ -56,7 +56,7 @@ function Statistics() {
         icon: <IconUserEdit />,
         label: t('userContributionsTabTitle'),
         children: (
-          <div className="Tabs-tabPane">
+          <div className="pt-[30px]">
             <StatisticsUserContributionsTab />
           </div>
         )
@@ -76,7 +76,7 @@ function Statistics() {
         <Tabs
           type="line"
           size="middle"
-          className="Tabs"
+          className="pt-[50px]"
           items={tabItems}
           activeKey={currentTab}
           destroyInactiveTabPane

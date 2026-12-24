@@ -60,7 +60,7 @@ function Admin() {
       icon: <IconSettings />,
       label: t('common:settings'),
       children: (
-        <div className="Tabs-tabPane">
+        <div className="pt-[30px]">
           <AdminSettingsTab onDirtyStateChange={setIsCurrentTabDirty} />
         </div>
       )
@@ -70,7 +70,7 @@ function Admin() {
       icon: <UsersIcon />,
       label: t('userAccountsTabTitle'),
       children: (
-        <div className="Tabs-tabPane">
+        <div className="pt-[30px]">
           <UserAccountsTab />
         </div>
       )
@@ -80,7 +80,7 @@ function Admin() {
       icon: <PrivateIcon />,
       label: t('storagePlansTabTitle'),
       children: (
-        <div className="Tabs-tabPane">
+        <div className="pt-[30px]">
           <StoragePlansTab />
         </div>
       )
@@ -90,7 +90,7 @@ function Admin() {
       icon: <IconTool />,
       label: t('technicalMaintenanceTabTitle'),
       children: (
-        <div className="Tabs-tabPane">
+        <div className="pt-[30px]">
           <TechnicalMaintenanceTab />
         </div>
       )
@@ -107,7 +107,7 @@ function Admin() {
         </div>
         <Restricted to={[permissions.MANAGE_USERS, permissions.MANAGE_SETUP, permissions.BATCH_PROCESS_DATA]}>
           <Tabs
-            className="Tabs"
+            className="pt-[50px]"
             type="line"
             size="middle"
             activeKey={currentTab}

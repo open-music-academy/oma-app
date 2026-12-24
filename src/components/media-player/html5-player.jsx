@@ -309,7 +309,7 @@ function Htlm5Player({
       <video ref={plyrRef} />
       {!audioOnly && !isPlaying && !!clickToPlay && (
         <div
-          className="Html5Player-playOverlay absolute inset-0 flex items-center justify-center opacity-0 [animation:fade-in-animation_300ms_ease-in_300ms_forwards] [background:rgba(0,0,0,0.7)]"
+          className="Html5Player-playOverlay absolute inset-0 flex items-center justify-center animate-play-overlay opacity-0 [background:rgba(0,0,0,0.7)]"
           onClick={triggerPlay}
         >
           {!wasPlayTriggeredOnce && (

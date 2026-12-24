@@ -140,6 +140,21 @@
   --text-lg--line-height: 1.5;
 }
 
+/* The video players' play overlay fades in after 300 ms */
+@theme {
+  --animate-play-overlay: fade-in-animation 300ms ease-in 300ms forwards;
+
+  @keyframes fade-in-animation {
+    0% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+}
+
 /* The scroll indicator's hint on the homepage: it bounces three times, every 10 seconds, starting after 10 seconds */
 @theme {
   --animate-scroll-hint: scroll-hint 10s ease-in-out 10s infinite;

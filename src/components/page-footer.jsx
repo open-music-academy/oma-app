@@ -14,7 +14,7 @@ function PageFooter() {
       {links.map((link, index) => (
         <Fragment key={index.toString()}>
           <span className="mx-control">
-            <a className="PageFooter-link" href={routes.getDocUrl({ id: link.documentId })}>
+            <a className="no-underline" href={routes.getDocUrl({ id: link.documentId })}>
               {link.linkTitle}
             </a>
           </span>

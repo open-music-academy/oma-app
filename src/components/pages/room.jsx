@@ -181,7 +181,7 @@ export default function Room({ initialState }) {
       key: TAB_KEYS.view,
       icon: <RoomIcon />,
       label: t('roomViewTitle'),
-      children: <div className="Tabs-tabPane">{renderRoomView()}</div>,
+      children: <div className="pt-[30px]">{renderRoomView()}</div>,
       isVisible: true
     },
     {
@@ -189,7 +189,7 @@ export default function Room({ initialState }) {
       icon: <PrivateIcon />,
       label: t('roomMediaTitle'),
       children: (
-        <div className="Tabs-tabPane">
+        <div className="pt-[30px]">
           <RoomMedia roomId={room._id} />
         </div>
       ),
@@ -200,7 +200,7 @@ export default function Room({ initialState }) {
       icon: <IconTextCaption />,
       label: t('roomDocumentInputsTitle'),
       children: (
-        <div className="Tabs-tabPane">
+        <div className="pt-[30px]">
           <RoomDocumentInputs roomId={room._id} />
         </div>
       ),
@@ -211,7 +211,7 @@ export default function Room({ initialState }) {
       icon: room.isCollaborative ? <IconUsersGroup /> : <IconUser />,
       label: getMembersTabTitle(),
       children: (
-        <div className="Tabs-tabPane">
+        <div className="pt-[30px]">
           <RoomMembers
             roomId={room._id}
             roomIsCollaborative={room.isCollaborative}
@@ -228,7 +228,7 @@ export default function Room({ initialState }) {
       icon: <IconSettings />,
       label: t('common:settings'),
       children: (
-        <div className="Tabs-tabPane">
+        <div className="pt-[30px]">
           <RoomSettings room={room} onChange={handleRoomSettingsChange} />
         </div>
       ),
@@ -265,7 +265,7 @@ export default function Room({ initialState }) {
           <Tabs
             type="line"
             size="middle"
-            className="Tabs"
+            className="pt-[50px]"
             destroyInactiveTabPane
             defaultActiveKey={initialTab}
             onChange={handleTabChange}

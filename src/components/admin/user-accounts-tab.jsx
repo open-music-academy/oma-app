@@ -725,7 +725,7 @@ function UserAccountsTab() {
       : undefined;
 
     return (
-      <div className="Tabs-tabPane">
+      <div className="pt-[30px]">
         <DataTable
           getRowId={item => item.key}
           rowSelection={rowSelection}
@@ -779,7 +779,7 @@ function UserAccountsTab() {
               key={key}
               closable
               closeIcon={<CloseIcon />}
-              className="Tag Tag--selected"
+              variant="pill-selected"
               onClose={() => setSelectedAccountKeys(ensureIsExcluded(selectedAccountKeys, key))}
             >
               {accountTableItemsById.get(key).displayName}
@@ -826,13 +826,7 @@ function UserAccountsTab() {
           onChange={event => setFilterText(event.target.value)}
         />
       </div>
-      <Tabs
-        className="Tabs Tabs--noPadding"
-        activeKey={currentTable}
-        disabled={isSaving}
-        items={tabs}
-        renderTabBar={() => null}
-      />
+      <Tabs activeKey={currentTable} disabled={isSaving} items={tabs} renderTabBar={() => null} />
       <Modal
         className={modalClassName}
         okText={t('processAll')}

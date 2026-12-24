@@ -28,10 +28,10 @@ function DocumentCategoryDisplay({
     routes.getDocumentCategoryUrl({ id: documentCategory._id, slug: slugify(documentCategory.name) });
 
   const rootClasses = classNames(
-    'DocumentCategoryDisplay grid grid-flow-col',
+    'grid grid-flow-col',
     detailed ? 'grid-cols-[40px_1fr] [align-items:start] gap-[10px]' : 'grid-cols-[20px_1fr] items-center gap-[5px]',
     bordered
-      && 'DocumentCategoryDisplay--bordered rounded-md border border-primary-dark bg-[color-mix(in_srgb,var(--oma-primary-dark)_10%,transparent)] px-5',
+      && 'rounded-md border border-primary-dark text-primary-dark bg-[color-mix(in_srgb,var(--oma-primary-dark)_10%,transparent)] px-5',
     bordered && (detailed ? 'py-[15px]' : 'py-2.5'),
     minimizable && 'phone:gap-0'
   );
