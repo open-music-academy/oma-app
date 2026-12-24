@@ -22,7 +22,7 @@ import MediaPlayer from '../../components/media-player/media-player.jsx';
 import TrackEditor from '../../components/media-player/track-editor.jsx';
 import { usePercentageFormat } from '../../components/locale-context.jsx';
 import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
-import EmptyState, { EMPTY_STATE_STATUS } from '../../components/empty-state.jsx';
+import EmptyState, { EMPTY_STATE_STATUS } from '../../components/empty-state.tsx';
 import { useMediaDurations } from '../../components/media-player/media-hooks.js';
 import { IconTableDown, IconTableImport } from '../../components/icons/icons.tsx';
 import { formatMediaPosition, shouldDisableVideo } from '../../utils/media-utils.js';

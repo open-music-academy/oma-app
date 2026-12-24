@@ -8,7 +8,7 @@ import ScrollIndicator from './scroll-indicator.tsx';
 import ConsentDialog from './consent-dialog.jsx';
 import PageFooter from './page-footer.jsx';
 import HomepageTrustFooter from './homepage/homepage-trust-footer.jsx';
-import HomepageDocumentCards from './homepage/homepage-document-cards.jsx';
+import HomepageDocumentCards from './homepage/homepage-document-cards.tsx';
 import HomepageOerPresentation from './homepage/homepage-oer-presentation.jsx';
 import HomepageProjectPresentation from './homepage/homepage-project-presentation.jsx';
 

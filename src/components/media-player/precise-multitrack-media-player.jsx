@@ -7,7 +7,7 @@ import { LoadMusicIcon, IconLoader2 } from '../icons/icons.tsx';
 import { handleError } from '../../ui/error-helper.js';
 import TrackMixerDisplay from './track-mixer-display.jsx';
 import { useOnComponentUnmount } from '../../ui/hooks.js';
-import EmptyState, { EMPTY_STATE_STATUS } from '../empty-state.jsx';
+import EmptyState, { EMPTY_STATE_STATUS } from '../empty-state.tsx';
 import MediaPlayerProgressBar from './media-player-progress-bar.jsx';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useMediaDownloader, useRunningAudioContextProvider } from './media-hooks.js';

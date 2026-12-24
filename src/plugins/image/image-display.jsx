@@ -7,7 +7,7 @@ import CopyrightNotice from '../../components/copyright-notice.jsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { ReactCompareSlider, styleFitContainer } from 'react-compare-slider';
-import EmptyState, { EMPTY_STATE_STATUS } from '../../components/empty-state.jsx';
+import EmptyState, { EMPTY_STATE_STATUS } from '../../components/empty-state.tsx';
 import { EFFECT_TYPE, HOVER_OR_REVEAL_ACTION, ORIENTATION } from './constants.js';
 import { contentWidthClassName } from '../../components/utility-classes.ts';
 

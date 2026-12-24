@@ -3,7 +3,7 @@ import { Empty } from './empty.tsx';
 import { Spin } from './spin.tsx';
 import { useTranslation } from 'react-i18next';
 import DimensionsProvider from './dimensions-provider.jsx';
-import EmptyState, { EMPTY_STATE_STATUS } from './empty-state.jsx';
+import EmptyState, { EMPTY_STATE_STATUS } from './empty-state.tsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { noop } from '../utils/noop.ts';
 

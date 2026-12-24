@@ -21,7 +21,7 @@ import MediaPlayer from '../../components/media-player/media-player.jsx';
 import TrackEditor from '../../components/media-player/track-editor.jsx';
 import { usePercentageFormat } from '../../components/locale-context.jsx';
 import { useMediaDurations } from '../../components/media-player/media-hooks.js';
-import EmptyState, { EMPTY_STATE_STATUS } from '../../components/empty-state.jsx';
+import EmptyState, { EMPTY_STATE_STATUS } from '../../components/empty-state.tsx';
 import { formatMediaPosition, shouldDisableVideo } from '../../utils/media-utils.js';
 import PlayerSettingsEditor from '../../components/media-player/player-settings-editor.jsx';
 import TimecodeFineTunningInput from '../../components/media-player/timecode-fine-tunning-input.jsx';

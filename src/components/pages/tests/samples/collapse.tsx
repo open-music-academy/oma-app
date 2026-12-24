@@ -41,6 +41,9 @@ export default function CollapseSample() {
           <SampleState label="Ghost">
             <Collapse className="w-full" items={ITEMS} ghost />
           </SampleState>
+          <SampleState label="Ghost, flush header and content (history panels)">
+            <Collapse className="w-full" items={ITEMS} ghost flushHeader flushContent defaultActiveKey="scales" />
+          </SampleState>
           <SampleState label="Small">
             <Collapse className="w-full" items={ITEMS} size="small" />
           </SampleState>
@@ -60,10 +63,12 @@ export default function CollapseSample() {
             size: choice(['middle', 'small']),
             expandIconPosition: choice(['start', 'end']),
             collapsible: choice(['all', 'header', 'icon', 'disabled']),
-            extra: boolean()
+            extra: boolean(),
+            flushHeader: boolean(),
+            flushContent: boolean()
           }}
         >
-          {({ accordion, ghost, size, expandIconPosition, collapsible, extra }) => (
+          {({ accordion, ghost, size, expandIconPosition, collapsible, extra, flushHeader, flushContent }) => (
             <Collapse
               className="w-full"
               items={extra ? ITEMS_WITH_EXTRA : ITEMS}
@@ -73,6 +78,8 @@ export default function CollapseSample() {
               size={size}
               expandIconPosition={expandIconPosition}
               collapsible={collapsible === 'all' ? undefined : collapsible}
+              flushHeader={flushHeader}
+              flushContent={flushContent}
             />
           )}
         </Playground>

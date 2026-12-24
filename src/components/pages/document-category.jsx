@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Markdown from '../markdown.tsx';
 import routes from '../../utils/routes.js';
-import EmptyState from '../empty-state.jsx';
+import EmptyState from '../empty-state.tsx';
 import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
 import DocumentIcon from '../icons/general/document-icon.jsx';

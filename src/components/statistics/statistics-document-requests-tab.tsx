@@ -1,8 +1,9 @@
-import by from 'thenby';
+import { firstBy } from 'thenby';
 import { TAB } from './constants.js';
 import deepEqual from 'fast-deep-equal';
 import routes from '../../utils/routes.js';
-import FilterInput from '../filter-input.jsx';
+import FilterInput from '../filter-input.tsx';
+import type { DataTableColumn, DataTableColumnMeta } from '../data-table.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconTableDown } from '../icons/icons.tsx';
 import { usePaging } from '../../ui/paging-hooks.js';
@@ -24,18 +25,51 @@ import { useDebouncedFetchingState, useInitialQuery } from '../../ui/hooks.js';
 import { createSorter, useSorting, useSortingConfiguration } from '../../ui/sorting-hooks.js';
 import {
   createDateFilter,
-  createTextFilter,
+  createTextFilter as jsCreateTextFilter,
   useFiltering,
   useFilteringConfiguration
 } from '../../ui/filtering-hooks.js';
 import { tableWithPaginationClassName } from '../utility-classes.ts';
 
+// JavaScript modules whose inferred types are too narrow (their optional arguments)
+const createTextFilter = jsCreateTextFilter as unknown as <TItem>(
+  name: string,
+  filterFunc?: ((item: TItem, filterValue: string) => boolean) | null,
+  options?: {
+    defaultValue?: string;
+    prepareFilterValue?: (filterValue: string) => string;
+    skipFilterIf?: (filterValue: string) => boolean;
+  }
+) => ReturnType<typeof jsCreateTextFilter>;
+const getDocUrl = routes.getDocUrl as unknown as (args: { id: string; slug: string }) => string;
+
+type DocumentRequestCounter = {
+  documentId: string;
+  documentTitle: string;
+  documentSlug: string;
+  totalCount: number;
+  readCount: number;
+  writeCount: number;
+  anonymousCount: number;
+  loggedInCount: number;
+};
+
+type CountKey = 'totalCount' | 'readCount' | 'writeCount' | 'anonymousCount' | 'loggedInCount';
+
+type Totals = Record<CountKey, number>;
+
+const byCount = (key: CountKey) => (direction: 'asc' | 'desc') =>
+  firstBy((item: DocumentRequestCounter) => item[key], { direction });
+
 const textFilter = createTextFilter(
   'text',
-  (item, filterValue) => {
+  (item: DocumentRequestCounter, filterValue: string) => {
     return item.documentTitle.toLowerCase().includes(filterValue);
   },
-  { prepareFilterValue: filterValue => filterValue.toLowerCase(), skipFilterIf: filterValue => !filterValue }
+  {
+    prepareFilterValue: (filterValue: string) => filterValue.toLowerCase(),
+    skipFilterIf: (filterValue: string) => !filterValue
+  }
 );
 const registeredFromFilter = createDateFilter('registeredFrom');
 const registeredUntilFilter = createDateFilter('registeredUntil');
@@ -45,26 +79,30 @@ const filteringParams = {
   filters: [textFilter, registeredFromFilter, registeredUntilFilter, daysOfWeekFilter]
 };
 
-const totalCountSorter = createSorter('totalCount', 'totalCountColumnHeader', 'sortedByTotalCount', direction =>
-  by(item => item.totalCount, { direction })
+const totalCountSorter = createSorter(
+  'totalCount',
+  'totalCountColumnHeader',
+  'sortedByTotalCount',
+  byCount('totalCount')
 );
-const readCountSorter = createSorter('readCount', 'readCountColumnHeader', 'sortedByReadCount', direction =>
-  by(item => item.readCount, { direction })
-);
-const writeCountSorter = createSorter('writeCount', 'writeCountColumnHeader', 'sortedByWriteCount', direction =>
-  by(item => item.writeCount, { direction })
+const readCountSorter = createSorter('readCount', 'readCountColumnHeader', 'sortedByReadCount', byCount('readCount'));
+const writeCountSorter = createSorter(
+  'writeCount',
+  'writeCountColumnHeader',
+  'sortedByWriteCount',
+  byCount('writeCount')
 );
 const anonymousCountSorter = createSorter(
   'anonymousCount',
   'anonymousCountColumnHeader',
   'sortedByAnonymousCount',
-  direction => by(item => item.anonymousCount, { direction })
+  byCount('anonymousCount')
 );
 const loggedInCountSorter = createSorter(
   'loggedInCount',
   'loggedInCountColumnHeader',
   'sortedByLoggedInCount',
-  direction => by(item => item.loggedInCount, { direction })
+  byCount('loggedInCount')
 );
 
 const sortingParams = {
@@ -102,9 +140,9 @@ function StatisticsDocumentRequestsTab() {
   const { sorting, handleMultiSortingSelectorChange, sortItems } = useSorting(initialQuery, sortingConfiguration);
   const { paging, handlePageChange, adjustPagingToItems } = usePaging(initialQuery);
 
-  const [totals, setTotals] = useState({});
-  const [allItems, setAllItems] = useState([]);
-  const [displayedItems, setDisplayedItems] = useState([]);
+  const [totals, setTotals] = useState<Partial<Totals>>({});
+  const [allItems, setAllItems] = useState<DocumentRequestCounter[]>([]);
+  const [displayedItems, setDisplayedItems] = useState<DocumentRequestCounter[]>([]);
 
   const [serverSideFilters, setServerSideFilters] = useState({
     ...getDateFilterValuesAsMilliseconds(['registeredFrom', 'registeredUntil']),
@@ -154,9 +192,9 @@ function StatisticsDocumentRequestsTab() {
       return deepEqual(oldRange, newRange) ? oldRange : newRange;
     });
 
-    const newDisplayedItems = sortItems(filterItems(allItems));
+    const newDisplayedItems: DocumentRequestCounter[] = sortItems(filterItems(allItems));
 
-    const newTotals = {
+    const newTotals: Totals = {
       totalCount: 0,
       readCount: 0,
       writeCount: 0,
@@ -201,11 +239,11 @@ function StatisticsDocumentRequestsTab() {
     URL.revokeObjectURL(url);
   };
 
-  const determineDisabledDate = date => {
+  const determineDisabledDate = (date: Date) => {
     return date > new Date();
   };
 
-  const renderColumnTitleWithCountSubtitle = ({ title, count = 0 }) => {
+  const renderColumnTitleWithCountSubtitle = ({ title, count = 0 }: { title: string; count?: number }) => {
     return (
       <div className="leading-narrow-em">
         <div>{title}</div>
@@ -214,23 +252,27 @@ function StatisticsDocumentRequestsTab() {
     );
   };
 
-  const renderDocument = item => {
-    const documentUrl = routes.getDocUrl({ id: item.documentId, slug: item.documentSlug });
+  const renderDocument = (item: DocumentRequestCounter) => {
+    const documentUrl = getDocUrl({ id: item.documentId, slug: item.documentSlug });
     return (
-      <a href={documentUrl} className="StatisticsDocumentRequestsTab-documentTitleCell line-clamp-1">
+      <a href={documentUrl} className="line-clamp-1 no-underline">
         {item.documentTitle}
       </a>
     );
   };
 
-  const renderCountColumn = (key, columnHeaderKey, minScreen) => ({
+  const renderCountColumn = (
+    key: CountKey,
+    columnHeaderKey: string,
+    minScreen?: DataTableColumnMeta['minScreen']
+  ): DataTableColumn<DocumentRequestCounter> => ({
     id: key,
     header: () => renderColumnTitleWithCountSubtitle({ title: t(columnHeaderKey), count: totals?.[key] }),
     cell: ({ row }) => formatNumber(row.original[key]),
     meta: { align: 'center', width: '100px', minScreen }
   });
 
-  const tableColumns = [
+  const tableColumns: DataTableColumn<DocumentRequestCounter>[] = [
     {
       id: 'document',
       header: t('common:document'),
@@ -258,8 +300,8 @@ function StatisticsDocumentRequestsTab() {
   ];
 
   return (
-    <div className="StatisticsDocumentRequestsTab">
-      <div className="StatisticsDocumentRequestsTab-filters">
+    <div>
+      <div className="mb-10 grid grid-cols-[repeat(3,1fr)] grid-rows-[auto_1fr] [align-items:start] gap-x-10 gap-y-5 [grid-template-areas:'text_text_sorting'_'registerDate_daysOfWeek_sorting'] tablet:grid-cols-[repeat(2,1fr)] tablet:grid-rows-[auto_auto_1fr] tablet:[grid-template-areas:'text_sorting'_'registerDate_sorting'_'daysOfWeek_sorting'] phone:grid-cols-[1fr] phone:grid-rows-[repeat(4,auto)] phone:gap-x-0 phone:[grid-template-areas:'text'_'registerDate'_'daysOfWeek'_'sorting']">
         <FilterInput
           disabled={isFetchingItems}
           value={getTextFilterValue('text')}
@@ -273,7 +315,7 @@ function StatisticsDocumentRequestsTab() {
           disabledDate={determineDisabledDate}
           className="[grid-area:registerDate]"
           placeholder={[t('common:fromDate'), t('common:untilDate')]}
-          value={getDateRangeFilterValues(['registeredFrom', 'registeredUntil'])}
+          value={getDateRangeFilterValues(['registeredFrom', 'registeredUntil']) as [Date | null, Date | null]}
           onChange={newValues => handleDateRangeFilterChange(['registeredFrom', 'registeredUntil'], newValues)}
         />
         <div className="[grid-area:daysOfWeek]">

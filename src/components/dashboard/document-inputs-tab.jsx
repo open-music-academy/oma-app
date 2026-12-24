@@ -5,7 +5,7 @@ import Spinner from '../spinner.jsx';
 import Markdown from '../markdown.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
-import EmptyState from '../empty-state.jsx';
+import EmptyState from '../empty-state.tsx';
 import routes from '../../utils/routes.js';
 import { IconTextCaption, IconMessageDots } from '../icons/icons.tsx';
 import { useTranslation } from 'react-i18next';

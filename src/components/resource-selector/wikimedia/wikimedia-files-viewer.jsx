@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import React, { memo } from 'react';
 import { Spin } from '../../spin.tsx';
 import { Tooltip } from '../../tooltip.tsx';
-import EmptyState from '../../empty-state.jsx';
+import EmptyState from '../../empty-state.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconSearch } from '../../icons/icons.tsx';
 import useInfiniteScroll from 'react-infinite-scroll-hook';

@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import EmptyState from '../empty-state.jsx';
+import EmptyState from '../empty-state.tsx';
 import routes from '../../utils/routes.js';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';

@@ -1,31 +1,80 @@
-import by from 'thenby';
-import Spinner from './spinner.jsx';
-import PropTypes from 'prop-types';
-import classNames from 'classnames';
+import { firstBy } from 'thenby';
 import prettyBytes from 'pretty-bytes';
+import React, { useEffect, useMemo, useState } from 'react';
+import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
+import Spinner from './spinner.jsx';
 import routes from '../utils/routes.js';
-import EmptyState from './empty-state.jsx';
+import EmptyState from './empty-state.tsx';
 import { useUser } from './user-context.jsx';
 import CustomAlert from './custom-alert.tsx';
 import urlUtils from '../utils/url-utils.js';
 import { IconTextCaption, IconEye, IconLink } from './icons/icons.tsx';
-import { useTranslation } from 'react-i18next';
 import EditIcon from './icons/general/edit-icon.jsx';
 import { useDateFormat } from './locale-context.jsx';
 import DeleteIcon from './icons/general/delete-icon.jsx';
-import React, { useEffect, useMemo, useState } from 'react';
-import { Collapse } from './collapse.tsx';
 import { Timeline } from './timeline.tsx';
-import { toast } from 'sonner';
 import { Tooltip } from './tooltip.tsx';
 import { Button } from './ui/button.tsx';
 import { confirmDocumentInputDelete } from './confirmation-dialogs.jsx';
 import { getVersionedDocumentRevisions } from '../utils/document-utils.js';
 import { STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../domain/constants.js';
-import { documentInputShape, documentRevisionShape } from '../ui/default-prop-types.js';
 import { fullsizeDangerActionButtonClassName } from './utility-classes.ts';
+import {
+  HistoryItem,
+  HistoryItemActions,
+  HistoryItemDot,
+  HistoryItemHeader,
+  HistoryItemInfo,
+  HistoryItemRow,
+  HistoryPanel,
+  historyItemValueClassName
+} from './history-panel.tsx';
 
 const PENDING_ITEM_KEY = 'pending';
+
+type UserRef = { _id: string; displayName: string };
+
+type DocumentInput = {
+  _id: string;
+  documentRevisionId: string;
+  createdOn: string | Date;
+  createdBy: UserRef;
+};
+
+type DocumentRevision = {
+  _id: string;
+  order: number;
+};
+
+type VersionedDocumentRevision = DocumentRevision & {
+  version: number;
+  isLatestVersion: boolean;
+};
+
+type TimelineEntry = {
+  _id: string | null;
+  key: string;
+  displayNumber: number | null;
+  createdOn: string | Date | null;
+  createdBy: UserRef;
+  versionedDocumentRevision: VersionedDocumentRevision | undefined;
+  permalinkUrl: string | null;
+  isPending: boolean;
+};
+
+type DocumentInputsPanelProps = {
+  loading: boolean;
+  hasPendingInputChanges: boolean;
+  pendingFilesSize: number;
+  inputSubmittingDisabled: boolean;
+  documentInputs: DocumentInput[];
+  selectedDocumentInputId?: string | null;
+  documentRevisions: DocumentRevision[];
+  showUsers: boolean;
+  onViewClick: (documentInputId: string) => void;
+  onDeleteClick: (documentInputId: string) => void;
+};
 
 function DocumentInputsPanel({
   loading,
@@ -38,17 +87,20 @@ function DocumentInputsPanel({
   showUsers,
   onViewClick,
   onDeleteClick
-}) {
-  const user = useUser();
+}: DocumentInputsPanelProps) {
+  const user = useUser() as UserRef;
   const { formatDate } = useDateFormat();
   const { t } = useTranslation('documentInputsPanel');
 
-  const [expandedKeys, setExpandedKeys] = useState([]);
+  const [expandedKeys, setExpandedKeys] = useState<string[]>([]);
 
   const timelineEntries = useMemo(() => {
-    const versionedDocumentRevisions = getVersionedDocumentRevisions(documentRevisions, t);
+    const versionedDocumentRevisions = getVersionedDocumentRevisions(
+      documentRevisions,
+      t
+    ) as VersionedDocumentRevision[];
 
-    const entries = documentInputs.map((input, index) => ({
+    const entries: TimelineEntry[] = documentInputs.map((input, index) => ({
       _id: input._id,
       key: input._id,
       displayNumber: documentInputs.length - index,
@@ -72,7 +124,7 @@ function DocumentInputsPanel({
       });
     }
 
-    return entries.sort(by(x => x.isPending, 'desc').thenBy(x => x.createdOn, 'desc'));
+    return entries.sort(firstBy((x: TimelineEntry) => x.isPending, 'desc').thenBy(x => x.createdOn, 'desc'));
   }, [documentInputs, documentRevisions, hasPendingInputChanges, inputSubmittingDisabled, t, user]);
 
   useEffect(() => {
@@ -80,83 +132,69 @@ function DocumentInputsPanel({
     setExpandedKeys(oldKeys => [PENDING_ITEM_KEY, ...oldKeys].filter(key => possibleKeys.has(key)));
   }, [timelineEntries]);
 
-  const handlePermalinkButtonClick = async entry => {
+  const handlePermalinkButtonClick = async (permalinkUrl: string) => {
     try {
-      await window.navigator.clipboard.writeText(entry.permalinkUrl);
+      await window.navigator.clipboard.writeText(permalinkUrl);
       toast.success(t('common:permalinkCopied'));
     } catch {
       const msg = (
         <span>
           <span>{t('common:permalinkCouldNotBeCopied')}:</span>
           <br />
-          <a href={entry.permalinkUrl}>{entry.permalinkUrl}</a>
+          <a href={permalinkUrl}>{permalinkUrl}</a>
         </span>
       );
       toast.error(msg, { duration: 10000 });
     }
   };
 
-  const handleDocumentInputDeleteClick = documentInput => {
-    confirmDocumentInputDelete(t, formatDate(documentInput.createdOn), () => onDeleteClick(documentInput._id));
+  const handleDocumentInputDeleteClick = (documentInputId: string, createdOn: string | Date | null) => {
+    confirmDocumentInputDelete(t, formatDate(createdOn), () => onDeleteClick(documentInputId));
   };
 
-  const renderTimelineItemDot = entry => {
+  const renderTimelineItemDot = (entry: TimelineEntry) => {
     if (entry.isPending) {
-      return (
-        <div className="HistoryPanel-itemDot HistoryPanel-itemDot--icon">
-          <EditIcon />
-        </div>
-      );
+      return <HistoryItemDot icon={<EditIcon />} />;
     }
-
     if (entry._id === selectedDocumentInputId) {
-      return (
-        <div className="HistoryPanel-itemDot HistoryPanel-itemDot--icon">
-          <IconEye aria-label="Selected" />
-        </div>
-      );
+      return <HistoryItemDot icon={<IconEye aria-label="Selected" />} />;
     }
-
-    return <div className="HistoryPanel-itemDot HistoryPanel-itemDot--circle" />;
+    return <HistoryItemDot />;
   };
 
-  const renderTimelineItemHeader = entry => {
-    const isOpenPanel = expandedKeys.includes(entry.key);
-    const userProfileUrl = routes.getUserProfileUrl(entry.createdBy._id);
-
+  const renderTimelineItemHeader = (entry: TimelineEntry) => {
     const headerText = entry.isPending
       ? t('pendingInputHeader')
       : t('existingInputHeader', { number: entry.displayNumber, date: formatDate(entry.createdOn) });
 
     return (
-      <span className="HistoryPanel-itemHeader">
-        <div className={classNames('HistoryPanel-itemHeaderText', { 'is-open-panel': isOpenPanel })}>{headerText}</div>
-        {!!showUsers && (
-          <div className="HistoryPanel-itemHeaderSubtext">
-            <a
-              className="HistoryPanel-itemContentRowValue HistoryPanel-itemContentRowValue--withoutLabel"
-              href={userProfileUrl}
-            >
+      <HistoryItemHeader
+        text={headerText}
+        isOpen={expandedKeys.includes(entry.key)}
+        subtext={
+          !!showUsers && (
+            <a className={historyItemValueClassName} href={routes.getUserProfileUrl(entry.createdBy._id)}>
               {entry.createdBy.displayName}
             </a>
-          </div>
-        )}
-      </span>
+          )
+        }
+      />
     );
   };
 
-  const renderTimelineItemActions = entry => {
-    if (entry.isPending) {
-      return <div className="HistoryPanel-itemInfo">{t('pendingInfoText')}</div>;
+  const renderTimelineItemActions = (entry: TimelineEntry) => {
+    const { _id: documentInputId, permalinkUrl } = entry;
+    if (entry.isPending || !documentInputId || !permalinkUrl) {
+      return <HistoryItemInfo>{t('pendingInfoText')}</HistoryItemInfo>;
     }
 
     return (
-      <div className="HistoryPanel-itemActions">
+      <HistoryItemActions>
         <Tooltip title={t('common:permalinkButtonTooltip')}>
           <Button
             aria-label="Copy permalink"
             variant="outline"
-            onClick={() => handlePermalinkButtonClick(entry)}
+            onClick={() => handlePermalinkButtonClick(permalinkUrl)}
             size="icon"
           >
             <IconLink />
@@ -167,7 +205,7 @@ function DocumentInputsPanel({
             aria-label="View"
             variant="outline"
             disabled={hasPendingInputChanges}
-            onClick={() => onViewClick(entry._id)}
+            onClick={() => onViewClick(documentInputId)}
             size="icon"
           >
             <IconEye />
@@ -177,59 +215,51 @@ function DocumentInputsPanel({
           <Button
             variant="outline"
             className={fullsizeDangerActionButtonClassName}
-            onClick={() => handleDocumentInputDeleteClick(entry)}
+            onClick={() => handleDocumentInputDeleteClick(documentInputId, entry.createdOn)}
             size="icon"
           >
             <DeleteIcon />
           </Button>
         </Tooltip>
-      </div>
+      </HistoryItemActions>
     );
   };
 
-  const renderTimelineItemContent = entry => {
-    const latestVersionText = entry.versionedDocumentRevision.isLatestVersion ? ` (${t('common:latest')})` : '';
+  const renderTimelineItemContent = (entry: TimelineEntry) => {
+    const latestVersionText = entry.versionedDocumentRevision?.isLatestVersion ? ` (${t('common:latest')})` : '';
 
     return (
       <div>
-        <div className="HistoryPanel-itemContentRow">
-          <div>{t('documentVersion')}: </div>
-          <div className="HistoryPanel-itemContentRowValue">
-            {entry.versionedDocumentRevision.version} {latestVersionText}
-          </div>
-        </div>
+        <HistoryItemRow label={t('documentVersion')}>
+          {entry.versionedDocumentRevision?.version} {latestVersionText}
+        </HistoryItemRow>
         {renderTimelineItemActions(entry)}
       </div>
     );
   };
 
-  const getActivityItem = entry => {
+  const getActivityItem = (entry: TimelineEntry) => {
     return {
+      key: entry.key,
       dot: renderTimelineItemDot(entry),
       children: (
-        <div className="HistoryPanel-item">
-          <Collapse
-            ghost
-            expandIconPosition="end"
-            activeKey={expandedKeys}
-            onChange={setExpandedKeys}
-            items={[
-              {
-                key: entry.key,
-                label: renderTimelineItemHeader(entry),
-                showArrow: !entry.isPending,
-                collapsible: entry.isPending ? 'icon' : 'header',
-                children: renderTimelineItemContent(entry)
-              }
-            ]}
-          />
-        </div>
+        <HistoryItem
+          activeKey={expandedKeys}
+          onChange={setExpandedKeys}
+          item={{
+            key: entry.key,
+            label: renderTimelineItemHeader(entry),
+            showArrow: !entry.isPending,
+            collapsible: entry.isPending ? 'icon' : 'header',
+            children: renderTimelineItemContent(entry)
+          }}
+        />
       )
     };
   };
 
   return (
-    <div className="HistoryPanel">
+    <HistoryPanel>
       {!!inputSubmittingDisabled && <CustomAlert message={t('inputSubmittingDisabledAlert')} type="error" />}
       {pendingFilesSize > STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES && (
         <CustomAlert
@@ -249,21 +279,8 @@ function DocumentInputsPanel({
         />
       )}
       {!loading && !!timelineEntries.length && <Timeline mode="left" items={timelineEntries.map(getActivityItem)} />}
-    </div>
+    </HistoryPanel>
   );
 }
-
-DocumentInputsPanel.propTypes = {
-  loading: PropTypes.bool.isRequired,
-  hasPendingInputChanges: PropTypes.bool.isRequired,
-  pendingFilesSize: PropTypes.number.isRequired,
-  inputSubmittingDisabled: PropTypes.bool.isRequired,
-  documentInputs: PropTypes.arrayOf(documentInputShape).isRequired,
-  selectedDocumentInputId: PropTypes.string,
-  documentRevisions: PropTypes.arrayOf(documentRevisionShape).isRequired,
-  showUsers: PropTypes.bool.isRequired,
-  onViewClick: PropTypes.func.isRequired,
-  onDeleteClick: PropTypes.func.isRequired
-};
 
 export default DocumentInputsPanel;

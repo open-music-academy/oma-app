@@ -4,7 +4,7 @@ import Logger from '../../common/logger.js';
 import { useTranslation } from 'react-i18next';
 import { cssUrl } from '../../utils/css-utils.js';
 import * as reactDropzoneNs from 'react-dropzone';
-import EmptyState from '../../components/empty-state.jsx';
+import EmptyState from '../../components/empty-state.tsx';
 import HttpClient from '../../api-clients/http-client.ts';
 import ColorPicker from '../../components/color-picker.tsx';
 import { handleApiError } from '../../ui/error-helper.js';

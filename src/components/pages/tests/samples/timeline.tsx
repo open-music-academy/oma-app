@@ -2,7 +2,7 @@ import React from 'react';
 import { Timeline } from '../../../timeline.tsx';
 import type { TimelineItem } from '../../../timeline.tsx';
 import { IconCircleCheck, IconPencil, IconStarFilled } from '../../../icons/icons.tsx';
-import { Playground, Sample, SampleSection, SampleState, SampleStates, boolean, number } from '../sample.tsx';
+import { Playground, Sample, SampleSection, SampleState, SampleStates, boolean, choice, number } from '../sample.tsx';
 
 const STEPS = [
   { key: 'created', label: '09:00', dot: <IconStarFilled />, children: 'Document created' },
@@ -42,6 +42,9 @@ export default function TimelineSample() {
           <SampleState label="Labels and custom dots">
             <Timeline className="w-full" items={itemsOf({ count: 3, labels: true, dots: true })} />
           </SampleState>
+          <SampleState label="Narrow labels (hidden on phones)">
+            <Timeline className="w-full" labelWidth="narrow" items={itemsOf({ count: 3, labels: true, dots: true })} />
+          </SampleState>
         </SampleStates>
       </SampleSection>
       <SampleSection title="Playground">
@@ -49,10 +52,11 @@ export default function TimelineSample() {
           controls={{
             count: number(3, { min: 0, max: STEPS.length }),
             labels: boolean(),
-            dots: boolean()
+            dots: boolean(),
+            labelWidth: choice(['half', 'narrow'])
           }}
         >
-          {values => <Timeline className="w-full" items={itemsOf(values)} />}
+          {values => <Timeline className="w-full" labelWidth={values.labelWidth} items={itemsOf(values)} />}
         </Playground>
       </SampleSection>
     </Sample>

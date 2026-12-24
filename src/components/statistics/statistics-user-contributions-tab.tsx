@@ -1,8 +1,9 @@
-import by from 'thenby';
+import { firstBy } from 'thenby';
 import { TAB } from './constants.js';
 import deepEqual from 'fast-deep-equal';
 import routes from '../../utils/routes.js';
-import FilterInput from '../filter-input.jsx';
+import FilterInput from '../filter-input.tsx';
+import type { DataTableColumn } from '../data-table.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconTableDown } from '../icons/icons.tsx';
 import { usePaging } from '../../ui/paging-hooks.js';
@@ -24,18 +25,61 @@ import { useDebouncedFetchingState, useInitialQuery } from '../../ui/hooks.js';
 import { createSorter, useSorting, useSortingConfiguration } from '../../ui/sorting-hooks.js';
 import {
   createDateFilter,
-  createTextFilter,
+  createTextFilter as jsCreateTextFilter,
   useFiltering,
   useFilteringConfiguration
 } from '../../ui/filtering-hooks.js';
 import { tableWithPaginationClassName } from '../utility-classes.ts';
 
+// JavaScript modules whose inferred types are too narrow (their optional arguments)
+const createTextFilter = jsCreateTextFilter as unknown as <TItem>(
+  name: string,
+  filterFunc?: ((item: TItem, filterValue: string) => boolean) | null,
+  options?: {
+    defaultValue?: string;
+    prepareFilterValue?: (filterValue: string) => string;
+    skipFilterIf?: (filterValue: string) => boolean;
+  }
+) => ReturnType<typeof jsCreateTextFilter>;
+const getDocUrl = routes.getDocUrl as unknown as (args: { id: string; slug: string }) => string;
+
+type UserContribution = {
+  userId: string;
+  userDisplayName: string;
+  documentsCreatedCount: number;
+  documentsContributedToCount: number;
+  ownDocumentsContributedToCount: number;
+  otherDocumentsContributedToCount: number;
+};
+
+type CountKey = Exclude<keyof UserContribution, 'userId' | 'userDisplayName'>;
+
+type Totals = Record<CountKey, number>;
+
+type ContributedDocument = { _id: string; slug: string; title: string };
+
+type ContributionsDetails = {
+  isLoading: boolean;
+  hasError: boolean;
+  contributions: {
+    documentsCreated: string[];
+    ownDocumentsContributedTo: string[];
+    otherDocumentsContributedTo: string[];
+  } | null;
+};
+
+const byCount = (key: CountKey) => (direction: 'asc' | 'desc') =>
+  firstBy((item: UserContribution) => item[key], { direction });
+
 const textFilter = createTextFilter(
   'text',
-  (item, filterValue) => {
+  (item: UserContribution, filterValue: string) => {
     return item.userDisplayName.toLowerCase().includes(filterValue);
   },
-  { prepareFilterValue: filterValue => filterValue.toLowerCase(), skipFilterIf: filterValue => !filterValue }
+  {
+    prepareFilterValue: (filterValue: string) => filterValue.toLowerCase(),
+    skipFilterIf: (filterValue: string) => !filterValue
+  }
 );
 const contributedFromFilter = createDateFilter('contributedFrom');
 const contributedUntilFilter = createDateFilter('contributedUntil');
@@ -44,32 +88,32 @@ const filteringParams = {
   filters: [textFilter, contributedFromFilter, contributedUntilFilter]
 };
 
-const querySorter = createSorter('user', 'userNameColumnHeader', 'sortedByUserName', direction =>
-  by(item => item.userDisplayName, { direction, ignoreCase: true })
+const querySorter = createSorter('user', 'userNameColumnHeader', 'sortedByUserName', (direction: 'asc' | 'desc') =>
+  firstBy((item: UserContribution) => item.userDisplayName, { direction, ignoreCase: true })
 );
 const documentsCreatedSorter = createSorter(
   'documentsCreated',
   'createdDocumentsCountColumnHeader',
   'sortedByCreatedDocuments',
-  direction => by(item => item.documentsCreatedCount, { direction })
+  byCount('documentsCreatedCount')
 );
 const documentsContributedToSorter = createSorter(
   'documentsContributedTo',
   'editedDocumentsCountColumnHeader',
   'sortedByEditedDocuments',
-  direction => by(item => item.documentsContributedToCount, { direction })
+  byCount('documentsContributedToCount')
 );
 const ownDocumentsContributedToSorter = createSorter(
   'ownDocumentsContributedTo',
   'ownEditedDocumentsCountSortingHeader',
   'sortedByOwnEditedDocuments',
-  direction => by(item => item.ownDocumentsContributedToCount, { direction })
+  byCount('ownDocumentsContributedToCount')
 );
 const otherDocumentsContributedToSorter = createSorter(
   'otherDocumentsContributedTo',
   'otherEditedDocumentsCountSortingHeader',
   'sortedByOtherEditedDocuments',
-  direction => by(item => item.otherDocumentsContributedToCount, { direction })
+  byCount('otherDocumentsContributedToCount')
 );
 
 const sortingParams = {
@@ -112,11 +156,13 @@ function StatisticsUserContributionsTab() {
   const { sorting, handleSortingSelectorChange, sortItems } = useSorting(initialQuery, sortingConfiguration);
   const { paging, handlePageChange, adjustPagingToItems } = usePaging(initialQuery);
 
-  const [totals, setTotals] = useState(null);
-  const [allItems, setAllItems] = useState([]);
-  const [documentsMap, setDocumentsMap] = useState({});
-  const [displayedItems, setDisplayedItems] = useState([]);
-  const [userContributionsDetailsMap, setUserContributionsDetailsMap] = useState({});
+  const [totals, setTotals] = useState<Totals | null>(null);
+  const [allItems, setAllItems] = useState<UserContribution[]>([]);
+  const [documentsMap, setDocumentsMap] = useState<Record<string, ContributedDocument>>({});
+  const [displayedItems, setDisplayedItems] = useState<UserContribution[]>([]);
+  const [userContributionsDetailsMap, setUserContributionsDetailsMap] = useState<Record<string, ContributionsDetails>>(
+    {}
+  );
 
   const [serverSideFilters, setServerSideFilters] = useState(
     getDateFilterValuesAsMilliseconds(['contributedFrom', 'contributedUntil'])
@@ -127,7 +173,7 @@ function StatisticsUserContributionsTab() {
       setIsFetchingItems(true);
       const apiClientResponse = await statisticsApiClient.getUserContributions({ ...serverSideFilters });
 
-      const { userContributions } = apiClientResponse;
+      const userContributions: UserContribution[] = apiClientResponse.userContributions;
 
       for (const userContribution of userContributions) {
         userContribution.documentsContributedToCount =
@@ -142,7 +188,7 @@ function StatisticsUserContributionsTab() {
   }, [serverSideFilters, setIsFetchingItems, statisticsApiClient]);
 
   const fetchUserContributionsDetails = useCallback(
-    async userId => {
+    async (userId: string) => {
       setUserContributionsDetailsMap(oldValue => ({
         ...oldValue,
         [userId]: { isLoading: true, hasError: false, contributions: null }
@@ -159,7 +205,7 @@ function StatisticsUserContributionsTab() {
         }));
         setDocumentsMap(oldValue => ({
           ...oldValue,
-          ...Object.fromEntries(documents.map(doc => [doc._id, doc]))
+          ...Object.fromEntries((documents as ContributedDocument[]).map(doc => [doc._id, doc]))
         }));
       } catch {
         setUserContributionsDetailsMap(oldValue => ({
@@ -201,9 +247,9 @@ function StatisticsUserContributionsTab() {
       return deepEqual(oldRange, newRange) ? oldRange : newRange;
     });
 
-    const newDisplayedItems = sortItems(filterItems(allItems));
+    const newDisplayedItems: UserContribution[] = sortItems(filterItems(allItems));
 
-    const newTotals = {
+    const newTotals: Totals = {
       documentsCreatedCount: 0,
       documentsContributedToCount: 0,
       ownDocumentsContributedToCount: 0,
@@ -236,11 +282,19 @@ function StatisticsUserContributionsTab() {
     URL.revokeObjectURL(url);
   };
 
-  const determineDisabledDate = date => {
+  const determineDisabledDate = (date: Date) => {
     return date > new Date();
   };
 
-  const renderColumnTitleWithCountSubtitle = ({ title, count = 0, distinct = false }) => {
+  const renderColumnTitleWithCountSubtitle = ({
+    title,
+    count = 0,
+    distinct = false
+  }: {
+    title: string;
+    count?: number;
+    distinct?: boolean;
+  }) => {
     return (
       <div className="leading-narrow-em">
         <div>{title}</div>
@@ -251,12 +305,12 @@ function StatisticsUserContributionsTab() {
     );
   };
 
-  const renderDocumentLink = documentId => {
+  const renderDocumentLink = (documentId: string) => {
     const doc = documentsMap[documentId];
-    return <a href={routes.getDocUrl({ id: doc._id, slug: doc.slug })}>{doc.title}</a>;
+    return <a href={getDocUrl({ id: doc._id, slug: doc.slug })}>{doc.title}</a>;
   };
 
-  const renderDocumentList = (documentIds, header) => {
+  const renderDocumentList = (documentIds: string[], header: string) => {
     if (!documentIds.length) {
       return null;
     }
@@ -273,7 +327,7 @@ function StatisticsUserContributionsTab() {
     );
   };
 
-  const renderExpandedRow = ({ userId }) => {
+  const renderExpandedRow = ({ userId }: UserContribution) => {
     const entry = userContributionsDetailsMap[userId];
     if (!entry) {
       setTimeout(() => fetchUserContributionsDetails(userId), 0);
@@ -287,7 +341,7 @@ function StatisticsUserContributionsTab() {
       );
     }
 
-    if (entry.hasError) {
+    if (entry.hasError || !entry.contributions) {
       return (
         <div className="grid justify-center px-0 py-[15px] font-bold text-destructive">
           {t('tagDetailsErrorMessage')}
@@ -307,16 +361,21 @@ function StatisticsUserContributionsTab() {
     );
   };
 
-  const renderUser = item => {
+  const renderUser = (item: UserContribution) => {
     const userProfileUrl = routes.getUserProfileUrl(item.userId);
     return (
-      <a href={userProfileUrl} className="StatisticsUserContributionsTab-userNameCell line-clamp-1">
+      <a href={userProfileUrl} className="line-clamp-1 no-underline">
         {item.userDisplayName}
       </a>
     );
   };
 
-  const renderCountColumn = (key, columnHeaderKey, totalKey, distinct) => ({
+  const renderCountColumn = (
+    key: CountKey,
+    columnHeaderKey: string,
+    totalKey: CountKey,
+    distinct: boolean
+  ): DataTableColumn<UserContribution> => ({
     id: key,
     header: () =>
       renderColumnTitleWithCountSubtitle({ title: t(columnHeaderKey), count: totals?.[totalKey], distinct }),
@@ -324,7 +383,7 @@ function StatisticsUserContributionsTab() {
     meta: { align: 'center', width: '140px' }
   });
 
-  const tableColumns = [
+  const tableColumns: DataTableColumn<UserContribution>[] = [
     { id: 'userName', header: t('userNameColumnHeader'), cell: ({ row }) => renderUser(row.original) },
     renderCountColumn('documentsCreatedCount', 'createdDocumentsCountColumnHeader', 'documentsCreatedCount', false),
     renderCountColumn(
@@ -355,7 +414,7 @@ function StatisticsUserContributionsTab() {
   ];
 
   return (
-    <div className="StatisticsUserContributionsTab">
+    <div>
       <div className="mb-[40px] grid grid-cols-[2fr_1fr_auto] grid-rows-[auto] items-center gap-[15px] phone:grid-cols-[100%] phone:grid-rows-[repeat(3,auto)]">
         <FilterInput
           disabled={isFetchingItems}
@@ -370,7 +429,7 @@ function StatisticsUserContributionsTab() {
           disabledDate={determineDisabledDate}
           className="min-w-[320px]"
           placeholder={[t('common:fromDate'), t('common:untilDate')]}
-          value={getDateRangeFilterValues(['contributedFrom', 'contributedUntil'])}
+          value={getDateRangeFilterValues(['contributedFrom', 'contributedUntil']) as [Date | null, Date | null]}
           onChange={newValues => handleDateRangeFilterChange(['contributedFrom', 'contributedUntil'], newValues)}
         />
         <div className="grid [justify-content:end]">

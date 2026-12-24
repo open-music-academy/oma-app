@@ -1,19 +1,46 @@
-import PropTypes from 'prop-types';
-import classNames from 'classnames';
+import React, { useMemo, useState } from 'react';
+import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
 import routes from '../utils/routes.js';
 import urlUtils from '../utils/url-utils.js';
-import { useTranslation } from 'react-i18next';
-import React, { useMemo, useState } from 'react';
 import { useDateFormat } from './locale-context.jsx';
-import { documentRevisionShape } from '../ui/default-prop-types.js';
-import { Collapse } from './collapse.tsx';
 import { Timeline } from './timeline.tsx';
-import { toast } from 'sonner';
 import { Tooltip } from './tooltip.tsx';
 import { Button } from './ui/button.tsx';
 import { getVersionedDocumentRevisions } from '../utils/document-utils.js';
 import { ensureIsExcluded, ensureIsIncluded } from '../utils/array-utils.js';
 import { IconEye, IconLink, IconArrowsLeftRight, IconArrowBackUp } from './icons/icons.tsx';
+import {
+  HistoryItem,
+  HistoryItemActions,
+  HistoryItemDot,
+  HistoryItemHeader,
+  HistoryItemRow,
+  HistoryPanel
+} from './history-panel.tsx';
+
+type DocumentRevision = {
+  _id: string;
+  documentId: string;
+  order: number;
+  createdOn: string | Date;
+  createdBy: { _id: string; displayName: string };
+  createdBecause?: string;
+};
+
+type VersionedDocumentRevision = DocumentRevision & {
+  version: number;
+  versionText: string;
+  isLatestVersion: boolean;
+};
+
+type DocumentVersionHistoryProps = {
+  documentRevisions: DocumentRevision[];
+  selectedDocumentRevision?: DocumentRevision | null;
+  canRestore: boolean;
+  onViewClick: (documentRevisionId: string) => void;
+  onRestoreClick: (params: { documentRevisionId: string; documentId: string }) => void;
+};
 
 function DocumentVersionHistory({
   documentRevisions,
@@ -21,17 +48,17 @@ function DocumentVersionHistory({
   canRestore,
   onViewClick,
   onRestoreClick
-}) {
+}: DocumentVersionHistoryProps) {
   const { formatDate } = useDateFormat();
   const { t } = useTranslation('documentVersionHistory');
-  const [idsOfExpandedDocumentRevisions, setIdsOfExpandedDocumentRevisions] = useState([]);
+  const [idsOfExpandedDocumentRevisions, setIdsOfExpandedDocumentRevisions] = useState<string[]>([]);
 
   const versionedDocumentRevisions = useMemo(
-    () => getVersionedDocumentRevisions(documentRevisions, t),
+    () => getVersionedDocumentRevisions(documentRevisions, t) as VersionedDocumentRevision[],
     [documentRevisions, t]
   );
 
-  const handleCollapseChange = (documentRevisionId, isOpen) => {
+  const handleCollapseChange = (documentRevisionId: string, isOpen: boolean) => {
     if (isOpen) {
       setIdsOfExpandedDocumentRevisions(ensureIsIncluded(idsOfExpandedDocumentRevisions, documentRevisionId));
     } else {
@@ -39,7 +66,7 @@ function DocumentVersionHistory({
     }
   };
 
-  const handlePermalinkButtonClick = async documentRevision => {
+  const handlePermalinkButtonClick = async (documentRevision: VersionedDocumentRevision) => {
     const permalinkUrl = urlUtils.createFullyQualifiedUrl(routes.getDocumentRevisionUrl(documentRevision._id));
     try {
       await window.navigator.clipboard.writeText(permalinkUrl);
@@ -56,7 +83,7 @@ function DocumentVersionHistory({
     }
   };
 
-  const handleCompareToLatestButtonClick = documentRevision => {
+  const handleCompareToLatestButtonClick = (documentRevision: VersionedDocumentRevision) => {
     const url = routes.getDocumentRevisionComparisonUrl({
       documentId: documentRevision.documentId,
       oldId: documentRevision._id,
@@ -66,40 +93,13 @@ function DocumentVersionHistory({
     window.open(url, '_blank');
   };
 
-  const handleRestoreButtonClick = documentRevision => {
+  const handleRestoreButtonClick = (documentRevision: VersionedDocumentRevision) => {
     onRestoreClick({ documentRevisionId: documentRevision._id, documentId: documentRevision.documentId });
   };
 
-  const renderTimelineItemDot = documentRevision => {
-    const isSelectedDocumentRevision = selectedDocumentRevision?._id === documentRevision._id;
-
-    if (isSelectedDocumentRevision) {
-      return (
-        <div className="HistoryPanel-itemDot HistoryPanel-itemDot--icon">
-          <IconEye aria-label="Selected" />
-        </div>
-      );
-    }
-
-    return <div className="HistoryPanel-itemDot HistoryPanel-itemDot--circle" />;
-  };
-
-  const renderTimelineItemHeader = documentRevision => {
-    const isOpenPanel = idsOfExpandedDocumentRevisions.includes(documentRevision._id);
-
+  const renderTimelineItemActions = (documentRevision: VersionedDocumentRevision) => {
     return (
-      <span className="HistoryPanel-itemHeader">
-        <div className={classNames('HistoryPanel-itemHeaderText', { 'is-open-panel': isOpenPanel })}>
-          {documentRevision.versionText}
-        </div>
-        <div className="HistoryPanel-itemHeaderSubtext">{formatDate(documentRevision.createdOn)}</div>
-      </span>
-    );
-  };
-
-  const renderTimelineItemActions = documentRevision => {
-    return (
-      <div className="HistoryPanel-itemActions">
+      <HistoryItemActions>
         <Tooltip title={t('common:permalinkButtonTooltip')}>
           <Button
             aria-label="Copy permalink"
@@ -141,71 +141,54 @@ function DocumentVersionHistory({
             <IconEye />
           </Button>
         </Tooltip>
-      </div>
+      </HistoryItemActions>
     );
   };
 
-  const renderTimelineItemContent = documentRevision => {
-    const userProfileUrl = routes.getUserProfileUrl(documentRevision.createdBy._id);
-
+  const renderTimelineItemContent = (documentRevision: VersionedDocumentRevision) => {
     return (
       <div>
-        <div className="HistoryPanel-itemContentRow">
-          <div>{t('common:user')}:</div>
-          <a className="HistoryPanel-itemContentRowValue" href={userProfileUrl}>
-            {documentRevision.createdBy.displayName}
-          </a>
-        </div>
-        <div className="HistoryPanel-itemContentRow">
-          <div>{t('common:id')}:</div>
-          <div className="HistoryPanel-itemContentRowValue">{documentRevision._id}</div>
-        </div>
-        <div className="HistoryPanel-itemContentRow">
-          <div>{t('reasonRowLabel')}:</div>
-          <div className="HistoryPanel-itemContentRowValue">
-            {documentRevision.createdBecause || t('reasonRowMissingValue')}
-          </div>
-        </div>
+        <HistoryItemRow label={t('common:user')} href={routes.getUserProfileUrl(documentRevision.createdBy._id)}>
+          {documentRevision.createdBy.displayName}
+        </HistoryItemRow>
+        <HistoryItemRow label={t('common:id')}>{documentRevision._id}</HistoryItemRow>
+        <HistoryItemRow label={t('reasonRowLabel')}>
+          {documentRevision.createdBecause || t('reasonRowMissingValue')}
+        </HistoryItemRow>
         {renderTimelineItemActions(documentRevision)}
       </div>
     );
   };
 
-  const getActivityItem = documentRevision => {
+  const getActivityItem = (documentRevision: VersionedDocumentRevision) => {
+    const isSelected = selectedDocumentRevision?._id === documentRevision._id;
     return {
-      dot: renderTimelineItemDot(documentRevision),
+      key: documentRevision._id,
+      dot: <HistoryItemDot icon={isSelected ? <IconEye aria-label="Selected" /> : null} />,
       children: (
-        <div className="HistoryPanel-item">
-          <Collapse
-            ghost
-            expandIconPosition="end"
-            items={[
-              {
-                key: documentRevision._id,
-                label: renderTimelineItemHeader(documentRevision),
-                children: renderTimelineItemContent(documentRevision)
-              }
-            ]}
-            onChange={activeKeys => handleCollapseChange(documentRevision._id, !!activeKeys.length)}
-          />
-        </div>
+        <HistoryItem
+          item={{
+            key: documentRevision._id,
+            label: (
+              <HistoryItemHeader
+                text={documentRevision.versionText}
+                isOpen={idsOfExpandedDocumentRevisions.includes(documentRevision._id)}
+                subtext={formatDate(documentRevision.createdOn)}
+              />
+            ),
+            children: renderTimelineItemContent(documentRevision)
+          }}
+          onChange={activeKeys => handleCollapseChange(documentRevision._id, !!activeKeys.length)}
+        />
       )
     };
   };
 
   return (
-    <div className="HistoryPanel">
+    <HistoryPanel>
       <Timeline mode="left" items={versionedDocumentRevisions.map(getActivityItem)} />
-    </div>
+    </HistoryPanel>
   );
 }
-
-DocumentVersionHistory.propTypes = {
-  documentRevisions: PropTypes.arrayOf(documentRevisionShape).isRequired,
-  selectedDocumentRevision: documentRevisionShape,
-  canRestore: PropTypes.bool.isRequired,
-  onViewClick: PropTypes.func.isRequired,
-  onRestoreClick: PropTypes.func.isRequired
-};
 
 export default DocumentVersionHistory;

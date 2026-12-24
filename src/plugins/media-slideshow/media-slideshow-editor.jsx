@@ -23,7 +23,7 @@ import { usePercentageFormat } from '../../components/locale-context.jsx';
 import { ensureIsExcluded, removeItemAt } from '../../utils/array-utils.js';
 import CopyrightNoticeEditor from '../../components/copyright-notice-editor.jsx';
 import { useMediaDurations } from '../../components/media-player/media-hooks.js';
-import EmptyState, { EMPTY_STATE_STATUS } from '../../components/empty-state.jsx';
+import EmptyState, { EMPTY_STATE_STATUS } from '../../components/empty-state.tsx';
 import PlayerSettingsEditor from '../../components/media-player/player-settings-editor.jsx';
 import { MEDIA_SCREEN_MODE, SOURCE_TYPE } from '../../domain/constants.js';
 import { Form, FormItem } from '../../components/form.tsx';

@@ -21,7 +21,7 @@ import React, { Fragment, useEffect, useState } from 'react';
 import DuplicateIcon from './icons/general/duplicate-icon.jsx';
 import { memoAndTransformProps } from '../ui/react-helper.jsx';
 import HardDeleteIcon from './icons/general/hard-delete-icon.jsx';
-import EmptyState, { EMPTY_STATE_STATUS } from './empty-state.jsx';
+import EmptyState, { EMPTY_STATE_STATUS } from './empty-state.tsx';
 import CopyToClipboardIcon from './icons/general/copy-to-clipboard-icon.jsx';
 import { getSectionElementDataAttributes } from '../utils/document-utils.js';
 import DocumentInputSectionComments from './document-input-section-comments.jsx';
