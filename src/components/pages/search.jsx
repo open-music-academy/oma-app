@@ -2,7 +2,7 @@ import by from 'thenby';
 import SearchBar from '../search-bar.jsx';
 import routes from '../../utils/routes.js';
 import Logger from '../../common/logger.js';
-import TagSelector from '../tag-selector.jsx';
+import TagSelector from '../tag-selector.tsx';
 import FilterInput from '../filter-input.jsx';
 import TagsExpander from '../tags-expander.jsx';
 import { useTranslation } from 'react-i18next';

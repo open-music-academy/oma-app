@@ -9,7 +9,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import cloneDeep from '../../utils/clone-deep.js';
 import { KeyWhite, KeyWhiteWithBlack } from './custom/keys.jsx';
 import UrlInput from '../../components/url-input.tsx';
-import ItemPanel from '../../components/item-panel.jsx';
+import ItemPanel from '../../components/item-panel.tsx';
 import { Slider } from '../../components/slider.tsx';
 import { Input } from '../../components/input.tsx';
 import { Radio } from '../../components/radio.tsx';

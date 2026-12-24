@@ -4,7 +4,7 @@ import Markdown from '../markdown.tsx';
 import routes from '../../utils/routes.js';
 import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
-import { ALERT_TYPE } from '../custom-alert.jsx';
+import { ALERT_TYPE } from '../custom-alert.tsx';
 import CreditsFooter from '../credits-footer.jsx';
 import SectionsDisplay from '../sections-display.jsx';
 import { useDateFormat } from '../locale-context.jsx';

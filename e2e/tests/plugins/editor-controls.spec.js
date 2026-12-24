@@ -101,7 +101,9 @@ test.describe('Controls in section editors', () => {
     test(`items are put in another order ${name}`, async ({ page }) => {
       const { doc, section } = await openPluginEditor(page, 'quick-tester');
       const original = (await findStoredContent(doc._id)).tests.map(item => item.key);
-      const handles = section.locator('.ItemPanel-header');
+      // The item panels' headers ("Test 1", …) are drag handles of @hello-pangea/dnd, which marks them (the section is
+      // one too)
+      const handles = section.locator('[data-rfd-drag-handle-draggable-id]').filter({ hasText: /^Test \d+$/ });
       await expect(handles).toHaveCount(original.length);
       await handles.nth(0).scrollIntoViewIfNeeded();
 

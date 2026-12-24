@@ -4,7 +4,7 @@ import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
 import { IMAGE_POSITION } from './constants.js';
 import UrlInput from '../../components/url-input.tsx';
-import StepSlider from '../../components/step-slider.jsx';
+import StepSlider from '../../components/step-slider.tsx';
 import { ensureIsExcluded } from '../../utils/array-utils.js';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';

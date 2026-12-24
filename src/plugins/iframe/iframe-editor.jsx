@@ -3,7 +3,7 @@ import Info from '../../components/info.jsx';
 import { Input } from '../../components/input.tsx';
 import { Checkbox } from '../../components/checkbox.tsx';
 import { useTranslation } from 'react-i18next';
-import StepSlider from '../../components/step-slider.jsx';
+import StepSlider from '../../components/step-slider.tsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import { useNumberWithUnitFormat } from '../../components/locale-context.jsx';

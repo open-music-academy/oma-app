@@ -13,7 +13,8 @@ import { IconChevronRight } from './icons/icons.tsx';
  * The parts are marked with data-slot (collapse, collapse-item, collapse-header, collapse-expand-icon,
  * collapse-header-text, collapse-extra, collapse-content, collapse-content-box) for the application's styles.
  * The application's own props: `headerAlign="center"` centers the arrow, text and extra part vertically (antd aligns
- * them at the top), `flushHeader` leaves out the header's padding.
+ * them at the top), `flushHeader` leaves out the header's padding, `headerVariant="light"` draws the header on the light
+ * background with rounded top corners (the item panels).
  */
 
 type CollapseKey = string | number;
@@ -46,6 +47,7 @@ type CollapseProps = {
   expandIcon?: (props: ExpandIconProps) => ReactNode;
   headerAlign?: 'start' | 'center';
   flushHeader?: boolean;
+  headerVariant?: 'default' | 'light';
   className?: string;
   style?: CSSProperties;
 };
@@ -180,6 +182,7 @@ function Collapse({
   expandIcon,
   headerAlign = 'start',
   flushHeader = false,
+  headerVariant = 'default',
   className,
   style
 }: CollapseProps) {
@@ -263,6 +266,7 @@ function Collapse({
                 'relative flex flex-nowrap leading-[1.57] outline-none transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary-border',
                 headerAlign === 'center' ? 'items-center' : 'items-start',
                 !flushHeader && (isSmall ? 'py-2 ps-2 pe-3' : 'px-4 py-3'),
+                headerVariant === 'light' && 'rounded-t-md bg-background-light',
                 isPartToggle ? 'cursor-default' : 'cursor-pointer',
                 isDisabled && 'cursor-not-allowed text-disabled'
               )}

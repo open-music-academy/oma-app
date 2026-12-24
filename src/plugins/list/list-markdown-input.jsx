@@ -5,7 +5,7 @@ import { Input } from '../../components/input.tsx';
 import { Tooltip } from '../../components/tooltip.tsx';
 import { useTranslation } from 'react-i18next';
 import Markdown from '../../components/markdown.tsx';
-import MarkdownHelp from '../../components/markdown-help.jsx';
+import MarkdownHelp from '../../components/markdown-help.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import DebouncedInput from '../../components/debounced-input.tsx';
 import { useService } from '../../components/container-context.js';

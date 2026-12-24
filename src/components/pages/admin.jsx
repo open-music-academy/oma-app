@@ -4,7 +4,7 @@ import Restricted from '../restricted.js';
 import routes from '../../utils/routes.js';
 import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
-import UserRoleInfo from '../user-role-info.jsx';
+import UserRoleInfo from '../user-role-info.tsx';
 import { IconTool } from '../icons/icons.tsx';
 import { useRequest } from '../request-context.js';
 import { useBeforeunload } from 'react-beforeunload';

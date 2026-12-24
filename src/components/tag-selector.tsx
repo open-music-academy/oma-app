@@ -1,16 +1,24 @@
-import by from 'thenby';
+import { firstBy } from 'thenby';
+import { cn } from 'cn';
 import { Select } from './select.tsx';
-import PropTypes from 'prop-types';
-import classNames from 'classnames';
 import { delay } from '../utils/time-utils.js';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useRef, useState } from 'react';
 
-function TagSelector({ tags, onSelect }) {
-  const relativeElemRef = useRef(null);
-  const absoluteElemRef = useRef(null);
+// A link that opens a search field with the given tags below it; choosing a tag calls onSelect and closes it.
+
+type TagSelectorProps = {
+  tags: string[];
+  onSelect: (tag: string) => void;
+};
+
+type TagOption = { label: string; value: string };
+
+function TagSelector({ tags, onSelect }: TagSelectorProps) {
+  const relativeElemRef = useRef<HTMLDivElement>(null);
+  const absoluteElemRef = useRef<HTMLDivElement>(null);
   const { t } = useTranslation('tagSelector');
-  const [options, setOptions] = useState([]);
+  const [options, setOptions] = useState<TagOption[]>([]);
   const [isActive, setIsActive] = useState(false);
   const [selectLeftOffset, setSelectLeftOffset] = useState(0);
 
@@ -28,15 +36,16 @@ function TagSelector({ tags, onSelect }) {
   }, [isActive]);
 
   useEffect(() => {
-    setOptions(tags.map(tag => ({ label: tag, value: tag })).sort(by(tag => tag.label, { ignoreCase: true })));
+    setOptions(tags.map(tag => ({ label: tag, value: tag })).sort(firstBy(tag => tag.label, { ignoreCase: true })));
   }, [tags]);
 
   const handleClick = () => {
     setIsActive(!isActive);
   };
 
-  const handleChange = value => {
-    onSelect(value);
+  // The search field is a single select of plain string values
+  const handleChange = (value: unknown) => {
+    onSelect(value as string);
     setIsActive(false);
   };
 
@@ -45,13 +54,13 @@ function TagSelector({ tags, onSelect }) {
     setIsActive(false);
   };
 
-  const linkClasses = classNames(
-    'TagSelector-link m-[3px_var(--oma-control-spacing)_3px_0] flex items-center rounded-[22px] px-4 py-[3px] text-(length:--oma-font-size-sm) select-none',
-    isActive ? 'is-active bg-primary' : 'bg-background-base hovered:bg-[#E8E8E8]'
+  const linkClasses = cn(
+    'm-[3px_var(--oma-control-spacing)_3px_0] flex items-center rounded-[22px] px-4 py-[3px] text-(length:--oma-font-size-sm) no-underline select-none',
+    isActive ? 'bg-primary text-white' : 'bg-background-base text-foreground hovered:bg-[#E8E8E8]'
   );
 
   return (
-    <div className="TagSelector relative" ref={relativeElemRef}>
+    <div className="relative" ref={relativeElemRef}>
       <a className={linkClasses} onClick={handleClick}>
         {t('linkText')}
       </a>
@@ -78,10 +87,5 @@ function TagSelector({ tags, onSelect }) {
     </div>
   );
 }
-
-TagSelector.propTypes = {
-  onSelect: PropTypes.func.isRequired,
-  tags: PropTypes.arrayOf(PropTypes.string).isRequired
-};
 
 export default TagSelector;

@@ -3,7 +3,7 @@ import routes from '../../utils/routes.js';
 import { useUser } from '../user-context.jsx';
 import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
-import UserRoleInfo from '../user-role-info.jsx';
+import UserRoleInfo from '../user-role-info.tsx';
 import urlUtils from '../../utils/url-utils.js';
 import RoomsTab from '../dashboard/rooms-tab.jsx';
 import { useLocale } from '../locale-context.jsx';

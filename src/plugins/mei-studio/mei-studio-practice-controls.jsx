@@ -6,7 +6,7 @@ import Info from '../../components/info.jsx';
 import { IconSettings } from '../../components/icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { Fragment, useState } from 'react';
-import StepSlider from '../../components/step-slider.jsx';
+import StepSlider from '../../components/step-slider.tsx';
 import MeiStudioVoiceTools from './mei-studio-voice-tools.jsx';
 import { usePercentageFormat } from '../../components/locale-context.jsx';
 import { MAX_TEMPO_VALUE, MIN_TEMPO_VALUE } from './constants.js';

@@ -6,7 +6,7 @@ import cloneDeep from '../../utils/clone-deep.js';
 import { cssUrl } from '../../utils/css-utils.js';
 import Markdown from '../../components/markdown.tsx';
 import UrlInput from '../../components/url-input.tsx';
-import ItemPanel from '../../components/item-panel.jsx';
+import ItemPanel from '../../components/item-panel.tsx';
 import { CHAPTER_TYPE, IMAGE_FIT } from './constants.js';
 import MediaSlideshowInfo from './media-slideshow-info.jsx';
 import ClientConfig from '../../bootstrap/client-config.js';

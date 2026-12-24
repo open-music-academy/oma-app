@@ -7,7 +7,7 @@ import Markdown from '../../components/markdown.tsx';
 import AbcPlayer from '../../components/abc-player.jsx';
 import AbcNotation from '../../components/abc-notation.jsx';
 import ClientConfig from '../../bootstrap/client-config.js';
-import CardSelector from '../../components/card-selector.jsx';
+import CardSelector from '../../components/card-selector.tsx';
 import React, { Fragment, useEffect, useState } from 'react';
 import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
 import IterationPanel from '../../components/iteration-panel.jsx';

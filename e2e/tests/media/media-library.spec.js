@@ -1,7 +1,7 @@
 import { test, expect, authStateOf, getFixture } from '../../support/test.js';
 import { apiClientFor, uniqueSuffix } from '../../support/actors.js';
 import { CDN_PROXY_URL } from '../../harness/config.js';
-import { chooseOption, clickButtonWithTooltip, confirmationDialog } from '../../support/components.js';
+import { chooseOption, confirmationDialog } from '../../support/components.js';
 import { createPublicDocument, saveDocumentChanges } from '../../support/documents.js';
 import { docEditUrl, docUrl, mediaLibraryItemUrl } from '../../support/urls.js';
 import { findMediaLibraryItems, findMediaTrashItems, mediaFile, uploadMediaLibraryItem } from '../../support/media.js';
@@ -50,8 +50,9 @@ async function filterMediaCenter(page, text) {
   await page.getByRole('textbox', { name: 'Filter by name, tag or user' }).fill(text);
 }
 
-function clickRowAction(page, row, tooltip) {
-  return clickButtonWithTooltip(page, row.locator('.ActionButton'), tooltip);
+// The row's action buttons are named by their tooltips
+function clickRowAction(row, name) {
+  return row.getByRole('button', { name, exact: true }).click();
 }
 
 test.describe('Media library uploads', () => {
@@ -152,7 +153,7 @@ test.describe('Media library uploads', () => {
 
     await page.goto(MEDIA_TAB_URL);
     await filterMediaCenter(page, tag);
-    await clickRowAction(page, mediaRow(page, tag), 'Edit');
+    await clickRowAction(mediaRow(page, tag), 'Edit');
     const dialog = page.getByRole('dialog');
     await dialog.getByRole('textbox', { name: /Short description/ }).fill(`After edit ${tag}`);
     await addTags(dialog.getByRole('combobox', { name: /Tags/ }), [`${tag}extra`]);
@@ -178,7 +179,7 @@ test.describe('Media library uploads', () => {
   test('the usage overview lists documents that use a media item', async ({ page }) => {
     await page.goto(MEDIA_TAB_URL);
     await filterMediaCenter(page, media.image.name);
-    await clickRowAction(page, mediaRow(page, media.image.name), 'Usage overview');
+    await clickRowAction(mediaRow(page, media.image.name), 'Usage overview');
     const dialog = page.getByRole('dialog', { name: 'Media usage' });
     await expect(dialog.getByRole('link', { name: 'E2E Basics of Harmony' }).first()).toBeVisible();
   });
@@ -198,14 +199,14 @@ test.describe('Media trash', () => {
 
     await page.goto(MEDIA_TAB_URL);
     await filterMediaCenter(page, tag);
-    await clickRowAction(page, mediaRow(page, tag), 'Delete');
+    await clickRowAction(mediaRow(page, tag), 'Delete');
     await confirmWithYes(page);
     await expect(mediaRow(page, tag)).toHaveCount(0);
     expect(await findMediaLibraryItems({ _id: item._id })).toHaveLength(0);
 
     await page.goto(TRASH_TAB_URL);
     await filterMediaCenter(page, tag);
-    await clickRowAction(page, mediaRow(page, tag), 'Restore');
+    await clickRowAction(mediaRow(page, tag), 'Restore');
     await confirmWithYes(page);
     await expect(mediaRow(page, tag)).toHaveCount(0);
 
@@ -223,12 +224,12 @@ test.describe('Media trash', () => {
 
     await page.goto(MEDIA_TAB_URL);
     await filterMediaCenter(page, tag);
-    await clickRowAction(page, mediaRow(page, tag), 'Delete');
+    await clickRowAction(mediaRow(page, tag), 'Delete');
     await confirmWithYes(page);
 
     await page.goto(TRASH_TAB_URL);
     await filterMediaCenter(page, tag);
-    await clickRowAction(page, mediaRow(page, tag), 'Delete');
+    await clickRowAction(mediaRow(page, tag), 'Delete');
     await confirmWithYes(page);
     await expect(mediaRow(page, tag)).toHaveCount(0);
 

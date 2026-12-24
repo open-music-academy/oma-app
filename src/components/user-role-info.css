@@ -1,4 +1,5 @@
-/* UserRoleInfo: the rendered Markdown in the help dialog (Phase 5b) */
+/* UserRoleInfo: the rendered Markdown in the help dialog (Phase 5b); it stays plain CSS, as it must win over the
+   element rules and the Markdown rules (D-078) */
 .UserRoleInfo-modalContent h1 {
   font-size: var(--oma-font-size-lg);
   font-weight: bold;

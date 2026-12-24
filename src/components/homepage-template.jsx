@@ -4,7 +4,7 @@ import React, { useRef } from 'react';
 import PageHeader from './page-header.jsx';
 import HeaderLogo from './header-logo.jsx';
 import { useTranslation } from 'react-i18next';
-import ScrollIndicator from './scroll-indicator.jsx';
+import ScrollIndicator from './scroll-indicator.tsx';
 import ConsentDialog from './consent-dialog.jsx';
 import PageFooter from './page-footer.jsx';
 import HomepageTrustFooter from './homepage/homepage-trust-footer.jsx';

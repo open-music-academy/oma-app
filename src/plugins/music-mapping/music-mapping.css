@@ -1,6 +1,7 @@
-/* MusicMapping: the rules that are not Tailwind classes (Phase 5b). It repeats some ItemPanel rules globally
-   (src/components/item-panel.css), for its own item panels; the cards are styled from the hover rules, the preview
-   modal reaches into the dialog and the media player, the arrows' hit areas come from the arrow drawing */
+/* MusicMapping: the rules that are not Tailwind classes (Phase 5b). It holds the ItemPanel rules globally, for its
+   own item panels and those of progression-models and list (the ItemPanel component has its own classes since
+   Phase 5c); the cards are styled from the hover rules, the preview modal reaches into the dialog and the media
+   player, the arrows' hit areas come from the arrow drawing */
 .ItemPanel {
   margin: 10px 0 !important;
 }

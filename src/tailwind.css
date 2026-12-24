@@ -1,10 +1,11 @@
 /*
  * All styles of the application: Tailwind CSS and shadcn/ui (Phase 5), and the plain CSS files next to the
  * components. The build writes them to dist/client/tailwind-[hash].css. Tailwind's rules are in cascade layers (only
- * the custom properties of theme.css are not); the plain CSS is not, so it wins wherever both apply (D-058).
+ * the custom properties of theme.css are not); the plain CSS is not, so it wins wherever both apply (D-058). The
+ * layer elements holds element rules that a component's classes must beat (src/styles/elements.css).
  * Tailwind's global preflight is left out: src/styles/ui-base.css applies it to shadcn/ui's components only.
  */
-@layer theme, base, components, utilities;
+@layer theme, base, elements, components, utilities;
 
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities) source(none);
@@ -18,28 +19,16 @@
  * src/main.less loaded the LESS files they were converted from. A new file goes next to the files of its folder.
  */
 /* src/components/ (with the styles of libraries that their LESS files imported) */
-@import './components/action-button.css';
-@import './components/card-selector.css';
-@import './components/collapsible.css';
-@import './components/custom-alert.css';
-@import './components/delete-button.css';
 @import 'react-diff-view/style/index.css';
-@import './components/diff-view.css';
 @import './components/document-category-display.css';
-@import './components/extended-aspect-ratio-picker.css';
 @import './components/homepage-template.css';
 @import 'cropperjs/dist/cropper.css';
-@import './components/item-panel.css';
-@import './components/markdown-help.css';
 @import './components/markdown.css';
 @import './components/navigation-desktop.css';
 @import './components/page-footer.css';
 @import 'react-pdf/dist/Page/TextLayer.css';
 @import 'react-pdf/dist/Page/AnnotationLayer.css';
 @import './components/resource-info-cell.css';
-@import './components/scroll-indicator.css';
-@import './components/step-slider.css';
-@import './components/tag-selector.css';
 @import './components/user-role-info.css';
 /* src/styles/ */
 @import './styles/elements.css';
@@ -98,7 +87,7 @@
 @source './components/abc-input.jsx';
 @source './components/abc-notation.jsx';
 @source './components/abc-player.jsx';
-@source './components/action-button.jsx';
+@source './components/action-button.tsx';
 @source './components/admin/admin-settings-tab.jsx';
 @source './components/admin/dashboard-help-links-settings.jsx';
 @source './components/admin/homepage-documents-settings.jsx';
@@ -118,11 +107,11 @@
 @source './components/breadcrumb.tsx';
 @source './components/button-group.tsx';
 @source './components/byte-input.jsx';
-@source './components/card-selector.jsx';
+@source './components/card-selector.tsx';
 @source './components/card.tsx';
 @source './components/checkbox.tsx';
 @source './components/collapse.tsx';
-@source './components/collapsible.jsx';
+@source './components/collapsible.tsx';
 @source './components/color-picker.tsx';
 @source './components/color-swatches.tsx';
 @source './components/confirm.tsx';
@@ -135,7 +124,7 @@
 @source './components/content-management/media-library-item-usage-modal.jsx';
 @source './components/copyright-notice.jsx';
 @source './components/credits-footer.jsx';
-@source './components/custom-alert.jsx';
+@source './components/custom-alert.tsx';
 @source './components/dashboard/activities-tab.jsx';
 @source './components/dashboard/document-inputs-tab.jsx';
 @source './components/dashboard/documents-tab.jsx';
@@ -148,7 +137,7 @@
 @source './components/date-range-field.tsx';
 @source './components/days-of-week-select.tsx';
 @source './components/descriptions.tsx';
-@source './components/diff-view.jsx';
+@source './components/diff-view.tsx';
 @source './components/display-name-field.jsx';
 @source './components/divider.tsx';
 @source './components/document-bagdes-cell.jsx';
@@ -164,7 +153,7 @@
 @source './components/dropdown.tsx';
 @source './components/empty-state.jsx';
 @source './components/empty.tsx';
-@source './components/extended-aspect-ratio-picker.jsx';
+@source './components/extended-aspect-ratio-picker.tsx';
 @source './components/external-account-provider-dialog.jsx';
 @source './components/favorite-toggle.jsx';
 @source './components/file-button.tsx';
@@ -185,13 +174,13 @@
 @source './components/input-number.tsx';
 @source './components/input.tsx';
 @source './components/irreversible-actions-section.jsx';
-@source './components/item-panel.jsx';
+@source './components/item-panel.tsx';
 @source './components/iteration-panel.jsx';
 @source './components/list.tsx';
 @source './components/loading-section.jsx';
 @source './components/localization/language-icon.jsx';
 @source './components/login-form.jsx';
-@source './components/markdown-help.jsx';
+@source './components/markdown-help.tsx';
 @source './components/markdown-input.tsx';
 @source './components/markdown-resource-selector.tsx';
 @source './components/markdown.tsx';
@@ -291,7 +280,7 @@
 @source './components/room/room-media.jsx';
 @source './components/room/room-members.jsx';
 @source './components/room/room-settings.jsx';
-@source './components/scroll-indicator.jsx';
+@source './components/scroll-indicator.tsx';
 @source './components/search-bar.jsx';
 @source './components/section-display.jsx';
 @source './components/sections-display.jsx';
@@ -312,7 +301,7 @@
 @source './components/storage-plan-modal.jsx';
 @source './components/switch.tsx';
 @source './components/tabs.tsx';
-@source './components/tag-selector.jsx';
+@source './components/tag-selector.tsx';
 @source './components/tag.tsx';
 @source './components/tags-expander.jsx';
 @source './components/timeline.tsx';
@@ -323,7 +312,7 @@
 @source './components/url-input.tsx';
 @source './components/used-storage.jsx';
 @source './components/user-card.jsx';
-@source './components/user-role-info.jsx';
+@source './components/user-role-info.tsx';
 @source './components/user-steps-form.jsx';
 @source './components/utility-classes.ts';
 @source './plugins/abc-notation/abc-notation-display.jsx';

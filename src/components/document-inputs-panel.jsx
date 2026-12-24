@@ -6,7 +6,7 @@ import prettyBytes from 'pretty-bytes';
 import routes from '../utils/routes.js';
 import EmptyState from './empty-state.jsx';
 import { useUser } from './user-context.jsx';
-import CustomAlert from './custom-alert.jsx';
+import CustomAlert from './custom-alert.tsx';
 import urlUtils from '../utils/url-utils.js';
 import { IconTextCaption, IconEye, IconLink } from './icons/icons.tsx';
 import { useTranslation } from 'react-i18next';

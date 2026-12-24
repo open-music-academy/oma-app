@@ -1,21 +1,37 @@
-import { Slider } from './slider.tsx';
-import PropTypes from 'prop-types';
-import classNames from 'classnames';
+import { cn } from 'cn';
 import React, { useMemo } from 'react';
+import { Slider } from './slider.tsx';
+import type { SliderProps } from './slider.tsx';
 import { EXTENDED_ASPECT_RATIO } from '../domain/constants.js';
 import { getHeightForAspectRatio } from '../utils/aspect-ratio-utils.js';
 import { noop } from '../utils/noop.ts';
 
-const allValues = Object.values(EXTENDED_ASPECT_RATIO);
+// A slider over the extended aspect ratios (from 1:1 to the widest), with a preview of the ratio in its tooltip.
+
+type ExtendedAspectRatio = (typeof EXTENDED_ASPECT_RATIO)[keyof typeof EXTENDED_ASPECT_RATIO];
+
+const allValues: ExtendedAspectRatio[] = Object.values(EXTENDED_ASPECT_RATIO);
 const allValuesIndexByValueMap = new Map(allValues.map((value, index) => [value, index]));
 
-function ExtendedAspectRatioPicker({ value = EXTENDED_ASPECT_RATIO.sixteenToNine, onChange = noop, ...sliderProps }) {
+type ExtendedAspectRatioPickerProps = Omit<
+  SliderProps,
+  'value' | 'onChange' | 'step' | 'marks' | 'min' | 'max' | 'tooltip' | 'enlargeOnTouch'
+> & {
+  value?: ExtendedAspectRatio;
+  onChange?: (value: ExtendedAspectRatio) => void;
+};
+
+function ExtendedAspectRatioPicker({
+  value = EXTENDED_ASPECT_RATIO.sixteenToNine,
+  onChange = noop,
+  ...sliderProps
+}: ExtendedAspectRatioPickerProps) {
   const sliderMarks = useMemo(() => {
     return Object.fromEntries(
       allValues.map((val, index) => {
         const isFirstOrLast = index === 0 || index === allValues.length - 1;
         const isSpecial = val === EXTENDED_ASPECT_RATIO.sixteenToNine || val === EXTENDED_ASPECT_RATIO.fourToThree;
-        const classes = classNames(isSpecial && 'font-bold', !isSpecial && !isFirstOrLast && 'phone:hidden');
+        const classes = cn(isSpecial && 'font-bold', !isSpecial && !isFirstOrLast && 'phone:hidden');
 
         return [
           index,
@@ -27,7 +43,7 @@ function ExtendedAspectRatioPicker({ value = EXTENDED_ASPECT_RATIO.sixteenToNine
     );
   }, []);
 
-  const sliderTooltipFormatter = index => {
+  const sliderTooltipFormatter = (index: number) => {
     const val = allValues[index];
     const width = 100;
     const height = getHeightForAspectRatio(width, val);
@@ -45,8 +61,8 @@ function ExtendedAspectRatioPicker({ value = EXTENDED_ASPECT_RATIO.sixteenToNine
     );
   };
 
-  const handleValueInfoIndexChange = newIndex => {
-    onChange(allValues[newIndex]);
+  const handleValueInfoIndexChange = (newIndex: number | number[]) => {
+    onChange(allValues[newIndex as number]);
   };
 
   return (
@@ -57,16 +73,11 @@ function ExtendedAspectRatioPicker({ value = EXTENDED_ASPECT_RATIO.sixteenToNine
       value={allValuesIndexByValueMap.get(value)}
       min={0}
       max={allValues.length - 1}
-      className="ExtendedAspectRatioPicker"
+      enlargeOnTouch
       tooltip={{ formatter: sliderTooltipFormatter }}
       onChange={handleValueInfoIndexChange}
     />
   );
 }
-
-ExtendedAspectRatioPicker.propTypes = {
-  value: PropTypes.oneOf(Object.values(EXTENDED_ASPECT_RATIO)),
-  onChange: PropTypes.func
-};
 
 export default ExtendedAspectRatioPicker;

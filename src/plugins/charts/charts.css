@@ -5,11 +5,6 @@
   border-radius: 0 !important;
 }
 
-.EP_Musikisum_Charts_Display .Collapsible-content {
-  display: block;
-  width: 100%;
-}
-
 .EP_Musikisum_Charts_Display canvas {
   max-width: 100%;
 }

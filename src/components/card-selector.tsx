@@ -1,9 +1,25 @@
 import React from 'react';
+import { cn } from 'cn';
 import { Tooltip } from './tooltip.tsx';
-import PropTypes from 'prop-types';
-import classNames from 'classnames';
 
-const DEFAULT_CARD_SELECTOR_VISITED_CARD_INDICES = [];
+// A row of small numbered cards, one selected and some marked as visited (the chapters, tests or exercises of a
+// plugin); the cards wrap onto further rows with the same spacing between rows as between cards.
+
+type Card = {
+  label?: string;
+  tooltip?: string;
+};
+
+type CardSelectorProps = {
+  cards: Card[];
+  selectedCardIndex: number;
+  visitedCardIndices?: number[];
+  treatSelectedCardAsVisited?: boolean;
+  disabled?: boolean;
+  onCardSelected: (index: number) => void;
+};
+
+const DEFAULT_CARD_SELECTOR_VISITED_CARD_INDICES: number[] = [];
 
 function CardSelector({
   cards,
@@ -12,13 +28,13 @@ function CardSelector({
   treatSelectedCardAsVisited = false,
   disabled = false,
   onCardSelected
-}) {
-  const renderCard = (card, index) => {
+}: CardSelectorProps) {
+  const renderCard = (card: Card, index: number) => {
     const isSelected = selectedCardIndex === index;
     const isVisited = visitedCardIndices.includes(index);
     const showAsSelected = !disabled && isSelected;
     const showAsVisited = !disabled && (isVisited || (treatSelectedCardAsVisited && isSelected));
-    const classes = classNames(
+    const classes = cn(
       'flex h-[30px] w-[20px] select-none items-center justify-center rounded-md border text-(length:--oma-font-size-xs)',
       disabled ? 'cursor-not-allowed text-disabled' : 'cursor-pointer hovered:border-primary',
       disabled && 'border-disabled',
@@ -40,21 +56,11 @@ function CardSelector({
     );
   };
 
-  return <div className="CardSelector flex flex-wrap items-center">{cards.map(renderCard)}</div>;
+  return (
+    <div className="-mt-(--oma-control-spacing) -ml-(--oma-control-spacing) flex flex-wrap items-center *:mt-(--oma-control-spacing) *:ml-(--oma-control-spacing)">
+      {cards.map(renderCard)}
+    </div>
+  );
 }
-
-CardSelector.propTypes = {
-  cards: PropTypes.arrayOf(
-    PropTypes.shape({
-      label: PropTypes.string,
-      tooltip: PropTypes.string
-    })
-  ).isRequired,
-  disabled: PropTypes.bool,
-  onCardSelected: PropTypes.func.isRequired,
-  selectedCardIndex: PropTypes.number.isRequired,
-  treatSelectedCardAsVisited: PropTypes.bool,
-  visitedCardIndices: PropTypes.arrayOf(PropTypes.number)
-};
 
 export default CardSelector;

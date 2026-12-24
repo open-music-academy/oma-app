@@ -5,7 +5,7 @@ import { DISPLAY_MODE } from './constants.js';
 import { useTranslation } from 'react-i18next';
 import React, { Fragment, useState } from 'react';
 import UrlInput from '../../components/url-input.tsx';
-import StepSlider from '../../components/step-slider.jsx';
+import StepSlider from '../../components/step-slider.tsx';
 import ColorPicker from '../../components/color-picker.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { getPortableUrl } from '../../utils/source-utils.js';

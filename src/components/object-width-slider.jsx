@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import StepSlider from './step-slider.jsx';
+import StepSlider from './step-slider.tsx';
 import { usePercentageFormat } from './locale-context.jsx';
 
 function ObjectWidthSlider({ value, onChange }) {

@@ -10,7 +10,7 @@ import useInfiniteScroll from 'react-infinite-scroll-hook';
 import PreviewIcon from '../../icons/general/preview-icon.jsx';
 import WikimediaIcon from '../../icons/wikimedia/wikimedia-icon.jsx';
 import { wikimediaFileShape } from '../../../ui/default-prop-types.js';
-import ActionButton, { ActionButtonGroup, ACTION_BUTTON_INTENT } from '../../action-button.jsx';
+import ActionButton, { ActionButtonGroup, ACTION_BUTTON_INTENT } from '../../action-button.tsx';
 
 function WikimediaFilesViewer({
   files,

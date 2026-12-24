@@ -8,7 +8,7 @@ import AbcSnippet from './components/abc-snippet.jsx';
 import ModelComposition from './model-composition.js';
 import updateValidation from './update-validation.js';
 import Markdown from '../../components/markdown.tsx';
-import Collapse from '../../components/collapsible.jsx';
+import Collapse from '../../components/collapsible.tsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import { contentWidthClassName } from '../../components/utility-classes.ts';
 

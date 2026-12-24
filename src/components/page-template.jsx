@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import PageHeader from './page-header.jsx';
-import CustomAlert from './custom-alert.jsx';
+import CustomAlert from './custom-alert.tsx';
 import ConsentDialog from './consent-dialog.jsx';
 import PageFooter from './page-footer.jsx';
 

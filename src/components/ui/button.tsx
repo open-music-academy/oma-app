@@ -5,7 +5,8 @@ import { Slot } from 'radix-ui';
 
 // Adapted to antd's buttons (D-060): variants default = antd's primary, outline = antd's default, ghost = antd's
 // text, destructive = antd's danger, destructive-solid = antd's primary danger, field = the application's own (an
-// outline button that looks like a field and opens a popover: only its border reacts to the pointer); antd's heights, padding, radii,
+// outline button that looks like a field and opens a popover: only its border reacts to the pointer), link-destructive
+// = the application's own (a link in the error color, the delete button); antd's heights, padding, radii,
 // shadows, hover and disabled colors; the background fills the border box, as in antd. Icons are 1em large, in the
 // button's font size, as in antd (step 5); the rule sizes Tabler's icons only, the application's own SVG icons keep
 // their sizes (Phase 5c, D-078); the HTML type is "button" unless given, as in antd (a native button would
@@ -27,7 +28,8 @@ const buttonVariants = cva(
           'bg-destructive text-primary-foreground shadow-[0_2px_0_var(--color-destructive-outline)] focus-visible:outline-destructive-border not-disabled:hover:bg-destructive-hover',
         destructive:
           'border-destructive bg-background text-destructive shadow-[0_2px_0_var(--color-destructive-outline)] focus-visible:outline-destructive-border not-disabled:hover:border-destructive-border-hover not-disabled:hover:text-destructive-hover',
-        link: 'text-foreground disabled:border-transparent'
+        link: 'text-foreground disabled:border-transparent',
+        'link-destructive': 'text-destructive disabled:border-transparent not-disabled:hovered:text-[#ef4619]'
       },
       size: {
         default: 'h-8 px-[15px]',

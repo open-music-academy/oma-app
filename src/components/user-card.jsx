@@ -6,7 +6,7 @@ import urlUtils from '../utils/url-utils.js';
 import { Avatar } from './avatar.tsx';
 import { Card } from './card.tsx';
 import { Tooltip } from './tooltip.tsx';
-import DeleteButton from './delete-button.jsx';
+import DeleteButton from './delete-button.tsx';
 import { useTranslation } from 'react-i18next';
 import FavoriteToggle from './favorite-toggle.jsx';
 import { useDateFormat } from './locale-context.jsx';

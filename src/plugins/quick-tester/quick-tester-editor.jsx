@@ -6,7 +6,7 @@ import React, { useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { IconPlus } from '../../components/icons/icons.tsx';
 import QuickTesterInfo from './quick-tester-info.jsx';
-import ItemPanel from '../../components/item-panel.jsx';
+import ItemPanel from '../../components/item-panel.tsx';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import { useService } from '../../components/container-context.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';

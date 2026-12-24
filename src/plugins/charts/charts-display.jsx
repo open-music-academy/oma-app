@@ -3,7 +3,7 @@ import { Alert } from '../../components/alert.tsx';
 import VotingForm from './voting-form.jsx';
 import { useTranslation } from 'react-i18next';
 import { BEHAVIOR, COLOR_PALETTE } from './charts-info.jsx';
-import Collapsible from '../../components/collapsible.jsx';
+import Collapsible from '../../components/collapsible.tsx';
 import { Bar, Line, Pie, Doughnut, Radar, PolarArea } from 'react-chartjs-2';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import {
@@ -160,6 +160,7 @@ export default function ChartsDisplay({ content, input, canModifyInput, onInputC
           <div style={{ width: `${content.width ?? 100}%`, margin: '0 auto' }}>
             {useCollapsible ? (
               <Collapsible
+                blockContent
                 title={content.title || null}
                 isCollapsible={behavior !== BEHAVIOR.static}
                 isCollapsed={behavior === BEHAVIOR.expandable}
@@ -210,6 +211,7 @@ export default function ChartsDisplay({ content, input, canModifyInput, onInputC
       <div style={{ width: `${content.width ?? 100}%`, margin: '0 auto' }}>
         {useCollapsible ? (
           <Collapsible
+            blockContent
             title={content.title || null}
             isCollapsible={effectiveBehavior !== BEHAVIOR.static}
             isCollapsed={effectiveBehavior === BEHAVIOR.expandable}

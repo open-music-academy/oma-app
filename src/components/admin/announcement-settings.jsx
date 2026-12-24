@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import { Radio } from '../radio.tsx';
 import React, { memo } from 'react';
 import Markdown from '../markdown.tsx';
-import CustomAlert from '../custom-alert.jsx';
+import CustomAlert from '../custom-alert.tsx';
 import { useTranslation } from 'react-i18next';
 import MarkdownInput from '../markdown-input.tsx';
 import { announcementShape } from '../../ui/default-prop-types.js';

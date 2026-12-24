@@ -10,7 +10,7 @@ import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import { SOURCE_TYPE } from '../../domain/constants.js';
 import CopyrightNoticeEditor from '../../components/copyright-notice-editor.jsx';
-import ExtendedAspectRatioPicker from '../../components/extended-aspect-ratio-picker.jsx';
+import ExtendedAspectRatioPicker from '../../components/extended-aspect-ratio-picker.tsx';
 import { Form, FormItem } from '../../components/form.tsx';
 
 const allowedImageSourceTypes = ensureIsExcluded(Object.values(SOURCE_TYPE), SOURCE_TYPE.youtube);

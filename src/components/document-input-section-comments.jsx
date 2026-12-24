@@ -4,7 +4,7 @@ import routes from '../utils/routes.js';
 import { Collapse } from './collapse.tsx';
 import { Button } from './ui/button.tsx';
 import { useUser } from './user-context.jsx';
-import DeleteButton from './delete-button.jsx';
+import DeleteButton from './delete-button.tsx';
 import cloneDeep from '../utils/clone-deep.js';
 import { useTranslation } from 'react-i18next';
 import MarkdownInput from './markdown-input.tsx';
