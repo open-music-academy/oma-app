@@ -2,8 +2,8 @@ import { Modal } from '../../modal.tsx';
 import PropTypes from 'prop-types';
 import React, { useEffect, useState } from 'react';
 import { useIsMounted } from '../../../ui/hooks.js';
-import FileEditorScreen from '../shared/file-editor-screen.jsx';
-import RoomMediaUploadScreen from './room-media-upload-screen.jsx';
+import FileEditorScreen from '../shared/file-editor-screen.tsx';
+import RoomMediaUploadScreen from './room-media-upload-screen.tsx';
 import { browserFileType } from '../../../ui/default-prop-types.js';
 import { modalClassName } from '../../utility-classes.ts';
 

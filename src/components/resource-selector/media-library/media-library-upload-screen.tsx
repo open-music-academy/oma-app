@@ -1,9 +1,12 @@
-import PropTypes from 'prop-types';
 import { submitForm } from '../../form.tsx';
 import { Button } from '../../ui/button.tsx';
 import prettyBytes from 'pretty-bytes';
 import Logger from '../../../common/logger.js';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
+import type { DropzoneRef } from 'react-dropzone';
+import type { ComponentType, RefObject } from 'react';
+import type { MediaLibraryItem } from '../shared/types.ts';
 import { useLocale } from '../../locale-context.jsx';
 import { usePermission } from '../../../ui/hooks.js';
 import { IconArrowLeft, IconLoader2 } from '../../icons/icons.tsx';
@@ -12,16 +15,24 @@ import React, { useEffect, useRef, useState } from 'react';
 import { FILE_UPLOAD_STATUS } from '../shared/constants.js';
 import { handleApiError } from '../../../ui/error-helper.js';
 import { replaceItemAt } from '../../../utils/array-utils.js';
-import FileEditorScreen from '../shared/file-editor-screen.jsx';
-import FilesUploadViewer from '../shared/files-upload-viewer.jsx';
-import { browserFileType } from '../../../ui/default-prop-types.js';
+import FileEditorScreen from '../shared/file-editor-screen.tsx';
+import FilesUploadViewer from '../shared/files-upload-viewer.tsx';
+import type { UploadItem } from '../shared/files-upload-viewer.tsx';
 import { useSessionAwareApiClient } from '../../../ui/api-helper.js';
-import MediaLibraryMetadataForm from './media-library-metadata-form.jsx';
-import MediaLibraryFilesDropzone from './media-library-files-dropzone.jsx';
+import JsMediaLibraryMetadataForm from './media-library-metadata-form.jsx';
+import JsMediaLibraryFilesDropzone from './media-library-files-dropzone.jsx';
 import MediaLibraryApiClient from '../../../api-clients/media-library-api-client.js';
 import { isEditableImageFile, processFileBeforeUpload } from '../../../utils/storage-utils.js';
 import { STORAGE_FILE_UPLOAD_COUNT_LIMIT, STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../../domain/constants.js';
 import { noop } from '../../../utils/noop.ts';
+import {
+  resourceSelectorContentSplitClassName,
+  resourceSelectorFooterButtonsClassName,
+  resourceSelectorFooterClassName,
+  resourceSelectorFooterRightAlignedClassName,
+  resourceSelectorHeadlineClassName,
+  resourceSelectorScreenClassName
+} from '../../utility-classes.ts';
 
 const logger = new Logger(import.meta.url);
 
@@ -30,9 +41,42 @@ const STAGE = {
   editImage: 'edit-image',
   upload: 'upload',
   select: 'select'
+} as const;
+
+type Stage = (typeof STAGE)[keyof typeof STAGE];
+
+type FormApi = Parameters<typeof submitForm>[0];
+
+type MetadataValues = {
+  shortDescription: string;
+  languages: string[];
+  licenses: string[];
+  allRightsReserved: boolean;
+  tags: string[];
+  optimizeImages: boolean;
 };
 
-const mapToUploadItem = (t, uiLocale, file, allowUnlimitedUpload) => {
+type ItemIndexHandler = (index: number) => void;
+
+// JavaScript modules whose inferred prop types are too narrow
+const MediaLibraryMetadataForm = JsMediaLibraryMetadataForm as unknown as ComponentType<{
+  formRef: RefObject<FormApi | null>;
+  disableOptimizeImages: boolean;
+  onFinish: (values: MetadataValues) => void;
+}>;
+const MediaLibraryFilesDropzone = JsMediaLibraryFilesDropzone as unknown as ComponentType<{
+  dropzoneRef: RefObject<DropzoneRef | null>;
+  uploadItems: UploadItem[];
+  readOnly: boolean;
+  previewedItemIndex: number;
+  uploadLimit: { sizeInBytes: number; fileCount: number } | null;
+  onFilesDrop: (files: File[]) => void;
+  onEditImageClick: ItemIndexHandler;
+  onPreviewItemClick: ItemIndexHandler;
+  onClear: () => void;
+}>;
+
+const mapToUploadItem = (t: TFunction, uiLocale: string, file: File, allowUnlimitedUpload: boolean): UploadItem => {
   const fileIsTooBig = !allowUnlimitedUpload && file.size > STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES;
 
   return {
@@ -45,11 +89,17 @@ const mapToUploadItem = (t, uiLocale, file, allowUnlimitedUpload) => {
   };
 };
 
-const mapToUploadItems = (t, uiLocale, files, allowUnlimitedUpload) => {
+const mapToUploadItems = (t: TFunction, uiLocale: string, files: File[], allowUnlimitedUpload: boolean) => {
   return files.map(file => mapToUploadItem(t, uiLocale, file, allowUnlimitedUpload));
 };
 
-const processFilesBeforeUpload = ({ items, optimizeImages }) => {
+const processFilesBeforeUpload = ({
+  items,
+  optimizeImages
+}: {
+  items: UploadItem[];
+  optimizeImages: boolean;
+}): Promise<File[]> => {
   return Promise.all(
     items.map(item =>
       item.status === FILE_UPLOAD_STATUS.failedValidation
@@ -59,7 +109,20 @@ const processFilesBeforeUpload = ({ items, optimizeImages }) => {
   );
 };
 
-const DEFAULT_MEDIA_LIBRARY_UPLOAD_SCREEN_INITIAL_FILES = [];
+const DEFAULT_MEDIA_LIBRARY_UPLOAD_SCREEN_INITIAL_FILES: File[] = [];
+
+type MediaLibraryUploadScreenProps = {
+  initialFiles?: File[];
+  canCancel?: boolean;
+  canGoBack?: boolean;
+  canSelect?: boolean;
+  showHeadline?: boolean;
+  uploadButtonText?: string | null;
+  onBackClick?: () => void;
+  onCancelClick?: () => void;
+  onSelectUrl?: (url: string) => void;
+  onUploadFinish?: (items: MediaLibraryItem[]) => void;
+};
 
 function MediaLibraryUploadScreen({
   initialFiles = DEFAULT_MEDIA_LIBRARY_UPLOAD_SCREEN_INITIAL_FILES,
@@ -72,15 +135,15 @@ function MediaLibraryUploadScreen({
   onCancelClick = noop,
   onSelectUrl = noop,
   onUploadFinish = noop
-}) {
-  const dropzoneRef = useRef();
-  const formRef = useRef(null);
+}: MediaLibraryUploadScreenProps) {
+  const dropzoneRef = useRef<DropzoneRef>(null);
+  const formRef = useRef<FormApi>(null);
   const { uiLocale } = useLocale();
   const { t } = useTranslation('mediaLibraryUploadScreen');
   const mediaLibraryApiClient = useSessionAwareApiClient(MediaLibraryApiClient);
   const allowUnlimitedUpload = usePermission(permissions.UPLOAD_WITHOUT_RESTRICTION);
 
-  const [currentStage, setCurrentStage] = useState(STAGE.enterData);
+  const [currentStage, setCurrentStage] = useState<Stage>(STAGE.enterData);
   const [currentEditedItemIndex, setCurrentEditedItemIndex] = useState(-1);
   const [currentPreviewedItemIndex, setCurrentPreviewedItemIndex] = useState(0);
   const [uploadItems, setUploadItems] = useState(mapToUploadItems(t, uiLocale, initialFiles, allowUnlimitedUpload));
@@ -94,7 +157,7 @@ function MediaLibraryUploadScreen({
 
   const isCurrentlyUploading = currentStage === STAGE.upload;
 
-  const handleDropzoneFilesDrop = droppedFiles => {
+  const handleDropzoneFilesDrop = (droppedFiles: File[]) => {
     if (!isCurrentlyUploading && droppedFiles?.length) {
       setCurrentPreviewedItemIndex(0);
       setUploadItems(mapToUploadItems(t, uiLocale, droppedFiles, allowUnlimitedUpload));
@@ -108,7 +171,7 @@ function MediaLibraryUploadScreen({
     allRightsReserved,
     tags,
     optimizeImages
-  }) => {
+  }: MetadataValues) => {
     const allItemsFailedValidation = uploadItems.every(item => item.status === FILE_UPLOAD_STATUS.failedValidation);
     if (allItemsFailedValidation) {
       return;
@@ -117,7 +180,7 @@ function MediaLibraryUploadScreen({
     setCurrentStage(STAGE.upload);
 
     try {
-      const createdMediaLibraryItems = [];
+      const createdMediaLibraryItems: MediaLibraryItem[] = [];
       const processedFiles = await processFilesBeforeUpload({ items: uploadItems, optimizeImages });
 
       for (let i = 0; i < processedFiles.length; i += 1) {
@@ -129,7 +192,7 @@ function MediaLibraryUploadScreen({
 
           setUploadItems(prevItems => replaceItemAt(prevItems, currentItem, i));
 
-          let updatedItem;
+          let updatedItem: UploadItem;
           try {
             const mediaLibraryItem = await mediaLibraryApiClient.createMediaLibraryItem({
               file,
@@ -150,7 +213,7 @@ function MediaLibraryUploadScreen({
             updatedItem = {
               ...currentItem,
               status: FILE_UPLOAD_STATUS.failedUpload,
-              errorMessage: error.message
+              errorMessage: (error as Error).message
             };
           }
           setUploadItems(prevItems => replaceItemAt(prevItems, updatedItem, i));
@@ -169,14 +232,17 @@ function MediaLibraryUploadScreen({
   };
 
   const handleUploadClick = () => {
-    submitForm(formRef.current);
+    submitForm(formRef.current as FormApi);
   };
 
   const handleSelectButtonClick = () => {
-    onSelectUrl(uploadItems[currentPreviewedItemIndex].createdMediaLibraryItem.portableUrl);
+    const createdItem = uploadItems[currentPreviewedItemIndex].createdMediaLibraryItem;
+    if (createdItem) {
+      onSelectUrl(createdItem.portableUrl);
+    }
   };
 
-  const handleDropzoneEditImageClick = index => {
+  const handleDropzoneEditImageClick = (index: number) => {
     setCurrentEditedItemIndex(index);
     setCurrentStage(STAGE.editImage);
   };
@@ -186,7 +252,7 @@ function MediaLibraryUploadScreen({
     setCurrentStage(STAGE.enterData);
   };
 
-  const handleEditorApplyClick = newFile => {
+  const handleEditorApplyClick = (newFile: File) => {
     setUploadItems(
       uploadItems.map((item, index) =>
         index !== currentEditedItemIndex ? item : { ...item, file: newFile, status: FILE_UPLOAD_STATUS.processed }
@@ -196,7 +262,7 @@ function MediaLibraryUploadScreen({
     setCurrentStage(STAGE.enterData);
   };
 
-  const handleDropzonePreviewItemClick = index => {
+  const handleDropzonePreviewItemClick = (index: number) => {
     setCurrentPreviewedItemIndex(index);
   };
 
@@ -205,7 +271,7 @@ function MediaLibraryUploadScreen({
     setUploadItems([]);
   };
 
-  const handleUploadViewerItemClick = index => {
+  const handleUploadViewerItemClick = (index: number) => {
     setCurrentPreviewedItemIndex(index);
   };
 
@@ -222,8 +288,8 @@ function MediaLibraryUploadScreen({
 
   if (currentStage === STAGE.select) {
     return (
-      <div className="u-resource-selector-screen">
-        <h3 className="u-resource-selector-screen-headline">
+      <div className={resourceSelectorScreenClassName}>
+        <h3 className={resourceSelectorHeadlineClassName}>
           {!!showHeadline && `${t('common:uploadFinished')} - ${t('common:selectAFile')}`}
         </h3>
         <div className="h-full overflow-auto">
@@ -236,14 +302,14 @@ function MediaLibraryUploadScreen({
           />
         </div>
 
-        <div className="u-resource-selector-screen-footer">
+        <div className={resourceSelectorFooterClassName}>
           {!!canGoBack && (
             <Button variant="outline" onClick={onBackClick}>
               <IconArrowLeft />
               {t('common:back')}
             </Button>
           )}
-          <div className="u-resource-selector-screen-footer-buttons">
+          <div className={resourceSelectorFooterButtonsClassName}>
             {!!canCancel && (
               <Button variant="outline" onClick={onCancelClick}>
                 {t('common:cancel')}
@@ -264,10 +330,10 @@ function MediaLibraryUploadScreen({
   }
 
   return (
-    <div className="u-resource-selector-screen">
-      {!!showHeadline && <h3 className="u-resource-selector-screen-headline">{t('uploadHeadline')}</h3>}
+    <div className={resourceSelectorScreenClassName}>
+      {!!showHeadline && <h3 className={resourceSelectorHeadlineClassName}>{t('uploadHeadline')}</h3>}
       <div className="h-full overflow-auto">
-        <div className="u-resource-selector-screen-content-split">
+        <div className={resourceSelectorContentSplitClassName}>
           <MediaLibraryFilesDropzone
             dropzoneRef={dropzoneRef}
             uploadItems={uploadItems}
@@ -293,16 +359,14 @@ function MediaLibraryUploadScreen({
           />
         </div>
       </div>
-      <div
-        className={canGoBack ? 'u-resource-selector-screen-footer' : 'u-resource-selector-screen-footer-right-aligned'}
-      >
+      <div className={canGoBack ? resourceSelectorFooterClassName : resourceSelectorFooterRightAlignedClassName}>
         {!!canGoBack && (
           <Button variant="outline" onClick={onBackClick} disabled={isCurrentlyUploading}>
             <IconArrowLeft />
             {t('common:back')}
           </Button>
         )}
-        <div className="u-resource-selector-screen-footer-buttons">
+        <div className={resourceSelectorFooterButtonsClassName}>
           <Button variant="outline" onClick={onCancelClick} disabled={isCurrentlyUploading}>
             {t('common:cancel')}
           </Button>
@@ -318,18 +382,5 @@ function MediaLibraryUploadScreen({
     </div>
   );
 }
-
-MediaLibraryUploadScreen.propTypes = {
-  initialFiles: PropTypes.arrayOf(browserFileType),
-  canCancel: PropTypes.bool,
-  canGoBack: PropTypes.bool,
-  canSelect: PropTypes.bool,
-  showHeadline: PropTypes.bool,
-  uploadButtonText: PropTypes.string,
-  onBackClick: PropTypes.func,
-  onCancelClick: PropTypes.func,
-  onSelectUrl: PropTypes.func,
-  onUploadFinish: PropTypes.func
-};
 
 export default MediaLibraryUploadScreen;

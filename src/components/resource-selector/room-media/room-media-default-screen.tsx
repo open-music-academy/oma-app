@@ -1,13 +1,54 @@
 import { Button } from '../../ui/button.tsx';
-import PropTypes from 'prop-types';
 import React, { useRef } from 'react';
+import type { ComponentType, RefObject } from 'react';
+import type { CommonMediaFile } from '../shared/types.ts';
 import { useTranslation } from 'react-i18next';
 import UsedStorage from '../../used-storage.jsx';
-import UploadButton from '../shared/upload-button.jsx';
-import RoomMediaFilesViewer from './room-media-files-viewer.jsx';
+import JsUploadButton from '../shared/upload-button.jsx';
+import JsRoomMediaFilesViewer from './room-media-files-viewer.jsx';
 import { useRoomMediaContext } from '../../room-media-context.jsx';
-import { roomMediaItemShape } from '../../../ui/default-prop-types.js';
 import { STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../../domain/constants.js';
+import { resourceSelectorFooterButtonsClassName, resourceSelectorFooterClassName } from '../../utility-classes.ts';
+
+type FilesViewerApi = { open: () => void };
+
+type FileHandler = (file: CommonMediaFile) => void;
+
+// JavaScript modules whose inferred prop types are too narrow
+const UploadButton = JsUploadButton as unknown as ComponentType<{ uploadLimit: number; onClick: () => void }>;
+const RoomMediaFilesViewer = JsRoomMediaFilesViewer as unknown as ComponentType<{
+  files: CommonMediaFile[];
+  isLoading: boolean;
+  filterText: string | null;
+  apiRef: RefObject<FilesViewerApi | undefined>;
+  highlightedFile: CommonMediaFile | null;
+  canDelete: boolean;
+  filesViewerDisplay: string;
+  onFileClick: FileHandler;
+  onFilesDropped: (files: File[]) => void;
+  onFileDoubleClick: FileHandler;
+  onDeleteFileClick: FileHandler;
+  onPreviewFileClick: FileHandler;
+  onFilterTextChange: (filterText: string) => void;
+  onFilesViewerDisplayChange: (display: string) => void;
+}>;
+
+type RoomMediaDefaultScreenProps = {
+  files: CommonMediaFile[];
+  isLoading: boolean;
+  filterText?: string | null;
+  highlightedFile?: CommonMediaFile | null;
+  filesViewerDisplay: string;
+  onSelectHighlightedFileClick: (portableUrl: string) => void;
+  onFileClick: FileHandler;
+  onFileDoubleClick: FileHandler;
+  onCancelClick: () => void;
+  onDeleteFileClick: FileHandler;
+  onPreviewFileClick: FileHandler;
+  onFilterTextChange: (filterText: string) => void;
+  onFilesViewerDisplayChange: (display: string) => void;
+  onFilesDropped: (files: File[]) => void;
+};
 
 function RoomMediaDefaultScreen({
   files,
@@ -24,17 +65,17 @@ function RoomMediaDefaultScreen({
   onFilterTextChange,
   onFilesViewerDisplayChange,
   onFilesDropped
-}) {
-  const filesViewerApiRef = useRef();
+}: RoomMediaDefaultScreenProps) {
+  const filesViewerApiRef = useRef<FilesViewerApi>(undefined);
   const roomMediaContext = useRoomMediaContext();
   const { t } = useTranslation('roomMediaDefaultScreen');
 
   const handleSelectHighlightedFileClick = () => {
-    onSelectHighlightedFileClick(highlightedFile.portableUrl);
+    onSelectHighlightedFileClick((highlightedFile as CommonMediaFile).portableUrl);
   };
 
   const handleUploadButtonClick = () => {
-    filesViewerApiRef.current.open();
+    filesViewerApiRef.current?.open();
   };
 
   const renderStorageInfo = () => {
@@ -52,7 +93,7 @@ function RoomMediaDefaultScreen({
   };
 
   return (
-    <div className="RoomMediaDefaultScreen grid h-full grid-cols-[100%] grid-rows-[1fr_auto_auto]">
+    <div className="grid h-full grid-cols-[100%] grid-rows-[1fr_auto_auto]">
       <RoomMediaFilesViewer
         files={files}
         isLoading={isLoading}
@@ -70,9 +111,9 @@ function RoomMediaDefaultScreen({
         onFilesViewerDisplayChange={onFilesViewerDisplayChange}
       />
       <div className="mb-5 min-h-[40px]">{renderStorageInfo()}</div>
-      <div className="u-resource-selector-screen-footer">
+      <div className={resourceSelectorFooterClassName}>
         <UploadButton uploadLimit={STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES} onClick={handleUploadButtonClick} />
-        <div className="u-resource-selector-screen-footer-buttons">
+        <div className={resourceSelectorFooterButtonsClassName}>
           <Button variant="outline" onClick={onCancelClick}>
             {t('common:cancel')}
           </Button>
@@ -84,22 +125,5 @@ function RoomMediaDefaultScreen({
     </div>
   );
 }
-
-RoomMediaDefaultScreen.propTypes = {
-  files: PropTypes.arrayOf(roomMediaItemShape).isRequired,
-  filesViewerDisplay: PropTypes.string.isRequired,
-  highlightedFile: roomMediaItemShape,
-  isLoading: PropTypes.bool.isRequired,
-  filterText: PropTypes.string,
-  onCancelClick: PropTypes.func.isRequired,
-  onDeleteFileClick: PropTypes.func.isRequired,
-  onFileClick: PropTypes.func.isRequired,
-  onFileDoubleClick: PropTypes.func.isRequired,
-  onFilesDropped: PropTypes.func.isRequired,
-  onFilesViewerDisplayChange: PropTypes.func.isRequired,
-  onPreviewFileClick: PropTypes.func.isRequired,
-  onFilterTextChange: PropTypes.func.isRequired,
-  onSelectHighlightedFileClick: PropTypes.func.isRequired
-};
 
 export default RoomMediaDefaultScreen;

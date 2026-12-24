@@ -1,6 +1,6 @@
 import React from 'react';
+import type { MouseEvent } from 'react';
 import { Tooltip } from '../../tooltip.tsx';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import EmptyState from '../../empty-state.tsx';
 import { useTranslation } from 'react-i18next';
@@ -9,10 +9,25 @@ import EditIcon from '../../icons/general/edit-icon.jsx';
 import DeleteIcon from '../../icons/general/delete-icon.jsx';
 import { RESOURCE_TYPE } from '../../../domain/constants.js';
 import PreviewIcon from '../../icons/general/preview-icon.jsx';
-import { commonMediaFileShape } from '../../../ui/default-prop-types.js';
+import type { CommonMediaFile } from './types.ts';
 import { getResourceIconByUrl, getResourceType } from '../../../utils/resource-utils.js';
 import ActionButton, { ActionButtonGroup, ACTION_BUTTON_INTENT } from '../../action-button.tsx';
 import { noop } from '../../../utils/noop.ts';
+
+type FileHandler = (file: CommonMediaFile) => void;
+
+type FilesGridViewerProps = {
+  files: CommonMediaFile[];
+  searchTerm?: string | null;
+  selectedFileUrl?: string | null;
+  canDelete?: boolean;
+  canEdit?: boolean;
+  onDeleteFileClick?: FileHandler;
+  onEditFileClick?: FileHandler;
+  onFileClick?: FileHandler;
+  onFileDoubleClick?: FileHandler;
+  onPreviewFileClick?: FileHandler;
+};
 
 function FilesGridViewer({
   files,
@@ -25,25 +40,25 @@ function FilesGridViewer({
   onFileClick = noop,
   onFileDoubleClick = noop,
   onPreviewFileClick = noop
-}) {
+}: FilesGridViewerProps) {
   const { t } = useTranslation();
 
-  const handleDeleteClick = (event, file) => {
+  const handleDeleteClick = (event: MouseEvent, file: CommonMediaFile) => {
     event.stopPropagation();
     onDeleteFileClick(file);
   };
 
-  const handleEditClick = (event, file) => {
+  const handleEditClick = (event: MouseEvent, file: CommonMediaFile) => {
     event.stopPropagation();
     onEditFileClick(file);
   };
 
-  const handlePreviewClick = (event, file) => {
+  const handlePreviewClick = (event: MouseEvent, file: CommonMediaFile) => {
     event.stopPropagation();
     onPreviewFileClick(file);
   };
 
-  const renderFile = file => {
+  const renderFile = (file: CommonMediaFile) => {
     let fileDisplay;
     if (getResourceType(file.url) === RESOURCE_TYPE.image) {
       fileDisplay = <img className="max-h-full max-w-full" src={file.url} />;
@@ -65,7 +80,7 @@ function FilesGridViewer({
       <div className={classes} key={file.portableUrl}>
         <Tooltip title={file.name} placement="bottom">
           <a
-            className="FilesGridViewer-file block select-none truncate text-center"
+            className="block truncate text-center text-foreground no-underline select-none"
             onClick={() => onFileClick(file)}
             onDoubleClick={() => onFileDoubleClick(file)}
           >
@@ -107,7 +122,7 @@ function FilesGridViewer({
   const showSearchResultEmptyState = !!searchTerm && !files.length;
 
   return (
-    <div className="FilesGridViewer flex h-full flex-col [align-items:start] [justify-content:stretch]">
+    <div className="flex h-full flex-col [align-items:start] [justify-content:stretch]">
       {!!showSearchResultEmptyState && (
         <div className="m-auto flex items-center [justify-content:stretch]">
           <EmptyState
@@ -121,18 +136,5 @@ function FilesGridViewer({
     </div>
   );
 }
-
-FilesGridViewer.propTypes = {
-  files: PropTypes.arrayOf(commonMediaFileShape).isRequired,
-  searchTerm: PropTypes.string,
-  selectedFileUrl: PropTypes.string,
-  canEdit: PropTypes.bool,
-  canDelete: PropTypes.bool,
-  onDeleteFileClick: PropTypes.func,
-  onEditFileClick: PropTypes.func,
-  onFileClick: PropTypes.func,
-  onFileDoubleClick: PropTypes.func,
-  onPreviewFileClick: PropTypes.func
-};
 
 export default FilesGridViewer;
