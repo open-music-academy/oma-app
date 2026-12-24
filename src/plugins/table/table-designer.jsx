@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React, { useMemo, useState } from 'react';
 import TableDesignerMenu from './table-designer-menu.jsx';
-import MarkdownInput from '../../components/markdown-input.jsx';
+import MarkdownInput from '../../components/markdown-input.tsx';
 import {
   changeCellText,
   createTableDesignerCells,

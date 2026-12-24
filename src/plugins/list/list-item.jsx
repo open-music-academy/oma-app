@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { getAccessibleUrl } from '../../utils/source-utils.js';
-import Markdown from '../../components/markdown.jsx';
+import Markdown from '../../components/markdown.tsx';
 import { useService } from '../../components/container-context.js';
 
 function ListItem({ itemArray, isCC0Music, customLabels, firstTrackDataIndex = -1, archivedByBSB, index }) {

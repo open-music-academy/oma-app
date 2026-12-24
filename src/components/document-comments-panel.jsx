@@ -1,6 +1,6 @@
 import Spinner from './spinner.jsx';
 import PropTypes from 'prop-types';
-import Markdown from './markdown.jsx';
+import Markdown from './markdown.tsx';
 import { Collapse } from './collapse.tsx';
 import { Button } from './ui/button.tsx';
 import routes from '../utils/routes.js';
@@ -9,7 +9,7 @@ import EmptyState from './empty-state.jsx';
 import { useUser } from './user-context.jsx';
 import DeleteButton from './delete-button.jsx';
 import { useTranslation } from 'react-i18next';
-import MarkdownInput from './markdown-input.jsx';
+import MarkdownInput from './markdown-input.tsx';
 import EditIcon from './icons/general/edit-icon.jsx';
 import { useDateFormat } from './locale-context.jsx';
 import WriteIcon from './icons/general/write-icon.jsx';

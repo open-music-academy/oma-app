@@ -3,7 +3,7 @@ import React, { createRef } from 'react';
 import { confirm } from './confirm.tsx';
 import { Form, FormItem, submitForm } from './form.tsx';
 import { Checkbox } from './checkbox.tsx';
-import NeverScrollingTextArea from './never-scrolling-text-area.jsx';
+import NeverScrollingTextArea from './never-scrolling-text-area.tsx';
 import { maxDocumentRevisionCreatedBecauseLength } from '../domain/validation-constants.js';
 
 export function confirmDiscardUnsavedChanges(t, onOk, onCancel = () => {}) {

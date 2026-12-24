@@ -7,7 +7,7 @@ import MarkdownInput from './list-markdown-input.jsx';
 import Logger from '../../common/logger.js';
 import uniqueId from '../../utils/unique-id.js';
 import cloneDeep from '../../utils/clone-deep.js';
-import UrlInput from '../../components/url-input.jsx';
+import UrlInput from '../../components/url-input.tsx';
 import React, { useRef, useId, useEffect, useState } from 'react';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import * as reactDropzoneNs from 'react-dropzone';

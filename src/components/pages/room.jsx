@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import Markdown from '../markdown.jsx';
+import Markdown from '../markdown.tsx';
 import { Tabs } from '../tabs.tsx';
 import { Breadcrumb } from '../breadcrumb.tsx';
 import EmptyState from '../empty-state.jsx';

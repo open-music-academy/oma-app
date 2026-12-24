@@ -1,7 +1,7 @@
 import { Tooltip } from '../../components/tooltip.tsx';
 import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';
-import Markdown from '../../components/markdown.jsx';
+import Markdown from '../../components/markdown.tsx';
 import React, { Fragment, useRef, useState } from 'react';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { getContrastColor } from '../../ui/color-helper.js';

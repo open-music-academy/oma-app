@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import urlUtils from '../../utils/url-utils.js';
-import Markdown from '../../components/markdown.jsx';
+import Markdown from '../../components/markdown.tsx';
 import MiniPager from '../../components/mini-pager.jsx';
 import PdfDocument from '../../components/pdf-document.jsx';
 import ClientConfig from '../../bootstrap/client-config.js';

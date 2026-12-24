@@ -3,7 +3,7 @@ import RegionSelector from '../../components/region-selector.tsx';
 import { useTranslation } from 'react-i18next';
 import { Radio } from '../../components/radio.tsx';
 import { InputNumber } from '../../components/input-number.tsx';
-import UrlInput from '../../components/url-input.jsx';
+import UrlInput from '../../components/url-input.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { ensureIsExcluded } from '../../utils/array-utils.js';
 import { getAccessibleUrl } from '../../utils/source-utils.js';
@@ -165,7 +165,7 @@ function ImageEditor({ content, onContentChanged }) {
   const allowedSourceTypes = ensureIsExcluded(Object.values(SOURCE_TYPE), SOURCE_TYPE.youtube);
 
   return (
-    <div className="ImageEditor">
+    <div className="ImageEditor grid h-full grid-cols-[100%] grid-rows-[1fr_auto] p-1">
       <Form layout="horizontal" labelAlign="left">
         <FormItem columns="editor" label={t('common:url')}>
           <UrlInput value={sourceUrl} allowedSourceTypes={allowedSourceTypes} onChange={handleSourceUrlChange} />

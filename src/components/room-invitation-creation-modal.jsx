@@ -10,7 +10,7 @@ import { handleApiError } from '../ui/error-helper.js';
 import inputValidators from '../utils/input-validators.js';
 import RoomApiClient from '../api-clients/room-api-client.js';
 import { useSessionAwareApiClient } from '../ui/api-helper.js';
-import NeverScrollingTextArea from './never-scrolling-text-area.jsx';
+import NeverScrollingTextArea from './never-scrolling-text-area.tsx';
 import { modalBodyClassName, modalClassName } from './utility-classes.ts';
 
 const logger = new Logger(import.meta.url);

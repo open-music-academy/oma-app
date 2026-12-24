@@ -1,13 +1,10 @@
 import React, { useState } from 'react';
 import { toast } from 'sonner';
-import JsUrlInput from '../../../url-input.jsx';
+import UrlInput from '../../../url-input.tsx';
 import { Button } from '../../../ui/button.tsx';
 import ClientConfig from '../../../../bootstrap/client-config.js';
 import { useService } from '../../../container-context.js';
-import { untyped } from './widget-helpers.tsx';
 import { Sample, SampleSection } from '../sample.tsx';
-
-const UrlInput = untyped(JsUrlInput);
 
 // URLs of each source type; the CDN ones point to the local CDN and need not exist
 function getSampleUrls(cdnRootUrl: string) {

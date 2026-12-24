@@ -59,13 +59,13 @@ test.describe('Controls in section editors', () => {
   test('a color is chosen from the swatches', async ({ page }) => {
     const { doc, section } = await openPluginEditor(page, 'audio-waveform');
     await formItem(section, /^Waveform color$/)
-      .locator('.ColorPicker-currentColor')
+      .getByRole('button', { name: 'Choose color' })
       .click();
     // The palette opens on click (Phase 5a fixes; on hover before); it is chosen once its opening animation is over
     const swatch = page.getByTitle('#1890ff').filter({ visible: true });
     await waitUntilSettled(swatch);
     await swatch.click();
-    await expect(formItem(section, /^Waveform color$/).locator('.ColorPicker-currentColor')).toHaveCSS(
+    await expect(formItem(section, /^Waveform color$/).getByRole('button', { name: 'Choose color' })).toHaveCSS(
       'background-color',
       'rgb(24, 144, 255)'
     );

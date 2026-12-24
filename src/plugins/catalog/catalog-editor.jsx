@@ -7,7 +7,7 @@ import React, { Fragment, useId, useRef } from 'react';
 import ItemPanel from '../../components/item-panel.jsx';
 import StepSlider from '../../components/step-slider.jsx';
 import CatalogItemEditor from './catalog-item-editor.jsx';
-import MarkdownInput from '../../components/markdown-input.jsx';
+import MarkdownInput from '../../components/markdown-input.tsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';

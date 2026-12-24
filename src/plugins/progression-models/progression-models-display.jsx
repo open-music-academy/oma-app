@@ -7,7 +7,7 @@ import Transposer from './components/transposer.js';
 import AbcSnippet from './components/abc-snippet.jsx';
 import ModelComposition from './model-composition.js';
 import updateValidation from './update-validation.js';
-import Markdown from '../../components/markdown.jsx';
+import Markdown from '../../components/markdown.tsx';
 import Collapse from '../../components/collapsible.jsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import { contentWidthClassName } from '../../components/utility-classes.ts';

@@ -2,7 +2,7 @@ import classNames from 'classnames';
 import { Radio } from '../../components/radio.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
-import Markdown from '../../components/markdown.jsx';
+import Markdown from '../../components/markdown.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import CardSelector from '../../components/card-selector.jsx';
 import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';

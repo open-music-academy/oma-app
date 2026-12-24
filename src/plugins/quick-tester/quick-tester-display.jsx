@@ -4,7 +4,7 @@ import { TESTS_ORDER } from './constants.js';
 import { useTranslation } from 'react-i18next';
 import { IconArrowsLeftRight } from '../../components/icons/icons.tsx';
 import React, { useEffect, useState } from 'react';
-import Markdown from '../../components/markdown.jsx';
+import Markdown from '../../components/markdown.tsx';
 import QuickTesterIcon from './quick-tester-icon.jsx';
 import Collapsible from '../../components/collapsible.jsx';
 import CardSelector from '../../components/card-selector.jsx';
@@ -114,14 +114,14 @@ function QuickTesterDisplay({ content }) {
               {!!isCurrentTestAnswerVisible && <Markdown>{tests?.[currentTestIndex]?.answer}</Markdown>}
             </div>
             <RadioGroup
-              className="QuickTesterDisplay-radioGroup mt-[15px] flex"
+              className="QuickTesterDisplay-radioGroup mt-[15px]"
               value={isCurrentTestAnswerVisible}
               onChange={handleAnswerVisibilityChange}
             >
-              <RadioButton className="QuickTesterDisplay-radioButton flex select-none justify-center" value={false}>
+              <RadioButton className="QuickTesterDisplay-radioButton select-none justify-center" value={false}>
                 {t('common:question')}
               </RadioButton>
-              <RadioButton className="QuickTesterDisplay-radioButton flex select-none justify-center" value>
+              <RadioButton className="QuickTesterDisplay-radioButton select-none justify-center" value>
                 {t('common:answer')}
               </RadioButton>
             </RadioGroup>

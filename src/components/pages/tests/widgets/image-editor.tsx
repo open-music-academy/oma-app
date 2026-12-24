@@ -1,12 +1,10 @@
 import React, { useRef, useState } from 'react';
-import JsImageEditor from '../../../image-editor.jsx';
+import ImageEditor from '../../../image-editor.tsx';
 import { Button } from '../../../ui/button.tsx';
 import { FileButton } from '../../../file-button.tsx';
 import { IconUpload } from '../../../icons/icons.tsx';
 import { Sample } from '../sample.tsx';
-import { Toolbar, untyped } from './widget-helpers.tsx';
-
-const ImageEditor = untyped(JsImageEditor);
+import { Toolbar } from './widget-helpers.tsx';
 
 type ImageEditorApi = { getCroppedFile: () => Promise<File> };
 

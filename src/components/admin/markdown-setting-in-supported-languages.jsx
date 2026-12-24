@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { useLocale } from '../locale-context.jsx';
-import MarkdownInput from '../markdown-input.jsx';
+import MarkdownInput from '../markdown-input.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import LanguageIcon from '../localization/language-icon.jsx';
 

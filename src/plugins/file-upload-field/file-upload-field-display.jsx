@@ -6,7 +6,7 @@ import reactDropzoneNs from 'react-dropzone';
 import { useTranslation } from 'react-i18next';
 import React, { useMemo, useRef } from 'react';
 import uniqueId from '../../utils/unique-id.js';
-import Markdown from '../../components/markdown.jsx';
+import Markdown from '../../components/markdown.tsx';
 import { IconCloudUpload } from '../../components/icons/icons.tsx';
 import EmptyState from '../../components/empty-state.jsx';
 import ClientConfig from '../../bootstrap/client-config.js';

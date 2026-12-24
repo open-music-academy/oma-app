@@ -3,7 +3,7 @@ import { Checkbox } from '../../components/checkbox.tsx';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
 import StepSlider from '../../components/step-slider.jsx';
-import MarkdownInput from '../../components/markdown-input.jsx';
+import MarkdownInput from '../../components/markdown-input.tsx';
 import { MAXIMUM_ALLOWED_UPLOAD_FILE_COUNT } from './constants.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';

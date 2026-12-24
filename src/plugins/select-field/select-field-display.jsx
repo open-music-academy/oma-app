@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import { Checkbox } from '../../components/checkbox.tsx';
 import { Radio } from '../../components/radio.tsx';
 import { SELECT_FIELD_MODE } from './constants.js';
-import Markdown from '../../components/markdown.jsx';
+import Markdown from '../../components/markdown.tsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import { ensureIsExcluded, ensureIsIncluded } from '../../utils/array-utils.js';
 import { Form, FormItem } from '../../components/form.tsx';

@@ -4,7 +4,7 @@ import { Modal } from '../../components/modal.tsx';
 import { Popover } from '../../components/popover.tsx';
 import { IconArrowsMaximize, IconInfoCircle } from '../../components/icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
-import Markdown from '../../components/markdown.jsx';
+import Markdown from '../../components/markdown.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { useService } from '../../components/container-context.js';
 import MediaPlayer from '../../components/media-player/media-player.jsx';

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import JsUrlInput from '../../../url-input.jsx';
+import JsUrlInput from '../../../url-input.tsx';
 import JsResourceSelector from '../../../resource-selector/resource-selector.jsx';
 import { SOURCE_TYPE } from '../../../../domain/constants.js';
 import { untyped } from './widget-helpers.tsx';

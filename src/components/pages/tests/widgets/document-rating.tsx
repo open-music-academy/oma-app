@@ -1,9 +1,6 @@
 import React from 'react';
-import JsDocumentRating from '../../../document-rating.jsx';
-import { untyped } from './widget-helpers.tsx';
+import DocumentRating from '../../../document-rating.tsx';
 import { Playground, Sample, boolean, number } from '../sample.tsx';
-
-const DocumentRating = untyped(JsDocumentRating);
 
 export default function DocumentRatingWidget() {
   return (

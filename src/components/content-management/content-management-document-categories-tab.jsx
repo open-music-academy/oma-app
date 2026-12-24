@@ -1,7 +1,7 @@
 import by from 'thenby';
 import Spinner from '../spinner.jsx';
 import { TAB } from './constants.js';
-import Markdown from '../markdown.jsx';
+import Markdown from '../markdown.tsx';
 import EmptyState from '../empty-state.jsx';
 import routes from '../../utils/routes.js';
 import FilterInput from '../filter-input.jsx';

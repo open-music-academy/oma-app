@@ -173,7 +173,7 @@ export default function FlipbookPageFlip({
 
       if (coverSubtitle) {
         const subtitleEl = document.createElement('div');
-        subtitleEl.className = 'EP_Musikisum_Flipbook_CoverSubtitle Markdown';
+        subtitleEl.className = 'EP_Musikisum_Flipbook_CoverSubtitle Markdown overflow-x-hidden [word-break:break-word]';
         subtitleEl.innerHTML = gfm.render(coverSubtitle, { cdnRootUrl: clientConfig.cdnRootUrl, renderMedia: true });
         contentEl.appendChild(subtitleEl);
       }
@@ -228,7 +228,7 @@ export default function FlipbookPageFlip({
 
       if (page.type === 'text' && page.text) {
         const textEl = document.createElement('div');
-        textEl.className = 'EP_Musikisum_Flipbook_PageText Markdown';
+        textEl.className = 'EP_Musikisum_Flipbook_PageText Markdown overflow-x-hidden [word-break:break-word]';
         textEl.innerHTML = gfm.render(page.text, { cdnRootUrl: clientConfig.cdnRootUrl, renderMedia: true });
         el.appendChild(textEl);
       }
@@ -271,7 +271,8 @@ export default function FlipbookPageFlip({
               }
             } else {
               const textEl = document.createElement('div');
-              textEl.className = 'EP_Musikisum_Flipbook_PageImageTextContent Markdown';
+              textEl.className =
+                'EP_Musikisum_Flipbook_PageImageTextContent Markdown overflow-x-hidden [word-break:break-word]';
               textEl.innerHTML = gfm.render(text, { cdnRootUrl: clientConfig.cdnRootUrl, renderMedia: true });
               layoutEl.appendChild(textEl);
             }
@@ -318,7 +319,7 @@ export default function FlipbookPageFlip({
 
         const makeTextEl = text => {
           const div = document.createElement('div');
-          div.className = 'EP_Musikisum_Flipbook_PageAbcText Markdown';
+          div.className = 'EP_Musikisum_Flipbook_PageAbcText Markdown overflow-x-hidden [word-break:break-word]';
           div.innerHTML = gfm.render(text, { cdnRootUrl: clientConfig.cdnRootUrl, renderMedia: true });
           return div;
         };

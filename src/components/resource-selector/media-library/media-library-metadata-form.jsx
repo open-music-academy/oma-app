@@ -12,7 +12,7 @@ import LicenseSelect from '../../license-select.jsx';
 import { handleApiError } from '../../../ui/error-helper.js';
 import LanguageSelect from '../../localization/language-select.jsx';
 import { useSessionAwareApiClient } from '../../../ui/api-helper.js';
-import NeverScrollingTextArea from '../../never-scrolling-text-area.jsx';
+import NeverScrollingTextArea from '../../never-scrolling-text-area.tsx';
 import MediaLibraryApiClient from '../../../api-clients/media-library-api-client.js';
 import { maxMediaLibraryItemShortDescriptionLength } from '../../../domain/validation-constants.js';
 

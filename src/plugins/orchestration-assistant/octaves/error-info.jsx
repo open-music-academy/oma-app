@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import Markdown from '../../../components/markdown.jsx';
+import Markdown from '../../../components/markdown.tsx';
 
 export default function ErrorInfo() {
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');

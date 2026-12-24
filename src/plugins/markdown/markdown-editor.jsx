@@ -2,7 +2,7 @@ import React from 'react';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
 import { Form, FormItem } from '../../components/form.tsx';
-import MarkdownInput from '../../components/markdown-input.jsx';
+import MarkdownInput from '../../components/markdown-input.tsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 

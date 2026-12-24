@@ -3,7 +3,7 @@ import { Alert } from '../../components/alert.tsx';
 import { countNotes, extractVoices } from './mei-voice-utils.js';
 import { useTranslation } from 'react-i18next';
 import Info from '../../components/info.jsx';
-import UrlInput from '../../components/url-input.jsx';
+import UrlInput from '../../components/url-input.tsx';
 import StepSlider from '../../components/step-slider.jsx';
 import { useIsMounted } from '../../ui/hooks.js';
 import React, { Fragment, useEffect, useState } from 'react';

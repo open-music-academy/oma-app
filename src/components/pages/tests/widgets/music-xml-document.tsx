@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Slider } from '../../../slider.tsx';
-import JsUrlInput from '../../../url-input.jsx';
+import JsUrlInput from '../../../url-input.tsx';
 import JsMusicXmlDocument from '../../../music-xml-document.jsx';
 import { Sample } from '../sample.tsx';
 import { Toolbar, untyped } from './widget-helpers.tsx';

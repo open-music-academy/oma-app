@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Spinner from '../spinner.jsx';
-import Markdown from '../markdown.jsx';
+import Markdown from '../markdown.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import EmptyState from '../empty-state.jsx';

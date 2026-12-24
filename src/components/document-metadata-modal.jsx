@@ -1,7 +1,7 @@
 import Info from './info.jsx';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import Markdown from './markdown.jsx';
+import Markdown from './markdown.tsx';
 import TagSelect from './tag-select.jsx';
 import Logger from '../common/logger.js';
 import UserSelect from './user-select.jsx';
@@ -22,7 +22,7 @@ import UserApiClient from '../api-clients/user-api-client.js';
 import LanguageSelect from './localization/language-select.jsx';
 import { useSessionAwareApiClient } from '../ui/api-helper.js';
 import { isRoomMediaSourceType } from '../utils/source-utils.js';
-import NeverScrollingTextArea from './never-scrolling-text-area.jsx';
+import NeverScrollingTextArea from './never-scrolling-text-area.tsx';
 import DocumentApiClient from '../api-clients/document-api-client.js';
 import permissions, { hasUserPermission } from '../domain/permissions.js';
 import { ensureIsExcluded, ensureIsIncluded } from '../utils/array-utils.js';

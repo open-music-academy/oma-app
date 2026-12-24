@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import Markdown from './markdown.jsx';
+import Markdown from './markdown.tsx';
 import routes from '../utils/routes.js';
 import { Collapse } from './collapse.tsx';
 import { Button } from './ui/button.tsx';
@@ -7,7 +7,7 @@ import { useUser } from './user-context.jsx';
 import DeleteButton from './delete-button.jsx';
 import cloneDeep from '../utils/clone-deep.js';
 import { useTranslation } from 'react-i18next';
-import MarkdownInput from './markdown-input.jsx';
+import MarkdownInput from './markdown-input.tsx';
 import { useDateFormat } from './locale-context.jsx';
 import React, { Fragment, useEffect, useState } from 'react';
 import { IconLoader2 } from './icons/icons.tsx';

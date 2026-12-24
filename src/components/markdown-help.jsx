@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import Markdown from './markdown.jsx';
+import Markdown from './markdown.tsx';
 import { Modal } from './modal.tsx';
 import { Tooltip } from './tooltip.tsx';
 import { Trans, useTranslation } from 'react-i18next';

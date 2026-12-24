@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
-import Markdown from '../../components/markdown.jsx';
+import Markdown from '../../components/markdown.tsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 
 // The indentation of a node by its level below the topmost one (TableOfContentsDisplay-node--indentN)

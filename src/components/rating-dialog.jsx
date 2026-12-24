@@ -1,10 +1,10 @@
 import PropTypes from 'prop-types';
 import Logger from '../common/logger.js';
-import StarRating from './star-rating.jsx';
+import StarRating from './star-rating.tsx';
 import { useUser } from './user-context.jsx';
 import DeleteButton from './delete-button.jsx';
 import { useTranslation } from 'react-i18next';
-import DocumentRating from './document-rating.jsx';
+import DocumentRating from './document-rating.tsx';
 import { Progress } from './progress.tsx';
 import { Modal } from './modal.tsx';
 import { Spin } from './spin.tsx';

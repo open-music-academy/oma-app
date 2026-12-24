@@ -1,9 +1,10 @@
-import PropTypes from 'prop-types';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import type { ReactNode, RefObject } from 'react';
+import type Cropper from 'cropperjs';
+import { useTranslation } from 'react-i18next';
 import { Tooltip } from './tooltip.tsx';
 import { Button } from './ui/button.tsx';
-import { useTranslation } from 'react-i18next';
-import DimensionsProvider from './dimensions-provider.jsx';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import JsDimensionsProvider from './dimensions-provider.jsx';
 import { IMAGE_OPTIMIZATION_QUALITY, IMAGE_OPTIMIZATION_THRESHOLD_WIDTH } from '../domain/constants.js';
 import {
   IconArrowAutofitHeight,
@@ -16,26 +17,62 @@ import {
 } from './icons/icons.tsx';
 import { noop } from '../utils/noop.ts';
 
+// An editor that crops, zooms, rotates and flips an image file with Cropper.js (loaded on first use); `editorRef`
+// gives the parent `getCroppedFile`, which renders the result as a file of the original type.
+
+// The provider is JavaScript: it renders its child function with the size of its container
+const DimensionsProvider = JsDimensionsProvider as unknown as (props: {
+  children: (dimensions: { containerWidth: number; containerHeight: number }) => ReactNode;
+}) => ReactNode;
+
+export type ImageEditorApi = {
+  getCroppedFile: (maxWidth?: number, quality?: number) => Promise<File>;
+};
+
+export type ImageEditorCropData = {
+  naturalHeight: number;
+  naturalWidth: number;
+  cropHeight: number;
+  cropWidth: number;
+  cropX: number;
+  cropY: number;
+  rotate: number;
+  scaleX: number;
+  scaleY: number;
+  isCropped: boolean;
+};
+
+type ImageEditorProps = {
+  file?: File | null;
+  editorRef: RefObject<ImageEditorApi | null>;
+  onCrop?: (data: ImageEditorCropData) => void;
+};
+
+type CropperAction = 'reset' | 'zoom' | 'rotate' | 'scaleX' | 'scaleY';
+
 const DEFAULT_CROPPER_OPTIONS = {
-  viewMode: 1,
+  viewMode: 1 as const,
   autoCropArea: 1
 };
 
-function ImageEditor({ file, editorRef, onCrop = noop }) {
+function ImageEditor({ file = null, editorRef, onCrop = noop }: ImageEditorProps) {
   const { t } = useTranslation('imageEditor');
-  const onCropRef = useRef(null);
-  const cropperImageRef = useRef(null);
-  const cropperInstanceRef = useRef(null);
-  const [cropperModule, setCropperModule] = useState(null);
+  const onCropRef = useRef<ImageEditorProps['onCrop'] | null>(null);
+  const cropperImageRef = useRef<HTMLImageElement | null>(null);
+  const cropperInstanceRef = useRef<Cropper | null>(null);
+  const [cropperModule, setCropperModule] = useState<typeof import('cropperjs') | null>(null);
 
   editorRef.current = {
     getCroppedFile: async (maxWidth = IMAGE_OPTIMIZATION_THRESHOLD_WIDTH, quality = IMAGE_OPTIMIZATION_QUALITY) => {
+      if (!cropperInstanceRef.current || !file) {
+        throw new Error('No image to crop');
+      }
       const canvas = cropperInstanceRef.current.getCroppedCanvas({
         maxWidth,
         imageSmoothingEnabled: true,
         imageSmoothingQuality: 'high'
       });
-      const blob = await new Promise((resolve, reject) => {
+      const blob = await new Promise<Blob>((resolve, reject) => {
         canvas.toBlob(
           result => {
             result ? resolve(result) : reject(new Error('Image cannot be rendered'));
@@ -60,7 +97,7 @@ function ImageEditor({ file, editorRef, onCrop = noop }) {
       cropperInstanceRef.current.destroy();
       cropperInstanceRef.current = null;
     }
-  }, [cropperInstanceRef, cropperImageRef]);
+  }, []);
 
   useEffect(() => {
     import('cropperjs').then(setCropperModule);
@@ -74,14 +111,19 @@ function ImageEditor({ file, editorRef, onCrop = noop }) {
 
     cleanUp();
 
-    if (file) {
-      const { default: Cropper } = cropperModule;
-      cropperImageRef.current.src = URL.createObjectURL(file);
-      cropperInstanceRef.current = new Cropper(cropperImageRef.current, {
+    const image = cropperImageRef.current;
+    if (file && image) {
+      const { default: CropperClass } = cropperModule;
+      image.src = URL.createObjectURL(file);
+      cropperInstanceRef.current = new CropperClass(image, {
         ...DEFAULT_CROPPER_OPTIONS,
         crop: () => {
-          const imageData = cropperInstanceRef.current.getImageData();
-          const cropData = cropperInstanceRef.current.getData(true);
+          const cropper = cropperInstanceRef.current;
+          if (!cropper) {
+            return;
+          }
+          const imageData = cropper.getImageData();
+          const cropData = cropper.getData(true);
           const eventData = {
             naturalHeight: imageData.naturalHeight || 0,
             naturalWidth: imageData.naturalWidth || 0,
@@ -94,7 +136,7 @@ function ImageEditor({ file, editorRef, onCrop = noop }) {
             scaleY: cropData.scaleY || 0
           };
 
-          const isUnchainged =
+          const isUnchanged =
             eventData.naturalHeight === eventData.cropHeight
             && eventData.naturalWidth === eventData.cropWidth
             && eventData.cropX === 0
@@ -103,38 +145,43 @@ function ImageEditor({ file, editorRef, onCrop = noop }) {
             && eventData.scaleX === 1
             && eventData.scaleY === 1;
 
-          onCropRef.current?.({ ...eventData, isCropped: !isUnchainged });
+          onCropRef.current?.({ ...eventData, isCropped: !isUnchanged });
         }
       });
     }
-  }, [cropperModule, file, cropperInstanceRef, cropperImageRef, onCropRef, cleanUp]);
+  }, [cropperModule, file, cleanUp]);
 
-  const handleCropperAction = (action, ...args) => {
+  const handleCropperAction = (action: CropperAction, value = 0) => {
     const cropper = cropperInstanceRef.current;
-
-    let resetSelection = false;
-    switch (action) {
-      case 'zoom':
-      case 'rotate':
-        if (DEFAULT_CROPPER_OPTIONS.viewMode > 0) {
-          resetSelection = true;
-        }
-        break;
-      case 'scaleX':
-        args[0] *= cropper.getData().scaleX;
-        break;
-      case 'scaleY':
-        args[0] *= cropper.getData().scaleY;
-        break;
-      default:
-        break;
+    if (!cropper) {
+      return;
     }
 
+    // Zooming and rotating in a view mode above 0 would move the image out of the crop box: the box is reset
+    const resetSelection = (action === 'zoom' || action === 'rotate') && DEFAULT_CROPPER_OPTIONS.viewMode > 0;
     if (resetSelection) {
       cropper.clear();
     }
 
-    cropper[action](...args);
+    switch (action) {
+      case 'reset':
+        cropper.reset();
+        break;
+      case 'zoom':
+        cropper.zoom(value);
+        break;
+      case 'rotate':
+        cropper.rotate(value);
+        break;
+      case 'scaleX':
+        cropper.scaleX(value * cropper.getData().scaleX);
+        break;
+      case 'scaleY':
+        cropper.scaleY(value * cropper.getData().scaleY);
+        break;
+      default:
+        break;
+    }
 
     if (resetSelection) {
       cropper.crop();
@@ -142,12 +189,10 @@ function ImageEditor({ file, editorRef, onCrop = noop }) {
   };
 
   return (
-    <div className="ImageEditor">
+    <div className="grid h-full grid-cols-[100%] grid-rows-[1fr_auto] p-1">
       <div className="h-full overflow-hidden">
         <DimensionsProvider>
-          {({ containerHeight }) => (
-            <img className="ImageEditor-image" ref={cropperImageRef} style={{ height: containerHeight }} />
-          )}
+          {({ containerHeight }) => <img alt="" ref={cropperImageRef} style={{ height: containerHeight }} />}
         </DimensionsProvider>
       </div>
       <div className="text-center">
@@ -210,11 +255,5 @@ function ImageEditor({ file, editorRef, onCrop = noop }) {
     </div>
   );
 }
-
-ImageEditor.propTypes = {
-  editorRef: PropTypes.object.isRequired,
-  file: PropTypes.object.isRequired,
-  onCrop: PropTypes.func
-};
 
 export default ImageEditor;

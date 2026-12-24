@@ -1,6 +1,6 @@
 import Info from '../info.jsx';
 import PropTypes from 'prop-types';
-import UrlInput from '../url-input.jsx';
+import UrlInput from '../url-input.tsx';
 import React, { Fragment } from 'react';
 import { Radio } from '../radio.tsx';
 import { Switch } from '../switch.tsx';

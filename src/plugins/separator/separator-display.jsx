@@ -1,6 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
-import Markdown from '../../components/markdown.jsx';
+import Markdown from '../../components/markdown.tsx';
 import { COLOR_INTENSITY, TITLE_POSITION } from './constants.js';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import { contentWidthClassName } from '../../components/utility-classes.ts';
