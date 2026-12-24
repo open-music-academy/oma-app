@@ -168,10 +168,7 @@ function MarkdownInput({
       <Markdown
         inline={inline}
         renderAnchors={renderAnchors}
-        className={cn(
-          'wrap-anywhere',
-          inline && 'overflow-x-hidden text-ellipsis whitespace-nowrap'
-        )}
+        className={cn('wrap-anywhere', inline && 'overflow-x-hidden text-ellipsis whitespace-nowrap')}
       >
         {value}
       </Markdown>
