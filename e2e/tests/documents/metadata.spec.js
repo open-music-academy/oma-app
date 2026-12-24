@@ -80,7 +80,7 @@ test.describe('Protection, verification and review', () => {
     await leaveEditMode(page);
 
     await expect(page.getByRole('alert').filter({ hasText: reviewText })).toBeVisible();
-    await expect(page.locator('.DocumentPage-verifiedBadge')).toBeVisible();
+    await expect(page.getByRole('img', { name: 'Verified' })).toBeVisible();
 
     const { doc: saved } = await editor.get(`/api/v1/docs/${doc._id}`);
     expect(saved.publicContext).toMatchObject({ protected: true, verified: true, review: reviewText });
@@ -107,7 +107,7 @@ test.describe('Protection, verification and review', () => {
     await userPage.goto(docUrl(documents.allowedEditors));
     await clickButtonWithTooltip(
       userPage,
-      userPage.locator('.DocumentPage-actionsPanelWrapper').getByRole('button'),
+      userPage.getByRole('group', { name: 'Document actions' }).getByRole('button'),
       'Edit document'
     );
     await expect(editModeHeader(userPage).getByRole('button', { name: 'Save changes' })).toBeVisible();
@@ -124,7 +124,7 @@ test.describe('Protection, verification and review', () => {
 
   test('fixture documents show their verified badge and review', async ({ page }) => {
     await page.goto(docUrl(documents.verified));
-    await expect(page.locator('.DocumentPage-verifiedBadge')).toBeVisible();
+    await expect(page.getByRole('img', { name: 'Verified' })).toBeVisible();
     await page.goto(docUrl(documents.review));
     await expect(page.getByRole('alert').filter({ hasText: 'E2E: please check the terminology.' })).toBeVisible();
   });

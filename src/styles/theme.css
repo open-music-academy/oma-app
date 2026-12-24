@@ -155,6 +155,17 @@
   }
 }
 
+/* A float button that asks for attention (the document page's inputs button with pending input) blinks three times */
+@theme {
+  --animate-blink: blink-animation 0.5s steps(5, start) 3;
+
+  @keyframes blink-animation {
+    to {
+      background-color: var(--oma-secondary-dark);
+    }
+  }
+}
+
 /* The scroll indicator's hint on the homepage: it bounces three times, every 10 seconds, starting after 10 seconds */
 @theme {
   --animate-scroll-hint: scroll-hint 10s ease-in-out 10s infinite;

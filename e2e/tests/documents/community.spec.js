@@ -66,7 +66,7 @@ test.describe('Ratings and favorites', () => {
 
     await page.goto(docUrl(doc));
     await expect(page.getByText('(no ratings)')).toBeVisible();
-    await page.locator('.DocumentPage-documentRating a').click();
+    await page.getByText('(no ratings)').click();
     const dialog = page.getByRole('dialog', { name: 'Rating details' });
     await dialog.locator('.RatingDialog-userRating').getByRole('radio').nth(3).click();
     await expect(dialog.getByText('(1 rating)')).toBeVisible();
