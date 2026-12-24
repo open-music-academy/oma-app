@@ -1,12 +1,8 @@
-/* YoutubePlayer: the rules that are not Tailwind classes (Phase 5b): plyr's markup and the play icon's SVG */
+/* YoutubePlayer: the rules that are not Tailwind classes (Phase 5b): plyr's markup (D-078) */
 .YoutubePlayer .plyr {
   min-width: 50px;
 }
 
 .YoutubePlayer .plyr iframe {
   position: initial;
-}
-
-.YoutubePlayer-playIcon svg:first-child {
-  fill: #404040;
 }

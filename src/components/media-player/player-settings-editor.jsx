@@ -6,7 +6,7 @@ import { Radio } from '../radio.tsx';
 import { Switch } from '../switch.tsx';
 import { useTranslation } from 'react-i18next';
 import { useStableCallback } from '../../ui/hooks.js';
-import MediaVolumeSlider from './media-volume-slider.jsx';
+import MediaVolumeSlider from './media-volume-slider.tsx';
 import ObjectWidthSlider from '../object-width-slider.jsx';
 import WarningIcon from '../icons/general/warning-icon.jsx';
 import { ensureIsExcluded } from '../../utils/array-utils.js';
@@ -107,15 +107,15 @@ function PlayerSettingsEditor({
             <div className="grid grid-cols-[auto_1fr] gap-x-2.5 gap-y-[5px] pt-2.5 text-(length:--oma-font-size-sm) italic [align-items:start]">
               {multitrackPlayerType === MULTITRACK_PLAYER_TYPE.default && (
                 <Fragment>
-                  <WarningIcon className="pt-[3px] text-warning-dark!" />
+                  <WarningIcon className="pt-[3px] text-warning-dark" />
                   <div>{t('multitrackPlayerTypeWarning1_default')}</div>
-                  <WarningIcon className="pt-[3px] text-warning-dark!" />
+                  <WarningIcon className="pt-[3px] text-warning-dark" />
                   <div>{t('multitrackPlayerTypeWarning2_default')}</div>
                 </Fragment>
               )}
               {multitrackPlayerType === MULTITRACK_PLAYER_TYPE.precise && (
                 <Fragment>
-                  <WarningIcon className="pt-[3px] text-warning-dark!" />
+                  <WarningIcon className="pt-[3px] text-warning-dark" />
                   <div>{t('multitrackPlayerTypeWarning_precise')}</div>
                 </Fragment>
               )}

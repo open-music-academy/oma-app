@@ -6,7 +6,7 @@ import { useIsIOS } from '../../ui/hooks.js';
 import { useTranslation } from 'react-i18next';
 import React, { Fragment, useId } from 'react';
 import { useNumberFormat } from '../locale-context.jsx';
-import MediaVolumeSlider from './media-volume-slider.jsx';
+import MediaVolumeSlider from './media-volume-slider.tsx';
 import PlayIcon from '../icons/media-player/play-icon.jsx';
 import PauseIcon from '../icons/media-player/pause-icon.jsx';
 import { formatMillisecondsAsDuration } from '../../utils/media-utils.js';

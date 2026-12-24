@@ -9,7 +9,7 @@ import { Button } from '../ui/button.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import { IconSettings } from '../icons/icons.tsx';
 import { useMediaDurations } from './media-hooks.js';
-import MediaVolumeSlider from './media-volume-slider.jsx';
+import MediaVolumeSlider from './media-volume-slider.tsx';
 import DimensionsProvider from '../dimensions-provider.jsx';
 import VolumePresetsModal from './volume-presets-modal.jsx';
 import { formatMillisecondsAsDuration } from '../../utils/media-utils.js';

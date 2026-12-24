@@ -1,12 +1,8 @@
-/* Html5Player: the rules that are not Tailwind classes (Phase 5b): plyr's markup and the play icon's SVG */
+/* Html5Player: the rules that are not Tailwind classes (Phase 5b): plyr's markup (D-078) */
 .Html5Player .plyr {
   min-width: 50px;
 }
 
 .Html5Player .plyr video {
   position: initial;
-}
-
-.Html5Player-playOverlayIcon svg:first-child {
-  fill: #404040;
 }

@@ -19,7 +19,7 @@ import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
 import { swapItemsAt, removeItemAt, moveItem } from '../../utils/array-utils.js';
 import { useNumberWithUnitFormat } from '../../components/locale-context.jsx';
 import FlipbookPageFlip from './flipbook-page-flip.jsx';
-import MediaRangeSelector from '../../components/media-player/media-range-selector.jsx';
+import MediaRangeSelector from '../../components/media-player/media-range-selector.tsx';
 import { Form, FormItem } from '../../components/form.tsx';
 
 const PAGE_TYPES = ['image', 'text', 'image+text', 'abc'];

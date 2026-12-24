@@ -17,7 +17,7 @@ import { useService } from '../../components/container-context.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import { SOURCE_TYPE } from '../../domain/constants.js';
 import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
-import MediaRangeSelector from '../../components/media-player/media-range-selector.jsx';
+import MediaRangeSelector from '../../components/media-player/media-range-selector.tsx';
 import MediaRangeReadonlyInput from '../../components/media-player/media-range-readonly-input.jsx';
 import { swapItemsAt, removeItemAt, ensureIsExcluded, moveItem } from '../../utils/array-utils.js';
 import { Form, FormItem } from '../../components/form.tsx';
