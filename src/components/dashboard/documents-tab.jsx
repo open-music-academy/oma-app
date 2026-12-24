@@ -86,7 +86,7 @@ function DocumentsTab({ documents, loading }) {
 
         {!loading && !showNoDataEmptyState && (
           <div className="grid grid-flow-row gap-page">
-            <div className="DocumentsTab-filters flex flex-wrap items-baseline mt-[calc(-1*var(--oma-content-padding))]! ml-[calc(-1*var(--oma-content-padding))]!">
+            <div className="DocumentsTab-filters flex flex-wrap items-baseline mt-[calc(-1*var(--oma-content-padding))] ml-[calc(-1*var(--oma-content-padding))]">
               <FilterInput value={filterText} className="max-w-[300px]" onChange={handleFilterChange} />
               <Checkbox checked={ownDocumentsOnly} onChange={handleOwnDocumentsOnlyChange}>
                 {t('ownDocumentOnly')}
@@ -98,7 +98,7 @@ function DocumentsTab({ documents, loading }) {
                   {t('documentsCount', { count: displayedDocuments.length })}
                 </span>
               )}
-              <div className="DocumentsTab-documents flex flex-row flex-wrap items-start mt-[-25px]! ml-[-25px]! phone:flex-col phone:items-center phone:mt-[-15px]! phone:ml-[-15px]!">
+              <div className="DocumentsTab-documents flex flex-row flex-wrap items-start mt-[-25px] ml-[-25px] phone:flex-col phone:items-center phone:mt-[-15px] phone:ml-[-15px]">
                 {pageDocuments.map(doc => (
                   <DocumentCard key={doc._id} doc={doc} />
                 ))}

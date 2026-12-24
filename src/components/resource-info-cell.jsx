@@ -21,7 +21,7 @@ function ResourceInfoCell({
     <Fragment>
       {!!verified && (
         <Tooltip title={t('common:verifiedDocumentBadge')}>
-          <IconShieldCheck aria-label="Verified" className="pr-2.5 text-(length:--oma-font-size-lg) text-primary!" />
+          <IconShieldCheck aria-label="Verified" className="pr-2.5 text-(length:--oma-font-size-lg) text-primary" />
         </Tooltip>
       )}
       {title}

@@ -23,9 +23,6 @@ import { useFormItem, useFormItemAriaProps } from './form-item-context.ts';
  * antd, the chosen values as tags before it. Options come from `options` (also grouped) or from Select.Option
  * children, as in antd; onChange and onSelect receive the value and the option. As in antd, a select inside a
  * form item is as wide as the form field, elsewhere as wide as its content.
- * The outer elements' display is an inline style: the application's LESS sets display on class names it passes to
- * the components, which antd's equally specific rules (loaded later) overrode unless marked !important; unlayered,
- * those LESS rules would win over Tailwind's classes, and an !important class would beat their !important ones.
  */
 
 type OptionValue = string | number | boolean | null;
@@ -244,8 +241,8 @@ function SimpleSelect({
 
   return (
     <div
-      className={cn('group/select relative align-middle', isInFormItem && 'w-full', className)}
-      style={{ display: isInFormItem ? 'flex' : 'inline-flex', ...style }}
+      className={cn('group/select relative align-middle', isInFormItem ? 'flex w-full' : 'inline-flex', className)}
+      style={style}
     >
       <SelectRoot
         value={hasValue ? (selectedOption?.itemKey ?? toKey(rawValue)) : ''}
@@ -268,7 +265,7 @@ function SimpleSelect({
           }
           className={cn(
             'w-full min-w-0',
-            size === 'large' && 'h-10! rounded-lg text-[18px]',
+            size === 'large' && 'h-10 rounded-lg text-[18px]',
             variant === 'borderless'
               && 'border-transparent not-disabled:hover:border-transparent focus-visible:border-transparent focus-visible:ring-0 data-[state=open]:border-transparent data-[state=open]:ring-0'
           )}
@@ -571,8 +568,8 @@ function ComboboxSelect({
     <CommandPrimitive
       shouldFilter={false}
       loop={false}
-      className={cn('group/select relative align-middle', isInFormItem && 'w-full', className)}
-      style={{ display: isInFormItem ? 'flex' : 'inline-flex', ...style }}
+      className={cn('group/select relative align-middle', isInFormItem ? 'flex w-full' : 'inline-flex', className)}
+      style={style}
     >
       <PopoverPrimitive.Root open={isOpen} onOpenChange={setOpen}>
         <PopoverPrimitive.Anchor asChild>

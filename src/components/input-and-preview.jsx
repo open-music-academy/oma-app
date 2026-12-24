@@ -4,7 +4,7 @@ import classNames from 'classnames';
 
 function InputAndPreview({ input = null, preview = null, inline = false }) {
   const previewClasses = classNames(
-    'InputAndPreview-preview grid min-h-[calc(2*var(--oma-control-height))] rounded-md border border-border-light bg-background-light px-[11px] py-1 [outline:0] [transition:border-color_0.3s,box-shadow_0.3s] [&_.InputAndPreview-preview--inline]:min-h-(--oma-control-height)!',
+    'InputAndPreview-preview grid min-h-[calc(2*var(--oma-control-height))] rounded-md border border-border-light bg-background-light px-[11px] py-1 [outline:0] [transition:border-color_0.3s,box-shadow_0.3s] [&_.InputAndPreview-preview--inline]:min-h-(--oma-control-height)',
     { 'InputAndPreview-preview--inline': inline }
   );
   return (

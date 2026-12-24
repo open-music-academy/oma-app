@@ -79,7 +79,7 @@ function RegistrationForm() {
         <form.AppField name="agreement" validators={{ onSubmit: validateAgreement }}>
           {field => (
             <field.FormItem valuePropName="checked">
-              <Checkbox className="RegistrationForm-termsAndConditionsCheckbox [line-height:initial]!">
+              <Checkbox className="RegistrationForm-termsAndConditionsCheckbox [line-height:initial]">
                 <Trans
                   t={t}
                   i18nKey="termsAndConditionsConfirmation"

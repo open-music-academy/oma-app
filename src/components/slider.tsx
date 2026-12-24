@@ -154,14 +154,16 @@ function Slider({
       <SliderPrimitive.Track
         data-slot="slider-rail"
         className={cn(
-          'absolute block rounded-xs bg-black/4 transition-colors group-hover/slider:bg-black/6 group-data-disabled/slider:bg-black/4!',
+          'absolute block rounded-xs bg-black/4 transition-colors',
+          !disabled && 'group-hover/slider:bg-black/6',
           vertical ? 'h-full w-1' : 'h-1 w-full'
         )}
       >
         <SliderPrimitive.Range
           data-slot="slider-track"
           className={cn(
-            'absolute block rounded-xs bg-primary-border transition-colors group-hover/slider:bg-[#BDC3C9] group-data-disabled/slider:bg-transparent!',
+            'absolute block rounded-xs transition-colors',
+            disabled ? 'bg-transparent' : 'bg-primary-border group-hover/slider:bg-[#BDC3C9]',
             vertical ? 'w-1' : 'h-1'
           )}
         />
@@ -256,12 +258,16 @@ function Slider({
                 >
                   <span
                     className={cn(
-                      'absolute -start-[5px] -top-[5px] block size-2.5 cursor-pointer rounded-full bg-white shadow-[0_0_0_2px_var(--oma-primary-border)] outline-0 outline-transparent transition-all duration-200',
-                      'before:absolute before:-inset-0.5 before:content-[""] group-hover/slider:shadow-[0_0_0_2px_#BDC3C9]',
-                      'group-hover/handle:-start-1.5 group-hover/handle:-top-1.5 group-hover/handle:size-3 group-hover/handle:shadow-[0_0_0_2.5px_var(--oma-primary)] group-hover/handle:outline-6 group-hover/handle:outline-primary/20',
-                      'group-focus-visible/handle:-start-1.5 group-focus-visible/handle:-top-1.5 group-focus-visible/handle:size-3 group-focus-visible/handle:shadow-[0_0_0_2.5px_var(--oma-primary)] group-focus-visible/handle:outline-6 group-focus-visible/handle:outline-primary/20',
-                      'group-active/handle:-start-1.5 group-active/handle:-top-1.5 group-active/handle:size-3 group-active/handle:shadow-[0_0_0_2.5px_var(--oma-primary)] group-active/handle:outline-6 group-active/handle:outline-primary/20',
-                      'group-data-disabled/slider:-start-[5px]! group-data-disabled/slider:-top-[5px]! group-data-disabled/slider:size-2.5! group-data-disabled/slider:cursor-not-allowed group-data-disabled/slider:shadow-[0_0_0_2px_#E6E6E6]! group-data-disabled/slider:outline-0!'
+                      'absolute -start-[5px] -top-[5px] block size-2.5 rounded-full bg-white outline-0 outline-transparent transition-all duration-200',
+                      'before:absolute before:-inset-0.5 before:content-[""]',
+                      disabled
+                        ? 'cursor-not-allowed shadow-[0_0_0_2px_#E6E6E6]'
+                        : [
+                            'cursor-pointer shadow-[0_0_0_2px_var(--oma-primary-border)] group-hover/slider:shadow-[0_0_0_2px_#BDC3C9]',
+                            'group-hover/handle:-start-1.5 group-hover/handle:-top-1.5 group-hover/handle:size-3 group-hover/handle:shadow-[0_0_0_2.5px_var(--oma-primary)] group-hover/handle:outline-6 group-hover/handle:outline-primary/20',
+                            'group-focus-visible/handle:-start-1.5 group-focus-visible/handle:-top-1.5 group-focus-visible/handle:size-3 group-focus-visible/handle:shadow-[0_0_0_2.5px_var(--oma-primary)] group-focus-visible/handle:outline-6 group-focus-visible/handle:outline-primary/20',
+                            'group-active/handle:-start-1.5 group-active/handle:-top-1.5 group-active/handle:size-3 group-active/handle:shadow-[0_0_0_2.5px_var(--oma-primary)] group-active/handle:outline-6 group-active/handle:outline-primary/20'
+                          ]
                     )}
                   />
                 </SliderPrimitive.Thumb>

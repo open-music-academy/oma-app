@@ -163,8 +163,8 @@ function TableDesigner({ content, onContentChange }) {
       designerCell.isFirstInRow ? 'border-l' : 'border-l-0',
       designerCell.isFirstInColumn ? 'border-t' : 'border-t-0',
       isHeaderCell ? 'bg-[color-mix(in_srgb,var(--oma-primary)_20%,transparent)]' : 'bg-white',
-      isHeaderCell && isCellActive && 'bg-[color-mix(in_srgb,var(--oma-secondary-light)_66%,transparent)]!',
-      isBodyCell && isCellActive && 'bg-[color-mix(in_srgb,var(--oma-secondary-light)_33%,transparent)]!'
+      isHeaderCell && isCellActive && 'bg-[color-mix(in_srgb,var(--oma-secondary-light)_66%,transparent)]',
+      isBodyCell && isCellActive && 'bg-[color-mix(in_srgb,var(--oma-secondary-light)_33%,transparent)]'
     );
 
     return (

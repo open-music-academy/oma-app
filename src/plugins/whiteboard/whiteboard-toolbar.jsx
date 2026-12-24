@@ -268,10 +268,10 @@ export function WhiteboardToolbar({
           >
             <Button
               variant="outline"
-              className="WhiteboardToolbar-buttonWithSelection grid! w-[45px] grid-cols-[1fr_1fr] items-center justify-center p-0!"
+              className="WhiteboardToolbar-buttonWithSelection grid w-[45px] grid-cols-[1fr_1fr] items-center justify-center p-0"
             >
               <IconTextResize />
-              <span className="WhiteboardToolbar-buttonWithSelectionText ms-0! text-(length:--oma-font-size-xs)">
+              <span className="WhiteboardToolbar-buttonWithSelectionText ms-0 text-(length:--oma-font-size-xs)">
                 {selectedFontSizeItem.label}
               </span>
             </Button>
@@ -288,10 +288,10 @@ export function WhiteboardToolbar({
           >
             <Button
               variant="outline"
-              className="WhiteboardToolbar-buttonWithSelection grid! w-[45px] grid-cols-[1fr_1fr] items-center justify-center p-0!"
+              className="WhiteboardToolbar-buttonWithSelection grid w-[45px] grid-cols-[1fr_1fr] items-center justify-center p-0"
             >
               <IconRuler3 />
-              <span className="WhiteboardToolbar-buttonWithSelectionText ms-0! text-(length:--oma-font-size-xs)">
+              <span className="WhiteboardToolbar-buttonWithSelectionText ms-0 text-(length:--oma-font-size-xs)">
                 {selectedStrokeWidthItem.label}
               </span>
             </Button>
@@ -315,7 +315,7 @@ export function WhiteboardToolbar({
           <Tooltip title={t('strokeColorTooltip')} placement="bottom">
             <Button
               variant="outline"
-              className="WhiteboardToolbar-buttonWithSelection grid! w-[45px] grid-cols-[1fr_1fr] items-center justify-center p-0!"
+              className="WhiteboardToolbar-buttonWithSelection grid w-[45px] grid-cols-[1fr_1fr] items-center justify-center p-0"
             >
               <IconBrush />
               <div
@@ -352,7 +352,7 @@ export function WhiteboardToolbar({
           <Tooltip title={t('fillColorTooltip')} placement="bottom">
             <Button
               variant="outline"
-              className="WhiteboardToolbar-buttonWithSelection grid! w-[45px] grid-cols-[1fr_1fr] items-center justify-center p-0!"
+              className="WhiteboardToolbar-buttonWithSelection grid w-[45px] grid-cols-[1fr_1fr] items-center justify-center p-0"
             >
               <IconBucketDroplet />
               <div

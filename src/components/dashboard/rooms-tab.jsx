@@ -121,7 +121,7 @@ function RoomsTab({ rooms = DEFAULT_ROOMS_TAB_ROOMS, roomInvitations = DEFAULT_R
             />
           )}
           {!showOwnedRoomsEmptyState && (
-            <section className="RoomsTab-roomsGroup px-0 py-content flex flex-row flex-wrap items-start mt-[-25px]! ml-[-25px]! phone:flex-col phone:items-center phone:mt-[-15px]! phone:ml-[-15px]! *:mt-[25px]! *:ml-[25px]! phone:*:mt-[15px]! phone:*:ml-[15px]!">
+            <section className="RoomsTab-roomsGroup px-0 py-content flex flex-row flex-wrap items-start mt-[-25px] ml-[-25px] phone:flex-col phone:items-center phone:mt-[-15px] phone:ml-[-15px] *:mt-[25px] *:ml-[25px] phone:*:mt-[15px] phone:*:ml-[15px]">
               {displayData.filteredOwnedRooms.map(room => (
                 <RoomCard key={room._id} room={room} useHidden />
               ))}
@@ -148,7 +148,7 @@ function RoomsTab({ rooms = DEFAULT_ROOMS_TAB_ROOMS, roomInvitations = DEFAULT_R
             />
           )}
           {!showMemberRoomsEmptyState && (
-            <section className="RoomsTab-roomsGroup px-0 py-content flex flex-row flex-wrap items-start mt-[-25px]! ml-[-25px]! phone:flex-col phone:items-center phone:mt-[-15px]! phone:ml-[-15px]! *:mt-[25px]! *:ml-[25px]! phone:*:mt-[15px]! phone:*:ml-[15px]!">
+            <section className="RoomsTab-roomsGroup px-0 py-content flex flex-row flex-wrap items-start mt-[-25px] ml-[-25px] phone:flex-col phone:items-center phone:mt-[-15px] phone:ml-[-15px] *:mt-[25px] *:ml-[25px] phone:*:mt-[15px] phone:*:ml-[15px]">
               {displayData.filteredMemberOfRooms.map(room => (
                 <RoomCard key={room._id} room={room} useHidden />
               ))}

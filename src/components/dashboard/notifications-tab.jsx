@@ -111,7 +111,7 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
         <Tooltip title={t('remove')}>
           <Button
             variant="ghost"
-            className="NotificationsTab-notificationRemoveButton h-full! rounded-l-none! p-(--oma-content-padding) hovered:bg-background-light!"
+            className="NotificationsTab-notificationRemoveButton h-full rounded-l-none p-(--oma-content-padding) hovered:bg-background-light"
             onClick={() => onRemoveNotificationGroup(notificationGroup)}
           >
             <CloseIcon />
@@ -140,7 +140,7 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
           <Button
             variant="outline"
             disabled={!notificationGroups.length}
-            className="mb-page ml-auto flex!"
+            className="mb-page ml-auto flex"
             onClick={onRemoveNotifications}
           >
             <CloseIcon />

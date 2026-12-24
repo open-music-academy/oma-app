@@ -59,7 +59,7 @@ function DocumentCategory({ initialState }) {
               <div className="mx-0 mt-[30px] mb-[15px] text-center font-bold text-(length:--oma-heading-4-size) text-foreground first-of-type:mt-0">
                 {t('otherDocumentCategories')}
               </div>
-              <div className="DocumentCategoryPage-otherCategories -mt-2.5! -ml-2.5! flex flex-wrap justify-center *:mt-2.5! *:ml-2.5!">
+              <div className="DocumentCategoryPage-otherCategories -mt-2.5 -ml-2.5 flex flex-wrap justify-center *:mt-2.5 *:ml-2.5">
                 {otherDocumentCategories.map(renderOtherDocumentCategory)}
               </div>
             </section>

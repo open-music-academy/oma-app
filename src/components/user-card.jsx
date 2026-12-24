@@ -126,7 +126,7 @@ function UserCard({
         <Avatar
           shape="circle"
           size={AVATAR_SIZE}
-          className="border border-border-light m-[0_auto]!"
+          className="border border-border-light m-[0_auto]"
           src={avatarUrl || urlUtils.getGravatarUrl()}
         />
         <div className="truncate text-center font-bold">

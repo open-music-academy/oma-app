@@ -4,7 +4,8 @@ import { cn } from 'cn';
 import { Slot } from 'radix-ui';
 
 // Adapted to antd's buttons (D-060): variants default = antd's primary, outline = antd's default, ghost = antd's
-// text, destructive = antd's danger, destructive-solid = antd's primary danger; antd's heights, padding, radii,
+// text, destructive = antd's danger, destructive-solid = antd's primary danger, field = the application's own (an
+// outline button that looks like a field and opens a popover: only its border reacts to the pointer); antd's heights, padding, radii,
 // shadows, hover and disabled colors; the background fills the border box, as in antd. Icons are 1em large, in the
 // button's font size, as in antd (step 5); the rule sizes Tabler's icons only, the application's own SVG icons keep
 // their sizes (Phase 5c, D-078); the HTML type is "button" unless given, as in antd (a native button would
@@ -18,6 +19,8 @@ const buttonVariants = cva(
           'bg-primary text-primary-foreground shadow-[0_2px_0_var(--color-primary-outline)] not-disabled:hover:bg-primary-hover',
         outline:
           'border-border bg-background text-foreground shadow-[0_2px_0_rgba(0,0,0,0.02)] not-disabled:hover:border-primary-hover not-disabled:hover:text-primary-hover aria-expanded:border-primary-hover aria-expanded:text-primary-hover',
+        field:
+          'border-border bg-background text-foreground shadow-[0_2px_0_rgba(0,0,0,0.02)] not-disabled:hover:border-primary-hover aria-expanded:border-primary-hover',
         secondary: 'bg-item-hover text-foreground not-disabled:hover:bg-black/6 aria-expanded:bg-black/6',
         ghost: 'text-foreground disabled:border-transparent not-disabled:hover:bg-black/6 aria-expanded:bg-black/6',
         'destructive-solid':

@@ -108,7 +108,7 @@ function SectionsDisplay({
       <div className={classNames('flex justify-center p-5', { invisible: isDragged })}>
         <Button
           aria-label="Insert section"
-          className="flex! h-[21px]! w-[21px]! min-w-[unset]! items-center justify-center rounded-full text-(length:--oma-font-size-sm)! [transition:none]!"
+          className="flex h-[21px] w-[21px] min-w-[unset] items-center justify-center rounded-full text-(length:--oma-font-size-sm) leading-[1.5714] [transition:none]"
           onClick={() => handleNewSectionClick(insertIndex)}
           size="icon"
         >

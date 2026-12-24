@@ -92,8 +92,8 @@ function CatalogDisplay({ content }) {
   const renderImageTileItems = () => {
     return (
       <ol
-        className="CatalogDisplay-imageTiles m-0 grid gap-5 p-0 [align-items:start] [list-style:none] phone:grid-cols-[1fr]!"
-        style={{ gridTemplateColumns: `repeat(${imageTilesConfig.maxTilesPerRow}, 1fr)` }}
+        className="CatalogDisplay-imageTiles m-0 grid grid-cols-[repeat(var(--tiles-per-row),1fr)] gap-5 p-0 [align-items:start] [list-style:none] phone:grid-cols-[1fr]"
+        style={{ '--tiles-per-row': imageTilesConfig.maxTilesPerRow }}
       >
         {items.map(renderImageTileItem)}
       </ol>

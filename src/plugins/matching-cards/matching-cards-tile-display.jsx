@@ -107,7 +107,7 @@ function MatchingCardsTileDisplay({
       'MatchingCardsTileDisplay-mediaControlBar',
       'h-[30px] w-full justify-center bg-[#e3e3e3] p-[3px]',
       isVisible ? 'is-visible flex' : 'hidden',
-      '[.MatchingCardsTileDisplay-surfaceOverlay:hover>&]:flex!'
+      '[.MatchingCardsTileDisplay-surfaceOverlay:hover>&]:flex'
     );
 
     return (
@@ -115,7 +115,7 @@ function MatchingCardsTileDisplay({
         <Button
           variant="outline"
           size="icon-sm"
-          className="flex! items-center justify-center"
+          className="flex items-center justify-center"
           onClick={handleMediaControlClick}
         >
           {playMedia ? <IconSquareFilled /> : <PlayIcon />}

@@ -211,7 +211,7 @@ function UserStepsForm({
 
   const renderCompletedMessage = () => (
     <Result
-      className="p-0!"
+      className="p-0"
       status="success"
       title={completedMessageTitle}
       subTitle={completedMessageSubtitle}
@@ -224,7 +224,7 @@ function UserStepsForm({
   );
 
   const renderStepTitel = step => (
-    <span className={classNames('text-(length:--oma-font-size-sm)!', { 'font-bold': currentStepKey === step.key })}>
+    <span className={classNames('text-(length:--oma-font-size-sm)', { 'font-bold': currentStepKey === step.key })}>
       {t(step.translationKey)}
     </span>
   );

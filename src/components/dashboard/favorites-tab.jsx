@@ -106,7 +106,7 @@ function FavoritesTab({ favorites, loading }) {
                   {`(${displayData.favoriteUsersStates.filter(item => item.isFavorite).length})`}
                 </div>
               </div>
-              <section className="FavoritesTab-cards px-0 py-content flex flex-row flex-wrap items-start mt-[-25px]! ml-[-25px]! phone:flex-col phone:items-center phone:mt-[-15px]! phone:ml-[-15px]! *:mt-[25px]! *:ml-[25px]! phone:*:mt-[15px]! phone:*:ml-[15px]!">
+              <section className="FavoritesTab-cards px-0 py-content flex flex-row flex-wrap items-start mt-[-25px] ml-[-25px] phone:flex-col phone:items-center phone:mt-[-15px] phone:ml-[-15px] *:mt-[25px] *:ml-[25px] phone:*:mt-[15px] phone:*:ml-[15px]">
                 {displayData.favoriteUsersStates.map(renderFavoriteUserState)}
                 {!displayData.favoriteUsersStates.length && (
                   <div className="FavoritesTab-noContent">{t('sectionPlaceholder')}</div>
@@ -123,7 +123,7 @@ function FavoritesTab({ favorites, loading }) {
                   {`(${displayData.favoriteRoomsStates.filter(item => item.isFavorite).length})`}
                 </div>
               </div>
-              <section className="FavoritesTab-cards px-0 py-content flex flex-row flex-wrap items-start mt-[-25px]! ml-[-25px]! phone:flex-col phone:items-center phone:mt-[-15px]! phone:ml-[-15px]! *:mt-[25px]! *:ml-[25px]! phone:*:mt-[15px]! phone:*:ml-[15px]!">
+              <section className="FavoritesTab-cards px-0 py-content flex flex-row flex-wrap items-start mt-[-25px] ml-[-25px] phone:flex-col phone:items-center phone:mt-[-15px] phone:ml-[-15px] *:mt-[25px] *:ml-[25px] phone:*:mt-[15px] phone:*:ml-[15px]">
                 {displayData.favoriteRoomsStates.map(renderFavoriteRoomState)}
                 {!displayData.favoriteRoomsStates.length && (
                   <div className="FavoritesTab-noContent">{t('sectionPlaceholder')}</div>
@@ -140,7 +140,7 @@ function FavoritesTab({ favorites, loading }) {
                   {`(${displayData.favoriteDocumentsStates.filter(item => item.isFavorite).length})`}
                 </div>
               </div>
-              <section className="FavoritesTab-cards px-0 py-content flex flex-row flex-wrap items-start mt-[-25px]! ml-[-25px]! phone:flex-col phone:items-center phone:mt-[-15px]! phone:ml-[-15px]! *:mt-[25px]! *:ml-[25px]! phone:*:mt-[15px]! phone:*:ml-[15px]!">
+              <section className="FavoritesTab-cards px-0 py-content flex flex-row flex-wrap items-start mt-[-25px] ml-[-25px] phone:flex-col phone:items-center phone:mt-[-15px] phone:ml-[-15px] *:mt-[25px] *:ml-[25px] phone:*:mt-[15px] phone:*:ml-[15px]">
                 {displayData.favoriteDocumentsStates.map(renderFavoriteDocumentState)}
                 {!displayData.favoriteDocumentsStates.length && (
                   <div className="FavoritesTab-noContent">{t('sectionPlaceholder')}</div>
