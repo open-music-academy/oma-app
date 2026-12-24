@@ -1,7 +1,7 @@
 import React from 'react';
 import { BEHAVIOR } from './constants.js';
 import Markdown from '../../components/markdown.tsx';
-import Collapsible from '../../components/collapsible.jsx';
+import Collapsible from '../../components/collapsible.tsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import MusicAccentuationIconRenderer from './music-accentuation-icon-renderer.jsx';
 
@@ -15,7 +15,7 @@ export default function MusicAccentuationDisplay({ content }) {
       isCollapsible={behavior !== BEHAVIOR.static}
       isCollapsed={behavior === BEHAVIOR.expandable}
       icon={<MusicAccentuationIconRenderer icon={icon} />}
-      customColorSchemeClassName={`MusicAccentuation-colorScheme MusicAccentuation-colorScheme--${colorScheme}`}
+      color={colorScheme}
     >
       <Markdown>{content.text}</Markdown>
     </Collapsible>

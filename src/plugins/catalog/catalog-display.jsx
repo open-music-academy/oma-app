@@ -3,7 +3,7 @@ import React, { Fragment } from 'react';
 import routes from '../../utils/routes.js';
 import { useTranslation } from 'react-i18next';
 import Markdown from '../../components/markdown.tsx';
-import Collapsible from '../../components/collapsible.jsx';
+import Collapsible from '../../components/collapsible.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { getAccessibleUrl } from '../../utils/source-utils.js';
 import { useService } from '../../components/container-context.js';

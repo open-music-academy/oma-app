@@ -1,6 +1,6 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import classNames from 'classnames';
+import { cn } from 'cn';
+import type { HTMLAttributes, MouseEvent, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Collapse } from './collapse.tsx';
 import { Tooltip } from './tooltip.tsx';
@@ -12,7 +12,36 @@ import { confirmDeleteItem } from '../components/confirmation-dialogs.jsx';
 import { noop } from '../utils/noop.ts';
 import { actionButtonClassName, dangerActionButtonClassName } from './utility-classes.ts';
 
-const DEFAULT_ITEM_PANEL_EXTRA_ACTION_BUTTONS = [];
+// One item of an editor's list in a collapsible panel: its name in the header, which is the drag handle, and buttons
+// to move the item up or down, delete it (after a confirmation) and the caller's own actions.
+
+type ActionButtonInfo = {
+  key: string;
+  title: string | null;
+  icon?: ReactNode;
+  danger?: boolean;
+  disabled?: boolean;
+};
+
+type ExtraActionButtonInfo = ActionButtonInfo & { title: string };
+
+type ItemPanelProps = {
+  index?: number;
+  header?: string;
+  children: ReactNode;
+  dragHandleProps?: HTMLAttributes<HTMLDivElement> | null;
+  isDragged?: boolean;
+  isOtherDragged?: boolean;
+  itemsCount?: number;
+  canDeleteLastItem?: boolean;
+  extraActionButtons?: ExtraActionButtonInfo[];
+  onMoveUp?: ((index: number) => void) | null;
+  onMoveDown?: ((index: number) => void) | null;
+  onDelete?: ((index: number) => void) | null;
+  onExtraActionButtonClick?: (key: string) => void;
+};
+
+const DEFAULT_ITEM_PANEL_EXTRA_ACTION_BUTTONS: ExtraActionButtonInfo[] = [];
 
 function ItemPanel({
   index = 0,
@@ -28,31 +57,31 @@ function ItemPanel({
   onMoveDown = null,
   onDelete = null,
   onExtraActionButtonClick = noop
-}) {
+}: ItemPanelProps) {
   const { t } = useTranslation();
 
-  const handleActionButtonWrapperClick = (event, actionButton) => {
+  const handleActionButtonWrapperClick = (event: MouseEvent, actionButton: ActionButtonInfo) => {
     if (actionButton.disabled) {
       event.stopPropagation();
     }
   };
 
-  const handleActionButtonClick = (event, actionButton) => {
+  const handleActionButtonClick = (event: MouseEvent, actionButton: ActionButtonInfo) => {
     event.stopPropagation();
 
     switch (actionButton.key) {
       case 'moveUp':
-        return onMoveUp(index);
+        return onMoveUp?.(index);
       case 'moveDown':
-        return onMoveDown(index);
+        return onMoveDown?.(index);
       case 'delete':
-        return confirmDeleteItem(t, header, () => onDelete(index));
+        return confirmDeleteItem(t, header, () => onDelete?.(index));
       default:
         return onExtraActionButtonClick(actionButton.key);
     }
   };
 
-  const actionButtons = [];
+  const actionButtons: ActionButtonInfo[] = [];
   if (onMoveUp) {
     actionButtons.push({
       key: 'moveUp',
@@ -87,7 +116,7 @@ function ItemPanel({
       return null;
     }
     return (
-      <div className="ItemPanel-actionButtons">
+      <div className="grid grid-flow-col gap-[3px]">
         {actionButtons.map(actionButton => (
           <div key={actionButton.key} onClick={event => handleActionButtonWrapperClick(event, actionButton)}>
             <Tooltip title={actionButton.title}>
@@ -107,51 +136,27 @@ function ItemPanel({
     );
   };
 
-  const classes = classNames('ItemPanel', { 'is-dragged': isDragged }, { 'is-other-dragged': isOtherDragged });
-
   return (
     <Collapse
       collapsible="icon"
       defaultActiveKey="panel"
-      className={classes}
+      headerAlign="center"
+      headerVariant="light"
+      className={cn('mx-0 my-[10px]', isDragged && 'border-border-dark', isOtherDragged && 'opacity-60')}
       items={[
         {
           key: 'panel',
           label: (
-            <div {...dragHandleProps} className="ItemPanel-header">
+            <div {...dragHandleProps} className="line-clamp-1">
               {header}
             </div>
           ),
           extra: renderActionButtons(),
-          children: <div className="ItemPanel-contentWrapper">{children}</div>
+          children: <div className="bg-white">{children}</div>
         }
       ]}
     />
   );
 }
-
-ItemPanel.propTypes = {
-  canDeleteLastItem: PropTypes.bool,
-  children: PropTypes.node.isRequired,
-  extraActionButtons: PropTypes.arrayOf(
-    PropTypes.shape({
-      key: PropTypes.string.isRequired,
-      title: PropTypes.string.isRequired,
-      icon: PropTypes.node,
-      danger: PropTypes.bool,
-      disabled: PropTypes.bool
-    })
-  ),
-  header: PropTypes.string,
-  index: PropTypes.number,
-  dragHandleProps: PropTypes.object,
-  isDragged: PropTypes.bool,
-  isOtherDragged: PropTypes.bool,
-  itemsCount: PropTypes.number,
-  onDelete: PropTypes.func,
-  onExtraActionButtonClick: PropTypes.func,
-  onMoveDown: PropTypes.func,
-  onMoveUp: PropTypes.func
-};
 
 export default ItemPanel;

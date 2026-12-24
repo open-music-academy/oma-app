@@ -2,7 +2,7 @@ import { Button } from '../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconPlus } from '../../components/icons/icons.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
-import ItemPanel from '../../components/item-panel.jsx';
+import ItemPanel from '../../components/item-panel.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { getAccessibleUrl } from '../../utils/source-utils.js';
 import { shouldDisableVideo } from '../../utils/media-utils.js';

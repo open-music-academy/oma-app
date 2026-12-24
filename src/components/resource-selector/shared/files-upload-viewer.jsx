@@ -9,7 +9,7 @@ import { mediaLibraryItemShape } from '../../../ui/default-prop-types.js';
 import { IconCheck, IconX, IconLoader2 } from '../../icons/icons.tsx';
 import ResourcePreviewWithMetadata from '../shared/resource-preview-with-metadata.jsx';
 import MediaLibraryMetadataDisplay from '../media-library/media-library-metadata-display.jsx';
-import ActionButton, { ACTION_BUTTON_INTENT, ActionButtonGroup } from '../../action-button.jsx';
+import ActionButton, { ACTION_BUTTON_INTENT, ActionButtonGroup } from '../../action-button.tsx';
 import { noop } from '../../../utils/noop.ts';
 
 function FilesUploadViewer({

@@ -8,7 +8,7 @@ import FocusHeader from '../focus-header.jsx';
 import RatingDialog from '../rating-dialog.jsx';
 import PageTemplate from '../page-template.jsx';
 import uniqueId from '../../utils/unique-id.js';
-import { ALERT_TYPE } from '../custom-alert.jsx';
+import { ALERT_TYPE } from '../custom-alert.tsx';
 import CreditsFooter from '../credits-footer.jsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import { useRequest } from '../request-context.js';

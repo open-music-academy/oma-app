@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import { Modal } from '../modal.tsx';
 import { Input } from '../input.tsx';
 import { Button } from '../ui/button.tsx';
-import DeleteButton from '../delete-button.jsx';
+import DeleteButton from '../delete-button.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconPlus } from '../icons/icons.tsx';
 import cloneDeep from '../../utils/clone-deep.js';

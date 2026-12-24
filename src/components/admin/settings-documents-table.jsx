@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { memo } from 'react';
-import DeleteButton from '../delete-button.jsx';
+import DeleteButton from '../delete-button.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconPlus } from '../icons/icons.tsx';
 import { DataTable } from '../data-table.tsx';

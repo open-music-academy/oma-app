@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import DeleteButton from '../delete-button.jsx';
+import DeleteButton from '../delete-button.tsx';
 import { useTranslation } from 'react-i18next';
 import PinIcon from '../icons/general/pin-icon.jsx';
 import CloseIcon from '../icons/general/close-icon.jsx';

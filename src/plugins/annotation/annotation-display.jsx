@@ -5,7 +5,7 @@ import AlertIcon from '../../components/icons/general/alert-icon.jsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import WarningIcon from '../../components/icons/general/warning-icon.jsx';
 import InformationIcon from '../../components/icons/general/information-icon.jsx';
-import Collapsible, { COLLAPSIBLE_COLOR } from '../../components/collapsible.jsx';
+import Collapsible, { COLLAPSIBLE_COLOR } from '../../components/collapsible.tsx';
 import ConfirmationIcon from '../../components/icons/general/confirmation-icon.jsx';
 
 export default function AnnotationDisplay({ content }) {
@@ -48,6 +48,7 @@ export default function AnnotationDisplay({ content }) {
       title={content.title ? <Markdown inline>{content.title}</Markdown> : null}
       icon={getIcon()}
       color={getColor()}
+      colorContentBorder
       width={width}
       isCollapsible={behavior !== BEHAVIOR.static}
       isCollapsed={behavior === BEHAVIOR.expandable}

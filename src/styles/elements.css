@@ -51,15 +51,19 @@ input:where(:not([data-slot])) {
   font-size: var(--oma-font-size);
 }
 
-a:where(:not([data-slot])) {
-  color: inherit;
-  cursor: pointer;
-  text-decoration: underline;
-}
+/* In the elements layer, above the preflight and below Tailwind's classes, so that a component's classes decide how
+   its links look (Phase 5c, D-078) */
+@layer elements {
+  a:where(:not([data-slot])) {
+    color: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+  }
 
-a:where(:not([data-slot])):active,
-a:where(:not([data-slot])):hover {
-  text-decoration: none;
+  a:where(:not([data-slot])):active,
+  a:where(:not([data-slot])):hover {
+    text-decoration: none;
+  }
 }
 
 p:where(:not([data-slot])) {

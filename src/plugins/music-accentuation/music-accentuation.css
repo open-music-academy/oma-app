@@ -1,5 +1,5 @@
-/* MusicAccentuation: the rules that are not Tailwind classes (Phase 5b): the color schemes, which the display passes
-   to Collapsible */
+/* MusicAccentuation: the rules that are not Tailwind classes (Phase 5b): the color schemes of the editor's choices
+   (the display passes the scheme to Collapsible as its color, Phase 5c) */
 .MusicAccentuation-colorScheme {
   border-radius: var(--oma-radius);
   border: 1px solid var(--oma-border);

@@ -271,7 +271,8 @@ export default function FlipbookPageFlip({
               }
             } else {
               const textEl = document.createElement('div');
-              textEl.className = 'EP_Musikisum_Flipbook_PageImageTextContent Markdown overflow-x-hidden [word-break:break-word]';
+              textEl.className =
+                'EP_Musikisum_Flipbook_PageImageTextContent Markdown overflow-x-hidden [word-break:break-word]';
               textEl.innerHTML = gfm.render(text, { cdnRootUrl: clientConfig.cdnRootUrl, renderMedia: true });
               layoutEl.appendChild(textEl);
             }

@@ -3,7 +3,7 @@ import Info from '../info.jsx';
 import PropTypes from 'prop-types';
 import Markdown from '../markdown.tsx';
 import EmptyState from '../empty-state.jsx';
-import DeleteButton from '../delete-button.jsx';
+import DeleteButton from '../delete-button.tsx';
 import { useTranslation } from 'react-i18next';
 import MarkdownInput from '../markdown-input.tsx';
 import { IconMail, IconLoader2 } from '../icons/icons.tsx';

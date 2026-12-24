@@ -7,7 +7,7 @@ import routes from '../utils/routes.js';
 import Restricted from './restricted.js';
 import EmptyState from './empty-state.jsx';
 import { useUser } from './user-context.jsx';
-import DeleteButton from './delete-button.jsx';
+import DeleteButton from './delete-button.tsx';
 import { useTranslation } from 'react-i18next';
 import MarkdownInput from './markdown-input.tsx';
 import EditIcon from './icons/general/edit-icon.jsx';

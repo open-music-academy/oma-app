@@ -4,7 +4,7 @@ import UrlInput from '../url-input.tsx';
 import { DataTable } from '../data-table.tsx';
 import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
-import DeleteButton from '../delete-button.jsx';
+import DeleteButton from '../delete-button.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import DebouncedInput from '../debounced-input.tsx';
 import MoveUpIcon from '../icons/general/move-up-icon.jsx';

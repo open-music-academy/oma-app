@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import DiffView from '../diff-view.jsx';
+import DiffView from '../diff-view.tsx';
 import routes from '../../utils/routes.js';
 import { Select } from '../select.tsx';
 import { Tooltip } from '../tooltip.tsx';

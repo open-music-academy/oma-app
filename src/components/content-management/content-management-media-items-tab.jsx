@@ -33,7 +33,7 @@ import LicenseSelect, { ALL_RIGHTS_RESERVED_KEY } from '../license-select.jsx';
 import { useDebouncedFetchingState, useInitialQuery } from '../../ui/hooks.js';
 import { ensureAreExcluded, ensureIsExcluded } from '../../utils/array-utils.js';
 import MediaLibraryApiClient from '../../api-clients/media-library-api-client.js';
-import ActionButton, { ActionButtonGroup, ACTION_BUTTON_INTENT } from '../action-button.jsx';
+import ActionButton, { ActionButtonGroup, ACTION_BUTTON_INTENT } from '../action-button.tsx';
 import { createSorter, useSorting, useSortingConfiguration } from '../../ui/sorting-hooks.js';
 import {
   createDateFilter,

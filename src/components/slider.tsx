@@ -14,13 +14,15 @@ import { TooltipContent } from './ui/tooltip.tsx';
  * size and draws its handle around its center, which grows on hover without moving. Unlike antd's, the handles of a range never cross, and
  * `pushable` keeps them apart without pushing. The parts are marked with data-slot (slider, slider-rail, slider-track,
  * slider-handle, slider-mark, slider-mark-text, slider-dot) for the application's styles.
+ * The application's own prop: `enlargeOnTouch` draws the handles 1.5 times as large, with a 34 px touch area, on
+ * touch screens (the former mixin m-antd-slider-mobile-enhancements).
  */
 
 type SliderValue = number | number[];
 
 type MarkLabel = ReactNode | { label?: ReactNode; style?: CSSProperties };
 
-type SliderProps = {
+export type SliderProps = {
   min?: number;
   max?: number;
   step?: number | null;
@@ -34,6 +36,7 @@ type SliderProps = {
   tooltip?: { formatter?: ((value: number) => ReactNode) | null; open?: boolean };
   pushable?: number;
   allowCross?: boolean;
+  enlargeOnTouch?: boolean;
   onChange?: (value: SliderValue) => void;
   onChangeComplete?: (value: SliderValue) => void;
   onAfterChange?: (value: SliderValue) => void;
@@ -66,6 +69,7 @@ function Slider({
   disabled = false,
   tooltip,
   pushable,
+  enlargeOnTouch = false,
   onChange,
   onChangeComplete,
   onAfterChange,
@@ -249,7 +253,12 @@ function Slider({
                 <SliderPrimitive.Thumb
                   data-slot="slider-handle"
                   aria-label={ariaLabel}
-                  className={cn('group/handle relative block size-0 outline-none', vertical ? 'start-0.5' : 'top-0.5')}
+                  className={cn(
+                    'group/handle relative block size-0 outline-none',
+                    vertical ? 'start-0.5' : 'top-0.5',
+                    enlargeOnTouch
+                      && 'pointer-coarse:scale-150 pointer-coarse:before:absolute pointer-coarse:before:-start-[17px] pointer-coarse:before:-top-[17px] pointer-coarse:before:size-[34px] pointer-coarse:before:bg-transparent pointer-coarse:before:content-[""]'
+                  )}
                   onPointerEnter={() => setHoveredIndex(index)}
                   onPointerLeave={() => setHoveredIndex(null)}
                   onPointerDown={() => setFocusedIndex(index)}

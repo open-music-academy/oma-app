@@ -8,7 +8,7 @@ import { Divider } from '../../components/divider.tsx';
 import EarTrainingInfo from './ear-training-info.jsx';
 import AbcInput from '../../components/abc-input.jsx';
 import UrlInput from '../../components/url-input.tsx';
-import ItemPanel from '../../components/item-panel.jsx';
+import ItemPanel from '../../components/item-panel.tsx';
 import React, { Fragment, useId, useRef } from 'react';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import { useService } from '../../components/container-context.js';

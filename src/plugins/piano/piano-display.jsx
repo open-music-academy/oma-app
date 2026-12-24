@@ -12,7 +12,7 @@ import { Button } from '../../components/ui/button.tsx';
 import React, { useEffect, useRef, useState } from 'react';
 import AbcNotation from '../../components/abc-notation.jsx';
 import ClientConfig from '../../bootstrap/client-config.js';
-import CardSelector from '../../components/card-selector.jsx';
+import CardSelector from '../../components/card-selector.tsx';
 import { useService } from '../../components/container-context.js';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import PlayIcon from '../../components/icons/media-player/play-icon.jsx';

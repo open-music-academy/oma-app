@@ -11,7 +11,7 @@ import { RESOURCE_TYPE } from '../../../domain/constants.js';
 import PreviewIcon from '../../icons/general/preview-icon.jsx';
 import { commonMediaFileShape } from '../../../ui/default-prop-types.js';
 import { getResourceIconByUrl, getResourceType } from '../../../utils/resource-utils.js';
-import ActionButton, { ActionButtonGroup, ACTION_BUTTON_INTENT } from '../../action-button.jsx';
+import ActionButton, { ActionButtonGroup, ACTION_BUTTON_INTENT } from '../../action-button.tsx';
 import { noop } from '../../../utils/noop.ts';
 
 function FilesGridViewer({

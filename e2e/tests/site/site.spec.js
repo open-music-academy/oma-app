@@ -111,7 +111,7 @@ test.describe('Site: homepage', () => {
   test('the scroll indicator scrolls below the fold and the header becomes sticky', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.PageHeader-container.is-sticky')).toHaveCount(0);
-    await page.locator('.ScrollIndicator').click();
+    await page.getByRole('button', { name: 'Scroll down' }).click();
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
     await expect(page.locator('.PageHeader-container.is-sticky')).toHaveCount(1);
   });

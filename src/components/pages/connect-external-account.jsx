@@ -3,7 +3,7 @@ import SiteLogo from '../site-logo.jsx';
 import React, { useState } from 'react';
 import LoginForm from '../login-form.jsx';
 import routes from '../../utils/routes.js';
-import CustomAlert from '../custom-alert.jsx';
+import CustomAlert from '../custom-alert.tsx';
 import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
 import { useLocale } from '../locale-context.jsx';

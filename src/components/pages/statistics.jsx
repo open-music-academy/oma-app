@@ -1,7 +1,7 @@
 import { Tabs } from '../tabs.tsx';
 import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
-import UserRoleInfo from '../user-role-info.jsx';
+import UserRoleInfo from '../user-role-info.tsx';
 import React, { useMemo, useState } from 'react';
 import { TAB } from '../statistics/constants.js';
 import { useRequest } from '../request-context.js';

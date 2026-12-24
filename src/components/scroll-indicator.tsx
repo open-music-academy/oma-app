@@ -1,11 +1,18 @@
-import PropTypes from 'prop-types';
-import classNames from 'classnames';
+import { cn } from 'cn';
 import React, { useState, useEffect } from 'react';
+import type { MouseEvent, RefObject } from 'react';
+
+// The arrow at the bottom of the homepage's first screen that scrolls down by a screen (less the header); it hides
+// once the page is scrolled.
 
 // Show button when within 50px of the top
 const VISIBILITY_THRESOLD_IN_PX = 50;
 
-function ScrollIndicator({ headerRef = null }) {
+type ScrollIndicatorProps = {
+  headerRef?: RefObject<HTMLElement | null> | null;
+};
+
+function ScrollIndicator({ headerRef = null }: ScrollIndicatorProps) {
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
@@ -18,7 +25,7 @@ function ScrollIndicator({ headerRef = null }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleClick = e => {
+  const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     const headerHeight = headerRef?.current?.offsetHeight || 0;
     window.scrollTo({
@@ -29,29 +36,30 @@ function ScrollIndicator({ headerRef = null }) {
 
   return (
     <a
-      className={classNames(
-        'ScrollIndicator inline-block w-full [transform:scale(1)] [transition:transform_0.3s_ease,opacity_0.5s_ease] will-change-[transform,opacity] [animation:bounce_10s_ease-in-out_10s_infinite] hovered:[transform:scale(1.2)] hovered:[animation:none]',
+      className={cn(
+        'group inline-block w-full cursor-pointer [transform:scale(1)] animate-scroll-hint [transition:transform_0.3s_ease,opacity_0.5s_ease] will-change-[transform,opacity] hovered:[transform:scale(1.2)] hovered:animate-none',
         isVisible ? 'opacity-100' : 'pointer-events-none opacity-0'
       )}
       role="button"
+      aria-label="Scroll down"
       onClick={handleClick}
     >
-      <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg className="w-full" width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle
-          className="ScrollIndicator-circle fill-[rgba(255,255,255,0.15)] [transition:fill_0.2s_ease]"
+          className="fill-[rgba(255,255,255,0.15)] [transition:fill_0.2s_ease] group-active:fill-[rgba(255,255,255,0.3)]"
           cx="12"
           cy="12"
           r="10"
         />
         <path
-          className="ScrollIndicator-chevron stroke-[rgba(255,255,255,0.7)] [transition:stroke_0.2s_ease]"
+          className="stroke-[rgba(255,255,255,0.7)] [transition:stroke_0.2s_ease] group-active:stroke-[rgba(255,255,255,0.9)]"
           d="M7 8L12 13L17 8"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
-          className="ScrollIndicator-chevron stroke-[rgba(255,255,255,0.7)] [transition:stroke_0.2s_ease]"
+          className="stroke-[rgba(255,255,255,0.7)] [transition:stroke_0.2s_ease] group-active:stroke-[rgba(255,255,255,0.9)]"
           d="M7 13L12 18L17 13"
           strokeWidth="2"
           strokeLinecap="round"
@@ -61,13 +69,5 @@ function ScrollIndicator({ headerRef = null }) {
     </a>
   );
 }
-
-ScrollIndicator.propTypes = {
-  headerRef: PropTypes.shape({
-    current: PropTypes.shape({
-      offsetHeight: PropTypes.number
-    })
-  })
-};
 
 export default ScrollIndicator;

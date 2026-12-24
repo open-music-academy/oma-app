@@ -1,5 +1,4 @@
-import PropTypes from 'prop-types';
-import classNames from 'classnames';
+import { cn } from 'cn';
 import Markdown from './markdown.tsx';
 import { Modal } from './modal.tsx';
 import { Tooltip } from './tooltip.tsx';
@@ -9,19 +8,23 @@ import React, { Fragment, useCallback, useState } from 'react';
 import { isLetter, splitAroundWords, ZERO_WIDTH_SPACE } from '../utils/string-utils.js';
 import { modalClassName, modalBodyClassName } from './utility-classes.ts';
 
-function MarkdownHelp({ inline = false, small = false, disabled = false }) {
+// The Markdown icon beside a Markdown field: inline, a tooltip with the inline syntax; otherwise a button that opens
+// a dialog with the block syntax, each example beside its rendering.
+
+type MarkdownHelpProps = {
+  inline?: boolean;
+  small?: boolean;
+  disabled?: boolean;
+};
+
+function MarkdownHelp({ inline = false, small = false, disabled = false }: MarkdownHelpProps) {
   const { t } = useTranslation('markdownHelp');
   const [isBlockHelpModalOpen, setIsBlockHelpModalOpen] = useState(false);
   const toggleModal = useCallback(() => setIsBlockHelpModalOpen(val => !val), [setIsBlockHelpModalOpen]);
 
   if (inline) {
     const inlineHelp = (
-      <div
-        className={classNames(
-          'MarkdownHelp grid content-center justify-center',
-          disabled ? 'cursor-not-allowed' : 'cursor-pointer'
-        )}
-      >
+      <div className={cn('grid content-center justify-center', disabled ? 'cursor-not-allowed' : 'cursor-pointer')}>
         <MarkdownIcon />
       </div>
     );
@@ -30,17 +33,15 @@ function MarkdownHelp({ inline = false, small = false, disabled = false }) {
       return inlineHelp;
     }
 
-    const inlineTooltipContent = (
-      <div className="MarkdownHelp-inlineTooltip" dangerouslySetInnerHTML={{ __html: t('inlineTooltipHtml') }} />
-    );
+    const inlineTooltipContent = <div dangerouslySetInnerHTML={{ __html: t('inlineTooltipHtml') }} />;
 
     return <Tooltip title={inlineTooltipContent}>{inlineHelp}</Tooltip>;
   }
 
   const blockHelp = (
     <div
-      className={classNames(
-        'MarkdownHelp grid cursor-pointer content-center justify-center bg-secondary-light text-foreground opacity-45 [transition:all_300ms_ease]',
+      className={cn(
+        'grid cursor-pointer content-center justify-center bg-secondary-light text-foreground opacity-45 [transition:all_300ms_ease]',
         small ? 'rounded-[2px] px-1 py-px text-(length:--oma-font-size-sm)' : 'rounded-[5px] px-[9px] py-[3px]',
         disabled
           ? 'hovered:cursor-not-allowed active:cursor-not-allowed focus:cursor-not-allowed'
@@ -56,9 +57,9 @@ function MarkdownHelp({ inline = false, small = false, disabled = false }) {
     return blockHelp;
   }
 
-  const blockTooltipContent = <div className="MarkdownHelp-blockTooltip">{t('blockTooltipText')}</div>;
+  const blockTooltipContent = <div>{t('blockTooltipText')}</div>;
 
-  const renderMarkdownCode = code => {
+  const renderMarkdownCode = (code: string) => {
     return (
       <Fragment>
         {code.split('\n').map((line, lineIndex) => {
@@ -70,7 +71,7 @@ function MarkdownHelp({ inline = false, small = false, disabled = false }) {
                 <Fragment key={tokenIndex.toString()}>
                   {tokenIndex !== 0 && <span className="opacity-25">•</span>}
                   {tokenIndex !== 0 && !!token && ZERO_WIDTH_SPACE}
-                  {splitAroundWords(token).map((word, wordIndex) => (
+                  {splitAroundWords(token).map((word: string, wordIndex: number) => (
                     <Fragment key={wordIndex.toString()}>
                       {wordIndex !== 0 && isLetter(word) && <wbr />}
                       {word}
@@ -110,10 +111,10 @@ function MarkdownHelp({ inline = false, small = false, disabled = false }) {
           <tbody>
             {parts.map((part, index) => (
               <tr key={index.toString()}>
-                <td className="MarkdownHelp-blockHelpTableCell w-1/2 py-2 pr-[25px] pl-0 align-text-bottom">
+                <td className="w-1/2 py-2 pr-[25px] pl-0 align-text-bottom [&_img]:align-text-top">
                   {renderMarkdownCode(part)}
                 </td>
-                <td className="MarkdownHelp-blockHelpTableCell w-1/2 py-2 pr-[25px] pl-0 align-text-bottom">
+                <td className="w-1/2 py-2 pr-[25px] pl-0 align-text-bottom [&_img]:align-text-top">
                   <Markdown>{part}</Markdown>
                 </td>
               </tr>
@@ -121,7 +122,7 @@ function MarkdownHelp({ inline = false, small = false, disabled = false }) {
           </tbody>
           <tfoot>
             <tr>
-              <td colSpan="2" className="border-t border-t-foreground pt-2 text-left align-text-bottom [font-size:85%]">
+              <td colSpan={2} className="border-t border-t-foreground pt-2 text-left align-text-bottom [font-size:85%]">
                 <Markdown>{t('blockHelpTableFoot')}</Markdown>
               </td>
             </tr>
@@ -149,11 +150,5 @@ function MarkdownHelp({ inline = false, small = false, disabled = false }) {
     </Fragment>
   );
 }
-
-MarkdownHelp.propTypes = {
-  disabled: PropTypes.bool,
-  inline: PropTypes.bool,
-  small: PropTypes.bool
-};
 
 export default MarkdownHelp;
