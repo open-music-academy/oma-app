@@ -1,20 +1,58 @@
 import { Button } from '../../ui/button.tsx';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React, { useState } from 'react';
+import type { ComponentType } from 'react';
+import type { WikimediaFile } from '../shared/types.ts';
 import EmptyState from '../../empty-state.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconSearch } from '../../icons/icons.tsx';
-import WikimediaFilesViewer from './wikimedia-files-viewer.jsx';
-import ResourceSearchBar from '../shared/resource-search-bar.jsx';
-import { wikimediaFileShape } from '../../../ui/default-prop-types.js';
-import { MEDIA_SEARCH_RESOURCE_TYPE } from '../../../domain/constants.js';
-import SelectedResourceDisplay from '../shared/selected-resource-display.jsx';
+import WikimediaFilesViewer from './wikimedia-files-viewer.tsx';
+import JsResourceSearchBar from '../shared/resource-search-bar.jsx';
+import JsSelectedResourceDisplay from '../shared/selected-resource-display.jsx';
+import {
+  resourceSelectorFooterButtonsClassName,
+  resourceSelectorFooterRightAlignedClassName,
+  resourceSelectorScreenClassName
+} from '../../utility-classes.ts';
 
 const SCREEN = {
   search: 'search',
   searchInvitation: 'search-invitation',
   initialUrlPreview: 'initial-url-preview'
+};
+
+type SearchParams = { searchTerm: string; searchResourceType: string };
+
+type FileHandler = (file: WikimediaFile) => void;
+
+// JavaScript modules whose inferred prop types are too narrow
+const ResourceSearchBar = JsResourceSearchBar as unknown as ComponentType<{
+  isLoading: boolean;
+  initialSearchParams: SearchParams;
+  onSearch: (searchParams: SearchParams) => void;
+}>;
+const SelectedResourceDisplay = JsSelectedResourceDisplay as unknown as ComponentType<{
+  urlOrFile: string;
+  footer: string;
+}>;
+
+type WikimediaSearchScreenProps = {
+  files: WikimediaFile[];
+  isHidden: boolean;
+  isLoading: boolean;
+  initialUrl?: string | null;
+  canLoadMore: boolean;
+  searchParams: SearchParams;
+  highlightedFile?: WikimediaFile | null;
+  onLoadMore: () => void;
+  onFileClick: FileHandler;
+  onCancelClick: () => void;
+  onFileDoubleClick: FileHandler;
+  onPreviewFileClick: FileHandler;
+  onSearchParamsChange: (searchParams: SearchParams) => void;
+  onSelectInitialUrlClick: () => void;
+  onOpenWikimediaPageClick: FileHandler;
+  onSelectHighlightedFileClick: () => void;
 };
 
 function WikimediaSearchScreen({
@@ -34,7 +72,7 @@ function WikimediaSearchScreen({
   onSelectInitialUrlClick,
   onOpenWikimediaPageClick,
   onSelectHighlightedFileClick
-}) {
+}: WikimediaSearchScreenProps) {
   const { t } = useTranslation('wikimediaSearchScreen');
   const [hasSearchedAtLeastOnce, setHasSearchedAtLeastOnce] = useState(false);
 
@@ -51,7 +89,7 @@ function WikimediaSearchScreen({
     canSelectUrl = false;
   }
 
-  const handleSearch = newSearchParams => {
+  const handleSearch = (newSearchParams: SearchParams) => {
     setHasSearchedAtLeastOnce(true);
     onSearchParamsChange(newSearchParams);
   };
@@ -70,8 +108,8 @@ function WikimediaSearchScreen({
   const showEmptyState = !initialUrl;
 
   return (
-    <div className={classNames('WikimediaSearchScreen relative h-full w-full', isHidden && 'invisible')}>
-      <div className="u-resource-selector-screen">
+    <div className={classNames('relative h-full w-full', isHidden && 'invisible')}>
+      <div className={resourceSelectorScreenClassName}>
         <ResourceSearchBar isLoading={isLoading} initialSearchParams={searchParams} onSearch={handleSearch} />
         {currentScreen === SCREEN.search && (
           <div className="mx-0 my-content h-full overflow-hidden rounded-md border border-border">
@@ -101,12 +139,12 @@ function WikimediaSearchScreen({
               />
             )}
             {!showEmptyState && (
-              <SelectedResourceDisplay urlOrFile={initialUrl} footer={t('common:useSearchToChangeFile')} />
+              <SelectedResourceDisplay urlOrFile={initialUrl as string} footer={t('common:useSearchToChangeFile')} />
             )}
           </div>
         )}
-        <div className="u-resource-selector-screen-footer-right-aligned">
-          <div className="u-resource-selector-screen-footer-buttons">
+        <div className={resourceSelectorFooterRightAlignedClassName}>
+          <div className={resourceSelectorFooterButtonsClassName}>
             <Button variant="outline" onClick={onCancelClick}>
               {t('common:cancel')}
             </Button>
@@ -119,27 +157,5 @@ function WikimediaSearchScreen({
     </div>
   );
 }
-
-WikimediaSearchScreen.propTypes = {
-  canLoadMore: PropTypes.bool.isRequired,
-  files: PropTypes.arrayOf(wikimediaFileShape).isRequired,
-  highlightedFile: wikimediaFileShape,
-  initialUrl: PropTypes.string,
-  isHidden: PropTypes.bool.isRequired,
-  isLoading: PropTypes.bool.isRequired,
-  onCancelClick: PropTypes.func.isRequired,
-  onFileClick: PropTypes.func.isRequired,
-  onFileDoubleClick: PropTypes.func.isRequired,
-  onLoadMore: PropTypes.func.isRequired,
-  onOpenWikimediaPageClick: PropTypes.func.isRequired,
-  onPreviewFileClick: PropTypes.func.isRequired,
-  onSearchParamsChange: PropTypes.func.isRequired,
-  onSelectHighlightedFileClick: PropTypes.func.isRequired,
-  onSelectInitialUrlClick: PropTypes.func.isRequired,
-  searchParams: PropTypes.shape({
-    searchTerm: PropTypes.string.isRequired,
-    searchResourceType: PropTypes.oneOf(Object.values(MEDIA_SEARCH_RESOURCE_TYPE)).isRequired
-  }).isRequired
-};
 
 export default WikimediaSearchScreen;

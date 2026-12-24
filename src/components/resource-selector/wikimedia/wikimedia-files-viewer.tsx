@@ -1,16 +1,35 @@
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React, { memo } from 'react';
+import type { MouseEvent } from 'react';
 import { Spin } from '../../spin.tsx';
 import { Tooltip } from '../../tooltip.tsx';
 import EmptyState from '../../empty-state.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconSearch } from '../../icons/icons.tsx';
-import useInfiniteScroll from 'react-infinite-scroll-hook';
+import jsUseInfiniteScroll from 'react-infinite-scroll-hook';
 import PreviewIcon from '../../icons/general/preview-icon.jsx';
 import WikimediaIcon from '../../icons/wikimedia/wikimedia-icon.jsx';
-import { wikimediaFileShape } from '../../../ui/default-prop-types.js';
+import type { WikimediaFile } from '../shared/types.ts';
 import ActionButton, { ActionButtonGroup, ACTION_BUTTON_INTENT } from '../../action-button.tsx';
+
+// The package is CommonJS with `exports.default`, which the bundler and Node take as the default export; TypeScript
+// types the default import as the module object
+const useInfiniteScroll = jsUseInfiniteScroll as unknown as (typeof jsUseInfiniteScroll)['default'];
+
+type FileHandler = (file: WikimediaFile) => void;
+
+type WikimediaFilesViewerProps = {
+  files: WikimediaFile[];
+  isLoading?: boolean;
+  searchTerm?: string | null;
+  canLoadMore: boolean;
+  selectedFileUrl?: string | null;
+  onLoadMore: () => void;
+  onFileClick: FileHandler;
+  onFileDoubleClick: FileHandler;
+  onPreviewFileClick: FileHandler;
+  onOpenWikimediaPageClick: FileHandler;
+};
 
 function WikimediaFilesViewer({
   files,
@@ -23,7 +42,7 @@ function WikimediaFilesViewer({
   onFileDoubleClick,
   onPreviewFileClick,
   onOpenWikimediaPageClick
-}) {
+}: WikimediaFilesViewerProps) {
   const { t } = useTranslation('wikimediaFilesViewer');
 
   const [sentryRef, { rootRef }] = useInfiniteScroll({
@@ -34,17 +53,17 @@ function WikimediaFilesViewer({
     rootMargin: '0px 0px 100px 0px'
   });
 
-  const handleOpenWikimediaPageClick = (event, file) => {
+  const handleOpenWikimediaPageClick = (event: MouseEvent, file: WikimediaFile) => {
     event.stopPropagation();
     onOpenWikimediaPageClick(file);
   };
 
-  const handlePreviewClick = (event, file) => {
+  const handlePreviewClick = (event: MouseEvent, file: WikimediaFile) => {
     event.stopPropagation();
     onPreviewFileClick(file);
   };
 
-  const renderFile = file => {
+  const renderFile = (file: WikimediaFile) => {
     const isSelected = file.url === selectedFileUrl;
     const classes = classNames(
       'relative m-2.5 w-[80px] rounded-md p-[5px] hovered:rounded-md hovered:[box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border)]',
@@ -60,7 +79,7 @@ function WikimediaFilesViewer({
       <div className={classes} key={file.url}>
         <Tooltip title={file.name} placement="bottom">
           <a
-            className="WikimediaFilesViewer-file block select-none truncate text-center"
+            className="block truncate text-center text-foreground no-underline select-none"
             onClick={() => onFileClick(file)}
             onDoubleClick={() => onFileDoubleClick(file)}
           >
@@ -99,7 +118,7 @@ function WikimediaFilesViewer({
 
     return (
       <div ref={sentryRef} className={classes} key="sentry">
-        <Spin size="large" spinning={!!isLoading && files.length} />
+        <Spin size="large" spinning={!!isLoading && !!files.length} />
       </div>
     );
   };
@@ -108,10 +127,7 @@ function WikimediaFilesViewer({
   const showSearchResultEmptyState = !!searchTerm && !isLoading && !files.length;
 
   return (
-    <div
-      ref={rootRef}
-      className="WikimediaFilesViewer flex h-full flex-col [align-items:start] [justify-content:stretch]"
-    >
+    <div ref={rootRef} className="flex h-full flex-col [align-items:start] [justify-content:stretch]">
       {!!isInitialLoad && (
         <div className="absolute inset-0 grid content-center justify-center bg-[color-mix(in_srgb,var(--oma-background-light)_60%,transparent)]">
           <Spin size="large" />
@@ -137,18 +153,5 @@ function WikimediaFilesViewer({
     </div>
   );
 }
-
-WikimediaFilesViewer.propTypes = {
-  files: PropTypes.arrayOf(wikimediaFileShape).isRequired,
-  isLoading: PropTypes.bool,
-  searchTerm: PropTypes.string,
-  canLoadMore: PropTypes.bool.isRequired,
-  onFileClick: PropTypes.func.isRequired,
-  onFileDoubleClick: PropTypes.func.isRequired,
-  onLoadMore: PropTypes.func.isRequired,
-  onOpenWikimediaPageClick: PropTypes.func.isRequired,
-  onPreviewFileClick: PropTypes.func.isRequired,
-  selectedFileUrl: PropTypes.string
-};
 
 export default memo(WikimediaFilesViewer);

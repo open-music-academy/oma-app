@@ -1,16 +1,40 @@
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React, { Fragment } from 'react';
+import type { ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FILE_UPLOAD_STATUS } from './constants.js';
 import IconFile from '../../icons/general/file-icon.jsx';
 import EditIcon from '../../icons/general/edit-icon.jsx';
-import { mediaLibraryItemShape } from '../../../ui/default-prop-types.js';
+import type { MediaLibraryItem } from './types.ts';
 import { IconCheck, IconX, IconLoader2 } from '../../icons/icons.tsx';
-import ResourcePreviewWithMetadata from '../shared/resource-preview-with-metadata.jsx';
-import MediaLibraryMetadataDisplay from '../media-library/media-library-metadata-display.jsx';
+import ResourcePreviewWithMetadata from './resource-preview-with-metadata.tsx';
+import type { UploadFile } from './resource-preview-with-metadata.tsx';
+import JsMediaLibraryMetadataDisplay from '../media-library/media-library-metadata-display.jsx';
 import ActionButton, { ACTION_BUTTON_INTENT, ActionButtonGroup } from '../../action-button.tsx';
 import { noop } from '../../../utils/noop.ts';
+
+export type UploadItem = {
+  file: UploadFile;
+  status: string;
+  isEditable?: boolean;
+  errorMessage?: string | null;
+  createdMediaLibraryItem?: MediaLibraryItem | null;
+};
+
+// A JavaScript module whose inferred prop types are too narrow
+const MediaLibraryMetadataDisplay = JsMediaLibraryMetadataDisplay as unknown as ComponentType<{
+  mediaLibraryItem: MediaLibraryItem;
+}>;
+
+type FilesUploadViewerProps = {
+  items: UploadItem[];
+  compact?: boolean;
+  canEdit: boolean;
+  showInvalidItems: boolean;
+  previewedItemIndex: number;
+  onEditItemClick?: (itemIndex: number) => void;
+  onItemClick: (itemIndex: number) => void;
+};
 
 function FilesUploadViewer({
   items,
@@ -20,7 +44,7 @@ function FilesUploadViewer({
   previewedItemIndex,
   onEditItemClick = noop,
   onItemClick
-}) {
+}: FilesUploadViewerProps) {
   const { t } = useTranslation('filesUploadViewer');
   const editableFileStatuses = [FILE_UPLOAD_STATUS.pristine, FILE_UPLOAD_STATUS.processed];
   const preUploadStatuses = [
@@ -30,15 +54,15 @@ function FilesUploadViewer({
     FILE_UPLOAD_STATUS.uploading
   ];
 
-  const handleItemEditClick = itemIndex => {
+  const handleItemEditClick = (itemIndex: number) => {
     onEditItemClick(itemIndex);
   };
 
-  const handleItemClick = itemIndex => {
+  const handleItemClick = (itemIndex: number) => {
     onItemClick(itemIndex);
   };
 
-  const renderItemName = (item, itemIndex) => {
+  const renderItemName = (item: UploadItem, itemIndex: number) => {
     return (
       <div className="truncate hovered:cursor-pointer" onClick={() => handleItemClick(itemIndex)}>
         {item.file.name}
@@ -46,11 +70,11 @@ function FilesUploadViewer({
     );
   };
 
-  const canRenderItem = item => {
+  const canRenderItem = (item: UploadItem | undefined) => {
     return !!item && (!!showInvalidItems || item.status !== FILE_UPLOAD_STATUS.failedValidation);
   };
 
-  const renderItem = (item, itemIndex) => {
+  const renderItem = (item: UploadItem, itemIndex: number) => {
     if (!canRenderItem(item)) {
       return null;
     }
@@ -59,7 +83,7 @@ function FilesUploadViewer({
     const canUseEditButton = canEdit && editableFileStatuses.includes(item.status);
 
     return (
-      <div className="FilesUploadViewer-item">
+      <div>
         <div
           className={classNames(
             'grid auto-cols-auto grid-flow-col grid-cols-[auto_1fr_auto] items-center gap-control-wide overflow-hidden p-[5px] [justify-content:start]',
@@ -67,19 +91,14 @@ function FilesUploadViewer({
           )}
         >
           {(item.status === FILE_UPLOAD_STATUS.pristine || item.status === FILE_UPLOAD_STATUS.processed) && (
-            <IconFile className="FilesUploadViewer-itemIcon" />
+            <IconFile />
           )}
-          {item.status === FILE_UPLOAD_STATUS.uploading && (
-            <IconLoader2 spin aria-label="Uploading" className="FilesUploadViewer-itemIcon" />
-          )}
+          {item.status === FILE_UPLOAD_STATUS.uploading && <IconLoader2 spin aria-label="Uploading" />}
           {item.status === FILE_UPLOAD_STATUS.succeededUpload && (
-            <IconCheck
-              aria-label="Uploaded"
-              className="FilesUploadViewer-itemIcon FilesUploadViewer-itemIcon--success"
-            />
+            <IconCheck aria-label="Uploaded" className="text-success" />
           )}
           {(item.status === FILE_UPLOAD_STATUS.failedValidation || item.status === FILE_UPLOAD_STATUS.failedUpload) && (
-            <IconX aria-label="Failed" className="FilesUploadViewer-itemIcon FilesUploadViewer-itemIcon--error" />
+            <IconX aria-label="Failed" className="text-destructive" />
           )}
           {renderItemName(item, itemIndex)}
           {!!canRenderEditButton && (
@@ -108,7 +127,7 @@ function FilesUploadViewer({
   return (
     <div
       className={classNames(
-        'FilesUploadViewer grid gap-[15px] overflow-auto',
+        'grid gap-[15px] overflow-auto',
         compact
           ? 'mx-auto my-0 h-auto max-w-[600px] grid-cols-none grid-rows-[auto]'
           : 'h-full grid-cols-[1fr_1fr] phone:grid-cols-none phone:grid-rows-[auto]'
@@ -143,23 +162,5 @@ function FilesUploadViewer({
     </div>
   );
 }
-
-FilesUploadViewer.propTypes = {
-  compact: PropTypes.bool,
-  previewedItemIndex: PropTypes.number.isRequired,
-  canEdit: PropTypes.bool.isRequired,
-  showInvalidItems: PropTypes.bool.isRequired,
-  items: PropTypes.arrayOf(
-    PropTypes.shape({
-      file: PropTypes.object.isRequired,
-      status: PropTypes.oneOf(Object.values(FILE_UPLOAD_STATUS)).isRequired,
-      isEditable: PropTypes.bool,
-      errorMessage: PropTypes.string,
-      createdMediaLibraryItem: mediaLibraryItemShape
-    })
-  ).isRequired,
-  onEditItemClick: PropTypes.func,
-  onItemClick: PropTypes.func.isRequired
-};
 
 export default FilesUploadViewer;

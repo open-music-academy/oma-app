@@ -1,22 +1,36 @@
 import { Button } from '../../ui/button.tsx';
-import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import ImageEditor from '../../image-editor.tsx';
 import React, { useRef, useState } from 'react';
+import type { ImageEditorApi } from '../../image-editor.tsx';
 import { IconArrowLeft } from '../../icons/icons.tsx';
 import { confirmExitFileEditor } from '../../confirmation-dialogs.jsx';
+import {
+  resourceSelectorContentClassName,
+  resourceSelectorFooterButtonsClassName,
+  resourceSelectorFooterClassName,
+  resourceSelectorHeadlineClassName,
+  resourceSelectorScreenClassName
+} from '../../utility-classes.ts';
 
-function FileEditorScreen({ file, onBackClick, onCancelClick, onApplyClick }) {
+type FileEditorScreenProps = {
+  file: File;
+  onBackClick: () => void;
+  onCancelClick: () => void;
+  onApplyClick: (newFile: File) => void;
+};
+
+function FileEditorScreen({ file, onBackClick, onCancelClick, onApplyClick }: FileEditorScreenProps) {
   const { t } = useTranslation('fileEditorScreen');
-  const imageEditorRef = useRef(null);
+  const imageEditorRef = useRef<ImageEditorApi>(null);
   const [fileIsDirty, setFileIsDirty] = useState(false);
 
-  const handleImageEditorCrop = ({ isCropped }) => {
+  const handleImageEditorCrop = ({ isCropped }: { isCropped: boolean }) => {
     setFileIsDirty(isCropped);
   };
 
   const handleApplyChanges = async () => {
-    const newFile = await imageEditorRef.current.getCroppedFile();
+    const newFile = await (imageEditorRef.current as ImageEditorApi).getCroppedFile();
     onApplyClick(newFile);
   };
 
@@ -29,19 +43,19 @@ function FileEditorScreen({ file, onBackClick, onCancelClick, onApplyClick }) {
   };
 
   return (
-    <div className="u-resource-selector-screen">
-      <h3 className="u-resource-selector-screen-headline">{t('headline')}</h3>
-      <div className="u-resource-selector-screen-content">
-        <div className="FileEditorScreen h-full overflow-hidden">
+    <div className={resourceSelectorScreenClassName}>
+      <h3 className={resourceSelectorHeadlineClassName}>{t('headline')}</h3>
+      <div className={resourceSelectorContentClassName}>
+        <div className="h-full overflow-hidden">
           <ImageEditor file={file} editorRef={imageEditorRef} onCrop={handleImageEditorCrop} />
         </div>
       </div>
-      <div className="u-resource-selector-screen-footer">
+      <div className={resourceSelectorFooterClassName}>
         <Button variant="outline" onClick={handleBackClick}>
           <IconArrowLeft />
           {t('common:back')}
         </Button>
-        <div className="u-resource-selector-screen-footer-buttons">
+        <div className={resourceSelectorFooterButtonsClassName}>
           <Button variant="outline" onClick={onCancelClick}>
             {t('common:cancel')}
           </Button>
@@ -53,12 +67,5 @@ function FileEditorScreen({ file, onBackClick, onCancelClick, onApplyClick }) {
     </div>
   );
 }
-
-FileEditorScreen.propTypes = {
-  file: PropTypes.object.isRequired,
-  onApplyClick: PropTypes.func.isRequired,
-  onBackClick: PropTypes.func.isRequired,
-  onCancelClick: PropTypes.func.isRequired
-};
 
 export default FileEditorScreen;

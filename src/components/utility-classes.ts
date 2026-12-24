@@ -52,3 +52,19 @@ export const inputCountClassName =
 // A framed box around a form (formerly u-panel)
 export const panelClassName =
   'relative m-0 w-full rounded-[8px] border border-border-dark p-[24px] *:first:mt-0! *:last:mb-0!';
+
+// The resource selector's screens (formerly u-resource-selector-screen-…): the screen fills the dialog's content area,
+// its parts are spaced by 20 px; the headline, the content (rows, or two columns that stack on phones), the file name,
+// and the footer with its buttons, at the end or on both sides
+export const resourceSelectorScreenClassName =
+  'absolute top-0 left-0 flex h-full w-full flex-col justify-between bg-white *:not-last:mb-5';
+export const resourceSelectorHeadlineClassName = 'mt-0';
+export const resourceSelectorContentClassName = 'h-full max-h-full overflow-hidden';
+export const resourceSelectorContentRowsClassName = 'grid grid-flow-row place-items-center gap-[30px] phone:gap-2.5';
+export const resourceSelectorContentSplitClassName =
+  'grid h-full w-full grid-cols-[1fr_1fr] grid-rows-[auto] gap-(--oma-page-padding) phone:grid-cols-[auto]';
+export const resourceSelectorFileNameClassName = 'max-w-full truncate text-center text-(length:--oma-font-size-lg)';
+export const resourceSelectorFooterClassName = 'flex flex-wrap items-center justify-between';
+export const resourceSelectorFooterRightAlignedClassName = 'flex flex-wrap items-center justify-end';
+export const resourceSelectorFooterButtonsClassName =
+  'mt-(--oma-control-spacing) grid auto-cols-max grid-flow-col items-center gap-(--oma-control-spacing-wide)';

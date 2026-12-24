@@ -1,19 +1,52 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import classNames from 'classnames';
+import type { ComponentType, MouseEvent, ReactNode } from 'react';
+import { cn } from 'cn';
 import { DataTable } from '../../data-table.tsx';
+import type { DataTableColumn } from '../../data-table.tsx';
 import { Tooltip } from '../../tooltip.tsx';
 import prettyBytes from 'pretty-bytes';
 import { useTranslation } from 'react-i18next';
 import DeleteIcon from '../../icons/general/delete-icon.jsx';
 import PreviewIcon from '../../icons/general/preview-icon.jsx';
-import DimensionsProvider from '../../dimensions-provider.jsx';
+import JsDimensionsProvider from '../../dimensions-provider.jsx';
 import { useDateFormat, useLocale } from '../../locale-context.jsx';
-import { commonMediaFileShape } from '../../../ui/default-prop-types.js';
-import { getResourceIconByUrl, getResourceType } from '../../../utils/resource-utils.js';
+import type { CommonMediaFile } from './types.ts';
+import { getResourceIconByUrl as jsGetResourceIconByUrl, getResourceType } from '../../../utils/resource-utils.js';
 import { noop } from '../../../utils/noop.ts';
 
+// JavaScript modules whose inferred types are too narrow: the provider renders its child function with the size of its
+// container, the icon's `filled` is optional
+const DimensionsProvider = JsDimensionsProvider as unknown as (props: {
+  children: (dimensions: { containerWidth: number; containerHeight: number }) => ReactNode;
+}) => ReactNode;
+const getResourceIconByUrl = jsGetResourceIconByUrl as unknown as (args: {
+  url: string;
+  filled?: boolean;
+}) => ComponentType;
+
 const INITIAL_SORTING = [{ id: 'name', desc: false }];
+
+type FileHandler = (file: CommonMediaFile | null | undefined) => void;
+
+type FilesListViewerProps = {
+  files: CommonMediaFile[];
+  selectedFileUrl?: string | null;
+  canDelete?: boolean;
+  onFileClick?: FileHandler;
+  onFileDoubleClick?: FileHandler;
+  onDeleteFileClick?: FileHandler;
+  onPreviewFileClick?: FileHandler;
+};
+
+type FileRow = {
+  key: string;
+  name: string;
+  size: number;
+  createdOn: string;
+  typeTranslated: string;
+  sizeFormatted: string;
+  createdOnFormatted: string;
+};
 
 function FilesListViewer({
   files,
@@ -23,32 +56,32 @@ function FilesListViewer({
   onFileDoubleClick = noop,
   onDeleteFileClick = noop,
   onPreviewFileClick = noop
-}) {
+}: FilesListViewerProps) {
   const { uiLocale } = useLocale();
   const { t } = useTranslation('');
   const { formatDate } = useDateFormat();
 
-  const getFile = row => (row ? files.find(file => file.portableUrl === row.key) : null);
+  const getFile = (row: FileRow | null) => (row ? files.find(file => file.portableUrl === row.key) : null);
 
-  const handleRowClick = row => {
+  const handleRowClick = (row: FileRow) => {
     onFileClick(getFile(row));
   };
 
-  const handleRowDoubleClick = row => {
+  const handleRowDoubleClick = (row: FileRow) => {
     onFileDoubleClick(getFile(row));
   };
 
-  const handlePreviewFileClick = (event, row) => {
+  const handlePreviewFileClick = (event: MouseEvent, row: FileRow) => {
     event.stopPropagation();
     onPreviewFileClick(getFile(row));
   };
 
-  const handleDeleteFileClick = (event, row) => {
+  const handleDeleteFileClick = (event: MouseEvent, row: FileRow) => {
     event.stopPropagation();
     onDeleteFileClick(getFile(row));
   };
 
-  const renderName = row => {
+  const renderName = (row: FileRow) => {
     const { name } = row;
     if (row.key === 'navigateToParent') {
       return null;
@@ -65,7 +98,7 @@ function FilesListViewer({
     );
   };
 
-  const renderActions = row => {
+  const renderActions = (row: FileRow) => {
     const classes =
       selectedFileUrl === row.key
         ? 'grid auto-cols-max grid-flow-col items-center gap-control [justify-content:end]'
@@ -76,17 +109,14 @@ function FilesListViewer({
     return (
       <div className={classes}>
         <Tooltip title={t('common:preview')}>
-          <a
-            className={classNames('FilesListViewer-action', actionClasses)}
-            onClick={event => handlePreviewFileClick(event, row)}
-          >
+          <a className={cn(actionClasses, 'no-underline')} onClick={event => handlePreviewFileClick(event, row)}>
             <PreviewIcon />
           </a>
         </Tooltip>
         {!!canDelete && (
           <Tooltip title={t('common:delete')}>
             <a
-              className={classNames('FilesListViewer-action FilesListViewer-action--delete', actionClasses)}
+              className={cn(actionClasses, 'text-destructive no-underline')}
               onClick={event => handleDeleteFileClick(event, row)}
             >
               <DeleteIcon />
@@ -97,11 +127,13 @@ function FilesListViewer({
     );
   };
 
-  const getRowClassName = row => {
-    return row.key === selectedFileUrl ? 'FilesListViewer-row is-selected' : 'FilesListViewer-row';
+  const getRowClassName = (row: FileRow) => {
+    return row.key === selectedFileUrl
+      ? 'cursor-pointer select-none bg-background-base hover:bg-background-base'
+      : 'cursor-pointer select-none';
   };
 
-  const columns = [
+  const columns: DataTableColumn<FileRow>[] = [
     {
       id: 'name',
       header: () => t('common:name'),
@@ -140,7 +172,7 @@ function FilesListViewer({
     }
   ];
 
-  const rows = files.map(file => {
+  const rows: FileRow[] = files.map(file => {
     return {
       key: file.portableUrl,
       name: file.name,
@@ -153,7 +185,7 @@ function FilesListViewer({
   });
 
   return (
-    <div className="FilesListViewer h-full">
+    <div className="h-full">
       <DimensionsProvider>
         {({ containerHeight }) => (
           <DataTable
@@ -172,15 +204,5 @@ function FilesListViewer({
     </div>
   );
 }
-
-FilesListViewer.propTypes = {
-  files: PropTypes.arrayOf(commonMediaFileShape).isRequired,
-  canDelete: PropTypes.bool,
-  onDeleteFileClick: PropTypes.func,
-  onFileClick: PropTypes.func,
-  onFileDoubleClick: PropTypes.func,
-  onPreviewFileClick: PropTypes.func,
-  selectedFileUrl: PropTypes.string
-};
 
 export default FilesListViewer;

@@ -11,7 +11,7 @@ import { IconCloudUpload } from '../../icons/icons.tsx';
 import DeleteIcon from '../../icons/general/delete-icon.jsx';
 import { FILE_UPLOAD_STATUS } from '../shared/constants.js';
 import ClientConfig from '../../../bootstrap/client-config.js';
-import FilesUploadViewer from '../shared/files-upload-viewer.jsx';
+import FilesUploadViewer from '../shared/files-upload-viewer.tsx';
 import { noop } from '../../../utils/noop.ts';
 
 const ReactDropzone = reactDropzoneNs.default || reactDropzoneNs;

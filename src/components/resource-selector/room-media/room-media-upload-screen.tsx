@@ -1,29 +1,45 @@
-import PropTypes from 'prop-types';
 import prettyBytes from 'pretty-bytes';
 import { Checkbox } from '../../checkbox.tsx';
 import { Button } from '../../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import UsedStorage from '../../used-storage.jsx';
 import { useLocale } from '../../locale-context.jsx';
 import { IconArrowLeft, IconLoader2 } from '../../icons/icons.tsx';
 import { FILE_UPLOAD_STATUS } from '../shared/constants.js';
 import { replaceItemAt } from '../../../utils/array-utils.js';
 import React, { useCallback, useEffect, useState } from 'react';
-import FilesUploadViewer from '../shared/files-upload-viewer.jsx';
+import FilesUploadViewer from '../shared/files-upload-viewer.tsx';
+import type { UploadItem } from '../shared/files-upload-viewer.tsx';
+import type { CommonMediaFile } from '../shared/types.ts';
 import RoomApiClient from '../../../api-clients/room-api-client.js';
 import { useSessionAwareApiClient } from '../../../ui/api-helper.js';
 import { STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../../domain/constants.js';
 import { useRoomMediaContext, useSetRoomMediaContext } from '../../room-media-context.jsx';
 import { isEditableImageFile, processFileBeforeUpload } from '../../../utils/storage-utils.js';
 import { noop } from '../../../utils/noop.ts';
+import {
+  resourceSelectorContentClassName,
+  resourceSelectorFooterButtonsClassName,
+  resourceSelectorFooterClassName,
+  resourceSelectorFooterRightAlignedClassName,
+  resourceSelectorHeadlineClassName,
+  resourceSelectorScreenClassName
+} from '../../utility-classes.ts';
 
 const STAGE = {
   uploadNotStarted: 'uploadNotStarted',
   uploading: 'uploading',
   uploadFinished: 'uploadFinished'
-};
+} as const;
 
-const mapToUploadItem = (t, uiLocale, file, isPristine) => {
+type Stage = (typeof STAGE)[keyof typeof STAGE];
+
+type QueuedFile = { file: File; isPristine: boolean };
+
+type RoomMediaUploadItem = UploadItem & { createdRoomMediaItem?: CommonMediaFile | null };
+
+const mapToUploadItem = (t: TFunction, uiLocale: string, file: File, isPristine: boolean): RoomMediaUploadItem => {
   const fileIsTooBig = file.size > STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES;
 
   const statusIfValid = isPristine ? FILE_UPLOAD_STATUS.pristine : FILE_UPLOAD_STATUS.processed;
@@ -38,11 +54,17 @@ const mapToUploadItem = (t, uiLocale, file, isPristine) => {
   };
 };
 
-const mapToUploadItems = (t, uiLocale, uploadQueue) => {
+const mapToUploadItems = (t: TFunction, uiLocale: string, uploadQueue: QueuedFile[]) => {
   return uploadQueue.map(({ file, isPristine }) => mapToUploadItem(t, uiLocale, file, isPristine));
 };
 
-const processFilesBeforeUpload = ({ items, optimizeImages }) => {
+const processFilesBeforeUpload = ({
+  items,
+  optimizeImages
+}: {
+  items: RoomMediaUploadItem[];
+  optimizeImages: boolean;
+}): Promise<File[]> => {
   return Promise.all(
     items.map(item =>
       item.status === FILE_UPLOAD_STATUS.failedValidation
@@ -50,6 +72,19 @@ const processFilesBeforeUpload = ({ items, optimizeImages }) => {
         : processFileBeforeUpload({ file: item.file, optimizeImages })
     )
   );
+};
+
+type RoomMediaUploadScreenProps = {
+  canGoBack?: boolean;
+  canSelectFilesAfterUpload?: boolean;
+  uploadQueue: QueuedFile[];
+  previewedFileIndex: number;
+  onOkClick?: () => void;
+  onBackClick?: () => void;
+  onCancelClick?: () => void;
+  onSelectUrl?: (url: string) => void;
+  onFileClick?: (index: number) => void;
+  onEditFileClick?: (index: number) => void;
 };
 
 function RoomMediaUploadScreen({
@@ -63,7 +98,7 @@ function RoomMediaUploadScreen({
   onSelectUrl = noop,
   onFileClick = noop,
   onEditFileClick = noop
-}) {
+}: RoomMediaUploadScreenProps) {
   const { uiLocale } = useLocale();
   const roomMediaContext = useRoomMediaContext();
   const setRoomMediaContext = useSetRoomMediaContext();
@@ -71,7 +106,7 @@ function RoomMediaUploadScreen({
   const roomApiClient = useSessionAwareApiClient(RoomApiClient);
 
   const [optimizeImages, setOptimizeImages] = useState(true);
-  const [currentStage, setCurrentStage] = useState(STAGE.uploadNotStarted);
+  const [currentStage, setCurrentStage] = useState<Stage>(STAGE.uploadNotStarted);
   const [uploadItems, setUploadItems] = useState(mapToUploadItems(t, uiLocale, uploadQueue));
 
   const roomId = roomMediaContext?.singleRoomMediaOverview.roomStorage.roomId || null;
@@ -93,7 +128,7 @@ function RoomMediaUploadScreen({
   }, [currentStage, previewedFileIndex, uploadItems, onFileClick]);
 
   const ensureCanUpload = useCallback(
-    file => {
+    (file: File) => {
       const maxBytes = roomMediaContext?.singleRoomMediaOverview.storagePlan?.maxBytes || 0;
       const usedBytes = roomMediaContext?.singleRoomMediaOverview.usedBytes || 0;
       const availableBytes = Math.max(0, maxBytes - usedBytes);
@@ -106,7 +141,7 @@ function RoomMediaUploadScreen({
   );
 
   const doUpload = useCallback(
-    async itemsToUpload => {
+    async (itemsToUpload: RoomMediaUploadItem[]) => {
       const allItemsFailedValidation = itemsToUpload.every(item => item.status === FILE_UPLOAD_STATUS.failedValidation);
       if (allItemsFailedValidation) {
         return;
@@ -123,7 +158,7 @@ function RoomMediaUploadScreen({
 
           setUploadItems(prevItems => replaceItemAt(prevItems, currentItem, i));
 
-          let updatedItem;
+          let updatedItem: RoomMediaUploadItem;
           try {
             ensureCanUpload(file);
             const { storagePlan, usedBytes, roomStorage, createdRoomMediaItemId } = await roomApiClient.postRoomMedia({
@@ -134,10 +169,11 @@ function RoomMediaUploadScreen({
             updatedItem = {
               ...currentItem,
               status: FILE_UPLOAD_STATUS.succeededUpload,
-              createdRoomMediaItem: roomStorage.roomMediaItems.find(item => item._id === createdRoomMediaItemId) || null
+              createdRoomMediaItem:
+                roomStorage.roomMediaItems.find((item: CommonMediaFile) => item._id === createdRoomMediaItemId) || null
             };
 
-            setRoomMediaContext(oldContext => ({
+            setRoomMediaContext((oldContext: object) => ({
               ...oldContext,
               singleRoomMediaOverview: {
                 storagePlan,
@@ -149,7 +185,7 @@ function RoomMediaUploadScreen({
             updatedItem = {
               ...currentItem,
               status: FILE_UPLOAD_STATUS.failedUpload,
-              errorMessage: error.message
+              errorMessage: (error as Error).message
             };
           }
 
@@ -166,21 +202,24 @@ function RoomMediaUploadScreen({
     setCurrentStage(STAGE.uploadFinished);
   };
 
-  const handleUploadViewerEditItemClick = itemIndex => {
+  const handleUploadViewerEditItemClick = (itemIndex: number) => {
     onEditFileClick(itemIndex);
   };
 
-  const handleUploadViewerItemClick = itemIndex => {
+  const handleUploadViewerItemClick = (itemIndex: number) => {
     onFileClick(itemIndex);
   };
 
-  const handleImageOptimizationChange = event => {
+  const handleImageOptimizationChange = (event: { target: { checked: boolean } }) => {
     const { checked } = event.target;
     setOptimizeImages(checked);
   };
 
   const handleSelectButtonClick = () => {
-    onSelectUrl(uploadItems[previewedFileIndex].createdRoomMediaItem.portableUrl);
+    const createdItem = uploadItems[previewedFileIndex].createdRoomMediaItem;
+    if (createdItem) {
+      onSelectUrl(createdItem.portableUrl);
+    }
   };
 
   const getUploadStageHeadline = () => {
@@ -197,10 +236,10 @@ function RoomMediaUploadScreen({
   };
 
   return (
-    <div className="u-resource-selector-screen">
-      <h3 className="u-resource-selector-screen-headline">{t('headline')}</h3>
-      <div className="u-resource-selector-screen-content">
-        <div className="RoomMediaUploadScreen grid h-full grid-cols-[100%] grid-rows-[auto_auto_1fr]">
+    <div className={resourceSelectorScreenClassName}>
+      <h3 className={resourceSelectorHeadlineClassName}>{t('headline')}</h3>
+      <div className={resourceSelectorContentClassName}>
+        <div className="grid h-full grid-cols-[100%] grid-rows-[auto_auto_1fr]">
           {!!roomMediaContext && (
             <div className="mb-5">
               <UsedStorage
@@ -233,18 +272,14 @@ function RoomMediaUploadScreen({
             </Checkbox>
           )}
         </div>
-        <div
-          className={
-            canGoBack ? 'u-resource-selector-screen-footer' : 'u-resource-selector-screen-footer-right-aligned'
-          }
-        >
+        <div className={canGoBack ? resourceSelectorFooterClassName : resourceSelectorFooterRightAlignedClassName}>
           {!!canGoBack && (
             <Button variant="outline" onClick={onBackClick} disabled={currentStage === STAGE.uploading}>
               <IconArrowLeft />
               {t('common:back')}
             </Button>
           )}
-          <div className="u-resource-selector-screen-footer-buttons">
+          <div className={resourceSelectorFooterButtonsClassName}>
             {(currentStage !== STAGE.uploadFinished || !!canSelectFilesAfterUpload) && (
               <Button variant="outline" onClick={onCancelClick} disabled={currentStage === STAGE.uploading}>
                 {t('common:cancel')}
@@ -276,23 +311,5 @@ function RoomMediaUploadScreen({
     </div>
   );
 }
-
-RoomMediaUploadScreen.propTypes = {
-  canGoBack: PropTypes.bool,
-  canSelectFilesAfterUpload: PropTypes.bool,
-  uploadQueue: PropTypes.arrayOf(
-    PropTypes.shape({
-      file: PropTypes.object.isRequired,
-      isPristine: PropTypes.bool.isRequired
-    })
-  ).isRequired,
-  previewedFileIndex: PropTypes.number.isRequired,
-  onOkClick: PropTypes.func,
-  onBackClick: PropTypes.func,
-  onCancelClick: PropTypes.func,
-  onSelectUrl: PropTypes.func,
-  onFileClick: PropTypes.func,
-  onEditFileClick: PropTypes.func
-};
 
 export default RoomMediaUploadScreen;
