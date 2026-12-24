@@ -39,15 +39,16 @@ function combinedTablerIcon(
   scaleInner: number
 ) {
   const layer = (scale: number): CSSProperties => ({ gridRow: 1, gridColumn: 1, transform: `scale(${scale})` });
-  function CombinedSvg({ className, ...props }: IconSvgProps) {
+  // `outerClassName` styles the outer icon (the players fill the circle of their play icon)
+  function CombinedSvg({ className, outerClassName, ...props }: IconSvgProps & { outerClassName?: string }) {
     return (
       <span className={className} style={{ display: 'inline-grid' }} {...(props as object)}>
-        <Outer size="1em" stroke={DEFAULT_STROKE} style={layer(scaleOuter)} />
+        <Outer size="1em" stroke={DEFAULT_STROKE} style={layer(scaleOuter)} className={outerClassName} />
         <Inner size="1em" stroke={DEFAULT_STROKE} style={layer(scaleInner)} />
       </span>
     );
   }
-  return function CombinedIcon(props: Omit<IconSvgProps, 'stroke'> & { spin?: boolean }) {
+  return function CombinedIcon(props: Omit<IconSvgProps, 'stroke'> & { spin?: boolean; outerClassName?: string }) {
     return <Icon component={CombinedSvg as never} {...props} />;
   };
 }

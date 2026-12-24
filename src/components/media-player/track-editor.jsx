@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import UrlInput from '../url-input.tsx';
 import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
-import MediaRangeSelector from './media-range-selector.jsx';
+import MediaRangeSelector from './media-range-selector.tsx';
 import CopyrightNoticeEditor from '../copyright-notice-editor.jsx';
 import MediaRangeReadonlyInput from './media-range-readonly-input.jsx';
 import { FormItem } from '../form.tsx';

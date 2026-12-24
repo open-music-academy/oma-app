@@ -1,5 +1,6 @@
 /* MediaPlayer: the rules that are not Tailwind classes (Phase 5b); plugins (combined multitrack media, music mapping)
-   style the player and the content under it, so these stay plain CSS */
+   style the player and the content under it, so these stay plain CSS until those plugins are converted (Phase 5c,
+   batches 4 and 5), when their rules become the player's props */
 .MediaPlayer {
   position: relative;
 }

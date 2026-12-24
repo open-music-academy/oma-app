@@ -5,7 +5,7 @@ import UrlInput from '../../components/url-input.tsx';
 import { analyzeMediaUrl } from '../../utils/media-utils.js';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import { RESOURCE_TYPE } from '../../domain/constants.js';
-import MediaRangeSelector from '../../components/media-player/media-range-selector.jsx';
+import MediaRangeSelector from '../../components/media-player/media-range-selector.tsx';
 import MediaRangeReadonlyInput from '../../components/media-player/media-range-readonly-input.jsx';
 import { FormItem } from '../../components/form.tsx';
 import { inputAndButtonClassName } from '../../components/utility-classes.ts';

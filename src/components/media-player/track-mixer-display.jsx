@@ -3,7 +3,7 @@ import { Select } from '../select.tsx';
 import { Button } from '../ui/button.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import MediaVolumeSlider from './media-volume-slider.jsx';
+import MediaVolumeSlider from './media-volume-slider.tsx';
 import SoloIcon from '../icons/media-player/solo-icon.jsx';
 import { replaceItemAt } from '../../utils/array-utils.js';
 
@@ -65,7 +65,7 @@ function TrackMixerDisplay({
           />
         </div>
       )}
-      <div className="TrackMixerDisplay-tracks -mt-2.5! -ml-2.5! flex flex-wrap *:mt-2.5! *:ml-2.5!">
+      <div className="-mt-2.5 -ml-2.5 flex flex-wrap *:mt-2.5 *:ml-2.5">
         {tracks.map((track, trackIndex) => (
           <div key={track.key} className="w-[60px] select-none">
             <div>

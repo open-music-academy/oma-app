@@ -45,8 +45,6 @@
 @import './components/media-player/html5-player.css';
 @import 'plyr/dist/plyr.css';
 @import './components/media-player/media-player.css';
-@import './components/media-player/media-range-selector.css';
-@import './components/media-player/media-volume-slider.css';
 @import './components/media-player/youtube-player.css';
 @import './components/room/room-members.css';
 @import './components/statistics/statistics-document-requests-tab.css';
@@ -189,8 +187,8 @@
 @source './components/media-player/media-player-controls.jsx';
 @source './components/media-player/media-player-progress-bar.jsx';
 @source './components/media-player/media-player.jsx';
-@source './components/media-player/media-range-selector.jsx';
-@source './components/media-player/media-volume-slider.jsx';
+@source './components/media-player/media-range-selector.tsx';
+@source './components/media-player/media-volume-slider.tsx';
 @source './components/media-player/player-settings-editor.jsx';
 @source './components/media-player/timecode-fine-tunning-input.jsx';
 @source './components/media-player/timeline.jsx';

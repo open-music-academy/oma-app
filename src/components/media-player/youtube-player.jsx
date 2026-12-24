@@ -366,8 +366,8 @@ function YoutubePlayer({
             />
           )}
           {!!sourceDurationInMs && (
-            <div className="YoutubePlayer-playIcon flex items-center justify-center rounded-[50%] text-[60px] text-white opacity-90 [box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border)]">
-              <PlayCircleIcon aria-label="Play" />
+            <div className="flex items-center justify-center rounded-[50%] text-[60px] text-white opacity-90 [box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border)]">
+              <PlayCircleIcon aria-label="Play" outerClassName="fill-[#404040]" />
             </div>
           )}
         </div>
