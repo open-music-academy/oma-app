@@ -1,7 +1,7 @@
 import md5 from 'md5';
 import { Modal } from './modal.tsx';
 import { Button } from './ui/button.tsx';
-import Markdown from './markdown.jsx';
+import Markdown from './markdown.tsx';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from './locale-context.jsx';
 import { useService } from './container-context.js';

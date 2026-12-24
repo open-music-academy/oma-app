@@ -1,10 +1,10 @@
 import PropTypes from 'prop-types';
 import { Radio } from '../radio.tsx';
 import React, { memo } from 'react';
-import Markdown from '../markdown.jsx';
+import Markdown from '../markdown.tsx';
 import CustomAlert from '../custom-alert.jsx';
 import { useTranslation } from 'react-i18next';
-import MarkdownInput from '../markdown-input.jsx';
+import MarkdownInput from '../markdown-input.tsx';
 import { announcementShape } from '../../ui/default-prop-types.js';
 import { FormItem } from '../form.tsx';
 

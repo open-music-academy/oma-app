@@ -9,7 +9,7 @@ import ItemPanel from '../../components/item-panel.jsx';
 import { removeItemAt } from '../../utils/array-utils.js';
 import ClientConfig from '../../bootstrap/client-config.js';
 import DeleteButton from '../../components/delete-button.jsx';
-import MarkdownInput from '../../components/markdown-input.jsx';
+import MarkdownInput from '../../components/markdown-input.tsx';
 import InteractiveMediaInfo from './interactive-media-info.jsx';
 import { getAccessibleUrl } from '../../utils/source-utils.js';
 import { IconCheck, IconPlus } from '../../components/icons/icons.tsx';

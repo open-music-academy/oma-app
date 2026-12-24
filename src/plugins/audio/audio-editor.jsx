@@ -1,7 +1,7 @@
 import React from 'react';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
-import UrlInput from '../../components/url-input.jsx';
+import UrlInput from '../../components/url-input.tsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import CopyrightNoticeEditor from '../../components/copyright-notice-editor.jsx';

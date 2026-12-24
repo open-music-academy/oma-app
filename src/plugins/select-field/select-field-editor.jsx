@@ -7,7 +7,7 @@ import { IconPlus } from '../../components/icons/icons.tsx';
 import ItemPanel from '../../components/item-panel.jsx';
 import StepSlider from '../../components/step-slider.jsx';
 import { createDefaultItem } from './select-field-utils.js';
-import MarkdownInput from '../../components/markdown-input.jsx';
+import MarkdownInput from '../../components/markdown-input.tsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import { MAXIMUM_MAX_COLUMNS_VALUE, SELECT_FIELD_MODE } from './constants.js';

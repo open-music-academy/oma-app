@@ -1,11 +1,11 @@
 import PropTypes from 'prop-types';
-import UrlInput from '../url-input.jsx';
+import UrlInput from '../url-input.tsx';
 import { Modal } from '../modal.tsx';
 import { requiredText } from '../form-schemas.ts';
 import { submitForm, useAppForm } from '../form.tsx';
 import { Input } from '../input.tsx';
 import { useTranslation } from 'react-i18next';
-import MarkdownInput from '../markdown-input.jsx';
+import MarkdownInput from '../markdown-input.tsx';
 import { useIsMounted } from '../../ui/hooks.js';
 import React, { useEffect, useState } from 'react';
 import { useService } from '../container-context.js';

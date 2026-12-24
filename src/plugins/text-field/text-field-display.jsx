@@ -2,9 +2,9 @@ import React from 'react';
 import { Input } from '../../components/input.tsx';
 import classNames from 'classnames';
 import { TEXT_FIELD_MODE } from './constants.js';
-import Markdown from '../../components/markdown.jsx';
+import Markdown from '../../components/markdown.tsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
-import NeverScrollingTextArea from '../../components/never-scrolling-text-area.jsx';
+import NeverScrollingTextArea from '../../components/never-scrolling-text-area.tsx';
 import { Form, FormItem } from '../../components/form.tsx';
 import { contentWidthClassName } from '../../components/utility-classes.ts';
 

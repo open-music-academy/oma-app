@@ -8,7 +8,7 @@ import AbcEditorItem from './custom/abc-editor-item.jsx';
 import React, { useState, useRef, useEffect } from 'react';
 import cloneDeep from '../../utils/clone-deep.js';
 import { KeyWhite, KeyWhiteWithBlack } from './custom/keys.jsx';
-import UrlInput from '../../components/url-input.jsx';
+import UrlInput from '../../components/url-input.tsx';
 import ItemPanel from '../../components/item-panel.jsx';
 import { Slider } from '../../components/slider.tsx';
 import { Input } from '../../components/input.tsx';

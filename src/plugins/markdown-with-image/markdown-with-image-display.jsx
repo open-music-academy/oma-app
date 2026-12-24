@@ -1,7 +1,7 @@
 import React from 'react';
 import classNames from 'classnames';
 import { IMAGE_POSITION } from './constants.js';
-import Markdown from '../../components/markdown.jsx';
+import Markdown from '../../components/markdown.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { getAccessibleUrl } from '../../utils/source-utils.js';
 import { useService } from '../../components/container-context.js';

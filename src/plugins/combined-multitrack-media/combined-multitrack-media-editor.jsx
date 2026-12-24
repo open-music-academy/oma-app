@@ -5,7 +5,7 @@ import { IconPlus } from '../../components/icons/icons.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import ItemPanel from '../../components/item-panel.jsx';
 import ClientConfig from '../../bootstrap/client-config.js';
-import MarkdownInput from '../../components/markdown-input.jsx';
+import MarkdownInput from '../../components/markdown-input.tsx';
 import { getAccessibleUrl } from '../../utils/source-utils.js';
 import { shouldDisableVideo } from '../../utils/media-utils.js';
 import React, { useId, useMemo, useRef, useState } from 'react';

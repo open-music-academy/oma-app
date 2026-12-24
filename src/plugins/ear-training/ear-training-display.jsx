@@ -3,7 +3,7 @@ import { Radio } from '../../components/radio.tsx';
 import { Tooltip } from '../../components/tooltip.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconArrowsLeftRight } from '../../components/icons/icons.tsx';
-import Markdown from '../../components/markdown.jsx';
+import Markdown from '../../components/markdown.tsx';
 import AbcPlayer from '../../components/abc-player.jsx';
 import AbcNotation from '../../components/abc-notation.jsx';
 import ClientConfig from '../../bootstrap/client-config.js';

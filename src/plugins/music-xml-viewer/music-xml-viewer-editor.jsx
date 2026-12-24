@@ -1,9 +1,9 @@
 import React from 'react';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
-import UrlInput from '../../components/url-input.jsx';
+import UrlInput from '../../components/url-input.tsx';
 import StepSlider from '../../components/step-slider.jsx';
-import MarkdownInput from '../../components/markdown-input.jsx';
+import MarkdownInput from '../../components/markdown-input.tsx';
 import { ensureAreExcluded } from '../../utils/array-utils.js';
 import { MAX_ZOOM_VALUE, MIN_ZOOM_VALUE } from './constants.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';

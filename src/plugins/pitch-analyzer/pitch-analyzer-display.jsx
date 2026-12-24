@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import abcPcsetAdapter from './adapter-abc-pcset.js';
 import MusicXmlAnalyzer from './musicxml-analyzer.jsx';
 import { TASK_MODE, TASK_AUDIO_TYPE } from './constants.js';
-import Markdown from '../../components/markdown.jsx';
+import Markdown from '../../components/markdown.tsx';
 import AbcPlayer from '../../components/abc-player.jsx';
 import AbcNotation from '../../components/abc-notation.jsx';
 import ClientConfig from '../../bootstrap/client-config.js';

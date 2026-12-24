@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import Info from '../../components/info.jsx';
 import { useTranslation } from 'react-i18next';
 import { BEHAVIOR, ICON, COLOR_SCHEME } from './constants.js';
-import MarkdownInput from '../../components/markdown-input.jsx';
+import MarkdownInput from '../../components/markdown-input.tsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';
 import MusicAccentuationIconRenderer from './music-accentuation-icon-renderer.jsx';

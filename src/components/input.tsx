@@ -70,13 +70,22 @@ function useValueLength(value: unknown, defaultValue: unknown) {
   return [length, setUncontrolledLength] as const;
 }
 
-function Addon({ children, side, isWarning }: { children: ReactNode; side: 'before' | 'after'; isWarning: boolean }) {
+type AddonProps = {
+  children: ReactNode;
+  side: 'before' | 'after';
+  variant: 'default' | 'secondary';
+  isWarning: boolean;
+  isDisabled: boolean;
+};
+
+function Addon({ children, side, variant, isWarning, isDisabled }: AddonProps) {
   return (
     <span
       data-slot="input-addon"
       className={cn(
         'flex shrink-0 items-center border border-input bg-black/2 px-[11px] text-sm text-foreground',
         side === 'before' ? 'rounded-s-md border-e-0' : 'rounded-e-md border-s-0',
+        variant === 'secondary' && (isDisabled ? 'cursor-not-allowed bg-disabled' : 'bg-secondary-light'),
         isWarning && 'border-warning-dark'
       )}
     >
@@ -92,6 +101,8 @@ export type InputProps = Omit<ComponentProps<'input'>, 'size' | 'prefix'> & {
   suffix?: ReactNode;
   addonBefore?: ReactNode;
   addonAfter?: ReactNode;
+  // The application's own: 'secondary' draws the addons on the light secondary background (the Markdown help)
+  addonVariant?: 'default' | 'secondary';
   allowClear?: boolean;
   showCount?: ShowCount;
   onPressEnter?: (event: KeyboardEvent<HTMLInputElement>) => void;
@@ -105,6 +116,7 @@ function InputBase({
   suffix,
   addonBefore,
   addonAfter,
+  addonVariant = 'default',
   allowClear = false,
   showCount = false,
   onPressEnter,
@@ -233,13 +245,13 @@ function InputBase({
   return (
     <span data-slot="input-group" className={cn('flex w-full items-stretch', className)} style={style}>
       {!!addonBefore && (
-        <Addon side="before" isWarning={status === 'warning'}>
+        <Addon side="before" variant={addonVariant} isWarning={status === 'warning'} isDisabled={!!props.disabled}>
           {addonBefore}
         </Addon>
       )}
       {field}
       {!!addonAfter && (
-        <Addon side="after" isWarning={status === 'warning'}>
+        <Addon side="after" variant={addonVariant} isWarning={status === 'warning'} isDisabled={!!props.disabled}>
           {addonAfter}
         </Addon>
       )}
@@ -251,6 +263,8 @@ type AutoSize = boolean | { minRows?: number; maxRows?: number };
 
 export type TextAreaProps = ComponentProps<'textarea'> & {
   status?: Status;
+  // As antd's: 'borderless' has no border, focus ring or background (for a text area inside a box of its own)
+  variant?: 'outlined' | 'borderless';
   autoSize?: AutoSize;
   showCount?: ShowCount;
   onPressEnter?: (event: KeyboardEvent<HTMLTextAreaElement>) => void;
@@ -286,6 +300,7 @@ function resizeTextArea(textarea: HTMLTextAreaElement, autoSize: AutoSize) {
 
 function TextArea({
   status,
+  variant = 'outlined',
   autoSize,
   showCount = false,
   onPressEnter,
@@ -336,7 +351,9 @@ function TextArea({
       onKeyDown={handleKeyDown}
       className={cn(
         BOX,
-        BOX_STATES,
+        variant === 'borderless'
+          ? 'border-none bg-transparent disabled:cursor-not-allowed disabled:text-disabled'
+          : BOX_STATES,
         PLACEHOLDER,
         'block px-[11px] py-[2.8px]',
         !!autoSize && 'resize-none',

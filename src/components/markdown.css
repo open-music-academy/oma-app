@@ -1,9 +1,4 @@
 /* Markdown: the rules that are not Tailwind classes (Phase 5b) */
-.Markdown {
-  overflow-x: hidden;
-  word-break: break-word;
-}
-
 .Markdown blockquote {
   display: grid;
   background: #FFFFFF;

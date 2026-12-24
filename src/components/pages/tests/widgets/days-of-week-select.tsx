@@ -1,9 +1,6 @@
 import React, { useState } from 'react';
-import JsDaysOfWeekSelect from '../../../days-of-week-select.jsx';
-import { untyped } from './widget-helpers.tsx';
+import DaysOfWeekSelect from '../../../days-of-week-select.tsx';
 import { Sample } from '../sample.tsx';
-
-const DaysOfWeekSelect = untyped(JsDaysOfWeekSelect);
 
 export default function DaysOfWeekSelectWidget() {
   const [value, setValue] = useState('');

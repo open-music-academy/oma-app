@@ -6,7 +6,7 @@ import { cssUrl } from '../../utils/css-utils.js';
 import * as reactDropzoneNs from 'react-dropzone';
 import EmptyState from '../../components/empty-state.jsx';
 import HttpClient from '../../api-clients/http-client.ts';
-import ColorPicker from '../../components/color-picker.jsx';
+import ColorPicker from '../../components/color-picker.tsx';
 import { handleApiError } from '../../ui/error-helper.js';
 import { submitForm } from '../../components/form.tsx';
 import { Modal } from '../../components/modal.tsx';

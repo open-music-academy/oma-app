@@ -1,5 +1,5 @@
 import React from 'react';
-import Markdown from './markdown.jsx';
+import Markdown from './markdown.tsx';
 import { useModal } from './confirm.tsx';
 import { Tooltip } from './tooltip.tsx';
 import { useTranslation } from 'react-i18next';

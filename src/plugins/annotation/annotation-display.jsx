@@ -1,6 +1,6 @@
 import React from 'react';
 import { BEHAVIOR, INTENT } from './constants.js';
-import Markdown from '../../components/markdown.jsx';
+import Markdown from '../../components/markdown.tsx';
 import AlertIcon from '../../components/icons/general/alert-icon.jsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import WarningIcon from '../../components/icons/general/warning-icon.jsx';

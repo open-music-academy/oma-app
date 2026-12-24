@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
-import JsMarkdownInput from '../../../markdown-input.jsx';
+import MarkdownInput from '../../../markdown-input.tsx';
 import { Playground, Sample, SampleSection, boolean, number } from '../sample.tsx';
-import { Output, untyped, useEventLog } from './widget-helpers.tsx';
-
-const MarkdownInput = untyped(JsMarkdownInput);
+import { Output, useEventLog } from './widget-helpers.tsx';
 
 export default function MarkdownInputWidget() {
   const { log, logEvent } = useEventLog();

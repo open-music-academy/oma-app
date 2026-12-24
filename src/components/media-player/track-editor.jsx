@@ -1,6 +1,6 @@
 import { Input } from '../input.tsx';
 import PropTypes from 'prop-types';
-import UrlInput from '../url-input.jsx';
+import UrlInput from '../url-input.tsx';
 import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import MediaRangeSelector from './media-range-selector.jsx';

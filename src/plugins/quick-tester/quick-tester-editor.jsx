@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { IconPlus } from '../../components/icons/icons.tsx';
 import QuickTesterInfo from './quick-tester-info.jsx';
 import ItemPanel from '../../components/item-panel.jsx';
-import MarkdownInput from '../../components/markdown-input.jsx';
+import MarkdownInput from '../../components/markdown-input.tsx';
 import { useService } from '../../components/container-context.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.jsx';

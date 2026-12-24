@@ -1,12 +1,8 @@
 import React, { useState } from 'react';
-import JsColorPicker from '../../../color-picker.jsx';
-import { untyped } from '../widgets/widget-helpers.tsx';
+import ColorPicker from '../../../color-picker.tsx';
 import { Playground, Sample, SampleSection, SampleState, SampleStates, boolean, choice, number } from '../sample.tsx';
 
-// JavaScript: its inferred props are too narrow (onChange defaults to noop)
-const ColorPicker = untyped(JsColorPicker);
-
-const PLACEMENTS = ['bottomLeft', 'bottomCenter', 'bottomRight', 'topLeft', 'topCenter', 'topRight'] as const;
+const PLACEMENTS = ['bottomLeft', 'bottom', 'bottomRight', 'topLeft', 'top', 'topRight'] as const;
 
 // Each inner list is a column
 const FEW_COLORS = [

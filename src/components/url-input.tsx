@@ -1,10 +1,10 @@
-import PropTypes from 'prop-types';
-import classNames from 'classnames';
+import { cn } from 'cn';
+import type { ChangeEvent, ComponentType, FocusEvent } from 'react';
 import { Tooltip } from './tooltip.tsx';
 import { Button } from './ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useMemo, useState } from 'react';
-import DebouncedInput from './debounced-input.jsx';
+import DebouncedInput from './debounced-input.tsx';
 import { useService } from './container-context.js';
 import { IconBuildingBank, IconWorld, IconAlertTriangle, IconBrandYoutube } from './icons/icons.tsx';
 import { SOURCE_TYPE } from '../domain/constants.js';
@@ -12,24 +12,45 @@ import ClientConfig from '../bootstrap/client-config.js';
 import PrivateIcon from './icons/general/private-icon.jsx';
 import { analyzeMediaUrl } from '../utils/media-utils.js';
 import WikimediaIcon from './icons/wikimedia/wikimedia-icon.jsx';
-import ResourceSelectorDialog from './resource-selector/resource-selector-dialog.jsx';
+import JsResourceSelectorDialog from './resource-selector/resource-selector-dialog.jsx';
 import { getSourceType, getPortableUrl, getAccessibleUrl } from '../utils/source-utils.js';
 import { noop } from '../utils/noop.ts';
 import { inputAndButtonClassName } from './utility-classes.ts';
 
-const DEFAULT_URL_INPUT_ALLOWED_SOURCE_TYPES = Object.values(SOURCE_TYPE);
+// A text field for a media URL with an icon for its source type, a button that opens the resource selector, and a
+// warning under the field for an http:// URL. Typed and pasted URLs are made portable (CDN URLs become cdn:// URLs).
+
+type SourceType = (typeof SOURCE_TYPE)[keyof typeof SOURCE_TYPE];
+
+// The dialog is JavaScript (batch 3): its inferred props take `noop`'s type for the callbacks
+const ResourceSelectorDialog = JsResourceSelectorDialog as ComponentType<{
+  url: string;
+  isOpen: boolean;
+  allowedSourceTypes: SourceType[];
+  onSelect: (url: string) => void;
+  onClose: () => void;
+}>;
+
+const DEFAULT_URL_INPUT_ALLOWED_SOURCE_TYPES: SourceType[] = Object.values(SOURCE_TYPE);
+
+type UrlInputProps = {
+  value?: string;
+  allowedSourceTypes?: SourceType[];
+  disabled?: boolean;
+  onChange?: (url: string) => void;
+};
 
 function UrlInput({
   value = '',
   allowedSourceTypes = DEFAULT_URL_INPUT_ALLOWED_SOURCE_TYPES,
   disabled = false,
   onChange = noop
-}) {
+}: UrlInputProps) {
   const { t } = useTranslation('urlInput');
   const clientConfig = useService(ClientConfig);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
-  const unsecureUrl = value && value.startsWith('http://');
+  const unsecureUrl = !!value && value.startsWith('http://');
 
   const sourceType = useMemo(() => {
     const newSourceType = getSourceType({ url: value, cdnRootUrl: clientConfig.cdnRootUrl });
@@ -55,7 +76,7 @@ function UrlInput({
     }
   }, [sourceType, unsecureUrl]);
 
-  const handleInputValueChange = (newValue, sanitize) => {
+  const handleInputValueChange = (newValue: string, sanitize: boolean) => {
     let url = getAccessibleUrl({ url: newValue, cdnRootUrl: clientConfig.cdnRootUrl });
 
     if (sanitize) {
@@ -69,11 +90,11 @@ function UrlInput({
     }
   };
 
-  const handleDebouncedInputValueChange = event => {
+  const handleDebouncedInputValueChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     handleInputValueChange(event.target.value, false);
   };
 
-  const handleInputBlur = event => {
+  const handleInputBlur = (event: FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     handleInputValueChange(event.target.value, true);
   };
 
@@ -81,7 +102,7 @@ function UrlInput({
     setIsDialogOpen(true);
   };
 
-  const handleDialogSelect = newUrl => {
+  const handleDialogSelect = (newUrl: string) => {
     handleInputValueChange(newUrl, true);
     setIsDialogOpen(false);
   };
@@ -91,7 +112,7 @@ function UrlInput({
   };
 
   const renderInputPrefix = () => {
-    const classes = classNames('w-[15px]', {
+    const classes = cn('w-[15px]', {
       'text-warning-dark': unsecureUrl,
       'text-destructive': sourceType === SOURCE_TYPE.unsupported && !unsecureUrl
     });
@@ -103,12 +124,8 @@ function UrlInput({
     );
   };
 
-  const classes = classNames('UrlInput', inputAndButtonClassName, 'relative', {
-    'UrlInput--warning': unsecureUrl
-  });
-
   return (
-    <div className={classes}>
+    <div className={cn(inputAndButtonClassName, 'relative')}>
       <DebouncedInput
         value={value}
         disabled={disabled}
@@ -120,7 +137,7 @@ function UrlInput({
       <Button disabled={disabled} onClick={handleSelectButtonClick}>
         {t('common:select')}
       </Button>
-      {!!unsecureUrl && (
+      {unsecureUrl && (
         <div className="absolute bottom-[-1.6em] text-(length:--oma-font-size-sm) text-warning-dark">
           {t('unsecureUrl')}
         </div>
@@ -135,12 +152,5 @@ function UrlInput({
     </div>
   );
 }
-
-UrlInput.propTypes = {
-  allowedSourceTypes: PropTypes.arrayOf(PropTypes.oneOf(Object.values(SOURCE_TYPE))),
-  disabled: PropTypes.bool,
-  onChange: PropTypes.func,
-  value: PropTypes.string
-};
 
 export default UrlInput;

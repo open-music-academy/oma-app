@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import { useIsMounted } from '../../ui/hooks.js';
-import Markdown from '../../components/markdown.jsx';
+import Markdown from '../../components/markdown.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import React, { Fragment, useEffect, useState } from 'react';
 import { getAccessibleUrl } from '../../utils/source-utils.js';

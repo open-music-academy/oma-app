@@ -1,13 +1,32 @@
-import { Tooltip } from './tooltip.tsx';
-import PropTypes from 'prop-types';
-import classNames from 'classnames';
-import { useTranslation } from 'react-i18next';
-import { IconLink } from './icons/icons.tsx';
+import { cn } from 'cn';
 import React, { Fragment, useState } from 'react';
-import ResourceSelectorDialog from './resource-selector/resource-selector-dialog.jsx';
+import type { ComponentType } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Tooltip } from './tooltip.tsx';
+import { IconLink } from './icons/icons.tsx';
+import JsResourceSelectorDialog from './resource-selector/resource-selector-dialog.jsx';
 import { noop } from '../utils/noop.ts';
 
-function MarkdownResourceSelector({ small = false, disabled = false, onUrlSelect = noop }) {
+// The button of a Markdown text area that opens the resource selector and inserts the chosen resource's URL.
+
+// The dialog is JavaScript (batch 3): its inferred props take `noop`'s type for the callbacks
+const ResourceSelectorDialog = JsResourceSelectorDialog as ComponentType<{
+  isOpen: boolean;
+  onSelect: (url: string) => void;
+  onClose: () => void;
+}>;
+
+type MarkdownResourceSelectorProps = {
+  small?: boolean;
+  disabled?: boolean;
+  onUrlSelect?: (url: string) => void;
+};
+
+function MarkdownResourceSelector({
+  small = false,
+  disabled = false,
+  onUrlSelect = noop
+}: MarkdownResourceSelectorProps) {
   const { t } = useTranslation('markdownResourceSelector');
   const [isResourceSelectorDialogOpen, setIsResourceSelectorDialogOpen] = useState(false);
 
@@ -17,7 +36,7 @@ function MarkdownResourceSelector({ small = false, disabled = false, onUrlSelect
     }
   };
 
-  const handleResourceSelectorDialogSelect = url => {
+  const handleResourceSelectorDialogSelect = (url: string) => {
     setIsResourceSelectorDialogOpen(false);
     onUrlSelect(url);
   };
@@ -29,7 +48,7 @@ function MarkdownResourceSelector({ small = false, disabled = false, onUrlSelect
   const resourceSelector = (
     <div
       onClick={handleOpenResourceSelectorClick}
-      className={classNames(
+      className={cn(
         'MarkdownResourceSelector flex cursor-pointer items-center justify-center bg-[#E8E8E8] text-foreground opacity-45 [transition:all_300ms_ease]',
         small ? 'rounded-[2px] px-1 py-px text-(length:--oma-font-size-sm)' : 'rounded-[5px] px-[9px] py-[3px]',
         disabled
@@ -56,11 +75,5 @@ function MarkdownResourceSelector({ small = false, disabled = false, onUrlSelect
     </Fragment>
   );
 }
-
-MarkdownResourceSelector.propTypes = {
-  small: PropTypes.bool,
-  disabled: PropTypes.bool,
-  onUrlSelect: PropTypes.func
-};
 
 export default MarkdownResourceSelector;

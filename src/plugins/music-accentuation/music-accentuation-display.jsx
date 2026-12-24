@@ -1,6 +1,6 @@
 import React from 'react';
 import { BEHAVIOR } from './constants.js';
-import Markdown from '../../components/markdown.jsx';
+import Markdown from '../../components/markdown.tsx';
 import Collapsible from '../../components/collapsible.jsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import MusicAccentuationIconRenderer from './music-accentuation-icon-renderer.jsx';

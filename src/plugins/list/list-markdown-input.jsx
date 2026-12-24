@@ -4,15 +4,15 @@ import React, { useRef } from 'react';
 import { Input } from '../../components/input.tsx';
 import { Tooltip } from '../../components/tooltip.tsx';
 import { useTranslation } from 'react-i18next';
-import Markdown from '../../components/markdown.jsx';
+import Markdown from '../../components/markdown.tsx';
 import MarkdownHelp from '../../components/markdown-help.jsx';
 import ClientConfig from '../../bootstrap/client-config.js';
-import DebouncedInput from '../../components/debounced-input.jsx';
+import DebouncedInput from '../../components/debounced-input.tsx';
 import { useService } from '../../components/container-context.js';
-import InputAndPreview from '../../components/input-and-preview.jsx';
+import InputAndPreview from '../../components/input-and-preview.tsx';
 import PreviewIcon from '../../components/icons/general/preview-icon.jsx';
-import NeverScrollingTextArea from '../../components/never-scrolling-text-area.jsx';
-import MarkdownResourceSelector from '../../components/markdown-resource-selector.jsx';
+import NeverScrollingTextArea from '../../components/never-scrolling-text-area.tsx';
+import MarkdownResourceSelector from '../../components/markdown-resource-selector.tsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { noop } from '../../utils/noop.ts';
 import { inputCountClassName } from '../../components/utility-classes.ts';
@@ -80,12 +80,12 @@ function MarkdownInput({
       disabled,
       maxLength: maxLength || null,
       addonAfter: <MarkdownHelp disabled={disabled} inline />,
-      className: classNames('MarkdownInput-input', { 'is-disabled': disabled }),
+      addonVariant: 'secondary',
       onBlur: handleBlur,
       onChange
     };
     return (
-      <div className="MarkdownInput-inlineInputContainer" ref={inputContainerRef}>
+      <div className="relative" ref={inputContainerRef}>
         {!debounced && <Input {...inputProps} />}
         {!!debounced && <DebouncedInput apiRef={debouncedInputApiRef} {...inputProps} />}
         {renderCount()}
@@ -94,10 +94,10 @@ function MarkdownInput({
   };
 
   const renderBlockInput = () => (
-    <div className="MarkdownInput-textareaContainer List_MarkdownInput-textareaContainer" ref={inputContainerRef}>
+    <div className="relative flex w-full justify-between" ref={inputContainerRef}>
       <NeverScrollingTextArea
         {...rest}
-        className="MarkdownInput-textarea List_MarkdownInput-textarea"
+        className="w-full"
         value={value}
         debounced={debounced}
         debouncedApiRef={debouncedInputApiRef}
@@ -109,9 +109,10 @@ function MarkdownInput({
         maxLength={maxLength || null}
       />
       <div
-        className={classNames('MarkdownInput-blockHelpContainer List_MarkdownInput-blockHelpContainer', {
-          'MarkdownInput-blockHelpContainer--embeddable': embeddable
-        })}
+        className={classNames(
+          'absolute grid grid-flow-col gap-[3px]',
+          embeddable ? 'right-[3px] bottom-[3px]' : 'right-1.5 bottom-1.5'
+        )}
       >
         {!disableResourceSelector && (
           <MarkdownResourceSelector small={embeddable} disabled={disabled} onUrlSelect={handleUrlSelect} />
@@ -124,22 +125,25 @@ function MarkdownInput({
   const renderInput = () => (inline ? renderInlineInput() : renderBlockInput());
 
   const renderPreview = () => (
-    <div className="MarkdownInput-previewContainer">
+    <div className="relative grid">
       <Markdown
         inline={inline}
         renderAnchors={renderAnchors}
-        className={classNames('MarkdownInput-preview', { 'MarkdownInput-preview--inline': inline })}
+        className={classNames(
+          'wrap-anywhere',
+          inline && 'overflow-x-hidden text-ellipsis whitespace-nowrap'
+        )}
       >
         {value}
       </Markdown>
       <Tooltip title={t('common:previewArea')}>
-        <PreviewIcon className="MarkdownInput-previewWatermark" />
+        <PreviewIcon className="absolute right-0 bottom-0 text-(length:--oma-font-size-xl) opacity-40" />
       </Tooltip>
     </div>
   );
 
   return (
-    <div className="MarkdownInput List_MarkdownInput">
+    <div className="flex">
       {preview ? <InputAndPreview input={renderInput()} preview={renderPreview()} inline /> : renderInput()}
     </div>
   );

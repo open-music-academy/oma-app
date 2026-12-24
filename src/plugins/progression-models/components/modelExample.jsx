@@ -2,8 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import AbcSnippet from './abc-snippet.jsx';
 import ModelTemplates from '../model-templates.js';
-import InputAndPreview from '../../../components/input-and-preview.jsx';
-import NeverScrollingTextArea from '../../../components/never-scrolling-text-area.jsx';
+import InputAndPreview from '../../../components/input-and-preview.tsx';
+import NeverScrollingTextArea from '../../../components/never-scrolling-text-area.tsx';
 
 const DEFAULT_MODEL_EXAMPLE_EXAMPLE = {
   name: '',

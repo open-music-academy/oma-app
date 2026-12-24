@@ -29,13 +29,10 @@
 @import './components/extended-aspect-ratio-picker.css';
 @import './components/homepage-template.css';
 @import 'cropperjs/dist/cropper.css';
-@import './components/image-editor.css';
 @import './components/item-panel.css';
 @import './components/markdown-help.css';
-@import './components/markdown-input.css';
 @import './components/markdown.css';
 @import './components/navigation-desktop.css';
-@import './components/never-scrolling-text-area.css';
 @import './components/page-footer.css';
 @import 'react-pdf/dist/Page/TextLayer.css';
 @import 'react-pdf/dist/Page/AnnotationLayer.css';
@@ -85,7 +82,6 @@
 @import './plugins/flipbook/flipbook.css';
 @import './plugins/gap-genius/gap-genius.css';
 @import './plugins/interactive-media/interactive-media.css';
-@import './plugins/list/list.css';
 @import './plugins/markdown-with-image/markdown-with-image.css';
 @import './plugins/media-analysis/media-analysis.css';
 @import './plugins/mei-studio/mei-studio.css';
@@ -127,7 +123,7 @@
 @source './components/checkbox.tsx';
 @source './components/collapse.tsx';
 @source './components/collapsible.jsx';
-@source './components/color-picker.jsx';
+@source './components/color-picker.tsx';
 @source './components/color-swatches.tsx';
 @source './components/confirm.tsx';
 @source './components/confirmation-dialogs.jsx';
@@ -150,7 +146,7 @@
 @source './components/dashboard/storage-tab.jsx';
 @source './components/data-table.tsx';
 @source './components/date-range-field.tsx';
-@source './components/days-of-week-select.jsx';
+@source './components/days-of-week-select.tsx';
 @source './components/descriptions.tsx';
 @source './components/diff-view.jsx';
 @source './components/display-name-field.jsx';
@@ -162,7 +158,7 @@
 @source './components/document-input-section-comments.jsx';
 @source './components/document-inputs-panel.jsx';
 @source './components/document-metadata-modal.jsx';
-@source './components/document-rating.jsx';
+@source './components/document-rating.tsx';
 @source './components/document-selector.jsx';
 @source './components/drawer.tsx';
 @source './components/dropdown.tsx';
@@ -183,9 +179,9 @@
 @source './components/homepage/homepage-project-presentation.jsx';
 @source './components/homepage/homepage-trust-footer.jsx';
 @source './components/icons/icon.tsx';
-@source './components/image-editor.jsx';
+@source './components/image-editor.tsx';
 @source './components/info.jsx';
-@source './components/input-and-preview.jsx';
+@source './components/input-and-preview.tsx';
 @source './components/input-number.tsx';
 @source './components/input.tsx';
 @source './components/irreversible-actions-section.jsx';
@@ -196,8 +192,9 @@
 @source './components/localization/language-icon.jsx';
 @source './components/login-form.jsx';
 @source './components/markdown-help.jsx';
-@source './components/markdown-input.jsx';
-@source './components/markdown-resource-selector.jsx';
+@source './components/markdown-input.tsx';
+@source './components/markdown-resource-selector.tsx';
+@source './components/markdown.tsx';
 @source './components/media-player/html5-player.jsx';
 @source './components/media-player/media-info-dialog.jsx';
 @source './components/media-player/media-player-controls.jsx';
@@ -219,7 +216,7 @@
 @source './components/multi-sorting-selector.jsx';
 @source './components/navigation-desktop.jsx';
 @source './components/navigation-mobile.jsx';
-@source './components/never-scrolling-text-area.jsx';
+@source './components/never-scrolling-text-area.tsx';
 @source './components/page-footer.jsx';
 @source './components/page-header.jsx';
 @source './components/page-template.jsx';
@@ -306,7 +303,7 @@
 @source './components/spin.tsx';
 @source './components/spinner.jsx';
 @source './components/splitter.tsx';
-@source './components/star-rating.jsx';
+@source './components/star-rating.tsx';
 @source './components/statistics/statistics-document-requests-tab.jsx';
 @source './components/statistics/statistics-search-requests-tab.jsx';
 @source './components/statistics/statistics-tags-tab.jsx';
@@ -323,7 +320,7 @@
 @source './components/typography.tsx';
 @source './components/ui';
 @source './components/upload-list.tsx';
-@source './components/url-input.jsx';
+@source './components/url-input.tsx';
 @source './components/used-storage.jsx';
 @source './components/user-card.jsx';
 @source './components/user-role-info.jsx';

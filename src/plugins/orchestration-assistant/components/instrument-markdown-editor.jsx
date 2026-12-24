@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { useClickOutside } from '../use-click-outside.js';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import MarkdownInput from '../../../components/markdown-input.jsx';
+import MarkdownInput from '../../../components/markdown-input.tsx';
 
 function InstrumentMarkdownEditor({ instrument = null, saveInstrumentInContent, language = 'de' }) {
   const lang = language;

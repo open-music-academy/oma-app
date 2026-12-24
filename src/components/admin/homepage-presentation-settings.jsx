@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { memo } from 'react';
-import UrlInput from '../url-input.jsx';
+import UrlInput from '../url-input.tsx';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../locale-context.jsx';
 import DocumentSelector from '../document-selector.jsx';

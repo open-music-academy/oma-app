@@ -2,7 +2,7 @@ import classNames from 'classnames';
 import React, { Fragment } from 'react';
 import routes from '../../utils/routes.js';
 import { useTranslation } from 'react-i18next';
-import Markdown from '../../components/markdown.jsx';
+import Markdown from '../../components/markdown.tsx';
 import Collapsible from '../../components/collapsible.jsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { getAccessibleUrl } from '../../utils/source-utils.js';

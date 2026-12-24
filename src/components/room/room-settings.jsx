@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useRef, useState } from 'react';
-import MarkdownInput from '../markdown-input.jsx';
+import MarkdownInput from '../markdown-input.tsx';
 import RoomMetadataForm from '../room-metadata-form.jsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
 import { handleApiError } from '../../ui/error-helper.js';

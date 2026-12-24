@@ -1,7 +1,7 @@
 import { Button } from '../../ui/button.tsx';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
-import ImageEditor from '../../image-editor.jsx';
+import ImageEditor from '../../image-editor.tsx';
 import React, { useRef, useState } from 'react';
 import { IconArrowLeft } from '../../icons/icons.tsx';
 import { confirmExitFileEditor } from '../../confirmation-dialogs.jsx';

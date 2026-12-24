@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import Spinner from '../spinner.jsx';
-import Markdown from '../markdown.jsx';
+import Markdown from '../markdown.tsx';
 import routes from '../../utils/routes.js';
 import { useUser } from '../user-context.jsx';
 import { useTranslation } from 'react-i18next';

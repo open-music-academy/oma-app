@@ -1,5 +1,4 @@
-import PropTypes from 'prop-types';
-import classNames from 'classnames';
+import { cn } from 'cn';
 import { useTranslation } from 'react-i18next';
 import React, { useMemo, useState } from 'react';
 import { Checkbox } from './checkbox.tsx';
@@ -11,10 +10,19 @@ import { noop } from '../utils/noop.ts';
 
 const ALL_VALUES = Object.values(DAY_OF_WEEK).map(val => String(val));
 
-const valueToArray = filterValue => (filterValue || '').split('');
-const arrayToValue = filterArray => filterArray.join('');
+// A field that shows the days of the week as selected or not, and opens a popover with a checkbox for each day; the
+// value is a string of the selected days' numbers (for example "135").
 
-function DaysOfWeekSelect({ value = '', onChange = noop, disabled = false }) {
+const valueToArray = (filterValue: string) => (filterValue || '').split('');
+const arrayToValue = (filterArray: string[]) => filterArray.join('');
+
+type DaysOfWeekSelectProps = {
+  value?: string;
+  onChange?: (value: string) => void;
+  disabled?: boolean;
+};
+
+function DaysOfWeekSelect({ value = '', onChange = noop, disabled = false }: DaysOfWeekSelectProps) {
   const currentDisplayValues = valueToArray(value);
   const { t } = useTranslation('daysOfWeekSelect');
   const [isEditorOpen, setIsEditorOpen] = useState(false);
@@ -31,20 +39,20 @@ function DaysOfWeekSelect({ value = '', onChange = noop, disabled = false }) {
     onChange(arrayToValue(currentEditorValues));
   };
 
-  const handleEditorOpenChange = newOpen => {
+  const handleEditorOpenChange = (newOpen: boolean) => {
     setIsEditorOpen(newOpen);
     if (newOpen) {
       setCurrentEditorValues(currentDisplayValues);
     }
   };
 
-  const handleEditorSelectedValuesChange = newSelectedValues => {
-    setCurrentEditorValues(oldValues => (newSelectedValues.length ? newSelectedValues : oldValues));
+  const handleEditorSelectedValuesChange = (newSelectedValues: (string | number | boolean)[]) => {
+    setCurrentEditorValues(oldValues => (newSelectedValues.length ? newSelectedValues.map(String) : oldValues));
   };
 
-  const renderDayOfWeekDisplayItem = dayOfWeek => {
+  const renderDayOfWeekDisplayItem = (dayOfWeek: string) => {
     const isSelected = currentDisplayValues.includes(dayOfWeek);
-    const iconClasses = classNames(
+    const iconClasses = cn(
       'text-(length:--oma-font-size-sm)',
       disabled && 'text-disabled',
       !disabled && (isSelected ? 'text-success' : 'text-destructive')
@@ -76,7 +84,6 @@ function DaysOfWeekSelect({ value = '', onChange = noop, disabled = false }) {
             disabled={disabled}
             value={currentEditorValues}
             options={daysOfWeekEditorOptions}
-            className="flex flex-wrap"
             onChange={handleEditorSelectedValuesChange}
           />
         </div>
@@ -88,7 +95,7 @@ function DaysOfWeekSelect({ value = '', onChange = noop, disabled = false }) {
   };
 
   return (
-    <div className="DaysOfWeekSelect">
+    <div>
       <Popover
         trigger="click"
         disabled={disabled}
@@ -106,11 +113,5 @@ function DaysOfWeekSelect({ value = '', onChange = noop, disabled = false }) {
     </div>
   );
 }
-
-DaysOfWeekSelect.propTypes = {
-  value: PropTypes.string,
-  disabled: PropTypes.bool,
-  onChange: PropTypes.func
-};
 
 export default DaysOfWeekSelect;

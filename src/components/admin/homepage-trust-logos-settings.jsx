@@ -1,12 +1,12 @@
 import PropTypes from 'prop-types';
 import React, { memo } from 'react';
-import UrlInput from '../url-input.jsx';
+import UrlInput from '../url-input.tsx';
 import { DataTable } from '../data-table.tsx';
 import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import DeleteButton from '../delete-button.jsx';
 import cloneDeep from '../../utils/clone-deep.js';
-import DebouncedInput from '../debounced-input.jsx';
+import DebouncedInput from '../debounced-input.tsx';
 import MoveUpIcon from '../icons/general/move-up-icon.jsx';
 import MoveDownIcon from '../icons/general/move-down-icon.jsx';
 import { IconWorld, IconPlus } from '../icons/icons.tsx';

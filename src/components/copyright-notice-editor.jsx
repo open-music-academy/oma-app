@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import Logger from '../common/logger.js';
 import { useIsMounted } from '../ui/hooks.js';
 import { useTranslation } from 'react-i18next';
-import MarkdownInput from './markdown-input.jsx';
+import MarkdownInput from './markdown-input.tsx';
 import { useService } from './container-context.js';
 import { SOURCE_TYPE } from '../domain/constants.js';
 import { handleApiError } from '../ui/error-helper.js';

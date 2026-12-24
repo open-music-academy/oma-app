@@ -8,7 +8,7 @@ import { IconTableDown } from '../icons/icons.tsx';
 import { usePaging } from '../../ui/paging-hooks.js';
 import { useService } from '../container-context.js';
 import { objectsToCsv } from '../../utils/csv-utils.js';
-import DaysOfWeekSelect from '../days-of-week-select.jsx';
+import DaysOfWeekSelect from '../days-of-week-select.tsx';
 import HttpClient from '../../api-clients/http-client.ts';
 import { DateRangeField } from '../date-range-field.tsx';
 import { DataTable } from '../data-table.tsx';

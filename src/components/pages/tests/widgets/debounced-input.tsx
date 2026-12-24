@@ -3,11 +3,9 @@ import { Input } from '../../../input.tsx';
 import { Radio } from '../../../radio.tsx';
 import { Button } from '../../../ui/button.tsx';
 import { InputNumber } from '../../../input-number.tsx';
-import JsDebouncedInput from '../../../debounced-input.jsx';
+import DebouncedInput from '../../../debounced-input.tsx';
 import { Sample } from '../sample.tsx';
-import { Output, Toolbar, untyped, useEventLog } from './widget-helpers.tsx';
-
-const DebouncedInput = untyped(JsDebouncedInput);
+import { Output, Toolbar, useEventLog } from './widget-helpers.tsx';
 
 const ELEMENT_TYPES = { Input, TextArea: Input.TextArea };
 

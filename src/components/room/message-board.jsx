@@ -1,11 +1,11 @@
 import by from 'thenby';
 import Info from '../info.jsx';
 import PropTypes from 'prop-types';
-import Markdown from '../markdown.jsx';
+import Markdown from '../markdown.tsx';
 import EmptyState from '../empty-state.jsx';
 import DeleteButton from '../delete-button.jsx';
 import { useTranslation } from 'react-i18next';
-import MarkdownInput from '../markdown-input.jsx';
+import MarkdownInput from '../markdown-input.tsx';
 import { IconMail, IconLoader2 } from '../icons/icons.tsx';
 import { Checkbox } from '../checkbox.tsx';
 import { Tooltip } from '../tooltip.tsx';

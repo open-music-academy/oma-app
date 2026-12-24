@@ -1,6 +1,6 @@
 import { CHAPTER_TYPE } from './constants.js';
 import { cssUrl } from '../../utils/css-utils.js';
-import Markdown from '../../components/markdown.jsx';
+import Markdown from '../../components/markdown.tsx';
 import { preloadImage } from '../../utils/image-utils.js';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { useService } from '../../components/container-context.js';
