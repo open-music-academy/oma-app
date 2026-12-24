@@ -29,11 +29,11 @@ function ResourceInfoCell({
   );
 
   const titleElement = url ? (
-    <a className="ResourceInfoCell-title text-[1.25em] font-bold" href={url} onClick={onTitleClick}>
+    <a className="text-[1.25em] font-bold no-underline" href={url} onClick={onTitleClick}>
       {titleContent}
     </a>
   ) : (
-    <span className="ResourceInfoCell-title text-[1.25em] font-bold">{titleContent}</span>
+    <span className="text-[1.25em] font-bold">{titleContent}</span>
   );
 
   return (

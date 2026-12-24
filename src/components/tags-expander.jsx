@@ -8,7 +8,6 @@ function TagsExpander({ tags, initialTagCount = 10, small = false }) {
   const [isExpanded, setIsExpanded] = useState(false);
 
   const showExpander = tags.length > initialTagCount + 1;
-  const tagClassName = small ? 'Tag Tag--small' : 'Tag';
   const componentClassName = small
     ? 'TagsExpander flex flex-wrap justify-start text-(length:--oma-font-size-sm)'
     : 'TagsExpander flex flex-wrap justify-start';
@@ -21,7 +20,7 @@ function TagsExpander({ tags, initialTagCount = 10, small = false }) {
       {tags
         .filter((_tag, index) => isExpanded || !showExpander || index < initialTagCount)
         .map(tag => (
-          <Tag className={tagClassName} key={tag}>
+          <Tag variant="pill" size={small ? 'small' : 'default'} key={tag}>
             {tag}
           </Tag>
         ))}

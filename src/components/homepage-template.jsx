@@ -19,11 +19,12 @@ function HomepageTemplate({ children = null }) {
   return (
     <div className="HomepageTemplate flex w-full min-w-(--oma-min-page-width) flex-col items-center justify-center">
       <main className="w-full">
-        <section className="HomepageTemplate-aboveFold">
+        <section className="grid min-h-[calc(100svh-5px)] w-full grid-rows-[auto_1fr]">
           <div className="col-1 row-1" ref={headerRef}>
             <PageHeader />
           </div>
-          <div className="HomepageTemplate-aboveFoldContentWrapper">
+          {/* The hero's three images on the primary color (two on phones); the negative margin hides a subpixel gap */}
+          <div className="col-1 row-2 -mb-px flex flex-col items-center justify-center bg-primary [background-image:url(./images/homepage-hero-transition.svg),url(./images/homepage-hero-right.svg),url(./images/homepage-hero-left.svg)] [background-position:bottom_left,right_top,left_top] [background-size:100%_auto,auto_100%,auto_100%] bg-no-repeat phone:[background-image:url(./images/homepage-hero-transition.svg),url(./images/homepage-hero-right.svg)] phone:[background-position:bottom_left,right_top] phone:[background-size:100%_auto,auto_100%]">
             <div className="grid w-full max-w-narrow grid-flow-row [align-content:start] gap-content p-page phone:p-[calc(var(--oma-page-padding)/2)]">
               <div className="HomepageTemplate-logo mt-auto mb-5 flex flex-col items-center">
                 <SiteLogo inverted />

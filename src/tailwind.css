@@ -20,24 +20,16 @@
  */
 /* src/components/ (with the styles of libraries that their LESS files imported) */
 @import 'react-diff-view/style/index.css';
-@import './components/document-category-display.css';
-@import './components/homepage-template.css';
 @import 'cropperjs/dist/cropper.css';
 @import './components/markdown.css';
-@import './components/navigation-desktop.css';
-@import './components/page-footer.css';
 @import 'react-pdf/dist/Page/TextLayer.css';
 @import 'react-pdf/dist/Page/AnnotationLayer.css';
-@import './components/resource-info-cell.css';
 @import './components/user-role-info.css';
 /* src/styles/ */
 @import './styles/elements.css';
 @import './styles/history-panel.css';
 @import './styles/lato-font.css';
-@import './styles/shared.css';
 @import './styles/multitrack-media-player.css';
-@import './styles/tabs.css';
-@import './styles/tag.css';
 /* the subfolders of src/components/, in the order of one LESS build (the globs gave no fixed order, I-034) */
 @import './components/dashboard/activities-tab.css';
 @import './components/dashboard/documents-tab.css';

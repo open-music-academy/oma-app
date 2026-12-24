@@ -1,5 +1,0 @@
-/* PageFooter: the rule that is not a Tailwind class (Phase 5b): the link is an a, whose element rule would beat a
-   class */
-.PageFooter-link {
-  text-decoration: none;
-}

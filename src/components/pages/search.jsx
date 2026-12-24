@@ -226,13 +226,7 @@ function Search() {
 
   const renderSelectedTags = () =>
     selectedTags.map(tag => (
-      <Tag
-        key={tag}
-        closable
-        closeIcon={<CloseIcon />}
-        className="Tag Tag--selected"
-        onClose={() => handleDeselectTag(tag)}
-      >
+      <Tag key={tag} closable closeIcon={<CloseIcon />} variant="pill-selected" onClose={() => handleDeselectTag(tag)}>
         {tag}
       </Tag>
     ));

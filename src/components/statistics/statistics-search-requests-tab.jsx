@@ -213,7 +213,7 @@ function StatisticsSearchRequestsTab() {
           {!searchTokens.length && <i>({t('noSearchTokens')})</i>}
           {!!searchTokens.length
             && searchTokens.map(token => (
-              <Tag className="Tag" key={token}>
+              <Tag variant="pill" key={token}>
                 {token}
               </Tag>
             ))}

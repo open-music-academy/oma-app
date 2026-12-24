@@ -1,5 +1,0 @@
-/* NavigationDesktop: the rule that is not a Tailwind class (Phase 5b): the log-in link is an a, whose element rule
-   would beat a class */
-.NavigationDesktop-anonymousUserLink {
-  text-decoration: none;
-}

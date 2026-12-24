@@ -186,7 +186,7 @@ function NavigationDesktop() {
   };
 
   const renderAnonymousUserComponent = () => (
-    <a className="NavigationDesktop-anonymousUserLink" onClick={handleLogInClick}>
+    <a className="no-underline" onClick={handleLogInClick}>
       {t('common:logIn')}
     </a>
   );

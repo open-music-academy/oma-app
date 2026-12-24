@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import React from 'react';
 import PropTypes from 'prop-types';
 import Spinner from '../spinner.jsx';
@@ -12,7 +13,7 @@ import { useDateFormat } from '../locale-context.jsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
 import { documentInputShape } from '../../ui/default-prop-types.js';
 import { confirmDocumentInputDelete } from '../confirmation-dialogs.jsx';
-import { dangerActionButtonClassName } from '../utility-classes.ts';
+import { commentsCountClassName, dangerActionButtonClassName } from '../utility-classes.ts';
 
 function DocumentInputsTab({ loading, documentInputs, onDeleteDocumentInput }) {
   const { formatDate } = useDateFormat();
@@ -60,7 +61,7 @@ function DocumentInputsTab({ loading, documentInputs, onDeleteDocumentInput }) {
                     <Tooltip title={t('common:totalCommentsNumberTooltip')}>
                       <div className="grid grid-flow-col items-center gap-[5px]">
                         <IconMessageDots />
-                        <div className="m-comments-count cursor-help">{commentsCount}</div>
+                        <div className={cn(commentsCountClassName, 'cursor-help')}>{commentsCount}</div>
                       </div>
                     </Tooltip>
                     <Tooltip title={t('common:delete')}>

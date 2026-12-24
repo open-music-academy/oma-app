@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import PropTypes from 'prop-types';
 import prettyBytes from 'pretty-bytes';
 import EmptyState from '../empty-state.jsx';
@@ -19,7 +20,7 @@ import { confirmDocumentInputDelete } from '../confirmation-dialogs.jsx';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import DocumentInputApiClient from '../../api-clients/document-input-api-client.js';
 import { useRoomMediaContext, useSetRoomMediaContext } from '../room-media-context.jsx';
-import { dangerActionButtonClassName } from '../utility-classes.ts';
+import { commentsCountClassName, dangerActionButtonClassName } from '../utility-classes.ts';
 
 const logger = new Logger(import.meta.url);
 
@@ -129,7 +130,7 @@ export default function RoomDocumentInputs({ roomId }) {
           <Tooltip title={t('common:totalCommentsNumberTooltip')}>
             <div className="grid grid-flow-col items-center gap-[5px]">
               <IconMessageDots />
-              <div className="m-comments-count cursor-help">{commentsCount}</div>
+              <div className={cn(commentsCountClassName, 'cursor-help')}>{commentsCount}</div>
             </div>
           </Tooltip>
           <Tooltip title={t('common:delete')}>

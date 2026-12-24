@@ -21,7 +21,7 @@ function Index({ initialState }) {
   const renderTag = tag => {
     return (
       <div key={tag} className="m-[5px]">
-        <Tag className="Tag Tag--clickableInverted" onClick={() => handleTagClick(tag)}>
+        <Tag variant="pill-inverted" onClick={() => handleTagClick(tag)}>
           {tag}
         </Tag>
       </div>

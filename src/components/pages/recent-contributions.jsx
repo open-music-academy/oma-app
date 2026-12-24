@@ -167,7 +167,7 @@ function RecentContributions() {
       icon: <IconFile />,
       label: t('documentsTabTitle'),
       children: (
-        <div className="Tabs-tabPane">
+        <div className="pt-[30px]">
           <DataTable
             getRowId={row => row._id}
             data={documents}
@@ -189,7 +189,7 @@ function RecentContributions() {
       icon: <IconBuildingBank />,
       label: t('mediaLibraryTabTitle'),
       children: (
-        <div className="Tabs-tabPane">
+        <div className="pt-[30px]">
           <DataTable
             getRowId={row => row._id}
             data={mediaLibraryItems}
@@ -213,7 +213,14 @@ function RecentContributions() {
       <div className="RecentContributionsPage">
         <h1 className={pageTitleWithSubtitleClassName}>{t('pageNames:recentContributions')}</h1>
         <div className={pageSubtitleClassName}>{t('pageSubtitle')}</div>
-        <Tabs type="line" size="middle" className="Tabs" items={tabsItems} activeKey={tab} onChange={handleTabChange} />
+        <Tabs
+          type="line"
+          size="middle"
+          className="pt-[50px]"
+          items={tabsItems}
+          activeKey={tab}
+          onChange={handleTabChange}
+        />
       </div>
     </PageTemplate>
   );

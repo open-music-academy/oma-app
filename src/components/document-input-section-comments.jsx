@@ -1,3 +1,4 @@
+import { commentsCountClassName } from './utility-classes.ts';
 import PropTypes from 'prop-types';
 import Markdown from './markdown.tsx';
 import routes from '../utils/routes.js';
@@ -117,7 +118,7 @@ function DocumentInputSectionComments({ documentInputId, sectionKey, initialComm
       <div className="flex justify-between">
         {t('comments')}
         <div className="grid items-center">
-          <div className="m-comments-count">{comments.length}</div>
+          <div className={commentsCountClassName}>{comments.length}</div>
         </div>
       </div>
     );

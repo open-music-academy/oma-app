@@ -226,7 +226,7 @@ function Dashboard({ initialState }) {
               </Fragment>
             )}
           </div>
-          <div className="Tabs-tabPane">{content}</div>
+          <div className="pt-[30px]">{content}</div>
         </div>
       )
     };
@@ -328,7 +328,7 @@ function Dashboard({ initialState }) {
           type="line"
           size="middle"
           items={items}
-          className="Tabs"
+          className="pt-[50px]"
           destroyInactiveTabPane
           onChange={handleTabChange}
           defaultActiveKey={initialState.initialTab}
