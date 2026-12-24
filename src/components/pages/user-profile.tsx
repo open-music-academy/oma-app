@@ -1,16 +1,14 @@
-import PropTypes from 'prop-types';
 import Spinner from '../spinner.jsx';
 import Markdown from '../markdown.tsx';
 import routes from '../../utils/routes.js';
 import { useUser } from '../user-context.jsx';
 import { useTranslation } from 'react-i18next';
-import DocumentCard from '../document-card.jsx';
-import PageTemplate from '../page-template.jsx';
-import FavoriteToggle from '../favorite-toggle.jsx';
+import DocumentCard from '../document-card.tsx';
+import JsPageTemplate from '../page-template.jsx';
+import JsFavoriteToggle from '../favorite-toggle.jsx';
 import { useService } from '../container-context.js';
 import { useDateFormat } from '../locale-context.jsx';
 import UserApiClient from '../../api-clients/user-api-client.js';
-import { publicUserShape } from '../../ui/default-prop-types.js';
 import { emailAddress } from '../form-schemas.ts';
 import { submitForm, useAppForm } from '../form.tsx';
 import { Avatar } from '../avatar.tsx';
@@ -19,6 +17,8 @@ import { Input } from '../input.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import React, { Fragment, useEffect, useState } from 'react';
+import type { ComponentType, ReactNode } from 'react';
+import type { CardDocument } from '../document-card.tsx';
 import DocumentApiClient from '../../api-clients/document-api-client.js';
 import { IconSend, IconSendOff, IconPlus } from '../icons/icons.tsx';
 import { useDebouncedFetchingState, useGetCurrentUrl } from '../../ui/hooks.js';
@@ -27,7 +27,34 @@ import { modalBodyClassName, modalClassName, pageTitleClassName } from '../utili
 
 const DOCUMENTS_BATCH_SIZE = 8;
 
-export default function UserProfile({ initialState }) {
+// JavaScript modules whose inferred prop types are too narrow (their optional props)
+const PageTemplate = JsPageTemplate as unknown as ComponentType<{ contentHeader?: ReactNode; children: ReactNode }>;
+const FavoriteToggle = JsFavoriteToggle as unknown as ComponentType<{
+  type: string;
+  id: string;
+  showAsButton?: boolean;
+}>;
+
+type ProfileUser = {
+  _id: string;
+  displayName: string;
+  organization?: string;
+  profileOverview?: string;
+  avatarUrl?: string;
+  accountClosedOn?: string | null;
+  allowContactRequestEmails?: boolean;
+};
+
+type ProfileDocument = CardDocument & { _id: string };
+
+type UserProfileProps = {
+  initialState: {
+    user: ProfileUser;
+    contactRequestSentOn?: string | null;
+  };
+};
+
+export default function UserProfile({ initialState }: UserProfileProps) {
   const { user } = initialState;
   const { formatDate } = useDateFormat();
   const { t } = useTranslation('userProfile');
@@ -36,7 +63,7 @@ export default function UserProfile({ initialState }) {
 
   const viewingUser = useUser();
   const getCurrentUrl = useGetCurrentUrl();
-  const [documents, setDocuments] = useState([]);
+  const [documents, setDocuments] = useState<ProfileDocument[]>([]);
   const [fetchingDocuments, setFetchingDocuments] = useDebouncedFetchingState(true);
   const [isContactRequestModalOpen, setIsContactRequestModalOpen] = useState(false);
   const [isSendingUserContactRequest, setIsSendingUserContactRequest] = useState(false);
@@ -74,7 +101,7 @@ export default function UserProfile({ initialState }) {
     submitForm(contactRequestForm);
   };
 
-  const handleContactRequestFormFinish = async ({ contactEmailAddress }) => {
+  const handleContactRequestFormFinish = async ({ contactEmailAddress }: { contactEmailAddress?: string }) => {
     setIsSendingUserContactRequest(true);
 
     const response = await userApiClient.postContactRequest({ toUserId: user._id, contactEmailAddress });
@@ -91,13 +118,13 @@ export default function UserProfile({ initialState }) {
 
   const handleContactUserClick = () => {
     if (!viewingUser) {
-      window.location = routes.getLoginUrl({ currentUrl: getCurrentUrl() });
+      window.location.href = routes.getLoginUrl({ currentUrl: getCurrentUrl() });
     } else {
       setIsContactRequestModalOpen(true);
     }
   };
 
-  const renderDocumentCard = (doc, index) => {
+  const renderDocumentCard = (doc: ProfileDocument, index: number) => {
     if (index >= visibleDocumentsCount) {
       return null;
     }
@@ -128,7 +155,7 @@ export default function UserProfile({ initialState }) {
           <div className="absolute left-0 z-(--oma-z-background) h-[180px] w-full [background:url(./images/homepage-hero-right.svg)_right_top_no-repeat,url(./images/homepage-hero-left.svg)_left_top_no-repeat_var(--oma-primary)]" />
         }
       >
-        <div className="UserProfilePage mt-[75px]">
+        <div className="mt-[75px]">
           <div className="grid grid-flow-row justify-items-center">
             <div className="rounded-[50%] bg-white p-2.5">
               <Avatar
@@ -176,7 +203,7 @@ export default function UserProfile({ initialState }) {
               <div className="mx-0 mt-[30px] mb-[15px] font-bold text-(length:--oma-heading-4-size) text-foreground first-of-type:mt-0">
                 {t('documentsHeadline')}
               </div>
-              <div className="UserProfilePage-sectionCards flex flex-row flex-wrap items-start px-0 py-content phone:flex-col phone:items-center">
+              <div className="mt-[-25px] ml-[-25px] flex flex-row flex-wrap items-start px-0 py-content *:mt-[25px] *:ml-[25px] phone:*:mt-[15px] phone:*:ml-[15px] phone:mt-[-15px] phone:ml-[-15px] phone:flex-col phone:items-center">
                 {documents.map(renderDocumentCard)}
               </div>
               {!!nextBatchSize && (
@@ -216,7 +243,13 @@ export default function UserProfile({ initialState }) {
                 >
                   {field => (
                     <field.FormItem label={t('contactEmailAddressLabel')} labelClassName="ps-0" required>
-                      <Input disabled={isSendingUserContactRequest} onPressEnter={handleContactRequestFormFinish} />
+                      <Input
+                        disabled={isSendingUserContactRequest}
+                        // I-028: passes the keyboard event, kept as it was
+                        onPressEnter={event =>
+                          handleContactRequestFormFinish(event as { contactEmailAddress?: string })
+                        }
+                      />
                     </field.FormItem>
                   )}
                 </contactRequestForm.AppField>
@@ -228,10 +261,3 @@ export default function UserProfile({ initialState }) {
     </Fragment>
   );
 }
-
-UserProfile.propTypes = {
-  initialState: PropTypes.shape({
-    user: publicUserShape.isRequired,
-    contactRequestSentOn: PropTypes.string
-  }).isRequired
-};

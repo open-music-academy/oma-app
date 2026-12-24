@@ -1,10 +1,10 @@
 import { cn } from 'cn';
 import PropTypes from 'prop-types';
 import prettyBytes from 'pretty-bytes';
-import EmptyState from '../empty-state.jsx';
+import EmptyState from '../empty-state.tsx';
 import routes from '../../utils/routes.js';
 import Logger from '../../common/logger.js';
-import FilterInput from '../filter-input.jsx';
+import FilterInput from '../filter-input.tsx';
 import { Spin } from '../spin.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';

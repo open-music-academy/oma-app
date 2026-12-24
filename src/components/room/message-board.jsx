@@ -2,7 +2,7 @@ import by from 'thenby';
 import Info from '../info.jsx';
 import PropTypes from 'prop-types';
 import Markdown from '../markdown.tsx';
-import EmptyState from '../empty-state.jsx';
+import EmptyState from '../empty-state.tsx';
 import DeleteButton from '../delete-button.tsx';
 import { useTranslation } from 'react-i18next';
 import MarkdownInput from '../markdown-input.tsx';

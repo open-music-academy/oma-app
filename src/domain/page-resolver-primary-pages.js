@@ -1,4 +1,4 @@
-export { default as roomPage } from '../components/pages/room.jsx';
+export { default as roomPage } from '../components/pages/room.tsx';
 export { default as errorPage } from '../components/pages/error.jsx';
 export { default as indexPage } from '../components/pages/index.jsx';
 export { default as loginPage } from '../components/pages/login.jsx';
@@ -6,8 +6,8 @@ export { default as searchPage } from '../components/pages/search.jsx';
 export { default as registerPage } from '../components/pages/register.jsx';
 export { default as documentPage } from '../components/pages/document.jsx';
 export { default as revisionPage } from '../components/pages/revision.jsx';
-export { default as dashboardPage } from '../components/pages/dashboard.jsx';
-export { default as userProfilePage } from '../components/pages/user-profile.jsx';
+export { default as dashboardPage } from '../components/pages/dashboard.tsx';
+export { default as userProfilePage } from '../components/pages/user-profile.tsx';
 export { default as documentInputPage } from '../components/pages/document-input.jsx';
 export { default as resetPasswordPage } from '../components/pages/reset-password.jsx';
 export { default as documentCategoryPage } from '../components/pages/document-category.jsx';

@@ -1,14 +1,14 @@
 import React from 'react';
+import type { ReactNode } from 'react';
 import { Timeline } from '../timeline.tsx';
-import PropTypes from 'prop-types';
+import type { TimelineItem } from '../timeline.tsx';
 import Spinner from '../spinner.jsx';
 import routes from '../../utils/routes.js';
-import EmptyState from '../empty-state.jsx';
+import EmptyState from '../empty-state.tsx';
 import { useTranslation } from 'react-i18next';
 import { useDateFormat } from '../locale-context.jsx';
 import HistoryIcon from '../icons/general/history-icon.jsx';
 import { USER_ACTIVITY_TYPE } from '../../domain/constants.js';
-import { userActivitiesShape } from '../../ui/default-prop-types.js';
 import ItemEditedIcon from '../icons/user-activities/item-edited-icon.jsx';
 import RoomJoinedIcon from '../icons/user-activities/room-joined-icon.jsx';
 import RoomCreatedIcon from '../icons/user-activities/room-created-icon.jsx';
@@ -17,11 +17,45 @@ import RoomMarkedFavoriteIcon from '../icons/user-activities/room-marked-favorit
 import UserMarkedFavoriteIcon from '../icons/user-activities/user-marked-favorite-icon.jsx';
 import DocumentMarkedFavoriteIcon from '../icons/user-activities/document-marked-favorite-icon.jsx';
 
-function ActivitiesTab({ activities, loading }) {
+type UserActivity = {
+  type: string;
+  timestamp: string;
+  isDeprecated?: boolean;
+  data: { _id: string; title?: string; name?: string; displayName?: string };
+};
+
+type ActivityItemParams = {
+  type: string;
+  icon: ReactNode;
+  timestamp: string;
+  description: string;
+  title: string | undefined;
+  href: string;
+  isDeprecated: boolean | undefined;
+};
+
+type ActivitiesTabProps = {
+  activities: UserActivity[];
+  loading: boolean;
+};
+
+// Route helpers whose inferred parameter types are too narrow (their optional parts)
+const getDocUrl = routes.getDocUrl as unknown as (args: { id: string }) => string;
+const getRoomUrl = routes.getRoomUrl as unknown as (args: { id: string }) => string;
+
+function ActivitiesTab({ activities, loading }: ActivitiesTabProps) {
   const { formatDate } = useDateFormat();
   const { t } = useTranslation('activitiesTab');
 
-  const getActivityItem = ({ type, icon, timestamp, description, title, href, isDeprecated }) => {
+  const getActivityItem = ({
+    type,
+    icon,
+    timestamp,
+    description,
+    title,
+    href,
+    isDeprecated
+  }: ActivityItemParams): TimelineItem => {
     let deprecatedTitle;
     if (isDeprecated) {
       switch (type) {
@@ -66,91 +100,91 @@ function ActivitiesTab({ activities, loading }) {
     };
   };
 
-  const getDocumentCreatedActivityItem = activity => {
+  const getDocumentCreatedActivityItem = (activity: UserActivity) => {
     return getActivityItem({
       icon: <DocumentCreatedIcon />,
       type: activity.type,
       timestamp: activity.timestamp,
       description: t('documentCreatedActivity'),
       title: activity.data.title,
-      href: routes.getDocUrl({ id: activity.data._id }),
+      href: getDocUrl({ id: activity.data._id }),
       isDeprecated: activity.isDeprecated
     });
   };
 
-  const getDocumentUpdatedActivityItem = activity => {
+  const getDocumentUpdatedActivityItem = (activity: UserActivity) => {
     return getActivityItem({
       icon: <ItemEditedIcon />,
       type: activity.type,
       timestamp: activity.timestamp,
       description: t('documentUpdatedActivity'),
       title: activity.data.title,
-      href: routes.getDocUrl({ id: activity.data._id }),
+      href: getDocUrl({ id: activity.data._id }),
       isDeprecated: activity.isDeprecated
     });
   };
 
-  const getDocumentMarkedFavoriteActivityItem = activity => {
+  const getDocumentMarkedFavoriteActivityItem = (activity: UserActivity) => {
     return getActivityItem({
       icon: <DocumentMarkedFavoriteIcon />,
       type: activity.type,
       timestamp: activity.timestamp,
       description: t('documentMarkedFavoriteActivity'),
       title: activity.data.title,
-      href: routes.getDocUrl({ id: activity.data._id }),
+      href: getDocUrl({ id: activity.data._id }),
       isDeprecated: activity.isDeprecated
     });
   };
 
-  const getRoomCreatedActivityItem = activity => {
+  const getRoomCreatedActivityItem = (activity: UserActivity) => {
     return getActivityItem({
       icon: <RoomCreatedIcon />,
       type: activity.type,
       timestamp: activity.timestamp,
       description: t('roomCreatedActivity'),
       title: activity.data.name,
-      href: routes.getRoomUrl({ id: activity.data._id }),
+      href: getRoomUrl({ id: activity.data._id }),
       isDeprecated: activity.isDeprecated
     });
   };
 
-  const getRoomUpdatedActivityItem = activity => {
+  const getRoomUpdatedActivityItem = (activity: UserActivity) => {
     return getActivityItem({
       icon: <ItemEditedIcon />,
       type: activity.type,
       timestamp: activity.timestamp,
       description: t('roomUpdatedActivity'),
       title: activity.data.name,
-      href: routes.getRoomUrl({ id: activity.data._id }),
+      href: getRoomUrl({ id: activity.data._id }),
       isDeprecated: activity.isDeprecated
     });
   };
 
-  const getRoomMarkedFavoriteActivityItem = activity => {
+  const getRoomMarkedFavoriteActivityItem = (activity: UserActivity) => {
     return getActivityItem({
       icon: <RoomMarkedFavoriteIcon />,
       type: activity.type,
       timestamp: activity.timestamp,
       description: t('roomMarkedFavoriteActivity'),
       title: activity.data.name,
-      href: routes.getRoomUrl({ id: activity.data._id }),
+      href: getRoomUrl({ id: activity.data._id }),
       isDeprecated: activity.isDeprecated
     });
   };
 
-  const getRoomJoinedActivityItem = activity => {
+  const getRoomJoinedActivityItem = (activity: UserActivity) => {
     return getActivityItem({
       icon: <RoomJoinedIcon />,
       type: activity.type,
       timestamp: activity.timestamp,
       description: t('roomJoinedActivity'),
       title: activity.data.name,
-      href: routes.getRoomUrl({ id: activity.data._id }),
+      href: getRoomUrl({ id: activity.data._id }),
       isDeprecated: activity.isDeprecated
     });
   };
 
-  const getUserMarkedFavoriteActivityItem = activity => {
+  const getUserMarkedFavoriteActivityItem = (activity: UserActivity) => {
     return getActivityItem({
       icon: <UserMarkedFavoriteIcon />,
       type: activity.type,
@@ -162,7 +196,7 @@ function ActivitiesTab({ activities, loading }) {
     });
   };
 
-  const getActivityItemByType = activity => {
+  const getActivityItemByType = (activity: UserActivity) => {
     switch (activity.type) {
       case USER_ACTIVITY_TYPE.documentCreated:
         return getDocumentCreatedActivityItem(activity);
@@ -185,7 +219,7 @@ function ActivitiesTab({ activities, loading }) {
     }
   };
 
-  const timelineItems = activities.map(getActivityItemByType).filter(activity => activity);
+  const timelineItems = activities.map(getActivityItemByType).filter((item): item is TimelineItem => !!item);
 
   const showEmptyState = !activities.length;
 
@@ -198,17 +232,12 @@ function ActivitiesTab({ activities, loading }) {
       )}
 
       {!loading && !showEmptyState && (
-        <div className="ActivitiesTab-timeline phone:px-content phone:py-0">
-          <Timeline mode="left" items={timelineItems} />
+        <div className="phone:px-content phone:py-0">
+          <Timeline mode="left" labelWidth="narrow" items={timelineItems} />
         </div>
       )}
     </div>
   );
 }
-
-ActivitiesTab.propTypes = {
-  activities: PropTypes.arrayOf(userActivitiesShape).isRequired,
-  loading: PropTypes.bool.isRequired
-};
 
 export default ActivitiesTab;

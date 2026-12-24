@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import { TAB } from './constants.js';
 import routes from '../../utils/routes.js';
 import Logger from '../../common/logger.js';
-import FilterInput from '../filter-input.jsx';
+import FilterInput from '../filter-input.tsx';
 import { useUser } from '../user-context.jsx';
 import TagsExpander from '../tags-expander.jsx';
 import { useTranslation } from 'react-i18next';

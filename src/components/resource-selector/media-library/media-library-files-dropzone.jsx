@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import prettyBytes from 'pretty-bytes';
 import React, { Fragment } from 'react';
 import reactDropzoneNs from 'react-dropzone';
-import EmptyState from '../../empty-state.jsx';
+import EmptyState from '../../empty-state.tsx';
 import { Trans, useTranslation } from 'react-i18next';
 import { useService } from '../../container-context.js';
 import { IconCloudUpload } from '../../icons/icons.tsx';

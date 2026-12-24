@@ -2,7 +2,7 @@ import React from 'react';
 import { Tooltip } from '../../tooltip.tsx';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import EmptyState from '../../empty-state.jsx';
+import EmptyState from '../../empty-state.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconSearch } from '../../icons/icons.tsx';
 import EditIcon from '../../icons/general/edit-icon.jsx';

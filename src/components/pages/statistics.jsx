@@ -8,8 +8,8 @@ import { useRequest } from '../request-context.js';
 import StatisticsTagsTab from '../statistics/statistics-tags-tab.jsx';
 import { IconClick, IconTag, IconUserEdit, IconSearch } from '../icons/icons.tsx';
 import StatisticsSearchRequestsTab from '../statistics/statistics-search-requests-tab.jsx';
-import StatisticsDocumentRequestsTab from '../statistics/statistics-document-requests-tab.jsx';
-import StatisticsUserContributionsTab from '../statistics/statistics-user-contributions-tab.jsx';
+import StatisticsDocumentRequestsTab from '../statistics/statistics-document-requests-tab.tsx';
+import StatisticsUserContributionsTab from '../statistics/statistics-user-contributions-tab.tsx';
 import { pageSubtitleClassName, pageTitleWithSubtitleClassName } from '../utility-classes.ts';
 
 const determineTab = query => Object.values(TAB).find(val => val === query) || Object.keys(TAB)[0];

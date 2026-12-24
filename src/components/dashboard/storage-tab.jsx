@@ -4,7 +4,7 @@ import Spinner from '../spinner.jsx';
 import prettyBytes from 'pretty-bytes';
 import { Select } from '../select.tsx';
 import { Tooltip } from '../tooltip.tsx';
-import EmptyState from '../empty-state.jsx';
+import EmptyState from '../empty-state.tsx';
 import Logger from '../../common/logger.js';
 import UsedStorage from '../used-storage.jsx';
 import { IconTextCaption } from '../icons/icons.tsx';

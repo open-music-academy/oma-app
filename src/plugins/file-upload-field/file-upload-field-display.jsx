@@ -8,7 +8,7 @@ import React, { useMemo, useRef } from 'react';
 import uniqueId from '../../utils/unique-id.js';
 import Markdown from '../../components/markdown.tsx';
 import { IconCloudUpload } from '../../components/icons/icons.tsx';
-import EmptyState from '../../components/empty-state.jsx';
+import EmptyState from '../../components/empty-state.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { getAccessibleUrl } from '../../utils/source-utils.js';
 import { getResourceType } from '../../utils/resource-utils.js';

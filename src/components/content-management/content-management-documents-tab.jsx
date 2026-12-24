@@ -3,7 +3,7 @@ import { TAB } from './constants.js';
 import { DataTable } from '../data-table.tsx';
 import { Button } from '../ui/button.tsx';
 import routes from '../../utils/routes.js';
-import FilterInput from '../filter-input.jsx';
+import FilterInput from '../filter-input.tsx';
 import { useTranslation } from 'react-i18next';
 import TagsExpander from '../tags-expander.jsx';
 import { useRequest } from '../request-context.js';

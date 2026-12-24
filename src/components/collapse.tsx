@@ -13,8 +13,9 @@ import { IconChevronRight } from './icons/icons.tsx';
  * The parts are marked with data-slot (collapse, collapse-item, collapse-header, collapse-expand-icon,
  * collapse-header-text, collapse-extra, collapse-content, collapse-content-box) for the application's styles.
  * The application's own props: `headerAlign="center"` centers the arrow, text and extra part vertically (antd aligns
- * them at the top), `flushHeader` leaves out the header's padding, `headerVariant="light"` draws the header on the light
- * background with rounded top corners (the item panels).
+ * them at the top), `flushHeader` leaves out the header's padding, `flushContent` the content's padding at the sides
+ * (the history panels), `headerVariant="light"` draws the header on the light background with rounded top corners
+ * (the item panels).
  */
 
 type CollapseKey = string | number;
@@ -47,6 +48,7 @@ type CollapseProps = {
   expandIcon?: (props: ExpandIconProps) => ReactNode;
   headerAlign?: 'start' | 'center';
   flushHeader?: boolean;
+  flushContent?: boolean;
   headerVariant?: 'default' | 'light';
   className?: string;
   style?: CSSProperties;
@@ -182,6 +184,7 @@ function Collapse({
   expandIcon,
   headerAlign = 'start',
   flushHeader = false,
+  flushContent = false,
   headerVariant = 'default',
   className,
   style
@@ -309,7 +312,7 @@ function Collapse({
               isActive={isActive}
               forceRender={item.forceRender ?? false}
               className={cn(ghost && 'border-0 bg-transparent', !ghost && isLast && 'rounded-b-[10px]')}
-              boxClassName={cn(isSmall && 'p-3', ghost && 'py-3')}
+              boxClassName={cn(isSmall && 'p-3', ghost && 'py-3', flushContent && 'px-0')}
             >
               {item.children}
             </PanelContent>

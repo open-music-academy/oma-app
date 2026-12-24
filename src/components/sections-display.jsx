@@ -1,7 +1,7 @@
 import { Button } from './ui/button.tsx';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import EmptyState from './empty-state.jsx';
+import EmptyState from './empty-state.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconPlus } from './icons/icons.tsx';
 import SectionDisplay from './section-display.jsx';

@@ -1,8 +1,7 @@
-import PropTypes from 'prop-types';
 import routes from '../../utils/routes.js';
 import { useUser } from '../user-context.jsx';
 import { useTranslation } from 'react-i18next';
-import PageTemplate from '../page-template.jsx';
+import JsPageTemplate from '../page-template.jsx';
 import UserRoleInfo from '../user-role-info.tsx';
 import urlUtils from '../../utils/url-utils.js';
 import RoomsTab from '../dashboard/rooms-tab.jsx';
@@ -12,20 +11,21 @@ import { Badge } from '../badge.tsx';
 import { Tabs } from '../tabs.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import RoomIcon from '../icons/general/room-icon.jsx';
-import StorageTab from '../dashboard/storage-tab.jsx';
+import JsStorageTab from '../dashboard/storage-tab.jsx';
 import IconFile from '../icons/general/file-icon.jsx';
 import { useSettings } from '../settings-context.js';
 import SettingsTab from '../dashboard/settings-tab.jsx';
 import HelpIcon from '../icons/main-menu/help-icon.jsx';
 import FavoritesTab from '../dashboard/favorites-tab.jsx';
-import DocumentsTab from '../dashboard/documents-tab.jsx';
-import ActivitiesTab from '../dashboard/activities-tab.jsx';
+import DocumentsTab from '../dashboard/documents-tab.tsx';
+import ActivitiesTab from '../dashboard/activities-tab.tsx';
 import HistoryIcon from '../icons/general/history-icon.jsx';
 import PrivateIcon from '../icons/general/private-icon.jsx';
 import { IconHeart, IconTextCaption, IconBell } from '../icons/icons.tsx';
 import { useDebouncedFetchingState } from '../../ui/hooks.js';
 import IconSettings from '../icons/main-menu/settings-icon.jsx';
 import React, { Fragment, useCallback, useState } from 'react';
+import type { ComponentProps, ComponentType, ReactNode } from 'react';
 import UserApiClient from '../../api-clients/user-api-client.js';
 import RoomApiClient from '../../api-clients/room-api-client.js';
 import NotificationsTab from '../dashboard/notifications-tab.jsx';
@@ -36,20 +36,42 @@ import NotificationsApiClient from '../../api-clients/notifications-api-client.j
 import DocumentInputApiClient from '../../api-clients/document-input-api-client.js';
 import { useNotificationsCount, useSetNotificationsCount } from '../notification-context.jsx';
 import { AVATAR_SIZE_BIG, DASHBOARD_TAB_KEY, ROOM_USER_ROLE } from '../../domain/constants.js';
-import {
-  allRoomMediaOverviewShape,
-  contributedDocumentMetadataShape,
-  documentInputShape,
-  favoriteItemWithDataShape,
-  notificationGroupShape,
-  roomInvitationShape,
-  roomShape,
-  userActivitiesShape
-} from '../../ui/default-prop-types.js';
 import { pageSubtitleClassName, pageTitleClassName } from '../utility-classes.ts';
 
-function Dashboard({ initialState }) {
-  const user = useUser();
+// JavaScript modules whose inferred types are too narrow (their optional props and arguments)
+const PageTemplate = JsPageTemplate as unknown as ComponentType<{ contentHeader?: ReactNode; children: ReactNode }>;
+const StorageTab = JsStorageTab as unknown as ComponentType<{
+  loading: boolean;
+  allRoomMediaOverview: unknown;
+  onAllRoomMediaOverviewChange: (newStorage: unknown) => void;
+}>;
+const getDocUrl = routes.getDocUrl as unknown as (args: { id: string }) => string;
+
+type NotificationGroup = { notificationIds: string[] };
+
+type DashboardProps = {
+  initialState: {
+    initialTab: string;
+    rooms: unknown[];
+    favorites: unknown[];
+    documents: ComponentProps<typeof DocumentsTab>['documents'];
+    activities: ComponentProps<typeof ActivitiesTab>['activities'];
+    documentInputs: unknown[];
+    roomInvitations: unknown[];
+    notificationGroups: NotificationGroup[];
+    allRoomMediaOverview: unknown;
+  };
+};
+
+type TabItemParams = {
+  tabKey: string;
+  icon: ReactNode;
+  customLabel?: ReactNode;
+  content: ReactNode;
+};
+
+function Dashboard({ initialState }: DashboardProps) {
+  const user = useUser() as { _id: string; email: string; displayName: string; role: string };
   const settings = useSettings();
   const { uiLanguage } = useLocale();
   const { t } = useTranslation('dashboard');
@@ -154,7 +176,7 @@ function Dashboard({ initialState }) {
     }
   }, [user._id, setFetchingDocumentInputs, documentInputApiClient]);
 
-  const handleTabChange = async tab => {
+  const handleTabChange = async (tab: string) => {
     switch (tab) {
       case DASHBOARD_TAB_KEY.activities:
         await fetchActivities();
@@ -186,7 +208,7 @@ function Dashboard({ initialState }) {
     history.replaceState(null, '', routes.getDashboardUrl({ tab }));
   };
 
-  const handleRemoveNotificationGroup = async notificationGroup => {
+  const handleRemoveNotificationGroup = async (notificationGroup: NotificationGroup) => {
     const response = await notificationsApiClient.removeNotifications(notificationGroup.notificationIds);
     setNotificationGroups(response.notificationGroups);
     setNotificationsCount(response.notificationGroups.length);
@@ -199,18 +221,18 @@ function Dashboard({ initialState }) {
     setNotificationsCount(response.notificationGroups.length);
   };
 
-  const handleAllRoomMediaOverviewChange = newStorage => {
+  const handleAllRoomMediaOverviewChange = (newStorage: unknown) => {
     setAllRoomMediaOverview(newStorage);
   };
 
-  const handleDeleteDocumentInput = async documentInput => {
+  const handleDeleteDocumentInput = async (documentInput: { _id: string }) => {
     await documentInputApiClient.hardDeleteDocumentInput(documentInput._id);
     fetchDocumentInputs();
   };
 
-  const createTabItem = ({ tabKey, icon, customLabel, content }) => {
+  const createTabItem = ({ tabKey, icon, customLabel, content }: TabItemParams) => {
     const helpDocumentId = settings.dashboardHelpLinks?.[tabKey]?.[uiLanguage]?.documentId;
-    const helpUrl = helpDocumentId ? routes.getDocUrl({ id: helpDocumentId }) : null;
+    const helpUrl = helpDocumentId ? getDocUrl({ id: helpDocumentId }) : null;
 
     return {
       key: tabKey,
@@ -302,8 +324,12 @@ function Dashboard({ initialState }) {
   ];
 
   return (
-    <PageTemplate contentHeader={<div className="DashboardPage-contentHeader" />}>
-      <div className="DashboardPage mt-[75px]">
+    <PageTemplate
+      contentHeader={
+        <div className="absolute left-0 z-(--oma-z-background) h-[140px] w-full bg-primary [background-image:url(./images/homepage-hero-right.svg),url(./images/homepage-hero-left.svg)] [background-position:right_top,left_top] bg-no-repeat" />
+      }
+    >
+      <div className="mt-[75px]">
         <section className="grid grid-flow-col [align-items:start] [justify-content:start] gap-5 phone:grid-flow-row phone:items-center phone:justify-center phone:justify-items-center phone:gap-2.5">
           <div className="rounded-[50%] bg-white p-2.5">
             <Avatar
@@ -337,19 +363,5 @@ function Dashboard({ initialState }) {
     </PageTemplate>
   );
 }
-
-Dashboard.propTypes = {
-  initialState: PropTypes.shape({
-    initialTab: PropTypes.oneOf(Object.values(DASHBOARD_TAB_KEY)).isRequired,
-    rooms: PropTypes.arrayOf(roomShape),
-    favorites: PropTypes.arrayOf(favoriteItemWithDataShape),
-    documents: PropTypes.arrayOf(contributedDocumentMetadataShape),
-    activities: PropTypes.arrayOf(userActivitiesShape),
-    documentInputs: PropTypes.arrayOf(documentInputShape),
-    roomInvitations: PropTypes.arrayOf(roomInvitationShape),
-    notificationGroups: PropTypes.arrayOf(notificationGroupShape),
-    allRoomMediaOverview: allRoomMediaOverviewShape
-  }).isRequired
-};
 
 export default Dashboard;

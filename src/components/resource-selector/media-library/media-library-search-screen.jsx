@@ -4,7 +4,7 @@ import { Spin } from '../../spin.tsx';
 import { Button } from '../../ui/button.tsx';
 import prettyBytes from 'pretty-bytes';
 import reactDropzoneNs from 'react-dropzone';
-import EmptyState from '../../empty-state.jsx';
+import EmptyState from '../../empty-state.tsx';
 import { useUser } from '../../user-context.jsx';
 import { usePermission } from '../../../ui/hooks.js';
 import UploadButton from '../shared/upload-button.jsx';

@@ -75,7 +75,7 @@ test.describe('Site: homepage', () => {
     await expect(page.locator('.HomepageTemplate-logo')).toContainText('Open Music Academy');
     await expect(page.getByText('Open educational music resources for everyone!')).toBeVisible();
 
-    const cards = page.locator('.HomepageDocumentCards');
+    const cards = page.getByRole('region', { name: 'Recommended documents' });
     for (const key of HOMEPAGE_DOCUMENT_KEYS) {
       await expect(cards.getByText(documents[key].title)).toBeVisible();
     }

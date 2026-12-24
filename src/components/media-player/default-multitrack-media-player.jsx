@@ -5,7 +5,7 @@ import { useIsIOS } from '../../ui/hooks.js';
 import { useTranslation } from 'react-i18next';
 import cloneDeep from '../../utils/clone-deep.js';
 import TrackMixerDisplay from './track-mixer-display.jsx';
-import EmptyState, { EMPTY_STATE_STATUS } from '../empty-state.jsx';
+import EmptyState, { EMPTY_STATE_STATUS } from '../empty-state.tsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import MediaPlayerControls, { MEDIA_PLAYER_CONTROLS_STATE } from './media-player-controls.jsx';
 import { DEFAULT_MEDIA_PLAYBACK_RATE, MEDIA_ASPECT_RATIO, MEDIA_SCREEN_MODE } from '../../domain/constants.js';

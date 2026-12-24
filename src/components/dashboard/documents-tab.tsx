@@ -1,29 +1,45 @@
-import PropTypes from 'prop-types';
 import Spinner from '../spinner.jsx';
 import Markdown from '../markdown.tsx';
-import EmptyState from '../empty-state.jsx';
+import EmptyState from '../empty-state.tsx';
 import { Pagination } from '../pagination.tsx';
 import { Checkbox } from '../checkbox.tsx';
-import FilterInput from '../filter-input.jsx';
+import FilterInput from '../filter-input.tsx';
 import { useUser } from '../user-context.jsx';
-import DocumentCard from '../document-card.jsx';
+import DocumentCard from '../document-card.tsx';
+import type { CardDocument } from '../document-card.tsx';
+import type { CheckboxChangeEvent } from '../checkbox.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
+import type { ChangeEvent } from 'react';
 import FileIcon from '../icons/general/file-icon.jsx';
 import FilterIcon from '../icons/general/filter-icon.jsx';
-import { contributedDocumentMetadataShape } from '../../ui/default-prop-types.js';
 
 const PAGE_SIZE = 8;
 const DEFAULT_PAGE_NUMBER = 1;
 
-function DocumentsTab({ documents, loading }) {
-  const user = useUser();
+type UserRef = { _id: string; displayName: string };
+
+type ContributedDocument = CardDocument & {
+  _id: string;
+  title: string;
+  shortDescription: string;
+  createdBy: UserRef;
+  updatedBy: UserRef;
+};
+
+type DocumentsTabProps = {
+  documents: ContributedDocument[];
+  loading: boolean;
+};
+
+function DocumentsTab({ documents, loading }: DocumentsTabProps) {
+  const user = useUser() as UserRef;
   const { t } = useTranslation('documentsTab');
 
-  const [filterText, setFilterText] = useState(null);
-  const [pageDocuments, setPageDocuments] = useState([]);
+  const [filterText, setFilterText] = useState('');
+  const [pageDocuments, setPageDocuments] = useState<ContributedDocument[]>([]);
   const [ownDocumentsOnly, setOwnDocumentsOnly] = useState(false);
-  const [displayedDocuments, setDisplayedDocuments] = useState([]);
+  const [displayedDocuments, setDisplayedDocuments] = useState<ContributedDocument[]>([]);
   const [currentPage, setCurrentPage] = useState(DEFAULT_PAGE_NUMBER);
 
   useEffect(() => {
@@ -31,7 +47,7 @@ function DocumentsTab({ documents, loading }) {
   }, [documents, filterText, ownDocumentsOnly]);
 
   useEffect(() => {
-    const lowerCasedFilter = (filterText || '').toLowerCase();
+    const lowerCasedFilter = filterText.toLowerCase();
     let filteredDocuments = filterText
       ? documents.filter(doc => {
           return (
@@ -54,17 +70,17 @@ function DocumentsTab({ documents, loading }) {
     setPageDocuments(filteredDocuments.slice(indexOfFirstPageDocument, indexOfLastPageDocument));
   }, [user, documents, filterText, ownDocumentsOnly, currentPage]);
 
-  const handleFilterChange = event => {
+  const handleFilterChange = (event: ChangeEvent<HTMLInputElement>) => {
     const { value } = event.target;
     setFilterText(value);
   };
 
-  const handleOwnDocumentsOnlyChange = event => {
+  const handleOwnDocumentsOnlyChange = (event: CheckboxChangeEvent) => {
     const { checked } = event.target;
     setOwnDocumentsOnly(checked);
   };
 
-  const handlePageChange = page => {
+  const handlePageChange = (page: number) => {
     setCurrentPage(page);
   };
 
@@ -72,7 +88,7 @@ function DocumentsTab({ documents, loading }) {
   const showNoMatchingDataEmptyState = !!filterText && !displayedDocuments.length;
 
   return (
-    <div className="DocumentsTab">
+    <div>
       <section>
         {!!loading && <Spinner />}
 
@@ -86,7 +102,7 @@ function DocumentsTab({ documents, loading }) {
 
         {!loading && !showNoDataEmptyState && (
           <div className="grid grid-flow-row gap-page">
-            <div className="DocumentsTab-filters flex flex-wrap items-baseline mt-[calc(-1*var(--oma-content-padding))] ml-[calc(-1*var(--oma-content-padding))]">
+            <div className="mt-[calc(-1*var(--oma-content-padding))] ml-[calc(-1*var(--oma-content-padding))] flex flex-wrap items-baseline *:mt-(--oma-content-padding) *:ml-(--oma-content-padding)">
               <FilterInput value={filterText} className="max-w-[300px]" onChange={handleFilterChange} />
               <Checkbox checked={ownDocumentsOnly} onChange={handleOwnDocumentsOnlyChange}>
                 {t('ownDocumentOnly')}
@@ -98,7 +114,7 @@ function DocumentsTab({ documents, loading }) {
                   {t('documentsCount', { count: displayedDocuments.length })}
                 </span>
               )}
-              <div className="DocumentsTab-documents flex flex-row flex-wrap items-start mt-[-25px] ml-[-25px] phone:flex-col phone:items-center phone:mt-[-15px] phone:ml-[-15px]">
+              <div className="mt-[-25px] ml-[-25px] flex flex-row flex-wrap items-start *:mt-[25px] *:ml-[25px] phone:*:mt-[15px] phone:*:ml-[15px] phone:mt-[-15px] phone:ml-[-15px] phone:flex-col phone:items-center">
                 {pageDocuments.map(doc => (
                   <DocumentCard key={doc._id} doc={doc} />
                 ))}
@@ -127,10 +143,5 @@ function DocumentsTab({ documents, loading }) {
     </div>
   );
 }
-
-DocumentsTab.propTypes = {
-  documents: PropTypes.arrayOf(contributedDocumentMetadataShape).isRequired,
-  loading: PropTypes.bool.isRequired
-};
 
 export default DocumentsTab;

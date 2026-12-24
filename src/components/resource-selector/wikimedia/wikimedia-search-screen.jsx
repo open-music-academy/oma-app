@@ -2,7 +2,7 @@ import { Button } from '../../ui/button.tsx';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React, { useState } from 'react';
-import EmptyState from '../../empty-state.jsx';
+import EmptyState from '../../empty-state.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconSearch } from '../../icons/icons.tsx';
 import WikimediaFilesViewer from './wikimedia-files-viewer.jsx';

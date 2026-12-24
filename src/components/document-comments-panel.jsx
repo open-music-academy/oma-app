@@ -5,7 +5,7 @@ import { Collapse } from './collapse.tsx';
 import { Button } from './ui/button.tsx';
 import routes from '../utils/routes.js';
 import Restricted from './restricted.js';
-import EmptyState from './empty-state.jsx';
+import EmptyState from './empty-state.tsx';
 import { useUser } from './user-context.jsx';
 import DeleteButton from './delete-button.tsx';
 import { useTranslation } from 'react-i18next';

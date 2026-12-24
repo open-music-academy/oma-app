@@ -1,18 +1,17 @@
-import PropTypes from 'prop-types';
 import Markdown from '../markdown.tsx';
 import { Tabs } from '../tabs.tsx';
 import { Breadcrumb } from '../breadcrumb.tsx';
-import EmptyState from '../empty-state.jsx';
+import EmptyState from '../empty-state.tsx';
 import routes from '../../utils/routes.js';
 import Logger from '../../common/logger.js';
 import { useUser } from '../user-context.jsx';
 import RoomMedia from '../room/room-media.jsx';
 import { IconTextCaption, IconUsersGroup, IconUser } from '../icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
-import PageTemplate from '../page-template.jsx';
-import RoomMembers from '../room/room-members.jsx';
+import JsPageTemplate from '../page-template.jsx';
+import RoomMembers from '../room/room-members.tsx';
 import { useRequest } from '../request-context.js';
-import FavoriteToggle from '../favorite-toggle.jsx';
+import JsFavoriteToggle from '../favorite-toggle.jsx';
 import MessageBoard from '../room/message-board.jsx';
 import RoomSettings from '../room/room-settings.jsx';
 import RoomIcon from '../icons/general/room-icon.jsx';
@@ -22,20 +21,15 @@ import { handleApiError } from '../../ui/error-helper.js';
 import { FAVORITE_TYPE } from '../../domain/constants.js';
 import PrivateIcon from '../icons/general/private-icon.jsx';
 import React, { Fragment, useMemo, useState } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import { confirmLeaveRoom } from '../confirmation-dialogs.jsx';
 import IconSettings from '../icons/main-menu/settings-icon.jsx';
 import RoomApiClient from '../../api-clients/room-api-client.js';
 import RoomDocumentInputs from '../room/room-document-inputs.jsx';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
-import { RoomMediaContextProvider } from '../room-media-context.jsx';
+import { RoomMediaContextProvider as JsRoomMediaContextProvider } from '../room-media-context.jsx';
 import RoomExitedIcon from '../icons/user-activities/room-exited-icon.jsx';
 import { isRoomInvitedCollaborator, isRoomOwner } from '../../utils/room-utils.js';
-import {
-  roomShape,
-  roomInvitationShape,
-  roomMediaContextShape,
-  roomDocumentMetadataShape
-} from '../../ui/default-prop-types.js';
 
 const logger = new Logger(import.meta.url);
 
@@ -53,15 +47,52 @@ const TAB_KEYS = {
   settings: 'settings'
 };
 
-export default function Room({ initialState }) {
-  const user = useUser();
+// JavaScript modules whose inferred prop types are too narrow (their optional props)
+const PageTemplate = JsPageTemplate as unknown as ComponentType<{ children: ReactNode }>;
+const FavoriteToggle = JsFavoriteToggle as unknown as ComponentType<{
+  type: string;
+  id: string;
+  showAsButton?: boolean;
+}>;
+
+const RoomMediaContextProvider = JsRoomMediaContextProvider as unknown as ComponentType<{
+  context: unknown;
+  children: ReactNode;
+}>;
+
+type RoomMember = { userId: string; displayName: string };
+
+type RoomData = {
+  _id: string;
+  slug: string;
+  name: string;
+  overview?: string;
+  ownedBy: string;
+  owner: { displayName: string };
+  isCollaborative: boolean;
+  members: RoomMember[];
+  documents: string[];
+  messages: unknown[];
+};
+
+type RoomProps = {
+  initialState: {
+    room: RoomData;
+    invitations: { _id: string; email: string; sentOn: string }[];
+    documents: unknown[];
+    roomMediaContext?: unknown;
+  };
+};
+
+export default function Room({ initialState }: RoomProps) {
+  const user = useUser() as { _id: string } | null;
   const request = useRequest();
   const { t } = useTranslation('room');
   const roomApiClient = useSessionAwareApiClient(RoomApiClient);
 
   const initialTab = request.query.tab || TAB_KEYS.view;
 
-  const [room, setRoom] = useState(initialState.room);
+  const [room, setRoom] = useState<RoomData>(initialState.room);
   const [membersCount, setMembersCount] = useState(initialState.room.members.length);
   const [invitationsCount, setInvitationsCount] = useState(initialState.invitations.length);
 
@@ -75,14 +106,14 @@ export default function Room({ initialState }) {
     return VIEW_MODE.nonCollaboratingMember;
   }, [room, user]);
 
-  const handleTabChange = tab => {
+  const handleTabChange = (tab: string) => {
     history.replaceState(null, '', routes.getRoomUrl({ id: room._id, slug: room.slug, tab }));
   };
 
   const handleLeaveRoom = async () => {
     try {
-      await roomApiClient.deleteRoomMember({ roomId: room._id, memberUserId: user._id });
-      window.location = routes.getDashboardUrl({ tab: 'rooms' });
+      await roomApiClient.deleteRoomMember({ roomId: room._id, memberUserId: user?._id });
+      window.location.href = routes.getDashboardUrl({ tab: 'rooms' });
     } catch (error) {
       handleApiError({ error, t, logger });
     }
@@ -92,7 +123,7 @@ export default function Room({ initialState }) {
     confirmLeaveRoom(t, room.name, handleLeaveRoom);
   };
 
-  const handleRoomSettingsChange = updatedRoom => {
+  const handleRoomSettingsChange = (updatedRoom: RoomData) => {
     if (room.slug !== updatedRoom.slug) {
       history.replaceState(null, '', routes.getRoomUrl({ id: room._id, slug: room.slug, tab: TAB_KEYS.settings }));
     }
@@ -100,7 +131,7 @@ export default function Room({ initialState }) {
     setRoom(updatedRoom);
   };
 
-  const handleRoomMembersChange = membersInfo => {
+  const handleRoomMembersChange = (membersInfo: { membersCount: number; invitationsCount: number }) => {
     setMembersCount(membersInfo.membersCount);
     setInvitationsCount(membersInfo.invitationsCount);
   };
@@ -111,7 +142,7 @@ export default function Room({ initialState }) {
     return (
       <div>
         {t('common:by')}{' '}
-        <a className="RoomPage-subtitleLink" href={ownerProfileUrl}>
+        <a className="text-inherit underline hovered:no-underline active:no-underline" href={ownerProfileUrl}>
           {room.owner.displayName}
         </a>
       </div>
@@ -239,9 +270,9 @@ export default function Room({ initialState }) {
   return (
     <RoomMediaContextProvider context={initialState.roomMediaContext}>
       <PageTemplate>
-        <div className="RoomPage">
+        <div>
           <Breadcrumb
-            className="Breadcrumbs pb-[calc(3*var(--oma-content-padding))] text-(length:--oma-font-size-sm) leading-[1.5714]"
+            className="pb-[calc(3*var(--oma-content-padding))] text-(length:--oma-font-size-sm) leading-[1.5714]"
             items={[
               {
                 title: t('common:roomsBreadcrumbPart'),
@@ -276,12 +307,3 @@ export default function Room({ initialState }) {
     </RoomMediaContextProvider>
   );
 }
-
-Room.propTypes = {
-  initialState: PropTypes.shape({
-    room: roomShape.isRequired,
-    invitations: PropTypes.arrayOf(roomInvitationShape).isRequired,
-    documents: PropTypes.arrayOf(roomDocumentMetadataShape).isRequired,
-    roomMediaContext: roomMediaContextShape
-  }).isRequired
-};

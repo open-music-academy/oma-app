@@ -1,18 +1,61 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import classNames from 'classnames';
+import { cn } from 'cn';
+import type { ComponentType, ReactNode } from 'react';
 import { Card } from './card.tsx';
 import { Tooltip } from './tooltip.tsx';
 import routes from '../utils/routes.js';
 import { useTranslation } from 'react-i18next';
-import FavoriteToggle from './favorite-toggle.jsx';
+import JsFavoriteToggle from './favorite-toggle.jsx';
 import { useDateFormat } from './locale-context.jsx';
 import { FAVORITE_TYPE } from '../domain/constants.js';
 import { IconInfoCircle, IconUser } from './icons/icons.tsx';
-import { contributedDocumentMetadataShape, favoriteDocumentShape } from '../ui/default-prop-types.js';
 import { noop } from '../utils/noop.ts';
 
-function DocumentCard({ doc = null, favoriteDocument = null, onToggleFavorite = noop }) {
+// A document as a tile: its title and short description, with buttons to favorite it and tooltips naming its
+// contributors and dates. Two tiles fit a row of the wide content width, or three (`perRow`, the homepage).
+
+type UserInfo = { displayName: string };
+
+export type CardDocument = {
+  _id?: string;
+  title?: string;
+  shortDescription?: string;
+  contributors?: UserInfo[];
+  createdOn: string;
+  updatedOn: string;
+  createdBy: UserInfo;
+  updatedBy: UserInfo;
+};
+
+type FavoriteDocument = {
+  id: string;
+  type: string;
+  setOn: string;
+  favoritedByCount?: number;
+  data?: CardDocument | null;
+};
+
+// JavaScript modules whose inferred types are too narrow (their optional arguments and callbacks)
+const FavoriteToggle = JsFavoriteToggle as unknown as ComponentType<{
+  id: string | undefined;
+  type: string;
+  onToggle: (isFavorite: boolean) => void;
+}>;
+const getDocUrl = routes.getDocUrl as unknown as (args: { id: string | undefined }) => string;
+
+const WIDTH_CLASSES = {
+  2: 'w-[calc((var(--oma-content-width-wide)-25px-2*var(--oma-page-padding))/2)]',
+  3: 'w-[calc((var(--oma-content-width-wide)-2*25px-2*var(--oma-page-padding))/3)]'
+};
+
+type DocumentCardProps = {
+  doc?: CardDocument | null;
+  favoriteDocument?: FavoriteDocument | null;
+  perRow?: 2 | 3;
+  onToggleFavorite?: (documentId: string | undefined, isFavorite: boolean) => void;
+};
+
+function DocumentCard({ doc = null, favoriteDocument = null, perRow = 2, onToggleFavorite = noop }: DocumentCardProps) {
   const { formatDate } = useDateFormat();
   const { t } = useTranslation('documentCard');
 
@@ -21,14 +64,14 @@ function DocumentCard({ doc = null, favoriteDocument = null, onToggleFavorite = 
 
   const handleCardClick = () => {
     if (userAccessibleDocument) {
-      window.location = routes.getDocUrl({ id: documentId });
+      window.location.href = getDocUrl({ id: documentId });
     }
   };
 
   const renderTitle = () => {
     const title = userAccessibleDocument?.title || t('common:documentNotAvailable');
 
-    const classes = classNames(
+    const classes = cn(
       'truncate text-left font-bold text-(length:--oma-font-size)',
       userAccessibleDocument ? 'cursor-pointer' : 'pointer-events-none cursor-default text-foreground-secondary italic'
     );
@@ -40,7 +83,7 @@ function DocumentCard({ doc = null, favoriteDocument = null, onToggleFavorite = 
     );
   };
 
-  const renderUserAction = tooltip => {
+  const renderUserAction = (tooltip: ReactNode) => {
     return (
       <Tooltip title={tooltip}>
         <div className="cursor-help">
@@ -50,7 +93,7 @@ function DocumentCard({ doc = null, favoriteDocument = null, onToggleFavorite = 
     );
   };
 
-  const renderInfoAction = tooltip => {
+  const renderInfoAction = (tooltip: ReactNode) => {
     return (
       <Tooltip title={tooltip}>
         <div className="cursor-help">
@@ -60,14 +103,14 @@ function DocumentCard({ doc = null, favoriteDocument = null, onToggleFavorite = 
     );
   };
 
-  const actions = [];
+  const actions: ReactNode[] = [];
 
   actions.push(
     <div key="favorite">
       <FavoriteToggle
         id={documentId}
         type={FAVORITE_TYPE.document}
-        onToggle={isFavorite => onToggleFavorite(documentId, isFavorite)}
+        onToggle={(isFavorite: boolean) => onToggleFavorite(documentId, isFavorite)}
       />
     </div>
   );
@@ -103,14 +146,14 @@ function DocumentCard({ doc = null, favoriteDocument = null, onToggleFavorite = 
     );
   }
 
-  const contentClasses = classNames(
+  const contentClasses = cn(
     'line-clamp-3 h-[70px]',
     userAccessibleDocument ? 'cursor-pointer' : 'pointer-events-none cursor-default text-foreground-secondary italic'
   );
 
   return (
     <Card
-      className="DocumentCard w-[calc((var(--oma-content-width-wide)-25px-2*var(--oma-page-padding))/2)] phone:max-w-[calc(100vw-2*var(--oma-page-padding))]"
+      className={cn(WIDTH_CLASSES[perRow], 'phone:max-w-[calc(100vw-2*var(--oma-page-padding))]')}
       variant="tile"
       actions={actions}
       title={renderTitle()}
@@ -123,17 +166,5 @@ function DocumentCard({ doc = null, favoriteDocument = null, onToggleFavorite = 
     </Card>
   );
 }
-
-DocumentCard.propTypes = {
-  doc: contributedDocumentMetadataShape,
-  favoriteDocument: PropTypes.shape({
-    id: PropTypes.string.isRequired,
-    type: PropTypes.string.isRequired,
-    setOn: PropTypes.string.isRequired,
-    favoritedByCount: PropTypes.number,
-    data: favoriteDocumentShape
-  }),
-  onToggleFavorite: PropTypes.func
-};
 
 export default DocumentCard;

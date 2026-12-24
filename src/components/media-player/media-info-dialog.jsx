@@ -7,7 +7,7 @@ import { useService } from '../container-context.js';
 import ClientConfig from '../../bootstrap/client-config.js';
 import LicenseManager from '../../resources/license-manager.js';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
-import EmptyState, { EMPTY_STATE_STATUS } from '../empty-state.jsx';
+import EmptyState, { EMPTY_STATE_STATUS } from '../empty-state.tsx';
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import ResourceUrl from '../resource-selector/shared/resource-url.jsx';
 import MediaLibraryApiClient from '../../api-clients/media-library-api-client.js';

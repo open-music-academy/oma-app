@@ -2,7 +2,7 @@ import routes from '../../utils/routes.js';
 import Logger from '../../common/logger.js';
 import UsedStorage from '../used-storage.jsx';
 import { useUser } from '../user-context.jsx';
-import FilterInput from '../filter-input.jsx';
+import FilterInput from '../filter-input.tsx';
 import DeleteButton from '../delete-button.tsx';
 import { useTranslation } from 'react-i18next';
 import UserRoleInfo from '../user-role-info.tsx';
