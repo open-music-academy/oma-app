@@ -46,7 +46,7 @@ function ResourceSearchBar({ isLoading, initialSearchParams, onSearch }) {
   };
 
   return (
-    <div className="ResourceSearchBar -mt-control-wide! -ml-control-wide! flex flex-wrap justify-center *:mt-control-wide! *:ml-control-wide!">
+    <div className="ResourceSearchBar -mt-control-wide -ml-control-wide flex flex-wrap justify-center *:mt-control-wide *:ml-control-wide">
       <div className="w-full max-w-[500px]">
         <Input
           allowClear

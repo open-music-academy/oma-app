@@ -205,7 +205,7 @@ function AdminSettingsTab({ onDirtyStateChange }) {
     <div className="AdminSettingsTab">
       <Spin size="large" spinning={isLoading} delay={500}>
         <Collapse
-          className="mt-[30px]! first-of-type:mt-0!"
+          className="mt-[30px] first-of-type:mt-0"
           items={[
             {
               key: 'panel',
@@ -220,7 +220,7 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="mt-[30px]! first-of-type:mt-0!"
+          className="mt-[30px] first-of-type:mt-0"
           items={[
             {
               key: 'consent',
@@ -238,7 +238,7 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="mt-[30px]! first-of-type:mt-0!"
+          className="mt-[30px] first-of-type:mt-0"
           items={[
             {
               key: 'documentCategories',
@@ -256,7 +256,7 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="mt-[30px]! first-of-type:mt-0!"
+          className="mt-[30px] first-of-type:mt-0"
           items={[
             {
               key: 'helpPage',
@@ -271,7 +271,7 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="mt-[30px]! first-of-type:mt-0!"
+          className="mt-[30px] first-of-type:mt-0"
           items={[
             {
               key: 'termsPage',
@@ -286,7 +286,7 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="mt-[30px]! first-of-type:mt-0!"
+          className="mt-[30px] first-of-type:mt-0"
           items={[
             {
               key: 'footerLinks',
@@ -301,7 +301,7 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="mt-[30px]! first-of-type:mt-0!"
+          className="mt-[30px] first-of-type:mt-0"
           items={[
             {
               key: 'homepageTags',
@@ -316,7 +316,7 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="mt-[30px]! first-of-type:mt-0!"
+          className="mt-[30px] first-of-type:mt-0"
           items={[
             {
               key: 'homepageDocuments',
@@ -334,7 +334,7 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="mt-[30px]! first-of-type:mt-0!"
+          className="mt-[30px] first-of-type:mt-0"
           items={[
             {
               key: 'homepagePresentation',
@@ -352,7 +352,7 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="mt-[30px]! first-of-type:mt-0!"
+          className="mt-[30px] first-of-type:mt-0"
           items={[
             {
               key: 'homepageTrustLogos',
@@ -370,7 +370,7 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="mt-[30px]! first-of-type:mt-0!"
+          className="mt-[30px] first-of-type:mt-0"
           items={[
             {
               key: 'dashboardHelpLinks',
@@ -400,7 +400,7 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="mt-[30px]! first-of-type:mt-0!"
+          className="mt-[30px] first-of-type:mt-0"
           items={[
             {
               key: 'templateDocument',
@@ -420,7 +420,7 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="mt-[30px]! first-of-type:mt-0!"
+          className="mt-[30px] first-of-type:mt-0"
           items={[
             {
               key: 'plugisHelpTexts',
@@ -450,7 +450,7 @@ function AdminSettingsTab({ onDirtyStateChange }) {
           ]}
         />
         <Collapse
-          className="mt-[30px]! first-of-type:mt-0!"
+          className="mt-[30px] first-of-type:mt-0"
           items={[
             {
               key: 'license',

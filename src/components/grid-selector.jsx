@@ -51,7 +51,7 @@ function GridSelector({ items = DEFAULT_GRID_SELECTOR_ITEMS, selectedItemKey = n
           onFocus={() => handleItemFocus(item.key)}
           className={classNames(
             'm-0 flex h-auto w-full cursor-pointer select-none flex-col items-center rounded-md border border-transparent p-control hovered:[box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border)]',
-            item.key === selectedItemKey && 'bg-background-base [outline:none]!'
+            item.key === selectedItemKey && 'bg-background-base [outline:none]'
           )}
           onDoubleClick={() => handleItemDoubleClick(item.key)}
         >

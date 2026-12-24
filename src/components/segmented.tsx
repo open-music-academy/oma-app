@@ -85,7 +85,7 @@ function Segmented({ options, value, onChange, className }: SegmentedProps) {
             value={String(option.value)}
             disabled={option.disabled}
             // On the thumb, the chosen tab has no background and shadow of its own
-            className={cn('z-1', !!thumb && 'data-active:bg-transparent! data-active:shadow-none!')}
+            className={cn('z-1', !!thumb && 'data-active:bg-transparent data-active:shadow-none')}
           >
             {option.label}
           </TabsTrigger>

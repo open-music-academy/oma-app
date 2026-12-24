@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import React from 'react';
 import { Button } from './ui/button.tsx';
 import PropTypes from 'prop-types';
@@ -9,11 +10,11 @@ function IrreversibleActionsSection({ actions, className = '' }) {
   return (
     <section>
       <div
-        className={`mx-0 mt-[30px] mb-[15px] font-bold text-(length:--oma-heading-4-size) text-destructive first-of-type:mt-0 ${className}`}
+        className={cn('mx-0 mt-0 mb-[15px] font-bold text-(length:--oma-heading-4-size) text-destructive', className)}
       >
         {t('title')}
       </div>
-      <div className="grid grid-flow-row gap-content px-0! py-content!">
+      <div className="grid grid-flow-row gap-content px-0 py-content">
         {actions.map((action, index) => (
           <div key={index} className="grid grid-flow-row gap-content">
             <div className="font-bold">{action.name}</div>

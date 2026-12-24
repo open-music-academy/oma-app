@@ -104,7 +104,7 @@ function PluginSelectorDialog({ isOpen = false, onSelect = noop, onCancel = noop
       title={t('title')}
       footer={renderFooter()}
       onCancel={onCancel}
-      className="PluginSelectorDialog w-[560px]! max-w-[90vw]!"
+      className="PluginSelectorDialog w-[560px] max-w-[90vw]"
     >
       <div className={modalBodyClassName}>
         <Collapse accordion items={collapseItems} activeKey={activeGroupKey} onChange={handleCollapseChange} />

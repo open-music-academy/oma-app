@@ -807,7 +807,7 @@ function UserAccountsTab() {
       )}
       <div className="grid grid-cols-[auto_1fr] grid-rows-[auto] justify-items-end gap-control-wide">
         <RadioGroup
-          className="col-1 row-1 block! not-desktop:hidden!"
+          className="col-1 row-1 block not-desktop:hidden"
           options={options}
           value={currentTable}
           onChange={event => setCurrentTable(event.target.value)}
@@ -815,7 +815,7 @@ function UserAccountsTab() {
           buttonStyle="solid"
         />
         <Select
-          className="col-1 row-1 hidden! min-w-[200px] not-desktop:block!"
+          className="col-1 row-1 hidden min-w-[200px] not-desktop:block"
           options={options}
           value={currentTable}
           onChange={value => setCurrentTable(value)}

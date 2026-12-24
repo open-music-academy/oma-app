@@ -131,7 +131,7 @@ export default function RoomSettings({ room, onChange }) {
         </Button>
       </section>
       <IrreversibleActionsSection
-        className="mt-[40px]!"
+        className="mt-[40px]"
         actions={[
           {
             name: t('deleteTitle'),

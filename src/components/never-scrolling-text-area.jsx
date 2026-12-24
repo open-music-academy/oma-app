@@ -1,6 +1,6 @@
 import { Input } from './input.tsx';
 import PropTypes from 'prop-types';
-import classNames from 'classnames';
+import { cn } from 'cn';
 import React from 'react';
 import DebouncedInput from './debounced-input.jsx';
 import { HORIZONTAL_ALIGNMENT, VERTICAL_ALIGNMENT } from '../domain/constants.js';
@@ -45,7 +45,7 @@ function NeverScrollingTextArea({
   const ariaInvalid = textAreaProps['aria-invalid'];
   const hasError =
     ariaInvalid === true || ariaInvalid === 'true' || (ariaInvalid === undefined && formItem?.status === 'error');
-  const componentClasses = classNames(
+  const componentClasses = cn(
     'NeverScrollingTextArea relative grid grid-flow-row rounded-md border border-solid bg-white [transition:border-color_0.3s,box-shadow_0.3s]',
     {
       'grid-rows-[0_auto_1fr]': verticalAlignment === VERTICAL_ALIGNMENT.top,
@@ -54,14 +54,16 @@ function NeverScrollingTextArea({
       'NeverScrollingTextArea--horizontalAlignmentLeft': horizontalAlignment === HORIZONTAL_ALIGNMENT.left,
       'NeverScrollingTextArea--horizontalAlignmentCenter': horizontalAlignment === HORIZONTAL_ALIGNMENT.center,
       'NeverScrollingTextArea--horizontalAlignmentRight': horizontalAlignment === HORIZONTAL_ALIGNMENT.right,
-      '[border:none]! [box-shadow:none]! [outline:none]! bg-inherit!': embeddable
+      '[border:none] [box-shadow:none] [outline:none] bg-inherit': embeddable
     },
     disabled && 'cursor-not-allowed border-border-light [outline:none]',
     !disabled && 'cursor-text [outline:0]',
     !disabled
+      && !embeddable
       && !hasError
       && 'border-border hovered:border-primary focus-within:border-primary focus-within:[box-shadow:0_0_0_var(--oma-outline-width)_color-mix(in_srgb,var(--oma-primary)_20%,transparent)]',
     !disabled
+      && !embeddable
       && hasError
       && 'border-destructive focus-within:[box-shadow:0_0_0_var(--oma-outline-width)_color-mix(in_srgb,var(--oma-error)_20%,transparent)]',
     className

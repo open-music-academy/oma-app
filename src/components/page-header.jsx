@@ -74,7 +74,7 @@ function PageHeader({ focusContent = null, headerRef = null }) {
               banner
               type={settings.announcement.type}
               message={<Markdown>{settings.announcement.text}</Markdown>}
-              className="mt-page!"
+              className="mt-page"
               onClose={handleAnnouncementClose}
             />
           )}

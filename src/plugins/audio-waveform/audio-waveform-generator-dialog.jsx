@@ -269,7 +269,7 @@ function AudioWaveformGeneratorDialog({ isOpen = false, onSelect = noop, onCance
         onCancel={onCancel}
         title={t('dialogTitle')}
         okText={t('dialogOkText')}
-        className="AudioWaveformGeneratorDialog w-auto!"
+        className="AudioWaveformGeneratorDialog w-auto"
         okButtonProps={{ disabled: !imageUrl || isGeneratingPeaks, loading: isUploadingFile }}
       >
         <div

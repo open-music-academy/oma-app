@@ -480,7 +480,7 @@ function DocumentMetadataModal({
           <Markdown>{t('publishingInfoMarkdown')}</Markdown>
           {!!internalCdnResourcesCount && (
             <div className="mt-[15px] grid grid-flow-col [justify-content:start] gap-[15px]">
-              <WarningIcon className="text-warning-dark!" />
+              <WarningIcon className="text-warning-dark" />
               <div>{t('publishingInfoWarning', { count: internalCdnResourcesCount })}</div>
             </div>
           )}

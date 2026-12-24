@@ -38,7 +38,7 @@ export default function TextFieldDisplay({ content, input, canModifyInput, onInp
             maxLength={maxLength || null}
             disabled={!canModifyInput}
             onChange={handleCurrentValueChange}
-            className={classNames({ 'text-foreground-secondary! *:text-foreground-secondary!': !canModifyInput })}
+            className={classNames({ 'text-foreground-secondary *:text-foreground-secondary': !canModifyInput })}
           />
         </FormItem>
       </Form>

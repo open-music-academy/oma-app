@@ -216,7 +216,7 @@ export default function RoomDocuments({
   const renderCreateDocumentButton = () => {
     return (
       <Button
-        className="RoomDocuments-createDocumentButton mb-[20px] ml-auto flex!"
+        className="RoomDocuments-createDocumentButton mb-[20px] ml-auto flex"
         onClick={() => handleNewDocumentClick()}
       >
         <IconPlus />

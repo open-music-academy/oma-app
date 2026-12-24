@@ -561,8 +561,8 @@ export default function PianoDisplay({ content }) {
       )}
       <div className="Piano-abcDisplayContainer pb-4">
         {ut.isNoteSequenceExercise(currentTest) && (
-          <div className="AbcNotation Piano-flex flex!">
-            <div className="AbcNotation-wrapper w-[65%]! phone:w-full! Piano-answerAbcDisplay mx-auto my-0 ml-0! max-w-full text-left!">
+          <div className="AbcNotation Piano-flex flex">
+            <div className="AbcNotation-wrapper w-[65%] phone:w-full Piano-answerAbcDisplay mx-auto my-0 ml-0 max-w-full text-left">
               <div className="Piano-noteInputSwitch flex items-center gap-2">
                 <CustomSwitch
                   handleSwitchClick={isChecked => {
@@ -579,7 +579,7 @@ export default function PianoDisplay({ content }) {
                 <BackspaceIcon />
               </Button>
             </div>
-            <div className="AbcNotation-wrapper w-[65%]! phone:w-full! Piano-solutionAbcDisplay absolute left-[50%] mx-auto my-0 max-w-full text-left!">
+            <div className="AbcNotation-wrapper w-[65%] phone:w-full Piano-solutionAbcDisplay absolute left-[50%] mx-auto my-0 max-w-full text-left">
               <div>{canShowSolution ? t('solution') : t('firstNote')}</div>
               <div className="Piano-solutionAbcNotation flex min-h-28 flex-col justify-center">
                 <AbcNotation abcCode={`L:1/4 \n K:C ${clef} \n ${canShowSolution ? solution : indication}`} />

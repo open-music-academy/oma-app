@@ -74,7 +74,7 @@ function EmptyState({
           ) : null
         }
         extra={actions}
-        className={classNames({ 'p-0!': compact })}
+        className={classNames({ 'p-0': compact })}
       />
     </div>
   );

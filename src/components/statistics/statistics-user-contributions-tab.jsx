@@ -361,7 +361,7 @@ function StatisticsUserContributionsTab() {
           disabled={isFetchingItems}
           value={getTextFilterValue('text')}
           placeholder={t('userNamePlaceholder')}
-          className="w-full min-w-[150px]!"
+          className="w-full min-w-[150px]"
           onChange={event => handleTextFilterChange('text', event.target.value)}
         />
         <DateRangeField

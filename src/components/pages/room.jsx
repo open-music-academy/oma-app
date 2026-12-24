@@ -241,7 +241,7 @@ export default function Room({ initialState }) {
       <PageTemplate>
         <div className="RoomPage">
           <Breadcrumb
-            className="Breadcrumbs pb-[calc(3*var(--oma-content-padding))]! text-(length:--oma-font-size-sm)!"
+            className="Breadcrumbs pb-[calc(3*var(--oma-content-padding))] text-(length:--oma-font-size-sm) leading-[1.5714]"
             items={[
               {
                 title: t('common:roomsBreadcrumbPart'),

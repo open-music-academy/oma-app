@@ -293,7 +293,7 @@ function Search() {
                         <RadioButton value={SEARCH_RESOURCE_TYPE.any}>{t('common:resourceType_any')}</RadioButton>
                       </RadioGroup>
                       <FilterInput
-                        className="block min-w-[200px]!"
+                        className="min-w-[200px]"
                         value={textFilter}
                         onChange={handleTextFilterChange}
                         placeholder={t('textFilterPlaceholder')}

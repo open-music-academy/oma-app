@@ -102,7 +102,7 @@ export default function ProgressionModelsDisplay({ content }) {
   const abcResult = getPlayableABC();
   const description = getDescription();
   const markdownElem = (
-    <Markdown renderAnchors className="mx-auto my-0 w-[100%]! phone:w-full!">
+    <Markdown renderAnchors className="mx-auto my-0 w-[100%] phone:w-full">
       {description}
     </Markdown>
   );

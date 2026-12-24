@@ -97,11 +97,7 @@ function DaysOfWeekSelect({ value = '', onChange = noop, disabled = false }) {
         content={renderEditorContent()}
         onOpenChange={handleEditorOpenChange}
       >
-        <Button
-          className="w-full justify-start! hovered:[color:unset]! focus:[color:unset]! active:[color:unset]!"
-          disabled={disabled}
-          variant="outline"
-        >
+        <Button className="w-full justify-start" disabled={disabled} variant="field">
           <div className="grid grid-flow-col grid-cols-[repeat(7,auto)] grid-rows-[auto] gap-2.5">
             {ALL_VALUES.map(renderDayOfWeekDisplayItem)}
           </div>

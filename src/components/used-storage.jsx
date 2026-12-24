@@ -21,7 +21,7 @@ function UsedStorage({ usedBytes = 0, maxBytes = 0, showLabel = false }) {
       <div className="UsedStorage-progress flex items-baseline">
         {!!showLabel && <span className="mr-[15px] flex-none">{t('label')}:</span>}
         <Progress
-          className="mb-0!"
+          className="mb-0"
           strokeLinecap="square"
           percent={Math.min(100, percent)}
           status={status}

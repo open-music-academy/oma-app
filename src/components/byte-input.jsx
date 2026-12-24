@@ -58,8 +58,8 @@ function ByteInput({ value = 0, onChange = noop }) {
       value={{ number: lastValueInUnit, unit: lastUnit }}
       unitOptions={unitOptions}
       onChange={handleChange}
-      numberFieldProps={{ className: 'inline-block w-[120px]' }}
-      unitFieldProps={{ className: 'ml-control! inline-block w-[80px]!' }}
+      numberFieldProps={{ className: 'w-[120px]' }}
+      unitFieldProps={{ className: 'ml-control w-[80px]' }}
     />
   );
 }

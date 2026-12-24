@@ -9,9 +9,6 @@ import { useFormItem } from './form-item-context.ts';
  * step 9), drawn like shadcn/ui's Input (adapted to antd's look, D-060). The ref is the native element. antd's
  * Form.Item passes value, onChange, id and the aria attributes, which reach the native element, so the fields work
  * inside antd's forms until step 10 replaces them.
- * The outer elements' display is an inline style: the application's LESS sets display on class names it passes to
- * the components, which antd's equally specific rules (loaded later) overrode unless marked !important; unlayered,
- * those LESS rules would win over Tailwind's classes, and an !important class would beat their !important ones.
  */
 
 export type InputSize = 'small' | 'middle' | 'large';
@@ -191,12 +188,12 @@ function InputBase({
         BOX,
         WRAPPER_STATES,
         SIZES[size],
-        'relative cursor-text items-center gap-1',
+        'relative inline-flex cursor-text items-center gap-1',
         status === 'warning' && WARNING,
         groupClasses,
         !hasAddon && className
       )}
-      style={{ display: 'inline-flex', ...(hasAddon ? undefined : style) }}
+      style={hasAddon ? undefined : style}
       onMouseDown={event => {
         if (event.target !== inputRef.current) {
           event.preventDefault();
@@ -234,11 +231,7 @@ function InputBase({
   }
 
   return (
-    <span
-      data-slot="input-group"
-      className={cn('w-full items-stretch', className)}
-      style={{ display: 'flex', ...style }}
-    >
+    <span data-slot="input-group" className={cn('flex w-full items-stretch', className)} style={style}>
       {!!addonBefore && (
         <Addon side="before" isWarning={status === 'warning'}>
           {addonBefore}

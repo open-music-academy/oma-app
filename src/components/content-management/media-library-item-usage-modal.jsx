@@ -143,7 +143,7 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClo
           <Fragment>
             &nbsp;&nbsp;
             <Tooltip title={tooltipText}>
-              <IconHelpCircle aria-label="Help" className="cursor-help! text-secondary-dark!" />
+              <IconHelpCircle aria-label="Help" className="cursor-help text-secondary-dark" />
             </Tooltip>
           </Fragment>
         )}

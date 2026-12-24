@@ -106,7 +106,7 @@ export default function RoomMembers({
       )}
       {!showEmptyState && (
         <Fragment>
-          <Button className="mb-5 ml-auto flex!" onClick={handleCreateInvitationButtonClick}>
+          <Button className="mb-5 ml-auto flex" onClick={handleCreateInvitationButtonClick}>
             <IconMail />
             {inviteMemberButtonText}
           </Button>

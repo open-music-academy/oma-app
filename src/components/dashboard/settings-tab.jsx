@@ -316,7 +316,7 @@ function SettingsTab() {
       </section>
 
       <IrreversibleActionsSection
-        className="mt-[15px]!"
+        className="mt-[15px]"
         actions={[
           {
             name: t('closeAccount'),

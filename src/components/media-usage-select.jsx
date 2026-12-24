@@ -112,11 +112,7 @@ function MediaUsageSelect({ value = '', onChange = noop, disabled = false }) {
         content={renderEditorPopoverContent()}
         onOpenChange={handleEditorPopoverOpenChange}
       >
-        <Button
-          className="w-full justify-start! hovered:[color:unset]! focus:[color:unset]! active:[color:unset]!"
-          disabled={disabled}
-          variant="outline"
-        >
+        <Button className="w-full justify-start" disabled={disabled} variant="field">
           <div className="grid grid-flow-col grid-cols-[repeat(8,auto)] grid-rows-[auto] gap-2.5">
             {MEDIA_USAGE_KEYS.map(renderUsageOptionDisplay)}
           </div>

@@ -101,7 +101,7 @@ function ResourceSelector({
           icon: renderTabIcon(sourceType),
           label: t(`sourceType_${sourceType}`),
           children: renderTabContent(sourceType),
-          className: 'h-full!'
+          className: 'h-full'
         }))}
       />
     </div>

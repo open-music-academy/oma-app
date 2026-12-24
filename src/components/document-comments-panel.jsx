@@ -253,7 +253,7 @@ function DocumentCommentsPanel({
             onChange={handleCurrentCommentChange}
           />
           <Button
-            className="mt-5 ml-auto flex!"
+            className="mt-5 ml-auto flex"
             onClick={handlePostCommentClick}
             disabled={isPostingDisabled || showAsLoading}
           >

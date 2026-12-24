@@ -66,8 +66,8 @@ export default function SelectFieldDisplay({ content, input, canModifyInput, onI
                 onChange={handleSelectionChange}
                 disabled={!canModifyInput}
                 align="firstLine"
-                className={classNames('ms-0!', {
-                  'text-foreground-secondary! *:text-foreground-secondary!': !canModifyInput
+                className={classNames('ms-0', {
+                  'text-foreground-secondary *:text-foreground-secondary': !canModifyInput
                 })}
               >
                 <Markdown inline>{item.text}</Markdown>

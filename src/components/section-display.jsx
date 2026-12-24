@@ -42,7 +42,7 @@ const BORDER_DISPLAY = {
 
 // A white circle with a shadow, darker when hovered
 const OVERLAY_BUTTON_CLASSES =
-  'mx-[7px] my-0 block! size-10! rounded-[50%]! bg-white! [box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border)]! hovered:[box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border-dark)]!';
+  'mx-[7px] my-0 block size-10 rounded-[50%] bg-white [box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border)] hovered:[box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border-dark)]';
 
 // The border of each display mode; the left border of a section that allows input only shows without a border display
 function getSectionBorderClasses({ borderDisplay, allowsInput, isDragged, isOtherSectionDragged }) {
@@ -400,7 +400,7 @@ function SectionDisplay({
                 aria-label="Apply"
                 variant="link"
                 onClick={onPendingSectionApply}
-                className={`${OVERLAY_BUTTON_CLASSES} text-success!`}
+                className={`${OVERLAY_BUTTON_CLASSES} text-success`}
               >
                 <div className="flex justify-center text-center text-[140%] leading-[70%]">
                   <IconCheck />
@@ -412,7 +412,7 @@ function SectionDisplay({
                 aria-label="Discard"
                 variant="link"
                 onClick={onPendingSectionDiscard}
-                className={`${OVERLAY_BUTTON_CLASSES} text-destructive!`}
+                className={`${OVERLAY_BUTTON_CLASSES} text-destructive`}
               >
                 <div className="flex justify-center text-center text-[140%] leading-[70%]">
                   <IconX />

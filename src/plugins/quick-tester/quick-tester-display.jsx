@@ -114,7 +114,7 @@ function QuickTesterDisplay({ content }) {
               {!!isCurrentTestAnswerVisible && <Markdown>{tests?.[currentTestIndex]?.answer}</Markdown>}
             </div>
             <RadioGroup
-              className="QuickTesterDisplay-radioGroup mt-[15px]! flex"
+              className="QuickTesterDisplay-radioGroup mt-[15px] flex"
               value={isCurrentTestAnswerVisible}
               onChange={handleAnswerVisibilityChange}
             >
