@@ -54,7 +54,7 @@ test.describe('Homework submissions', () => {
 
     const whiteboard = inputSection(page, 'Mark the cadence in the image');
     // Second toolbar radio button: "Freedraw mode" (the first one is "Select").
-    await checkRadio(whiteboard.locator('.WhiteboardToolbar').getByRole('radio').nth(1));
+    await checkRadio(whiteboard.getByRole('group', { name: 'Whiteboard tools' }).getByRole('radio').nth(1));
     const canvas = whiteboard.locator('canvas').last();
     await canvas.scrollIntoViewIfNeeded();
     const box = await canvas.boundingBox();
@@ -99,7 +99,7 @@ test.describe('Homework submissions', () => {
 
     const whiteboard = inputSection(page, 'Mark the cadence in the image');
     // The mode switches (select, draw) are radio buttons; the buttons after them are text, shape and eraser
-    const toolbarButtons = whiteboard.locator('.WhiteboardToolbar').getByRole('button');
+    const toolbarButtons = whiteboard.getByRole('group', { name: 'Whiteboard tools' }).getByRole('button');
     const [textButton, shapeButton, eraseButton] = [0, 1, 2].map(index => toolbarButtons.nth(index));
     const canvas = whiteboard.locator('canvas').last();
     await canvas.scrollIntoViewIfNeeded();
@@ -107,7 +107,7 @@ test.describe('Homework submissions', () => {
     // All objects are added in the middle. The color applies to the selected object and to the next ones.
     await textButton.click();
     await canvas.click();
-    await whiteboard.locator('.WhiteboardToolbar-selectedColor').first().click();
+    await whiteboard.getByRole('button', { name: 'Stroke color' }).click();
     const swatch = page.getByTitle('#1890ff').filter({ visible: true });
     await waitUntilSettled(swatch);
     await swatch.click();

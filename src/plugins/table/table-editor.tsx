@@ -1,33 +1,35 @@
 import React from 'react';
 import { Radio } from '../../components/radio.tsx';
+import type { RadioChangeEvent } from '../../components/radio.tsx';
 import Info from '../../components/info.tsx';
 import { useTranslation } from 'react-i18next';
-import TableDesigner from './table-designer.jsx';
-import { COLUMN_DISTRIBUTION } from './table-utils.js';
-import { sectionEditorProps } from '../../ui/default-prop-types.js';
+import TableDesigner from './table-designer.tsx';
+import { COLUMN_DISTRIBUTION } from './table-utils.ts';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import { Form, FormItem } from '../../components/form.tsx';
 import { panelClassName } from '../../components/utility-classes.ts';
+import type { SectionEditorProps } from '../plugin-types.ts';
+import type { TableContent } from './table-info.tsx';
 
-function TableEditor({ content, onContentChanged }) {
+function TableEditor({ content, onContentChanged }: SectionEditorProps<TableContent>) {
   const { t } = useTranslation('table');
 
   const { columnDistribution, width } = content;
 
-  const updateContent = newContentValues => {
+  const updateContent = (newContentValues: Partial<TableContent>) => {
     onContentChanged({ ...content, ...newContentValues });
   };
 
-  const handleColumnDistributionChange = event => {
+  const handleColumnDistributionChange = (event: RadioChangeEvent<TableContent['columnDistribution']>) => {
     updateContent({ columnDistribution: event.target.value });
   };
 
-  const handleWidthChange = newValue => {
+  const handleWidthChange = (newValue: number) => {
     updateContent({ width: newValue });
   };
 
   return (
-    <div className="TableEditor">
+    <div>
       <Form labelAlign="left">
         <FormItem label={t('columnDistribution')} columns="editor">
           <Radio.Group value={columnDistribution} onChange={handleColumnDistributionChange}>
@@ -45,9 +47,5 @@ function TableEditor({ content, onContentChanged }) {
     </div>
   );
 }
-
-TableEditor.propTypes = {
-  ...sectionEditorProps
-};
 
 export default TableEditor;

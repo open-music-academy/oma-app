@@ -1,14 +1,22 @@
-import { SIZE } from './constants.js';
+import { SIZE } from './constants.ts';
 import uniqueId from '../../utils/unique-id.js';
 import { shuffleItems } from '../../utils/array-utils.js';
+import type { MatchingCardsContent } from './matching-cards-info.tsx';
 
-export const createDefaultTile = () => ({
+type TilePairs = MatchingCardsContent['tilePairs'];
+
+type Tile = TilePairs[number][number];
+
+// A tile in the game: the key of its pair tells which two match
+export type KeyedTile = Tile & { key: string; pairKey: string };
+
+export const createDefaultTile = (): Tile => ({
   text: '',
   sourceUrl: '',
   playbackRange: [0, 1]
 });
 
-export const getTilePairCountBySize = size => {
+export const getTilePairCountBySize = (size: MatchingCardsContent['size']) => {
   switch (size) {
     case SIZE.threeByThree:
       return 4;
@@ -19,7 +27,7 @@ export const getTilePairCountBySize = size => {
   }
 };
 
-export const resizeTilePairs = (oldTilePairs, newSize) => {
+export const resizeTilePairs = (oldTilePairs: TilePairs, newSize: MatchingCardsContent['size']): TilePairs => {
   const length = getTilePairCountBySize(newSize);
   const newTilePairs = Array.from(
     { length },
@@ -29,7 +37,7 @@ export const resizeTilePairs = (oldTilePairs, newSize) => {
   return newTilePairs;
 };
 
-export const getRandomizedTilesFromPairs = tilePairs => {
+export const getRandomizedTilesFromPairs = (tilePairs: TilePairs): KeyedTile[] => {
   const tilesWithKeys = tilePairs
     .map(tilePair => {
       const pairKey = uniqueId.create();

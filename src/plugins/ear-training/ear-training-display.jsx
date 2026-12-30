@@ -10,7 +10,7 @@ import ClientConfig from '../../bootstrap/client-config.js';
 import CardSelector from '../../components/card-selector.tsx';
 import React, { Fragment, useEffect, useState } from 'react';
 import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
-import IterationPanel from '../../components/iteration-panel.jsx';
+import IterationPanel from '../../components/iteration-panel.tsx';
 import { useService } from '../../components/container-context.js';
 import CopyrightNotice from '../../components/copyright-notice.tsx';
 import { SOUND_MODE, TESTS_ORDER, TEST_MODE } from './constants.js';

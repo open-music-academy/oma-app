@@ -1,24 +1,25 @@
-import by from 'thenby';
+import { firstBy } from 'thenby';
 import deepEqual from 'fast-deep-equal';
 import { insertItemAt, removeItemAt } from '../../utils/array-utils.js';
 import { HORIZONTAL_ALIGNMENT, VERTICAL_ALIGNMENT } from '../../domain/constants.js';
+import type { TableContent } from './table-info.tsx';
 
 export const COLUMN_DISTRIBUTION = {
   automatic: 'automatic',
   even: 'even'
-};
+} as const;
 
 export const CELL_TYPE = {
   header: 'header',
   body: 'body'
-};
+} as const;
 
 export const DESIGNER_CELL_TYPE = {
   tableHeader: 'table-header',
   columnHeader: 'column-header',
   rowHeader: 'row-header',
   content: 'content'
-};
+} as const;
 
 export const DESIGNER_CELL_ACTION = {
   convertAllToHeaderCells: 'convert-all-to-header-cells',
@@ -47,16 +48,47 @@ export const DESIGNER_CELL_ACTION = {
   setHorizontalAlignmentToLeft: 'set-horizontal-alignment-to-left',
   setHorizontalAlignmentToCenter: 'set-horizontal-alignment-to-center',
   setHorizontalAlignmentToRight: 'set-horizontal-alignment-to-right'
+} as const;
+
+export type TableCell = TableContent['cells'][number];
+
+// The part of the content that the functions below change
+export type TableModel = Pick<TableContent, 'rowCount' | 'columnCount' | 'cells'>;
+
+export type DesignerCellAction = (typeof DESIGNER_CELL_ACTION)[keyof typeof DESIGNER_CELL_ACTION];
+
+// A cell of the designer's grid: a cell of the table, or a header (index -1) with a menu for its row, its column or
+// the whole table, which has only a type and a position
+export type DesignerCell = Partial<TableCell> & {
+  designerCellType: (typeof DESIGNER_CELL_TYPE)[keyof typeof DESIGNER_CELL_TYPE];
+  rowIndex: number;
+  columnIndex: number;
+  isFirstInRow?: boolean;
+  isLastInRow?: boolean;
+  isFirstInColumn?: boolean;
+  isLastInColumn?: boolean;
+  isConnected?: boolean;
 };
 
-export function isCellAffected(cell, rowIndex, columnIndex) {
+// The table with every slot filled: a connected cell is in all slots that it covers
+type Matrix = (TableCell | null)[][];
+
+type CellPredicate = (cell: TableCell | null) => boolean;
+
+type Area = { fromRowIndex: number; toRowIndex: number; fromColumnIndex: number; toColumnIndex: number };
+
+export function isCellAffected(
+  cell: Pick<TableCell, 'rowIndex' | 'columnIndex' | 'rowSpan' | 'columnSpan'>,
+  rowIndex: number,
+  columnIndex: number
+) {
   const cellIsInRow = rowIndex === -1 || (cell.rowIndex <= rowIndex && cell.rowIndex + cell.rowSpan - 1 >= rowIndex);
   const cellIsInColumn =
     columnIndex === -1 || (cell.columnIndex <= columnIndex && cell.columnIndex + cell.columnSpan - 1 >= columnIndex);
   return cellIsInRow && cellIsInColumn;
 }
 
-export function calculateEvenColumnWidthsInPercent(columnCount) {
+export function calculateEvenColumnWidthsInPercent(columnCount: number) {
   if (!columnCount) {
     return [];
   }
@@ -75,7 +107,7 @@ export function calculateEvenColumnWidthsInPercent(columnCount) {
   return widths;
 }
 
-export function createEmptyCell(rowIndex, columnIndex) {
+export function createEmptyCell(rowIndex: number, columnIndex: number): TableCell {
   return {
     rowIndex,
     columnIndex,
@@ -88,7 +120,11 @@ export function createEmptyCell(rowIndex, columnIndex) {
   };
 }
 
-export function visitAllCells(rowCount, columnCount, visitorCallback) {
+export function visitAllCells(
+  rowCount: number,
+  columnCount: number,
+  visitorCallback: (rowIndex: number, columnIndex: number) => void
+) {
   for (let rowIndex = 0; rowIndex < rowCount; rowIndex += 1) {
     for (let columnIndex = 0; columnIndex < columnCount; columnIndex += 1) {
       visitorCallback(rowIndex, columnIndex);
@@ -96,25 +132,33 @@ export function visitAllCells(rowCount, columnCount, visitorCallback) {
   }
 }
 
-export function createTableCellsFlat(rowCount, columnCount, createCell) {
-  const cells = Array.from({ length: rowCount * columnCount });
+export function createTableCellsFlat<Cell>(
+  rowCount: number,
+  columnCount: number,
+  createCell: (rowIndex: number, columnIndex: number) => Cell
+) {
+  const cells = Array.from<Cell>({ length: rowCount * columnCount });
   visitAllCells(rowCount, columnCount, (rowIndex, columnIndex) => {
     cells[rowIndex * columnCount + columnIndex] = createCell(rowIndex, columnIndex);
   });
   return cells;
 }
 
-export function createTableCellsInRows(rowCount, columnCount, createCell) {
-  const rows = Array.from({ length: rowCount }, () => Array.from({ length: columnCount }));
+export function createTableCellsInRows<Cell>(
+  rowCount: number,
+  columnCount: number,
+  createCell: (rowIndex: number, columnIndex: number) => Cell
+) {
+  const rows = Array.from({ length: rowCount }, () => Array.from<Cell>({ length: columnCount }));
   visitAllCells(rowCount, columnCount, (rowIndex, columnIndex) => {
     rows[rowIndex][columnIndex] = createCell(rowIndex, columnIndex);
   });
   return rows;
 }
 
-export function createTableDesignerCells(tableModel) {
+export function createTableDesignerCells(tableModel: TableModel) {
   const { rowCount, columnCount, cells } = tableModel;
-  const designerCells = [];
+  const designerCells: DesignerCell[] = [];
 
   designerCells.push({
     designerCellType: DESIGNER_CELL_TYPE.tableHeader,
@@ -153,7 +197,12 @@ export function createTableDesignerCells(tableModel) {
   return designerCells;
 }
 
-function changeCellProps(tableModel, rowIndex, columnIndex, changedCellProps) {
+function changeCellProps<Model extends TableModel>(
+  tableModel: Model,
+  rowIndex: number,
+  columnIndex: number,
+  changedCellProps: Partial<TableCell>
+): Model {
   return {
     ...tableModel,
     cells: tableModel.cells.map(cell => {
@@ -162,34 +211,60 @@ function changeCellProps(tableModel, rowIndex, columnIndex, changedCellProps) {
   };
 }
 
-export function changeCellText(tableModel, rowIndex, columnIndex, newText) {
+export function changeCellText<Model extends TableModel>(
+  tableModel: Model,
+  rowIndex: number,
+  columnIndex: number,
+  newText: string
+): Model {
   return changeCellProps(tableModel, rowIndex, columnIndex, { text: newText });
 }
 
-export function changeCellType(tableModel, rowIndex, columnIndex, newCellType) {
+export function changeCellType<Model extends TableModel>(
+  tableModel: Model,
+  rowIndex: number,
+  columnIndex: number,
+  newCellType: TableCell['cellType']
+): Model {
   return changeCellProps(tableModel, rowIndex, columnIndex, { cellType: newCellType });
 }
 
-export function changeVerticalAlignment(tableModel, rowIndex, columnIndex, newVerticalAlignment) {
+export function changeVerticalAlignment<Model extends TableModel>(
+  tableModel: Model,
+  rowIndex: number,
+  columnIndex: number,
+  newVerticalAlignment: TableCell['verticalAlignment']
+): Model {
   return changeCellProps(tableModel, rowIndex, columnIndex, { verticalAlignment: newVerticalAlignment });
 }
 
-export function changeHorizontalAlignment(tableModel, rowIndex, columnIndex, newHorizontalAlignment) {
+export function changeHorizontalAlignment<Model extends TableModel>(
+  tableModel: Model,
+  rowIndex: number,
+  columnIndex: number,
+  newHorizontalAlignment: TableCell['horizontalAlignment']
+): Model {
   return changeCellProps(tableModel, rowIndex, columnIndex, { horizontalAlignment: newHorizontalAlignment });
 }
 
-function getMatrixDimensions(matrix) {
+function getMatrixDimensions(matrix: Matrix) {
   return {
     rowCount: matrix.length,
     columnCount: matrix[0]?.length || 0
   };
 }
 
-function areMatrixCellsIdentical(cellA, cellB) {
+function areMatrixCellsIdentical(cellA: TableCell | null, cellB: TableCell | null) {
   return cellA === cellB;
 }
 
-function countCellsInMatrixHorizontally(matrix, rowIndex, columnIndex, predicate, startValue = 0) {
+function countCellsInMatrixHorizontally(
+  matrix: Matrix,
+  rowIndex: number,
+  columnIndex: number,
+  predicate: CellPredicate,
+  startValue = 0
+): number {
   const { columnCount } = getMatrixDimensions(matrix);
 
   return columnIndex < columnCount && predicate(matrix[rowIndex][columnIndex])
@@ -197,7 +272,13 @@ function countCellsInMatrixHorizontally(matrix, rowIndex, columnIndex, predicate
     : startValue;
 }
 
-function countCellsInMatrixVertically(matrix, rowIndex, columnIndex, predicate, startValue = 0) {
+function countCellsInMatrixVertically(
+  matrix: Matrix,
+  rowIndex: number,
+  columnIndex: number,
+  predicate: CellPredicate,
+  startValue = 0
+): number {
   const { rowCount } = getMatrixDimensions(matrix);
 
   return rowIndex < rowCount && predicate(matrix[rowIndex][columnIndex])
@@ -205,9 +286,9 @@ function countCellsInMatrixVertically(matrix, rowIndex, columnIndex, predicate, 
     : startValue;
 }
 
-function getHorizontalNeighborsInMatrix(matrix, rowIndex, columnIndex) {
+function getHorizontalNeighborsInMatrix(matrix: Matrix, rowIndex: number, columnIndex: number) {
   const { columnCount } = getMatrixDimensions(matrix);
-  const neighbors = [];
+  const neighbors: Matrix[number] = [];
   if (columnIndex > 0) {
     neighbors.push(matrix[rowIndex][columnIndex - 1]);
   }
@@ -217,9 +298,9 @@ function getHorizontalNeighborsInMatrix(matrix, rowIndex, columnIndex) {
   return neighbors;
 }
 
-function getVerticalNeighborsInMatrix(matrix, rowIndex, columnIndex) {
+function getVerticalNeighborsInMatrix(matrix: Matrix, rowIndex: number, columnIndex: number) {
   const { rowCount } = getMatrixDimensions(matrix);
-  const neighbors = [];
+  const neighbors: Matrix[number] = [];
   if (rowIndex > 0) {
     neighbors.push(matrix[rowIndex - 1][columnIndex]);
   }
@@ -229,11 +310,11 @@ function getVerticalNeighborsInMatrix(matrix, rowIndex, columnIndex) {
   return neighbors;
 }
 
-function tableModelToMatrix(tableModel, ignoreEmptySlots) {
+function tableModelToMatrix(tableModel: TableModel, ignoreEmptySlots: boolean): Matrix {
   const { rowCount, columnCount, cells } = tableModel;
 
   // 1. Create the matrix and fill each cell with `null`
-  const matrix = createTableCellsInRows(rowCount, columnCount, () => null);
+  const matrix = createTableCellsInRows<TableCell | null>(rowCount, columnCount, () => null);
 
   // 2. Occupy slots with existing cells while checking each cell for data consistency
   cells.forEach(cell => {
@@ -262,19 +343,22 @@ function tableModelToMatrix(tableModel, ignoreEmptySlots) {
   return matrix;
 }
 
-function matrixToTableModel(matrix) {
+function matrixToTableModel(matrix: Matrix): TableModel {
   const { rowCount, columnCount } = getMatrixDimensions(matrix);
-  const processedCells = new Set();
-  const cells = [];
+  const processedCells = new Set<TableCell>();
+  const cells: TableCell[] = [];
 
   // 1. Fill up empty slots in the matrix by new cells (or neighbors in case of combined cells)
   visitAllCells(rowCount, columnCount, (rowIndex, columnIndex) => {
     if (!matrix[rowIndex][columnIndex]) {
       const horizontalNeighbors = getHorizontalNeighborsInMatrix(matrix, rowIndex, columnIndex);
       const verticalNeighbors = getVerticalNeighborsInMatrix(matrix, rowIndex, columnIndex);
-      if (horizontalNeighbors.length === 2 && areMatrixCellsIdentical(...horizontalNeighbors)) {
+      if (horizontalNeighbors.length === 2 && areMatrixCellsIdentical(horizontalNeighbors[0], horizontalNeighbors[1])) {
         matrix[rowIndex][columnIndex] = horizontalNeighbors[0];
-      } else if (verticalNeighbors.length === 2 && areMatrixCellsIdentical(...verticalNeighbors)) {
+      } else if (
+        verticalNeighbors.length === 2
+        && areMatrixCellsIdentical(verticalNeighbors[0], verticalNeighbors[1])
+      ) {
         matrix[rowIndex][columnIndex] = verticalNeighbors[0];
       } else {
         matrix[rowIndex][columnIndex] = createEmptyCell(rowIndex, columnIndex);
@@ -284,7 +368,8 @@ function matrixToTableModel(matrix) {
 
   // 2. Collect the cells ordered first by row then by column while adjusting row and column indices/spans
   visitAllCells(rowCount, columnCount, (rowIndex, columnIndex) => {
-    const currentCell = matrix[rowIndex][columnIndex];
+    // The first step has filled all slots
+    const currentCell = matrix[rowIndex][columnIndex] as TableCell;
     if (!processedCells.has(currentCell)) {
       const rowSpan = countCellsInMatrixVertically(matrix, rowIndex, columnIndex, cell =>
         areMatrixCellsIdentical(cell, currentCell)
@@ -301,25 +386,29 @@ function matrixToTableModel(matrix) {
   return { rowCount, columnCount, cells };
 }
 
-function insertRowInMatrix(matrix, rowIndex) {
+function insertRowInMatrix(matrix: Matrix, rowIndex: number): Matrix {
   const { columnCount } = getMatrixDimensions(matrix);
   const newRow = Array.from({ length: columnCount }, () => null);
   return insertItemAt(matrix, newRow, rowIndex);
 }
 
-function insertColumnInMatrix(matrix, columnIndex) {
+function insertColumnInMatrix(matrix: Matrix, columnIndex: number): Matrix {
   return matrix.map(row => insertItemAt(row, null, columnIndex));
 }
 
-function deleteRowInMatrix(matrix, rowIndex) {
+function deleteRowInMatrix(matrix: Matrix, rowIndex: number): Matrix {
   return removeItemAt(matrix, rowIndex);
 }
 
-function deleteColumnInMatrix(matrix, columnIndex) {
+function deleteColumnInMatrix(matrix: Matrix, columnIndex: number): Matrix {
   return matrix.map(row => removeItemAt(row, columnIndex));
 }
 
-function modifyTableAsMatrix(tableModel, modifierFunction = matrix => matrix, ignoreEmptySlots = false) {
+function modifyTableAsMatrix<Model extends TableModel>(
+  tableModel: Model,
+  modifierFunction: (matrix: Matrix) => Matrix = matrix => matrix,
+  ignoreEmptySlots = false
+): Model {
   let matrix = tableModelToMatrix(tableModel, ignoreEmptySlots);
   matrix = modifierFunction(matrix);
   const newTableModel = matrixToTableModel(matrix);
@@ -327,39 +416,39 @@ function modifyTableAsMatrix(tableModel, modifierFunction = matrix => matrix, ig
   return { ...tableModel, ...newTableModel };
 }
 
-export function insertRow(tableModel, rowIndex) {
+export function insertRow<Model extends TableModel>(tableModel: Model, rowIndex: number): Model {
   return modifyTableAsMatrix(tableModel, matrix => insertRowInMatrix(matrix, rowIndex));
 }
 
-export function insertRowBefore(tableModel, rowIndex) {
+export function insertRowBefore<Model extends TableModel>(tableModel: Model, rowIndex: number): Model {
   return insertRow(tableModel, rowIndex);
 }
 
-export function insertRowAfter(tableModel, rowIndex) {
+export function insertRowAfter<Model extends TableModel>(tableModel: Model, rowIndex: number): Model {
   return insertRow(tableModel, rowIndex + 1);
 }
 
-export function insertColumn(tableModel, columnIndex) {
+export function insertColumn<Model extends TableModel>(tableModel: Model, columnIndex: number): Model {
   return modifyTableAsMatrix(tableModel, matrix => insertColumnInMatrix(matrix, columnIndex));
 }
 
-export function insertColumnBefore(tableModel, columnIndex) {
+export function insertColumnBefore<Model extends TableModel>(tableModel: Model, columnIndex: number): Model {
   return insertColumn(tableModel, columnIndex);
 }
 
-export function insertColumnAfter(tableModel, columnIndex) {
+export function insertColumnAfter<Model extends TableModel>(tableModel: Model, columnIndex: number): Model {
   return insertColumn(tableModel, columnIndex + 1);
 }
 
-export function deleteRow(tableModel, rowIndex) {
+export function deleteRow<Model extends TableModel>(tableModel: Model, rowIndex: number): Model {
   return modifyTableAsMatrix(tableModel, matrix => deleteRowInMatrix(matrix, rowIndex));
 }
 
-export function deleteColumn(tableModel, columnIndex) {
+export function deleteColumn<Model extends TableModel>(tableModel: Model, columnIndex: number): Model {
   return modifyTableAsMatrix(tableModel, matrix => deleteColumnInMatrix(matrix, columnIndex));
 }
 
-function doAreasOverlap(area1, area2) {
+function doAreasOverlap(area1: Area, area2: Area) {
   const isArea1OutsideOfArea2 =
     area1.toRowIndex < area2.fromRowIndex
     || area1.fromRowIndex > area2.toRowIndex
@@ -369,7 +458,8 @@ function doAreasOverlap(area1, area2) {
   return !isArea1OutsideOfArea2;
 }
 
-function getCellAt(tableModel, rowIndex, columnIndex) {
+function getCellAt(tableModel: TableModel, rowIndex: number, columnIndex: number) {
+  // The table has a cell in every slot
   return tableModel.cells.find(cell =>
     doAreasOverlap(
       {
@@ -385,10 +475,10 @@ function getCellAt(tableModel, rowIndex, columnIndex) {
         toColumnIndex: columnIndex
       }
     )
-  );
+  ) as TableCell;
 }
 
-function isCellInArea(cell, area) {
+function isCellInArea(cell: TableCell, area: Area) {
   return doAreasOverlap(area, {
     fromRowIndex: cell.rowIndex,
     toRowIndex: cell.rowIndex + cell.rowSpan - 1,
@@ -397,8 +487,8 @@ function isCellInArea(cell, area) {
   });
 }
 
-function getNeededAreaForCells(cells) {
-  return cells.reduce(
+function getNeededAreaForCells(cells: TableCell[]) {
+  return cells.reduce<Partial<Area>>(
     (area, cell) => ({
       fromRowIndex: Math.min(cell.rowIndex, area.fromRowIndex ?? cell.rowIndex),
       toRowIndex: Math.max(cell.rowIndex + cell.rowSpan - 1, area.toRowIndex ?? cell.rowIndex + cell.rowSpan - 1),
@@ -409,11 +499,11 @@ function getNeededAreaForCells(cells) {
       )
     }),
     {}
-  );
+  ) as Area;
 }
 
-function createConnectedCell(cells, targetArea) {
-  cells.sort(by(x => x.rowIndex).thenBy(x => x.columnIndex));
+function createConnectedCell(cells: TableCell[], targetArea: Area): TableCell {
+  cells.sort(firstBy((x: TableCell) => x.rowIndex).thenBy(x => x.columnIndex));
   const firstCell = cells[0];
   return {
     ...firstCell,
@@ -428,12 +518,12 @@ function createConnectedCell(cells, targetArea) {
   };
 }
 
-export function connectCells(tableModel, area) {
-  const cellsToConnect = new Set();
+export function connectCells<Model extends TableModel>(tableModel: Model, area: Area): Model {
+  const cellsToConnect = new Set<TableCell>();
   const remainingCells = new Set(tableModel.cells);
 
   let actuallyNeededArea = area;
-  let currentlyProcessedArea = {};
+  let currentlyProcessedArea: Partial<Area> = {};
   while (!deepEqual(currentlyProcessedArea, actuallyNeededArea)) {
     for (const cell of [...remainingCells]) {
       if (isCellInArea(cell, actuallyNeededArea)) {
@@ -449,11 +539,17 @@ export function connectCells(tableModel, area) {
 
   return {
     ...tableModel,
-    cells: [...remainingCells, mergedCell].sort(by(cell => cell.rowIndex).thenBy(cell => cell.columnIndex))
+    cells: [...remainingCells, mergedCell].sort(
+      firstBy((cell: TableCell) => cell.rowIndex).thenBy(cell => cell.columnIndex)
+    )
   };
 }
 
-export function connectToRowBefore(tableModel, rowIndex, columnIndex) {
+export function connectToRowBefore<Model extends TableModel>(
+  tableModel: Model,
+  rowIndex: number,
+  columnIndex: number
+): Model {
   const startCell = getCellAt(tableModel, rowIndex, columnIndex);
   return modifyTableAsMatrix(
     connectCells(tableModel, {
@@ -465,7 +561,11 @@ export function connectToRowBefore(tableModel, rowIndex, columnIndex) {
   );
 }
 
-export function connectToRowAfter(tableModel, rowIndex, columnIndex) {
+export function connectToRowAfter<Model extends TableModel>(
+  tableModel: Model,
+  rowIndex: number,
+  columnIndex: number
+): Model {
   const startCell = getCellAt(tableModel, rowIndex, columnIndex);
   return modifyTableAsMatrix(
     connectCells(tableModel, {
@@ -477,7 +577,11 @@ export function connectToRowAfter(tableModel, rowIndex, columnIndex) {
   );
 }
 
-export function connectToColumnBefore(tableModel, rowIndex, columnIndex) {
+export function connectToColumnBefore<Model extends TableModel>(
+  tableModel: Model,
+  rowIndex: number,
+  columnIndex: number
+): Model {
   const startCell = getCellAt(tableModel, rowIndex, columnIndex);
   return modifyTableAsMatrix(
     connectCells(tableModel, {
@@ -489,7 +593,11 @@ export function connectToColumnBefore(tableModel, rowIndex, columnIndex) {
   );
 }
 
-export function connectToColumnAfter(tableModel, rowIndex, columnIndex) {
+export function connectToColumnAfter<Model extends TableModel>(
+  tableModel: Model,
+  rowIndex: number,
+  columnIndex: number
+): Model {
   const startCell = getCellAt(tableModel, rowIndex, columnIndex);
   return modifyTableAsMatrix(
     connectCells(tableModel, {
@@ -501,7 +609,11 @@ export function connectToColumnAfter(tableModel, rowIndex, columnIndex) {
   );
 }
 
-export function disconnectCell(tableModel, rowIndex, columnIndex) {
+export function disconnectCell<Model extends TableModel>(
+  tableModel: Model,
+  rowIndex: number,
+  columnIndex: number
+): Model {
   let newTableModel = tableModel;
   let shouldLookForMoreCombinedCells = true;
 
@@ -527,7 +639,10 @@ export function disconnectCell(tableModel, rowIndex, columnIndex) {
   return newTableModel;
 }
 
-const designerActionExecutors = {
+const designerActionExecutors: Record<
+  DesignerCellAction,
+  <Model extends TableModel>(tableModel: Model, designerCell: DesignerCell) => Model
+> = {
   [DESIGNER_CELL_ACTION.convertAllToHeaderCells]: (t, c) =>
     changeCellType(t, c.rowIndex, c.columnIndex, CELL_TYPE.header),
   [DESIGNER_CELL_ACTION.convertToHeaderRow]: (t, c) => changeCellType(t, c.rowIndex, c.columnIndex, CELL_TYPE.header),
@@ -564,7 +679,11 @@ const designerActionExecutors = {
     changeHorizontalAlignment(t, c.rowIndex, c.columnIndex, HORIZONTAL_ALIGNMENT.right)
 };
 
-export function executeDesignerAction(tableModel, designerCell, action) {
+export function executeDesignerAction<Model extends TableModel>(
+  tableModel: Model,
+  designerCell: DesignerCell,
+  action: DesignerCellAction
+): Model {
   const execute = designerActionExecutors[action];
   if (!execute) {
     throw new Error(`Invalid action: '${action}'`);

@@ -1,5 +1,4 @@
 import { Input } from '../input.tsx';
-import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { useService } from '../container-context.js';
@@ -8,8 +7,14 @@ import ClientConfig from '../../bootstrap/client-config.js';
 import { getSourceDuration } from '../../utils/source-utils.ts';
 import { formatMediaPosition } from '../../utils/media-utils.js';
 
-function MediaRangeReadonlyInput({ sourceUrl = null, playbackRange }) {
-  const clientConfig = useService(ClientConfig);
+type MediaRangeReadonlyInputProps = {
+  sourceUrl?: string | null;
+  // Start and end as fractions of the duration
+  playbackRange: number[];
+};
+
+function MediaRangeReadonlyInput({ sourceUrl = null, playbackRange }: MediaRangeReadonlyInputProps) {
+  const clientConfig = useService(ClientConfig) as { cdnRootUrl: string };
   const [sourceDuration, setSourceDuration] = useState(0);
 
   useEffect(() => {
@@ -36,10 +41,5 @@ function MediaRangeReadonlyInput({ sourceUrl = null, playbackRange }) {
 
   return <Input value={t('info', { from, to })} readOnly />;
 }
-
-MediaRangeReadonlyInput.propTypes = {
-  sourceUrl: PropTypes.string,
-  playbackRange: PropTypes.arrayOf(PropTypes.number).isRequired
-};
 
 export default MediaRangeReadonlyInput;

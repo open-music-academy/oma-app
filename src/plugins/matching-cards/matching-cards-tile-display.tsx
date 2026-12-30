@@ -1,5 +1,4 @@
 import { Button } from '../../components/ui/button.tsx';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { useIsMounted } from '../../ui/hooks.js';
 import Markdown from '../../components/markdown.tsx';
@@ -11,11 +10,35 @@ import { analyzeMediaUrl } from '../../utils/media-utils.js';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { useService } from '../../components/container-context.js';
 import PlayIcon from '../../components/icons/media-player/play-icon.jsx';
-import MediaPlayer from '../../components/media-player/media-player.jsx';
+import JsMediaPlayer from '../../components/media-player/media-player.jsx';
 import { MEDIA_SCREEN_MODE, RESOURCE_TYPE } from '../../domain/constants.js';
 import { noop } from '../../utils/noop.ts';
+import type { ComponentType, MouseEvent, ReactNode, RefObject } from 'react';
+
+type MediaPlayerApi = { play: () => void; pause: () => void; seekToTimecode: (timecode: number) => void };
+
+// The media player is JavaScript (its inferred props are too narrow)
+const MediaPlayer = JsMediaPlayer as unknown as ComponentType<{
+  clickToPlay: boolean;
+  screenMode: string;
+  sourceUrl: string;
+  renderControls: () => ReactNode;
+  playbackRange: number[];
+  renderProgressBar: () => ReactNode;
+  mediaPlayerRef: RefObject<MediaPlayerApi | null>;
+  onReady: () => void;
+}>;
 
 const DEFAULT_MATCHING_CARDS_TILE_DISPLAY_PLAYBACK_RANGE = [0, 1];
+
+type MatchingCardsTileDisplayProps = {
+  text?: string;
+  sourceUrl?: string;
+  playbackRange?: number[];
+  playMedia?: boolean;
+  canTogglePlayMedia?: boolean;
+  onTogglePlayMedia?: (event: MouseEvent) => void;
+};
 
 function MatchingCardsTileDisplay({
   text = '',
@@ -24,12 +47,12 @@ function MatchingCardsTileDisplay({
   playMedia = false,
   canTogglePlayMedia = false,
   onTogglePlayMedia = noop
-}) {
-  const mediaPlayerRef = useRef();
+}: MatchingCardsTileDisplayProps) {
+  const mediaPlayerRef = useRef<MediaPlayerApi>(null);
   const isMounted = useIsMounted();
-  const timeoutToPlayMedia = useRef();
+  const timeoutToPlayMedia = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const hasPlayedAtLeastOnce = useRef(false);
-  const clientConfig = useService(ClientConfig);
+  const clientConfig = useService(ClientConfig) as { cdnRootUrl: string };
   const [isMediaReady, setIsMediaReady] = useState(false);
 
   const accessibleUrl = getAccessibleUrl({ url: sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl });
@@ -39,37 +62,37 @@ function MatchingCardsTileDisplay({
     setIsMediaReady(true);
   };
 
-  const handleMediaControlClick = event => {
+  const handleMediaControlClick = (event: MouseEvent) => {
     if (hasPlayedAtLeastOnce.current) {
-      mediaPlayerRef.current.seekToTimecode(0);
+      mediaPlayerRef.current?.seekToTimecode(0);
     }
     onTogglePlayMedia(event);
   };
 
   useEffect(() => {
     clearTimeout(timeoutToPlayMedia.current);
-    timeoutToPlayMedia.current = null;
+    timeoutToPlayMedia.current = undefined;
 
     if (isMediaReady && isMounted.current) {
       if (!playMedia) {
-        mediaPlayerRef.current.pause();
+        mediaPlayerRef.current?.pause();
         return;
       }
 
       if (hasPlayedAtLeastOnce.current) {
-        mediaPlayerRef.current.seekToTimecode(0);
+        mediaPlayerRef.current?.seekToTimecode(0);
       }
 
       timeoutToPlayMedia.current = setTimeout(() => {
         if (isMounted.current && playMedia) {
-          mediaPlayerRef.current.play();
+          mediaPlayerRef.current?.play();
           hasPlayedAtLeastOnce.current = true;
         }
       }, 500);
     }
   }, [mediaPlayerRef, hasPlayedAtLeastOnce, isMediaReady, playMedia, isMounted]);
 
-  const renderMediaPlayer = screenMode => {
+  const renderMediaPlayer = (screenMode: string) => {
     return (
       <MediaPlayer
         clickToPlay={false}
@@ -91,7 +114,7 @@ function MatchingCardsTileDisplay({
       case RESOURCE_TYPE.video:
         return renderMediaPlayer(MEDIA_SCREEN_MODE.video);
       case RESOURCE_TYPE.image:
-        return <img className="MatchingCardsTileDisplay-image max-w-full" src={accessibleUrl} />;
+        return <img className="max-w-full" src={accessibleUrl} />;
       default:
         return null;
     }
@@ -104,10 +127,9 @@ function MatchingCardsTileDisplay({
 
     const isVisible = isTouchDevice() || !!playMedia;
     const classes = classNames(
-      'MatchingCardsTileDisplay-mediaControlBar',
       'h-[30px] w-full justify-center bg-[#e3e3e3] p-[3px]',
-      isVisible ? 'is-visible flex' : 'hidden',
-      '[.MatchingCardsTileDisplay-surfaceOverlay:hover>&]:flex'
+      isVisible ? 'flex' : 'hidden',
+      'group-[:hover]/overlay:flex'
     );
 
     return (
@@ -125,29 +147,20 @@ function MatchingCardsTileDisplay({
   };
 
   return (
-    <div className="MatchingCardsTileDisplay">
+    <div>
       <div>
         {!!text && (
-          <div className="MatchingCardsTileDisplay-markdown flex justify-center p-2 text-center phone:text-(length:--oma-font-size-sm)">
+          <div className="flex justify-center p-2 text-center phone:text-(length:--oma-font-size-sm)">
             <Markdown>{text}</Markdown>
           </div>
         )}
         {!!accessibleUrl && renderMedia()}
       </div>
-      <div className="MatchingCardsTileDisplay-surfaceOverlay absolute inset-0 flex items-end">
+      <div className="group/overlay absolute inset-0 flex items-end">
         {!!canTogglePlayMedia && renderMediaControlBar()}
       </div>
     </div>
   );
 }
-
-MatchingCardsTileDisplay.propTypes = {
-  canTogglePlayMedia: PropTypes.bool,
-  onTogglePlayMedia: PropTypes.func,
-  playbackRange: PropTypes.arrayOf(PropTypes.number),
-  playMedia: PropTypes.bool,
-  sourceUrl: PropTypes.string,
-  text: PropTypes.string
-};
 
 export default MatchingCardsTileDisplay;

@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import deepEqual from 'fast-deep-equal';
 import Logger from '../../common/logger.js';
@@ -21,11 +20,26 @@ import {
   STROKE_WIDTH,
   TRANSPARENT_FILL_COLOR,
   WhiteboardToolbar
-} from './whiteboard-toolbar.jsx';
+} from './whiteboard-toolbar.tsx';
+import type { ToolbarMode } from './whiteboard-toolbar.tsx';
 
-const useDimensions = useDimensionsNs.default || useDimensionsNs;
+// CommonJS: Node gives the module object, esbuild the function
+const useDimensions = (useDimensionsNs as unknown as { default?: typeof useDimensionsNs }).default || useDimensionsNs;
 
 const logger = new Logger(import.meta.url);
+
+// What the canvas library saves; the application passes it on as it is
+export type CanvasData = Record<string, unknown>;
+
+type WhiteboardCanvasProps = {
+  data?: CanvasData | null;
+  disabled: boolean;
+  viewportWidth: number;
+  viewportHeight: number;
+  backgroundImageUrl?: string | null;
+  isBorderVisible: boolean;
+  onChange: (data: CanvasData) => void;
+};
 
 export function WhiteboardCanvas({
   data = null,
@@ -35,18 +49,18 @@ export function WhiteboardCanvas({
   backgroundImageUrl = null,
   isBorderVisible,
   onChange
-}) {
-  const parentRef = useRef();
-  const canvasRef = useRef();
+}: WhiteboardCanvasProps) {
+  const parentRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const isLoadingData = useRef(false);
-  const [canvas, setCanvas] = useState();
-  const httpClient = useService(HttpClient);
+  const [canvas, setCanvas] = useState<Canvas>();
+  const httpClient = useService(HttpClient) as HttpClient;
   const { t } = useTranslation('whiteboard');
-  const clientConfig = useService(ClientConfig);
-  const [fontSize, setFontSize] = useState(FONT_SIZE.medium);
-  const [toolbarMode, setToolbarMode] = useState(MODE.select);
+  const clientConfig = useService(ClientConfig) as { cdnRootUrl: string };
+  const [fontSize, setFontSize] = useState<number>(FONT_SIZE.medium);
+  const [toolbarMode, setToolbarMode] = useState<ToolbarMode>(MODE.select);
   const [fillColor, setFillColor] = useState(TRANSPARENT_FILL_COLOR);
-  const [strokeWidth, setStrokeWidth] = useState(STROKE_WIDTH.medium);
+  const [strokeWidth, setStrokeWidth] = useState<number>(STROKE_WIDTH.medium);
   const [strokeColor, setStrokeColor] = useState(DEFAULT_STROKE_COLOR);
   const { observe: dimensionsContainerRef, width: containerWidth } = useDimensions();
   const [canvasViewportInfo, setCanvasViewportInfo] = useState({ width: 0, height: 0, scale: 1, offset: 0 });
@@ -78,14 +92,14 @@ export function WhiteboardCanvas({
     newCanvas.setDimensions({ width: 0, height: 0 });
     newCanvas.renderAll();
 
-    const onKeydown = event => {
+    const onKeydown = (event: KeyboardEvent) => {
       if (!newCanvas) {
         return;
       }
 
       if (event.code === 'Delete' || event.code === 'Backspace') {
         const activeObjects = newCanvas.getActiveObjects();
-        if (activeObjects.length && !activeObjects[0].isEditing) {
+        if (activeObjects.length && !(activeObjects[0] as Textbox).isEditing) {
           newCanvas.remove(...activeObjects);
         }
       }
@@ -127,7 +141,7 @@ export function WhiteboardCanvas({
         } catch (error) {
           if (!abortController.signal.aborted) {
             isLoadingData.current = false;
-            handleError({ message: error.message, error, logger, t });
+            handleError({ message: (error as Error).message, error, logger, t });
           }
         }
       })();
@@ -166,53 +180,56 @@ export function WhiteboardCanvas({
     }
   }, [canvas, canvasViewportInfo]);
 
-  const handleToolbarModeChange = newToolbarMode => {
+  // The toolbar is used only after the canvas was created
+  const loadedCanvas = canvas as Canvas;
+
+  const handleToolbarModeChange = (newToolbarMode: ToolbarMode) => {
     setToolbarMode(newToolbarMode);
 
     if (newToolbarMode === MODE.select) {
-      canvas.isDrawingMode = false;
-      canvas.discardActiveObject();
-      canvas.renderAll();
+      loadedCanvas.isDrawingMode = false;
+      loadedCanvas.discardActiveObject();
+      loadedCanvas.renderAll();
     }
 
     if (newToolbarMode === MODE.freeDraw) {
-      canvas.isDrawingMode = true;
-      canvas.freeDrawingBrush.width = strokeWidth;
-      canvas.freeDrawingBrush.color = strokeColor;
+      loadedCanvas.isDrawingMode = true;
+      (loadedCanvas.freeDrawingBrush as PencilBrush).width = strokeWidth;
+      (loadedCanvas.freeDrawingBrush as PencilBrush).color = strokeColor;
     }
   };
 
   const handleTextClick = () => {
     setToolbarMode(MODE.select);
-    canvas.isDrawingMode = false;
+    loadedCanvas.isDrawingMode = false;
 
     const textbox = new Textbox(t('text'), {
       fill: strokeColor,
       fontSize
     });
 
-    canvas.centerObject(textbox);
-    canvas.add(textbox);
-    canvas.renderAll();
+    loadedCanvas.centerObject(textbox);
+    loadedCanvas.add(textbox);
+    loadedCanvas.renderAll();
   };
 
   const handleLineClick = () => {
     setToolbarMode(MODE.select);
-    canvas.isDrawingMode = false;
+    loadedCanvas.isDrawingMode = false;
 
     const line = new Line([50, 100, 200, 100], {
       strokeWidth,
       stroke: strokeColor
     });
 
-    canvas.centerObject(line);
-    canvas.add(line);
-    canvas.renderAll();
+    loadedCanvas.centerObject(line);
+    loadedCanvas.add(line);
+    loadedCanvas.renderAll();
   };
 
   const handleArrowClick = () => {
     setToolbarMode(MODE.select);
-    canvas.isDrawingMode = false;
+    loadedCanvas.isDrawingMode = false;
 
     const triangle = new Triangle({
       strokeWidth,
@@ -234,14 +251,14 @@ export function WhiteboardCanvas({
 
     const arrow = new Group([line, triangle]);
 
-    canvas.centerObject(arrow);
-    canvas.add(arrow);
-    canvas.renderAll();
+    loadedCanvas.centerObject(arrow);
+    loadedCanvas.add(arrow);
+    loadedCanvas.renderAll();
   };
 
   const handleRectangleClick = () => {
     setToolbarMode(MODE.select);
-    canvas.isDrawingMode = false;
+    loadedCanvas.isDrawingMode = false;
 
     const rectangle = new Rect({
       strokeWidth,
@@ -251,14 +268,14 @@ export function WhiteboardCanvas({
       height: 100
     });
 
-    canvas.centerObject(rectangle);
-    canvas.add(rectangle);
-    canvas.renderAll();
+    loadedCanvas.centerObject(rectangle);
+    loadedCanvas.add(rectangle);
+    loadedCanvas.renderAll();
   };
 
   const handleCircleClick = () => {
     setToolbarMode(MODE.select);
-    canvas.isDrawingMode = false;
+    loadedCanvas.isDrawingMode = false;
 
     const circle = new Circle({
       strokeWidth,
@@ -267,14 +284,14 @@ export function WhiteboardCanvas({
       radius: 70
     });
 
-    canvas.centerObject(circle);
-    canvas.add(circle);
-    canvas.renderAll();
+    loadedCanvas.centerObject(circle);
+    loadedCanvas.add(circle);
+    loadedCanvas.renderAll();
   };
 
   const handleTriangleClick = () => {
     setToolbarMode(MODE.select);
-    canvas.isDrawingMode = false;
+    loadedCanvas.isDrawingMode = false;
 
     const triangle = new Triangle({
       stroke: strokeColor,
@@ -284,71 +301,71 @@ export function WhiteboardCanvas({
       height: 100
     });
 
-    canvas.centerObject(triangle);
-    canvas.add(triangle);
-    canvas.renderAll();
+    loadedCanvas.centerObject(triangle);
+    loadedCanvas.add(triangle);
+    loadedCanvas.renderAll();
   };
 
   const handleEraseClick = () => {
     setToolbarMode(MODE.select);
-    canvas.isDrawingMode = false;
+    loadedCanvas.isDrawingMode = false;
 
-    const activeObjects = canvas.getActiveObjects();
-    if (activeObjects.length && !activeObjects[0].isEditing) {
-      canvas.remove(...activeObjects);
+    const activeObjects = loadedCanvas.getActiveObjects();
+    if (activeObjects.length && !(activeObjects[0] as Textbox).isEditing) {
+      loadedCanvas.remove(...activeObjects);
     }
   };
 
-  const handleFontSizeChange = newFontSize => {
+  const handleFontSizeChange = (newFontSize: number) => {
     setFontSize(newFontSize);
-    const activeObjects = canvas.getActiveObjects();
+    const activeObjects = loadedCanvas.getActiveObjects();
 
     if (activeObjects.length) {
       activeObjects.forEach(activeObject => {
         activeObject.set('fontSize', newFontSize);
       });
-      canvas.renderAll();
-      canvas.fire('object:modified');
+      loadedCanvas.renderAll();
+      loadedCanvas.fire('object:modified');
     }
   };
 
-  const handleStrokeWidthChange = newStrokeWidth => {
+  const handleStrokeWidthChange = (newStrokeWidth: number) => {
     setStrokeWidth(newStrokeWidth);
-    const activeObjects = canvas.getActiveObjects();
+    const activeObjects = loadedCanvas.getActiveObjects();
 
-    if (canvas.isDrawingMode) {
-      canvas.freeDrawingBrush.width = newStrokeWidth;
+    if (loadedCanvas.isDrawingMode) {
+      (loadedCanvas.freeDrawingBrush as PencilBrush).width = newStrokeWidth;
     }
 
     if (activeObjects.length) {
       activeObjects.forEach(activeObject => {
         const isArrow = activeObject.type === 'group';
         if (isArrow) {
-          activeObject.getObjects().forEach(arrowPart => {
+          (activeObject as Group).getObjects().forEach(arrowPart => {
             arrowPart.set('strokeWidth', newStrokeWidth);
           });
         } else if (activeObject.type !== 'textbox') {
           activeObject.set('strokeWidth', newStrokeWidth);
         }
       });
-      canvas.renderAll();
-      canvas.fire('object:modified');
+      loadedCanvas.renderAll();
+      loadedCanvas.fire('object:modified');
     }
   };
 
-  const handleStrokeColorChange = newStrokeColor => {
+  const handleStrokeColorChange = (newStrokeColor: string) => {
     setStrokeColor(newStrokeColor);
-    const activeObjects = canvas.getActiveObjects();
+    const activeObjects = loadedCanvas.getActiveObjects();
 
-    if (canvas.isDrawingMode) {
-      canvas.freeDrawingBrush.color = newStrokeColor;
+    if (loadedCanvas.isDrawingMode) {
+      (loadedCanvas.freeDrawingBrush as PencilBrush).color = newStrokeColor;
     }
 
     if (activeObjects.length) {
       activeObjects.forEach(activeObject => {
         const isArrow = activeObject.type === 'group';
         if (isArrow) {
-          activeObject.getObjects().forEach(arrowPart => {
+          (activeObject as Group).getObjects().forEach(arrowPart => {
             arrowPart.set('stroke', newStrokeColor);
             if (arrowPart.type === 'triangle') {
               arrowPart.set('fill', newStrokeColor);
@@ -360,15 +377,15 @@ export function WhiteboardCanvas({
           activeObject.set('stroke', newStrokeColor);
         }
       });
-      canvas.renderAll();
-      canvas.fire('object:modified');
+      loadedCanvas.renderAll();
+      loadedCanvas.fire('object:modified');
     }
   };
 
-  const handleFillColorChange = newFillColor => {
+  const handleFillColorChange = (newFillColor: string) => {
     setFillColor(newFillColor);
 
-    const activeObjects = canvas.getActiveObjects();
+    const activeObjects = loadedCanvas.getActiveObjects();
 
     if (activeObjects.length) {
       activeObjects.forEach(activeObject => {
@@ -376,8 +393,8 @@ export function WhiteboardCanvas({
           activeObject.set('fill', newFillColor);
         }
       });
-      canvas.renderAll();
-      canvas.fire('object:modified');
+      loadedCanvas.renderAll();
+      loadedCanvas.fire('object:modified');
     }
   };
 
@@ -387,7 +404,7 @@ export function WhiteboardCanvas({
 
   const handleResetClick = () => {
     confirmWhiteboardReset(t, () => {
-      canvas.clear();
+      loadedCanvas.clear();
     });
   };
 
@@ -397,20 +414,23 @@ export function WhiteboardCanvas({
 
     try {
       const targetCanvas = window.document.createElement('canvas');
-      targetCanvas.width = canvas.width;
-      targetCanvas.height = canvas.height;
+      targetCanvas.width = loadedCanvas.width;
+      targetCanvas.height = loadedCanvas.height;
 
-      const withCredentials = isInternalSourceType({ url: backgroundImageUrl, cdnRootUrl: clientConfig.cdnRootUrl });
+      const withCredentials = isInternalSourceType({
+        url: backgroundImageUrl ?? undefined,
+        cdnRootUrl: clientConfig.cdnRootUrl
+      });
       await drawImageToCanvas(backgroundImageUrl, targetCanvas, withCredentials);
 
-      whiteboardContentImageUrl = canvas.toDataURL({ format: 'png' });
+      whiteboardContentImageUrl = loadedCanvas.toDataURL({ format: 'png', multiplier: 1 });
       await drawImageToCanvas(whiteboardContentImageUrl, targetCanvas);
 
       mergedImagePngUrl = targetCanvas.toDataURL('image/png');
 
       httpClient.download(mergedImagePngUrl, 'whiteboard.png');
     } catch (error) {
-      handleError({ message: error.message, error, logger, t });
+      handleError({ message: (error as Error).message, error, logger, t });
     } finally {
       if (whiteboardContentImageUrl) {
         URL.revokeObjectURL(whiteboardContentImageUrl);
@@ -422,21 +442,21 @@ export function WhiteboardCanvas({
   };
 
   return (
-    <div className="WhiteboardCanvas">
+    <div>
       <div
         ref={dimensionsContainerRef}
-        className={classNames('WhiteboardCanvas-dimensionsContainer relative', {
-          'is-disabled cursor-not-allowed': disabled
+        className={classNames('relative', {
+          'cursor-not-allowed': disabled
         })}
         style={{ height: canvasViewportInfo.height }}
       >
         <div
           ref={parentRef}
           className={classNames(
-            'WhiteboardCanvas-canvasContainer absolute top-0 border bg-contain bg-center bg-no-repeat',
-            { 'WhiteboardCanvas-canvasContainer--withBorder border-border-dark': isBorderVisible },
+            'absolute top-0 border bg-contain bg-center bg-no-repeat',
+            { 'border-border-dark': isBorderVisible },
             { 'border-transparent': !isBorderVisible },
-            { 'is-disabled pointer-events-none': disabled }
+            { 'pointer-events-none': disabled }
           )}
           style={{
             left: canvasViewportInfo.offset,
@@ -476,13 +496,3 @@ export function WhiteboardCanvas({
     </div>
   );
 }
-
-WhiteboardCanvas.propTypes = {
-  data: PropTypes.object,
-  disabled: PropTypes.bool.isRequired,
-  backgroundImageUrl: PropTypes.string,
-  viewportWidth: PropTypes.number.isRequired,
-  viewportHeight: PropTypes.number.isRequired,
-  isBorderVisible: PropTypes.bool.isRequired,
-  onChange: PropTypes.func.isRequired
-};

@@ -1,26 +1,29 @@
 import classNames from 'classnames';
-import { SIZE } from './constants.js';
+import { SIZE } from './constants.ts';
 import { Tooltip } from '../../components/tooltip.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { useIsMounted } from '../../ui/hooks.js';
 import { IconArrowBackUp } from '../../components/icons/icons.tsx';
 import React, { useEffect, useState } from 'react';
-import FlipCard from '../../components/flip-card.jsx';
-import { sectionDisplayProps } from '../../ui/default-prop-types.js';
-import { getRandomizedTilesFromPairs } from './matching-cards-utils.js';
-import MatchingCardsTileDisplay from './matching-cards-tile-display.jsx';
+import FlipCard from '../../components/flip-card.tsx';
+import { getRandomizedTilesFromPairs } from './matching-cards-utils.ts';
+import type { KeyedTile } from './matching-cards-utils.ts';
+import MatchingCardsTileDisplay from './matching-cards-tile-display.tsx';
 import { contentWidthClassName } from '../../components/utility-classes.ts';
+import type { SectionDisplayProps } from '../plugin-types.ts';
+import type { MatchingCardsContent } from './matching-cards-info.tsx';
+import type { MouseEvent } from 'react';
 
-function MatchingCardsDisplay({ content }) {
+function MatchingCardsDisplay({ content }: SectionDisplayProps<MatchingCardsContent>) {
   const { size, tilePairs, width } = content;
   const { t } = useTranslation('matchingCards');
 
   const isMounted = useIsMounted();
-  const [tiles, setTiles] = useState([]);
-  const [playingTileKey, setPlayingTileKey] = useState(null);
-  const [matchedTilePairKeys, setMatchedTilePairKeys] = useState([]);
-  const [currentlyFlippedTiles, setCurrentlyFlippedTiles] = useState([]);
+  const [tiles, setTiles] = useState<KeyedTile[]>([]);
+  const [playingTileKey, setPlayingTileKey] = useState<string | null>(null);
+  const [matchedTilePairKeys, setMatchedTilePairKeys] = useState<string[]>([]);
+  const [currentlyFlippedTiles, setCurrentlyFlippedTiles] = useState<KeyedTile[]>([]);
 
   useEffect(() => {
     setMatchedTilePairKeys([]);
@@ -29,18 +32,17 @@ function MatchingCardsDisplay({ content }) {
   }, [tilePairs]);
 
   const gridClasses = classNames(
-    'MatchingCardsDisplay-grid',
     contentWidthClassName(width),
     'mx-auto my-0 grid aspect-[1] gap-2.5 rounded-md bg-background-light p-2.5',
     {
-      'MatchingCardsDisplay-grid--3x3 grid-cols-[repeat(3,1fr)] grid-rows-[repeat(3,1fr)]': size === SIZE.threeByThree
+      'grid-cols-[repeat(3,1fr)] grid-rows-[repeat(3,1fr)]': size === SIZE.threeByThree
     },
     {
-      'MatchingCardsDisplay-grid--4x4 grid-cols-[repeat(4,1fr)] grid-rows-[repeat(4,1fr)]': size === SIZE.fourByFour
+      'grid-cols-[repeat(4,1fr)] grid-rows-[repeat(4,1fr)]': size === SIZE.fourByFour
     }
   );
 
-  const handleTileClick = tile => {
+  const handleTileClick = (tile: KeyedTile) => {
     let hasJustMatched = false;
 
     switch (currentlyFlippedTiles.length) {
@@ -81,7 +83,7 @@ function MatchingCardsDisplay({ content }) {
     }, 500);
   };
 
-  const handleTogglePlayMediaInTile = (event, tileKey) => {
+  const handleTogglePlayMediaInTile = (event: MouseEvent, tileKey: string) => {
     event.stopPropagation();
     setPlayingTileKey(playingTileKey === tileKey ? null : tileKey);
   };
@@ -93,7 +95,7 @@ function MatchingCardsDisplay({ content }) {
     setPlayingTileKey(lastFlippedTile && !wasMatched ? lastFlippedTile.key : null);
   }, [currentlyFlippedTiles, matchedTilePairKeys]);
 
-  const renderTile = (tile, index) => {
+  const renderTile = (tile: KeyedTile, index: number) => {
     const elementsToRender = [];
     const isFlipped = currentlyFlippedTiles.includes(tile);
     const isSingleFlipped = isFlipped && currentlyFlippedTiles.length === 1;
@@ -128,14 +130,14 @@ function MatchingCardsDisplay({ content }) {
   };
 
   return (
-    <div className="MatchingCardsDisplay flex flex-col">
+    <div className="flex flex-col">
       <div className={gridClasses}>{tiles.map(renderTile)}</div>
       <Tooltip title={t('common:reset')}>
         <Button
           aria-label="Reset"
           variant="outline"
           onClick={handleResetClick}
-          className="MatchingCardsDisplay-resetButton mx-auto mt-[15px] mb-0 block rounded-full"
+          className="mx-auto mt-[15px] mb-0 block rounded-full"
           size="icon"
         >
           <IconArrowBackUp />
@@ -144,9 +146,5 @@ function MatchingCardsDisplay({ content }) {
     </div>
   );
 }
-
-MatchingCardsDisplay.propTypes = {
-  ...sectionDisplayProps
-};
 
 export default MatchingCardsDisplay;

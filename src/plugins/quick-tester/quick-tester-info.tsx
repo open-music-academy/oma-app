@@ -1,25 +1,47 @@
 import * as z from 'zod';
 import React from 'react';
-import { TESTS_ORDER } from './constants.js';
+import { TESTS_ORDER } from './constants.ts';
 import uniqueId from '../../utils/unique-id.js';
 import cloneDeep from '../../utils/clone-deep.js';
-import QuickTesterIcon from './quick-tester-icon.jsx';
+import QuickTesterIcon from './quick-tester-icon.tsx';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { validate } from '../../domain/validation.ts';
 import { DUPLICATE_KEYS_MESSAGE, hasUniqueKeys } from '../../domain/schemas/shared-schemas.ts';
+import type { TFunction } from 'i18next';
+import type { PluginInfo } from '../plugin-types.ts';
 
-class QuickTesterInfo {
+const contentSchema = z.strictObject({
+  title: z.string(),
+  teaser: z.string(),
+  tests: z
+    .array(
+      z.strictObject({
+        key: z.string().min(1),
+        question: z.string(),
+        answer: z.string()
+      })
+    )
+    .refine(hasUniqueKeys, DUPLICATE_KEYS_MESSAGE),
+  testsOrder: z.enum(TESTS_ORDER),
+  width: z.number().min(0).max(100)
+});
+
+export type QuickTesterContent = z.infer<typeof contentSchema>;
+
+class QuickTesterInfo implements PluginInfo<QuickTesterContent> {
   static dependencies = [GithubFlavoredMarkdown];
 
   static typeName = 'quick-tester';
 
-  constructor(gfm) {
+  gfm: GithubFlavoredMarkdown;
+
+  constructor(gfm: GithubFlavoredMarkdown) {
     this.gfm = gfm;
   }
 
-  getDisplayName(t) {
+  getDisplayName(t: TFunction) {
     return t('quickTester:name');
   }
 
@@ -32,11 +54,11 @@ class QuickTesterInfo {
   }
 
   async resolveDisplayComponent() {
-    return (await import('./quick-tester-display.jsx')).default;
+    return (await import('./quick-tester-display.tsx')).default;
   }
 
   async resolveEditorComponent() {
-    return (await import('./quick-tester-editor.jsx')).default;
+    return (await import('./quick-tester-editor.tsx')).default;
   }
 
   getDefaultTest() {
@@ -47,7 +69,7 @@ class QuickTesterInfo {
     };
   }
 
-  getDefaultContent() {
+  getDefaultContent(): QuickTesterContent {
     return {
       title: '',
       teaser: '',
@@ -57,46 +79,30 @@ class QuickTesterInfo {
     };
   }
 
-  validateContent(content) {
-    const schema = z.strictObject({
-      title: z.string(),
-      teaser: z.string(),
-      tests: z
-        .array(
-          z.strictObject({
-            key: z.string().min(1),
-            question: z.string(),
-            answer: z.string()
-          })
-        )
-        .refine(hasUniqueKeys, DUPLICATE_KEYS_MESSAGE),
-      testsOrder: z.enum(TESTS_ORDER),
-      width: z.number().min(0).max(100)
-    });
-
-    validate(content, schema);
+  validateContent(content: unknown) {
+    validate(content, contentSchema);
   }
 
-  cloneContent(content) {
+  cloneContent(content: QuickTesterContent) {
     return cloneDeep(content);
   }
 
-  redactContent(content, targetRoomId) {
+  redactContent(content: QuickTesterContent, targetRoomId: string | null) {
     const redactedContent = cloneDeep(content);
 
-    redactedContent.title = this.gfm.redactCdnResources(redactedContent.title, url =>
+    redactedContent.title = this.gfm.redactCdnResources(redactedContent.title, (url: string) =>
       couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
-    redactedContent.teaser = this.gfm.redactCdnResources(redactedContent.teaser, url =>
+    redactedContent.teaser = this.gfm.redactCdnResources(redactedContent.teaser, (url: string) =>
       couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
     for (const test of redactedContent.tests) {
-      test.question = this.gfm.redactCdnResources(test.question, url =>
+      test.question = this.gfm.redactCdnResources(test.question, (url: string) =>
         couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
       );
-      test.answer = this.gfm.redactCdnResources(test.answer, url =>
+      test.answer = this.gfm.redactCdnResources(test.answer, (url: string) =>
         couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
       );
     }
@@ -104,8 +110,8 @@ class QuickTesterInfo {
     return redactedContent;
   }
 
-  getCdnResources(content) {
-    const cdnResources = [];
+  getCdnResources(content: QuickTesterContent) {
+    const cdnResources: string[] = [];
 
     cdnResources.push(...this.gfm.extractCdnResources(content.title));
     cdnResources.push(...this.gfm.extractCdnResources(content.teaser));

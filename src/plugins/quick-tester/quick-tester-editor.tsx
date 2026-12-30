@@ -1,59 +1,63 @@
 import { Radio } from '../../components/radio.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import Info from '../../components/info.tsx';
-import { TESTS_ORDER } from './constants.js';
+import { TESTS_ORDER } from './constants.ts';
 import React, { useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { IconPlus } from '../../components/icons/icons.tsx';
-import QuickTesterInfo from './quick-tester-info.jsx';
+import QuickTesterInfo from './quick-tester-info.tsx';
 import ItemPanel from '../../components/item-panel.tsx';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import { useService } from '../../components/container-context.js';
-import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.tsx';
 import { swapItemsAt, removeItemAt, moveItem } from '../../utils/array-utils.js';
 import { Form, FormItem } from '../../components/form.tsx';
+import type { SectionEditorProps } from '../plugin-types.ts';
+import type { QuickTesterContent } from './quick-tester-info.tsx';
+import type { ChangeEvent } from 'react';
+import type { RadioChangeEvent } from '../../components/radio.tsx';
+import type { DragAndDropItem } from '../../components/drag-and-drop-container.tsx';
 
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
 
-function QuickTesterEditor({ content, onContentChanged }) {
+function QuickTesterEditor({ content, onContentChanged }: SectionEditorProps<QuickTesterContent>) {
   const droppableIdRef = useRef(useId());
   const { t } = useTranslation('quickTester');
-  const quickTesterInfo = useService(QuickTesterInfo);
+  const quickTesterInfo = useService(QuickTesterInfo) as QuickTesterInfo;
 
   const { tests, testsOrder, teaser, title, width } = content;
 
-  const changeContent = newContentValues => {
+  const changeContent = (newContentValues: Partial<QuickTesterContent>) => {
     onContentChanged({ ...content, ...newContentValues });
   };
 
-  const handleTeaserChanged = event => {
+  const handleTeaserChanged = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { value } = event.target;
     changeContent({ teaser: value });
   };
 
-  const handleTitleChanged = event => {
+  const handleTitleChanged = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { value } = event.target;
     changeContent({ title: value });
   };
 
-  const handleWidthChanged = newValue => {
+  const handleWidthChanged = (newValue: number) => {
     changeContent({ width: newValue });
   };
 
-  const handleInputQuestionChanged = (key, newValue) => {
+  const handleInputQuestionChanged = (key: string, newValue: string) => {
     const newTests = tests.map(test => (test.key === key ? { ...test, question: newValue } : test));
     changeContent({ tests: newTests });
   };
 
-  const handleInputAnswerChanged = (key, newValue) => {
+  const handleInputAnswerChanged = (key: string, newValue: string) => {
     const newTests = tests.map(test => (test.key === key ? { ...test, answer: newValue } : test));
     changeContent({ tests: newTests });
   };
 
-  const handleDeleteTest = index => {
+  const handleDeleteTest = (index: number) => {
     const newTests = removeItemAt(tests, index);
     changeContent({ tests: newTests });
   };
@@ -64,25 +68,25 @@ function QuickTesterEditor({ content, onContentChanged }) {
     changeContent({ tests: newTests });
   };
 
-  const handleMoveTestUp = index => {
+  const handleMoveTestUp = (index: number) => {
     const newTests = swapItemsAt(tests, index, index - 1);
     changeContent({ tests: newTests });
   };
 
-  const handleMoveTestDown = index => {
+  const handleMoveTestDown = (index: number) => {
     const newTests = swapItemsAt(tests, index, index + 1);
     changeContent({ tests: newTests });
   };
 
-  const handleMoveTest = (fromIndex, toIndex) => {
+  const handleMoveTest = (fromIndex: number, toIndex: number) => {
     changeContent({ tests: moveItem(tests, fromIndex, toIndex) });
   };
 
-  const handleTestsOrderChanged = event => {
+  const handleTestsOrderChanged = (event: RadioChangeEvent<QuickTesterContent['testsOrder']>) => {
     changeContent({ testsOrder: event.target.value });
   };
 
-  const dragAndDropPanelItems = tests.map((test, index) => ({
+  const dragAndDropPanelItems: DragAndDropItem[] = tests.map((test, index) => ({
     key: test.key,
     render: ({ dragHandleProps, isDragged, isOtherDragged }) => {
       return (
@@ -98,9 +102,9 @@ function QuickTesterEditor({ content, onContentChanged }) {
           onMoveDown={handleMoveTestDown}
           onDelete={handleDeleteTest}
         >
-          <div className="QuickTesterEditor-testContent grid grid-flow-row gap-2.5">
+          <div className="grid grid-flow-row gap-2.5">
             <div>
-              <span className="QuickTesterEditor-testContentLabel mb-[5px] block">{t('common:question')}</span>
+              <span className="mb-[5px] block">{t('common:question')}</span>
               <MarkdownInput
                 preview
                 debounced
@@ -109,7 +113,7 @@ function QuickTesterEditor({ content, onContentChanged }) {
               />
             </div>
             <div>
-              <span className="QuickTesterEditor-testContentLabel mb-[5px] block">{t('common:answer')}</span>
+              <span className="mb-[5px] block">{t('common:answer')}</span>
               <MarkdownInput
                 preview
                 debounced
@@ -124,7 +128,7 @@ function QuickTesterEditor({ content, onContentChanged }) {
   }));
 
   return (
-    <div className="QuickTesterEditor">
+    <div>
       <Form layout="horizontal" labelAlign="left">
         <FormItem label={`${t('teaser')}:`} columns="editor">
           <MarkdownInput inline value={teaser} onChange={handleTeaserChanged} />
@@ -154,9 +158,5 @@ function QuickTesterEditor({ content, onContentChanged }) {
     </div>
   );
 }
-
-QuickTesterEditor.propTypes = {
-  ...sectionEditorProps
-};
 
 export default QuickTesterEditor;

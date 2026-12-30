@@ -1,27 +1,36 @@
 import React, { useCallback } from 'react';
 import Markdown from '../../components/markdown.tsx';
-import { WhiteboardCanvas } from './whiteboard-canvas.jsx';
+import { WhiteboardCanvas } from './whiteboard-canvas.tsx';
+import type { CanvasData } from './whiteboard-canvas.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { useService } from '../../components/container-context.js';
 import CopyrightNotice from '../../components/copyright-notice.tsx';
-import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import { getHeightForAspectRatio } from '../../utils/aspect-ratio-utils.js';
 import { contentWidthClassName } from '../../components/utility-classes.ts';
+import type { SectionDisplayProps } from '../plugin-types.ts';
+import type { WhiteboardContent } from './whiteboard-info.tsx';
 
-const createInitialData = () => ({ canvasData: null });
+export type WhiteboardInputData = { canvasData: CanvasData | null };
 
-export default function WhiteboardDisplay({ content, input, canModifyInput, onInputChanged }) {
+const createInitialData = (): WhiteboardInputData => ({ canvasData: null });
+
+export default function WhiteboardDisplay({
+  content,
+  input,
+  canModifyInput,
+  onInputChanged
+}: SectionDisplayProps<WhiteboardContent, WhiteboardInputData>) {
   const data = input.data || createInitialData();
   const { label, width, viewportWidth, aspectRatio, image, isBorderVisible } = content;
 
-  const clientConfig = useService(ClientConfig);
+  const clientConfig = useService(ClientConfig) as { cdnRootUrl: string };
   const backgroundImageUrl = image.sourceUrl
     ? getAccessibleUrl({ url: image.sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl })
     : null;
 
   const handleCanvasDataChange = useCallback(
-    newCanvasData => {
+    (newCanvasData: CanvasData) => {
       onInputChanged({ canvasData: newCanvasData });
     },
     [onInputChanged]
@@ -30,9 +39,9 @@ export default function WhiteboardDisplay({ content, input, canModifyInput, onIn
   const viewportHeight = getHeightForAspectRatio(viewportWidth, aspectRatio);
 
   return (
-    <div className={`WhiteboardDisplay mx-auto my-0 ${contentWidthClassName(width)}`}>
+    <div className={`mx-auto my-0 ${contentWidthClassName(width)}`}>
       {!!label && (
-        <div className="WhiteboardDisplay-label pb-2.5">
+        <div className="pb-2.5">
           <Markdown inline>{label}</Markdown>
         </div>
       )}
@@ -49,7 +58,3 @@ export default function WhiteboardDisplay({ content, input, canModifyInput, onIn
     </div>
   );
 }
-
-WhiteboardDisplay.propTypes = {
-  ...sectionDisplayProps
-};

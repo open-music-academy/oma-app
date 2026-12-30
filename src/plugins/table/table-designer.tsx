@@ -1,7 +1,6 @@
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React, { useMemo, useState } from 'react';
-import TableDesignerMenu from './table-designer-menu.jsx';
+import TableDesignerMenu from './table-designer-menu.tsx';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import {
   changeCellText,
@@ -10,18 +9,20 @@ import {
   isCellAffected,
   CELL_TYPE,
   executeDesignerAction
-} from './table-utils.js';
+} from './table-utils.ts';
+import type { TableContent } from './table-info.tsx';
+import type { DesignerCell, DesignerCellAction, TableCell } from './table-utils.ts';
 
 const HEADER_SIZE = '20px';
 
-const getDesignerGridStyle = (rowCount, columnCount) => {
+const getDesignerGridStyle = (rowCount: number, columnCount: number) => {
   return {
     gridTemplateRows: `${HEADER_SIZE} repeat(${rowCount}, auto)`,
     gridTemplateColumns: `${HEADER_SIZE} repeat(${columnCount}, 1fr)`
   };
 };
 
-const getDesignerCellStyle = designerCell => {
+const getDesignerCellStyle = (designerCell: DesignerCell) => {
   return {
     gridRowStart: designerCell.rowIndex + 2,
     gridRowEnd: designerCell.rowIndex + 2 + (designerCell.rowSpan || 1),
@@ -30,7 +31,7 @@ const getDesignerCellStyle = designerCell => {
   };
 };
 
-const getDesignerCellKey = designerCell => {
+const getDesignerCellKey = (designerCell: DesignerCell) => {
   switch (designerCell.designerCellType) {
     case DESIGNER_CELL_TYPE.tableHeader:
       return DESIGNER_CELL_TYPE.tableHeader;
@@ -51,23 +52,30 @@ const getDesignerCellKey = designerCell => {
   }
 };
 
-function TableDesigner({ content, onContentChange }) {
+type CellPosition = { rowIndex: number; columnIndex: number };
+
+type TableDesignerProps = {
+  content: TableContent;
+  onContentChange: (content: TableContent) => void;
+};
+
+function TableDesigner({ content, onContentChange }: TableDesignerProps) {
   const { rowCount, columnCount } = content;
-  const [activeDesignerCellMenu, setActiveDesignerCellMenu] = useState(null);
+  const [activeDesignerCellMenu, setActiveDesignerCellMenu] = useState<CellPosition | null>(null);
 
   const designerCells = useMemo(() => {
     return createTableDesignerCells(content);
   }, [content]);
 
-  const handleDesignerCellTextChange = (cell, newText) => {
+  const handleDesignerCellTextChange = (cell: DesignerCell, newText: string) => {
     onContentChange(changeCellText(content, cell.rowIndex, cell.columnIndex, newText));
   };
 
-  const handleDesignerCellAction = (action, designerCell) => {
+  const handleDesignerCellAction = (action: DesignerCellAction, designerCell: DesignerCell) => {
     onContentChange(executeDesignerAction(content, designerCell, action));
   };
 
-  const handleDesignerCellIsActiveChange = (isActive, designerCell) => {
+  const handleDesignerCellIsActiveChange = (isActive: boolean, designerCell: DesignerCell) => {
     setActiveDesignerCellMenu(currentValue => {
       if (
         !isActive
@@ -81,14 +89,14 @@ function TableDesigner({ content, onContentChange }) {
     });
   };
 
-  const renderTableHeaderGridCell = designerCell => {
+  const renderTableHeaderGridCell = (designerCell: DesignerCell) => {
     return (
       <div
         key={getDesignerCellKey(designerCell)}
         style={getDesignerCellStyle(designerCell)}
-        className="TableDesigner-gridCell TableDesigner-gridCell--tableHeader grid items-center justify-items-stretch text-center h-5 w-5"
+        className="grid items-center justify-items-stretch text-center h-5 w-5"
       >
-        <div className="TableDesigner-headerCellMenuContainer flex items-center justify-center">
+        <div className="flex items-center justify-center">
           <TableDesignerMenu
             canDeleteRow={rowCount > 1}
             canDeleteColumn={columnCount > 1}
@@ -101,14 +109,14 @@ function TableDesigner({ content, onContentChange }) {
     );
   };
 
-  const renderRowHeaderGridCell = designerCell => {
+  const renderRowHeaderGridCell = (designerCell: DesignerCell) => {
     return (
       <div
         key={getDesignerCellKey(designerCell)}
         style={getDesignerCellStyle(designerCell)}
-        className="TableDesigner-gridCell TableDesigner-gridCell--rowHeader grid items-center justify-items-stretch text-center w-5"
+        className="grid items-center justify-items-stretch text-center w-5"
       >
-        <div className="TableDesigner-headerCellMenuContainer flex items-center justify-center">
+        <div className="flex items-center justify-center">
           <TableDesignerMenu
             canDeleteRow={rowCount > 1}
             canDeleteColumn={columnCount > 1}
@@ -121,14 +129,14 @@ function TableDesigner({ content, onContentChange }) {
     );
   };
 
-  const renderColumnHeaderGridCell = designerCell => {
+  const renderColumnHeaderGridCell = (designerCell: DesignerCell) => {
     return (
       <div
         key={getDesignerCellKey(designerCell)}
         style={getDesignerCellStyle(designerCell)}
-        className="TableDesigner-gridCell TableDesigner-gridCell--columnHeader grid items-center justify-items-stretch text-center h-5"
+        className="grid items-center justify-items-stretch text-center h-5"
       >
-        <div className="TableDesigner-headerCellMenuContainer flex items-center justify-center">
+        <div className="flex items-center justify-center">
           <TableDesignerMenu
             canDeleteRow={rowCount > 1}
             canDeleteColumn={columnCount > 1}
@@ -141,24 +149,15 @@ function TableDesigner({ content, onContentChange }) {
     );
   };
 
-  const renderContentGridCell = designerCell => {
+  const renderContentGridCell = (designerCell: DesignerCell) => {
     const isCellActive =
       activeDesignerCellMenu
-      && isCellAffected(designerCell, activeDesignerCellMenu.rowIndex, activeDesignerCellMenu.columnIndex);
+      && isCellAffected(designerCell as TableCell, activeDesignerCellMenu.rowIndex, activeDesignerCellMenu.columnIndex);
 
     const isHeaderCell = designerCell.cellType === CELL_TYPE.header;
     const isBodyCell = designerCell.cellType === CELL_TYPE.body;
 
     const classes = classNames(
-      {
-        'is-active': isCellActive,
-        'TableDesigner-gridCell': true,
-        'TableDesigner-gridCell--content': true,
-        'TableDesigner-gridCell--firstInRow': designerCell.isFirstInRow,
-        'TableDesigner-gridCell--firstInColumn': designerCell.isFirstInColumn,
-        'TableDesigner-gridCell--cellTypeHeader': isHeaderCell,
-        'TableDesigner-gridCell--cellTypeBody': isBodyCell
-      },
       'relative grid items-stretch justify-items-stretch border-r border-b border-solid border-border',
       designerCell.isFirstInRow ? 'border-l' : 'border-l-0',
       designerCell.isFirstInColumn ? 'border-t' : 'border-t-0',
@@ -171,14 +170,12 @@ function TableDesigner({ content, onContentChange }) {
       <div key={getDesignerCellKey(designerCell)} className={classes} style={getDesignerCellStyle(designerCell)}>
         <MarkdownInput
           debounced
-          verticalAlignment={designerCell.verticalAlignment}
-          horizontalAlignment={designerCell.horizontalAlignment}
           value={designerCell.text}
           onChange={event => handleDesignerCellTextChange(designerCell, event.target.value)}
           minRows={1}
           embeddable
         />
-        <div className="TableDesigner-contentCellMenuContainer absolute top-0 right-0">
+        <div className="absolute top-0 right-0">
           <TableDesignerMenu
             canDeleteRow={!designerCell.isConnected && !(designerCell.isFirstInColumn && designerCell.isLastInColumn)}
             canDeleteColumn={!designerCell.isConnected && !(designerCell.isFirstInRow && designerCell.isLastInRow)}
@@ -192,7 +189,7 @@ function TableDesigner({ content, onContentChange }) {
     );
   };
 
-  const renderDesignerGridCell = designerCell => {
+  const renderDesignerGridCell = (designerCell: DesignerCell) => {
     switch (designerCell.designerCellType) {
       case DESIGNER_CELL_TYPE.tableHeader:
         return renderTableHeaderGridCell(designerCell);
@@ -208,9 +205,9 @@ function TableDesigner({ content, onContentChange }) {
   };
 
   return (
-    <div className="TableDesigner">
+    <div>
       <div
-        className="TableDesigner-grid mt-[-20px] mr-0 mb-0 ml-[-20px] grid w-[calc(100%+20px)]"
+        className="mt-[-20px] mr-0 mb-0 ml-[-20px] grid w-[calc(100%+20px)]"
         style={getDesignerGridStyle(rowCount, columnCount)}
       >
         {designerCells.map(designerCell => renderDesignerGridCell(designerCell))}
@@ -218,22 +215,5 @@ function TableDesigner({ content, onContentChange }) {
     </div>
   );
 }
-
-TableDesigner.propTypes = {
-  content: PropTypes.shape({
-    cells: PropTypes.arrayOf(
-      PropTypes.shape({
-        rowIndex: PropTypes.number.isRequired,
-        columnIndex: PropTypes.number.isRequired,
-        rowSpan: PropTypes.number.isRequired,
-        columnSpan: PropTypes.number.isRequired,
-        text: PropTypes.string.isRequired
-      })
-    ).isRequired,
-    columnCount: PropTypes.number.isRequired,
-    rowCount: PropTypes.number.isRequired
-  }).isRequired,
-  onContentChange: PropTypes.func.isRequired
-};
 
 export default TableDesigner;

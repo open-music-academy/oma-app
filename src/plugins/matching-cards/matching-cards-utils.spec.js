@@ -1,7 +1,7 @@
-import { SIZE } from './constants.js';
+import { SIZE } from './constants.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ensureIsUnique, getSymmetricalDifference } from '../../utils/array-utils.js';
-import { getRandomizedTilesFromPairs, resizeTilePairs } from './matching-cards-utils.js';
+import { getRandomizedTilesFromPairs, resizeTilePairs } from './matching-cards-utils.ts';
 
 const createTile = ({ text, sourceUrl, playbackRange } = {}) => ({
   text: text || '',
