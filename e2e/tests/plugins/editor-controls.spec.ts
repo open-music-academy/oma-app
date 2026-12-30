@@ -112,6 +112,10 @@ test.describe('Controls in section editors', () => {
         await page.mouse.down();
         await page.mouse.move(x, from.y + from.height / 2 + 20, { steps: 5 });
         await page.mouse.move(x, to.y + to.height + 40, { steps: 10 });
+        // The library applies a move with the next frame and forgets it when the button is released before
+        await page.evaluate(
+          () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(null))))
+        );
         await page.mouse.up();
       }
     },
