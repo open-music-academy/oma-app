@@ -7,15 +7,15 @@ import routes from '../../utils/routes.ts';
 import EmptyState from '../empty-state.tsx';
 import { useTranslation } from 'react-i18next';
 import { useDateFormat } from '../locale-context.jsx';
-import HistoryIcon from '../icons/general/history-icon.jsx';
+import HistoryIcon from '../icons/general/history-icon.tsx';
 import { USER_ACTIVITY_TYPE } from '../../domain/constants.ts';
-import ItemEditedIcon from '../icons/user-activities/item-edited-icon.jsx';
-import RoomJoinedIcon from '../icons/user-activities/room-joined-icon.jsx';
-import RoomCreatedIcon from '../icons/user-activities/room-created-icon.jsx';
-import DocumentCreatedIcon from '../icons/user-activities/document-created-icon.jsx';
-import RoomMarkedFavoriteIcon from '../icons/user-activities/room-marked-favorite-icon.jsx';
-import UserMarkedFavoriteIcon from '../icons/user-activities/user-marked-favorite-icon.jsx';
-import DocumentMarkedFavoriteIcon from '../icons/user-activities/document-marked-favorite-icon.jsx';
+import ItemEditedIcon from '../icons/user-activities/item-edited-icon.tsx';
+import RoomJoinedIcon from '../icons/user-activities/room-joined-icon.tsx';
+import RoomCreatedIcon from '../icons/user-activities/room-created-icon.tsx';
+import DocumentCreatedIcon from '../icons/user-activities/document-created-icon.tsx';
+import RoomMarkedFavoriteIcon from '../icons/user-activities/room-marked-favorite-icon.tsx';
+import UserMarkedFavoriteIcon from '../icons/user-activities/user-marked-favorite-icon.tsx';
+import DocumentMarkedFavoriteIcon from '../icons/user-activities/document-marked-favorite-icon.tsx';
 
 type UserActivity = {
   type: string;

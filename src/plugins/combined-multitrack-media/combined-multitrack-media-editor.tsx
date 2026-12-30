@@ -12,7 +12,7 @@ import React, { useId, useMemo, useRef, useState } from 'react';
 import { useService } from '../../components/container-context.js';
 import TrackEditor from '../../components/media-player/track-editor.tsx';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
-import WarningIcon from '../../components/icons/general/warning-icon.jsx';
+import WarningIcon from '../../components/icons/general/warning-icon.tsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.tsx';
 import { createDefaultPlayer2Track } from './combined-multitrack-media-utils.ts';
 import TrackMixerEditor from '../../components/media-player/track-mixer-editor.tsx';

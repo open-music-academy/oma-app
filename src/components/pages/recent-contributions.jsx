@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
 import React, { useEffect, useState } from 'react';
 import { useRequest } from '../request-context.js';
-import IconFile from '../icons/general/file-icon.jsx';
+import IconFile from '../icons/general/file-icon.tsx';
 import { IconBuildingBank } from '../icons/icons.tsx';
 import ResourceTypeCell from '../resource-type-cell.jsx';
 import ResourceTitleCell from '../resource-title-cell.jsx';

@@ -16,7 +16,7 @@ import DocumentSelector from './document-selector.tsx';
 import { handleApiError } from '../ui/error-helper.ts';
 import { ROOM_USER_ROLE } from '../domain/constants.ts';
 import ClientConfig from '../bootstrap/client-config.ts';
-import WarningIcon from './icons/general/warning-icon.jsx';
+import WarningIcon from './icons/general/warning-icon.tsx';
 import RoomApiClient from '../api-clients/room-api-client.ts';
 import UserApiClient from '../api-clients/user-api-client.ts';
 import LanguageSelect from './localization/language-select.jsx';

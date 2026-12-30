@@ -12,7 +12,7 @@ import { useService } from '../container-context.js';
 import { useDateFormat } from '../locale-context.jsx';
 import { IconAlignLeft } from '../icons/icons.tsx';
 import { Trans, useTranslation } from 'react-i18next';
-import PreviewIcon from '../icons/general/preview-icon.jsx';
+import PreviewIcon from '../icons/general/preview-icon.tsx';
 import PluginRegistry from '../../plugins/plugin-registry.ts';
 import React, { Fragment, useEffect, useMemo, useState } from 'react';
 import { documentRevisionShape } from '../../ui/default-prop-types.js';

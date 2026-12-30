@@ -1,9 +1,9 @@
 import { Input } from '../input.tsx';
 import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
-import EditIcon from '../icons/general/edit-icon.jsx';
-import SaveIcon from '../icons/general/save-icon.jsx';
-import CloseIcon from '../icons/general/close-icon.jsx';
+import EditIcon from '../icons/general/edit-icon.tsx';
+import SaveIcon from '../icons/general/save-icon.tsx';
+import CloseIcon from '../icons/general/close-icon.tsx';
 import React, { Fragment, useEffect, useState } from 'react';
 import { formatMillisecondsAsDuration, tryConvertDurationToMilliseconds } from '../../utils/media-utils.ts';
 import type { ChangeEvent } from 'react';

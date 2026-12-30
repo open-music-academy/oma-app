@@ -8,7 +8,7 @@ import EmptyState from '../../empty-state.tsx';
 import { Trans, useTranslation } from 'react-i18next';
 import { useService } from '../../container-context.js';
 import { IconCloudUpload } from '../../icons/icons.tsx';
-import DeleteIcon from '../../icons/general/delete-icon.jsx';
+import DeleteIcon from '../../icons/general/delete-icon.tsx';
 import { FILE_UPLOAD_STATUS } from '../shared/constants.js';
 import ClientConfig from '../../../bootstrap/client-config.ts';
 import FilesUploadViewer from '../shared/files-upload-viewer.tsx';

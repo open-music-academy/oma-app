@@ -10,7 +10,7 @@ import PageTemplate from '../page-template.jsx';
 import { useRequest } from '../request-context.js';
 import SortingSelector from '../sorting-selector.jsx';
 import { useDateFormat } from '../locale-context.jsx';
-import CloseIcon from '../icons/general/close-icon.jsx';
+import CloseIcon from '../icons/general/close-icon.tsx';
 import ResourceTypeCell from '../resource-type-cell.jsx';
 import ResourceInfoCell from '../resource-info-cell.jsx';
 import { handleApiError } from '../../ui/error-helper.ts';

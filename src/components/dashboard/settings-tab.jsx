@@ -8,7 +8,7 @@ import { useDialogs } from '../dialog-context.jsx';
 import EmailField from '../email-field.jsx';
 import { Trans, useTranslation } from 'react-i18next';
 import { useSetUser, useUser } from '../user-context.jsx';
-import DeleteIcon from '../icons/general/delete-icon.jsx';
+import DeleteIcon from '../icons/general/delete-icon.tsx';
 import { handleApiError } from '../../ui/error-helper.ts';
 import DisplayNameField from '../display-name-field.jsx';
 import { confirmCloseAccount } from '../confirmation-dialogs.jsx';

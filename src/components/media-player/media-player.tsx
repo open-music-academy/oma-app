@@ -3,7 +3,7 @@ import Html5Player from './html5-player.jsx';
 import YoutubePlayer from './youtube-player.jsx';
 import { useService } from '../container-context.js';
 import MediaInfoDialog from './media-info-dialog.jsx';
-import AudioIcon from '../icons/general/audio-icon.jsx';
+import AudioIcon from '../icons/general/audio-icon.tsx';
 import HttpClient from '../../api-clients/http-client.ts';
 import ClientConfig from '../../bootstrap/client-config.ts';
 import { useIsFullscreenSupported } from '../../ui/hooks.ts';

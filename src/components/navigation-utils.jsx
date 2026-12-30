@@ -1,13 +1,13 @@
 import React from 'react';
 import { Badge } from './badge.tsx';
 import routes from '../utils/routes.ts';
-import HelpIcon from './icons/main-menu/help-icon.jsx';
-import UsersIcon from './icons/main-menu/users-icon.jsx';
-import IconSettings from './icons/main-menu/settings-icon.jsx';
-import DashboardIcon from './icons/main-menu/dashboard-icon.jsx';
-import AdministrationIcon from './icons/main-menu/administration-icon.jsx';
+import HelpIcon from './icons/main-menu/help-icon.tsx';
+import UsersIcon from './icons/main-menu/users-icon.tsx';
+import IconSettings from './icons/main-menu/settings-icon.tsx';
+import DashboardIcon from './icons/main-menu/dashboard-icon.tsx';
+import AdministrationIcon from './icons/main-menu/administration-icon.tsx';
 import permissions, { hasUserPermission } from '../domain/permissions.ts';
-import RecentContributionsIcon from './icons/main-menu/recent-contributions-icon.jsx';
+import RecentContributionsIcon from './icons/main-menu/recent-contributions-icon.tsx';
 import { IconZoomScan, IconCategory2, IconReportSearch, IconBell } from './icons/icons.tsx';
 
 export const getCommonNavigationMenuItems = ({ t, user, notificationsCount, helpPage, documentCategoriesPage }) => {

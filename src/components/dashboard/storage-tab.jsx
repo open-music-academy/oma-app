@@ -11,7 +11,7 @@ import { IconTextCaption } from '../icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../locale-context.jsx';
 import { handleApiError } from '../../ui/error-helper.ts';
-import PrivateIcon from '../icons/general/private-icon.jsx';
+import PrivateIcon from '../icons/general/private-icon.tsx';
 import RoomApiClient from '../../api-clients/room-api-client.ts';
 import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
 import { RoomMediaContextProvider } from '../room-media-context.jsx';

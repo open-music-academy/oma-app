@@ -3,7 +3,7 @@ import Markdown from './markdown.tsx';
 import { Modal } from './modal.tsx';
 import { Tooltip } from './tooltip.tsx';
 import { Trans, useTranslation } from 'react-i18next';
-import MarkdownIcon from './icons/markdown/markdown-icon.jsx';
+import MarkdownIcon from './icons/markdown/markdown-icon.tsx';
 import React, { Fragment, useCallback, useState } from 'react';
 import { isLetter, splitAroundWords, ZERO_WIDTH_SPACE } from '../utils/string-utils.ts';
 import { modalClassName, modalBodyClassName } from './utility-classes.ts';

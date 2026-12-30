@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { useStableCallback } from '../../ui/hooks.ts';
 import MediaVolumeSlider from './media-volume-slider.tsx';
 import ObjectWidthSlider from '../object-width-slider.tsx';
-import WarningIcon from '../icons/general/warning-icon.jsx';
+import WarningIcon from '../icons/general/warning-icon.tsx';
 import { ensureIsExcluded } from '../../utils/array-utils.ts';
 import { memoAndTransformProps } from '../../ui/react-helper.tsx';
 import { MEDIA_ASPECT_RATIO, MULTITRACK_PLAYER_TYPE, SOURCE_TYPE, type ValueOf } from '../../domain/constants.ts';

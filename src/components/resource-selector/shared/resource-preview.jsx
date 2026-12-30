@@ -9,7 +9,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { getResourceType } from '../../../utils/resource-utils.ts';
 import { browserFileType } from '../../../ui/default-prop-types.js';
 import { MEDIA_SCREEN_MODE, RESOURCE_TYPE } from '../../../domain/constants.ts';
-import FileUnknownFilledIcon from '../../icons/files/file-unknown-filled-icon.jsx';
+import FileUnknownFilledIcon from '../../icons/files/file-unknown-filled-icon.tsx';
 import { getAccessibleUrl, isInternalSourceType } from '../../../utils/source-utils.ts';
 import { noop } from '../../../utils/noop.ts';
 

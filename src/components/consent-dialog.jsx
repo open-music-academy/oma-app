@@ -8,7 +8,7 @@ import { useService } from './container-context.js';
 import { useSettings } from './settings-context.js';
 import ClientConfig from '../bootstrap/client-config.ts';
 import React, { useEffect, useState, useMemo } from 'react';
-import CookieAlertIcon from './icons/general/cookie-alert-icon.jsx';
+import CookieAlertIcon from './icons/general/cookie-alert-icon.tsx';
 import { getCookie, setLongLastingCookie } from '../common/cookie.ts';
 import { modalClassName, modalBodyClassName } from './utility-classes.ts';
 

@@ -1,16 +1,16 @@
 import urlUtils from './url-utils.ts';
 import type { TFunction } from 'i18next';
 import { RESOURCE_TYPE, type ResourceType } from '../domain/constants.ts';
-import FilePdfIcon from '../components/icons/files/file-pdf-icon.jsx';
-import FileImageIcon from '../components/icons/files/file-image-icon.jsx';
-import FileAudioIcon from '../components/icons/files/file-audio-icon.jsx';
-import FileVideoIcon from '../components/icons/files/file-video-icon.jsx';
-import FileUnknownIcon from '../components/icons/files/file-unknown-icon.jsx';
-import FilePdfFilledIcon from '../components/icons/files/file-pdf-filled-icon.jsx';
-import FileImageFilledIcon from '../components/icons/files/file-image-filled-icon.jsx';
-import FileAudioFilledIcon from '../components/icons/files/file-audio-filled-icon.jsx';
-import FileVideoFilledIcon from '../components/icons/files/file-video-filled-icon.jsx';
-import FileUnknownFilledIcon from '../components/icons/files/file-unknown-filled-icon.jsx';
+import FilePdfIcon from '../components/icons/files/file-pdf-icon.tsx';
+import FileImageIcon from '../components/icons/files/file-image-icon.tsx';
+import FileAudioIcon from '../components/icons/files/file-audio-icon.tsx';
+import FileVideoIcon from '../components/icons/files/file-video-icon.tsx';
+import FileUnknownIcon from '../components/icons/files/file-unknown-icon.tsx';
+import FilePdfFilledIcon from '../components/icons/files/file-pdf-filled-icon.tsx';
+import FileImageFilledIcon from '../components/icons/files/file-image-filled-icon.tsx';
+import FileAudioFilledIcon from '../components/icons/files/file-audio-filled-icon.tsx';
+import FileVideoFilledIcon from '../components/icons/files/file-video-filled-icon.tsx';
+import FileUnknownFilledIcon from '../components/icons/files/file-unknown-filled-icon.tsx';
 
 const resorceTypeByExtension: Record<string, ResourceType> = {
   '.jpg': RESOURCE_TYPE.image,

@@ -5,7 +5,7 @@ import EmptyState from './empty-state.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconPlus } from './icons/icons.tsx';
 import SectionDisplay from './section-display.jsx';
-import IconFile from './icons/general/file-icon.jsx';
+import IconFile from './icons/general/file-icon.tsx';
 import PluginSelectorDialog from './plugin-selector-dialog.jsx';
 import DragAndDropContainer from './lazy-drag-and-drop-container.tsx';
 import React, { Fragment, memo, useId, useRef, useState } from 'react';

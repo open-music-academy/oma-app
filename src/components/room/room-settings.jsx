@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import React, { useRef, useState } from 'react';
 import MarkdownInput from '../markdown-input.tsx';
 import RoomMetadataForm from '../room-metadata-form.jsx';
-import DeleteIcon from '../icons/general/delete-icon.jsx';
+import DeleteIcon from '../icons/general/delete-icon.tsx';
 import { handleApiError } from '../../ui/error-helper.ts';
 import { roomShape } from '../../ui/default-prop-types.js';
 import { confirmRoomDelete } from '../confirmation-dialogs.jsx';

@@ -10,7 +10,7 @@ import routes from '../../utils/routes.ts';
 import { IconTextCaption, IconMessageDots } from '../icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import { useDateFormat } from '../locale-context.jsx';
-import DeleteIcon from '../icons/general/delete-icon.jsx';
+import DeleteIcon from '../icons/general/delete-icon.tsx';
 import { documentInputShape } from '../../ui/default-prop-types.js';
 import { confirmDocumentInputDelete } from '../confirmation-dialogs.jsx';
 import { commentsCountClassName, dangerActionButtonClassName } from '../utility-classes.ts';

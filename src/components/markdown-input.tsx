@@ -11,7 +11,7 @@ import type { DebouncedInputApi } from './debounced-input.tsx';
 import { useService } from './container-context.js';
 import InputAndPreview from './input-and-preview.tsx';
 import ClientConfig from '../bootstrap/client-config.ts';
-import PreviewIcon from './icons/general/preview-icon.jsx';
+import PreviewIcon from './icons/general/preview-icon.tsx';
 import NeverScrollingTextArea from './never-scrolling-text-area.tsx';
 import MarkdownResourceSelector from './markdown-resource-selector.tsx';
 import GithubFlavoredMarkdown from '../common/github-flavored-markdown.ts';

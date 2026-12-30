@@ -9,17 +9,17 @@ import { useService } from '../container-context.js';
 import { useSettings } from '../settings-context.js';
 import LazyMediaPlayer from '../media-player/lazy-media-player.tsx';
 import ClientConfig from '../../bootstrap/client-config.ts';
-import PdfIcon from '../icons/homepage-features/pdf-icon.jsx';
-import TextIcon from '../icons/homepage-features/text-icon.jsx';
-import RoomIcon from '../icons/homepage-features/room-icon.jsx';
+import PdfIcon from '../icons/homepage-features/pdf-icon.tsx';
+import TextIcon from '../icons/homepage-features/text-icon.tsx';
+import RoomIcon from '../icons/homepage-features/room-icon.tsx';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
-import MediaIcon from '../icons/homepage-features/media-icon.jsx';
-import ImageIcon from '../icons/homepage-features/image-icon.jsx';
-import NotationIcon from '../icons/homepage-features/notation-icon.jsx';
-import AnalysisIcon from '../icons/homepage-features/analysis-icon.jsx';
-import MultitrackIcon from '../icons/homepage-features/multitrack-icon.jsx';
-import EarTrainingIcon from '../icons/homepage-features/ear-training-icon.jsx';
-import GamificationIcon from '../icons/homepage-features/gamification-icon.jsx';
+import MediaIcon from '../icons/homepage-features/media-icon.tsx';
+import ImageIcon from '../icons/homepage-features/image-icon.tsx';
+import NotationIcon from '../icons/homepage-features/notation-icon.tsx';
+import AnalysisIcon from '../icons/homepage-features/analysis-icon.tsx';
+import MultitrackIcon from '../icons/homepage-features/multitrack-icon.tsx';
+import EarTrainingIcon from '../icons/homepage-features/ear-training-icon.tsx';
+import GamificationIcon from '../icons/homepage-features/gamification-icon.tsx';
 
 function HomepageProjectPresentation({ logo }) {
   const settings = useSettings();

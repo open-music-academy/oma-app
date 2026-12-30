@@ -12,7 +12,7 @@ import { Avatar } from './avatar.tsx';
 import { Badge } from './badge.tsx';
 import { Dropdown } from './dropdown.tsx';
 import { Tooltip } from './tooltip.tsx';
-import LogoutIcon from './icons/main-menu/logout-icon.jsx';
+import LogoutIcon from './icons/main-menu/logout-icon.tsx';
 import { useNotificationsCount } from './notification-context.jsx';
 import { getCommonNavigationMenuItems } from './navigation-utils.jsx';
 import { useGetCurrentUrl, useScrollTopOffset } from '../ui/hooks.ts';

@@ -3,7 +3,7 @@ import { Switch } from '../switch.tsx';
 import PropTypes from 'prop-types';
 import { IconCheck } from '../icons/icons.tsx';
 import { useDateFormat } from '../locale-context.jsx';
-import CloseIcon from '../icons/general/close-icon.jsx';
+import CloseIcon from '../icons/general/close-icon.tsx';
 
 function UserAccountLockedStateEditor({ userAccountLockedOn = PropTypes.null, onAccountLockedOnChange }) {
   const { formatDate } = useDateFormat();

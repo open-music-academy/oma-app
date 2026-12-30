@@ -8,11 +8,11 @@ import EmptyState from '../empty-state.tsx';
 import { IconTextCaption, IconBell } from '../icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import { useDateFormat } from '../locale-context.jsx';
-import CloseIcon from '../icons/general/close-icon.jsx';
+import CloseIcon from '../icons/general/close-icon.tsx';
 import { EVENT_TYPE } from '../../domain/constants.ts';
-import CommentIcon from '../icons/general/comment-icon.jsx';
-import MessageIcon from '../icons/general/message-icon.jsx';
-import WriteIconIcon from '../icons/general/write-icon.jsx';
+import CommentIcon from '../icons/general/comment-icon.tsx';
+import MessageIcon from '../icons/general/message-icon.tsx';
+import WriteIconIcon from '../icons/general/write-icon.tsx';
 import { notificationGroupShape } from '../../ui/default-prop-types.js';
 
 function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGroup, onRemoveNotifications }) {

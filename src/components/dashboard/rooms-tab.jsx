@@ -9,11 +9,11 @@ import { useTranslation } from 'react-i18next';
 import { Switch } from '../switch.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
-import FilterIcon from '../icons/general/filter-icon.jsx';
+import FilterIcon from '../icons/general/filter-icon.tsx';
 import RoomCreationModal from '../room-creation-modal.jsx';
 import React, { Fragment, useMemo, useState } from 'react';
-import RoomJoinedIcon from '../icons/user-activities/room-joined-icon.jsx';
-import RoomCreatedIcon from '../icons/user-activities/room-created-icon.jsx';
+import RoomJoinedIcon from '../icons/user-activities/room-joined-icon.tsx';
+import RoomCreatedIcon from '../icons/user-activities/room-created-icon.tsx';
 import { roomInvitationShape, roomShape } from '../../ui/default-prop-types.js';
 import { IconEyeOff, IconEye, IconPlus } from '../icons/icons.tsx';
 

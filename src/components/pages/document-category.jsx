@@ -5,7 +5,7 @@ import routes from '../../utils/routes.ts';
 import EmptyState from '../empty-state.tsx';
 import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
-import DocumentIcon from '../icons/general/document-icon.jsx';
+import DocumentIcon from '../icons/general/document-icon.tsx';
 import DocumentCategoryDisplay from '../document-category-display.jsx';
 import { documentCategoryShape } from '../../ui/default-prop-types.js';
 

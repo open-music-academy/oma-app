@@ -7,8 +7,8 @@ import EmptyState from '../../empty-state.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconSearch } from '../../icons/icons.tsx';
 import jsUseInfiniteScroll from 'react-infinite-scroll-hook';
-import PreviewIcon from '../../icons/general/preview-icon.jsx';
-import WikimediaIcon from '../../icons/wikimedia/wikimedia-icon.jsx';
+import PreviewIcon from '../../icons/general/preview-icon.tsx';
+import WikimediaIcon from '../../icons/wikimedia/wikimedia-icon.tsx';
 import type { WikimediaFile } from '../shared/types.ts';
 import ActionButton, { ActionButtonGroup, ACTION_BUTTON_INTENT } from '../../action-button.tsx';
 

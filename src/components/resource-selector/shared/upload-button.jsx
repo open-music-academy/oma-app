@@ -3,7 +3,7 @@ import { Button } from '../../ui/button.tsx';
 import PropTypes from 'prop-types';
 import prettyBytes from 'pretty-bytes';
 import { useTranslation } from 'react-i18next';
-import UploadIcon from '../../icons/general/upload-icon.jsx';
+import UploadIcon from '../../icons/general/upload-icon.tsx';
 
 function UploadButton({ maxFiles = 1, uploadLimit = null, ...buttonProps }) {
   const { t } = useTranslation();

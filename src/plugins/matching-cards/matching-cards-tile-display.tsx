@@ -9,7 +9,7 @@ import ClientConfig from '../../bootstrap/client-config.ts';
 import { analyzeMediaUrl } from '../../utils/media-utils.ts';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { useService } from '../../components/container-context.js';
-import PlayIcon from '../../components/icons/media-player/play-icon.jsx';
+import PlayIcon from '../../components/icons/media-player/play-icon.tsx';
 import MediaPlayer from '../../components/media-player/media-player.tsx';
 import { MEDIA_SCREEN_MODE, RESOURCE_TYPE } from '../../domain/constants.ts';
 import { noop } from '../../utils/noop.ts';

@@ -9,7 +9,7 @@ import { useService } from './container-context.js';
 import { IconQuestionMark } from './icons/icons.tsx';
 import { PLUGIN_GROUP } from '../domain/constants.ts';
 import PluginRegistry from '../plugins/plugin-registry.ts';
-import PasteFromClipboardIcon from './icons/general/paste-from-clipboard-icon.jsx';
+import PasteFromClipboardIcon from './icons/general/paste-from-clipboard-icon.tsx';
 import { noop } from '../utils/noop.ts';
 import { modalBodyClassName } from './utility-classes.ts';
 

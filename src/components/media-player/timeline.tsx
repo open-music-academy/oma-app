@@ -1,8 +1,8 @@
 import { cn } from 'cn';
 import DeleteButton from '../delete-button.tsx';
 import { useTranslation } from 'react-i18next';
-import PinIcon from '../icons/general/pin-icon.jsx';
-import CloseIcon from '../icons/general/close-icon.jsx';
+import PinIcon from '../icons/general/pin-icon.tsx';
+import CloseIcon from '../icons/general/close-icon.tsx';
 import { isTouchDevice } from '../../ui/browser-helper.ts';
 import { confirmDelete } from '../confirmation-dialogs.jsx';
 import { usePercentageFormat } from '../locale-context.jsx';

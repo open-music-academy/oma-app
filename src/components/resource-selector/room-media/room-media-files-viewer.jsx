@@ -8,7 +8,7 @@ import reactDropzoneNs from 'react-dropzone';
 import EmptyState from '../../empty-state.tsx';
 import { useTranslation } from 'react-i18next';
 import FilterInput from '../../filter-input.tsx';
-import FilterIcon from '../../icons/general/filter-icon.jsx';
+import FilterIcon from '../../icons/general/filter-icon.tsx';
 import FilesGridViewer from '../shared/files-grid-viewer.tsx';
 import FilesListViewer from '../shared/files-list-viewer.tsx';
 import { FILES_VIEWER_DISPLAY } from '../../../domain/constants.ts';

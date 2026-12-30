@@ -14,8 +14,8 @@ import AbcNotation from '../../components/abc-notation.tsx';
 import ClientConfig from '../../bootstrap/client-config.ts';
 import CardSelector from '../../components/card-selector.tsx';
 import { useService } from '../../components/container-context.js';
-import PlayIcon from '../../components/icons/media-player/play-icon.jsx';
-import PauseIcon from '../../components/icons/media-player/pause-icon.jsx';
+import PlayIcon from '../../components/icons/media-player/play-icon.tsx';
+import PauseIcon from '../../components/icons/media-player/pause-icon.tsx';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.ts';
 import {
   useMidiData,
