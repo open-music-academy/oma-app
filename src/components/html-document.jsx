@@ -23,7 +23,7 @@ const parseElementDefinitions = memoizee(html => {
 
 const DEFAULT_HTML_DOCUMENT_SCRIPTS = [];
 const DEFAULT_HTML_DOCUMENT_STYLES = [];
-const DEFAULT_HTML_DOCUMENT_MODULE_PRELOADS = [];
+const DEFAULT_HTML_DOCUMENT_PRELOADS = [];
 
 function HtmlDocument({
   uiLanguage,
@@ -31,7 +31,8 @@ function HtmlDocument({
   content,
   styles = DEFAULT_HTML_DOCUMENT_STYLES,
   scripts = DEFAULT_HTML_DOCUMENT_SCRIPTS,
-  modulePreloads = DEFAULT_HTML_DOCUMENT_MODULE_PRELOADS,
+  modulePreloads = DEFAULT_HTML_DOCUMENT_PRELOADS,
+  fetchPreloads = DEFAULT_HTML_DOCUMENT_PRELOADS,
   additionalHeadHtml = ''
 }) {
   const additionalHeadElementDefinitions = parseElementDefinitions(additionalHeadHtml);
@@ -67,6 +68,9 @@ function HtmlDocument({
         />
         {additionalHeadElements}
         {styleElements}
+        {fetchPreloads.map(href => (
+          <link key={href} rel="preload" as="fetch" crossOrigin="anonymous" href={href} />
+        ))}
         {modulePreloads.map(href => (
           <link key={href} rel="modulepreload" href={href} />
         ))}
@@ -82,6 +86,7 @@ function HtmlDocument({
 HtmlDocument.propTypes = {
   additionalHeadHtml: PropTypes.string,
   content: PropTypes.string.isRequired,
+  fetchPreloads: PropTypes.arrayOf(PropTypes.string),
   modulePreloads: PropTypes.arrayOf(PropTypes.string),
   scripts: PropTypes.array,
   styles: PropTypes.array,

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import ResourceManager from './resource-manager.js';
 
 const translationObjectOriginal = {
@@ -99,5 +99,50 @@ describe('resource-manager', () => {
     const i18n = manager.createI18n('en');
     expect(i18n.t('ratings:count', { n: 0 })).toBe('no ratings');
     expect(i18n.t('ratings:count', { n: 2 })).toBe('2 ratings');
+  });
+
+  describe('when the languages are loaded on demand', () => {
+    const translationFiles = { en: '/translations-en.json', de: '/translations-de.json' };
+    const translations = {
+      '/translations-en.json': { common: { login: 'Log in' } },
+      '/translations-de.json': { common: { login: 'Anmelden' } }
+    };
+    let sut;
+
+    beforeEach(() => {
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(url => Promise.resolve(Response.json(translations[url] || {}, { status: translations[url] ? 200 : 404 })))
+      );
+      sut = new ResourceManager();
+      sut.setTranslationFiles(translationFiles);
+    });
+
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    it('loads each language once', async () => {
+      await sut.ensureLanguageIsLoaded('en');
+      await sut.ensureLanguageIsLoaded('en');
+      expect(fetch).toHaveBeenCalledExactlyOnceWith('/translations-en.json');
+      expect(sut.createI18n('en').t('common:login')).toBe('Log in');
+    });
+
+    it('loads a language before it switches to it', async () => {
+      await sut.ensureLanguageIsLoaded('en');
+      const i18n = sut.createI18n('en');
+      await sut.changeLanguage(i18n, 'de');
+      expect(i18n.language).toBe('de');
+      expect(i18n.t('common:login')).toBe('Anmelden');
+    });
+
+    it('keeps the language when the other one cannot be loaded', async () => {
+      await sut.ensureLanguageIsLoaded('en');
+      const i18n = sut.createI18n('en');
+      sut.setTranslationFiles({ de: '/missing.json' });
+      await expect(sut.changeLanguage(i18n, 'de')).rejects.toThrow("language 'de' (status 404)");
+      expect(i18n.t('common:login')).toBe('Log in');
+    });
   });
 });

@@ -126,7 +126,7 @@ Specs that use the database need the `mongo-test` container: `pnpm mongo:test:up
    - Detects circular dependencies automatically
 3. **Client Hydration**: Server renders initial HTML with data in `window.__*__` globals (user, settings, resources, licenses, etc.), then `client-bootstrapper.js` hydrates React app using `ReactDOMClient.hydrateRoot()`
 4. **Migrations**: Database migrations in `migrations/` directory, managed by umzug
-5. **Resources**: i18n translations in YAML files (`src/**/*.yml`), merged by the build into `dist/resources.json`, which the server reads at startup
+5. **Resources**: i18n translations in YAML files (`src/**/*.yml`), merged by the build into `dist/resources.json`, which the server reads at startup, and into one file for each language, which the browser loads and caches. The browser has only the current language: switch with `useChangeUiLanguage()` (`locale-context.jsx`), not with `i18n.changeLanguage`
    - Translations use namespaced structure (namespace as top-level key)
    - Translation files placed next to the components that use them
    - `src/resources/common.yml` contains shared translations
@@ -177,7 +177,7 @@ Workflows may only lint, test and build. Nothing is published or deployed from t
 - Tasks: `dev-tools/tasks.js` (plain async functions), run by `dev-tools/run.js` from the `package.json` scripts; the helpers next to them (esbuild, Tailwind CSS, Docker containers, processes, migrations) were `@educandu/dev-tools`
 - Client: esbuild bundles `src/main.js` into `dist/client/` (metafile in `dist/.meta.json`)
 - Styles: Tailwind CSS compilation of `src/tailwind.css` into `tailwind-[hash].css` (`dev-tools/tailwind.js`): the theme, the utilities used by the files its `@source` rules name, and the plain CSS files it imports. Every page links it
-- Translations: the YAML files merged into `dist/resources.json`
+- Translations: the YAML files merged into `dist/resources.json` (server), and `dist/client/translations-[language]-[hash].json` (browser)
 - Server: `src/` compiled file by file into `dist/server/` (`.jsx`, `.ts` and `.tsx` become `.js`), run with plain node and `SERVER_NODE_ARGS` (`dev-tools/node-process.js`); in development tsx runs `src/index.js` directly. Files the server reads at runtime (client build, static files, favicon data, migrations) are resolved from the application root in `src/utils/app-paths.js`, so both work
 - Docker image: the multi-stage `Dockerfile` builds the application inside the image and copies only runtime files into the final stage. Whatever the server reads at runtime outside `dist/` (`src/utils/app-paths.js`) must be copied there; check with `E2E_TARGET=oma-app-image pnpm e2e`
 - Served at `/`: `dist/client/` and the static files of `src/static/` (which include the images in `src/static/images/`); `dist/server/` is not served

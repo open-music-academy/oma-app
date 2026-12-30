@@ -19,6 +19,32 @@ test.describe('Interface language', () => {
     await page.reload();
     await expect(page.getByText('Log in', { exact: true })).toBeVisible();
   });
+
+  test('only the translations of the chosen language are loaded', async ({ page }) => {
+    const translationRequests = [];
+    page.on('request', request => {
+      const language = /\/translations-(\w+)-/.exec(request.url())?.[1];
+      language && translationRequests.push(language);
+    });
+    await page.goto('/');
+    expect(translationRequests).toEqual(['en']);
+    await switchLanguage(page, 'EN', 'DE - Deutsch');
+    await expect(page.getByText('Anmelden', { exact: true })).toBeVisible();
+    expect(translationRequests).toEqual(['en', 'de']);
+  });
+
+  test.describe('without the translations of the other language', () => {
+    test.use({ allowedErrors: [/translations-de-/] });
+
+    test('the language stays when the other translations cannot be loaded', async ({ page }) => {
+      await page.route(/\/translations-de-/, route => route.fulfill({ status: 503 }));
+      await page.goto('/');
+      await page.getByText('EN', { exact: true }).first().click();
+      await page.getByRole('menuitem', { name: 'DE - Deutsch' }).click();
+      await expect(page.getByText(/Could not load the translations/)).toBeVisible();
+      await expect(page.getByText('Log in', { exact: true })).toBeVisible();
+    });
+  });
 });
 
 test.describe('Interface language for users', () => {

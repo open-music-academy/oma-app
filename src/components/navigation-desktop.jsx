@@ -4,7 +4,7 @@ import urlUtils from '../utils/url-utils.js';
 import SearchBar from './search-bar.jsx';
 import { useUser } from './user-context.jsx';
 import { useTranslation } from 'react-i18next';
-import { useLocale } from './locale-context.jsx';
+import { useChangeUiLanguage, useLocale } from './locale-context.jsx';
 import React, { useEffect, useState } from 'react';
 import { useService } from './container-context.js';
 import { useSettings } from './settings-context.js';
@@ -24,7 +24,8 @@ function NavigationDesktop() {
   const settings = useSettings();
   const topOffset = useScrollTopOffset();
   const getCurrentUrl = useGetCurrentUrl();
-  const { t, i18n } = useTranslation('navigationDesktop');
+  const { t } = useTranslation('navigationDesktop');
+  const changeUiLanguage = useChangeUiLanguage();
   const { supportedUiLanguages, uiLanguage } = useLocale();
   const languageDataProvider = useService(LanguageDataProvider);
 
@@ -54,10 +55,11 @@ function NavigationDesktop() {
     }
   }, [isLanguageMenuOpen, isMainMenuOpen, topOffset, previousTopOffset]);
 
-  const handleLanguageMenuClick = key => {
-    i18n.changeLanguage(key);
-    setSelectedLanguageCode(key);
+  const handleLanguageMenuClick = async key => {
     setIsLanguageMenuOpen(false);
+    if (await changeUiLanguage(key)) {
+      setSelectedLanguageCode(key);
+    }
   };
 
   const handleLanguageMenuOpenChange = value => {

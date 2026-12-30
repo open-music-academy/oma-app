@@ -4,7 +4,7 @@ import SearchBar from './search-bar.jsx';
 import React, { useState } from 'react';
 import { useUser } from './user-context.jsx';
 import { useTranslation } from 'react-i18next';
-import { useLocale } from './locale-context.jsx';
+import { useChangeUiLanguage, useLocale } from './locale-context.jsx';
 import { Collapse } from './collapse.tsx';
 import { Drawer } from './drawer.tsx';
 import { Button } from './ui/button.tsx';
@@ -23,7 +23,8 @@ function NavigationMobile() {
   const settings = useSettings();
   const getCurrentUrl = useGetCurrentUrl();
   const notificationsCount = useNotificationsCount();
-  const { t, i18n } = useTranslation('navigationMobile');
+  const { t } = useTranslation('navigationMobile');
+  const changeUiLanguage = useChangeUiLanguage();
   const { supportedUiLanguages, uiLanguage } = useLocale();
   const languageDataProvider = useService(LanguageDataProvider);
 
@@ -54,9 +55,10 @@ function NavigationMobile() {
     setIsLanguageMenuExpanded(!!activeKeys.length);
   };
 
-  const handleLanguageChange = languageCode => {
-    i18n.changeLanguage(languageCode);
-    setSelectedLanguageCode(languageCode);
+  const handleLanguageChange = async languageCode => {
+    if (await changeUiLanguage(languageCode)) {
+      setSelectedLanguageCode(languageCode);
+    }
   };
 
   const handleSearch = searchText => {
