@@ -1,5 +1,5 @@
 import express from 'express';
-import Cdn from '../stores/cdn.js';
+import Cdn from '../stores/cdn.ts';
 import httpErrors from 'http-errors';
 import PageRenderer from './page-renderer.jsx';
 import permissions from '../domain/permissions.ts';

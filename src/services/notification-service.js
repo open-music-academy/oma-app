@@ -2,9 +2,9 @@ import by from 'thenby';
 import dayjs from 'dayjs';
 import isoWeek from 'dayjs/plugin/isoWeek.js';
 import Logger from '../common/logger.js';
-import UserStore from '../stores/user-store.js';
+import UserStore from '../stores/user-store.ts';
 import notificationUtils from '../utils/notification-utils.js';
-import NotificationStore from '../stores/notification-store.js';
+import NotificationStore from '../stores/notification-store.ts';
 import {
   EMAIL_NOTIFICATION_FREQUENCY,
   EMAIL_NOTIFICATION_DUE_DAY_OF_MONTH,

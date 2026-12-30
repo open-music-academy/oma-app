@@ -1,4 +1,4 @@
-import Database from '../stores/database.js';
+import Database from '../stores/database.ts';
 import AmbService from '../services/amb-service.js';
 import requestUtils from '../utils/request-utils.js';
 import ServerConfig from '../bootstrap/server-config.js';

@@ -1,9 +1,9 @@
 import routes from '../utils/routes.js';
 import urlUtils from '../utils/url-utils.js';
 import cloneDeep from '../utils/clone-deep.js';
-import UserStore from '../stores/user-store.js';
-import SettingStore from '../stores/setting-store.js';
-import DocumentStore from '../stores/document-store.js';
+import UserStore from '../stores/user-store.ts';
+import SettingStore from '../stores/setting-store.ts';
+import DocumentStore from '../stores/document-store.ts';
 import ServerConfig from '../bootstrap/server-config.js';
 import { extractUserIdsFromDocsOrRevisions } from '../domain/data-extractors.ts';
 

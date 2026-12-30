@@ -103,7 +103,7 @@ A page component gets everything it shows at first as `initialState` from its co
 
 ## Database
 
-- `src/stores/database.js` connects and creates the collections and indexes of `src/stores/collection-specs/`. MongoDB runs as a replica set, because the services use transactions.
+- `src/stores/database.ts` connects and creates the collections and indexes of `src/stores/collection-specs/`. MongoDB runs as a replica set, because the services use transactions.
 - One store for each collection. Methods take `{ session }` as the last argument; saving validates the record with the schema `…DbSchema` of `src/domain/schemas/`.
 - `TransactionRunner.run(async session => …)` runs a transaction. Pass `session` to every store call inside.
 - `LockStore` provides locks for a document, room, user and so on. Services take a lock before the transaction and release it in `finally`. A second attempt fails with a duplicate key error, and locks expire on their own.

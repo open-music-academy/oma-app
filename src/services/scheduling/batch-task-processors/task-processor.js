@@ -1,7 +1,7 @@
 import Logger from '../../../common/logger.js';
 import { serializeError } from 'serialize-error';
-import LockStore from '../../../stores/lock-store.js';
-import TaskStore from '../../../stores/task-store.js';
+import LockStore from '../../../stores/lock-store.ts';
+import TaskStore from '../../../stores/task-store.ts';
 import { TASK_TYPE } from '../../../domain/constants.ts';
 import DocumentValidationTaskProcessor from './document-validation-task-processor.js';
 import DocumentRegenerationTaskProcessor from './document-regeneration-task-processor.js';

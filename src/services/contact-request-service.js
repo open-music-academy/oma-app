@@ -1,7 +1,7 @@
 import dayjs from 'dayjs';
 import Logger from '../common/logger.js';
 import uniqueId from '../utils/unique-id.js';
-import ContactRequestStore from '../stores/contact-request-store.js';
+import ContactRequestStore from '../stores/contact-request-store.ts';
 import { CONTACT_REQUEST_EXPIRATION_IN_DAYS } from '../domain/constants.ts';
 
 const logger = new Logger(import.meta.url);

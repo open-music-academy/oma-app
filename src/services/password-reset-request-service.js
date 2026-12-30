@@ -1,4 +1,4 @@
-import PasswordResetRequestStore from '../stores/password-reset-request-store.js';
+import PasswordResetRequestStore from '../stores/password-reset-request-store.ts';
 
 class PasswordResetRequestService {
   static dependencies = [PasswordResetRequestStore];

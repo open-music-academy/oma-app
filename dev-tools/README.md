@@ -6,14 +6,14 @@ repository, run by the `package.json` scripts (see the Commands section of the r
 
 | File | Purpose |
 | --- | --- |
-| `tasks.js` | The tasks (async functions): build, development server, lint, tests, e2e, Docker services, migrations, favicon |
+| `tasks.ts` | The tasks (async functions): build, development server, lint, tests, e2e, Docker services, migrations, favicon |
 | `run.js` | Runs one task: `node dev-tools/run.js <task> [arguments]` |
 | `esbuild.js`, `esbuild-plugin-*.js` | Client bundle, server transpilation into `dist/server/`, the verovio and package-redirect plugins |
 | `compression.js`, `compression-worker.js` | Pre-compression (brotli, gzip) in worker threads |
 | `biome.js`, `typescript.js`, `vitest.js` | Run Biome, the TypeScript compiler (type check only) and Vitest with the current Node |
 | `docker-container.js`, `mongo-container.js`, `minio-container.js`, `minio-helper.js`, `maildev-container.js`, `tunnel-proxy-container.js` | The Docker services of the development environment |
 | `node-process.js`, `process.js`, `load-balanced-node-process-group.js`, `load-balancer.js` | Starting and restarting the server, also as several instances behind a load balancer |
-| `migrations.js` | Interactive database migrations (`pnpm migrate`) |
+| `migrations.ts` | Interactive database migrations (`pnpm migrate`) |
 | `cli.js`, `env.js`, `helpers.js` | Command-line arguments, environment variables, small helpers |
 
 The license of the former package is in `LICENSE`.

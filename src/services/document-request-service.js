@@ -1,5 +1,5 @@
 import ServerConfig from '../bootstrap/server-config.js';
-import DocumentRequestStore from '../stores/document-request-store.js';
+import DocumentRequestStore from '../stores/document-request-store.ts';
 import { addDays, dateToNumericDay, getDayOfWeek, getStartOfDay } from '../utils/date-utils.js';
 
 class DocumentRequestService {

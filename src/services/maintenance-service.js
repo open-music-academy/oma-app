@@ -1,8 +1,8 @@
-import Cdn from '../stores/cdn.js';
+import Cdn from '../stores/cdn.ts';
 import Logger from '../common/logger.js';
-import Database from '../stores/database.js';
+import Database from '../stores/database.ts';
 import { delay } from '../utils/time-utils.js';
-import LockStore from '../stores/lock-store.js';
+import LockStore from '../stores/lock-store.ts';
 import {
   getDocumentInputMediaRootPath,
   getMediaLibraryPath,

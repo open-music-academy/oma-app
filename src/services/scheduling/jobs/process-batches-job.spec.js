@@ -1,6 +1,6 @@
 import { assert, createSandbox } from 'sinon';
-import TaskStore from '../../../stores/task-store.js';
-import BatchStore from '../../../stores/batch-store.js';
+import TaskStore from '../../../stores/task-store.ts';
+import BatchStore from '../../../stores/batch-store.ts';
 import ProcessBatchesJob from './process-batches-job.js';
 import TaskProcessor from '../batch-task-processors/task-processor.js';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';

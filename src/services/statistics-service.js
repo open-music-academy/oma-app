@@ -1,10 +1,10 @@
 import by from 'thenby';
-import UserStore from '../stores/user-store.js';
-import DocumentStore from '../stores/document-store.js';
-import SearchRequestStore from '../stores/search-request-store.js';
-import DocumentRequestStore from '../stores/document-request-store.js';
-import DocumentRevisionStore from '../stores/document-revision-store.js';
-import MediaLibraryItemStore from '../stores/media-library-item-store.js';
+import UserStore from '../stores/user-store.ts';
+import DocumentStore from '../stores/document-store.ts';
+import SearchRequestStore from '../stores/search-request-store.ts';
+import DocumentRequestStore from '../stores/document-request-store.ts';
+import DocumentRevisionStore from '../stores/document-revision-store.ts';
+import MediaLibraryItemStore from '../stores/media-library-item-store.ts';
 
 class StatisticsService {
   static dependencies = [

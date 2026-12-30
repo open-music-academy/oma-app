@@ -1,5 +1,5 @@
 import { createSandbox } from 'sinon';
-import Database from '../stores/database.js';
+import Database from '../stores/database.ts';
 import DocumentCategoryService from './document-category-service.js';
 import { SAVE_DOCUMENT_CATEGORY_RESULT } from '../domain/constants.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';

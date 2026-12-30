@@ -1,7 +1,7 @@
 import Logger from '../../../common/logger.js';
 import { serializeError } from 'serialize-error';
-import TaskStore from '../../../stores/task-store.js';
-import BatchStore from '../../../stores/batch-store.js';
+import TaskStore from '../../../stores/task-store.ts';
+import BatchStore from '../../../stores/batch-store.ts';
 import TaskProcessor from '../batch-task-processors/task-processor.js';
 
 const logger = new Logger(import.meta.url);

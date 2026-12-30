@@ -1,5 +1,5 @@
 import { createSandbox } from 'sinon';
-import RequestLimitRecordStore from './request-limit-record-store.js';
+import RequestLimitRecordStore from './request-limit-record-store.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { destroyTestEnvironment, setupTestEnvironment, pruneTestEnvironment } from '../test-helper.js';
 

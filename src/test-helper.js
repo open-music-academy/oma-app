@@ -1,10 +1,10 @@
 import mime from 'mime';
-import Cdn from './stores/cdn.js';
+import Cdn from './stores/cdn.ts';
 import deepEqual from 'fast-deep-equal';
-import Database from './stores/database.js';
+import Database from './stores/database.ts';
 import uniqueId from './utils/unique-id.js';
 import urlUtils from './utils/url-utils.js';
-import UserStore from './stores/user-store.js';
+import UserStore from './stores/user-store.ts';
 import { DISPOSAL_PRIORITY } from './common/di.ts';
 import UserService from './services/user-service.js';
 import SettingService from './services/setting-service.js';

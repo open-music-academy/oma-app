@@ -4,7 +4,7 @@ import multerS3 from 'multer-s3';
 import type { S3Client } from '@aws-sdk/client-s3';
 import express, { type RequestHandler } from 'express';
 import httpErrors from 'http-errors';
-import type Cdn from '../stores/cdn.js';
+import type Cdn from '../stores/cdn.ts';
 import prettyBytes from 'pretty-bytes';
 import { ensureIsArray } from '../utils/array-utils.js';
 import permissions, { hasUserPermission } from './permissions.ts';

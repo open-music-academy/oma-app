@@ -1,10 +1,10 @@
-import Cdn from '../stores/cdn.js';
+import Cdn from '../stores/cdn.ts';
 import httpErrors from 'http-errors';
-import Database from '../stores/database.js';
+import Database from '../stores/database.ts';
 import uniqueId from '../utils/unique-id.js';
 import { assert, createSandbox } from 'sinon';
 import { ROLE } from '../domain/constants.ts';
-import StoragePlanStore from '../stores/storage-plan-store.js';
+import StoragePlanStore from '../stores/storage-plan-store.ts';
 import DocumentInputService from './document-input-service.js';
 import TextFieldInfo from '../plugins/text-field/text-field-info.tsx';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';

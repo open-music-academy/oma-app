@@ -1,17 +1,17 @@
 import dayjs from 'dayjs';
 import Logger from '../common/logger.js';
 import uniqueId from '../utils/unique-id.js';
-import LockStore from '../stores/lock-store.js';
-import UserStore from '../stores/user-store.js';
-import RoomStore from '../stores/room-store.js';
+import LockStore from '../stores/lock-store.ts';
+import UserStore from '../stores/user-store.ts';
+import RoomStore from '../stores/room-store.ts';
 import { serializeError } from 'serialize-error';
-import EventStore from '../stores/event-store.js';
-import DocumentStore from '../stores/document-store.js';
+import EventStore from '../stores/event-store.ts';
+import DocumentStore from '../stores/document-store.ts';
 import notificationUtils from '../utils/notification-utils.js';
-import NotificationStore from '../stores/notification-store.js';
-import TransactionRunner from '../stores/transaction-runner.js';
-import DocumentInputStore from '../stores/document-input-store.js';
-import DocumentRevisionStore from '../stores/document-revision-store.js';
+import NotificationStore from '../stores/notification-store.ts';
+import TransactionRunner from '../stores/transaction-runner.ts';
+import DocumentInputStore from '../stores/document-input-store.ts';
+import DocumentRevisionStore from '../stores/document-revision-store.ts';
 import { EVENT_TYPE, NOTIFICATION_EXPIRATION_IN_MONTHS } from '../domain/constants.ts';
 
 const logger = new Logger(import.meta.url);
