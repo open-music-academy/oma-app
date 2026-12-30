@@ -93,7 +93,7 @@ Specs that use the database need the `mongo-test` container: `pnpm mongo:test:up
 
 **Components** (`src/components/`)
 - React components organized by feature area
-- `pages/` - Full page components (admin, dashboard, document, etc.)
+- `pages/` - Full page components (admin, dashboard, document, etc.); each is a chunk of its own (`src/domain/page-resolver.js`), named like the page. The build lists the files each page needs in `dist/page-files.json`, and the server preloads them (`modulepreload`)
 - Context providers: `user-context.jsx`, `settings-context.js`, `container-context.js`
 - Shared UI components for forms, media, navigation
 

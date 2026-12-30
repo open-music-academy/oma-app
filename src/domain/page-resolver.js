@@ -1,51 +1,32 @@
 import { PAGE_NAME } from './page-name.js';
-import {
-  browserNotSupportedPage,
-  connectExternalAccountPage,
-  dashboardPage,
-  documentCategoryPage,
-  documentInputPage,
-  documentPage,
-  errorPage,
-  indexPage,
-  loginPage,
-  mediaLibraryItemPage,
-  recentContributionsPage,
-  registerPage,
-  resetPasswordPage,
-  revisionPage,
-  roomMembershipConfirmationPage,
-  roomPage,
-  searchPage,
-  userProfilePage
-} from './page-resolver-primary-pages.js';
-import { adminPage, batchesPage, contentManagementPage, statisticsPage } from './page-resolver-secondary-pages.js';
 
+// Every page is a chunk of its own, which the browser loads only for that page. The files are named like the pages:
+// the build finds the files to preload by that name (dev-tools/esbuild-plugin-page-files.js).
 const pageImporters = {
-  [PAGE_NAME.room]: async () => await Promise.resolve(roomPage),
-  [PAGE_NAME.error]: async () => await Promise.resolve(errorPage),
-  [PAGE_NAME.index]: async () => await Promise.resolve(indexPage),
-  [PAGE_NAME.login]: async () => await Promise.resolve(loginPage),
-  [PAGE_NAME.admin]: async () => await Promise.resolve(adminPage),
-  [PAGE_NAME.search]: async () => await Promise.resolve(searchPage),
-  [PAGE_NAME.batches]: async () => await Promise.resolve(batchesPage),
-  [PAGE_NAME.register]: async () => await Promise.resolve(registerPage),
-  [PAGE_NAME.document]: async () => await Promise.resolve(documentPage),
-  [PAGE_NAME.revision]: async () => await Promise.resolve(revisionPage),
-  [PAGE_NAME.dashboard]: async () => await Promise.resolve(dashboardPage),
-  [PAGE_NAME.statistics]: async () => await Promise.resolve(statisticsPage),
-  [PAGE_NAME.userProfile]: async () => await Promise.resolve(userProfilePage),
-  [PAGE_NAME.documentInput]: async () => await Promise.resolve(documentInputPage),
-  [PAGE_NAME.resetPassword]: async () => await Promise.resolve(resetPasswordPage),
-  [PAGE_NAME.tests]: async () => (await import('../components/pages/tests.tsx')).default,
-  [PAGE_NAME.documentCategory]: async () => await Promise.resolve(documentCategoryPage),
-  [PAGE_NAME.mediaLibraryItem]: async () => await Promise.resolve(mediaLibraryItemPage),
-  [PAGE_NAME.contentManagement]: async () => await Promise.resolve(contentManagementPage),
-  [PAGE_NAME.recentContributions]: async () => await Promise.resolve(recentContributionsPage),
-  [PAGE_NAME.browserNotSupported]: async () => await Promise.resolve(browserNotSupportedPage),
-  [PAGE_NAME.comparison]: async () => (await import('../components/pages/comparison.jsx')).default,
-  [PAGE_NAME.connectExternalAccount]: async () => await Promise.resolve(connectExternalAccountPage),
-  [PAGE_NAME.roomMembershipConfirmation]: async () => await Promise.resolve(roomMembershipConfirmationPage)
+  [PAGE_NAME.room]: () => import('../components/pages/room.tsx'),
+  [PAGE_NAME.error]: () => import('../components/pages/error.jsx'),
+  [PAGE_NAME.index]: () => import('../components/pages/index.jsx'),
+  [PAGE_NAME.login]: () => import('../components/pages/login.jsx'),
+  [PAGE_NAME.admin]: () => import('../components/pages/admin.jsx'),
+  [PAGE_NAME.tests]: () => import('../components/pages/tests.tsx'),
+  [PAGE_NAME.search]: () => import('../components/pages/search.jsx'),
+  [PAGE_NAME.batches]: () => import('../components/pages/batches.jsx'),
+  [PAGE_NAME.document]: () => import('../components/pages/document.tsx'),
+  [PAGE_NAME.revision]: () => import('../components/pages/revision.jsx'),
+  [PAGE_NAME.register]: () => import('../components/pages/register.jsx'),
+  [PAGE_NAME.dashboard]: () => import('../components/pages/dashboard.tsx'),
+  [PAGE_NAME.comparison]: () => import('../components/pages/comparison.jsx'),
+  [PAGE_NAME.statistics]: () => import('../components/pages/statistics.jsx'),
+  [PAGE_NAME.userProfile]: () => import('../components/pages/user-profile.tsx'),
+  [PAGE_NAME.documentInput]: () => import('../components/pages/document-input.jsx'),
+  [PAGE_NAME.resetPassword]: () => import('../components/pages/reset-password.jsx'),
+  [PAGE_NAME.documentCategory]: () => import('../components/pages/document-category.jsx'),
+  [PAGE_NAME.mediaLibraryItem]: () => import('../components/pages/media-library-item.jsx'),
+  [PAGE_NAME.contentManagement]: () => import('../components/pages/content-management.jsx'),
+  [PAGE_NAME.recentContributions]: () => import('../components/pages/recent-contributions.jsx'),
+  [PAGE_NAME.browserNotSupported]: () => import('../components/pages/browser-not-supported.jsx'),
+  [PAGE_NAME.connectExternalAccount]: () => import('../components/pages/connect-external-account.jsx'),
+  [PAGE_NAME.roomMembershipConfirmation]: () => import('../components/pages/room-membership-confirmation.jsx')
 };
 
 export default class PageResolver {
@@ -58,7 +39,7 @@ export default class PageResolver {
       throw new Error(`Invalid page name: '${pageName}'`);
     }
 
-    return await pageImporters[pageName]();
+    return (await pageImporters[pageName]()).default;
   }
 
   getCachedPageComponent(pageName) {

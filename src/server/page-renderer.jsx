@@ -1,7 +1,7 @@
 import React from 'react';
 import { globSync } from 'glob';
 import { EOL } from 'node:os';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { appPaths } from '../utils/app-paths.js';
 import htmlescape from 'htmlescape';
 import Root from '../components/root.jsx';
@@ -25,6 +25,9 @@ const entryPoints = {
   scripts: hashedFiles('main-[hash].js').map(fileName => `/${fileName}`),
   styles: hashedFiles('tailwind-[hash].css').map(fileName => `/${fileName}`)
 };
+
+// The files that each page needs, for preloading (none before the first build)
+const pageFiles = existsSync(appPaths.pageFilesFile) ? JSON.parse(readFileSync(appPaths.pageFilesFile, 'utf8')) : {};
 
 // Favicon and web manifest links, generated with "pnpm favicon:generate"
 const faviconHeadHtml = JSON.parse(readFileSync(appPaths.faviconDataFile, 'utf8')).favicon.html_code;
@@ -58,10 +61,10 @@ class PageRenderer {
     this.pageResolver = pageResolver;
   }
 
-  renderHtml({ uiLanguage, title, styles, scripts, ContentRoot, contentProps, additionalHeadHtml }) {
+  renderHtml({ uiLanguage, title, styles, scripts, modulePreloads, ContentRoot, contentProps, additionalHeadHtml }) {
     const content = ReactDOMServer.renderToString(<ContentRoot {...contentProps} />);
 
-    const pageProps = { uiLanguage, title, content, styles, scripts, additionalHeadHtml };
+    const pageProps = { uiLanguage, title, content, styles, scripts, modulePreloads, additionalHeadHtml };
     const page = ReactDOMServer.renderToStaticMarkup(<HtmlDocument {...pageProps} />);
 
     return `<!DOCTYPE html>${EOL}${page}${EOL}`;
@@ -124,11 +127,14 @@ class PageRenderer {
 
     const scripts = [{ content: inlineScript }, ...entryPoints.scripts.map(script => ({ src: script }))];
 
+    const modulePreloads = (pageFiles[pageName] || []).map(fileName => `/${fileName}`);
+
     const html = this.renderHtml({
       uiLanguage,
       title,
       styles,
       scripts,
+      modulePreloads,
       ContentRoot: Root,
       contentProps: props,
       additionalHeadHtml: faviconHeadHtml

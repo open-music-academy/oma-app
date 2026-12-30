@@ -23,6 +23,7 @@ import { MaildevContainer } from './maildev-container.js';
 import { runInteractiveMigrations } from './migrations.js';
 import { TunnelProxyContainer } from './tunnel-proxy-container.js';
 import { verovioNodeModuleImportPlugin } from './esbuild-plugin-verovio.js';
+import { pageFilesPlugin } from './esbuild-plugin-page-files.js';
 import { packageRedirectPlugin } from './esbuild-plugin-package-redirect.js';
 import { LoadBalancedNodeProcessGroup } from './load-balanced-node-process-group.js';
 import { NodeProcess, SERVER_SOURCE_NODE_ARGS } from './node-process.js';
@@ -196,6 +197,7 @@ export async function buildJs() {
       metaFilePath: './dist/.meta.json',
       plugins: [
         verovioNodeModuleImportPlugin(),
+        pageFilesPlugin({ outputFile: './dist/page-files.json' }),
         packageRedirectPlugin([
           // pdf.js' build for older browsers, matching the worker that PdfJsApiController serves
           {
