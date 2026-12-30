@@ -161,7 +161,7 @@ test.describe('Video player', () => {
 
     await controls.fullscreen.click();
     await expect.poll(isFullscreen).toBe(true);
-    await expect(section.locator('.MediaPlayer').first()).toHaveClass(/is-fullscreen/);
+    await expect(section.getByRole('button', { name: 'Exit fullscreen' })).toBeAttached();
     await expectPlaying(getState);
 
     // In fullscreen the controls appear only while the mouse is at the bottom of the screen
@@ -169,7 +169,7 @@ test.describe('Video player', () => {
     await page.mouse.move(width / 2, height - 5);
     await controls.fullscreen.click();
     await expect.poll(isFullscreen).toBe(false);
-    await expect(section.locator('.MediaPlayer').first()).not.toHaveClass(/is-fullscreen/);
+    await expect(section.getByRole('button', { name: 'Enter fullscreen' })).toBeVisible();
     await expectPlaying(getState);
   });
 
@@ -282,14 +282,10 @@ test.describe('Multitrack player (default)', () => {
     await controls.playOrPause.click();
     await expect.poll(getVolumes).toEqual([1, 1]);
 
-    await chooseOption(
-      page,
-      section.locator('.TrackMixerDisplay-volumePresetSelector').getByRole('combobox'),
-      'E2E Second quieter'
-    );
+    await chooseOption(page, section.getByRole('combobox', { name: 'Volume preset' }), 'E2E Second quieter');
     await expect.poll(getVolumes).toEqual([1, 0.25]);
 
-    await section.locator('.TrackMixerDisplay-trackSolo button').first().click();
+    await section.getByRole('button', { name: 'Solo' }).first().click();
     await expect.poll(getVolumes).toEqual([1, 0]);
   });
 });
@@ -309,8 +305,9 @@ test.describe('Multitrack player (precise)', () => {
     }));
     const controls = playerControls(section);
 
-    await section.locator('.MultitrackMediaPlayer-overlay button').click();
-    await expect(section.locator('.MultitrackMediaPlayer-overlay')).toBeHidden();
+    const loadButton = section.getByRole('button', { name: 'Load tracks' });
+    await loadButton.click();
+    await expect(loadButton).toBeHidden();
     await expect(controls.time).toHaveText(/00:00\s*\/\s*00:08/);
 
     await controls.playOrPause.click();
@@ -354,7 +351,8 @@ test.describe('Plugins with a media player', () => {
 
   test('a media analysis starts playing at the clicked chapter', async ({ page }) => {
     const { section, getState } = await openPlayer(page, 'media-analysis');
-    await section.locator('.MediaAnalysisDisplay-chapterSegment').last().click();
+    // The chapter's title in the bar comes before the one above its text
+    await section.getByText('E2E Outro').first().click();
     await expectPlaying(getState);
     expect((await getState()).currentTime).toBeGreaterThanOrEqual(3.9);
   });
@@ -372,8 +370,8 @@ test.describe('Plugins with a media player', () => {
 
   test('the two players of a combined multitrack medium work independently', async ({ page }) => {
     const { section, controls } = await openPlayer(page, 'combined-multitrack-media');
-    const secondPlayer = section.locator('.CombinedMultitrackMediaDisplay-player2');
-    const getVideo = firstMediaState(section.locator('.CombinedMultitrackMediaDisplay-player1, .Html5Player').first());
+    const secondPlayer = section.getByRole('group', { name: 'Player 2' });
+    const getVideo = firstMediaState(section);
     const getTrack = firstMediaState(secondPlayer);
     await controls.playOrPause.click();
     await expectPlaying(getVideo);

@@ -1,13 +1,13 @@
-import type { ComponentType, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Modal } from '../modal.tsx';
 import { Spin } from '../spin.tsx';
 import { Button } from '../ui/button.tsx';
-import JsMediaPlayer from './media-player.jsx';
+import MediaPlayer from './media-player.tsx';
 import { useTranslation } from 'react-i18next';
 import { useService } from '../container-context.js';
 import ClientConfig from '../../bootstrap/client-config.js';
 import React, { Fragment, useEffect, useMemo, useState } from 'react';
-import JsTimecodeFineTunningInput from './timecode-fine-tunning-input.jsx';
+import TimecodeFineTunningInput from './timecode-fine-tunning-input.tsx';
 import { MEDIA_SCREEN_MODE, RESOURCE_TYPE } from '../../domain/constants.js';
 import { getAccessibleUrl, getSourceDuration } from '../../utils/source-utils.ts';
 import { analyzeMediaUrl, ensureValidMediaPosition } from '../../utils/media-utils.js';
@@ -17,7 +17,7 @@ import { modalClassName, modalBodyClassName } from '../utility-classes.ts';
 // A button that opens a dialog with a player of the media, in which a part of it is chosen (as fractions of its
 // duration, from 0 to 1): at the current position, or to the millisecond.
 
-type MediaRange = [number, number];
+export type MediaRange = [number, number];
 
 type MediaInfo = {
   resourceType: string;
@@ -26,25 +26,6 @@ type MediaInfo = {
 };
 
 type RangePart = { startPosition: number; text: string };
-
-// The media player and the time code input are JavaScript (their inferred props are too narrow for these callers)
-const MediaPlayer = JsMediaPlayer as unknown as ComponentType<{
-  allowLoop: boolean;
-  allowPartClick: boolean;
-  allowPlaybackRate: boolean;
-  millisecondsLength: number;
-  parts: RangePart[];
-  screenMode: string;
-  screenWidth: number;
-  sourceUrl: string;
-  onProgress: (timecode: number) => void;
-}>;
-const TimecodeFineTunningInput = JsTimecodeFineTunningInput as unknown as ComponentType<{
-  lowerLimit: number;
-  upperLimit: number;
-  value: number;
-  onValueChange: (value: number) => void;
-}>;
 
 const MINIMUM_LENGTH_IN_MILLISECONDS = 100;
 

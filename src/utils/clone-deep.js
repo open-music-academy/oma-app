@@ -42,6 +42,7 @@ function cloneDeepFallback(value) {
 }
 
 // Use structuredClone if available (modern browsers and Node.js 17+)
+/** @type {<T>(value: T) => T} */
 const cloneDeep = typeof structuredClone === 'function' ? structuredClone : cloneDeepFallback;
 
 export default cloneDeep;

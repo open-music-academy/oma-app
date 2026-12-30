@@ -6,3 +6,8 @@
 .YoutubePlayer .plyr iframe {
   position: initial;
 }
+
+.YoutubePlayer.YoutubePlayer--audioOnly iframe {
+  width: 0;
+  height: 0;
+}

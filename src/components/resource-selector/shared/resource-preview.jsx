@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import MiniPager from '../../mini-pager.tsx';
 import PdfDocument from '../../pdf-document.tsx';
 import { useService } from '../../container-context.js';
-import MediaPlayer from '../../media-player/media-player.jsx';
+import MediaPlayer from '../../media-player/media-player.tsx';
 import ClientConfig from '../../../bootstrap/client-config.js';
 import React, { useCallback, useEffect, useState } from 'react';
 import { getResourceType } from '../../../utils/resource-utils.js';

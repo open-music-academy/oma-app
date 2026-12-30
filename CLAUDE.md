@@ -99,11 +99,11 @@ Specs that use the database need the `mongo-test` container: `pnpm mongo:test:up
 
 **Plugins System** (`src/plugins/`)
 - Extensible content plugin architecture
-- Each plugin has:
-  - `{name}-info.jsx` - Plugin metadata and registration
-  - `{name}-display.jsx` - Component for displaying content to users
-  - `{name}-editor.jsx` - Component for editing content
-  - `{name}-icon.jsx` - Plugin icon component
+- Each plugin has (the built-in ones as `.tsx` with typed content, see `plugin-types.ts`; the 11 OMA plugins still as `.jsx`):
+  - `{name}-info.tsx` - Plugin metadata and registration
+  - `{name}-display.tsx` - Component for displaying content to users
+  - `{name}-editor.tsx` - Component for editing content
+  - `{name}-icon.tsx` - Plugin icon component
   - `{name}.css` - Plugin-specific plain CSS (optional), imported in `src/tailwind.css`
   - `{name}.yml` - Plugin-specific translations (optional)
 - `plugin-registry.js` - Lists all plugins (`builtInPluginInfos`): educandu's (markdown, image, video, audio, abc-notation, ear-training, interactive-media, etc.) and the 11 OMA plugins

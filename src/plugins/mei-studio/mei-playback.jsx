@@ -4,14 +4,14 @@ import Logger from '../../common/logger.js';
 import { useTranslation } from 'react-i18next';
 import { DEFAULT_VOICE_VOLUME_VALUE, MAX_NOTE_COUNT_FOR_PLAYBACK } from './constants.js';
 import { handleError } from '../../ui/error-helper.js';
-import MediaPlayer from '../../components/media-player/media-player.jsx';
+import MediaPlayer from '../../components/media-player/media-player.tsx';
 import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { useIsMounted, useOnComponentUnmount } from '../../ui/hooks.js';
-import MediaPlayerProgressBar from '../../components/media-player/media-player-progress-bar.jsx';
+import MediaPlayerProgressBar from '../../components/media-player/media-player-progress-bar.tsx';
 import MediaPlayerControls, {
   MEDIA_PLAYER_CONTROLS_STATE
-} from '../../components/media-player/media-player-controls.jsx';
+} from '../../components/media-player/media-player-controls.tsx';
 
 const logger = new Logger(import.meta.url);
 

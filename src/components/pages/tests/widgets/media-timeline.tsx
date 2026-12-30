@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
 import { Button } from '../../../ui/button.tsx';
 import { InputNumber } from '../../../input-number.tsx';
-import JsTimeline from '../../../media-player/timeline.jsx';
+import Timeline from '../../../media-player/timeline.tsx';
 import { Sample } from '../sample.tsx';
-import { Toolbar, untyped } from './widget-helpers.tsx';
-
-const Timeline = untyped(JsTimeline);
+import { Toolbar } from './widget-helpers.tsx';
 
 type Part = { key: string; title: string; startPosition: number };
 
@@ -45,7 +43,7 @@ export default function MediaTimelineWidget() {
   };
 
   return (
-    <Sample title="Media timeline" source="src/components/media-player/timeline.jsx">
+    <Sample title="Media timeline" source="src/components/media-player/timeline.tsx">
       <Toolbar>
         Duration in milliseconds:
         <InputNumber

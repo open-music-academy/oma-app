@@ -10,24 +10,11 @@ import { analyzeMediaUrl } from '../../utils/media-utils.js';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { useService } from '../../components/container-context.js';
 import PlayIcon from '../../components/icons/media-player/play-icon.jsx';
-import JsMediaPlayer from '../../components/media-player/media-player.jsx';
+import MediaPlayer from '../../components/media-player/media-player.tsx';
 import { MEDIA_SCREEN_MODE, RESOURCE_TYPE } from '../../domain/constants.js';
 import { noop } from '../../utils/noop.ts';
-import type { ComponentType, MouseEvent, ReactNode, RefObject } from 'react';
-
-type MediaPlayerApi = { play: () => void; pause: () => void; seekToTimecode: (timecode: number) => void };
-
-// The media player is JavaScript (its inferred props are too narrow)
-const MediaPlayer = JsMediaPlayer as unknown as ComponentType<{
-  clickToPlay: boolean;
-  screenMode: string;
-  sourceUrl: string;
-  renderControls: () => ReactNode;
-  playbackRange: number[];
-  renderProgressBar: () => ReactNode;
-  mediaPlayerRef: RefObject<MediaPlayerApi | null>;
-  onReady: () => void;
-}>;
+import type { MouseEvent } from 'react';
+import type { MediaPlayerApi } from '../../components/media-player/media-player-types.ts';
 
 const DEFAULT_MATCHING_CARDS_TILE_DISPLAY_PLAYBACK_RANGE = [0, 1];
 
@@ -48,7 +35,7 @@ function MatchingCardsTileDisplay({
   canTogglePlayMedia = false,
   onTogglePlayMedia = noop
 }: MatchingCardsTileDisplayProps) {
-  const mediaPlayerRef = useRef<MediaPlayerApi>(null);
+  const mediaPlayerRef = useRef<MediaPlayerApi | null>(null);
   const isMounted = useIsMounted();
   const timeoutToPlayMedia = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const hasPlayedAtLeastOnce = useRef(false);

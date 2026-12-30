@@ -1,4 +1,4 @@
-import VideoInfo from './video-info.jsx';
+import VideoInfo from './video-info.tsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 

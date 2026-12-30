@@ -8,6 +8,7 @@ import { modalClassName } from '../utility-classes.ts';
 
 const DEFAULT_RESOURCE_SELECTOR_DIALOG_ALLOWED_SOURCE_TYPES = Object.values(SOURCE_TYPE);
 
+/** @param {{ isOpen?: boolean, url?: string, onSelect?: (url: string) => void, onClose?: () => void }} props */
 function ResourceSelectorDialog({
   allowedSourceTypes = DEFAULT_RESOURCE_SELECTOR_DIALOG_ALLOWED_SOURCE_TYPES,
   isOpen,

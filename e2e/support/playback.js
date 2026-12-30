@@ -43,26 +43,25 @@ export async function openPluginDocument(page, pluginType, playbackMedia, change
   return page.locator('section.SectionDisplay').first();
 }
 
-// The controls of the first media player in `container`. The buttons have neither text nor tooltip, so they are
-// found by their position.
+// The controls of the first media player in `container`
 export function playerControls(container) {
-  const controls = container.locator('.MediaPlayerControls').first();
-  const groups = controls.locator('> .MediaPlayerControls-controlsGroup');
-  const progressBar = container.locator('.MediaPlayerProgressBar-interractionOverlay').first();
+  const controls = container.getByRole('group', { name: 'Player controls' }).first();
+  const progressBar = container.locator('.MediaPlayerProgressBar').first();
+  const time = controls.getByRole('timer', { name: 'Playback time' });
   return {
-    playOrPause: groups.first().locator('button').first(),
-    mute: groups.first().locator('.MediaVolumeSlider button'),
-    time: groups.first().locator('.MediaPlayerControls-timeDisplay'),
-    playbackRate: groups.last().locator('button').nth(0),
-    loop: groups.last().locator('button').nth(1),
-    fullscreen: groups.last().locator('button').last(),
+    playOrPause: controls.getByRole('button', { name: /^(Play|Pause)$/ }),
+    mute: controls.locator('.MediaVolumeSlider button'),
+    time,
+    playbackRate: controls.getByRole('button', { name: 'Playback rate' }),
+    loop: controls.getByRole('button', { name: 'Loop' }),
+    fullscreen: controls.getByRole('button', { name: /^(Enter|Exit) fullscreen$/ }),
     async seekTo(position) {
       const { width, height } = await progressBar.boundingBox();
       // The multitrack player moves its other tracks only while the button is held, so press it as long as a person does
       await progressBar.click({ position: { x: width * position, y: height / 2 }, delay: 80 });
     },
     async waitUntilLoaded() {
-      await expect(groups.first().locator('.MediaPlayerControls-timeDisplay')).not.toContainText('--:--');
+      await expect(time).not.toContainText('--:--');
     }
   };
 }

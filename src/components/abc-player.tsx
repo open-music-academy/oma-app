@@ -3,15 +3,16 @@ import Logger from '../common/logger.js';
 import slugify from '@sindresorhus/slugify';
 import { useTranslation } from 'react-i18next';
 import { handleError } from '../ui/error-helper.js';
-import MediaPlayer from './media-player/media-player.jsx';
+import MediaPlayer from './media-player/media-player.tsx';
 import { MEDIA_SCREEN_MODE } from '../domain/constants.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { useIsMounted, useOnComponentUnmount } from '../ui/hooks.js';
 import { useRunningAudioContext } from './media-player/media-hooks.js';
-import MediaPlayerProgressBar from './media-player/media-player-progress-bar.jsx';
+import MediaPlayerProgressBar from './media-player/media-player-progress-bar.tsx';
 import { hasMoreWordCharactersThanNonWordCharacters } from '../utils/string-utils.js';
-import MediaPlayerControls, { MEDIA_PLAYER_CONTROLS_STATE } from './media-player/media-player-controls.jsx';
+import MediaPlayerControls, { MEDIA_PLAYER_CONTROLS_STATE } from './media-player/media-player-controls.tsx';
 import type { TuneObjectArray } from 'abcjs';
+import type { MediaPlayerApi } from './media-player/media-player-types.ts';
 
 const logger = new Logger(import.meta.url);
 
@@ -43,7 +44,7 @@ type AbcPlayerProps = {
 function AbcPlayer({ renderResult = null, initialVolume = 1 }: AbcPlayerProps) {
   const { t } = useTranslation();
   const isMounted = useIsMounted();
-  const mediaPlayerRef = useRef<{ play: () => void }>(null);
+  const mediaPlayerRef = useRef<MediaPlayerApi | null>(null);
   const lastRenderResult = useRef<TuneObjectArray | null>(null);
   const [soundUrl, setSoundUrl] = useState<string | null>(null);
   const [shouldPlayAfterRendering, setShouldPlayAfterRendering] = useState(false);
@@ -134,7 +135,7 @@ function AbcPlayer({ renderResult = null, initialVolume = 1 }: AbcPlayerProps) {
         allowLoop
         allowDownload
         allowPlaybackRate
-        sourceUrl={soundUrl}
+        sourceUrl={soundUrl as string}
         volume={initialVolume}
         mediaPlayerRef={mediaPlayerRef}
         screenMode={MEDIA_SCREEN_MODE.none}
