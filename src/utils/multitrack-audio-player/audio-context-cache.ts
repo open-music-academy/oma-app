@@ -1,4 +1,4 @@
-import { IS_BROWSER } from './constants.js';
+import { IS_BROWSER } from './constants.ts';
 import { AudioContext as StandardizedAudioContext } from 'standardized-audio-context';
 
 class ServerAudioContextCache {

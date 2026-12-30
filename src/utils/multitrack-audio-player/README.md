@@ -7,7 +7,7 @@ Formerly the npm package `@educandu/multitrack-audio-player` (repository `educan
 ## Usage
 
 ~~~js
-import { MultitrackAudioPlayer, TrackGroup, Track, ... } from '../../utils/multitrack-audio-player/index.js';
+import { MultitrackAudioPlayer, TrackGroup, Track, ... } from '../../utils/multitrack-audio-player/index.ts';
 ~~~
 
 ### Low level API

@@ -1,8 +1,8 @@
-import { Track } from './track.js';
-import { MediaDecoder } from './media-decoder.js';
-import { MediaDownloader } from './media-downloader.js';
-import { AudioContextProvider } from './audio-context-provider.js';
-import { DEFAULT_GAIN_PARAMS, PLAY_STATE, STATE } from './constants.js';
+import { Track } from './track.ts';
+import { MediaDecoder } from './media-decoder.ts';
+import { MediaDownloader } from './media-downloader.ts';
+import { AudioContextProvider } from './audio-context-provider.ts';
+import { DEFAULT_GAIN_PARAMS, PLAY_STATE, STATE } from './constants.ts';
 
 export class TrackGroup {
   // Mandatory fields:

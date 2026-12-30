@@ -10,7 +10,7 @@ import EmptyState, { EMPTY_STATE_STATUS } from '../empty-state.tsx';
 import MediaPlayerProgressBar from './media-player-progress-bar.tsx';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useMediaDownloader, useRunningAudioContextProvider } from './media-hooks.js';
-import { MultitrackAudioPlayer, PLAY_STATE, STATE } from '../../utils/multitrack-audio-player/index.js';
+import { MultitrackAudioPlayer, PLAY_STATE, STATE } from '../../utils/multitrack-audio-player/index.ts';
 import MediaPlayerControls, { MEDIA_PLAYER_CONTROLS_STATE } from './media-player-controls.tsx';
 import { cn } from 'cn';
 import type { MultitrackSource, VolumePreset } from './media-player-types.ts';

@@ -1,9 +1,9 @@
-import { Clock } from './clock.js';
-import { TrackGroup } from './track-group.js';
-import { MediaDecoder } from './media-decoder.js';
-import { MediaDownloader } from './media-downloader.js';
-import { AudioContextProvider } from './audio-context-provider.js';
-import { DEFAULT_GAIN_PARAMS, IS_BROWSER, PLAY_STATE, STATE } from './constants.js';
+import { Clock } from './clock.ts';
+import { TrackGroup } from './track-group.ts';
+import { MediaDecoder } from './media-decoder.ts';
+import { MediaDownloader } from './media-downloader.ts';
+import { AudioContextProvider } from './audio-context-provider.ts';
+import { DEFAULT_GAIN_PARAMS, IS_BROWSER, PLAY_STATE, STATE } from './constants.ts';
 
 export class MultitrackAudioPlayer {
   #clock;

@@ -1,8 +1,8 @@
-import { MediaDecoder } from './media-decoder.js';
-import { MediaDownloader } from './media-downloader.js';
-import { GlobalMediaQueue } from './global-media-queue.js';
-import { AudioContextProvider } from './audio-context-provider.js';
-import { DEFAULT_GAIN_PARAMS, DEFAULT_PLAYBACK_RANGE, GAIN_DECAY_DURATION, PLAY_STATE, STATE } from './constants.js';
+import { MediaDecoder } from './media-decoder.ts';
+import { MediaDownloader } from './media-downloader.ts';
+import { GlobalMediaQueue } from './global-media-queue.ts';
+import { AudioContextProvider } from './audio-context-provider.ts';
+import { DEFAULT_GAIN_PARAMS, DEFAULT_PLAYBACK_RANGE, GAIN_DECAY_DURATION, PLAY_STATE, STATE } from './constants.ts';
 
 export class Track {
   // Mandatory fields:

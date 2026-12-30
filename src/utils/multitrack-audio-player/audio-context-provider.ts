@@ -1,4 +1,4 @@
-import { AudioContextCache } from './audio-context-cache.js';
+import { AudioContextCache } from './audio-context-cache.ts';
 
 export class AudioContextProvider {
   waitForAudioContext() {

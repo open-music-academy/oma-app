@@ -1,5 +1,5 @@
 import PQueue from 'p-queue';
-import { DEFAULT_MAX_CONCURRENCY } from './constants.js';
+import { DEFAULT_MAX_CONCURRENCY } from './constants.ts';
 
 export class GlobalMediaQueue {
   static #mediaSourceQueue = new PQueue({ concurrency: DEFAULT_MAX_CONCURRENCY });
