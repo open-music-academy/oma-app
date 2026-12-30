@@ -1,4 +1,4 @@
-import EventService from '../../event-service.js';
+import EventService from '../../event-service.ts';
 
 const IDLE_POLL_INTERVAL_IN_MS = 10000;
 const BUSY_POLL_INTERVAL_IN_MS = 1000;

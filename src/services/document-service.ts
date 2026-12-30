@@ -31,7 +31,7 @@ import { ensureIsExcluded, ensureIsIncluded, ensureIsUnique } from '../utils/arr
 import { documentDBSchema, documentRevisionDBSchema } from '../domain/schemas/document-schemas.ts';
 import { checkRevisionOnDocumentCreation, checkRevisionOnDocumentUpdate } from '../utils/revision-utils.ts';
 import { validate } from '../domain/validation.ts';
-import { createSectionRevision, extractCdnResources, validateSection, validateSections } from './section-helper.js';
+import { createSectionRevision, extractCdnResources, validateSection, validateSections } from './section-helper.ts';
 
 const logger = new Logger(import.meta.url);
 

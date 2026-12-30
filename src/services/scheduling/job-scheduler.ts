@@ -1,12 +1,12 @@
 import Logger from '../../common/logger.ts';
-import CronJobScheduler from './cron-job-scheduler.js';
-import ProcessEventsJob from './jobs/process-events-job.js';
-import ProcessBatchesJob from './jobs/process-batches-job.js';
-import LoadSamlMetadataJob from './jobs/load-saml-metadata-job.js';
-import CleanupMediaTrashJob from './jobs/cleanup-media-trash-job.js';
-import AlwaysRunningJobScheduler from './always-running-job-scheduler.js';
-import IntervalBasedJobScheduler from './interval-based-job-scheduler.js';
-import SendNotificationEmailsJob from './jobs/send-notification-emails-job.js';
+import CronJobScheduler from './cron-job-scheduler.ts';
+import ProcessEventsJob from './jobs/process-events-job.ts';
+import ProcessBatchesJob from './jobs/process-batches-job.ts';
+import LoadSamlMetadataJob from './jobs/load-saml-metadata-job.ts';
+import CleanupMediaTrashJob from './jobs/cleanup-media-trash-job.ts';
+import AlwaysRunningJobScheduler from './always-running-job-scheduler.ts';
+import IntervalBasedJobScheduler from './interval-based-job-scheduler.ts';
+import SendNotificationEmailsJob from './jobs/send-notification-emails-job.ts';
 import { getDisposalInfo, DISPOSAL_PRIORITY, Container } from '../../common/di.ts';
 
 const logger = new Logger(import.meta.url);

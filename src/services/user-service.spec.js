@@ -1,6 +1,6 @@
 import httpErrors from 'http-errors';
 import { createSandbox } from 'sinon';
-import UserService from './user-service.js';
+import UserService from './user-service.ts';
 import uniqueId from '../utils/unique-id.ts';
 import Database from '../stores/database.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';

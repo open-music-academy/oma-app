@@ -1,9 +1,9 @@
 import Logger from '../../../common/logger.ts';
-import RoomService from '../../room-service.js';
-import UserService from '../../user-service.js';
-import SettingService from '../../setting-service.js';
-import DocumentService from '../../document-service.js';
-import DocumentCategoryService from '../../document-category-service.js';
+import RoomService from '../../room-service.ts';
+import UserService from '../../user-service.ts';
+import SettingService from '../../setting-service.ts';
+import DocumentService from '../../document-service.ts';
+import DocumentCategoryService from '../../document-category-service.ts';
 import { CDN_RESOURCES_CONSOLIDATION_TYPE } from '../../../domain/constants.ts';
 
 const logger = new Logger(import.meta.url);

@@ -1,5 +1,5 @@
 import { createSandbox } from 'sinon';
-import AmbService from './amb-service.js';
+import AmbService from './amb-service.ts';
 import Database from '../stores/database.ts';
 import { ROLE } from '../domain/constants.ts';
 import ServerConfig from '../bootstrap/server-config.js';

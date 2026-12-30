@@ -3,7 +3,7 @@ import {
   createClipboardTextForSection,
   createNewSectionFromClipboardText,
   createSectionRevision
-} from './section-helper.js';
+} from './section-helper.ts';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const createSection = () => ({

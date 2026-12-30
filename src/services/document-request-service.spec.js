@@ -2,7 +2,7 @@ import { ObjectId } from 'mongodb';
 import { createSandbox } from 'sinon';
 import Database from '../stores/database.ts';
 import { DAY_OF_WEEK } from '../domain/constants.ts';
-import DocumentRequestService from './document-request-service.js';
+import DocumentRequestService from './document-request-service.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {
   destroyTestEnvironment,

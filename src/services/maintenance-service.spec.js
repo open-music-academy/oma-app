@@ -1,5 +1,5 @@
 import { assert, createSandbox } from 'sinon';
-import MaintenanceService from './maintenance-service.js';
+import MaintenanceService from './maintenance-service.ts';
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 describe('maintenance-service', () => {

@@ -3,9 +3,9 @@ import { serializeError } from 'serialize-error';
 import LockStore from '../../../stores/lock-store.ts';
 import TaskStore from '../../../stores/task-store.ts';
 import { TASK_TYPE } from '../../../domain/constants.ts';
-import DocumentValidationTaskProcessor from './document-validation-task-processor.js';
-import DocumentRegenerationTaskProcessor from './document-regeneration-task-processor.js';
-import CdnResourcesConsolidationTaskProcessor from './cdn-resources-consolidation-task-processor.js';
+import DocumentValidationTaskProcessor from './document-validation-task-processor.ts';
+import DocumentRegenerationTaskProcessor from './document-regeneration-task-processor.ts';
+import CdnResourcesConsolidationTaskProcessor from './cdn-resources-consolidation-task-processor.ts';
 
 const logger = new Logger(import.meta.url);
 

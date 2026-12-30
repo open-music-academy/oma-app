@@ -1,6 +1,6 @@
 import Cdn from '../stores/cdn.ts';
 import httpErrors from 'http-errors';
-import RoomService from './room-service.js';
+import RoomService from './room-service.ts';
 import uniqueId from '../utils/unique-id.ts';
 import Database from '../stores/database.ts';
 import cloneDeep from '../utils/clone-deep.ts';

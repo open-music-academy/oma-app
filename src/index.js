@@ -1,11 +1,11 @@
 import Graceful from 'node-graceful';
 import Logger from './common/logger.ts';
 import { ROLE } from './domain/constants.ts';
-import UserService from './services/user-service.js';
+import UserService from './services/user-service.ts';
 import ServerConfig from './bootstrap/server-config.js';
 import EducanduServer from './server/educandu-server.js';
-import JobScheduler from './services/scheduling/job-scheduler.js';
-import MaintenanceService from './services/maintenance-service.js';
+import JobScheduler from './services/scheduling/job-scheduler.ts';
+import MaintenanceService from './services/maintenance-service.ts';
 import { createContainer, disposeContainer } from './bootstrap/server-bootstrapper.js';
 import { getEnvironmentConfig } from './bootstrap/environment-config.js';
 

@@ -1,8 +1,8 @@
 import express from 'express';
 import needsPermission from '../domain/needs-permission-middleware.ts';
-import MediaLibraryService from '../services/media-library-service.js';
+import MediaLibraryService from '../services/media-library-service.ts';
 import permissions, { hasUserPermission } from '../domain/permissions.ts';
-import ClientDataMappingService from '../services/client-data-mapping-service.js';
+import ClientDataMappingService from '../services/client-data-mapping-service.ts';
 import { validateBody, validateParams } from '../domain/validation-middleware.ts';
 import { mediaTrashItemIdParamsOrBodySchema } from '../domain/schemas/media-trash-item-schemas.ts';
 

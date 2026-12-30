@@ -8,7 +8,7 @@ import DocumentStore from '../stores/document-store.ts';
 import ServerConfig from '../bootstrap/server-config.js';
 import MarkdownInfo from '../plugins/markdown/markdown-info.tsx';
 import DocumentInputStore from '../stores/document-input-store.ts';
-import ClientDataMappingService from './client-data-mapping-service.js';
+import ClientDataMappingService from './client-data-mapping-service.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {
   createTestRoom,

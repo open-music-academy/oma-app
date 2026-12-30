@@ -1,6 +1,6 @@
 import { hrtime } from 'node:process';
 import Logger from '../../common/logger.ts';
-import ToadSchedulerWrapper from './toad-scheduler-wrapper.js';
+import ToadSchedulerWrapper from './toad-scheduler-wrapper.ts';
 
 const logger = new Logger(import.meta.url);
 

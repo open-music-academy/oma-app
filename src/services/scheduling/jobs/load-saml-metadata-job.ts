@@ -1,4 +1,4 @@
-import SamlConfigService from '../../saml-config-service.js';
+import SamlConfigService from '../../saml-config-service.ts';
 
 export default class LoadSamlMetadataJob {
   static dependencies = [SamlConfigService];

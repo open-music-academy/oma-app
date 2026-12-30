@@ -95,7 +95,7 @@ A page component gets everything it shows at first as `initialState` from its co
 
 - A **document** consists of sections. Each section has a `key`, a `type` (the plugin's type name) and a `content` that only the plugin understands.
 - Every change creates a **document revision**, the complete state at that time. The document record is always rebuilt from its revisions (`DocumentService._buildDocumentFromRevisions`): never change one without the other.
-- Sections have revisions, too: an unchanged section keeps its `revision` ID from one document revision to the next (`src/services/section-helper.js`).
+- Sections have revisions, too: an unchanged section keeps its `revision` ID from one document revision to the next (`src/services/section-helper.ts`).
 - A document belongs to a room (`roomId`, `roomContext`) or is public (`publicContext`), never both.
 - `cdnResources` lists the media files of the content, collected with the plugins' `getCdnResources`. The usage overview of the media library relies on it.
 - Media URLs are stored in the portable form `cdn://media-library/…`, `cdn://room-media/<roomId>/…` and turned into real URLs when shown (`src/utils/source-utils.ts`).
@@ -113,7 +113,7 @@ A page component gets everything it shows at first as `initialState` from its co
 
 Services record **events** (new document revision, comment, room message, document input) in the transaction of the change. A job turns each event into notifications for the users it concerns.
 
-`src/services/scheduling/job-scheduler.js` lists the jobs. They live in `src/services/scheduling/jobs/` and are created by the container; `OMA_DISABLE_SCHEDULING` turns them all off.
+`src/services/scheduling/job-scheduler.ts` lists the jobs. They live in `src/services/scheduling/jobs/` and are created by the container; `OMA_DISABLE_SCHEDULING` turns them all off.
 
 | Kind | Behavior | Jobs |
 | --- | --- | --- |

@@ -1,10 +1,10 @@
 import { assert, createSandbox } from 'sinon';
-import TaskProcessor from './task-processor.js';
+import TaskProcessor from './task-processor.ts';
 import { serializeError } from 'serialize-error';
 import LockStore from '../../../stores/lock-store.ts';
 import TaskStore from '../../../stores/task-store.ts';
 import { TASK_TYPE } from '../../../domain/constants.ts';
-import DocumentValidationTaskProcessor from './document-validation-task-processor.js';
+import DocumentValidationTaskProcessor from './document-validation-task-processor.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { destroyTestEnvironment, pruneTestEnvironment, setupTestEnvironment } from '../../../test-helper.js';
 

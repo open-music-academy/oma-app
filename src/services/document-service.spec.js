@@ -6,7 +6,7 @@ import { assert, createSandbox } from 'sinon';
 import cloneDeep from '../utils/clone-deep.ts';
 import LockStore from '../stores/lock-store.ts';
 import EventStore from '../stores/event-store.ts';
-import DocumentService from './document-service.js';
+import DocumentService from './document-service.ts';
 import MarkdownInfo from '../plugins/markdown/markdown-info.tsx';
 import { MEDIA_ASPECT_RATIO, ROLE } from '../domain/constants.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';

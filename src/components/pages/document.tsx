@@ -83,7 +83,7 @@ import {
   createClipboardTextForSection,
   createNewSectionFromClipboardText,
   redactSectionContent
-} from '../../services/section-helper.js';
+} from '../../services/section-helper.ts';
 import {
   confirmDiscardUnsavedChanges,
   confirmDocumentRevisionRestoration,

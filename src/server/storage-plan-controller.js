@@ -1,6 +1,6 @@
 import express from 'express';
 import permissions from '../domain/permissions.ts';
-import StoragePlanService from '../services/storage-plan-service.js';
+import StoragePlanService from '../services/storage-plan-service.ts';
 import needsPermission from '../domain/needs-permission-middleware.ts';
 import { validateBody, validateQuery, validateParams } from '../domain/validation-middleware.ts';
 import {

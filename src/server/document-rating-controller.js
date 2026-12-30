@@ -1,7 +1,7 @@
 import express from 'express';
 import permissions from '../domain/permissions.ts';
 import needsPermission from '../domain/needs-permission-middleware.ts';
-import DocumentRatingService from '../services/document-rating-service.js';
+import DocumentRatingService from '../services/document-rating-service.ts';
 import needsAuthentication from '../domain/needs-authentication-middleware.ts';
 import { validateBody, validateParams } from '../domain/validation-middleware.ts';
 import { ratingParamsSchema, postRatingBodySchema } from '../domain/schemas/document-rating-schemas.ts';

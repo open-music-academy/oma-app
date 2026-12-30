@@ -1,10 +1,10 @@
 import express from 'express';
 import httpErrors from 'http-errors';
 import permissions from '../domain/permissions.ts';
-import DocumentService from '../services/document-service.js';
+import DocumentService from '../services/document-service.ts';
 import needsPermission from '../domain/needs-permission-middleware.ts';
-import DocumentCommentService from '../services/document-comment-service.js';
-import ClientDataMappingService from '../services/client-data-mapping-service.js';
+import DocumentCommentService from '../services/document-comment-service.ts';
+import ClientDataMappingService from '../services/client-data-mapping-service.ts';
 import { documentIdParamsOrQuerySchema } from '../domain/schemas/document-schemas.ts';
 import { validateBody, validateParams, validateQuery } from '../domain/validation-middleware.ts';
 import {

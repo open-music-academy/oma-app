@@ -3,7 +3,7 @@ import Cdn from '../stores/cdn.ts';
 import uniqueId from '../utils/unique-id.ts';
 import Database from '../stores/database.ts';
 import { assert, createSandbox } from 'sinon';
-import MediaLibraryService from './media-library-service.js';
+import MediaLibraryService from './media-library-service.ts';
 import { RESOURCE_TYPE, ROLE } from '../domain/constants.ts';
 import MarkdownInfo from '../plugins/markdown/markdown-info.tsx';
 import { getMediaLibraryPath, getMediaTrashPath } from '../utils/storage-utils.ts';

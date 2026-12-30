@@ -1,9 +1,9 @@
 import Logger from '../../../common/logger.ts';
-import DocumentService from '../../document-service.js';
+import DocumentService from '../../document-service.ts';
 
 const logger = new Logger(import.meta.url);
 
-class DocumentValidationTaskProcessor {
+class DocumentRegenerationTaskProcessor {
   static dependencies = [DocumentService];
 
   constructor(documentService) {
@@ -17,9 +17,9 @@ class DocumentValidationTaskProcessor {
       throw new Error('Cancellation requested');
     }
 
-    logger.info(`Validating document with id ${documentId}`);
-    await this.documentService.validateDocument(documentId);
+    logger.info(`Regenerating document with id ${documentId}`);
+    await this.documentService.regenerateDocument(documentId);
   }
 }
 
-export default DocumentValidationTaskProcessor;
+export default DocumentRegenerationTaskProcessor;

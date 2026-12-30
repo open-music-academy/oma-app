@@ -1,8 +1,8 @@
 import { assert, createSandbox } from 'sinon';
 import uniqueId from '../../../utils/unique-id.ts';
-import DocumentService from '../../document-service.js';
+import DocumentService from '../../document-service.ts';
 import { setupTestEnvironment, destroyTestEnvironment } from '../../../test-helper.js';
-import DocumentRegenerationTaskProcessor from './document-regeneration-task-processor.js';
+import DocumentRegenerationTaskProcessor from './document-regeneration-task-processor.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 describe('DocumentRegenerationTaskProcessor', () => {

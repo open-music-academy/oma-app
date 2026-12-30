@@ -5,19 +5,19 @@ import { getRouteWildcardValue } from '../utils/route-utils.ts';
 import PageRenderer from './page-renderer.jsx';
 import { PAGE_NAME } from '../domain/page-name.ts';
 import { isRoomOwner } from '../utils/room-utils.ts';
-import RoomService from '../services/room-service.js';
+import RoomService from '../services/room-service.ts';
 import { shuffleItems } from '../utils/array-utils.ts';
 import ServerConfig from '../bootstrap/server-config.js';
-import SettingService from '../services/setting-service.js';
-import DocumentService from '../services/document-service.js';
+import SettingService from '../services/setting-service.ts';
+import DocumentService from '../services/document-service.ts';
 import { DOC_VIEW_QUERY_PARAM } from '../domain/constants.ts';
 import needsPermission from '../domain/needs-permission-middleware.ts';
 import permissions, { hasUserPermission } from '../domain/permissions.ts';
-import DocumentRatingService from '../services/document-rating-service.js';
-import DocumentRequestService from '../services/document-request-service.js';
+import DocumentRatingService from '../services/document-rating-service.ts';
+import DocumentRequestService from '../services/document-request-service.ts';
 import { canEditDocument, canViewDocument } from '../utils/document-utils.ts';
-import DocumentCategoryService from '../services/document-category-service.js';
-import ClientDataMappingService from '../services/client-data-mapping-service.js';
+import DocumentCategoryService from '../services/document-category-service.ts';
+import ClientDataMappingService from '../services/client-data-mapping-service.ts';
 import { validateBody, validateParams, validateQuery } from '../domain/validation-middleware.ts';
 import {
   documentIdParamsOrQuerySchema,

@@ -4,9 +4,9 @@ import PageRenderer from './page-renderer.jsx';
 import permissions from '../domain/permissions.ts';
 import { PAGE_NAME } from '../domain/page-name.ts';
 import multipartMiddleware from '../domain/multipart-middleware.ts';
-import MediaLibraryService from '../services/media-library-service.js';
+import MediaLibraryService from '../services/media-library-service.ts';
 import needsPermission from '../domain/needs-permission-middleware.ts';
-import ClientDataMappingService from '../services/client-data-mapping-service.js';
+import ClientDataMappingService from '../services/client-data-mapping-service.ts';
 import { validateBody, validateParams, validateQuery } from '../domain/validation-middleware.ts';
 import {
   mediaLibraryItemMetadataBodySchema,
