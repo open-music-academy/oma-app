@@ -7,7 +7,7 @@ import { IconPlus } from './icons/icons.tsx';
 import SectionDisplay from './section-display.jsx';
 import IconFile from './icons/general/file-icon.jsx';
 import PluginSelectorDialog from './plugin-selector-dialog.jsx';
-import DragAndDropContainer from './drag-and-drop-container.tsx';
+import DragAndDropContainer from './lazy-drag-and-drop-container.tsx';
 import React, { Fragment, memo, useId, useRef, useState } from 'react';
 import { documentInputShape, pendingDocumentInputShape, sectionShape } from '../ui/default-prop-types.js';
 import { noop } from '../utils/noop.ts';
