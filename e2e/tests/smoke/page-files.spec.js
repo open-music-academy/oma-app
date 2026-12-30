@@ -39,4 +39,10 @@ test.describe('Smoke: files of a page', () => {
     expect(preloaded.some(file => file.startsWith('/charts-display-'))).toBe(true);
     expect([...new Set(loaded)].sort()).toEqual([...preloaded].sort());
   });
+
+  test('the homepage does not load the media player when it shows no video', async ({ page }) => {
+    const { loaded } = await loadedScripts(page, '/');
+    expect(loaded).not.toEqual([]);
+    expect(loaded.filter(file => file.startsWith('/media-player-'))).toEqual([]);
+  });
 });

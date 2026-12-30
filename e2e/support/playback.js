@@ -26,7 +26,7 @@ export async function uploadPlaybackMedia() {
     upload('e2e-playback-2.wav', 'audio/wav', wav(660)),
     upload('e2e-playback.webm', 'video/webm')
   ]);
-  const portableUrl = item => ({ portableUrl: `cdn://media-library/${item.name}` });
+  const portableUrl = item => ({ _id: item._id, portableUrl: `cdn://media-library/${item.name}` });
   return { audio: portableUrl(audio), audioWebm: portableUrl(secondAudio), video: portableUrl(video) };
 }
 

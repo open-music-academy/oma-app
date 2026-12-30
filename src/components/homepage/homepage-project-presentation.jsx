@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Button } from '../ui/button.tsx';
 import PropTypes from 'prop-types';
 import Markdown from '../markdown.tsx';
@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocale } from '../locale-context.jsx';
 import { useService } from '../container-context.js';
 import { useSettings } from '../settings-context.js';
-import MediaPlayer from '../media-player/media-player.tsx';
+import LazyMediaPlayer from '../media-player/lazy-media-player.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import PdfIcon from '../icons/homepage-features/pdf-icon.jsx';
 import TextIcon from '../icons/homepage-features/text-icon.jsx';
@@ -26,6 +26,7 @@ function HomepageProjectPresentation({ logo }) {
   const { uiLanguage } = useLocale();
   const clientConfig = useService(ClientConfig);
   const { t } = useTranslation('homepageProjectPresentation');
+  const [isPosterShown, setIsPosterShown] = useState(true);
 
   const homepageSettings = settings?.homepagePresentation?.[uiLanguage];
   const aboutDocumentUrl =
@@ -67,8 +68,19 @@ function HomepageProjectPresentation({ logo }) {
     <div className="HomepageProjectPresentation">
       {!!videoSourceUrl && (
         <div className="flex aspect-[16/9] items-center justify-center bg-[url('/images/homepage-video-icons.svg')] bg-contain bg-no-repeat">
-          <div className="w-[60%] rounded-[15px] border-[14px] border-primary phone:border-[7px]">
-            <MediaPlayer
+          {/* The poster is shown until the player is loaded and has faded in its own */}
+          <div
+            className="relative w-[60%] rounded-[15px] border-[14px] border-primary phone:border-[7px]"
+            onAnimationEnd={() => setIsPosterShown(false)}
+          >
+            {!!isPosterShown && !!videoPosterImageUrl && (
+              <div
+                className="absolute inset-0 bg-cover bg-center"
+                style={{ backgroundImage: `url(${videoPosterImageUrl})` }}
+              />
+            )}
+            <LazyMediaPlayer
+              placeholder={<div className="aspect-[16/9]" />}
               renderControls={() => null}
               renderProgressBar={() => null}
               sourceUrl={videoSourceUrl}

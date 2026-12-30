@@ -4,6 +4,7 @@ import { chooseOption, chooseSelectOption, panelContent } from '../../support/co
 import { clickSectionAction, createPublicDocument, markdownSections } from '../../support/documents.js';
 import { adminUrl, docEditUrl, docUrl, searchUrl } from '../../support/urls.js';
 import { apiClientFor, uniqueSuffix } from '../../support/actors.js';
+import { expectPlaying, getMediaStates, uploadPlaybackMedia } from '../../support/playback.js';
 
 const { users } = getFixture();
 
@@ -119,5 +120,31 @@ test.describe('Global settings', () => {
     await section.hover();
     await clickSectionAction(page, section, 'Open help');
     await expect(page.getByRole('dialog').locator('strong', { hasText: helpText })).toBeVisible();
+  });
+
+  test('the homepage shows the poster of its video at once, loads the player and plays the video', async ({
+    page,
+    browser
+  }) => {
+    const { video } = await uploadPlaybackMedia();
+    const poster = getFixture().media.image2.portableUrl;
+    const homepagePresentation = {
+      en: { videoSourceUrl: video.portableUrl, posterImageSourceUrl: poster, aboutDocumentId: '' }
+    };
+    const response = await page.request.post('/api/v1/settings', { data: { settings: { homepagePresentation } } });
+    expect(response.ok()).toBe(true);
+
+    const visitor = await newPageIn(await browser.newContext({ storageState: ANONYMOUS }));
+    const pageResponse = await visitor.goto('/');
+    const html = (await pageResponse.text()).split('<script>')[0];
+    expect(html).toContain(getFixture().media.image2.name);
+    expect(html).not.toContain('<video');
+
+    const presentation = visitor.locator('.HomepageProjectPresentation');
+    await presentation.getByLabel('Play').click();
+    await expectPlaying(async () => (await getMediaStates(presentation))[0]);
+    // The page's own poster is gone, so that it does not show behind the video
+    await expect(presentation.locator(`[style*="${getFixture().media.image2.name}"]`)).toHaveCount(0);
+    await visitor.context().close();
   });
 });

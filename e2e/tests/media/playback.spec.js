@@ -1,5 +1,6 @@
 import { test, expect } from '../../support/test.js';
 import { chooseOption } from '../../support/components.js';
+import { mediaLibraryItemUrl } from '../../support/urls.js';
 import { getYoutubeState, simulateYoutube } from '../../support/youtube.js';
 import {
   expectPaused,
@@ -36,6 +37,24 @@ async function choosePlaybackRate(section, controls, rate) {
   await controls.playbackRate.click();
   await section.getByRole('menuitem').filter({ hasText: rate }).click();
 }
+
+test.describe('Player of the media library', () => {
+  for (const [type, item] of [
+    ['audio', () => media.audio],
+    ['video', () => media.video]
+  ]) {
+    test(`the page of a media library item loads the player and plays the ${type} file`, async ({ page }) => {
+      await page.goto(mediaLibraryItemUrl(item()));
+      const preview = page.locator('.ResourcePreview');
+      const controls = playerControls(preview);
+      await controls.waitUntilLoaded();
+      await controls.playOrPause.click();
+      await expectPlaying(firstMediaState(preview));
+      await controls.playOrPause.click();
+      await expectPaused(firstMediaState(preview));
+    });
+  }
+});
 
 test.describe('Audio player', () => {
   test('plays, pauses and continues where it stopped', async ({ page }) => {
