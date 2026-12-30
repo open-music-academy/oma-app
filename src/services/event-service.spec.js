@@ -1,3 +1,4 @@
+import dayjs from 'dayjs';
 import uniqueId from '../utils/unique-id.js';
 import Database from '../stores/database.js';
 import { assert, createSandbox } from 'sinon';
@@ -184,8 +185,8 @@ describe('event-service', () => {
 
         it('should create a notification', async () => {
           const notification = await db.notifications.findOne({});
-          const expiresOn = new Date();
-          expiresOn.setMonth(expiresOn.getMonth() + 2);
+          // Not with setMonth: on 30 December it gives 2 March, the service the last day of February
+          const expiresOn = dayjs(now).add(2, 'months').toDate();
 
           expect(notification).toStrictEqual({
             _id: expect.stringMatching(/\w+/),
