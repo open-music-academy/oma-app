@@ -93,15 +93,15 @@ function createMultipartMiddleware({
     }
   };
 
-  return express
-    .Router()
-    .use([
-      checkUploadLimitMiddleware,
-      multerMiddleware,
-      checkFileExistsMiddleware,
-      ensureCorrectFileSizeMiddleware,
-      transformBodyMiddleware
-    ]);
+  // biome-ignore lint/nursery/useCapitalizedConstructors: Router is a function in the types of Express
+  const router = express.Router();
+  return router.use([
+    checkUploadLimitMiddleware,
+    multerMiddleware,
+    checkFileExistsMiddleware,
+    ensureCorrectFileSizeMiddleware,
+    transformBodyMiddleware
+  ]);
 }
 
 export default createMultipartMiddleware;
