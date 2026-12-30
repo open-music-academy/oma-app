@@ -8,7 +8,7 @@ repository, run by the `package.json` scripts (see the Commands section of the r
 | --- | --- |
 | `tasks.ts` | The tasks (async functions): build, development server, lint, tests, e2e, Docker services, migrations, favicon |
 | `run.ts` | Runs one task: `node dev-tools/run.ts <task> [arguments]` |
-| `esbuild.ts`, `esbuild-plugin-*.js` | Client bundle, server transpilation into `dist/server/`, the verovio and package-redirect plugins |
+| `esbuild.ts`, `esbuild-plugin-*.ts` | Client bundle, server transpilation into `dist/server/`, the verovio and package-redirect plugins |
 | `compression.ts`, `compression-worker.ts` | Pre-compression (brotli, gzip) in worker threads |
 | `biome.ts`, `typescript.ts`, `vitest.ts` | Run Biome, the TypeScript compiler (type check only) and Vitest with the current Node |
 | `docker-container.ts`, `mongo-container.ts`, `minio-container.ts`, `minio-helper.ts`, `maildev-container.ts`, `tunnel-proxy-container.ts` | The Docker services of the development environment |

@@ -3,17 +3,28 @@ import path from 'node:path';
 import { EOL } from 'node:os';
 import inquirer from 'inquirer';
 import { normalizedGlob } from './helpers.ts';
-import { MongoDBStorage, Umzug } from 'umzug';
-import { MongoClient, ServerApiVersion } from 'mongodb';
+import { MongoDBStorage, Umzug, type RunnableMigration } from 'umzug';
+import { MongoClient, ServerApiVersion, type Db } from 'mongodb';
 
-export async function runInteractiveMigrations({ migrationsDirectory, migrationFileNamePattern, recursive = false }) {
-  let mongoClient;
+type Migration = { name?: string; up(): Promise<void>; down(): Promise<void> };
+type MigrationInfo = { name: string; filePath: string; migration?: Migration; isExecuted?: boolean };
+
+export async function runInteractiveMigrations({
+  migrationsDirectory,
+  migrationFileNamePattern,
+  recursive = false
+}: {
+  migrationsDirectory: string;
+  migrationFileNamePattern: RegExp;
+  recursive?: boolean;
+}) {
+  let mongoClient: MongoClient | undefined;
 
   try {
     const migrationFiles = await normalizedGlob(
       path.join(migrationsDirectory, recursive ? './**/*.{js,ts}' : './*.{js,ts}')
     );
-    const migrationInfos = migrationFiles
+    const migrationInfos: MigrationInfo[] = migrationFiles
       .filter(fileName => migrationFileNamePattern.test(path.basename(fileName)))
       .sort()
       .map(fileName => ({
@@ -26,32 +37,35 @@ export async function runInteractiveMigrations({ migrationsDirectory, migrationF
         message: 'Connection string:',
         name: 'connectionString',
         type: 'input',
-        filter: s => (s || '').trim(),
-        validate: s => (!s || !s.trim() ? 'Please provide a value' : true)
+        filter: (s: string) => (s || '').trim(),
+        validate: (s: string) => (!s || !s.trim() ? 'Please provide a value' : true)
       },
       {
         message: 'Migrations collection name:',
         name: 'migrationsCollection',
         type: 'input',
         default: 'migrations',
-        filter: s => (s || '').trim(),
-        validate: s => (!s || !s.trim() ? 'Please provide a value' : true)
+        filter: (s: string) => (s || '').trim(),
+        validate: (s: string) => (!s || !s.trim() ? 'Please provide a value' : true)
       }
     ]);
 
     mongoClient = await MongoClient.connect(connectionString, { serverApi: ServerApiVersion.v1 });
+    const client = mongoClient;
 
     await Promise.all(
       migrationInfos.map(async info => {
-        const Migration = (await import(url.pathToFileURL(info.filePath).href)).default;
-        const instance = new Migration(mongoClient.db(), mongoClient);
+        const MigrationClass: new (db: Db, client: MongoClient) => Migration = (
+          await import(url.pathToFileURL(info.filePath).href)
+        ).default;
+        const instance = new MigrationClass(client.db(), client);
         instance.name = info.name;
         info.migration = instance;
       })
     );
 
     const umzug = new Umzug({
-      migrations: migrationInfos.map(info => info.migration),
+      migrations: migrationInfos.map(info => info.migration as RunnableMigration<unknown>),
       storage: new MongoDBStorage({ collection: mongoClient.db().collection(migrationsCollection) }),
       logger: console
     });
@@ -69,27 +83,29 @@ export async function runInteractiveMigrations({ migrationsDirectory, migrationF
       value: info.name
     }));
 
-    const { migrationsToRun, isConfirmed } = await inquirer.prompt([
-      {
-        message: 'Migrations to run:',
-        name: 'migrationsToRun',
-        type: 'checkbox',
-        choices: migrationChoices,
-        pageSize: migrationChoices.length + 1,
-        loop: false
-      },
-      {
-        when: currentAnswers => !!currentAnswers.migrationsToRun.length,
-        message: currentAnswers =>
-          [
-            'You have selected the follwing migrations:',
-            ...currentAnswers.migrationsToRun,
-            'Do you want to run them now?'
-          ].join(EOL),
-        name: 'isConfirmed',
-        type: 'confirm'
-      }
-    ]);
+    const { migrationsToRun, isConfirmed } = await inquirer.prompt<{ migrationsToRun: string[]; isConfirmed: boolean }>(
+      [
+        {
+          message: 'Migrations to run:',
+          name: 'migrationsToRun',
+          type: 'checkbox',
+          choices: migrationChoices,
+          pageSize: migrationChoices.length + 1,
+          loop: false
+        },
+        {
+          when: currentAnswers => !!currentAnswers.migrationsToRun!.length,
+          message: currentAnswers =>
+            [
+              'You have selected the follwing migrations:',
+              ...currentAnswers.migrationsToRun!,
+              'Do you want to run them now?'
+            ].join(EOL),
+          name: 'isConfirmed',
+          type: 'confirm'
+        }
+      ]
+    );
 
     if (!isConfirmed) {
       console.log('No migration will be run, quitting');

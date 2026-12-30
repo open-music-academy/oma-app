@@ -1,4 +1,4 @@
-export function getEnvAsString(name, defaultValue = null) {
+export function getEnvAsString(name: string, defaultValue: string | null = null) {
   const value = process.env[name];
   if (value) {
     return value;

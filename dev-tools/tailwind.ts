@@ -7,7 +7,9 @@ import { compile, optimize } from '@tailwindcss/node';
 // Compiles a Tailwind CSS entry (as @tailwindcss/cli does): the files named by its @source rules are scanned for
 // class names, and only the utilities they use are written. "[hash]" in the output file name becomes a hash of
 // the content.
-async function compileTailwind({ inputFile, outputFile, minify }) {
+type TailwindOptions = { inputFile: string; outputFile: string; minify?: boolean };
+
+async function compileTailwind({ inputFile, outputFile, minify }: TailwindOptions) {
   const base = path.dirname(path.resolve(inputFile));
   const input = await fs.readFile(inputFile, 'utf8');
   const compiler = await compile(input, { base, from: path.resolve(inputFile), onDependency: () => {} });
@@ -26,7 +28,7 @@ async function compileTailwind({ inputFile, outputFile, minify }) {
 }
 
 export const tailwind = {
-  compile({ inputFile, outputFile, minify = false }) {
+  compile({ inputFile, outputFile, minify = false }: TailwindOptions) {
     return compileTailwind({ inputFile, outputFile, minify });
   }
 };

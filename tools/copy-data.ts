@@ -11,7 +11,9 @@ import {
   copyObjectWithinSameS3Account,
   createS3,
   deleteObject,
-  listAllObjects
+  listAllObjects,
+  type S3Object,
+  type S3Settings
 } from './s3-helper.ts';
 
 const OBJECT_COPY_CONCURRENCY = 10;
@@ -21,7 +23,7 @@ const dumpDir = path.resolve('./dump');
 
 const percentageFormatter = new Intl.NumberFormat('en', { style: 'percent', maximumFractionDigits: 0 });
 
-const ensureConfigForEnv = env => {
+const ensureConfigForEnv = (env: string) => {
   const sanitizedEnv = (env || '').trim().toUpperCase();
 
   return {
@@ -58,7 +60,7 @@ const getConfigFromParsingArguments = () => {
   };
 };
 
-const canCopyDirectlyWithinS3 = (env1, env2) => {
+const canCopyDirectlyWithinS3 = (env1: S3Settings, env2: S3Settings) => {
   return (
     env1.s3Endpoint === env2.s3Endpoint
     && env1.s3Region === env2.s3Region
@@ -92,7 +94,7 @@ const canCopyDirectlyWithinS3 = (env1, env2) => {
   if (shouldAnonymizeUsers) {
     const mongoOptions = { serverApi: ServerApiVersion.v1 };
     const mongoClient = await MongoClient.connect(destinationEnv.dbUri, mongoOptions);
-    const usersCollection = await mongoClient.db().collection('users');
+    const usersCollection = await mongoClient.db().collection<{ _id: string; displayName: string }>('users');
 
     const users = await usersCollection.find({}).toArray();
     const updatedUsers = await anonymizeUsers(users);
@@ -129,14 +131,14 @@ const canCopyDirectlyWithinS3 = (env1, env2) => {
 
   let errorOccurred = false;
   const copyObject = isSameS3Account
-    ? obj =>
+    ? (obj: S3Object) =>
         copyObjectWithinSameS3Account({
           s3: sourceS3,
           sourceBucketName: sourceEnv.s3BucketName,
           destinationBucketName: destinationEnv.s3BucketName,
           objectKey: obj.Key
         })
-    : obj =>
+    : (obj: S3Object) =>
         copyObjectBetweenDifferentS3Accounts({
           sourceS3,
           destinationS3,
@@ -145,9 +147,9 @@ const canCopyDirectlyWithinS3 = (env1, env2) => {
           objectKey: obj.Key
         });
 
-  const q = queue(({ obj, index }, callback) => {
+  const q = queue<{ obj: S3Object; index: number }>(({ obj, index }, callback) => {
     const percentage = percentageFormatter.format((index + 1) / sourceObjects.length);
-    if (shouldSkipLargeObjects && obj.Size > LARGE_OBJECT_THRESHOLD_IN_BYTES) {
+    if (shouldSkipLargeObjects && obj.Size! > LARGE_OBJECT_THRESHOLD_IN_BYTES) {
       console.log(`[${percentage}] SKIP object ${obj.Key}`);
       Promise.resolve().then(() => callback?.());
     } else {
@@ -160,7 +162,7 @@ const canCopyDirectlyWithinS3 = (env1, env2) => {
   }, OBJECT_COPY_CONCURRENCY);
 
   q.error((err, { obj }) => {
-    console.error(`Error while copying ${obj.key}`, err);
+    console.error(`Error while copying ${obj.Key}`, err);
     errorOccurred = true;
     q.remove(() => true);
   });

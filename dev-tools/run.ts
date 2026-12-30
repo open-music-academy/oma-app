@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 // The tasks use paths relative to the application root
 process.chdir(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'));
 
-const tasks = await import('./tasks.ts');
+const tasks: Record<string, unknown> = await import('./tasks.ts');
 const taskName = process.argv[2];
 const task = tasks[taskName];
 

@@ -1,9 +1,11 @@
+import type { Plugin } from 'esbuild';
+
 // esbuild plugin that sends the imports of a package that certain files make to another package or another file of it.
 // Example: react-pdf imports "pdfjs-dist", but the application ships the build for older browsers.
 //
 // rules: [{ importer: RegExp (tested against the importing file's path), from: 'pdfjs-dist', to: 'pdfjs-dist/legacy/build/pdf.mjs' }]
 // Subpath imports follow ('a/helpers' → 'b/helpers').
-export function packageRedirectPlugin(rules) {
+export function packageRedirectPlugin(rules: { importer: RegExp; from: string; to: string }[]): Plugin {
   return {
     name: 'package-redirect',
     setup(build) {

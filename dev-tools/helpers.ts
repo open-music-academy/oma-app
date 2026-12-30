@@ -1,17 +1,17 @@
 import yaml from 'yaml';
 import os from 'node:os';
-import { glob } from 'glob';
+import { glob, type GlobOptionsWithFileTypesUnset } from 'glob';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
 
 // Patterns put together with path.join contain backslashes on Windows, which glob takes as escape characters
-export function normalizedGlob(pattern, ...args) {
-  return glob(pattern.replaceAll(path.sep, '/'), ...args);
+export function normalizedGlob(pattern: string, options: GlobOptionsWithFileTypesUnset = {}) {
+  return glob(pattern.replaceAll(path.sep, '/'), options);
 }
 
-export function delay(ms) {
-  return new Promise(resolve => {
+export function delay(ms: number) {
+  return new Promise<void>(resolve => {
     setTimeout(resolve, ms);
   });
 }
@@ -22,25 +22,34 @@ export function isMac() {
 
 export function noop() {}
 
-function sortObjectKeys(obj) {
+/** The texts by namespace, key and language, as in the YAML files */
+export type Translations = Record<string, Record<string, Record<string, string>>>;
+
+function sortObjectKeys<T>(obj: Record<string, T>) {
   return Object.keys(obj)
     .sort()
-    .reduce((result, key) => {
+    .reduce<Record<string, T>>((result, key) => {
       result[key] = obj[key];
       return result;
     }, {});
 }
 
-export async function mergeYamlFilesToJson({ inputFilesPattern, outputFile }) {
+export async function mergeYamlFilesToJson({
+  inputFilesPattern,
+  outputFile
+}: {
+  inputFilesPattern: string;
+  outputFile: string;
+}): Promise<Translations> {
   const filePaths = await normalizedGlob(inputFilesPattern);
   const translations = await Promise.all(
     filePaths.map(async filePath => {
       const fileContent = await fs.readFile(filePath, 'utf8');
-      return yaml.parse(fileContent);
+      return yaml.parse(fileContent) as Translations;
     })
   );
 
-  const mergedTranslations = Object.assign({}, ...translations);
+  const mergedTranslations: Translations = Object.assign({}, ...translations);
   const sortedTranslations = sortObjectKeys(mergedTranslations);
 
   await fs.writeFile(outputFile, `${JSON.stringify(sortedTranslations, null, 2)}\n`, 'utf8');
@@ -48,8 +57,16 @@ export async function mergeYamlFilesToJson({ inputFilesPattern, outputFile }) {
 }
 
 // Writes translations-[language]-[hash].json for every language: { namespace: { key: text } }
-export async function writeTranslationFiles({ translations, outputDir, ignoredNamespaces = [] }) {
-  const translationsByLanguage = {};
+export async function writeTranslationFiles({
+  translations,
+  outputDir,
+  ignoredNamespaces = []
+}: {
+  translations: Translations;
+  outputDir: string;
+  ignoredNamespaces?: string[];
+}) {
+  const translationsByLanguage: Translations = {};
   for (const [namespace, texts] of Object.entries(translations)) {
     if (!ignoredNamespaces.includes(namespace)) {
       for (const [key, textsByLanguage] of Object.entries(texts)) {

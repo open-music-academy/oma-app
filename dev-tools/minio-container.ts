@@ -1,9 +1,13 @@
 import { noop } from './helpers.ts';
-import { ensureMinioBucketExists } from './minio-helper.ts';
-import { DEFAULT_STARTUP_GRACE_PERIOD, DockerContainer } from './docker-container.ts';
+import { ensureMinioBucketExists, type MinioConnection } from './minio-helper.ts';
+import { DEFAULT_STARTUP_GRACE_PERIOD, DockerContainer, type DockerContainerOptions } from './docker-container.ts';
 
 const DEFAULT_MINIO_CONTAINER_NAME = 'minio';
 const DEFAULT_MINIO_IMAGE = 'educandu/minio:2023.12.6';
+
+type MinioContainerOptions = Partial<DockerContainerOptions> &
+  Partial<MinioConnection> &
+  Pick<MinioConnection, 'accessKey' | 'secretKey'> & { frontendPort?: number; initialBuckets?: string[] };
 
 export class MinioContainer extends DockerContainer {
   constructor({
@@ -22,7 +26,7 @@ export class MinioContainer extends DockerContainer {
     cmd = [],
     onFirstRun = noop,
     startupGracePeriod = DEFAULT_STARTUP_GRACE_PERIOD
-  }) {
+  }: MinioContainerOptions) {
     super({
       name,
       image,

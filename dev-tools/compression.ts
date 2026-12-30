@@ -2,6 +2,7 @@ import os from 'node:os';
 import { glob } from 'glob';
 import path from 'node:path';
 import { Worker } from 'node:worker_threads';
+import type { CompressionJob, CompressionResult } from './compression-worker.ts';
 
 // Pre-compresses files for express-static-gzip (brotli quality 11 and gzip level 9), in one worker thread per
 // CPU core. Source maps are left out: only developer tools load them, and they took most of the time.
@@ -10,9 +11,14 @@ export async function compressFiles({
   minSize = 1024,
   patterns = '**/*.{js,css,html,svg,json,xml,txt}',
   override = false
+}: {
+  sourceDir: string | string[];
+  minSize?: number;
+  patterns?: string;
+  override?: boolean;
 }) {
   const directories = Array.isArray(sourceDir) ? sourceDir : [sourceDir];
-  const files = [];
+  const files: string[] = [];
   for (const directory of directories) {
     const results = await glob(`${directory}/${patterns}`, { nodir: true });
     files.push(...results.map(result => path.resolve(result)));
@@ -32,19 +38,20 @@ export async function compressFiles({
     gzipSize: 0,
     brotliSize: 0
   };
-  const record = result => {
+  const record = (result: CompressionResult) => {
     stats.originalSize += result.originalSize;
     if (result.skipped) {
       stats.skipped += 1;
       return;
     }
     stats.processed += 1;
-    for (const name of ['gzip', 'brotli']) {
-      if (result[name] === 'exists') {
+    for (const name of ['gzip', 'brotli'] as const) {
+      const outcome = result[name];
+      if (outcome === 'exists') {
         stats[`${name}Skipped`] += 1;
-      } else if (typeof result[name] === 'number') {
+      } else if (typeof outcome === 'number') {
         stats[`${name}Created`] += 1;
-        stats[`${name}Size`] += result[name];
+        stats[`${name}Size`] += outcome;
       }
     }
   };
@@ -55,17 +62,18 @@ export async function compressFiles({
     Array.from(
       { length: workerCount },
       () =>
-        new Promise((resolve, reject) => {
+        new Promise<unknown>((resolve, reject) => {
           const worker = new Worker(workerUrl);
           const next = () => {
             const filePath = queue.shift();
             if (filePath) {
-              worker.postMessage({ filePath, minSize, override });
+              const job: CompressionJob = { filePath, minSize, override };
+              worker.postMessage(job);
             } else {
               worker.terminate().then(resolve, reject);
             }
           };
-          worker.on('message', result => {
+          worker.on('message', (result: CompressionResult) => {
             record(result);
             next();
           });

@@ -1,9 +1,26 @@
-import { S3 } from '@aws-sdk/client-s3';
+import { S3, type BucketLocationConstraint } from '@aws-sdk/client-s3';
 import { delay } from './helpers.ts';
+
+export type MinioConnection = {
+  endPoint: string;
+  port: number;
+  useSSL: boolean;
+  region: string;
+  accessKey: string;
+  secretKey: string;
+};
 
 const bucketMaxCreationAttemptCount = 3;
 
-export async function ensureMinioBucketExists({ bucketName, endPoint, port, useSSL, region, accessKey, secretKey }) {
+export async function ensureMinioBucketExists({
+  bucketName,
+  endPoint,
+  port,
+  useSSL,
+  region,
+  accessKey,
+  secretKey
+}: MinioConnection & { bucketName: string }) {
   const bucketPolicy = {
     Version: '2012-10-17',
     Statement: [
@@ -17,7 +34,7 @@ export async function ensureMinioBucketExists({ bucketName, endPoint, port, useS
     ]
   };
 
-  let error = null;
+  let error: unknown = null;
   let bucketCreationAttempt = 0;
 
   do {
@@ -34,7 +51,10 @@ export async function ensureMinioBucketExists({ bucketName, endPoint, port, useS
       const { Buckets: buckets = [] } = await s3.listBuckets({});
 
       if (!buckets.find(x => x.Name === bucketName)) {
-        await s3.createBucket({ Bucket: bucketName, CreateBucketConfiguration: { LocationConstraint: region } });
+        await s3.createBucket({
+          Bucket: bucketName,
+          CreateBucketConfiguration: { LocationConstraint: region as BucketLocationConstraint }
+        });
         await s3.putBucketPolicy({ Bucket: bucketName, Policy: JSON.stringify(bucketPolicy) });
       }
     } catch (err) {

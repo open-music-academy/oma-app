@@ -1,8 +1,10 @@
 import { noop } from './helpers.ts';
-import { DEFAULT_STARTUP_GRACE_PERIOD, DockerContainer } from './docker-container.ts';
+import { DEFAULT_STARTUP_GRACE_PERIOD, DockerContainer, type DockerContainerOptions } from './docker-container.ts';
 
 const DEFAULT_MAILDEV_CONTAINER_NAME = 'maildev';
 const DEFAULT_MAILDEV_IMAGE = 'educandu/maildev:2.1.0';
+
+type MaildevContainerOptions = Partial<DockerContainerOptions> & { smtpPort?: number; frontendPort?: number };
 
 export class MaildevContainer extends DockerContainer {
   constructor({
@@ -15,7 +17,7 @@ export class MaildevContainer extends DockerContainer {
     cmd = [],
     onFirstRun = noop,
     startupGracePeriod = DEFAULT_STARTUP_GRACE_PERIOD
-  }) {
+  }: MaildevContainerOptions) {
     super({
       name,
       image,

@@ -1,18 +1,35 @@
 import { delay } from './helpers.ts';
-import { spawn } from 'node:child_process';
+import { spawn, type ChildProcess, type StdioOptions } from 'node:child_process';
 
-export const DEFAULT_ENV = { ...process.env };
-export const DEFAULT_STDIO = 'inherit';
+export type Env = Record<string, string | number | undefined>;
+
+export const DEFAULT_ENV: Env = { ...process.env };
+export const DEFAULT_STDIO: StdioOptions = 'inherit';
 export const DEFAULT_STARTUP_GRACE_PERIOD = 250;
 
+export type ProcessOptions = {
+  command: string;
+  args?: string[];
+  env?: Env;
+  stdio?: StdioOptions;
+  startupGracePeriod?: number;
+};
+
 export class Process {
+  command: string;
+  args: string[];
+  env: Env;
+  stdio: StdioOptions;
+  startupGracePeriod: number;
+  _process: ChildProcess | null;
+
   constructor({
     command,
     args = [],
     env = DEFAULT_ENV,
     stdio = DEFAULT_STDIO,
     startupGracePeriod = DEFAULT_STARTUP_GRACE_PERIOD
-  }) {
+  }: ProcessOptions) {
     this.command = command;
     this.args = args;
     this.env = env;
@@ -21,9 +38,10 @@ export class Process {
     this._process = null;
   }
 
-  async start(env = {}) {
+  async start(env: Env = {}) {
     if (!this._process) {
-      const options = { env: { ...this.env, ...env }, stdio: this.stdio };
+      // Node turns numbers into text
+      const options = { env: { ...this.env, ...env } as NodeJS.ProcessEnv, stdio: this.stdio };
       this._process = spawn(this.command, this.args, options);
       this._process.once('exit', () => {
         this._process = null;
@@ -34,7 +52,7 @@ export class Process {
     return this._process;
   }
 
-  async restart(env = {}) {
+  async restart(env: Env = {}) {
     await Promise.all([this.waitForExit(), this.kill()]);
     return this.start(env);
   }
@@ -49,7 +67,7 @@ export class Process {
   }
 
   waitForExit() {
-    return new Promise(resolve => {
+    return new Promise<void>(resolve => {
       if (this._process) {
         this._process.once('exit', async () => {
           await delay(100);

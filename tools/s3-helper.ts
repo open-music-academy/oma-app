@@ -1,9 +1,15 @@
-import { S3 } from '@aws-sdk/client-s3';
+import type { Readable } from 'node:stream';
+import { S3, type ListObjectsV2CommandInput, type S3ClientConfig, type _Object } from '@aws-sdk/client-s3';
 import promiseRetry from 'promise-retry';
 import { PassThrough } from 'node:stream';
 import { Upload } from '@aws-sdk/lib-storage';
 
-function retryPromise(func, description = '', maxRetries = 5) {
+export type S3Settings = { s3Endpoint: string; s3Region: string; s3AccessKey: string; s3SecretKey: string };
+
+/** An object as S3 lists it; the key is always there */
+export type S3Object = _Object & { Key: string };
+
+function retryPromise<T>(func: () => Promise<T>, description = '', maxRetries = 5): Promise<T> {
   return promiseRetry(
     (retry, attempt) => {
       if (attempt > 1 && description) {
@@ -15,7 +21,7 @@ function retryPromise(func, description = '', maxRetries = 5) {
   );
 }
 
-export function createS3({ s3Endpoint, s3Region, s3AccessKey, s3SecretKey }) {
+export function createS3({ s3Endpoint, s3Region, s3AccessKey, s3SecretKey }: S3Settings) {
   const credentials = {
     accessKeyId: s3AccessKey,
     secretAccessKey: s3SecretKey
@@ -34,14 +40,14 @@ export function createS3({ s3Endpoint, s3Region, s3AccessKey, s3SecretKey }) {
         credentials,
         forcePathStyle: true,
         signatureVersion: 'v4'
-      });
+      } as S3ClientConfig);
 }
 
-function listNext1000Objects(s3, bucketName, prefix, continuationToken) {
-  const params = {
+function listNext1000Objects(s3: S3, bucketName: string, prefix: string | null, continuationToken: string | null) {
+  const params: ListObjectsV2CommandInput = {
     Bucket: bucketName,
     MaxKeys: 1000,
-    ContinuationToken: continuationToken
+    ContinuationToken: continuationToken as string | undefined
   };
 
   if (prefix) {
@@ -53,14 +59,22 @@ function listNext1000Objects(s3, bucketName, prefix, continuationToken) {
   }, `LIST prefix='${prefix}' continuationToken='${continuationToken}'`);
 }
 
-export async function listAllObjects({ s3, bucketName, prefix = null }) {
-  let result = [];
-  let continuationToken = null;
+export async function listAllObjects({
+  s3,
+  bucketName,
+  prefix = null
+}: {
+  s3: S3;
+  bucketName: string;
+  prefix?: string | null;
+}) {
+  let result: S3Object[] = [];
+  let continuationToken: string | null = null;
 
   do {
     const currentResult = await listNext1000Objects(s3, bucketName, prefix, continuationToken);
     if (currentResult.Contents?.length) {
-      result = result.concat(currentResult.Contents);
+      result = result.concat(currentResult.Contents as S3Object[]);
       continuationToken = currentResult.NextContinuationToken || null;
     } else {
       continuationToken = null;
@@ -70,7 +84,7 @@ export async function listAllObjects({ s3, bucketName, prefix = null }) {
   return result;
 }
 
-export function deleteObject(s3, bucketName, objectKey) {
+export function deleteObject(s3: S3, bucketName: string, objectKey: string) {
   const params = {
     Bucket: bucketName,
     Key: objectKey
@@ -81,20 +95,30 @@ export function deleteObject(s3, bucketName, objectKey) {
   }, `DELETE ${objectKey}`);
 }
 
-export async function deleteAllObjects(s3, bucketName) {
+export async function deleteAllObjects(s3: S3, bucketName: string) {
   const oldObjects = await listAllObjects({ s3, bucketName });
   for (const obj of oldObjects) {
     await deleteObject(s3, bucketName, obj.Key);
   }
 }
 
-function headObject({ s3, bucketName, objectKey }) {
+function headObject({ s3, bucketName, objectKey }: { s3: S3; bucketName: string; objectKey: string }) {
   return retryPromise(() => {
     return s3.headObject({ Bucket: bucketName, Key: objectKey });
   }, `HEAD ${objectKey}`);
 }
 
-export function copyObjectWithinSameS3Account({ s3, sourceBucketName, destinationBucketName, objectKey }) {
+export function copyObjectWithinSameS3Account({
+  s3,
+  sourceBucketName,
+  destinationBucketName,
+  objectKey
+}: {
+  s3: S3;
+  sourceBucketName: string;
+  destinationBucketName: string;
+  objectKey: string;
+}) {
   return retryPromise(() => {
     return s3.copyObject({
       Bucket: destinationBucketName,
@@ -110,6 +134,12 @@ export async function copyObjectBetweenDifferentS3Accounts({
   sourceBucketName,
   destinationBucketName,
   objectKey
+}: {
+  sourceS3: S3;
+  destinationS3: S3;
+  sourceBucketName: string;
+  destinationBucketName: string;
+  objectKey: string;
 }) {
   const { ContentType: contentType, Metadata: metadata } = await headObject({
     s3: sourceS3,
@@ -139,7 +169,7 @@ export async function copyObjectBetweenDifferentS3Accounts({
       Key: objectKey
     });
 
-    res.Body.pipe(stream);
+    (res.Body as Readable).pipe(stream);
     return upload.done();
   }, `COPY ${objectKey}`);
 }

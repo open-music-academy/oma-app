@@ -6,7 +6,7 @@ Tools for educandu development and maintenance.
 
 ## Prerequisites
 
-* node.js ^18.0.0
+* Node.js in the version of `.node-version` (it runs the TypeScript files directly)
 * Docker
 
 This repository contains scripts for local usage, it does not create any build output.

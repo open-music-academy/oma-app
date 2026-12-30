@@ -11,7 +11,7 @@ const RESOURCE_TYPE = {
   pdf: 'pdf'
 };
 
-const resorceTypeByExtension = {
+const resorceTypeByExtension: Record<string, string> = {
   '.jpg': RESOURCE_TYPE.image,
   '.jpeg': RESOURCE_TYPE.image,
   '.gif': RESOURCE_TYPE.image,
@@ -39,18 +39,18 @@ const resorceTypeByExtension = {
   '.pdf': RESOURCE_TYPE.pdf
 };
 
-export function splitFileNameAtExtension(fileName) {
+export function splitFileNameAtExtension(fileName: string) {
   const sanitizedUrl = (fileName || '').trim();
   const matches = sanitizedUrl.match(/^(.*[^/])(\.[^./]+)$/i);
   return matches ? { baseName: matches[1], extension: matches[2] } : { baseName: sanitizedUrl, extension: '' };
 }
 
-export function getResourceType(fileName) {
+export function getResourceType(fileName: string) {
   const { extension } = splitFileNameAtExtension(fileName);
   const lowercasedExtension = extension.toLowerCase();
   return extension ? resorceTypeByExtension[lowercasedExtension] || RESOURCE_TYPE.unknown : RESOURCE_TYPE.none;
 }
 
-export function getContentType(fileName) {
+export function getContentType(fileName: string) {
   return mime.getType(fileName) || DEFAULT_CONTENT_TYPE;
 }

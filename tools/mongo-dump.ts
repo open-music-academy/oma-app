@@ -8,9 +8,9 @@ const MONGO_TOOLS_IMAGE = 'educandu/mongotools:1.0.0';
 const packageDirName = path.dirname(fileURLToPath(import.meta.url));
 const packageParentDirName = path.dirname(packageDirName);
 
-async function dockerRunOnceWithCurrentUser(args) {
-  const { stdout: userId } = await execa('id', ['-u', process.env.USER]);
-  const { stdout: groupId } = await execa('id', ['-g', process.env.USER]);
+async function dockerRunOnceWithCurrentUser(args: string[]) {
+  const { stdout: userId } = await execa('id', ['-u', process.env.USER!]);
+  const { stdout: groupId } = await execa('id', ['-g', process.env.USER!]);
 
   const combinedArgs = ['run', '--rm', '--user', `${userId}:${groupId}`, ...args];
 
@@ -19,7 +19,7 @@ async function dockerRunOnceWithCurrentUser(args) {
   return execa('docker', combinedArgs, { stdio: 'inherit', cwd: packageParentDirName });
 }
 
-export async function dumpDb({ uri, directory, db }) {
+export async function dumpDb({ uri, directory, db }: { uri: string; directory: string; db: string }) {
   const localDumpDbDir = path.join(directory, db);
 
   console.log(`Purging directory ${localDumpDbDir}`);
@@ -38,7 +38,17 @@ export async function dumpDb({ uri, directory, db }) {
   ]);
 }
 
-export function restoreDb({ uri, directory, fromDb, toDb }) {
+export function restoreDb({
+  uri,
+  directory,
+  fromDb,
+  toDb
+}: {
+  uri: string;
+  directory: string;
+  fromDb: string;
+  toDb: string;
+}) {
   const containerRestoreDbDir = path.join(CONTAINER_DUMP_DIR, fromDb);
 
   return dockerRunOnceWithCurrentUser([

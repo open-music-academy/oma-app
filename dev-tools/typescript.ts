@@ -4,7 +4,7 @@ import { execa } from 'execa';
 // shell scripts under pnpm, and .cmd files on Windows
 export const typescript = {
   // Type check (tsconfig.json); writes no files
-  check(...args) {
+  check(...args: string[]) {
     return execa(process.execPath, ['./node_modules/typescript/bin/tsc', '--project', '.', ...args], {
       stdio: 'inherit'
     });

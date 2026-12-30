@@ -1,3 +1,4 @@
+import type { Plugin } from 'esbuild';
 import { promises as fs } from 'node:fs';
 
 // verovio's WASM loader (dist/verovio-module.mjs) contains a Node.js-only branch with
@@ -9,7 +10,7 @@ import { promises as fs } from 'node:fs';
 const ORIGINAL_SNIPPET = 'await import("node:module")';
 const PATCHED_SNIPPET = 'await import(["node","module"].join(":"))';
 
-export function verovioNodeModuleImportPlugin() {
+export function verovioNodeModuleImportPlugin(): Plugin {
   return {
     name: 'verovio-node-module-import',
     setup(build) {

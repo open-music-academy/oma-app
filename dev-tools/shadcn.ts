@@ -16,7 +16,10 @@ import { promises as fs } from 'node:fs';
 // The components in src/components/ui/ are adapted to Ant Design's look (D-060), so existing files are kept, also
 // those the CLI adds as dependencies of a new component (dialog brings button); overwrite: true (pnpm ui:add
 // --overwrite) replaces them with the generated version, whose differences then have to be merged by hand.
-export async function addShadcnComponents(componentNames, { overwrite = false } = {}) {
+export async function addShadcnComponents(
+  componentNames: string[],
+  { overwrite = false }: { overwrite?: boolean } = {}
+) {
   if (!componentNames.length) {
     throw new Error('Name the components to add, for example: pnpm ui:add button tooltip');
   }
@@ -110,7 +113,7 @@ export async function addShadcnComponents(componentNames, { overwrite = false } 
   }
 }
 
-function adaptComponentSource(content) {
+function adaptComponentSource(content: string) {
   let result = content.replace(/(["'])@\/components\/ui\/([\w-]+)\1/g, "'./$2.tsx'");
   if (/<[A-Za-z]/.test(result) && !/import \* as React from ["']react["']/.test(result)) {
     result = `import * as React from 'react';\n${result}`;
@@ -118,7 +121,7 @@ function adaptComponentSource(content) {
   return result;
 }
 
-async function listFiles(dir, prefix = '') {
+async function listFiles(dir: string, prefix = ''): Promise<string[]> {
   const entries = await fs.readdir(dir, { withFileTypes: true });
   const nested = await Promise.all(
     entries.map(entry =>

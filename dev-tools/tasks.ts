@@ -3,10 +3,11 @@
 import path from 'node:path';
 import { glob } from 'glob';
 import selfsigned from 'selfsigned';
-import Graceful from 'node-graceful';
+import NodeGraceful from 'node-graceful';
 import { promises as fs, watch } from 'node:fs';
 import { spawn } from 'node:child_process';
 import realFavicon from 'gulp-real-favicon';
+import type { BuildContext } from 'esbuild';
 import { cliArgs } from './cli.ts';
 import { tailwind } from './tailwind.ts';
 import { addShadcnComponents } from './shadcn.ts';
@@ -28,12 +29,15 @@ import { packageRedirectPlugin } from './esbuild-plugin-package-redirect.ts';
 import { LoadBalancedNodeProcessGroup } from './load-balanced-node-process-group.ts';
 import { NodeProcess, SERVER_SOURCE_NODE_ARGS } from './node-process.ts';
 
-let currentApp = null;
+// The import is the CommonJS module itself, its types describe a default export
+const Graceful = NodeGraceful as unknown as (typeof NodeGraceful)['default'];
+
+let currentApp: NodeProcess | LoadBalancedNodeProcessGroup | null = null;
 let isInWatchMode = false;
-let currentCdnProxy = null;
-let currentAppBuildContext = null;
-let currentE2eProcess = null;
-let currentE2eEnvironment = null;
+let currentCdnProxy: NodeProcess | null = null;
+let currentAppBuildContext: BuildContext | null = null;
+let currentE2eProcess: { exited: Promise<number | null> } | null = null;
+let currentE2eEnvironment: { stop: () => Promise<unknown> } | null = null;
 
 process.env.NODE_ENV ||= 'development';
 
@@ -105,20 +109,22 @@ Graceful.on('exit', async () => {
   await currentE2eEnvironment?.stop();
 });
 
+type Task = () => unknown;
+
 // Runs tasks one after the other, or all at the same time
 const series =
-  (...tasks) =>
+  (...tasks: Task[]) =>
   async () => {
     for (const task of tasks) {
       await task();
     }
   };
 const parallel =
-  (...tasks) =>
+  (...tasks: Task[]) =>
   () =>
     Promise.all(tasks.map(task => task()));
 
-async function deleteFiles(...patterns) {
+async function deleteFiles(...patterns: string[]) {
   const paths = await glob(patterns);
   await Promise.all(paths.map(filePath => fs.rm(filePath, { recursive: true, force: true })));
 }
@@ -258,7 +264,7 @@ export async function compress() {
 }
 
 export function faviconGenerate() {
-  return new Promise(resolve => {
+  return new Promise<void>(resolve => {
     realFavicon.generateFavicon(
       {
         masterPicture: 'src/favicon/favicon.png',
@@ -342,6 +348,7 @@ export function faviconGenerate() {
 // Known bug B-007 (issues.md): the comma operator makes faviconData the string 'utf8', so this task
 // cannot work. Kept as in oma-web until the bugs are re-assessed (decision D-018).
 export async function faviconCheckUpdate() {
+  // @ts-expect-error: the left side of the comma has no effect (B-007)
   // biome-ignore lint/complexity/noCommaOperator: known bug B-007, kept until the bugs are re-assessed (D-018)
   const faviconData = await ('src/favicon/favicon-data.json', 'utf8');
   const currentVersion = JSON.parse(faviconData).version;
@@ -386,7 +393,7 @@ export async function minioDown() {
 export async function createSamlCertificate() {
   const { domain, days, dir } = cliArgs;
   const outputDirectory = dir || './certificates';
-  const attributes = [{ name: 'commonName', value: domain }];
+  const attributes = [{ name: 'commonName', value: domain! }];
   const notAfterDate = new Date();
   notAfterDate.setDate(notAfterDate.getDate() + (days || 100 * 365));
   const pems = await selfsigned.generate(attributes, { notAfterDate });
@@ -416,15 +423,15 @@ export async function startServer() {
     console.log('Opening tunnel connections');
     const websiteTunnel = new TunnelProxyContainer({
       name: 'oma-web-tunnel',
-      tunnelToken,
-      tunnelDomain: tunnelWebsiteDomain,
+      tunnelToken: tunnelToken!,
+      tunnelDomain: tunnelWebsiteDomain!,
       localPort: 3000
     });
 
     const websiteCdnTunnel = new TunnelProxyContainer({
       name: 'oma-web-cdn-tunnel',
-      tunnelToken,
-      tunnelDomain: tunnelWebsiteCdnDomain,
+      tunnelToken: tunnelToken!,
+      tunnelDomain: tunnelWebsiteCdnDomain!,
       localPort: 10000
     });
 
@@ -440,7 +447,7 @@ export async function startServer() {
     NODE_ENV: process.env.NODE_ENV,
     ...omaEnv,
     OMA_CDN_ROOT_URL: tunnel ? `https://${tunnelWebsiteCdnDomain}` : 'http://localhost:10000',
-    OMA_SESSION_COOKIE_DOMAIN: tunnel ? tunnelWebsiteDomain : omaEnv.OMA_SESSION_COOKIE_DOMAIN,
+    OMA_SESSION_COOKIE_DOMAIN: tunnel ? tunnelWebsiteDomain! : omaEnv.OMA_SESSION_COOKIE_DOMAIN,
     OMA_SAML_AUTH_DECRYPTION: tunnel ? omaEnv.OMA_SAML_AUTH_DECRYPTION : '',
     OMA_SAML_IDENTITY_PROVIDER_KEYS: tunnel ? omaEnv.OMA_SAML_IDENTITY_PROVIDER_KEYS : ''
   };
@@ -457,7 +464,7 @@ export async function startServer() {
     }
   });
 
-  if (instances > 1) {
+  if (instances && instances > 1) {
     currentApp = new LoadBalancedNodeProcessGroup({
       script: 'src/index.ts',
       nodeArgs: SERVER_SOURCE_NODE_ARGS,
@@ -484,7 +491,7 @@ export async function startServer() {
 }
 
 export async function restartServer() {
-  await currentApp.restart({
+  await currentApp!.restart({
     OMA_SKIP_MAINTENANCE: true.toString()
   });
 }
@@ -525,7 +532,7 @@ const FORBIDDEN_WORKFLOW_PATTERNS = [
 
 export async function verifyWorkflows() {
   const fileNames = await fs.readdir('.github', { recursive: true });
-  const violations = [];
+  const violations: string[] = [];
   for (const fileName of fileNames.filter(name => /\.ya?ml$/.test(name))) {
     const content = await fs.readFile(`.github/${fileName}`, 'utf8');
     for (const pattern of FORBIDDEN_WORKFLOW_PATTERNS) {
@@ -553,7 +560,7 @@ export const verify = series(verifyWorkflows, lint, typecheck, test, build);
 //   --grep <text>   only tests whose title matches
 //   --workers <n>   number of parallel workers
 //   --external      use the environment started by "pnpm e2e:serve" instead of starting one
-async function runPlaywright({ args, env = {} }) {
+async function runPlaywright({ args, env = {} }: { args: string[]; env?: Record<string, string> }) {
   const { spec, grep, workers, external } = cliArgs;
   const grepArgs = grep ? ['--grep', grep] : [];
   const workerArgs = workers ? ['--workers', workers] : [];
@@ -569,13 +576,13 @@ async function runPlaywright({ args, env = {} }) {
     ...noDepsArgs,
     ...specArgs
   ];
-  const fullEnv = { ...process.env, ...env };
+  const fullEnv: NodeJS.ProcessEnv = { ...process.env, ...env };
   if (external) {
     fullEnv.E2E_EXTERNAL_SERVER = '1';
   }
 
   const child = spawn(process.execPath, fullArgs, { env: fullEnv, stdio: 'inherit' });
-  const exited = new Promise((resolve, reject) => {
+  const exited = new Promise<number | null>((resolve, reject) => {
     child.once('error', reject);
     child.once('exit', resolve);
   });
@@ -620,7 +627,7 @@ function runE2eStylesUpdate() {
 
 async function startE2eEnvironment() {
   const { startEnvironment } = await import('../e2e/harness/environment.js');
-  const stop = await startEnvironment({ log: message => console.log(`[e2e] ${message}`) });
+  const stop = await startEnvironment({ log: (message: string) => console.log(`[e2e] ${message}`) });
   currentE2eEnvironment = { stop };
   console.log('[e2e] Environment is running. Run e2e tasks with --external in another terminal; Ctrl+C stops it.');
 }
@@ -657,9 +664,9 @@ export function e2eReport() {
 
 // Watches src/ (Node's recursive fs.watch) and runs a task when files with one of the extensions change;
 // changes within a short time are collected into one run, and a run never overlaps the previous one
-function watchSources(extensions, task) {
-  let timer = null;
-  let running = Promise.resolve();
+function watchSources(extensions: string[], task: Task) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let running: Promise<unknown> = Promise.resolve();
   watch('src', { recursive: true }, (eventType, fileName) => {
     if (!fileName || !extensions.includes(path.extname(fileName))) {
       return;

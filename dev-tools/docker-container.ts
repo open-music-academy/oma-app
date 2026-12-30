@@ -5,7 +5,35 @@ const docker = new Docker({ echo: false });
 
 export const DEFAULT_STARTUP_GRACE_PERIOD = isMac() ? 4000 : 2000;
 
-export class DockerContainer {
+type DockerContainerSettings = {
+  name: string;
+  image: string;
+  portMappings: string[];
+  env: Record<string, string>;
+  netHost: boolean;
+  ulimits: string[];
+  tmpfs: string[];
+  volumes: string[];
+  cmd: string[];
+  onFirstRun: () => unknown;
+  startupGracePeriod: number;
+};
+
+export type DockerContainerOptions = Pick<DockerContainerSettings, 'name' | 'image'> & Partial<DockerContainerSettings>;
+
+export class DockerContainer implements DockerContainerSettings {
+  name: string;
+  image: string;
+  portMappings: string[];
+  env: Record<string, string>;
+  netHost: boolean;
+  ulimits: string[];
+  tmpfs: string[];
+  volumes: string[];
+  cmd: string[];
+  onFirstRun: () => unknown;
+  startupGracePeriod: number;
+
   constructor({
     name,
     image,
@@ -18,7 +46,7 @@ export class DockerContainer {
     cmd = [],
     onFirstRun = noop,
     startupGracePeriod = DEFAULT_STARTUP_GRACE_PERIOD
-  }) {
+  }: DockerContainerOptions) {
     this.name = name;
     this.image = image;
     this.portMappings = portMappings;
@@ -88,6 +116,6 @@ export class DockerContainer {
 
   async _getContainer() {
     const data = await docker.command('ps -a');
-    return data.containerList.find(c => c.names === this.name);
+    return data.containerList.find((c: { names: string; status: string }) => c.names === this.name);
   }
 }

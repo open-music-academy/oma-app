@@ -1,6 +1,6 @@
 import { MongoClient } from 'mongodb';
 import { delay, noop } from './helpers.ts';
-import { DEFAULT_STARTUP_GRACE_PERIOD, DockerContainer } from './docker-container.ts';
+import { DEFAULT_STARTUP_GRACE_PERIOD, DockerContainer, type DockerContainerOptions } from './docker-container.ts';
 
 const DEFAULT_MONGO_CONTAINER_NAME = 'mongo';
 const DEFAULT_MONGO_IMAGE = 'educandu/mongo:8.0.0';
@@ -8,7 +8,20 @@ const DEFAULT_MONGO_IMAGE = 'educandu/mongo:8.0.0';
 // ("Too many open files").
 const DEFAULT_MONGO_ULIMITS = ['nofile=64000:64000'];
 
+type MongoContainerOptions = Partial<DockerContainerOptions> & {
+  rootUser: string;
+  rootPassword: string;
+  replicaSetName?: string;
+  replicaSetMode?: string;
+  advertisedHostname?: string;
+  port?: number;
+};
+
 export class MongoContainer extends DockerContainer {
+  port: number;
+  rootUser: string;
+  rootPassword: string;
+
   constructor({
     rootUser,
     rootPassword,
@@ -25,8 +38,8 @@ export class MongoContainer extends DockerContainer {
     cmd = [],
     onFirstRun = noop,
     startupGracePeriod = DEFAULT_STARTUP_GRACE_PERIOD
-  }) {
-    const replicaSetEnvParams = replicaSetName
+  }: MongoContainerOptions) {
+    const replicaSetEnvParams: Record<string, string> = replicaSetName
       ? {
           MONGODB_REPLICA_SET_KEY: replicaSetName,
           MONGODB_REPLICA_SET_NAME: replicaSetName,
@@ -69,7 +82,7 @@ export class MongoContainer extends DockerContainer {
     }
   }
 
-  async _isWritablePrimary() {
+  async _isWritablePrimary(): Promise<boolean> {
     // A new client for every attempt: one whose first connection failed does not recover
     const client = new MongoClient(`mongodb://localhost:${this.port}/?directConnection=true`, {
       auth: { username: this.rootUser, password: this.rootPassword },

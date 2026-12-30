@@ -5,9 +5,9 @@ import uniqueId from './unique-id.ts';
 const PASSWORD_SALT_ROUNDS = 1024;
 const chance = new Chance();
 
-export async function anonymizeUsers(users) {
-  const anonymizedUsers = [];
-  const consumedUserDataKeys = new Set();
+export async function anonymizeUsers<T extends object>(users: T[]) {
+  const anonymizedUsers: T[] = [];
+  const consumedUserDataKeys = new Set<string>();
 
   for (const user of users) {
     const password = uniqueId.create();
