@@ -1,6 +1,6 @@
 import { nanoid } from 'nanoid';
 import { describe, it, expect } from 'vitest';
-import instrumentsProvider from './instruments-provider.js';
+import instrumentsProvider from './instruments-provider.ts';
 
 const {
   getOrchestraSets,

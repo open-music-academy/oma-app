@@ -99,7 +99,7 @@ Specs that use the database need the `mongo-test` container: `pnpm mongo:test:up
 
 **Plugins System** (`src/plugins/`)
 - Extensible content plugin architecture
-- Each plugin has (the built-in ones as `.tsx` with typed content, see `plugin-types.ts`; the 11 OMA plugins still as `.jsx`):
+- Each plugin has (`.tsx` with typed content, see `plugin-types.ts`; only the specs are JavaScript):
   - `{name}-info.tsx` - Plugin metadata and registration
   - `{name}-display.tsx` - Component for displaying content to users
   - `{name}-editor.tsx` - Component for editing content

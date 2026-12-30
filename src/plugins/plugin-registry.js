@@ -39,7 +39,7 @@ import EmbeddedHtmlInfo from './embedded-html/embedded-html-info.tsx';
 import MusicMappingInfo from './music-mapping/music-mapping-info.tsx';
 import PitchAnalyzerInfo from './pitch-analyzer/pitch-analyzer-info.tsx';
 import ProgressionModelsInfo from './progression-models/progression-models-info.tsx';
-import OrchestrationAssistantInfo from './orchestration-assistant/orchestration-assistant-info.jsx';
+import OrchestrationAssistantInfo from './orchestration-assistant/orchestration-assistant-info.tsx';
 
 const logger = new Logger(import.meta.url);
 
