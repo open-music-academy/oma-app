@@ -2,7 +2,7 @@
 
 Gap texts and footnote texts ("Gap or footnote text" in the plugin menu).
 
-Developer notes (German, partly out of date): [CLAUDE.md](CLAUDE.md).
+A gap is written as `(expression)(synonyms)`: the first pair of parentheses holds the word that the reader has to find, the second one further correct answers, separated by commas or semicolons. The second pair can be empty but must be there. With footnotes switched on, the second pair is the text of the footnote. Answers are compared loosely (fuse.js, `gap-manager.ts`), so small typing errors count as correct.
 
 ## Names
 

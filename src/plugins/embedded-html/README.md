@@ -2,7 +2,7 @@
 
 Hosts a static website (HTML, CSS and JavaScript) in a sandboxed iframe.
 
-Developer notes (German, partly out of date): [CLAUDE.md](CLAUDE.md).
+Notes for developers: [CLAUDE.md](CLAUDE.md).
 
 ## Names
 

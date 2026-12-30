@@ -1,68 +1,18 @@
-> **Note (oma-app, 2026-12):** This plugin was imported from its own repository (`musikisum/educandu-plugin-embedded-html`) into `oma-app` (`src/plugins/embedded-html/`). The sections on building, testing, publishing and the repository below are out of date: the plugin is part of the application, has no package, build or release of its own, and the root `CLAUDE.md` applies. The text is translated and cleaned up in Phase 7 (decisions D-012, D-029).
+# Embedded HTML: notes for developers
 
-# educandu-plugin-embedded-html
+What the code does not show by itself. The plugin contract is in [docs/plugins.md](../../../docs/plugins.md).
 
-## Projektübersicht
-Plugin für educandu, das statische Websites (HTML + CSS + JS) in einem sicheren iframe hostet.
+## Isolation
 
-- **GitHub:** https://github.com/musikisum/educandu-plugin-embedded-html
-- **npm:** `@musikisum/educandu-plugin-embedded-html`
+The display builds one HTML document from the three texts `html`, `css` and `js` and shows it with `srcdoc` in an iframe with `sandbox`. **Never add `allow-same-origin`:** without it, the author's scripts have no access to the page, the session or the API. Every author may use the plugin, and nobody reviews the scripts, so the sandbox is the only protection.
 
-## Naming-Konventionen
-- **typeName:** `musikisum/educandu-plugin-embedded-html`
-- **Dateien:** `embedded-html-info.tsx`, `embedded-html-display.tsx`, `embedded-html-editor.tsx`, `embedded-html-icon.tsx`, `embedded-html-utils.ts`, `embedded-html-examples.ts`, `embedded-html.yml`; Styles sind Tailwind-Klassen im JSX
+## Height and zoom
 
-## Content-Modell (DB)
-```js
-{
-  html: '<body>...</body>',  // Text, CDN-URLs bereits eingebaut
-  css: 'body { ... }',       // Text
-  js: 'console.log(...)',    // Text
-  width: 100
-}
-```
-Warnung im Editor ab 1 MB Gesamtgröße.
+The page cannot look into the iframe. A script added to the document (`RESIZE_SCRIPT`) reports the height with `postMessage`, and scales content down that is wider than the frame. The display also asks for the height, because an iframe rendered by the server may have loaded before React runs. `content.height` counts until the first report.
 
-## Display-Komponente
-Baut `srcdoc` aus den drei Feldern zusammen:
-```html
-<iframe
-  sandbox="allow-scripts"
-  srcdoc="<!DOCTYPE html><html><head><style>...css...</style></head><body>...html...<script>...js...</script></body></html>"
-/>
-```
-**Wichtig:** KEIN `allow-same-origin` → iframe läuft auf Null-Origin, kein Zugriff auf Session/Cookies der Hauptdomain. CSP nicht nötig (Community-Vertrauen, Sandbox reicht).
+## Uploads
 
-## Editor-Komponente (Upload-Workflow)
-1. User lädt HTML-Datei hoch → Plugin liest Text, speichert in DB
-2. Plugin parst HTML nach lokalen Referenzen: `<img src="...">`, `<link href="...">`, `<script src="...">`
-3. Für jede lokale Referenz: Upload-Prompt anzeigen ("Diese Datei wird benötigt: photo.jpg")
-4. User lädt Datei hoch → CDN → Plugin ersetzt relativen Pfad durch CDN-URL im gespeicherten HTML
-5. CSS- und JS-Dateien werden als Text in die DB übernommen
-6. Kein Code-Editor — nur File-Upload, danach kein Bearbeiten mehr
-
-## CDN-Tracking
-```js
-getCdnResources(content) {
-  const regex = /cdn:\/\/[^\s"'>]+/g;
-  return [
-    ...(content.html.match(regex) || []),
-    ...(content.css.match(regex) || [])
-  ];
-}
-```
-
-## Sicherheit
-- `sandbox="allow-scripts"` ohne `allow-same-origin`
-- Moderation: Vertrauen auf Community, keine Redaktions-Freigabe
-
-## Zugriff
-Jeder angemeldete User darf das Plugin anlegen.
-
-## Nächste Schritte (Implementierung)
-1. `embedded-html-info.js` — `validateContent`, `getCdnResources` fertigstellen
-2. `embedded-html-display.js` — srcdoc-Assembly, iframe-Rendering
-3. `embedded-html-editor.js` — Upload-UI: HTML-Upload, Referenz-Erkennung, Asset-Upload-Prompts, Größenwarnung
-4. Tailwind-Klassen im JSX — Styling für Editor und Display
-5. `embedded-html.yml` — Übersetzungen (de/en)
-6. `embedded-html-controller.js` — prüfen ob nötig, ggf. entfernen
+- Files are read in the browser and stored as text in the content, not in the CDN. From an HTML file, the content of `<style>` and inline `<script>` elements moves to `css` and `js`, and only the content of `<body>` is kept.
+- References to local CSS and JavaScript files are removed: the author uploads those files separately. Local images are not replaced; images need a full or a `cdn://` URL.
+- `cssOriginal` holds the CSS from before the automatic scrollbar correction, so that it can be undone. `null` means that there is nothing to undo.
+- The editor warns above 1 MB: the texts are part of the document and of every revision of it.
