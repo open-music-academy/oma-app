@@ -1,4 +1,6 @@
-import Database from './database.ts';
+import type { Collection, Filter } from 'mongodb';
+import type { DbDocumentRevision } from '../domain/schemas/document-schemas.ts';
+import Database, { type Projected, type StoreOptions } from './database.ts';
 import { validate } from '../domain/validation.ts';
 import { combineQueryConditions } from '../utils/query-utils.js';
 import { documentRevisionDBSchema } from '../domain/schemas/document-schemas.ts';
@@ -10,26 +12,49 @@ const documentRevisionCreationProjection = {
   createdBy: 1
 };
 
+export type DocumentRevisionCreation = Projected<DbDocumentRevision, typeof documentRevisionCreationProjection>;
+
+export type AffectedDocumentRevision = {
+  // The first affected revision, and its title at that time
+  _id: string;
+  title: string;
+  documentId: string;
+  roomId: string | null;
+  // Title and slug of the current document
+  documentTitle: string;
+  documentSlug: string;
+  isDocumentArchived: boolean;
+  // Whether the current document still uses the resource
+  isResourceUsedInDocument: boolean;
+  affectedRevisionCount: number;
+};
+
 class DocumentRevisionStore {
   static dependencies = [Database];
 
-  constructor(db) {
+  collection: Collection<DbDocumentRevision>;
+
+  constructor(db: Database) {
     this.collection = db.documentRevisions;
   }
 
-  getDocumentRevisionById(documentRevisionId, { session } = {}) {
+  getDocumentRevisionById(documentRevisionId: string, { session }: StoreOptions = {}) {
     return this.collection.findOne({ _id: documentRevisionId }, { session });
   }
 
-  getAllDocumentRevisionsByDocumentId(documentId, { session } = {}) {
+  getAllDocumentRevisionsByDocumentId(documentId: string, { session }: StoreOptions = {}) {
     return this.collection.find({ documentId }, { sort: [['order', 1]], session }).toArray();
   }
 
   getAllPublicDocumentRevisionCreationMetadataCursorInInterval(
-    { createdBy, contributedFrom, contributedUntil },
-    { session } = {}
+    {
+      createdBy,
+      contributedFrom,
+      contributedUntil
+    }: { createdBy: string; contributedFrom: Date | null | undefined; contributedUntil: Date | null | undefined },
+    { session }: StoreOptions = {}
   ) {
-    const conditions = [{ roomId: null }];
+    const conditions: Filter<DbDocumentRevision>[] = [{ roomId: null }];
 
     if (createdBy) {
       conditions.push({ createdBy });
@@ -45,10 +70,13 @@ class DocumentRevisionStore {
 
     const filter = combineQueryConditions('$and', conditions, false);
 
-    return this.collection.find(filter, { projection: documentRevisionCreationProjection, session });
+    return this.collection.find<DocumentRevisionCreation>(filter, {
+      projection: documentRevisionCreationProjection,
+      session
+    });
   }
 
-  getFirstAffectedDocumentRevisionsPerDocumentByReferencedCdnResourceName(cdnResourceName) {
+  getFirstAffectedDocumentRevisionsPerDocumentByReferencedCdnResourceName(cdnResourceName: string) {
     const pipeline = [
       {
         $match: {
@@ -146,31 +174,15 @@ class DocumentRevisionStore {
       }
     ];
 
-    // Returns:
-    // [
-    //   {
-    //     _id: "414eDHLpeoLaw8Rr4w5fFZ", // id of the first affected revision
-    //     documentId: "u3YZtRTG2iQDdX2FmS6qfz",
-    //     roomId: null,
-    //     title: "Tetrachorde und Tonleitern", // title of the first affected revision ("historic")
-    //     documentTitle: "Tetrachorde und Tonleitern", // title of the associated document ("current")
-    //     documentSlug: "musik-tetrachorde-und-tonleitern",
-    //     isDocumentArchived: false,
-    //     isResourceUsedInDocument: true, // means the current document: if false, then it is "not used anymore"
-    //     affectedRevisionCount: 24 // total number of document revisions that reference the resource
-    //   },
-    //   ...
-    // ]
-
-    return this.collection.aggregate(pipeline).toArray();
+    return this.collection.aggregate<AffectedDocumentRevision>(pipeline).toArray();
   }
 
-  saveDocumentRevision(documentRevision, { session } = {}) {
+  saveDocumentRevision(documentRevision: DbDocumentRevision, { session }: StoreOptions = {}) {
     validate(documentRevision, documentRevisionDBSchema);
     return this.collection.replaceOne({ _id: documentRevision._id }, documentRevision, { session, upsert: true });
   }
 
-  saveDocumentRevisions(documentRevisions, { session } = {}) {
+  saveDocumentRevisions(documentRevisions: DbDocumentRevision[], { session }: StoreOptions = {}) {
     documentRevisions.forEach(documentRevision => validate(documentRevision, documentRevisionDBSchema));
     return Promise.all(
       documentRevisions.map(documentRevision =>
@@ -179,11 +191,11 @@ class DocumentRevisionStore {
     );
   }
 
-  deleteDocumentRevisionsByDocumentId(documentId, { session } = {}) {
+  deleteDocumentRevisionsByDocumentId(documentId: string, { session }: StoreOptions = {}) {
     return this.collection.deleteMany({ documentId }, { session });
   }
 
-  deleteDocumentRevisionsByRoomId(roomId, { session }) {
+  deleteDocumentRevisionsByRoomId(roomId: string, { session }: StoreOptions) {
     return this.collection.deleteMany({ roomId }, { session });
   }
 }

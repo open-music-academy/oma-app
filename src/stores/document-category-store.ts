@@ -1,4 +1,6 @@
-import Database from './database.ts';
+import type { Collection } from 'mongodb';
+import type { DbDocumentCategory } from '../domain/schemas/document-category-schemas.ts';
+import Database, { type Projected, type StoreOptions } from './database.ts';
 import { validate } from '../domain/validation.ts';
 import { documentCategoryDbSchema } from '../domain/schemas/document-category-schemas.ts';
 
@@ -7,22 +9,26 @@ const cdnResourceUsageMetadataProjection = {
   name: 1
 };
 
+type CdnResourceUsageMetadata = Projected<DbDocumentCategory, typeof cdnResourceUsageMetadataProjection>;
+
 class DocumentCategoryStore {
   static dependencies = [Database];
 
-  constructor(db) {
+  collection: Collection<DbDocumentCategory>;
+
+  constructor(db: Database) {
     this.collection = db.documentCategories;
   }
 
-  findDocumentCategoryByName(name, { session } = {}) {
+  findDocumentCategoryByName(name: string, { session }: StoreOptions = {}) {
     return this.collection.findOne({ name }, { session });
   }
 
-  getAllDocumentCategories({ session } = {}) {
+  getAllDocumentCategories({ session }: StoreOptions = {}) {
     return this.collection.find({}, { session }).toArray();
   }
 
-  getAllDocumentCategoryIds({ session } = {}) {
+  getAllDocumentCategoryIds({ session }: StoreOptions = {}) {
     return this.collection.distinct('_id', {}, { session });
   }
 
@@ -30,26 +36,29 @@ class DocumentCategoryStore {
     return this.collection.distinct('cdnResources');
   }
 
-  getAllDocumentCategoriesByReferencedCdnResourceName(cdnResourceName, { session } = {}) {
+  getAllDocumentCategoriesByReferencedCdnResourceName(cdnResourceName: string, { session }: StoreOptions = {}) {
     return this.collection
-      .find({ cdnResources: cdnResourceName }, { projection: cdnResourceUsageMetadataProjection, session })
+      .find<CdnResourceUsageMetadata>(
+        { cdnResources: cdnResourceName },
+        { projection: cdnResourceUsageMetadataProjection, session }
+      )
       .toArray();
   }
 
-  getDocumentCategoriesByDocumentId(documentId, { session } = {}) {
+  getDocumentCategoriesByDocumentId(documentId: string, { session }: StoreOptions = {}) {
     return this.collection.find({ documentIds: documentId }, { session }).toArray();
   }
 
-  getDocumentCategoryById(documentCategoryId, { session } = {}) {
+  getDocumentCategoryById(documentCategoryId: string, { session }: StoreOptions = {}) {
     return this.collection.findOne({ _id: documentCategoryId }, { session });
   }
 
-  saveDocumentCategory(documentCategory, { session } = {}) {
+  saveDocumentCategory(documentCategory: DbDocumentCategory, { session }: StoreOptions = {}) {
     validate(documentCategory, documentCategoryDbSchema);
     return this.collection.replaceOne({ _id: documentCategory._id }, documentCategory, { session, upsert: true });
   }
 
-  deleteDocumentCategoryById(documentCategoryId, { session } = {}) {
+  deleteDocumentCategoryById(documentCategoryId: string, { session }: StoreOptions = {}) {
     return this.collection.deleteOne({ _id: documentCategoryId }, { session });
   }
 }

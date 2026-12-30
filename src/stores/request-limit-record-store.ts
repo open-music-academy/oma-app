@@ -1,19 +1,33 @@
-import Database from './database.ts';
+import type { Collection } from 'mongodb';
+import Database, { type StoreOptions } from './database.ts';
+
+export type DbRequestLimitRecord = {
+  _id: string;
+  count: number;
+  expiresOn: Date;
+};
 
 class RequestLimitRecordStore {
   static dependencies = [Database];
 
-  constructor(db) {
+  collection: Collection<DbRequestLimitRecord>;
+
+  constructor(db: Database) {
     this.collection = db.requestLimitRecords;
   }
 
-  _createId({ requestKey, ipAddress }) {
+  _createId({ requestKey, ipAddress }: { requestKey: string; ipAddress: string }) {
     return `${requestKey}|${ipAddress}`;
   }
 
   async createOrUpdateRequestLimitRecord(
-    { ipAddress, requestKey, setExpiresOnOnInsert, maxRequests = 1 },
-    { session } = {}
+    {
+      ipAddress,
+      requestKey,
+      setExpiresOnOnInsert,
+      maxRequests = 1
+    }: { ipAddress: string; requestKey: string; setExpiresOnOnInsert: Date; maxRequests?: number },
+    { session }: StoreOptions = {}
   ) {
     const filter = {
       _id: this._createId({ requestKey, ipAddress })
@@ -35,7 +49,7 @@ class RequestLimitRecordStore {
     const options = {
       session,
       upsert: true,
-      returnDocument: 'after'
+      returnDocument: 'after' as const
     };
 
     const value = await this.collection.findOneAndUpdate(filter, aggregationPipeline, options);

@@ -6,7 +6,7 @@ const DOCUMENT_ORDER_KEY = 'document-order';
 class DocumentOrderStore extends OrderStoreBase {
   static dependencies = [Database];
 
-  constructor(db) {
+  constructor(db: Database) {
     super(db.documentOrders, DOCUMENT_ORDER_KEY);
   }
 }

@@ -1,4 +1,6 @@
-import Database from './database.ts';
+import type { Collection } from 'mongodb';
+import type { DbRoomInvitation } from '../domain/schemas/room-schemas.ts';
+import Database, { type Projected, type StoreOptions } from './database.ts';
 import { validate } from '../domain/validation.ts';
 import { roomInvitationDBSchema } from '../domain/schemas/room-schemas.ts';
 
@@ -9,43 +11,52 @@ const roomInvitationMetadataProjection = {
   expiresOn: 1
 };
 
+export type RoomInvitationMetadata = Projected<DbRoomInvitation, typeof roomInvitationMetadataProjection>;
+
 class RoomInvitationStore {
   static dependencies = [Database];
 
-  constructor(db) {
+  collection: Collection<DbRoomInvitation>;
+
+  constructor(db: Database) {
     this.collection = db.roomInvitations;
   }
 
-  getRoomInvitationById(roomInvitationId, { session } = {}) {
+  getRoomInvitationById(roomInvitationId: string, { session }: StoreOptions = {}) {
     return this.collection.findOne({ _id: roomInvitationId }, { session });
   }
 
-  getRoomInvitationByToken(token, { session } = {}) {
+  getRoomInvitationByToken(token: string, { session }: StoreOptions = {}) {
     return this.collection.findOne({ token }, { session });
   }
 
-  getRoomInvitationByRoomIdAndEmail({ roomId, email }, { session } = {}) {
+  getRoomInvitationByRoomIdAndEmail(
+    { roomId, email }: { roomId: string; email: string },
+    { session }: StoreOptions = {}
+  ) {
     return this.collection.findOne({ roomId, email }, { session });
   }
 
-  getRoomInvitationsByEmail(email, { session } = {}) {
+  getRoomInvitationsByEmail(email: string, { session }: StoreOptions = {}) {
     return this.collection.find({ email }, { session }).toArray();
   }
 
-  getRoomInvitationMetadataByRoomId(roomId, { session } = {}) {
-    return this.collection.find({ roomId }, { session, projection: roomInvitationMetadataProjection }).toArray();
+  getRoomInvitationMetadataByRoomId(roomId: string, { session }: StoreOptions = {}) {
+    return this.collection
+      .find<RoomInvitationMetadata>({ roomId }, { session, projection: roomInvitationMetadataProjection })
+      .toArray();
   }
 
-  saveRoomInvitation(roomInvitation, { session } = {}) {
+  saveRoomInvitation(roomInvitation: DbRoomInvitation, { session }: StoreOptions = {}) {
     validate(roomInvitation, roomInvitationDBSchema);
     return this.collection.replaceOne({ _id: roomInvitation._id }, roomInvitation, { session, upsert: true });
   }
 
-  deleteRoomInvitationById(roomInvitationId, { session } = {}) {
+  deleteRoomInvitationById(roomInvitationId: string, { session }: StoreOptions = {}) {
     return this.collection.deleteOne({ _id: roomInvitationId }, { session });
   }
 
-  deleteRoomInvitationsByRoomId(roomId, { session } = {}) {
+  deleteRoomInvitationsByRoomId(roomId: string, { session }: StoreOptions = {}) {
     return this.collection.deleteMany({ roomId }, { session });
   }
 }

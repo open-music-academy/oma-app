@@ -1,4 +1,5 @@
-import Database from './database.ts';
+import type { Collection } from 'mongodb';
+import Database, { type Projected, type StoreOptions } from './database.ts';
 import uniqueId from '../utils/unique-id.js';
 
 const RATING_VALUES = [1, 2, 3, 4, 5];
@@ -11,30 +12,50 @@ const documentRatingProjection = {
   averageRatingValue: 1
 };
 
+export type DocumentRating = Projected<DbDocumentRating, typeof documentRatingProjection>;
+
+type DbRating = {
+  userId: string;
+  value: number;
+  ratedOn: Date;
+};
+
+export type DbDocumentRating = {
+  _id: string;
+  documentId: string;
+  ratings: DbRating[];
+  ratingsCount: number;
+  // The number of ratings with 1, 2, 3, 4 and 5 stars
+  ratingsCountPerValue: number[];
+  averageRatingValue: number | null;
+};
+
 class DocumentRatingStore {
   static dependencies = [Database];
 
-  constructor(db) {
+  collection: Collection<DbDocumentRating>;
+
+  constructor(db: Database) {
     this.collection = db.documentRatings;
   }
 
-  getAllDocumentRatings({ session } = {}) {
-    return this.collection.find({}, { projection: documentRatingProjection, session }).toArray();
+  getAllDocumentRatings({ session }: StoreOptions = {}) {
+    return this.collection.find<DocumentRating>({}, { projection: documentRatingProjection, session }).toArray();
   }
 
-  getDocumentRatingByDocumentId(documentId, { session } = {}) {
-    return this.collection.findOne({ documentId }, { projection: documentRatingProjection, session });
+  getDocumentRatingByDocumentId(documentId: string, { session }: StoreOptions = {}) {
+    return this.collection.findOne<DocumentRating>({ documentId }, { projection: documentRatingProjection, session });
   }
 
-  getDocumentRatingsByDocumentIds(documentIds, { session } = {}) {
+  getDocumentRatingsByDocumentIds(documentIds: string[], { session }: StoreOptions = {}) {
     return this.collection
-      .find({ documentId: { $in: documentIds } }, { projection: documentRatingProjection, session })
+      .find<DocumentRating>({ documentId: { $in: documentIds } }, { projection: documentRatingProjection, session })
       .toArray();
   }
 
-  async getRating({ documentId, userId }, { session } = {}) {
+  async getRating({ documentId, userId }: { documentId: string; userId: string }, { session }: StoreOptions = {}) {
     const foundRatings = await this.collection
-      .aggregate(
+      .aggregate<DbRating>(
         [
           { $match: { documentId, 'ratings.userId': userId } },
           { $unwind: '$ratings' },
@@ -48,7 +69,10 @@ class DocumentRatingStore {
     return foundRatings[0] || null;
   }
 
-  saveRating({ documentId, userId, value, ratedOn }, { session } = {}) {
+  saveRating(
+    { documentId, userId, value, ratedOn }: { documentId: string; userId: string; value: number; ratedOn: Date },
+    { session }: StoreOptions = {}
+  ) {
     const initialDocumentRating = {
       _id: uniqueId.create(),
       documentId,
@@ -99,7 +123,7 @@ class DocumentRatingStore {
     return this.collection.updateOne({ documentId }, updatePipeline, { upsert: true, session });
   }
 
-  deleteRating({ documentId, userId }, { session } = {}) {
+  deleteRating({ documentId, userId }: { documentId: string; userId: string }, { session }: StoreOptions = {}) {
     const updatePipeline = [
       {
         $set: {

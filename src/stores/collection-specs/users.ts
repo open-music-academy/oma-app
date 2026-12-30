@@ -1,4 +1,6 @@
-export default {
+import type { CollectionSpec } from '../database.ts';
+
+const collectionSpec: CollectionSpec = {
   name: 'users',
   indexes: [
     {
@@ -20,3 +22,5 @@ export default {
     }
   ]
 };
+
+export default collectionSpec;

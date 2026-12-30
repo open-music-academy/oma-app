@@ -1,17 +1,34 @@
+import type { Collection } from 'mongodb';
+import type { DbDocumentRequest } from '../domain/schemas/document-request-schemas.ts';
 import Database from './database.ts';
 import { validate } from '../domain/validation.ts';
 import { dateToNumericDay } from '../utils/date-utils.js';
 import { combineQueryConditions } from '../utils/query-utils.js';
 import { documentRequestDbInsertSchema } from '../domain/schemas/document-request-schemas.ts';
 
+type DocumentRequestCounters = Pick<
+  DbDocumentRequest,
+  'totalCount' | 'readCount' | 'writeCount' | 'anonymousCount' | 'loggedInCount'
+>;
+
 class DocumentRequestStore {
   static dependencies = [Database];
 
-  constructor(db) {
+  collection: Collection<DbDocumentRequest>;
+
+  constructor(db: Database) {
     this.collection = db.documentRequests;
   }
 
-  getAllDocumentRequestCountersCursor({ registeredFrom, registeredUntil, daysOfWeek } = {}) {
+  getAllDocumentRequestCountersCursor({
+    registeredFrom,
+    registeredUntil,
+    daysOfWeek
+  }: {
+    registeredFrom?: Date | null | undefined;
+    registeredUntil?: Date | null | undefined;
+    daysOfWeek?: number[];
+  } = {}) {
     const filters = [];
     let matchStage;
 
@@ -53,12 +70,24 @@ class DocumentRequestStore {
       }
     };
 
-    const stages = [matchStage, groupStage, projectStage].filter(stage => stage);
+    const stages = [matchStage, groupStage, projectStage].filter(stage => !!stage);
 
-    return this.collection.aggregate(stages);
+    return this.collection.aggregate<DocumentRequestCounters & { _id: string; documentId: string }>(stages);
   }
 
-  async incrementDocumentRequestCounters({ documentId, day, dayOfWeek, expiresOn, increments }) {
+  async incrementDocumentRequestCounters({
+    documentId,
+    day,
+    dayOfWeek,
+    expiresOn,
+    increments
+  }: {
+    documentId: string;
+    day: number;
+    dayOfWeek: DbDocumentRequest['dayOfWeek'];
+    expiresOn: Date;
+    increments: DocumentRequestCounters;
+  }) {
     const defaultValuesOnInsert = {
       documentId,
       day,

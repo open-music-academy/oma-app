@@ -1,6 +1,12 @@
 import PQueue from 'p-queue';
 import { EOL } from 'node:os';
-import { S3 } from '@aws-sdk/client-s3';
+import type { Readable } from 'node:stream';
+import {
+  S3,
+  type BucketLocationConstraint,
+  type S3ServiceException,
+  type _Object as S3Object
+} from '@aws-sdk/client-s3';
 import { Upload } from '@aws-sdk/lib-storage';
 import { addContentMd5ToDeleteObjects } from './minio-support.ts';
 import { ensureIsUnique, splitIntoChunks } from '../utils/array-utils.js';
@@ -8,10 +14,22 @@ import { ensureIsUnique, splitIntoChunks } from '../utils/array-utils.js';
 const MAX_CONCURRENCY = 250;
 const HTTP_STATUS_NOT_FOUND = 404;
 
+export type S3ClientOptions = {
+  endpoint: string;
+  region: string;
+  accessKey: string;
+  secretKey: string;
+};
+
+type Metadata = Record<string, string>;
+
 // Wraps an AWS S3 client limiting concurrency.
 // Assumes usage of MinIO in case the endpoint is not on AWS.
 class S3Client {
-  constructor({ endpoint, region, accessKey, secretKey }) {
+  queue: PQueue;
+  client: S3;
+
+  constructor({ endpoint, region, accessKey, secretKey }: S3ClientOptions) {
     const credentials = {
       accessKeyId: accessKey,
       secretAccessKey: secretKey
@@ -30,8 +48,7 @@ class S3Client {
           endpoint,
           region,
           credentials,
-          forcePathStyle: true,
-          signatureVersion: 'v4'
+          forcePathStyle: true
         });
 
     if (!isAwsEndpoint) {
@@ -39,8 +56,13 @@ class S3Client {
     }
   }
 
-  headObject(bucketName, objectName) {
-    return this.queue.add(() =>
+  // The queue's type also allows undefined, for tasks with a timeout, which this queue does not have
+  _enqueue<T>(task: () => Promise<T>) {
+    return this.queue.add(task) as Promise<T>;
+  }
+
+  headObject(bucketName: string, objectName: string) {
+    return this._enqueue(() =>
       this.client.headObject({
         Bucket: bucketName,
         Key: objectName
@@ -48,8 +70,8 @@ class S3Client {
     );
   }
 
-  async createBucket(bucketName, region) {
-    await this.queue.add(() =>
+  async createBucket(bucketName: string, region: BucketLocationConstraint) {
+    await this._enqueue(() =>
       this.client.createBucket({
         Bucket: bucketName,
         CreateBucketConfiguration: {
@@ -59,8 +81,8 @@ class S3Client {
     );
   }
 
-  async putBucketPolicy(bucketName, bucketPolicy) {
-    await this.queue.add(() =>
+  async putBucketPolicy(bucketName: string, bucketPolicy: string) {
+    await this._enqueue(() =>
       this.client.putBucketPolicy({
         Bucket: bucketName,
         Policy: bucketPolicy
@@ -68,9 +90,9 @@ class S3Client {
     );
   }
 
-  async checkObjectExists(bucketName, objectKey) {
+  async checkObjectExists(bucketName: string, objectKey: string) {
     try {
-      await this.queue.add(() =>
+      await this._enqueue(() =>
         this.client.headObject({
           Bucket: bucketName,
           Key: objectKey
@@ -79,20 +101,20 @@ class S3Client {
 
       return true;
     } catch (error) {
-      if (error.$metadata.httpStatusCode === HTTP_STATUS_NOT_FOUND) {
+      if ((error as S3ServiceException).$metadata.httpStatusCode === HTTP_STATUS_NOT_FOUND) {
         return false;
       }
       throw error;
     }
   }
 
-  async listObjects(bucketName, prefix) {
-    const objects = [];
-    let continuationToken = null;
+  async listObjects(bucketName: string, prefix: string) {
+    const objects: S3Object[] = [];
+    let continuationToken: string | undefined;
 
     do {
       // biome-ignore lint/suspicious/noLoopFunc: carried over from an eslint-disable comment
-      const response = await this.queue.add(() =>
+      const response = await this._enqueue(() =>
         this.client.listObjectsV2({
           Bucket: bucketName,
           Prefix: prefix,
@@ -103,20 +125,20 @@ class S3Client {
 
       const newObjects = response.Contents || [];
       objects.push(...newObjects);
-      continuationToken = response.IsTruncated ? response.NextContinuationToken : null;
+      continuationToken = response.IsTruncated ? response.NextContinuationToken : undefined;
     } while (continuationToken);
 
     const transformedObjects = objects.map(obj => ({
-      name: obj.Key,
-      lastModified: new Date(obj.LastModified),
+      name: obj.Key!,
+      lastModified: new Date(obj.LastModified!),
       size: obj.Size
     }));
 
     return ensureIsUnique(transformedObjects, item => item.name);
   }
 
-  async deleteObject(bucketName, objectName) {
-    await this.queue.add(() =>
+  async deleteObject(bucketName: string, objectName: string) {
+    await this._enqueue(() =>
       this.client.deleteObject({
         Bucket: bucketName,
         Key: objectName
@@ -124,12 +146,12 @@ class S3Client {
     );
   }
 
-  async deleteObjects(bucketName, objectNames) {
+  async deleteObjects(bucketName: string, objectNames: string[]) {
     const maxItems = 1000;
     const objectNamesChunks = splitIntoChunks(objectNames, maxItems);
 
     const requests = objectNamesChunks.map(chunk => {
-      return this.queue.add(() =>
+      return this._enqueue(() =>
         this.client.deleteObjects({
           Bucket: bucketName,
           Delete: {
@@ -146,8 +168,14 @@ class S3Client {
     }
   }
 
-  async copyObject(bucketName, oldObjectName, newObjectName, contentType, metadata = {}) {
-    await this.queue.add(() =>
+  async copyObject(
+    bucketName: string,
+    oldObjectName: string,
+    newObjectName: string,
+    contentType: string,
+    metadata: Metadata = {}
+  ) {
+    await this._enqueue(() =>
       this.client.copyObject({
         Bucket: bucketName,
         Key: newObjectName,
@@ -158,8 +186,14 @@ class S3Client {
     );
   }
 
-  async upload(bucketName, objectName, body, contentType, metadata = {}) {
-    const data = await this.queue.add(() =>
+  async upload(
+    bucketName: string,
+    objectName: string,
+    body: Readable | string,
+    contentType: string,
+    metadata: Metadata = {}
+  ) {
+    const data = await this._enqueue(() =>
       new Upload({
         client: this.client,
         params: {
@@ -180,8 +214,8 @@ class S3Client {
     };
   }
 
-  async deleteBucket(bucketName) {
-    await this.queue.add(() =>
+  async deleteBucket(bucketName: string) {
+    await this._enqueue(() =>
       this.client.deleteBucket({
         Bucket: bucketName
       })

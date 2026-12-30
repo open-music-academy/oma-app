@@ -1,4 +1,6 @@
-import Database from './database.ts';
+import type { Collection, Filter } from 'mongodb';
+import type { DbDocument } from '../domain/schemas/document-schemas.ts';
+import Database, { type Projected, type StoreOptions } from './database.ts';
 import { validate } from '../domain/validation.ts';
 import { documentDBSchema } from '../domain/schemas/document-schemas.ts';
 import { combineQueryConditions, createTagsPipelineQuery } from '../utils/query-utils.js';
@@ -8,11 +10,15 @@ const documentTagsProjection = {
   tags: 1
 };
 
+export type DocumentTags = Projected<DbDocument, typeof documentTagsProjection>;
+
 const documentMinimalMetadataProjection = {
   _id: 1,
   title: 1,
   slug: 1
 };
+
+export type DocumentMinimalMetadata = Projected<DbDocument, typeof documentMinimalMetadataProjection>;
 
 const documentMinimalMetadataWithTagsProjection = {
   _id: 1,
@@ -21,11 +27,15 @@ const documentMinimalMetadataWithTagsProjection = {
   tags: 1
 };
 
+export type DocumentMinimalMetadataWithTags = Projected<DbDocument, typeof documentMinimalMetadataWithTagsProjection>;
+
 const documentCreationMetadataProjection = {
   _id: 1,
   createdOn: 1,
   createdBy: 1
 };
+
+export type DocumentCreationMetadata = Projected<DbDocument, typeof documentCreationMetadataProjection>;
 
 const documentMetadataProjection = {
   _id: 1,
@@ -37,6 +47,8 @@ const documentMetadataProjection = {
   language: 1,
   roomId: 1
 };
+
+export type DocumentMetadata = Projected<DbDocument, typeof documentMetadataProjection>;
 
 const roomDocumentMetadataProjection = {
   '_id': 1,
@@ -58,6 +70,8 @@ const roomDocumentMetadataProjection = {
   'roomContext.inputSubmittingDisabled': 1
 };
 
+export type RoomDocumentMetadata = Projected<DbDocument, typeof roomDocumentMetadataProjection>;
+
 const contributedDocumentMetadataProjection = {
   _id: 1,
   title: 1,
@@ -68,6 +82,8 @@ const contributedDocumentMetadataProjection = {
   updatedBy: 1,
   contributors: 1
 };
+
+export type ContributedDocumentMetadata = Projected<DbDocument, typeof contributedDocumentMetadataProjection>;
 
 const documentExtendedMetadataProjection = {
   '_id': 1,
@@ -94,69 +110,90 @@ const documentExtendedMetadataProjection = {
   'roomContext.inputSubmittingDisabled': 1
 };
 
+export type DocumentExtendedMetadata = Projected<DbDocument, typeof documentExtendedMetadataProjection>;
+
 const documentExtendedMetadataWithSearchTokensProjection = {
   ...documentExtendedMetadataProjection,
   searchTokens: 1
 };
 
+export type DocumentExtendedMetadataWithSearchTokens = Projected<
+  DbDocument,
+  typeof documentExtendedMetadataWithSearchTokensProjection
+>;
+
 class DocumentStore {
   static dependencies = [Database];
 
-  constructor(db) {
+  collection: Collection<DbDocument>;
+
+  constructor(db: Database) {
     this.collection = db.documents;
   }
 
-  getDocumentById(id, { session } = {}) {
+  getDocumentById(id: string, { session }: StoreOptions = {}) {
     return this.collection.findOne({ _id: id }, { session });
   }
 
-  getDocumentMetadataById(id, { session } = {}) {
-    return this.collection.findOne({ _id: id }, { projection: documentMetadataProjection, session });
+  getDocumentMetadataById(id: string, { session }: StoreOptions = {}) {
+    return this.collection.findOne<DocumentMetadata>({ _id: id }, { projection: documentMetadataProjection, session });
   }
 
-  getAllPublicDocumentsCreationMetadata({ session } = {}) {
+  getAllPublicDocumentsCreationMetadata({ session }: StoreOptions = {}) {
     return this.collection
-      .find({ roomId: null }, { projection: documentCreationMetadataProjection, session })
+      .find<DocumentCreationMetadata>({ roomId: null }, { projection: documentCreationMetadataProjection, session })
       .toArray();
   }
 
-  getDocumentsCreationMetadataByIds(ids, { session } = {}) {
+  getDocumentsCreationMetadataByIds(ids: string[], { session }: StoreOptions = {}) {
     return this.collection
-      .find({ _id: { $in: ids } }, { projection: documentCreationMetadataProjection, session })
+      .find<DocumentCreationMetadata>(
+        { _id: { $in: ids } },
+        { projection: documentCreationMetadataProjection, session }
+      )
       .toArray();
   }
 
-  getRoomDocumentsMetadataByDocumentIds(ids, { session } = {}) {
+  getRoomDocumentsMetadataByDocumentIds(ids: string[], { session }: StoreOptions = {}) {
     return this.collection
-      .find({ _id: { $in: ids } }, { projection: roomDocumentMetadataProjection, session })
+      .find<RoomDocumentMetadata>({ _id: { $in: ids } }, { projection: roomDocumentMetadataProjection, session })
       .toArray();
   }
 
-  getDocumentsMetadataByIds(ids, { session } = {}) {
-    return this.collection.find({ _id: { $in: ids } }, { projection: documentMetadataProjection, session }).toArray();
-  }
-
-  getDocumentsExtendedMetadataByIds(ids, { session } = {}) {
+  getDocumentsMetadataByIds(ids: string[], { session }: StoreOptions = {}) {
     return this.collection
-      .find({ _id: { $in: ids } }, { projection: documentExtendedMetadataProjection, session })
+      .find<DocumentMetadata>({ _id: { $in: ids } }, { projection: documentMetadataProjection, session })
       .toArray();
   }
 
-  getAllPublicDocumentsMinimalMetadata({ session } = {}) {
-    return this.collection.find({ roomId: null }, { projection: documentMinimalMetadataProjection, session }).toArray();
-  }
-
-  getDocumentsMinimalMetadataByIds(ids, { session } = {}) {
+  getDocumentsExtendedMetadataByIds(ids: string[], { session }: StoreOptions = {}) {
     return this.collection
-      .find({ _id: { $in: ids } }, { projection: documentMinimalMetadataProjection, session })
+      .find<DocumentExtendedMetadata>(
+        { _id: { $in: ids } },
+        { projection: documentExtendedMetadataProjection, session }
+      )
       .toArray();
   }
 
-  getDocumentsMetadataBySlug(slug, { session } = {}) {
-    return this.collection.find({ slug }, { projection: documentMetadataProjection, session }).toArray();
+  getAllPublicDocumentsMinimalMetadata({ session }: StoreOptions = {}) {
+    return this.collection
+      .find<DocumentMinimalMetadata>({ roomId: null }, { projection: documentMinimalMetadataProjection, session })
+      .toArray();
   }
 
-  getPublicNonArchivedTaggedDocumentsCount({ session } = {}) {
+  getDocumentsMinimalMetadataByIds(ids: string[], { session }: StoreOptions = {}) {
+    return this.collection
+      .find<DocumentMinimalMetadata>({ _id: { $in: ids } }, { projection: documentMinimalMetadataProjection, session })
+      .toArray();
+  }
+
+  getDocumentsMetadataBySlug(slug: string, { session }: StoreOptions = {}) {
+    return this.collection
+      .find<DocumentMetadata>({ slug }, { projection: documentMetadataProjection, session })
+      .toArray();
+  }
+
+  getPublicNonArchivedTaggedDocumentsCount({ session }: StoreOptions = {}) {
     return this.collection.countDocuments(
       {
         'roomId': null,
@@ -167,9 +204,9 @@ class DocumentStore {
     );
   }
 
-  getPublicNonArchivedDocumentsByContributingUser(contributingUserId, { session } = {}) {
+  getPublicNonArchivedDocumentsByContributingUser(contributingUserId: string, { session }: StoreOptions = {}) {
     return this.collection
-      .find(
+      .find<ContributedDocumentMetadata>(
         {
           'roomId': null,
           'publicContext.archived': false,
@@ -180,9 +217,9 @@ class DocumentStore {
       .toArray();
   }
 
-  getPublicNonArchivedDocumentsByCreatingUser(creatingUserId, { session } = {}) {
+  getPublicNonArchivedDocumentsByCreatingUser(creatingUserId: string, { session }: StoreOptions = {}) {
     return this.collection
-      .find(
+      .find<ContributedDocumentMetadata>(
         {
           'roomId': null,
           'publicContext.archived': false,
@@ -193,39 +230,51 @@ class DocumentStore {
       .toArray();
   }
 
-  getAllDocumentIds({ session } = {}) {
+  getAllDocumentIds({ session }: StoreOptions = {}) {
     return this.collection.distinct('_id', {}, { session });
   }
 
-  getDocumentIdsByRoomId(roomId, { session } = {}) {
+  getDocumentIdsByRoomId(roomId: string, { session }: StoreOptions = {}) {
     return this.collection.distinct('_id', { roomId }, { session });
   }
 
-  getDocumentsTagsByConditions(conditions, { session } = {}) {
+  getDocumentsTagsByConditions(conditions: Filter<DbDocument>[], { session }: StoreOptions = {}) {
     const predicate = conditions.length ? { $and: conditions } : {};
-    return this.collection.find(predicate, { projection: documentTagsProjection, session }).toArray();
+    return this.collection.find<DocumentTags>(predicate, { projection: documentTagsProjection, session }).toArray();
   }
 
-  getDocumentsMetadataByConditions(conditions, { session } = {}) {
+  getDocumentsMetadataByConditions(conditions: Filter<DbDocument>[], { session }: StoreOptions = {}) {
     const predicate = combineQueryConditions('$and', conditions, true) || {};
-    return this.collection.find(predicate, { projection: documentMetadataProjection, session }).toArray();
-  }
-
-  getDocumentsExtendedMetadataByConditions(conditions, { session } = {}) {
     return this.collection
-      .find({ $and: conditions }, { projection: documentExtendedMetadataProjection, session })
+      .find<DocumentMetadata>(predicate, { projection: documentMetadataProjection, session })
       .toArray();
   }
 
-  getDocumentsExtendedMetadataWithSearchTokensByConditions(conditions, { session } = {}) {
+  getDocumentsExtendedMetadataByConditions(conditions: Filter<DbDocument>[], { session }: StoreOptions = {}) {
     return this.collection
-      .find({ $and: conditions }, { projection: documentExtendedMetadataWithSearchTokensProjection, session })
+      .find<DocumentExtendedMetadata>({ $and: conditions }, { projection: documentExtendedMetadataProjection, session })
       .toArray();
   }
 
-  async getDocumentsExtendedMetadataPageByConditions(conditions, { page, pageSize }, { session } = {}) {
+  getDocumentsExtendedMetadataWithSearchTokensByConditions(
+    conditions: Filter<DbDocument>[],
+    { session }: StoreOptions = {}
+  ) {
+    return this.collection
+      .find<DocumentExtendedMetadataWithSearchTokens>(
+        { $and: conditions },
+        { projection: documentExtendedMetadataWithSearchTokensProjection, session }
+      )
+      .toArray();
+  }
+
+  async getDocumentsExtendedMetadataPageByConditions(
+    conditions: Filter<DbDocument>[],
+    { page, pageSize }: { page: number; pageSize: number },
+    { session }: StoreOptions = {}
+  ) {
     const aggregatedArray = await this.collection
-      .aggregate(
+      .aggregate<{ metadata: { totalCount: number }[]; data: DocumentExtendedMetadata[] }>(
         [
           {
             $match: { $and: conditions }
@@ -254,9 +303,9 @@ class DocumentStore {
     };
   }
 
-  getPublicNonArchivedTaggedDocumentsExtendedMetadata({ session } = {}) {
+  getPublicNonArchivedTaggedDocumentsExtendedMetadata({ session }: StoreOptions = {}) {
     return this.collection
-      .find(
+      .find<DocumentExtendedMetadata>(
         {
           'roomId': null,
           'publicContext.archived': false,
@@ -267,8 +316,8 @@ class DocumentStore {
       .toArray();
   }
 
-  getPublicNonArchivedDocumentsMinimalMetadataWithTagsCursorByTag(tag, { session } = {}) {
-    return this.collection.find(
+  getPublicNonArchivedDocumentsMinimalMetadataWithTagsCursorByTag(tag: string, { session }: StoreOptions = {}) {
+    return this.collection.find<DocumentMinimalMetadataWithTags>(
       {
         'roomId': null,
         'publicContext.archived': false,
@@ -278,13 +327,13 @@ class DocumentStore {
     );
   }
 
-  getDocumentTagsMatchingText(text) {
+  getDocumentTagsMatchingText(text: string) {
     const { isValid, query } = createTagsPipelineQuery(text);
-    return isValid ? this.collection.aggregate(query).toArray() : Promise.resolve([]);
+    return isValid ? this.collection.aggregate<{ uniqueTags: string[] }>(query!).toArray() : Promise.resolve([]);
   }
 
-  getPublicNonArchivedDocumentTagsWithCountsCursor({ session } = {}) {
-    return this.collection.aggregate(
+  getPublicNonArchivedDocumentTagsWithCountsCursor({ session }: StoreOptions = {}) {
+    return this.collection.aggregate<{ _id: string; count: number }>(
       [
         {
           $match: {
@@ -322,17 +371,23 @@ class DocumentStore {
     return this.collection.distinct('trackedCdnResources', { roomId: { $ne: null } });
   }
 
-  getLatestDocumentsMetadataCreatedByUser(createdBy, { session, limit } = {}) {
+  getLatestDocumentsMetadataCreatedByUser(
+    createdBy: string,
+    { session, limit }: StoreOptions & { limit?: number } = {}
+  ) {
     return this.collection
-      .find({ createdBy }, { projection: documentMetadataProjection, session })
+      .find<DocumentMetadata>({ createdBy }, { projection: documentMetadataProjection, session })
       .sort({ createdOn: -1 })
       .limit(limit || 0)
       .toArray();
   }
 
-  getLatestDocumentsMetadataUpdatedByUser(updatedBy, { session, limit } = {}) {
+  getLatestDocumentsMetadataUpdatedByUser(
+    updatedBy: string,
+    { session, limit }: StoreOptions & { limit?: number } = {}
+  ) {
     return this.collection
-      .find(
+      .find<DocumentMetadata>(
         { $and: [{ updatedBy }, { $expr: { $ne: ['$createdOn', '$updatedOn'] } }] },
         { projection: documentMetadataProjection, session }
       )
@@ -341,16 +396,16 @@ class DocumentStore {
       .toArray();
   }
 
-  saveDocument(document, { session } = {}) {
+  saveDocument(document: DbDocument, { session }: StoreOptions = {}) {
     validate(document, documentDBSchema);
     return this.collection.replaceOne({ _id: document._id }, document, { session, upsert: true });
   }
 
-  deleteDocumentById(id, { session } = {}) {
+  deleteDocumentById(id: string, { session }: StoreOptions = {}) {
     return this.collection.deleteOne({ _id: id }, { session });
   }
 
-  deleteDocumentsByRoomId(roomId, { session }) {
+  deleteDocumentsByRoomId(roomId: string, { session }: StoreOptions) {
     return this.collection.deleteMany({ roomId }, { session });
   }
 }

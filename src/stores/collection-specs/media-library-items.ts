@@ -1,4 +1,6 @@
-export default {
+import type { CollectionSpec } from '../database.ts';
+
+const collectionSpec: CollectionSpec = {
   name: 'mediaLibraryItems',
   indexes: [
     {
@@ -28,3 +30,5 @@ export default {
     }
   ]
 };
+
+export default collectionSpec;
