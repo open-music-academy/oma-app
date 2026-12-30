@@ -1,9 +1,10 @@
 import React from 'react';
 import { Icon } from '../../components/icons/icon.tsx';
+import type { IconSvgProps } from '../../components/icons/icon.tsx';
 
-export function QuickTesterIconComponent(props) {
+export function QuickTesterIconComponent(props: IconSvgProps) {
   return (
-    <svg height="1em" style={{ enableBackground: 'new 0 0 1000 1000' }} width="1em" viewBox="0 0 1000 1000" {...props}>
+    <svg height="1em" width="1em" viewBox="0 0 1000 1000" {...props}>
       <path
         style={{
           fill: '#f2f2f2',

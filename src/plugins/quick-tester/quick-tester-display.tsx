@@ -1,27 +1,29 @@
 import { Radio } from '../../components/radio.tsx';
 import { Tooltip } from '../../components/tooltip.tsx';
-import { TESTS_ORDER } from './constants.js';
+import { TESTS_ORDER } from './constants.ts';
 import { useTranslation } from 'react-i18next';
 import { IconArrowsLeftRight } from '../../components/icons/icons.tsx';
 import React, { useEffect, useState } from 'react';
 import Markdown from '../../components/markdown.tsx';
-import QuickTesterIcon from './quick-tester-icon.jsx';
+import QuickTesterIcon from './quick-tester-icon.tsx';
 import Collapsible from '../../components/collapsible.tsx';
 import CardSelector from '../../components/card-selector.tsx';
-import IterationPanel from '../../components/iteration-panel.jsx';
-import { sectionDisplayProps } from '../../ui/default-prop-types.js';
+import IterationPanel from '../../components/iteration-panel.tsx';
 import { ensureIsIncluded, shuffleItems } from '../../utils/array-utils.js';
 import { contentWidthClassName } from '../../components/utility-classes.ts';
+import type { SectionDisplayProps } from '../plugin-types.ts';
+import type { QuickTesterContent } from './quick-tester-info.tsx';
+import type { RadioChangeEvent } from '../../components/radio.tsx';
 
 const RadioButton = Radio.Button;
 const RadioGroup = Radio.Group;
 
-function QuickTesterDisplay({ content }) {
+function QuickTesterDisplay({ content }: SectionDisplayProps<QuickTesterContent>) {
   const { t } = useTranslation('quickTester');
 
-  const [tests, setTests] = useState([]);
+  const [tests, setTests] = useState<QuickTesterContent['tests']>([]);
   const [currentTestIndex, setCurrentTestIndex] = useState(0);
-  const [viewedTestIndices, setViewedTestIndices] = useState([0]);
+  const [viewedTestIndices, setViewedTestIndices] = useState<number[]>([0]);
   const [isCurrentTestAnswerVisible, setIsCurrentTestAnswerVisible] = useState(false);
 
   useEffect(() => {
@@ -32,12 +34,12 @@ function QuickTesterDisplay({ content }) {
     setViewedTestIndices(previousIndices => ensureIsIncluded(previousIndices, currentTestIndex));
   }, [currentTestIndex]);
 
-  const handleAnswerVisibilityChange = event => {
+  const handleAnswerVisibilityChange = (event: RadioChangeEvent<boolean>) => {
     const { value } = event.target;
     setIsCurrentTestAnswerVisible(value);
   };
 
-  const handleTestCardSelected = testIndex => {
+  const handleTestCardSelected = (testIndex: number) => {
     if (currentTestIndex !== testIndex) {
       setCurrentTestIndex(testIndex);
       setIsCurrentTestAnswerVisible(false);
@@ -67,23 +69,21 @@ function QuickTesterDisplay({ content }) {
   }));
 
   return (
-    <div className="QuickTesterDisplay mx-auto my-0">
-      <div
-        className={`QuickTesterDisplay-content mx-auto my-0 flex flex-col items-center ${contentWidthClassName(content.width)}`}
-      >
+    <div className="mx-auto my-0">
+      <div className={`mx-auto my-0 flex flex-col items-center ${contentWidthClassName(content.width)}`}>
         <Collapsible
           title={<Markdown inline>{content.teaser}</Markdown>}
           isCollapsible
           isCollapsed
           icon={<QuickTesterIcon />}
         >
-          <div className="QuickTesterDisplay-content mx-auto my-0 flex flex-col items-center">
+          <div className="mx-auto my-0 flex flex-col items-center">
             <Markdown tag="div" inline>
               {content.title}
             </Markdown>
             {testCards.length > 1 && (
-              <div className="QuickTesterDisplay-controlPanel mt-[15px] flex w-full items-start justify-between p-[5px]">
-                <div className="QuickTesterDisplay-cards mr-control-wide mb-[5px]">
+              <div className="mt-[15px] flex w-full items-start justify-between p-[5px]">
+                <div className="mr-control-wide mb-[5px]">
                   <CardSelector
                     cards={testCards}
                     selectedCardIndex={currentTestIndex}
@@ -95,7 +95,7 @@ function QuickTesterDisplay({ content }) {
                     <Tooltip title={t('common:randomizedTests')}>
                       <IconArrowsLeftRight
                         aria-label="Randomized order"
-                        className="QuickTesterDisplay-randomTestsIcon ml-[5px] text-(length:--oma-font-size-xs)"
+                        className="ml-[5px] text-(length:--oma-font-size-xs)"
                       />
                     </Tooltip>
                   )}
@@ -109,19 +109,19 @@ function QuickTesterDisplay({ content }) {
                 />
               </div>
             )}
-            <div className="QuickTesterDisplay-test mt-[15px] flex min-h-[200px] w-full items-center justify-center rounded-md border border-border-light text-center">
+            <div className="mt-[15px] flex min-h-[200px] w-full items-center justify-center rounded-md border border-border-light text-center">
               {!isCurrentTestAnswerVisible && <Markdown>{tests?.[currentTestIndex]?.question}</Markdown>}
               {!!isCurrentTestAnswerVisible && <Markdown>{tests?.[currentTestIndex]?.answer}</Markdown>}
             </div>
             <RadioGroup
-              className="QuickTesterDisplay-radioGroup mt-[15px]"
+              className="mt-[15px]"
               value={isCurrentTestAnswerVisible}
               onChange={handleAnswerVisibilityChange}
             >
-              <RadioButton className="QuickTesterDisplay-radioButton select-none justify-center" value={false}>
+              <RadioButton className="select-none justify-center" value={false}>
                 {t('common:question')}
               </RadioButton>
-              <RadioButton className="QuickTesterDisplay-radioButton select-none justify-center" value>
+              <RadioButton className="select-none justify-center" value>
                 {t('common:answer')}
               </RadioButton>
             </RadioGroup>
@@ -131,9 +131,5 @@ function QuickTesterDisplay({ content }) {
     </div>
   );
 }
-
-QuickTesterDisplay.propTypes = {
-  ...sectionDisplayProps
-};
 
 export default QuickTesterDisplay;

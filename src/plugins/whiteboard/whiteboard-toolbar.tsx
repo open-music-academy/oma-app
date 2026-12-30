@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import React, { Fragment, useState } from 'react';
 import ColorSwatches from '../../components/color-swatches.tsx';
@@ -26,6 +25,7 @@ import {
   IconTypography,
   IconTriangle
 } from '../../components/icons/icons.tsx';
+import type { RadioChangeEvent } from '../../components/radio.tsx';
 
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
@@ -37,19 +37,19 @@ export const TRANSPARENT_FILL_COLOR = 'rgba(255, 255, 255, 0.0)';
 export const MODE = {
   select: 'select',
   freeDraw: 'freeDraw'
-};
+} as const;
 
 export const FONT_SIZE = {
   small: 16,
   medium: 22,
   large: 26
-};
+} as const;
 
 export const STROKE_WIDTH = {
   small: 2,
   medium: 3,
   large: 6
-};
+} as const;
 
 const SHAPE_TYPE = {
   line: 'line',
@@ -57,7 +57,7 @@ const SHAPE_TYPE = {
   circle: 'circle',
   triangle: 'triangle',
   rectangle: 'rectangle'
-};
+} as const;
 
 const MENU = {
   shape: 'shape',
@@ -65,7 +65,11 @@ const MENU = {
   strokeWidth: 'strokeWidth',
   strokeColor: 'strokeColor',
   fillColor: 'fillColor'
-};
+} as const;
+
+export type ToolbarMode = (typeof MODE)[keyof typeof MODE];
+
+type Menu = (typeof MENU)[keyof typeof MENU];
 
 const shapeMenuItems = [
   {
@@ -92,33 +96,56 @@ const shapeMenuItems = [
 
 const fontSizeMenuItems = [
   {
-    key: FONT_SIZE.small,
+    key: String(FONT_SIZE.small),
     label: 'S'
   },
   {
-    key: FONT_SIZE.medium,
+    key: String(FONT_SIZE.medium),
     label: 'M'
   },
   {
-    key: FONT_SIZE.large,
+    key: String(FONT_SIZE.large),
     label: 'L'
   }
 ];
 
 const strokeWidthMenuItems = [
   {
-    key: STROKE_WIDTH.small,
+    key: String(STROKE_WIDTH.small),
     label: 'S'
   },
   {
-    key: STROKE_WIDTH.medium,
+    key: String(STROKE_WIDTH.medium),
     label: 'M'
   },
   {
-    key: STROKE_WIDTH.large,
+    key: String(STROKE_WIDTH.large),
     label: 'L'
   }
 ];
+
+type WhiteboardToolbarProps = {
+  mode: ToolbarMode;
+  fontSize: number;
+  strokeWidth: number;
+  strokeColor: string;
+  fillColor: string;
+  onModeChange: (mode: ToolbarMode) => void;
+  onTextClick: () => void;
+  onLineClick: () => void;
+  onArrowClick: () => void;
+  onRectangleClick: () => void;
+  onTriangleClick: () => void;
+  onCircleClick: () => void;
+  onEraseClick: () => void;
+  onFontSizeChange: (fontSize: number) => void;
+  onStrokeWidthChange: (strokeWidth: number) => void;
+  onStrokeColorChange: (color: string) => void;
+  onFillColorChange: (color: string) => void;
+  onFillColorRemove: () => void;
+  onResetClick: () => void;
+  onExportImageClick: () => void;
+};
 
 export function WhiteboardToolbar({
   mode,
@@ -141,20 +168,20 @@ export function WhiteboardToolbar({
   onFillColorRemove,
   onResetClick,
   onExportImageClick
-}) {
+}: WhiteboardToolbarProps) {
   const { t } = useTranslation('whiteboard');
 
-  const [openMenu, setOpenMenu] = useState(null);
+  const [openMenu, setOpenMenu] = useState<Menu | null>(null);
 
-  const handleModeChange = event => {
+  const handleModeChange = (event: RadioChangeEvent<ToolbarMode>) => {
     onModeChange(event.target.value);
   };
 
-  const handleMenuOpenChange = menu => {
+  const handleMenuOpenChange = (menu: Menu) => {
     setOpenMenu(openMenu === menu ? null : menu);
   };
 
-  const handleShapeMenuClick = key => {
+  const handleShapeMenuClick = (key: string) => {
     switch (key) {
       case SHAPE_TYPE.line:
         onLineClick();
@@ -177,22 +204,22 @@ export function WhiteboardToolbar({
     setOpenMenu(null);
   };
 
-  const handleFontSizeMenuClick = key => {
+  const handleFontSizeMenuClick = (key: string) => {
     onFontSizeChange(Number(key));
     setOpenMenu(null);
   };
 
-  const handleStrokeWidthMenuClick = key => {
+  const handleStrokeWidthMenuClick = (key: string) => {
     onStrokeWidthChange(Number(key));
     setOpenMenu(null);
   };
 
-  const handleStrokeColorChange = color => {
+  const handleStrokeColorChange = (color: string) => {
     onStrokeColorChange(color);
     setOpenMenu(null);
   };
 
-  const handleFillColorChange = color => {
+  const handleFillColorChange = (color: string) => {
     onFillColorChange(color);
     setOpenMenu(null);
   };
@@ -202,12 +229,12 @@ export function WhiteboardToolbar({
     setOpenMenu(null);
   };
 
-  const selectedFontSizeItem = fontSizeMenuItems.find(item => item.key === fontSize);
-  const selectedStrokeWidthItem = strokeWidthMenuItems.find(item => item.key === strokeWidth);
+  const selectedFontSizeItem = fontSizeMenuItems.find(item => item.key === String(fontSize));
+  const selectedStrokeWidthItem = strokeWidthMenuItems.find(item => item.key === String(strokeWidth));
 
   return (
-    <div className="WhiteboardToolbar flex flex-row flex-wrap items-center justify-center">
-      <div className="WhiteboardToolbar-group mx-control-wide my-control grid grid-flow-col justify-center gap-control">
+    <div role="group" aria-label="Whiteboard tools" className="flex flex-row flex-wrap items-center justify-center">
+      <div className="mx-control-wide my-control grid grid-flow-col justify-center gap-control">
         <RadioGroup value={mode} onChange={handleModeChange}>
           <Tooltip title={t('selectTooltip')} placement="bottom">
             <RadioButton value={MODE.select}>
@@ -257,7 +284,7 @@ export function WhiteboardToolbar({
         </Tooltip>
       </div>
 
-      <div className="WhiteboardToolbar-group mx-control-wide my-control grid grid-flow-col justify-center gap-control">
+      <div className="mx-control-wide my-control grid grid-flow-col justify-center gap-control">
         <Tooltip title={t('fontSizeTooltip')} placement="bottom">
           <Dropdown
             placement="top"
@@ -266,14 +293,9 @@ export function WhiteboardToolbar({
             items={fontSizeMenuItems}
             onSelect={handleFontSizeMenuClick}
           >
-            <Button
-              variant="outline"
-              className="WhiteboardToolbar-buttonWithSelection grid w-[45px] grid-cols-[1fr_1fr] items-center justify-center p-0"
-            >
+            <Button variant="outline" className="grid w-[45px] grid-cols-[1fr_1fr] items-center justify-center p-0">
               <IconTextResize />
-              <span className="WhiteboardToolbar-buttonWithSelectionText ms-0 text-(length:--oma-font-size-xs)">
-                {selectedFontSizeItem.label}
-              </span>
+              <span className="ms-0 text-(length:--oma-font-size-xs)">{selectedFontSizeItem?.label}</span>
             </Button>
           </Dropdown>
         </Tooltip>
@@ -286,14 +308,9 @@ export function WhiteboardToolbar({
             items={strokeWidthMenuItems}
             onSelect={handleStrokeWidthMenuClick}
           >
-            <Button
-              variant="outline"
-              className="WhiteboardToolbar-buttonWithSelection grid w-[45px] grid-cols-[1fr_1fr] items-center justify-center p-0"
-            >
+            <Button variant="outline" className="grid w-[45px] grid-cols-[1fr_1fr] items-center justify-center p-0">
               <IconRuler3 />
-              <span className="WhiteboardToolbar-buttonWithSelectionText ms-0 text-(length:--oma-font-size-xs)">
-                {selectedStrokeWidthItem.label}
-              </span>
+              <span className="ms-0 text-(length:--oma-font-size-xs)">{selectedStrokeWidthItem?.label}</span>
             </Button>
           </Dropdown>
         </Tooltip>
@@ -314,12 +331,13 @@ export function WhiteboardToolbar({
         >
           <Tooltip title={t('strokeColorTooltip')} placement="bottom">
             <Button
+              aria-label="Stroke color"
               variant="outline"
-              className="WhiteboardToolbar-buttonWithSelection grid w-[45px] grid-cols-[1fr_1fr] items-center justify-center p-0"
+              className="grid w-[45px] grid-cols-[1fr_1fr] items-center justify-center p-0"
             >
               <IconBrush />
               <div
-                className="WhiteboardToolbar-selectedColor relative size-[15px] overflow-hidden border border-border-dark"
+                className="relative size-[15px] overflow-hidden border border-border-dark"
                 style={{ backgroundColor: strokeColor }}
               />
             </Button>
@@ -339,11 +357,7 @@ export function WhiteboardToolbar({
                 width={DEFAULT_COLOR_PICKER_WIDTH}
                 onChange={handleFillColorChange}
               />
-              <Button
-                variant="outline"
-                className="WhiteboardToolbar-removeColor mt-(--oma-control-spacing-wide)"
-                onClick={handleFillColorRemove}
-              >
+              <Button variant="outline" className="mt-(--oma-control-spacing-wide)" onClick={handleFillColorRemove}>
                 {t('removeFillColor')}
               </Button>
             </Fragment>
@@ -351,16 +365,17 @@ export function WhiteboardToolbar({
         >
           <Tooltip title={t('fillColorTooltip')} placement="bottom">
             <Button
+              aria-label="Fill color"
               variant="outline"
-              className="WhiteboardToolbar-buttonWithSelection grid w-[45px] grid-cols-[1fr_1fr] items-center justify-center p-0"
+              className="grid w-[45px] grid-cols-[1fr_1fr] items-center justify-center p-0"
             >
               <IconBucketDroplet />
               <div
-                className="WhiteboardToolbar-selectedColor relative size-[15px] overflow-hidden border border-border-dark"
+                className="relative size-[15px] overflow-hidden border border-border-dark"
                 style={{ backgroundColor: fillColor }}
               >
                 {fillColor === TRANSPARENT_FILL_COLOR && (
-                  <div className="WhiteboardToolbar-selectedColorDiagonalLine absolute top-[-2px] left-[-1px] w-[calc(1.414*15px)] origin-top-left border-t border-t-border-dark [transform:rotate(45deg)]" />
+                  <div className="absolute top-[-2px] left-[-1px] w-[calc(1.414*15px)] origin-top-left border-t border-t-border-dark [transform:rotate(45deg)]" />
                 )}
               </div>
             </Button>
@@ -370,26 +385,3 @@ export function WhiteboardToolbar({
     </div>
   );
 }
-
-WhiteboardToolbar.propTypes = {
-  mode: PropTypes.oneOf(Object.values(MODE)).isRequired,
-  fontSize: PropTypes.oneOf(Object.values(FONT_SIZE)).isRequired,
-  strokeWidth: PropTypes.oneOf(Object.values(STROKE_WIDTH)).isRequired,
-  strokeColor: PropTypes.string.isRequired,
-  fillColor: PropTypes.string.isRequired,
-  onModeChange: PropTypes.func.isRequired,
-  onTextClick: PropTypes.func.isRequired,
-  onLineClick: PropTypes.func.isRequired,
-  onArrowClick: PropTypes.func.isRequired,
-  onRectangleClick: PropTypes.func.isRequired,
-  onTriangleClick: PropTypes.func.isRequired,
-  onCircleClick: PropTypes.func.isRequired,
-  onEraseClick: PropTypes.func.isRequired,
-  onFontSizeChange: PropTypes.func.isRequired,
-  onStrokeWidthChange: PropTypes.func.isRequired,
-  onStrokeColorChange: PropTypes.func.isRequired,
-  onFillColorChange: PropTypes.func.isRequired,
-  onFillColorRemove: PropTypes.func.isRequired,
-  onResetClick: PropTypes.func.isRequired,
-  onExportImageClick: PropTypes.func.isRequired
-};

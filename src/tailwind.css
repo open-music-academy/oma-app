@@ -53,7 +53,6 @@
 @import './plugins/piano/piano.css';
 @import './plugins/progression-models/progression-models.css';
 @import './plugins/pitch-analyzer/pitch-analyzer.css';
-@import './plugins/table/table.css';
 
 /* The files that use Tailwind's classes */
 @source './common/github-flavored-markdown.js';
@@ -131,7 +130,7 @@
 @source './components/external-account-provider-dialog.jsx';
 @source './components/favorite-toggle.jsx';
 @source './components/file-button.tsx';
-@source './components/flip-card.jsx';
+@source './components/flip-card.tsx';
 @source './components/float-button.tsx';
 @source './components/focus-header.jsx';
 @source './components/form.tsx';
@@ -150,7 +149,7 @@
 @source './components/input.tsx';
 @source './components/irreversible-actions-section.jsx';
 @source './components/item-panel.tsx';
-@source './components/iteration-panel.jsx';
+@source './components/iteration-panel.tsx';
 @source './components/list.tsx';
 @source './components/loading-section.jsx';
 @source './components/localization/language-icon.jsx';
@@ -331,10 +330,10 @@
 @source './plugins/markdown-with-image/markdown-with-image-editor.tsx';
 @source './plugins/markdown/markdown-display.tsx';
 @source './plugins/markdown/markdown-editor.tsx';
-@source './plugins/matching-cards/matching-cards-display.jsx';
-@source './plugins/matching-cards/matching-cards-editor.jsx';
-@source './plugins/matching-cards/matching-cards-tile-display.jsx';
-@source './plugins/matching-cards/matching-cards-tile-editor.jsx';
+@source './plugins/matching-cards/matching-cards-display.tsx';
+@source './plugins/matching-cards/matching-cards-editor.tsx';
+@source './plugins/matching-cards/matching-cards-tile-display.tsx';
+@source './plugins/matching-cards/matching-cards-tile-editor.tsx';
 @source './plugins/media-analysis/media-analysis-display.jsx';
 @source './plugins/media-analysis/media-analysis-editor.jsx';
 @source './plugins/media-slideshow/media-slideshow-display.jsx';
@@ -367,21 +366,21 @@
 @source './plugins/progression-models/components/model-panel.jsx';
 @source './plugins/progression-models/components/model-render-factory.jsx';
 @source './plugins/progression-models/progression-models-display.jsx';
-@source './plugins/quick-tester/quick-tester-display.jsx';
-@source './plugins/quick-tester/quick-tester-editor.jsx';
+@source './plugins/quick-tester/quick-tester-display.tsx';
+@source './plugins/quick-tester/quick-tester-editor.tsx';
 @source './plugins/select-field/select-field-display.tsx';
 @source './plugins/separator/separator-display.tsx';
 @source './plugins/table-of-contents/table-of-contents-display.tsx';
-@source './plugins/table/table-designer-menu.jsx';
-@source './plugins/table/table-designer.jsx';
-@source './plugins/table/table-display.jsx';
-@source './plugins/table/table-editor.jsx';
+@source './plugins/table/table-designer-menu.tsx';
+@source './plugins/table/table-designer.tsx';
+@source './plugins/table/table-display.tsx';
+@source './plugins/table/table-editor.tsx';
 @source './plugins/text-field/text-field-display.tsx';
 @source './plugins/video/video-display.jsx';
 @source './plugins/video/video-editor.jsx';
-@source './plugins/whiteboard/whiteboard-canvas.jsx';
-@source './plugins/whiteboard/whiteboard-display.jsx';
-@source './plugins/whiteboard/whiteboard-toolbar.jsx';
+@source './plugins/whiteboard/whiteboard-canvas.tsx';
+@source './plugins/whiteboard/whiteboard-display.tsx';
+@source './plugins/whiteboard/whiteboard-toolbar.tsx';
 @source inline('w-[{0..100}%]!');
 
 @custom-variant dark (&:is(.dark *));

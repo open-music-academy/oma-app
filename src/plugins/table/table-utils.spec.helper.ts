@@ -1,5 +1,9 @@
 import { EOL } from 'node:os';
-import { createEmptyCell } from './table-utils.js';
+import { createEmptyCell } from './table-utils.ts';
+import type { TableCell } from './table-utils.ts';
+
+// A slot of the parsed table: a cell, or the mark of a slot that belongs to the cell to its left or above it
+type Slot = TableCell | symbol;
 
 /*
 
@@ -46,7 +50,7 @@ For example, the folllowing string ...
 }
 
 */
-export function asciiTableToTableValues(asciiTable) {
+export function asciiTableToTableValues(asciiTable: string) {
   const mergeMarkerLeft = Symbol('merge-left');
   const mergeMarkerTop = Symbol('merge-top');
 
@@ -61,7 +65,7 @@ export function asciiTableToTableValues(asciiTable) {
   const rowCount = parsedMatrix.length;
   const columnCount = parsedMatrix[0].length;
 
-  const cellMatrix = [];
+  const cellMatrix: Slot[][] = [];
   for (let rowIndex = 0; rowIndex < rowCount; rowIndex += 1) {
     cellMatrix[rowIndex] = [];
     for (let columnIndex = 0; columnIndex < columnCount; columnIndex += 1) {
@@ -83,24 +87,34 @@ export function asciiTableToTableValues(asciiTable) {
     }
   }
 
-  const countCellsHorizontally = (rowIndex, columnIndex, predicate, currentSum = 0) => {
+  const countCellsHorizontally = (
+    rowIndex: number,
+    columnIndex: number,
+    predicate: (slot: Slot) => boolean,
+    currentSum = 0
+  ): number => {
     return columnIndex < columnCount && predicate(cellMatrix[rowIndex][columnIndex])
       ? countCellsHorizontally(rowIndex, columnIndex + 1, predicate, currentSum + 1)
       : currentSum;
   };
 
-  const countCellsVertically = (rowIndex, columnIndex, predicate, currentSum = 0) => {
+  const countCellsVertically = (
+    rowIndex: number,
+    columnIndex: number,
+    predicate: (slot: Slot) => boolean,
+    currentSum = 0
+  ): number => {
     return rowIndex < rowCount && predicate(cellMatrix[rowIndex][columnIndex])
       ? countCellsVertically(rowIndex + 1, columnIndex, predicate, currentSum + 1)
       : currentSum;
   };
 
   // Collect final cells and their row and column spans:
-  const cells = [];
+  const cells: TableCell[] = [];
   for (let rowIndex = 0; rowIndex < rowCount; rowIndex += 1) {
     for (let columnIndex = 0; columnIndex < columnCount; columnIndex += 1) {
       const currentCell = cellMatrix[rowIndex][columnIndex];
-      if (currentCell !== mergeMarkerLeft && currentCell !== mergeMarkerTop) {
+      if (typeof currentCell !== 'symbol') {
         if (cellMatrix[rowIndex]?.[columnIndex + 1] === mergeMarkerLeft) {
           currentCell.columnSpan += countCellsHorizontally(rowIndex, columnIndex + 1, x => x === mergeMarkerLeft);
         }

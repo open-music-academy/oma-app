@@ -1,9 +1,8 @@
 import { Dropdown } from '../../components/dropdown.tsx';
-import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import { useStableCallback } from '../../ui/hooks.js';
 import React, { useEffect, useRef, useState } from 'react';
-import { CELL_TYPE, DESIGNER_CELL_ACTION, DESIGNER_CELL_TYPE } from './table-utils.js';
+import { CELL_TYPE, DESIGNER_CELL_ACTION, DESIGNER_CELL_TYPE } from './table-utils.ts';
 import {
   IconRowInsertTop,
   IconRowInsertBottom,
@@ -22,6 +21,9 @@ import {
   IconAlignRight
 } from '../../components/icons/icons.tsx';
 import { noop } from '../../utils/noop.ts';
+import type { ComponentType } from 'react';
+import type { DropdownItem } from '../../components/dropdown.tsx';
+import type { DesignerCell, DesignerCellAction } from './table-utils.ts';
 
 const MENU_GROUP = {
   insert: 'insert',
@@ -29,17 +31,19 @@ const MENU_GROUP = {
   connect: 'connect',
   verticalAlignment: 'vertical-alignment',
   horizontalAlignment: 'horizontal-alignment'
+} as const;
+
+type MenuGroup = (typeof MENU_GROUP)[keyof typeof MENU_GROUP];
+
+export const menuGroupInfos: Record<MenuGroup, { translationKey: string }> = {
+  [MENU_GROUP.insert]: { translationKey: 'menuGroup_insert' },
+  [MENU_GROUP.delete]: { translationKey: 'menuGroup_delete' },
+  [MENU_GROUP.connect]: { translationKey: 'menuGroup_connect' },
+  [MENU_GROUP.verticalAlignment]: { translationKey: 'menuGroup_verticalAlignment' },
+  [MENU_GROUP.horizontalAlignment]: { translationKey: 'menuGroup_horizontalAlignment' }
 };
 
-export const menuGroupInfos = {
-  [MENU_GROUP.insert]: { translationKey: 'menuGroup_insert', icon: null },
-  [MENU_GROUP.delete]: { translationKey: 'menuGroup_delete', icon: null },
-  [MENU_GROUP.connect]: { translationKey: 'menuGroup_connect', icon: null },
-  [MENU_GROUP.verticalAlignment]: { translationKey: 'menuGroup_verticalAlignment', icon: null },
-  [MENU_GROUP.horizontalAlignment]: { translationKey: 'menuGroup_horizontalAlignment', icon: null }
-};
-
-export const menuItemInfos = {
+export const menuItemInfos: Record<DesignerCellAction, { translationKey: string; icon: ComponentType }> = {
   [DESIGNER_CELL_ACTION.convertAllToHeaderCells]: {
     translationKey: 'cellAction_convertAllToHeaderCells',
     icon: IconBucketDroplet
@@ -146,6 +150,21 @@ export const menuItemInfos = {
   }
 };
 
+// The dot gets darker while the pointer is over the menu's area; the small one in a content cell also grows
+const DOT_CLASS_NAMES = {
+  normal: 'size-[10px]',
+  zooming: 'size-[6px] group-[:hover]/menu:[transform:scale(1.5)]'
+};
+
+type TableDesignerMenuProps = {
+  canDeleteColumn: boolean;
+  canDeleteRow: boolean;
+  cell: DesignerCell;
+  dotType?: keyof typeof DOT_CLASS_NAMES;
+  onCellAction?: (action: DesignerCellAction, cell: DesignerCell) => void;
+  onIsActiveChange?: (isActive: boolean, cell: DesignerCell) => void;
+};
+
 function TableDesignerMenu({
   canDeleteColumn,
   canDeleteRow,
@@ -153,7 +172,7 @@ function TableDesignerMenu({
   dotType = 'normal',
   onCellAction = noop,
   onIsActiveChange = noop
-}) {
+}: TableDesignerMenuProps) {
   const isInitialMount = useRef(true);
   const { t } = useTranslation('table');
   const [isActive, setIsActive] = useState(false);
@@ -175,20 +194,25 @@ function TableDesignerMenu({
     return isActive ? () => onIsActiveChangeStable(false, cell) : noop;
   }, [isActive, onIsActiveChangeStable, cell]);
 
-  const createMenuActionGroupItem = ({ groupName, children, disabled = false }) => {
+  const createMenuActionGroupItem = ({
+    groupName,
+    children,
+    disabled = false
+  }: {
+    groupName: MenuGroup;
+    children: DropdownItem[];
+    disabled?: boolean;
+  }) => {
     const menuGroupInfo = menuGroupInfos[groupName];
-    const { icon: IconComponent } = menuGroupInfo;
-
     return {
       key: groupName,
       label: t(menuGroupInfo.translationKey),
-      icon: IconComponent ? <IconComponent /> : null,
       children,
       disabled
     };
   };
 
-  const createMenuActionItem = ({ action, disabled = false }) => {
+  const createMenuActionItem = ({ action, disabled = false }: { action: DesignerCellAction; disabled?: boolean }) => {
     const menuItemInfo = menuItemInfos[action];
     const { icon: IconComponent } = menuItemInfo;
     return {
@@ -199,22 +223,22 @@ function TableDesignerMenu({
     };
   };
 
-  const createMenuSeparatorItem = () => {
+  const createMenuSeparatorItem = (): DropdownItem => {
     return {
       type: 'divider'
     };
   };
 
-  const handleDropdownOpenChange = newValue => {
+  const handleDropdownOpenChange = (newValue: boolean) => {
     setIsCellActionInProgress(newValue);
   };
 
-  const handleMenuItemClick = key => {
+  const handleMenuItemClick = (key: string) => {
     setIsCellActionInProgress(false);
-    onCellAction(key, cell);
+    onCellAction(key as DesignerCellAction, cell);
   };
 
-  let items;
+  let items: DropdownItem[];
   switch (cell.designerCellType) {
     case DESIGNER_CELL_TYPE.tableHeader:
       items = [
@@ -359,31 +383,16 @@ function TableDesignerMenu({
   return (
     <Dropdown onOpenChange={handleDropdownOpenChange} items={items} onSelect={handleMenuItemClick}>
       <a
-        className="TableDesignerMenu flex size-[14px] items-center justify-center bg-transparent"
+        className="group/menu flex size-[14px] items-center justify-center bg-transparent"
         onMouseOver={() => setIsMouseOver(true)}
         onMouseLeave={() => setIsMouseOver(false)}
       >
-        <span className={`TableDesignerMenu-dot TableDesignerMenu-dot--${dotType}`} />
+        <span
+          className={`block rounded-[50%] bg-[#F2C7B8] [transition:all_0.2s_ease-in-out] group-[:hover]/menu:bg-secondary-dark ${DOT_CLASS_NAMES[dotType]}`}
+        />
       </a>
     </Dropdown>
   );
 }
-
-TableDesignerMenu.propTypes = {
-  canDeleteColumn: PropTypes.bool.isRequired,
-  canDeleteRow: PropTypes.bool.isRequired,
-  cell: PropTypes.shape({
-    designerCellType: PropTypes.oneOf(Object.values(DESIGNER_CELL_TYPE)).isRequired,
-    cellType: PropTypes.oneOf(Object.values(CELL_TYPE)),
-    isFirstInRow: PropTypes.bool,
-    isLastInRow: PropTypes.bool,
-    isFirstInColumn: PropTypes.bool,
-    isLastInColumn: PropTypes.bool,
-    isConnected: PropTypes.bool
-  }).isRequired,
-  dotType: PropTypes.oneOf(['normal', 'zooming']),
-  onCellAction: PropTypes.func,
-  onIsActiveChange: PropTypes.func
-};
 
 export default TableDesignerMenu;

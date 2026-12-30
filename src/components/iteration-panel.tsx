@@ -1,9 +1,18 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { Tooltip } from './tooltip.tsx';
 import { Button } from './ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconChevronLeft, IconChevronLeftPipe, IconChevronRight } from './icons/icons.tsx';
+
+type IterationPanelProps = {
+  itemCount: number;
+  selectedItemIndex: number;
+  alwaysAllowPreviousClick?: boolean;
+  disabled?: boolean;
+  onNextClick: () => void;
+  onPreviousClick: () => void;
+  onResetClick: () => void;
+};
 
 function IterationPanel({
   itemCount,
@@ -13,11 +22,11 @@ function IterationPanel({
   onNextClick,
   onPreviousClick,
   onResetClick
-}) {
+}: IterationPanelProps) {
   const { t } = useTranslation();
 
   return (
-    <div className="IterationPanel grid auto-cols-max grid-flow-col [align-content:start] items-center gap-control">
+    <div className="grid auto-cols-max grid-flow-col [align-content:start] items-center gap-control">
       <Tooltip title={t('common:reset')}>
         <Button variant="outline" disabled={disabled} onClick={onResetClick} size="icon" className="rounded-full">
           <IconChevronLeftPipe />
@@ -44,15 +53,5 @@ function IterationPanel({
     </div>
   );
 }
-
-IterationPanel.propTypes = {
-  alwaysAllowPreviousClick: PropTypes.bool,
-  disabled: PropTypes.bool,
-  itemCount: PropTypes.number.isRequired,
-  onNextClick: PropTypes.func.isRequired,
-  onPreviousClick: PropTypes.func.isRequired,
-  onResetClick: PropTypes.func.isRequired,
-  selectedItemIndex: PropTypes.number.isRequired
-};
 
 export default IterationPanel;

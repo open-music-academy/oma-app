@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { SIZE } from './constants.js';
+import { SIZE } from './constants.ts';
 import React, { useState } from 'react';
 import Info from '../../components/info.tsx';
 import { useTranslation } from 'react-i18next';
@@ -7,14 +7,17 @@ import cloneDeep from '../../utils/clone-deep.js';
 import { Radio } from '../../components/radio.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { Divider } from '../../components/divider.tsx';
-import { resizeTilePairs } from './matching-cards-utils.js';
-import { FlipCardFace } from '../../components/flip-card.jsx';
-import { sectionEditorProps } from '../../ui/default-prop-types.js';
-import MatchingCardsTileEditor from './matching-cards-tile-editor.jsx';
+import { resizeTilePairs } from './matching-cards-utils.ts';
+import { FlipCardFace } from '../../components/flip-card.tsx';
+import MatchingCardsTileEditor from './matching-cards-tile-editor.tsx';
+import type { FieldChangeEvent } from './matching-cards-tile-editor.tsx';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
-import MatchingCardsTileDisplay from './matching-cards-tile-display.jsx';
+import MatchingCardsTileDisplay from './matching-cards-tile-display.tsx';
 import { Form, FormItem } from '../../components/form.tsx';
 import { contentWidthClassName } from '../../components/utility-classes.ts';
+import type { SectionEditorProps } from '../plugin-types.ts';
+import type { MatchingCardsContent } from './matching-cards-info.tsx';
+import type { RadioChangeEvent } from '../../components/radio.tsx';
 
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
@@ -23,20 +26,20 @@ const RadioButton = Radio.Button;
 const TILE_BUTTON_VARIANTS = {
   selected: { complete: 'default', missing: 'destructive-solid' },
   other: { complete: 'outline', missing: 'destructive' }
-};
+} as const;
 
-function MatchingCardsEditor({ content, onContentChanged }) {
+function MatchingCardsEditor({ content, onContentChanged }: SectionEditorProps<MatchingCardsContent>) {
   const { t } = useTranslation('matchingCards');
 
   const { size, tilePairs, width } = content;
   const [selectedTilesPairIndex, setSelectedTilesPairIndex] = useState(0);
 
-  const renderTileButton = index => {
+  const renderTileButton = (index: number) => {
     const isTileDataMissing = tilePairs[index].some(tile => !tile.text && !tile.sourceUrl);
     return (
       <Button
         key={index}
-        className="MatchingCardsEditor-tileButton mr-2.5"
+        className="mr-2.5"
         variant={
           TILE_BUTTON_VARIANTS[selectedTilesPairIndex === index ? 'selected' : 'other'][
             isTileDataMissing ? 'missing' : 'complete'
@@ -49,16 +52,16 @@ function MatchingCardsEditor({ content, onContentChanged }) {
     );
   };
 
-  const changeContent = newContentValues => {
+  const changeContent = (newContentValues: Partial<MatchingCardsContent>) => {
     const newContent = { ...content, ...newContentValues };
     onContentChanged(newContent);
   };
 
-  const handleWidthChange = value => {
+  const handleWidthChange = (value: number) => {
     changeContent({ width: value });
   };
 
-  const handleSizeChange = event => {
+  const handleSizeChange = (event: RadioChangeEvent<MatchingCardsContent['size']>) => {
     const { value } = event.target;
     const newTilePairs = resizeTilePairs(tilePairs, value);
     if (selectedTilesPairIndex >= newTilePairs.length) {
@@ -67,27 +70,27 @@ function MatchingCardsEditor({ content, onContentChanged }) {
     changeContent({ size: value, tilePairs: newTilePairs });
   };
 
-  const handleTileTextChange = (event, tileIndex) => {
+  const handleTileTextChange = (event: FieldChangeEvent, tileIndex: number) => {
     const { value } = event.target;
-    const newTilePairs = cloneDeep(tilePairs);
+    const newTilePairs: MatchingCardsContent['tilePairs'] = cloneDeep(tilePairs);
     newTilePairs[selectedTilesPairIndex][tileIndex].text = value;
     changeContent({ tilePairs: newTilePairs });
   };
 
-  const handleTileSourceUrlChange = (value, tileIndex) => {
-    const newTilePairs = cloneDeep(tilePairs);
+  const handleTileSourceUrlChange = (value: string, tileIndex: number) => {
+    const newTilePairs: MatchingCardsContent['tilePairs'] = cloneDeep(tilePairs);
     newTilePairs[selectedTilesPairIndex][tileIndex].sourceUrl = value;
     newTilePairs[selectedTilesPairIndex][tileIndex].playbackRange = [0, 1];
     changeContent({ tilePairs: newTilePairs });
   };
 
-  const handleTilePlaybackRangeChange = (value, tileIndex) => {
-    const newTilePairs = cloneDeep(tilePairs);
+  const handleTilePlaybackRangeChange = (value: number[], tileIndex: number) => {
+    const newTilePairs: MatchingCardsContent['tilePairs'] = cloneDeep(tilePairs);
     newTilePairs[selectedTilesPairIndex][tileIndex].playbackRange = value;
     changeContent({ tilePairs: newTilePairs });
   };
 
-  const renderTileEditor = tileIndex => {
+  const renderTileEditor = (tileIndex: number) => {
     const tile = tilePairs[selectedTilesPairIndex][tileIndex];
 
     return (
@@ -103,15 +106,14 @@ function MatchingCardsEditor({ content, onContentChanged }) {
   };
 
   const previewClasses = classNames(
-    'MatchingCardsEditor-preview',
     contentWidthClassName(width),
     'mx-auto my-0 grid gap-2.5 p-2.5',
-    { 'MatchingCardsEditor-preview--3x3 grid-cols-[0.5fr_1fr_1fr_0.5fr]': size === SIZE.threeByThree },
-    { 'MatchingCardsEditor-preview--4x4 grid-cols-[repeat(4,1fr)]': size === SIZE.fourByFour }
+    { 'grid-cols-[0.5fr_1fr_1fr_0.5fr]': size === SIZE.threeByThree },
+    { 'grid-cols-[repeat(4,1fr)]': size === SIZE.fourByFour }
   );
 
   return (
-    <div className="MatchingCardsEditor">
+    <div>
       <Form labelAlign="left">
         <FormItem label={t('common:size')} columns="editor">
           <RadioGroup value={size} onChange={handleSizeChange}>
@@ -120,16 +122,14 @@ function MatchingCardsEditor({ content, onContentChanged }) {
           </RadioGroup>
         </FormItem>
         <FormItem
-          className="ImageEditor-widthInput mt-5"
+          className="mt-5"
           label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>}
           columns="editor"
         >
           <ObjectWidthSlider value={width} onChange={handleWidthChange} />
         </FormItem>
         <FormItem label={t('tilePairs')} columns="editor">
-          <div className="MatchingCardsEditor-tileButtonGroup flex flex-wrap">
-            {tilePairs.map((pair, index) => renderTileButton(index))}
-          </div>
+          <div className="flex flex-wrap">{tilePairs.map((pair, index) => renderTileButton(index))}</div>
         </FormItem>
 
         <Divider plain>{t('tileA')}</Divider>
@@ -141,9 +141,9 @@ function MatchingCardsEditor({ content, onContentChanged }) {
 
       <Divider plain>{t('preview')}</Divider>
       <div className={previewClasses}>
-        <div className="MatchingCardsEditor-previewTile MatchingCardsEditor-previewTile--empty [aspect-ratio:unset]" />
-        <div className="MatchingCardsEditor-previewTile aspect-[1]">
-          <div className="MatchingCardsEditor-previewTileFace relative size-full">
+        <div className="[aspect-ratio:unset]" />
+        <div className="aspect-[1]">
+          <div className="relative size-full">
             <FlipCardFace
               content={
                 <MatchingCardsTileDisplay
@@ -155,8 +155,8 @@ function MatchingCardsEditor({ content, onContentChanged }) {
             />
           </div>
         </div>
-        <div className="MatchingCardsEditor-previewTile aspect-[1]">
-          <div className="MatchingCardsEditor-previewTileFace relative size-full">
+        <div className="aspect-[1]">
+          <div className="relative size-full">
             <FlipCardFace
               content={
                 <MatchingCardsTileDisplay
@@ -168,14 +168,10 @@ function MatchingCardsEditor({ content, onContentChanged }) {
             />
           </div>
         </div>
-        <div className="MatchingCardsEditor-previewTile MatchingCardsEditor-previewTile--empty [aspect-ratio:unset]" />
+        <div className="[aspect-ratio:unset]" />
       </div>
     </div>
   );
 }
-
-MatchingCardsEditor.propTypes = {
-  ...sectionEditorProps
-};
 
 export default MatchingCardsEditor;

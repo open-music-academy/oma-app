@@ -1,24 +1,46 @@
 import * as z from 'zod';
 import React from 'react';
-import { SIZE } from './constants.js';
+import { SIZE } from './constants.ts';
 import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
-import MatchingCardsIcon from './matching-cards-icon.jsx';
+import MatchingCardsIcon from './matching-cards-icon.tsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
-import { createDefaultTile, getTilePairCountBySize } from './matching-cards-utils.js';
+import { createDefaultTile, getTilePairCountBySize } from './matching-cards-utils.ts';
 import { couldAccessUrlFromRoom, isInternalSourceType } from '../../utils/source-utils.ts';
 import { validate } from '../../domain/validation.ts';
+import type { TFunction } from 'i18next';
+import type { PluginInfo } from '../plugin-types.ts';
 
-class MatchingCardsInfo {
+const contentSchema = z.strictObject({
+  size: z.enum(SIZE),
+  tilePairs: z.array(
+    z
+      .array(
+        z.strictObject({
+          text: z.string(),
+          sourceUrl: z.string(),
+          playbackRange: z.array(z.number().min(0).max(1))
+        })
+      )
+      .length(2)
+  ),
+  width: z.number().min(0).max(100)
+});
+
+export type MatchingCardsContent = z.infer<typeof contentSchema>;
+
+class MatchingCardsInfo implements PluginInfo<MatchingCardsContent> {
   static dependencies = [GithubFlavoredMarkdown];
 
   static typeName = 'matching-cards';
 
-  constructor(gfm) {
+  gfm: GithubFlavoredMarkdown;
+
+  constructor(gfm: GithubFlavoredMarkdown) {
     this.gfm = gfm;
   }
 
-  getDisplayName(t) {
+  getDisplayName(t: TFunction) {
     return t('matchingCards:name');
   }
 
@@ -31,14 +53,14 @@ class MatchingCardsInfo {
   }
 
   async resolveDisplayComponent() {
-    return (await import('./matching-cards-display.jsx')).default;
+    return (await import('./matching-cards-display.tsx')).default;
   }
 
   async resolveEditorComponent() {
-    return (await import('./matching-cards-editor.jsx')).default;
+    return (await import('./matching-cards-editor.tsx')).default;
   }
 
-  getDefaultContent() {
+  getDefaultContent(): MatchingCardsContent {
     const size = SIZE.threeByThree;
     const tilePairCount = getTilePairCountBySize(size);
     const tilePairs = Array.from({ length: tilePairCount }, () => [createDefaultTile(), createDefaultTile()]);
@@ -50,30 +72,20 @@ class MatchingCardsInfo {
     };
   }
 
-  validateContent(content) {
-    const tileSchema = z.strictObject({
-      text: z.string(),
-      sourceUrl: z.string(),
-      playbackRange: z.array(z.number().min(0).max(1))
-    });
-    const tilePairSchema = z.array(tileSchema).length(2);
-    const allowedTilePairs = getTilePairCountBySize(content.size);
+  validateContent(content: unknown) {
+    // The size decides how many pairs there are
+    const pairCount = getTilePairCountBySize((content as MatchingCardsContent).size);
+    const exactSchema = contentSchema.extend({ tilePairs: contentSchema.shape.tilePairs.length(pairCount) });
 
-    const schema = z.strictObject({
-      size: z.enum(SIZE),
-      tilePairs: z.array(tilePairSchema).length(allowedTilePairs),
-      width: z.number().min(0).max(100)
-    });
-
-    validate(content, schema);
+    validate(content, exactSchema);
   }
 
-  cloneContent(content) {
+  cloneContent(content: MatchingCardsContent) {
     return cloneDeep(content);
   }
 
-  redactContent(content, targetRoomId) {
-    const redactedContent = cloneDeep(content);
+  redactContent(content: MatchingCardsContent, targetRoomId: string | null) {
+    const redactedContent: MatchingCardsContent = cloneDeep(content);
 
     redactedContent.tilePairs.forEach(tilePair => {
       tilePair[0].text = this._redactTileText(tilePair[0].text, targetRoomId);
@@ -91,11 +103,11 @@ class MatchingCardsInfo {
     return redactedContent;
   }
 
-  _redactTileText(text, targetRoomId) {
-    return this.gfm.redactCdnResources(text, url => (couldAccessUrlFromRoom(url, targetRoomId) ? url : ''));
+  _redactTileText(text: string, targetRoomId: string | null): string {
+    return this.gfm.redactCdnResources(text, (url: string) => (couldAccessUrlFromRoom(url, targetRoomId) ? url : ''));
   }
 
-  getCdnResources(content) {
+  getCdnResources(content: MatchingCardsContent) {
     const cdnResources = content.tilePairs
       .map(tilePair => {
         const pairResources = [
