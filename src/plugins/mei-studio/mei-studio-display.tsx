@@ -8,7 +8,7 @@ import { useDebouncedCallback, useIsMounted } from '../../ui/hooks.ts';
 import React, { useEffect, useState } from 'react';
 import MeiStudioPracticeControls from './mei-studio-practice-controls.tsx';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.ts';
-import { useService } from '../../components/container-context.js';
+import { useService } from '../../components/container-context.ts';
 import { DEFAULT_HIGHLIGHT_COLOR_VALUE, DEFAULT_REMOVE_SILENCE_VALUE, DEFAULT_TEMPO_VALUE } from './constants.ts';
 import { contentWidthClassName } from '../../components/utility-classes.ts';
 import type { SectionDisplayProps } from '../plugin-types.ts';

@@ -1,22 +1,22 @@
 import { Tabs } from '../tabs.tsx';
 import React, { useState } from 'react';
-import Restricted from '../restricted.js';
+import Restricted from '../restricted.ts';
 import routes from '../../utils/routes.ts';
 import { useTranslation } from 'react-i18next';
-import PageTemplate from '../page-template.jsx';
+import PageTemplate from '../page-template.tsx';
 import UserRoleInfo from '../user-role-info.tsx';
 import { IconTool } from '../icons/icons.tsx';
-import { useRequest } from '../request-context.js';
+import { useRequest } from '../request-context.ts';
 import { useBeforeunload } from 'react-beforeunload';
 import permissions from '../../domain/permissions.ts';
 import UsersIcon from '../icons/main-menu/users-icon.tsx';
 import PrivateIcon from '../icons/general/private-icon.tsx';
-import UserAccountsTab from '../admin/user-accounts-tab.jsx';
-import StoragePlansTab from '../admin/storage-plans-tab.jsx';
-import AdminSettingsTab from '../admin/admin-settings-tab.jsx';
+import UserAccountsTab from '../admin/user-accounts-tab.tsx';
+import StoragePlansTab from '../admin/storage-plans-tab.tsx';
+import AdminSettingsTab from '../admin/admin-settings-tab.tsx';
 import IconSettings from '../icons/main-menu/settings-icon.tsx';
-import { confirmDiscardUnsavedChanges } from '../confirmation-dialogs.jsx';
-import TechnicalMaintenanceTab from '../admin/technical-maintenance-tab.jsx';
+import { confirmDiscardUnsavedChanges } from '../confirmation-dialogs.tsx';
+import TechnicalMaintenanceTab from '../admin/technical-maintenance-tab.tsx';
 import { pageSubtitleClassName, pageTitleWithSubtitleClassName } from '../utility-classes.ts';
 
 const TABS = {

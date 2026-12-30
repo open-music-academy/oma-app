@@ -8,7 +8,7 @@ import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { shouldDisableVideo } from '../../utils/media-utils.ts';
 import React, { useId, useMemo, useRef, useState } from 'react';
 import { createDefaultTrack } from './multitrack-media-utils.ts';
-import { useService } from '../../components/container-context.js';
+import { useService } from '../../components/container-context.ts';
 import { MULTITRACK_PLAYER_TYPE } from '../../domain/constants.ts';
 import TrackEditor from '../../components/media-player/track-editor.tsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.tsx';

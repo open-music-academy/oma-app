@@ -1,11 +1,11 @@
 import { Button } from '../ui/button.tsx';
 import PropTypes from 'prop-types';
-import Spinner from '../spinner.jsx';
-import SiteLogo from '../site-logo.jsx';
-import Countdown from '../countdown.jsx';
+import Spinner from '../spinner.tsx';
+import SiteLogo from '../site-logo.tsx';
+import Countdown from '../countdown.tsx';
 import routes from '../../utils/routes.ts';
 import Logger from '../../common/logger.ts';
-import PageTemplate from '../page-template.jsx';
+import PageTemplate from '../page-template.tsx';
 import React, { Fragment, useEffect } from 'react';
 import { useTranslation, Trans } from 'react-i18next';
 import { handleApiError } from '../../ui/error-helper.ts';

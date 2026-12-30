@@ -7,8 +7,8 @@ import EmptyState from '../../empty-state.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconSearch } from '../../icons/icons.tsx';
 import WikimediaFilesViewer from './wikimedia-files-viewer.tsx';
-import JsResourceSearchBar from '../shared/resource-search-bar.jsx';
-import JsSelectedResourceDisplay from '../shared/selected-resource-display.jsx';
+import JsResourceSearchBar from '../shared/resource-search-bar.tsx';
+import JsSelectedResourceDisplay from '../shared/selected-resource-display.tsx';
 import {
   resourceSelectorFooterButtonsClassName,
   resourceSelectorFooterRightAlignedClassName,

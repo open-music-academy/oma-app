@@ -2,14 +2,14 @@ import classNames from 'classnames';
 import React, { Fragment } from 'react';
 import type { ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FILE_UPLOAD_STATUS } from './constants.js';
+import { FILE_UPLOAD_STATUS } from './constants.ts';
 import IconFile from '../../icons/general/file-icon.tsx';
 import EditIcon from '../../icons/general/edit-icon.tsx';
 import type { MediaLibraryItem } from './types.ts';
 import { IconCheck, IconX, IconLoader2 } from '../../icons/icons.tsx';
 import ResourcePreviewWithMetadata from './resource-preview-with-metadata.tsx';
 import type { UploadFile } from './resource-preview-with-metadata.tsx';
-import JsMediaLibraryMetadataDisplay from '../media-library/media-library-metadata-display.jsx';
+import JsMediaLibraryMetadataDisplay from '../media-library/media-library-metadata-display.tsx';
 import ActionButton, { ACTION_BUTTON_INTENT, ActionButtonGroup } from '../../action-button.tsx';
 import { noop } from '../../../utils/noop.ts';
 

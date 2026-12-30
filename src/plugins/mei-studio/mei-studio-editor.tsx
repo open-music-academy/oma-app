@@ -27,8 +27,8 @@ import CopyrightNoticeEditor from '../../components/copyright-notice-editor.tsx'
 import ClientConfig from '../../bootstrap/client-config.ts';
 import { ensureAreExcluded } from '../../utils/array-utils.ts';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
-import { useService } from '../../components/container-context.js';
-import { usePercentageFormat } from '../../components/locale-context.jsx';
+import { useService } from '../../components/container-context.ts';
+import { usePercentageFormat } from '../../components/locale-context.tsx';
 import { SOURCE_TYPE } from '../../domain/constants.ts';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.ts';
 import { Form, FormItem } from '../../components/form.tsx';

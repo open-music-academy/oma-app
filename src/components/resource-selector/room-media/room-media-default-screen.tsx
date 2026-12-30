@@ -3,10 +3,10 @@ import React, { useRef } from 'react';
 import type { ComponentType, RefObject } from 'react';
 import type { CommonMediaFile } from '../shared/types.ts';
 import { useTranslation } from 'react-i18next';
-import UsedStorage from '../../used-storage.jsx';
-import JsUploadButton from '../shared/upload-button.jsx';
-import JsRoomMediaFilesViewer from './room-media-files-viewer.jsx';
-import { useRoomMediaContext } from '../../room-media-context.jsx';
+import UsedStorage from '../../used-storage.tsx';
+import JsUploadButton from '../shared/upload-button.tsx';
+import JsRoomMediaFilesViewer from './room-media-files-viewer.tsx';
+import { useRoomMediaContext } from '../../room-media-context.tsx';
 import { STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../../domain/constants.ts';
 import { resourceSelectorFooterButtonsClassName, resourceSelectorFooterClassName } from '../../utility-classes.ts';
 

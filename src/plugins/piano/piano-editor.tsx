@@ -16,7 +16,7 @@ import { Radio } from '../../components/radio.tsx';
 import { Checkbox } from '../../components/checkbox.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { Divider } from '../../components/divider.tsx';
-import { useService } from '../../components/container-context.js';
+import { useService } from '../../components/container-context.ts';
 import { swapItemsAt, removeItemAt } from '../../utils/array-utils.ts';
 import { EXERCISE_TYPES, INTERVAL_NAMES, TRIADS, SEVENTH_CHORDS, INVERSIONS } from './custom/constants.ts';
 import { Form, FormItem } from '../../components/form.tsx';

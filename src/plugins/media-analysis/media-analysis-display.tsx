@@ -6,7 +6,7 @@ import React, { Fragment, useRef, useState } from 'react';
 import ClientConfig from '../../bootstrap/client-config.ts';
 import { getContrastColor } from '../../ui/color-helper.ts';
 import { MEDIA_SCREEN_MODE } from '../../domain/constants.ts';
-import { useService } from '../../components/container-context.js';
+import { useService } from '../../components/container-context.ts';
 import CopyrightNotice from '../../components/copyright-notice.tsx';
 import MediaPlayer from '../../components/media-player/media-player.tsx';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.ts';

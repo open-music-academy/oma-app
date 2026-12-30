@@ -1,0 +1,72 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import routes from '../utils/routes.ts';
+import { useTranslation } from 'react-i18next';
+import { useDateFormat } from './locale-context.tsx';
+import ResourceInfoCell from './resource-info-cell.tsx';
+import { documentRatingShape, otherUserShape } from '../ui/default-prop-types.js';
+
+function ResourceTitleCell({
+  title,
+  shortDescription,
+  url = null,
+  documentRating = null,
+  createdOn,
+  createdBy,
+  updatedOn,
+  updatedBy,
+  deletedOn = null,
+  deletedBy = null,
+  expiresOn = null
+}) {
+  const { formatDate } = useDateFormat();
+  const { t } = useTranslation('resourceTitleCell');
+
+  return (
+    <ResourceInfoCell
+      title={title}
+      shortDescription={shortDescription}
+      url={url}
+      documentRating={documentRating}
+      subtext={
+        <div className="ResourceTitleCell grid grid-flow-row gap-[5px]">
+          <div>
+            <span>{`${t('common:createdOnDateBy', { date: formatDate(createdOn) })} `}</span>
+            <a href={routes.getUserProfileUrl(createdBy._id)}>{createdBy.displayName}</a>
+          </div>
+          <div>
+            <span>{`${t('common:updatedOnDateBy', { date: formatDate(updatedOn) })} `}</span>
+            <a href={routes.getUserProfileUrl(updatedBy._id)}>{updatedBy.displayName}</a>
+          </div>
+          {!!deletedOn && !!deletedBy && (
+            <div>
+              <span>{`${t('common:deletedOnDateBy', { date: formatDate(deletedOn) })} `}</span>
+              <a href={routes.getUserProfileUrl(deletedBy._id)}>{deletedBy.displayName}</a>
+            </div>
+          )}
+          {!!expiresOn && (
+            <div className="font-bold text-warning-dark">
+              <span>{`${t('expiresOn', { date: formatDate(expiresOn) })} `}</span>
+            </div>
+          )}
+        </div>
+      }
+    />
+  );
+}
+
+ResourceTitleCell.propTypes = {
+  title: PropTypes.string.isRequired,
+  shortDescription: PropTypes.string.isRequired,
+  url: PropTypes.string,
+  documentRating: documentRatingShape,
+  createdOn: PropTypes.string.isRequired,
+  createdBy: otherUserShape.isRequired,
+  updatedOn: PropTypes.string.isRequired,
+  updatedBy: otherUserShape.isRequired,
+  deletedOn: PropTypes.string,
+  deletedBy: otherUserShape,
+  expiresOn: PropTypes.string
+};
+
+export default ResourceTitleCell;

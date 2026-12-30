@@ -9,7 +9,7 @@ import { useOnComponentUnmount } from '../../ui/hooks.ts';
 import EmptyState, { EMPTY_STATE_STATUS } from '../empty-state.tsx';
 import MediaPlayerProgressBar from './media-player-progress-bar.tsx';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { useMediaDownloader, useRunningAudioContextProvider } from './media-hooks.js';
+import { useMediaDownloader, useRunningAudioContextProvider } from './media-hooks.ts';
 import {
   MultitrackAudioPlayer,
   PLAY_STATE,

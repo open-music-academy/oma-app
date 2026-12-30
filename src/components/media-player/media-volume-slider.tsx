@@ -7,7 +7,7 @@ import React, { useEffect, useState } from 'react';
 import { ORIENTATION } from '../../domain/constants.ts';
 import MuteIcon from '../icons/media-player/mute-icon.tsx';
 import WarningIcon from '../icons/general/warning-icon.tsx';
-import { usePercentageFormat } from '../locale-context.jsx';
+import { usePercentageFormat } from '../locale-context.tsx';
 import VolumeIcon from '../icons/media-player/volume-icon.tsx';
 
 // A 60 px volume slider (0 to 1), horizontal or vertical, with a button that mutes and restores the volume, the value

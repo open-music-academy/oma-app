@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import JsUrlInput from '../../../url-input.tsx';
-import JsResourceSelector from '../../../resource-selector/resource-selector.jsx';
+import JsResourceSelector from '../../../resource-selector/resource-selector.tsx';
 import { SOURCE_TYPE } from '../../../../domain/constants.ts';
 import { untyped } from './widget-helpers.tsx';
 import { Sample, SampleSection } from '../sample.tsx';

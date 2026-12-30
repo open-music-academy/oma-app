@@ -8,7 +8,7 @@ import { Tooltip } from './tooltip.tsx';
 import MarkdownHelp from './markdown-help.tsx';
 import DebouncedInput from './debounced-input.tsx';
 import type { DebouncedInputApi } from './debounced-input.tsx';
-import { useService } from './container-context.js';
+import { useService } from './container-context.ts';
 import InputAndPreview from './input-and-preview.tsx';
 import ClientConfig from '../bootstrap/client-config.ts';
 import PreviewIcon from './icons/general/preview-icon.tsx';

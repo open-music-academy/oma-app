@@ -1,8 +1,8 @@
 import { cn } from 'cn';
-import Html5Player from './html5-player.jsx';
-import YoutubePlayer from './youtube-player.jsx';
-import { useService } from '../container-context.js';
-import MediaInfoDialog from './media-info-dialog.jsx';
+import Html5Player from './html5-player.tsx';
+import YoutubePlayer from './youtube-player.tsx';
+import { useService } from '../container-context.ts';
+import MediaInfoDialog from './media-info-dialog.tsx';
 import AudioIcon from '../icons/general/audio-icon.tsx';
 import HttpClient from '../../api-clients/http-client.ts';
 import ClientConfig from '../../bootstrap/client-config.ts';

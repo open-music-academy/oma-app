@@ -9,7 +9,7 @@ import { ensureIsExcluded } from '../../utils/array-utils.ts';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import { SOURCE_TYPE } from '../../domain/constants.ts';
-import { useNumberWithUnitFormat } from '../../components/locale-context.jsx';
+import { useNumberWithUnitFormat } from '../../components/locale-context.tsx';
 import CopyrightNoticeEditor from '../../components/copyright-notice-editor.tsx';
 import { Form, FormItem } from '../../components/form.tsx';
 import type { SectionEditorProps } from '../plugin-types.ts';

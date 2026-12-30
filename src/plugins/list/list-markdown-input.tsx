@@ -7,7 +7,7 @@ import Markdown from '../../components/markdown.tsx';
 import MarkdownHelp from '../../components/markdown-help.tsx';
 import ClientConfig from '../../bootstrap/client-config.ts';
 import DebouncedInput from '../../components/debounced-input.tsx';
-import { useService } from '../../components/container-context.js';
+import { useService } from '../../components/container-context.ts';
 import InputAndPreview from '../../components/input-and-preview.tsx';
 import PreviewIcon from '../../components/icons/general/preview-icon.tsx';
 import NeverScrollingTextArea from '../../components/never-scrolling-text-area.tsx';

@@ -13,7 +13,7 @@ import ClientConfig from '../../bootstrap/client-config.ts';
 import { MEDIA_SCREEN_MODE } from '../../domain/constants.ts';
 import CopyrightNotice from '../../components/copyright-notice.tsx';
 import { upgradeContent } from './content-updater.ts';
-import { useService } from '../../components/container-context.js';
+import { useService } from '../../components/container-context.ts';
 import MediaPlayer from '../../components/media-player/media-player.tsx';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.ts';
 import { contentWidthClassName } from '../../components/utility-classes.ts';

@@ -8,7 +8,7 @@ import { IconPlus } from '../../components/icons/icons.tsx';
 import QuickTesterInfo from './quick-tester-info.tsx';
 import ItemPanel from '../../components/item-panel.tsx';
 import MarkdownInput from '../../components/markdown-input.tsx';
-import { useService } from '../../components/container-context.js';
+import { useService } from '../../components/container-context.ts';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.tsx';
 import { swapItemsAt, removeItemAt, moveItem } from '../../utils/array-utils.ts';

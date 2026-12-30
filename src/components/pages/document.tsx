@@ -2,21 +2,21 @@ import classNames from 'classnames';
 import Markdown from '../markdown.tsx';
 import routes from '../../utils/routes.ts';
 import Logger from '../../common/logger.ts';
-import { useUser } from '../user-context.jsx';
-import JsFocusHeader from '../focus-header.jsx';
-import RatingDialog from '../rating-dialog.jsx';
-import JsPageTemplate from '../page-template.jsx';
+import { useUser } from '../user-context.tsx';
+import JsFocusHeader from '../focus-header.tsx';
+import RatingDialog from '../rating-dialog.tsx';
+import JsPageTemplate from '../page-template.tsx';
 import uniqueId from '../../utils/unique-id.ts';
 import { ALERT_TYPE } from '../custom-alert.tsx';
-import JsCreditsFooter from '../credits-footer.jsx';
+import JsCreditsFooter from '../credits-footer.tsx';
 import cloneDeep from '../../utils/clone-deep.ts';
-import { useRequest } from '../request-context.js';
+import { useRequest } from '../request-context.ts';
 import DocumentRating from '../document-rating.tsx';
-import JsFavoriteToggle from '../favorite-toggle.jsx';
+import JsFavoriteToggle from '../favorite-toggle.tsx';
 import EditIcon from '../icons/general/edit-icon.tsx';
 import SaveIcon from '../icons/general/save-icon.tsx';
-import { useService } from '../container-context.js';
-import JsSectionsDisplay from '../sections-display.jsx';
+import { useService } from '../container-context.ts';
+import JsSectionsDisplay from '../sections-display.tsx';
 import { useBeforeunload } from 'react-beforeunload';
 import { Trans, useTranslation } from 'react-i18next';
 import DeleteIcon from '../icons/general/delete-icon.tsx';
@@ -26,14 +26,14 @@ import CommentIcon from '../icons/general/comment-icon.tsx';
 import PluginRegistry from '../../plugins/plugin-registry.ts';
 import DocumentInputsPanel from '../document-inputs-panel.tsx';
 import DuplicateIcon from '../icons/general/duplicate-icon.tsx';
-import DocumentCommentsPanel from '../document-comments-panel.jsx';
+import DocumentCommentsPanel from '../document-comments-panel.tsx';
 import { ensureDragAndDropIsLoaded } from '../lazy-drag-and-drop-container.tsx';
 import DocumentMetadataModal from '../lazy-document-metadata-modal.tsx';
 import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
 import DocumentVersionHistory from '../document-version-history.tsx';
-import { RoomMediaContextProvider as JsRoomMediaContextProvider } from '../room-media-context.jsx';
+import { RoomMediaContextProvider as JsRoomMediaContextProvider } from '../room-media-context.tsx';
 import NeverScrollingTextArea from '../never-scrolling-text-area.tsx';
-import DocumentCategoryDisplay from '../document-category-display.jsx';
+import DocumentCategoryDisplay from '../document-category-display.tsx';
 import { handleApiError, handleError } from '../../ui/error-helper.ts';
 import DocumentApiClient from '../../api-clients/document-api-client.ts';
 import { useDebouncedFetchingState, useIsMounted } from '../../ui/hooks.ts';
@@ -51,7 +51,7 @@ import {
   IconShieldCheck,
   IconLoader2
 } from '../icons/icons.tsx';
-import { DOCUMENT_METADATA_MODAL_MODE } from '../document-metadata-modal-utils.js';
+import { DOCUMENT_METADATA_MODAL_MODE } from '../document-metadata-modal-utils.ts';
 import { ensureKeyIsExcluded, mapObjectValues } from '../../utils/object-utils.ts';
 import DocumentInputApiClient from '../../api-clients/document-input-api-client.ts';
 import { Form, FormItem } from '../form.tsx';
@@ -89,7 +89,7 @@ import {
   confirmDocumentRevisionRestoration,
   confirmSectionDelete,
   confirmSectionHardDelete
-} from '../confirmation-dialogs.jsx';
+} from '../confirmation-dialogs.tsx';
 import {
   canEditDocument,
   canRestoreDocumentRevisions,

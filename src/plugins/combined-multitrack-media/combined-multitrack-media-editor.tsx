@@ -9,7 +9,7 @@ import MarkdownInput from '../../components/markdown-input.tsx';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { shouldDisableVideo } from '../../utils/media-utils.ts';
 import React, { useId, useMemo, useRef, useState } from 'react';
-import { useService } from '../../components/container-context.js';
+import { useService } from '../../components/container-context.ts';
 import TrackEditor from '../../components/media-player/track-editor.tsx';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import WarningIcon from '../../components/icons/general/warning-icon.tsx';

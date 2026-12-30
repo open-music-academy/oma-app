@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import DeleteIcon from '../../icons/general/delete-icon.tsx';
 import PreviewIcon from '../../icons/general/preview-icon.tsx';
 import JsDimensionsProvider from '../../dimensions-provider.tsx';
-import { useDateFormat, useLocale } from '../../locale-context.jsx';
+import { useDateFormat, useLocale } from '../../locale-context.tsx';
 import type { CommonMediaFile } from './types.ts';
 import { getResourceIconByUrl as jsGetResourceIconByUrl, getResourceType } from '../../../utils/resource-utils.ts';
 import { noop } from '../../../utils/noop.ts';

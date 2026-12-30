@@ -3,7 +3,7 @@ import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import routes from '../utils/routes.ts';
 import urlUtils from '../utils/url-utils.ts';
-import { useDateFormat } from './locale-context.jsx';
+import { useDateFormat } from './locale-context.tsx';
 import { Timeline } from './timeline.tsx';
 import { Tooltip } from './tooltip.tsx';
 import { Button } from './ui/button.tsx';

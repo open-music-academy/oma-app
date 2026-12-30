@@ -3,7 +3,7 @@ import { Button } from '../ui/button.tsx';
 import PropTypes from 'prop-types';
 import routes from '../../utils/routes.ts';
 import { useTranslation } from 'react-i18next';
-import PageTemplate from '../page-template.jsx';
+import PageTemplate from '../page-template.tsx';
 import { HTTP_STATUS } from '../../domain/constants.ts';
 import EmptyState, { EMPTY_STATE_STATUS } from '../empty-state.tsx';
 import { IconArrowLeft, IconAlertCircleFilled, IconFileSearch, IconHome, IconBan } from '../icons/icons.tsx';

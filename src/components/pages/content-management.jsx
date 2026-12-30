@@ -1,16 +1,16 @@
 import { Tabs } from '../tabs.tsx';
 import { useTranslation } from 'react-i18next';
-import PageTemplate from '../page-template.jsx';
+import PageTemplate from '../page-template.tsx';
 import UserRoleInfo from '../user-role-info.tsx';
 import React, { useMemo, useState } from 'react';
-import { useRequest } from '../request-context.js';
+import { useRequest } from '../request-context.ts';
 import IconFile from '../icons/general/file-icon.tsx';
-import { TAB } from '../content-management/constants.js';
+import { TAB } from '../content-management/constants.ts';
 import DeleteIcon from '../icons/general/delete-icon.tsx';
 import { IconCategory2, IconBuildingBank } from '../icons/icons.tsx';
-import ContentManagementDocumentsTab from '../content-management/content-management-documents-tab.jsx';
-import ContentManagementMediaItemsTab from '../content-management/content-management-media-items-tab.jsx';
-import ContentManagementDocumentCategoriesTab from '../content-management/content-management-document-categories-tab.jsx';
+import ContentManagementDocumentsTab from '../content-management/content-management-documents-tab.tsx';
+import ContentManagementMediaItemsTab from '../content-management/content-management-media-items-tab.tsx';
+import ContentManagementDocumentCategoriesTab from '../content-management/content-management-document-categories-tab.tsx';
 import { pageSubtitleClassName, pageTitleWithSubtitleClassName } from '../utility-classes.ts';
 
 const determineTab = query => Object.values(TAB).find(val => val === query) || Object.keys(TAB)[0];

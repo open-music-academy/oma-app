@@ -1,6 +1,6 @@
 import { firstBy } from 'thenby';
 import { Button } from '../ui/button.tsx';
-import JsUserCard from '../user-card.jsx';
+import JsUserCard from '../user-card.tsx';
 import EmptyState from '../empty-state.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { Fragment, useEffect, useState } from 'react';
@@ -8,8 +8,8 @@ import type { ComponentType, MouseEvent } from 'react';
 import RoomApiClient from '../../api-clients/room-api-client.ts';
 import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
 import { IconMail, IconUsersGroup, IconUser } from '../icons/icons.tsx';
-import RoomInvitationCreationModal from '../room-invitation-creation-modal.jsx';
-import { confirmRoomMemberDelete, confirmRoomInvitationDelete } from '../confirmation-dialogs.jsx';
+import RoomInvitationCreationModal from '../room-invitation-creation-modal.tsx';
+import { confirmRoomMemberDelete, confirmRoomInvitationDelete } from '../confirmation-dialogs.tsx';
 
 type RoomMember = { userId: string; displayName: string };
 

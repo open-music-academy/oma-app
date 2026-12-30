@@ -3,7 +3,7 @@ import { Radio } from '../../components/radio.tsx';
 import { useTranslation } from 'react-i18next';
 import ChartModeEditor from './chart-mode-editor.tsx';
 import VotingModeEditor from './voting-mode-editor.tsx';
-import { useUser } from '../../components/user-context.jsx';
+import { useUser } from '../../components/user-context.tsx';
 import { CHART_TYPE, createDefaultVotingContent } from './charts-info.tsx';
 import { Form, FormItem } from '../../components/form.tsx';
 import type { SectionEditorProps } from '../plugin-types.ts';

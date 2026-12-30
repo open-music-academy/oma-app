@@ -1,8 +1,8 @@
 import deepEqual from 'fast-deep-equal';
 import { delay } from '../utils/time-utils.ts';
-import { useUser } from '../components/user-context.jsx';
+import { useUser } from '../components/user-context.tsx';
 import { hasUserPermission, type Permission } from '../domain/permissions.ts';
-import { useRequest } from '../components/request-context.js';
+import { useRequest } from '../components/request-context.ts';
 import { type RefObject, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LOADING_SPINNER_MINIMUM_PERIOD_IN_MILLISECONDS } from '../domain/constants.ts';
 import { getCurrentQueryFromLocation, getCurrentUrlFromLocation, isBrowser } from './browser-helper.ts';

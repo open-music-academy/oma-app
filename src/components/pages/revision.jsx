@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import PageTemplate from '../page-template.jsx';
-import CreditsFooter from '../credits-footer.jsx';
-import SectionsDisplay from '../sections-display.jsx';
+import PageTemplate from '../page-template.tsx';
+import CreditsFooter from '../credits-footer.tsx';
+import SectionsDisplay from '../sections-display.tsx';
 import PluginRegistry from '../../plugins/plugin-registry.ts';
 import { documentRevisionShape } from '../../ui/default-prop-types.js';
 import { ensurePluginComponentAreLoadedForSections } from '../../utils/plugin-utils.ts';

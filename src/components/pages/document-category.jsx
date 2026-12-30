@@ -4,9 +4,9 @@ import Markdown from '../markdown.tsx';
 import routes from '../../utils/routes.ts';
 import EmptyState from '../empty-state.tsx';
 import { useTranslation } from 'react-i18next';
-import PageTemplate from '../page-template.jsx';
+import PageTemplate from '../page-template.tsx';
 import DocumentIcon from '../icons/general/document-icon.tsx';
-import DocumentCategoryDisplay from '../document-category-display.jsx';
+import DocumentCategoryDisplay from '../document-category-display.tsx';
 import { documentCategoryShape } from '../../ui/default-prop-types.js';
 
 function DocumentCategory({ initialState }) {

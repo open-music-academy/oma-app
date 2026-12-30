@@ -9,9 +9,9 @@ import HttpClient from '../../api-clients/http-client.ts';
 import React, { useEffect, useRef, useState } from 'react';
 import ClientConfig from '../../bootstrap/client-config.ts';
 import { drawImageToCanvas } from '../../utils/image-utils.ts';
-import { useService } from '../../components/container-context.js';
+import { useService } from '../../components/container-context.ts';
 import { isInternalSourceType } from '../../utils/source-utils.ts';
-import { confirmWhiteboardReset } from '../../components/confirmation-dialogs.jsx';
+import { confirmWhiteboardReset } from '../../components/confirmation-dialogs.tsx';
 import { Canvas, Circle, Group, Line, PencilBrush, Rect, Textbox, Triangle } from './fabric-classes.ts';
 import {
   DEFAULT_STROKE_COLOR,

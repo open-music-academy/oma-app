@@ -5,7 +5,7 @@ import { Button } from './ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useMemo, useState } from 'react';
 import DebouncedInput from './debounced-input.tsx';
-import { useService } from './container-context.js';
+import { useService } from './container-context.ts';
 import { IconBuildingBank, IconWorld, IconAlertTriangle, IconBrandYoutube } from './icons/icons.tsx';
 import { SOURCE_TYPE } from '../domain/constants.ts';
 import ClientConfig from '../bootstrap/client-config.ts';

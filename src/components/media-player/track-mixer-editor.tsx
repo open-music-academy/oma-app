@@ -7,7 +7,7 @@ import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import cloneDeep from '../../utils/clone-deep.ts';
 import { IconSettings } from '../icons/icons.tsx';
-import { useMediaDurations } from './media-hooks.js';
+import { useMediaDurations } from './media-hooks.ts';
 import MediaVolumeSlider from './media-volume-slider.tsx';
 import DimensionsProvider from '../dimensions-provider.tsx';
 import VolumePresetsModal from './volume-presets-modal.tsx';

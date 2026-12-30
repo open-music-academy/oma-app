@@ -16,5 +16,5 @@ type DocumentMetadataModalProps = {
 // The dialog for a document's title, categories and other metadata, loaded when it is opened
 export default createLazyDialog<DocumentMetadataModalProps>(
   async () =>
-    (await import('./document-metadata-modal.jsx')).default as unknown as ComponentType<DocumentMetadataModalProps>
+    (await import('./document-metadata-modal.tsx')).default as unknown as ComponentType<DocumentMetadataModalProps>
 );

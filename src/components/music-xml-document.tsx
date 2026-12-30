@@ -1,6 +1,6 @@
 import { useIsMounted } from '../ui/hooks.ts';
 import React, { useEffect, useRef } from 'react';
-import { useService } from './container-context.js';
+import { useService } from './container-context.ts';
 import HttpClient from '../api-clients/http-client.ts';
 import OpenSheetMusicDisplayExport from 'opensheetmusicdisplay';
 

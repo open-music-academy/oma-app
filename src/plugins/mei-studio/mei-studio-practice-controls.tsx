@@ -8,7 +8,7 @@ import React, { Fragment, useState } from 'react';
 import StepSlider from '../../components/step-slider.tsx';
 import MeiStudioVoiceTools from './mei-studio-voice-tools.tsx';
 import type { MeiStudioVoiceToolsProps } from './mei-studio-voice-tools.tsx';
-import { usePercentageFormat } from '../../components/locale-context.jsx';
+import { usePercentageFormat } from '../../components/locale-context.tsx';
 import { MAX_TEMPO_VALUE, MIN_TEMPO_VALUE } from './constants.ts';
 
 type MeiStudioPracticeControlsProps = Omit<MeiStudioVoiceToolsProps, 'colorRowClassName'> & {

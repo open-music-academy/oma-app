@@ -3,7 +3,7 @@ import { toast } from 'sonner';
 import UrlInput from '../../../url-input.tsx';
 import { Button } from '../../../ui/button.tsx';
 import ClientConfig from '../../../../bootstrap/client-config.ts';
-import { useService } from '../../../container-context.js';
+import { useService } from '../../../container-context.ts';
 import { Sample, SampleSection } from '../sample.tsx';
 
 // URLs of each source type; the CDN ones point to the local CDN and need not exist

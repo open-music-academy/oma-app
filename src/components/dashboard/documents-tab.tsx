@@ -1,10 +1,10 @@
-import Spinner from '../spinner.jsx';
+import Spinner from '../spinner.tsx';
 import Markdown from '../markdown.tsx';
 import EmptyState from '../empty-state.tsx';
 import { Pagination } from '../pagination.tsx';
 import { Checkbox } from '../checkbox.tsx';
 import FilterInput from '../filter-input.tsx';
-import { useUser } from '../user-context.jsx';
+import { useUser } from '../user-context.tsx';
 import DocumentCard from '../document-card.tsx';
 import type { CardDocument } from '../document-card.tsx';
 import type { CheckboxChangeEvent } from '../checkbox.tsx';

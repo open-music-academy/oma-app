@@ -3,12 +3,12 @@
 // (tests-controller.ts), for users with the permission to manage the setup; its own texts are not translated.
 import React, { useState } from 'react';
 import type { ReactNode } from 'react';
-import JsPageTemplate from '../page-template.jsx';
+import JsPageTemplate from '../page-template.tsx';
 import { Input } from '../input.tsx';
-import { useRequest } from '../request-context.js';
+import { useRequest } from '../request-context.ts';
 import { TooltipProvider } from '../ui/tooltip.tsx';
 import { pageTitleClassName } from '../utility-classes.ts';
-import { RoomMediaContextProvider as JsRoomMediaContextProvider } from '../room-media-context.jsx';
+import { RoomMediaContextProvider as JsRoomMediaContextProvider } from '../room-media-context.tsx';
 import { Tabs as TabsPrimitive } from 'radix-ui';
 import { TESTS_GROUPS } from './tests/entries.ts';
 

@@ -8,7 +8,7 @@ import { Button } from './ui/button.tsx';
 import DeleteIcon from '../components/icons/general/delete-icon.tsx';
 import MoveUpIcon from '../components/icons/general/move-up-icon.tsx';
 import MoveDownIcon from '../components/icons/general/move-down-icon.tsx';
-import { confirmDeleteItem } from '../components/confirmation-dialogs.jsx';
+import { confirmDeleteItem } from '../components/confirmation-dialogs.tsx';
 import { noop } from '../utils/noop.ts';
 import { actionButtonClassName, dangerActionButtonClassName } from './utility-classes.ts';
 

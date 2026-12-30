@@ -7,7 +7,7 @@ import UrlInput from '../../components/url-input.tsx';
 import ClientConfig from '../../bootstrap/client-config.ts';
 import { ensureIsExcluded } from '../../utils/array-utils.ts';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
-import { useService } from '../../components/container-context.js';
+import { useService } from '../../components/container-context.ts';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import { SOURCE_TYPE } from '../../domain/constants.ts';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';

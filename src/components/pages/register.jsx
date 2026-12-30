@@ -1,7 +1,7 @@
 import React from 'react';
-import SiteLogo from '../site-logo.jsx';
-import PageTemplate from '../page-template.jsx';
-import RegistrationForm from '../registration-form.jsx';
+import SiteLogo from '../site-logo.tsx';
+import PageTemplate from '../page-template.tsx';
+import RegistrationForm from '../registration-form.tsx';
 
 function Register() {
   return (

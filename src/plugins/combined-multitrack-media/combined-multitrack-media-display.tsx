@@ -3,7 +3,7 @@ import Markdown from '../../components/markdown.tsx';
 import ClientConfig from '../../bootstrap/client-config.ts';
 import React, { Fragment, useEffect, useState } from 'react';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
-import { useService } from '../../components/container-context.js';
+import { useService } from '../../components/container-context.ts';
 import CopyrightNotice from '../../components/copyright-notice.tsx';
 import MediaPlayer from '../../components/media-player/media-player.tsx';
 import { MEDIA_SCREEN_MODE, MULTITRACK_PLAYER_TYPE } from '../../domain/constants.ts';

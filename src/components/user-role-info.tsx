@@ -4,7 +4,7 @@ import Markdown from './markdown.tsx';
 import { useModal } from './confirm.tsx';
 import { Tooltip } from './tooltip.tsx';
 import { useTranslation } from 'react-i18next';
-import { useService } from './container-context.js';
+import { useService } from './container-context.ts';
 import ClientConfig from '../bootstrap/client-config.ts';
 import { IconHelpCircle } from './icons/icons.tsx';
 

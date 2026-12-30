@@ -14,7 +14,7 @@ import { Button } from '../../components/ui/button.tsx';
 import { Divider } from '../../components/divider.tsx';
 import ClientConfig from '../../bootstrap/client-config.ts';
 import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
-import { useService } from '../../components/container-context.js';
+import { useService } from '../../components/container-context.ts';
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { IconCloudUpload, IconSearch } from '../../components/icons/icons.tsx';
 import { IMAGE_OPTIMIZATION_THRESHOLD_WIDTH } from '../../domain/constants.ts';
@@ -22,7 +22,7 @@ import { createWaveformImageUrl, extractPeaks } from './audio-waveform-utils.ts'
 import MediaLibraryApiClient from '../../api-clients/media-library-api-client.ts';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.ts';
 import ResourceSelectorDialog from '../../components/resource-selector/lazy-resource-selector-dialog.tsx';
-import MediaLibraryMetadataForm from '../../components/resource-selector/media-library/media-library-metadata-form.jsx';
+import MediaLibraryMetadataForm from '../../components/resource-selector/media-library/media-library-metadata-form.tsx';
 import {
   DEFAULT_WAVEFORM_BACKGROUND_COLOR,
   DEFAULT_WAVEFORM_BASELINE_COLOR,

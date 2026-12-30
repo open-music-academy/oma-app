@@ -11,7 +11,7 @@ import CardSelector from '../../components/card-selector.tsx';
 import React, { Fragment, useEffect, useState } from 'react';
 import { MEDIA_SCREEN_MODE } from '../../domain/constants.ts';
 import IterationPanel from '../../components/iteration-panel.tsx';
-import { useService } from '../../components/container-context.js';
+import { useService } from '../../components/container-context.ts';
 import CopyrightNotice from '../../components/copyright-notice.tsx';
 import { SOUND_MODE, TESTS_ORDER, TEST_MODE } from './constants.ts';
 import MediaPlayer from '../../components/media-player/media-player.tsx';

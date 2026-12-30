@@ -8,7 +8,7 @@ import AbcPlayer from '../../components/abc-player.tsx';
 import ClientConfig from '../../bootstrap/client-config.ts';
 import AbcNotation from '../../components/abc-notation.tsx';
 import { MEDIA_SCREEN_MODE } from '../../domain/constants.ts';
-import { useService } from '../../components/container-context.js';
+import { useService } from '../../components/container-context.ts';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import type { ComponentProps, KeyboardEvent, MouseEvent, ReactNode } from 'react';
 import MediaPlayer from '../../components/media-player/media-player.tsx';

@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import DeleteIcon from '../../../components/icons/general/delete-icon.tsx';
 import MoveUpIcon from '../../../components/icons/general/move-up-icon.tsx';
 import MoveDownIcon from '../../../components/icons/general/move-down-icon.tsx';
-import { confirmDeleteItem } from '../../../components/confirmation-dialogs.jsx';
+import { confirmDeleteItem } from '../../../components/confirmation-dialogs.tsx';
 import { actionButtonClassName, dangerActionButtonClassName } from '../../../components/utility-classes.ts';
 import type { DragAndDropItemState } from '../../../components/drag-and-drop-container.tsx';
 import type { Instrument } from '../orchestration-assistant-types.ts';

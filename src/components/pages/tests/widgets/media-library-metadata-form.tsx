@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import type { AnyFormApi } from '@tanstack/react-form';
 import { submitForm } from '../../../form.tsx';
 import { Button } from '../../../ui/button.tsx';
-import JsMediaLibraryMetadataForm from '../../../resource-selector/media-library/media-library-metadata-form.jsx';
+import JsMediaLibraryMetadataForm from '../../../resource-selector/media-library/media-library-metadata-form.tsx';
 import { Sample, SampleSection } from '../sample.tsx';
 import { Output, Toolbar, untyped } from './widget-helpers.tsx';
 

@@ -5,7 +5,7 @@ import { de } from 'react-day-picker/locale/de';
 import { enUS } from 'react-day-picker/locale/en-US';
 import React, { useRef, useState } from 'react';
 import { Calendar } from './ui/calendar.tsx';
-import { useDateFormat, useLocale } from './locale-context.jsx';
+import { useDateFormat, useLocale } from './locale-context.tsx';
 import { Popover, PopoverAnchor, PopoverContent } from './ui/popover.tsx';
 import { IconArrowRight, IconCalendar, IconCircleXFilled } from './icons/icons.tsx';
 

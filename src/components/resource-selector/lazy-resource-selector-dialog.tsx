@@ -14,5 +14,5 @@ type ResourceSelectorDialogProps = {
 // is JavaScript: its inferred props take `noop`'s type for the callbacks.
 export default createLazyDialog<ResourceSelectorDialogProps>(
   async () =>
-    (await import('./resource-selector-dialog.jsx')).default as unknown as ComponentType<ResourceSelectorDialogProps>
+    (await import('./resource-selector-dialog.tsx')).default as unknown as ComponentType<ResourceSelectorDialogProps>
 );
