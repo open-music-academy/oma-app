@@ -1,6 +1,6 @@
 import { cn } from 'cn';
 import { isTouchDevice } from '../../ui/browser-helper.ts';
-import { usePercentageFormat } from '../locale-context.jsx';
+import { usePercentageFormat } from '../locale-context.tsx';
 import React, { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { ensureValidMediaPosition, formatMediaPosition } from '../../utils/media-utils.ts';
 import { noop } from '../../utils/noop.ts';

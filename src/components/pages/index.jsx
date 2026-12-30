@@ -1,10 +1,10 @@
 import React from 'react';
 import { Tag } from '../tag.tsx';
 import PropTypes from 'prop-types';
-import SearchBar from '../search-bar.jsx';
+import SearchBar from '../search-bar.tsx';
 import routes from '../../utils/routes.ts';
 import { useTranslation } from 'react-i18next';
-import HomepageTemplate from '../homepage-template.jsx';
+import HomepageTemplate from '../homepage-template.tsx';
 
 function Index({ initialState }) {
   const { t } = useTranslation('index');

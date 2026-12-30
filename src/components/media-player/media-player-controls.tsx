@@ -3,10 +3,10 @@ import { Button } from '../ui/button.tsx';
 import { useIsIOS } from '../../ui/hooks.ts';
 import { useTranslation } from 'react-i18next';
 import React, { Fragment, useId } from 'react';
-import { useNumberFormat } from '../locale-context.jsx';
+import { useNumberFormat } from '../locale-context.tsx';
 import MediaVolumeSlider from './media-volume-slider.tsx';
-import PlayIcon from '../icons/media-player/play-icon.jsx';
-import PauseIcon from '../icons/media-player/pause-icon.jsx';
+import PlayIcon from '../icons/media-player/play-icon.tsx';
+import PauseIcon from '../icons/media-player/pause-icon.tsx';
 import { formatMillisecondsAsDuration } from '../../utils/media-utils.ts';
 import { DEFAULT_MEDIA_PLAYBACK_RATE, MEDIA_PLAYBACK_RATES } from '../../domain/constants.ts';
 import {

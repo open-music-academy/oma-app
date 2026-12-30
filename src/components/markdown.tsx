@@ -1,7 +1,7 @@
 import { cn } from 'cn';
 import React from 'react';
 import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react';
-import { useService } from './container-context.js';
+import { useService } from './container-context.ts';
 import ClientConfig from '../bootstrap/client-config.ts';
 import GithubFlavoredMarkdown from '../common/github-flavored-markdown.ts';
 

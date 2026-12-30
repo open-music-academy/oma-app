@@ -6,15 +6,18 @@ import { Tooltip } from '../../tooltip.tsx';
 import EmptyState from '../../empty-state.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconSearch } from '../../icons/icons.tsx';
-import jsUseInfiniteScroll from 'react-infinite-scroll-hook';
-import PreviewIcon from '../../icons/general/preview-icon.jsx';
-import WikimediaIcon from '../../icons/wikimedia/wikimedia-icon.jsx';
+import useInfiniteScrollModule from 'react-infinite-scroll-hook';
+import PreviewIcon from '../../icons/general/preview-icon.tsx';
+import WikimediaIcon from '../../icons/wikimedia/wikimedia-icon.tsx';
 import type { WikimediaFile } from '../shared/types.ts';
 import ActionButton, { ActionButtonGroup, ACTION_BUTTON_INTENT } from '../../action-button.tsx';
 
 // The package is CommonJS with `exports.default`, which the bundler and Node take as the default export; TypeScript
 // types the default import as the module object
-const useInfiniteScroll = jsUseInfiniteScroll as unknown as (typeof jsUseInfiniteScroll)['default'];
+
+// The package is CommonJS with `exports.default`, which the bundler and Node take as the default export; TypeScript
+// types the default import as the module object
+const useInfiniteScroll = useInfiniteScrollModule as unknown as (typeof useInfiniteScrollModule)['default'];
 
 type FileHandler = (file: WikimediaFile) => void;
 

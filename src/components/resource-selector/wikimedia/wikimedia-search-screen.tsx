@@ -2,13 +2,13 @@ import { Button } from '../../ui/button.tsx';
 import classNames from 'classnames';
 import React, { useState } from 'react';
 import type { ComponentType } from 'react';
-import type { WikimediaFile } from '../shared/types.ts';
+import type { MediaSearchParams, WikimediaFile } from '../shared/types.ts';
 import EmptyState from '../../empty-state.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconSearch } from '../../icons/icons.tsx';
 import WikimediaFilesViewer from './wikimedia-files-viewer.tsx';
-import JsResourceSearchBar from '../shared/resource-search-bar.jsx';
-import JsSelectedResourceDisplay from '../shared/selected-resource-display.jsx';
+import ResourceSearchBar from '../shared/resource-search-bar.tsx';
+import SelectedResourceDisplay from '../shared/selected-resource-display.tsx';
 import {
   resourceSelectorFooterButtonsClassName,
   resourceSelectorFooterRightAlignedClassName,
@@ -21,20 +21,7 @@ const SCREEN = {
   initialUrlPreview: 'initial-url-preview'
 };
 
-type SearchParams = { searchTerm: string; searchResourceType: string };
-
 type FileHandler = (file: WikimediaFile) => void;
-
-// JavaScript modules whose inferred prop types are too narrow
-const ResourceSearchBar = JsResourceSearchBar as unknown as ComponentType<{
-  isLoading: boolean;
-  initialSearchParams: SearchParams;
-  onSearch: (searchParams: SearchParams) => void;
-}>;
-const SelectedResourceDisplay = JsSelectedResourceDisplay as unknown as ComponentType<{
-  urlOrFile: string;
-  footer: string;
-}>;
 
 type WikimediaSearchScreenProps = {
   files: WikimediaFile[];
@@ -42,14 +29,14 @@ type WikimediaSearchScreenProps = {
   isLoading: boolean;
   initialUrl?: string | null;
   canLoadMore: boolean;
-  searchParams: SearchParams;
+  searchParams: MediaSearchParams;
   highlightedFile?: WikimediaFile | null;
   onLoadMore: () => void;
   onFileClick: FileHandler;
   onCancelClick: () => void;
   onFileDoubleClick: FileHandler;
   onPreviewFileClick: FileHandler;
-  onSearchParamsChange: (searchParams: SearchParams) => void;
+  onSearchParamsChange: (searchParams: MediaSearchParams) => void;
   onSelectInitialUrlClick: () => void;
   onOpenWikimediaPageClick: FileHandler;
   onSelectHighlightedFileClick: () => void;
@@ -89,7 +76,7 @@ function WikimediaSearchScreen({
     canSelectUrl = false;
   }
 
-  const handleSearch = (newSearchParams: SearchParams) => {
+  const handleSearch = (newSearchParams: MediaSearchParams) => {
     setHasSearchedAtLeastOnce(true);
     onSearchParamsChange(newSearchParams);
   };

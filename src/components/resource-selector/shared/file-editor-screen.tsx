@@ -4,7 +4,7 @@ import ImageEditor from '../../image-editor.tsx';
 import React, { useRef, useState } from 'react';
 import type { ImageEditorApi } from '../../image-editor.tsx';
 import { IconArrowLeft } from '../../icons/icons.tsx';
-import { confirmExitFileEditor } from '../../confirmation-dialogs.jsx';
+import { confirmExitFileEditor } from '../../confirmation-dialogs.tsx';
 import {
   resourceSelectorContentClassName,
   resourceSelectorFooterButtonsClassName,

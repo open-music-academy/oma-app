@@ -5,8 +5,8 @@ import { Card } from './card.tsx';
 import { Tooltip } from './tooltip.tsx';
 import routes from '../utils/routes.ts';
 import { useTranslation } from 'react-i18next';
-import JsFavoriteToggle from './favorite-toggle.jsx';
-import { useDateFormat } from './locale-context.jsx';
+import FavoriteToggle from './favorite-toggle.tsx';
+import { useDateFormat } from './locale-context.tsx';
 import { FAVORITE_TYPE } from '../domain/constants.ts';
 import { IconInfoCircle, IconUser } from './icons/icons.tsx';
 import { noop } from '../utils/noop.ts';
@@ -35,12 +35,6 @@ type FavoriteDocument = {
   data?: CardDocument | null;
 };
 
-// JavaScript modules whose inferred types are too narrow (their optional arguments and callbacks)
-const FavoriteToggle = JsFavoriteToggle as unknown as ComponentType<{
-  id: string | undefined;
-  type: string;
-  onToggle: (isFavorite: boolean) => void;
-}>;
 const getDocUrl = routes.getDocUrl as unknown as (args: { id: string | undefined }) => string;
 
 const WIDTH_CLASSES = {
@@ -108,7 +102,7 @@ function DocumentCard({ doc = null, favoriteDocument = null, perRow = 2, onToggl
   actions.push(
     <div key="favorite">
       <FavoriteToggle
-        id={documentId}
+        id={documentId!}
         type={FAVORITE_TYPE.document}
         onToggle={(isFavorite: boolean) => onToggleFavorite(documentId, isFavorite)}
       />

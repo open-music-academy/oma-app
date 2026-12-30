@@ -26,7 +26,7 @@ A request passes from the controller to services to stores. Services and `src/ut
 - Instances that need asynchronous or special setup (`ServerConfig`, `Database`, `Cdn`, `ResourceManager`, `PluginRegistry` and others) are created in `src/bootstrap/server-bootstrapper.ts` or `client-bootstrapper.ts` and registered with `container.registerInstance()`.
 - Circular dependencies throw an error that names the circle.
 - On shutdown, objects with a `[getDisposalInfo]()` method are disposed in groups: server, domain (the job scheduler), storage.
-- React components get instances with `useService(SomeClass)` from `src/components/container-context.js`.
+- React components get instances with `useService(SomeClass)` from `src/components/container-context.ts`.
 
 ## Start of the server
 
@@ -128,7 +128,7 @@ Services record **events** (new document revision, comment, room message, docume
 ## Translations
 
 - YAML files next to the components, with the namespace as the top key: `src/**/*.yml`; shared texts in `src/resources/common.yml`. Every key has `en` and `de`. Texts use the ICU format: `{name}` with single braces.
-- The build merges them into `dist/resources.json` for the server and one file for each language for the browser. The browser loads only the current language: switch with `useChangeUiLanguage()` (`src/components/locale-context.jsx`), never with `i18n.changeLanguage`.
+- The build merges them into `dist/resources.json` for the server and one file for each language for the browser. The browser loads only the current language: switch with `useChangeUiLanguage()` (`src/components/locale-context.tsx`), never with `i18n.changeLanguage`.
 
 ## Configuration
 

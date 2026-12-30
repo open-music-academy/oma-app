@@ -3,7 +3,7 @@ import { toast } from 'sonner';
 import UrlInput from '../../../url-input.tsx';
 import { Button } from '../../../ui/button.tsx';
 import ClientConfig from '../../../../bootstrap/client-config.ts';
-import { useService } from '../../../container-context.js';
+import { useService } from '../../../container-context.ts';
 import { Sample, SampleSection } from '../sample.tsx';
 
 // URLs of each source type; the CDN ones point to the local CDN and need not exist
@@ -27,7 +27,7 @@ export default function UrlInputWidget() {
   };
 
   return (
-    <Sample title="UrlInput" source="src/components/url-input.jsx">
+    <Sample title="UrlInput" source="src/components/url-input.tsx">
       <SampleSection title="Sample URLs">
         <div className="grid grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-2 justify-self-start">
           {getSampleUrls(cdnRootUrl).map(({ title, url }) => (

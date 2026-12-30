@@ -1,18 +1,18 @@
-import Spinner from '../spinner.jsx';
+import Spinner from '../spinner.tsx';
 import Markdown from '../markdown.tsx';
 import EmptyState from '../empty-state.tsx';
 import { Pagination } from '../pagination.tsx';
 import { Checkbox } from '../checkbox.tsx';
 import FilterInput from '../filter-input.tsx';
-import { useUser } from '../user-context.jsx';
+import { useUser } from '../user-context.tsx';
 import DocumentCard from '../document-card.tsx';
 import type { CardDocument } from '../document-card.tsx';
 import type { CheckboxChangeEvent } from '../checkbox.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import type { ChangeEvent } from 'react';
-import FileIcon from '../icons/general/file-icon.jsx';
-import FilterIcon from '../icons/general/filter-icon.jsx';
+import FileIcon from '../icons/general/file-icon.tsx';
+import FilterIcon from '../icons/general/filter-icon.tsx';
 
 const PAGE_SIZE = 8;
 const DEFAULT_PAGE_NUMBER = 1;

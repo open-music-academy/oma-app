@@ -2,7 +2,7 @@ import React from 'react';
 import Markdown from '../../components/markdown.tsx';
 import ClientConfig from '../../bootstrap/client-config.ts';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
-import { useService } from '../../components/container-context.js';
+import { useService } from '../../components/container-context.ts';
 import MusicXmlDocument from '../../components/music-xml-document.tsx';
 import { contentWidthClassName } from '../../components/utility-classes.ts';
 import type { SectionDisplayProps } from '../plugin-types.ts';

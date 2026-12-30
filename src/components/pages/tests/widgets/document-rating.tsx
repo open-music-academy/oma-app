@@ -4,7 +4,7 @@ import { Playground, Sample, boolean, number } from '../sample.tsx';
 
 export default function DocumentRatingWidget() {
   return (
-    <Sample title="DocumentRating" source="src/components/document-rating.jsx">
+    <Sample title="DocumentRating" source="src/components/document-rating.tsx">
       <Playground
         controls={{
           value: number(3.7, { min: 0, max: 5, step: 0.1 }),

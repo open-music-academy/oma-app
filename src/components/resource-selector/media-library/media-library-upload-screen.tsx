@@ -7,20 +7,20 @@ import type { TFunction } from 'i18next';
 import type { DropzoneRef } from 'react-dropzone';
 import type { ComponentType, RefObject } from 'react';
 import type { MediaLibraryItem } from '../shared/types.ts';
-import { useLocale } from '../../locale-context.jsx';
+import { useLocale } from '../../locale-context.tsx';
 import { usePermission } from '../../../ui/hooks.ts';
 import { IconArrowLeft, IconLoader2 } from '../../icons/icons.tsx';
 import permissions from '../../../domain/permissions.ts';
 import React, { useEffect, useRef, useState } from 'react';
-import { FILE_UPLOAD_STATUS } from '../shared/constants.js';
+import { FILE_UPLOAD_STATUS } from '../shared/constants.ts';
 import { handleApiError } from '../../../ui/error-helper.ts';
 import { replaceItemAt } from '../../../utils/array-utils.ts';
 import FileEditorScreen from '../shared/file-editor-screen.tsx';
 import FilesUploadViewer from '../shared/files-upload-viewer.tsx';
 import type { UploadItem } from '../shared/files-upload-viewer.tsx';
 import { useSessionAwareApiClient } from '../../../ui/api-helper.ts';
-import JsMediaLibraryMetadataForm from './media-library-metadata-form.jsx';
-import JsMediaLibraryFilesDropzone from './media-library-files-dropzone.jsx';
+import MediaLibraryMetadataForm from './media-library-metadata-form.tsx';
+import MediaLibraryFilesDropzone from './media-library-files-dropzone.tsx';
 import MediaLibraryApiClient from '../../../api-clients/media-library-api-client.ts';
 import { isEditableImageFile, processFileBeforeUpload } from '../../../utils/storage-utils.ts';
 import { STORAGE_FILE_UPLOAD_COUNT_LIMIT, STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../../domain/constants.ts';
@@ -55,26 +55,6 @@ type MetadataValues = {
   tags: string[];
   optimizeImages: boolean;
 };
-
-type ItemIndexHandler = (index: number) => void;
-
-// JavaScript modules whose inferred prop types are too narrow
-const MediaLibraryMetadataForm = JsMediaLibraryMetadataForm as unknown as ComponentType<{
-  formRef: RefObject<FormApi | null>;
-  disableOptimizeImages: boolean;
-  onFinish: (values: MetadataValues) => void;
-}>;
-const MediaLibraryFilesDropzone = JsMediaLibraryFilesDropzone as unknown as ComponentType<{
-  dropzoneRef: RefObject<DropzoneRef | null>;
-  uploadItems: UploadItem[];
-  readOnly: boolean;
-  previewedItemIndex: number;
-  uploadLimit: { sizeInBytes: number; fileCount: number } | null;
-  onFilesDrop: (files: File[]) => void;
-  onEditImageClick: ItemIndexHandler;
-  onPreviewItemClick: ItemIndexHandler;
-  onClear: () => void;
-}>;
 
 const mapToUploadItem = (t: TFunction, uiLocale: string, file: File, allowUnlimitedUpload: boolean): UploadItem => {
   const fileIsTooBig = !allowUnlimitedUpload && file.size > STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES;

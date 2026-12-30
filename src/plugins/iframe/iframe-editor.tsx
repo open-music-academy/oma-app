@@ -5,7 +5,7 @@ import { Checkbox } from '../../components/checkbox.tsx';
 import { useTranslation } from 'react-i18next';
 import StepSlider from '../../components/step-slider.tsx';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
-import { useNumberWithUnitFormat } from '../../components/locale-context.jsx';
+import { useNumberWithUnitFormat } from '../../components/locale-context.tsx';
 import { Form, FormItem } from '../../components/form.tsx';
 import type { SectionEditorProps } from '../plugin-types.ts';
 import type { IframeContent } from './iframe-info.tsx';

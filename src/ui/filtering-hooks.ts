@@ -15,10 +15,11 @@ type Filter = {
   filterItems<T>(itemsIterator: ArrayOrIterator<T>, filteringValues: FilteringValues): ArrayOrIterator<T>;
 };
 
-type TextFilterOptions = {
-  defaultValue?: string;
-  prepareFilterValue?: (filterValue: string) => string;
-  skipFilterIf?: (filterValue: string) => boolean;
+// `V` is what the filter function gets: the entered text, or what `prepareFilterValue` makes of it
+type TextFilterOptions<V> = {
+  defaultValue?: string | null;
+  prepareFilterValue?: (filterValue: string) => V;
+  skipFilterIf?: (filterValue: V) => boolean;
 };
 
 type FilterNamePair = [filterName1: string, filterName2: string];
@@ -29,16 +30,16 @@ type FilteringConfiguration = ReturnType<typeof createFilteringConfiguration>;
 // biome-ignore lint/suspicious/noExplicitAny: see above
 type FilterFunction<V> = (item: any, filterValue: V) => unknown;
 
-export const createTextFilter = (
+export const createTextFilter = <V = string>(
   name: string,
-  filterFunc: FilterFunction<string> | null = null,
+  filterFunc: FilterFunction<V> | null = null,
   {
     defaultValue = '',
-    prepareFilterValue = filterValue => filterValue,
+    prepareFilterValue = filterValue => filterValue as V,
     skipFilterIf = filterValue => !filterValue
-  }: TextFilterOptions = {
+  }: TextFilterOptions<V> = {
     defaultValue: '',
-    prepareFilterValue: filterValue => filterValue,
+    prepareFilterValue: filterValue => filterValue as V,
     skipFilterIf: filterValue => !filterValue
   }
 ): Filter => ({

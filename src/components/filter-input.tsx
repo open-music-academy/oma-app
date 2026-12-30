@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Input } from './input.tsx';
 import type { InputProps } from './input.tsx';
-import FilterIcon from './icons/general/filter-icon.jsx';
+import FilterIcon from './icons/general/filter-icon.tsx';
 
 type FilterInputProps = Omit<InputProps, 'placeholder' | 'allowClear' | 'prefix'> & {
   placeholder?: string | null;

@@ -3,7 +3,7 @@ import { cssUrl } from '../../utils/css-utils.ts';
 import Markdown from '../../components/markdown.tsx';
 import { preloadImage } from '../../utils/image-utils.ts';
 import ClientConfig from '../../bootstrap/client-config.ts';
-import { useService } from '../../components/container-context.js';
+import { useService } from '../../components/container-context.ts';
 import CopyrightNotice from '../../components/copyright-notice.tsx';
 import MediaPlayer from '../../components/media-player/media-player.tsx';
 import React, { Fragment, useEffect, useMemo, useRef, useState } from 'react';

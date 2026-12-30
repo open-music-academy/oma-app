@@ -6,7 +6,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import ClientConfig from '../../bootstrap/client-config.ts';
 import { MEDIA_SCREEN_MODE } from '../../domain/constants.ts';
-import { useService } from '../../components/container-context.js';
+import { useService } from '../../components/container-context.ts';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 import MediaPlayer from '../../components/media-player/media-player.tsx';

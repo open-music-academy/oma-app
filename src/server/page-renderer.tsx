@@ -7,7 +7,7 @@ import { EOL } from 'node:os';
 import { readFileSync } from 'node:fs';
 import { appPaths } from '../utils/app-paths.ts';
 import htmlescape from 'htmlescape';
-import Root from '../components/root.jsx';
+import Root from '../components/root.tsx';
 import { Container } from '../common/di.ts';
 import ReactDOMServer from 'react-dom/server';
 import cloneDeep from '../utils/clone-deep.ts';
@@ -18,7 +18,7 @@ import { getFilesToPreload, type PageState } from './page-files.ts';
 import { SUPPORTED_UI_LANGUAGES, type UiLanguage } from '../resources/ui-language.ts';
 import ClientConfig from '../bootstrap/client-config.ts';
 import LicenseManager from '../resources/license-manager.ts';
-import HtmlDocument from '../components/html-document.jsx';
+import HtmlDocument from '../components/html-document.tsx';
 import ClientDataMappingService from '../services/client-data-mapping-service.ts';
 
 // The build writes the client entry and the styles with hashed file names into dist/client/: one script and one

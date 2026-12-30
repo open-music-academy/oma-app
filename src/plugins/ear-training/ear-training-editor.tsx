@@ -11,7 +11,7 @@ import UrlInput from '../../components/url-input.tsx';
 import ItemPanel from '../../components/item-panel.tsx';
 import React, { Fragment, useId, useRef } from 'react';
 import MarkdownInput from '../../components/markdown-input.tsx';
-import { useService } from '../../components/container-context.js';
+import { useService } from '../../components/container-context.ts';
 import { SOUND_MODE, TESTS_ORDER, TEST_MODE } from './constants.ts';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.tsx';

@@ -3,10 +3,10 @@ import { Checkbox } from '../../checkbox.tsx';
 import { Button } from '../../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import UsedStorage from '../../used-storage.jsx';
-import { useLocale } from '../../locale-context.jsx';
+import UsedStorage from '../../used-storage.tsx';
+import { useLocale } from '../../locale-context.tsx';
 import { IconArrowLeft, IconLoader2 } from '../../icons/icons.tsx';
-import { FILE_UPLOAD_STATUS } from '../shared/constants.js';
+import { FILE_UPLOAD_STATUS } from '../shared/constants.ts';
 import { replaceItemAt } from '../../../utils/array-utils.ts';
 import React, { useCallback, useEffect, useState } from 'react';
 import FilesUploadViewer from '../shared/files-upload-viewer.tsx';
@@ -15,7 +15,7 @@ import type { CommonMediaFile } from '../shared/types.ts';
 import RoomApiClient from '../../../api-clients/room-api-client.ts';
 import { useSessionAwareApiClient } from '../../../ui/api-helper.ts';
 import { STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../../domain/constants.ts';
-import { useRoomMediaContext, useSetRoomMediaContext } from '../../room-media-context.jsx';
+import { useRoomMediaContext, useSetRoomMediaContext } from '../../room-media-context.tsx';
 import { isEditableImageFile, processFileBeforeUpload } from '../../../utils/storage-utils.ts';
 import { noop } from '../../../utils/noop.ts';
 import {
@@ -35,7 +35,7 @@ const STAGE = {
 
 type Stage = (typeof STAGE)[keyof typeof STAGE];
 
-type QueuedFile = { file: File; isPristine: boolean };
+export type QueuedFile = { file: File; isPristine: boolean };
 
 type RoomMediaUploadItem = UploadItem & { createdRoomMediaItem?: CommonMediaFile | null };
 
@@ -101,7 +101,7 @@ function RoomMediaUploadScreen({
 }: RoomMediaUploadScreenProps) {
   const { uiLocale } = useLocale();
   const roomMediaContext = useRoomMediaContext();
-  const setRoomMediaContext = useSetRoomMediaContext();
+  const setRoomMediaContext = useSetRoomMediaContext()!;
   const { t } = useTranslation('roomMediaUploadScreen');
   const roomApiClient = useSessionAwareApiClient(RoomApiClient);
 
@@ -162,7 +162,7 @@ function RoomMediaUploadScreen({
           try {
             ensureCanUpload(file);
             const { storagePlan, usedBytes, roomStorage, createdRoomMediaItemId } = await roomApiClient.postRoomMedia({
-              roomId,
+              roomId: roomId!,
               file
             });
 
@@ -173,8 +173,8 @@ function RoomMediaUploadScreen({
                 roomStorage.roomMediaItems.find((item: CommonMediaFile) => item._id === createdRoomMediaItemId) || null
             };
 
-            setRoomMediaContext((oldContext: object) => ({
-              ...oldContext,
+            setRoomMediaContext(oldContext => ({
+              ...oldContext!,
               singleRoomMediaOverview: {
                 storagePlan,
                 usedBytes,

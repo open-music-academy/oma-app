@@ -1,13 +1,13 @@
 import prettyBytes from 'pretty-bytes';
 import React, { useState } from 'react';
 import type { ComponentType } from 'react';
-import ResourceUrl from './resource-url.jsx';
+import ResourceUrl from './resource-url.tsx';
 import { useTranslation } from 'react-i18next';
 import urlUtils from '../../../utils/url-utils.ts';
-import JsResourcePreview from './resource-preview.jsx';
+import ResourcePreview from './resource-preview.tsx';
 import mimeTypeHelper from '../../../ui/mime-type-helper.ts';
 import { RESOURCE_TYPE } from '../../../domain/constants.ts';
-import { usePercentageFormat } from '../../locale-context.jsx';
+import { usePercentageFormat } from '../../locale-context.tsx';
 import { formatMediaPosition } from '../../../utils/media-utils.ts';
 import { resourceSelectorContentRowsClassName, resourceSelectorFileNameClassName } from '../../utility-classes.ts';
 
@@ -20,12 +20,6 @@ type ResourceData = {
   height?: number;
   durationInMilliseconds?: number;
 };
-
-// A JavaScript module whose inferred prop types are too narrow
-const ResourcePreview = JsResourcePreview as unknown as ComponentType<{
-  urlOrFile: string | UploadFile;
-  onResourceLoad: (resourceData: ResourceData) => void;
-}>;
 
 type ResourcePreviewWithMetadataProps = {
   urlOrFile: string | UploadFile;

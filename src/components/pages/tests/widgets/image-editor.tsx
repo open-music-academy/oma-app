@@ -22,7 +22,7 @@ export default function ImageEditorWidget() {
   };
 
   return (
-    <Sample title="ImageEditor" source="src/components/image-editor.jsx">
+    <Sample title="ImageEditor" source="src/components/image-editor.tsx">
       <Toolbar>
         <FileButton
           accept="image/*"

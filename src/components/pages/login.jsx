@@ -1,10 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import SiteLogo from '../site-logo.jsx';
-import LoginForm from '../login-form.jsx';
+import SiteLogo from '../site-logo.tsx';
+import LoginForm from '../login-form.tsx';
 import routes from '../../utils/routes.ts';
-import PageTemplate from '../page-template.jsx';
-import { useRequest } from '../request-context.js';
+import PageTemplate from '../page-template.tsx';
+import { useRequest } from '../request-context.ts';
 import { samlIdentityProviderClientShape } from '../../ui/default-prop-types.js';
 
 function Login({ initialState }) {

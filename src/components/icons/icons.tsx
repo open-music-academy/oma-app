@@ -4,7 +4,7 @@ import type { Icon as TablerIconComponent } from '@tabler/icons-react';
 import type { CSSProperties } from 'react';
 import { getIconSvgProps, Icon } from './icon.tsx';
 import type { IconSvgProps } from './icon.tsx';
-import LineIconComponent from './svgs/line-icon-component.jsx';
+import LineIconComponent from './svgs/line-icon-component.tsx';
 
 /*
  * The icons the application uses (Phase 5, D-053): Tabler's, under Tabler's names (Phase 5c, D-078), and a few of its

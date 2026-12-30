@@ -1,15 +1,15 @@
 import React from 'react';
 import { ICON } from './constants.ts';
-import HintIcon from '../../components/icons/music-accentuation/hint-icon.jsx';
-import MelodyIcon from '../../components/icons/music-accentuation/melody-icon.jsx';
-import RhythmIcon from '../../components/icons/music-accentuation/rhythm-icon.jsx';
-import HarmonyIcon from '../../components/icons/music-accentuation/harmony-icon.jsx';
-import PlayingIcon from '../../components/icons/music-accentuation/playing-icon.jsx';
-import ReadingIcon from '../../components/icons/music-accentuation/reading-icon.jsx';
-import MovementIcon from '../../components/icons/music-accentuation/movement-icon.jsx';
-import ResearchIcon from '../../components/icons/music-accentuation/research-icon.jsx';
-import AssignmentIcon from '../../components/icons/music-accentuation/assignment-icon.jsx';
-import StandardSolutionIcon from '../../components/icons/music-accentuation/standard-solution-icon.jsx';
+import HintIcon from '../../components/icons/music-accentuation/hint-icon.tsx';
+import MelodyIcon from '../../components/icons/music-accentuation/melody-icon.tsx';
+import RhythmIcon from '../../components/icons/music-accentuation/rhythm-icon.tsx';
+import HarmonyIcon from '../../components/icons/music-accentuation/harmony-icon.tsx';
+import PlayingIcon from '../../components/icons/music-accentuation/playing-icon.tsx';
+import ReadingIcon from '../../components/icons/music-accentuation/reading-icon.tsx';
+import MovementIcon from '../../components/icons/music-accentuation/movement-icon.tsx';
+import ResearchIcon from '../../components/icons/music-accentuation/research-icon.tsx';
+import AssignmentIcon from '../../components/icons/music-accentuation/assignment-icon.tsx';
+import StandardSolutionIcon from '../../components/icons/music-accentuation/standard-solution-icon.tsx';
 import type { MusicAccentuationContent } from './music-accentuation-info.tsx';
 
 type MusicAccentuationIconRendererProps = {

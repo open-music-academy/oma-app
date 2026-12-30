@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Modal } from '../../components/modal.tsx';
 import { Spin } from '../../components/spin.tsx';
 import { Button } from '../../components/ui/button.tsx';
-import { useLocale } from '../../components/locale-context.jsx';
+import { useLocale } from '../../components/locale-context.tsx';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import React, { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { Form, FormItem } from '../../components/form.tsx';

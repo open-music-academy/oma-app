@@ -1,8 +1,8 @@
-import Spinner from './spinner.jsx';
+import Spinner from './spinner.tsx';
 import { Modal } from './modal.tsx';
 import Markdown from './markdown.tsx';
 import Logger from '../common/logger.ts';
-import { useLocale } from './locale-context.jsx';
+import { useLocale } from './locale-context.tsx';
 import { useTranslation } from 'react-i18next';
 import { handleApiError } from '../ui/error-helper.ts';
 import React, { useEffect, useRef, useState } from 'react';

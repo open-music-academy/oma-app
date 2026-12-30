@@ -3,7 +3,7 @@ import Logger from '../common/logger.ts';
 import { useIsMounted } from '../ui/hooks.ts';
 import { useTranslation } from 'react-i18next';
 import MarkdownInput from './markdown-input.tsx';
-import { useService } from './container-context.js';
+import { useService } from './container-context.ts';
 import { SOURCE_TYPE } from '../domain/constants.ts';
 import { handleApiError } from '../ui/error-helper.ts';
 import ClientConfig from '../bootstrap/client-config.ts';

@@ -1,0 +1,52 @@
+import React from 'react';
+import { useService } from './container-context.ts';
+import { Trans, useTranslation } from 'react-i18next';
+import ClientConfig from '../bootstrap/client-config.ts';
+
+type BlockedLoginErrorProps = {
+  type: 'loginFailedTooOften' | 'userAccountLocked';
+};
+
+export default function BlockedLoginError({ type }: BlockedLoginErrorProps) {
+  const { t } = useTranslation('blockedLoginError');
+  const clientConfig = useService(ClientConfig);
+
+  let mainMessage;
+  let tryShowContactAdminMessage;
+  switch (type) {
+    case 'loginFailedTooOften':
+      mainMessage = t('loginFailedTooOften');
+      tryShowContactAdminMessage = false;
+      break;
+    case 'userAccountLocked':
+      mainMessage = t('userAccountLocked');
+      tryShowContactAdminMessage = true;
+      break;
+    default:
+      throw new Error(`Invalid type: '${type}'`);
+  }
+
+  let contactAdminMessage;
+  if (tryShowContactAdminMessage) {
+    if (clientConfig.adminEmailAddress) {
+      contactAdminMessage = (
+        <Trans
+          t={t}
+          i18nKey="contactAdminWithEmail"
+          components={[<a key="email-link" href={`mailto:${encodeURIComponent(clientConfig.adminEmailAddress)}`} />]}
+        />
+      );
+    } else {
+      contactAdminMessage = t('contactAdminWithoutEmail');
+    }
+  } else {
+    contactAdminMessage = null;
+  }
+
+  return (
+    <div className="BlockedLoginError flex flex-col items-center justify-center text-center text-destructive">
+      {!!mainMessage && <div className="BlockedLoginError-mainMessage">{mainMessage}</div>}
+      {!!contactAdminMessage && <div className="mt-5">{contactAdminMessage}</div>}
+    </div>
+  );
+}

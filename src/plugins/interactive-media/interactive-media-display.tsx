@@ -8,7 +8,7 @@ import CardSelector from '../../components/card-selector.tsx';
 import { MEDIA_SCREEN_MODE } from '../../domain/constants.ts';
 import IterationPanel from '../../components/iteration-panel.tsx';
 import React, { Fragment, useMemo, useRef, useState } from 'react';
-import { useService } from '../../components/container-context.js';
+import { useService } from '../../components/container-context.ts';
 import CopyrightNotice from '../../components/copyright-notice.tsx';
 import MediaPlayer from '../../components/media-player/media-player.tsx';
 import { ensureIsIncluded, replaceItemAt } from '../../utils/array-utils.ts';

@@ -1,3 +1,4 @@
+import type { Container } from '../common/di.ts';
 // @vitest-environment jsdom
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -5,15 +6,15 @@ import type { Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { DateRangeField } from './date-range-field.tsx';
 import type { DateRange } from './date-range-field.tsx';
-import { LocaleProvider } from './locale-context.jsx';
-import { ContainerProvider } from './container-context.js';
+import { LocaleProvider } from './locale-context.tsx';
+import { ContainerProvider } from './container-context.ts';
 import ResourceManager from '../resources/resource-manager.ts';
 
 // The JavaScript provider's inferred props allow no children
 const TestLocaleProvider = LocaleProvider as React.ComponentType<{ value: string; children: React.ReactNode }>;
 
 const resourceManager = new ResourceManager();
-const container = { get: () => resourceManager };
+const container = { get: () => resourceManager } as unknown as Container;
 
 const PLACEHOLDER: [string, string] = ['From date', 'Until date'];
 

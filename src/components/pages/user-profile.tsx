@@ -1,13 +1,13 @@
-import Spinner from '../spinner.jsx';
+import Spinner from '../spinner.tsx';
 import Markdown from '../markdown.tsx';
 import routes from '../../utils/routes.ts';
-import { useUser } from '../user-context.jsx';
+import { useUser } from '../user-context.tsx';
 import { useTranslation } from 'react-i18next';
 import DocumentCard from '../document-card.tsx';
-import JsPageTemplate from '../page-template.jsx';
-import JsFavoriteToggle from '../favorite-toggle.jsx';
-import { useService } from '../container-context.js';
-import { useDateFormat } from '../locale-context.jsx';
+import PageTemplate from '../page-template.tsx';
+import FavoriteToggle from '../favorite-toggle.tsx';
+import { useService } from '../container-context.ts';
+import { useDateFormat } from '../locale-context.tsx';
 import UserApiClient from '../../api-clients/user-api-client.ts';
 import { emailAddress } from '../form-schemas.ts';
 import { submitForm, useAppForm } from '../form.tsx';
@@ -26,14 +26,6 @@ import { AVATAR_SIZE_BIG, CONTACT_REQUEST_EXPIRATION_IN_DAYS, FAVORITE_TYPE } fr
 import { modalBodyClassName, modalClassName, pageTitleClassName } from '../utility-classes.ts';
 
 const DOCUMENTS_BATCH_SIZE = 8;
-
-// JavaScript modules whose inferred prop types are too narrow (their optional props)
-const PageTemplate = JsPageTemplate as unknown as ComponentType<{ contentHeader?: ReactNode; children: ReactNode }>;
-const FavoriteToggle = JsFavoriteToggle as unknown as ComponentType<{
-  type: string;
-  id: string;
-  showAsButton?: boolean;
-}>;
 
 type ProfileUser = {
   _id: string;
@@ -104,7 +96,10 @@ export default function UserProfile({ initialState }: UserProfileProps) {
   const handleContactRequestFormFinish = async ({ contactEmailAddress }: { contactEmailAddress?: string }) => {
     setIsSendingUserContactRequest(true);
 
-    const response = await userApiClient.postContactRequest({ toUserId: user._id, contactEmailAddress });
+    const response = await userApiClient.postContactRequest({
+      toUserId: user._id,
+      contactEmailAddress: contactEmailAddress!
+    });
     setContactRequestSentOn(response.contactRequestSentOn);
 
     setIsContactRequestModalOpen(false);

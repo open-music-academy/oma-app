@@ -5,10 +5,10 @@ import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { ORIENTATION } from '../../domain/constants.ts';
-import MuteIcon from '../icons/media-player/mute-icon.jsx';
-import WarningIcon from '../icons/general/warning-icon.jsx';
-import { usePercentageFormat } from '../locale-context.jsx';
-import VolumeIcon from '../icons/media-player/volume-icon.jsx';
+import MuteIcon from '../icons/media-player/mute-icon.tsx';
+import WarningIcon from '../icons/general/warning-icon.tsx';
+import { usePercentageFormat } from '../locale-context.tsx';
+import VolumeIcon from '../icons/media-player/volume-icon.tsx';
 
 // A 60 px volume slider (0 to 1), horizontal or vertical, with a button that mutes and restores the volume, the value
 // as a label instead of a tooltip, and a warning that iOS ignores the volume. The class MediaVolumeSlider is what the

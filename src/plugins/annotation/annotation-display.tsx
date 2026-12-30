@@ -1,11 +1,11 @@
 import React from 'react';
 import { BEHAVIOR, INTENT } from './constants.ts';
 import Markdown from '../../components/markdown.tsx';
-import AlertIcon from '../../components/icons/general/alert-icon.jsx';
-import WarningIcon from '../../components/icons/general/warning-icon.jsx';
-import InformationIcon from '../../components/icons/general/information-icon.jsx';
+import AlertIcon from '../../components/icons/general/alert-icon.tsx';
+import WarningIcon from '../../components/icons/general/warning-icon.tsx';
+import InformationIcon from '../../components/icons/general/information-icon.tsx';
 import Collapsible, { COLLAPSIBLE_COLOR } from '../../components/collapsible.tsx';
-import ConfirmationIcon from '../../components/icons/general/confirmation-icon.jsx';
+import ConfirmationIcon from '../../components/icons/general/confirmation-icon.tsx';
 import type { SectionDisplayProps } from '../plugin-types.ts';
 import type { AnnotationContent } from './annotation-info.tsx';
 

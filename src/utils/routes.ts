@@ -53,8 +53,8 @@ function getDocUrl({
 }: {
   id: string;
   slug?: string | null;
-  view?: string;
-  templateDocumentId?: string;
+  view?: string | null;
+  templateDocumentId?: string | null;
 }) {
   const idAndSlugPart = urlUtils.concatParts(encodeURIComponent(id), urlUtils.encodeURIParts(slug));
 

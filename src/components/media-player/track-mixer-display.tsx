@@ -3,7 +3,7 @@ import { Button } from '../ui/button.tsx';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import MediaVolumeSlider from './media-volume-slider.tsx';
-import SoloIcon from '../icons/media-player/solo-icon.jsx';
+import SoloIcon from '../icons/media-player/solo-icon.tsx';
 import { replaceItemAt } from '../../utils/array-utils.ts';
 import type { VolumePreset } from './media-player-types.ts';
 

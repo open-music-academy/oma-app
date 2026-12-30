@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Slider } from './slider.tsx';
 import type { SliderProps } from './slider.tsx';
 import { range } from '../utils/array-utils.ts';
-import { useNumberFormat } from './locale-context.jsx';
+import { useNumberFormat } from './locale-context.tsx';
 
 // A slider over the values from `min` to `max` in steps of `step`, with a mark every `marksStep` and a label every
 // `labelsStep`; the labels and the tooltip show the values formatted (by `formatter` or as numbers of the locale).

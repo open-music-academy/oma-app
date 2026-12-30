@@ -1,7 +1,7 @@
 import React from 'react';
 import type { ComponentProps } from 'react';
 import { Button } from './ui/button.tsx';
-import DeleteIcon from './icons/general/delete-icon.jsx';
+import DeleteIcon from './icons/general/delete-icon.tsx';
 
 // A small button with the delete icon in the error color.
 

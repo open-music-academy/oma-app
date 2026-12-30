@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { Checkbox } from '../../components/checkbox.tsx';
 import { Radio } from '../../components/radio.tsx';
 import { Alert } from '../../components/alert.tsx';
-import { useUser } from '../../components/user-context.jsx';
+import { useUser } from '../../components/user-context.tsx';
 import type { RadioChangeEvent } from '../../components/radio.tsx';
 import type { SectionDisplayProps } from '../plugin-types.ts';
 import type { VotingContent, VotingInput } from './charts-info.tsx';

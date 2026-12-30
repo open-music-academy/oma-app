@@ -1,6 +1,6 @@
 import React from 'react';
 import StepSlider from './step-slider.tsx';
-import { usePercentageFormat } from './locale-context.jsx';
+import { usePercentageFormat } from './locale-context.tsx';
 
 type ObjectWidthSliderProps = {
   // The width in percent

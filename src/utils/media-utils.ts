@@ -56,7 +56,7 @@ export const determineMediaDuration = memoizee(
   async (url: string | null | undefined) => {
     // Loaded on demand, because it brings the media players with it
     const { default: MediaDurationIdentifier } = await import(
-      '../components/media-player/media-duration-identifier.jsx'
+      '../components/media-player/media-duration-identifier.tsx'
     );
 
     const element = window.document.createElement('div');

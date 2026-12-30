@@ -1,9 +1,9 @@
 import { cn } from 'cn';
-import Html5Player from './html5-player.jsx';
-import YoutubePlayer from './youtube-player.jsx';
-import { useService } from '../container-context.js';
-import MediaInfoDialog from './media-info-dialog.jsx';
-import AudioIcon from '../icons/general/audio-icon.jsx';
+import Html5Player from './html5-player.tsx';
+import YoutubePlayer from './youtube-player.tsx';
+import { useService } from '../container-context.ts';
+import MediaInfoDialog from './media-info-dialog.tsx';
+import AudioIcon from '../icons/general/audio-icon.tsx';
 import HttpClient from '../../api-clients/http-client.ts';
 import ClientConfig from '../../bootstrap/client-config.ts';
 import { useIsFullscreenSupported } from '../../ui/hooks.ts';
@@ -22,40 +22,12 @@ import {
 } from '../../domain/constants.ts';
 import { noop } from '../../utils/noop.ts';
 import { contentWidthClassName } from '../utility-classes.ts';
-import type { MediaPlayerApi, MediaPlayerApiRef } from './media-player-types.ts';
+import type { InnerPlayerApi, MediaPlayerApi, MediaPlayerApiRef } from './media-player-types.ts';
 
 // Plays audio and video files and YouTube videos: the screen (or none), a progress bar and the controls, which the caller
 // can replace, with room for custom content.
 
 type MediaPart = { startPosition: number; text?: string };
-
-type InnerPlayerApi = Omit<MediaPlayerApi, 'seekToPart'>;
-
-type InnerPlayerProps = {
-  aspectRatio: string;
-  audioOnly: boolean;
-  clickToPlay: boolean;
-  fullscreenContainerId: string | null;
-  playbackRange: number[];
-  playbackRate: number;
-  playerRef: { current: InnerPlayerApi | null };
-  preload: boolean;
-  posterImageUrl: string | null;
-  sourceUrl: string;
-  volume: number;
-  onDuration: (milliseconds: number) => void;
-  onEnded: () => void;
-  onEnterFullscreen: () => void;
-  onExitFullscreen: () => void;
-  onPause: () => void;
-  onPlay: () => void;
-  onProgress: (milliseconds: number) => void;
-  onReady: () => void;
-};
-
-// The two wrappers around plyr are JavaScript
-const FilePlayer = Html5Player as unknown as ComponentType<InnerPlayerProps>;
-const VideoPlatformPlayer = YoutubePlayer as unknown as ComponentType<InnerPlayerProps>;
 
 export type MediaPlayerProps = {
   allowDownload?: boolean;
@@ -281,7 +253,7 @@ function MediaPlayer({
 
   const handleDownloadClick = () => {
     const withCredentials = isInternalSourceType({ url: sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl });
-    httpClient.download(sourceUrl, downloadFileName, withCredentials);
+    httpClient.download(sourceUrl, downloadFileName ?? undefined, withCredentials);
   };
 
   const handleEnterFullscreen = () => {
@@ -366,7 +338,7 @@ function MediaPlayer({
   };
 
   const sourceType = getSourceType({ url: sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl });
-  const Player = sourceType === SOURCE_TYPE.youtube ? VideoPlatformPlayer : FilePlayer;
+  const Player = sourceType === SOURCE_TYPE.youtube ? YoutubePlayer : Html5Player;
   const noScreen = screenMode === MEDIA_SCREEN_MODE.none;
   const canShowMediaInfo = sourceType === SOURCE_TYPE.mediaLibrary;
   const canEnterFullscreen = isFullscreenSupported && allowFullscreen && screenMode !== MEDIA_SCREEN_MODE.none;

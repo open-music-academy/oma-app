@@ -1,26 +1,20 @@
+import type { RoomMediaContext } from '../../ui/client-types.ts';
 // Development only (D-072): the application's components, each on its own tab, in its common states and in a
 // playground, and widgets to try out larger parts of the application. Served at /tests when NODE_ENV is "development"
 // (tests-controller.ts), for users with the permission to manage the setup; its own texts are not translated.
 import React, { useState } from 'react';
 import type { ReactNode } from 'react';
-import JsPageTemplate from '../page-template.jsx';
+import PageTemplate from '../page-template.tsx';
 import { Input } from '../input.tsx';
-import { useRequest } from '../request-context.js';
+import { useRequest } from '../request-context.ts';
 import { TooltipProvider } from '../ui/tooltip.tsx';
 import { pageTitleClassName } from '../utility-classes.ts';
-import { RoomMediaContextProvider as JsRoomMediaContextProvider } from '../room-media-context.jsx';
+import { RoomMediaContextProvider } from '../room-media-context.tsx';
 import { Tabs as TabsPrimitive } from 'radix-ui';
 import { TESTS_GROUPS } from './tests/entries.ts';
 
-// PageTemplate and RoomMediaContextProvider are JavaScript: TypeScript infers their props from the default values
-const PageTemplate = JsPageTemplate as unknown as React.ComponentType<{ children: ReactNode }>;
-const RoomMediaContextProvider = JsRoomMediaContextProvider as unknown as React.ComponentType<{
-  context: unknown;
-  children: ReactNode;
-}>;
-
 type TestsProps = {
-  initialState: { room: unknown; roomMediaContext: unknown };
+  initialState: { room: unknown; roomMediaContext: RoomMediaContext | null };
 };
 
 const ALL_ENTRIES = TESTS_GROUPS.flatMap(group => group.entries);

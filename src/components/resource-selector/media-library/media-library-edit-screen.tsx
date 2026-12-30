@@ -6,10 +6,10 @@ import { Button } from '../../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import urlUtils from '../../../utils/url-utils.ts';
 import { IconArrowLeft } from '../../icons/icons.tsx';
-import { useService } from '../../container-context.js';
+import { useService } from '../../container-context.ts';
 import ClientConfig from '../../../bootstrap/client-config.ts';
 import { getAccessibleUrl } from '../../../utils/source-utils.ts';
-import JsMediaLibraryMetadataForm from './media-library-metadata-form.jsx';
+import MediaLibraryMetadataForm, { type MediaLibraryMetadataFormValues } from './media-library-metadata-form.tsx';
 import ResourcePreviewWithMetadata from '../shared/resource-preview-with-metadata.tsx';
 import { noop } from '../../../utils/noop.ts';
 import {
@@ -24,19 +24,11 @@ import {
 
 type FormApi = Parameters<typeof submitForm>[0];
 
-// A JavaScript module whose inferred prop types are too narrow
-const MediaLibraryMetadataForm = JsMediaLibraryMetadataForm as unknown as ComponentType<{
-  formRef: RefObject<FormApi | null>;
-  file: MediaLibraryItem;
-  useOptimizeImages: boolean;
-  onFinish: (values: unknown) => void;
-}>;
-
 type MediaLibraryEditScreenProps = {
   file: MediaLibraryItem;
   onBackClick?: () => void;
   onCancelClick?: () => void;
-  onSaveClick?: (values: unknown) => void;
+  onSaveClick?: (values: MediaLibraryMetadataFormValues) => void;
 };
 
 function MediaLibraryEditScreen({

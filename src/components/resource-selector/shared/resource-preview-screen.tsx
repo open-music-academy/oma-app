@@ -2,15 +2,15 @@ import React from 'react';
 import type { ComponentType } from 'react';
 import type { CommonMediaFile, MediaLibraryItem, WikimediaFile } from './types.ts';
 import { Button } from '../../ui/button.tsx';
-import ResourceUrl from './resource-url.jsx';
+import ResourceUrl from './resource-url.tsx';
 import { useTranslation } from 'react-i18next';
 import urlUtils from '../../../utils/url-utils.ts';
 import { IconArrowLeft } from '../../icons/icons.tsx';
-import { useService } from '../../container-context.js';
+import { useService } from '../../container-context.ts';
 import ClientConfig from '../../../bootstrap/client-config.ts';
 import { getAccessibleUrl } from '../../../utils/source-utils.ts';
 import ResourcePreviewWithMetadata from './resource-preview-with-metadata.tsx';
-import JsMediaLibraryMetadataDisplay from '../media-library/media-library-metadata-display.jsx';
+import MediaLibraryMetadataDisplay from '../media-library/media-library-metadata-display.tsx';
 import {
   resourceSelectorContentRowsClassName,
   resourceSelectorContentSplitClassName,
@@ -20,11 +20,6 @@ import {
   resourceSelectorHeadlineClassName,
   resourceSelectorScreenClassName
 } from '../../utility-classes.ts';
-
-// A JavaScript module whose inferred prop types are too narrow
-const MediaLibraryMetadataDisplay = JsMediaLibraryMetadataDisplay as unknown as ComponentType<{
-  mediaLibraryItem: MediaLibraryItem;
-}>;
 
 type ResourcePreviewScreenProps = {
   file: CommonMediaFile | MediaLibraryItem | WikimediaFile;

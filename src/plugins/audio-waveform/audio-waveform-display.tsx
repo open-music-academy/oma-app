@@ -6,7 +6,7 @@ import React, { Fragment, useRef, useState } from 'react';
 import ClientConfig from '../../bootstrap/client-config.ts';
 import AudioWaveformCanvas from './audio-waveform-canvas.tsx';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
-import { useService } from '../../components/container-context.js';
+import { useService } from '../../components/container-context.ts';
 import DimensionsProvider from '../../components/dimensions-provider.tsx';
 import { contentWidthClassName } from '../../components/utility-classes.ts';
 import type { SectionDisplayProps } from '../plugin-types.ts';

@@ -13,7 +13,7 @@ import cloneDeep from '../../utils/clone-deep.ts';
 import UrlInput from '../../components/url-input.tsx';
 import AbcInput from '../../components/abc-input.tsx';
 import MarkdownInput from '../../components/markdown-input.tsx';
-import { useService } from '../../components/container-context.js';
+import { useService } from '../../components/container-context.ts';
 import { SOURCE_TYPE } from '../../domain/constants.ts';
 import DragAndDropContainer from '../../components/drag-and-drop-container.tsx';
 import MediaRangeSelector from '../../components/media-player/media-range-selector.tsx';

@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import type { ServiceClass } from '../common/di.ts';
 import { ERROR_CODES } from '../domain/constants.ts';
-import { useDialogs } from '../components/dialog-context.jsx';
-import { useService } from '../components/container-context.js';
+import { useDialogs } from '../components/dialog-context.tsx';
+import { useService } from '../components/container-context.ts';
 
 export async function tryApiCallWithLoginFallback<T>({
   executeCall,

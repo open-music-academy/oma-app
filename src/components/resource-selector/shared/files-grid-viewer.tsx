@@ -5,31 +5,29 @@ import classNames from 'classnames';
 import EmptyState from '../../empty-state.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconSearch } from '../../icons/icons.tsx';
-import EditIcon from '../../icons/general/edit-icon.jsx';
-import DeleteIcon from '../../icons/general/delete-icon.jsx';
+import EditIcon from '../../icons/general/edit-icon.tsx';
+import DeleteIcon from '../../icons/general/delete-icon.tsx';
 import { RESOURCE_TYPE } from '../../../domain/constants.ts';
-import PreviewIcon from '../../icons/general/preview-icon.jsx';
+import PreviewIcon from '../../icons/general/preview-icon.tsx';
 import type { CommonMediaFile } from './types.ts';
 import { getResourceIconByUrl, getResourceType } from '../../../utils/resource-utils.ts';
 import ActionButton, { ActionButtonGroup, ACTION_BUTTON_INTENT } from '../../action-button.tsx';
 import { noop } from '../../../utils/noop.ts';
 
-type FileHandler = (file: CommonMediaFile) => void;
-
-type FilesGridViewerProps = {
-  files: CommonMediaFile[];
+type FilesGridViewerProps<File extends CommonMediaFile> = {
+  files: File[];
   searchTerm?: string | null;
   selectedFileUrl?: string | null;
   canDelete?: boolean;
   canEdit?: boolean;
-  onDeleteFileClick?: FileHandler;
-  onEditFileClick?: FileHandler;
-  onFileClick?: FileHandler;
-  onFileDoubleClick?: FileHandler;
-  onPreviewFileClick?: FileHandler;
+  onDeleteFileClick?: (file: File) => void;
+  onEditFileClick?: (file: File) => void;
+  onFileClick?: (file: File) => void;
+  onFileDoubleClick?: (file: File) => void;
+  onPreviewFileClick?: (file: File) => void;
 };
 
-function FilesGridViewer({
+function FilesGridViewer<File extends CommonMediaFile>({
   files,
   searchTerm = null,
   selectedFileUrl = null,
@@ -40,25 +38,25 @@ function FilesGridViewer({
   onFileClick = noop,
   onFileDoubleClick = noop,
   onPreviewFileClick = noop
-}: FilesGridViewerProps) {
+}: FilesGridViewerProps<File>) {
   const { t } = useTranslation();
 
-  const handleDeleteClick = (event: MouseEvent, file: CommonMediaFile) => {
+  const handleDeleteClick = (event: MouseEvent, file: File) => {
     event.stopPropagation();
     onDeleteFileClick(file);
   };
 
-  const handleEditClick = (event: MouseEvent, file: CommonMediaFile) => {
+  const handleEditClick = (event: MouseEvent, file: File) => {
     event.stopPropagation();
     onEditFileClick(file);
   };
 
-  const handlePreviewClick = (event: MouseEvent, file: CommonMediaFile) => {
+  const handlePreviewClick = (event: MouseEvent, file: File) => {
     event.stopPropagation();
     onPreviewFileClick(file);
   };
 
-  const renderFile = (file: CommonMediaFile) => {
+  const renderFile = (file: File) => {
     let fileDisplay;
     if (getResourceType(file.url) === RESOURCE_TYPE.image) {
       fileDisplay = <img className="max-h-full max-w-full" src={file.url} />;

@@ -7,7 +7,7 @@ import MediaPlayer from './media-player/media-player.tsx';
 import { MEDIA_SCREEN_MODE } from '../domain/constants.ts';
 import React, { useEffect, useRef, useState } from 'react';
 import { useIsMounted, useOnComponentUnmount } from '../ui/hooks.ts';
-import { useRunningAudioContext } from './media-player/media-hooks.js';
+import { useRunningAudioContext } from './media-player/media-hooks.ts';
 import MediaPlayerProgressBar from './media-player/media-player-progress-bar.tsx';
 import { hasMoreWordCharactersThanNonWordCharacters } from '../utils/string-utils.ts';
 import MediaPlayerControls, { MEDIA_PLAYER_CONTROLS_STATE } from './media-player/media-player-controls.tsx';
@@ -70,7 +70,7 @@ function AbcPlayer({ renderResult = null, initialVolume = 1 }: AbcPlayerProps) {
       const createSynth = new abcjs.synth.CreateSynth();
       try {
         await createSynth.init({
-          audioContext: runningAudioContext,
+          audioContext: runningAudioContext as unknown as AudioContext,
           visualObj: renderResult[0],
           options: synthOptions
         });

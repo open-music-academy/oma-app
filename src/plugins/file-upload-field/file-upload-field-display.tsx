@@ -12,7 +12,7 @@ import EmptyState from '../../components/empty-state.tsx';
 import ClientConfig from '../../bootstrap/client-config.ts';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { getResourceType } from '../../utils/resource-utils.ts';
-import { useService } from '../../components/container-context.js';
+import { useService } from '../../components/container-context.ts';
 import { RESOURCE_TYPE, STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../domain/constants.ts';
 import { Form, FormItem } from '../../components/form.tsx';
 import { contentWidthClassName } from '../../components/utility-classes.ts';

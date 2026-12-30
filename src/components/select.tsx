@@ -25,9 +25,9 @@ import { useFormItem, useFormItemAriaProps } from './form-item-context.ts';
  * form item is as wide as the form field, elsewhere as wide as its content.
  */
 
-type OptionValue = string | number | boolean | null;
+export type OptionValue = string | number | boolean | null;
 type LabeledValue = { key?: string; value?: OptionValue; label?: ReactNode };
-type SelectValueProp = OptionValue | OptionValue[] | LabeledValue | undefined;
+export type SelectValueProp = OptionValue | OptionValue[] | LabeledValue | undefined;
 
 export type SelectOption = {
   value?: OptionValue;

@@ -16,7 +16,7 @@ import MarkdownInput from '../../components/markdown-input.tsx';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.tsx';
 import { swapItemsAt, removeItemAt, moveItem } from '../../utils/array-utils.ts';
-import { useNumberWithUnitFormat } from '../../components/locale-context.jsx';
+import { useNumberWithUnitFormat } from '../../components/locale-context.tsx';
 import FlipbookPageFlip from './flipbook-page-flip.tsx';
 import MediaRangeSelector from '../../components/media-player/media-range-selector.tsx';
 import { Form, FormItem } from '../../components/form.tsx';

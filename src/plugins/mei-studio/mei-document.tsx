@@ -6,7 +6,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useIsMounted } from '../../ui/hooks.ts';
 import { applyMeasuresPerLine } from './mei-layout-utils.ts';
 import HttpClient from '../../api-clients/http-client.ts';
-import { useService } from '../../components/container-context.js';
+import { useService } from '../../components/container-context.ts';
 import {
   applyVoiceStyling,
   buildNoteOpacitiesById,

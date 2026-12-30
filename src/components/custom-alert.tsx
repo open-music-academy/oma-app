@@ -3,10 +3,10 @@ import { cn } from 'cn';
 import type { ReactNode } from 'react';
 import { Alert } from './alert.tsx';
 import type { AlertType } from './alert.tsx';
-import AlertIcon from './icons/general/alert-icon.jsx';
-import WarningIcon from './icons/general/warning-icon.jsx';
-import InformationIcon from './icons/general/information-icon.jsx';
-import ConfirmationIcon from './icons/general/confirmation-icon.jsx';
+import AlertIcon from './icons/general/alert-icon.tsx';
+import WarningIcon from './icons/general/warning-icon.tsx';
+import InformationIcon from './icons/general/information-icon.tsx';
+import ConfirmationIcon from './icons/general/confirmation-icon.tsx';
 import { noop } from '../utils/noop.ts';
 
 // An alert in the banner colors, with the application's own icons, without a border; one right after another keeps a

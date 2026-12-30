@@ -1,11 +1,11 @@
 import { cn } from 'cn';
 import DeleteButton from '../delete-button.tsx';
 import { useTranslation } from 'react-i18next';
-import PinIcon from '../icons/general/pin-icon.jsx';
-import CloseIcon from '../icons/general/close-icon.jsx';
+import PinIcon from '../icons/general/pin-icon.tsx';
+import CloseIcon from '../icons/general/close-icon.tsx';
 import { isTouchDevice } from '../../ui/browser-helper.ts';
-import { confirmDelete } from '../confirmation-dialogs.jsx';
-import { usePercentageFormat } from '../locale-context.jsx';
+import { confirmDelete } from '../confirmation-dialogs.tsx';
+import { usePercentageFormat } from '../locale-context.tsx';
 import { getContrastColor } from '../../ui/color-helper.ts';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ensureValidMediaPosition, formatMediaPosition } from '../../utils/media-utils.ts';
@@ -66,7 +66,7 @@ function Timeline({
   });
 
   const handleSegmentDelete = (segment: Segment) => {
-    confirmDelete(t, segment.title, () => {
+    confirmDelete(t, segment.title!, () => {
       onPartDelete(segment.key);
     });
   };

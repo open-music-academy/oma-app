@@ -2,7 +2,7 @@ import React from 'react';
 import { cn } from 'cn';
 import StarRating from './star-rating.tsx';
 import { useTranslation } from 'react-i18next';
-import { useNumberFormat } from './locale-context.jsx';
+import { useNumberFormat } from './locale-context.tsx';
 
 // A document's average rating as a number and stars, with the number of ratings under the stars or, with `oneLine`,
 // after them.

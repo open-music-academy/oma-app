@@ -2,9 +2,9 @@ import React from 'react';
 import type { MouseEvent, ReactNode } from 'react';
 import { Result } from './result.tsx';
 import { Button } from './ui/button.tsx';
-import WarningIcon from './icons/general/warning-icon.jsx';
-import InformationIcon from './icons/general/information-icon.jsx';
-import ConfirmationIcon from './icons/general/confirmation-icon.jsx';
+import WarningIcon from './icons/general/warning-icon.tsx';
+import InformationIcon from './icons/general/information-icon.tsx';
+import ConfirmationIcon from './icons/general/confirmation-icon.tsx';
 
 export const EMPTY_STATE_STATUS = {
   success: 'success',

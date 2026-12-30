@@ -1,13 +1,13 @@
 import { Tabs } from '../tabs.tsx';
 import { useTranslation } from 'react-i18next';
-import PageTemplate from '../page-template.jsx';
+import PageTemplate from '../page-template.tsx';
 import UserRoleInfo from '../user-role-info.tsx';
 import React, { useMemo, useState } from 'react';
-import { TAB } from '../statistics/constants.js';
-import { useRequest } from '../request-context.js';
-import StatisticsTagsTab from '../statistics/statistics-tags-tab.jsx';
+import { TAB } from '../statistics/constants.ts';
+import { useRequest } from '../request-context.ts';
+import StatisticsTagsTab from '../statistics/statistics-tags-tab.tsx';
 import { IconClick, IconTag, IconUserEdit, IconSearch } from '../icons/icons.tsx';
-import StatisticsSearchRequestsTab from '../statistics/statistics-search-requests-tab.jsx';
+import StatisticsSearchRequestsTab from '../statistics/statistics-search-requests-tab.tsx';
 import StatisticsDocumentRequestsTab from '../statistics/statistics-document-requests-tab.tsx';
 import StatisticsUserContributionsTab from '../statistics/statistics-user-contributions-tab.tsx';
 import { pageSubtitleClassName, pageTitleWithSubtitleClassName } from '../utility-classes.ts';

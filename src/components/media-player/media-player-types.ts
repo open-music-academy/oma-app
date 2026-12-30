@@ -26,3 +26,28 @@ export type VolumePreset = {
   name: string;
   tracks: number[];
 };
+
+export type InnerPlayerApi = Omit<MediaPlayerApi, 'seekToPart'>;
+
+/** The props of the two wrappers around plyr */
+export type InnerPlayerProps = {
+  aspectRatio: string;
+  audioOnly: boolean;
+  clickToPlay: boolean;
+  fullscreenContainerId: string | null;
+  playbackRange: number[];
+  playbackRate: number;
+  playerRef: { current: InnerPlayerApi | null };
+  preload?: boolean;
+  posterImageUrl: string | null;
+  sourceUrl: string;
+  volume: number;
+  onDuration: (milliseconds: number) => void;
+  onEnded: () => void;
+  onEnterFullscreen: () => void;
+  onExitFullscreen: () => void;
+  onPause: () => void;
+  onPlay: () => void;
+  onProgress: (milliseconds: number) => void;
+  onReady: () => void;
+};
