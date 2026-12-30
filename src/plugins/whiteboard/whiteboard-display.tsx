@@ -2,7 +2,7 @@ import React, { useCallback } from 'react';
 import Markdown from '../../components/markdown.tsx';
 import { WhiteboardCanvas } from './whiteboard-canvas.tsx';
 import type { CanvasData } from './whiteboard-canvas.tsx';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { useService } from '../../components/container-context.js';
 import CopyrightNotice from '../../components/copyright-notice.tsx';

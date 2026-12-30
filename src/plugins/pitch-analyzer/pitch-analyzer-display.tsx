@@ -9,7 +9,7 @@ import { TASK_MODE, TASK_AUDIO_TYPE } from './constants.ts';
 import Markdown from '../../components/markdown.tsx';
 import AbcPlayer from '../../components/abc-player.tsx';
 import AbcNotation from '../../components/abc-notation.tsx';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import { MEDIA_SCREEN_MODE } from '../../domain/constants.ts';
 import CopyrightNotice from '../../components/copyright-notice.tsx';
 import { upgradeContent } from './content-updater.ts';

@@ -4,13 +4,13 @@ import httpErrors from 'http-errors';
 import PageRenderer from './page-renderer.jsx';
 import permissions from '../domain/permissions.ts';
 import { PAGE_NAME } from '../domain/page-name.ts';
-import RoomService from '../services/room-service.js';
-import DocumentService from '../services/document-service.js';
+import RoomService from '../services/room-service.ts';
+import DocumentService from '../services/document-service.ts';
 import multipartMiddleware from '../domain/multipart-middleware.ts';
 import needsPermission from '../domain/needs-permission-middleware.ts';
-import DocumentInputService from '../services/document-input-service.js';
+import DocumentInputService from '../services/document-input-service.ts';
 import { isRoomOwnerOrInvitedCollaborator } from '../utils/room-utils.ts';
-import ClientDataMappingService from '../services/client-data-mapping-service.js';
+import ClientDataMappingService from '../services/client-data-mapping-service.ts';
 import { validateBody, validateParams, validateQuery } from '../domain/validation-middleware.ts';
 import {
   documentInputIdParamsOrQuerySchema,

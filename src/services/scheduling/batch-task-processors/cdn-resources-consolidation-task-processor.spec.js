@@ -1,14 +1,14 @@
 import { assert, createSandbox } from 'sinon';
-import RoomService from '../../room-service.js';
-import UserService from '../../user-service.js';
+import RoomService from '../../room-service.ts';
+import UserService from '../../user-service.ts';
 import uniqueId from '../../../utils/unique-id.ts';
-import SettingService from '../../setting-service.js';
-import DocumentService from '../../document-service.js';
-import DocumentCategoryService from '../../document-category-service.js';
+import SettingService from '../../setting-service.ts';
+import DocumentService from '../../document-service.ts';
+import DocumentCategoryService from '../../document-category-service.ts';
 import { CDN_RESOURCES_CONSOLIDATION_TYPE } from '../../../domain/constants.ts';
 import { setupTestEnvironment, destroyTestEnvironment } from '../../../test-helper.js';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import CdnResourcesConsolidationTaskProcessor from './cdn-resources-consolidation-task-processor.js';
+import CdnResourcesConsolidationTaskProcessor from './cdn-resources-consolidation-task-processor.ts';
 
 describe('CdnResourcesConsolidationTaskProcessor', () => {
   let container;

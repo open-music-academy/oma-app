@@ -2,10 +2,10 @@
 
 The server is configured in two places:
 
-- **Environment variables `OMA_*`** for everything that differs between environments (local development, e2e, staging, production). [src/bootstrap/environment-config.js](../src/bootstrap/environment-config.js) reads them.
-- **[src/bootstrap/app-config.js](../src/bootstrap/app-config.js)** for the fixed values of the application: its name, the enabled plugins and their order, the e-mail ignore pattern, the AMB metadata and the SAML identity providers that can be enabled.
+- **Environment variables `OMA_*`** for everything that differs between environments (local development, e2e, staging, production). [src/bootstrap/environment-config.ts](../src/bootstrap/environment-config.ts) reads them.
+- **[src/bootstrap/app-config.ts](../src/bootstrap/app-config.ts)** for the fixed values of the application: its name, the enabled plugins and their order, the e-mail ignore pattern, the AMB metadata and the SAML identity providers that can be enabled.
 
-[src/bootstrap/server-config.js](../src/bootstrap/server-config.js) (`ServerConfig`) combines both and validates the result with Zod; the server does not start if a value is missing or invalid. A few values go to the browser as well (`exportClientConfigValues`): the application name, the CDN root URL, the disabled features, the admin e-mail address, the cookie names and the plugins.
+[src/bootstrap/server-config.ts](../src/bootstrap/server-config.ts) (`ServerConfig`) combines both and validates the result with Zod; the server does not start if a value is missing or invalid. A few values go to the browser as well (`exportClientConfigValues`): the application name, the CDN root URL, the disabled features, the admin e-mail address, the cookie names and the plugins.
 
 `dev-tools/tasks.js` (`omaEnv`) sets the variables for local development, `e2e/harness/config.js` (`getAppEnv`) for the e2e tests. Staging and production set them in their deployment.
 
@@ -66,23 +66,23 @@ Boolean values are `true` or `false`; lists are comma-separated, and spaces arou
 | Variable | Meaning | Required / default |
 | --- | --- | --- |
 | `OMA_ALLOWED_LICENSES` | List of SPDX license identifiers that authors can choose for their content | empty list |
-| `OMA_DISABLED_PLUGINS` | List of plugin type names (see `app-config.js`) that are not offered | all plugins of `app-config.js` |
+| `OMA_DISABLED_PLUGINS` | List of plugin type names (see `app-config.ts`) that are not offered | all plugins of `app-config.ts` |
 | `OMA_DISABLED_FEATURES` | List of disabled features; the application has no feature toggles at the moment, so it has no effect | `[]` |
 
 ### Integrations
 
 | Variable | Meaning | Required / default |
 | --- | --- | --- |
-| `OMA_AMB_API_KEY` | API key that clients of the AMB endpoint `/api/v1/amb/metadata` must send; the endpoint delivers the metadata of the public documents in the [AMB](https://dini-ag-kim.github.io/amb/) format, for example for [OERSI](https://oersi.org/resources/?provider=%5B%22Open+Music+Academy%22%5D). The other AMB values (publisher, subject, image) are in `app-config.js` | required |
+| `OMA_AMB_API_KEY` | API key that clients of the AMB endpoint `/api/v1/amb/metadata` must send; the endpoint delivers the metadata of the public documents in the [AMB](https://dini-ag-kim.github.io/amb/) format, for example for [OERSI](https://oersi.org/resources/?provider=%5B%22Open+Music+Academy%22%5D). The other AMB values (publisher, subject, image) are in `app-config.ts` | required |
 | `OMA_SAML_AUTH_DECRYPTION` | JSON object `{ "pvk", "cert" }` with the private key and certificate of the SAML service provider; enables the login through SAML identity providers | SAML login disabled |
-| `OMA_SAML_IDENTITY_PROVIDER_KEYS` | List of keys of the identity providers in `app-config.js` that are offered for the SAML login (for example `hfmutm, hfmn`); unknown keys are ignored. Only used when `OMA_SAML_AUTH_DECRYPTION` is set | none |
+| `OMA_SAML_IDENTITY_PROVIDER_KEYS` | List of keys of the identity providers in `app-config.ts` that are offered for the SAML login (for example `hfmutm, hfmn`); unknown keys are ignored. Only used when `OMA_SAML_AUTH_DECRYPTION` is set | none |
 
-## Fixed values (`app-config.js`)
+## Fixed values (`app-config.ts`)
 
 | Value | Meaning |
 | --- | --- |
 | `appName` | Name of the application (`Open Music Academy`), used in page titles and e-mails |
-| `plugins` | The plugins that authors can use, in the order in which they are offered; `OMA_DISABLED_PLUGINS` removes some. The plugins themselves are registered in [src/plugins/plugin-registry.js](../src/plugins/plugin-registry.js) |
+| `plugins` | The plugins that authors can use, in the order in which they are offered; `OMA_DISABLED_PLUGINS` removes some. The plugins themselves are registered in [src/plugins/plugin-registry.ts](../src/plugins/plugin-registry.ts) |
 | `emailAddressIgnorePattern` | Regular expression for recipient addresses to which no e-mail is sent (`^.+@test\.com$`) |
 | `ambMetadata` | Publisher, subject (`about`) and image of the AMB metadata |
 | `samlIdentityProviders` | The SAML identity providers that `OMA_SAML_IDENTITY_PROVIDER_KEYS` can enable: key, display name, logo, how long an external account stays connected, metadata URL and entity id |

@@ -1,7 +1,7 @@
 import { createSandbox } from 'sinon';
 import { fileURLToPath } from 'node:url';
 import { promises as fs } from 'node:fs';
-import SamlConfigService from './saml-config-service.js';
+import SamlConfigService from './saml-config-service.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { destroyTestEnvironment, pruneTestEnvironment, setupTestEnvironment } from '../test-helper.js';
 
@@ -25,6 +25,22 @@ describe('saml-config-service', () => {
   afterEach(async () => {
     await pruneTestEnvironment(container);
     sandbox.restore();
+  });
+
+  describe('loadXml', () => {
+    it('limits the time of the request', async () => {
+      sandbox.stub(sut.httpClient, 'get').resolves({ data: '<xml/>', status: 200 });
+      const result = await sut.loadXml('https://idp.test/metadata');
+      expect(result).toBe('<xml/>');
+      expect(sut.httpClient.get.firstCall.args[1].signal).toBeInstanceOf(AbortSignal);
+    });
+
+    it('reports a timeout with the URL', async () => {
+      sandbox.stub(sut.httpClient, 'get').rejects(new DOMException('The operation timed out', 'TimeoutError'));
+      await expect(sut.loadXml('https://idp.test/metadata')).rejects.toThrow(
+        'Timeout trying to fetch "https://idp.test/metadata"'
+      );
+    });
   });
 
   describe('resolveMetadata', () => {

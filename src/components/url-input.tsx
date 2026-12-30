@@ -8,7 +8,7 @@ import DebouncedInput from './debounced-input.tsx';
 import { useService } from './container-context.js';
 import { IconBuildingBank, IconWorld, IconAlertTriangle, IconBrandYoutube } from './icons/icons.tsx';
 import { SOURCE_TYPE } from '../domain/constants.ts';
-import ClientConfig from '../bootstrap/client-config.js';
+import ClientConfig from '../bootstrap/client-config.ts';
 import PrivateIcon from './icons/general/private-icon.jsx';
 import { analyzeMediaUrl } from '../utils/media-utils.ts';
 import WikimediaIcon from './icons/wikimedia/wikimedia-icon.jsx';

@@ -1,14 +1,14 @@
 import PageRenderer from './page-renderer.jsx';
 import { PAGE_NAME } from '../domain/page-name.ts';
-import UserService from '../services/user-service.js';
-import RoomService from '../services/room-service.js';
+import UserService from '../services/user-service.ts';
+import RoomService from '../services/room-service.ts';
 import { DASHBOARD_TAB_KEY } from '../domain/constants.ts';
-import DocumentService from '../services/document-service.js';
+import DocumentService from '../services/document-service.ts';
 import { validateQuery } from '../domain/validation-middleware.ts';
-import NotificationService from '../services/notification-service.js';
-import DocumentInputService from '../services/document-input-service.js';
+import NotificationService from '../services/notification-service.ts';
+import DocumentInputService from '../services/document-input-service.ts';
 import needsAuthentication from '../domain/needs-authentication-middleware.ts';
-import ClientDataMappingService from '../services/client-data-mapping-service.js';
+import ClientDataMappingService from '../services/client-data-mapping-service.ts';
 import { getDashboardPageQuerySchema } from '../domain/schemas/dashboard-schemas.ts';
 
 class DashboardController {

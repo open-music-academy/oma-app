@@ -2,7 +2,7 @@ import dayjs from 'dayjs';
 import uniqueId from '../utils/unique-id.ts';
 import Database from '../stores/database.ts';
 import { assert, createSandbox } from 'sinon';
-import EventService from './event-service.js';
+import EventService from './event-service.ts';
 import LockStore from '../stores/lock-store.ts';
 import EventStore from '../stores/event-store.ts';
 import notificationUtils from '../utils/notification-utils.ts';

@@ -5,7 +5,7 @@ import uniqueId from '../utils/unique-id.ts';
 import { assert, createSandbox } from 'sinon';
 import { ROLE } from '../domain/constants.ts';
 import StoragePlanStore from '../stores/storage-plan-store.ts';
-import DocumentInputService from './document-input-service.js';
+import DocumentInputService from './document-input-service.ts';
 import TextFieldInfo from '../plugins/text-field/text-field-info.tsx';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {

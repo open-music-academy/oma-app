@@ -1,5 +1,5 @@
-import ServerConfig from './server-config.js';
-import { APP_CONFIG } from './app-config.js';
+import ServerConfig from './server-config.ts';
+import { APP_CONFIG } from './app-config.ts';
 import { describe, expect, it } from 'vitest';
 
 const environmentValues = {

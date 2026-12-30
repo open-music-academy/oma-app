@@ -1,7 +1,7 @@
 import { assert, createSandbox } from 'sinon';
 import uniqueId from '../../../utils/unique-id.ts';
-import DocumentService from '../../document-service.js';
-import DocumentValidationTaskProcessor from './document-validation-task-processor.js';
+import DocumentService from '../../document-service.ts';
+import DocumentValidationTaskProcessor from './document-validation-task-processor.ts';
 import { setupTestEnvironment, destroyTestEnvironment } from '../../../test-helper.js';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 

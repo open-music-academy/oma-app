@@ -7,7 +7,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import Markdown from './markdown.tsx';
 import { useScrollTopOffset } from '../ui/hooks.js';
 import CustomAlert from './custom-alert.tsx';
-import ClientConfig from '../bootstrap/client-config.js';
+import ClientConfig from '../bootstrap/client-config.ts';
 import { useSettings } from './settings-context.js';
 import { useService } from './container-context.js';
 import NavigationMobile from './navigation-mobile.jsx';

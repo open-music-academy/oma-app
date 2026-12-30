@@ -10,7 +10,7 @@ import basicAuth from 'express-basic-auth';
 import Database from '../stores/database.ts';
 import requestUtils from '../utils/request-utils.ts';
 import ControllerFactory from './controller-factory.js';
-import ServerConfig from '../bootstrap/server-config.js';
+import ServerConfig from '../bootstrap/server-config.ts';
 import { COOKIE_SAME_SITE_POLICY } from '../domain/constants.ts';
 import { getDisposalInfo, DISPOSAL_PRIORITY } from '../common/di.ts';
 import sessionsStoreSpec from '../stores/collection-specs/sessions.ts';

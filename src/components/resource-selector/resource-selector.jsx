@@ -6,7 +6,7 @@ import { useService } from '../container-context.js';
 import { IconBuildingBank } from '../icons/icons.tsx';
 import { SOURCE_TYPE } from '../../domain/constants.ts';
 import PrivateIcon from '../icons/general/private-icon.jsx';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import { getSourceType } from '../../utils/source-utils.ts';
 import { useRoomMediaContext } from '../room-media-context.jsx';
 import WikimediaScreens from './wikimedia/wikimedia-screens.jsx';

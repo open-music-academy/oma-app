@@ -1,8 +1,8 @@
 import PageRenderer from './page-renderer.jsx';
 import { PAGE_NAME } from '../domain/page-name.ts';
-import SettingService from '../services/setting-service.js';
-import DocumentService from '../services/document-service.js';
-import MediaLibraryService from '../services/media-library-service.js';
+import SettingService from '../services/setting-service.ts';
+import DocumentService from '../services/document-service.ts';
+import MediaLibraryService from '../services/media-library-service.ts';
 
 class IndexController {
   static dependencies = [SettingService, DocumentService, MediaLibraryService, PageRenderer];

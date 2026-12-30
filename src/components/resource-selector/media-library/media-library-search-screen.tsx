@@ -16,7 +16,7 @@ import { useService } from '../../container-context.js';
 import FilesGridViewer from '../shared/files-grid-viewer.tsx';
 import JsMediaLibraryOptions from './media-library-options.jsx';
 import PreviewIcon from '../../icons/general/preview-icon.jsx';
-import ClientConfig from '../../../bootstrap/client-config.js';
+import ClientConfig from '../../../bootstrap/client-config.ts';
 import JsResourceSearchBar from '../shared/resource-search-bar.jsx';
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { useSessionAwareApiClient } from '../../../ui/api-helper.js';

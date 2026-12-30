@@ -2,7 +2,7 @@ import uniqueId from './unique-id.ts';
 import { createSandbox } from 'sinon';
 import cloneDeep from './clone-deep.ts';
 import { ROLE } from '../domain/constants.ts';
-import DocumentService from '../services/document-service.js';
+import DocumentService from '../services/document-service.ts';
 import { destroyTestEnvironment, setupTestEnvironment } from '../test-helper.js';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { checkRevisionOnDocumentCreation, checkRevisionOnDocumentUpdate } from './revision-utils.ts';

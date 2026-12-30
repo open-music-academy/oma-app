@@ -1,5 +1,5 @@
 import { createSandbox } from 'sinon';
-import ContactRequestService from './contact-request-service.js';
+import ContactRequestService from './contact-request-service.ts';
 import { CONTACT_REQUEST_EXPIRATION_IN_DAYS } from '../domain/constants.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { destroyTestEnvironment, setupTestEnvironment, pruneTestEnvironment, createTestUser } from '../test-helper.js';

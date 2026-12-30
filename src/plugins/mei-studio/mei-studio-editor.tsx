@@ -24,7 +24,7 @@ import {
   DEFAULT_REMOVE_SILENCE_VALUE
 } from './constants.ts';
 import CopyrightNoticeEditor from '../../components/copyright-notice-editor.tsx';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import { ensureAreExcluded } from '../../utils/array-utils.ts';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import { useService } from '../../components/container-context.js';

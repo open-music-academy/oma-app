@@ -9,7 +9,7 @@ import UrlInput from '../../components/url-input.tsx';
 import ItemPanel from '../../components/item-panel.tsx';
 import { CHAPTER_TYPE, IMAGE_FIT } from './constants.ts';
 import MediaSlideshowInfo from './media-slideshow-info.tsx';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import Timeline from '../../components/media-player/timeline.tsx';

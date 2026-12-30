@@ -2,7 +2,7 @@ import { cn } from 'cn';
 import React from 'react';
 import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react';
 import { useService } from './container-context.js';
-import ClientConfig from '../bootstrap/client-config.js';
+import ClientConfig from '../bootstrap/client-config.ts';
 import GithubFlavoredMarkdown from '../common/github-flavored-markdown.ts';
 
 // Rendered Markdown: a string is rendered as HTML (inline or as blocks), other children as they are. The class name

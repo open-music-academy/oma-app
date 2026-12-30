@@ -1,8 +1,8 @@
 import express from 'express';
 import { validateBody } from '../domain/validation-middleware.ts';
-import NotificationService from '../services/notification-service.js';
+import NotificationService from '../services/notification-service.ts';
 import needsAuthentication from '../domain/needs-authentication-middleware.ts';
-import ClientDataMappingService from '../services/client-data-mapping-service.js';
+import ClientDataMappingService from '../services/client-data-mapping-service.ts';
 import { deleteNotificationsBodySchema } from '../domain/schemas/notification-schemas.ts';
 
 const jsonParser = express.json();

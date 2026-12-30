@@ -9,7 +9,7 @@ import uniqueId from '../../utils/unique-id.ts';
 import Markdown from '../../components/markdown.tsx';
 import { IconCloudUpload } from '../../components/icons/icons.tsx';
 import EmptyState from '../../components/empty-state.tsx';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { getResourceType } from '../../utils/resource-utils.ts';
 import { useService } from '../../components/container-context.js';

@@ -23,7 +23,7 @@ import DeleteIcon from '../icons/general/delete-icon.jsx';
 import UploadIcon from '../icons/general/upload-icon.jsx';
 import HistoryIcon from '../icons/general/history-icon.jsx';
 import CommentIcon from '../icons/general/comment-icon.jsx';
-import PluginRegistry from '../../plugins/plugin-registry.js';
+import PluginRegistry from '../../plugins/plugin-registry.ts';
 import DocumentInputsPanel from '../document-inputs-panel.tsx';
 import DuplicateIcon from '../icons/general/duplicate-icon.jsx';
 import DocumentCommentsPanel from '../document-comments-panel.jsx';
@@ -83,7 +83,7 @@ import {
   createClipboardTextForSection,
   createNewSectionFromClipboardText,
   redactSectionContent
-} from '../../services/section-helper.js';
+} from '../../services/section-helper.ts';
 import {
   confirmDiscardUnsavedChanges,
   confirmDocumentRevisionRestoration,

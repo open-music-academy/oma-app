@@ -5,7 +5,7 @@ import Markdown from '../../components/markdown.tsx';
 import { IconSquareFilled } from '../../components/icons/icons.tsx';
 import { isTouchDevice } from '../../ui/browser-helper.js';
 import React, { useEffect, useRef, useState } from 'react';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import { analyzeMediaUrl } from '../../utils/media-utils.ts';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { useService } from '../../components/container-context.js';

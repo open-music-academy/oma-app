@@ -51,7 +51,7 @@ class DocumentRevisionStore {
       createdBy,
       contributedFrom,
       contributedUntil
-    }: { createdBy: string; contributedFrom: Date | null | undefined; contributedUntil: Date | null | undefined },
+    }: { createdBy?: string; contributedFrom?: Date | null; contributedUntil?: Date | null },
     { session }: StoreOptions = {}
   ) {
     const conditions: Filter<DbDocumentRevision>[] = [{ roomId: null }];

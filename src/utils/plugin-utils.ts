@@ -1,4 +1,4 @@
-import type PluginRegistry from '../plugins/plugin-registry.js';
+import type PluginRegistry from '../plugins/plugin-registry.ts';
 import { ensureIsUnique } from './array-utils.ts';
 
 type RegisteredPlugin = NonNullable<ReturnType<PluginRegistry['getRegisteredPlugin']>>;

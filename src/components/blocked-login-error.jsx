@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { useService } from './container-context.js';
 import { Trans, useTranslation } from 'react-i18next';
-import ClientConfig from '../bootstrap/client-config.js';
+import ClientConfig from '../bootstrap/client-config.ts';
 
 export default function BlockedLoginError({ type }) {
   const { t } = useTranslation('blockedLoginError');

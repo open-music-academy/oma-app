@@ -13,7 +13,7 @@ import { Tabs } from '../tabs.tsx';
 import { Spin } from '../spin.tsx';
 import { toast } from 'sonner';
 import { Button } from '../ui/button.tsx';
-import PluginRegistry from '../../plugins/plugin-registry.js';
+import PluginRegistry from '../../plugins/plugin-registry.ts';
 import AnnouncementSettings from './announcement-settings.jsx';
 import { DASHBOARD_TAB_KEY } from '../../domain/constants.ts';
 import HomepageTagsSettings from './homepage-tags-settings.jsx';

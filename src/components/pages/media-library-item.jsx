@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
 import { useService } from '../container-context.js';
 import { RESOURCE_TYPE } from '../../domain/constants.ts';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { formatMediaPosition } from '../../utils/media-utils.ts';
 import ResourceUrl from '../resource-selector/shared/resource-url.jsx';

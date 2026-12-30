@@ -6,7 +6,7 @@ import { Tooltip } from '../../components/tooltip.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import ItemPanel from '../../components/item-panel.tsx';
 import { removeItemAt } from '../../utils/array-utils.ts';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import DeleteButton from '../../components/delete-button.tsx';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import InteractiveMediaInfo from './interactive-media-info.tsx';

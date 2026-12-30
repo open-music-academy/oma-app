@@ -10,13 +10,13 @@ import ReactDOMServer from 'react-dom/server';
 import cloneDeep from '../utils/clone-deep.ts';
 import requestUtils from '../utils/request-utils.ts';
 import PageResolver from '../domain/page-resolver.ts';
-import ServerConfig from '../bootstrap/server-config.js';
+import ServerConfig from '../bootstrap/server-config.ts';
 import { getFilesToPreload } from './page-files.js';
 import { SUPPORTED_UI_LANGUAGES } from '../resources/ui-language.ts';
-import ClientConfig from '../bootstrap/client-config.js';
+import ClientConfig from '../bootstrap/client-config.ts';
 import LicenseManager from '../resources/license-manager.ts';
 import HtmlDocument from '../components/html-document.jsx';
-import ClientDataMappingService from '../services/client-data-mapping-service.js';
+import ClientDataMappingService from '../services/client-data-mapping-service.ts';
 
 // The build writes the client entry and the styles with hashed file names into dist/client/: one script and one
 // style sheet (Tailwind CSS with the application's plain CSS)

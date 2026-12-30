@@ -7,8 +7,8 @@ import PageRenderer from './page-renderer.jsx';
 import permissions from '../domain/permissions.ts';
 import { PAGE_NAME } from '../domain/page-name.ts';
 import needsPermission from '../domain/needs-permission-middleware.ts';
-import DocumentCategoryService from '../services/document-category-service.js';
-import ClientDataMappingService from '../services/client-data-mapping-service.js';
+import DocumentCategoryService from '../services/document-category-service.ts';
+import ClientDataMappingService from '../services/client-data-mapping-service.ts';
 import { validateBody, validateParams } from '../domain/validation-middleware.ts';
 import {
   documentCategoryIdParamsSchema,

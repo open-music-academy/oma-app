@@ -1,10 +1,10 @@
 import httpErrors from 'http-errors';
 import PageRenderer from './page-renderer.jsx';
 import { PAGE_NAME } from '../domain/page-name.ts';
-import RoomService from '../services/room-service.js';
-import DocumentService from '../services/document-service.js';
+import RoomService from '../services/room-service.ts';
+import DocumentService from '../services/document-service.ts';
 import { isRoomOwnerOrInvitedMember } from '../utils/room-utils.ts';
-import ClientDataMappingService from '../services/client-data-mapping-service.js';
+import ClientDataMappingService from '../services/client-data-mapping-service.ts';
 
 const { NotFound, Forbidden } = httpErrors;
 

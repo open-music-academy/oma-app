@@ -15,6 +15,6 @@ Documents store the type name: never change it. The translation namespace is the
 
 ## Origin
 
-Formerly the separate repository `educandu-plugin-piano` (version 1.1.5), imported into `oma-app` with its history in Phase 2. It is no npm package any more: it is registered in `src/plugins/plugin-registry.js` and enabled in `src/bootstrap/app-config.js`, and its styles and translations are picked up by the build. Its changelog is in [docs/history/piano-changelog.md](../../../docs/history/piano-changelog.md).
+Formerly the separate repository `educandu-plugin-piano` (version 1.1.5), imported into `oma-app` with its history in Phase 2. It is no npm package any more: it is registered in `src/plugins/plugin-registry.ts` and enabled in `src/bootstrap/app-config.ts`, and its styles and translations are picked up by the build. Its changelog is in [docs/history/piano-changelog.md](../../../docs/history/piano-changelog.md).
 
 The plugin contract is described in [docs/plugins.md](../../../docs/plugins.md). License: MIT, see the [LICENSE](../../../LICENSE) in the repository root.

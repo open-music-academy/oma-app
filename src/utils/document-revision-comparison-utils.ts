@@ -5,7 +5,7 @@ import type { ValueOf } from '../domain/constants.ts';
 import Logger from '../common/logger.ts';
 import { prettyPrintValue } from './string-utils.ts';
 import { parseDiff, tokenize, markEdits, type HunkData, type HunkTokens } from 'react-diff-view';
-import type PluginRegistry from '../plugins/plugin-registry.js';
+import type PluginRegistry from '../plugins/plugin-registry.ts';
 
 // Depending on the bundler, a CommonJS module is the import itself or its default export
 type Mdiff = (a: string[], b: string[]) => { getLcs(): string[] };

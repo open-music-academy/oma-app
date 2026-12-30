@@ -1,7 +1,7 @@
 import Database from '../stores/database.ts';
-import AmbService from '../services/amb-service.js';
+import AmbService from '../services/amb-service.ts';
 import requestUtils from '../utils/request-utils.ts';
-import ServerConfig from '../bootstrap/server-config.js';
+import ServerConfig from '../bootstrap/server-config.ts';
 import needsApiKey from '../domain/needs-api-key-middleware.ts';
 
 class AmbController {

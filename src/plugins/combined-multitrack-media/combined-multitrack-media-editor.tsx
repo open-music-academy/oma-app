@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { IconPlus } from '../../components/icons/icons.tsx';
 import cloneDeep from '../../utils/clone-deep.ts';
 import ItemPanel from '../../components/item-panel.tsx';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { shouldDisableVideo } from '../../utils/media-utils.ts';

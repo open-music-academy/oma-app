@@ -10,7 +10,7 @@ import DebouncedInput from './debounced-input.tsx';
 import type { DebouncedInputApi } from './debounced-input.tsx';
 import { useService } from './container-context.js';
 import InputAndPreview from './input-and-preview.tsx';
-import ClientConfig from '../bootstrap/client-config.js';
+import ClientConfig from '../bootstrap/client-config.ts';
 import PreviewIcon from './icons/general/preview-icon.jsx';
 import NeverScrollingTextArea from './never-scrolling-text-area.tsx';
 import MarkdownResourceSelector from './markdown-resource-selector.tsx';

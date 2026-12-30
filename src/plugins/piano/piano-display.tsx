@@ -11,7 +11,7 @@ import { InputNumber } from '../../components/input-number.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import React, { useEffect, useRef, useState } from 'react';
 import AbcNotation from '../../components/abc-notation.tsx';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import CardSelector from '../../components/card-selector.tsx';
 import { useService } from '../../components/container-context.js';
 import PlayIcon from '../../components/icons/media-player/play-icon.jsx';

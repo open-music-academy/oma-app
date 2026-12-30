@@ -1,6 +1,6 @@
 import { useIsMounted } from '../../ui/hooks.js';
 import Markdown from '../../components/markdown.tsx';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import React, { Fragment, useEffect, useState } from 'react';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { useService } from '../../components/container-context.js';

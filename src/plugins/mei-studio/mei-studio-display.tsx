@@ -2,7 +2,7 @@ import MeiDocument from './mei-document.tsx';
 import { extractVoices } from './mei-voice-utils.ts';
 import type { MeiVoice, VoiceVolumes } from './mei-voice-utils.ts';
 import CopyrightNotice from '../../components/copyright-notice.tsx';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import HttpClient from '../../api-clients/http-client.ts';
 import { useDebouncedCallback, useIsMounted } from '../../ui/hooks.js';
 import React, { useEffect, useState } from 'react';

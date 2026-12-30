@@ -5,7 +5,7 @@ import { Button } from '../ui/button.tsx';
 import MediaPlayer from './media-player.tsx';
 import { useTranslation } from 'react-i18next';
 import { useService } from '../container-context.js';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import React, { Fragment, useEffect, useMemo, useState } from 'react';
 import TimecodeFineTunningInput from './timecode-fine-tunning-input.tsx';
 import { MEDIA_SCREEN_MODE, RESOURCE_TYPE } from '../../domain/constants.ts';

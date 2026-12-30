@@ -14,7 +14,7 @@ import { useSettings } from './settings-context.js';
 import DeleteIcon from './icons/general/delete-icon.jsx';
 import MoveUpIcon from './icons/general/move-up-icon.jsx';
 import PreviewIcon from './icons/general/preview-icon.jsx';
-import PluginRegistry from '../plugins/plugin-registry.js';
+import PluginRegistry from '../plugins/plugin-registry.ts';
 import MoveDownIcon from './icons/general/move-down-icon.jsx';
 import React, { Fragment, useEffect, useState } from 'react';
 import DuplicateIcon from './icons/general/duplicate-icon.jsx';

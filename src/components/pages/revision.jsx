@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import PageTemplate from '../page-template.jsx';
 import CreditsFooter from '../credits-footer.jsx';
 import SectionsDisplay from '../sections-display.jsx';
-import PluginRegistry from '../../plugins/plugin-registry.js';
+import PluginRegistry from '../../plugins/plugin-registry.ts';
 import { documentRevisionShape } from '../../ui/default-prop-types.js';
 import { ensurePluginComponentAreLoadedForSections } from '../../utils/plugin-utils.ts';
 

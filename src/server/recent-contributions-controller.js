@@ -5,7 +5,7 @@ import { validateQuery } from '../domain/validation-middleware.ts';
 import needsPermission from '../domain/needs-permission-middleware.ts';
 import { paginationSchema } from '../domain/schemas/shared-schemas.ts';
 import RecentContributionsService from './recent-contributions-service.js';
-import ClientDataMappingService from '../services/client-data-mapping-service.js';
+import ClientDataMappingService from '../services/client-data-mapping-service.ts';
 
 class RecentContributionsController {
   static dependencies = [RecentContributionsService, ClientDataMappingService, PageRenderer];

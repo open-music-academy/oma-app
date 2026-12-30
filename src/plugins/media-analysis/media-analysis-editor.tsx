@@ -10,7 +10,7 @@ import HttpClient from '../../api-clients/http-client.ts';
 import { removeItemAt } from '../../utils/array-utils.ts';
 import { handleApiError } from '../../ui/error-helper.js';
 import ColorPicker from '../../components/color-picker.tsx';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import Timeline from '../../components/media-player/timeline.tsx';

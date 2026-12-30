@@ -8,7 +8,7 @@ import { useLocale } from '../locale-context.jsx';
 import { useService } from '../container-context.js';
 import { useSettings } from '../settings-context.js';
 import LazyMediaPlayer from '../media-player/lazy-media-player.tsx';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import PdfIcon from '../icons/homepage-features/pdf-icon.jsx';
 import TextIcon from '../icons/homepage-features/text-icon.jsx';
 import RoomIcon from '../icons/homepage-features/room-icon.jsx';
