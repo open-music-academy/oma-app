@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { cssUrl } from '../../utils/css-utils.ts';
 import { useService } from '../container-context.js';
 import { useSettings } from '../settings-context.js';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 
 function HomepageTrustFooter() {

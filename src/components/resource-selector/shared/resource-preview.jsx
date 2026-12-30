@@ -4,7 +4,7 @@ import MiniPager from '../../mini-pager.tsx';
 import PdfDocument from '../../pdf-document.tsx';
 import { useService } from '../../container-context.js';
 import LazyMediaPlayer from '../../media-player/lazy-media-player.tsx';
-import ClientConfig from '../../../bootstrap/client-config.js';
+import ClientConfig from '../../../bootstrap/client-config.ts';
 import React, { useCallback, useEffect, useState } from 'react';
 import { getResourceType } from '../../../utils/resource-utils.ts';
 import { browserFileType } from '../../../ui/default-prop-types.js';

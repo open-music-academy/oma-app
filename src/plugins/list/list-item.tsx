@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import Markdown from '../../components/markdown.tsx';
 import { useService } from '../../components/container-context.js';

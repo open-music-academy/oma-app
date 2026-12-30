@@ -6,7 +6,7 @@ import MarkdownInput from './markdown-input.tsx';
 import { useService } from './container-context.js';
 import { SOURCE_TYPE } from '../domain/constants.ts';
 import { handleApiError } from '../ui/error-helper.js';
-import ClientConfig from '../bootstrap/client-config.js';
+import ClientConfig from '../bootstrap/client-config.ts';
 import React, { useEffect, useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import LicenseManager from '../resources/license-manager.ts';

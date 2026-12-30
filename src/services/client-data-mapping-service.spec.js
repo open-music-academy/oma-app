@@ -5,7 +5,7 @@ import UserStore from '../stores/user-store.ts';
 import RoomStore from '../stores/room-store.ts';
 import permissions from '../domain/permissions.ts';
 import DocumentStore from '../stores/document-store.ts';
-import ServerConfig from '../bootstrap/server-config.js';
+import ServerConfig from '../bootstrap/server-config.ts';
 import MarkdownInfo from '../plugins/markdown/markdown-info.tsx';
 import DocumentInputStore from '../stores/document-input-store.ts';
 import ClientDataMappingService from './client-data-mapping-service.ts';

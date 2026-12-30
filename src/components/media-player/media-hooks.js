@@ -4,7 +4,7 @@ import { useService } from '../container-context.js';
 import { useEffect, useState, useMemo } from 'react';
 import HttpClient from '../../api-clients/http-client.ts';
 import MediaDurationCache from './media-duration-cache.js';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import YoutubeThumbnailUrlCache from './youtube-thumbnail-url-cache.js';
 import RunningAudioContextCache from './running-audio-context-cache.js';
 import RunningAudioContextProvider from './running-audio-context-provider.js';

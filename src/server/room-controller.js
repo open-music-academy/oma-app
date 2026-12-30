@@ -9,7 +9,7 @@ import permissions from '../domain/permissions.ts';
 import RoomService from '../services/room-service.ts';
 import UserService from '../services/user-service.ts';
 import MailService from '../services/mail-service.ts';
-import ServerConfig from '../bootstrap/server-config.js';
+import ServerConfig from '../bootstrap/server-config.ts';
 import DocumentService from '../services/document-service.ts';
 import multipartMiddleware from '../domain/multipart-middleware.ts';
 import needsPermission from '../domain/needs-permission-middleware.ts';

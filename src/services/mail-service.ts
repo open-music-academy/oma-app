@@ -2,7 +2,7 @@ import nodemailer from 'nodemailer';
 import routes from '../utils/routes.ts';
 import Logger from '../common/logger.ts';
 import UserStore from '../stores/user-store.ts';
-import ServerConfig from '../bootstrap/server-config.js';
+import ServerConfig from '../bootstrap/server-config.ts';
 import { escapeMarkdown } from '../utils/string-utils.ts';
 import ResourceManager from '../resources/resource-manager.ts';
 import { SUPPORTED_UI_LANGUAGES } from '../resources/ui-language.ts';

@@ -13,7 +13,7 @@ import SettingStore from '../stores/setting-store.ts';
 import escapeStringRegexp from 'escape-string-regexp';
 import DocumentStore from '../stores/document-store.ts';
 import transliterate from '@sindresorhus/transliterate';
-import ServerConfig from '../bootstrap/server-config.js';
+import ServerConfig from '../bootstrap/server-config.ts';
 import { ensureIsUnique } from '../utils/array-utils.ts';
 import { getResourceType } from '../utils/resource-utils.ts';
 import { ensureKeyIsExcluded } from '../utils/object-utils.ts';

@@ -7,7 +7,7 @@ import { PAGE_NAME } from '../domain/page-name.ts';
 import { isRoomOwner } from '../utils/room-utils.ts';
 import RoomService from '../services/room-service.ts';
 import { shuffleItems } from '../utils/array-utils.ts';
-import ServerConfig from '../bootstrap/server-config.js';
+import ServerConfig from '../bootstrap/server-config.ts';
 import SettingService from '../services/setting-service.ts';
 import DocumentService from '../services/document-service.ts';
 import { DOC_VIEW_QUERY_PARAM } from '../domain/constants.ts';

@@ -5,7 +5,7 @@ import { noop } from '../../utils/noop.ts';
 import Markdown from '../../components/markdown.tsx';
 import { Popover } from '../../components/popover.tsx';
 import AbcPlayer from '../../components/abc-player.tsx';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import AbcNotation from '../../components/abc-notation.tsx';
 import { MEDIA_SCREEN_MODE } from '../../domain/constants.ts';
 import { useService } from '../../components/container-context.js';

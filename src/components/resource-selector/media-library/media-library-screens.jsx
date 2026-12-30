@@ -5,7 +5,7 @@ import urlUtils from '../../../utils/url-utils.ts';
 import { useIsMounted } from '../../../ui/hooks.js';
 import { useService } from '../../container-context.js';
 import { replaceItem } from '../../../utils/array-utils.ts';
-import ClientConfig from '../../../bootstrap/client-config.js';
+import ClientConfig from '../../../bootstrap/client-config.ts';
 import MediaLibraryEditScreen from './media-library-edit-screen.tsx';
 import { useSessionAwareApiClient } from '../../../ui/api-helper.js';
 import MediaLibrarySearchScreen from './media-library-search-screen.tsx';

@@ -132,7 +132,7 @@ Services record **events** (new document revision, comment, room message, docume
 
 ## Configuration
 
-`src/bootstrap/environment-config.js` reads the `OMA_*` environment variables, `src/bootstrap/app-config.js` holds the fixed values (application name, plugins, AMB metadata, SAML identity providers). `ServerConfig` combines and validates both. The part the browser needs is `ClientConfig` (`exportClientConfigValues`): everything in it is public. All options: [configuration.md](configuration.md).
+`src/bootstrap/environment-config.ts` reads the `OMA_*` environment variables, `src/bootstrap/app-config.ts` holds the fixed values (application name, plugins, AMB metadata, SAML identity providers). `ServerConfig` combines and validates both. The part the browser needs is `ClientConfig` (`exportClientConfigValues`): everything in it is public. All options: [configuration.md](configuration.md).
 
 ## Files read at runtime
 

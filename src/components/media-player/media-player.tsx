@@ -5,7 +5,7 @@ import { useService } from '../container-context.js';
 import MediaInfoDialog from './media-info-dialog.jsx';
 import AudioIcon from '../icons/general/audio-icon.jsx';
 import HttpClient from '../../api-clients/http-client.ts';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import { useIsFullscreenSupported } from '../../ui/hooks.js';
 import { remountOnPropChanges } from '../../ui/react-helper.jsx';
 import React, { useEffect, useId, useRef, useState } from 'react';

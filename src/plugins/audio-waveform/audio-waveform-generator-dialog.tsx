@@ -12,7 +12,7 @@ import { Modal } from '../../components/modal.tsx';
 import { Spin } from '../../components/spin.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { Divider } from '../../components/divider.tsx';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import { useService } from '../../components/container-context.js';
 import React, { Fragment, useEffect, useRef, useState } from 'react';

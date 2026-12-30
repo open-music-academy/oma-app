@@ -1,6 +1,6 @@
 import httpErrors from 'http-errors';
 import Logger from '../common/logger.ts';
-import ServerConfig from '../bootstrap/server-config.js';
+import ServerConfig from '../bootstrap/server-config.ts';
 import ExternalAccountStore from '../stores/external-account-store.ts';
 
 const { BadRequest, NotFound } = httpErrors;

@@ -4,7 +4,7 @@ import cloneDeep from '../utils/clone-deep.ts';
 import UserStore from '../stores/user-store.ts';
 import SettingStore from '../stores/setting-store.ts';
 import DocumentStore from '../stores/document-store.ts';
-import ServerConfig from '../bootstrap/server-config.js';
+import ServerConfig from '../bootstrap/server-config.ts';
 import { extractUserIdsFromDocsOrRevisions } from '../domain/data-extractors.ts';
 
 const defaultMetadata = {

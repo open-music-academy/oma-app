@@ -6,8 +6,8 @@ If a change makes a statement here wrong, correct it in the same commit.
 
 ## Registration
 
-- `src/plugins/plugin-registry.js` lists the info classes of all plugins (`builtInPluginInfos`).
-- `plugins` in `src/bootstrap/app-config.js` enables them by type name and sets the order in which they are offered. `OMA_DISABLED_PLUGINS` turns some off for one environment. `annotation` is built in but not enabled.
+- `src/plugins/plugin-registry.ts` lists the info classes of all plugins (`builtInPluginInfos`).
+- `plugins` in `src/bootstrap/app-config.ts` enables them by type name and sets the order in which they are offered. `OMA_DISABLED_PLUGINS` turns some off for one environment. `annotation` is built in but not enabled.
 - The container creates the info classes, so they can have `static dependencies` (often `GithubFlavoredMarkdown`).
 
 ## Files

@@ -8,7 +8,7 @@ import { IconLink } from '../../icons/icons.tsx';
 import LiteralUrlLink from '../../literal-url-link.jsx';
 import { useService } from '../../container-context.js';
 import { handleError } from '../../../ui/error-helper.js';
-import ClientConfig from '../../../bootstrap/client-config.js';
+import ClientConfig from '../../../bootstrap/client-config.ts';
 import { getAccessibleUrl } from '../../../utils/source-utils.ts';
 
 const logger = new Logger(import.meta.url);

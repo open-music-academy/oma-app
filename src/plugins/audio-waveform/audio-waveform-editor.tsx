@@ -7,7 +7,7 @@ import React, { Fragment, useState } from 'react';
 import UrlInput from '../../components/url-input.tsx';
 import StepSlider from '../../components/step-slider.tsx';
 import ColorPicker from '../../components/color-picker.tsx';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import { getPortableUrl } from '../../utils/source-utils.ts';
 import { ensureIsExcluded } from '../../utils/array-utils.ts';
 import { useService } from '../../components/container-context.js';

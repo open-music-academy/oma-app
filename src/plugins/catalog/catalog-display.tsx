@@ -4,7 +4,7 @@ import routes from '../../utils/routes.ts';
 import { useTranslation } from 'react-i18next';
 import Markdown from '../../components/markdown.tsx';
 import Collapsible from '../../components/collapsible.tsx';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { useService } from '../../components/container-context.js';
 import { TILES_HOVER_EFFECT, LINK_SOURCE_TYPE, DISPLAY_MODE } from './constants.ts';

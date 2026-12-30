@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import urlUtils from '../../../utils/url-utils.ts';
 import { IconArrowLeft } from '../../icons/icons.tsx';
 import { useService } from '../../container-context.js';
-import ClientConfig from '../../../bootstrap/client-config.js';
+import ClientConfig from '../../../bootstrap/client-config.ts';
 import { getAccessibleUrl } from '../../../utils/source-utils.ts';
 import ResourcePreviewWithMetadata from './resource-preview-with-metadata.tsx';
 import JsMediaLibraryMetadataDisplay from '../media-library/media-library-metadata-display.jsx';

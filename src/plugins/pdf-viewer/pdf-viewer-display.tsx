@@ -3,7 +3,7 @@ import urlUtils from '../../utils/url-utils.ts';
 import Markdown from '../../components/markdown.tsx';
 import MiniPager from '../../components/mini-pager.tsx';
 import PdfDocument from '../../components/pdf-document.tsx';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useService } from '../../components/container-context.js';
 import { useIsMounted, useOnComponentUnmount } from '../../ui/hooks.js';

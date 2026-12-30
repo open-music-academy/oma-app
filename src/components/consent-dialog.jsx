@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocale } from './locale-context.jsx';
 import { useService } from './container-context.js';
 import { useSettings } from './settings-context.js';
-import ClientConfig from '../bootstrap/client-config.js';
+import ClientConfig from '../bootstrap/client-config.ts';
 import React, { useEffect, useState, useMemo } from 'react';
 import CookieAlertIcon from './icons/general/cookie-alert-icon.jsx';
 import { getCookie, setLongLastingCookie } from '../common/cookie.ts';

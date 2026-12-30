@@ -1,5 +1,5 @@
 import * as z from 'zod';
-import { APP_CONFIG } from './app-config.js';
+import { APP_CONFIG } from './app-config.ts';
 import uniqueId from '../utils/unique-id.ts';
 import spdxLicenseList from 'spdx-license-list';
 import { FEATURE_TOGGLES } from '../domain/constants.ts';

@@ -16,7 +16,7 @@ import GithubFlavoredMarkdown from './common/github-flavored-markdown.ts';
 import DocumentCommentService from './services/document-comment-service.ts';
 import DocumentCategoryService from './services/document-category-service.ts';
 import { createDocumentInputUploadedFileName } from './utils/document-input-utils.ts';
-import { APP_CONFIG } from './bootstrap/app-config.js';
+import { APP_CONFIG } from './bootstrap/app-config.ts';
 import { createContainer, disposeContainer } from './bootstrap/server-bootstrapper.js';
 import { CDN_URL_PREFIX, DEFAULT_CONTENT_TYPE, SAVE_USER_RESULT } from './domain/constants.ts';
 

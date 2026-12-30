@@ -5,7 +5,7 @@ import ImageInfo from './image/image-info.tsx';
 import TableInfo from './table/table-info.tsx';
 import IframeInfo from './iframe/iframe-info.tsx';
 import CatalogInfo from './catalog/catalog-info.tsx';
-import RegisteredPlugin from './registered-plugin.js';
+import RegisteredPlugin from './registered-plugin.ts';
 import MarkdownInfo from './markdown/markdown-info.tsx';
 import SeparatorInfo from './separator/separator-info.tsx';
 import PdfViewerInfo from './pdf-viewer/pdf-viewer-info.tsx';

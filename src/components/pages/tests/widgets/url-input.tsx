@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { toast } from 'sonner';
 import UrlInput from '../../../url-input.tsx';
 import { Button } from '../../../ui/button.tsx';
-import ClientConfig from '../../../../bootstrap/client-config.js';
+import ClientConfig from '../../../../bootstrap/client-config.ts';
 import { useService } from '../../../container-context.js';
 import { Sample, SampleSection } from '../sample.tsx';
 

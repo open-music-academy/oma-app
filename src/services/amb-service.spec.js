@@ -2,7 +2,7 @@ import { createSandbox } from 'sinon';
 import AmbService from './amb-service.ts';
 import Database from '../stores/database.ts';
 import { ROLE } from '../domain/constants.ts';
-import ServerConfig from '../bootstrap/server-config.js';
+import ServerConfig from '../bootstrap/server-config.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {
   createTestDocument,

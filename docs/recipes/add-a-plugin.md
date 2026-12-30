@@ -7,7 +7,7 @@ Example: `src/plugins/separator/`, a small plugin with a Markdown text. With med
 3. **Info class:** define the content schema, infer the content type from it, and write `getDefaultContent`. Check `redactContent` and `getCdnResources`: they must cover every property that can hold a media URL or Markdown.
 4. **Display and editor.** The display is rendered on the server, too: use `window` and `document` only in effects and handlers.
 5. **Translations** in `<name>.yml`, with the folder name as the top key and at least `name`.
-6. **Register:** import and list the info class in `src/plugins/plugin-registry.js`, and add the type name to `plugins` in `src/bootstrap/app-config.js`, at the place where it should appear in the selector.
+6. **Register:** import and list the info class in `src/plugins/plugin-registry.ts`, and add the type name to `plugins` in `src/bootstrap/app-config.ts`, at the place where it should appear in the selector.
 7. **Styles:** add `@source` lines for the display and the editor to `src/tailwind.css`, if they use classes.
 8. **Unit test** `<name>-info.spec.js` for `validateContent` (the default content passes), `redactContent` and `getCdnResources`. Example: `src/plugins/image/image-info.spec.js`.
 9. **e2e tests:** add a content to `PLUGIN_CONTENTS` in `e2e/fixture/plugins/contents.js` and a case to `PLUGIN_CASES` in `e2e/tests/plugins/plugins.spec.js`. One test fails as long as an enabled plugin has no case.

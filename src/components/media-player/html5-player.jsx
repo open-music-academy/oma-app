@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { useService } from '../container-context.js';
 import { PlayCircleIcon } from '../icons/icons.tsx';
 import HttpClient from '../../api-clients/http-client.ts';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import { memoAndTransformProps } from '../../ui/react-helper.jsx';
 import { isInternalSourceType } from '../../utils/source-utils.ts';
 import { useOnComponentUnmount, useStableCallback } from '../../ui/hooks.js';

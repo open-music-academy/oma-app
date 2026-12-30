@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Radio } from '../../components/radio.tsx';
 import { InputNumber } from '../../components/input-number.tsx';
 import UrlInput from '../../components/url-input.tsx';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import { ensureIsExcluded } from '../../utils/array-utils.ts';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { useService } from '../../components/container-context.js';

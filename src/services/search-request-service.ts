@@ -1,6 +1,6 @@
 import { ObjectId } from 'mongodb';
 import dayjs from 'dayjs';
-import ServerConfig from '../bootstrap/server-config.js';
+import ServerConfig from '../bootstrap/server-config.ts';
 import SearchRequestStore from '../stores/search-request-store.ts';
 
 class SearchRequestService {

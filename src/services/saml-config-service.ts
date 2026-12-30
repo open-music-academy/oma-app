@@ -1,7 +1,7 @@
 import sax from 'sax';
 import memoizee from 'memoizee';
 import HttpClient from '../api-clients/http-client.ts';
-import ServerConfig from '../bootstrap/server-config.js';
+import ServerConfig from '../bootstrap/server-config.ts';
 import { ensureIsUnique } from '../utils/array-utils.ts';
 
 const REQUEST_TIMEOUT_IN_MS = 30 * 1000;

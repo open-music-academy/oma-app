@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { useService } from '../container-context.js';
 import { usePercentageFormat } from '../locale-context.jsx';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import { getSourceDuration } from '../../utils/source-utils.ts';
 import { formatMediaPosition } from '../../utils/media-utils.ts';
 

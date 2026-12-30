@@ -4,7 +4,7 @@ import Spinner from '../spinner.jsx';
 import { useTranslation } from 'react-i18next';
 import { useIsMounted } from '../../ui/hooks.js';
 import { useService } from '../container-context.js';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import LicenseManager from '../../resources/license-manager.ts';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import EmptyState, { EMPTY_STATE_STATUS } from '../empty-state.tsx';

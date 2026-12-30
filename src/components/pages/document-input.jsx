@@ -8,7 +8,7 @@ import { ALERT_TYPE } from '../custom-alert.tsx';
 import CreditsFooter from '../credits-footer.jsx';
 import SectionsDisplay from '../sections-display.jsx';
 import { useDateFormat } from '../locale-context.jsx';
-import PluginRegistry from '../../plugins/plugin-registry.js';
+import PluginRegistry from '../../plugins/plugin-registry.ts';
 import { ensurePluginComponentAreLoadedForSections } from '../../utils/plugin-utils.ts';
 import { documentInputShape, documentRevisionShape } from '../../ui/default-prop-types.js';
 

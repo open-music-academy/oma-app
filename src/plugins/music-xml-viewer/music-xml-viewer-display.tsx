@@ -1,6 +1,6 @@
 import React from 'react';
 import Markdown from '../../components/markdown.tsx';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { useService } from '../../components/container-context.js';
 import MusicXmlDocument from '../../components/music-xml-document.tsx';

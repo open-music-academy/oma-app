@@ -5,7 +5,7 @@ import { useModal } from './confirm.tsx';
 import { Tooltip } from './tooltip.tsx';
 import { useTranslation } from 'react-i18next';
 import { useService } from './container-context.js';
-import ClientConfig from '../bootstrap/client-config.js';
+import ClientConfig from '../bootstrap/client-config.ts';
 import { IconHelpCircle } from './icons/icons.tsx';
 
 // A help icon that opens a dialog explaining the user roles. The dialog's Markdown is styled in user-role-info.css.

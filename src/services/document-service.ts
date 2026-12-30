@@ -15,7 +15,7 @@ import { isRoomOwner } from '../utils/room-utils.ts';
 import escapeStringRegexp from 'escape-string-regexp';
 import DocumentStore from '../stores/document-store.ts';
 import transliterate from '@sindresorhus/transliterate';
-import PluginRegistry from '../plugins/plugin-registry.js';
+import PluginRegistry from '../plugins/plugin-registry.ts';
 import TransactionRunner from '../stores/transaction-runner.ts';
 import { createTextSearchQuery } from '../utils/query-utils.ts';
 import DocumentInputStore from '../stores/document-input-store.ts';

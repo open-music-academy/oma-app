@@ -7,7 +7,7 @@ import useDimensionsNs from 'react-cool-dimensions';
 import { handleError } from '../../ui/error-helper.js';
 import HttpClient from '../../api-clients/http-client.ts';
 import React, { useEffect, useRef, useState } from 'react';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import { drawImageToCanvas } from '../../utils/image-utils.ts';
 import { useService } from '../../components/container-context.js';
 import { isInternalSourceType } from '../../utils/source-utils.ts';

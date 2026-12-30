@@ -6,7 +6,7 @@ import { IconArrowsLeftRight } from '../../components/icons/icons.tsx';
 import Markdown from '../../components/markdown.tsx';
 import AbcPlayer from '../../components/abc-player.tsx';
 import AbcNotation from '../../components/abc-notation.tsx';
-import ClientConfig from '../../bootstrap/client-config.js';
+import ClientConfig from '../../bootstrap/client-config.ts';
 import CardSelector from '../../components/card-selector.tsx';
 import React, { Fragment, useEffect, useState } from 'react';
 import { MEDIA_SCREEN_MODE } from '../../domain/constants.ts';

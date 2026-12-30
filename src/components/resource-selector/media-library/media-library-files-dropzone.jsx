@@ -10,7 +10,7 @@ import { useService } from '../../container-context.js';
 import { IconCloudUpload } from '../../icons/icons.tsx';
 import DeleteIcon from '../../icons/general/delete-icon.jsx';
 import { FILE_UPLOAD_STATUS } from '../shared/constants.js';
-import ClientConfig from '../../../bootstrap/client-config.js';
+import ClientConfig from '../../../bootstrap/client-config.ts';
 import FilesUploadViewer from '../shared/files-upload-viewer.tsx';
 import { noop } from '../../../utils/noop.ts';
 
