@@ -21,9 +21,7 @@ export async function runInteractiveMigrations({
   let mongoClient: MongoClient | undefined;
 
   try {
-    const migrationFiles = await normalizedGlob(
-      path.join(migrationsDirectory, recursive ? './**/*.{js,ts}' : './*.{js,ts}')
-    );
+    const migrationFiles = await normalizedGlob(path.join(migrationsDirectory, recursive ? './**/*.ts' : './*.ts'));
     const migrationInfos: MigrationInfo[] = migrationFiles
       .filter(fileName => migrationFileNamePattern.test(path.basename(fileName)))
       .sort()

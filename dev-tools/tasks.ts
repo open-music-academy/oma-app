@@ -499,7 +499,7 @@ export async function restartServer() {
 export async function migrate() {
   await runInteractiveMigrations({
     migrationsDirectory: 'migrations',
-    migrationFileNamePattern: /^educandu-\d{4}-\d{2}-\d{2}-.*(?<!\.spec)(?<!\.specs)(?<!\.test)\.(js|ts)$/
+    migrationFileNamePattern: /^educandu-\d{4}-\d{2}-\d{2}-.*(?<!\.spec)(?<!\.specs)(?<!\.test)\.ts$/
   });
 }
 
@@ -683,7 +683,7 @@ function watchSources(extensions: string[], task: Task) {
 export async function dev() {
   isInWatchMode = true;
   await serve();
-  watchSources(['.js', '.jsx', '.ts', '.tsx', '.json'], series(cleanJs, buildJs, cleanCss, buildCss, restartServer));
+  watchSources(['.cjs', '.ts', '.tsx', '.json'], series(cleanJs, buildJs, cleanCss, buildCss, restartServer));
   watchSources(['.css'], series(cleanCss, buildCss, restartServer));
   watchSources(['.yml'], series(buildTranslations, restartServer));
 }

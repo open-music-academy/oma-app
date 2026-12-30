@@ -18,7 +18,7 @@ function formatBytes(bytes: number) {
 
 function printMetafileTable(metafile: Metafile) {
   const fileNamesAndBytes = Object.entries(metafile.outputs)
-    .filter(([name]) => name.endsWith('.js') || name.endsWith('.jsx'))
+    .filter(([name]) => name.endsWith('.js'))
     .map(([name, { bytes }]): [string, number] => [name, bytes])
     .sort(([, bytesA], [, bytesB]) => bytesB - bytesA);
 
@@ -38,12 +38,12 @@ function printMetafileTable(metafile: Metafile) {
 }
 
 export const esbuild = {
-  // Compiles every JavaScript and TypeScript file below inputDir one to one into outputDir (same folder
-  // structure; .jsx, .ts and .tsx become .js), for running the server with plain node; copies .cjs files
+  // Compiles every TypeScript file below inputDir one to one into outputDir (same folder
+  // structure; .ts and .tsx become .js), for running the server with plain node; copies .cjs files
   // unchanged. esbuild does not rewrite import paths when it does not bundle, so the extensions in relative
   // imports are rewritten to .js.
   async transpileDir({ inputDir, outputDir, ignore = [] }: { inputDir: string; outputDir: string; ignore?: string[] }) {
-    const files = await normalizedGlob(path.join(inputDir, './**/*.{js,jsx,ts,tsx}'), {
+    const files = await normalizedGlob(path.join(inputDir, './**/*.{ts,tsx}'), {
       ignore: ['**/*.d.ts', ...ignore]
     });
     const result = await esbuildModule.build({
@@ -62,7 +62,7 @@ export const esbuild = {
     await Promise.all(
       result.outputFiles.map(async outputFile => {
         const content = outputFile.path.endsWith('.js')
-          ? outputFile.text.replace(/(["'])(\.{1,2}\/[^"'\n]*?)\.(?:jsx|tsx?)\1/g, '$1$2.js$1')
+          ? outputFile.text.replace(/(["'])(\.{1,2}\/[^"'\n]*?)\.tsx?\1/g, '$1$2.js$1')
           : outputFile.text;
         await fs.mkdir(path.dirname(outputFile.path), { recursive: true });
         await fs.writeFile(outputFile.path, content, 'utf8');

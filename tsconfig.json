@@ -19,14 +19,10 @@
     // No enums, namespaces or parameter properties, so plain Node can run .ts files (dev-tools, migrations)
     "erasableSyntaxOnly": true,
 
-    // JavaScript and TypeScript side by side (D-009, D-039): .ts and .tsx files are checked strictly, JavaScript files
-    // only supply the types inferred from them; one opts in with "// @ts-check"
-    "allowJs": true,
-    "checkJs": false,
     "strict": true,
     "noImplicitOverride": true,
     "skipLibCheck": true
   },
-  "include": ["src", "migrations", "dev-tools", "tools", "e2e", "*.js", "*.ts"],
+  "include": ["src", "migrations", "dev-tools", "tools", "e2e", "*.ts"],
   "exclude": ["node_modules", "dist", "coverage", "e2e/.state", "e2e/.baseline"]
 }
