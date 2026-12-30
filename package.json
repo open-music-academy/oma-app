@@ -16,6 +16,7 @@
     "lint": "node dev-tools/run.js lint",
     "lint:fix": "node dev-tools/run.js fix",
     "typecheck": "node dev-tools/run.js typecheck",
+    "check": "node dev-tools/run.js check",
     "test": "node dev-tools/run.js test",
     "test:watch": "node dev-tools/run.js testWatch",
     "verify": "node dev-tools/run.js verify",

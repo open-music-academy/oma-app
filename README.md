@@ -14,7 +14,7 @@ The application behind [openmusic.academy](https://openmusic.academy): the Open 
 | `dev-tools/` | The development tasks (`tasks.js`, run by the `package.json` scripts) and their build, Docker service, lint and migration helpers | `@educandu/dev-tools` |
 | `tools/` | Maintenance scripts `copy-data`, `dump-db`, `prune-env`, see [tools/README.md](tools/README.md) | `tools` |
 | `e2e/` | Playwright end-to-end tests and the screenshot comparison, see [e2e/README.md](e2e/README.md) | |
-| `docs/` | [Architecture](docs/architecture.md), [plugins](docs/plugins.md), [security](docs/security.md), [server configuration](docs/configuration.md), [changelogs of the former plugin repositories](docs/history/) | |
+| `docs/` | [Architecture](docs/architecture.md), [plugins](docs/plugins.md), [security](docs/security.md), [testing](docs/testing.md), [recipes for common tasks](docs/recipes/README.md), [server configuration](docs/configuration.md), [changelogs of the former plugin repositories](docs/history/) | |
 
 ## Prerequisites
 
@@ -34,6 +34,7 @@ The `package.json` scripts call the tasks in `dev-tools/tasks.js` through `node 
 | `pnpm compress` | Pre-compresses `dist/client/` and `src/static/` (brotli and gzip, for the Docker image) |
 | `pnpm clean` | Removes `dist/` and the coverage report |
 | `pnpm lint` / `pnpm lint:fix` | Biome: lint rules and formatting, checking or fixing |
+| `pnpm check` | Fast feedback: lint, type check and only the unit tests affected by the changes since `main` (`--since <ref>` for another commit) |
 | `pnpm test` / `pnpm test:watch` | Unit tests (Vitest), with coverage or in watch mode; starts the tests' own MongoDB (`mongo-test`, data in RAM; `pnpm mongo:test:up` alone) |
 | `pnpm e2e` | End-to-end tests against a fresh build; more e2e scripts in [e2e/README.md](e2e/README.md) |
 | `pnpm services:up` / `pnpm services:down` | Starts or removes all containers (`pnpm mongo:up` starts MongoDB only) |

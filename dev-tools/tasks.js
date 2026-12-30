@@ -159,6 +159,17 @@ export async function testWatch() {
   await vitest.watch();
 }
 
+// Fast feedback while working: lint, type check and the unit tests that import a file changed since the branch left
+// main (or --since <ref>), committed or not. All three run at the same time and report, even if one fails.
+export async function check() {
+  await mongoTestUp();
+  const results = await Promise.allSettled([lint(), typecheck(), vitest.changed(cliArgs.since || 'main')]);
+  const failedNames = ['lint', 'type check', 'unit tests'].filter((_, index) => results[index].status === 'rejected');
+  if (failedNames.length) {
+    throw new Error(`Failed: ${failedNames.join(', ')} (see the output above)`);
+  }
+}
+
 // The translations of all src/**/*.yml files, merged into one file that the server reads at startup
 // All translations in one file for the server, and a file with a hashed name for each language for the browser
 export async function buildTranslations() {
