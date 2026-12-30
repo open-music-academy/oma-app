@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | `pnpm check <paths…>` | Lint, type check, and the unit tests in these files or folders | 3 s |
 | `pnpm check` | The same with all unit tests | 20 s |
-| `pnpm verify` | Workflow check, lint, type check, unit tests with coverage, build | 1 min |
+| `pnpm verify` | Workflow check, lint, type check, unit tests with coverage, build | 25 s |
 | `pnpm e2e --spec <path>` | Some e2e tests against a fresh build | from 25 s |
 | `pnpm e2e` | All e2e tests | 5 to 7 min |
 | `pnpm e2e:gallery`, `pnpm e2e:styles` | Screenshots or computed styles compared with a local baseline | 3 and 8 min |
