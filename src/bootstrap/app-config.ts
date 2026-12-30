@@ -42,7 +42,7 @@ const samlIdentityProviders = {
       entityId: 'https://samltest.id/saml/idp'
     }
   },
-  // The identity provider of the e2e tests (e2e/harness/saml-idp.js); it only exists while they run
+  // The identity provider of the e2e tests (e2e/harness/saml-idp.ts); it only exists while they run
   localtest: {
     key: 'localtest',
     displayName: 'Local test identity provider',

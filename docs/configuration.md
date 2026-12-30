@@ -7,7 +7,7 @@ The server is configured in two places:
 
 [src/bootstrap/server-config.ts](../src/bootstrap/server-config.ts) (`ServerConfig`) combines both and validates the result with Zod; the server does not start if a value is missing or invalid. A few values go to the browser as well (`exportClientConfigValues`): the application name, the CDN root URL, the disabled features, the admin e-mail address, the cookie names and the plugins.
 
-`dev-tools/tasks.ts` (`omaEnv`) sets the variables for local development, `e2e/harness/config.js` (`getAppEnv`) for the e2e tests. Staging and production set them in their deployment.
+`dev-tools/tasks.ts` (`omaEnv`) sets the variables for local development, `e2e/harness/config.ts` (`getAppEnv`) for the e2e tests. Staging and production set them in their deployment.
 
 ## Environment variables
 

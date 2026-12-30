@@ -11,6 +11,6 @@ Examples: `content-management` (the page loads its data by API) and `document-ca
 7. **Translations:** the page's title in `src/resources/page-names.yml`, its texts in `src/components/pages/<name>.yml`.
 8. **Styles:** an `@source` line in `src/tailwind.css`. The page title has a shared class, `pageTitleClassName` in `src/components/utility-classes.ts`.
 9. **Menu:** if the page belongs there, `src/components/navigation-utils.tsx`.
-10. **Tests:** open the page in `e2e/tests/smoke/` with a role that may see it, and check a role that may not. Add it to `getPages()` in `e2e/support/views.js` for the screenshot comparison.
+10. **Tests:** open the page in `e2e/tests/smoke/` with a role that may see it, and check a role that may not. Add it to `getPages()` in `e2e/support/views.ts` for the screenshot comparison.
 
 If the page shows sections of documents, it needs a `clientPreloader`, see `src/components/pages/revision.tsx` and [architecture.md](../architecture.md#pages-server-rendering-and-hydration).

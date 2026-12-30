@@ -48,7 +48,7 @@ Environment variables (the scripts set them from the arguments; Playwright reads
 | --- | --- |
 | `E2E_EXTERNAL_SERVER=1` | Set by `--external`. |
 | `E2E_WORKERS=<n>` | Default number of workers if `--workers` is not given. |
-| `E2E_TARGET=<name>` | Application under test: `oma-app` (default, this repository), `oma-app-image` (its Docker image, built from the `Dockerfile` on every run) or `oma-web` (the frozen checkout next to it, for the screenshot baseline), see `harness/targets.js`. |
+| `E2E_TARGET=<name>` | Application under test: `oma-app` (default, this repository), `oma-app-image` (its Docker image, built from the `Dockerfile` on every run) or `oma-web` (the frozen checkout next to it, for the screenshot baseline), see `harness/targets.ts`. |
 | `E2E_GALLERY=1` | Run the screenshot gallery instead of the tests (set by `pnpm e2e:gallery`). |
 | `E2E_STYLES=1` | Run the style comparison instead of the tests (set by `pnpm e2e:styles`); with `E2E_STYLES_UPDATE=1` it writes the baseline. |
 
@@ -70,15 +70,15 @@ it tests this repository's own code.
 
 ## What a run does
 
-1. **Build** (`harness/targets.js`). Creates a production build of `oma-app` (the tasks `clean` and `build`
+1. **Build** (`harness/targets.ts`). Creates a production build of `oma-app` (the tasks `clean` and `build`
    of `dev-tools/tasks.ts`) on every run and runs the compiled server (`dist/server/index.js`) with plain node. For the `oma-web` target, it builds JS and CSS only, unless a build made by the
    suite is already there.
-2. **Reset** (`harness/reset.js`). Empties the database `e2e-educandu-db` and the bucket
+2. **Reset** (`harness/reset.ts`). Empties the database `e2e-educandu-db` and the bucket
    `e2e-educandu-cdn`. The developer's own database and bucket are never touched.
-3. **Start** (`harness/environment.js`). Runs the app on port 3100 and the rooms CDN proxy
+3. **Start** (`harness/environment.ts`). Runs the app on port 3100 and the rooms CDN proxy
    (`@educandu/rooms-auth-lambda` dev server) on port 10100, with test settings from
-   `harness/config.js`. Both ports must be free.
-4. **Seed** (`fixture/seed.js`). Loads the fixture through the app's own API and saves a summary
+   `harness/config.ts`. Both ports must be free.
+4. **Seed** (`fixture/seed.ts`). Loads the fixture through the app's own API and saves a summary
    (IDs, slugs, URLs) to `.state/fixture.json` plus a login state per user to `.state/auth/`.
 5. **Test.** Tests read the summary with `getFixture()` and log in with
    `test.use({ storageState: authStateOf('<user>') })`.
@@ -88,15 +88,15 @@ it tests this repository's own code.
 Synthetic data in git (decision D-017). Nothing comes from production, and no test depends on
 external websites.
 
-- `fixture/users.js`: one user per role (`user`, `accredited-author`, `editor`, `maintainer`, `admin`),
+- `fixture/users.ts`: one user per role (`user`, `accredited-author`, `editor`, `maintainer`, `admin`),
   a room owner, two room members and an outsider.
-- `fixture/documents.js`: public documents with different metadata (German, protected, allowed
+- `fixture/documents.ts`: public documents with different metadata (German, protected, allowed
   editors, verified, under review, archived).
 - `fixture/plugins/`: one public document per enabled plugin (39), built from each plugin's
   default content with synthetic text and fixture media.
-- `fixture/rooms.js`: a private and a collaborative room with published, draft and homework
+- `fixture/rooms.ts`: a private and a collaborative room with published, draft and homework
   documents.
-- `fixture/media/`: small generated test files (`generate.js`) for the media library and rooms.
+- `fixture/media/`: small generated test files (`generate.ts`) for the media library and rooms.
   `e2e-playback.webm` (8 seconds, test picture and tone) is for the playback tests and was made with ffmpeg:
 
   ```bash
@@ -113,7 +113,7 @@ The hand-written documents and all media carry the tag `e2e-fixture`, so searche
   `createUser`, `apiClientFor`, `signIn`, `createPublicDocument`, `createRoom`,
   `uploadMediaLibraryItem`. Fixture data is only read.
 - **Global settings.** Tests that change settings for the whole site (announcement, footer links,
-  homepage tags) go into a file named `global-settings.spec.js`. They run in the project
+  homepage tags) go into a file named `global-settings.spec.ts`. They run in the project
   `global-settings`, which depends on all other tests, so they run last; inside, they run serially
   and restore the settings. Run in parallel, an announcement shifted the header under other tests.
   A filtered run (`--spec`, `--grep`) skips the dependency. If an earlier test fails, the
@@ -122,7 +122,7 @@ The hand-written documents and all media carry the tag `e2e-fixture`, so searche
   nothing else exists (`section.SectionDisplay`, upload dropzones). Never a component library's class
   names (`.ant-…`): the components are replaced one type at a time in Phase 5, and the tests must pass
   before and after (D-054).
-- **Components.** How a component type is driven lives in `support/components.js`, written against what
+- **Components.** How a component type is driven lives in `support/components.ts`, written against what
   Ant Design and Radix UI both expose (roles, ARIA attributes, the Web Animations API). Use its helpers:
   `formItem(container, /^Label$/)` for a form field (Ant Design does not link form labels to inputs),
   `chooseSelectOption` and `chooseOption` for selects, `findButtonWithTooltip` and `clickButtonWithTooltip`
@@ -130,31 +130,31 @@ The hand-written documents and all media carry the tag `e2e-fixture`, so searche
   panels, `waitUntilSettled` before clicking into a popup that is still opening. If a replaced component
   breaks a helper, fix the helper, not the tests.
 - **Hydration.** Clicks before React has hydrated a page are lost (issue I-002). An init script
-  (`guardUntilHydrated` in `support/test.js`) makes pages ignore pointer events until then, so
+  (`guardUntilHydrated` in `support/test.ts`) makes pages ignore pointer events until then, so
   Playwright waits before clicking, also after navigations the app starts itself (login redirect,
   popups). `page.goto` and `page.reload` additionally wait for hydration. For pages in another
   browser context, use `newPageIn(context)` instead of `context.newPage()`.
-- **Language switch.** Use `switchLanguage(page, 'EN', 'DE - Deutsch')` from `support/language.js`.
+- **Language switch.** Use `switchLanguage(page, 'EN', 'DE - Deutsch')` from `support/language.ts`.
 - **New contexts.** `browser.newContext()` inherits the test's `storageState`. Pass
   `{ storageState: { cookies: [], origins: [] } }` for an anonymous visitor.
 - **Errors.** Every test fails on uncaught page errors, console errors and 5xx responses. A test
   can accept specific messages with `test.use({ allowedErrors: [...] })`. Pass one RegExp or several
   strings: Playwright reads a two-element array whose second entry is an object as a fixture tuple.
-  Shared allowlists live in `support/known-errors.js`, each with a reason.
+  Shared allowlists live in `support/known-errors.ts`, each with a reason.
 - **SAML login.** The environment starts SimpleSAMLphp in Docker as a local identity provider
-  (`harness/saml-idp.js`, configuration in `saml-idp/`, port 8100) that behaves like Shibboleth with its
+  (`harness/saml-idp.ts`, configuration in `saml-idp/`, port 8100) that behaves like Shibboleth with its
   default settings: signed response, encrypted assertion, persistent user ID. Its keys are created on every
   start. It has the users `student1` to `student40`; every test needs its own. It is not started for the
   screenshot comparison (the login page would show one more button) and for the target `oma-web`; for
   `pnpm e2e:gallery --external`, start the environment with `E2E_GALLERY=1 pnpm e2e:serve`.
-- **Media players.** `support/playback.js` uploads longer media, opens a document with one plugin and presses
+- **Media players.** `support/playback.ts` uploads longer media, opens a document with one plugin and presses
   the buttons of its player. Check what the browser's media elements do (`getMediaStates`, `expectPlaying`,
-  `expectPaused`), not only what the player displays. `simulateYoutube` (`support/youtube.js`) replaces
+  `expectPaused`), not only what the player displays. `simulateYoutube` (`support/youtube.ts`) replaces
   YouTube's IFrame API with a silent player that has a clock, so plyr and the app's YouTube code run
   without the real site. Whether YouTube itself still behaves like that has to be checked by hand.
   `simulateInstrumentSamples` does the same for the piano sounds that players for notes load from the web.
 - **Background jobs.** Events become notifications through a job; wait for the `events`
-  collection instead of sleeping (see `tests/notifications/notifications.spec.js`).
+  collection instead of sleeping (see `tests/notifications/notifications.spec.ts`).
 - **Known bugs.** A test that hits a known app bug is marked `test.fail()` with a comment and listed
   below. When the bug is fixed, Playwright reports "expected to fail, but passed"; then remove
   `test.fail()`.
@@ -164,14 +164,14 @@ The hand-written documents and all media carry the tag `e2e-fixture`, so searche
 | Folder | What is covered |
 | --- | --- |
 | `tests/smoke` | Every page type as anonymous visitor, user and admin; pages a role may not see are denied. |
-| `tests/auth` | Login, logout, redirect after login, registration with email code, password reset, profile, notification settings, role change by an admin. SAML login (`saml.spec.js`): connecting a university login to an account, logging in with it, rejected responses. |
+| `tests/auth` | Login, logout, redirect after login, registration with email code, password reset, profile, notification settings, role change by an admin. SAML login (`saml.spec.ts`): connecting a university login to an account, logging in with it, rejected responses. |
 | `tests/documents` | Creating and editing sections, metadata, revisions (history, comparison, restore), archiving, duplicating, comments, ratings, favorites. |
 | `tests/categories` | Creating, editing, deleting categories, assigning documents, permissions. |
-| `tests/media` | Media library upload (single, multiple, licenses), editing, filters, usage, trash, picking media in the editor. Playback (`playback.spec.js`): play, pause, seek, end, repeat, playback range, volume, speed and fullscreen of the audio, video and YouTube players, both multitrack players, the plugins that control a player, and the sound made from abc notation, MEI and MIDI files. |
+| `tests/media` | Media library upload (single, multiple, licenses), editing, filters, usage, trash, picking media in the editor. Playback (`playback.spec.ts`): play, pause, seek, end, repeat, playback range, volume, speed and fullscreen of the audio, video and YouTube players, both multitrack players, the plugins that control a player, and the sound made from abc notation, MEI and MIDI files. |
 | `tests/search` | Search by tags, filters by type and tag, sorting, media search. |
 | `tests/rooms` | Rooms, invitations, members, room media through the CDN proxy, drafts, collaborative editing, message board, homework submissions with all input plugins, comments on submissions, closed homework. |
 | `tests/plugins` | All 39 plugins: rendering for anonymous visitors, then one edit in the section editor that is saved and shown. |
-| `tests/admin` | Announcement, recommended tags, footer links (`global-settings.spec.js`, run last), document validation batch, statistics. |
+| `tests/admin` | Announcement, recommended tags, footer links (`global-settings.spec.ts`, run last), document validation batch, statistics. |
 | `tests/notifications` | Notifications for edits of favorite documents. |
 | `tests/i18n` | Switching the interface to German and back. |
 | `tests/components` | The behavior of each component type that Phase 5 replaces, one file per type: tooltip, dialog and confirmation, select (pointer and keyboard), form validation (messages, `aria-invalid`, description), toast, table sorting (`aria-sort`), tabs, collapse, date picker, upload. Written and green against Ant Design before the type is replaced; run them with `--spec components/<type>` (D-054). |
@@ -207,7 +207,7 @@ pnpm e2e:report          # expected, actual and diff image of every difference
 - **Rendering artifacts are kept out.** For a full-page screenshot Chromium fires window resize
   events, sometimes with a 1 × 1 px viewport; an init script drops those (mei-studio would show its
   "window was resized" hint). Plugins that render after the page has loaded (mei-studio's verovio
-  notation) are waited for (`PLUGIN_READY` in `gallery/gallery.spec.js`), because two equal
+  notation) are waited for (`PLUGIN_READY` in `gallery/gallery.spec.ts`), because two equal
   screenshots of the unrendered state would count as stable.
 - **Changes that are meant to happen** (Phase 5, shadcn/ui; decision D-057 in the bookkeeping): the
   comparison lists the images that differ; after review, the accepted ones are taken from `oma-app`
@@ -220,7 +220,7 @@ pnpm e2e:report          # expected, actual and diff image of every difference
 ## Style comparison
 
 `styles/` reads the computed styles of every element in the gallery's views (the views are shared in
-`support/views.js`) and compares them with a baseline. It was written for Phase 5b (LESS → Tailwind, D-074), where
+`support/views.ts`) and compares them with a baseline. It was written for Phase 5b (LESS → Tailwind, D-074), where
 the look must not change, and is useful for any refactoring of styles. It runs on request only, not in CI.
 
 ```bash
@@ -254,8 +254,8 @@ pnpm e2e:styles          # on the branch: compare; any difference fails the view
 
 | Area | Bug | Test |
 | --- | --- | --- |
-| Document categories | Creating a category with a name that is already in use answers HTTP 500 (`TypeError: Cannot read properties of null (reading 'createdBy')` in `ClientDataMappingService._getUserMapForDocumentCategories`). The dialog never shows "The category name is already used". | `tests/categories/categories.spec.js` › category names must be unique (`test.fail()`) |
-| Charts plugin | Server and browser render different markup, so React reports hydration errors #418 and #423 on every page with a charts section in voting mode. The page still works after React re-renders it. | Accepted with `CHARTS_HYDRATION_ERRORS` in `tests/rooms/homework.spec.js` |
+| Document categories | Creating a category with a name that is already in use answers HTTP 500 (`TypeError: Cannot read properties of null (reading 'createdBy')` in `ClientDataMappingService._getUserMapForDocumentCategories`). The dialog never shows "The category name is already used". | `tests/categories/categories.spec.ts` › category names must be unique (`test.fail()`) |
+| Charts plugin | Server and browser render different markup, so React reports hydration errors #418 and #423 on every page with a charts section in voting mode. The page still works after React re-renders it. | Accepted with `CHARTS_HYDRATION_ERRORS` in `tests/rooms/homework.spec.ts` |
 
 ### Behavior worth knowing
 
