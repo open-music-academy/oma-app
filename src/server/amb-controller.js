@@ -1,6 +1,6 @@
 import Database from '../stores/database.ts';
 import AmbService from '../services/amb-service.js';
-import requestUtils from '../utils/request-utils.js';
+import requestUtils from '../utils/request-utils.ts';
 import ServerConfig from '../bootstrap/server-config.js';
 import needsApiKey from '../domain/needs-api-key-middleware.ts';
 

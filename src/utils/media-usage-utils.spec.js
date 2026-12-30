@@ -3,7 +3,7 @@ import {
   usageFilterValueToUsageFilterMap,
   usageFilterMapToUsageFilterValue,
   usageFilterValueToRegExp
-} from './media-usage-utils.js';
+} from './media-usage-utils.ts';
 
 describe('media-usage-utils', () => {
   describe('usageFilterValueToUsageFilterMap', () => {

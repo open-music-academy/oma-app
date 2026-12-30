@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import ResourceManager from './resource-manager.js';
+import ResourceManager from './resource-manager.ts';
 
 const translationObjectOriginal = {
   loginLogout: {

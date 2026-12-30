@@ -1,4 +1,4 @@
-import uniqueId from '../../src/utils/unique-id.js';
+import uniqueId from '../../src/utils/unique-id.ts';
 
 export default class Educandu_2023_02_09_01_add_key_to_catalog_plugin_items {
   constructor(db) {

@@ -1,10 +1,10 @@
 import * as z from 'zod';
 import React from 'react';
 import { SIZE } from './constants.ts';
-import cloneDeep from '../../utils/clone-deep.js';
+import cloneDeep from '../../utils/clone-deep.ts';
 import { PLUGIN_GROUP } from '../../domain/constants.ts';
 import MatchingCardsIcon from './matching-cards-icon.tsx';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 import { createDefaultTile, getTilePairCountBySize } from './matching-cards-utils.ts';
 import { couldAccessUrlFromRoom, isInternalSourceType } from '../../utils/source-utils.ts';
 import { validate } from '../../domain/validation.ts';

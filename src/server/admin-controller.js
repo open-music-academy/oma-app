@@ -1,7 +1,7 @@
 import PageRenderer from './page-renderer.jsx';
 import permissions from '../domain/permissions.ts';
 import { PAGE_NAME } from '../domain/page-name.ts';
-import requestUtils from '../utils/request-utils.js';
+import requestUtils from '../utils/request-utils.ts';
 import needsPermission from '../domain/needs-permission-middleware.ts';
 
 class AdminController {

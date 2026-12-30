@@ -12,7 +12,7 @@ import InputAndPreview from '../../components/input-and-preview.tsx';
 import PreviewIcon from '../../components/icons/general/preview-icon.jsx';
 import NeverScrollingTextArea from '../../components/never-scrolling-text-area.tsx';
 import MarkdownResourceSelector from '../../components/markdown-resource-selector.tsx';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 import { noop } from '../../utils/noop.ts';
 import { inputCountClassName } from '../../components/utility-classes.ts';
 import type { ChangeEvent, FocusEvent } from 'react';

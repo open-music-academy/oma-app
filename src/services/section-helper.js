@@ -1,8 +1,8 @@
 import deepEqual from 'fast-deep-equal';
-import Logger from '../common/logger.js';
-import uniqueId from '../utils/unique-id.js';
-import cloneDeep from '../utils/clone-deep.js';
-import { consolidateCdnResourcesForSaving } from '../utils/cdn-resource-utils.js';
+import Logger from '../common/logger.ts';
+import uniqueId from '../utils/unique-id.ts';
+import cloneDeep from '../utils/clone-deep.ts';
+import { consolidateCdnResourcesForSaving } from '../utils/cdn-resource-utils.ts';
 
 const logger = new Logger(import.meta.url);
 

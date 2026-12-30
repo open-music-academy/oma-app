@@ -1,5 +1,5 @@
-import routes from '../../utils/routes.js';
-import Logger from '../../common/logger.js';
+import routes from '../../utils/routes.ts';
+import Logger from '../../common/logger.ts';
 import UsedStorage from '../used-storage.jsx';
 import { useUser } from '../user-context.jsx';
 import FilterInput from '../filter-input.tsx';
@@ -12,7 +12,7 @@ import { useDateFormat } from '../locale-context.jsx';
 import CloseIcon from '../icons/general/close-icon.jsx';
 import StoragePlanSelect from './storage-plan-select.jsx';
 import { handleApiError } from '../../ui/error-helper.js';
-import { ensureIsExcluded } from '../../utils/array-utils.js';
+import { ensureIsExcluded } from '../../utils/array-utils.ts';
 import SettingsIcon from '../icons/main-menu/settings-icon.jsx';
 import UserApiClient from '../../api-clients/user-api-client.js';
 import RoomApiClient from '../../api-clients/room-api-client.js';

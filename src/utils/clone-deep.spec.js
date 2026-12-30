@@ -1,4 +1,4 @@
-import cloneDeep from './clone-deep.js';
+import cloneDeep from './clone-deep.ts';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 describe('clone-deep', () => {

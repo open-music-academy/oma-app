@@ -1,9 +1,9 @@
 import React from 'react';
-import cloneDeep from '../../utils/clone-deep.js';
+import cloneDeep from '../../utils/clone-deep.ts';
 import SelectFieldIcon from './select-field-icon.tsx';
 import { PLUGIN_GROUP } from '../../domain/constants.ts';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 import { createDefaultContent, validateContent } from './select-field-utils.ts';
 import type { TFunction } from 'i18next';
 import type { PluginInfo } from '../plugin-types.ts';

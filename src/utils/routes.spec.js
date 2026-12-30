@@ -1,4 +1,4 @@
-import sut from './routes.js';
+import sut from './routes.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 describe('routes', () => {

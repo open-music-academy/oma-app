@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import FileUploadFieldInfo from './file-upload-field-info.tsx';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 
 describe('file-upload-field-info', () => {
   let sut;

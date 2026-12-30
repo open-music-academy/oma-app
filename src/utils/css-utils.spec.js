@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cssQuote, cssUrl } from './css-utils.js';
+import { cssQuote, cssUrl } from './css-utils.ts';
 
 describe('css-utils', () => {
   describe('cssQuote', () => {

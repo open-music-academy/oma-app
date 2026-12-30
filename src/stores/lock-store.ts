@@ -2,7 +2,7 @@ import type { Collection } from 'mongodb';
 import type { ValueOf } from '../domain/constants.ts';
 import dayjs from 'dayjs';
 import Database from './database.ts';
-import uniqueId from '../utils/unique-id.js';
+import uniqueId from '../utils/unique-id.ts';
 
 const LOCK_TYPE = {
   user: 'user',

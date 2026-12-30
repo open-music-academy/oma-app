@@ -39,7 +39,7 @@
 @import './plugins/orchestration-assistant/orchestration-assistant.css';
 
 /* The files that use Tailwind's classes */
-@source './common/github-flavored-markdown.js';
+@source './common/github-flavored-markdown.ts';
 @source './components/abc-input.tsx';
 @source './components/abc-notation.tsx';
 @source './components/abc-player.tsx';

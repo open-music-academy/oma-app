@@ -2,7 +2,7 @@ import type { Collection, Filter } from 'mongodb';
 import type { DbMediaLibraryItem, DbMediaLibraryItemMetadata } from '../domain/schemas/media-library-item-schemas.ts';
 import Database, { type Projected, type StoreOptions } from './database.ts';
 import { validate } from '../domain/validation.ts';
-import { combineQueryConditions, createTagsPipelineQuery } from '../utils/query-utils.js';
+import { combineQueryConditions, createTagsPipelineQuery } from '../utils/query-utils.ts';
 import {
   mediaLibraryItemDbSchema,
   mediaLibraryItemMetadataUpdateDbSchema

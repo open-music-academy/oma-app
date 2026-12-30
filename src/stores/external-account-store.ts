@@ -1,7 +1,7 @@
 import type { Collection } from 'mongodb';
 import type { DbExternalAccount } from '../domain/schemas/external-account-schemas.ts';
 import Database, { type StoreOptions } from './database.ts';
-import uniqueId from '../utils/unique-id.js';
+import uniqueId from '../utils/unique-id.ts';
 import { validate } from '../domain/validation.ts';
 import { externalAccountDbSchema } from '../domain/schemas/external-account-schemas.ts';
 

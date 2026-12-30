@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Markdown from '../markdown.tsx';
-import routes from '../../utils/routes.js';
+import routes from '../../utils/routes.ts';
 import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
 import { ALERT_TYPE } from '../custom-alert.tsx';
@@ -9,7 +9,7 @@ import CreditsFooter from '../credits-footer.jsx';
 import SectionsDisplay from '../sections-display.jsx';
 import { useDateFormat } from '../locale-context.jsx';
 import PluginRegistry from '../../plugins/plugin-registry.js';
-import { ensurePluginComponentAreLoadedForSections } from '../../utils/plugin-utils.js';
+import { ensurePluginComponentAreLoadedForSections } from '../../utils/plugin-utils.ts';
 import { documentInputShape, documentRevisionShape } from '../../ui/default-prop-types.js';
 
 class DocumentInputPreloader {

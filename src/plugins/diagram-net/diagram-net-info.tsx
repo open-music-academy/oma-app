@@ -1,6 +1,6 @@
 import * as z from 'zod';
 import React from 'react';
-import cloneDeep from '../../utils/clone-deep.js';
+import cloneDeep from '../../utils/clone-deep.ts';
 import DiagramNetIcon from './diagram-net-icon.tsx';
 import { PLUGIN_GROUP } from '../../domain/constants.ts';
 import { validate } from '../../domain/validation.ts';

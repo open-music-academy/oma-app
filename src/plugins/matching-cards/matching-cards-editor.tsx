@@ -3,7 +3,7 @@ import { SIZE } from './constants.ts';
 import React, { useState } from 'react';
 import Info from '../../components/info.tsx';
 import { useTranslation } from 'react-i18next';
-import cloneDeep from '../../utils/clone-deep.js';
+import cloneDeep from '../../utils/clone-deep.ts';
 import { Radio } from '../../components/radio.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { Divider } from '../../components/divider.tsx';

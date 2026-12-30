@@ -1,5 +1,5 @@
 import { Alert } from '../../components/alert.tsx';
-import Logger from '../../common/logger.js';
+import Logger from '../../common/logger.ts';
 import { useTranslation } from 'react-i18next';
 import { DEFAULT_VOICE_VOLUME_VALUE, MAX_NOTE_COUNT_FOR_PLAYBACK } from './constants.ts';
 import { handleError } from '../../ui/error-helper.js';

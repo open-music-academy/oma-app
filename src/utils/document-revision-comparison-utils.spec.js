@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { getInterleavedSectionsChanges, SECTION_CHANGE_TYPE } from './document-revision-comparison-utils.js';
+import { getInterleavedSectionsChanges, SECTION_CHANGE_TYPE } from './document-revision-comparison-utils.ts';
 
 describe('document-revision-comparison-utils', () => {
   describe('getInterleavedSectionsChanges', () => {

@@ -1,9 +1,9 @@
 import * as z from 'zod';
 import React from 'react';
 import PianoIcon from './icons/piano-icon.tsx';
-import cloneDeep from '../../utils/clone-deep.js';
+import cloneDeep from '../../utils/clone-deep.ts';
 import { PLUGIN_GROUP } from '../../domain/constants.ts';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import { validate } from '../../domain/validation.ts';
 import type { TFunction } from 'i18next';

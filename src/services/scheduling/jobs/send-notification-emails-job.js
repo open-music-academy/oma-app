@@ -1,4 +1,4 @@
-import Logger from '../../../common/logger.js';
+import Logger from '../../../common/logger.ts';
 import MailService from '../../mail-service.js';
 import NotificationService from '../../notification-service.js';
 import { EMAIL_NOTIFICATION_SENDER_CRON_PATTERN } from '../../../domain/constants.ts';

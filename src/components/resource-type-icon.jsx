@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import DocumentIcon from './icons/general/document-icon.jsx';
 import { SEARCH_RESOURCE_TYPE } from '../domain/constants.ts';
-import { getResourceIconByResourceType } from '../utils/resource-utils.js';
+import { getResourceIconByResourceType } from '../utils/resource-utils.ts';
 
 function RsourceTypeIcon({ searchResourceType }) {
   const { t } = useTranslation();

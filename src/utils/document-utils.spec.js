@@ -1,7 +1,7 @@
-import uniqueId from './unique-id.js';
+import uniqueId from './unique-id.ts';
 import { ROLE } from '../domain/constants.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { canEditDocument, canRestoreDocumentRevisions, canViewDocument } from './document-utils.js';
+import { canEditDocument, canRestoreDocumentRevisions, canViewDocument } from './document-utils.ts';
 
 describe('document-utils', () => {
   let doc;

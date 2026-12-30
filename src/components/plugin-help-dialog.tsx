@@ -1,7 +1,7 @@
 import Spinner from './spinner.jsx';
 import { Modal } from './modal.tsx';
 import Markdown from './markdown.tsx';
-import Logger from '../common/logger.js';
+import Logger from '../common/logger.ts';
 import { useLocale } from './locale-context.jsx';
 import { useTranslation } from 'react-i18next';
 import { handleApiError } from '../ui/error-helper.js';

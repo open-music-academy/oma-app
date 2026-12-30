@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import MarkdownWithImageInfo from './markdown-with-image-info.tsx';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 
 describe('markdown-with-image-info', () => {
   let sut;

@@ -1,6 +1,6 @@
-import urlUtils from './url-utils.js';
+import urlUtils from './url-utils.ts';
 import escapeStringRegexp from 'escape-string-regexp';
-import { determineMediaDuration } from './media-utils.js';
+import { determineMediaDuration } from './media-utils.ts';
 import {
   SOURCE_TYPE,
   CDN_URL_PREFIX,
@@ -116,7 +116,7 @@ export async function getSourceDuration({ url, cdnRootUrl }: UrlOptions) {
     }
 
     const duration = await determineMediaDuration(accessibleUrl);
-    return duration;
+    return duration ?? 0;
   } catch {
     return 0;
   }

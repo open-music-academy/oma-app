@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { IconUpload, IconLoader2 } from '../../components/icons/icons.tsx';
-import uniqueId from '../../utils/unique-id.js';
+import uniqueId from '../../utils/unique-id.ts';
 import { useService } from '../../components/container-context.js';
 import { FileButton } from '../../components/file-button.tsx';
 import { InputNumber } from '../../components/input-number.tsx';

@@ -7,7 +7,7 @@ import UsedStorage from '../../used-storage.jsx';
 import { useLocale } from '../../locale-context.jsx';
 import { IconArrowLeft, IconLoader2 } from '../../icons/icons.tsx';
 import { FILE_UPLOAD_STATUS } from '../shared/constants.js';
-import { replaceItemAt } from '../../../utils/array-utils.js';
+import { replaceItemAt } from '../../../utils/array-utils.ts';
 import React, { useCallback, useEffect, useState } from 'react';
 import FilesUploadViewer from '../shared/files-upload-viewer.tsx';
 import type { UploadItem } from '../shared/files-upload-viewer.tsx';
@@ -16,7 +16,7 @@ import RoomApiClient from '../../../api-clients/room-api-client.js';
 import { useSessionAwareApiClient } from '../../../ui/api-helper.js';
 import { STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../../domain/constants.ts';
 import { useRoomMediaContext, useSetRoomMediaContext } from '../../room-media-context.jsx';
-import { isEditableImageFile, processFileBeforeUpload } from '../../../utils/storage-utils.js';
+import { isEditableImageFile, processFileBeforeUpload } from '../../../utils/storage-utils.ts';
 import { noop } from '../../../utils/noop.ts';
 import {
   resourceSelectorContentClassName,

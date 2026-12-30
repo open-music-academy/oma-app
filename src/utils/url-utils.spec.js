@@ -1,4 +1,4 @@
-import sut from './url-utils.js';
+import sut from './url-utils.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 describe('url-utils', () => {

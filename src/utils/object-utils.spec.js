@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ensureKeyIsExcluded } from './object-utils.js';
+import { ensureKeyIsExcluded } from './object-utils.ts';
 
 describe('object-utils', () => {
   describe('ensureKeyIsExcluded', () => {

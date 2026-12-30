@@ -3,8 +3,8 @@ import { Input } from '../../components/input.tsx';
 import ListItem from './list-item.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useState, useRef, useEffect } from 'react';
-import uniqueId from '../../utils/unique-id.js';
-import cloneDeep from '../../utils/clone-deep.js';
+import uniqueId from '../../utils/unique-id.ts';
+import cloneDeep from '../../utils/clone-deep.ts';
 import type { SectionDisplayProps } from '../plugin-types.ts';
 import type { ListContent } from './list-info.tsx';
 

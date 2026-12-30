@@ -2,19 +2,19 @@ import util from 'node:util';
 import express from 'express';
 import session from 'express-session';
 import MongoStore from 'connect-mongo';
-import routes from '../utils/routes.js';
-import Logger from '../common/logger.js';
+import routes from '../utils/routes.ts';
+import Logger from '../common/logger.ts';
 import cookieParser from 'cookie-parser';
 import useragent from 'express-useragent';
 import basicAuth from 'express-basic-auth';
 import Database from '../stores/database.ts';
-import requestUtils from '../utils/request-utils.js';
+import requestUtils from '../utils/request-utils.ts';
 import ControllerFactory from './controller-factory.js';
 import ServerConfig from '../bootstrap/server-config.js';
 import { COOKIE_SAME_SITE_POLICY } from '../domain/constants.ts';
 import { getDisposalInfo, DISPOSAL_PRIORITY } from '../common/di.ts';
 import sessionsStoreSpec from '../stores/collection-specs/sessions.ts';
-import { generateSessionId, isSessionValid } from '../utils/session-utils.js';
+import { generateSessionId, isSessionValid } from '../utils/session-utils.ts';
 
 const logger = new Logger(import.meta.url);
 

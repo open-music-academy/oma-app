@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import React, { useRef } from 'react';
-import Logger from '../common/logger.js';
+import Logger from '../common/logger.ts';
 import { Dropdown } from './dropdown.tsx';
 import { Tooltip } from './tooltip.tsx';
 import AbcNotation from './abc-notation.tsx';
@@ -10,7 +10,7 @@ import InputAndPreview from './input-and-preview.tsx';
 import PreviewIcon from './icons/general/preview-icon.jsx';
 import { handleError, handleWarning } from '../ui/error-helper.js';
 import NeverScrollingTextArea from './never-scrolling-text-area.tsx';
-import { convertMusicXmlToAbc, transposeAbc } from '../utils/abc-tools/index.js';
+import { convertMusicXmlToAbc, transposeAbc } from '../utils/abc-tools/index.ts';
 import { IconArrowsDownUp, IconSourceCode, IconTool } from './icons/icons.tsx';
 import { noop } from '../utils/noop.ts';
 import type { ChangeEvent } from 'react';

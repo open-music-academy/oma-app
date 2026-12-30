@@ -56,7 +56,7 @@ Middleware for a single route comes before the handler: `needsPermission(…)` o
 
 ### Routes
 
-The URLs of pages are built with `src/utils/routes.js`, never by hand.
+The URLs of pages are built with `src/utils/routes.ts`, never by hand.
 
 | Controller | Pages | API below `/api/v1` |
 | --- | --- | --- |
@@ -136,4 +136,4 @@ Services record **events** (new document revision, comment, room message, docume
 
 ## Files read at runtime
 
-`src/utils/app-paths.js` resolves the files the server reads at runtime (client build, static files, favicon data, migrations) from the application's root, so the sources (development, tsx) and the compiled server (`dist/server/`) both find them. A new one must also be copied in the `Dockerfile`; `E2E_TARGET=oma-app-image pnpm e2e` checks that.
+`src/utils/app-paths.ts` resolves the files the server reads at runtime (client build, static files, favicon data, migrations) from the application's root, so the sources (development, tsx) and the compiled server (`dist/server/`) both find them. A new one must also be copied in the `Dockerfile`; `E2E_TARGET=oma-app-image pnpm e2e` checks that.

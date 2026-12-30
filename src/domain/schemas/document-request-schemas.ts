@@ -1,7 +1,7 @@
 import * as z from 'zod';
 import { DAY_OF_WEEK } from '../constants.ts';
 import { idOrKeySchema } from './shared-schemas.ts';
-import { dateToNumericDay } from '../../utils/date-utils.js';
+import { dateToNumericDay } from '../../utils/date-utils.ts';
 
 const MIN_DAY_NUMBER = dateToNumericDay(new Date('0000-01-01T00:00:00.000Z'));
 const MAX_DAY_NUMBER = dateToNumericDay(new Date('2999-12-31T23:59:59.999Z'));

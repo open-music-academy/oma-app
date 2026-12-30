@@ -1,6 +1,6 @@
 import express from 'express';
 import httpErrors from 'http-errors';
-import routes from '../utils/routes.js';
+import routes from '../utils/routes.ts';
 import slugify from '@sindresorhus/slugify';
 import { getRouteWildcardValue } from '../utils/route-utils.ts';
 import PageRenderer from './page-renderer.jsx';

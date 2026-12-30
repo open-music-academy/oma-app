@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { addDays, dateToNumericDay, getDayOfWeek, getStartOfDay, parseDaysOfWeek, parseTime } from './date-utils.js';
+import { addDays, dateToNumericDay, getDayOfWeek, getStartOfDay, parseDaysOfWeek, parseTime } from './date-utils.ts';
 
 describe('date-utils', () => {
   let result;

@@ -1,12 +1,12 @@
 import * as z from 'zod';
 import React from 'react';
 import { TESTS_ORDER } from './constants.ts';
-import uniqueId from '../../utils/unique-id.js';
-import cloneDeep from '../../utils/clone-deep.js';
+import uniqueId from '../../utils/unique-id.ts';
+import cloneDeep from '../../utils/clone-deep.ts';
 import QuickTesterIcon from './quick-tester-icon.tsx';
 import { PLUGIN_GROUP } from '../../domain/constants.ts';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 import { validate } from '../../domain/validation.ts';
 import { DUPLICATE_KEYS_MESSAGE, hasUniqueKeys } from '../../domain/schemas/shared-schemas.ts';
 import type { TFunction } from 'i18next';

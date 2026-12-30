@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useService } from './container-context.js';
-import LicenseManager from '../resources/license-manager.js';
+import LicenseManager from '../resources/license-manager.ts';
 import { noop } from '../utils/noop.ts';
 
 export const ALL_RIGHTS_RESERVED_KEY = 'all-rights-reserved';

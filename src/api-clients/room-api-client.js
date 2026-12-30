@@ -1,5 +1,5 @@
 import HttpClient from './http-client.ts';
-import urlUtils from '../utils/url-utils.js';
+import urlUtils from '../utils/url-utils.ts';
 
 class RoomApiClient {
   static dependencies = [HttpClient];

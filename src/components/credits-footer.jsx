@@ -1,4 +1,4 @@
-import routes from '../utils/routes.js';
+import routes from '../utils/routes.ts';
 import { useTranslation } from 'react-i18next';
 import { useRequest } from './request-context.js';
 import LiteralUrlLink from './literal-url-link.jsx';

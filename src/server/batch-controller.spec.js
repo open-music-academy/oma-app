@@ -1,6 +1,6 @@
 import httpMocks from 'node-mocks-http';
 import { EventEmitter } from 'node:events';
-import uniqueId from '../utils/unique-id.js';
+import uniqueId from '../utils/unique-id.ts';
 import { assert, createSandbox } from 'sinon';
 import BatchController from './batch-controller.js';
 import { BATCH_TYPE } from '../domain/constants.ts';

@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import MediaVolumeSlider from './media-volume-slider.tsx';
 import SoloIcon from '../icons/media-player/solo-icon.jsx';
-import { replaceItemAt } from '../../utils/array-utils.js';
+import { replaceItemAt } from '../../utils/array-utils.ts';
 import type { VolumePreset } from './media-player-types.ts';
 
 // The volume sliders of a multitrack player's tracks, each with a solo button, and the selection of a volume preset

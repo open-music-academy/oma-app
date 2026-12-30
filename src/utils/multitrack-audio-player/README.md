@@ -7,7 +7,7 @@ Formerly the npm package `@educandu/multitrack-audio-player` (repository `educan
 ## Usage
 
 ~~~js
-import { MultitrackAudioPlayer, TrackGroup, Track, ... } from '../../utils/multitrack-audio-player/index.js';
+import { MultitrackAudioPlayer, TrackGroup, Track, ... } from '../../utils/multitrack-audio-player/index.ts';
 ~~~
 
 ### Low level API
@@ -37,7 +37,7 @@ const track = new Track({
   // Optional, will be used as a factor when calculating the actual gain of the track.
   masterGain = 1,
   // Optional, can be used to associate custom data with individual tracks. Default: {}
-  customProps: { key: 'some-key', name: 'My track', usage: 'internal' },
+  customProps: { key: 'some-key', name: 'My track', isMainTrack: true },
   // Optional, will be used to decode the audio file, can be replaced
   // by a custom implementation.
   mediaDecoder = new MediaDecoder(),
@@ -101,13 +101,13 @@ const trackGroup = new TrackGroup({
         sourceUrl: 'https://somedomain.com/some-sound.mp3',
         playbackRange: [0, 1],
         gainParams: { gain: 0.5, mute: false },
-        customProps: { name: 'First track' }
+        customProps: { key: 'first', name: 'First track', isMainTrack: true }
       },
       {
         sourceUrl: 'https://somedomain.com/some-other-sound.mp3',
         playbackRange: [0, 1],
         gainParams: { gain: 0.75, mute: false },
-        customProps: { name: 'Second track' }
+        customProps: { key: 'second', name: 'Second track', isMainTrack: false }
       },
     ],
     // Determines, which track should play solo initially (-1 for none)
@@ -165,13 +165,13 @@ const player = new MultitrackAudioPlayer({
         sourceUrl: 'https://somedomain.com/some-sound.mp3',
         playbackRange: [0, 1],
         gainParams: { gain: 0.5, mute: false },
-        customProps: { name: 'First track' }
+        customProps: { key: 'first', name: 'First track', isMainTrack: true }
       },
       {
         sourceUrl: 'https://somedomain.com/some-other-sound.mp3',
         playbackRange: [0, 1],
         gainParams: { gain: 0.75, mute: false },
-        customProps: { name: 'Second track' }
+        customProps: { key: 'second', name: 'Second track', isMainTrack: false }
       },
     ],
     // Determines, which track should play solo initially (-1 for none)

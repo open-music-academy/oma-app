@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { csvToObjects, objectsToCsv } from './csv-utils.js';
+import { csvToObjects, objectsToCsv } from './csv-utils.ts';
 
 describe('csv-utils', () => {
   describe('objectsToCsv', () => {

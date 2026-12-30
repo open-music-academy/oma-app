@@ -8,7 +8,7 @@ import { Switch } from '../../components/switch.tsx';
 import { Radio } from '../../components/radio.tsx';
 import { Tooltip } from '../../components/tooltip.tsx';
 import { Button } from '../../components/ui/button.tsx';
-import cloneDeep from '../../utils/clone-deep.js';
+import cloneDeep from '../../utils/clone-deep.ts';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import { Form, FormItem } from '../../components/form.tsx';

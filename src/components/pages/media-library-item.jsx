@@ -1,14 +1,14 @@
 import PropTypes from 'prop-types';
 import prettyBytes from 'pretty-bytes';
 import React, { useState } from 'react';
-import routes from '../../utils/routes.js';
+import routes from '../../utils/routes.ts';
 import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
 import { useService } from '../container-context.js';
 import { RESOURCE_TYPE } from '../../domain/constants.ts';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
-import { formatMediaPosition } from '../../utils/media-utils.js';
+import { formatMediaPosition } from '../../utils/media-utils.ts';
 import ResourceUrl from '../resource-selector/shared/resource-url.jsx';
 import { mediaLibraryItemShape } from '../../ui/default-prop-types.js';
 import ResourcePreview from '../resource-selector/shared/resource-preview.jsx';

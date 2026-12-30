@@ -5,7 +5,7 @@ import CreditsFooter from '../credits-footer.jsx';
 import SectionsDisplay from '../sections-display.jsx';
 import PluginRegistry from '../../plugins/plugin-registry.js';
 import { documentRevisionShape } from '../../ui/default-prop-types.js';
-import { ensurePluginComponentAreLoadedForSections } from '../../utils/plugin-utils.js';
+import { ensurePluginComponentAreLoadedForSections } from '../../utils/plugin-utils.ts';
 
 class RevisionPreloader {
   static dependencies = [PluginRegistry];

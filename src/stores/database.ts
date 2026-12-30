@@ -1,8 +1,8 @@
 import { firstBy } from 'thenby';
 import url from 'node:url';
-import { appPaths } from '../utils/app-paths.js';
+import { appPaths } from '../utils/app-paths.ts';
 import path from 'node:path';
-import Logger from '../common/logger.js';
+import Logger from '../common/logger.ts';
 import { readdir } from 'node:fs/promises';
 import { Umzug, MongoDBStorage } from 'umzug';
 import usersSpec from './collection-specs/users.ts';

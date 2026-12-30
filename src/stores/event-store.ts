@@ -7,7 +7,7 @@ import type { DbDocument, DbDocumentRevision } from '../domain/schemas/document-
 import type { DbDocumentComment } from '../domain/schemas/document-comment-schemas.ts';
 import type { DbDocumentInput } from '../domain/schemas/document-input-schemas.ts';
 import Database, { type StoreOptions } from './database.ts';
-import uniqueId from '../utils/unique-id.js';
+import uniqueId from '../utils/unique-id.ts';
 import { validate } from '../domain/validation.ts';
 import { EVENT_TYPE } from '../domain/constants.ts';
 import { eventDbSchema } from '../domain/schemas/event-schemas.ts';

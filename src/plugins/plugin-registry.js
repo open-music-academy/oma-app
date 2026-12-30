@@ -1,4 +1,4 @@
-import Logger from '../common/logger.js';
+import Logger from '../common/logger.ts';
 import AudioInfo from './audio/audio-info.tsx';
 import VideoInfo from './video/video-info.tsx';
 import ImageInfo from './image/image-info.tsx';

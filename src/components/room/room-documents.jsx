@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import EmptyState from '../empty-state.tsx';
-import routes from '../../utils/routes.js';
+import routes from '../../utils/routes.ts';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { Tooltip } from '../tooltip.tsx';
@@ -23,7 +23,7 @@ import DocumentApiClient from '../../api-clients/document-api-client.js';
 import { roomDocumentMetadataShape } from '../../ui/default-prop-types.js';
 import React, { Fragment, useCallback, useId, useRef, useState } from 'react';
 import { DOCUMENT_METADATA_MODAL_MODE } from '../document-metadata-modal-utils.js';
-import { ensureIsExcluded, moveItem, swapItemsAt } from '../../utils/array-utils.js';
+import { ensureIsExcluded, moveItem, swapItemsAt } from '../../utils/array-utils.ts';
 import { actionButtonClassName, dangerActionButtonClassName } from '../utility-classes.ts';
 
 function getDocumentsByRoomDictatedOrder(roomDocumentIds, documents) {

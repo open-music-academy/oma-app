@@ -1,7 +1,7 @@
 import { firstBy } from 'thenby';
 import { cn } from 'cn';
 import { Select } from './select.tsx';
-import { delay } from '../utils/time-utils.js';
+import { delay } from '../utils/time-utils.ts';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useRef, useState } from 'react';
 

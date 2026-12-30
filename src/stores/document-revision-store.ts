@@ -2,7 +2,7 @@ import type { Collection, Filter } from 'mongodb';
 import type { DbDocumentRevision } from '../domain/schemas/document-schemas.ts';
 import Database, { type Projected, type StoreOptions } from './database.ts';
 import { validate } from '../domain/validation.ts';
-import { combineQueryConditions } from '../utils/query-utils.js';
+import { combineQueryConditions } from '../utils/query-utils.ts';
 import { documentRevisionDBSchema } from '../domain/schemas/document-schemas.ts';
 
 const documentRevisionCreationProjection = {

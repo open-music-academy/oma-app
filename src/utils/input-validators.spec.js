@@ -1,4 +1,4 @@
-import sut from './input-validators.js';
+import sut from './input-validators.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 describe('input-validators', () => {

@@ -2,7 +2,7 @@ import sax from 'sax';
 import memoizee from 'memoizee';
 import HttpClient from '../api-clients/http-client.ts';
 import ServerConfig from '../bootstrap/server-config.js';
-import { ensureIsUnique } from '../utils/array-utils.js';
+import { ensureIsUnique } from '../utils/array-utils.ts';
 
 const REQUEST_TIMEOUT_IN_MS = 30 * 1000;
 const XMLSN_URI_DS = 'http://www.w3.org/2000/09/xmldsig#';

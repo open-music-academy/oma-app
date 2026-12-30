@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import urlUtils from '../../utils/url-utils.js';
+import urlUtils from '../../utils/url-utils.ts';
 import Markdown from '../../components/markdown.tsx';
 import MiniPager from '../../components/mini-pager.tsx';
 import PdfDocument from '../../components/pdf-document.tsx';

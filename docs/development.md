@@ -15,7 +15,7 @@ The tasks are plain async functions in `dev-tools/tasks.js`; `dev-tools/run.js` 
 
 In development, tsx runs `src/index.js` directly. `dist/client/` and `src/static/` are served at `/`; `dist/server/` is not served.
 
-Files that the server reads at runtime are resolved in `src/utils/app-paths.js`, so that they are found from the sources and from `dist/`. A new one outside `dist/` must also be copied in the `Dockerfile`; check it with `E2E_TARGET=oma-app-image pnpm e2e`.
+Files that the server reads at runtime are resolved in `src/utils/app-paths.ts`, so that they are found from the sources and from `dist/`. A new one outside `dist/` must also be copied in the `Dockerfile`; check it with `E2E_TARGET=oma-app-image pnpm e2e`.
 
 ## TypeScript
 

@@ -1,5 +1,5 @@
 import Cdn from '../stores/cdn.ts';
-import Logger from '../common/logger.js';
+import Logger from '../common/logger.ts';
 import { promises as fs } from 'node:fs';
 import { Container } from '../common/di.ts';
 import Database from '../stores/database.ts';
@@ -9,10 +9,10 @@ import ClientConfig from './client-config.js';
 import spdxLicenseList from 'spdx-license-list';
 import PageResolver from '../domain/page-resolver.ts';
 import PluginRegistry from '../plugins/plugin-registry.js';
-import LicenseManager from '../resources/license-manager.js';
+import LicenseManager from '../resources/license-manager.ts';
 import { ensureDragAndDropIsLoaded } from '../components/lazy-drag-and-drop-container.tsx';
-import { appPaths } from '../utils/app-paths.js';
-import ResourceManager from '../resources/resource-manager.js';
+import { appPaths } from '../utils/app-paths.ts';
+import ResourceManager from '../resources/resource-manager.ts';
 
 const logger = new Logger(import.meta.url);
 

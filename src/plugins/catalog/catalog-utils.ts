@@ -1,5 +1,5 @@
 import * as z from 'zod';
-import uniqueId from '../../utils/unique-id.js';
+import uniqueId from '../../utils/unique-id.ts';
 import { maxDocumentCommentTextLength } from '../../domain/validation-constants.ts';
 import { DISPLAY_MODE, DEFAULT_MAX_TILES_PER_ROW, TILES_HOVER_EFFECT, LINK_SOURCE_TYPE } from './constants.ts';
 import { validate } from '../../domain/validation.ts';

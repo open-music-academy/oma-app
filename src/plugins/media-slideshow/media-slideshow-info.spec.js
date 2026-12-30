@@ -1,7 +1,7 @@
 import { CHAPTER_TYPE } from './constants.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
 import MediaSlideShowInfo from './media-slideshow-info.tsx';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 
 describe('media-slideshow-info', () => {
   let sut;

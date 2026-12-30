@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { ZERO_WIDTH_SPACE } from '../utils/string-utils.js';
+import { ZERO_WIDTH_SPACE } from '../utils/string-utils.ts';
 
 interface BreakIntoWordsProps {
   children?: string | null;

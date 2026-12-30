@@ -1,7 +1,7 @@
 import SettingStore from '../stores/setting-store.ts';
 import TransactionRunner from '../stores/transaction-runner.ts';
-import GithubFlavoredMarkdown from '../common/github-flavored-markdown.js';
-import { consolidateCdnResourcesForSaving } from '../utils/cdn-resource-utils.js';
+import GithubFlavoredMarkdown from '../common/github-flavored-markdown.ts';
+import { consolidateCdnResourcesForSaving } from '../utils/cdn-resource-utils.ts';
 
 class SettingService {
   static dependencies = [SettingStore, TransactionRunner, GithubFlavoredMarkdown];

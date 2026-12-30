@@ -1,6 +1,6 @@
 import SelectFieldInfo from './select-field-info.tsx';
 import { beforeEach, describe, expect, it } from 'vitest';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 
 describe('select-field-info', () => {
   let sut;

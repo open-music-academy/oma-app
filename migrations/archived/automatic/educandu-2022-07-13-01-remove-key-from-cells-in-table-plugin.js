@@ -1,4 +1,4 @@
-import uniqueId from '../../../src/utils/unique-id.js';
+import uniqueId from '../../../src/utils/unique-id.ts';
 
 export default class Educandu_2022_07_13_01_remove_key_from_cells_in_table_plugin {
   constructor(db) {

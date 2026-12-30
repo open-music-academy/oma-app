@@ -8,7 +8,7 @@ import { useStableCallback } from '../../ui/hooks.js';
 import MediaVolumeSlider from './media-volume-slider.tsx';
 import ObjectWidthSlider from '../object-width-slider.tsx';
 import WarningIcon from '../icons/general/warning-icon.jsx';
-import { ensureIsExcluded } from '../../utils/array-utils.js';
+import { ensureIsExcluded } from '../../utils/array-utils.ts';
 import { memoAndTransformProps } from '../../ui/react-helper.jsx';
 import { MEDIA_ASPECT_RATIO, MULTITRACK_PLAYER_TYPE, SOURCE_TYPE, type ValueOf } from '../../domain/constants.ts';
 import { FormItem } from '../form.tsx';

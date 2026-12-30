@@ -1,5 +1,5 @@
 import * as z from 'zod';
-import { SUPPORTED_UI_LANGUAGES } from '../../resources/ui-language.js';
+import { SUPPORTED_UI_LANGUAGES } from '../../resources/ui-language.ts';
 
 export const saveSettingsBodySchema = z.strictObject({
   settings: z.looseObject({})

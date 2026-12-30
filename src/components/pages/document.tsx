@@ -1,15 +1,15 @@
 import classNames from 'classnames';
 import Markdown from '../markdown.tsx';
-import routes from '../../utils/routes.js';
-import Logger from '../../common/logger.js';
+import routes from '../../utils/routes.ts';
+import Logger from '../../common/logger.ts';
 import { useUser } from '../user-context.jsx';
 import JsFocusHeader from '../focus-header.jsx';
 import RatingDialog from '../rating-dialog.jsx';
 import JsPageTemplate from '../page-template.jsx';
-import uniqueId from '../../utils/unique-id.js';
+import uniqueId from '../../utils/unique-id.ts';
 import { ALERT_TYPE } from '../custom-alert.tsx';
 import JsCreditsFooter from '../credits-footer.jsx';
-import cloneDeep from '../../utils/clone-deep.js';
+import cloneDeep from '../../utils/clone-deep.ts';
 import { useRequest } from '../request-context.js';
 import DocumentRating from '../document-rating.tsx';
 import JsFavoriteToggle from '../favorite-toggle.jsx';
@@ -38,7 +38,7 @@ import { handleApiError, handleError } from '../../ui/error-helper.js';
 import DocumentApiClient from '../../api-clients/document-api-client.js';
 import { useDebouncedFetchingState, useIsMounted } from '../../ui/hooks.js';
 import permissions, { hasUserPermission } from '../../domain/permissions.ts';
-import { isRoomOwnerOrInvitedCollaborator } from '../../utils/room-utils.js';
+import { isRoomOwnerOrInvitedCollaborator, type RoomWithMembers } from '../../utils/room-utils.ts';
 import {
   IconTextCaption,
   IconWorldUpload,
@@ -52,7 +52,7 @@ import {
   IconLoader2
 } from '../icons/icons.tsx';
 import { DOCUMENT_METADATA_MODAL_MODE } from '../document-metadata-modal-utils.js';
-import { ensureKeyIsExcluded, mapObjectValues } from '../../utils/object-utils.js';
+import { ensureKeyIsExcluded, mapObjectValues } from '../../utils/object-utils.ts';
 import DocumentInputApiClient from '../../api-clients/document-input-api-client.js';
 import { Form, FormItem } from '../form.tsx';
 import { Breadcrumb } from '../breadcrumb.tsx';
@@ -63,8 +63,8 @@ import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import { ButtonGroup } from '../button-group.tsx';
 import DocumentCommentApiClient from '../../api-clients/document-comment-api-client.js';
-import { ensurePluginComponentAreLoadedForSections } from '../../utils/plugin-utils.js';
-import { createDocumentInputUploadedFileName } from '../../utils/document-input-utils.js';
+import { ensurePluginComponentAreLoadedForSections } from '../../utils/plugin-utils.ts';
+import { createDocumentInputUploadedFileName } from '../../utils/document-input-utils.ts';
 import React, { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ChangeEvent, ComponentType, CSSProperties, ReactNode, RefObject } from 'react';
 import type { TFunction } from 'i18next';
@@ -78,7 +78,7 @@ import {
   moveItem,
   removeItemAt,
   replaceItemAt
-} from '../../utils/array-utils.js';
+} from '../../utils/array-utils.ts';
 import {
   createClipboardTextForSection,
   createNewSectionFromClipboardText,
@@ -98,7 +98,7 @@ import {
   getEditDocRestrictionTooltip,
   getFavoriteActionTooltip,
   tryBringSectionIntoView
-} from '../../utils/document-utils.js';
+} from '../../utils/document-utils.ts';
 import { modalBodyClassName, modalClassName } from '../utility-classes.ts';
 
 const logger = new Logger(import.meta.url);
@@ -122,7 +122,7 @@ type DocumentData = {
     verified?: boolean;
     review?: string;
   } | null;
-  roomContext?: { inputSubmittingDisabled?: boolean } | null;
+  roomContext?: { draft?: boolean; inputSubmittingDisabled?: boolean } | null;
 };
 
 type DocumentRevision = DocumentData & { documentId: string; order: number; createdOn: string; createdBy: UserRef };
@@ -133,7 +133,7 @@ type DocumentCategory = { _id: string; name: string };
 
 type DocumentRatingData = { averageRatingValue: number | null; ratingsCount: number };
 
-type Room = { _id: string; slug: string; name: string; ownedBy: string };
+type Room = RoomWithMembers & { _id: string; slug: string; name: string };
 
 type PageUser = { _id: string; displayName: string } | null;
 

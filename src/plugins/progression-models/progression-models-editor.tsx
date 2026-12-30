@@ -6,7 +6,7 @@ import updateValidation from './update-validation.ts';
 import Info from '../../components/info.tsx';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.tsx';
-import { swapItemsAt, removeItemAt, moveItem } from '../../utils/array-utils.js';
+import { swapItemsAt, removeItemAt, moveItem } from '../../utils/array-utils.ts';
 import { Form, FormItem } from '../../components/form.tsx';
 import type { SectionEditorProps } from '../plugin-types.ts';
 import type { ProgressionModelsContent } from './progression-models-info.tsx';

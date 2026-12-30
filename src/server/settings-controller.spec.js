@@ -1,6 +1,6 @@
 import httpMocks from 'node-mocks-http';
 import { EventEmitter } from 'node:events';
-import uniqueId from '../utils/unique-id.js';
+import uniqueId from '../utils/unique-id.ts';
 import { assert, createSandbox } from 'sinon';
 import SettingsController from './settings-controller.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

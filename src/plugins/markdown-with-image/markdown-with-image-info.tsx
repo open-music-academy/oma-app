@@ -1,10 +1,10 @@
 import * as z from 'zod';
 import React from 'react';
 import { IMAGE_POSITION } from './constants.ts';
-import cloneDeep from '../../utils/clone-deep.js';
+import cloneDeep from '../../utils/clone-deep.ts';
 import { PLUGIN_GROUP } from '../../domain/constants.ts';
 import MarkdownWithImageIcon from './markdown-with-image-icon.tsx';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 import { couldAccessUrlFromRoom, isInternalSourceType } from '../../utils/source-utils.ts';
 import { validate } from '../../domain/validation.ts';
 import type { TFunction } from 'i18next';

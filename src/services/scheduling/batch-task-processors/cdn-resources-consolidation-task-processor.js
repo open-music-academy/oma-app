@@ -1,4 +1,4 @@
-import Logger from '../../../common/logger.js';
+import Logger from '../../../common/logger.ts';
 import RoomService from '../../room-service.js';
 import UserService from '../../user-service.js';
 import SettingService from '../../setting-service.js';

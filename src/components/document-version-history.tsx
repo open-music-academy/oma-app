@@ -1,14 +1,14 @@
 import React, { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
-import routes from '../utils/routes.js';
-import urlUtils from '../utils/url-utils.js';
+import routes from '../utils/routes.ts';
+import urlUtils from '../utils/url-utils.ts';
 import { useDateFormat } from './locale-context.jsx';
 import { Timeline } from './timeline.tsx';
 import { Tooltip } from './tooltip.tsx';
 import { Button } from './ui/button.tsx';
-import { getVersionedDocumentRevisions } from '../utils/document-utils.js';
-import { ensureIsExcluded, ensureIsIncluded } from '../utils/array-utils.js';
+import { getVersionedDocumentRevisions } from '../utils/document-utils.ts';
+import { ensureIsExcluded, ensureIsIncluded } from '../utils/array-utils.ts';
 import { IconEye, IconLink, IconArrowsLeftRight, IconArrowBackUp } from './icons/icons.tsx';
 import {
   HistoryItem,

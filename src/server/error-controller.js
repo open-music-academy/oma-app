@@ -1,9 +1,9 @@
 import createError from 'http-errors';
-import routes from '../utils/routes.js';
-import Logger from '../common/logger.js';
+import routes from '../utils/routes.ts';
+import Logger from '../common/logger.ts';
 import PageRenderer from './page-renderer.jsx';
 import { PAGE_NAME } from '../domain/page-name.ts';
-import requestUtils from '../utils/request-utils.js';
+import requestUtils from '../utils/request-utils.ts';
 import ServerConfig from '../bootstrap/server-config.js';
 import { ERROR_CODES, HTTP_STATUS } from '../domain/constants.ts';
 import { ValidationError } from '../domain/validation.ts';

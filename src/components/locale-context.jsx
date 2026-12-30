@@ -5,16 +5,16 @@ import relativeTime from 'dayjs/plugin/relativeTime.js';
 import localizedFormat from 'dayjs/plugin/localizedFormat.js';
 import memoizee from 'memoizee';
 import PropTypes from 'prop-types';
-import Logger from '../common/logger.js';
+import Logger from '../common/logger.ts';
 import { handleError } from '../ui/error-helper.js';
 import { I18nextProvider, useTranslation } from 'react-i18next';
 import { useService } from './container-context.js';
-import { NO_BREAK_SPACE } from '../utils/string-utils.js';
-import { setLongLastingCookie } from '../common/cookie.js';
-import ResourceManager from '../resources/resource-manager.js';
+import { NO_BREAK_SPACE } from '../utils/string-utils.ts';
+import { setLongLastingCookie } from '../common/cookie.ts';
+import ResourceManager from '../resources/resource-manager.ts';
 import { UI_LANGUAGE_COOKIE_NAME } from '../domain/constants.ts';
 import React, { useMemo, useEffect, useContext } from 'react';
-import { SUPPORTED_UI_LANGUAGES, getLocale } from '../resources/ui-language.js';
+import { SUPPORTED_UI_LANGUAGES, getLocale } from '../resources/ui-language.ts';
 
 const logger = new Logger(import.meta.url);
 

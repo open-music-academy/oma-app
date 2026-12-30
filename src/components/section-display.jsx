@@ -22,7 +22,7 @@ import { memoAndTransformProps } from '../ui/react-helper.jsx';
 import HardDeleteIcon from './icons/general/hard-delete-icon.jsx';
 import EmptyState, { EMPTY_STATE_STATUS } from './empty-state.tsx';
 import CopyToClipboardIcon from './icons/general/copy-to-clipboard-icon.jsx';
-import { getSectionElementDataAttributes } from '../utils/document-utils.js';
+import { getSectionElementDataAttributes } from '../utils/document-utils.ts';
 import DocumentInputSectionComments from './document-input-section-comments.jsx';
 import { IconCheck, IconCircleXFilled, IconX } from './icons/icons.tsx';
 import { sectionContextShape, sectionInputShape, sectionShape } from '../ui/default-prop-types.js';

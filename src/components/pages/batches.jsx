@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
 import { DataTable } from '../data-table.tsx';
 import { List } from '../list.tsx';
-import routes from '../../utils/routes.js';
-import Logger from '../../common/logger.js';
+import routes from '../../utils/routes.ts';
+import Logger from '../../common/logger.ts';
 import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
 import { useIsMounted } from '../../ui/hooks.js';

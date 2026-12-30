@@ -10,7 +10,7 @@ import React, { Fragment, useEffect, useMemo, useState } from 'react';
 import TimecodeFineTunningInput from './timecode-fine-tunning-input.tsx';
 import { MEDIA_SCREEN_MODE, RESOURCE_TYPE } from '../../domain/constants.ts';
 import { getAccessibleUrl, getSourceDuration } from '../../utils/source-utils.ts';
-import { analyzeMediaUrl, ensureValidMediaPosition } from '../../utils/media-utils.js';
+import { analyzeMediaUrl, ensureValidMediaPosition } from '../../utils/media-utils.ts';
 import { noop } from '../../utils/noop.ts';
 import { modalClassName, modalBodyClassName } from '../utility-classes.ts';
 

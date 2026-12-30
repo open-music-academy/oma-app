@@ -8,7 +8,7 @@ import { confirmDelete } from '../confirmation-dialogs.jsx';
 import { usePercentageFormat } from '../locale-context.jsx';
 import { getContrastColor } from '../../ui/color-helper.js';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ensureValidMediaPosition, formatMediaPosition } from '../../utils/media-utils.js';
+import { ensureValidMediaPosition, formatMediaPosition } from '../../utils/media-utils.ts';
 import { noop } from '../../utils/noop.ts';
 import type { CSSProperties, MouseEvent as ReactMouseEvent, TouchEvent as ReactTouchEvent } from 'react';
 

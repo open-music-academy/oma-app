@@ -1,7 +1,7 @@
 import { assert, createSandbox } from 'sinon';
 import RoomService from '../../room-service.js';
 import UserService from '../../user-service.js';
-import uniqueId from '../../../utils/unique-id.js';
+import uniqueId from '../../../utils/unique-id.ts';
 import SettingService from '../../setting-service.js';
 import DocumentService from '../../document-service.js';
 import DocumentCategoryService from '../../document-category-service.js';

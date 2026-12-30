@@ -1,7 +1,7 @@
 import { Tabs } from '../tabs.tsx';
 import React, { useState } from 'react';
 import Restricted from '../restricted.js';
-import routes from '../../utils/routes.js';
+import routes from '../../utils/routes.ts';
 import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
 import UserRoleInfo from '../user-role-info.tsx';

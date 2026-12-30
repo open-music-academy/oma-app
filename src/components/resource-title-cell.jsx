@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import routes from '../utils/routes.js';
+import routes from '../utils/routes.ts';
 import { useTranslation } from 'react-i18next';
 import { useDateFormat } from './locale-context.jsx';
 import ResourceInfoCell from './resource-info-cell.jsx';

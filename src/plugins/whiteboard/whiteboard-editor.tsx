@@ -3,7 +3,7 @@ import { Checkbox } from '../../components/checkbox.tsx';
 import Info from '../../components/info.tsx';
 import { useTranslation } from 'react-i18next';
 import UrlInput from '../../components/url-input.tsx';
-import { ensureIsExcluded } from '../../utils/array-utils.js';
+import { ensureIsExcluded } from '../../utils/array-utils.ts';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import { OPTIMAL_VIEWPORT_WIDTH_FACTOR } from './constants.ts';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';

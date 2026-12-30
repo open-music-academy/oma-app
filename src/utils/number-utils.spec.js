@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { getNumberFromString } from './number-utils.js';
+import { getNumberFromString } from './number-utils.ts';
 
 describe('number-utils', () => {
   describe('getNumberFromString', () => {

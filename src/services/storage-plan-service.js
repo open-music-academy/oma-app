@@ -1,5 +1,5 @@
 import httpErrors from 'http-errors';
-import uniqueId from '../utils/unique-id.js';
+import uniqueId from '../utils/unique-id.ts';
 import UserStore from '../stores/user-store.ts';
 import LockStore from '../stores/lock-store.ts';
 import StoragePlanStore from '../stores/storage-plan-store.ts';

@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import Spinner from '../spinner.jsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
-import routes from '../../utils/routes.js';
+import routes from '../../utils/routes.ts';
 import EmptyState from '../empty-state.tsx';
 import { IconTextCaption, IconBell } from '../icons/icons.tsx';
 import { useTranslation } from 'react-i18next';

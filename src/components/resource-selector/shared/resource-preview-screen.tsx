@@ -4,7 +4,7 @@ import type { CommonMediaFile, MediaLibraryItem, WikimediaFile } from './types.t
 import { Button } from '../../ui/button.tsx';
 import ResourceUrl from './resource-url.jsx';
 import { useTranslation } from 'react-i18next';
-import urlUtils from '../../../utils/url-utils.js';
+import urlUtils from '../../../utils/url-utils.ts';
 import { IconArrowLeft } from '../../icons/icons.tsx';
 import { useService } from '../../container-context.js';
 import ClientConfig from '../../../bootstrap/client-config.js';

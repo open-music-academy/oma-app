@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import InteractiveMediaInfo from './interactive-media-info.tsx';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 
 describe('interactive-media-info', () => {
   let sut;

@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import Logger from '../../../common/logger.js';
+import Logger from '../../../common/logger.ts';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useRef, useState } from 'react';
 import { IconLoader2 } from '../../icons/icons.tsx';

@@ -1,7 +1,7 @@
 import ArrowPanel from './arrow-panel.tsx';
 import React, { useRef, useId } from 'react';
 import { useTranslation } from 'react-i18next';
-import { moveItem } from '../../../utils/array-utils.js';
+import { moveItem } from '../../../utils/array-utils.ts';
 import DragAndDropContainer from '../../../components/drag-and-drop-container.tsx';
 import type { DragAndDropItem } from '../../../components/drag-and-drop-container.tsx';
 import type { ProgressionModelsContent } from '../progression-models-info.tsx';

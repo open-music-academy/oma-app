@@ -6,7 +6,7 @@ The application behind [openmusic.academy](https://openmusic.academy): the Open 
 
 | Folder | Content | Formerly |
 | --- | --- | --- |
-| `src/` | The application: server entry (`index.js`), client entry (`main.js`), style entry (`tailwind.css`), server, services, stores, React components (including the OMA page templates, header and logo), plugins, translations, static files and images (`static/`), favicon sources (`favicon/`) | `educandu` and `oma-web` |
+| `src/` | The application: server entry (`index.ts`), client entry (`main.js`), style entry (`tailwind.css`), server, services, stores, React components (including the OMA page templates, header and logo), plugins, translations, static files and images (`static/`), favicon sources (`favicon/`) | `educandu` and `oma-web` |
 | `src/plugins/<name>/` | The OMA plugins (`list`, `music-mapping`, `piano`, `charts`, `embedded-html`, `flipbook`, `mei-studio`, `gap-genius`, `orchestration-assistant`, `pitch-analyzer`, `progression-models`), next to the built-in ones | 11 plugin repositories |
 | `src/utils/abc-tools/`, `src/utils/multitrack-audio-player/` | MusicXML to ABC conversion and transposition; the multitrack audio player (Web Audio API) | npm packages `@educandu/abc-tools`, `@educandu/multitrack-audio-player` |
 | `src/vendor/` | Third-party code under its own license (`xml2abc.cjs`, LGPL) | `@educandu/abc-tools` |
@@ -48,7 +48,7 @@ Local ports: 3000 app (400x for single instances with `--instances`), 10000 CDN 
 
 ## Docker image
 
-`docker build -t openmusicacademy/oma-app .` builds the whole application inside the image (BuildKit; nothing from the host's `dist/` or `node_modules/` is used). The final stage holds only what the server reads at runtime: the compiled server, the pre-compressed client and static files, the migrations and the production dependencies. A file the server newly reads from `src/` at runtime (`src/utils/app-paths.js`) has to be added to the `Dockerfile`. `E2E_TARGET=oma-app-image pnpm e2e` runs the e2e suite against the image.
+`docker build -t openmusicacademy/oma-app .` builds the whole application inside the image (BuildKit; nothing from the host's `dist/` or `node_modules/` is used). The final stage holds only what the server reads at runtime: the compiled server, the pre-compressed client and static files, the migrations and the production dependencies. A file the server newly reads from `src/` at runtime (`src/utils/app-paths.ts`) has to be added to the `Dockerfile`. `E2E_TARGET=oma-app-image pnpm e2e` runs the e2e suite against the image.
 
 ## Configuration
 

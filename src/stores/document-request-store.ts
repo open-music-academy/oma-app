@@ -2,8 +2,8 @@ import type { Collection } from 'mongodb';
 import type { DbDocumentRequest } from '../domain/schemas/document-request-schemas.ts';
 import Database from './database.ts';
 import { validate } from '../domain/validation.ts';
-import { dateToNumericDay } from '../utils/date-utils.js';
-import { combineQueryConditions } from '../utils/query-utils.js';
+import { dateToNumericDay } from '../utils/date-utils.ts';
+import { combineQueryConditions } from '../utils/query-utils.ts';
 import { documentRequestDbInsertSchema } from '../domain/schemas/document-request-schemas.ts';
 
 type DocumentRequestCounters = Pick<

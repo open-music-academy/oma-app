@@ -1,7 +1,7 @@
 import Cdn from '../stores/cdn.ts';
 import httpErrors from 'http-errors';
 import Database from '../stores/database.ts';
-import uniqueId from '../utils/unique-id.js';
+import uniqueId from '../utils/unique-id.ts';
 import { assert, createSandbox } from 'sinon';
 import { ROLE } from '../domain/constants.ts';
 import StoragePlanStore from '../stores/storage-plan-store.ts';

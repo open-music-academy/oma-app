@@ -25,7 +25,7 @@ WORKDIR /app
 COPY --from=production-dependencies /app/node_modules ./node_modules
 COPY --from=build /app/package.json ./
 COPY --from=build /app/migrations ./migrations
-# The files the server reads from src/ at runtime (src/utils/app-paths.js)
+# The files the server reads from src/ at runtime (src/utils/app-paths.ts)
 COPY --from=build /app/src/static ./src/static
 COPY --from=build /app/src/favicon/favicon-data.json ./src/favicon/
 COPY --from=build /app/dist ./dist

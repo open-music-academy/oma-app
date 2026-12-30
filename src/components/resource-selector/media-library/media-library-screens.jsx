@@ -1,22 +1,22 @@
 import { toast } from 'sonner';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
-import urlUtils from '../../../utils/url-utils.js';
+import urlUtils from '../../../utils/url-utils.ts';
 import { useIsMounted } from '../../../ui/hooks.js';
 import { useService } from '../../container-context.js';
-import { replaceItem } from '../../../utils/array-utils.js';
+import { replaceItem } from '../../../utils/array-utils.ts';
 import ClientConfig from '../../../bootstrap/client-config.js';
 import MediaLibraryEditScreen from './media-library-edit-screen.tsx';
 import { useSessionAwareApiClient } from '../../../ui/api-helper.js';
 import MediaLibrarySearchScreen from './media-library-search-screen.tsx';
 import MediaLibraryUploadScreen from './media-library-upload-screen.tsx';
-import { getCookie, setSessionCookie } from '../../../common/cookie.js';
+import { getCookie, setSessionCookie } from '../../../common/cookie.ts';
 import ResourcePreviewScreen from '../shared/resource-preview-screen.tsx';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { MEDIA_SEARCH_RESOURCE_TYPE } from '../../../domain/constants.ts';
 import MediaLibraryApiClient from '../../../api-clients/media-library-api-client.js';
 import { confirmMediaFileSoftDelete, confirmPublicUploadLiability } from '../../confirmation-dialogs.jsx';
-import { mapMediaSearchResourceTypeToMediaLibraryResourceTypes } from '../../../utils/media-library-utils.js';
+import { mapMediaSearchResourceTypeToMediaLibraryResourceTypes } from '../../../utils/media-library-utils.ts';
 import { noop } from '../../../utils/noop.ts';
 
 const SCREEN = {

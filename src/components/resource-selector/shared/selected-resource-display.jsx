@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { toast } from 'sonner';
 import { Tooltip } from '../../tooltip.tsx';
 import { useTranslation } from 'react-i18next';
-import Logger from '../../../common/logger.js';
+import Logger from '../../../common/logger.ts';
 import { IconLink } from '../../icons/icons.tsx';
 import ResourcePreview from './resource-preview.jsx';
 import BreakIntoWords from '../../break-into-words.tsx';

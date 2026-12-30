@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
-import Logger from '../../common/logger.js';
+import Logger from '../../common/logger.ts';
 import { useTranslation } from 'react-i18next';
-import cloneDeep from '../../utils/clone-deep.js';
+import cloneDeep from '../../utils/clone-deep.ts';
 import LicenseSettings from './license-settings.jsx';
 import { useService } from '../container-context.js';
 import DocumentSelector from '../document-selector.tsx';

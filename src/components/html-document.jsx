@@ -2,7 +2,7 @@ import React from 'react';
 import { parse } from 'parse5';
 import memoizee from 'memoizee';
 import PropTypes from 'prop-types';
-import { kebabCaseToCamelCase } from '../utils/string-utils.js';
+import { kebabCaseToCamelCase } from '../utils/string-utils.ts';
 
 const parseElementDefinitions = memoizee(html => {
   const headElem = parse(html).childNodes[0].childNodes[0];

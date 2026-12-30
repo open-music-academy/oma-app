@@ -1,7 +1,7 @@
 import Info from '../info.tsx';
-import routes from '../../utils/routes.js';
-import urlUtils from '../../utils/url-utils.js';
-import Logger from '../../common/logger.js';
+import routes from '../../utils/routes.ts';
+import urlUtils from '../../utils/url-utils.ts';
+import Logger from '../../common/logger.ts';
 import { useLocale } from '../locale-context.jsx';
 import MarkdownInput from '../markdown-input.tsx';
 import { useDialogs } from '../dialog-context.jsx';

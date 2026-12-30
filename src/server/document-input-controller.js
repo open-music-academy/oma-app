@@ -9,7 +9,7 @@ import DocumentService from '../services/document-service.js';
 import multipartMiddleware from '../domain/multipart-middleware.ts';
 import needsPermission from '../domain/needs-permission-middleware.ts';
 import DocumentInputService from '../services/document-input-service.js';
-import { isRoomOwnerOrInvitedCollaborator } from '../utils/room-utils.js';
+import { isRoomOwnerOrInvitedCollaborator } from '../utils/room-utils.ts';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
 import { validateBody, validateParams, validateQuery } from '../domain/validation-middleware.ts';
 import {

@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import routes from '../utils/routes.js';
+import routes from '../utils/routes.ts';
 import SearchBar from './search-bar.jsx';
 import React, { useState } from 'react';
 import { useUser } from './user-context.jsx';

@@ -25,7 +25,7 @@ import {
 } from './constants.ts';
 import CopyrightNoticeEditor from '../../components/copyright-notice-editor.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
-import { ensureAreExcluded } from '../../utils/array-utils.js';
+import { ensureAreExcluded } from '../../utils/array-utils.ts';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import { useService } from '../../components/container-context.js';
 import { usePercentageFormat } from '../../components/locale-context.jsx';

@@ -1,5 +1,5 @@
 import { assert, createSandbox } from 'sinon';
-import uniqueId from '../../../utils/unique-id.js';
+import uniqueId from '../../../utils/unique-id.ts';
 import DocumentService from '../../document-service.js';
 import { setupTestEnvironment, destroyTestEnvironment } from '../../../test-helper.js';
 import DocumentRegenerationTaskProcessor from './document-regeneration-task-processor.js';

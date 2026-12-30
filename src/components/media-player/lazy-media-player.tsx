@@ -1,4 +1,4 @@
-import Logger from '../../common/logger.js';
+import Logger from '../../common/logger.ts';
 import { useTranslation } from 'react-i18next';
 import { handleError } from '../../ui/error-helper.js';
 import React, { useEffect, useRef, useState } from 'react';

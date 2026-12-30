@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { cssUrl } from '../../utils/css-utils.js';
+import { cssUrl } from '../../utils/css-utils.ts';
 import { useService } from '../container-context.js';
 import { useSettings } from '../settings-context.js';
 import ClientConfig from '../../bootstrap/client-config.js';

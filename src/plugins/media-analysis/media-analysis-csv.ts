@@ -1,7 +1,7 @@
-import uniqueId from '../../utils/unique-id.js';
+import uniqueId from '../../utils/unique-id.ts';
 import { validate } from '../../domain/validation.ts';
 import { chapterSchema } from './media-analysis-utils.ts';
-import { csvToObjects, objectsToCsv } from '../../utils/csv-utils.js';
+import { csvToObjects, objectsToCsv } from '../../utils/csv-utils.ts';
 import type { Chapter } from './media-analysis-utils.ts';
 
 export function exportChaptersToCsv(chapters: Chapter[]) {

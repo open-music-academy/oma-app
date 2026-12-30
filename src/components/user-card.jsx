@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import routes from '../utils/routes.js';
-import urlUtils from '../utils/url-utils.js';
+import routes from '../utils/routes.ts';
+import urlUtils from '../utils/url-utils.ts';
 import { Avatar } from './avatar.tsx';
 import { Card } from './card.tsx';
 import { Tooltip } from './tooltip.tsx';

@@ -10,7 +10,7 @@ import DeleteIcon from '../../icons/general/delete-icon.jsx';
 import { RESOURCE_TYPE } from '../../../domain/constants.ts';
 import PreviewIcon from '../../icons/general/preview-icon.jsx';
 import type { CommonMediaFile } from './types.ts';
-import { getResourceIconByUrl, getResourceType } from '../../../utils/resource-utils.js';
+import { getResourceIconByUrl, getResourceType } from '../../../utils/resource-utils.ts';
 import ActionButton, { ActionButtonGroup, ACTION_BUTTON_INTENT } from '../../action-button.tsx';
 import { noop } from '../../../utils/noop.ts';
 

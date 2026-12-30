@@ -3,7 +3,7 @@ import { cn } from 'cn';
 import type { ComponentType, ReactNode } from 'react';
 import { Card } from './card.tsx';
 import { Tooltip } from './tooltip.tsx';
-import routes from '../utils/routes.js';
+import routes from '../utils/routes.ts';
 import { useTranslation } from 'react-i18next';
 import JsFavoriteToggle from './favorite-toggle.jsx';
 import { useDateFormat } from './locale-context.jsx';

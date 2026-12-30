@@ -2,7 +2,7 @@ import { ValidationError } from '../../domain/validation.ts';
 import { TASK_MODE, TASK_AUDIO_TYPE } from './constants.ts';
 import PitchAnalyzerInfo from './pitch-analyzer-info.tsx';
 import { beforeEach, describe, expect, it } from 'vitest';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 
 function makeDefaultContent() {
   return {

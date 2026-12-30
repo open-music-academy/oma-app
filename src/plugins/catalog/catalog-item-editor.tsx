@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { LINK_SOURCE_TYPE } from './constants.ts';
 import React, { Fragment, useState } from 'react';
 import UrlInput from '../../components/url-input.tsx';
-import { ensureIsExcluded } from '../../utils/array-utils.js';
+import { ensureIsExcluded } from '../../utils/array-utils.ts';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import DocumentSelector from '../../components/document-selector.tsx';
 import { SOURCE_TYPE } from '../../domain/constants.ts';

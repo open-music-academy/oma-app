@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useIsMounted } from '../../ui/hooks.js';
 import { useService } from '../container-context.js';
 import ClientConfig from '../../bootstrap/client-config.js';
-import LicenseManager from '../../resources/license-manager.js';
+import LicenseManager from '../../resources/license-manager.ts';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import EmptyState, { EMPTY_STATE_STATUS } from '../empty-state.tsx';
 import React, { Fragment, useEffect, useRef, useState } from 'react';

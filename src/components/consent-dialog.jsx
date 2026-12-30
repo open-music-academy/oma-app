@@ -9,7 +9,7 @@ import { useSettings } from './settings-context.js';
 import ClientConfig from '../bootstrap/client-config.js';
 import React, { useEffect, useState, useMemo } from 'react';
 import CookieAlertIcon from './icons/general/cookie-alert-icon.jsx';
-import { getCookie, setLongLastingCookie } from '../common/cookie.js';
+import { getCookie, setLongLastingCookie } from '../common/cookie.ts';
 import { modalClassName, modalBodyClassName } from './utility-classes.ts';
 
 const generateCookieHash = consentTextInAllLanguages => {

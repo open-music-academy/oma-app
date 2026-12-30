@@ -1,9 +1,9 @@
 import Cdn from '../stores/cdn.ts';
 import httpErrors from 'http-errors';
-import uniqueId from '../utils/unique-id.js';
+import uniqueId from '../utils/unique-id.ts';
 import Database from '../stores/database.ts';
 import { assert, createSandbox } from 'sinon';
-import cloneDeep from '../utils/clone-deep.js';
+import cloneDeep from '../utils/clone-deep.ts';
 import LockStore from '../stores/lock-store.ts';
 import EventStore from '../stores/event-store.ts';
 import DocumentService from './document-service.js';

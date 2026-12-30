@@ -1,7 +1,7 @@
 import httpErrors from 'http-errors';
 import httpMocks from 'node-mocks-http';
 import { EventEmitter } from 'node:events';
-import uniqueId from '../utils/unique-id.js';
+import uniqueId from '../utils/unique-id.ts';
 import { ROLE } from '../domain/constants.ts';
 import { assert, createSandbox } from 'sinon';
 import DocumentController from './document-controller.js';

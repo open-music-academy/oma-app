@@ -1,6 +1,6 @@
 import React from 'react';
 import PropType from 'prop-types';
-import routes from '../utils/routes.js';
+import routes from '../utils/routes.ts';
 
 function HeaderLogo({ width = 90, height = 32 }) {
   const renderImage = () => (

@@ -1,5 +1,5 @@
 import * as z from 'zod';
-import uniqueId from '../../utils/unique-id.js';
+import uniqueId from '../../utils/unique-id.ts';
 import { MEDIA_ASPECT_RATIO } from '../../domain/constants.ts';
 import { hexCodeValidationPattern } from '../../domain/validation-constants.ts';
 import { validate } from '../../domain/validation.ts';

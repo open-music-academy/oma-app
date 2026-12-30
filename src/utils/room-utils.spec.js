@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isRoomOwner, isRoomOwnerOrInvitedCollaborator, isRoomOwnerOrInvitedMember } from './room-utils.js';
+import { isRoomOwner, isRoomOwnerOrInvitedCollaborator, isRoomOwnerOrInvitedMember } from './room-utils.ts';
 
 describe('room-utils', () => {
   describe('isRoomOwner', () => {
