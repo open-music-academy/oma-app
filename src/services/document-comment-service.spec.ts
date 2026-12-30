@@ -1,3 +1,8 @@
+import type { DbDocumentComment } from '../domain/schemas/document-comment-schemas.ts';
+import type { Stubbed } from '../test-types.ts';
+import type { Container } from '../common/di.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type { DbDocument } from '../domain/schemas/document-schemas.ts';
 import { assert, createSandbox } from 'sinon';
 import EventStore from '../stores/event-store.ts';
 import DocumentCommentService from './document-comment-service.ts';
@@ -12,19 +17,19 @@ import {
 } from '../test-helper.ts';
 
 describe('document-comment-service', () => {
-  let sut;
-  let user;
-  let result;
-  let container;
-  let eventStore;
-  let documentCommentStore;
+  let sut: DocumentCommentService;
+  let user: DbUser;
+  let result: DbDocumentComment | null;
+  let container: Container;
+  let eventStore: Stubbed<EventStore>;
+  let documentCommentStore: DocumentCommentStore;
 
   const now = new Date();
   const sandbox = createSandbox();
 
   beforeAll(async () => {
     container = await setupTestEnvironment();
-    eventStore = container.get(EventStore);
+    eventStore = container.get(EventStore) as Stubbed<EventStore>;
     documentCommentStore = container.get(DocumentCommentStore);
     sut = container.get(DocumentCommentService);
   });
@@ -44,7 +49,7 @@ describe('document-comment-service', () => {
   });
 
   describe('createDocumentComment', () => {
-    let document;
+    let document: DbDocument;
 
     beforeEach(async () => {
       sandbox.stub(eventStore, 'recordDocumentCommentCreatedEvent').resolves();
@@ -75,7 +80,7 @@ describe('document-comment-service', () => {
     });
 
     it('should write it to the database', async () => {
-      const retrievedComment = await documentCommentStore.getDocumentCommentById(result._id);
+      const retrievedComment = await documentCommentStore.getDocumentCommentById(result!._id);
       expect(result).toEqual(retrievedComment);
     });
 
@@ -85,9 +90,9 @@ describe('document-comment-service', () => {
   });
 
   describe('updateDocumentCommentsTopic', () => {
-    let comments;
-    let document;
-    let otherDocument;
+    let comments: DbDocumentComment[];
+    let document: DbDocument;
+    let otherDocument: DbDocument;
 
     beforeEach(async () => {
       document = await createTestDocument(container, user, {});
@@ -135,12 +140,12 @@ describe('document-comment-service', () => {
         oldTopic: 'comment-topic',
         newTopic: 'new-comment-topic'
       });
-      comments = await Promise.all([
+      comments = (await Promise.all([
         documentCommentStore.getDocumentCommentById(comment1._id),
         documentCommentStore.getDocumentCommentById(comment2._id),
         documentCommentStore.getDocumentCommentById(comment3._id),
         documentCommentStore.getDocumentCommentById(comment4._id)
-      ]);
+      ])) as DbDocumentComment[];
     });
 
     it('should update the comments with the given topic in the same document', () => {
@@ -156,8 +161,8 @@ describe('document-comment-service', () => {
   });
 
   describe('deleteDocumentComment', () => {
-    let document;
-    let comment;
+    let document: DbDocument;
+    let comment: Awaited<ReturnType<DocumentCommentService['createDocumentComment']>>;
 
     beforeEach(async () => {
       document = await createTestDocument(container, user, {});

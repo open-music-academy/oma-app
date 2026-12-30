@@ -1,3 +1,4 @@
+import type { DesignerCell } from './table-utils.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { asciiTableToTableValues } from './table-utils.spec.helper.ts';
 import { HORIZONTAL_ALIGNMENT, VERTICAL_ALIGNMENT } from '../../domain/constants.ts';
@@ -46,7 +47,7 @@ describe('table-utils', () => {
 
     testCases.forEach(({ description, expectation, columnCount, expectedOutput }) => {
       describe(description, () => {
-        let result;
+        let result: ReturnType<typeof calculateEvenColumnWidthsInPercent>;
         beforeEach(() => {
           result = calculateEvenColumnWidthsInPercent(columnCount);
         });
@@ -58,7 +59,7 @@ describe('table-utils', () => {
   });
 
   describe('createTableDesignerCells', () => {
-    const createDefaultContentCell = values => ({
+    const createDefaultContentCell = (values: Partial<DesignerCell>) => ({
       designerCellType: DESIGNER_CELL_TYPE.content,
       rowIndex: -1,
       columnIndex: -1,
@@ -757,7 +758,7 @@ describe('table-utils', () => {
 
     testCases.forEach(({ description, expectation, input, expectedOutput }) => {
       describe(description, () => {
-        let result;
+        let result: ReturnType<typeof createTableDesignerCells>;
         beforeEach(() => {
           result = createTableDesignerCells(asciiTableToTableValues(input));
         });
@@ -899,12 +900,12 @@ describe('table-utils', () => {
 
     testCases.forEach(({ description, expectation, rowIndex, input, expectedOutput }) => {
       describe(description, () => {
-        let result;
+        let result: ReturnType<typeof insertRow>;
         beforeEach(() => {
           result = insertRow(asciiTableToTableValues(input), rowIndex);
         });
         it(expectation, () => {
-          expect(result).toStrictEqual(asciiTableToTableValues(expectedOutput, () => expect.any(String)));
+          expect(result).toStrictEqual(asciiTableToTableValues(expectedOutput));
         });
       });
     });
@@ -1031,12 +1032,12 @@ describe('table-utils', () => {
 
     testCases.forEach(({ description, expectation, columnIndex, input, expectedOutput }) => {
       describe(description, () => {
-        let result;
+        let result: ReturnType<typeof insertColumn>;
         beforeEach(() => {
           result = insertColumn(asciiTableToTableValues(input), columnIndex);
         });
         it(expectation, () => {
-          expect(result).toStrictEqual(asciiTableToTableValues(expectedOutput, () => expect.any(String)));
+          expect(result).toStrictEqual(asciiTableToTableValues(expectedOutput));
         });
       });
     });
@@ -1132,12 +1133,12 @@ describe('table-utils', () => {
 
     testCases.forEach(({ description, expectation, rowIndex, input, expectedOutput }) => {
       describe(description, () => {
-        let result;
+        let result: ReturnType<typeof deleteRow>;
         beforeEach(() => {
           result = deleteRow(asciiTableToTableValues(input), rowIndex);
         });
         it(expectation, () => {
-          expect(result).toStrictEqual(asciiTableToTableValues(expectedOutput, () => expect.any(String)));
+          expect(result).toStrictEqual(asciiTableToTableValues(expectedOutput));
         });
       });
     });
@@ -1245,12 +1246,12 @@ describe('table-utils', () => {
 
     testCases.forEach(({ description, expectation, columnIndex, input, expectedOutput }) => {
       describe(description, () => {
-        let result;
+        let result: ReturnType<typeof deleteColumn>;
         beforeEach(() => {
           result = deleteColumn(asciiTableToTableValues(input), columnIndex);
         });
         it(expectation, () => {
-          expect(result).toStrictEqual(asciiTableToTableValues(expectedOutput, () => expect.any(String)));
+          expect(result).toStrictEqual(asciiTableToTableValues(expectedOutput));
         });
       });
     });
@@ -1351,12 +1352,12 @@ describe('table-utils', () => {
 
     testCases.forEach(({ description, expectation, area, input, expectedOutput }) => {
       describe(description, () => {
-        let result;
+        let result: ReturnType<typeof connectCells>;
         beforeEach(() => {
           result = connectCells(asciiTableToTableValues(input), area);
         });
         it(expectation, () => {
-          expect(result).toStrictEqual(asciiTableToTableValues(expectedOutput, () => expect.any(String)));
+          expect(result).toStrictEqual(asciiTableToTableValues(expectedOutput));
         });
       });
     });
@@ -1464,12 +1465,12 @@ describe('table-utils', () => {
 
     testCases.forEach(({ description, expectation, rowIndex, columnIndex, input, expectedOutput }) => {
       describe(description, () => {
-        let result;
+        let result: ReturnType<typeof disconnectCell>;
         beforeEach(() => {
           result = disconnectCell(asciiTableToTableValues(input), rowIndex, columnIndex);
         });
         it(expectation, () => {
-          expect(result).toStrictEqual(asciiTableToTableValues(expectedOutput, () => expect.any(String)));
+          expect(result).toStrictEqual(asciiTableToTableValues(expectedOutput));
         });
       });
     });

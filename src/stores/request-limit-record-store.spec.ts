@@ -1,11 +1,12 @@
+import type { Container } from '../common/di.ts';
 import { createSandbox } from 'sinon';
 import RequestLimitRecordStore from './request-limit-record-store.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { destroyTestEnvironment, setupTestEnvironment, pruneTestEnvironment } from '../test-helper.ts';
 
 describe('request-limit-record-store', () => {
-  let sut;
-  let container;
+  let sut: RequestLimitRecordStore;
+  let container: Container;
   // The collection has a TTL index on expiresOn, and MongoDB's TTL monitor (every 60 s) uses the real
   // clock. With the fake clock at the real time, records written during the test are already expired
   // and can be deleted between two calls. One hour ahead keeps them for the test's duration.
@@ -31,7 +32,7 @@ describe('request-limit-record-store', () => {
   });
 
   describe('createOrUpdateRequestLimitRecord', () => {
-    let result;
+    let result: Awaited<ReturnType<RequestLimitRecordStore['createOrUpdateRequestLimitRecord']>>;
     const ipAddress = '192.168.0.1';
     const requestKey = '/api/v1/users/login';
     const maxRequests = 3;
@@ -47,13 +48,13 @@ describe('request-limit-record-store', () => {
       });
 
       it('should return 1', () => {
-        expect(result.count).toBe(1);
+        expect(result!.count).toBe(1);
       });
     });
 
     describe('when called 2 times, while having maxRequests set to 3', () => {
-      let initialExpiry;
-      let secondExpiry;
+      let initialExpiry: Date;
+      let secondExpiry: Date;
 
       beforeEach(async () => {
         initialExpiry = new Date();
@@ -73,11 +74,11 @@ describe('request-limit-record-store', () => {
       });
 
       it('should return 2', () => {
-        expect(result.count).toBe(2);
+        expect(result!.count).toBe(2);
       });
 
       it('should keep the initial expiry date', () => {
-        expect(result.expiresOn).toEqual(initialExpiry);
+        expect(result!.expiresOn).toEqual(initialExpiry);
       });
     });
 
@@ -104,7 +105,7 @@ describe('request-limit-record-store', () => {
       });
 
       it('should return 3', () => {
-        expect(result.count).toBe(3);
+        expect(result!.count).toBe(3);
       });
     });
 
@@ -137,7 +138,7 @@ describe('request-limit-record-store', () => {
       });
 
       it('should return 3', () => {
-        expect(result.count).toBe(3);
+        expect(result!.count).toBe(3);
       });
     });
   });

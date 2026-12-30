@@ -1,12 +1,14 @@
+import { partial } from '../../test-types.ts';
+import type { MediaSlideshowContent } from './media-slideshow-info.tsx';
 import { CHAPTER_TYPE } from './constants.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
 import MediaSlideShowInfo from './media-slideshow-info.tsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 
 describe('media-slideshow-info', () => {
-  let sut;
+  let sut: MediaSlideShowInfo;
   let result;
-  let content;
+  let content: MediaSlideshowContent;
 
   const otherRoomId = '67890';
   const currentRoomId = '12345';
@@ -17,7 +19,7 @@ describe('media-slideshow-info', () => {
 
   describe('redactContent', () => {
     it('redacts the copyrightNotice', () => {
-      content = {
+      content = partial({
         sourceUrl: '',
         copyrightNotice: `[Click me 1](cdn://room-media/${currentRoomId}/my-file-1.pdf)`,
         chapters: [
@@ -30,14 +32,14 @@ describe('media-slideshow-info', () => {
             text: ''
           }
         ]
-      };
+      });
       result = sut.redactContent(content, otherRoomId);
       expect(result.copyrightNotice).toBe('[Click me 1]()');
       expect(result.chapters[0].image.copyrightNotice).toBe('[Click me 2]()');
     });
 
     it('redacts the chapter text', () => {
-      content = {
+      content = partial({
         sourceUrl: '',
         copyrightNotice: '',
         chapters: [
@@ -50,13 +52,13 @@ describe('media-slideshow-info', () => {
             text: `[Click me](cdn://room-media/${currentRoomId}/my-file-1.pdf)`
           }
         ]
-      };
+      });
       result = sut.redactContent(content, otherRoomId);
       expect(result.chapters[0].text).toBe('[Click me]()');
     });
 
     it('redacts the media source url', () => {
-      content = {
+      content = partial({
         sourceUrl: `room-media/${currentRoomId}/my-video-1.mp4`,
         copyrightNotice: '',
         chapters: [
@@ -69,13 +71,13 @@ describe('media-slideshow-info', () => {
             text: ''
           }
         ]
-      };
+      });
       result = sut.redactContent(content, otherRoomId);
       expect(result.sourceUrl).toBe('');
     });
 
     it('leaves accessible paths intact', () => {
-      content = {
+      content = partial({
         sourceUrl: `room-media/${currentRoomId}/my-video-1.mp4`,
         copyrightNotice: `[Click me 1](cdn://room-media/${currentRoomId}/my-file-1.pdf)`,
         chapters: [
@@ -88,7 +90,7 @@ describe('media-slideshow-info', () => {
             text: `[Click me 3](cdn://room-media/${currentRoomId}/my-file-3.pdf)`
           }
         ]
-      };
+      });
       result = sut.redactContent(content, currentRoomId);
       expect(result).toStrictEqual(content);
     });
@@ -96,7 +98,7 @@ describe('media-slideshow-info', () => {
 
   describe('getCdnResources', () => {
     it('returns CDN resources from copyrightNotice', () => {
-      content = {
+      content = partial({
         sourceUrl: '',
         copyrightNotice: 'This [hyperlink](cdn://media-library/my-file-1.pdf) and [another one](https://google.com)',
         chapters: [
@@ -110,13 +112,13 @@ describe('media-slideshow-info', () => {
             text: ''
           }
         ]
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toStrictEqual(['cdn://media-library/my-file-1.pdf', 'cdn://media-library/my-file-2.pdf']);
     });
 
     it('returns CDN resources from chapter text', () => {
-      content = {
+      content = partial({
         sourceUrl: '',
         copyrightNotice: '',
         chapters: [
@@ -129,13 +131,13 @@ describe('media-slideshow-info', () => {
             text: 'This [hyperlink](cdn://media-library/my-file-1.pdf) and [another one](https://google.com)'
           }
         ]
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toStrictEqual(['cdn://media-library/my-file-1.pdf']);
     });
 
     it('returns empty list for a YouTube resource', () => {
-      content = {
+      content = partial({
         sourceUrl: 'https://youtube.com/something-1',
         copyrightNotice: '',
         chapters: [
@@ -148,13 +150,13 @@ describe('media-slideshow-info', () => {
             text: ''
           }
         ]
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toHaveLength(0);
     });
 
     it('returns empty list for an external resource', () => {
-      content = {
+      content = partial({
         sourceUrl: 'https://someplace.com/video-1.mp4',
         copyrightNotice: '',
         chapters: [
@@ -167,32 +169,32 @@ describe('media-slideshow-info', () => {
             text: ''
           }
         ]
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toHaveLength(0);
     });
 
     it('returns empty list for an internal resource without url', () => {
-      content = {
-        sourceUrl: null,
+      content = partial({
+        sourceUrl: null!,
         copyrightNotice: '',
         chapters: [
           {
             type: CHAPTER_TYPE.image,
             image: {
-              sourceUrl: null,
+              sourceUrl: null!,
               copyrightNotice: ''
             },
             text: ''
           }
         ]
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toHaveLength(0);
     });
 
     it('returns a list with the url for an internal public resource', () => {
-      content = {
+      content = partial({
         sourceUrl: 'cdn://media-library/some-video-1.mp4',
         copyrightNotice: '',
         chapters: [
@@ -205,13 +207,13 @@ describe('media-slideshow-info', () => {
             text: ''
           }
         ]
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toEqual(['cdn://media-library/some-video-1.mp4', 'cdn://media-library/some-video-2.mp4']);
     });
 
     it('returns a list with the url for an internal room-media resource', () => {
-      content = {
+      content = partial({
         sourceUrl: 'cdn://room-media/12345/some-video-1.mp4',
         copyrightNotice: '',
         chapters: [
@@ -224,7 +226,7 @@ describe('media-slideshow-info', () => {
             text: ''
           }
         ]
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toEqual(['cdn://room-media/12345/some-video-1.mp4', 'cdn://room-media/12345/some-video-2.mp4']);
     });

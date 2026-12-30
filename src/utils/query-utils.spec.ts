@@ -3,7 +3,7 @@ import { createTextSearchQuery, createTagsPipelineQuery } from './query-utils.ts
 
 describe('query-utils', () => {
   describe('createTextSearchQuery', () => {
-    let result;
+    let result: ReturnType<typeof createTextSearchQuery>;
 
     const testCases = [
       {
@@ -111,7 +111,7 @@ describe('query-utils', () => {
   });
 
   describe('createTagsPipelineQuery', () => {
-    let result;
+    let result: ReturnType<typeof createTagsPipelineQuery>;
 
     describe('when search string is empty', () => {
       beforeEach(() => {

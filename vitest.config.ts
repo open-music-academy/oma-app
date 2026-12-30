@@ -20,7 +20,8 @@ export default defineConfig({
         'src/plugins/**',
         'src/stores/collection-specs/**',
         'src/test-helper.ts',
-        'src/test-setup.ts'
+        'src/test-setup.ts',
+        'src/test-types.ts'
       ]
     }
   }

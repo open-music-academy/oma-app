@@ -1,19 +1,21 @@
+import type { MatchingCardsContent } from './matching-cards-info.tsx';
 import { SIZE } from './constants.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ensureIsUnique, getSymmetricalDifference } from '../../utils/array-utils.ts';
 import { getRandomizedTilesFromPairs, resizeTilePairs } from './matching-cards-utils.ts';
 
-const createTile = ({ text, sourceUrl, playbackRange } = {}) => ({
+type Tile = MatchingCardsContent['tilePairs'][number][number];
+
+const createTile = ({ text, sourceUrl, playbackRange }: Partial<Tile> = {}): Tile => ({
   text: text || '',
   sourceUrl: sourceUrl || '',
   playbackRange: playbackRange || [0, 1]
 });
 
 describe('matching-cards-utils', () => {
-  let result;
-
   describe('resizeTilePairs', () => {
-    let tilePairs;
+    let result: ReturnType<typeof resizeTilePairs>;
+    let tilePairs: Parameters<typeof getRandomizedTilesFromPairs>[0];
 
     describe('when resizing to a bigger count', () => {
       beforeEach(() => {
@@ -67,7 +69,8 @@ describe('matching-cards-utils', () => {
   });
 
   describe('getRandomizedTilesFromPairs', () => {
-    let tilePairs;
+    let result: ReturnType<typeof getRandomizedTilesFromPairs>;
+    let tilePairs: Parameters<typeof getRandomizedTilesFromPairs>[0];
 
     beforeEach(() => {
       tilePairs = [
@@ -76,7 +79,7 @@ describe('matching-cards-utils', () => {
         [createTile({ text: '3a' }), createTile({ text: '3b' })],
         [createTile({ text: '4a' }), createTile({ text: '4b' })]
       ];
-      result = getRandomizedTilesFromPairs(tilePairs, SIZE.threeByThree);
+      result = getRandomizedTilesFromPairs(tilePairs);
     });
 
     it('returns a flat array', () => {

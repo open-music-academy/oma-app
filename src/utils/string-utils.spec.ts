@@ -20,7 +20,7 @@ describe('string-utils', () => {
     ];
     testCases.forEach(({ input, expectedResult }) => {
       describe(`for input '${input}'`, () => {
-        let result;
+        let result: ReturnType<typeof hasMoreWordCharactersThanNonWordCharacters>;
         beforeEach(() => {
           result = hasMoreWordCharactersThanNonWordCharacters(input);
         });
@@ -180,7 +180,7 @@ describe('string-utils', () => {
     ];
     testCases.forEach(({ description, objectToPrint, expectedResult }) => {
       describe(description, () => {
-        let result;
+        let result: ReturnType<typeof prettyPrintValue>;
         beforeEach(() => {
           result = prettyPrintValue(objectToPrint);
         });

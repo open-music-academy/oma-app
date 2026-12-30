@@ -1,9 +1,10 @@
+import { partial } from '../../test-types.ts';
 import CatalogInfo from './catalog-info.tsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 
 describe('catalog-info', () => {
-  let sut;
+  let sut: CatalogInfo;
 
   const otherRoomId = '67890';
   const currentRoomId = '12345';
@@ -15,7 +16,7 @@ describe('catalog-info', () => {
   describe('redactContent', () => {
     it('redacts all unreachable resources', () => {
       const result = sut.redactContent(
-        {
+        partial({
           title: `We have a link here: <cdn://room-media/${currentRoomId}/my-file-1.pdf>`,
           items: [
             {
@@ -35,7 +36,7 @@ describe('catalog-info', () => {
               image: { sourceUrl: `cdn://room-media/${currentRoomId}/my-image.png` }
             }
           ]
-        },
+        }),
         otherRoomId
       );
       expect(result).toStrictEqual({
@@ -61,39 +62,41 @@ describe('catalog-info', () => {
 
   describe('getCdnResources', () => {
     it('returns a list with all referenced internal URLs', () => {
-      const result = sut.getCdnResources({
-        title: 'We have a link here: <cdn://media-library/some-pdf-1.png>',
-        items: [
-          {
-            title: 'Some title',
-            link: { sourceUrl: 'https://someplace.com/some-page.html', description: 'Some description' },
-            image: { sourceUrl: 'cdn://media-library/some-image-1.png' }
-          },
-          {
-            title: 'Some title',
-            link: { sourceUrl: 'https://someplace.com/some-page.html', description: 'Some description' },
-            image: { sourceUrl: 'cdn://room-media/12345/some-image-2.png' }
-          },
-          {
-            title: 'Some title',
-            link: { sourceUrl: 'https://someplace.com/some-page.html', description: 'Some description' },
-            image: { sourceUrl: 'https://someplace.com/some-image-3.png' }
-          },
-          {
-            title: 'Some title with link <cdn://media-library/some-audio-1.mp3>',
-            link: { sourceUrl: 'https://someplace.com/some-page.html', description: 'Some description' },
-            image: { sourceUrl: 'cdn://media-library/some-image-4.png' }
-          },
-          {
-            title: 'Some title',
-            link: {
-              sourceUrl: 'cdn://media-library/some-pdf-2.png',
-              description: 'Some description with [link](cdn://media-library/some-pdf-3.png)'
+      const result = sut.getCdnResources(
+        partial({
+          title: 'We have a link here: <cdn://media-library/some-pdf-1.png>',
+          items: [
+            {
+              title: 'Some title',
+              link: { sourceUrl: 'https://someplace.com/some-page.html', description: 'Some description' },
+              image: { sourceUrl: 'cdn://media-library/some-image-1.png' }
             },
-            image: { sourceUrl: 'cdn://room-media/12345/some-image-5.png' }
-          }
-        ]
-      });
+            {
+              title: 'Some title',
+              link: { sourceUrl: 'https://someplace.com/some-page.html', description: 'Some description' },
+              image: { sourceUrl: 'cdn://room-media/12345/some-image-2.png' }
+            },
+            {
+              title: 'Some title',
+              link: { sourceUrl: 'https://someplace.com/some-page.html', description: 'Some description' },
+              image: { sourceUrl: 'https://someplace.com/some-image-3.png' }
+            },
+            {
+              title: 'Some title with link <cdn://media-library/some-audio-1.mp3>',
+              link: { sourceUrl: 'https://someplace.com/some-page.html', description: 'Some description' },
+              image: { sourceUrl: 'cdn://media-library/some-image-4.png' }
+            },
+            {
+              title: 'Some title',
+              link: {
+                sourceUrl: 'cdn://media-library/some-pdf-2.png',
+                description: 'Some description with [link](cdn://media-library/some-pdf-3.png)'
+              },
+              image: { sourceUrl: 'cdn://room-media/12345/some-image-5.png' }
+            }
+          ]
+        })
+      );
       expect(result).toStrictEqual([
         'cdn://media-library/some-pdf-1.png',
         'cdn://media-library/some-image-1.png',

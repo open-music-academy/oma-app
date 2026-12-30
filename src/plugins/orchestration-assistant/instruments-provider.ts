@@ -72,7 +72,7 @@ const collection = { ...strings, ...winds, ...brass, ...other };
 
 // section for helper functions
 
-const uniqueById = (list: Instrument[]) => {
+const uniqueById = <T extends { id: string }>(list: T[]) => {
   const seen = new Set<string>();
   return list.filter(item => {
     if (!seen.has(item.id)) {
@@ -83,7 +83,7 @@ const uniqueById = (list: Instrument[]) => {
   });
 };
 
-const getModalSectionObjects = (section: string, instrumentsSelection: Instrument[]) => {
+const getModalSectionObjects = (section: string, instrumentsSelection?: Instrument[]) => {
   let source;
   switch (section) {
     case 'strings':
@@ -130,7 +130,7 @@ const includesAny = (set: Set<string>, ids: string[]) => {
   return ids.some(id => set.has(id));
 };
 
-const getDefaultInstrument = (_id: string | null, name: string): Instrument => {
+const getDefaultInstrument = (_id?: string | null, name?: string): Instrument => {
   return defaultInstrument(`custom-${nanoid(10)}`, name);
 };
 
@@ -173,7 +173,7 @@ const loadInstrumentsFromNames = (names: string[]) => {
   return unique;
 };
 
-const loadInstrumentsFromIds = (ids: string[], contentList?: Instrument[]) => {
+const loadInstrumentsFromIds = (ids?: string[] | null, contentList?: Instrument[]) => {
   if (!Array.isArray(ids) || ids.length === 0) {
     return [];
   }

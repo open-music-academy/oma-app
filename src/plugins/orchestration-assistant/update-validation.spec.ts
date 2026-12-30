@@ -1,3 +1,4 @@
+import type { OrchestrationAssistantContent } from './orchestration-assistant-info.tsx';
 import version from './version.ts';
 import updateValidation from './update-validation.ts';
 import { describe, it, expect, beforeEach } from 'vitest';
@@ -7,9 +8,9 @@ import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 const CURRENT_VERSION = version.toString();
 
 describe('updateValidation.checkContentAfterUpdate', () => {
-  let baseInstrument;
-  let gfm;
-  let REAL_DEFAULTS;
+  let baseInstrument: NonNullable<OrchestrationAssistantContent['instrumentsSelection']>[number];
+  let gfm: GithubFlavoredMarkdown;
+  let REAL_DEFAULTS: OrchestrationAssistantContent;
 
   beforeEach(() => {
     baseInstrument = {
@@ -41,7 +42,7 @@ describe('updateValidation.checkContentAfterUpdate', () => {
     };
     const res = updateValidation.checkContentAfterUpdate(db);
     expect(res).toBe(db);
-    expect(res.unknownKey).toBe('should-stay-because-no-update');
+    expect((res as typeof db).unknownKey).toBe('should-stay-because-no-update');
   });
 
   it('sanitize content if version is missing', () => {
@@ -54,7 +55,7 @@ describe('updateValidation.checkContentAfterUpdate', () => {
       customInstrumentsCache: [null, baseInstrument],
       unknownKey: 'remove-me'
     };
-    const res = updateValidation.checkContentAfterUpdate(db);
+    const res = updateValidation.checkContentAfterUpdate(db as unknown as OrchestrationAssistantContent);
     expect(res._v).toBe(CURRENT_VERSION);
     expect(res.from).toBe(REAL_DEFAULTS.from);
     expect(res.width).toBe(80);
@@ -114,7 +115,7 @@ describe('updateValidation.checkContentAfterUpdate', () => {
       customInstrumentsCache: []
     };
 
-    const res = updateValidation.checkContentAfterUpdate(db);
+    const res = updateValidation.checkContentAfterUpdate(db as unknown as OrchestrationAssistantContent);
     expect(res.width).toBe(60);
     expect(res.from).toBe(REAL_DEFAULTS.from);
   });
@@ -135,6 +136,6 @@ describe('updateValidation.checkContentAfterUpdate', () => {
     const res = updateValidation.checkContentAfterUpdate(db);
     const item = res.instrumentsSelection[0];
     expect(item.id).toBe(baseInstrument.id);
-    expect(item.extra).toBeUndefined();
+    expect(item).not.toHaveProperty('extra');
   });
 });

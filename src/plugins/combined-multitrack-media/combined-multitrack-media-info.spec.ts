@@ -1,11 +1,15 @@
+import { partial } from '../../test-types.ts';
+import type { CombinedMultitrackMediaContent } from './combined-multitrack-media-utils.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
 import CombinedMultitrackMediaInfo from './combined-multitrack-media-info.tsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 
 describe('combined-multitrack-media-info', () => {
-  let sut;
-  let result;
-  let content;
+  let sut: CombinedMultitrackMediaInfo;
+  let result:
+    | ReturnType<CombinedMultitrackMediaInfo['redactContent']>
+    | ReturnType<CombinedMultitrackMediaInfo['getCdnResources']>;
+  let content: CombinedMultitrackMediaContent;
 
   const otherRoomId = '67890';
   const currentRoomId = '12345';
@@ -16,7 +20,7 @@ describe('combined-multitrack-media-info', () => {
 
   describe('redactContent', () => {
     it('redacts the note', () => {
-      content = {
+      content = partial({
         player1: {
           track: {
             copyrightNotice: ''
@@ -36,13 +40,13 @@ describe('combined-multitrack-media-info', () => {
           ]
         },
         note: `[Click me](cdn://room-media/${currentRoomId}/my-file-1.pdf)`
-      };
+      });
       result = sut.redactContent(content, otherRoomId);
       expect(result.note).toBe('[Click me]()');
     });
 
     it('redacts the copyrightNotice', () => {
-      content = {
+      content = partial({
         player1: {
           track: {
             copyrightNotice: `[Click me](cdn://room-media/${currentRoomId}/my-file-1.pdf)`
@@ -62,7 +66,7 @@ describe('combined-multitrack-media-info', () => {
           ]
         },
         note: ''
-      };
+      });
       result = sut.redactContent(content, otherRoomId);
       expect(result.player1.track.copyrightNotice).toBe('[Click me]()');
       expect(result.player2.tracks[0].copyrightNotice).toBe('[Click me]()');
@@ -70,7 +74,7 @@ describe('combined-multitrack-media-info', () => {
     });
 
     it('redacts the media source url', () => {
-      content = {
+      content = partial({
         player1: {
           track: {
             sourceUrl: `cdn://room-media/${currentRoomId}/my-video-1.mp4`,
@@ -93,7 +97,7 @@ describe('combined-multitrack-media-info', () => {
           ]
         },
         note: ''
-      };
+      });
       result = sut.redactContent(content, otherRoomId);
       expect(result.player1.track.sourceUrl).toBe('');
       expect(result.player1.posterImage.sourceUrl).toBe('');
@@ -102,7 +106,7 @@ describe('combined-multitrack-media-info', () => {
     });
 
     it('redacts the poster image source url', () => {
-      content = {
+      content = partial({
         player1: {
           track: {
             sourceUrl: '',
@@ -116,13 +120,13 @@ describe('combined-multitrack-media-info', () => {
           tracks: []
         },
         note: ''
-      };
+      });
       result = sut.redactContent(content, otherRoomId);
       expect(result.player1.posterImage.sourceUrl).toBe('');
     });
 
     it('leaves accessible paths intact', () => {
-      content = {
+      content = partial({
         player1: {
           track: {
             sourceUrl: `cdn://room-media/${currentRoomId}/my-video-1.mp4`,
@@ -145,7 +149,7 @@ describe('combined-multitrack-media-info', () => {
           ]
         },
         note: `[Click me](cdn://room-media/${currentRoomId}/my-file-1.pdf)`
-      };
+      });
       result = sut.redactContent(content, currentRoomId);
       expect(result).toStrictEqual(content);
     });
@@ -153,7 +157,7 @@ describe('combined-multitrack-media-info', () => {
 
   describe('getCdnResources', () => {
     it('returns CDN resources from note', () => {
-      content = {
+      content = partial({
         player1: {
           track: {
             sourceUrl: '',
@@ -176,13 +180,13 @@ describe('combined-multitrack-media-info', () => {
           ]
         },
         note: 'This [hyperlink](cdn://media-library/my-file-1.pdf) and [another one](https://google.com)'
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toStrictEqual(['cdn://media-library/my-file-1.pdf']);
     });
 
     it('returns CDN resources from copyrightNotice', () => {
-      content = {
+      content = partial({
         player1: {
           track: {
             sourceUrl: '',
@@ -207,7 +211,7 @@ describe('combined-multitrack-media-info', () => {
           ]
         },
         note: ''
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toStrictEqual([
         'cdn://media-library/my-file-1.pdf',
@@ -217,7 +221,7 @@ describe('combined-multitrack-media-info', () => {
     });
 
     it('returns empty list for a YouTube resource', () => {
-      content = {
+      content = partial({
         player1: {
           track: {
             sourceUrl: 'https://youtube.com/something',
@@ -240,13 +244,13 @@ describe('combined-multitrack-media-info', () => {
           ]
         },
         note: ''
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toHaveLength(0);
     });
 
     it('returns empty list for an external resource', () => {
-      content = {
+      content = partial({
         player1: {
           track: {
             sourceUrl: 'https://someplace.com/video.mp',
@@ -269,16 +273,16 @@ describe('combined-multitrack-media-info', () => {
           ]
         },
         note: ''
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toHaveLength(0);
     });
 
     it('returns empty list for an internal resource without url', () => {
-      content = {
+      content = partial({
         player1: {
           track: {
-            sourceUrl: null,
+            sourceUrl: null!,
             copyrightNotice: ''
           },
           posterImage: {
@@ -298,13 +302,13 @@ describe('combined-multitrack-media-info', () => {
           ]
         },
         note: ''
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toHaveLength(0);
     });
 
     it('returns a list with the url for an internal public resource', () => {
-      content = {
+      content = partial({
         player1: {
           track: {
             sourceUrl: 'cdn://media-library/some-video-1.mp4',
@@ -327,7 +331,7 @@ describe('combined-multitrack-media-info', () => {
           ]
         },
         note: ''
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toEqual([
         'cdn://media-library/some-video-1.mp4',
@@ -338,7 +342,7 @@ describe('combined-multitrack-media-info', () => {
     });
 
     it('returns a list with the url for an internal room-media resource', () => {
-      content = {
+      content = partial({
         player1: {
           track: {
             sourceUrl: 'cdn://room-media/12345/some-video-1.mp4',
@@ -361,7 +365,7 @@ describe('combined-multitrack-media-info', () => {
           ]
         },
         note: ''
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toEqual([
         'cdn://room-media/12345/some-video-1.mp4',

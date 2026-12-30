@@ -1,3 +1,5 @@
+import type { Instrument } from './orchestration-assistant-types.ts';
+import { partial } from '../../test-types.ts';
 import { nanoid } from 'nanoid';
 import { describe, it, expect } from 'vitest';
 import instrumentsProvider from './instruments-provider.ts';
@@ -100,7 +102,7 @@ describe('instrumentsProvider – helper functions', () => {
     expect(hasTheSameInstruments(['a', 'b'], ['a', 'b', 'c'])).toBe(false);
     expect(hasTheSameInstruments(['a', 'b', 'b'], ['a', 'b'])).toBe(false); // unterschiedliche Längen
     expect(hasTheSameInstruments([], [])).toBe(true);
-    expect(hasTheSameInstruments(['a'], null)).toBe(false);
+    expect(hasTheSameInstruments(['a'], null!)).toBe(false);
   });
 });
 
@@ -153,7 +155,7 @@ describe('instrumentsProvider – getModalSectionObjects', () => {
   it('adopt existing names from instrumentsSelection', () => {
     const base = getModalSectionObjects('strings');
     const first = base[0];
-    const renamed = getModalSectionObjects('strings', [{ id: first.id, name: 'my name' }]);
+    const renamed = getModalSectionObjects('strings', [partial({ id: first.id, name: 'my name' })]);
     const overridden = renamed.find(x => x.id === first.id);
     expect(overridden?.name).toBe('my name');
   });
@@ -223,7 +225,7 @@ describe('instrumentsProvider – loadInstrumentsFromIds', () => {
       { id: 'oap-default-violin', name: 'Geige (custom)' },
       { id: 'oap-default-violoncello', name: 'Cello (custom)' }
     ];
-    const sel = loadInstrumentsFromIds(ids, contentList);
+    const sel = loadInstrumentsFromIds(ids, contentList as Instrument[]);
     expect(sel.find(i => i.id === 'oap-default-violin')?.name).toBe('Geige (custom)');
     expect(sel.find(i => i.id === 'oap-default-violoncello')?.name).toBe('Cello (custom)');
   });
@@ -237,7 +239,7 @@ describe('instrumentsProvider – loadInstrumentsFromIds', () => {
 
   it('gibt [] zurück für ungültige Eingaben', () => {
     expect(loadInstrumentsFromIds()).toEqual([]);
-    expect(loadInstrumentsFromIds(null)).toEqual([]);
+    expect(loadInstrumentsFromIds(null!)).toEqual([]);
     expect(loadInstrumentsFromIds([])).toEqual([]);
   });
 });

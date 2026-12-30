@@ -17,15 +17,15 @@ describe('adapter-pcset-abc', () => {
       });
 
       it('returns empty array when fortePrimeForm is null', () => {
-        expect(pcsetToAbcNotes({ fortePrimeForm: null })).toStrictEqual([]);
+        expect(pcsetToAbcNotes({ fortePrimeForm: null! })).toStrictEqual([]);
       });
 
       it('returns empty array when fortePrimeForm is a number instead of a string', () => {
-        expect(pcsetToAbcNotes({ fortePrimeForm: 47 })).toStrictEqual([]);
+        expect(pcsetToAbcNotes({ fortePrimeForm: 47 as never })).toStrictEqual([]);
       });
 
       it('returns empty array when fortePrimeForm is an array', () => {
-        expect(pcsetToAbcNotes({ fortePrimeForm: [0, 4, 7] })).toStrictEqual([]);
+        expect(pcsetToAbcNotes({ fortePrimeForm: [0, 4, 7] as never })).toStrictEqual([]);
       });
 
       it('returns empty array when fortePrimeForm is an empty string', () => {

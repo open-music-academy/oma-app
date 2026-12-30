@@ -1,3 +1,5 @@
+import { partial } from '../../test-types.ts';
+import type { PitchAnalyzerContent } from './pitch-analyzer-info.tsx';
 import { ValidationError } from '../../domain/validation.ts';
 import { TASK_MODE, TASK_AUDIO_TYPE } from './constants.ts';
 import PitchAnalyzerInfo from './pitch-analyzer-info.tsx';
@@ -23,7 +25,7 @@ function makeDefaultContent() {
 }
 
 describe('pitch-analyzer-info', () => {
-  let sut;
+  let sut: PitchAnalyzerInfo;
 
   beforeEach(() => {
     sut = new PitchAnalyzerInfo(new GithubFlavoredMarkdown());
@@ -68,7 +70,7 @@ describe('pitch-analyzer-info', () => {
     });
 
     it('throws a validation error – not a null exception – for undefined content', () => {
-      expect(() => sut.validateContent()).toThrow(ValidationError);
+      expect(() => sut.validateContent(undefined)).toThrow(ValidationError);
     });
 
     it('throws a validation error – not a null exception – for a number', () => {
@@ -127,7 +129,7 @@ describe('pitch-analyzer-info', () => {
     it('clones the nested taskImage object independently (deep clone)', () => {
       const original = makeDefaultContent();
       const cloned = sut.cloneContent(original);
-      cloned.taskImage.sourceUrl = 'changed';
+      cloned.taskImage!.sourceUrl = 'changed';
       expect(original.taskImage.sourceUrl).toBe('');
     });
   });
@@ -135,7 +137,7 @@ describe('pitch-analyzer-info', () => {
   // ---------------------------------------------------------------------------
   describe('redactContent', () => {
     it('redacts room-media resources from taskDescription for a different room', () => {
-      const content = {
+      const content: PitchAnalyzerContent = {
         ...makeDefaultContent(),
         taskDescription: '![img](cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/img.png)'
       };
@@ -144,7 +146,7 @@ describe('pitch-analyzer-info', () => {
     });
 
     it('leaves room-media resources from the same room intact in taskDescription', () => {
-      const content = {
+      const content: PitchAnalyzerContent = {
         ...makeDefaultContent(),
         taskDescription: '![img](cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/img.png)'
       };
@@ -153,7 +155,7 @@ describe('pitch-analyzer-info', () => {
     });
 
     it('leaves non-room-media CDN resources intact regardless of target room', () => {
-      const content = {
+      const content: PitchAnalyzerContent = {
         ...makeDefaultContent(),
         taskDescription: '![img](cdn://media-library/JgTaqob5vqosBiHsZZoh1/img.png)'
       };
@@ -162,7 +164,7 @@ describe('pitch-analyzer-info', () => {
     });
 
     it('redacts room-media resources from taskImage.copyrightNotice for a different room', () => {
-      const content = {
+      const content: PitchAnalyzerContent = {
         ...makeDefaultContent(),
         taskImage: {
           sourceUrl: '',
@@ -170,11 +172,11 @@ describe('pitch-analyzer-info', () => {
         }
       };
       const result = sut.redactContent(content, 'rebhjf4MLq7yjeoCnYfn7E');
-      expect(result.taskImage.copyrightNotice).toBe('![img]()');
+      expect(result.taskImage!.copyrightNotice).toBe('![img]()');
     });
 
     it('clears taskImage.sourceUrl when it is not accessible from the target room', () => {
-      const content = {
+      const content: PitchAnalyzerContent = {
         ...makeDefaultContent(),
         taskImage: {
           sourceUrl: 'cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/photo.jpg',
@@ -182,11 +184,11 @@ describe('pitch-analyzer-info', () => {
         }
       };
       const result = sut.redactContent(content, 'rebhjf4MLq7yjeoCnYfn7E');
-      expect(result.taskImage.sourceUrl).toBe('');
+      expect(result.taskImage!.sourceUrl).toBe('');
     });
 
     it('preserves taskImage.sourceUrl when it is accessible from the target room', () => {
-      const content = {
+      const content: PitchAnalyzerContent = {
         ...makeDefaultContent(),
         taskImage: {
           sourceUrl: 'cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/photo.jpg',
@@ -194,11 +196,11 @@ describe('pitch-analyzer-info', () => {
         }
       };
       const result = sut.redactContent(content, '63cHjt3BAhGnNxzJGrTsN1');
-      expect(result.taskImage.sourceUrl).toBe('cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/photo.jpg');
+      expect(result.taskImage!.sourceUrl).toBe('cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/photo.jpg');
     });
 
     it('does not mutate the original content object', () => {
-      const content = {
+      const content: PitchAnalyzerContent = {
         ...makeDefaultContent(),
         taskDescription: '![img](cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/img.png)'
       };
@@ -212,7 +214,7 @@ describe('pitch-analyzer-info', () => {
     });
 
     it('does not crash when taskImage is null', () => {
-      const content = { ...makeDefaultContent(), taskImage: null };
+      const content: PitchAnalyzerContent = { ...makeDefaultContent(), taskImage: null! };
       expect(() => sut.redactContent(content, 'any-room-id')).not.toThrow();
     });
 
@@ -222,7 +224,7 @@ describe('pitch-analyzer-info', () => {
     });
 
     it('preserves taskAudioSourceUrl when it is accessible from the target room', () => {
-      const content = {
+      const content: PitchAnalyzerContent = {
         ...makeDefaultContent(),
         taskAudioSourceUrl: 'cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/audio.mp3'
       };
@@ -231,7 +233,7 @@ describe('pitch-analyzer-info', () => {
     });
 
     it('preserves taskAudioSourceUrl when it is a media-library URL (accessible from any room)', () => {
-      const content = {
+      const content: PitchAnalyzerContent = {
         ...makeDefaultContent(),
         taskAudioSourceUrl: 'cdn://media-library/JgTaqob5vqosBiHsZZoh1/audio.mp3'
       };
@@ -240,7 +242,10 @@ describe('pitch-analyzer-info', () => {
     });
 
     it('redacts taskAudioSourceUrl when it belongs to a different room', () => {
-      const content = { ...makeDefaultContent(), taskAudioSourceUrl: 'cdn://room-media/OTHER-ROOM-ID/audio.mp3' };
+      const content: PitchAnalyzerContent = {
+        ...makeDefaultContent(),
+        taskAudioSourceUrl: 'cdn://room-media/OTHER-ROOM-ID/audio.mp3'
+      };
       const result = sut.redactContent(content, '63cHjt3BAhGnNxzJGrTsN1');
       expect(result.taskAudioSourceUrl).toBe('');
     });
@@ -249,7 +254,7 @@ describe('pitch-analyzer-info', () => {
   // ---------------------------------------------------------------------------
   describe('getCdnResources', () => {
     it('returns CDN resources found in taskDescription', () => {
-      const content = {
+      const content: PitchAnalyzerContent = {
         ...makeDefaultContent(),
         taskDescription: '![img](cdn://media-library/JgTaqob5vqosBiHsZZoh1/img.png)'
       };
@@ -257,7 +262,7 @@ describe('pitch-analyzer-info', () => {
     });
 
     it('returns CDN resources found in taskImage.copyrightNotice', () => {
-      const content = {
+      const content: PitchAnalyzerContent = {
         ...makeDefaultContent(),
         taskImage: {
           sourceUrl: '',
@@ -268,7 +273,7 @@ describe('pitch-analyzer-info', () => {
     });
 
     it('includes taskImage.sourceUrl when it is an internal CDN resource', () => {
-      const content = {
+      const content: PitchAnalyzerContent = {
         ...makeDefaultContent(),
         taskImage: {
           sourceUrl: 'cdn://media-library/JgTaqob5vqosBiHsZZoh1/img.png',
@@ -279,7 +284,7 @@ describe('pitch-analyzer-info', () => {
     });
 
     it('does not include external https:// URLs from taskImage.sourceUrl', () => {
-      const content = {
+      const content: PitchAnalyzerContent = {
         ...makeDefaultContent(),
         taskImage: {
           sourceUrl: 'https://external.example.com/image.jpg',
@@ -291,7 +296,7 @@ describe('pitch-analyzer-info', () => {
 
     it('deduplicates resources that appear in multiple fields', () => {
       const url = 'cdn://media-library/JgTaqob5vqosBiHsZZoh1/img.png';
-      const content = {
+      const content: PitchAnalyzerContent = {
         ...makeDefaultContent(),
         taskDescription: `![a](${url}) ![b](${url})`,
         taskImage: { sourceUrl: url, copyrightNotice: '' }
@@ -315,7 +320,7 @@ describe('pitch-analyzer-info', () => {
     });
 
     it('does not crash when taskImage is null', () => {
-      const content = { ...makeDefaultContent(), taskImage: null };
+      const content: PitchAnalyzerContent = { ...makeDefaultContent(), taskImage: null! };
       expect(() => sut.getCdnResources(content)).not.toThrow();
     });
 
@@ -325,7 +330,7 @@ describe('pitch-analyzer-info', () => {
     });
 
     it('includes taskAudioSourceUrl when it is an internal CDN resource', () => {
-      const content = {
+      const content: PitchAnalyzerContent = {
         ...makeDefaultContent(),
         taskAudioSourceUrl: 'cdn://media-library/JgTaqob5vqosBiHsZZoh1/audio.mp3'
       };

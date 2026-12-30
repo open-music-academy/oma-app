@@ -1,3 +1,7 @@
+import { partial } from '../test-types.ts';
+import type { Container } from '../common/di.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type { DbDocument } from '../domain/schemas/document-schemas.ts';
 import { createSandbox } from 'sinon';
 import AmbService from './amb-service.ts';
 import Database from '../stores/database.ts';
@@ -19,11 +23,11 @@ describe('amb-service', () => {
   const origin = 'https://educandu.dev';
   const sandbox = createSandbox();
 
-  let db;
-  let sut;
-  let result;
-  let container;
-  let serverConfig;
+  let db: Database;
+  let sut: AmbService;
+  let result: Awaited<ReturnType<AmbService['getDocumentsAmbMetadata']>>;
+  let container: Container;
+  let serverConfig: ServerConfig;
 
   beforeAll(async () => {
     container = await setupTestEnvironment();
@@ -48,11 +52,11 @@ describe('amb-service', () => {
   });
 
   describe('getDocumentsAmbMetadata', () => {
-    let adminUser;
-    let creatorUser;
-    let contributorUser;
-    let document1;
-    let document2;
+    let adminUser: DbUser;
+    let creatorUser: DbUser;
+    let contributorUser: DbUser;
+    let document1: DbDocument;
+    let document2: DbDocument;
 
     beforeEach(async () => {
       adminUser = await createTestUser(container, {
@@ -83,7 +87,7 @@ describe('amb-service', () => {
           container,
           documentId: document1._id,
           user: adminUser,
-          data: { publicContext: { archived: true } }
+          data: { publicContext: partial({ archived: true }) }
         });
 
         result = await sut.getDocumentsAmbMetadata({ origin });
@@ -123,7 +127,7 @@ describe('amb-service', () => {
           user: contributorUser,
           data: { ...document2 }
         });
-        const room = createTestRoom(container, { ownedBy: creatorUser._id });
+        const room = await createTestRoom(container, { ownedBy: creatorUser._id });
         await createTestDocument(container, creatorUser, {
           title: 'Private closed-doors concert',
           shortDescription: 'Room document',
@@ -196,10 +200,12 @@ describe('amb-service', () => {
 
       describe('and there both settings or ambConfig', () => {
         beforeEach(async () => {
-          await db.settings.insertOne({
-            _id: 'license',
-            value: { url: 'https://creativecommons.org/licenses/by-sa/4.0/deed.de' }
-          });
+          await db.settings.insertOne(
+            partial({
+              _id: 'license',
+              value: { url: 'https://creativecommons.org/licenses/by-sa/4.0/deed.de' }
+            })
+          );
 
           sandbox.stub(serverConfig, 'ambConfig').value({
             publisher: [

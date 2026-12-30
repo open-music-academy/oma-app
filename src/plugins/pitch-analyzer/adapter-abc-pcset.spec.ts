@@ -148,7 +148,7 @@ describe('adapter-abc-pcset', () => {
         const result = lookupPcsetTable([note]);
         expect(result).not.toBeNull();
         expect(result).not.toBeUndefined();
-        expect(typeof result.fortePrimeForm).toBe('string');
+        expect(typeof result!.fortePrimeForm).toBe('string');
       });
     });
 

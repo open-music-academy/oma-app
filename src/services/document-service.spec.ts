@@ -1,3 +1,9 @@
+import { type Stubbed, partial } from '../test-types.ts';
+import type { Container } from '../common/di.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type { DbRoom } from '../domain/schemas/room-schemas.ts';
+import type { DbDocumentInput } from '../domain/schemas/document-input-schemas.ts';
+import type { DbDocument, DbDocumentRevision } from '../domain/schemas/document-schemas.ts';
 import Cdn from '../stores/cdn.ts';
 import httpErrors from 'http-errors';
 import uniqueId from '../utils/unique-id.ts';
@@ -38,25 +44,25 @@ describe('document-service', () => {
   const sandbox = createSandbox();
   const now = new Date();
 
-  let eventStore;
-  let lockStore;
-  let container;
-  let adminUser;
-  let user;
-  let sut;
-  let cdn;
-  let db;
+  let eventStore: Stubbed<EventStore>;
+  let lockStore: Stubbed<LockStore>;
+  let container: Container;
+  let adminUser: DbUser;
+  let user: DbUser;
+  let sut: Stubbed<DocumentService>;
+  let cdn: Stubbed<Cdn>;
+  let db: Database;
 
   beforeAll(async () => {
     container = await setupTestEnvironment();
     adminUser = await createTestUser(container, { email: 'admin@test.com', role: ROLE.admin });
     user = await createTestUser(container, { email: 'user@test.com', role: ROLE.user });
 
-    eventStore = container.get(EventStore);
-    lockStore = container.get(LockStore);
-    sut = container.get(DocumentService);
+    eventStore = container.get(EventStore) as Stubbed<EventStore>;
+    lockStore = container.get(LockStore) as Stubbed<LockStore>;
+    sut = container.get(DocumentService) as Stubbed<DocumentService>;
     db = container.get(Database);
-    cdn = container.get(Cdn);
+    cdn = container.get(Cdn) as Stubbed<Cdn>;
   });
 
   afterAll(async () => {
@@ -73,10 +79,10 @@ describe('document-service', () => {
   });
 
   describe('createDocument', () => {
-    let data;
-    let room;
-    let createdDocument;
-    let createdRevision;
+    let data: Parameters<DocumentService['createDocument']>[0]['data'];
+    let room: DbRoom;
+    let createdDocument: Awaited<ReturnType<DocumentService['createDocument']>>;
+    let createdRevision: DbDocumentRevision | null;
     const roomLock = { _id: uniqueId.create() };
     const documentLock = { _id: uniqueId.create() };
 
@@ -154,15 +160,15 @@ describe('document-service', () => {
     });
 
     it('creates an _id', () => {
-      expect(createdRevision._id).toMatch(/\w+/);
+      expect(createdRevision!._id).toMatch(/\w+/);
     });
 
     it('creates a document id', () => {
-      expect(createdRevision.documentId).toMatch(/\w+/);
+      expect(createdRevision!.documentId).toMatch(/\w+/);
     });
 
     it('takes a lock on the document', () => {
-      assert.calledWith(lockStore.takeDocumentLock, createdRevision.documentId);
+      assert.calledWith(lockStore.takeDocumentLock, createdRevision!.documentId);
     });
 
     it('takes a lock on the room', () => {
@@ -174,11 +180,11 @@ describe('document-service', () => {
         ...data,
         sections: [
           {
-            ...data.sections[0],
+            ...data.sections![0],
             revision: expect.stringMatching(/\w+/)
           },
           {
-            ...data.sections[1],
+            ...data.sections![1],
             revision: expect.stringMatching(/\w+/)
           }
         ],
@@ -190,14 +196,14 @@ describe('document-service', () => {
     });
 
     it('generates ids for the sections revisions', () => {
-      createdRevision.sections.forEach((section, index) => {
+      createdRevision!.sections.forEach((section, index) => {
         expect(section.revision).toMatch(/\w+/);
-        expect(section.revision).not.toEqual(data.sections[index].revision);
+        expect(section.revision).not.toEqual(data.sections![index].revision);
       });
     });
 
     it('saves all referenced cdn resources with the revision', () => {
-      expect(createdRevision.cdnResources).toEqual([
+      expect(createdRevision!.cdnResources).toEqual([
         'cdn://media-library/image-1.png',
         'cdn://media-library/image-2.png',
         'cdn://media-library/video-1.mp4'
@@ -222,7 +228,7 @@ describe('document-service', () => {
 
     it('updates the room containing the document', async () => {
       const updatedRoom = await db.rooms.findOne({ _id: room._id });
-      expect(updatedRoom.documents).toEqual([createdDocument._id]);
+      expect(updatedRoom!.documents).toEqual([createdDocument._id]);
     });
 
     it('saves the revision data onto the document', () => {
@@ -230,15 +236,15 @@ describe('document-service', () => {
         ...data,
         sections: [
           {
-            ...data.sections[0],
+            ...data.sections![0],
             revision: expect.stringMatching(/\w+/)
           },
           {
-            ...data.sections[1],
+            ...data.sections![1],
             revision: expect.stringMatching(/\w+/)
           }
         ],
-        revision: createdRevision._id,
+        revision: createdRevision!._id,
         createdOn: now,
         createdBy: user._id,
         updatedOn: now,
@@ -270,15 +276,15 @@ describe('document-service', () => {
   });
 
   describe('updateDocument', () => {
-    let rev1Data;
-    let rev2Data;
-    let rev2Tick;
-    let rev1CreatingUser;
-    let rev2CreatingUser;
-    let documentAfterRev1;
-    let documentAfterRev2;
-    let persistedRevision1;
-    let persistedRevision2;
+    let rev1Data: Parameters<DocumentService['createDocument']>[0]['data'];
+    let rev2Data: Parameters<DocumentService['updateDocument']>[0]['data'];
+    let rev2Tick: Date;
+    let rev1CreatingUser: DbUser;
+    let rev2CreatingUser: DbUser;
+    let documentAfterRev1: Awaited<ReturnType<DocumentService['createDocument']>>;
+    let documentAfterRev2: Awaited<ReturnType<DocumentService['updateDocument']>>;
+    let persistedRevision1: DbDocumentRevision | null;
+    let persistedRevision2: DbDocumentRevision | null;
 
     beforeEach(async () => {
       sandbox.stub(eventStore, 'recordDocumentRevisionCreatedEvent').resolves();
@@ -363,7 +369,7 @@ describe('document-service', () => {
         language: 'de',
         sections: [
           {
-            ...rev1Data.sections[1]
+            ...rev1Data.sections![1]
           },
           {
             ...createDefaultSection(),
@@ -397,11 +403,11 @@ describe('document-service', () => {
     });
 
     it('creates an _id', () => {
-      expect(persistedRevision2._id).toMatch(/\w+/);
+      expect(persistedRevision2!._id).toMatch(/\w+/);
     });
 
     it('sets the same document id', () => {
-      expect(persistedRevision2.documentId).toBe(persistedRevision1.documentId);
+      expect(persistedRevision2!.documentId).toBe(persistedRevision1!.documentId);
     });
 
     it('saves the second revision', () => {
@@ -410,11 +416,11 @@ describe('document-service', () => {
         createdBecause: 'My reason',
         sections: [
           {
-            ...rev2Data.sections[0],
+            ...rev2Data.sections![0],
             revision: expect.stringMatching(/\w+/)
           },
           {
-            ...rev2Data.sections[1],
+            ...rev2Data.sections![1],
             revision: expect.stringMatching(/\w+/)
           }
         ],
@@ -426,14 +432,14 @@ describe('document-service', () => {
     });
 
     it('generates ids for the sections revisions', () => {
-      persistedRevision2.sections.forEach((section, index) => {
+      persistedRevision2!.sections.forEach((section, index) => {
         expect(section.revision).toMatch(/\w+/);
-        expect(section.revision).not.toEqual(rev2Data.sections[index].revision);
+        expect(section.revision).not.toEqual(rev2Data.sections![index].revision);
       });
     });
 
     it('updates the referenced cdn resources to only the used ones', () => {
-      expect(persistedRevision2.cdnResources).toEqual([
+      expect(persistedRevision2!.cdnResources).toEqual([
         'cdn://media-library/video-1.mp4',
         'cdn://media-library/video-2.mp4'
       ]);
@@ -444,15 +450,15 @@ describe('document-service', () => {
         ...rev2Data,
         sections: [
           {
-            ...rev2Data.sections[0],
+            ...rev2Data.sections![0],
             revision: expect.stringMatching(/\w+/)
           },
           {
-            ...rev2Data.sections[1],
+            ...rev2Data.sections![1],
             revision: expect.stringMatching(/\w+/)
           }
         ],
-        revision: persistedRevision2._id,
+        revision: persistedRevision2!._id,
         createdOn: now,
         createdBy: rev1CreatingUser._id,
         updatedOn: rev2Tick,
@@ -485,9 +491,9 @@ describe('document-service', () => {
 
   describe('publishDocument', () => {
     describe('when the document is not a room document', () => {
-      let document;
-      let documentData;
-      let documentMetadata;
+      let document: Awaited<ReturnType<DocumentService['createDocument']>>;
+      let documentData: Parameters<DocumentService['createDocument']>[0]['data'];
+      let documentMetadata: Parameters<DocumentService['updateDocumentMetadata']>[0]['metadata'];
 
       beforeEach(async () => {
         documentMetadata = {
@@ -527,10 +533,10 @@ describe('document-service', () => {
     });
 
     describe('when the user is not the room owner', () => {
-      let document;
-      let documentData;
-      let publishingUser;
-      let documentMetadata;
+      let document: Awaited<ReturnType<DocumentService['createDocument']>>;
+      let documentData: Parameters<DocumentService['createDocument']>[0]['data'];
+      let publishingUser: DbUser;
+      let documentMetadata: Parameters<DocumentService['updateDocumentMetadata']>[0]['metadata'];
 
       beforeEach(async () => {
         publishingUser = await createTestUser(container);
@@ -567,11 +573,11 @@ describe('document-service', () => {
     });
 
     describe('when the document is a room document', () => {
-      let result;
-      let roomDocument;
+      let result: Awaited<ReturnType<DocumentService['publishDocument']>>;
+      let roomDocument: Awaited<ReturnType<DocumentService['createDocument']>>;
       let roomDocumentData;
       let roomDocumentMetadata;
-      let publishedDocumentMetadata;
+      let publishedDocumentMetadata: Parameters<DocumentService['publishDocument']>[0]['metadata'];
 
       const roomLock = { _id: uniqueId.create() };
       const documentLock = { _id: uniqueId.create() };
@@ -669,9 +675,9 @@ describe('document-service', () => {
   });
 
   describe('hardDeletePrivateDocument', () => {
-    let room;
-    let documentToDelete;
-    let documentInputToDelete;
+    let room: DbRoom;
+    let documentToDelete: DbDocument;
+    let documentInputToDelete: DbDocumentInput;
     const roomLock = { _id: uniqueId.create() };
     const documentLock = { _id: uniqueId.create() };
 
@@ -706,7 +712,7 @@ describe('document-service', () => {
 
     it('updates the room which container the document', async () => {
       const updatedRoom = await db.rooms.findOne({ _id: room._id });
-      expect(updatedRoom.documents).toEqual(['otherDocumentId']);
+      expect(updatedRoom!.documents).toEqual(['otherDocumentId']);
     });
 
     it('deletes the document revisions', async () => {
@@ -765,7 +771,7 @@ describe('document-service', () => {
     });
 
     describe(`when the document is public and the user has ${ROLE.user} role`, () => {
-      let document;
+      let document: DbDocument;
 
       beforeEach(async () => {
         document = await createTestDocument(container, user, {
@@ -781,18 +787,20 @@ describe('document-service', () => {
 
       it('should throw Forbidden', async () => {
         await expect(() =>
-          sut.restoreDocumentRevision({
-            documentId: document._id,
-            revisionId: document.revision,
-            user
-          })
+          sut.restoreDocumentRevision(
+            partial({
+              documentId: document._id,
+              revisionId: document.revision,
+              user
+            })
+          )
         ).rejects.toThrow(Forbidden);
       });
     });
 
     describe('when the document is private and the user is just a room member', () => {
-      let room;
-      let document;
+      let room: DbRoom;
+      let document: DbDocument;
 
       beforeEach(async () => {
         room = await createTestRoom(container, {
@@ -812,18 +820,20 @@ describe('document-service', () => {
 
       it('should throw Forbidden', async () => {
         await expect(() =>
-          sut.restoreDocumentRevision({
-            documentId: document._id,
-            revisionId: document.revision,
-            user
-          })
+          sut.restoreDocumentRevision(
+            partial({
+              documentId: document._id,
+              revisionId: document.revision,
+              user
+            })
+          )
         ).rejects.toThrow(Forbidden);
       });
     });
 
     describe('when the document is private and the user is the room owner', () => {
-      let result;
-      let initialDocumentRevisions;
+      let result: Awaited<ReturnType<DocumentService['restoreDocumentRevision']>>;
+      let initialDocumentRevisions: DbDocumentRevision[];
 
       beforeEach(async () => {
         const room = await createTestRoom(container, { ownedBy: user._id });
@@ -871,11 +881,13 @@ describe('document-service', () => {
 
         sandbox.stub(eventStore, 'recordDocumentRevisionCreatedEvent').resolves();
 
-        result = await sut.restoreDocumentRevision({
-          documentId: initialDocumentRevisions[1].documentId,
-          revisionId: initialDocumentRevisions[1]._id,
-          user
-        });
+        result = await sut.restoreDocumentRevision(
+          partial({
+            documentId: initialDocumentRevisions[1].documentId,
+            revisionId: initialDocumentRevisions[1]._id,
+            user
+          })
+        );
       });
 
       it('should create another revision', () => {
@@ -884,8 +896,8 @@ describe('document-service', () => {
     });
 
     describe('when the document is private and the user is the room owner', () => {
-      let result;
-      let initialDocumentRevisions;
+      let result: Awaited<ReturnType<DocumentService['restoreDocumentRevision']>>;
+      let initialDocumentRevisions: DbDocumentRevision[];
 
       beforeEach(async () => {
         const room = await createTestRoom(container, { ownedBy: user._id });
@@ -933,11 +945,13 @@ describe('document-service', () => {
 
         sandbox.stub(eventStore, 'recordDocumentRevisionCreatedEvent').resolves();
 
-        result = await sut.restoreDocumentRevision({
-          documentId: initialDocumentRevisions[1].documentId,
-          revisionId: initialDocumentRevisions[1]._id,
-          user
-        });
+        result = await sut.restoreDocumentRevision(
+          partial({
+            documentId: initialDocumentRevisions[1].documentId,
+            revisionId: initialDocumentRevisions[1]._id,
+            user
+          })
+        );
       });
 
       it('should create another revision', () => {
@@ -946,7 +960,7 @@ describe('document-service', () => {
     });
 
     describe('when a document has 3 initial revisions', () => {
-      let initialDocumentRevisions;
+      let initialDocumentRevisions: DbDocumentRevision[];
 
       beforeEach(async () => {
         const section1 = {
@@ -995,14 +1009,16 @@ describe('document-service', () => {
 
       describe('and no section has been hard-deleted', () => {
         describe('and the second document revision is restored (without a provided reason)', () => {
-          let result;
+          let result: Awaited<ReturnType<DocumentService['restoreDocumentRevision']>>;
 
           beforeEach(async () => {
-            result = await sut.restoreDocumentRevision({
-              documentId: initialDocumentRevisions[1].documentId,
-              revisionId: initialDocumentRevisions[1]._id,
-              user: adminUser
-            });
+            result = await sut.restoreDocumentRevision(
+              partial({
+                documentId: initialDocumentRevisions[1].documentId,
+                revisionId: initialDocumentRevisions[1]._id,
+                user: adminUser
+              })
+            );
           });
 
           it('should create another revision', () => {
@@ -1070,7 +1086,7 @@ describe('document-service', () => {
         });
 
         describe('and the second document revision is restored (with a provided reson)', () => {
-          let result;
+          let result: Awaited<ReturnType<DocumentService['restoreDocumentRevision']>>;
 
           beforeEach(async () => {
             result = await sut.restoreDocumentRevision({
@@ -1146,14 +1162,16 @@ describe('document-service', () => {
         });
 
         describe('and the second document revision is restored', () => {
-          let result;
+          let result: Awaited<ReturnType<DocumentService['restoreDocumentRevision']>>;
 
           beforeEach(async () => {
-            result = await sut.restoreDocumentRevision({
-              documentId: initialDocumentRevisions[1].documentId,
-              revisionId: initialDocumentRevisions[1]._id,
-              user: adminUser
-            });
+            result = await sut.restoreDocumentRevision(
+              partial({
+                documentId: initialDocumentRevisions[1].documentId,
+                revisionId: initialDocumentRevisions[1]._id,
+                user: adminUser
+              })
+            );
           });
 
           it('should create another revision', () => {
@@ -1208,7 +1226,7 @@ describe('document-service', () => {
 
   describe('hardDeleteSection', () => {
     describe('when a section has 3 revisions', () => {
-      let documentRevisionsBeforeDeletion;
+      let documentRevisionsBeforeDeletion: DbDocumentRevision[];
 
       beforeEach(async () => {
         const unrelatedSection = {
@@ -1312,7 +1330,7 @@ describe('document-service', () => {
       });
 
       describe('and only the revision in the middle is hard-deleted', () => {
-        let documentRevisionsAfterDeletion;
+        let documentRevisionsAfterDeletion: Awaited<ReturnType<DocumentService['getAllDocumentRevisionsByDocumentId']>>;
 
         beforeEach(async () => {
           await sut.hardDeleteSection({
@@ -1375,7 +1393,7 @@ describe('document-service', () => {
       });
 
       describe('and all revisions are hard-deleted', () => {
-        let documentRevisionsAfterDeletion;
+        let documentRevisionsAfterDeletion: Awaited<ReturnType<DocumentService['getAllDocumentRevisionsByDocumentId']>>;
 
         beforeEach(async () => {
           await sut.hardDeleteSection({
@@ -1413,7 +1431,7 @@ describe('document-service', () => {
       });
 
       describe('and the section already contains hard-deleted revisions', () => {
-        let documentRevisionsAfterDeletion;
+        let documentRevisionsAfterDeletion: Awaited<ReturnType<DocumentService['getAllDocumentRevisionsByDocumentId']>>;
 
         beforeEach(async () => {
           await sut.hardDeleteSection({
@@ -1450,7 +1468,7 @@ describe('document-service', () => {
       });
 
       describe('and the section had cdn resources', () => {
-        let documentRevisionsAfterDeletion;
+        let documentRevisionsAfterDeletion: Awaited<ReturnType<DocumentService['getAllDocumentRevisionsByDocumentId']>>;
 
         beforeEach(async () => {
           await sut.hardDeleteSection({
@@ -1479,9 +1497,9 @@ describe('document-service', () => {
   });
 
   describe('getSearchableDocumentsMetadataByTags', () => {
-    let doc1 = null;
-    let doc2 = null;
-    let doc3 = null;
+    let doc1: DbDocument;
+    let doc2: DbDocument;
+    let doc3: DbDocument;
 
     beforeEach(async () => {
       doc1 = await createTestDocument(container, adminUser, {
@@ -1618,7 +1636,7 @@ describe('document-service', () => {
         expect(result.language).toEqual(doc3.language);
         expect(result.relevance).toEqual(7);
         expect(result.updatedOn).not.toBeNull();
-        expect(result.sections).toBeUndefined();
+        expect(result).not.toHaveProperty('sections');
       });
     });
 
@@ -1633,7 +1651,7 @@ describe('document-service', () => {
 
         expect(results).toHaveLength(2);
 
-        const resultMap = results.reduce((acc, doc) => {
+        const resultMap = results.reduce<Record<string, (typeof results)[number]>>((acc, doc) => {
           acc[doc.title] = { ...doc };
           return acc;
         }, {});
@@ -1669,8 +1687,8 @@ describe('document-service', () => {
   describe('regenerateDocument', () => {
     const lock = { _id: 'mylock' };
 
-    let initialDocument;
-    let regeneratedDocument;
+    let initialDocument: DbDocument;
+    let regeneratedDocument: DbDocument | null;
 
     beforeEach(async () => {
       sandbox.stub(lockStore, 'takeDocumentLock').resolves(lock);
@@ -1686,7 +1704,7 @@ describe('document-service', () => {
     });
 
     it('should take a lock on the document', () => {
-      assert.calledWith(lockStore.takeDocumentLock, regeneratedDocument._id);
+      assert.calledWith(lockStore.takeDocumentLock, regeneratedDocument!._id);
     });
 
     it('should release the lock on the document', () => {
@@ -1694,16 +1712,16 @@ describe('document-service', () => {
     });
 
     it('should save a new document', () => {
-      expect(regeneratedDocument.slug).toEqual('new-slug');
+      expect(regeneratedDocument!.slug).toEqual('new-slug');
     });
   });
 
   describe('consolidateCdnResources', () => {
-    let markdownInfo;
-    let documentBeforeConsolidation;
-    let documentRevisionsBeforeConsolidation;
-    let documentAfterConsolidation;
-    let documentRevisionsAfterConsolidation;
+    let markdownInfo: MarkdownInfo;
+    let documentBeforeConsolidation: DbDocument | null;
+    let documentRevisionsBeforeConsolidation: DbDocumentRevision[];
+    let documentAfterConsolidation: DbDocument | null;
+    let documentRevisionsAfterConsolidation: DbDocumentRevision[];
 
     beforeEach(async () => {
       markdownInfo = container.get(MarkdownInfo);
@@ -1761,13 +1779,13 @@ describe('document-service', () => {
 
     it('should have regenerated the document', () => {
       expect(documentAfterConsolidation).not.toStrictEqual(documentBeforeConsolidation);
-      expect(documentAfterConsolidation.cdnResources).toStrictEqual(['cdn://media-library/some-resource.jpg']);
+      expect(documentAfterConsolidation!.cdnResources).toStrictEqual(['cdn://media-library/some-resource.jpg']);
     });
   });
 
   describe('getPublicNonArchivedDocumentsByContributingUser', () => {
-    let result;
-    let otherUser;
+    let result: Awaited<ReturnType<DocumentService['getPublicNonArchivedDocumentsByContributingUser']>>;
+    let otherUser: DbUser;
 
     beforeEach(async () => {
       otherUser = await createTestUser(container);
@@ -1794,7 +1812,7 @@ describe('document-service', () => {
           container,
           documentId: docToArchive._id,
           user: adminUser,
-          data: { publicContext: { archived: true } }
+          data: { publicContext: partial({ archived: true }) }
         });
         result = await sut.getPublicNonArchivedDocumentsByContributingUser(user._id);
       });

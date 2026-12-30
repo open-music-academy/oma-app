@@ -33,7 +33,7 @@ export function sortAbcNotesByPitch(notes: string[]) {
 
 // Converts a PC set data object (as produced by abc-pcset-adapter) back to an
 // ABC notes array by parsing the fortePrimeForm hex string.
-export default function pcsetToAbcNotes(data: Partial<PcSet> | null | undefined) {
+export default function pcsetToAbcNotes(data?: Partial<PcSet> | null) {
   const primeForm = data?.fortePrimeForm;
   if (typeof primeForm !== 'string' || primeForm.length === 0) {
     return [];

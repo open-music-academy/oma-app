@@ -1,3 +1,4 @@
+import type { SinonStub } from 'sinon';
 import { assert, createSandbox } from 'sinon';
 import { ERROR_CODES } from '../domain/constants.ts';
 import { tryApiCallWithLoginFallback } from './api-helper.ts';
@@ -11,9 +12,9 @@ describe('api-helper', () => {
   });
 
   describe('tryApiCallWithLoginFallback', () => {
-    let result;
-    let executeCall;
-    let onLoginRequired;
+    let result: Awaited<ReturnType<typeof tryApiCallWithLoginFallback>> | null;
+    let executeCall: SinonStub;
+    let onLoginRequired: SinonStub;
 
     beforeEach(() => {
       result = null;

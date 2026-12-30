@@ -1,11 +1,12 @@
+import type { Container } from '../common/di.ts';
 import DocumentOrderStore from './document-order-store.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { destroyTestEnvironment, pruneTestEnvironment, setupTestEnvironment } from '../test-helper.ts';
 
 describe('document-order-store', () => {
-  let sut;
-  let container;
-  let testOrderKey;
+  let sut: DocumentOrderStore;
+  let container: Container;
+  let testOrderKey: string;
 
   beforeAll(async () => {
     container = await setupTestEnvironment();
@@ -23,7 +24,7 @@ describe('document-order-store', () => {
 
   describe('getNextOrder', () => {
     describe('when there is no order entry', () => {
-      let result;
+      let result: Awaited<ReturnType<DocumentOrderStore['getNextOrder']>>;
       beforeEach(async () => {
         result = await sut.getNextOrder();
       });
@@ -37,7 +38,7 @@ describe('document-order-store', () => {
     });
 
     describe('when there is an existing order entry', () => {
-      let result;
+      let result: Awaited<ReturnType<DocumentOrderStore['getNextOrder']>>;
       beforeEach(async () => {
         await sut.collection.insertOne({ _id: testOrderKey, seq: 5 });
         result = await sut.getNextOrder();
@@ -48,7 +49,7 @@ describe('document-order-store', () => {
     });
 
     describe('when it is called multiple times at the same time', () => {
-      let result;
+      let result: number[];
       beforeEach(async () => {
         await sut.collection.insertOne({ _id: testOrderKey, seq: 0 });
         result = await Promise.all([

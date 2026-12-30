@@ -1,8 +1,10 @@
+import type { ChartData } from './charts-info.tsx';
+import { partial } from '../../test-types.ts';
 import * as XLSX from 'xlsx';
 import { describe, expect, it } from 'vitest';
 import { collectLatestVotes, getDataRange, parseChartWorkbook, parseVotingText } from './charts-utils.ts';
 
-function makeWorkbook(data) {
+function makeWorkbook(data: unknown[][]) {
   const ws = XLSX.utils.aoa_to_sheet(data);
   return { SheetNames: ['Sheet1'], Sheets: { Sheet1: ws } };
 }
@@ -16,10 +18,10 @@ describe('parseChartWorkbook', () => {
     ]);
     const { chartData, error } = parseChartWorkbook(wb);
     expect(error).toBeNull();
-    expect(chartData.labels).toStrictEqual(['Jan', 'Feb']);
-    expect(chartData.datasets).toHaveLength(2);
-    expect(chartData.datasets[0]).toStrictEqual({ label: 'Dataset1', data: [10, 20] });
-    expect(chartData.datasets[1]).toStrictEqual({ label: 'Dataset2', data: [5, 15] });
+    expect(chartData!.labels).toStrictEqual(['Jan', 'Feb']);
+    expect(chartData!.datasets).toHaveLength(2);
+    expect(chartData!.datasets[0]).toStrictEqual({ label: 'Dataset1', data: [10, 20] });
+    expect(chartData!.datasets[1]).toStrictEqual({ label: 'Dataset2', data: [5, 15] });
   });
 
   it('returns parseErrorTooFewRows for single-row sheet', () => {
@@ -62,9 +64,9 @@ describe('parseVotingText', () => {
     const { questions, error } = parseVotingText(text);
     expect(error).toBeNull();
     expect(questions).toHaveLength(2);
-    expect(questions[0].text).toBe('Frage 1?');
-    expect(questions[0].options).toHaveLength(2);
-    expect(questions[0].options[0].text).toBe('Option A');
+    expect(questions![0].text).toBe('Frage 1?');
+    expect(questions![0].options).toHaveLength(2);
+    expect(questions![0].options[0].text).toBe('Option A');
   });
 
   it('returns parseErrorNoData for empty input', () => {
@@ -80,8 +82,8 @@ describe('parseVotingText', () => {
   it('assigns unique keys to questions and options', () => {
     const text = '@@Frage?\nOption A\nOption B';
     const { questions } = parseVotingText(text);
-    expect(questions[0].key).toBeTruthy();
-    expect(questions[0].options[0].key).not.toBe(questions[0].options[1].key);
+    expect(questions![0].key).toBeTruthy();
+    expect(questions![0].options[0].key).not.toBe(questions![0].options[1].key);
   });
 });
 
@@ -92,20 +94,20 @@ describe('collectLatestVotes', () => {
       { createdBy: { _id: 'u1' }, sections: { s2: { data: { vid1: { q1: 'o2' } } } } },
       { createdBy: { _id: 'u2' }, sections: { s3: { data: { vid1: { q1: 'o2' } } } } }
     ];
-    const votes = collectLatestVotes(inputs, 'vid1');
+    const votes = collectLatestVotes(inputs as unknown as Parameters<typeof collectLatestVotes>[0], 'vid1');
     expect(votes).toHaveLength(2);
     expect(votes[0]).toStrictEqual({ q1: 'o1' });
   });
 
   it('ignores inputs without matching votingId', () => {
     const inputs = [{ createdBy: { _id: 'u1' }, sections: { s1: { data: { otherId: { q1: 'o1' } } } } }];
-    const votes = collectLatestVotes(inputs, 'vid1');
+    const votes = collectLatestVotes(inputs as unknown as Parameters<typeof collectLatestVotes>[0], 'vid1');
     expect(votes).toHaveLength(0);
   });
 
   it('handles string userId (non-populated createdBy)', () => {
     const inputs = [{ createdBy: 'u1', sections: { s1: { data: { vid1: { q1: 'o1' } } } } }];
-    const votes = collectLatestVotes(inputs, 'vid1');
+    const votes = collectLatestVotes(inputs as unknown as Parameters<typeof collectLatestVotes>[0], 'vid1');
     expect(votes).toHaveLength(1);
   });
 });
@@ -113,14 +115,14 @@ describe('collectLatestVotes', () => {
 describe('getDataRange', () => {
   it('returns min and max across all datasets', () => {
     const chartData = { datasets: [{ data: [5, 10] }, { data: [1, 20] }] };
-    expect(getDataRange(chartData)).toStrictEqual({ min: 1, max: 20 });
+    expect(getDataRange(chartData as ChartData)).toStrictEqual({ min: 1, max: 20 });
   });
 
   it('returns null for empty datasets array', () => {
-    expect(getDataRange({ datasets: [] })).toBeNull();
+    expect(getDataRange(partial({ datasets: [] }))).toBeNull();
   });
 
   it('returns null for datasets with no values', () => {
-    expect(getDataRange({ datasets: [{ data: [] }] })).toBeNull();
+    expect(getDataRange(partial({ datasets: [{ data: [] }] }))).toBeNull();
   });
 });

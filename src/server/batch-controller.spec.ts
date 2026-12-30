@@ -1,3 +1,8 @@
+import { type Stubbed, type TestRequest, partial } from '../test-types.ts';
+import type { Request, Response } from 'express';
+import type BatchService from '../services/batch-service.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type { MockRequest, MockResponse } from 'node-mocks-http';
 import httpMocks from 'node-mocks-http';
 import { EventEmitter } from 'node:events';
 import uniqueId from '../utils/unique-id.ts';
@@ -9,27 +14,21 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 describe('admin-controller', () => {
   const sandbox = createSandbox();
 
-  let pageRenderer;
-  let batchService;
-  let clientDataMappingService;
+  let batchService: Stubbed<BatchService>;
 
-  let user;
-  let req;
-  let res;
-  let sut;
+  let user: DbUser;
+  let req: MockRequest<TestRequest>;
+  let res: MockResponse<Response>;
+  let sut: BatchController;
 
   beforeEach(() => {
-    pageRenderer = {};
-
     batchService = {
       createBatch: sandbox.stub()
-    };
+    } as unknown as Stubbed<BatchService>;
 
-    clientDataMappingService = {};
+    user = { _id: uniqueId.create() } as DbUser;
 
-    user = { _id: uniqueId.create() };
-
-    sut = new BatchController(pageRenderer, batchService, clientDataMappingService);
+    sut = new BatchController(partial({}), batchService, partial({}));
   });
 
   afterEach(() => {
@@ -54,7 +53,7 @@ describe('admin-controller', () => {
           res = httpMocks.createResponse({ eventEmitter: EventEmitter });
           res.on('end', resolve);
 
-          sut.handlePostBatchRequest(req, res).catch(reject);
+          sut.handlePostBatchRequest(req!, res).catch(reject);
         })
     );
 

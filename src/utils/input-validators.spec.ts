@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 describe('input-validators', () => {
   describe('isValidPassword', () => {
-    let result;
+    let result: ReturnType<typeof sut.isValidPassword>;
 
     const testCases = [
       { password: null, expectedResult: false },
@@ -19,8 +19,8 @@ describe('input-validators', () => {
       { password: 'abcd1234', expectedResult: true }
     ];
 
-    testCases.forEach(({ password, minLength, expectedResult }) => {
-      describe(`with password='${password}' and minLength=${minLength}`, () => {
+    testCases.forEach(({ password, expectedResult }) => {
+      describe(`with password='${password}'`, () => {
         beforeEach(() => {
           result = sut.isValidPassword(password);
         });
@@ -32,7 +32,7 @@ describe('input-validators', () => {
   });
 
   describe('isValidTag', () => {
-    let result;
+    let result: ReturnType<typeof sut.isValidTag>;
 
     const testCases = [
       { tag: null, expectedResult: false },

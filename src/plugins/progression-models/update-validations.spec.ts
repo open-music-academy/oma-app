@@ -2,8 +2,8 @@ import updateValidation from './update-validation.ts';
 import { describe, it, expect, beforeEach } from 'vitest';
 
 describe('updateValidationTests', () => {
-  let updateValidationTests;
-  let dbContent;
+  let updateValidationTests: typeof updateValidation;
+  let dbContent: Parameters<typeof updateValidation.validateContentAfterUpdates>[0];
 
   beforeEach(() => {
     updateValidationTests = updateValidation;
@@ -72,7 +72,7 @@ describe('updateValidationTests', () => {
           },
           addProps: {
             begin65: [false, false]
-          }
+          } as never
         }
       ]
     };

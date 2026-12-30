@@ -1,3 +1,8 @@
+import type { Container } from '../common/di.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type { DbRoom } from '../domain/schemas/room-schemas.ts';
+import type { DbDocument } from '../domain/schemas/document-schemas.ts';
+import type { DbStoragePlan } from '../domain/schemas/storage-plan-schemas.ts';
 import httpErrors from 'http-errors';
 import { createSandbox } from 'sinon';
 import UserService from './user-service.ts';
@@ -24,12 +29,12 @@ import {
 const { NotFound } = httpErrors;
 
 describe('user-service', () => {
-  let db;
-  let sut;
-  let user;
-  let password;
-  let container;
-  let executingUser;
+  let db: Database;
+  let sut: UserService;
+  let user: DbUser;
+  let password: string;
+  let container: Container;
+  let executingUser: DbUser;
 
   const now = new Date();
   const sandbox = createSandbox();
@@ -59,7 +64,7 @@ describe('user-service', () => {
   });
 
   describe('getActiveUsersBySearch', () => {
-    let result;
+    let result: Awaited<ReturnType<UserService['getActiveUsersBySearch']>>;
 
     beforeEach(async () => {
       await Promise.all([
@@ -81,7 +86,7 @@ describe('user-service', () => {
   });
 
   describe('findConfirmedActiveUserById', () => {
-    let result;
+    let result: Awaited<ReturnType<UserService['findConfirmedActiveUserById']>> | null;
 
     describe("when userId doesn't match", () => {
       beforeEach(async () => {
@@ -124,7 +129,7 @@ describe('user-service', () => {
     });
 
     describe('when userId matches but the user account is locked', () => {
-      let thrownError;
+      let thrownError: unknown;
 
       beforeEach(async () => {
         user.accountLockedOn = new Date();
@@ -164,7 +169,7 @@ describe('user-service', () => {
   });
 
   describe('findConfirmedActiveUserByEmailAndPassword', () => {
-    let result;
+    let result: Awaited<ReturnType<UserService['findConfirmedActiveUserByEmailAndPassword']>> | null;
 
     describe("when email doesn't match", () => {
       beforeEach(async () => {
@@ -177,7 +182,7 @@ describe('user-service', () => {
 
     describe("when password doesn't match", () => {
       beforeEach(async () => {
-        result = await sut.findConfirmedActiveUserByEmailAndPassword({ email: user.email, password: 'wrong!' });
+        result = await sut.findConfirmedActiveUserByEmailAndPassword({ email: user.email!, password: 'wrong!' });
       });
       it('should return null', () => {
         expect(result).toBe(null);
@@ -186,7 +191,7 @@ describe('user-service', () => {
 
     describe('when email matches', () => {
       beforeEach(async () => {
-        result = await sut.findConfirmedActiveUserByEmailAndPassword({ email: user.email, password });
+        result = await sut.findConfirmedActiveUserByEmailAndPassword({ email: user.email!, password });
       });
       it('should return the user', () => {
         expect(result).toEqual(user);
@@ -195,7 +200,7 @@ describe('user-service', () => {
 
     describe('when email matches in a different casing', () => {
       beforeEach(async () => {
-        result = await sut.findConfirmedActiveUserByEmailAndPassword({ email: user.email.toUpperCase(), password });
+        result = await sut.findConfirmedActiveUserByEmailAndPassword({ email: user.email!.toUpperCase(), password });
       });
       it('should still return the user', () => {
         expect(result).toEqual(user);
@@ -206,7 +211,7 @@ describe('user-service', () => {
       beforeEach(async () => {
         user.expiresOn = new Date();
         await updateTestUser(container, user);
-        result = await sut.findConfirmedActiveUserByEmailAndPassword({ email: user.email, password });
+        result = await sut.findConfirmedActiveUserByEmailAndPassword({ email: user.email!, password });
       });
       it('should return null', () => {
         expect(result).toBe(null);
@@ -217,7 +222,7 @@ describe('user-service', () => {
       beforeEach(async () => {
         user.accountClosedOn = new Date();
         await updateTestUser(container, user);
-        result = await sut.findConfirmedActiveUserByEmailAndPassword({ email: user.email, password });
+        result = await sut.findConfirmedActiveUserByEmailAndPassword({ email: user.email!, password });
       });
       it('should return null', () => {
         expect(result).toBe(null);
@@ -225,7 +230,7 @@ describe('user-service', () => {
     });
 
     describe('when email and password match but the user account is locked', () => {
-      let thrownError;
+      let thrownError: unknown;
 
       describe('and throwIfLocked is `false`', () => {
         beforeEach(async () => {
@@ -233,7 +238,7 @@ describe('user-service', () => {
           await updateTestUser(container, user);
           try {
             result = await sut.findConfirmedActiveUserByEmailAndPassword({
-              email: user.email,
+              email: user.email!,
               password,
               throwIfLocked: false
             });
@@ -254,7 +259,7 @@ describe('user-service', () => {
           await updateTestUser(container, user);
           try {
             result = await sut.findConfirmedActiveUserByEmailAndPassword({
-              email: user.email,
+              email: user.email!,
               password,
               throwIfLocked: true
             });
@@ -272,7 +277,7 @@ describe('user-service', () => {
   });
 
   describe('updateUserProfile', () => {
-    let updatedUser;
+    let updatedUser: Awaited<ReturnType<UserService['updateUserProfile']>>;
 
     beforeEach(async () => {
       updatedUser = await sut.updateUserProfile({
@@ -299,10 +304,10 @@ describe('user-service', () => {
   });
 
   describe('updateUserStoragePlan', () => {
-    let storagePlan;
+    let storagePlan: DbStoragePlan;
 
     beforeEach(async () => {
-      storagePlan = { _id: uniqueId.create(), name: 'test-plan', maxBytes: 500 * 1000 * 1000 };
+      storagePlan = { _id: uniqueId.create(), name: 'test-plan', maxBytes: 500 * 1000 * 1000 } as DbStoragePlan;
       await db.storagePlans.insertOne(storagePlan);
     });
 
@@ -319,7 +324,7 @@ describe('user-service', () => {
       });
     });
     describe('when called with the ID of a user that has already an assigned plan', () => {
-      let result;
+      let result: Awaited<ReturnType<UserService['updateUserStoragePlan']>>;
       beforeEach(async () => {
         await db.users.updateOne(
           { _id: user._id },
@@ -332,7 +337,7 @@ describe('user-service', () => {
       });
     });
     describe('when called with the ID of a user that has no plan assigned yet', () => {
-      let result;
+      let result: Awaited<ReturnType<UserService['updateUserStoragePlan']>>;
       beforeEach(async () => {
         result = await sut.updateUserStoragePlan(user._id, storagePlan._id);
       });
@@ -341,7 +346,7 @@ describe('user-service', () => {
       });
     });
     describe('when called with a storage plan ID of `null`', () => {
-      let result;
+      let result: Awaited<ReturnType<UserService['updateUserStoragePlan']>>;
       beforeEach(async () => {
         await db.users.updateOne(
           { _id: user._id },
@@ -378,7 +383,7 @@ describe('user-service', () => {
       });
     });
     describe('when called with the ID of a user that has no storage assigned yet', () => {
-      let result;
+      let result: Awaited<ReturnType<UserService['addUserStorageReminder']>>;
       beforeEach(async () => {
         result = await sut.addUserStorageReminder(user._id, executingUser);
       });
@@ -387,7 +392,7 @@ describe('user-service', () => {
       });
     });
     describe('when called with the ID of a user that has already a reminder', () => {
-      let result;
+      let result: Awaited<ReturnType<UserService['addUserStorageReminder']>>;
       beforeEach(async () => {
         await db.users.updateOne(
           { _id: user._id },
@@ -410,31 +415,29 @@ describe('user-service', () => {
   });
 
   describe('deleteAllUserStorageReminders', () => {
-    let storagePlan;
+    let storagePlan: DbStoragePlan;
 
     beforeEach(async () => {
-      storagePlan = { _id: uniqueId.create(), name: 'test-plan', maxBytes: 500 * 1000 * 1000 };
+      storagePlan = { _id: uniqueId.create(), name: 'test-plan', maxBytes: 500 * 1000 * 1000 } as DbStoragePlan;
       await db.storagePlans.insertOne(storagePlan);
     });
 
     describe('when called with the ID of a non-existent user', () => {
       it('should throw a not found error', async () => {
-        await expect(() =>
-          sut.deleteAllUserStorageReminders('non-existent-user-id', storagePlan._id)
-        ).rejects.toThrowError(NotFound);
+        await expect(() => sut.deleteAllUserStorageReminders('non-existent-user-id')).rejects.toThrowError(NotFound);
       });
     });
     describe('when called with the ID of a user that has no storage assigned yet', () => {
-      let result;
+      let result: Awaited<ReturnType<UserService['deleteAllUserStorageReminders']>>;
       beforeEach(async () => {
-        result = await sut.deleteAllUserStorageReminders(user._id, storagePlan._id);
+        result = await sut.deleteAllUserStorageReminders(user._id);
       });
       it('should create a new default storage with an empty reminder array', () => {
         expect(result.reminders).toHaveLength(0);
       });
     });
     describe('when called with the ID of a user that has reminders', () => {
-      let result;
+      let result: Awaited<ReturnType<UserService['deleteAllUserStorageReminders']>>;
       beforeEach(async () => {
         const existingReminders = [
           { timestamp: new Date(), createdBy: executingUser._id },
@@ -445,7 +448,7 @@ describe('user-service', () => {
           { _id: user._id },
           { $set: { storage: { planId: 'some-other-plan-id', usedBytes: 0, reminders: existingReminders } } }
         );
-        result = await sut.deleteAllUserStorageReminders(user._id, storagePlan._id);
+        result = await sut.deleteAllUserStorageReminders(user._id);
       });
       it('should replace them with an empty array', () => {
         expect(result.reminders).toHaveLength(0);
@@ -454,7 +457,7 @@ describe('user-service', () => {
   });
 
   describe('getFavorites', () => {
-    let result;
+    let result: Awaited<ReturnType<UserService['getFavorites']>>;
 
     describe('when there are no favorites', () => {
       beforeEach(async () => {
@@ -467,9 +470,9 @@ describe('user-service', () => {
     });
 
     describe('when there are favorites', () => {
-      let favoriteDocumentMetadata;
-      let favoriteRoom;
-      let favoriteUser;
+      let favoriteDocumentMetadata: Partial<DbDocument>;
+      let favoriteRoom: DbRoom;
+      let favoriteUser: DbUser;
 
       beforeEach(async () => {
         const favoriteDocument = await createTestDocument(container, user, {
@@ -559,21 +562,21 @@ describe('user-service', () => {
   });
 
   describe('addFavorite', () => {
-    let result;
+    let result: Awaited<ReturnType<UserService['addFavorite']>>;
 
     beforeEach(async () => {
       result = await sut.addFavorite({ type: FAVORITE_TYPE.document, id: '9c348ntxgnr9xyz', user: executingUser });
     });
 
     it("should add a new entry to the user's favorite collection", () => {
-      expect(result.favorites).toStrictEqual([
+      expect(result!.favorites).toStrictEqual([
         { type: FAVORITE_TYPE.document, id: '9c348ntxgnr9xyz', setOn: expect.any(Date) }
       ]);
     });
   });
 
   describe('deleteFavorite', () => {
-    let result;
+    let result: Awaited<ReturnType<UserService['deleteFavorite']>>;
 
     beforeEach(async () => {
       await db.users.updateOne(
@@ -592,15 +595,15 @@ describe('user-service', () => {
     });
 
     it("should remove the matching entries from the user's favorite collection", () => {
-      expect(result.favorites).toStrictEqual([
+      expect(result!.favorites).toStrictEqual([
         { type: FAVORITE_TYPE.room, id: '4827ztc1487xmnm', setOn: expect.any(Date) }
       ]);
     });
   });
 
   describe('getActivities', () => {
-    let result;
-    let otherUser;
+    let result: Awaited<ReturnType<UserService['getActivities']>>;
+    let otherUser: DbUser;
 
     beforeEach(async () => {
       otherUser = await createTestUser(container, { email: 'other@test.com', displayName: 'Other user' });
@@ -617,14 +620,14 @@ describe('user-service', () => {
     });
 
     describe('when there are activities', () => {
-      let joinedRoom;
-      let createdRoom;
-      let favoriteRoom;
-      let favoriteUser;
-      let createdDocument;
-      let updatedDocument;
-      let favoriteDocument;
-      let allUserActivities;
+      let joinedRoom: DbRoom;
+      let createdRoom: DbRoom;
+      let favoriteRoom: DbRoom;
+      let favoriteUser: DbUser;
+      let createdDocument: DbDocument;
+      let updatedDocument: DbDocument;
+      let favoriteDocument: DbDocument;
+      let allUserActivities: Awaited<ReturnType<UserService['getActivities']>>;
 
       beforeEach(async () => {
         createdDocument = await createTestDocument(container, user, { createdBy: user._id, title: 'Created document' });
@@ -812,7 +815,7 @@ describe('user-service', () => {
     });
 
     describe("when there are more 'document-created' activities than the set limit", () => {
-      let latestCreatedDocument;
+      let latestCreatedDocument: DbDocument;
 
       beforeEach(async () => {
         const firstCreatedDocument = await createTestDocument(container, user, {
@@ -861,7 +864,7 @@ describe('user-service', () => {
     });
 
     describe("when there are more 'document-updated' activities than the set limit", () => {
-      let updatedDocument;
+      let updatedDocument: DbDocument;
 
       beforeEach(async () => {
         updatedDocument = await createTestDocument(container, user, { createdBy: user._id, title: 'Created document' });
@@ -905,7 +908,7 @@ describe('user-service', () => {
     });
 
     describe("when there are more 'room-created' activities than the set limit", () => {
-      let latestCreatedRoom;
+      let latestCreatedRoom: DbRoom;
 
       beforeEach(async () => {
         await createTestRoom(container, {
@@ -942,7 +945,7 @@ describe('user-service', () => {
     });
 
     describe("when there are more 'room-updated' activities than the set limit", () => {
-      let updatedRoom;
+      let updatedRoom: DbRoom;
 
       beforeEach(async () => {
         updatedRoom = await createTestRoom(container, {
@@ -994,7 +997,7 @@ describe('user-service', () => {
     });
 
     describe("when there are more 'room-joined' activities than the set limit", () => {
-      let latestJoinedRoom;
+      let latestJoinedRoom: DbRoom;
 
       beforeEach(async () => {
         await createTestRoom(container, {
@@ -1033,7 +1036,7 @@ describe('user-service', () => {
     });
 
     describe("when there are more 'marked-as-favorite' activities than the set limit", () => {
-      let latestFavorite;
+      let latestFavorite: DbDocument;
 
       beforeEach(async () => {
         const favorite1 = await createTestRoom(container, {
@@ -1088,7 +1091,7 @@ describe('user-service', () => {
   });
 
   describe('closeUserAccount', () => {
-    let userFetchFromDbAfterAccountWasClosed;
+    let userFetchFromDbAfterAccountWasClosed: DbUser | null;
 
     beforeEach(async () => {
       user.organization = 'My Organization';

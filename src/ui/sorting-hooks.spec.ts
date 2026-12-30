@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 describe('sorting-hooks', () => {
   describe('createQueryParser', () => {
     describe('with simple sorter names', () => {
-      let parser;
+      let parser: ReturnType<typeof createQueryParser>;
 
       beforeEach(() => {
         const sorters = [{ name: 'tag' }, { name: 'createdOn' }, { name: 'createdBy' }];
@@ -88,7 +88,7 @@ describe('sorting-hooks', () => {
     });
 
     describe('with sorter names containing special regex characters', () => {
-      let parser;
+      let parser: ReturnType<typeof createQueryParser>;
 
       beforeEach(() => {
         const sorters = [

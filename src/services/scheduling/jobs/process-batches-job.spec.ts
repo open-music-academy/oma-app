@@ -1,3 +1,8 @@
+import type { JobContext } from '../job-types.ts';
+import type { Stubbed } from '../../../test-types.ts';
+import type { Container } from '../../../common/di.ts';
+import type { DbTask } from '../../../stores/task-store.ts';
+import type { DbBatch } from '../../../stores/batch-store.ts';
 import { assert, createSandbox } from 'sinon';
 import TaskStore from '../../../stores/task-store.ts';
 import BatchStore from '../../../stores/batch-store.ts';
@@ -10,19 +15,19 @@ describe('process-batches-job', () => {
   const now = new Date();
   const sandbox = createSandbox();
 
-  let sut;
-  let ctx;
-  let result;
-  let container;
-  let taskStore;
-  let batchStore;
-  let taskProcessor;
+  let sut: ProcessBatchesJob;
+  let ctx: JobContext;
+  let result: Awaited<ReturnType<ProcessBatchesJob['process']>>;
+  let container: Container;
+  let taskStore: Stubbed<TaskStore>;
+  let batchStore: Stubbed<BatchStore>;
+  let taskProcessor: Stubbed<TaskProcessor>;
 
   beforeAll(async () => {
     container = await setupTestEnvironment();
-    taskStore = container.get(TaskStore);
-    batchStore = container.get(BatchStore);
-    taskProcessor = container.get(TaskProcessor);
+    taskStore = container.get(TaskStore) as Stubbed<TaskStore>;
+    batchStore = container.get(BatchStore) as Stubbed<BatchStore>;
+    taskProcessor = container.get(TaskProcessor) as Stubbed<TaskProcessor>;
     sut = container.get(ProcessBatchesJob);
   });
 
@@ -46,7 +51,7 @@ describe('process-batches-job', () => {
   describe('process', () => {
     describe('when there are no batches to process', () => {
       beforeEach(async () => {
-        ctx = { cancellationRequested: false };
+        ctx = { cancellationRequested: false } as JobContext;
         batchStore.getUncompletedBatch.resolves(null);
 
         result = await sut.process(ctx);
@@ -70,13 +75,13 @@ describe('process-batches-job', () => {
     });
 
     describe('when there are no tasks to process', () => {
-      let uncompletedBatch;
-      let expectedBatch;
+      let uncompletedBatch: DbBatch;
+      let expectedBatch: DbBatch;
 
       beforeEach(async () => {
-        uncompletedBatch = { _id: 'batchId', batchParams: {} };
-        expectedBatch = { ...uncompletedBatch, completedOn: now };
-        ctx = { cancellationRequested: false };
+        uncompletedBatch = { _id: 'batchId', batchParams: {} } as DbBatch;
+        expectedBatch = { ...uncompletedBatch, completedOn: now } as DbBatch;
+        ctx = { cancellationRequested: false } as JobContext;
         batchStore.getUncompletedBatch.resolves(uncompletedBatch);
         taskStore.getRandomUnprocessedTaskWithBatchId.resolves(null);
 
@@ -101,13 +106,13 @@ describe('process-batches-job', () => {
     });
 
     describe('when there are tasks to process', () => {
-      let uncompletedBatch;
-      let nextCandidateTask;
+      let uncompletedBatch: DbBatch;
+      let nextCandidateTask: DbTask;
 
       beforeEach(async () => {
-        uncompletedBatch = { _id: 'batchId', batchParams: {} };
-        nextCandidateTask = { _id: 'taskId' };
-        ctx = { cancellationRequested: false };
+        uncompletedBatch = { _id: 'batchId', batchParams: {} } as DbBatch;
+        nextCandidateTask = { _id: 'taskId' } as DbTask;
+        ctx = { cancellationRequested: false } as JobContext;
         batchStore.getUncompletedBatch.resolves(uncompletedBatch);
         taskStore.getRandomUnprocessedTaskWithBatchId.resolves(nextCandidateTask);
 
@@ -132,13 +137,13 @@ describe('process-batches-job', () => {
     });
 
     describe('when cancellation is requested', () => {
-      let uncompletedBatch;
-      let nextCandidateTask;
+      let uncompletedBatch: DbBatch;
+      let nextCandidateTask: DbTask;
 
       beforeEach(async () => {
-        uncompletedBatch = { batchParams: {} };
-        nextCandidateTask = { _id: 'taskId' };
-        ctx = { cancellationRequested: true };
+        uncompletedBatch = { batchParams: {} } as DbBatch;
+        nextCandidateTask = { _id: 'taskId' } as DbTask;
+        ctx = { cancellationRequested: true } as JobContext;
         batchStore.getUncompletedBatch.resolves(uncompletedBatch);
         taskStore.getRandomUnprocessedTaskWithBatchId.resolves(nextCandidateTask);
 

@@ -103,16 +103,18 @@ describe('resource-manager', () => {
 
   describe('when the languages are loaded on demand', () => {
     const translationFiles = { en: '/translations-en.json', de: '/translations-de.json' };
-    const translations = {
+    const translations: Record<string, object> = {
       '/translations-en.json': { common: { login: 'Log in' } },
       '/translations-de.json': { common: { login: 'Anmelden' } }
     };
-    let sut;
+    let sut: ResourceManager;
 
     beforeEach(() => {
       vi.stubGlobal(
         'fetch',
-        vi.fn(url => Promise.resolve(Response.json(translations[url] || {}, { status: translations[url] ? 200 : 404 })))
+        vi.fn((url: string) =>
+          Promise.resolve(Response.json(translations[url] || {}, { status: translations[url] ? 200 : 404 }))
+        )
       );
       sut = new ResourceManager();
       sut.setTranslationFiles(translationFiles);

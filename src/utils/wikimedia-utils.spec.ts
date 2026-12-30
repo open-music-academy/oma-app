@@ -3,8 +3,8 @@ import { processWikimediaResponse } from './wikimedia-utils.ts';
 
 describe('wikimedia-utils', () => {
   describe('processWikimediaResponse', () => {
-    let responseData;
-    let result;
+    let responseData: { continue: { gsroffset: number; continue: string } } | {} | { query: { pages: {} } };
+    let result: ReturnType<typeof processWikimediaResponse>;
 
     describe('when the search can be continued', () => {
       beforeEach(() => {

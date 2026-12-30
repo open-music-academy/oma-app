@@ -26,7 +26,7 @@ describe('clone-deep', () => {
     }
   };
 
-  let clone;
+  let clone: typeof original;
 
   beforeAll(() => {
     clone = cloneDeep(original);

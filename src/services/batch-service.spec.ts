@@ -1,3 +1,7 @@
+import { type Stubbed, partial } from '../test-types.ts';
+import type { Container } from '../common/di.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type { DbDocument } from '../domain/schemas/document-schemas.ts';
 import httpErrors from 'http-errors';
 import { createSandbox } from 'sinon';
 import Database from '../stores/database.ts';
@@ -19,16 +23,16 @@ describe('batch-service', () => {
   const sandbox = createSandbox();
   const now = new Date();
 
-  let db;
-  let sut;
-  let user;
-  let container;
-  let taskStore;
+  let db: Database;
+  let sut: BatchService;
+  let user: DbUser;
+  let container: Container;
+  let taskStore: Stubbed<TaskStore>;
 
   beforeAll(async () => {
     container = await setupTestEnvironment();
 
-    taskStore = container.get(TaskStore);
+    taskStore = container.get(TaskStore) as Stubbed<TaskStore>;
     sut = container.get(BatchService);
     db = container.get(Database);
 
@@ -50,12 +54,12 @@ describe('batch-service', () => {
 
   describe('createBatch', () => {
     const batchType = BATCH_TYPE.documentRegeneration;
-    let testDocument;
+    let testDocument: DbDocument;
 
     beforeEach(async () => {
       testDocument = await createTestDocument(container, user, {
         title: 'Title',
-        description: 'Description',
+        shortDescription: 'Description',
         slug: 'my-doc',
         language: 'en',
         sections: [],
@@ -74,7 +78,7 @@ describe('batch-service', () => {
     });
 
     describe('when a new batch is created', () => {
-      let batch = null;
+      let batch: Awaited<ReturnType<BatchService['createBatch']>>;
       beforeEach(async () => {
         batch = await sut.createBatch({ batchType, user });
       });
@@ -116,7 +120,7 @@ describe('batch-service', () => {
 
     describe('when the batch is completed', () => {
       it('should return 1', async () => {
-        const result = await sut._getProgressForBatch({ completedOn: new Date() });
+        const result = await sut._getProgressForBatch(partial({ completedOn: new Date() }));
         expect(result).toEqual(1);
       });
     });
@@ -128,7 +132,7 @@ describe('batch-service', () => {
           { _id: false, count: 0 }
         ]);
 
-        const result = await sut._getProgressForBatch({ _id: '123' });
+        const result = await sut._getProgressForBatch(partial({ _id: '123' }));
         expect(result).toEqual(1);
       });
     });
@@ -140,7 +144,7 @@ describe('batch-service', () => {
           { _id: false, count: 0 }
         ]);
 
-        const result = await sut._getProgressForBatch({ _id: '123' });
+        const result = await sut._getProgressForBatch(partial({ _id: '123' }));
         expect(result).toEqual(1);
       });
     });
@@ -152,15 +156,15 @@ describe('batch-service', () => {
           { _id: false, count: 15 }
         ]);
 
-        const result = await sut._getProgressForBatch({ _id: '123' });
+        const result = await sut._getProgressForBatch(partial({ _id: '123' }));
         expect(result).toEqual(0.5);
       });
     });
   });
 
   describe('getBatchesWithProgress', () => {
-    let result;
-    let documents;
+    let result: Awaited<ReturnType<BatchService['getBatchesWithProgress']>>;
+    let documents: DbDocument[];
     const batchType = BATCH_TYPE.documentRegeneration;
 
     beforeEach(async () => {
@@ -181,7 +185,7 @@ describe('batch-service', () => {
           sections: [],
           tags: ['tag-2']
         })
-      ];
+      ] as DbDocument[];
 
       await sut.createBatch({ batchType, user });
       await db.tasks.updateOne({ taskParams: { documentId: documents[0]._id } }, { $set: { processed: true } });
@@ -209,9 +213,9 @@ describe('batch-service', () => {
   });
 
   describe('getBatchDetails', () => {
-    let result;
-    let documents;
-    let createdBatchId;
+    let result: Awaited<ReturnType<BatchService['getBatchDetails']>>;
+    let documents: DbDocument[];
+    let createdBatchId: string;
     const batchType = BATCH_TYPE.documentRegeneration;
 
     beforeEach(async () => {
@@ -232,7 +236,7 @@ describe('batch-service', () => {
           sections: [],
           tags: ['tag-2']
         })
-      ];
+      ] as DbDocument[];
 
       await sut.createBatch({ batchType, user });
       await db.tasks.updateOne({ 'taskParams.documentId': documents[0]._id }, { $set: { processed: true } });

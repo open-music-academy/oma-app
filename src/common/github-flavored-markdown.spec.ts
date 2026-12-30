@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from './github-flavored-markdown.ts';
 
 describe('GithubFlavoredMarkdown', () => {
-  let sut;
+  let sut: GithubFlavoredMarkdown;
 
   beforeEach(() => {
     sut = new GithubFlavoredMarkdown();

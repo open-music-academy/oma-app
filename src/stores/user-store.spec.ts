@@ -1,13 +1,17 @@
+import type { Container } from '../common/di.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
 import UserStore from './user-store.ts';
 import { FAVORITE_TYPE } from '../domain/constants.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { destroyTestEnvironment, setupTestEnvironment, pruneTestEnvironment, createTestUser } from '../test-helper.ts';
 
 describe('user-store', () => {
-  let sut;
-  let user;
-  let result;
-  let container;
+  let sut: UserStore;
+  let user: DbUser;
+  let result:
+    | Awaited<ReturnType<UserStore['findUserByVerificationCode']>>
+    | Awaited<ReturnType<UserStore['findActiveUserByEmail']>>;
+  let container: Container;
 
   beforeAll(async () => {
     container = await setupTestEnvironment();
@@ -38,7 +42,7 @@ describe('user-store', () => {
 
     describe('when verificationCode matches', () => {
       beforeEach(async () => {
-        result = await sut.findUserByVerificationCode(user.verificationCode);
+        result = await sut.findUserByVerificationCode(user.verificationCode!);
       });
       it('should return the user', () => {
         expect(result).toEqual(user);
@@ -63,7 +67,7 @@ describe('user-store', () => {
           displayName: 'Jim',
           accountClosedOn: new Date()
         });
-        result = await sut.findActiveUserByEmail(currentUser.email);
+        result = await sut.findActiveUserByEmail(currentUser.email!);
       });
       it('should return null', () => {
         expect(result).toEqual(null);
@@ -72,7 +76,7 @@ describe('user-store', () => {
 
     describe('when account is open', () => {
       beforeEach(async () => {
-        result = await sut.findActiveUserByEmail(user.email);
+        result = await sut.findActiveUserByEmail(user.email!);
       });
       it('should return the user', () => {
         expect(result).toEqual(user);
@@ -81,7 +85,7 @@ describe('user-store', () => {
   });
 
   describe('addToUserFavorites', () => {
-    let updatedUser;
+    let updatedUser: Awaited<ReturnType<UserStore['getUserById']>>;
     const favoriteSetOnDate = new Date();
 
     beforeEach(async () => {
@@ -96,14 +100,14 @@ describe('user-store', () => {
     });
 
     it('should add a new entry into the favorites array', () => {
-      expect(updatedUser.favorites).toStrictEqual([
+      expect(updatedUser!.favorites).toStrictEqual([
         { type: FAVORITE_TYPE.room, id: '4827ztc1487xmnm', setOn: favoriteSetOnDate }
       ]);
     });
   });
 
   describe('removeFromUserFavorites', () => {
-    let updatedUser;
+    let updatedUser: Awaited<ReturnType<UserStore['getUserById']>>;
     const favoriteSetOnDate = new Date();
 
     beforeEach(async () => {
@@ -125,7 +129,7 @@ describe('user-store', () => {
     });
 
     it('should remove only the entry with matching criteria from the favorites array', () => {
-      expect(updatedUser.favorites).toStrictEqual([
+      expect(updatedUser!.favorites).toStrictEqual([
         { type: FAVORITE_TYPE.document, id: 'm9vc9qmhc9qcwas', setOn: favoriteSetOnDate }
       ]);
     });

@@ -1,3 +1,5 @@
+import type { SinonStub } from 'sinon';
+import type { Container } from '../common/di.ts';
 import { createSandbox } from 'sinon';
 import { fileURLToPath } from 'node:url';
 import { promises as fs } from 'node:fs';
@@ -6,8 +8,8 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from
 import { destroyTestEnvironment, pruneTestEnvironment, setupTestEnvironment } from '../test-helper.ts';
 
 describe('saml-config-service', () => {
-  let sut;
-  let container;
+  let sut: SamlConfigService;
+  let container: Container;
 
   const sandbox = createSandbox();
 
@@ -32,7 +34,7 @@ describe('saml-config-service', () => {
       sandbox.stub(sut.httpClient, 'get').resolves({ data: '<xml/>', status: 200 });
       const result = await sut.loadXml('https://idp.test/metadata');
       expect(result).toBe('<xml/>');
-      expect(sut.httpClient.get.firstCall.args[1].signal).toBeInstanceOf(AbortSignal);
+      expect((sut.httpClient.get as SinonStub).firstCall.args[1].signal).toBeInstanceOf(AbortSignal);
     });
 
     it('reports a timeout with the URL', async () => {
@@ -44,8 +46,8 @@ describe('saml-config-service', () => {
   });
 
   describe('resolveMetadata', () => {
-    let test1Xml;
-    let test2Xml;
+    let test1Xml: string;
+    let test2Xml: string;
 
     beforeEach(async () => {
       const testFile1Name = fileURLToPath(new URL('./saml-config-service-test-file-1.xml', import.meta.url));

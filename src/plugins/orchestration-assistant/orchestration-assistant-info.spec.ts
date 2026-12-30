@@ -1,3 +1,6 @@
+import type { TFunction } from 'i18next';
+import { partial } from '../../test-types.ts';
+import type { OrchestrationAssistantContent } from './orchestration-assistant-info.tsx';
 // orchestration-assistant-info.test.js
 import React from 'react';
 import { ValidationError } from '../../domain/validation.ts';
@@ -9,7 +12,7 @@ import { couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 
 describe('OrchestrationAssitantInfo', () => {
-  let gfm;
+  let gfm: GithubFlavoredMarkdown;
 
   beforeEach(() => {
     gfm = new GithubFlavoredMarkdown();
@@ -17,7 +20,7 @@ describe('OrchestrationAssitantInfo', () => {
 
   it('getDisplayName provides name', () => {
     const info = new OrchestrationAssitantInfo(gfm);
-    const t = key => key;
+    const t = ((key: string) => key) as TFunction;
     expect(info.getDisplayName(t)).toBe('musikisum/educandu-plugin-orchestration-assistant:name');
   });
 
@@ -90,10 +93,10 @@ describe('OrchestrationAssitantInfo', () => {
       instrumentsSelection: [{ id: 'x', name: 'A', de: 'foo', en: 'bar' }],
       customInstrumentsCache: []
     };
-    const copy = info.cloneContent(original);
+    const copy = info.cloneContent(original as unknown as OrchestrationAssistantContent);
     expect(copy).toEqual(original);
     expect(copy).not.toBe(original);
-    copy.instrumentsSelection[0].name = 'B';
+    copy.instrumentsSelection![0].name = 'B';
     expect(original.instrumentsSelection[0].name).toBe('A');
   });
 
@@ -101,7 +104,7 @@ describe('OrchestrationAssitantInfo', () => {
     const info = new OrchestrationAssitantInfo(gfm);
     const targetRoomId = 'room-123';
 
-    const content = {
+    const content = partial<OrchestrationAssistantContent>({
       width: 100,
       from: 1,
       to: 50,
@@ -121,23 +124,26 @@ describe('OrchestrationAssitantInfo', () => {
           en: null
         }
       ]
-    };
+    });
 
     const redacted = info.redactContent(content, targetRoomId);
     expect(redacted).not.toBe(content);
-    const expectedDeI1 = gfm.redactCdnResources(content.instrumentsSelection[0].de, url =>
-      couldAccessUrlFromRoom(url, targetRoomId)
+    const expectedDeI1 = gfm.redactCdnResources(
+      content.instrumentsSelection![0].de,
+      url => couldAccessUrlFromRoom(url, targetRoomId) as never
     );
-    const expectedEnI1 = gfm.redactCdnResources(content.instrumentsSelection[0].en, url =>
-      couldAccessUrlFromRoom(url, targetRoomId)
+    const expectedEnI1 = gfm.redactCdnResources(
+      content.instrumentsSelection![0].en,
+      url => couldAccessUrlFromRoom(url, targetRoomId) as never
     );
-    const expectedDeC1 = gfm.redactCdnResources(content.customInstrumentsCache[0].de, url =>
-      couldAccessUrlFromRoom(url, targetRoomId)
+    const expectedDeC1 = gfm.redactCdnResources(
+      content.customInstrumentsCache![0].de,
+      url => couldAccessUrlFromRoom(url, targetRoomId) as never
     );
 
-    expect(redacted.instrumentsSelection[0].de).toBe(expectedDeI1);
-    expect(redacted.instrumentsSelection[0].en).toBe(expectedEnI1);
-    expect(redacted.customInstrumentsCache[0].de).toBe(expectedDeC1);
+    expect(redacted.instrumentsSelection![0].de).toBe(expectedDeI1);
+    expect(redacted.instrumentsSelection![0].en).toBe(expectedEnI1);
+    expect(redacted.customInstrumentsCache![0].de).toBe(expectedDeC1);
 
     expect(redacted.width).toBe(100);
     expect(redacted.from).toBe(1);
@@ -146,28 +152,28 @@ describe('OrchestrationAssitantInfo', () => {
 
   it('getCdnResources collects and deduplicates resources', () => {
     const info = new OrchestrationAssitantInfo(gfm);
-    const content = {
+    const content = partial<OrchestrationAssistantContent>({
       instrumentsSelection: [
         { id: 'i1', de: 'x ![a](cdn://a) y ![b](cdn://b)', en: 'z [b](cdn://b)' },
         { id: 'i2', de: null, en: '[c](cdn://c)' }
       ],
       customInstrumentsCache: [
         { id: 'c1', de: '![a](cdn://a) <img src="cdn://d">', en: '' },
-        { id: 'c2', de: 42 }
+        { id: 'c2', de: 42 as never }
       ]
-    };
+    });
 
     const resources = info.getCdnResources(content);
-    const extract = val => (typeof val === 'string' ? gfm.extractCdnResources(val) : []);
+    const extract = (val: unknown) => (typeof val === 'string' ? gfm.extractCdnResources(val) : []);
     const seq = [
-      ...extract(content.instrumentsSelection[0].de),
-      ...extract(content.instrumentsSelection[0].en),
-      ...extract(content.instrumentsSelection[1].de),
-      ...extract(content.instrumentsSelection[1].en),
-      ...extract(content.customInstrumentsCache[0].de),
-      ...extract(content.customInstrumentsCache[0].en),
-      ...extract(content.customInstrumentsCache[1].de),
-      ...extract(content.customInstrumentsCache[1].en)
+      ...extract(content.instrumentsSelection![0].de),
+      ...extract(content.instrumentsSelection![0].en),
+      ...extract(content.instrumentsSelection![1].de),
+      ...extract(content.instrumentsSelection![1].en),
+      ...extract(content.customInstrumentsCache![0].de),
+      ...extract(content.customInstrumentsCache![0].en),
+      ...extract(content.customInstrumentsCache![1].de),
+      ...extract(content.customInstrumentsCache![1].en)
     ];
     const expected = [...new Set(seq)];
 
@@ -177,10 +183,10 @@ describe('OrchestrationAssitantInfo', () => {
 
   it('getCdnResources returns an empty array if no fields are present', () => {
     const info = new OrchestrationAssitantInfo(gfm);
-    const content = {
+    const content = partial<OrchestrationAssistantContent>({
       instrumentsSelection: [],
       customInstrumentsCache: []
-    };
+    });
     expect(info.getCdnResources(content)).toEqual([]);
   });
 

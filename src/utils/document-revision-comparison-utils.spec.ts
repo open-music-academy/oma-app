@@ -147,7 +147,7 @@ describe('document-revision-comparison-utils', () => {
     ];
     testCases.forEach(({ description, oldSectionKeys, newSectionKeys, expectedResult }) => {
       describe(description, () => {
-        let result;
+        let result: ReturnType<typeof getInterleavedSectionsChanges>;
         beforeEach(() => {
           result = getInterleavedSectionsChanges(oldSectionKeys, newSectionKeys);
         });

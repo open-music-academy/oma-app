@@ -1,11 +1,13 @@
+import { partial } from '../../test-types.ts';
+import type { MatchingCardsContent } from './matching-cards-info.tsx';
 import MatchingCardsInfo from './matching-cards-info.tsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 
 describe('matching-cards-info', () => {
-  let sut;
-  let result;
-  let content;
+  let sut: MatchingCardsInfo;
+  let result: MatchingCardsContent;
+  let content: MatchingCardsContent;
   const roomId1 = '12345';
   const roomId2 = '67890';
 
@@ -15,7 +17,7 @@ describe('matching-cards-info', () => {
 
   describe('redactContent', () => {
     beforeEach(() => {
-      content = {
+      content = partial({
         tilePairs: [
           [
             {
@@ -38,7 +40,7 @@ describe('matching-cards-info', () => {
             }
           ]
         ]
-      };
+      });
     });
 
     describe('when the target room is the same as the current room', () => {
@@ -89,8 +91,10 @@ describe('matching-cards-info', () => {
   });
 
   describe('getCdnResources', () => {
+    let cdnResources: string[];
+
     beforeEach(() => {
-      content = {
+      content = partial({
         tilePairs: [
           [
             {
@@ -113,11 +117,11 @@ describe('matching-cards-info', () => {
             }
           ]
         ]
-      };
-      result = sut.getCdnResources(content);
+      });
+      cdnResources = sut.getCdnResources(content);
     });
     it('returns media-library and room-media CDN resources from the text, without duplicates', () => {
-      expect(result).toStrictEqual([
+      expect(cdnResources).toStrictEqual([
         `cdn://room-media/${roomId1}/image-1a.png`,
         'cdn://media-library/image-2a.png',
         `cdn://room-media/${roomId1}/image-1b.png`,

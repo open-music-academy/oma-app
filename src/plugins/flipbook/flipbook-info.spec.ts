@@ -1,3 +1,5 @@
+import type { FlipbookContent } from './flipbook-info.tsx';
+import { partial } from '../../test-types.ts';
 import FlipbookInfo from './flipbook-info.tsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
@@ -9,7 +11,7 @@ const IMG_ROOM_B = `cdn://room-media/${ROOM_B}/some-image.png`;
 const IMG_LIBRARY = 'cdn://media-library/JgTaqob5vqosBiHsZZoh1/some-image.png';
 
 describe('flipbook-info', () => {
-  let sut;
+  let sut: FlipbookInfo;
 
   beforeEach(() => {
     sut = new FlipbookInfo(new GithubFlavoredMarkdown());
@@ -73,11 +75,11 @@ describe('flipbook-info', () => {
   describe('redactContent', () => {
     it('redacts room-media image from a different room', () => {
       const result = sut.redactContent(
-        {
+        partial({
           pages: [{ type: 'image', image: IMG_ROOM_A }],
           coverTitle: '',
           coverSubtitle: ''
-        },
+        }),
         ROOM_B
       );
       expect(result.pages[0].image).toBe('');
@@ -85,11 +87,11 @@ describe('flipbook-info', () => {
 
     it('keeps room-media image from the same room', () => {
       const result = sut.redactContent(
-        {
+        partial({
           pages: [{ type: 'image', image: IMG_ROOM_A }],
           coverTitle: '',
           coverSubtitle: ''
-        },
+        }),
         ROOM_A
       );
       expect(result.pages[0].image).toBe(IMG_ROOM_A);
@@ -97,11 +99,11 @@ describe('flipbook-info', () => {
 
     it('keeps media-library image regardless of room', () => {
       const result = sut.redactContent(
-        {
+        partial({
           pages: [{ type: 'image', image: IMG_LIBRARY }],
           coverTitle: '',
           coverSubtitle: ''
-        },
+        }),
         ROOM_B
       );
       expect(result.pages[0].image).toBe(IMG_LIBRARY);
@@ -109,11 +111,11 @@ describe('flipbook-info', () => {
 
     it('redacts room-media URL embedded in page.markdown', () => {
       const result = sut.redactContent(
-        {
+        partial({
           pages: [{ type: 'abc', text: 'X:1', markdown: `![](${IMG_ROOM_A})` }],
           coverTitle: '',
           coverSubtitle: ''
-        },
+        }),
         ROOM_B
       );
       expect(result.pages[0].markdown).not.toContain(IMG_ROOM_A);
@@ -121,11 +123,11 @@ describe('flipbook-info', () => {
 
     it('redacts room-media URL embedded in coverTitle', () => {
       const result = sut.redactContent(
-        {
+        partial({
           pages: [],
           coverTitle: `![](${IMG_ROOM_A})`,
           coverSubtitle: ''
-        },
+        }),
         ROOM_B
       );
       expect(result.coverTitle).not.toContain(IMG_ROOM_A);
@@ -133,22 +135,22 @@ describe('flipbook-info', () => {
 
     it('redacts room-media URL embedded in coverSubtitle', () => {
       const result = sut.redactContent(
-        {
+        partial({
           pages: [],
           coverTitle: '',
           coverSubtitle: `![](${IMG_ROOM_A})`
-        },
+        }),
         ROOM_B
       );
       expect(result.coverSubtitle).not.toContain(IMG_ROOM_A);
     });
 
     it('does not mutate the original content object', () => {
-      const content = {
+      const content = partial<FlipbookContent>({
         pages: [{ type: 'image', image: IMG_ROOM_A }],
         coverTitle: '',
         coverSubtitle: ''
-      };
+      });
       sut.redactContent(content, ROOM_B);
       expect(content.pages[0].image).toBe(IMG_ROOM_A);
     });
@@ -156,63 +158,75 @@ describe('flipbook-info', () => {
 
   describe('getCdnResources', () => {
     it('returns image URLs from image pages', () => {
-      const result = sut.getCdnResources({
-        pages: [
-          { type: 'image', image: IMG_LIBRARY },
-          { type: 'image', image: IMG_ROOM_A },
-          { type: 'text', text: 'Hello' }
-        ],
-        coverTitle: '',
-        coverSubtitle: ''
-      });
+      const result = sut.getCdnResources(
+        partial({
+          pages: [
+            { type: 'image', image: IMG_LIBRARY },
+            { type: 'image', image: IMG_ROOM_A },
+            { type: 'text', text: 'Hello' }
+          ],
+          coverTitle: '',
+          coverSubtitle: ''
+        })
+      );
       expect(result).toStrictEqual([IMG_LIBRARY, IMG_ROOM_A]);
     });
 
     it('returns CDN URLs embedded in page.markdown', () => {
-      const result = sut.getCdnResources({
-        pages: [{ type: 'abc', text: 'X:1', markdown: `![](${IMG_ROOM_A})` }],
-        coverTitle: '',
-        coverSubtitle: ''
-      });
+      const result = sut.getCdnResources(
+        partial({
+          pages: [{ type: 'abc', text: 'X:1', markdown: `![](${IMG_ROOM_A})` }],
+          coverTitle: '',
+          coverSubtitle: ''
+        })
+      );
       expect(result).toContain(IMG_ROOM_A);
     });
 
     it('returns CDN URLs embedded in coverTitle', () => {
-      const result = sut.getCdnResources({
-        pages: [],
-        coverTitle: `![](${IMG_LIBRARY})`,
-        coverSubtitle: ''
-      });
+      const result = sut.getCdnResources(
+        partial({
+          pages: [],
+          coverTitle: `![](${IMG_LIBRARY})`,
+          coverSubtitle: ''
+        })
+      );
       expect(result).toContain(IMG_LIBRARY);
     });
 
     it('returns CDN URLs embedded in coverSubtitle', () => {
-      const result = sut.getCdnResources({
-        pages: [],
-        coverTitle: '',
-        coverSubtitle: `![](${IMG_ROOM_B})`
-      });
+      const result = sut.getCdnResources(
+        partial({
+          pages: [],
+          coverTitle: '',
+          coverSubtitle: `![](${IMG_ROOM_B})`
+        })
+      );
       expect(result).toContain(IMG_ROOM_B);
     });
 
     it('deduplicates resources that appear in multiple places', () => {
-      const result = sut.getCdnResources({
-        pages: [
-          { type: 'image', image: IMG_LIBRARY },
-          { type: 'image', image: IMG_LIBRARY }
-        ],
-        coverTitle: '',
-        coverSubtitle: ''
-      });
+      const result = sut.getCdnResources(
+        partial({
+          pages: [
+            { type: 'image', image: IMG_LIBRARY },
+            { type: 'image', image: IMG_LIBRARY }
+          ],
+          coverTitle: '',
+          coverSubtitle: ''
+        })
+      );
       expect(result.filter(r => r === IMG_LIBRARY)).toHaveLength(1);
     });
 
     it('filters out empty image strings', () => {
-      const result = sut.getCdnResources({
-        pages: [{ type: 'image', image: '' }],
-        coverTitle: '',
-        coverSubtitle: ''
-      });
+      const result = sut.getCdnResources(
+        partial({
+          pages: [{ type: 'image', image: '' }],
+          coverTitle: '',
+          coverSubtitle: ''
+        })
+      );
       expect(result).not.toContain('');
     });
   });

@@ -1,3 +1,15 @@
+import type { MockResponse } from 'node-mocks-http';
+import { type Stubbed, partial, type TestRequest } from '../test-types.ts';
+import type { Request, Response } from 'express';
+import type PageRenderer from './page-renderer.tsx';
+import type RoomService from '../services/room-service.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type { DbRoom } from '../domain/schemas/room-schemas.ts';
+import type DocumentService from '../services/document-service.ts';
+import type { ClientDocumentRevision } from '../ui/client-types.ts';
+import type DocumentRequestService from '../services/document-request-service.ts';
+import type ClientDataMappingService from '../services/client-data-mapping-service.ts';
+import type { DbDocument, DbDocumentRevision } from '../domain/schemas/document-schemas.ts';
 import httpErrors from 'http-errors';
 import uniqueId from '../utils/unique-id.ts';
 import { assert, createSandbox } from 'sinon';
@@ -10,47 +22,52 @@ const { NotFound, Forbidden } = httpErrors;
 describe('revision-controller', () => {
   const sandbox = createSandbox();
 
-  let clientDataMappingService;
-  let documentRequestService;
-  let documentService;
-  let pageRenderer;
-  let roomService;
+  let clientDataMappingService: Stubbed<ClientDataMappingService>;
+  let documentRequestService: Stubbed<DocumentRequestService>;
+  let documentService: Stubbed<DocumentService>;
+  let pageRenderer: Stubbed<PageRenderer>;
+  let roomService: Stubbed<RoomService>;
 
-  let revision;
-  let document;
-  let user;
-  let room;
-  let req;
-  let res;
-  let sut;
+  let revision: DbDocumentRevision;
+  let document: DbDocument;
+  let user: DbUser;
+  let room: DbRoom;
+  let req: TestRequest;
+  let res: MockResponse<Response>;
+  let sut: RevisionController;
 
   beforeEach(() => {
     documentService = {
       getDocumentById: sandbox.stub(),
       getDocumentRevisionById: sandbox.stub()
-    };
+    } as unknown as Stubbed<DocumentService>;
 
     documentRequestService = {
       tryRegisterDocumentRevisionReadRequest: sandbox.stub()
-    };
+    } as unknown as Stubbed<DocumentRequestService>;
 
     roomService = {
       getRoomById: sandbox.stub()
-    };
+    } as unknown as Stubbed<RoomService>;
 
     clientDataMappingService = {
       mapDocOrRevision: sandbox.stub()
-    };
+    } as unknown as Stubbed<ClientDataMappingService>;
 
     pageRenderer = {
       sendPage: sandbox.stub()
-    };
+    } as unknown as Stubbed<PageRenderer>;
 
-    res = {};
-    user = { _id: uniqueId.create() };
-    room = { _id: uniqueId.create() };
-    document = { _id: uniqueId.create() };
-    revision = { _id: uniqueId.create(), documentId: document._id, slug: '', sections: [] };
+    res = {} as unknown as MockResponse<Response>;
+    user = { _id: uniqueId.create() } as DbUser;
+    room = { _id: uniqueId.create() } as DbRoom;
+    document = { _id: uniqueId.create() } as DbDocument;
+    revision = {
+      _id: uniqueId.create(),
+      documentId: document._id,
+      slug: '',
+      sections: []
+    } as unknown as DbDocumentRevision;
 
     sut = new RevisionController(
       documentService,
@@ -66,15 +83,15 @@ describe('revision-controller', () => {
   });
 
   describe('handleGetRevisionPage', () => {
-    let mappedRevision;
+    let mappedRevision: ClientDocumentRevision;
 
     beforeEach(() => {
-      mappedRevision = { ...revision };
+      mappedRevision = { ...revision } as unknown as ClientDocumentRevision;
     });
 
     describe('when the revision does not exist', () => {
       beforeEach(() => {
-        req = { user, params: { 0: '', id: revision._id } };
+        req = { user, params: { 0: '', id: revision._id } } as unknown as TestRequest;
 
         documentService.getDocumentRevisionById.withArgs(revision._id).resolves(null);
       });
@@ -90,13 +107,13 @@ describe('revision-controller', () => {
 
     describe('when the revision is accessed anonymously', () => {
       beforeEach(() => {
-        req = { user: null, params: { 0: '', id: revision._id } };
+        req = { user: null, params: { 0: '', id: revision._id } } as unknown as TestRequest;
 
         documentService.getDocumentById.withArgs(document._id).resolves(document);
         documentService.getDocumentRevisionById.withArgs(revision._id).resolves(revision);
         clientDataMappingService.mapDocOrRevision.withArgs(revision).resolves(mappedRevision);
 
-        return sut.handleGetRevisionPage(req, {});
+        return sut.handleGetRevisionPage(req, {} as Response);
       });
 
       it('should call documentRequestService.tryRegisterDocumentRevisionReadRequest', () => {
@@ -113,7 +130,7 @@ describe('revision-controller', () => {
 
     describe('when the revision is of a document belonging to a room that the user is not owner or member of', () => {
       beforeEach(() => {
-        req = { user, params: { 0: '', id: revision._id } };
+        req = { user, params: { 0: '', id: revision._id } } as unknown as TestRequest;
 
         revision.roomId = room._id;
         room.ownedBy = uniqueId.create();
@@ -135,7 +152,7 @@ describe('revision-controller', () => {
 
     describe('when the revision is of a document belonging to a room that the user is owner of', () => {
       beforeEach(() => {
-        req = { user, params: { 0: '', id: revision._id } };
+        req = { user, params: { 0: '', id: revision._id } } as unknown as TestRequest;
 
         revision.roomId = room._id;
         room.ownedBy = user._id;
@@ -146,7 +163,7 @@ describe('revision-controller', () => {
         documentService.getDocumentRevisionById.withArgs(revision._id).resolves(revision);
         clientDataMappingService.mapDocOrRevision.withArgs(revision).resolves(mappedRevision);
 
-        return sut.handleGetRevisionPage(req, {});
+        return sut.handleGetRevisionPage(req, {} as Response);
       });
 
       it('should call documentRequestService.tryRegisterDocumentRevisionReadRequest', () => {
@@ -163,18 +180,18 @@ describe('revision-controller', () => {
 
     describe('when the revision is of a document belonging to a room that the user is member of', () => {
       beforeEach(() => {
-        req = { user, params: { 0: '', id: revision._id } };
+        req = { user, params: { 0: '', id: revision._id } } as unknown as TestRequest;
 
         revision.roomId = room._id;
         room.ownedBy = uniqueId.create();
-        room.members = [{ userId: user._id }];
+        room.members = [partial({ userId: user._id })];
 
         roomService.getRoomById.withArgs(room._id).resolves(room);
         documentService.getDocumentById.withArgs(document._id).resolves(document);
         documentService.getDocumentRevisionById.withArgs(revision._id).resolves(revision);
         clientDataMappingService.mapDocOrRevision.withArgs(revision).resolves(mappedRevision);
 
-        return sut.handleGetRevisionPage(req, {});
+        return sut.handleGetRevisionPage(req, {} as Response);
       });
 
       it('should call documentRequestService.tryRegisterDocumentRevisionReadRequest', () => {
@@ -191,10 +208,10 @@ describe('revision-controller', () => {
 
     describe('when the revision is of an archived document and the user does not have required permission', () => {
       beforeEach(() => {
-        req = { user, params: { 0: '', id: revision._id } };
+        req = { user, params: { 0: '', id: revision._id } } as unknown as TestRequest;
         user.role = ROLE.user;
 
-        document.publicContext = { archived: true };
+        document.publicContext = partial({ archived: true });
 
         roomService.getRoomById.withArgs(room._id).resolves(room);
         documentService.getDocumentById.withArgs(document._id).resolves(document);
@@ -213,17 +230,17 @@ describe('revision-controller', () => {
 
     describe('when the revision is of an archived document and the user has required permission', () => {
       beforeEach(() => {
-        req = { user, params: { 0: '', id: revision._id } };
+        req = { user, params: { 0: '', id: revision._id } } as unknown as TestRequest;
         user.role = ROLE.maintainer;
 
-        document.publicContext = { archived: true };
+        document.publicContext = partial({ archived: true });
 
         roomService.getRoomById.withArgs(room._id).resolves(room);
         documentService.getDocumentById.withArgs(document._id).resolves(document);
         documentService.getDocumentRevisionById.withArgs(revision._id).resolves(revision);
         clientDataMappingService.mapDocOrRevision.withArgs(revision).resolves(mappedRevision);
 
-        return sut.handleGetRevisionPage(req, {});
+        return sut.handleGetRevisionPage(req, {} as Response);
       });
 
       it('should call documentRequestService.tryRegisterDocumentRevisionReadRequest', () => {

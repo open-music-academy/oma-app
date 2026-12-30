@@ -1,3 +1,4 @@
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 import { ValidationError } from '../../domain/validation.ts';
 import { describe, it, expect, beforeEach } from 'vitest';
 import ProgressionModelsInfo from './progression-models-info.tsx';
@@ -7,10 +8,10 @@ import ProgressionModelsEditor from './progression-models-editor.tsx';
 import { PLUGIN_GROUP } from '../../domain/constants.ts';
 
 describe('ProgressionModelsInfo', () => {
-  let progressionModelsInfo;
+  let progressionModelsInfo: ProgressionModelsInfo;
 
   beforeEach(() => {
-    progressionModelsInfo = new ProgressionModelsInfo();
+    progressionModelsInfo = new ProgressionModelsInfo(new GithubFlavoredMarkdown());
   });
 
   describe('getDefaultContent', () => {
@@ -96,7 +97,7 @@ describe('ProgressionModelsInfo', () => {
   describe('redactContent', () => {
     it('should correctly redact the content', () => {
       const content = progressionModelsInfo.getDefaultContent();
-      const redactedContent = progressionModelsInfo.redactContent(content);
+      const redactedContent = progressionModelsInfo.redactContent(content, null);
       expect(redactedContent).toEqual(content);
       expect(redactedContent).not.toBe(content);
     });

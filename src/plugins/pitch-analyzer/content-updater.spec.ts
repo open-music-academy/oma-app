@@ -1,3 +1,4 @@
+import { partial } from '../../test-types.ts';
 import version from './version.ts';
 import { upgradeContent } from './content-updater.ts';
 import { getDefaultContent } from './default-content.ts';
@@ -41,7 +42,7 @@ describe('content-updater', () => {
       });
 
       it('triggers migration when version field is null', () => {
-        const content = { ...getDefaultContent(), version: null };
+        const content = { ...getDefaultContent(), version: null! };
         const result = upgradeContent(content);
         expect(result.version).toBe(CURRENT_VERSION);
       });
@@ -112,9 +113,9 @@ describe('content-updater', () => {
       });
 
       it('handles content with no fields at all', () => {
-        const result = upgradeContent({});
+        const result = upgradeContent(partial({}));
         const defaults = getDefaultContent();
-        for (const key of Object.keys(defaults)) {
+        for (const key of Object.keys(defaults) as (keyof typeof defaults)[]) {
           if (key !== 'version') {
             expect(result[key]).toEqual(defaults[key]);
           }

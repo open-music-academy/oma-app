@@ -4,7 +4,7 @@ import { applyMeasuresPerLine } from './mei-layout-utils.ts';
 
 const MEI_NAMESPACE = 'http://www.music-encoding.org/ns/mei';
 
-function createMeiXml(measureCount, { withExistingBreaks = false } = {}) {
+function createMeiXml(measureCount: number, { withExistingBreaks = false } = {}) {
   const measures = [];
   for (let i = 1; i <= measureCount; i += 1) {
     measures.push(`<measure n="${i}"><staff n="1"><layer n="1"/></staff></measure>`);
@@ -29,13 +29,13 @@ function createMeiXml(measureCount, { withExistingBreaks = false } = {}) {
 </mei>`;
 }
 
-function countMeasuresBetweenBreaks(xmlString) {
+function countMeasuresBetweenBreaks(xmlString: string) {
   const doc = new DOMParser().parseFromString(xmlString, 'application/xml');
   const section = doc.querySelector('section');
   const groups = [];
   let currentGroupSize = 0;
 
-  for (const child of section.children) {
+  for (const child of section!.children) {
     if (child.localName === 'measure') {
       currentGroupSize += 1;
     } else if (child.localName === 'sb') {
@@ -83,6 +83,6 @@ describe('applyMeasuresPerLine', () => {
     const result = applyMeasuresPerLine(createMeiXml(4), 2);
     const doc = new DOMParser().parseFromString(result, 'application/xml');
     const systemBreak = doc.querySelector('sb');
-    expect(systemBreak.namespaceURI).toBe(MEI_NAMESPACE);
+    expect(systemBreak!.namespaceURI).toBe(MEI_NAMESPACE);
   });
 });

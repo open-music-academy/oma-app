@@ -1,3 +1,9 @@
+import type { DbDocumentInput } from '../domain/schemas/document-input-schemas.ts';
+import type { DbEvent } from '../domain/schemas/event-schemas.ts';
+import type { DbDocument, DbDocumentRevision } from '../domain/schemas/document-schemas.ts';
+import type { DbRoom } from '../domain/schemas/room-schemas.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type { DbNotification } from '../domain/schemas/notification-schemas.ts';
 import notificationUtils from './notification-utils.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { EVENT_TYPE, FAVORITE_TYPE, NOTIFICATION_REASON } from '../domain/constants.ts';
@@ -187,14 +193,14 @@ describe('notification-utils', () => {
 
     testCases.forEach(({ description, event, documentRevision, document, room, notifiedUser, expectedReasons }) => {
       describe(description, () => {
-        let result;
+        let result: ReturnType<typeof notificationUtils.determineNotificationReasonsForDocumentRevisionCreatedEvent>;
         beforeEach(() => {
           result = notificationUtils.determineNotificationReasonsForDocumentRevisionCreatedEvent({
-            event,
-            documentRevision,
-            document,
-            room,
-            notifiedUser
+            event: event as unknown as DbEvent,
+            documentRevision: documentRevision as unknown as DbDocumentRevision,
+            document: document as unknown as DbDocument,
+            room: room as unknown as DbRoom,
+            notifiedUser: notifiedUser as unknown as DbUser
           });
         });
         it(`should return ${JSON.stringify(expectedReasons)}`, () => {
@@ -349,13 +355,13 @@ describe('notification-utils', () => {
 
     testCases.forEach(({ description, event, document, room, notifiedUser, expectedReasons }) => {
       describe(description, () => {
-        let result;
+        let result: ReturnType<typeof notificationUtils.determineNotificationReasonsForDocumentCommentCreatedEvent>;
         beforeEach(() => {
           result = notificationUtils.determineNotificationReasonsForDocumentCommentCreatedEvent({
-            event,
-            document,
-            room,
-            notifiedUser
+            event: event as unknown as DbEvent,
+            document: document as unknown as DbDocument,
+            room: room as unknown as DbRoom,
+            notifiedUser: notifiedUser as unknown as DbUser
           });
         });
         it(`should return ${JSON.stringify(expectedReasons)}`, () => {
@@ -445,15 +451,14 @@ describe('notification-utils', () => {
       }
     ];
 
-    testCases.forEach(({ description, event, document, room, notifiedUser, expectedReasons }) => {
+    testCases.forEach(({ description, event, room, notifiedUser, expectedReasons }) => {
       describe(description, () => {
-        let result;
+        let result: ReturnType<typeof notificationUtils.determineNotificationReasonsForRoomMessageCreatedEvent>;
         beforeEach(() => {
           result = notificationUtils.determineNotificationReasonsForRoomMessageCreatedEvent({
-            event,
-            document,
-            room,
-            notifiedUser
+            event: event as unknown as DbEvent,
+            room: room as unknown as DbRoom,
+            notifiedUser: notifiedUser as unknown as DbUser
           });
         });
         it(`should return ${JSON.stringify(expectedReasons)}`, () => {
@@ -542,14 +547,14 @@ describe('notification-utils', () => {
 
     testCases.forEach(({ description, event, documentInput, document, room, notifiedUser, expectedReasons }) => {
       describe(description, () => {
-        let result;
+        let result: ReturnType<typeof notificationUtils.determineNotificationReasonsForDocumentInputCreatedEvent>;
         beforeEach(() => {
           result = notificationUtils.determineNotificationReasonsForDocumentInputCreatedEvent({
-            event,
-            documentInput,
-            document,
-            room,
-            notifiedUser
+            event: event as unknown as DbEvent,
+            documentInput: documentInput as unknown as DbDocumentInput,
+            document: document as unknown as DbDocument,
+            room: room as unknown as DbRoom,
+            notifiedUser: notifiedUser as unknown as DbUser
           });
         });
         it(`should return ${JSON.stringify(expectedReasons)}`, () => {
@@ -674,14 +679,16 @@ describe('notification-utils', () => {
 
     testCases.forEach(({ description, event, documentInput, document, room, notifiedUser, expectedReasons }) => {
       describe(description, () => {
-        let result;
+        let result: ReturnType<
+          typeof notificationUtils.determineNotificationReasonsForDocumentInputCommentCreatedEvent
+        >;
         beforeEach(() => {
           result = notificationUtils.determineNotificationReasonsForDocumentInputCommentCreatedEvent({
-            event,
-            documentInput,
-            document,
-            room,
-            notifiedUser
+            event: event as unknown as DbEvent,
+            documentInput: documentInput as unknown as DbDocumentInput,
+            document: document as unknown as DbDocument,
+            room: room as unknown as DbRoom,
+            notifiedUser: notifiedUser as unknown as DbUser
           });
         });
         it(`should return ${JSON.stringify(expectedReasons)}`, () => {
@@ -692,8 +699,8 @@ describe('notification-utils', () => {
   });
 
   describe('groupNotifications', () => {
-    let result;
-    let notifications;
+    let result: ReturnType<typeof notificationUtils.groupNotifications>;
+    let notifications: DbNotification[];
 
     describe('when all notifications are considered distinct', () => {
       beforeEach(() => {
@@ -716,7 +723,7 @@ describe('notification-utils', () => {
             eventParams: { documentId: 'document-3' },
             createdOn: new Date('2023-02-28T12:03:00Z')
           }
-        ];
+        ] as DbNotification[];
 
         result = notificationUtils.groupNotifications(notifications);
       });
@@ -775,7 +782,7 @@ describe('notification-utils', () => {
             eventParams: { documentId: 'document-3' },
             createdOn: new Date('2023-02-28T12:04:00Z')
           }
-        ];
+        ] as DbNotification[];
 
         result = notificationUtils.groupNotifications(notifications);
       });
@@ -840,7 +847,7 @@ describe('notification-utils', () => {
             eventParams: { documentId: 'document-2' },
             createdOn: new Date('2023-02-28T12:05:00Z')
           }
-        ];
+        ] as DbNotification[];
 
         result = notificationUtils.groupNotifications(notifications);
       });

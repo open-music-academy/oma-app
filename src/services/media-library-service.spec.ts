@@ -1,4 +1,9 @@
-import by from 'thenby';
+import type { DbMediaTrashItem } from '../domain/schemas/media-trash-item-schemas.ts';
+import type { DbMediaLibraryItem } from '../domain/schemas/media-library-item-schemas.ts';
+import { type Stubbed, partial } from '../test-types.ts';
+import type { Container } from '../common/di.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import { firstBy as by } from 'thenby';
 import Cdn from '../stores/cdn.ts';
 import uniqueId from '../utils/unique-id.ts';
 import Database from '../stores/database.ts';
@@ -21,7 +26,11 @@ import {
   createTestDocumentCategory
 } from '../test-helper.ts';
 
-async function createTestMediaLibraryItem(sut, user, { tags, name }) {
+async function createTestMediaLibraryItem(
+  sut: MediaLibraryService,
+  user: DbUser,
+  { tags, name }: { tags?: string[]; name?: string }
+) {
   const file = {
     key: uniqueId.create(),
     size: 100,
@@ -44,19 +53,19 @@ describe('media-library-service', () => {
   const sandbox = createSandbox();
   const now = new Date();
 
-  let maintainerUser;
-  let markdownInfo;
-  let container;
-  let user;
-  let sut;
-  let cdn;
-  let db;
+  let maintainerUser: DbUser;
+  let markdownInfo: MarkdownInfo;
+  let container: Container;
+  let user: DbUser;
+  let sut: MediaLibraryService;
+  let cdn: Stubbed<Cdn>;
+  let db: Database;
 
   beforeAll(async () => {
     container = await setupTestEnvironment();
     markdownInfo = container.get(MarkdownInfo);
     sut = container.get(MediaLibraryService);
-    cdn = container.get(Cdn);
+    cdn = container.get(Cdn) as Stubbed<Cdn>;
     db = container.get(Database);
   });
 
@@ -77,8 +86,8 @@ describe('media-library-service', () => {
   });
 
   describe('getAllMediaLibraryItemsWithUsage', () => {
-    let result;
-    let createdMediaLibraryItem;
+    let result: Awaited<ReturnType<MediaLibraryService['getAllMediaLibraryItemsWithUsage']>>;
+    let createdMediaLibraryItem: Awaited<ReturnType<MediaLibraryService['createMediaLibraryItem']>>;
 
     describe('when fromTrash is false', () => {
       describe('when an item is not referenced from anywhere at all', () => {
@@ -87,22 +96,22 @@ describe('media-library-service', () => {
           result = await sut.getAllMediaLibraryItemsWithUsage({ fromTrash: false });
         });
         it('has usage `X`', () => {
-          expect(result.find(x => x.key === createdMediaLibraryItem._id).usage).toBe('X');
+          expect(result.find(x => x.key === createdMediaLibraryItem!._id)!.usage).toBe('X');
         });
         it('has the correct structure', () => {
-          const item = result.find(x => x.key === createdMediaLibraryItem._id);
+          const item = result.find(x => x.key === createdMediaLibraryItem!._id);
           expect(item).toHaveProperty('key');
           expect(item).toHaveProperty('mediaLibraryItem');
           expect(item).toHaveProperty('mediaTrashItem');
           expect(item).toHaveProperty('usage');
-          expect(item.mediaTrashItem).toBeNull();
+          expect(item!.mediaTrashItem).toBeNull();
         });
         it('includes user details in createdBy and updatedBy', () => {
-          const item = result.find(x => x.key === createdMediaLibraryItem._id);
-          expect(item.mediaLibraryItem.createdBy).toHaveProperty('_id');
-          expect(item.mediaLibraryItem.createdBy).toHaveProperty('displayName');
-          expect(item.mediaLibraryItem.updatedBy).toHaveProperty('_id');
-          expect(item.mediaLibraryItem.updatedBy).toHaveProperty('displayName');
+          const item = result.find(x => x.key === createdMediaLibraryItem!._id);
+          expect(item!.mediaLibraryItem.createdBy).toHaveProperty('_id');
+          expect(item!.mediaLibraryItem.createdBy).toHaveProperty('displayName');
+          expect(item!.mediaLibraryItem.updatedBy).toHaveProperty('_id');
+          expect(item!.mediaLibraryItem.updatedBy).toHaveProperty('displayName');
         });
       });
 
@@ -114,15 +123,15 @@ describe('media-library-service', () => {
             type: MarkdownInfo.typeName,
             content: {
               ...markdownInfo.getDefaultContent(),
-              text: `I [link this](${createdMediaLibraryItem.url})`
+              text: `I [link this](${createdMediaLibraryItem!.url})`
             }
           });
           await createTestDocument(container, user, { sections: [section] });
           result = await sut.getAllMediaLibraryItemsWithUsage({ fromTrash: false });
         });
         it('has usage `DH`', () => {
-          const item = result.find(x => x.key === createdMediaLibraryItem._id);
-          expect(item.usage).toBe('DH');
+          const item = result.find(x => x.key === createdMediaLibraryItem!._id);
+          expect(item!.usage).toBe('DH');
         });
       });
 
@@ -134,7 +143,7 @@ describe('media-library-service', () => {
             type: MarkdownInfo.typeName,
             content: {
               ...markdownInfo.getDefaultContent(),
-              text: `I [link this](${createdMediaLibraryItem.url})`
+              text: `I [link this](${createdMediaLibraryItem!.url})`
             }
           });
           const doc = await createTestDocument(container, user, { sections: [section] });
@@ -143,14 +152,14 @@ describe('media-library-service', () => {
             user: maintainerUser,
             documentId: doc._id,
             data: {
-              publicContext: { archived: true }
+              publicContext: partial({ archived: true })
             }
           });
           result = await sut.getAllMediaLibraryItemsWithUsage({ fromTrash: false });
         });
         it('has usage `A`', () => {
-          const item = result.find(x => x.key === createdMediaLibraryItem._id);
-          expect(item.usage).toBe('A');
+          const item = result.find(x => x.key === createdMediaLibraryItem!._id);
+          expect(item!.usage).toBe('A');
         });
       });
 
@@ -162,7 +171,7 @@ describe('media-library-service', () => {
             type: MarkdownInfo.typeName,
             content: {
               ...markdownInfo.getDefaultContent(),
-              text: `I [link this](${createdMediaLibraryItem.url})`
+              text: `I [link this](${createdMediaLibraryItem!.url})`
             }
           });
           const doc = await createTestDocument(container, user, { sections: [section] });
@@ -185,8 +194,8 @@ describe('media-library-service', () => {
           result = await sut.getAllMediaLibraryItemsWithUsage({ fromTrash: false });
         });
         it('has usage `H`', () => {
-          const item = result.find(x => x.key === createdMediaLibraryItem._id);
-          expect(item.usage).toBe('H');
+          const item = result.find(x => x.key === createdMediaLibraryItem!._id);
+          expect(item!.usage).toBe('H');
         });
       });
 
@@ -194,13 +203,13 @@ describe('media-library-service', () => {
         beforeEach(async () => {
           createdMediaLibraryItem = await createTestMediaLibraryItem(sut, user, { name: 'category-item.txt' });
           await createTestDocumentCategory(container, user, {
-            description: `Download [this file](${createdMediaLibraryItem.url}), please!`
+            description: `Download [this file](${createdMediaLibraryItem!.url}), please!`
           });
           result = await sut.getAllMediaLibraryItemsWithUsage({ fromTrash: false });
         });
         it('has usage `C`', () => {
-          const item = result.find(x => x.key === createdMediaLibraryItem._id);
-          expect(item.usage).toBe('C');
+          const item = result.find(x => x.key === createdMediaLibraryItem!._id);
+          expect(item!.usage).toBe('C');
         });
       });
 
@@ -210,13 +219,13 @@ describe('media-library-service', () => {
           await createTestUser(container, {
             email: 'other-user@test.com',
             role: ROLE.user,
-            profileOverview: `I [link this](${createdMediaLibraryItem.url})`
+            profileOverview: `I [link this](${createdMediaLibraryItem!.url})`
           });
           result = await sut.getAllMediaLibraryItemsWithUsage({ fromTrash: false });
         });
         it('has usage `U`', () => {
-          const item = result.find(x => x.key === createdMediaLibraryItem._id);
-          expect(item.usage).toBe('U');
+          const item = result.find(x => x.key === createdMediaLibraryItem!._id);
+          expect(item!.usage).toBe('U');
         });
       });
 
@@ -225,13 +234,13 @@ describe('media-library-service', () => {
           createdMediaLibraryItem = await createTestMediaLibraryItem(sut, user, { name: 'room-item.txt' });
           await createTestRoom(container, {
             ownedBy: user._id,
-            overview: `I [link this](${createdMediaLibraryItem.url})`
+            overview: `I [link this](${createdMediaLibraryItem!.url})`
           });
           result = await sut.getAllMediaLibraryItemsWithUsage({ fromTrash: false });
         });
         it('has usage `R`', () => {
-          const item = result.find(x => x.key === createdMediaLibraryItem._id);
-          expect(item.usage).toBe('R');
+          const item = result.find(x => x.key === createdMediaLibraryItem!._id);
+          expect(item!.usage).toBe('R');
         });
       });
 
@@ -241,14 +250,14 @@ describe('media-library-service', () => {
           await createTestSetting(container, {
             name: 'consentText',
             value: {
-              en: `I [link this](${createdMediaLibraryItem.url})`
+              en: `I [link this](${createdMediaLibraryItem!.url})`
             }
           });
           result = await sut.getAllMediaLibraryItemsWithUsage({ fromTrash: false });
         });
         it('has usage `S`', () => {
-          const item = result.find(x => x.key === createdMediaLibraryItem._id);
-          expect(item.usage).toBe('S');
+          const item = result.find(x => x.key === createdMediaLibraryItem!._id);
+          expect(item!.usage).toBe('S');
         });
       });
 
@@ -259,15 +268,15 @@ describe('media-library-service', () => {
             name: 'pluginsHelpTexts',
             value: {
               markdown: {
-                en: `I [link this](${createdMediaLibraryItem.url})`
+                en: `I [link this](${createdMediaLibraryItem!.url})`
               }
             }
           });
           result = await sut.getAllMediaLibraryItemsWithUsage({ fromTrash: false });
         });
         it('has usage `S`', () => {
-          const item = result.find(x => x.key === createdMediaLibraryItem._id);
-          expect(item.usage).toBe('S');
+          const item = result.find(x => x.key === createdMediaLibraryItem!._id);
+          expect(item!.usage).toBe('S');
         });
       });
 
@@ -279,54 +288,54 @@ describe('media-library-service', () => {
             type: MarkdownInfo.typeName,
             content: {
               ...markdownInfo.getDefaultContent(),
-              text: `I [link this](${createdMediaLibraryItem.url})`
+              text: `I [link this](${createdMediaLibraryItem!.url})`
             }
           });
           await createTestDocument(container, user, { sections: [section] });
           await createTestDocumentCategory(container, user, {
-            description: `Download [this file](${createdMediaLibraryItem.url}), please!`
+            description: `Download [this file](${createdMediaLibraryItem!.url}), please!`
           });
           await createTestUser(container, {
             email: 'other-user@test.com',
             role: ROLE.user,
-            profileOverview: `I [link this](${createdMediaLibraryItem.url})`
+            profileOverview: `I [link this](${createdMediaLibraryItem!.url})`
           });
           result = await sut.getAllMediaLibraryItemsWithUsage({ fromTrash: false });
         });
         it('has usage `DHCU`', () => {
-          const item = result.find(x => x.key === createdMediaLibraryItem._id);
-          expect(item.usage).toBe('DHCU');
+          const item = result.find(x => x.key === createdMediaLibraryItem!._id);
+          expect(item!.usage).toBe('DHCU');
         });
       });
     });
 
     describe('when fromTrash is true', () => {
-      let deletedMediaLibraryItem;
+      let deletedMediaLibraryItem: DbMediaLibraryItem | null;
 
       describe('when a trash item is not referenced from anywhere at all', () => {
         beforeEach(async () => {
           createdMediaLibraryItem = await createTestMediaLibraryItem(sut, user, { name: 'item1.txt' });
-          deletedMediaLibraryItem = await db.mediaLibraryItems.findOne({ _id: createdMediaLibraryItem._id });
-          await sut.deleteMediaLibraryItem({ mediaLibraryItemId: createdMediaLibraryItem._id, user });
+          deletedMediaLibraryItem = await db.mediaLibraryItems.findOne({ _id: createdMediaLibraryItem!._id });
+          await sut.deleteMediaLibraryItem({ mediaLibraryItemId: createdMediaLibraryItem!._id, user });
           result = await sut.getAllMediaLibraryItemsWithUsage({ fromTrash: true });
         });
         it('has usage `X`', () => {
-          expect(result.find(x => x.mediaLibraryItem._id === createdMediaLibraryItem._id).usage).toBe('X');
+          expect(result.find(x => x.mediaLibraryItem._id === createdMediaLibraryItem!._id)!.usage).toBe('X');
         });
         it('has the correct structure', () => {
-          const item = result.find(x => x.mediaLibraryItem._id === createdMediaLibraryItem._id);
+          const item = result.find(x => x.mediaLibraryItem._id === createdMediaLibraryItem!._id);
           expect(item).toHaveProperty('key');
           expect(item).toHaveProperty('mediaLibraryItem');
           expect(item).toHaveProperty('mediaTrashItem');
           expect(item).toHaveProperty('usage');
-          expect(item.mediaTrashItem).not.toBeNull();
-          expect(item.mediaTrashItem).toHaveProperty('expiresOn');
+          expect(item!.mediaTrashItem).not.toBeNull();
+          expect(item!.mediaTrashItem).toHaveProperty('expiresOn');
         });
         it('includes the original item data in mediaLibraryItem', () => {
-          const item = result.find(x => x.mediaLibraryItem._id === createdMediaLibraryItem._id);
-          expect(item.mediaLibraryItem.name).toBe(deletedMediaLibraryItem.name);
-          expect(item.mediaLibraryItem.size).toBe(deletedMediaLibraryItem.size);
-          expect(item.mediaLibraryItem.resourceType).toBe(deletedMediaLibraryItem.resourceType);
+          const item = result.find(x => x.mediaLibraryItem._id === createdMediaLibraryItem!._id);
+          expect(item!.mediaLibraryItem.name).toBe(deletedMediaLibraryItem!.name);
+          expect(item!.mediaLibraryItem.size).toBe(deletedMediaLibraryItem!.size);
+          expect(item!.mediaLibraryItem.resourceType).toBe(deletedMediaLibraryItem!.resourceType);
         });
       });
 
@@ -338,16 +347,16 @@ describe('media-library-service', () => {
             type: MarkdownInfo.typeName,
             content: {
               ...markdownInfo.getDefaultContent(),
-              text: `I [link this](${createdMediaLibraryItem.url})`
+              text: `I [link this](${createdMediaLibraryItem!.url})`
             }
           });
           await createTestDocument(container, user, { sections: [section] });
-          await sut.deleteMediaLibraryItem({ mediaLibraryItemId: createdMediaLibraryItem._id, user });
+          await sut.deleteMediaLibraryItem({ mediaLibraryItemId: createdMediaLibraryItem!._id, user });
           result = await sut.getAllMediaLibraryItemsWithUsage({ fromTrash: true });
         });
         it('has usage `DH`', () => {
-          const item = result.find(x => x.mediaLibraryItem._id === createdMediaLibraryItem._id);
-          expect(item.usage).toBe('DH');
+          const item = result.find(x => x.mediaLibraryItem._id === createdMediaLibraryItem!._id);
+          expect(item!.usage).toBe('DH');
         });
       });
 
@@ -359,30 +368,30 @@ describe('media-library-service', () => {
             type: MarkdownInfo.typeName,
             content: {
               ...markdownInfo.getDefaultContent(),
-              text: `I [link this](${createdMediaLibraryItem.url})`
+              text: `I [link this](${createdMediaLibraryItem!.url})`
             }
           });
           await createTestDocument(container, user, { sections: [section] });
           await createTestRoom(container, {
             ownedBy: user._id,
-            overview: `I [link this](${createdMediaLibraryItem.url})`
+            overview: `I [link this](${createdMediaLibraryItem!.url})`
           });
-          await sut.deleteMediaLibraryItem({ mediaLibraryItemId: createdMediaLibraryItem._id, user });
+          await sut.deleteMediaLibraryItem({ mediaLibraryItemId: createdMediaLibraryItem!._id, user });
           result = await sut.getAllMediaLibraryItemsWithUsage({ fromTrash: true });
         });
         it('has usage `DHR`', () => {
-          const item = result.find(x => x.mediaLibraryItem._id === createdMediaLibraryItem._id);
-          expect(item.usage).toBe('DHR');
+          const item = result.find(x => x.mediaLibraryItem._id === createdMediaLibraryItem!._id);
+          expect(item!.usage).toBe('DHR');
         });
       });
     });
   });
 
   describe('getSearchableMediaLibraryItems', () => {
-    let item1;
-    let item2;
-    let item3;
-    let result;
+    let item1: Awaited<ReturnType<MediaLibraryService['createMediaLibraryItem']>>;
+    let item2: Awaited<ReturnType<MediaLibraryService['createMediaLibraryItem']>>;
+    let item3: Awaited<ReturnType<MediaLibraryService['createMediaLibraryItem']>>;
+    let result: Awaited<ReturnType<MediaLibraryService['getSearchableMediaLibraryItems']>>;
 
     beforeEach(async () => {
       item1 = await createTestMediaLibraryItem(sut, user, {
@@ -407,7 +416,7 @@ describe('media-library-service', () => {
         });
       });
       it('should return the an empty result list', () => {
-        expect(result.sort(by(x => x.name))).toEqual([]);
+        expect(result.sort(by('name'))).toEqual([]);
       });
     });
 
@@ -416,7 +425,7 @@ describe('media-library-service', () => {
         result = await sut.getSearchableMediaLibraryItems({ query: 'a', resourceTypes: Object.values(RESOURCE_TYPE) });
       });
       it('should return the single items', () => {
-        expect(result.sort(by(x => x.name))).toStrictEqual([{ ...item1, relevance: 1 }]);
+        expect(result.sort(by('name'))).toStrictEqual([{ ...item1, relevance: 1 }]);
       });
     });
 
@@ -428,7 +437,7 @@ describe('media-library-service', () => {
         });
       });
       it('should return items with exact and partial match, with exact matches having higher relevance', () => {
-        expect(result.sort(by(x => x.name))).toStrictEqual([
+        expect(result.sort(by('name'))).toStrictEqual([
           { ...item1, relevance: 1 },
           { ...item2, relevance: 1 },
           { ...item3, relevance: 0 }
@@ -444,7 +453,7 @@ describe('media-library-service', () => {
         });
       });
       it('should return only the the two items where each individual item matches all tokens', () => {
-        expect(result.sort(by(x => x.name))).toStrictEqual([
+        expect(result.sort(by('name'))).toStrictEqual([
           { ...item1, relevance: 0 },
           { ...item2, relevance: 0 }
         ]);
@@ -459,7 +468,7 @@ describe('media-library-service', () => {
         });
       });
       it('should return all items', () => {
-        expect(result.sort(by(x => x.name))).toStrictEqual([
+        expect(result.sort(by('name'))).toStrictEqual([
           { ...item1, relevance: 0 },
           { ...item2, relevance: 0 },
           { ...item3, relevance: 0 }
@@ -475,7 +484,7 @@ describe('media-library-service', () => {
         });
       });
       it('should return the single item', () => {
-        expect(result.sort(by(x => x.name))).toStrictEqual([{ ...item1, relevance: 0 }]);
+        expect(result.sort(by('name'))).toStrictEqual([{ ...item1, relevance: 0 }]);
       });
     });
 
@@ -487,7 +496,7 @@ describe('media-library-service', () => {
         });
       });
       it('should return both items with same relevance', () => {
-        expect(result.sort(by(x => x.name))).toStrictEqual([
+        expect(result.sort(by('name'))).toStrictEqual([
           { ...item2, relevance: 0 },
           { ...item3, relevance: 0 }
         ]);
@@ -502,7 +511,7 @@ describe('media-library-service', () => {
         });
       });
       it('should return the single item', () => {
-        expect(result.sort(by(x => x.name))).toStrictEqual([{ ...item1, relevance: 1 }]);
+        expect(result.sort(by('name'))).toStrictEqual([{ ...item1, relevance: 1 }]);
       });
     });
   });
@@ -519,18 +528,20 @@ describe('media-library-service', () => {
     });
 
     describe('when the mediaLibraryItem and the matching CDN file exist', () => {
-      let mediaLibraryItemBeforeDeletion;
-      let mediaLibraryItemAfterDeletion;
-      let createdMediaTrashItem;
+      let mediaLibraryItemBeforeDeletion: DbMediaLibraryItem | null;
+      let mediaLibraryItemAfterDeletion: DbMediaLibraryItem | null;
+      let createdMediaTrashItem: DbMediaTrashItem | null;
 
       beforeEach(async () => {
         const createdTestItem = await createTestMediaLibraryItem(sut, user, { name: 'some-item.txt' });
 
-        mediaLibraryItemBeforeDeletion = await db.mediaLibraryItems.findOne({ _id: createdTestItem._id });
-        await sut.deleteMediaLibraryItem({ mediaLibraryItemId: mediaLibraryItemBeforeDeletion._id, user });
-        mediaLibraryItemAfterDeletion = await db.mediaLibraryItems.findOne({ _id: mediaLibraryItemBeforeDeletion._id });
+        mediaLibraryItemBeforeDeletion = await db.mediaLibraryItems.findOne({ _id: createdTestItem!._id });
+        await sut.deleteMediaLibraryItem({ mediaLibraryItemId: mediaLibraryItemBeforeDeletion!._id, user });
+        mediaLibraryItemAfterDeletion = await db.mediaLibraryItems.findOne({
+          _id: mediaLibraryItemBeforeDeletion!._id
+        });
         createdMediaTrashItem = await db.mediaTrashItems.findOne({
-          'originalItem._id': mediaLibraryItemBeforeDeletion._id
+          'originalItem._id': mediaLibraryItemBeforeDeletion!._id
         });
       });
 
@@ -545,27 +556,29 @@ describe('media-library-service', () => {
       it('should call the CDN to move the file', () => {
         assert.calledWith(
           cdn.moveObject,
-          `${getMediaLibraryPath()}/${mediaLibraryItemBeforeDeletion.name}`,
-          `${getMediaTrashPath()}/${mediaLibraryItemBeforeDeletion.name}`
+          `${getMediaLibraryPath()}/${mediaLibraryItemBeforeDeletion!.name}`,
+          `${getMediaTrashPath()}/${mediaLibraryItemBeforeDeletion!.name}`
         );
       });
     });
 
     describe('when the mediaLibraryItem exists, but the matching CDN file does not exist', () => {
-      let mediaLibraryItemBeforeDeletion;
-      let mediaLibraryItemAfterDeletion;
-      let createdMediaTrashItem;
+      let mediaLibraryItemBeforeDeletion: DbMediaLibraryItem | null;
+      let mediaLibraryItemAfterDeletion: DbMediaLibraryItem | null;
+      let createdMediaTrashItem: DbMediaTrashItem | null;
 
       beforeEach(async () => {
         const createdTestItem = await createTestMediaLibraryItem(sut, user, { name: 'some-item.txt' });
 
         cdn.moveObject.rejects(new Error('Not Found'));
 
-        mediaLibraryItemBeforeDeletion = await db.mediaLibraryItems.findOne({ _id: createdTestItem._id });
-        await sut.deleteMediaLibraryItem({ mediaLibraryItemId: mediaLibraryItemBeforeDeletion._id, user });
-        mediaLibraryItemAfterDeletion = await db.mediaLibraryItems.findOne({ _id: mediaLibraryItemBeforeDeletion._id });
+        mediaLibraryItemBeforeDeletion = await db.mediaLibraryItems.findOne({ _id: createdTestItem!._id });
+        await sut.deleteMediaLibraryItem({ mediaLibraryItemId: mediaLibraryItemBeforeDeletion!._id, user });
+        mediaLibraryItemAfterDeletion = await db.mediaLibraryItems.findOne({
+          _id: mediaLibraryItemBeforeDeletion!._id
+        });
         createdMediaTrashItem = await db.mediaTrashItems.findOne({
-          'originalItem._id': mediaLibraryItemBeforeDeletion._id
+          'originalItem._id': mediaLibraryItemBeforeDeletion!._id
         });
       });
 
@@ -580,8 +593,8 @@ describe('media-library-service', () => {
       it('should call the CDN to move the file', () => {
         assert.calledWith(
           cdn.moveObject,
-          `${getMediaLibraryPath()}/${mediaLibraryItemBeforeDeletion.name}`,
-          `${getMediaTrashPath()}/${mediaLibraryItemBeforeDeletion.name}`
+          `${getMediaLibraryPath()}/${mediaLibraryItemBeforeDeletion!.name}`,
+          `${getMediaTrashPath()}/${mediaLibraryItemBeforeDeletion!.name}`
         );
       });
     });

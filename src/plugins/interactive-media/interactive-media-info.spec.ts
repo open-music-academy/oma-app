@@ -1,11 +1,13 @@
+import { partial } from '../../test-types.ts';
+import type { InteractiveMediaContent } from './interactive-media-info.tsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import InteractiveMediaInfo from './interactive-media-info.tsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 
 describe('interactive-media-info', () => {
-  let sut;
-  let result;
-  let content;
+  let sut: InteractiveMediaInfo;
+  let result: ReturnType<InteractiveMediaInfo['redactContent']> | ReturnType<InteractiveMediaInfo['getCdnResources']>;
+  let content: InteractiveMediaContent;
 
   const otherRoomId = '67890';
   const currentRoomId = '12345';
@@ -16,72 +18,72 @@ describe('interactive-media-info', () => {
 
   describe('redactContent', () => {
     it('redacts the copyrightNotice', () => {
-      content = {
+      content = partial({
         sourceUrl: '',
         copyrightNotice: `[Click me](cdn://room-media/${currentRoomId}/my-file.pdf)`,
         chapters: [{ text: '', answers: ['', '', ''] }],
         posterImage: {
           sourceUrl: ''
         }
-      };
+      });
       result = sut.redactContent(content, otherRoomId);
       expect(result.copyrightNotice).toBe('[Click me]()');
     });
 
     it('redacts the media source url', () => {
-      content = {
+      content = partial({
         sourceUrl: `room-media/${currentRoomId}/my-video.mp4`,
         copyrightNotice: '',
         chapters: [{ text: '', answers: ['', '', ''] }],
         posterImage: {
           sourceUrl: ''
         }
-      };
+      });
       result = sut.redactContent(content, otherRoomId);
       expect(result.sourceUrl).toBe('');
     });
 
     it('redacts the poster image url', () => {
-      content = {
+      content = partial({
         sourceUrl: '',
         copyrightNotice: '',
         chapters: [{ text: '', answers: ['', '', ''] }],
         posterImage: {
           sourceUrl: 'cdn://room-media/12345/my-image.jpg'
         }
-      };
+      });
       result = sut.redactContent(content, otherRoomId);
       expect(result.posterImage.sourceUrl).toBe('');
     });
 
     it('redacts the chapter text', () => {
-      content = {
+      content = partial({
         sourceUrl: '',
         copyrightNotice: '',
         chapters: [{ text: `[Click me](cdn://room-media/${currentRoomId}/my-file.pdf)`, answers: ['', '', ''] }],
         posterImage: {
           sourceUrl: ''
         }
-      };
+      });
       result = sut.redactContent(content, otherRoomId);
       expect(result.chapters[0].text).toBe('[Click me]()');
     });
 
     it('redacts the chapter answers', () => {
-      content = {
+      content = partial({
         sourceUrl: '',
         copyrightNotice: '',
         chapters: [{ text: '', answers: ['', '', `[Click me](cdn://room-media/${currentRoomId}/my-file.pdf)`] }],
         posterImage: {
           sourceUrl: ''
         }
-      };
+      });
       result = sut.redactContent(content, otherRoomId);
       expect(result.chapters[0].answers[2]).toBe('[Click me]()');
     });
 
     it('leaves accessible paths intact', () => {
-      content = {
+      content = partial({
         sourceUrl: `room-media/${currentRoomId}/my-video.mp4`,
         copyrightNotice: `[Click me](cdn://room-media/${currentRoomId}/my-file.pdf)`,
         chapters: [
@@ -93,7 +95,7 @@ describe('interactive-media-info', () => {
         posterImage: {
           sourceUrl: `room-media/${currentRoomId}/my-image.jpg`
         }
-      };
+      });
       result = sut.redactContent(content, currentRoomId);
       expect(result).toStrictEqual(content);
     });
@@ -101,20 +103,20 @@ describe('interactive-media-info', () => {
 
   describe('getCdnResources', () => {
     it('returns CDN resources from copyrightNotice', () => {
-      content = {
+      content = partial({
         sourceUrl: '',
         copyrightNotice: 'This [hyperlink](cdn://media-library/my-file.pdf) and [another one](https://google.com)',
         chapters: [{ text: '', answers: ['', '', ''] }],
         posterImage: {
           sourceUrl: ''
         }
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toStrictEqual(['cdn://media-library/my-file.pdf']);
     });
 
     it('returns CDN resources from chapter text', () => {
-      content = {
+      content = partial({
         sourceUrl: '',
         copyrightNotice: '',
         chapters: [
@@ -126,13 +128,13 @@ describe('interactive-media-info', () => {
         posterImage: {
           sourceUrl: ''
         }
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toStrictEqual(['cdn://media-library/my-file.pdf']);
     });
 
     it('returns CDN resources from chapter answers', () => {
-      content = {
+      content = partial({
         sourceUrl: '',
         copyrightNotice: '',
         chapters: [
@@ -144,59 +146,59 @@ describe('interactive-media-info', () => {
         posterImage: {
           sourceUrl: ''
         }
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toStrictEqual(['cdn://media-library/my-file.pdf']);
     });
 
     it('returns empty list for a YouTube resource', () => {
-      content = {
+      content = partial({
         sourceUrl: 'https://youtube.com/something',
         copyrightNotice: '',
         chapters: [{ text: '', answers: ['', '', ''] }],
         posterImage: {
           sourceUrl: ''
         }
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toHaveLength(0);
     });
 
     it('returns empty list for an external resource', () => {
-      content = {
+      content = partial({
         sourceUrl: 'https://someplace.com/video.mp4',
         copyrightNotice: '',
         chapters: [{ text: '', answers: ['', '', ''] }],
         posterImage: {
           sourceUrl: ''
         }
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toHaveLength(0);
     });
 
     it('returns empty list for an internal resource without url', () => {
-      content = {
-        sourceUrl: null,
+      content = partial({
+        sourceUrl: null!,
         copyrightNotice: '',
         chapters: [{ text: '', answers: ['', '', ''] }],
         posterImage: {
           sourceUrl: ''
         }
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toHaveLength(0);
     });
 
     it('returns a list with the urls for an internal public resources', () => {
-      content = {
+      content = partial({
         sourceUrl: 'cdn://media-library/some-video.mp4',
         copyrightNotice: 'Notice ![](cdn://media-library/some-document.pdf)',
         chapters: [{ text: '', answers: ['', '', ''] }],
         posterImage: {
           sourceUrl: 'cdn://media-library/some-image.jpg'
         }
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toEqual([
         'cdn://media-library/some-document.pdf',
@@ -206,14 +208,14 @@ describe('interactive-media-info', () => {
     });
 
     it('returns a list with the url for an internal room-media resource', () => {
-      content = {
+      content = partial({
         sourceUrl: 'cdn://room-media/12345/some-video.mp4',
         copyrightNotice: 'Notice ![](cdn://room-media/12345/some-document.pdf)',
         chapters: [{ text: '', answers: ['', '', ''] }],
         posterImage: {
           sourceUrl: 'cdn://room-media/12345/some-image.jpg'
         }
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toEqual([
         'cdn://room-media/12345/some-document.pdf',

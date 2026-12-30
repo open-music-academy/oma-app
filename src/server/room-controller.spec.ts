@@ -1,3 +1,17 @@
+import type { MockResponse } from 'node-mocks-http';
+import { type Stubbed, partial, type TestRequest } from '../test-types.ts';
+import type Cdn from '../stores/cdn.ts';
+import type { Request, Response } from 'express';
+import type PageRenderer from './page-renderer.tsx';
+import type { ClientRoom } from '../ui/client-types.ts';
+import type RoomService from '../services/room-service.ts';
+import type UserService from '../services/user-service.ts';
+import type MailService from '../services/mail-service.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type DocumentService from '../services/document-service.ts';
+import type { DbDocument } from '../domain/schemas/document-schemas.ts';
+import type { DbRoom, DbRoomInvitation } from '../domain/schemas/room-schemas.ts';
+import type ClientDataMappingService from '../services/client-data-mapping-service.ts';
 import httpErrors from 'http-errors';
 import httpMocks from 'node-mocks-http';
 import { EventEmitter } from 'node:events';
@@ -14,18 +28,18 @@ const { NotFound, Forbidden, BadRequest } = httpErrors;
 describe('room-controller', () => {
   const sandbox = createSandbox();
 
-  let clientDataMappingService;
-  let documentService;
+  let clientDataMappingService: Stubbed<ClientDataMappingService>;
+  let documentService: Stubbed<DocumentService>;
   let serverConfig;
-  let pageRenderer;
-  let roomService;
-  let userService;
-  let mailService;
-  let user;
-  let cdn;
-  let req;
-  let res;
-  let sut;
+  let pageRenderer: Stubbed<PageRenderer>;
+  let roomService: Stubbed<RoomService>;
+  let userService: Stubbed<UserService>;
+  let mailService: Stubbed<MailService>;
+  let user: DbUser;
+  let cdn: Cdn;
+  let req: TestRequest;
+  let res: MockResponse<Response>;
+  let sut: RoomController;
 
   beforeEach(() => {
     roomService = {
@@ -46,38 +60,38 @@ describe('room-controller', () => {
       createRoomMessage: sandbox.stub(),
       deleteRoomMessage: sandbox.stub(),
       getSingleRoomMediaOverview: sandbox.stub()
-    };
+    } as unknown as Stubbed<RoomService>;
     documentService = {
       getRoomDocumentsMetadataByDocumentIds: sandbox.stub()
-    };
+    } as unknown as Stubbed<DocumentService>;
     userService = {
       getUserById: sandbox.stub()
-    };
+    } as unknown as Stubbed<UserService>;
     mailService = {
       sendRoomInvitationEmails: sandbox.stub(),
       sendRoomMessageEmailsToMembers: sandbox.stub(),
       sendRoomDeletionNotificationEmails: sandbox.stub(),
       sendRoomMemberRemovalNotificationEmail: sandbox.stub(),
       sendRoomInvitationDeletionNotificationEmail: sandbox.stub()
-    };
+    } as unknown as Stubbed<MailService>;
     user = {
       _id: uniqueId.create(),
       displayName: 'dagobert-the-third'
-    };
+    } as DbUser;
     clientDataMappingService = {
       mapRoom: sandbox.stub(),
       mapDocsOrRevisions: sandbox.stub(),
       mapRoomInvitations: sandbox.stub(),
       mapDocumentInputs: sandbox.stub(),
       mapSingleRoomMediaOverview: sandbox.stub()
-    };
+    } as unknown as Stubbed<ClientDataMappingService>;
     pageRenderer = {
       sendPage: sandbox.stub()
-    };
-    cdn = {};
+    } as unknown as Stubbed<PageRenderer>;
+    cdn = {} as Cdn;
 
     sut = new RoomController(
-      serverConfig,
+      serverConfig!,
       roomService,
       documentService,
       userService,
@@ -94,7 +108,7 @@ describe('room-controller', () => {
 
   describe('handleGetRooms', () => {
     describe('when called with user role "owner"', () => {
-      let mappedRoom;
+      let mappedRoom: { _id: string };
 
       beforeEach(
         () =>
@@ -105,7 +119,7 @@ describe('room-controller', () => {
             roomService.getRoomsOwnedByUser.resolves([room]);
             clientDataMappingService.mapRoom.resolves(mappedRoom);
 
-            req = { user, query: { userRole: ROOM_USER_ROLE.owner } };
+            req = { user, query: { userRole: ROOM_USER_ROLE.owner } } as unknown as TestRequest;
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
             res.on('end', resolve);
 
@@ -123,7 +137,7 @@ describe('room-controller', () => {
     });
 
     describe('when called with user role "ownerOrMember"', () => {
-      let mappedRoom;
+      let mappedRoom: { _id: string };
 
       beforeEach(
         () =>
@@ -134,7 +148,7 @@ describe('room-controller', () => {
             roomService.getRoomsOwnedOrJoinedByUser.resolves([room]);
             clientDataMappingService.mapRoom.resolves(mappedRoom);
 
-            req = { user, query: { userRole: ROOM_USER_ROLE.ownerOrMember } };
+            req = { user, query: { userRole: ROOM_USER_ROLE.ownerOrMember } } as unknown as TestRequest;
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
             res.on('end', resolve);
 
@@ -152,7 +166,7 @@ describe('room-controller', () => {
     });
 
     describe('when called with user role "ownerOrCollaborator"', () => {
-      let mappedRoom;
+      let mappedRoom: { _id: string };
 
       beforeEach(
         () =>
@@ -163,7 +177,7 @@ describe('room-controller', () => {
             roomService.getRoomsByOwnerOrCollaboratorUser.resolves([room]);
             clientDataMappingService.mapRoom.resolves(mappedRoom);
 
-            req = { user, query: { userRole: ROOM_USER_ROLE.ownerOrCollaborator } };
+            req = { user, query: { userRole: ROOM_USER_ROLE.ownerOrCollaborator } } as unknown as TestRequest;
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
             res.on('end', resolve);
 
@@ -182,7 +196,7 @@ describe('room-controller', () => {
 
     describe('when called with an invalid user role', () => {
       beforeEach(() => {
-        req = { user, query: { userRole: 'invalid' } };
+        req = { user, query: { userRole: 'invalid' } } as unknown as TestRequest;
         res = httpMocks.createResponse();
       });
 
@@ -194,8 +208,8 @@ describe('room-controller', () => {
 
   describe('handleGetRoom', () => {
     describe('when called as an owner', () => {
-      let roomId;
-      let mappedRoom;
+      let roomId: string;
+      let mappedRoom: object;
 
       beforeEach(
         () =>
@@ -207,7 +221,7 @@ describe('room-controller', () => {
             roomService.getRoomById.withArgs(roomId).resolves(room);
             clientDataMappingService.mapRoom.withArgs({ room, viewingUser: user }).resolves(mappedRoom);
 
-            req = { user, params: { roomId } };
+            req = { user, params: { roomId } } as unknown as TestRequest;
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
             res.on('end', resolve);
 
@@ -225,8 +239,8 @@ describe('room-controller', () => {
     });
 
     describe('when called as a collaborative member', () => {
-      let roomId;
-      let mappedRoom;
+      let roomId: string;
+      let mappedRoom: object;
 
       beforeEach(
         () =>
@@ -243,7 +257,7 @@ describe('room-controller', () => {
             roomService.getRoomById.withArgs(roomId).resolves(room);
             clientDataMappingService.mapRoom.withArgs({ room, viewingUser: user }).resolves(mappedRoom);
 
-            req = { user, params: { roomId } };
+            req = { user, params: { roomId } } as unknown as TestRequest;
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
             res.on('end', resolve);
 
@@ -261,8 +275,8 @@ describe('room-controller', () => {
     });
 
     describe('when called as a non-collaborative member', () => {
-      let roomId;
-      let mappedRoom;
+      let roomId: string;
+      let mappedRoom: object;
 
       beforeEach(
         () =>
@@ -279,7 +293,7 @@ describe('room-controller', () => {
             roomService.getRoomById.withArgs(roomId).resolves(room);
             clientDataMappingService.mapRoom.withArgs({ room, viewingUser: user }).resolves(mappedRoom);
 
-            req = { user, params: { roomId } };
+            req = { user, params: { roomId } } as unknown as TestRequest;
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
             res.on('end', resolve);
 
@@ -301,7 +315,7 @@ describe('room-controller', () => {
         const roomId = uniqueId.create();
         roomService.getRoomById.withArgs(roomId).resolves(null);
 
-        req = { user, params: { roomId } };
+        req = { user, params: { roomId } } as unknown as TestRequest;
         res = httpMocks.createResponse({ eventEmitter: EventEmitter });
       });
 
@@ -323,7 +337,7 @@ describe('room-controller', () => {
             req = {
               user,
               body: { name: 'name', slug: 'slug', isCollaborative: false }
-            };
+            } as unknown as TestRequest;
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
             res.on('end', resolve);
 
@@ -343,10 +357,10 @@ describe('room-controller', () => {
 
   describe('handlePatchRoomMetadata', () => {
     describe('when the request data is valid', () => {
-      let room;
-      let mappedRoom;
-      let requestBody;
-      let updatedRoom;
+      let room: DbRoom;
+      let mappedRoom: object;
+      let requestBody: { name: string; slug: string; shortDescription: string; isCollaborative: boolean };
+      let updatedRoom: DbRoom;
 
       beforeEach(
         () =>
@@ -358,7 +372,7 @@ describe('room-controller', () => {
               slug: 'slug',
               isCollaborative: false,
               shortDescription: 'shortDescription'
-            };
+            } as DbRoom;
             requestBody = {
               name: 'new name',
               slug: 'new-slug',
@@ -368,14 +382,14 @@ describe('room-controller', () => {
             updatedRoom = {
               ...room,
               ...requestBody
-            };
+            } as DbRoom;
             mappedRoom = cloneDeep(updatedRoom);
 
             roomService.getRoomById.withArgs(room._id).resolves(room);
             roomService.updateRoomMetadata.resolves(updatedRoom);
             clientDataMappingService.mapRoom.resolves(mappedRoom);
 
-            req = { user, params: { roomId: room._id }, body: { ...requestBody } };
+            req = { user, params: { roomId: room._id }, body: { ...requestBody } } as unknown as TestRequest;
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
             res.on('end', resolve);
 
@@ -406,8 +420,8 @@ describe('room-controller', () => {
 
         roomService.getRoomById.withArgs(roomId).resolves(null);
 
-        req = { user, params: { roomId }, body: { name: 'new name', slug: 'new-slug' } };
-        res = {};
+        req = { user, params: { roomId }, body: { name: 'new name', slug: 'new-slug' } } as unknown as TestRequest;
+        res = {} as unknown as MockResponse<Response>;
       });
 
       it('should throw NotFound', async () => {
@@ -427,8 +441,12 @@ describe('room-controller', () => {
 
         roomService.getRoomById.withArgs(room._id).resolves(room);
 
-        req = { user, params: { roomId: room._id }, body: { name: 'new name', slug: 'new-slug' } };
-        res = {};
+        req = {
+          user,
+          params: { roomId: room._id },
+          body: { name: 'new name', slug: 'new-slug' }
+        } as unknown as TestRequest;
+        res = {} as unknown as MockResponse<Response>;
       });
 
       it('should throw Forbidden', async () => {
@@ -439,10 +457,10 @@ describe('room-controller', () => {
 
   describe('handlePatchRoomDocuments', () => {
     describe('when the request data is valid, posted by a room collaborator', () => {
-      let room;
-      let mappedRoom;
-      let requestBody;
-      let updatedRoom;
+      let room: DbRoom;
+      let mappedRoom: object;
+      let requestBody: { documentIds: string[] };
+      let updatedRoom: DbRoom;
 
       beforeEach(
         () =>
@@ -456,21 +474,21 @@ describe('room-controller', () => {
               shortDescription: 'shortDescription',
               members: [{ userId: user._id }],
               documents: []
-            };
+            } as unknown as DbRoom;
             requestBody = {
               documentIds: [uniqueId.create()]
             };
             updatedRoom = {
               ...room,
               ...requestBody
-            };
+            } as DbRoom;
             mappedRoom = cloneDeep(updatedRoom);
 
             roomService.getRoomById.withArgs(room._id).resolves(room);
             roomService.updateRoomDocumentsOrder.resolves(updatedRoom);
             clientDataMappingService.mapRoom.resolves(mappedRoom);
 
-            req = { user, params: { roomId: room._id }, body: { ...requestBody } };
+            req = { user, params: { roomId: room._id }, body: { ...requestBody } } as unknown as TestRequest;
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
             res.on('end', resolve);
 
@@ -501,8 +519,8 @@ describe('room-controller', () => {
 
         roomService.getRoomById.withArgs(roomId).resolves(null);
 
-        req = { user, params: { roomId }, body: { documents: [] } };
-        res = {};
+        req = { user, params: { roomId }, body: { documents: [] } } as unknown as TestRequest;
+        res = {} as unknown as MockResponse<Response>;
       });
 
       it('should throw NotFound', async () => {
@@ -523,8 +541,8 @@ describe('room-controller', () => {
 
         roomService.getRoomById.withArgs(room._id).resolves(room);
 
-        req = { user, params: { roomId: room._id }, body: { documents: [] } };
-        res = {};
+        req = { user, params: { roomId: room._id }, body: { documents: [] } } as unknown as TestRequest;
+        res = {} as unknown as MockResponse<Response>;
       });
 
       it('should throw Forbidden', async () => {
@@ -545,8 +563,8 @@ describe('room-controller', () => {
 
         roomService.getRoomById.withArgs(room._id).resolves(room);
 
-        req = { user, params: { roomId: room._id }, body: { documents: [] } };
-        res = {};
+        req = { user, params: { roomId: room._id }, body: { documents: [] } } as unknown as TestRequest;
+        res = {} as unknown as MockResponse<Response>;
       });
 
       it('should throw Forbidden', async () => {
@@ -644,7 +662,7 @@ describe('room-controller', () => {
           });
           mailService.sendRoomInvitationEmails.resolves();
 
-          req = { user, body: { token: invitation.token } };
+          req = { user, body: { token: invitation.token } } as unknown as TestRequest;
           res = httpMocks.createResponse({ eventEmitter: EventEmitter });
           res.on('end', resolve);
 
@@ -658,10 +676,10 @@ describe('room-controller', () => {
   });
 
   describe('handleGetRoomPage', () => {
-    let room;
-    let request;
-    let mappedRoom;
-    let mappedDocuments;
+    let room: DbRoom;
+    let request: TestRequest;
+    let mappedRoom: ClientRoom;
+    let mappedDocuments: unknown[];
 
     beforeEach(() => {
       room = {
@@ -672,30 +690,30 @@ describe('room-controller', () => {
         members: [],
         isCollaborative: false,
         documents: [uniqueId.create(), uniqueId.create()]
-      };
-      mappedRoom = { ...room };
+      } as unknown as DbRoom;
+      mappedRoom = { ...room } as unknown as ClientRoom;
 
       roomService.getSingleRoomMediaOverview.resolves({});
     });
 
     describe('when the request is made by the room owner', () => {
-      let documents;
-      let invitations;
-      let viewingUser;
-      let mappedInvitations;
+      let documents: DbDocument[];
+      let invitations: DbRoomInvitation[];
+      let viewingUser: DbUser;
+      let mappedInvitations: { email: string; sentOn: string }[];
 
       beforeEach(async () => {
-        viewingUser = { _id: 'owner' };
+        viewingUser = { _id: 'owner' } as DbUser;
         request = {
           params: { slug: [room.slug], roomId: room._id },
           user: viewingUser
-        };
+        } as unknown as TestRequest;
 
         documents = [
           { _id: room.documents[0], roomContext: { draft: false, inputSubmittingDisabled: false } },
           { _id: room.documents[1], roomContext: { draft: true, inputSubmittingDisabled: false } }
-        ];
-        invitations = [{ email: 'test@test.com', sentOn: new Date() }];
+        ] as DbDocument[];
+        invitations = [{ email: 'test@test.com', sentOn: new Date() }] as DbRoomInvitation[];
 
         mappedDocuments = cloneDeep(documents);
 
@@ -710,7 +728,7 @@ describe('room-controller', () => {
         clientDataMappingService.mapDocsOrRevisions.returns(mappedDocuments);
         clientDataMappingService.mapRoomInvitations.returns(mappedInvitations);
 
-        await sut.handleGetRoomPage(request, {});
+        await sut.handleGetRoomPage(request, {} as Response);
       });
 
       it('should call getRoomById with roomId', () => {
@@ -748,22 +766,22 @@ describe('room-controller', () => {
     });
 
     describe('when the request is made by a room member', () => {
-      let documents;
-      let viewingUser;
-      let mappedInvitations;
+      let documents: DbDocument[];
+      let viewingUser: DbUser;
+      let mappedInvitations: unknown[];
 
       beforeEach(async () => {
-        viewingUser = { _id: 'member' };
-        room.members = [{ userId: viewingUser._id }];
+        viewingUser = { _id: 'member' } as DbUser;
+        room.members = [partial({ userId: viewingUser._id })];
         request = {
           params: { slug: [room.slug], roomId: room._id },
           user: viewingUser
-        };
+        } as unknown as TestRequest;
 
         documents = [
           { _id: room.documents[0], roomContext: { draft: false, inputSubmittingDisabled: false } },
           { _id: room.documents[1], roomContext: { draft: true, inputSubmittingDisabled: false } }
-        ];
+        ] as DbDocument[];
         mappedDocuments = cloneDeep(documents);
         mappedInvitations = [];
 
@@ -775,7 +793,7 @@ describe('room-controller', () => {
         clientDataMappingService.mapRoomInvitations.returns(mappedInvitations);
         clientDataMappingService.mapSingleRoomMediaOverview.returns(mappedDocuments);
 
-        await sut.handleGetRoomPage(request, {});
+        await sut.handleGetRoomPage(request, {} as Response);
       });
 
       it('should call getRoomById with roomId', () => {
@@ -817,7 +835,7 @@ describe('room-controller', () => {
         request = {
           params: { slug: [room.slug], roomId: room._id },
           user: { _id: 'randomGuy' }
-        };
+        } as unknown as TestRequest;
 
         roomService.getRoomById.resolves(room);
       });
@@ -829,7 +847,9 @@ describe('room-controller', () => {
 
     describe('when the room does not exist', () => {
       it('should throw a not found exception', async () => {
-        await expect(() => sut.handleGetRoomPage({ params: { roomId: 'abc' } })).rejects.toThrow(NotFound);
+        await expect(() =>
+          sut.handleGetRoomPage({ params: { roomId: 'abc' } } as unknown as TestRequest, res)
+        ).rejects.toThrow(NotFound);
       });
     });
 
@@ -843,9 +863,9 @@ describe('room-controller', () => {
               slug: 'room-slug',
               ownedBy: user._id,
               members: []
-            };
+            } as unknown as DbRoom;
 
-            req = { user, params: { slug: ['url-slug'], roomId: room._id } };
+            req = { user, params: { slug: ['url-slug'], roomId: room._id } } as unknown as TestRequest;
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
             res.on('end', resolve);
 
@@ -872,7 +892,7 @@ describe('room-controller', () => {
               headers: { host: 'educandu.dev' },
               params: { roomId: 'abcd' }
             });
-            req.user = null;
+            req.user = null!;
 
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
             res.on('end', resolve);
@@ -955,9 +975,9 @@ describe('room-controller', () => {
 
   describe('handleDeleteRoomsOwnedByUser', () => {
     describe('when user has rooms', () => {
-      const userJacky = [{ _id: uniqueId.create(), email: 'jacky@test.com' }];
-      const userClare = [{ _id: uniqueId.create(), email: 'clare@test.com' }];
-      const userDrake = [{ _id: uniqueId.create(), email: 'drake@test.com' }];
+      const userJacky = { _id: uniqueId.create(), email: 'jacky@test.com' };
+      const userClare = { _id: uniqueId.create(), email: 'clare@test.com' };
+      const userDrake = { _id: uniqueId.create(), email: 'drake@test.com' };
       const roomA = {
         _id: uniqueId.create(),
         name: 'Room A',
@@ -972,7 +992,7 @@ describe('room-controller', () => {
       beforeEach(
         () =>
           new Promise((resolve, reject) => {
-            req = { user, query: { userId: user._id } };
+            req = { user, query: { userId: user._id } } as unknown as TestRequest;
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
             res.on('end', resolve);
 
@@ -1012,7 +1032,7 @@ describe('room-controller', () => {
       beforeEach(
         () =>
           new Promise((resolve, reject) => {
-            req = { user, query: { userId: user._id } };
+            req = { user, query: { userId: user._id } } as unknown as TestRequest;
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
             res.on('end', resolve);
 
@@ -1051,8 +1071,8 @@ describe('room-controller', () => {
 
         roomService.getRoomById.withArgs(room._id).resolves(null);
 
-        req = { user, params: { roomId: room._id } };
-        res = {};
+        req = { user, params: { roomId: room._id } } as unknown as TestRequest;
+        res = {} as unknown as MockResponse<Response>;
       });
 
       it('should throw NotFound', async () => {
@@ -1071,8 +1091,8 @@ describe('room-controller', () => {
 
         roomService.getRoomById.withArgs(room._id).resolves(room);
 
-        req = { user, params: { roomId: room._id } };
-        res = {};
+        req = { user, params: { roomId: room._id } } as unknown as TestRequest;
+        res = {} as unknown as MockResponse<Response>;
       });
 
       it('should throw Forbidden', async () => {
@@ -1081,7 +1101,7 @@ describe('room-controller', () => {
     });
 
     describe('when the request is valid', () => {
-      let room;
+      let room: DbRoom;
 
       beforeEach(
         () =>
@@ -1091,13 +1111,13 @@ describe('room-controller', () => {
               _id: uniqueId.create(),
               ownedBy: user._id,
               members: [{ userId: uniqueId.create() }, { userId: uniqueId.create() }]
-            };
+            } as DbRoom;
 
             roomService.deleteRoom.resolves();
             roomService.getRoomById.withArgs(room._id).resolves(room);
             mailService.sendRoomDeletionNotificationEmails.resolves();
 
-            req = { user, params: { roomId: room._id } };
+            req = { user, params: { roomId: room._id } } as unknown as TestRequest;
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
             res.on('end', resolve);
 
@@ -1124,7 +1144,7 @@ describe('room-controller', () => {
   });
 
   describe('handleDeleteRoomMember', () => {
-    let room;
+    let room: DbRoom;
     const memberUser = { _id: uniqueId.create() };
 
     describe('when the roomId is not valid', () => {
@@ -1134,13 +1154,13 @@ describe('room-controller', () => {
           _id: uniqueId.create(),
           ownedBy: user._id,
           members: [{ userId: memberUser._id }]
-        };
+        } as DbRoom;
 
         roomService.getRoomById.withArgs(room._id).resolves(null);
         userService.getUserById.withArgs(memberUser._id).resolves(memberUser);
 
-        req = { user, params: { roomId: room._id, memberUserId: memberUser._id } };
-        res = {};
+        req = { user, params: { roomId: room._id, memberUserId: memberUser._id } } as unknown as TestRequest;
+        res = {} as unknown as MockResponse<Response>;
       });
 
       it('should throw NotFound', async () => {
@@ -1155,13 +1175,13 @@ describe('room-controller', () => {
           _id: uniqueId.create(),
           ownedBy: user._id,
           members: [{ userId: uniqueId.create() }]
-        };
+        } as DbRoom;
 
         roomService.getRoomById.withArgs(room._id).resolves(room);
         userService.getUserById.withArgs(memberUser._id).resolves(null);
 
-        req = { user, params: { roomId: room._id, memberUserId: memberUser._id } };
-        res = {};
+        req = { user, params: { roomId: room._id, memberUserId: memberUser._id } } as unknown as TestRequest;
+        res = {} as unknown as MockResponse<Response>;
       });
 
       it('should throw NotFound', async () => {
@@ -1176,13 +1196,13 @@ describe('room-controller', () => {
           _id: uniqueId.create(),
           ownedBy: uniqueId.create(),
           members: [{ userId: memberUser._id }]
-        };
+        } as DbRoom;
 
         roomService.getRoomById.withArgs(room._id).resolves(room);
         userService.getUserById.withArgs(memberUser._id).resolves(memberUser);
 
-        req = { user, params: { roomId: room._id, memberUserId: memberUser._id } };
-        res = {};
+        req = { user, params: { roomId: room._id, memberUserId: memberUser._id } } as unknown as TestRequest;
+        res = {} as unknown as MockResponse<Response>;
       });
 
       it('should throw Forbidden', async () => {
@@ -1191,7 +1211,7 @@ describe('room-controller', () => {
     });
 
     describe('when the user is the room owner', () => {
-      let mappedRoom;
+      let mappedRoom: ClientRoom;
 
       beforeEach(
         () =>
@@ -1201,9 +1221,9 @@ describe('room-controller', () => {
               _id: uniqueId.create(),
               ownedBy: user._id,
               members: [{ userId: memberUser._id }, { userId: uniqueId.create() }]
-            };
+            } as DbRoom;
             const updatedRoom = { ...room, members: [room.members[1]] };
-            mappedRoom = { ...updatedRoom };
+            mappedRoom = { ...updatedRoom } as unknown as ClientRoom;
 
             roomService.getRoomById.withArgs(room._id).resolves(room);
             userService.getUserById.withArgs(memberUser._id).resolves(memberUser);
@@ -1211,7 +1231,7 @@ describe('room-controller', () => {
             clientDataMappingService.mapRoom.withArgs({ room: updatedRoom, viewingUser: user }).resolves(mappedRoom);
             mailService.sendRoomMemberRemovalNotificationEmail.resolves();
 
-            req = { user, params: { roomId: room._id, memberUserId: memberUser._id } };
+            req = { user, params: { roomId: room._id, memberUserId: memberUser._id } } as unknown as TestRequest;
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
             res.on('end', resolve);
 
@@ -1237,7 +1257,7 @@ describe('room-controller', () => {
     });
 
     describe('when the user is a room member (and is leaving the room)', () => {
-      let mappedRoom;
+      let mappedRoom: ClientRoom;
 
       beforeEach(
         () =>
@@ -1247,9 +1267,9 @@ describe('room-controller', () => {
               _id: uniqueId.create(),
               ownedBy: uniqueId.create(),
               members: [{ userId: memberUser._id }, { userId: uniqueId.create() }]
-            };
+            } as DbRoom;
             const updatedRoom = { ...room, members: [room.members[1]] };
-            mappedRoom = { ...updatedRoom };
+            mappedRoom = { ...updatedRoom } as unknown as ClientRoom;
 
             roomService.getRoomById.withArgs(room._id).resolves(room);
             userService.getUserById.withArgs(memberUser._id).resolves(memberUser);
@@ -1259,7 +1279,10 @@ describe('room-controller', () => {
               .resolves(mappedRoom);
             mailService.sendRoomMemberRemovalNotificationEmail.resolves();
 
-            req = { user: memberUser, params: { roomId: room._id, memberUserId: memberUser._id } };
+            req = {
+              user: memberUser,
+              params: { roomId: room._id, memberUserId: memberUser._id }
+            } as unknown as TestRequest;
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
             res.on('end', resolve);
 
@@ -1288,8 +1311,8 @@ describe('room-controller', () => {
       beforeEach(() => {
         roomService.getRoomInvitationById.withArgs(invitationId).resolves(null);
 
-        req = { user, params: { invitationId } };
-        res = {};
+        req = { user, params: { invitationId } } as unknown as TestRequest;
+        res = {} as unknown as MockResponse<Response>;
       });
 
       it('should throw NotFound', async () => {
@@ -1313,8 +1336,8 @@ describe('room-controller', () => {
         roomService.getRoomById.withArgs(room._id).resolves(room);
         roomService.getRoomInvitationById.withArgs(invitationId).resolves(invitation);
 
-        req = { user, params: { invitationId } };
-        res = {};
+        req = { user, params: { invitationId } } as unknown as TestRequest;
+        res = {} as unknown as MockResponse<Response>;
       });
 
       it('should throw Forbidden', async () => {
@@ -1323,7 +1346,7 @@ describe('room-controller', () => {
     });
 
     describe('when the request is valid', () => {
-      let mappedInvitations;
+      let mappedInvitations: { _id: string; roomId: string }[];
 
       beforeEach(
         () =>
@@ -1348,7 +1371,7 @@ describe('room-controller', () => {
             clientDataMappingService.mapRoomInvitations.withArgs(remainingInvitations).returns(mappedInvitations);
             mailService.sendRoomInvitationDeletionNotificationEmail.resolves();
 
-            req = { user, params: { invitationId } };
+            req = { user, params: { invitationId } } as unknown as TestRequest;
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
             res.on('end', resolve);
 
@@ -1375,7 +1398,7 @@ describe('room-controller', () => {
   });
 
   describe('handlePostRoomMessage', () => {
-    let room;
+    let room: DbRoom;
 
     describe('when the user is not the room owner', () => {
       beforeEach(() => {
@@ -1388,7 +1411,7 @@ describe('room-controller', () => {
           members: [],
           messages: [],
           documents: []
-        };
+        } as unknown as DbRoom;
 
         roomService.getRoomById.resolves(room);
 
@@ -1396,8 +1419,8 @@ describe('room-controller', () => {
           user,
           params: { roomId: room._id },
           body: { text: 'message text', emailNotification: false }
-        };
-        res = {};
+        } as unknown as TestRequest;
+        res = {} as unknown as MockResponse<Response>;
       });
 
       it('should throw Forbidden', async () => {
@@ -1406,8 +1429,8 @@ describe('room-controller', () => {
     });
 
     describe('when the request is valid and emailNotification is set to false', () => {
-      let updatedRoom;
-      let mappedRoom;
+      let updatedRoom: DbRoom;
+      let mappedRoom: object;
 
       beforeEach(
         () =>
@@ -1421,7 +1444,7 @@ describe('room-controller', () => {
               members: [],
               messages: [],
               documents: []
-            };
+            } as unknown as DbRoom;
             updatedRoom = cloneDeep(room);
             mappedRoom = cloneDeep(updatedRoom);
 
@@ -1434,7 +1457,7 @@ describe('room-controller', () => {
               user,
               params: { roomId: room._id },
               body: { text: 'message text', emailNotification: false }
-            };
+            } as unknown as TestRequest;
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
             res.on('end', resolve);
 
@@ -1443,7 +1466,7 @@ describe('room-controller', () => {
       );
 
       it('should call roomService.createRoomMessage', () => {
-        assert.calledWith(roomService.createRoomMessage, { room, ...req.body });
+        assert.calledWith(roomService.createRoomMessage, { room, ...(req.body as object) });
       });
 
       it('should call mapRoom with the room returned by the service', () => {
@@ -1464,8 +1487,8 @@ describe('room-controller', () => {
     });
 
     describe('when the request is valid and emailNotification is set to true', () => {
-      let updatedRoom;
-      let mappedRoom;
+      let updatedRoom: DbRoom;
+      let mappedRoom: object;
 
       beforeEach(
         () =>
@@ -1479,7 +1502,7 @@ describe('room-controller', () => {
               members: [],
               messages: [],
               documents: []
-            };
+            } as unknown as DbRoom;
             updatedRoom = cloneDeep(room);
             mappedRoom = cloneDeep(updatedRoom);
 
@@ -1492,7 +1515,7 @@ describe('room-controller', () => {
               user,
               params: { roomId: room._id },
               body: { text: 'message text', emailNotification: true }
-            };
+            } as unknown as TestRequest;
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
             res.on('end', resolve);
 
@@ -1501,7 +1524,7 @@ describe('room-controller', () => {
       );
 
       it('should call roomService.createRoomMessage', () => {
-        assert.calledWith(roomService.createRoomMessage, { room, ...req.body });
+        assert.calledWith(roomService.createRoomMessage, { room, ...(req.body as object) });
       });
 
       it('should call mapRoom with the room returned by the service', () => {
@@ -1523,7 +1546,7 @@ describe('room-controller', () => {
   });
 
   describe('handleDeleteRoomMessage', () => {
-    let room;
+    let room: DbRoom;
 
     describe('when the user is not the room owner', () => {
       beforeEach(() => {
@@ -1540,15 +1563,15 @@ describe('room-controller', () => {
             }
           ],
           documents: []
-        };
+        } as unknown as DbRoom;
 
         roomService.getRoomById.resolves(room);
 
         req = {
           user,
           params: { roomId: room._id, messageKey: room.messages[0].key }
-        };
-        res = {};
+        } as unknown as TestRequest;
+        res = {} as unknown as MockResponse<Response>;
       });
 
       it('should throw Forbidden', async () => {
@@ -1557,8 +1580,8 @@ describe('room-controller', () => {
     });
 
     describe('when the request is valid', () => {
-      let updatedRoom;
-      let mappedRoom;
+      let updatedRoom: DbRoom;
+      let mappedRoom: object;
 
       beforeEach(
         () =>
@@ -1576,7 +1599,7 @@ describe('room-controller', () => {
                 }
               ],
               documents: []
-            };
+            } as unknown as DbRoom;
             updatedRoom = cloneDeep(room);
             mappedRoom = cloneDeep(updatedRoom);
 
@@ -1587,7 +1610,7 @@ describe('room-controller', () => {
             req = {
               user,
               params: { roomId: room._id, messageKey: room.messages[0].key }
-            };
+            } as unknown as TestRequest;
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
             res.on('end', resolve);
 
@@ -1596,7 +1619,10 @@ describe('room-controller', () => {
       );
 
       it('should call roomService.deleteRoomMessage', () => {
-        assert.calledWith(roomService.deleteRoomMessage, { room, messageKey: req.params.messageKey });
+        assert.calledWith(roomService.deleteRoomMessage, {
+          room,
+          messageKey: (req.params as { messageKey: string }).messageKey
+        });
       });
 
       it('should call mapRoom with the room returned by the service', () => {

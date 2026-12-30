@@ -1,3 +1,8 @@
+import type { SinonStub } from 'sinon';
+import type { Stubbed } from '../test-types.ts';
+import type { Container } from '../common/di.ts';
+import type { DbRoom } from '../domain/schemas/room-schemas.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
 import dayjs from 'dayjs';
 import uniqueId from '../utils/unique-id.ts';
 import Database from '../stores/database.ts';
@@ -17,16 +22,16 @@ import {
 } from '../test-helper.ts';
 
 describe('event-service', () => {
-  let db;
-  let sut;
-  let myRoom;
-  let myUser;
-  let result;
-  let context;
-  let otherUser;
-  let container;
-  let lockStore;
-  let eventStore;
+  let db: Database;
+  let sut: EventService;
+  let myRoom: DbRoom;
+  let myUser: DbUser;
+  let result: Awaited<ReturnType<EventService['processNextEvent']>>;
+  let context: { cancellationRequested: boolean };
+  let otherUser: DbUser;
+  let container: Container;
+  let lockStore: Stubbed<LockStore>;
+  let eventStore: EventStore;
 
   const now = new Date();
   const sandbox = createSandbox();
@@ -34,7 +39,7 @@ describe('event-service', () => {
   beforeAll(async () => {
     container = await setupTestEnvironment();
 
-    lockStore = container.get(LockStore);
+    lockStore = container.get(LockStore) as Stubbed<LockStore>;
     eventStore = container.get(EventStore);
 
     sut = container.get(EventService);
@@ -63,7 +68,7 @@ describe('event-service', () => {
   });
 
   describe('processNextEvent', () => {
-    let message;
+    let message: { key: string };
     const lock = { key: 'event' };
 
     describe('when there is no event to process', () => {
@@ -114,7 +119,7 @@ describe('event-service', () => {
     });
 
     describe('when there is a room message created event to process', () => {
-      let event;
+      let event: Awaited<ReturnType<EventStore['recordRoomMessageCreatedEvent']>>;
 
       describe('and there no reasons to notify users', () => {
         beforeEach(async () => {
@@ -130,7 +135,7 @@ describe('event-service', () => {
             roomMessageKey: message.key
           });
 
-          notificationUtils.determineNotificationReasonsForRoomMessageCreatedEvent.returns([]);
+          (notificationUtils.determineNotificationReasonsForRoomMessageCreatedEvent as SinonStub).returns([]);
 
           result = await sut.processNextEvent(context);
         });
@@ -167,8 +172,8 @@ describe('event-service', () => {
             roomMessageKey: message.key
           });
 
-          notificationUtils.determineNotificationReasonsForRoomMessageCreatedEvent.returns([]);
-          notificationUtils.determineNotificationReasonsForRoomMessageCreatedEvent
+          (notificationUtils.determineNotificationReasonsForRoomMessageCreatedEvent as SinonStub).returns([]);
+          (notificationUtils.determineNotificationReasonsForRoomMessageCreatedEvent as SinonStub)
             .withArgs({ event, room: myRoom, notifiedUser: otherUser })
             .returns([NOTIFICATION_REASON.roomMembership]);
 

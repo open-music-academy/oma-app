@@ -1,3 +1,5 @@
+import type { DbDocumentRating } from './document-rating-store.ts';
+import type { Container } from '../common/di.ts';
 import Database from './database.ts';
 import { createSandbox } from 'sinon';
 import DocumentRatingStore from './document-rating-store.ts';
@@ -5,9 +7,9 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from
 import { destroyTestEnvironment, setupTestEnvironment, pruneTestEnvironment } from '../test-helper.ts';
 
 describe('document-rating-store', () => {
-  let db;
-  let sut;
-  let container;
+  let db: Database;
+  let sut: DocumentRatingStore;
+  let container: Container;
   const now = new Date();
   const sandbox = createSandbox();
 
@@ -31,8 +33,8 @@ describe('document-rating-store', () => {
   });
 
   describe('saveRating', () => {
-    let dbRecordBeforeUpdate;
-    let dbRecordAfterUpdate;
+    let dbRecordBeforeUpdate: DbDocumentRating;
+    let dbRecordAfterUpdate: DbDocumentRating | null;
     const documentId = '7qo6DoqGbbkGL45ckgyeWH';
     const userId = 'gEQXRGqNYBtEpo2c8uKcQp';
     const value = 3;
@@ -126,8 +128,8 @@ describe('document-rating-store', () => {
   });
 
   describe('deleteRating', () => {
-    let dbRecordBeforeUpdate;
-    let dbRecordAfterUpdate;
+    let dbRecordBeforeUpdate: DbDocumentRating;
+    let dbRecordAfterUpdate: DbDocumentRating | null;
     const documentId = '7qo6DoqGbbkGL45ckgyeWH';
     const userId = 'gEQXRGqNYBtEpo2c8uKcQp';
 

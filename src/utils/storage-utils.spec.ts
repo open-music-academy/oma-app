@@ -1,3 +1,11 @@
+import type DocumentInputMediaItemStore from '../stores/document-input-media-item-store.ts';
+import type RoomStore from '../stores/room-store.ts';
+import type StoragePlanStore from '../stores/storage-plan-store.ts';
+import type RoomMediaItemStore from '../stores/room-media-item-store.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type { DbRoom } from '../domain/schemas/room-schemas.ts';
+import type { DbStoragePlan } from '../domain/schemas/storage-plan-schemas.ts';
+import type { DbRoomMediaItem } from '../domain/schemas/room-media-item-schemas.ts';
 import { stub } from 'sinon';
 import uniqueId from './unique-id.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -69,15 +77,15 @@ describe('storage-utils', () => {
   });
 
   describe('getPrivateStorageOverview', () => {
-    let user;
-    let rooms;
-    let result;
-    let storagePlan;
-    let room1MediaItems;
-    let room2MediaItems;
-    let documentInputId;
-    let room1MediaInputItems;
-    let room2MediaInputItems;
+    let user: DbUser;
+    let rooms: DbRoom[];
+    let result: Awaited<ReturnType<typeof getPrivateStorageOverview>>;
+    let storagePlan: DbStoragePlan;
+    let room1MediaItems: DbRoomMediaItem[];
+    let room2MediaItems: DbRoomMediaItem[];
+    let documentInputId: string;
+    let room1MediaInputItems: { _id: string; documentInputId: string; size: number; url: string }[];
+    let room2MediaInputItems: { _id: string; documentInputId: string; size: number; url: string }[];
 
     beforeEach(async () => {
       documentInputId = uniqueId.create();
@@ -98,7 +106,7 @@ describe('storage-utils', () => {
       storagePlan = {
         _id: uniqueId.create(),
         maxBytes: 500
-      };
+      } as DbStoragePlan;
 
       user = {
         email: 'i@myself.com',
@@ -107,27 +115,25 @@ describe('storage-utils', () => {
           planId: storagePlan._id,
           usedBytes: 90
         }
-      };
+      } as DbUser;
 
       rooms = [
         { _id: uniqueId.create(), name: 'Room 1', ownedBy: user._id },
         { _id: uniqueId.create(), name: 'Room 2', ownedBy: user._id }
-      ];
+      ] as DbRoom[];
 
       room1MediaItems = [
         {
           _id: uniqueId.create(),
-          documentInputId,
           size: 10,
           url: 'cdn://room-media/dD6coNQoTsK8pgmy94P83g/flight-schedule-UtzL4CqWGfoptve6Ddkazn.png'
         },
         {
           _id: uniqueId.create(),
-          documentInputId,
           size: 20,
           url: 'cdn://room-media/dD6coNQoTsK8pgmy94P83g/boat-trips-KIoLnzk8NNwbxRWTHXmoI7.png'
         }
-      ];
+      ] as DbRoomMediaItem[];
 
       room2MediaItems = [
         {
@@ -135,7 +141,7 @@ describe('storage-utils', () => {
           size: 30,
           url: 'cdn://room-media/dD6coNQoTsK8pgmy94P83g/flight-schedule-UtzL4CqWGfoptve6Ddkazn.png'
         }
-      ];
+      ] as DbRoomMediaItem[];
 
       room1MediaInputItems = [];
       room2MediaInputItems = [
@@ -160,10 +166,10 @@ describe('storage-utils', () => {
 
       result = await getPrivateStorageOverview({
         user,
-        roomStore,
-        storagePlanStore,
-        roomMediaItemStore,
-        documentInputMediaItemStore
+        roomStore: roomStore as unknown as RoomStore,
+        storagePlanStore: storagePlanStore as unknown as StoragePlanStore,
+        roomMediaItemStore: roomMediaItemStore as unknown as RoomMediaItemStore,
+        documentInputMediaItemStore: documentInputMediaItemStore as unknown as DocumentInputMediaItemStore
       });
     });
 

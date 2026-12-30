@@ -1,11 +1,13 @@
+import { partial } from '../../test-types.ts';
+import type { MultitrackMediaContent } from './multitrack-media-utils.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
 import MultitrackMediaInfo from './multitrack-media-info.tsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 
 describe('multitrack-media-info', () => {
-  let sut;
-  let result;
-  let content;
+  let sut: MultitrackMediaInfo;
+  let result: ReturnType<MultitrackMediaInfo['redactContent']> | ReturnType<MultitrackMediaInfo['getCdnResources']>;
+  let content: MultitrackMediaContent;
 
   const otherRoomId = '67890';
   const currentRoomId = '12345';
@@ -16,7 +18,7 @@ describe('multitrack-media-info', () => {
 
   describe('redactContent', () => {
     it('redacts the copyrightNotice', () => {
-      content = {
+      content = partial({
         tracks: [
           {
             copyrightNotice: `[Click me](cdn://room-media/${currentRoomId}/my-file-1.pdf)`
@@ -28,14 +30,14 @@ describe('multitrack-media-info', () => {
         posterImage: {
           sourceUrl: ''
         }
-      };
+      });
       result = sut.redactContent(content, otherRoomId);
       expect(result.tracks[0].copyrightNotice).toBe('[Click me]()');
       expect(result.tracks[1].copyrightNotice).toBe('[Click me too]()');
     });
 
     it('redacts the media source url', () => {
-      content = {
+      content = partial({
         tracks: [
           {
             sourceUrl: `cdn://room-media/${currentRoomId}/my-video-1.mp4`,
@@ -49,7 +51,7 @@ describe('multitrack-media-info', () => {
         posterImage: {
           sourceUrl: `cdn://room-media/${currentRoomId}/my-photo.jpeg`
         }
-      };
+      });
       result = sut.redactContent(content, otherRoomId);
       expect(result.tracks[0].sourceUrl).toBe('');
       expect(result.tracks[1].sourceUrl).toBe('');
@@ -57,7 +59,7 @@ describe('multitrack-media-info', () => {
     });
 
     it('redacts the poster image source url', () => {
-      content = {
+      content = partial({
         tracks: [
           {
             sourceUrl: '',
@@ -67,13 +69,13 @@ describe('multitrack-media-info', () => {
         posterImage: {
           sourceUrl: `cdn://room-media/${currentRoomId}/my-image.jpg`
         }
-      };
+      });
       result = sut.redactContent(content, otherRoomId);
       expect(result.posterImage.sourceUrl).toBe('');
     });
 
     it('leaves accessible paths intact', () => {
-      content = {
+      content = partial({
         tracks: [
           {
             sourceUrl: `cdn://room-media/${currentRoomId}/my-file-1.pdf`,
@@ -87,7 +89,7 @@ describe('multitrack-media-info', () => {
         posterImage: {
           sourceUrl: `cdn://room-media/${currentRoomId}/my-image.jpg`
         }
-      };
+      });
       result = sut.redactContent(content, currentRoomId);
       expect(result).toStrictEqual(content);
     });
@@ -95,7 +97,7 @@ describe('multitrack-media-info', () => {
 
   describe('getCdnResources', () => {
     it('returns CDN resources from copyrightNotice', () => {
-      content = {
+      content = partial({
         tracks: [
           {
             sourceUrl: '',
@@ -109,13 +111,13 @@ describe('multitrack-media-info', () => {
         posterImage: {
           sourceUrl: ''
         }
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toStrictEqual(['cdn://media-library/my-file-1.pdf', 'cdn://media-library/my-file-2.pdf']);
     });
 
     it('returns empty list for a YouTube resource', () => {
-      content = {
+      content = partial({
         tracks: [
           {
             sourceUrl: 'https://youtube.com/something',
@@ -129,13 +131,13 @@ describe('multitrack-media-info', () => {
         posterImage: {
           sourceUrl: ''
         }
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toHaveLength(0);
     });
 
     it('returns empty list for an external resource', () => {
-      content = {
+      content = partial({
         tracks: [
           {
             sourceUrl: 'https://someplace.com/video.mp4',
@@ -149,33 +151,33 @@ describe('multitrack-media-info', () => {
         posterImage: {
           sourceUrl: 'https://someplace.com/image.jpg'
         }
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toHaveLength(0);
     });
 
     it('returns empty list for an internal resource without url', () => {
-      content = {
+      content = partial({
         tracks: [
           {
-            sourceUrl: null,
+            sourceUrl: null!,
             copyrightNotice: ''
           },
           {
-            sourceUrl: null,
+            sourceUrl: null!,
             copyrightNotice: ''
           }
         ],
         posterImage: {
           sourceUrl: ''
         }
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toHaveLength(0);
     });
 
     it('returns a list with the url for an internal public resource', () => {
-      content = {
+      content = partial({
         tracks: [
           {
             sourceUrl: 'cdn://media-library/some-video-1.mp4',
@@ -189,7 +191,7 @@ describe('multitrack-media-info', () => {
         posterImage: {
           sourceUrl: 'cdn://media-library/some-image.jpg'
         }
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toEqual([
         'cdn://media-library/some-video-1.mp4',
@@ -199,7 +201,7 @@ describe('multitrack-media-info', () => {
     });
 
     it('returns a list with the url for an internal room-media resource', () => {
-      content = {
+      content = partial({
         tracks: [
           {
             sourceUrl: 'cdn://room-media/12345/some-video-1.mp4',
@@ -213,7 +215,7 @@ describe('multitrack-media-info', () => {
         posterImage: {
           sourceUrl: 'cdn://room-media/12345/some-image.jpg'
         }
-      };
+      });
       result = sut.getCdnResources(content);
       expect(result).toEqual([
         'cdn://room-media/12345/some-video-1.mp4',

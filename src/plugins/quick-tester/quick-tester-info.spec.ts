@@ -1,10 +1,12 @@
+import type { QuickTesterContent } from './quick-tester-info.tsx';
+import { partial } from '../../test-types.ts';
 import { TESTS_ORDER } from './constants.ts';
 import QuickTesterInfo from './quick-tester-info.tsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 
 describe('quick-tester-info', () => {
-  let sut;
+  let sut: QuickTesterInfo;
   beforeEach(() => {
     sut = new QuickTesterInfo(new GithubFlavoredMarkdown());
   });
@@ -14,10 +16,10 @@ describe('quick-tester-info', () => {
       const input = {
         title: '[Click me](cdn://room-media/12345/my-file.pdf)',
         teaser: '[Teaser]',
-        tests: [],
+        tests: [] as QuickTesterContent['tests'],
         testsOrder: TESTS_ORDER.given
       };
-      const result = sut.redactContent(input, '67890');
+      const result = sut.redactContent(input as QuickTesterContent, '67890');
       expect(result.title).toBe('[Click me]()');
     });
 
@@ -25,10 +27,10 @@ describe('quick-tester-info', () => {
       const input = {
         title: '[Title]',
         teaser: '[Click me](cdn://room-media/12345/my-file.pdf)',
-        tests: [],
+        tests: [] as QuickTesterContent['tests'],
         testsOrder: TESTS_ORDER.given
       };
-      const result = sut.redactContent(input, '67890');
+      const result = sut.redactContent(input as QuickTesterContent, '67890');
       expect(result.teaser).toBe('[Click me]()');
     });
 
@@ -39,7 +41,7 @@ describe('quick-tester-info', () => {
         tests: [{ question: '[Click me](cdn://room-media/12345/my-file.pdf)', answer: '[Answer]' }],
         testsOrder: TESTS_ORDER.given
       };
-      const result = sut.redactContent(input, '67890');
+      const result = sut.redactContent(input as QuickTesterContent, '67890');
       expect(result.tests[0].question).toBe('[Click me]()');
     });
 
@@ -50,7 +52,7 @@ describe('quick-tester-info', () => {
         tests: [{ question: '[Question]', answer: '[Click me](cdn://room-media/12345/my-file.pdf)' }],
         testsOrder: TESTS_ORDER.given
       };
-      const result = sut.redactContent(input, '67890');
+      const result = sut.redactContent(input as QuickTesterContent, '67890');
       expect(result.tests[0].answer).toBe('[Click me]()');
     });
 
@@ -58,62 +60,70 @@ describe('quick-tester-info', () => {
       const input = {
         title: '[Click me](cdn://room-media/12345/my-file.pdf)',
         teaser: '[Click me](cdn://room-media/12345/my-file.pdf)',
-        tests: [],
+        tests: [] as QuickTesterContent['tests'],
         testsOrder: TESTS_ORDER.given
       };
-      const result = sut.redactContent(input, '12345');
+      const result = sut.redactContent(input as QuickTesterContent, '12345');
       expect(result).toStrictEqual(input);
     });
   });
 
   describe('getCdnResources', () => {
     it('returns CDN resources from the title', () => {
-      const result = sut.getCdnResources({
-        title: 'This [hyperlink](cdn://media-library/my-file.pdf) and [another one](https://google.com)',
-        teaser: '[Teaser]',
-        tests: [],
-        testsOrder: TESTS_ORDER.given
-      });
+      const result = sut.getCdnResources(
+        partial({
+          title: 'This [hyperlink](cdn://media-library/my-file.pdf) and [another one](https://google.com)',
+          teaser: '[Teaser]',
+          tests: [] as QuickTesterContent['tests'],
+          testsOrder: TESTS_ORDER.given
+        })
+      );
       expect(result).toStrictEqual(['cdn://media-library/my-file.pdf']);
     });
 
     it('returns CDN resources from the teaser', () => {
-      const result = sut.getCdnResources({
-        title: '[Title]',
-        teaser: 'This [hyperlink](cdn://media-library/my-file.pdf) and [another one](https://google.com)',
-        tests: [],
-        testsOrder: TESTS_ORDER.given
-      });
+      const result = sut.getCdnResources(
+        partial({
+          title: '[Title]',
+          teaser: 'This [hyperlink](cdn://media-library/my-file.pdf) and [another one](https://google.com)',
+          tests: [] as QuickTesterContent['tests'],
+          testsOrder: TESTS_ORDER.given
+        })
+      );
       expect(result).toStrictEqual(['cdn://media-library/my-file.pdf']);
     });
 
     it('returns CDN resources from the questions', () => {
-      const result = sut.getCdnResources({
-        title: '[Title]',
-        teaser: '[Teaser]',
-        tests: [
-          {
-            question: 'This [hyperlink](cdn://media-library/my-file.pdf) and [another one](https://google.com)',
-            answer: '[Answer]'
-          }
-        ],
-        testsOrder: TESTS_ORDER.given
-      });
+      const result = sut.getCdnResources(
+        partial({
+          title: '[Title]',
+          teaser: '[Teaser]',
+          tests: [
+            {
+              question: 'This [hyperlink](cdn://media-library/my-file.pdf) and [another one](https://google.com)',
+              answer: '[Answer]'
+            }
+          ],
+          testsOrder: TESTS_ORDER.given
+        })
+      );
       expect(result).toStrictEqual(['cdn://media-library/my-file.pdf']);
     });
 
     it('returns CDN resources from the answers', () => {
-      const result = sut.getCdnResources({
-        title: '[Title]',
-        teaser: '[Teaser]',
-        tests: [
-          {
-            question: '[Question]',
-            answer: 'This [hyperlink](cdn://media-library/my-file.pdf) and [another one](https://google.com)'
-          }
-        ],
-        testsOrder: TESTS_ORDER.given
-      });
+      const result = sut.getCdnResources(
+        partial({
+          title: '[Title]',
+          teaser: '[Teaser]',
+          tests: [
+            {
+              question: '[Question]',
+              answer: 'This [hyperlink](cdn://media-library/my-file.pdf) and [another one](https://google.com)'
+            }
+          ],
+          testsOrder: TESTS_ORDER.given
+        })
+      );
       expect(result).toStrictEqual(['cdn://media-library/my-file.pdf']);
     });
   });

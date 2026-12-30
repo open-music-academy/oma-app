@@ -1,9 +1,10 @@
+import { partial } from '../../test-types.ts';
 import WhiteboardInfo from './whiteboard-info.tsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 
 describe('whiteboard-info', () => {
-  let sut;
+  let sut: WhiteboardInfo;
 
   const otherRoomId = '67890';
   const currentRoomId = '12345';
@@ -15,13 +16,13 @@ describe('whiteboard-info', () => {
   describe('redactContent', () => {
     it('redacts all unreachable resources', () => {
       const result = sut.redactContent(
-        {
+        partial({
           label: `We have a link here: <cdn://room-media/${currentRoomId}/my-file-1.pdf>, and here: <https://google.com>`,
           image: {
             sourceUrl: `cdn://room-media/${currentRoomId}/my-file-1.png`,
             copyrightNotice: `We have a link here: <cdn://room-media/${currentRoomId}/my-file-1.pdf>, and here: <https://google.com>`
           }
-        },
+        }),
         otherRoomId
       );
       expect(result).toStrictEqual({
@@ -34,13 +35,13 @@ describe('whiteboard-info', () => {
     });
     it('keeps reachable resources intact', () => {
       const result = sut.redactContent(
-        {
+        partial({
           label: `We have a link here: <cdn://room-media/${otherRoomId}/my-file-1.pdf>`,
           image: {
             sourceUrl: `cdn://room-media/${otherRoomId}/my-file-1.png`,
             copyrightNotice: `We have a link here: <cdn://room-media/${otherRoomId}/my-file-1.pdf>, and here: <https://google.com>`
           }
-        },
+        }),
         otherRoomId
       );
       expect(result).toStrictEqual({
@@ -55,14 +56,16 @@ describe('whiteboard-info', () => {
 
   describe('getCdnResources', () => {
     it('returns a list with all referenced internal URLs', () => {
-      const result = sut.getCdnResources({
-        label:
-          'Some label with [internal link](cdn://media-library/some-pdf-1.pdf) and [external link](https://google.com)',
-        image: {
-          sourceUrl: 'cdn://media-library/some-png-1.png',
-          copyrightNotice: 'We have a link here: <cdn://media-library/my-file-1.pdf>, and here: <https://google.com>'
-        }
-      });
+      const result = sut.getCdnResources(
+        partial({
+          label:
+            'Some label with [internal link](cdn://media-library/some-pdf-1.pdf) and [external link](https://google.com)',
+          image: {
+            sourceUrl: 'cdn://media-library/some-png-1.png',
+            copyrightNotice: 'We have a link here: <cdn://media-library/my-file-1.pdf>, and here: <https://google.com>'
+          }
+        })
+      );
       expect(result).toStrictEqual([
         'cdn://media-library/some-pdf-1.pdf',
         'cdn://media-library/my-file-1.pdf',

@@ -9,7 +9,7 @@ import {
 
 describe('media-utils', () => {
   describe('analyzeMediaUrl', () => {
-    const getDefaultResult = url => ({
+    const getDefaultResult = (url: string | null) => ({
       sanitizedUrl: url,
       youtubeVideoId: null,
       resourceType: RESOURCE_TYPE.none
@@ -82,7 +82,7 @@ describe('media-utils', () => {
     testCases.forEach(({ url, expectedResult }) => {
       describe(`when called with url ${JSON.stringify(url)}`, () => {
         it('should return the expected result', () => {
-          expect(analyzeMediaUrl(url)).toStrictEqual(expectedResult);
+          expect(analyzeMediaUrl(url!)).toStrictEqual(expectedResult);
         });
       });
     });
@@ -119,7 +119,7 @@ describe('media-utils', () => {
     testCases.forEach(({ milliseconds, millisecondsLength, expectedResult }) => {
       describe(`when called with milliseconds = ${milliseconds}`, () => {
         it(`should return '${expectedResult}'`, () => {
-          expect(formatMillisecondsAsDuration(milliseconds, { millisecondsLength })).toBe(expectedResult);
+          expect(formatMillisecondsAsDuration(milliseconds!, { millisecondsLength })).toBe(expectedResult);
         });
       });
     });
@@ -176,7 +176,7 @@ describe('media-utils', () => {
       maximumFractionDigits: 2
     });
 
-    const formatPercentage = num => percentageFormatter.format(num);
+    const formatPercentage = (num: number) => percentageFormatter.format(num);
 
     const testCases = [
       { position: 0, duration: 0, expectedResult: '0.00%' },

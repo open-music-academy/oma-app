@@ -31,18 +31,20 @@ const createAncestorSection = () => ({
   }
 });
 
+type SectionRevisionParams = Parameters<typeof createSectionRevision>[0];
+
 describe('section-helper', () => {
   describe('createSectionRevision', () => {
-    let section = null;
-    let ancestorSection = null;
+    let section: SectionRevisionParams['section'];
+    let ancestorSection: SectionRevisionParams['ancestorSection'];
     let isRestoreOperation = false;
-    let result = null;
+    let result: ReturnType<typeof createSectionRevision>;
 
     afterEach(() => {
-      section = null;
+      section = null!;
       ancestorSection = null;
       isRestoreOperation = false;
-      result = null;
+      result = null!;
     });
 
     describe('when it is not a restore operation', () => {
@@ -95,12 +97,12 @@ describe('section-helper', () => {
             result = createSectionRevision({ section, ancestorSection, isRestoreOperation });
           });
           it('should continue the ancestor section revision', () => {
-            expect(result.revision).toBe(ancestorSection.revision);
+            expect(result.revision).toBe(ancestorSection!.revision);
           });
           it('should continue the ancestor deletion information', () => {
-            expect(result.deletedOn).toStrictEqual(ancestorSection.deletedOn);
-            expect(result.deletedBy).toBe(ancestorSection.deletedBy);
-            expect(result.deletedBecause).toBe(ancestorSection.deletedBecause);
+            expect(result.deletedOn).toStrictEqual(ancestorSection!.deletedOn);
+            expect(result.deletedBy).toBe(ancestorSection!.deletedBy);
+            expect(result.deletedBecause).toBe(ancestorSection!.deletedBecause);
           });
         });
 
@@ -139,16 +141,16 @@ describe('section-helper', () => {
           beforeEach(() => {
             section = {
               ...createSection(),
-              content: cloneDeep(ancestorSection.content)
+              content: cloneDeep(ancestorSection!.content)
             };
 
             result = createSectionRevision({ section, ancestorSection, isRestoreOperation });
           });
           it('should continue the ancestor section revision', () => {
-            expect(result.revision).toBe(ancestorSection.revision);
+            expect(result.revision).toBe(ancestorSection!.revision);
           });
           it('should continue the ancestor section content', () => {
-            expect(result.content).toStrictEqual(ancestorSection.content);
+            expect(result.content).toStrictEqual(ancestorSection!.content);
           });
         });
 
@@ -160,13 +162,13 @@ describe('section-helper', () => {
             result = createSectionRevision({ section, ancestorSection, isRestoreOperation });
           });
           it('should not continue the ancestor section revision', () => {
-            expect(result.revision).not.toBe(ancestorSection.revision);
+            expect(result.revision).not.toBe(ancestorSection!.revision);
           });
           it('should rather set a new section revision', () => {
             expect(result.revision).toBeDefined();
           });
           it('should not continue the ancestor section content', () => {
-            expect(result.content).not.toStrictEqual(ancestorSection.content);
+            expect(result.content).not.toStrictEqual(ancestorSection!.content);
           });
           it('should rather set the new section content', () => {
             expect(result.content).toStrictEqual(section.content);
@@ -258,20 +260,20 @@ describe('section-helper', () => {
             beforeEach(() => {
               section = {
                 ...createSection(),
-                deletedOn: new Date(ancestorSection.deletedOn.getTime()),
-                deletedBy: ancestorSection.deletedBy,
-                deletedBecause: ancestorSection.deletedBecause,
+                deletedOn: new Date(ancestorSection!.deletedOn!.getTime()),
+                deletedBy: ancestorSection!.deletedBy,
+                deletedBecause: ancestorSection!.deletedBecause,
                 content: null
               };
               result = createSectionRevision({ section, ancestorSection, isRestoreOperation });
             });
             it('should continue the ancestor section revision', () => {
-              expect(result.revision).toBe(ancestorSection.revision);
+              expect(result.revision).toBe(ancestorSection!.revision);
             });
             it('should continue the ancestor deletion information', () => {
-              expect(result.deletedOn).toStrictEqual(ancestorSection.deletedOn);
-              expect(result.deletedBy).toBe(ancestorSection.deletedBy);
-              expect(result.deletedBecause).toBe(ancestorSection.deletedBecause);
+              expect(result.deletedOn).toStrictEqual(ancestorSection!.deletedOn);
+              expect(result.deletedBy).toBe(ancestorSection!.deletedBy);
+              expect(result.deletedBecause).toBe(ancestorSection!.deletedBecause);
             });
           });
 
@@ -279,7 +281,7 @@ describe('section-helper', () => {
             beforeEach(() => {
               section = {
                 ...createSection(),
-                deletedOn: new Date(ancestorSection.deletedOn.getTime() - 1),
+                deletedOn: new Date(ancestorSection!.deletedOn!.getTime() - 1),
                 deletedBy: 'some-other-user',
                 deletedBecause: 'it also was not good enough',
                 content: null
@@ -288,15 +290,15 @@ describe('section-helper', () => {
             });
 
             it('should not continue the ancestor section revision', () => {
-              expect(result.revision).not.toBe(ancestorSection.revision);
+              expect(result.revision).not.toBe(ancestorSection!.revision);
             });
             it('should rather set a new section revision', () => {
               expect(result.revision).toBeDefined();
             });
             it('should not continue the ancestor deletion information', () => {
-              expect(result.deletedOn).not.toStrictEqual(ancestorSection.deletedOn);
-              expect(result.deletedBy).not.toBe(ancestorSection.deletedBy);
-              expect(result.deletedBecause).not.toBe(ancestorSection.deletedBecause);
+              expect(result.deletedOn).not.toStrictEqual(ancestorSection!.deletedOn);
+              expect(result.deletedBy).not.toBe(ancestorSection!.deletedBy);
+              expect(result.deletedBecause).not.toBe(ancestorSection!.deletedBecause);
             });
             it('should rather set the restored section deletion information', () => {
               expect(result.deletedOn).toStrictEqual(section.deletedOn);
@@ -314,7 +316,7 @@ describe('section-helper', () => {
             result = createSectionRevision({ section, ancestorSection, isRestoreOperation });
           });
           it('should not continue the ancestor section revision', () => {
-            expect(result.revision).not.toBe(ancestorSection.revision);
+            expect(result.revision).not.toBe(ancestorSection!.revision);
           });
           it('should rather set a new section revision', () => {
             expect(result.revision).toBeDefined();
@@ -348,16 +350,16 @@ describe('section-helper', () => {
           beforeEach(() => {
             section = {
               ...createSection(),
-              content: cloneDeep(ancestorSection.content)
+              content: cloneDeep(ancestorSection!.content)
             };
 
             result = createSectionRevision({ section, ancestorSection, isRestoreOperation });
           });
           it('should continue the ancestor section revision', () => {
-            expect(result.revision).toBe(ancestorSection.revision);
+            expect(result.revision).toBe(ancestorSection!.revision);
           });
           it('should continue the ancestor section content', () => {
-            expect(result.content).toStrictEqual(ancestorSection.content);
+            expect(result.content).toStrictEqual(ancestorSection!.content);
           });
         });
 
@@ -369,13 +371,13 @@ describe('section-helper', () => {
             result = createSectionRevision({ section, ancestorSection, isRestoreOperation });
           });
           it('should not continue the ancestor section revision', () => {
-            expect(result.revision).not.toBe(ancestorSection.revision);
+            expect(result.revision).not.toBe(ancestorSection!.revision);
           });
           it('should rather set a new section revision', () => {
             expect(result.revision).toBeDefined();
           });
           it('should not continue the ancestor section content', () => {
-            expect(result.content).not.toStrictEqual(ancestorSection.content);
+            expect(result.content).not.toStrictEqual(ancestorSection!.content);
           });
           it('should rather set the new section content', () => {
             expect(result.content).toStrictEqual(section.content);
@@ -392,7 +394,7 @@ describe('section-helper', () => {
     it('creates a section with a new key from the copied text', () => {
       const result = createNewSectionFromClipboardText(createClipboardTextForSection(section, origin), origin);
       expect(result).toEqual({ key: expect.any(String), type: 'markdown', content: section.content });
-      expect(result.key).not.toBe('key');
+      expect(result!.key).not.toBe('key');
     });
 
     it('returns null for a section from another site', () => {

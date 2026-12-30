@@ -1,3 +1,10 @@
+import type { DbDocumentInputMediaItem } from '../domain/schemas/document-input-media-item-schemas.ts';
+import type { Stubbed } from '../test-types.ts';
+import type { Container } from '../common/di.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type { DbRoom } from '../domain/schemas/room-schemas.ts';
+import type { DbDocument } from '../domain/schemas/document-schemas.ts';
+import type { DbDocumentInput } from '../domain/schemas/document-input-schemas.ts';
 import Cdn from '../stores/cdn.ts';
 import httpErrors from 'http-errors';
 import Database from '../stores/database.ts';
@@ -28,19 +35,19 @@ describe('document-input-service', () => {
   const sandbox = createSandbox();
   const now = new Date();
 
-  let container;
-  let roomOwnerUser;
-  let inputtingUser;
-  let nonInputtingUser;
-  let storagePlanStore;
-  let cdn;
-  let sut;
-  let db;
+  let container: Container;
+  let roomOwnerUser: DbUser;
+  let inputtingUser: DbUser;
+  let nonInputtingUser: DbUser;
+  let storagePlanStore: StoragePlanStore;
+  let cdn: Stubbed<Cdn>;
+  let sut: DocumentInputService;
+  let db: Database;
 
   beforeAll(async () => {
     container = await setupTestEnvironment();
 
-    cdn = container.get(Cdn);
+    cdn = container.get(Cdn) as Stubbed<Cdn>;
     db = container.get(Database);
     sut = container.get(DocumentInputService);
     storagePlanStore = container.get(StoragePlanStore);
@@ -71,10 +78,10 @@ describe('document-input-service', () => {
   });
 
   describe('getDocumentInputById', () => {
-    let room;
-    let result;
-    let document;
-    let documentInput;
+    let room: DbRoom;
+    let result: Awaited<ReturnType<DocumentInputService['getDocumentInputById']>>;
+    let document: DbDocument;
+    let documentInput: DbDocumentInput;
 
     beforeEach(async () => {
       room = await createTestRoom(container, {
@@ -191,9 +198,9 @@ describe('document-input-service', () => {
   });
 
   describe('createDocumentInput', () => {
-    let room;
-    let result;
-    let document;
+    let room: DbRoom;
+    let result: Awaited<ReturnType<DocumentInputService['createDocumentInput']>>;
+    let document: DbDocument;
 
     beforeEach(async () => {
       room = await createTestRoom(container, {
@@ -231,7 +238,7 @@ describe('document-input-service', () => {
     });
 
     describe('when the document and document revision IDs do not match', () => {
-      let otherDocument;
+      let otherDocument: DbDocument;
       beforeEach(async () => {
         otherDocument = await createTestDocument(container, roomOwnerUser, {
           roomContext: null,
@@ -253,7 +260,7 @@ describe('document-input-service', () => {
     });
 
     describe('when the document revision does not allow submitting input', () => {
-      let updatedDocument;
+      let updatedDocument: DbDocument;
       beforeEach(async () => {
         updatedDocument = await updateTestDocument({
           container,
@@ -282,7 +289,7 @@ describe('document-input-service', () => {
     });
 
     describe('when the document is not part of a room', () => {
-      let publicDocument;
+      let publicDocument: DbDocument;
       beforeEach(async () => {
         publicDocument = await createTestDocument(container, inputtingUser, {
           roomContext: null,
@@ -331,11 +338,11 @@ describe('document-input-service', () => {
   });
 
   describe('createDocumentInputSectionComment', () => {
-    let room;
-    let result;
-    let document;
-    let sectionKey;
-    let documentInput;
+    let room: DbRoom;
+    let result: Awaited<ReturnType<DocumentInputService['createDocumentInputSectionComment']>>;
+    let document: DbDocument;
+    let sectionKey: string;
+    let documentInput: DbDocumentInput;
 
     beforeEach(async () => {
       const textFieldInfo = container.get(TextFieldInfo);
@@ -436,7 +443,7 @@ describe('document-input-service', () => {
           sections: {
             ...documentInput.sections,
             [sectionKey]: {
-              ...documentInput.sections[sectionKey],
+              ...documentInput.sections![sectionKey],
               comments: [
                 {
                   key: expect.any(String),
@@ -469,7 +476,7 @@ describe('document-input-service', () => {
           sections: {
             ...documentInput.sections,
             [sectionKey]: {
-              ...documentInput.sections[sectionKey],
+              ...documentInput.sections![sectionKey],
               comments: [
                 {
                   key: expect.any(String),
@@ -503,7 +510,7 @@ describe('document-input-service', () => {
           sections: {
             ...documentInput.sections,
             [sectionKey]: {
-              ...documentInput.sections[sectionKey],
+              ...documentInput.sections![sectionKey],
               comments: [
                 {
                   key: expect.any(String),
@@ -522,10 +529,10 @@ describe('document-input-service', () => {
   });
 
   describe('hardDeleteDocumentInput', () => {
-    let room;
-    let result;
-    let document;
-    let documentInput;
+    let room: DbRoom;
+    let result: DbDocumentInput | DbDocumentInputMediaItem[] | null;
+    let document: DbDocument;
+    let documentInput: DbDocumentInput;
 
     beforeEach(async () => {
       sandbox.stub(cdn, 'deleteDirectory').resolves();
@@ -549,7 +556,6 @@ describe('document-input-service', () => {
         sections: {}
       });
       await createTestDocumentInputMediaItem(container, inputtingUser, {
-        documentId: document._id,
         roomId: room._id
       });
     });

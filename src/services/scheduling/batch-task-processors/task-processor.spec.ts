@@ -1,3 +1,7 @@
+import type { DbTask } from '../../../stores/task-store.ts';
+import { type Stubbed, partial } from '../../../test-types.ts';
+import type { JobContext } from '../job-types.ts';
+import type { Container } from '../../../common/di.ts';
 import { assert, createSandbox } from 'sinon';
 import TaskProcessor from './task-processor.ts';
 import { serializeError } from 'serialize-error';
@@ -12,18 +16,20 @@ describe('task-processor', () => {
   const now = new Date();
   const sandbox = createSandbox();
 
-  let sut;
-  let ctx;
-  let container;
-  let taskStore;
-  let lockStore;
-  let documentValidationTaskProcessor;
+  let sut: TaskProcessor;
+  let ctx: JobContext;
+  let container: Container;
+  let taskStore: Stubbed<TaskStore>;
+  let lockStore: Stubbed<LockStore>;
+  let documentValidationTaskProcessor: Stubbed<DocumentValidationTaskProcessor>;
 
   beforeAll(async () => {
     container = await setupTestEnvironment();
-    taskStore = container.get(TaskStore);
-    lockStore = container.get(LockStore);
-    documentValidationTaskProcessor = container.get(DocumentValidationTaskProcessor);
+    taskStore = container.get(TaskStore) as Stubbed<TaskStore>;
+    lockStore = container.get(LockStore) as Stubbed<LockStore>;
+    documentValidationTaskProcessor = container.get(
+      DocumentValidationTaskProcessor
+    ) as Stubbed<DocumentValidationTaskProcessor>;
     sut = container.get(TaskProcessor);
   });
 
@@ -46,14 +52,14 @@ describe('task-processor', () => {
   });
 
   describe('process', () => {
-    let nextTask;
+    let nextTask: DbTask;
     const lock = {};
     const taskId = '123';
     const batchParams = {};
 
     describe('when taking the lock fails', () => {
       beforeEach(async () => {
-        ctx = { cancellationRequested: false };
+        ctx = { cancellationRequested: false } as JobContext;
         lockStore.takeTaskLock.rejects('Lock already taken');
 
         await sut.process(taskId, batchParams, ctx);
@@ -82,7 +88,7 @@ describe('task-processor', () => {
 
     describe('when task already processed', () => {
       beforeEach(async () => {
-        ctx = { cancellationRequested: false };
+        ctx = { cancellationRequested: false } as JobContext;
         lockStore.takeTaskLock.resolves(lock);
         taskStore.getUnprocessedTaskById.resolves(null);
 
@@ -111,11 +117,11 @@ describe('task-processor', () => {
     });
 
     describe('when corresponding task processor is not found', () => {
-      let thrownError;
+      let thrownError: Error | null;
 
       beforeEach(async () => {
-        ctx = { cancellationRequested: false };
-        nextTask = { _id: taskId, taskType: 'abc', attempts: [] };
+        ctx = { cancellationRequested: false } as JobContext;
+        nextTask = partial({ _id: taskId, taskType: 'abc' as never, attempts: [] });
 
         lockStore.takeTaskLock.resolves(lock);
         taskStore.getUnprocessedTaskById.resolves(nextTask);
@@ -123,7 +129,7 @@ describe('task-processor', () => {
         try {
           await sut.process(taskId, batchParams, ctx);
         } catch (error) {
-          thrownError = error;
+          thrownError = error as Error;
         }
       });
 
@@ -153,17 +159,16 @@ describe('task-processor', () => {
     });
 
     describe('when task processing fails with an irrecoverable error', () => {
-      let expectedError;
+      let expectedError: Error;
 
       beforeEach(async () => {
-        ctx = { cancellationRequested: false };
+        ctx = { cancellationRequested: false } as JobContext;
 
-        nextTask = { _id: taskId, taskType: TASK_TYPE.documentValidation, processed: false, attempts: [] };
+        nextTask = partial({ _id: taskId, taskType: TASK_TYPE.documentValidation, processed: false, attempts: [] });
 
         lockStore.takeTaskLock.resolves(lock);
         taskStore.getUnprocessedTaskById.resolves(nextTask);
-        expectedError = new Error('Processing failure 1');
-        expectedError.isIrrecoverable = true;
+        expectedError = Object.assign(new Error('Processing failure 1'), { isIrrecoverable: true });
         documentValidationTaskProcessor.process.rejects(expectedError);
 
         await sut.process(taskId, batchParams, ctx);
@@ -202,12 +207,12 @@ describe('task-processor', () => {
     });
 
     describe('when task processing fails for the first time (out of 3 maxAttempts)', () => {
-      let expectedError;
+      let expectedError: Error;
 
       beforeEach(async () => {
-        ctx = { cancellationRequested: false };
+        ctx = { cancellationRequested: false } as JobContext;
 
-        nextTask = { _id: taskId, taskType: TASK_TYPE.documentValidation, processed: false, attempts: [] };
+        nextTask = partial({ _id: taskId, taskType: TASK_TYPE.documentValidation, processed: false, attempts: [] });
 
         lockStore.takeTaskLock.resolves(lock);
         taskStore.getUnprocessedTaskById.resolves(nextTask);
@@ -250,13 +255,13 @@ describe('task-processor', () => {
     });
 
     describe('when task processing fails for the third time (out of 3 maxAttempts)', () => {
-      let tick1;
-      let tick2;
-      let tick3;
-      let expectedErrors;
+      let tick1: Date;
+      let tick2: Date;
+      let tick3: Date;
+      let expectedErrors: Error[];
 
       beforeEach(async () => {
-        ctx = { cancellationRequested: false };
+        ctx = { cancellationRequested: false } as JobContext;
         tick1 = new Date(sandbox.clock.tick(1000));
         tick2 = new Date(sandbox.clock.tick(1000));
         tick3 = new Date(sandbox.clock.tick(1000));
@@ -266,7 +271,7 @@ describe('task-processor', () => {
           new Error('Processing failure 3')
         ];
 
-        nextTask = {
+        nextTask = partial({
           _id: taskId,
           taskType: TASK_TYPE.documentValidation,
           processed: false,
@@ -282,7 +287,7 @@ describe('task-processor', () => {
               errors: [serializeError(expectedErrors[1])]
             }
           ]
-        };
+        });
 
         lockStore.takeTaskLock.resolves(lock);
         taskStore.getUnprocessedTaskById.resolves(nextTask);
@@ -335,13 +340,13 @@ describe('task-processor', () => {
 
     describe('when task processing succeeds', () => {
       beforeEach(async () => {
-        ctx = { cancellationRequested: false };
-        nextTask = {
+        ctx = { cancellationRequested: false } as JobContext;
+        nextTask = partial({
           _id: taskId,
           taskType: TASK_TYPE.documentValidation,
           processed: false,
           attempts: []
-        };
+        });
 
         lockStore.takeTaskLock.resolves(lock);
         taskStore.getUnprocessedTaskById.resolves(nextTask);
@@ -384,8 +389,8 @@ describe('task-processor', () => {
 
     describe('when cancellation is requested', () => {
       beforeEach(async () => {
-        nextTask = { _id: taskId };
-        ctx = { cancellationRequested: true };
+        nextTask = partial({ _id: taskId });
+        ctx = { cancellationRequested: true } as JobContext;
 
         lockStore.takeTaskLock.resolves(lock);
         taskStore.getUnprocessedTaskById.resolves(nextTask);

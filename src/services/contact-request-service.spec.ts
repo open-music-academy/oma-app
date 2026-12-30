@@ -1,3 +1,5 @@
+import type { Container } from '../common/di.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
 import { createSandbox } from 'sinon';
 import ContactRequestService from './contact-request-service.ts';
 import { CONTACT_REQUEST_EXPIRATION_IN_DAYS } from '../domain/constants.ts';
@@ -5,11 +7,11 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from
 import { destroyTestEnvironment, setupTestEnvironment, pruneTestEnvironment, createTestUser } from '../test-helper.ts';
 
 describe('contact-request-service', () => {
-  let sut;
-  let user1;
-  let user2;
-  let result;
-  let container;
+  let sut: ContactRequestService;
+  let user1: DbUser;
+  let user2: DbUser;
+  let result: Awaited<ReturnType<ContactRequestService['createContactRequest']>>;
+  let container: Container;
 
   const now = new Date();
   const sandbox = createSandbox();

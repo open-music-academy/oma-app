@@ -2,7 +2,7 @@ import sut from './url-utils.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 describe('url-utils', () => {
-  let result;
+  let result: ReturnType<typeof sut.removeTrailingSlashes> | ReturnType<typeof sut.removeLeadingSlashes>;
 
   describe('removeTrailingSlashes', () => {
     const testCases = [
@@ -90,7 +90,7 @@ describe('url-utils', () => {
 
     testCases.forEach(({ input, expectedResult }) => {
       describe(`when input is ${JSON.stringify(input)}`, () => {
-        let actualResult;
+        let actualResult: ReturnType<typeof sut.composeQueryString>;
         beforeEach(() => {
           actualResult = sut.composeQueryString(input);
         });
@@ -131,7 +131,7 @@ describe('url-utils', () => {
 
     testCases.forEach(({ parts, expectedResult }) => {
       describe(`when parts are ${parts}`, () => {
-        let actualResult;
+        let actualResult: ReturnType<typeof sut.concatParts>;
         beforeEach(() => {
           actualResult = sut.concatParts(...parts);
         });
@@ -235,7 +235,7 @@ describe('url-utils', () => {
 
     testCases.forEach(({ pathOrUrl, expectedResult }) => {
       describe(`when pathOrUrl is ${pathOrUrl}`, () => {
-        let actualResult;
+        let actualResult: ReturnType<typeof sut.isFullyQualifiedUrl>;
         beforeEach(() => {
           actualResult = sut.isFullyQualifiedUrl(pathOrUrl);
         });
@@ -282,7 +282,7 @@ describe('url-utils', () => {
 
     testCases.forEach(({ pathOrUrl, fallbackBase, expectedResult }) => {
       describe(`when pathOrUrl is ${pathOrUrl} and fallbackBase is ${fallbackBase}`, () => {
-        let actualResult;
+        let actualResult: ReturnType<typeof sut.ensureIsFullyQualifiedUrl>;
         beforeEach(() => {
           actualResult = sut.ensureIsFullyQualifiedUrl(pathOrUrl, fallbackBase);
         });

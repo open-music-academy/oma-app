@@ -4,11 +4,11 @@ import permissions, { hasUserPermission, getUserPermissions } from './permission
 
 describe('permissions', () => {
   describe('hasUserPermission', () => {
-    let result;
+    let result: ReturnType<typeof hasUserPermission>;
     let expected;
 
     describe('when user has role "admin"', () => {
-      const adminUser = { role: [ROLE.admin] };
+      const adminUser = { role: ROLE.admin };
 
       Object.values(permissions).forEach(permission => {
         beforeEach(() => {
@@ -22,7 +22,7 @@ describe('permissions', () => {
   });
 
   describe('getUserPermissions', () => {
-    let result;
+    let result: ReturnType<typeof getUserPermissions>;
 
     describe('when user has no direct permissions or role', () => {
       beforeEach(() => {

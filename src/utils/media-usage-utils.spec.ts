@@ -1,3 +1,4 @@
+import type { MediaUsageFilterMap } from './media-usage-utils.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
   usageFilterValueToUsageFilterMap,
@@ -96,7 +97,7 @@ describe('media-usage-utils', () => {
   describe('usageFilterMapToUsageFilterValue', () => {
     describe('when given a valid filter map', () => {
       it('converts the map to a filter string', () => {
-        const filterMap = {
+        const filterMap: MediaUsageFilterMap = {
           X: 'n',
           D: 'y',
           H: 'y',
@@ -115,7 +116,7 @@ describe('media-usage-utils', () => {
 
     describe('when given a filter map with all indeterminate values', () => {
       it('creates a filter string with all indeterminate', () => {
-        const filterMap = {
+        const filterMap: MediaUsageFilterMap = {
           X: 'i',
           D: 'i',
           H: 'i',
@@ -134,7 +135,7 @@ describe('media-usage-utils', () => {
 
     describe('when given a filter map with all yes values', () => {
       it('creates a filter string with all yes', () => {
-        const filterMap = {
+        const filterMap: MediaUsageFilterMap = {
           X: 'y',
           D: 'y',
           H: 'y',
@@ -153,8 +154,8 @@ describe('media-usage-utils', () => {
 
     describe('when given a filter map with an invalid criteria value', () => {
       it('throws an error', () => {
-        const filterMap = {
-          X: 'z',
+        const filterMap: MediaUsageFilterMap = {
+          X: 'z' as never,
           D: 'y',
           H: 'y',
           A: 'i',
@@ -182,7 +183,7 @@ describe('media-usage-utils', () => {
   });
 
   describe('usageFilterValueToRegExp', () => {
-    let regexp;
+    let regexp: ReturnType<typeof usageFilterValueToRegExp>;
 
     describe('when given a filter with all yes values', () => {
       beforeEach(() => {

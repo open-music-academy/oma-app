@@ -1,3 +1,18 @@
+import type { SinonStub } from 'sinon';
+import { type Stubbed, type TestRequest, partial } from '../test-types.ts';
+import type { Request, Response } from 'express';
+import type PageRenderer from './page-renderer.tsx';
+import type UserService from '../services/user-service.ts';
+import type MailService from '../services/mail-service.ts';
+import type ServerConfig from '../bootstrap/server-config.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type { MockRequest, MockResponse } from 'node-mocks-http';
+import type ContactRequestService from '../services/contact-request-service.ts';
+import type ExternalAccountService from '../services/external-account-service.ts';
+import type { DbContactRequest } from '../domain/schemas/contact-request-schemas.ts';
+import type ClientDataMappingService from '../services/client-data-mapping-service.ts';
+import type RequestLimitRecordService from '../services/request-limit-record-service.ts';
+import type PasswordResetRequestService from '../services/password-reset-request-service.ts';
 import events from 'node:events';
 import httpErrors from 'http-errors';
 import httpMocks from 'node-mocks-http';
@@ -14,22 +29,21 @@ describe('user-controller', () => {
   const now = new Date();
   const sandbox = createSandbox();
 
-  let passwordResetRequestService;
-  let requestLimitRecordService;
-  let clientDataMappingService;
-  let externalAccountService;
-  let contactRequestService;
-  let pageRenderer;
-  let serverConfig;
-  let userService;
-  let mailService;
-  let roomService;
-  let sut;
+  let passwordResetRequestService: Stubbed<PasswordResetRequestService>;
+  let requestLimitRecordService: Stubbed<RequestLimitRecordService>;
+  let clientDataMappingService: Stubbed<ClientDataMappingService>;
+  let externalAccountService: Stubbed<ExternalAccountService>;
+  let contactRequestService: Stubbed<ContactRequestService>;
+  let pageRenderer: Stubbed<PageRenderer>;
+  let serverConfig: ServerConfig;
+  let userService: Stubbed<UserService>;
+  let mailService: Stubbed<MailService>;
+  let sut: UserController;
 
   beforeEach(() => {
     sandbox.useFakeTimers({ now, toFake: ['Date'] });
 
-    serverConfig = {};
+    serverConfig = {} as ServerConfig;
     userService = {
       createUser: sandbox.stub(),
       verifyUser: sandbox.stub(),
@@ -43,36 +57,36 @@ describe('user-controller', () => {
       addFavorite: sandbox.stub(),
       deleteFavorite: sandbox.stub(),
       recordUserLogIn: sandbox.stub()
-    };
+    } as unknown as Stubbed<UserService>;
     passwordResetRequestService = {
       getRequestById: sandbox.stub()
-    };
+    } as unknown as Stubbed<PasswordResetRequestService>;
     requestLimitRecordService = {
       getCount: sandbox.stub(),
       incrementCount: sandbox.stub(),
       resetCount: sandbox.stub()
-    };
+    } as unknown as Stubbed<RequestLimitRecordService>;
     externalAccountService = {
       getAllExternalAccounts: sandbox.stub(),
       deleteExternalAccount: sandbox.stub(),
       updateExternalAccountUserId: sandbox.stub()
-    };
+    } as unknown as Stubbed<ExternalAccountService>;
     mailService = {
       sendRegistrationVerificationEmail: sandbox.stub(),
       sendPasswordResetEmail: sandbox.stub()
-    };
+    } as unknown as Stubbed<MailService>;
     contactRequestService = {
       getContactRequestFromUserToUser: sandbox.stub()
-    };
+    } as unknown as Stubbed<ContactRequestService>;
     clientDataMappingService = {
       mapWebsiteUser: sandbox.stub(),
       mapDocsOrRevisions: sandbox.stub(),
       mapWebsitePublicUser: sandbox.stub(),
       mapExternalAccountsForAdminArea: sandbox.stub()
-    };
+    } as unknown as Stubbed<ClientDataMappingService>;
     pageRenderer = {
       sendPage: sandbox.stub()
-    };
+    } as unknown as Stubbed<PageRenderer>;
 
     sut = new UserController(
       serverConfig,
@@ -82,9 +96,10 @@ describe('user-controller', () => {
       externalAccountService,
       mailService,
       clientDataMappingService,
-      roomService,
+      partial({}),
       contactRequestService,
-      pageRenderer
+      pageRenderer,
+      partial({})
     );
   });
 
@@ -93,14 +108,14 @@ describe('user-controller', () => {
   });
 
   describe('handleGetUserProfilePage', () => {
-    let req;
-    let res;
+    let req: TestRequest;
+    let res: MockResponse<Response>;
 
     describe('when the viewed user does not exist', () => {
       beforeEach(() => {
         const userId = uniqueId.create();
-        req = { params: { userId } };
-        res = {};
+        req = { params: { userId } } as unknown as TestRequest;
+        res = {} as unknown as MockResponse<Response>;
 
         userService.getUserById.withArgs(userId).resolves(null);
       });
@@ -111,10 +126,10 @@ describe('user-controller', () => {
     });
 
     describe('when the viewed user exists', () => {
-      let viewedUser;
-      let viewingUser;
-      let contactRequest;
-      let mappedViewedUser;
+      let viewedUser: DbUser;
+      let viewingUser: DbUser;
+      let contactRequest: DbContactRequest;
+      let mappedViewedUser: DbUser;
 
       beforeEach(() => {
         viewedUser = {
@@ -124,14 +139,14 @@ describe('user-controller', () => {
           profileOverview: 'About Educandu test user',
           shortDescription: 'Educandu test user',
           accountClosedOn: new Date()
-        };
-        viewingUser = { _id: uniqueId.create() };
+        } as DbUser;
+        viewingUser = { _id: uniqueId.create() } as DbUser;
 
         req = {
           user: viewingUser,
           params: { userId: viewedUser._id }
-        };
-        res = {};
+        } as unknown as TestRequest;
+        res = {} as unknown as MockResponse<Response>;
 
         mappedViewedUser = cloneDeep(viewedUser);
 
@@ -166,7 +181,7 @@ describe('user-controller', () => {
             toUserId: viewedUser._id,
             contactEmailAddress: 'write-me@test.com',
             createdOn: now
-          };
+          } as DbContactRequest;
 
           contactRequestService.getContactRequestFromUserToUser
             .withArgs({ fromUserId: viewingUser._id, toUserId: viewedUser._id })
@@ -186,8 +201,8 @@ describe('user-controller', () => {
   });
 
   describe('handlePostUserRegistrationRequest', () => {
-    let req;
-    let res;
+    let req: MockRequest<TestRequest>;
+    let res: MockResponse<Response>;
     const mappedUser = {};
 
     describe('with all data correctly provided', () => {
@@ -209,7 +224,7 @@ describe('user-controller', () => {
             });
             clientDataMappingService.mapWebsiteUser.returns(mappedUser);
 
-            sut.handlePostUserRegistrationRequest(req, res).catch(reject);
+            sut.handlePostUserRegistrationRequest(req!, res).catch(reject);
           })
       );
 
@@ -247,7 +262,7 @@ describe('user-controller', () => {
 
             userService.createUser.resolves({ result: SAVE_USER_RESULT.duplicateEmail, user: null });
 
-            sut.handlePostUserRegistrationRequest(req, res).catch(reject);
+            sut.handlePostUserRegistrationRequest(req!, res).catch(reject);
           })
       );
 
@@ -272,8 +287,8 @@ describe('user-controller', () => {
   });
 
   describe('handlePostUserRegistrationCompletion', () => {
-    let req;
-    let res;
+    let req: MockRequest<TestRequest>;
+    let res: MockResponse<Response>;
     const dbUser = { _id: 'cnztc5ztm41mx03z' };
     const mappedUser = { _id: 'cnztc5ztm41mx03z' };
 
@@ -293,11 +308,12 @@ describe('user-controller', () => {
 
               res.on('end', resolve);
 
-              userService.verifyUser.withArgs(req.body.userId, req.body.verificationCode).resolves(dbUser);
-              userService.recordUserLogIn.withArgs(req.body.userId).resolves(dbUser);
+              const body = req.body as { userId: string; verificationCode: string };
+              userService.verifyUser.withArgs(body.userId, body.verificationCode).resolves(dbUser);
+              userService.recordUserLogIn.withArgs(body.userId).resolves(dbUser);
               clientDataMappingService.mapWebsiteUser.returns(mappedUser);
 
-              sut.handlePostUserRegistrationCompletion(req, res).catch(reject);
+              sut.handlePostUserRegistrationCompletion(req!, res).catch(reject);
             })
         );
 
@@ -310,7 +326,7 @@ describe('user-controller', () => {
         });
 
         it('should login the new user', () => {
-          assert.calledWith(req.login, mappedUser);
+          assert.calledWith(req.login as SinonStub, mappedUser);
         });
 
         it('should return the result object', () => {
@@ -335,9 +351,9 @@ describe('user-controller', () => {
 
               userService.verifyUser.resolves(dbUser);
               clientDataMappingService.mapWebsiteUser.returns(mappedUser);
-              userService.recordUserLogIn.withArgs(req.body.userId).resolves(dbUser);
+              userService.recordUserLogIn.withArgs((req.body as { userId: string }).userId).resolves(dbUser);
 
-              sut.handlePostUserRegistrationCompletion(req, res).catch(reject);
+              sut.handlePostUserRegistrationCompletion(req!, res).catch(reject);
             })
         );
 
@@ -361,7 +377,7 @@ describe('user-controller', () => {
         });
 
         it('should login the new user', () => {
-          assert.calledWith(req.login, dbUser);
+          assert.calledWith(req.login as SinonStub, dbUser);
         });
 
         it('should return the result object', () => {
@@ -386,14 +402,14 @@ describe('user-controller', () => {
       });
 
       it('should throw a NotFound error', async () => {
-        await expect(() => sut.handlePostUserRegistrationCompletion(req, res)).rejects.toThrow(NotFound);
+        await expect(() => sut.handlePostUserRegistrationCompletion(req!, res)).rejects.toThrow(NotFound);
       });
     });
   });
 
   describe('handlePostUserAccount', () => {
-    let req;
-    let res;
+    let req: MockRequest<TestRequest>;
+    let res: MockResponse<Response>;
     const mappedUser = {};
 
     describe('with all data correctly provided', () => {
@@ -413,7 +429,7 @@ describe('user-controller', () => {
             userService.updateUserAccount.resolves({ result: SAVE_USER_RESULT.success, user: {} });
             clientDataMappingService.mapWebsiteUser.returns(mappedUser);
 
-            sut.handlePostUserAccount(req, res).catch(reject);
+            sut.handlePostUserAccount(req!, res).catch(reject);
           })
       );
 
@@ -448,7 +464,7 @@ describe('user-controller', () => {
 
             userService.updateUserAccount.resolves({ result: SAVE_USER_RESULT.duplicateEmail, user: null });
 
-            sut.handlePostUserAccount(req, res).catch(reject);
+            sut.handlePostUserAccount(req!, res).catch(reject);
           })
       );
 
@@ -469,8 +485,8 @@ describe('user-controller', () => {
   });
 
   describe('handlePostUserProfile', () => {
-    let req;
-    let res;
+    let req: MockRequest<TestRequest>;
+    let res: MockResponse<Response>;
     const mappedUser = { displayName: 'John Doe' };
 
     describe('with all data correctly provided', () => {
@@ -495,7 +511,7 @@ describe('user-controller', () => {
             userService.updateUserProfile.resolves({});
             clientDataMappingService.mapWebsiteUser.returns(mappedUser);
 
-            sut.handlePostUserProfile(req, res).catch(reject);
+            sut.handlePostUserProfile(req!, res).catch(reject);
           })
       );
 
@@ -534,14 +550,14 @@ describe('user-controller', () => {
       });
 
       it('should throw a not found error', async () => {
-        await expect(() => sut.handlePostUserProfile(req, res)).rejects.toThrowError(NotFound);
+        await expect(() => sut.handlePostUserProfile(req!, res)).rejects.toThrowError(NotFound);
       });
     });
   });
 
   describe('handlePostUserPasswordResetRequest', () => {
-    let req;
-    let res;
+    let req: MockRequest<TestRequest>;
+    let res: MockResponse<Response>;
 
     describe('with known email', () => {
       const user = {
@@ -568,7 +584,7 @@ describe('user-controller', () => {
               verificationCode: 'je8ghFD7Gg88jkdhfjkh48'
             });
 
-            sut.handlePostUserPasswordResetRequest(req, res).catch(reject);
+            sut.handlePostUserPasswordResetRequest(req!, res).catch(reject);
           })
       );
 
@@ -614,7 +630,7 @@ describe('user-controller', () => {
               verificationCode: 'je8ghFD7Gg88jkdhfjkh48'
             });
 
-            sut.handlePostUserPasswordResetRequest(req, res).catch(reject);
+            sut.handlePostUserPasswordResetRequest(req!, res).catch(reject);
           })
       );
 
@@ -652,7 +668,7 @@ describe('user-controller', () => {
 
             userService.getActiveConfirmedUserByEmail.resolves(null);
 
-            sut.handlePostUserPasswordResetRequest(req, res).catch(reject);
+            sut.handlePostUserPasswordResetRequest(req!, res).catch(reject);
           })
       );
 
@@ -676,8 +692,8 @@ describe('user-controller', () => {
   });
 
   describe('handlePostUserStorageReminder', () => {
-    let req;
-    let res;
+    let req: MockRequest<TestRequest>;
+    let res: MockResponse<Response>;
     const serviceResponse = { reminders: [{ timestamp: new Date(), createdBy: '12345' }] };
 
     beforeEach(
@@ -695,7 +711,7 @@ describe('user-controller', () => {
 
           userService.addUserStorageReminder.resolves(serviceResponse);
 
-          sut.handlePostUserStorageReminder(req, res).catch(reject);
+          sut.handlePostUserStorageReminder(req!, res).catch(reject);
         })
     );
 
@@ -714,8 +730,8 @@ describe('user-controller', () => {
   });
 
   describe('handleDeleteAllUserStorageReminders', () => {
-    let req;
-    let res;
+    let req: MockRequest<TestRequest>;
+    let res: MockResponse<Response>;
     const serviceResponse = { reminders: [{ timestamp: new Date(), createdBy: '12345' }] };
 
     beforeEach(
@@ -733,7 +749,7 @@ describe('user-controller', () => {
 
           userService.deleteAllUserStorageReminders.resolves(serviceResponse);
 
-          sut.handleDeleteAllUserStorageReminders(req, res).catch(reject);
+          sut.handleDeleteAllUserStorageReminders(req!, res).catch(reject);
         })
     );
 
@@ -752,8 +768,8 @@ describe('user-controller', () => {
   });
 
   describe('handlePostFavorite', () => {
-    let req;
-    let res;
+    let req: MockRequest<TestRequest>;
+    let res: MockResponse<Response>;
     const requestUser = {
       _id: 1234,
       favorites: []
@@ -785,7 +801,7 @@ describe('user-controller', () => {
           userService.addFavorite.resolves();
           clientDataMappingService.mapWebsiteUser.returns(mappedUser);
 
-          sut.handlePostFavorite(req, res).catch(reject);
+          sut.handlePostFavorite(req!, res).catch(reject);
         })
     );
 
@@ -808,8 +824,8 @@ describe('user-controller', () => {
   });
 
   describe('handleDeleteFavorite', () => {
-    let req;
-    let res;
+    let req: MockRequest<TestRequest>;
+    let res: MockResponse<Response>;
     const requestUser = {
       _id: 1234,
       favorites: [
@@ -841,7 +857,7 @@ describe('user-controller', () => {
           userService.deleteFavorite.resolves();
           clientDataMappingService.mapWebsiteUser.returns(mappedUser);
 
-          sut.handleDeleteFavorite(req, res).catch(reject);
+          sut.handleDeleteFavorite(req!, res).catch(reject);
         })
     );
 
@@ -864,13 +880,13 @@ describe('user-controller', () => {
   });
 
   describe('handleDeleteAbortExternalAccountConnection', () => {
-    let req;
-    let res;
+    let req: MockRequest<TestRequest>;
+    let res: MockResponse<Response>;
 
     describe('when there is an externalAccount in the session', () => {
       beforeEach(
         () =>
-          new Promise((resolve, reject) => {
+          new Promise(resolve => {
             req = httpMocks.createRequest({
               protocol: 'https',
               headers: { host: 'localhost' },
@@ -878,7 +894,7 @@ describe('user-controller', () => {
             });
             res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
             res.on('end', resolve);
-            sut.handleDeleteAbortExternalAccountConnection(req, res).catch(reject);
+            sut.handleDeleteAbortExternalAccountConnection(req!, res);
           })
       );
       it('should delete the externalAccount from the session', () => {
@@ -898,14 +914,14 @@ describe('user-controller', () => {
         });
       });
       it('should throw BadRequest', async () => {
-        await expect(() => sut.handleDeleteAbortExternalAccountConnection(req, res)).toThrow(BadRequest);
+        await expect(() => sut.handleDeleteAbortExternalAccountConnection(req!, res)).toThrow(BadRequest);
       });
     });
   });
 
   describe('handleGetExternalUserAccounts', () => {
-    let req;
-    let res;
+    let req: MockRequest<TestRequest>;
+    let res: MockResponse<Response>;
     const externalAccounts = [{ _id: 'original-account' }];
     const mappedExternalAccounts = [{ _id: 'mapped-account' }];
 
@@ -920,7 +936,7 @@ describe('user-controller', () => {
           res.on('end', resolve);
           externalAccountService.getAllExternalAccounts.resolves(externalAccounts);
           clientDataMappingService.mapExternalAccountsForAdminArea.returns(mappedExternalAccounts);
-          sut.handleGetExternalUserAccounts(req, res).catch(reject);
+          sut.handleGetExternalUserAccounts(req!, res).catch(reject);
         })
     );
 
@@ -942,8 +958,8 @@ describe('user-controller', () => {
   });
 
   describe('handleDeleteExternalUserAccount', () => {
-    let req;
-    let res;
+    let req: MockRequest<TestRequest>;
+    let res: MockResponse<Response>;
     const externalAccountId = '23xjnzx7xtnxn8x1';
 
     beforeEach(
@@ -957,7 +973,7 @@ describe('user-controller', () => {
           res = httpMocks.createResponse({ eventEmitter: events.EventEmitter });
           res.on('end', resolve);
           externalAccountService.deleteExternalAccount.withArgs({ externalAccountId }).resolves();
-          sut.handleDeleteExternalUserAccount(req, res).catch(reject);
+          sut.handleDeleteExternalUserAccount(req!, res).catch(reject);
         })
     );
 

@@ -1,3 +1,6 @@
+import type { DbDocumentCategory } from '../domain/schemas/document-category-schemas.ts';
+import type { Container } from '../common/di.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
 import { createSandbox } from 'sinon';
 import Database from '../stores/database.ts';
 import DocumentCategoryService from './document-category-service.ts';
@@ -7,12 +10,15 @@ import { destroyTestEnvironment, setupTestEnvironment, pruneTestEnvironment, cre
 import uniqueId from '../utils/unique-id.ts';
 
 describe('document-category-service', () => {
-  let db;
-  let sut;
-  let user1;
-  let user2;
-  let result;
-  let container;
+  let db: Database;
+  let sut: DocumentCategoryService;
+  let user1: DbUser;
+  let user2: DbUser;
+  let result:
+    | Awaited<ReturnType<DocumentCategoryService['createDocumentCategory']>>
+    | Awaited<ReturnType<DocumentCategoryService['updateDocumentCategory']>>
+    | Awaited<ReturnType<DocumentCategoryService['updateDocumentCategoryDocuments']>>;
+  let container: Container;
 
   const now = new Date();
   const sandbox = createSandbox();
@@ -105,7 +111,7 @@ describe('document-category-service', () => {
   });
 
   describe('updateDocumentCategory', () => {
-    let oldDocumentCategory;
+    let oldDocumentCategory: DbDocumentCategory;
 
     describe('when the updated name is not unique', () => {
       beforeEach(async () => {
@@ -123,10 +129,10 @@ describe('document-category-service', () => {
           user: user1
         });
 
-        oldDocumentCategory = creationResult.documentCategory;
+        oldDocumentCategory = creationResult.documentCategory!;
 
         result = await sut.updateDocumentCategory({
-          documentCategoryId: oldDocumentCategory._id,
+          documentCategoryId: oldDocumentCategory!._id,
           name: 'category1',
           iconUrl: 'cdn://media-library/new-icon.svg',
           description: '[Click here](cdn://media-library/new-file.png)',
@@ -160,10 +166,10 @@ describe('document-category-service', () => {
           user: user1
         });
 
-        oldDocumentCategory = creationResult.documentCategory;
+        oldDocumentCategory = creationResult.documentCategory!;
 
         result = await sut.updateDocumentCategory({
-          documentCategoryId: oldDocumentCategory._id,
+          documentCategoryId: oldDocumentCategory!._id,
           name: 'category3',
           iconUrl: 'cdn://media-library/new-icon.svg',
           description: '[Click here](cdn://media-library/new-file.png)',
@@ -204,10 +210,10 @@ describe('document-category-service', () => {
           user: user1
         });
 
-        oldDocumentCategory = creationResult.documentCategory;
+        oldDocumentCategory = creationResult.documentCategory!;
 
         result = await sut.updateDocumentCategory({
-          documentCategoryId: oldDocumentCategory._id,
+          documentCategoryId: oldDocumentCategory!._id,
           name: 'category2',
           iconUrl: 'cdn://media-library/new-icon.svg',
           description: '[Click here](cdn://media-library/new-file.png)',
@@ -234,8 +240,8 @@ describe('document-category-service', () => {
   });
 
   describe('updateDocumentCategoryDocuments', () => {
-    let documentIds;
-    let oldDocumentCategory;
+    let documentIds: string[];
+    let oldDocumentCategory: DbDocumentCategory;
 
     beforeEach(async () => {
       documentIds = [uniqueId.create(), uniqueId.create()];
@@ -246,10 +252,10 @@ describe('document-category-service', () => {
         description: '[Click here](cdn://media-library/new-file.png)',
         user: user1
       });
-      oldDocumentCategory = creationResult.documentCategory;
+      oldDocumentCategory = creationResult.documentCategory!;
 
       result = await sut.updateDocumentCategoryDocuments({
-        documentCategoryId: oldDocumentCategory._id,
+        documentCategoryId: oldDocumentCategory!._id,
         documentIds,
         user: user2
       });
@@ -266,7 +272,7 @@ describe('document-category-service', () => {
   });
 
   describe('consolidateCdnResources', () => {
-    let documentCategoryBeforeConsolidation;
+    let documentCategoryBeforeConsolidation: DbDocumentCategory | null;
 
     beforeEach(async () => {
       const creationResult = await sut.createDocumentCategory({
@@ -275,7 +281,7 @@ describe('document-category-service', () => {
         description: '',
         user: user1
       });
-      const documentCategoryId = creationResult.documentCategory._id;
+      const documentCategoryId = creationResult.documentCategory!._id;
 
       await db.documentCategories.updateOne(
         { _id: documentCategoryId },
@@ -289,7 +295,7 @@ describe('document-category-service', () => {
 
       documentCategoryBeforeConsolidation = await db.documentCategories.findOne({ _id: documentCategoryId });
 
-      await sut.consolidateCdnResources(documentCategoryBeforeConsolidation._id);
+      await sut.consolidateCdnResources(documentCategoryBeforeConsolidation!._id);
 
       result = await db.documentCategories.findOne({ _id: documentCategoryId });
     });

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { parseMusicXmlAbcScore } from './musicxml-score-parser.ts';
 
 // Helper: returns the notes array for the first voice of the first measure.
-function firstMeasureNotes(abcString) {
+function firstMeasureNotes(abcString: string) {
   const result = parseMusicXmlAbcScore(abcString);
   const voiceId = result.voices[0].id;
   return result.voiceMeasures[voiceId][0];
@@ -191,7 +191,7 @@ describe('musicxml-score-parser', () => {
         // [CEG] is 1 quarter-note wide (L=1/4, no suffix), D starts at beat 1
         const notes = firstMeasureNotes('X:1\nL:1/4\nM:4/4\nK:C\n[CEG] D |');
         const dNote = notes.find(n => n.token === 'D');
-        expect(dNote.beatStart).toBe(1);
+        expect(dNote!.beatStart).toBe(1);
       });
 
       it('applies key signature accidentals to notes inside a chord', () => {

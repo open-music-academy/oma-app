@@ -18,7 +18,7 @@ describe('documentSectionDBSchema', () => {
     {
       description: 'when invalid due to no key is provided',
       section: () => {
-        const invalidSection = { ...validSection };
+        const invalidSection: Partial<typeof validSection> = { ...validSection };
         delete invalidSection.key;
         return invalidSection;
       },
@@ -27,7 +27,7 @@ describe('documentSectionDBSchema', () => {
     {
       description: 'when invalid due to an invalid key is provided',
       section: () => {
-        const invalidSection = { ...validSection };
+        const invalidSection: Partial<typeof validSection> = { ...validSection };
         invalidSection.key = 'invalid key';
         return invalidSection;
       },
@@ -36,7 +36,7 @@ describe('documentSectionDBSchema', () => {
     {
       description: 'when invalid due to no revision is provided',
       section: () => {
-        const invalidSection = { ...validSection };
+        const invalidSection: Partial<typeof validSection> = { ...validSection };
         delete invalidSection.revision;
         return invalidSection;
       },
@@ -45,7 +45,7 @@ describe('documentSectionDBSchema', () => {
     {
       description: 'when invalid due to an invalid revision is provided',
       section: () => {
-        const invalidSection = { ...validSection };
+        const invalidSection: Partial<typeof validSection> = { ...validSection };
         invalidSection.revision = 'invalid revision key';
         return invalidSection;
       },
@@ -54,7 +54,7 @@ describe('documentSectionDBSchema', () => {
     {
       description: 'when invalid due to no type is provided',
       section: () => {
-        const invalidSection = { ...validSection };
+        const invalidSection: Partial<typeof validSection> = { ...validSection };
         delete invalidSection.type;
         return invalidSection;
       },
@@ -63,8 +63,8 @@ describe('documentSectionDBSchema', () => {
     {
       description: 'when invalid due to invalid date on deletedOn',
       section: () => {
-        const invalidSection = { ...validSection };
-        invalidSection.deletedOn = 'not a date';
+        const invalidSection: Partial<typeof validSection> = { ...validSection };
+        invalidSection.deletedOn = 'not a date' as never;
         return invalidSection;
       },
       shouldSucceed: false
@@ -72,7 +72,7 @@ describe('documentSectionDBSchema', () => {
     {
       description: 'when invalid due to invalid user id on deletedBy',
       section: () => {
-        const invalidSection = { ...validSection };
+        const invalidSection: Partial<typeof validSection> = { ...validSection };
         invalidSection.deletedBy = 'not a user id';
         return invalidSection;
       },

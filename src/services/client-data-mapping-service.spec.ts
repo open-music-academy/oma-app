@@ -1,3 +1,12 @@
+import type { NotificationGroup } from '../utils/notification-utils.ts';
+import type { DbDocumentComment } from '../domain/schemas/document-comment-schemas.ts';
+import type { SinonStub } from 'sinon';
+import { type Stubbed, partial } from '../test-types.ts';
+import type { Container } from '../common/di.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type { DbDocument, DbDocumentSection } from '../domain/schemas/document-schemas.ts';
+import type { DbRoom, DbRoomInvitation } from '../domain/schemas/room-schemas.ts';
+import type { DbDocumentInput } from '../domain/schemas/document-input-schemas.ts';
 import urlUtils from '../utils/url-utils.ts';
 import uniqueId from '../utils/unique-id.ts';
 import { assert, createSandbox } from 'sinon';
@@ -31,22 +40,22 @@ describe('client-data-mapping-service', () => {
   const sandbox = createSandbox();
   const now = new Date();
 
-  let documentInputStore;
-  let documentStore;
-  let serverConfig;
-  let markdownInfo;
-  let userStore;
-  let roomStore;
-  let container;
-  let user1;
-  let user2;
-  let sut;
+  let documentInputStore: DocumentInputStore;
+  let documentStore: DocumentStore;
+  let serverConfig: ServerConfig;
+  let markdownInfo: Stubbed<MarkdownInfo>;
+  let userStore: Stubbed<UserStore>;
+  let roomStore: RoomStore;
+  let container: Container;
+  let user1: DbUser;
+  let user2: DbUser;
+  let sut: ClientDataMappingService;
 
   beforeAll(async () => {
     container = await setupTestEnvironment();
-    userStore = container.get(UserStore);
+    userStore = container.get(UserStore) as Stubbed<UserStore>;
     roomStore = container.get(RoomStore);
-    markdownInfo = container.get(MarkdownInfo);
+    markdownInfo = container.get(MarkdownInfo) as Stubbed<MarkdownInfo>;
     serverConfig = container.get(ServerConfig);
     documentStore = container.get(DocumentStore);
     sut = container.get(ClientDataMappingService);
@@ -69,9 +78,9 @@ describe('client-data-mapping-service', () => {
   });
 
   describe('mapWebsitePublicUser', () => {
-    let result;
-    let viewedUser;
-    let viewingUser;
+    let result: ReturnType<ClientDataMappingService['mapWebsitePublicUser']>;
+    let viewedUser: DbUser;
+    let viewingUser: DbUser | null;
 
     beforeEach(() => {
       viewedUser = {
@@ -91,7 +100,7 @@ describe('client-data-mapping-service', () => {
         allowContactRequestEmails: true,
         accountLockedOn: null,
         accountClosedOn: null
-      };
+      } as unknown as DbUser;
       sandbox.stub(urlUtils, 'getGravatarUrl').withArgs(viewedUser.email).returns('www://avatar.domain/12345');
     });
 
@@ -119,10 +128,10 @@ describe('client-data-mapping-service', () => {
       const accountClosedOn = new Date();
 
       beforeEach(() => {
-        viewingUser = { role: ROLE.user };
+        viewingUser = { role: ROLE.user } as DbUser;
         viewedUser.accountClosedOn = accountClosedOn;
 
-        urlUtils.getGravatarUrl.withArgs(null).returns('www://avatar.domain/placeholder');
+        (urlUtils.getGravatarUrl as SinonStub).withArgs(null).returns('www://avatar.domain/placeholder');
         result = sut.mapWebsitePublicUser({ viewedUser, viewingUser });
       });
 
@@ -142,7 +151,7 @@ describe('client-data-mapping-service', () => {
 
     describe(`when the viewing user does not have '${permissions.MANAGE_USERS}' permission`, () => {
       beforeEach(() => {
-        viewingUser = { role: ROLE.maintainer };
+        viewingUser = { role: ROLE.maintainer } as DbUser;
         result = sut.mapWebsitePublicUser({ viewedUser, viewingUser });
       });
 
@@ -162,7 +171,7 @@ describe('client-data-mapping-service', () => {
 
     describe(`when the viewing user has '${permissions.MANAGE_USERS}' permission`, () => {
       beforeEach(() => {
-        viewingUser = { role: ROLE.admin };
+        viewingUser = { role: ROLE.admin } as DbUser;
         result = sut.mapWebsitePublicUser({ viewedUser, viewingUser });
       });
 
@@ -183,7 +192,7 @@ describe('client-data-mapping-service', () => {
   });
 
   describe('mapWebsiteUser', () => {
-    let result;
+    let result: ReturnType<ClientDataMappingService['mapWebsiteUser']>;
     let dbUser;
     const favoriteSetOnDate = new Date();
 
@@ -225,7 +234,7 @@ describe('client-data-mapping-service', () => {
         emailNotificationFrequency: EMAIL_NOTIFICATION_FREQUENCY.monthly,
         allowContactRequestEmails: true
       };
-      result = sut.mapWebsiteUser(dbUser);
+      result = sut.mapWebsiteUser(dbUser as unknown as DbUser);
     });
 
     it('should map the user from the database', () => {
@@ -256,12 +265,12 @@ describe('client-data-mapping-service', () => {
   });
 
   describe('mapBatches', () => {
-    let result;
-    let batches;
+    let result: Awaited<ReturnType<ClientDataMappingService['mapBatches']>>;
+    let batches: Parameters<ClientDataMappingService['mapBatches']>[0];
 
     beforeEach(async () => {
       batches = [
-        {
+        partial({
           createdOn: new Date(),
           completedOn: new Date(),
           createdBy: user2._id,
@@ -274,7 +283,7 @@ describe('client-data-mapping-service', () => {
               attempts: []
             }
           ]
-        }
+        })
       ];
       result = await sut.mapBatches(batches, user1);
     });
@@ -283,7 +292,7 @@ describe('client-data-mapping-service', () => {
       expect(result).toEqual([
         {
           createdOn: batches[0].createdOn.toISOString(),
-          completedOn: batches[0].completedOn.toISOString(),
+          completedOn: batches[0].completedOn!.toISOString(),
           createdBy: {
             _id: user2._id,
             displayName: user2.displayName
@@ -303,12 +312,12 @@ describe('client-data-mapping-service', () => {
   });
 
   describe('mapBatch', () => {
-    let result;
-    let batch;
+    let result: Awaited<ReturnType<ClientDataMappingService['mapBatch']>>;
+    let batch: Parameters<ClientDataMappingService['mapBatches']>[0][number];
 
     describe('for batches/tasks of type `document-regeneration`', () => {
       beforeEach(async () => {
-        batch = {
+        batch = partial({
           createdOn: new Date(),
           completedOn: new Date(),
           createdBy: user1._id,
@@ -326,7 +335,7 @@ describe('client-data-mapping-service', () => {
               ]
             }
           ]
-        };
+        });
 
         result = await sut.mapBatch(batch, user1);
       });
@@ -334,7 +343,7 @@ describe('client-data-mapping-service', () => {
       it('should map the batch', () => {
         expect(result).toEqual({
           createdOn: batch.createdOn.toISOString(),
-          completedOn: batch.completedOn.toISOString(),
+          completedOn: batch.completedOn!.toISOString(),
           createdBy: {
             _id: user1._id,
             displayName: user1.displayName
@@ -347,8 +356,8 @@ describe('client-data-mapping-service', () => {
               taskParams: {},
               attempts: [
                 {
-                  startedOn: batch.tasks[0].attempts[0].startedOn.toISOString(),
-                  completedOn: batch.tasks[0].attempts[0].completedOn.toISOString()
+                  startedOn: batch.tasks![0].attempts[0].startedOn.toISOString(),
+                  completedOn: batch.tasks![0].attempts[0].completedOn!.toISOString()
                 }
               ]
             }
@@ -359,11 +368,11 @@ describe('client-data-mapping-service', () => {
   });
 
   describe('mapRoom', () => {
-    let result;
-    let room;
-    let owner;
-    let member1;
-    let member2;
+    let result: Awaited<ReturnType<ClientDataMappingService['mapRoom']>>;
+    let room: DbRoom;
+    let owner: DbUser;
+    let member1: { _id: string; email: string; displayName: string };
+    let member2: { _id: string; email: string; displayName: string };
 
     beforeEach(() => {
       owner = {
@@ -371,7 +380,7 @@ describe('client-data-mapping-service', () => {
         email: 'owner@owner',
         displayName: 'Owner user',
         storage: { plan: 'basic', usedBytes: 20, reminders: [] }
-      };
+      } as unknown as DbUser;
 
       member1 = {
         _id: 'member1',
@@ -410,18 +419,18 @@ describe('client-data-mapping-service', () => {
           }
         ],
         documents: ['documentId1']
-      };
+      } as DbRoom;
 
       sandbox.stub(userStore, 'getUserById').resolves(owner);
       sandbox.stub(userStore, 'getUsersByIds').resolves([member1, member2]);
       sandbox.stub(urlUtils, 'getGravatarUrl');
-      urlUtils.getGravatarUrl.withArgs(member1.email).returns(`www://avatar.domain/${member1.email}`);
-      urlUtils.getGravatarUrl.withArgs(member2.email).returns(`www://avatar.domain/${member2.email}`);
+      (urlUtils.getGravatarUrl as SinonStub).withArgs(member1.email).returns(`www://avatar.domain/${member1.email}`);
+      (urlUtils.getGravatarUrl as SinonStub).withArgs(member2.email).returns(`www://avatar.domain/${member2.email}`);
     });
 
     describe('when the viewingUser is the room owner', () => {
       beforeEach(async () => {
-        result = await sut.mapRoom({ room, viewingUser: { _id: owner._id, role: ROLE.admin } });
+        result = await sut.mapRoom({ room, viewingUser: partial({ _id: owner._id, role: ROLE.admin }) });
       });
 
       it('should call getUserById with the owner id', () => {
@@ -475,7 +484,7 @@ describe('client-data-mapping-service', () => {
     describe('when the viewingUser is the room owner and one member is a non existent users', () => {
       beforeEach(async () => {
         userStore.getUsersByIds.resolves([member1]);
-        result = await sut.mapRoom({ room, viewingUser: { _id: owner._id, role: ROLE.admin } });
+        result = await sut.mapRoom({ room, viewingUser: partial({ _id: owner._id, role: ROLE.admin }) });
       });
 
       it('should call getUserById with the owner id', () => {
@@ -521,7 +530,7 @@ describe('client-data-mapping-service', () => {
 
     describe('when the viewingUser is not set', () => {
       beforeEach(async () => {
-        result = await sut.mapRoom({ room });
+        result = await sut.mapRoom(partial({ room }));
       });
 
       it('should call getUserById with the owner id', () => {
@@ -571,11 +580,11 @@ describe('client-data-mapping-service', () => {
   });
 
   describe('mapRoomInvitations', () => {
-    let result;
-    let invitations;
+    let result: Awaited<ReturnType<ClientDataMappingService['mapRoomInvitations']>>;
+    let invitations: DbRoomInvitation[];
 
     beforeEach(async () => {
-      invitations = [{ roomId: 'roomId', sentOn: new Date(), expiresOn: new Date() }];
+      invitations = [{ roomId: 'roomId', sentOn: new Date(), expiresOn: new Date() }] as DbRoomInvitation[];
       result = await sut.mapRoomInvitations(invitations);
     });
 
@@ -591,13 +600,13 @@ describe('client-data-mapping-service', () => {
   });
 
   describe('mapUserOwnRoomInvitations', () => {
-    let result;
-    let room;
-    let invitation;
+    let result: Awaited<ReturnType<ClientDataMappingService['mapUserOwnRoomInvitations']>>;
+    let room: DbRoom;
+    let invitation: DbRoomInvitation;
 
     beforeEach(async () => {
       room = await createTestRoom(container, { ownedBy: user1._id });
-      invitation = { _id: uniqueId.create(), roomId: room._id, sentOn: new Date(), expiresOn: new Date() };
+      invitation = partial({ _id: uniqueId.create(), roomId: room._id, sentOn: new Date(), expiresOn: new Date() });
 
       result = await sut.mapUserOwnRoomInvitations(invitation);
     });
@@ -624,17 +633,17 @@ describe('client-data-mapping-service', () => {
   });
 
   describe('mapDocumentComment', () => {
-    let result;
-    let comment;
+    let result: Awaited<ReturnType<ClientDataMappingService['mapDocumentComment']>>;
+    let comment: DbDocumentComment;
 
     beforeEach(async () => {
-      comment = {
+      comment = partial({
         documentId: uniqueId.create(),
         createdBy: user1._id,
         createdOn: new Date(),
         deletedOn: new Date(),
         deletedBy: user2._id
-      };
+      });
       result = await sut.mapDocumentComment(comment);
     });
 
@@ -646,7 +655,7 @@ describe('client-data-mapping-service', () => {
           displayName: user1.displayName
         },
         createdOn: comment.createdOn.toISOString(),
-        deletedOn: comment.deletedOn.toISOString(),
+        deletedOn: comment.deletedOn!.toISOString(),
         deletedBy: {
           _id: user2._id,
           displayName: user2.displayName
@@ -656,10 +665,10 @@ describe('client-data-mapping-service', () => {
   });
 
   describe('createProposedSections', () => {
-    let result;
-    let targetRoomId;
-    let testSection;
-    let testDocument;
+    let result: ReturnType<ClientDataMappingService['createProposedSections']>;
+    let targetRoomId: string;
+    let testSection: DbDocumentSection;
+    let testDocument: DbDocument;
 
     beforeEach(() => {
       targetRoomId = uniqueId.create();
@@ -674,15 +683,15 @@ describe('client-data-mapping-service', () => {
         content: { ...markdownInfo.getDefaultContent(), text: 'original' }
       };
 
-      testDocument = {
+      testDocument = partial({
         _id: uniqueId.create(),
         roomId: uniqueId.create(),
         sections: [testSection]
-      };
+      });
     });
 
     describe('when called with a document that has a valid section', () => {
-      let redactedContent;
+      let redactedContent: ReturnType<MarkdownInfo['getDefaultContent']>;
       beforeEach(() => {
         redactedContent = { ...markdownInfo.getDefaultContent(), text: 'redacted' };
         sandbox.stub(markdownInfo, 'redactContent').withArgs(testSection.content).returns(redactedContent);
@@ -727,8 +736,8 @@ describe('client-data-mapping-service', () => {
   });
 
   describe('mapMediaLibraryItems', () => {
-    let result;
-    let items;
+    let result: Awaited<ReturnType<ClientDataMappingService['mapMediaLibraryItems']>>;
+    let items: Parameters<ClientDataMappingService['mapMediaLibraryItems']>[0];
 
     beforeEach(async () => {
       items = [
@@ -752,7 +761,7 @@ describe('client-data-mapping-service', () => {
           name: 'flight-schedule-UtzL4CqWGfoptve6Ddkazn.png',
           url: 'cdn://media-library/flight-schedule-UtzL4CqWGfoptve6Ddkazn.png'
         }
-      ];
+      ] as unknown as typeof items;
       sandbox.stub(serverConfig, 'cdnRootUrl').value('http://cdn-root');
 
       result = await sut.mapMediaLibraryItems(items, user1);
@@ -797,14 +806,14 @@ describe('client-data-mapping-service', () => {
   });
 
   describe('mapSingleRoomMediaOverview', () => {
-    let result;
-    let singleRoomMediaOverview;
+    let result: Awaited<ReturnType<ClientDataMappingService['mapSingleRoomMediaOverview']>>;
+    let singleRoomMediaOverview: Parameters<ClientDataMappingService['mapSingleRoomMediaOverview']>[0];
 
     beforeEach(async () => {
       singleRoomMediaOverview = {
-        storagePlan: 'plan1',
-        usedBytes: '100',
-        roomStorage: {
+        storagePlan: 'plan1' as never,
+        usedBytes: '100' as never,
+        roomStorage: partial({
           roomId: 'room1',
           roomName: 'Room 1',
           roomMediaItems: [
@@ -825,7 +834,7 @@ describe('client-data-mapping-service', () => {
               url: 'cdn://room-media/dD6coNQoTsK8pgmy94P83g/flight-schedule-UtzL4CqWGfoptve6Ddkazn.png'
             }
           ]
-        }
+        })
       };
 
       sandbox.stub(serverConfig, 'cdnRootUrl').value('http://cdn-root');
@@ -835,15 +844,15 @@ describe('client-data-mapping-service', () => {
 
     it('should map room media item data', () => {
       expect(result).toEqual({
-        storagePlan: 'plan1',
-        usedBytes: '100',
+        storagePlan: 'plan1' as never,
+        usedBytes: '100' as never,
         roomStorage: {
           roomId: 'room1',
           roomName: 'Room 1',
           roomMediaItems: [
             {
-              ...singleRoomMediaOverview.roomStorage.roomMediaItems[0],
-              createdOn: singleRoomMediaOverview.roomStorage.roomMediaItems[0].createdOn.toISOString(),
+              ...singleRoomMediaOverview.roomStorage!.roomMediaItems[0],
+              createdOn: singleRoomMediaOverview.roomStorage!.roomMediaItems[0].createdOn.toISOString(),
               createdBy: {
                 _id: user1._id,
                 displayName: user1.displayName
@@ -853,8 +862,8 @@ describe('client-data-mapping-service', () => {
               name: 'calendar-times-cTKKnzk7MMwbxRWTHXmoJ5.png'
             },
             {
-              ...singleRoomMediaOverview.roomStorage.roomMediaItems[1],
-              createdOn: singleRoomMediaOverview.roomStorage.roomMediaItems[1].createdOn.toISOString(),
+              ...singleRoomMediaOverview.roomStorage!.roomMediaItems[1],
+              createdOn: singleRoomMediaOverview.roomStorage!.roomMediaItems[1].createdOn.toISOString(),
               createdBy: {
                 _id: user2._id,
                 displayName: user2.displayName
@@ -870,15 +879,15 @@ describe('client-data-mapping-service', () => {
   });
 
   describe('mapAllRoomMediaOverview', () => {
-    let result;
-    let allRoomMediaOverview;
+    let result: Awaited<ReturnType<ClientDataMappingService['mapAllRoomMediaOverview']>>;
+    let allRoomMediaOverview: Parameters<ClientDataMappingService['mapAllRoomMediaOverview']>[0];
 
     beforeEach(async () => {
       allRoomMediaOverview = {
-        storagePlan: 'plan1',
-        usedBytes: '100',
+        storagePlan: 'plan1' as never,
+        usedBytes: '100' as never,
         roomStorageList: [
-          {
+          partial({
             roomId: 'room1',
             roomName: 'Room 1',
             roomMediaItems: [
@@ -899,8 +908,8 @@ describe('client-data-mapping-service', () => {
                 url: 'cdn://room-media/dD6coNQoTsK8pgmy94P83g/flight-schedule-UtzL4CqWGfoptve6Ddkazn.png'
               }
             ]
-          },
-          {
+          }),
+          partial({
             roomId: 'room2',
             roomName: 'Room 2',
             roomMediaItems: [
@@ -913,7 +922,7 @@ describe('client-data-mapping-service', () => {
                 url: 'cdn://room-media/dD6coNQoTsK8pgmy94P83g/boat-trips-KIoLnzk8NNwbxRWTHXmoI7.png'
               }
             ]
-          }
+          })
         ]
       };
 
@@ -924,8 +933,8 @@ describe('client-data-mapping-service', () => {
 
     it('should map room media item data', () => {
       expect(result).toEqual({
-        storagePlan: 'plan1',
-        usedBytes: '100',
+        storagePlan: 'plan1' as never,
+        usedBytes: '100' as never,
         roomStorageList: [
           {
             roomId: 'room1',
@@ -978,9 +987,9 @@ describe('client-data-mapping-service', () => {
   });
 
   describe('mapDocumentInputs', () => {
-    let result;
-    let documents;
-    let documentInputs;
+    let result: Awaited<ReturnType<ClientDataMappingService['mapDocumentInputs']>>;
+    let documents: DbDocument[];
+    let documentInputs: DbDocumentInput[];
 
     beforeEach(async () => {
       documentInputs = [
@@ -1026,11 +1035,11 @@ describe('client-data-mapping-service', () => {
             }
           }
         }
-      ];
+      ] as unknown as DbDocumentInput[];
       documents = [
         { _id: documentInputs[0].documentId, title: 'Document A' },
         { _id: documentInputs[1].documentId, title: 'Document B' }
-      ];
+      ] as DbDocument[];
 
       result = await sut.mapDocumentInputs({ documentInputs, documents });
     });
@@ -1105,10 +1114,10 @@ describe('client-data-mapping-service', () => {
   });
 
   describe('mapUserNotificationGroups', () => {
-    let rooms;
-    let result;
-    let documents;
-    let documentInputs;
+    let rooms: DbRoom[];
+    let result: Awaited<ReturnType<ClientDataMappingService['mapUserNotificationGroups']>>;
+    let documents: DbDocument[];
+    let documentInputs: DbDocumentInput[];
     let notificationGroups;
 
     beforeEach(async () => {
@@ -1184,13 +1193,13 @@ describe('client-data-mapping-service', () => {
         { _id: 'document-id-4', roomId: null },
         { _id: 'document-id-5', roomId: 'room-id-other' },
         { _id: 'document-id-6', roomId: 'room-id-6' }
-      ];
+      ] as DbDocument[];
       documentInputs = [
         { _id: 'document-input-id-1', documentId: 'document-id-1' },
         { _id: 'document-input-id-2', documentId: 'document-id-2' },
         { _id: 'document-input-id-3', documentId: 'document-id-3' },
         { _id: 'document-input-id-4', documentId: 'document-id-6' }
-      ];
+      ] as DbDocumentInput[];
       rooms = [
         { _id: 'room-id-1', ownedBy: user1._id, members: [] },
         {
@@ -1205,13 +1214,13 @@ describe('client-data-mapping-service', () => {
           members: [{ userId: user1._id, joinedOn: now }],
           isCollaborative: false
         }
-      ];
+      ] as DbRoom[];
 
       sandbox.stub(documentStore, 'getDocumentsMetadataByIds').resolves(documents);
       sandbox.stub(documentInputStore, 'getDocumentInputsByIds').resolves(documentInputs);
       sandbox.stub(roomStore, 'getRoomsOwnedOrJoinedByUser').resolves(rooms);
 
-      result = await sut.mapUserNotificationGroups(notificationGroups, user1);
+      result = await sut.mapUserNotificationGroups(notificationGroups as unknown as NotificationGroup[], user1);
     });
 
     it('should return the mapped groups when data is accessible', () => {
@@ -1315,7 +1324,7 @@ describe('client-data-mapping-service', () => {
   });
 
   describe('mapSearchableResults', () => {
-    let result;
+    let result: ReturnType<ClientDataMappingService['mapSearchableResults']>;
 
     beforeEach(() => {
       const documents = [
@@ -1354,7 +1363,9 @@ describe('client-data-mapping-service', () => {
         }
       ];
 
-      result = sut.mapSearchableResults({ documents, documentRatings, mediaLibraryItems });
+      result = sut.mapSearchableResults({ documents, documentRatings, mediaLibraryItems } as unknown as Parameters<
+        ClientDataMappingService['mapSearchableResults']
+      >[0]);
     });
 
     it('should map documents, document ratings and media library items to a unified result set', () => {

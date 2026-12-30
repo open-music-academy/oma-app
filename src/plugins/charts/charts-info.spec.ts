@@ -1,8 +1,9 @@
+import type { ChartContent, ChartsContent, VotingContent } from './charts-info.tsx';
 import ChartsInfo from './charts-info.tsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 describe('charts-info', () => {
-  let sut;
+  let sut: ChartsInfo;
 
   beforeEach(() => {
     sut = new ChartsInfo();
@@ -10,7 +11,7 @@ describe('charts-info', () => {
 
   describe('getDefaultContent', () => {
     it('returns chart mode with bar type and empty data', () => {
-      const result = sut.getDefaultContent();
+      const result = sut.getDefaultContent() as ChartContent;
       expect(result.mode).toBe('chart');
       expect(result.chartType).toBe('bar');
       expect(result.chartData).toStrictEqual({ labels: [], datasets: [] });
@@ -106,7 +107,7 @@ describe('charts-info', () => {
         axisMin: null,
         axisMax: null
       };
-      const clone = sut.cloneContent(original);
+      const clone = sut.cloneContent(original as ChartsContent) as ChartContent;
       clone.chartData.labels.push('Feb');
       expect(original.chartData.labels).toStrictEqual(['Jan']);
     });
@@ -119,7 +120,7 @@ describe('charts-info', () => {
         isLocked: true,
         results: { q1: { o1: 5 } }
       };
-      const clone = sut.cloneContent(original);
+      const clone = sut.cloneContent(original as ChartsContent) as VotingContent;
       expect(clone.isLocked).toBe(false);
       expect(clone.results).toBeNull();
       expect(clone.votingId).not.toBe('original-id');
@@ -133,7 +134,7 @@ describe('charts-info', () => {
         isLocked: false,
         results: null
       };
-      const clone = sut.cloneContent(original);
+      const clone = sut.cloneContent(original as ChartsContent) as VotingContent;
       expect(clone.questions).toStrictEqual(original.questions);
     });
   });

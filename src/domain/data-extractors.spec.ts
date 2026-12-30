@@ -3,7 +3,7 @@ import { extractUserIdsFromDocsOrRevisions } from './data-extractors.ts';
 
 describe('data-extractors', () => {
   describe('extractUserIdsFromDocsOrRevisions', () => {
-    let result;
+    let result: ReturnType<typeof extractUserIdsFromDocsOrRevisions>;
 
     beforeEach(() => {
       const document = {

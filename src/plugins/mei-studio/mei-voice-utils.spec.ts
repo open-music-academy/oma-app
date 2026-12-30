@@ -53,13 +53,13 @@ describe('extractVoices', () => {
 
   it('reads the label from layerDef, falling back to staffDef', () => {
     const voices = extractVoices(TWO_STAFF_TWO_LAYER_MEI);
-    expect(voices.find(v => v.key === '1-1').label).toBe('Sopran');
-    expect(voices.find(v => v.key === '1-2').label).toBe('Alt');
+    expect(voices.find(v => v.key === '1-1')!.label).toBe('Sopran');
+    expect(voices.find(v => v.key === '1-2')!.label).toBe('Alt');
   });
 
   it('returns null as label when neither layerDef nor staffDef has one', () => {
     const voices = extractVoices(TWO_STAFF_TWO_LAYER_MEI);
-    expect(voices.find(v => v.key === '2-1').label).toBeNull();
+    expect(voices.find(v => v.key === '2-1')!.label).toBeNull();
   });
 
   it('ignores layers without any note', () => {
@@ -166,7 +166,7 @@ describe('buildNoteOpacitiesById', () => {
 describe('applyVoiceStyling', () => {
   // @vitest-environment jsdom is set for the whole file, so plain DOM APIs (not real SVG
   // namespacing) are enough here - class/id selectors don't care about the SVG namespace.
-  function createContainer(html) {
+  function createContainer(html: string) {
     const container = document.createElement('div');
     container.innerHTML = html;
     return container;
@@ -175,7 +175,7 @@ describe('applyVoiceStyling', () => {
   it('does nothing when neither noteOpacitiesById nor hiddenElementIds are given', () => {
     const container = createContainer('<g id="n1" class="note"></g>');
     expect(() => applyVoiceStyling(container, {})).not.toThrow();
-    expect(container.querySelector('#n1').style.opacity).toBe('');
+    expect(container.querySelector<HTMLElement>('#n1')!.style.opacity).toBe('');
   });
 
   it('sets fill/stroke/opacity on notes present in noteOpacitiesById, leaves others untouched', () => {
@@ -185,9 +185,9 @@ describe('applyVoiceStyling', () => {
     `);
     const noteOpacitiesById = new Map([['n1', 0.3]]);
     applyVoiceStyling(container, { noteOpacitiesById, highlightColor: '#ff0000' });
-    expect(container.querySelector('#n1').style.opacity).toBe('0.3');
-    expect(container.querySelector('#n1').style.fill).toBe('rgb(255, 0, 0)');
-    expect(container.querySelector('#n2').style.opacity).toBe('');
+    expect(container.querySelector<HTMLElement>('#n1')!.style.opacity).toBe('0.3');
+    expect(container.querySelector<HTMLElement>('#n1')!.style.fill).toBe('rgb(255, 0, 0)');
+    expect(container.querySelector<HTMLElement>('#n2')!.style.opacity).toBe('');
   });
 
   it('hides the closest .layer ancestor of a hidden note instead of just the note', () => {
@@ -198,13 +198,13 @@ describe('applyVoiceStyling', () => {
       </g>
     `);
     applyVoiceStyling(container, { hiddenElementIds: new Set(['n1']) });
-    expect(container.querySelector('.layer').style.display).toBe('none');
+    expect(container.querySelector<HTMLElement>('.layer')!.style.display).toBe('none');
   });
 
   it('hides a connector id (tie/slur) directly when it has no .layer ancestor', () => {
     const container = createContainer('<g id="tie1" class="tie"></g>');
     applyVoiceStyling(container, { hiddenElementIds: new Set(['tie1']) });
-    expect(container.querySelector('#tie1').style.display).toBe('none');
+    expect(container.querySelector<HTMLElement>('#tie1')!.style.display).toBe('none');
   });
 
   it('ignores hidden ids that have no matching element', () => {

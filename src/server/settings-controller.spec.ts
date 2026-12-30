@@ -1,3 +1,8 @@
+import { type Stubbed, type TestRequest, partial } from '../test-types.ts';
+import type SettingService from '../services/setting-service.ts';
+import type { Request, Response, Router } from 'express';
+import type { MockResponse } from 'node-mocks-http';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
 import httpMocks from 'node-mocks-http';
 import { EventEmitter } from 'node:events';
 import uniqueId from '../utils/unique-id.ts';
@@ -8,21 +13,21 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 describe('settings-controller', () => {
   const sandbox = createSandbox();
 
-  let settingsService;
+  let settingsService: Stubbed<SettingService>;
 
-  let user;
-  let req;
-  let res;
-  let sut;
+  let user: DbUser;
+  let req: TestRequest;
+  let res: MockResponse<Response>;
+  let sut: SettingsController;
 
   beforeEach(() => {
-    settingsService = {
+    settingsService = partial({
       getAllSettings: sandbox.stub(),
       getPluginHelpText: sandbox.stub(),
       saveSettings: sandbox.stub()
-    };
+    });
 
-    user = { _id: uniqueId.create() };
+    user = { _id: uniqueId.create() } as DbUser;
 
     sut = new SettingsController(settingsService);
   });
@@ -83,8 +88,8 @@ describe('settings-controller', () => {
       const pluginsHelpTexts = { markdown: { en: 'Help', de: '' } };
       settingsService.getAllSettings.resolves({ settingsKey: 'some value', pluginsHelpTexts });
       const router = { use: vi.fn() };
-      sut.registerMiddleware(router);
-      req = {};
+      sut.registerMiddleware(router as unknown as Router);
+      req = {} as unknown as TestRequest;
       await new Promise(resolve => {
         router.use.mock.calls[0][0](req, null, resolve);
       });

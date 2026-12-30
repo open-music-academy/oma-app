@@ -1,3 +1,7 @@
+import type { Router } from 'express';
+import { type Stubbed, partial } from '../test-types.ts';
+import type PageRenderer from './page-renderer.tsx';
+import type RoomService from '../services/room-service.ts';
 import { createSandbox } from 'sinon';
 import { PAGE_NAME } from '../domain/page-name.ts';
 import TestsController from './tests-controller.ts';
@@ -6,16 +10,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 describe('tests-controller', () => {
   const sandbox = createSandbox();
 
-  let pageRenderer;
-  let roomService;
-  let router;
-  let sut;
+  let pageRenderer: Stubbed<PageRenderer>;
+  let roomService: Stubbed<RoomService>;
+  let router: Stubbed<Router>;
+  let sut: TestsController;
 
   beforeEach(() => {
-    pageRenderer = { sendPage: sandbox.stub() };
-    roomService = { getRoomsOwnedByUser: sandbox.stub().resolves([]) };
-    router = { get: sandbox.stub() };
-    sut = new TestsController(pageRenderer, roomService, {});
+    pageRenderer = { sendPage: sandbox.stub() } as unknown as Stubbed<PageRenderer>;
+    roomService = { getRoomsOwnedByUser: sandbox.stub().resolves([]) } as unknown as Stubbed<RoomService>;
+    router = partial({ get: sandbox.stub() });
+    sut = new TestsController(pageRenderer, roomService, partial({}));
   });
 
   afterEach(() => {

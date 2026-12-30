@@ -1,3 +1,19 @@
+import type { DbUser } from './domain/schemas/user-schemas.ts';
+import type { DbRoom } from './domain/schemas/room-schemas.ts';
+import type { SectionData } from './services/section-helper.ts';
+import type { DocumentRevisionData } from './services/document-service.ts';
+import type { NewDocumentInputSections } from './services/document-input-service.ts';
+import type { DbDocumentComment } from './domain/schemas/document-comment-schemas.ts';
+import type { DbDocumentCategory } from './domain/schemas/document-category-schemas.ts';
+import type { UploadedFile } from './utils/storage-utils.ts';
+import type { DbDocumentInputMediaItem } from './domain/schemas/document-input-media-item-schemas.ts';
+import type {
+  DbDocument,
+  DbDocumentRevision,
+  DbDocumentSection,
+  PublicContext,
+  RoomContext
+} from './domain/schemas/document-schemas.ts';
 import mime from 'mime';
 import Cdn from './stores/cdn.ts';
 import deepEqual from 'fast-deep-equal';
@@ -5,7 +21,7 @@ import Database from './stores/database.ts';
 import uniqueId from './utils/unique-id.ts';
 import urlUtils from './utils/url-utils.ts';
 import UserStore from './stores/user-store.ts';
-import { DISPOSAL_PRIORITY } from './common/di.ts';
+import { type Container, DISPOSAL_PRIORITY } from './common/di.ts';
 import UserService from './services/user-service.ts';
 import SettingService from './services/setting-service.ts';
 import { getResourceType } from './utils/resource-utils.ts';
@@ -20,8 +36,8 @@ import { APP_CONFIG } from './bootstrap/app-config.ts';
 import { createContainer, disposeContainer } from './bootstrap/server-bootstrapper.ts';
 import { CDN_URL_PREFIX, DEFAULT_CONTENT_TYPE, SAVE_USER_RESULT } from './domain/constants.ts';
 
-async function purgeDatabase(db) {
-  const collections = await db._db.collections();
+async function purgeDatabase(db: Database) {
+  const collections = await db._db!.collections();
   await Promise.all(collections.map(col => col.deleteMany({})));
 }
 
@@ -58,8 +74,8 @@ export async function setupTestEnvironment() {
     {
       ...APP_CONFIG,
       appName: 'test',
-      emailAddressIgnorePattern: null,
-      ambMetadata: {},
+      emailAddressIgnorePattern: null as unknown as string,
+      ambMetadata: {} as (typeof APP_CONFIG)['ambMetadata'],
       plugins: [
         'markdown',
         'markdown-with-image',
@@ -88,7 +104,7 @@ export async function setupTestEnvironment() {
   );
 
   // Fake the whole CDN for tests:
-  container.registerInstance(Cdn, {
+  container.registerInstance<unknown>(Cdn, {
     uploadObject: () => Promise.resolve(),
     moveObject: () => Promise.resolve(),
     deleteObject: () => Promise.resolve(),
@@ -107,18 +123,21 @@ export async function setupTestEnvironment() {
   return container;
 }
 
-export async function pruneTestEnvironment(container) {
+export async function pruneTestEnvironment(container: Container) {
   return Promise.all([await purgeDatabase(container.get(Database))]);
 }
 
-export async function destroyTestEnvironment(container) {
+export async function destroyTestEnvironment(container: Container) {
   const db = container.get(Database);
 
-  await db._db.dropDatabase();
+  await db._db!.dropDatabase();
   await disposeContainer(container);
 }
 
-export async function createTestUser(container, { email, password, displayName, ...otherUserValues } = {}) {
+export async function createTestUser(
+  container: Container,
+  { email, password, displayName, ...otherUserValues }: Partial<DbUser> & { password?: string } = {}
+): Promise<DbUser> {
   const userStore = container.get(UserStore);
   const userService = container.get(UserService);
   const gfm = container.get(GithubFlavoredMarkdown);
@@ -134,7 +153,7 @@ export async function createTestUser(container, { email, password, displayName, 
     throw new Error(JSON.stringify({ result, email, password, displayName }));
   }
 
-  const updatedUser = { ...user, ...otherUserValues };
+  const updatedUser: DbUser = { ...user!, ...otherUserValues };
   updatedUser.cdnResources = gfm.extractCdnResources(updatedUser.profileOverview || '');
 
   if (!deepEqual(updatedUser, user)) {
@@ -144,12 +163,12 @@ export async function createTestUser(container, { email, password, displayName, 
   return updatedUser;
 }
 
-export async function updateTestUser(container, user) {
+export async function updateTestUser(container: Container, user: DbUser) {
   const userStore = container.get(UserStore);
   await userStore.saveUser(user);
 }
 
-export async function createTestRoom(container, roomValues = {}) {
+export async function createTestRoom(container: Container, roomValues: Partial<DbRoom> = {}): Promise<DbRoom> {
   const db = container.get(Database);
   const gfm = container.get(GithubFlavoredMarkdown);
 
@@ -176,7 +195,11 @@ export async function createTestRoom(container, roomValues = {}) {
   return room;
 }
 
-export function createTestDocumentComment(container, user, data) {
+export function createTestDocumentComment(
+  container: Container,
+  user: DbUser,
+  data?: Partial<Pick<DbDocumentComment, 'documentId' | 'topic' | 'text'>>
+) {
   const documentCommentService = container.get(DocumentCommentService);
 
   return documentCommentService.createDocumentComment({
@@ -190,7 +213,11 @@ export function createTestDocumentComment(container, user, data) {
   });
 }
 
-export function createTestDocumentCategory(container, user, data) {
+export function createTestDocumentCategory(
+  container: Container,
+  user: DbUser,
+  data?: Partial<Pick<DbDocumentCategory, 'name' | 'iconUrl' | 'description'>>
+) {
   const documentCategoryService = container.get(DocumentCategoryService);
 
   return documentCategoryService.createDocumentCategory({
@@ -202,7 +229,11 @@ export function createTestDocumentCategory(container, user, data) {
   });
 }
 
-export function createTestDocumentInput(container, user, data) {
+export function createTestDocumentInput(
+  container: Container,
+  user: DbUser,
+  data: { documentId: string; documentRevisionId: string; sections: NewDocumentInputSections }
+) {
   const documentInputService = container.get(DocumentInputService);
 
   const files = Object.entries(data.sections).flatMap(([sectionKey, section]) =>
@@ -211,7 +242,7 @@ export function createTestDocumentInput(container, user, data) {
       size: 1024,
       path: '/test.jpg'
     }))
-  );
+  ) as unknown as UploadedFile[];
 
   return documentInputService.createDocumentInput({
     documentId: data.documentId,
@@ -223,7 +254,11 @@ export function createTestDocumentInput(container, user, data) {
   });
 }
 
-export async function createTestDocumentInputMediaItem(container, user, data) {
+export async function createTestDocumentInputMediaItem(
+  container: Container,
+  user: DbUser,
+  data: Partial<DbDocumentInputMediaItem>
+): Promise<DbDocumentInputMediaItem> {
   const now = new Date();
   const db = container.get(Database);
 
@@ -249,7 +284,13 @@ export async function createTestDocumentInputMediaItem(container, user, data) {
   return newItem;
 }
 
-export function createTestDocument(container, user, data) {
+// The document contexts may be given in part, the rest gets the default values
+type TestDocumentData = Omit<DocumentRevisionData, 'publicContext' | 'roomContext'> & {
+  publicContext?: Partial<PublicContext> | null;
+  roomContext?: Partial<RoomContext> | null;
+};
+
+export function createTestDocument(container: Container, user: DbUser, data: TestDocumentData): Promise<DbDocument> {
   const documentService = container.get(DocumentService);
 
   return documentService.createDocument({
@@ -282,19 +323,43 @@ export function createTestDocument(container, user, data) {
   });
 }
 
-export function updateTestDocument({ container, documentId, user, data }) {
+export function updateTestDocument({
+  container,
+  documentId,
+  user,
+  data
+}: {
+  container: Container;
+  documentId: string;
+  user: DbUser;
+  data: DocumentRevisionData;
+}) {
   const documentService = container.get(DocumentService);
   return documentService.updateDocument({ documentId, user, data, silentUpdate: true });
 }
 
-export function hardDeletePrivateTestDocument({ container, documentId, user }) {
+export function hardDeletePrivateTestDocument({
+  container,
+  documentId,
+  user
+}: {
+  container: Container;
+  documentId: string;
+  user: DbUser;
+}) {
   const documentService = container.get(DocumentService);
   return documentService.hardDeletePrivateDocument({ documentId, user });
 }
 
-export async function createTestRevisions(container, user, revisions) {
+type TestRevisionData = Omit<TestDocumentData, 'sections'> & { sections?: Partial<SectionData>[] };
+
+export async function createTestRevisions(
+  container: Container,
+  user: DbUser,
+  revisions: TestRevisionData[]
+): Promise<DbDocumentRevision[]> {
   const documentService = container.get(DocumentService);
-  let lastCreatedDocument = null;
+  let lastCreatedDocument: DbDocument | null = null;
 
   for (const revision of revisions) {
     const data = {
@@ -324,7 +389,7 @@ export async function createTestRevisions(container, user, revisions) {
             ...revision.roomContext
           }
         : null
-    };
+    } as DocumentRevisionData;
 
     lastCreatedDocument = lastCreatedDocument
       ? await documentService.updateDocument({ documentId: lastCreatedDocument._id, data, user, silentUpdate: true })
@@ -334,7 +399,8 @@ export async function createTestRevisions(container, user, revisions) {
   return lastCreatedDocument ? documentService.getAllDocumentRevisionsByDocumentId(lastCreatedDocument._id) : [];
 }
 
-export function createTestSection(data = {}) {
+// The type stays null when a test does not need one
+export function createTestSection(data: Partial<DbDocumentSection> = {}) {
   return {
     revision: uniqueId.create(),
     key: uniqueId.create(),
@@ -344,10 +410,10 @@ export function createTestSection(data = {}) {
     type: null,
     content: null,
     ...data
-  };
+  } as DbDocumentSection;
 }
 
-export async function createTestSetting(container, { name, value }) {
+export async function createTestSetting(container: Container, { name, value }: { name: string; value: unknown }) {
   const settingService = container.get(SettingService);
 
   const settings = await settingService.getAllSettings();

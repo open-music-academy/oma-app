@@ -1,3 +1,10 @@
+import type { MockResponse } from 'node-mocks-http';
+import type { Stubbed, TestRequest } from '../test-types.ts';
+import type { Request, Response } from 'express';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type DocumentService from '../services/document-service.ts';
+import type DocumentCommentService from '../services/document-comment-service.ts';
+import type ClientDataMappingService from '../services/client-data-mapping-service.ts';
 import httpErrors from 'http-errors';
 import httpMocks from 'node-mocks-http';
 import { EventEmitter } from 'node:events';
@@ -12,13 +19,13 @@ const { NotFound, BadRequest } = httpErrors;
 describe('document-comment-controller', () => {
   const sandbox = createSandbox();
 
-  let clientDataMappingService;
-  let documentCommentService;
-  let documentService;
-  let user;
-  let req;
-  let res;
-  let sut;
+  let clientDataMappingService: Stubbed<ClientDataMappingService>;
+  let documentCommentService: Stubbed<DocumentCommentService>;
+  let documentService: Stubbed<DocumentService>;
+  let user: DbUser;
+  let req: TestRequest;
+  let res: MockResponse<Response>;
+  let sut: DocumentCommentController;
 
   beforeEach(() => {
     documentCommentService = {
@@ -26,19 +33,19 @@ describe('document-comment-controller', () => {
       deleteDocumentComment: sandbox.stub(),
       getDocumentCommentById: sandbox.stub(),
       getAllDocumentComments: sandbox.stub()
-    };
+    } as unknown as Stubbed<DocumentCommentService>;
     documentService = {
       getDocumentById: sandbox.stub()
-    };
+    } as unknown as Stubbed<DocumentService>;
     clientDataMappingService = {
       mapDocumentComment: sandbox.stub(),
       mapDocumentComments: sandbox.stub()
-    };
+    } as unknown as Stubbed<ClientDataMappingService>;
 
     user = {
       _id: uniqueId.create(),
       displayName: 'Test'
-    };
+    } as DbUser;
 
     sut = new DocumentCommentController(documentCommentService, documentService, clientDataMappingService);
   });
@@ -48,9 +55,9 @@ describe('document-comment-controller', () => {
   });
 
   describe('handleGetDocumentComments', () => {
-    let documentId;
-    let documentComments;
-    let mappedDocumentComments;
+    let documentId: string;
+    let documentComments: { documentId: string; _id: string; topic: string; text: string }[];
+    let mappedDocumentComments: { documentId: string; _id: string; topic: string; text: string }[];
 
     beforeEach(
       () =>
@@ -75,7 +82,7 @@ describe('document-comment-controller', () => {
           documentCommentService.getAllDocumentComments.resolves(documentComments);
           clientDataMappingService.mapDocumentComments.resolves(mappedDocumentComments);
 
-          req = { user, query: { documentId } };
+          req = { user, query: { documentId } } as unknown as TestRequest;
           res = httpMocks.createResponse({ eventEmitter: EventEmitter });
           res.on('end', resolve);
 
@@ -97,18 +104,18 @@ describe('document-comment-controller', () => {
   });
 
   describe('handlePutDocumentComment', () => {
-    let data;
-    let documentId;
-    let documentComment;
-    let mappedDocumentComment;
+    let data: { documentId: string; topic: string; text: string };
+    let documentId: string;
+    let documentComment: { documentId: string; topic: string; text: string };
+    let mappedDocumentComment: { documentId: string; topic: string; text: string };
 
     describe('when the request contains an unknown document id', () => {
       beforeEach(() => {
         documentId = uniqueId.create();
         documentService.getDocumentById.withArgs(documentId).resolves(null);
 
-        req = { user, body: { documentId } };
-        res = {};
+        req = { user, body: { documentId } } as unknown as TestRequest;
+        res = {} as unknown as MockResponse<Response>;
       });
 
       it('should throw BadRequest', async () => {
@@ -133,7 +140,7 @@ describe('document-comment-controller', () => {
             documentCommentService.createDocumentComment.resolves(documentComment);
             clientDataMappingService.mapDocumentComment.resolves(mappedDocumentComment);
 
-            req = { user, body: { ...data } };
+            req = { user, body: { ...data } } as unknown as TestRequest;
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
             res.on('end', resolve);
 
@@ -165,8 +172,8 @@ describe('document-comment-controller', () => {
         const documentCommentId = uniqueId.create();
         documentCommentService.getDocumentCommentById.withArgs(documentCommentId).resolves(null);
 
-        req = { user, params: { documentCommentId } };
-        res = {};
+        req = { user, params: { documentCommentId } } as unknown as TestRequest;
+        res = {} as unknown as MockResponse<Response>;
       });
 
       it('should throw NotFound', async () => {
@@ -179,8 +186,8 @@ describe('document-comment-controller', () => {
         const documentCommentId = uniqueId.create();
         documentCommentService.getDocumentCommentById.withArgs(documentCommentId).resolves({ deletedOn: new Date() });
 
-        req = { user, params: { documentCommentId } };
-        res = {};
+        req = { user, params: { documentCommentId } } as unknown as TestRequest;
+        res = {} as unknown as MockResponse<Response>;
       });
 
       it('should throw NotFound', async () => {
@@ -189,7 +196,7 @@ describe('document-comment-controller', () => {
     });
 
     describe('when the payload is correct', () => {
-      let documentCommentId;
+      let documentCommentId: string;
 
       beforeEach(
         () =>
@@ -198,7 +205,7 @@ describe('document-comment-controller', () => {
             documentCommentService.getDocumentCommentById.withArgs(documentCommentId).resolves({});
             documentCommentService.deleteDocumentComment.resolves();
 
-            req = { user, params: { documentCommentId } };
+            req = { user, params: { documentCommentId } } as unknown as TestRequest;
             res = httpMocks.createResponse({ eventEmitter: EventEmitter });
             res.on('end', resolve);
 

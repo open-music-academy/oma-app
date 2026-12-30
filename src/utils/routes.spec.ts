@@ -2,7 +2,7 @@ import sut from './routes.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 describe('routes', () => {
-  let result;
+  let result: ReturnType<typeof sut.getDocUrl> | ReturnType<typeof sut.getDocIdIfDocUrl>;
 
   describe('getDocUrl', () => {
     const testCases = [

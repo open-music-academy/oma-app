@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { addDays, dateToNumericDay, getDayOfWeek, getStartOfDay, parseDaysOfWeek, parseTime } from './date-utils.ts';
 
 describe('date-utils', () => {
-  let result;
+  let result: ReturnType<typeof getDayOfWeek> | ReturnType<typeof dateToNumericDay> | ReturnType<typeof getStartOfDay>;
 
   describe('getDayOfWeek', () => {
     const testCases = [
@@ -181,6 +181,7 @@ describe('date-utils', () => {
   });
 
   describe('parseDaysOfWeek', () => {
+    let days: ReturnType<typeof parseDaysOfWeek>;
     const testCases = [
       { value: '', expectedResult: [] },
       { value: '12 ', expectedResult: [1, 2] },
@@ -191,11 +192,11 @@ describe('date-utils', () => {
     testCases.forEach(({ value, expectedResult }) => {
       describe(`when the value is '${value}'`, () => {
         beforeEach(() => {
-          result = parseDaysOfWeek(value);
+          days = parseDaysOfWeek(value);
         });
 
         it(`should return [${expectedResult.join(', ')}]`, () => {
-          expect(result).toStrictEqual(expectedResult);
+          expect(days).toStrictEqual(expectedResult);
         });
       });
     });

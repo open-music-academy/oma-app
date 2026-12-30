@@ -1,3 +1,6 @@
+import type { DbRoom } from '../domain/schemas/room-schemas.ts';
+import type { Container } from '../common/di.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
 import RoomStore from './room-store.ts';
 import uniqueId from '../utils/unique-id.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
@@ -10,11 +13,11 @@ import {
 } from '../test-helper.ts';
 
 describe('room-store', () => {
-  let sut;
-  let myUser;
-  let container;
-  let otherUser;
-  let onlyJoiningUser;
+  let sut: RoomStore;
+  let myUser: DbUser;
+  let container: Container;
+  let otherUser: DbUser;
+  let onlyJoiningUser: DbUser;
 
   beforeAll(async () => {
     container = await setupTestEnvironment();
@@ -36,7 +39,7 @@ describe('room-store', () => {
   });
 
   describe('getRoomsOwnedOrJoinedByUser', () => {
-    let result;
+    let result: Awaited<ReturnType<RoomStore['getRoomsOwnedOrJoinedByUser']>>;
 
     beforeEach(async () => {
       const rooms = [
@@ -97,8 +100,8 @@ describe('room-store', () => {
   });
 
   describe('getRoomByIdAndOwnerUserId', () => {
-    let myRoom = null;
-    let otherRoom = null;
+    let myRoom: DbRoom;
+    let otherRoom: DbRoom;
 
     beforeEach(async () => {
       [myRoom, otherRoom] = await Promise.all([
@@ -109,7 +112,7 @@ describe('room-store', () => {
 
     it('should find rooms owned by the specified user ID', async () => {
       const room = await sut.getRoomByIdAndOwnerUserId({ roomId: myRoom._id, ownerUserId: myUser._id });
-      expect(room.name).toBe('my room');
+      expect(room!.name).toBe('my room');
     });
 
     it('should not find rooms owned by other users', async () => {
@@ -119,8 +122,8 @@ describe('room-store', () => {
   });
 
   describe('deleteRoomsMemberById', () => {
-    let ownedRoom;
-    let memberOfRoom;
+    let ownedRoom: Awaited<ReturnType<RoomStore['getRoomById']>>;
+    let memberOfRoom: Awaited<ReturnType<RoomStore['getRoomById']>>;
 
     beforeEach(async () => {
       const roomId1 = uniqueId.create();
@@ -165,12 +168,12 @@ describe('room-store', () => {
     });
 
     it('should not change the members of the owned room', () => {
-      expect(ownedRoom.members).toHaveLength(2);
+      expect(ownedRoom!.members).toHaveLength(2);
     });
 
     it('should remove the user from the room he is a member of', () => {
-      expect(memberOfRoom.members).toHaveLength(1);
-      expect(memberOfRoom.members[0].userId).not.toEqual(myUser._id);
+      expect(memberOfRoom!.members).toHaveLength(1);
+      expect(memberOfRoom!.members[0].userId).not.toEqual(myUser._id);
     });
   });
 });

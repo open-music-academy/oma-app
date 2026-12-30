@@ -1,3 +1,7 @@
+import { partial } from '../test-types.ts';
+import type { Container } from '../common/di.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type { DbDocument, DbDocumentRevision } from '../domain/schemas/document-schemas.ts';
 import { ObjectId } from 'mongodb';
 import { createSandbox } from 'sinon';
 import Database from '../stores/database.ts';
@@ -14,12 +18,12 @@ import {
 } from '../test-helper.ts';
 
 describe('document-request-service', () => {
-  let db;
-  let sut;
-  let user;
-  let document;
-  let container;
-  let documentRevision;
+  let db: Database;
+  let sut: DocumentRequestService;
+  let user: DbUser;
+  let document: DbDocument;
+  let container: Container;
+  let documentRevision: DbDocumentRevision | null;
 
   const now = new Date('2024-04-04T16:00:00.000Z');
   const nowDay = 20240404;
@@ -70,7 +74,7 @@ describe('document-request-service', () => {
       describe('and a user is not provided', () => {
         beforeEach(async () => {
           document = await createTestDocument(container, user, {});
-          await sut.tryRegisterDocumentReadRequest({ document });
+          await sut.tryRegisterDocumentReadRequest(partial({ document }));
         });
 
         it('should increment anonymous read counters', async () => {
@@ -93,7 +97,7 @@ describe('document-request-service', () => {
         });
 
         it('should increment counters on repeated calls', async () => {
-          await sut.tryRegisterDocumentReadRequest({ document });
+          await sut.tryRegisterDocumentReadRequest(partial({ document }));
           const counter = await db.documentRequests.findOne({
             documentId: document._id,
             day: nowDay,
@@ -161,7 +165,7 @@ describe('document-request-service', () => {
       describe('and a user is not provided', () => {
         beforeEach(async () => {
           document = await createTestDocument(container, user, {});
-          await sut.tryRegisterDocumentWriteRequest({ document });
+          await sut.tryRegisterDocumentWriteRequest(partial({ document }));
         });
 
         it('should increment anonymous write counters', async () => {
@@ -237,18 +241,18 @@ describe('document-request-service', () => {
         beforeEach(async () => {
           document = await createTestDocument(container, user, {});
           documentRevision = await db.documentRevisions.findOne({ documentId: document._id });
-          await sut.tryRegisterDocumentRevisionReadRequest({ documentRevision });
+          await sut.tryRegisterDocumentRevisionReadRequest(partial({ documentRevision }));
         });
 
         it('should increment anonymous read counters', async () => {
           const counter = await db.documentRequests.findOne({
-            documentId: documentRevision.documentId,
+            documentId: documentRevision!.documentId,
             day: nowDay,
             dayOfWeek: nowDayOfWeek
           });
           expect(counter).toMatchObject({
             _id: expect.any(ObjectId),
-            documentId: documentRevision.documentId,
+            documentId: documentRevision!.documentId,
             day: nowDay,
             dayOfWeek: nowDayOfWeek,
             totalCount: 1,
@@ -269,13 +273,13 @@ describe('document-request-service', () => {
 
         it('should increment logged-in read counters', async () => {
           const counter = await db.documentRequests.findOne({
-            documentId: documentRevision.documentId,
+            documentId: documentRevision!.documentId,
             day: nowDay,
             dayOfWeek: nowDayOfWeek
           });
           expect(counter).toMatchObject({
             _id: expect.any(ObjectId),
-            documentId: documentRevision.documentId,
+            documentId: documentRevision!.documentId,
             day: nowDay,
             dayOfWeek: nowDayOfWeek,
             totalCount: 1,

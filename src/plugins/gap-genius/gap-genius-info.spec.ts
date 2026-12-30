@@ -1,10 +1,11 @@
+import { partial } from '../../test-types.ts';
 import { ValidationError } from '../../domain/validation.ts';
 import GapGeniusInfo from './gap-genius-info.tsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 
 describe('gap-genius-info', () => {
-  let sut;
+  let sut: GapGeniusInfo;
 
   beforeEach(() => {
     sut = new GapGeniusInfo(new GithubFlavoredMarkdown());
@@ -13,10 +14,10 @@ describe('gap-genius-info', () => {
   describe('redactContent', () => {
     it('redacts room-media resources from different rooms', () => {
       const result = sut.redactContent(
-        {
+        partial({
           text: '![Some image](cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png)',
           cacheText: ''
-        },
+        }),
         'rebhjf4MLq7yjeoCnYfn7E'
       );
       expect(result).toStrictEqual({
@@ -27,10 +28,10 @@ describe('gap-genius-info', () => {
 
     it('leaves room-media resources from the same room intact', () => {
       const result = sut.redactContent(
-        {
+        partial({
           text: '![Some image](cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png)',
           cacheText: ''
-        },
+        }),
         '63cHjt3BAhGnNxzJGrTsN1'
       );
       expect(result).toStrictEqual({
@@ -41,10 +42,10 @@ describe('gap-genius-info', () => {
 
     it('leaves non room-media resources intact', () => {
       const result = sut.redactContent(
-        {
+        partial({
           text: '![Some image](cdn://media-library/JgTaqob5vqosBiHsZZoh1/some-image.png)',
           cacheText: ''
-        },
+        }),
         'rebhjf4MLq7yjeoCnYfn7E'
       );
       expect(result).toStrictEqual({
@@ -56,14 +57,16 @@ describe('gap-genius-info', () => {
 
   describe('getCdnResources', () => {
     it('returns media-library and room-media CDN resources from the text', () => {
-      const result = sut.getCdnResources({
-        text: [
-          '![Some image](cdn://media-library/JgTaqob5vqosBiHsZZoh1/some-image.png)',
-          '![Some image](cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png)',
-          '![Some image](https://external-domain.org/some-image.png)'
-        ].join('\n'),
-        cacheText: ''
-      });
+      const result = sut.getCdnResources(
+        partial({
+          text: [
+            '![Some image](cdn://media-library/JgTaqob5vqosBiHsZZoh1/some-image.png)',
+            '![Some image](cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png)',
+            '![Some image](https://external-domain.org/some-image.png)'
+          ].join('\n'),
+          cacheText: ''
+        })
+      );
       expect(result).toStrictEqual([
         'cdn://media-library/JgTaqob5vqosBiHsZZoh1/some-image.png',
         'cdn://room-media/63cHjt3BAhGnNxzJGrTsN1/some-image.png'

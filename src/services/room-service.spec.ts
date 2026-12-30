@@ -1,3 +1,13 @@
+import type { UploadedFile } from '../utils/storage-utils.ts';
+import { type Stubbed, partial } from '../test-types.ts';
+import type { Container } from '../common/di.ts';
+import type { DbLock } from '../stores/lock-store.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type { DbRoom, DbRoomInvitation } from '../domain/schemas/room-schemas.ts';
+import type { DbDocument } from '../domain/schemas/document-schemas.ts';
+import type { DbStoragePlan } from '../domain/schemas/storage-plan-schemas.ts';
+import type { DbDocumentInput } from '../domain/schemas/document-input-schemas.ts';
+import type { DbRoomMediaItem } from '../domain/schemas/room-media-item-schemas.ts';
 import Cdn from '../stores/cdn.ts';
 import httpErrors from 'http-errors';
 import RoomService from './room-service.ts';
@@ -32,23 +42,23 @@ import {
 const { BadRequest, NotFound, Forbidden } = httpErrors;
 
 describe('room-service', () => {
-  let documentInputMediaItemStore;
-  let documentRevisionStore;
-  let documentCommentStore;
-  let roomInvitationStore;
-  let roomMediaItemStore;
-  let documentInputStore;
-  let storagePlanStore;
-  let documentStore;
-  let roomStore;
-  let userStore;
-  let lockStore;
-  let container;
-  let otherUser;
-  let myUser;
-  let cdn;
-  let sut;
-  let db;
+  let documentInputMediaItemStore: Stubbed<DocumentInputMediaItemStore>;
+  let documentRevisionStore: Stubbed<DocumentRevisionStore>;
+  let documentCommentStore: Stubbed<DocumentCommentStore>;
+  let roomInvitationStore: Stubbed<RoomInvitationStore>;
+  let roomMediaItemStore: Stubbed<RoomMediaItemStore>;
+  let documentInputStore: Stubbed<DocumentInputStore>;
+  let storagePlanStore: StoragePlanStore;
+  let documentStore: Stubbed<DocumentStore>;
+  let roomStore: Stubbed<RoomStore>;
+  let userStore: Stubbed<UserStore>;
+  let lockStore: Stubbed<LockStore>;
+  let container: Container;
+  let otherUser: DbUser;
+  let myUser: DbUser;
+  let cdn: Stubbed<Cdn>;
+  let sut: RoomService;
+  let db: Database;
 
   const now = new Date();
   const sandbox = createSandbox();
@@ -56,18 +66,18 @@ describe('room-service', () => {
   beforeAll(async () => {
     container = await setupTestEnvironment();
 
-    cdn = container.get(Cdn);
-    lockStore = container.get(LockStore);
-    roomStore = container.get(RoomStore);
-    userStore = container.get(UserStore);
-    documentStore = container.get(DocumentStore);
+    cdn = container.get(Cdn) as Stubbed<Cdn>;
+    lockStore = container.get(LockStore) as Stubbed<LockStore>;
+    roomStore = container.get(RoomStore) as Stubbed<RoomStore>;
+    userStore = container.get(UserStore) as Stubbed<UserStore>;
+    documentStore = container.get(DocumentStore) as Stubbed<DocumentStore>;
     storagePlanStore = container.get(StoragePlanStore);
-    documentInputStore = container.get(DocumentInputStore);
-    roomMediaItemStore = container.get(RoomMediaItemStore);
-    roomInvitationStore = container.get(RoomInvitationStore);
-    documentCommentStore = container.get(DocumentCommentStore);
-    documentRevisionStore = container.get(DocumentRevisionStore);
-    documentInputMediaItemStore = container.get(DocumentInputMediaItemStore);
+    documentInputStore = container.get(DocumentInputStore) as Stubbed<DocumentInputStore>;
+    roomMediaItemStore = container.get(RoomMediaItemStore) as Stubbed<RoomMediaItemStore>;
+    roomInvitationStore = container.get(RoomInvitationStore) as Stubbed<RoomInvitationStore>;
+    documentCommentStore = container.get(DocumentCommentStore) as Stubbed<DocumentCommentStore>;
+    documentRevisionStore = container.get(DocumentRevisionStore) as Stubbed<DocumentRevisionStore>;
+    documentInputMediaItemStore = container.get(DocumentInputMediaItemStore) as Stubbed<DocumentInputMediaItemStore>;
 
     db = container.get(Database);
     sut = container.get(RoomService);
@@ -96,15 +106,17 @@ describe('room-service', () => {
   });
 
   describe('createRoom', () => {
-    let result;
+    let result: Awaited<ReturnType<RoomService['createRoom']>>;
 
     beforeEach(async () => {
-      result = await sut.createRoom({
-        name: 'my room',
-        slug: '  my-room  ',
-        isCollaborative: false,
-        user: myUser
-      });
+      result = await sut.createRoom(
+        partial({
+          name: 'my room',
+          slug: '  my-room  ',
+          isCollaborative: false,
+          user: myUser
+        })
+      );
     });
 
     it('should create a room', () => {
@@ -133,19 +145,19 @@ describe('room-service', () => {
   });
 
   describe('deleteRoom', () => {
-    let room;
-    let userLock;
-    let remainingRooms;
-    let roomDocumentIds;
-    let remainingRoomsMediaItems;
+    let room: DbRoom;
+    let userLock: DbLock;
+    let remainingRooms: DbRoom[];
+    let roomDocumentIds: string[];
+    let remainingRoomsMediaItems: DbRoomMediaItem[][];
 
     beforeEach(async () => {
-      room = { _id: uniqueId.create() };
-      userLock = { id: uniqueId.create() };
+      room = { _id: uniqueId.create() } as DbRoom;
+      userLock = { id: uniqueId.create() } as unknown as DbLock;
       roomDocumentIds = [uniqueId.create(), uniqueId.create()];
 
-      remainingRooms = [{ _id: uniqueId.create() }, { _id: uniqueId.create() }];
-      remainingRoomsMediaItems = [[{ size: 10 }, { size: 10 }], [{ size: 30 }]];
+      remainingRooms = [{ _id: uniqueId.create() }, { _id: uniqueId.create() }] as DbRoom[];
+      remainingRoomsMediaItems = [[{ size: 10 }, { size: 10 }], [{ size: 30 }]] as DbRoomMediaItem[][];
 
       lockStore.takeUserLock.resolves(userLock);
       lockStore.releaseLock.resolves();
@@ -239,7 +251,7 @@ describe('room-service', () => {
   });
 
   describe('createOrUpdateInvitations', () => {
-    let room = null;
+    let room: DbRoom;
 
     beforeEach(async () => {
       room = await createTestRoom(container, { name: 'my room', ownedBy: myUser._id, createdBy: myUser._id });
@@ -256,7 +268,7 @@ describe('room-service', () => {
 
     it('should throw a bad request if the owner invites themselves', async () => {
       await expect(() =>
-        sut.createOrUpdateInvitations({ roomId: room._id, emails: [myUser.email], ownerUserId: myUser._id })
+        sut.createOrUpdateInvitations({ roomId: room._id, emails: [myUser.email!], ownerUserId: myUser._id })
       ).rejects.toThrow(BadRequest);
     });
 
@@ -300,8 +312,8 @@ describe('room-service', () => {
   });
 
   describe('verifyInvitationToken', () => {
-    let testRoom = null;
-    let invitation = null;
+    let testRoom: DbRoom;
+    let invitation: DbRoomInvitation;
 
     beforeEach(async () => {
       testRoom = await createTestRoom(container, {
@@ -312,7 +324,7 @@ describe('room-service', () => {
       });
       const { invitations } = await sut.createOrUpdateInvitations({
         roomId: testRoom._id,
-        emails: [otherUser.email],
+        emails: [otherUser.email!],
         ownerUserId: myUser._id
       });
       invitation = invitations[0];
@@ -365,14 +377,14 @@ describe('room-service', () => {
   });
 
   describe('confirmInvitation', () => {
-    let testRoom = null;
-    let invitation = null;
+    let testRoom: DbRoom;
+    let invitation: DbRoomInvitation;
 
     beforeEach(async () => {
       testRoom = await createTestRoom(container, { name: 'my room', ownedBy: myUser._id, createdBy: myUser._id });
       const { invitations } = await sut.createOrUpdateInvitations({
         roomId: testRoom._id,
-        emails: [otherUser.email],
+        emails: [otherUser.email!],
         ownerUserId: myUser._id
       });
       invitation = invitations[0];
@@ -410,7 +422,7 @@ describe('room-service', () => {
       it('should add the user as a room member if user and token are valid', async () => {
         const roomFromDb = await db.rooms.findOne({ _id: testRoom._id });
 
-        expect(roomFromDb.members).toEqual([
+        expect(roomFromDb!.members).toEqual([
           {
             userId: otherUser._id,
             joinedOn: expect.any(Date)
@@ -424,18 +436,18 @@ describe('room-service', () => {
       });
 
       describe('and the user gets invited a second time', () => {
-        let existingMemberJoinedOn;
+        let existingMemberJoinedOn: Date;
 
         beforeEach(async () => {
           const { invitations } = await sut.createOrUpdateInvitations({
             roomId: testRoom._id,
-            emails: [otherUser.email],
+            emails: [otherUser.email!],
             ownerUserId: myUser._id
           });
           invitation = invitations[0];
 
           const roomFromDb = await db.rooms.findOne({ _id: testRoom._id });
-          existingMemberJoinedOn = roomFromDb.members[0].joinedOn;
+          existingMemberJoinedOn = roomFromDb!.members[0].joinedOn;
 
           await sut.confirmInvitation({ token: invitation.token, user: otherUser });
         });
@@ -443,7 +455,7 @@ describe('room-service', () => {
         it('should not add the user user a second time', async () => {
           const roomFromDb = await db.rooms.findOne({ _id: testRoom._id });
 
-          expect(roomFromDb.members).toEqual([
+          expect(roomFromDb!.members).toEqual([
             {
               userId: otherUser._id,
               joinedOn: existingMemberJoinedOn
@@ -460,14 +472,14 @@ describe('room-service', () => {
   });
 
   describe('getRoomInvitations', () => {
-    let testRoom = null;
-    let invitation = null;
+    let testRoom: DbRoom;
+    let invitation: Partial<DbRoomInvitation>;
 
     beforeEach(async () => {
       testRoom = await createTestRoom(container, { name: 'my room', ownedBy: myUser._id, createdBy: myUser._id });
       const { invitations } = await sut.createOrUpdateInvitations({
         roomId: testRoom._id,
-        emails: [otherUser.email],
+        emails: [otherUser.email!],
         ownerUserId: myUser._id
       });
       invitation = invitations[0];
@@ -483,9 +495,9 @@ describe('room-service', () => {
   });
 
   describe('updateRoomContent', () => {
-    let room;
-    let overview;
-    let updatedRoom;
+    let room: DbRoom;
+    let overview: string;
+    let updatedRoom: Awaited<ReturnType<RoomService['updateRoomContent']>>;
 
     beforeEach(async () => {
       room = await createTestRoom(container, { createdBy: myUser._id, ownedBy: myUser._id });
@@ -498,21 +510,22 @@ describe('room-service', () => {
       });
 
       it('updates the cdnResources array', () => {
-        expect(updatedRoom.cdnResources).toStrictEqual(['cdn://media-library/some-image.jpg']);
+        expect(updatedRoom!.cdnResources).toStrictEqual(['cdn://media-library/some-image.jpg']);
       });
     });
   });
 
   describe('updateRoomDocumentsOrder', () => {
-    let lock;
-    let room;
-    let result;
-    let document1;
-    let document2;
-    let document3;
+    let lock: DbLock;
+    let room: DbRoom;
+    let result: DbRoom | null;
+    let thrownError: unknown;
+    let document1: DbDocument;
+    let document2: DbDocument;
+    let document3: DbDocument;
 
     beforeEach(async () => {
-      lock = { key: 'room' };
+      lock = { key: 'room' } as DbLock;
       room = await createTestRoom(container, { createdBy: myUser._id, ownedBy: myUser._id });
       document1 = await createTestDocument(container, myUser, {
         roomId: room._id,
@@ -537,12 +550,12 @@ describe('room-service', () => {
         try {
           await sut.updateRoomDocumentsOrder(room._id, [uniqueId.create()]);
         } catch (error) {
-          result = error;
+          thrownError = error;
         }
       });
 
       it('should throw BadRequest', () => {
-        expect(result.name).toBe('BadRequestError');
+        expect((thrownError as Error).name).toBe('BadRequestError');
       });
 
       it('should take a lock on the room', () => {
@@ -560,7 +573,7 @@ describe('room-service', () => {
       });
 
       it('should update the room documents order', () => {
-        expect(result.documents).toEqual([document3._id, document2._id, document1._id]);
+        expect(result!.documents).toEqual([document3._id, document2._id, document1._id]);
       });
 
       it('should take a lock on the room', () => {
@@ -574,8 +587,8 @@ describe('room-service', () => {
   });
 
   describe('createRoomMessage', () => {
-    let room;
-    let result;
+    let room: DbRoom;
+    let result: Awaited<ReturnType<RoomService['createRoomMessage']>>;
 
     beforeEach(async () => {
       room = await createTestRoom(container, { name: 'room', ownedBy: myUser._id, createdBy: myUser._id });
@@ -626,8 +639,8 @@ describe('room-service', () => {
   });
 
   describe('deleteRoomMessage', () => {
-    let room;
-    let result;
+    let room: DbRoom;
+    let result: Awaited<ReturnType<RoomService['deleteRoomMessage']>>;
 
     beforeEach(async () => {
       room = await createTestRoom(container, {
@@ -680,27 +693,27 @@ describe('room-service', () => {
   });
 
   describe('getAllRoomMediaOverview', () => {
-    let rooms;
-    let result;
-    let storagePlan;
-    let room1MediaItems;
-    let room2MediaItems;
+    let rooms: DbRoom[];
+    let result: Awaited<ReturnType<RoomService['getAllRoomMediaOverview']>>;
+    let storagePlan: DbStoragePlan;
+    let room1MediaItems: DbRoomMediaItem[];
+    let room2MediaItems: DbRoomMediaItem[];
 
     beforeEach(async () => {
       rooms = [
         { _id: uniqueId.create(), name: 'Room 1', ownedBy: myUser._id },
         { _id: uniqueId.create(), name: 'Room 2', ownedBy: myUser._id }
-      ];
+      ] as DbRoom[];
 
       const storagePlanId = uniqueId.create();
       storagePlan = {
         _id: storagePlanId,
         maxBytes: 500
-      };
-      myUser.storage = {
+      } as DbStoragePlan;
+      myUser.storage = partial({
         planId: storagePlanId,
         usedBytes: 90
-      };
+      });
 
       room1MediaItems = [
         {
@@ -713,14 +726,14 @@ describe('room-service', () => {
           size: 20,
           url: 'cdn://room-media/dD6coNQoTsK8pgmy94P83g/boat-trips-KIoLnzk8NNwbxRWTHXmoI7.png'
         }
-      ];
+      ] as DbRoomMediaItem[];
       room2MediaItems = [
         {
           _id: uniqueId.create(),
           size: 30,
           url: 'cdn://room-media/dD6coNQoTsK8pgmy94P83g/flight-schedule-UtzL4CqWGfoptve6Ddkazn.png'
         }
-      ];
+      ] as DbRoomMediaItem[];
 
       sandbox.stub(roomStore, 'getRoomsByOwnerUserId').resolves(rooms);
       sandbox.stub(storagePlanStore, 'getStoragePlanById').resolves(storagePlan);
@@ -760,21 +773,21 @@ describe('room-service', () => {
   });
 
   describe('createRoomMedia', () => {
-    let room;
-    let file;
-    let result;
-    let userLock;
-    let storagePlan;
-    let roomMediaItems;
+    let room: DbRoom;
+    let file: UploadedFile;
+    let result: Awaited<ReturnType<RoomService['createRoomMedia']>>;
+    let userLock: DbLock;
+    let storagePlan: DbStoragePlan;
+    let roomMediaItems: DbRoomMediaItem[];
 
     describe('when the user is not the room owner', () => {
       beforeEach(() => {
-        room = { _id: uniqueId.create(), ownedBy: uniqueId.create() };
+        room = { _id: uniqueId.create(), ownedBy: uniqueId.create() } as DbRoom;
         sandbox.stub(roomStore, 'getRoomById').resolves(room);
       });
 
       it('should throw forbidden', async () => {
-        await expect(() => sut.createRoomMedia({ user: myUser, roomId: room._id, file: {} })).rejects.toThrow(
+        await expect(() => sut.createRoomMedia({ user: myUser, roomId: room._id, file: partial({}) })).rejects.toThrow(
           Forbidden
         );
       });
@@ -782,8 +795,8 @@ describe('room-service', () => {
 
     describe('when the room owner does not have a storage plan', () => {
       beforeEach(() => {
-        room = { _id: uniqueId.create(), ownedBy: myUser._id };
-        userLock = { id: uniqueId.create() };
+        room = { _id: uniqueId.create(), ownedBy: myUser._id } as DbRoom;
+        userLock = { id: uniqueId.create() } as unknown as DbLock;
         myUser.storage.planId = null;
 
         lockStore.takeUserLock.resolves(userLock);
@@ -793,7 +806,7 @@ describe('room-service', () => {
       });
 
       it('should throw bad request', async () => {
-        await expect(() => sut.createRoomMedia({ user: myUser, roomId: room._id, file: {} })).rejects.toThrow(
+        await expect(() => sut.createRoomMedia({ user: myUser, roomId: room._id, file: partial({}) })).rejects.toThrow(
           BadRequest
         );
       });
@@ -801,19 +814,19 @@ describe('room-service', () => {
 
     describe('when the room owner does not have enough storage left', () => {
       beforeEach(() => {
-        file = { size: 15 };
-        room = { _id: uniqueId.create(), ownedBy: myUser._id };
-        userLock = { id: uniqueId.create() };
+        file = { size: 15 } as UploadedFile;
+        room = { _id: uniqueId.create(), ownedBy: myUser._id } as DbRoom;
+        userLock = { id: uniqueId.create() } as unknown as DbLock;
 
         const storagePlanId = uniqueId.create();
         storagePlan = {
           _id: storagePlanId,
           maxBytes: 100
-        };
-        myUser.storage = {
+        } as DbStoragePlan;
+        myUser.storage = partial({
           planId: storagePlanId,
           usedBytes: 90
-        };
+        });
 
         lockStore.takeUserLock.resolves(userLock);
         lockStore.releaseLock.resolves();
@@ -832,19 +845,19 @@ describe('room-service', () => {
         file = {
           size: 15,
           path: 'file/path'
-        };
-        room = { _id: uniqueId.create(), ownedBy: myUser._id, name: 'Room 1' };
-        userLock = { id: uniqueId.create() };
+        } as unknown as UploadedFile;
+        room = { _id: uniqueId.create(), ownedBy: myUser._id, name: 'Room 1' } as DbRoom;
+        userLock = { id: uniqueId.create() } as unknown as DbLock;
 
         const storagePlanId = uniqueId.create();
         storagePlan = {
           _id: storagePlanId,
           maxBytes: 500
-        };
-        myUser.storage = {
+        } as DbStoragePlan;
+        myUser.storage = partial({
           planId: storagePlanId,
           usedBytes: 90
-        };
+        });
 
         lockStore.takeUserLock.resolves(userLock);
         lockStore.releaseLock.resolves();
@@ -863,7 +876,7 @@ describe('room-service', () => {
             size: 20,
             url: 'cdn://room-media/dD6coNQoTsK8pgmy94P83g/boat-trips-KIoLnzk8NNwbxRWTHXmoI7.png'
           }
-        ];
+        ] as DbRoomMediaItem[];
 
         sandbox.stub(cdn, 'moveObject').resolves();
         sandbox.stub(roomMediaItemStore, 'insertRoomMediaItem').resolves();
@@ -916,21 +929,21 @@ describe('room-service', () => {
   });
 
   describe('deleteRoomMedia', () => {
-    let room;
-    let userLock;
-    let roomMediaItems;
+    let room: DbRoom;
+    let userLock: DbLock;
+    let roomMediaItems: DbRoomMediaItem[];
 
     describe('when the user is not the room owner', () => {
       beforeEach(() => {
-        room = { _id: uniqueId.create(), ownedBy: uniqueId.create() };
-        userLock = { id: uniqueId.create() };
+        room = { _id: uniqueId.create(), ownedBy: uniqueId.create() } as DbRoom;
+        userLock = { id: uniqueId.create() } as unknown as DbLock;
         roomMediaItems = [
           {
             _id: uniqueId.create(),
             size: 10,
             url: 'cdn://room-media/dD6coNQoTsK8pgmy94P83g/flight-schedule-UtzL4CqWGfoptve6Ddkazn.png'
           }
-        ];
+        ] as DbRoomMediaItem[];
 
         lockStore.takeUserLock.resolves(userLock);
         lockStore.releaseLock.resolves();
@@ -947,8 +960,8 @@ describe('room-service', () => {
 
     describe('when the user is the room owner', () => {
       beforeEach(async () => {
-        room = { _id: uniqueId.create(), ownedBy: myUser._id };
-        userLock = { id: uniqueId.create() };
+        room = { _id: uniqueId.create(), ownedBy: myUser._id } as DbRoom;
+        userLock = { id: uniqueId.create() } as unknown as DbLock;
         roomMediaItems = [
           {
             _id: uniqueId.create(),
@@ -960,7 +973,7 @@ describe('room-service', () => {
             size: 20,
             url: 'cdn://room-media/dD6coNQoTsK8pgmy94P83g/boat-trips-KIoLnzk8NNwbxRWTHXmoI7.png'
           }
-        ];
+        ] as DbRoomMediaItem[];
 
         lockStore.takeUserLock.resolves(userLock);
         lockStore.releaseLock.resolves();
@@ -1009,13 +1022,13 @@ describe('room-service', () => {
   });
 
   describe('removeRoomMember', () => {
-    let currentRoom;
-    let otherRoom;
-    let documentInCurrentRoom;
-    let documentInOtherRoom;
-    let documentInputInCurrentRoom1;
-    let documentInputInCurrentRoom2;
-    let documentInputInOtherRoom;
+    let currentRoom: DbRoom;
+    let otherRoom: DbRoom;
+    let documentInCurrentRoom: DbDocument;
+    let documentInOtherRoom: DbDocument;
+    let documentInputInCurrentRoom1: DbDocumentInput;
+    let documentInputInCurrentRoom2: DbDocumentInput;
+    let documentInputInOtherRoom: DbDocumentInput;
 
     describe('when a room member is removed', () => {
       beforeEach(async () => {
@@ -1032,7 +1045,7 @@ describe('room-service', () => {
           roomContext: { draft: false, inputSubmittingDisabled: false }
         });
         await db.rooms.updateOne({ _id: currentRoomId }, { $set: { documents: [documentInCurrentRoom._id] } });
-        currentRoom = await db.rooms.findOne({ _id: currentRoom._id });
+        currentRoom = (await db.rooms.findOne({ _id: currentRoom._id }))!;
 
         otherRoom = await createTestRoom(container, {
           _id: otherRoomId,
@@ -1044,7 +1057,7 @@ describe('room-service', () => {
           roomContext: { draft: false, inputSubmittingDisabled: false }
         });
         await db.rooms.updateOne({ _id: currentRoomId }, { $set: { documents: [documentInOtherRoom._id] } });
-        otherRoom = await db.rooms.findOne({ _id: otherRoom._id });
+        otherRoom = (await db.rooms.findOne({ _id: otherRoom._id }))!;
 
         documentInputInCurrentRoom1 = await createTestDocumentInput(container, myUser, {
           documentId: documentInCurrentRoom._id,
@@ -1064,17 +1077,14 @@ describe('room-service', () => {
 
         await createTestDocumentInputMediaItem(container, myUser, {
           documentInputId: documentInputInCurrentRoom1._id,
-          documentId: documentInCurrentRoom._id,
           roomId: currentRoomId
         });
         await createTestDocumentInputMediaItem(container, otherUser, {
           documentInputId: documentInputInCurrentRoom2._id,
-          documentId: documentInCurrentRoom._id,
           roomId: currentRoomId
         });
         await createTestDocumentInputMediaItem(container, myUser, {
           documentInputId: documentInputInOtherRoom._id,
-          documentId: documentInOtherRoom._id,
           roomId: otherRoomId
         });
 
@@ -1083,7 +1093,7 @@ describe('room-service', () => {
 
       it('should update the room members list', async () => {
         const updatedRoom = await db.rooms.findOne({ _id: currentRoom._id });
-        expect(updatedRoom.members).toEqual([]);
+        expect(updatedRoom!.members).toEqual([]);
       });
 
       it("should delete the user's document inputs in the current room", async () => {

@@ -1,3 +1,8 @@
+import type LockStore from '../stores/lock-store.ts';
+import type Database from '../stores/database.ts';
+import type { SinonStub } from 'sinon';
+import type { Stubbed } from '../test-types.ts';
+import type Cdn from '../stores/cdn.ts';
 import { assert, createSandbox } from 'sinon';
 import MaintenanceService from './maintenance-service.ts';
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
@@ -5,23 +10,23 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 describe('maintenance-service', () => {
   const sandbox = createSandbox();
 
-  let sut;
-  let cdn;
-  let database;
-  let lockStore;
+  let sut: MaintenanceService;
+  let cdn: Stubbed<Cdn>;
+  let database: Database;
+  let lockStore: LockStore;
 
   beforeAll(() => {
     cdn = {
       ensureDirectory: () => Promise.reject(new Error('not stubbed'))
-    };
+    } as unknown as Stubbed<Cdn>;
     database = {
       runMigrationScripts: () => Promise.reject(new Error('not stubbed')),
       checkDb: () => Promise.reject(new Error('not stubbed'))
-    };
+    } as unknown as Database;
     lockStore = {
       takeMaintenanceLock: () => Promise.reject(new Error('not stubbed')),
       releaseLock: () => Promise.reject(new Error('not stubbed'))
-    };
+    } as unknown as LockStore;
     sut = new MaintenanceService(cdn, database, lockStore);
   });
 
@@ -40,29 +45,29 @@ describe('maintenance-service', () => {
   describe('runMaintenance', () => {
     describe('when no lock is taken', () => {
       beforeEach(async () => {
-        lockStore.takeMaintenanceLock.resolves({});
-        lockStore.releaseLock.resolves({});
-        database.runMigrationScripts.resolves();
-        database.checkDb.resolves();
+        (lockStore.takeMaintenanceLock as SinonStub).resolves({});
+        (lockStore.releaseLock as SinonStub).resolves({});
+        (database.runMigrationScripts as SinonStub).resolves();
+        (database.checkDb as SinonStub).resolves();
         cdn.ensureDirectory.resolves();
 
         await sut.runMaintenance();
       });
 
       it('should have tried to take the lock', () => {
-        assert.calledOnce(lockStore.takeMaintenanceLock);
+        assert.calledOnce(lockStore.takeMaintenanceLock as SinonStub);
       });
 
       it('should have released the lock', () => {
-        assert.calledOnce(lockStore.releaseLock);
+        assert.calledOnce(lockStore.releaseLock as SinonStub);
       });
 
       it('should have run the migrations', () => {
-        assert.calledOnce(database.runMigrationScripts);
+        assert.calledOnce(database.runMigrationScripts as SinonStub);
       });
 
       it('should have run the checks', () => {
-        assert.calledOnce(database.checkDb);
+        assert.calledOnce(database.checkDb as SinonStub);
       });
 
       it('should have created the initial CDN directories', () => {
@@ -73,41 +78,41 @@ describe('maintenance-service', () => {
     describe('when the lock is already taken on first try', () => {
       beforeEach(async () => {
         sandbox.stub(MaintenanceService, 'MAINTENANCE_LOCK_INTERVAL_IN_SEC').value(0);
-        lockStore.takeMaintenanceLock.onFirstCall().rejects({ code: 11000 }).onSecondCall().resolves({});
+        (lockStore.takeMaintenanceLock as SinonStub).onFirstCall().rejects({ code: 11000 }).onSecondCall().resolves({});
 
-        lockStore.releaseLock.resolves({});
-        database.runMigrationScripts.resolves();
-        database.checkDb.resolves();
+        (lockStore.releaseLock as SinonStub).resolves({});
+        (database.runMigrationScripts as SinonStub).resolves();
+        (database.checkDb as SinonStub).resolves();
         cdn.ensureDirectory.resolves();
 
         await sut.runMaintenance();
       });
 
       it('should have tried to take the lock twice', () => {
-        assert.calledTwice(lockStore.takeMaintenanceLock);
+        assert.calledTwice(lockStore.takeMaintenanceLock as SinonStub);
       });
 
       it('should have released the lock once', () => {
-        assert.calledOnce(lockStore.releaseLock);
+        assert.calledOnce(lockStore.releaseLock as SinonStub);
       });
 
       it('should have run the migrations once', () => {
-        assert.calledOnce(database.runMigrationScripts);
+        assert.calledOnce(database.runMigrationScripts as SinonStub);
       });
 
       it('should have run the checks once', () => {
-        assert.calledOnce(database.checkDb);
+        assert.calledOnce(database.checkDb as SinonStub);
       });
     });
 
     describe('when an error occurs during migrations', () => {
-      let caughtError;
+      let caughtError: unknown;
 
       beforeEach(async () => {
-        lockStore.takeMaintenanceLock.resolves({});
-        lockStore.releaseLock.resolves({});
-        database.runMigrationScripts.rejects(new Error('Migration failed'));
-        database.checkDb.resolves();
+        (lockStore.takeMaintenanceLock as SinonStub).resolves({});
+        (lockStore.releaseLock as SinonStub).resolves({});
+        (database.runMigrationScripts as SinonStub).rejects(new Error('Migration failed'));
+        (database.checkDb as SinonStub).resolves();
         cdn.ensureDirectory.resolves();
 
         caughtError = null;
@@ -123,19 +128,19 @@ describe('maintenance-service', () => {
       });
 
       it('should have tried to take the lock', () => {
-        assert.calledOnce(lockStore.takeMaintenanceLock);
+        assert.calledOnce(lockStore.takeMaintenanceLock as SinonStub);
       });
 
       it('should have released the lock', () => {
-        assert.calledOnce(lockStore.releaseLock);
+        assert.calledOnce(lockStore.releaseLock as SinonStub);
       });
 
       it('should have tried run the migrations', () => {
-        assert.calledOnce(database.runMigrationScripts);
+        assert.calledOnce(database.runMigrationScripts as SinonStub);
       });
 
       it('should not have run the checks', () => {
-        assert.notCalled(database.checkDb);
+        assert.notCalled(database.checkDb as SinonStub);
       });
 
       it('should not have created the initial CDN directories', () => {
