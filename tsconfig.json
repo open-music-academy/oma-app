@@ -28,5 +28,5 @@
     "skipLibCheck": true
   },
   "include": ["src", "migrations", "dev-tools", "tools", "e2e", "*.js", "*.ts"],
-  "exclude": ["node_modules", "dist", "coverage", "migrations/archived", "e2e/.state", "e2e/.baseline"]
+  "exclude": ["node_modules", "dist", "coverage", "e2e/.state", "e2e/.baseline"]
 }
