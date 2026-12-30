@@ -1,17 +1,32 @@
 import { Clock } from './clock.ts';
-import { TrackGroup } from './track-group.ts';
+import type { PlayStateChangedHandler, StateChangedHandler } from './track.ts';
+import { TrackGroup, type TrackGroupOptions } from './track-group.ts';
 import { MediaDecoder } from './media-decoder.ts';
 import { MediaDownloader } from './media-downloader.ts';
 import { AudioContextProvider } from './audio-context-provider.ts';
-import { DEFAULT_GAIN_PARAMS, IS_BROWSER, PLAY_STATE, STATE } from './constants.ts';
+import {
+  DEFAULT_GAIN_PARAMS,
+  type GainParams,
+  IS_BROWSER,
+  PLAY_STATE,
+  type PlayerState,
+  type PlayState,
+  STATE
+} from './constants.ts';
+
+export type MultitrackAudioPlayerOptions = TrackGroupOptions & {
+  autoInitialize?: boolean;
+  autoLoad?: boolean;
+  onPositionChanged?: (newPosition: number) => void;
+};
 
 export class MultitrackAudioPlayer {
-  #clock;
-  #trackGroup;
-  #onStateChanged;
-  #onPositionChanged;
-  #onPlayStateChanged;
-  #lastReportedPosition;
+  #clock: Clock;
+  #trackGroup: TrackGroup;
+  #onStateChanged: StateChangedHandler;
+  #onPositionChanged: (newPosition: number) => void;
+  #onPlayStateChanged: PlayStateChangedHandler;
+  #lastReportedPosition: number;
 
   constructor({
     trackConfiguration,
@@ -26,7 +41,7 @@ export class MultitrackAudioPlayer {
     onStateChanged = () => {},
     onPlayStateChanged = () => {},
     onPositionChanged = () => {}
-  }) {
+  }: MultitrackAudioPlayerOptions) {
     this.#clock = new Clock({ onTick: () => this.#handleClockTick() });
     this.#onStateChanged = onStateChanged;
     this.#onPlayStateChanged = onPlayStateChanged;
@@ -86,7 +101,7 @@ export class MultitrackAudioPlayer {
     return this.#trackGroup.position;
   }
 
-  set position(newPosition) {
+  set position(newPosition: number) {
     this.#trackGroup.position = newPosition;
     this.#reportPosition();
   }
@@ -95,7 +110,7 @@ export class MultitrackAudioPlayer {
     return this.#trackGroup.loop;
   }
 
-  set loop(newLoop) {
+  set loop(newLoop: boolean) {
     this.#trackGroup.loop = newLoop;
   }
 
@@ -103,7 +118,7 @@ export class MultitrackAudioPlayer {
     return this.#trackGroup.autoRewind;
   }
 
-  set autoRewind(newAutoRewind) {
+  set autoRewind(newAutoRewind: boolean) {
     this.#trackGroup.autoRewind = newAutoRewind;
   }
 
@@ -111,7 +126,7 @@ export class MultitrackAudioPlayer {
     return this.#trackGroup.gainParams;
   }
 
-  set gainParams(newGainParams) {
+  set gainParams(newGainParams: GainParams) {
     this.#trackGroup.gainParams = newGainParams;
   }
 
@@ -119,7 +134,7 @@ export class MultitrackAudioPlayer {
     return this.#trackGroup.soloTrackIndex;
   }
 
-  set soloTrackIndex(newSoloTrackIndex) {
+  set soloTrackIndex(newSoloTrackIndex: number | undefined) {
     this.#trackGroup.soloTrackIndex = newSoloTrackIndex;
   }
 
@@ -127,7 +142,7 @@ export class MultitrackAudioPlayer {
     this.#reportPosition();
   }
 
-  #handleTrackGroupStateChanged(newState, error) {
+  #handleTrackGroupStateChanged(newState: PlayerState, error: Error | null) {
     if (newState === STATE.faulted) {
       this.#clock.stop();
     }
@@ -135,7 +150,7 @@ export class MultitrackAudioPlayer {
     this.#onStateChanged(newState, error);
   }
 
-  #handleTrackGroupPlayStateChanged(newPlayState) {
+  #handleTrackGroupPlayStateChanged(newPlayState: PlayState) {
     if (newPlayState === PLAY_STATE.started) {
       this.#clock.start(true);
     } else {
@@ -161,7 +176,7 @@ export class MultitrackAudioPlayer {
     return this.#trackGroup.load();
   }
 
-  start(position = null) {
+  start(position: number | null = null) {
     this.#trackGroup.start(position);
     this.#clock.start(true);
   }

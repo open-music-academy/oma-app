@@ -10,7 +10,13 @@ import EmptyState, { EMPTY_STATE_STATUS } from '../empty-state.tsx';
 import MediaPlayerProgressBar from './media-player-progress-bar.tsx';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useMediaDownloader, useRunningAudioContextProvider } from './media-hooks.js';
-import { MultitrackAudioPlayer, PLAY_STATE, STATE } from '../../utils/multitrack-audio-player/index.ts';
+import {
+  MultitrackAudioPlayer,
+  PLAY_STATE,
+  type PlayerState,
+  STATE,
+  type TrackConfiguration
+} from '../../utils/multitrack-audio-player/index.ts';
 import MediaPlayerControls, { MEDIA_PLAYER_CONTROLS_STATE } from './media-player-controls.tsx';
 import { cn } from 'cn';
 import type { MultitrackSource, VolumePreset } from './media-player-types.ts';
@@ -21,7 +27,6 @@ const logger = new Logger(import.meta.url);
 // (src/utils/multitrack-audio-player), so it has no screen and no playback rate.
 
 type PlayerConfiguration = ReturnType<typeof createPlayerConfiguration>;
-type TrackConfiguration = PlayerConfiguration['trackConfiguration'];
 
 type PreciseMultitrackMediaPlayerProps = {
   allowLoop?: boolean;
@@ -50,8 +55,8 @@ const tracksCanBeConsideredEqual = (
       return (
         track1.customProps.key === track2.customProps.key
         && track1.sourceUrl === track2.sourceUrl
-        && track1.playbackRange[0] === track2.playbackRange[0]
-        && track1.playbackRange[1] === track2.playbackRange[1]
+        && track1.playbackRange?.[0] === track2.playbackRange?.[0]
+        && track1.playbackRange?.[1] === track2.playbackRange?.[1]
         && deepEqual(track1.customProps, track2.customProps)
       );
     })
@@ -199,8 +204,7 @@ function PreciseMultitrackMediaPlayer({
 
     currentPlayerRef.current = new MultitrackAudioPlayer({
       ...playerConfiguration,
-      // The player is JavaScript, its default callback has no parameter
-      onStateChanged: handlePlayerStateChanged as () => void,
+      onStateChanged: handlePlayerStateChanged,
       onPlayStateChanged: handlePlayerPlayStateChanged,
       onPositionChanged: handlePlayerPositionChanged
     });
@@ -288,9 +292,8 @@ function PreciseMultitrackMediaPlayer({
   const loopMedia = currentPlayer?.loop || false;
   const durationInMilliseconds = (currentPlayer?.duration || 0) * 1000;
   const playedMilliseconds = (currentPlayer?.position || 0) * 1000;
-  const trackStates =
-    currentPlayer?.tracks.map((track: { customProps: { key: string; name: string } }) => track.customProps) || [];
-  const overlayStates = [STATE.created, STATE.initializing, STATE.initialized, STATE.loading];
+  const trackStates = currentPlayer?.tracks.map(track => track.customProps) || [];
+  const overlayStates: PlayerState[] = [STATE.created, STATE.initializing, STATE.initialized, STATE.loading];
 
   return (
     <div className={cn('relative rounded-md bg-background-light p-content', embedded && '-mx-content -mb-content')}>

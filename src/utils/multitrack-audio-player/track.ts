@@ -1,51 +1,94 @@
+import type { IAudioBuffer, IAudioBufferSourceNode, IAudioContext, IGainNode } from 'standardized-audio-context';
 import { MediaDecoder } from './media-decoder.ts';
 import { MediaDownloader } from './media-downloader.ts';
 import { GlobalMediaQueue } from './global-media-queue.ts';
 import { AudioContextProvider } from './audio-context-provider.ts';
-import { DEFAULT_GAIN_PARAMS, DEFAULT_PLAYBACK_RANGE, GAIN_DECAY_DURATION, PLAY_STATE, STATE } from './constants.ts';
+import {
+  DEFAULT_GAIN_PARAMS,
+  DEFAULT_PLAYBACK_RANGE,
+  GAIN_DECAY_DURATION,
+  type GainParams,
+  PLAY_STATE,
+  type PlaybackRange,
+  type PlayerState,
+  type PlayState,
+  STATE
+} from './constants.ts';
+
+export type StateChangedHandler = (newState: PlayerState, error: Error | null) => void;
+
+export type PlayStateChangedHandler = (newPlayState: PlayState) => void;
+
+/** Not used by the player itself, only kept for its user */
+export type TrackCustomProps = {
+  key: string;
+  name: string;
+  isMainTrack: boolean;
+};
+
+/** What the user of the player says about a track */
+export type TrackOptions = {
+  sourceUrl: string;
+  playbackRange?: PlaybackRange;
+  gainParams?: GainParams;
+  masterGain?: number;
+  customProps: TrackCustomProps;
+};
+
+/** The services that the tracks of a player share */
+export type PlayerServices = {
+  mediaDecoder?: MediaDecoder;
+  mediaDownloader?: MediaDownloader;
+  audioContextProvider?: AudioContextProvider;
+};
+
+type TrackHandlers = {
+  onStateChanged?: StateChangedHandler;
+  onPlayStateChanged?: PlayStateChangedHandler;
+};
 
 export class Track {
   // Mandatory fields:
-  #sourceUrl;
+  #sourceUrl: string;
 
   // Optional fields:
-  #playbackRange;
-  #gainParams;
-  #customProps;
-  #masterGain;
-  #mediaDecoder;
-  #mediaDownloader;
-  #audioContextProvider;
-  #onStateChanged;
-  #onPlayStateChanged;
+  #playbackRange: PlaybackRange;
+  #gainParams: GainParams;
+  #customProps: TrackCustomProps;
+  #masterGain: number;
+  #mediaDecoder: MediaDecoder | null;
+  #mediaDownloader: MediaDownloader | null;
+  #audioContextProvider: AudioContextProvider | null;
+  #onStateChanged: StateChangedHandler | null;
+  #onPlayStateChanged: PlayStateChangedHandler | null;
 
   // Internally assigned fields:
-  #gain;
-  #error;
-  #sound;
-  #buffer;
-  #startTime;
-  #audioContext;
-  #trackDuration;
-  #rangeDuration;
-  #lastStopPositionInTrack;
-  #rangeEndPositionInTrack;
-  #rangeStartPositionInTrack;
-  #state;
-  #playState;
+  #gain: IGainNode<IAudioContext> | null;
+  #error: Error | null;
+  #sound: IAudioBufferSourceNode<IAudioContext> | null;
+  #buffer: IAudioBuffer | null;
+  #startTime: number | null;
+  #audioContext: IAudioContext | null;
+  #trackDuration: number | null;
+  #rangeDuration: number | null;
+  #lastStopPositionInTrack: number | null;
+  #rangeEndPositionInTrack: number | null;
+  #rangeStartPositionInTrack: number | null;
+  #state: PlayerState;
+  #playState: PlayState;
 
   constructor({
     sourceUrl,
     playbackRange = DEFAULT_PLAYBACK_RANGE,
     gainParams = DEFAULT_GAIN_PARAMS,
     masterGain = 1,
-    customProps = {},
+    customProps,
     mediaDecoder = new MediaDecoder(),
     mediaDownloader = new MediaDownloader(),
     audioContextProvider = new AudioContextProvider(),
     onStateChanged = () => {},
     onPlayStateChanged = () => {}
-  }) {
+  }: TrackOptions & PlayerServices & TrackHandlers) {
     this.#sourceUrl = sourceUrl;
     this.#playbackRange = playbackRange;
     this.#gainParams = gainParams;
@@ -103,12 +146,12 @@ export class Track {
     return this.#calculateCurrentPositionInTrack() - (this.#rangeStartPositionInTrack ?? 0);
   }
 
-  set position(newPosition) {
+  set position(newPosition: number) {
     if (this.#playState === PLAY_STATE.started) {
       this.start(newPosition);
     } else {
-      const newPositionInTrack = Math.min(this.#trackDuration, newPosition + this.#rangeStartPositionInTrack);
-      this.#startTime = this.#audioContext.currentTime - newPositionInTrack;
+      const newPositionInTrack = Math.min(this.#trackDuration!, newPosition + this.#rangeStartPositionInTrack!);
+      this.#startTime = this.#audioContext!.currentTime - newPositionInTrack;
       this.#lastStopPositionInTrack = newPositionInTrack;
     }
   }
@@ -117,7 +160,7 @@ export class Track {
     return this.#gainParams;
   }
 
-  set gainParams(newGainParams) {
+  set gainParams(newGainParams: GainParams) {
     this.#gainParams = newGainParams;
     this.#applyGainParams();
   }
@@ -126,7 +169,7 @@ export class Track {
     return this.#masterGain;
   }
 
-  set masterGain(newMasterGain) {
+  set masterGain(newMasterGain: number) {
     this.#masterGain = newMasterGain;
     this.#applyGainParams();
   }
@@ -134,7 +177,7 @@ export class Track {
   async initialize() {
     try {
       this.#changeState(STATE.initializing);
-      const audioContext = await this.#audioContextProvider.waitForAudioContext();
+      const audioContext = await this.#audioContextProvider!.waitForAudioContext();
       if (this.#state === STATE.disposed) {
         return;
       }
@@ -152,9 +195,9 @@ export class Track {
       this.#changeState(STATE.loading);
       const buffer = await GlobalMediaQueue.downloadAndDecodeMedia({
         sourceUrl: this.#sourceUrl,
-        audioContext: this.#audioContext,
-        mediaDecoder: this.#mediaDecoder,
-        mediaDownloader: this.#mediaDownloader
+        audioContext: this.#audioContext!,
+        mediaDecoder: this.#mediaDecoder!,
+        mediaDownloader: this.#mediaDownloader!
       });
       if (this.#state === STATE.disposed) {
         return;
@@ -172,21 +215,21 @@ export class Track {
     }
   }
 
-  start(position = null) {
+  start(position: number | null = null) {
     if (this.#playState === PLAY_STATE.started && position === null) {
       return;
     }
 
     let startPositionInTrack;
     if (position !== null) {
-      startPositionInTrack = position + this.#rangeStartPositionInTrack;
+      startPositionInTrack = position + this.#rangeStartPositionInTrack!;
     } else if (this.#lastStopPositionInTrack) {
       startPositionInTrack = this.#lastStopPositionInTrack;
     } else {
-      startPositionInTrack = this.#rangeStartPositionInTrack;
+      startPositionInTrack = this.#rangeStartPositionInTrack!;
     }
 
-    if (startPositionInTrack >= this.#rangeEndPositionInTrack) {
+    if (startPositionInTrack >= this.#rangeEndPositionInTrack!) {
       this.stop(true);
       return;
     }
@@ -196,21 +239,21 @@ export class Track {
     }
 
     if (this.#playState === PLAY_STATE.started) {
-      this.#sound.stop();
+      this.#sound!.stop();
     }
 
-    this.#sound = this.#audioContext.createBufferSource();
+    this.#sound = this.#audioContext!.createBufferSource();
     this.#sound.buffer = this.#buffer;
     this.#sound.onended = () => this.#onSoundEnded();
 
-    this.#gain = this.#audioContext.createGain();
+    this.#gain = this.#audioContext!.createGain();
     this.#applyGainParams();
 
     this.#sound.connect(this.#gain);
-    this.#gain.connect(this.#audioContext.destination);
+    this.#gain.connect(this.#audioContext!.destination);
 
-    const currentTime = this.#audioContext.currentTime;
-    const remainingDurationInRange = this.#rangeEndPositionInTrack - startPositionInTrack;
+    const currentTime = this.#audioContext!.currentTime;
+    const remainingDurationInRange = this.#rangeEndPositionInTrack! - startPositionInTrack;
 
     this.#lastStopPositionInTrack = null;
     this.#startTime = currentTime - startPositionInTrack;
@@ -226,8 +269,8 @@ export class Track {
       return;
     }
 
-    this.#sound.onended = null;
-    this.#sound.stop();
+    this.#sound!.onended = null;
+    this.#sound!.stop();
     this.#lastStopPositionInTrack = this.#calculateCurrentPositionInTrack();
     this.#startTime = null;
 
@@ -235,8 +278,8 @@ export class Track {
   }
 
   stop(moveToEnd = false) {
-    this.#sound.onended = null;
-    this.#sound.stop();
+    this.#sound!.onended = null;
+    this.#sound!.stop();
     this.#lastStopPositionInTrack = moveToEnd ? this.#rangeEndPositionInTrack : this.#calculateCurrentPositionInTrack();
     this.#startTime = null;
 
@@ -247,7 +290,7 @@ export class Track {
 
   #calculateCurrentPositionInTrack() {
     return this.#playState === PLAY_STATE.started
-      ? this.#audioContext.currentTime - this.#startTime
+      ? this.#audioContext!.currentTime - this.#startTime!
       : (this.#lastStopPositionInTrack ?? this.#rangeStartPositionInTrack ?? 0);
   }
 
@@ -269,14 +312,14 @@ export class Track {
     if (this.#playState === PLAY_STATE.started) {
       // To avoid ugly clicking during playback when adjusting the volume
       // we have to switch to the new volume gradually (sample by sample):
-      this.#gain.gain.setTargetAtTime(actualValue, this.#audioContext.currentTime, GAIN_DECAY_DURATION);
+      this.#gain.gain.setTargetAtTime(actualValue, this.#audioContext!.currentTime, GAIN_DECAY_DURATION);
     } else {
       this.#gain.gain.value = actualValue;
     }
   }
 
-  #changeState(newState, error = null) {
-    let errorInstanceOrNull;
+  #changeState(newState: PlayerState, error: unknown = null) {
+    let errorInstanceOrNull: Error | null;
     if (error === null || typeof error === 'undefined') {
       errorInstanceOrNull = null;
     } else if (error instanceof Error) {
@@ -287,12 +330,12 @@ export class Track {
 
     this.#state = newState;
     this.#error = errorInstanceOrNull;
-    this.#onStateChanged(newState, errorInstanceOrNull);
+    this.#onStateChanged!(newState, errorInstanceOrNull);
   }
 
-  #changePlayState(newPlayState) {
+  #changePlayState(newPlayState: PlayState) {
     this.#playState = newPlayState;
-    this.#onPlayStateChanged(newPlayState);
+    this.#onPlayStateChanged!(newPlayState);
   }
 
   dispose() {

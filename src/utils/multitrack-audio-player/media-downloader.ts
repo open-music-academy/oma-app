@@ -1,5 +1,5 @@
 export class MediaDownloader {
-  downloadMedia(sourceUrl) {
+  downloadMedia(sourceUrl: string): Promise<ArrayBuffer> {
     return fetch(sourceUrl).then(response => response.arrayBuffer());
   }
 }

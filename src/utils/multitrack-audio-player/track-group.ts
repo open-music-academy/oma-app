@@ -1,27 +1,55 @@
-import { Track } from './track.ts';
+import {
+  type PlayerServices,
+  type PlayStateChangedHandler,
+  type StateChangedHandler,
+  Track,
+  type TrackOptions
+} from './track.ts';
 import { MediaDecoder } from './media-decoder.ts';
 import { MediaDownloader } from './media-downloader.ts';
 import { AudioContextProvider } from './audio-context-provider.ts';
-import { DEFAULT_GAIN_PARAMS, PLAY_STATE, STATE } from './constants.ts';
+import {
+  DEFAULT_GAIN_PARAMS,
+  type GainParams,
+  PLAY_STATE,
+  type PlayerState,
+  type PlayState,
+  STATE
+} from './constants.ts';
+
+export type TrackConfiguration = {
+  tracks: TrackOptions[];
+  /** -1: no track plays solo */
+  soloTrackIndex?: number;
+};
+
+export type TrackGroupOptions = PlayerServices & {
+  trackConfiguration: TrackConfiguration;
+  loop?: boolean;
+  autoRewind?: boolean;
+  gainParams?: GainParams;
+  onStateChanged?: StateChangedHandler;
+  onPlayStateChanged?: PlayStateChangedHandler;
+};
 
 export class TrackGroup {
   // Mandatory fields:
-  #trackConfiguration;
+  #trackConfiguration: TrackConfiguration | null;
 
   // Optional fields:
-  #loop;
-  #autoRewind;
-  #gainParams;
-  #soloTrackIndex;
-  #onStateChanged;
-  #onPlayStateChanged;
+  #loop: boolean;
+  #autoRewind: boolean;
+  #gainParams: GainParams;
+  #soloTrackIndex: number | undefined;
+  #onStateChanged: StateChangedHandler | null;
+  #onPlayStateChanged: PlayStateChangedHandler | null;
 
   // Internally assigned fields:
-  #tracks;
-  #state;
-  #playState;
-  #masterTrack;
-  #error;
+  #tracks: Track[];
+  #state: PlayerState;
+  #playState: PlayState;
+  #masterTrack: Track | null;
+  #error: Error | null;
 
   constructor({
     trackConfiguration,
@@ -33,7 +61,7 @@ export class TrackGroup {
     audioContextProvider = new AudioContextProvider(),
     onStateChanged = () => {},
     onPlayStateChanged = () => {}
-  }) {
+  }: TrackGroupOptions) {
     this.#trackConfiguration = trackConfiguration;
     this.#loop = loop;
     this.#autoRewind = autoRewind;
@@ -49,7 +77,6 @@ export class TrackGroup {
       config =>
         new Track({
           ...config,
-          autoRewind: false,
           mediaDecoder,
           mediaDownloader,
           audioContextProvider,
@@ -93,7 +120,7 @@ export class TrackGroup {
     return this.#masterTrack?.position ?? 0;
   }
 
-  set position(newPosition) {
+  set position(newPosition: number) {
     for (const track of this.#tracks) {
       track.position = newPosition;
     }
@@ -103,7 +130,7 @@ export class TrackGroup {
     return this.#loop;
   }
 
-  set loop(newLoop) {
+  set loop(newLoop: boolean) {
     this.#loop = newLoop;
   }
 
@@ -111,7 +138,7 @@ export class TrackGroup {
     return this.#autoRewind;
   }
 
-  set autoRewind(newAutoRewind) {
+  set autoRewind(newAutoRewind: boolean) {
     this.#autoRewind = newAutoRewind;
   }
 
@@ -119,7 +146,7 @@ export class TrackGroup {
     return this.#gainParams;
   }
 
-  set gainParams(newGainParams) {
+  set gainParams(newGainParams: GainParams) {
     this.#gainParams = newGainParams;
     this.#applyGainParams();
   }
@@ -128,7 +155,7 @@ export class TrackGroup {
     return this.#soloTrackIndex;
   }
 
-  set soloTrackIndex(newSoloTrackIndex) {
+  set soloTrackIndex(newSoloTrackIndex: number | undefined) {
     this.#soloTrackIndex = newSoloTrackIndex;
     this.#applyGainParams();
   }
@@ -164,8 +191,8 @@ export class TrackGroup {
   #handleTrackPlayStateChanged() {
     const masterTrackEnded =
       this.#playState === PLAY_STATE.started
-      && this.#masterTrack.playState === PLAY_STATE.stopped
-      && this.#masterTrack.position === this.#masterTrack?.duration;
+      && this.#masterTrack!.playState === PLAY_STATE.stopped
+      && this.#masterTrack!.position === this.#masterTrack?.duration;
 
     if (masterTrackEnded) {
       if (this.#loop) {
@@ -175,21 +202,21 @@ export class TrackGroup {
       }
     }
 
-    this.#tryChangePlayState(this.#masterTrack.playState);
+    this.#tryChangePlayState(this.#masterTrack!.playState);
   }
 
-  #tryChangeState(newState, error = null) {
+  #tryChangeState(newState: PlayerState, error: Error | null = null) {
     if (this.#state !== newState || this.#error !== error) {
       this.#state = newState;
       this.#error = error;
-      this.#onStateChanged(newState, error);
+      this.#onStateChanged!(newState, error);
     }
   }
 
-  #tryChangePlayState(newPlayState) {
+  #tryChangePlayState(newPlayState: PlayState) {
     if (this.#playState !== newPlayState) {
       this.#playState = newPlayState;
-      this.#onPlayStateChanged(newPlayState);
+      this.#onPlayStateChanged!(newPlayState);
     }
   }
 
@@ -201,9 +228,9 @@ export class TrackGroup {
     return Promise.all(this.#tracks.map(track => track.load()));
   }
 
-  start(position = null) {
+  start(position: number | null = null) {
     const playFromBeginning =
-      this.#playState === PLAY_STATE.stopped && this.#autoRewind && (position ?? this.position) >= this.duration;
+      this.#playState === PLAY_STATE.stopped && this.#autoRewind && (position ?? this.position) >= this.duration!;
 
     for (const track of this.#tracks) {
       track.start(playFromBeginning ? 0 : position);

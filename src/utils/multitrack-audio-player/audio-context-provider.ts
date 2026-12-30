@@ -1,7 +1,8 @@
+import type { IAudioContext } from 'standardized-audio-context';
 import { AudioContextCache } from './audio-context-cache.ts';
 
 export class AudioContextProvider {
-  waitForAudioContext() {
+  waitForAudioContext(): Promise<IAudioContext> {
     const globalCache = AudioContextCache.global;
     if (globalCache.audioContext) {
       return Promise.resolve(globalCache.audioContext);

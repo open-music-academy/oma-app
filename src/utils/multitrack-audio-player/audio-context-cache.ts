@@ -1,7 +1,17 @@
 import { IS_BROWSER } from './constants.ts';
-import { AudioContext as StandardizedAudioContext } from 'standardized-audio-context';
+import { type IAudioContext, AudioContext as StandardizedAudioContext } from 'standardized-audio-context';
 
-class ServerAudioContextCache {
+type Subscriber = () => void;
+
+interface InnerAudioContextCache {
+  readonly audioContext: IAudioContext | null;
+  subscribe(callback: Subscriber): void;
+  unsubscribe(callback: Subscriber): void;
+  resume(): Promise<void> | void;
+  dispose(): void;
+}
+
+class ServerAudioContextCache implements InnerAudioContextCache {
   get audioContext() {
     return null;
   }
@@ -12,12 +22,12 @@ class ServerAudioContextCache {
   dispose() {}
 }
 
-class BrowserAudioContextCache {
-  #isDisposed;
-  #entries;
-  #subscribers;
-  #audioContext;
-  #autoResumeHandler;
+class BrowserAudioContextCache implements InnerAudioContextCache {
+  #isDisposed: boolean;
+  #entries: Map<unknown, unknown>;
+  #subscribers: Set<Subscriber>;
+  #audioContext: IAudioContext | null;
+  #autoResumeHandler: (() => Promise<void>) | null;
 
   constructor() {
     this.#isDisposed = false;
@@ -32,12 +42,12 @@ class BrowserAudioContextCache {
     return this.#audioContext;
   }
 
-  subscribe(callback) {
+  subscribe(callback: Subscriber) {
     this.#throwIfDisposed();
     this.#subscribers.add(callback);
   }
 
-  unsubscribe(callback) {
+  unsubscribe(callback: Subscriber) {
     this.#throwIfDisposed();
     this.#subscribers.delete(callback);
   }
@@ -58,9 +68,9 @@ class BrowserAudioContextCache {
       }
 
       const listener = () => {
-        if (this.#audioContext.state !== 'running') {
-          this.#audioContext.removeEventListener('statechange', listener);
-          this.#audioContext.close();
+        if (this.#audioContext!.state !== 'running') {
+          this.#audioContext!.removeEventListener('statechange', listener);
+          this.#audioContext!.close();
           this.#audioContext = null;
           this.#setupAutoResume();
           this.#notifySubscribers();
@@ -111,7 +121,7 @@ class BrowserAudioContextCache {
 }
 
 export class AudioContextCache {
-  #innerCache;
+  #innerCache: InnerAudioContextCache;
 
   constructor() {
     this.#innerCache = IS_BROWSER ? new BrowserAudioContextCache() : new ServerAudioContextCache();
@@ -121,11 +131,11 @@ export class AudioContextCache {
     return this.#innerCache.audioContext;
   }
 
-  subscribe(callback) {
+  subscribe(callback: Subscriber) {
     return this.#innerCache.subscribe(callback);
   }
 
-  unsubscribe(callback) {
+  unsubscribe(callback: Subscriber) {
     return this.#innerCache.unsubscribe(callback);
   }
 
@@ -137,11 +147,11 @@ export class AudioContextCache {
     return this.#innerCache.dispose();
   }
 
-  static #global = null;
+  static #global: AudioContextCache | null = null;
 
   static get global() {
     if (!AudioContextCache.#global) {
-      AudioContextCache.#global = new AudioContextCache({ useNativeAudioContext: false });
+      AudioContextCache.#global = new AudioContextCache();
     }
 
     return AudioContextCache.#global;

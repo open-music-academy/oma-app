@@ -1,9 +1,9 @@
 export class Clock {
-  #currentTimeout;
-  #interval;
-  #onTick;
+  #currentTimeout: ReturnType<typeof setTimeout> | null;
+  #interval: number;
+  #onTick: () => void;
 
-  constructor({ interval = 50, onTick = () => {} }) {
+  constructor({ interval = 50, onTick = () => {} }: { interval?: number; onTick?: () => void }) {
     this.#interval = interval;
     this.#onTick = onTick;
     this.#currentTimeout = null;

@@ -1,6 +1,6 @@
 # abc-tools
 
-Converts MusicXML to ABC notation and transposes ABC notation. Used by `src/components/abc-input.jsx`.
+Converts MusicXML to ABC notation and transposes ABC notation. Used by `src/components/abc-input.tsx`.
 
 ~~~js
 import { convertMusicXmlToAbc, transposeAbc } from '../utils/abc-tools/index.ts';
