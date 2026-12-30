@@ -4,7 +4,7 @@ The commands are listed in the [README](../README.md#commands), the tests in [te
 
 ## Build
 
-The tasks are plain async functions in `dev-tools/tasks.js`; `dev-tools/run.js` runs them for the `package.json` scripts. `pnpm build` writes to `dist/`:
+The tasks are plain async functions in `dev-tools/tasks.ts`; `dev-tools/run.ts` runs them for the `package.json` scripts. `pnpm build` writes to `dist/`:
 
 | Part | From | To |
 | --- | --- | --- |
@@ -39,5 +39,5 @@ Biome (`biome.json`): single quotes, semicolons, 2 spaces, no trailing commas, l
 
 - **pnpm** has a strict layout: code can only import packages declared in `package.json`. Version overrides and the packages allowed to run build scripts (`allowBuilds`) are in `pnpm-workspace.yaml`.
 - **Native packages left out:** `canvas`, `@napi-rs/canvas` and `gl` are wanted only by optional dependencies for running fabric, pdf.js and OpenSheetMusicDisplay in Node. `overrides` keeps them from being installed.
-- **`navigator`:** the server runs with `--no-experimental-global-navigator` (`dev-tools/node-process.js`), because libraries take the global as the sign of a browser.
+- **`navigator`:** the server runs with `--no-experimental-global-navigator` (`dev-tools/node-process.ts`), because libraries take the global as the sign of a browser.
 - **`src/vendor/`** holds third-party code under its own license (and `fake-jquery.cjs`, which belongs to it). Keep it unchanged, or mark the change in the code; see [src/vendor/README.md](../src/vendor/README.md).

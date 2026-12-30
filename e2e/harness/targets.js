@@ -3,7 +3,7 @@ import { promises as fs } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { runToCompletion } from './processes.js';
 import { getAppEnv, repoDir, workspaceDir } from './config.js';
-import { SERVER_NODE_ARGS } from '../../dev-tools/node-process.js';
+import { SERVER_NODE_ARGS } from '../../dev-tools/node-process.ts';
 
 const BUILD_MARKER_FILE = '.e2e-production-build';
 const IMAGE_NAME = 'oma-app:e2e';
@@ -27,7 +27,7 @@ const targets = {
     // stale code. With --external, the running environment of "pnpm e2e:serve" is used instead.
     async ensureBuild({ log }) {
       log('oma-app: creating production build');
-      const run = path.resolve(this.dir, 'dev-tools/run.js');
+      const run = path.resolve(this.dir, 'dev-tools/run.ts');
       await runToCompletion({
         command: process.execPath,
         args: [run, 'clean'],

@@ -1,5 +1,5 @@
-import { isMac, noop } from './helpers.js';
-import { DEFAULT_STARTUP_GRACE_PERIOD, DockerContainer } from './docker-container.js';
+import { isMac, noop } from './helpers.ts';
+import { DEFAULT_STARTUP_GRACE_PERIOD, DockerContainer } from './docker-container.ts';
 
 const DEFAULT_TUNNEL_PROXY_IMAGE = 'educandu/inlets:1.0.0';
 const DEFAULT_TUNNEL_PROXY_CONTAINER_NAME = 'tunnel-proxy';

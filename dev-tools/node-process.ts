@@ -1,4 +1,4 @@
-import { Process, DEFAULT_ENV, DEFAULT_STDIO, DEFAULT_STARTUP_GRACE_PERIOD } from './process.js';
+import { Process, DEFAULT_ENV, DEFAULT_STDIO, DEFAULT_STARTUP_GRACE_PERIOD } from './process.ts';
 
 // Node flags for running the server.
 // --no-experimental-global-navigator: since Node 21, Node has a global "navigator". Libraries that take it as

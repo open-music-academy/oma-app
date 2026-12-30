@@ -1,5 +1,5 @@
 import { S3 } from '@aws-sdk/client-s3';
-import { delay } from './helpers.js';
+import { delay } from './helpers.ts';
 
 const bucketMaxCreationAttemptCount = 3;
 

@@ -54,4 +54,4 @@ In rooms, the role in the room counts: owner, collaborator or member (`src/utils
 
 ## Secrets
 
-Secrets come from environment variables only (`src/bootstrap/environment-config.ts`, there is no `.env` file). The values in `dev-tools/tasks.js` are for local development. This repository is public: report security problems privately, not in issues, commits or comments.
+Secrets come from environment variables only (`src/bootstrap/environment-config.ts`, there is no `.env` file). The values in `dev-tools/tasks.ts` are for local development. This repository is public: report security problems privately, not in issues, commits or comments.

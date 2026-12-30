@@ -1,17 +1,17 @@
-// Runs one task of dev-tools/tasks.js: node dev-tools/run.js <task> [--args]. The package.json scripts call
-// it, for example "pnpm build" or "pnpm e2e --spec rooms"; "node dev-tools/run.js" lists the tasks.
+// Runs one task of dev-tools/tasks.ts: node dev-tools/run.ts <task> [--args]. The package.json scripts call
+// it, for example "pnpm build" or "pnpm e2e --spec rooms"; "node dev-tools/run.ts" lists the tasks.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // The tasks use paths relative to the application root
 process.chdir(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'));
 
-const tasks = await import('./tasks.js');
+const tasks = await import('./tasks.ts');
 const taskName = process.argv[2];
 const task = tasks[taskName];
 
 if (typeof task !== 'function') {
-  console.error(taskName ? `Unknown task: ${taskName}` : 'Usage: node dev-tools/run.js <task> [--args]');
+  console.error(taskName ? `Unknown task: ${taskName}` : 'Usage: node dev-tools/run.ts <task> [--args]');
   console.error(
     `Tasks: ${Object.keys(tasks)
       .filter(name => typeof tasks[name] === 'function')

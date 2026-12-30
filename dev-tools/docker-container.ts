@@ -1,5 +1,5 @@
 import { Docker } from 'docker-cli-js';
-import { delay, isMac, noop } from './helpers.js';
+import { delay, isMac, noop } from './helpers.ts';
 
 const docker = new Docker({ echo: false });
 

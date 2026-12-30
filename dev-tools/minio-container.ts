@@ -1,6 +1,6 @@
-import { noop } from './helpers.js';
-import { ensureMinioBucketExists } from './minio-helper.js';
-import { DEFAULT_STARTUP_GRACE_PERIOD, DockerContainer } from './docker-container.js';
+import { noop } from './helpers.ts';
+import { ensureMinioBucketExists } from './minio-helper.ts';
+import { DEFAULT_STARTUP_GRACE_PERIOD, DockerContainer } from './docker-container.ts';
 
 const DEFAULT_MINIO_CONTAINER_NAME = 'minio';
 const DEFAULT_MINIO_IMAGE = 'educandu/minio:2023.12.6';

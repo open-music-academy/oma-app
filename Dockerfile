@@ -32,5 +32,5 @@ COPY --from=build /app/dist ./dist
 # Not root. Production uses port 80 inside the container; Docker lets every user open it
 # (net.ipv4.ip_unprivileged_port_start is 0 in its containers).
 USER node
-# The flags are SERVER_NODE_ARGS in dev-tools/node-process.js
+# The flags are SERVER_NODE_ARGS in dev-tools/node-process.ts
 CMD ["node", "--no-experimental-global-navigator", "--enable-source-maps", "dist/server/index.js"]

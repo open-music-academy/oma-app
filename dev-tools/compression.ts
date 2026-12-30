@@ -50,7 +50,7 @@ export async function compressFiles({
   };
 
   const queue = [...files];
-  const workerUrl = new URL('./compression-worker.js', import.meta.url);
+  const workerUrl = new URL('./compression-worker.ts', import.meta.url);
   await Promise.all(
     Array.from(
       { length: workerCount },

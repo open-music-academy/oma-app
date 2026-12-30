@@ -1,4 +1,4 @@
-import { delay } from './helpers.js';
+import { delay } from './helpers.ts';
 import { spawn } from 'node:child_process';
 
 export const DEFAULT_ENV = { ...process.env };

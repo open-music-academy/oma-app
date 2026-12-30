@@ -1,6 +1,6 @@
 import { parseArgs } from 'node:util';
 
-// The arguments of all tasks in tasks.js; unknown ones are ignored
+// The arguments of all tasks in tasks.ts; unknown ones are ignored
 const { values } = parseArgs({
   args: process.argv.slice(2),
   strict: false,

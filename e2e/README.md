@@ -71,7 +71,7 @@ it tests this repository's own code.
 ## What a run does
 
 1. **Build** (`harness/targets.js`). Creates a production build of `oma-app` (the tasks `clean` and `build`
-   of `dev-tools/tasks.js`) on every run and runs the compiled server (`dist/server/index.js`) with plain node. For the `oma-web` target, it builds JS and CSS only, unless a build made by the
+   of `dev-tools/tasks.ts`) on every run and runs the compiled server (`dist/server/index.js`) with plain node. For the `oma-web` target, it builds JS and CSS only, unless a build made by the
    suite is already there.
 2. **Reset** (`harness/reset.js`). Empties the database `e2e-educandu-db` and the bucket
    `e2e-educandu-cdn`. The developer's own database and bucket are never touched.

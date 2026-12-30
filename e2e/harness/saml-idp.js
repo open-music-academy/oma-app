@@ -3,7 +3,7 @@ import selfsigned from 'selfsigned';
 import { promises as fs } from 'node:fs';
 import { getTarget } from './targets.js';
 import { waitForUrl } from './processes.js';
-import { DockerContainer } from '../../dev-tools/docker-container.js';
+import { DockerContainer } from '../../dev-tools/docker-container.ts';
 import { APP_URL, e2eDir, SAML_IDP_KEY, SAML_IDP_PORT, SAML_IDP_URL, stateDir } from './config.js';
 
 const IMAGE = 'cirrusid/simplesamlphp:v2.5.3.1.20261023T014150';

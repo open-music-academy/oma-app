@@ -1,7 +1,7 @@
-import { ensureEnv } from './env-helper.js';
-import { dropAllCollections } from './mongo-helper.js';
+import { ensureEnv } from './env-helper.ts';
+import { dropAllCollections } from './mongo-helper.ts';
 import { MongoClient, ServerApiVersion } from 'mongodb';
-import { createS3, deleteAllObjects } from './s3-helper.js';
+import { createS3, deleteAllObjects } from './s3-helper.ts';
 
 const getConfigFromParsingArguments = () => {
   const args = process.argv;

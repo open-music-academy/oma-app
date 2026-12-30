@@ -1,5 +1,5 @@
 // The development tasks of oma-app (formerly the gulpfile): build, development server, lint, tests, e2e,
-// Docker services. "node dev-tools/run.js <task> [--args]" runs one; the package.json scripts name them.
+// Docker services. "node dev-tools/run.ts <task> [--args]" runs one; the package.json scripts name them.
 import path from 'node:path';
 import { glob } from 'glob';
 import selfsigned from 'selfsigned';
@@ -7,26 +7,26 @@ import Graceful from 'node-graceful';
 import { promises as fs, watch } from 'node:fs';
 import { spawn } from 'node:child_process';
 import realFavicon from 'gulp-real-favicon';
-import { cliArgs } from './cli.js';
-import { tailwind } from './tailwind.js';
-import { addShadcnComponents } from './shadcn.js';
-import { biome } from './biome.js';
-import { vitest } from './vitest.js';
-import { esbuild } from './esbuild.js';
-import { getEnvAsString } from './env.js';
-import { typescript } from './typescript.js';
-import { compressFiles } from './compression.js';
-import { mergeYamlFilesToJson, writeTranslationFiles } from './helpers.js';
-import { MongoContainer } from './mongo-container.js';
-import { MinioContainer } from './minio-container.js';
-import { MaildevContainer } from './maildev-container.js';
-import { runInteractiveMigrations } from './migrations.js';
-import { TunnelProxyContainer } from './tunnel-proxy-container.js';
-import { verovioNodeModuleImportPlugin } from './esbuild-plugin-verovio.js';
-import { pageFilesPlugin } from './esbuild-plugin-page-files.js';
-import { packageRedirectPlugin } from './esbuild-plugin-package-redirect.js';
-import { LoadBalancedNodeProcessGroup } from './load-balanced-node-process-group.js';
-import { NodeProcess, SERVER_SOURCE_NODE_ARGS } from './node-process.js';
+import { cliArgs } from './cli.ts';
+import { tailwind } from './tailwind.ts';
+import { addShadcnComponents } from './shadcn.ts';
+import { biome } from './biome.ts';
+import { vitest } from './vitest.ts';
+import { esbuild } from './esbuild.ts';
+import { getEnvAsString } from './env.ts';
+import { typescript } from './typescript.ts';
+import { compressFiles } from './compression.ts';
+import { mergeYamlFilesToJson, writeTranslationFiles } from './helpers.ts';
+import { MongoContainer } from './mongo-container.ts';
+import { MinioContainer } from './minio-container.ts';
+import { MaildevContainer } from './maildev-container.ts';
+import { runInteractiveMigrations } from './migrations.ts';
+import { TunnelProxyContainer } from './tunnel-proxy-container.ts';
+import { verovioNodeModuleImportPlugin } from './esbuild-plugin-verovio.ts';
+import { pageFilesPlugin } from './esbuild-plugin-page-files.ts';
+import { packageRedirectPlugin } from './esbuild-plugin-package-redirect.ts';
+import { LoadBalancedNodeProcessGroup } from './load-balanced-node-process-group.ts';
+import { NodeProcess, SERVER_SOURCE_NODE_ARGS } from './node-process.ts';
 
 let currentApp = null;
 let isInWatchMode = false;
@@ -189,7 +189,7 @@ export async function buildTranslations() {
   });
 }
 
-// Adds shadcn/ui components: "pnpm ui:add button tooltip" (see shadcn.js)
+// Adds shadcn/ui components: "pnpm ui:add button tooltip" (see shadcn.ts)
 export function uiAdd() {
   const args = process.argv.slice(3);
   return addShadcnComponents(

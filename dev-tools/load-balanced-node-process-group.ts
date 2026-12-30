@@ -1,8 +1,8 @@
 import readline from 'node:readline';
 import { styleText } from 'node:util';
-import { DEFAULT_ENV } from './process.js';
-import { NodeProcess } from './node-process.js';
-import { LoadBalancer } from './load-balancer.js';
+import { DEFAULT_ENV } from './process.ts';
+import { NodeProcess } from './node-process.ts';
+import { LoadBalancer } from './load-balancer.ts';
 
 const DEFAULT_INSTANCE_COUNT = 3;
 const DEFAULT_GET_INSTANCE_ENV = () => DEFAULT_ENV;

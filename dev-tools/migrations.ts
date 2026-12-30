@@ -2,7 +2,7 @@ import url from 'node:url';
 import path from 'node:path';
 import { EOL } from 'node:os';
 import inquirer from 'inquirer';
-import { normalizedGlob } from './helpers.js';
+import { normalizedGlob } from './helpers.ts';
 import { MongoDBStorage, Umzug } from 'umzug';
 import { MongoClient, ServerApiVersion } from 'mongodb';
 

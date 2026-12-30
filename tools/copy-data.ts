@@ -1,10 +1,10 @@
 import path from 'node:path';
 import { queue } from 'async';
 import { promises as fs } from 'node:fs';
-import { ensureEnv } from './env-helper.js';
-import { anonymizeUsers } from './user-helper.js';
-import { upsertItemById } from './mongo-helper.js';
-import { dumpDb, restoreDb } from './mongo-dump.js';
+import { ensureEnv } from './env-helper.ts';
+import { anonymizeUsers } from './user-helper.ts';
+import { upsertItemById } from './mongo-helper.ts';
+import { dumpDb, restoreDb } from './mongo-dump.ts';
 import { MongoClient, ServerApiVersion } from 'mongodb';
 import {
   copyObjectBetweenDifferentS3Accounts,
@@ -12,7 +12,7 @@ import {
   createS3,
   deleteObject,
   listAllObjects
-} from './s3-helper.js';
+} from './s3-helper.ts';
 
 const OBJECT_COPY_CONCURRENCY = 10;
 const LARGE_OBJECT_THRESHOLD_IN_BYTES = 2 * 1000 * 1000;

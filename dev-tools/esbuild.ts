@@ -1,7 +1,7 @@
 import path from 'node:path';
 import esbuildModule from 'esbuild';
 import { promises as fs } from 'node:fs';
-import { normalizedGlob } from './helpers.js';
+import { normalizedGlob } from './helpers.ts';
 
 function printSeparator(width) {
   console.log('-'.repeat(width));

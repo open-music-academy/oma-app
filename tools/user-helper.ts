@@ -1,6 +1,6 @@
 import Chance from 'chance';
 import bcrypt from 'bcrypt';
-import uniqueId from './unique-id.js';
+import uniqueId from './unique-id.ts';
 
 const PASSWORD_SALT_ROUNDS = 1024;
 const chance = new Chance();

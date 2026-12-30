@@ -1,6 +1,6 @@
 import path from 'node:path';
-import { dumpDb } from './mongo-dump.js';
-import { ensureEnv } from './env-helper.js';
+import { dumpDb } from './mongo-dump.ts';
+import { ensureEnv } from './env-helper.ts';
 
 const dumpDir = path.resolve('./dump');
 

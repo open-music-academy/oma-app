@@ -14,7 +14,7 @@ export type PageComponent = ComponentType<any> & {
 };
 
 // Every page is a chunk of its own, which the browser loads only for that page. The files are named like the pages:
-// the build finds the files to preload by that name (dev-tools/esbuild-plugin-page-files.js).
+// the build finds the files to preload by that name (dev-tools/esbuild-plugin-page-files.ts).
 const pageImporters: Record<PageName, () => Promise<{ default: PageComponent }>> = {
   [PAGE_NAME.room]: () => import('../components/pages/room.tsx'),
   [PAGE_NAME.error]: () => import('../components/pages/error.tsx'),

@@ -1,6 +1,6 @@
 import http from 'node:http';
 import httpProxy from 'http-proxy';
-import { noop } from './helpers.js';
+import { noop } from './helpers.ts';
 
 export class LoadBalancer {
   constructor({ port, targets, onProxy = noop }) {

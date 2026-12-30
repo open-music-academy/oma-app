@@ -1,6 +1,6 @@
 import { MongoClient } from 'mongodb';
-import { delay, noop } from './helpers.js';
-import { DEFAULT_STARTUP_GRACE_PERIOD, DockerContainer } from './docker-container.js';
+import { delay, noop } from './helpers.ts';
+import { DEFAULT_STARTUP_GRACE_PERIOD, DockerContainer } from './docker-container.ts';
 
 const DEFAULT_MONGO_CONTAINER_NAME = 'mongo';
 const DEFAULT_MONGO_IMAGE = 'educandu/mongo:8.0.0';
