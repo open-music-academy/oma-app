@@ -13,6 +13,6 @@ The page cannot look into the iframe. A script added to the document (`RESIZE_SC
 ## Uploads
 
 - Files are read in the browser and stored as text in the content, not in the CDN. From an HTML file, the content of `<style>` and inline `<script>` elements moves to `css` and `js`, and only the content of `<body>` is kept.
-- References to local CSS and JavaScript files are removed: the author uploads those files separately. Local images are not replaced; images need a full or a `cdn://` URL.
+- References to local CSS and JavaScript files are removed: the author uploads those files separately. Local images are not replaced: images need a full URL, because the display does not resolve `cdn://` URLs.
 - `cssOriginal` holds the CSS from before the automatic scrollbar correction, so that it can be undone. `null` means that there is nothing to undo.
 - The editor warns above 1 MB: the texts are part of the document and of every revision of it.
