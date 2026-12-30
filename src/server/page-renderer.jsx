@@ -12,9 +12,9 @@ import requestUtils from '../utils/request-utils.js';
 import PageResolver from '../domain/page-resolver.js';
 import ServerConfig from '../bootstrap/server-config.js';
 import { getFilesToPreload } from './page-files.js';
+import { SUPPORTED_UI_LANGUAGES } from '../resources/ui-language.js';
 import ClientConfig from '../bootstrap/client-config.js';
 import LicenseManager from '../resources/license-manager.js';
-import ResourceManager from '../resources/resource-manager.js';
 import HtmlDocument from '../components/html-document.jsx';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
 
@@ -27,42 +27,52 @@ const entryPoints = {
   styles: hashedFiles('tailwind-[hash].css').map(fileName => `/${fileName}`)
 };
 
+// The translations of each language, which the browser loads and caches as a file of its own
+const translationFiles = Object.fromEntries(
+  SUPPORTED_UI_LANGUAGES.map(language => [
+    language,
+    hashedFiles(`translations-${language}-[hash].json`).map(fileName => `/${fileName}`)[0]
+  ])
+);
+
 // Favicon and web manifest links, generated with "pnpm favicon:generate"
 const faviconHeadHtml = JSON.parse(readFileSync(appPaths.faviconDataFile, 'utf8')).favicon.html_code;
 
 class PageRenderer {
-  static dependencies = [
-    Container,
-    ServerConfig,
-    ClientConfig,
-    ClientDataMappingService,
-    ResourceManager,
-    LicenseManager,
-    PageResolver
-  ];
+  static dependencies = [Container, ServerConfig, ClientConfig, ClientDataMappingService, LicenseManager, PageResolver];
 
-  constructor(
-    container,
-    serverConfig,
-    clientConfig,
-    clientDataMappingService,
-    resourceManager,
-    licenseManager,
-    pageResolver
-  ) {
+  constructor(container, serverConfig, clientConfig, clientDataMappingService, licenseManager, pageResolver) {
     this.container = container;
     this.serverConfig = serverConfig;
     this.clientConfig = clientConfig;
     this.clientDataMappingService = clientDataMappingService;
-    this.resourceManager = resourceManager;
     this.licenseManager = licenseManager;
     this.pageResolver = pageResolver;
   }
 
-  renderHtml({ uiLanguage, title, styles, scripts, modulePreloads, ContentRoot, contentProps, additionalHeadHtml }) {
+  renderHtml({
+    uiLanguage,
+    title,
+    styles,
+    scripts,
+    modulePreloads,
+    fetchPreloads,
+    ContentRoot,
+    contentProps,
+    additionalHeadHtml
+  }) {
     const content = ReactDOMServer.renderToString(<ContentRoot {...contentProps} />);
 
-    const pageProps = { uiLanguage, title, content, styles, scripts, modulePreloads, additionalHeadHtml };
+    const pageProps = {
+      uiLanguage,
+      title,
+      content,
+      styles,
+      scripts,
+      modulePreloads,
+      fetchPreloads,
+      additionalHeadHtml
+    };
     const page = ReactDOMServer.renderToStaticMarkup(<HtmlDocument {...pageProps} />);
 
     return `<!DOCTYPE html>${EOL}${page}${EOL}`;
@@ -91,7 +101,6 @@ class PageRenderer {
     const request = requestUtils.expressReqToRequest(req);
     const user = this.clientDataMappingService.mapWebsiteUser(req.user);
     const notificationsCount = req.notificationsCount;
-    const resources = this.resourceManager.getResources();
     const licenses = this.licenseManager.getLicenses();
 
     const PageComponent = this.pageResolver.getCachedPageComponent(pageName);
@@ -115,7 +124,7 @@ class PageRenderer {
       `window.__pageName__=${htmlescape(pageName)};`,
       `window.__uiLanguage__=${htmlescape(uiLanguage)};`,
       `window.__settings__=${htmlescape(settings)};`,
-      `window.__resources__=${htmlescape(resources)};`,
+      `window.__translationFiles__=${htmlescape(translationFiles)};`,
       `window.__initalState__=${htmlescape(initialState)};`,
       `window.__clientconfig__=${htmlescape(clientConfig)};`,
       `window.__licenses__=${htmlescape(licenses)};`
@@ -133,6 +142,7 @@ class PageRenderer {
       styles,
       scripts,
       modulePreloads,
+      fetchPreloads: [translationFiles[uiLanguage]],
       ContentRoot: Root,
       contentProps: props,
       additionalHeadHtml: faviconHeadHtml

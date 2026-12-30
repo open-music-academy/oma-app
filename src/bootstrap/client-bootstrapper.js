@@ -24,7 +24,7 @@ export async function hydrateApp() {
   container.registerInstance(ClientConfig, clientConfig);
 
   const resourceManager = new ResourceManager();
-  resourceManager.setResources(window.__resources__);
+  resourceManager.setTranslationFiles(window.__translationFiles__);
   container.registerInstance(ResourceManager, resourceManager);
 
   const licenseManager = new LicenseManager();
@@ -39,7 +39,10 @@ export async function hydrateApp() {
   container.registerInstance(PluginRegistry, pluginRegistry);
 
   logger.info('Preloading modules');
-  await pageResolver.ensurePageIsCached(pageName);
+  await Promise.all([
+    pageResolver.ensurePageIsCached(pageName),
+    resourceManager.ensureLanguageIsLoaded(window.__uiLanguage__)
+  ]);
 
   const PageComponent = pageResolver.getCachedPageComponent(pageName);
 

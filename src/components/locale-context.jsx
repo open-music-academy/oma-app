@@ -5,7 +5,9 @@ import relativeTime from 'dayjs/plugin/relativeTime.js';
 import localizedFormat from 'dayjs/plugin/localizedFormat.js';
 import memoizee from 'memoizee';
 import PropTypes from 'prop-types';
-import { I18nextProvider } from 'react-i18next';
+import Logger from '../common/logger.js';
+import { handleError } from '../ui/error-helper.js';
+import { I18nextProvider, useTranslation } from 'react-i18next';
 import { useService } from './container-context.js';
 import { NO_BREAK_SPACE } from '../utils/string-utils.js';
 import { setLongLastingCookie } from '../common/cookie.js';
@@ -13,6 +15,8 @@ import ResourceManager from '../resources/resource-manager.js';
 import { UI_LANGUAGE_COOKIE_NAME } from '../domain/constants.js';
 import React, { useMemo, useEffect, useContext } from 'react';
 import { SUPPORTED_UI_LANGUAGES, getLocale } from '../resources/ui-language.js';
+
+const logger = new Logger(import.meta.url);
 
 dayjs.extend(duration);
 dayjs.extend(relativeTime);
@@ -70,6 +74,22 @@ LocaleProvider.propTypes = {
   children: PropTypes.node,
   value: PropTypes.string.isRequired
 };
+
+// Returns a function that switches the interface to another language, once its translations are loaded
+export function useChangeUiLanguage() {
+  const { i18n, t } = useTranslation();
+  const resourceManager = useService(ResourceManager);
+
+  return async uiLanguage => {
+    try {
+      await resourceManager.changeLanguage(i18n, uiLanguage);
+      return true;
+    } catch (error) {
+      handleError({ error, logger, t });
+      return false;
+    }
+  };
+}
 
 export function useLocale() {
   return createUiLanguageAndLocale(useContext(localeContext));

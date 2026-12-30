@@ -16,7 +16,7 @@ import { esbuild } from './esbuild.js';
 import { getEnvAsString } from './env.js';
 import { typescript } from './typescript.js';
 import { compressFiles } from './compression.js';
-import { mergeYamlFilesToJson } from './helpers.js';
+import { mergeYamlFilesToJson, writeTranslationFiles } from './helpers.js';
 import { MongoContainer } from './mongo-container.js';
 import { MinioContainer } from './minio-container.js';
 import { MaildevContainer } from './maildev-container.js';
@@ -160,9 +160,20 @@ export async function testWatch() {
 }
 
 // The translations of all src/**/*.yml files, merged into one file that the server reads at startup
+// All translations in one file for the server, and a file with a hashed name for each language for the browser
 export async function buildTranslations() {
   await fs.mkdir('dist', { recursive: true });
-  await mergeYamlFilesToJson({ inputFilesPattern: './src/**/*.yml', outputFile: './dist/resources.json' });
+  const translations = await mergeYamlFilesToJson({
+    inputFilesPattern: './src/**/*.yml',
+    outputFile: './dist/resources.json'
+  });
+  await deleteFiles('dist/client/translations-*.{json,json.br,json.gz}');
+  await writeTranslationFiles({
+    translations,
+    outputDir: './dist/client',
+    // E-mails are written on the server only
+    ignoredNamespaces: ['mailService']
+  });
 }
 
 // Adds shadcn/ui components: "pnpm ui:add button tooltip" (see shadcn.js)

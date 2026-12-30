@@ -8,14 +8,46 @@ const DEFAULT_NAMESPACE = 'default';
 class ResourceManager {
   constructor() {
     this._resources = [];
+    this._translationFiles = {};
+  }
+
+  // Browser only: the URLs of the translation files by language, for loading a language on demand
+  setTranslationFiles(translationFiles) {
+    this._translationFiles = translationFiles;
+  }
+
+  async ensureLanguageIsLoaded(language) {
+    if (this._resources.some(bundle => bundle.language === language)) {
+      return;
+    }
+
+    const response = await fetch(this._translationFiles[language]);
+    if (!response.ok) {
+      throw new Error(`Could not load the translations for language '${language}' (status ${response.status})`);
+    }
+
+    const resourcesByNamespace = await response.json();
+    this._resources = [
+      ...this._resources.filter(bundle => bundle.language !== language),
+      ...Object.entries(resourcesByNamespace).map(([namespace, resources]) => ({ namespace, language, resources }))
+    ];
+  }
+
+  // Switches to a language that may not be loaded yet
+  async changeLanguage(i18n, language) {
+    await this.ensureLanguageIsLoaded(language);
+    this._addResourceBundles(i18n, language);
+    await i18n.changeLanguage(language);
+  }
+
+  _addResourceBundles(i18n, language) {
+    this._resources
+      .filter(bundle => bundle.language === language && !i18n.hasResourceBundle(language, bundle.namespace))
+      .forEach(bundle => i18n.addResourceBundle(language, bundle.namespace, bundle.resources));
   }
 
   getResources() {
     return this._resources;
-  }
-
-  setResources(resources) {
-    this._resources = resources;
   }
 
   setResourcesFromTranslations(translationObjects) {
@@ -55,9 +87,7 @@ class ResourceManager {
       },
       initAsync: false
     });
-    this._resources.forEach(bundle => {
-      instance.addResourceBundle(bundle.language, bundle.namespace, bundle.resources);
-    });
+    SUPPORTED_UI_LANGUAGES.forEach(language => this._addResourceBundles(instance, language));
     return instance;
   }
 }
