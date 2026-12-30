@@ -11,7 +11,7 @@ The tasks are plain async functions in `dev-tools/tasks.ts`; `dev-tools/run.ts` 
 | Client | `src/main.ts`, bundled by esbuild; each page is a chunk of its own | `dist/client/`; the files each page needs are listed in `dist/page-files.json`, esbuild's report is in `dist/.meta.json` |
 | Styles | `src/tailwind.css` | `dist/client/tailwind-[hash].css` |
 | Translations | `src/**/*.yml` | `dist/resources.json` for the server, `dist/client/translations-[language]-[hash].json` for the browser |
-| Server | `src/`, compiled file by file; `.jsx`, `.ts` and `.tsx` become `.js` | `dist/server/`, run with plain Node |
+| Server | `src/`, compiled file by file; `.ts` and `.tsx` become `.js` | `dist/server/`, run with plain Node |
 
 In development, tsx runs `src/index.ts` directly. `dist/client/` and `src/static/` are served at `/`; `dist/server/` is not served.
 
@@ -19,11 +19,11 @@ Files that the server reads at runtime are resolved in `src/utils/app-paths.ts`,
 
 ## TypeScript
 
-The application is TypeScript (`tsconfig.json`), migrations included. JavaScript stays only in `src/vendor/`: `xml2abc.cjs` (third-party) and `fake-jquery.cjs`, which it loads with `require`. Still to be converted: most specs of the unit tests and their helpers.
+Everything is TypeScript (`tsconfig.json`): application, migrations, scripts and tests. The only JavaScript is in `src/vendor/`: `xml2abc.cjs` (third-party, typed by `xml2abc.d.cts`) and `fake-jquery.cjs`, which it loads with `require`.
 
-- **New files are TypeScript:** `.ts`, or `.tsx` with JSX. Existing `.js` and `.jsx` files are converted when they are worked on, with `git mv`.
+- **New files are TypeScript:** `.ts`, or `.tsx` with JSX. Lint, type check and build ignore `.js` files.
 - **Types of data come from the Zod schemas** (`z.infer`); what the server sends to the client is in `src/ui/client-types.ts`. Write a type by hand only for what has no schema.
-- **What is checked:** `.ts` and `.tsx` with `strict`. JavaScript files only supply inferred types (`// @ts-check` opts one in). Where those don't fit a TypeScript importer, convert the imported file first.
+- **What is checked:** everything with `strict`, tests included.
 - **Imports name the real file with its extension:** `./di.ts`, `./alert.tsx`.
 - **Not used:** `any`, enums, namespaces, parameter properties. Plain Node can therefore run the `.ts` files in `dev-tools/`, `tools/` and `migrations/`.
 - **React:** types instead of `propTypes`, default parameters instead of `defaultProps`. Optional callbacks default to `noop` (`src/utils/noop.ts`), other non-primitive defaults to a module constant, so that their identity stays the same between renders.

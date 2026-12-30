@@ -1,0 +1,104 @@
+import { partial } from '../../test-types.ts';
+import { beforeEach, describe, expect, it } from 'vitest';
+import MarkdownWithImageInfo from './markdown-with-image-info.tsx';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
+
+describe('markdown-with-image-info', () => {
+  let sut: MarkdownWithImageInfo;
+  beforeEach(() => {
+    sut = new MarkdownWithImageInfo(new GithubFlavoredMarkdown());
+  });
+
+  describe('redactContent', () => {
+    it('redacts inaccessible resources', () => {
+      const roomId = '12345';
+      const targetRoomId = '67890';
+
+      const result = sut.redactContent(
+        partial({
+          text: `[Click here](cdn://room-media/${roomId}/file-1.pdf)`,
+          image: {
+            sourceUrl: `cdn://room-media/${roomId}/image-1.jpeg`,
+            copyrightNotice: `[Click here](cdn://room-media/${roomId}/file-2.pdf)`
+          }
+        }),
+        targetRoomId
+      );
+      expect(result).toStrictEqual({
+        text: '[Click here]()',
+        image: {
+          sourceUrl: '',
+          copyrightNotice: '[Click here]()'
+        }
+      });
+    });
+
+    it('leaves accessible resources intact', () => {
+      const roomId = '12345';
+
+      const result = sut.redactContent(
+        partial({
+          text: `[Click here](cdn://room-media/${roomId}/file-1.pdf [and here](cdn://media-library/file-2.pdf)`,
+          image: {
+            sourceUrl: `cdn://room-media/${roomId}/image-1.jpeg`,
+            copyrightNotice: `[Click here](cdn://room-media/${roomId}/file-3.pdf)`
+          }
+        }),
+        roomId
+      );
+      expect(result).toStrictEqual({
+        text: `[Click here](cdn://room-media/${roomId}/file-1.pdf [and here](cdn://media-library/file-2.pdf)`,
+        image: {
+          sourceUrl: `cdn://room-media/${roomId}/image-1.jpeg`,
+          copyrightNotice: `[Click here](cdn://room-media/${roomId}/file-3.pdf)`
+        }
+      });
+    });
+  });
+
+  describe('getCdnResources', () => {
+    it('returns internal resources from text and copyrightNotice props', () => {
+      const result = sut.getCdnResources(
+        partial({
+          text: '[Click here](cdn://room-media/12345/file-1.pdf) [and here](cdn://media-library/file-2.pdf)',
+          image: {
+            sourceUrl: 'cdn://media-library/image-1.jpeg',
+            copyrightNotice: '[Click here](cdn://room-media/12345/file-3.pdf)'
+          }
+        })
+      );
+      expect(result).toStrictEqual([
+        'cdn://room-media/12345/file-1.pdf',
+        'cdn://media-library/file-2.pdf',
+        'cdn://room-media/12345/file-3.pdf',
+        'cdn://media-library/image-1.jpeg'
+      ]);
+    });
+
+    it('returns empty list for external resources', () => {
+      const result = sut.getCdnResources(
+        partial({
+          text: '[Click here](https://someplace.com/file-1.pdf)',
+          image: {
+            sourceUrl: 'https://someplace.com/image-1.jpeg',
+            copyrightNotice: '[Click here](https://someplace.com/file-2.pdf)'
+          }
+        })
+      );
+      expect(result).toHaveLength(0);
+    });
+
+    it('returns empty list for resource without url', () => {
+      const result = sut.getCdnResources(
+        partial({
+          text: '[Click here]()',
+          image: {
+            sourceUrl: null!,
+            copyrightNotice: '[Click here]()'
+          }
+        })
+      );
+      expect(result).toHaveLength(0);
+    });
+  });
+});

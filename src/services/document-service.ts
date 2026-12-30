@@ -364,7 +364,7 @@ class DocumentService {
   }: {
     documentId: string;
     data: DocumentRevisionData;
-    revisionCreatedBecause: string;
+    revisionCreatedBecause?: string;
     user: DbUser;
     silentUpdate?: boolean;
   }) {

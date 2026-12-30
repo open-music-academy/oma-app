@@ -13,10 +13,11 @@ While working: `pnpm check` with the folder you work in. Before a commit: `pnpm 
 
 ## Unit tests
 
-Vitest, in `*.spec.ts` next to the file they test (older ones are `*.spec.js`). Mocks come from Sinon, HTTP mocks from `node-mocks-http`.
+Vitest, in `*.spec.ts` next to the file they test. Mocks come from Sinon, HTTP mocks from `node-mocks-http`.
 
-- **One test:** `pnpm exec vitest run src/services/room-service.spec.js -t "part of the title"`; `pnpm exec vitest watch <path>` repeats it on changes. `pnpm test:watch` watches everything.
-- **Database:** specs that need it use `setupTestEnvironment` from `src/test-helper.js`. The container `mongo-test` (port 27018, data in memory) is started by `pnpm check` and `pnpm test`, otherwise with `pnpm mongo:test:up`.
+- **One test:** `pnpm exec vitest run src/services/room-service.spec.ts -t "part of the title"`; `pnpm exec vitest watch <path>` repeats it on changes. `pnpm test:watch` watches everything.
+- **Database:** specs that need it use `setupTestEnvironment` from `src/test-helper.ts`. The container `mongo-test` (port 27018, data in memory) is started by `pnpm check` and `pnpm test`, otherwise with `pnpm mongo:test:up`.
+- **Types of test data** (`src/test-types.ts`): `partial({ … })` for an object that has only some of its properties, `Stubbed<RoomService>` for a service with Sinon stubs, `TestRequest` for a request that fits every handler. An argument that is wrong on purpose is cast with `as never`.
 - **Shared modules:** a worker keeps loaded modules from one spec file to the next (`isolate: false`). A spec undoes what it changes in shared modules or globals: `sandbox.restore()` in `afterEach`.
 - **No longer timeouts for slow tests:** make them fast. Import a heavy component tree at the top of the spec, not inside a test.
 - `vitest.global-setup.ts` builds `dist/resources.json` before the specs run, because the server container reads the translations from it.

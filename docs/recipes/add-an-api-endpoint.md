@@ -9,6 +9,6 @@ Example: document categories, `src/server/document-category-controller.ts` with 
 5. **Access:** the permission only says what the role may do. If the data belongs to a room, a document or a user, the handler or service also checks that this user may see or change it ([security.md](../security.md#checklist-for-changes)).
 6. **Response:** records go through `ClientDataMappingService`. Errors are thrown as `http-errors`.
 7. **API client** in `src/api-clients/`: a method that returns `response.data`. Components use it with `useSessionAwareApiClient(SomeApiClient)`, which handles an expired session.
-8. **Unit tests** for the service and for handlers with logic of their own. Examples: `src/services/document-category-service.spec.js` (with a database) and `src/server/batch-controller.spec.js` (with stubs).
+8. **Unit tests** for the service and for handlers with logic of their own. Examples: `src/services/document-category-service.spec.ts` (with a database) and `src/server/batch-controller.spec.ts` (with stubs).
 
 A `GET` route never changes data.
