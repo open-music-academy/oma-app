@@ -9,7 +9,7 @@ Displays pages as an interactive book with a page-flip animation.
 - **Book cover:** configurable front and back cover with title, subtitle and edition
 - Drag-and-drop page reordering and a live preview in the editor
 
-Developer notes (German, partly out of date): [CLAUDE.md](CLAUDE.md).
+Notes for developers: [CLAUDE.md](CLAUDE.md).
 
 ## Names
 

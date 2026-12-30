@@ -5,7 +5,7 @@ Charts (chart.js) in two modes:
 - **Chart:** a chart from data entered or uploaded in the editor
 - **Voting:** a poll that readers answer (single or multiple choice), with the aggregated result shown as a chart
 
-Developer notes (German, partly out of date): [CLAUDE.md](CLAUDE.md).
+Notes for developers: [CLAUDE.md](CLAUDE.md).
 
 ## Names
 
