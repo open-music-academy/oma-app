@@ -1,13 +1,13 @@
 import urlUtils from '../utils/url-utils.js';
 import uniqueId from '../utils/unique-id.js';
 import { assert, createSandbox } from 'sinon';
-import UserStore from '../stores/user-store.js';
-import RoomStore from '../stores/room-store.js';
+import UserStore from '../stores/user-store.ts';
+import RoomStore from '../stores/room-store.ts';
 import permissions from '../domain/permissions.ts';
-import DocumentStore from '../stores/document-store.js';
+import DocumentStore from '../stores/document-store.ts';
 import ServerConfig from '../bootstrap/server-config.js';
 import MarkdownInfo from '../plugins/markdown/markdown-info.tsx';
-import DocumentInputStore from '../stores/document-input-store.js';
+import DocumentInputStore from '../stores/document-input-store.ts';
 import ClientDataMappingService from './client-data-mapping-service.js';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {

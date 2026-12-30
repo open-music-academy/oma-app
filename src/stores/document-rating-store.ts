@@ -1,4 +1,4 @@
-import Database from './database.js';
+import Database from './database.ts';
 import uniqueId from '../utils/unique-id.js';
 
 const RATING_VALUES = [1, 2, 3, 4, 5];

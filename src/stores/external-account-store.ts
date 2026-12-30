@@ -1,4 +1,4 @@
-import Database from './database.js';
+import Database from './database.ts';
 import uniqueId from '../utils/unique-id.js';
 import { validate } from '../domain/validation.ts';
 import { externalAccountDbSchema } from '../domain/schemas/external-account-schemas.ts';

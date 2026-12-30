@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import Database from './database.js';
+import Database from './database.ts';
 import uniqueId from '../utils/unique-id.js';
 
 const LOCK_TYPE = {

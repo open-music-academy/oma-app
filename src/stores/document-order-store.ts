@@ -1,5 +1,5 @@
-import Database from '../stores/database.js';
-import OrderStoreBase from '../stores/order-store-base.js';
+import Database from '../stores/database.ts';
+import OrderStoreBase from '../stores/order-store-base.ts';
 
 const DOCUMENT_ORDER_KEY = 'document-order';
 

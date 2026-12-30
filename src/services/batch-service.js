@@ -1,14 +1,14 @@
 import httpErrors from 'http-errors';
 import uniqueId from '../utils/unique-id.js';
-import TaskStore from '../stores/task-store.js';
-import LockStore from '../stores/lock-store.js';
-import RoomStore from '../stores/room-store.js';
-import UserStore from '../stores/user-store.js';
-import BatchStore from '../stores/batch-store.js';
-import SettingStore from '../stores/setting-store.js';
-import DocumentStore from '../stores/document-store.js';
-import TransactionRunner from '../stores/transaction-runner.js';
-import DocumentCategoryStore from '../stores/document-category-store.js';
+import TaskStore from '../stores/task-store.ts';
+import LockStore from '../stores/lock-store.ts';
+import RoomStore from '../stores/room-store.ts';
+import UserStore from '../stores/user-store.ts';
+import BatchStore from '../stores/batch-store.ts';
+import SettingStore from '../stores/setting-store.ts';
+import DocumentStore from '../stores/document-store.ts';
+import TransactionRunner from '../stores/transaction-runner.ts';
+import DocumentCategoryStore from '../stores/document-category-store.ts';
 import { BATCH_TYPE, CDN_RESOURCES_CONSOLIDATION_TYPE, TASK_TYPE } from '../domain/constants.ts';
 
 const { BadRequest, NotFound } = httpErrors;

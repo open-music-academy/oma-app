@@ -1,6 +1,6 @@
-import Database from './database.js';
+import Database from './database.ts';
 import { createSandbox } from 'sinon';
-import DocumentRatingStore from './document-rating-store.js';
+import DocumentRatingStore from './document-rating-store.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { destroyTestEnvironment, setupTestEnvironment, pruneTestEnvironment } from '../test-helper.js';
 

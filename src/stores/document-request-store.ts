@@ -1,4 +1,4 @@
-import Database from './database.js';
+import Database from './database.ts';
 import { validate } from '../domain/validation.ts';
 import { dateToNumericDay } from '../utils/date-utils.js';
 import { combineQueryConditions } from '../utils/query-utils.js';

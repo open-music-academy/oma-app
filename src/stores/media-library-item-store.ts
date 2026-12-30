@@ -1,4 +1,4 @@
-import Database from './database.js';
+import Database from './database.ts';
 import { validate } from '../domain/validation.ts';
 import { combineQueryConditions, createTagsPipelineQuery } from '../utils/query-utils.js';
 import {

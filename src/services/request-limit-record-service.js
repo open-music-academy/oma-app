@@ -1,4 +1,4 @@
-import RequestLimitRecordStore from '../stores/request-limit-record-store.js';
+import RequestLimitRecordStore from '../stores/request-limit-record-store.ts';
 
 export default class RequestLimitRecordService {
   static dependencies = [RequestLimitRecordStore];

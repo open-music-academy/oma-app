@@ -1,6 +1,6 @@
 import httpErrors from 'http-errors';
-import DocumentStore from '../stores/document-store.js';
-import DocumentRatingStore from '../stores/document-rating-store.js';
+import DocumentStore from '../stores/document-store.ts';
+import DocumentRatingStore from '../stores/document-rating-store.ts';
 
 const { BadRequest, NotFound } = httpErrors;
 

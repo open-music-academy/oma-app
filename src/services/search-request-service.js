@@ -1,7 +1,7 @@
 import { ObjectId } from 'mongodb';
 import dayjs from 'dayjs';
 import ServerConfig from '../bootstrap/server-config.js';
-import SearchRequestStore from '../stores/search-request-store.js';
+import SearchRequestStore from '../stores/search-request-store.ts';
 
 class SearchRequestService {
   static dependencies = [SearchRequestStore, ServerConfig];

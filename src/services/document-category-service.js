@@ -1,10 +1,10 @@
 import Logger from '../common/logger.js';
 import uniqueId from '../utils/unique-id.js';
-import LockStore from '../stores/lock-store.js';
+import LockStore from '../stores/lock-store.ts';
 import { isInternalSourceType } from '../utils/source-utils.ts';
-import TransactionRunner from '../stores/transaction-runner.js';
+import TransactionRunner from '../stores/transaction-runner.ts';
 import { SAVE_DOCUMENT_CATEGORY_RESULT } from '../domain/constants.ts';
-import DocumentCategoryStore from '../stores/document-category-store.js';
+import DocumentCategoryStore from '../stores/document-category-store.ts';
 import GithubFlavoredMarkdown from '../common/github-flavored-markdown.js';
 import { consolidateCdnResourcesForSaving } from '../utils/cdn-resource-utils.js';
 

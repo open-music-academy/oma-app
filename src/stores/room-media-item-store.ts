@@ -1,4 +1,4 @@
-import Database from './database.js';
+import Database from './database.ts';
 import { validate } from '../domain/validation.ts';
 import { roomMediaItemDbSchema } from '../domain/schemas/room-media-item-schemas.ts';
 

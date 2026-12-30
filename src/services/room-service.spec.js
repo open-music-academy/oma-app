@@ -1,22 +1,22 @@
-import Cdn from '../stores/cdn.js';
+import Cdn from '../stores/cdn.ts';
 import httpErrors from 'http-errors';
 import RoomService from './room-service.js';
 import uniqueId from '../utils/unique-id.js';
-import Database from '../stores/database.js';
+import Database from '../stores/database.ts';
 import cloneDeep from '../utils/clone-deep.js';
-import RoomStore from '../stores/room-store.js';
-import LockStore from '../stores/lock-store.js';
-import UserStore from '../stores/user-store.js';
+import RoomStore from '../stores/room-store.ts';
+import LockStore from '../stores/lock-store.ts';
+import UserStore from '../stores/user-store.ts';
 import { assert, createSandbox, match } from 'sinon';
-import DocumentStore from '../stores/document-store.js';
-import StoragePlanStore from '../stores/storage-plan-store.js';
-import DocumentInputStore from '../stores/document-input-store.js';
-import RoomMediaItemStore from '../stores/room-media-item-store.js';
-import RoomInvitationStore from '../stores/room-invitation-store.js';
-import DocumentCommentStore from '../stores/document-comment-store.js';
-import DocumentRevisionStore from '../stores/document-revision-store.js';
+import DocumentStore from '../stores/document-store.ts';
+import StoragePlanStore from '../stores/storage-plan-store.ts';
+import DocumentInputStore from '../stores/document-input-store.ts';
+import RoomMediaItemStore from '../stores/room-media-item-store.ts';
+import RoomInvitationStore from '../stores/room-invitation-store.ts';
+import DocumentCommentStore from '../stores/document-comment-store.ts';
+import DocumentRevisionStore from '../stores/document-revision-store.ts';
 import { EVENT_TYPE, INVALID_ROOM_INVITATION_REASON } from '../domain/constants.ts';
-import DocumentInputMediaItemStore from '../stores/document-input-media-item-store.js';
+import DocumentInputMediaItemStore from '../stores/document-input-media-item-store.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {
   destroyTestEnvironment,

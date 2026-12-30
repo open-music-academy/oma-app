@@ -11,7 +11,7 @@ The application behind [openmusic.academy](https://openmusic.academy): the Open 
 | `src/utils/abc-tools/`, `src/utils/multitrack-audio-player/` | MusicXML to ABC conversion and transposition; the multitrack audio player (Web Audio API) | npm packages `@educandu/abc-tools`, `@educandu/multitrack-audio-player` |
 | `src/vendor/` | Third-party code under its own license (`xml2abc.cjs`, LGPL) | `@educandu/abc-tools` |
 | `migrations/` | MongoDB migrations (umzug) | `educandu` |
-| `dev-tools/` | The development tasks (`tasks.js`, run by the `package.json` scripts) and their build, Docker service, lint and migration helpers | `@educandu/dev-tools` |
+| `dev-tools/` | The development tasks (`tasks.ts`, run by the `package.json` scripts) and their build, Docker service, lint and migration helpers | `@educandu/dev-tools` |
 | `tools/` | Maintenance scripts `copy-data`, `dump-db`, `prune-env`, see [tools/README.md](tools/README.md) | `tools` |
 | `e2e/` | Playwright end-to-end tests and the screenshot comparison, see [e2e/README.md](e2e/README.md) | |
 | `docs/` | [Architecture](docs/architecture.md), [plugins](docs/plugins.md), [security](docs/security.md), [testing](docs/testing.md), [recipes for common tasks](docs/recipes/README.md), [server configuration](docs/configuration.md), [changelogs of the former plugin repositories](docs/history/) | |

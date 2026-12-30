@@ -1,5 +1,5 @@
-import SettingStore from '../stores/setting-store.js';
-import TransactionRunner from '../stores/transaction-runner.js';
+import SettingStore from '../stores/setting-store.ts';
+import TransactionRunner from '../stores/transaction-runner.ts';
 import GithubFlavoredMarkdown from '../common/github-flavored-markdown.js';
 import { consolidateCdnResourcesForSaving } from '../utils/cdn-resource-utils.js';
 

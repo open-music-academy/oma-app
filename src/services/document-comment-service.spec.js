@@ -1,7 +1,7 @@
 import { assert, createSandbox } from 'sinon';
-import EventStore from '../stores/event-store.js';
+import EventStore from '../stores/event-store.ts';
 import DocumentCommentService from './document-comment-service.js';
-import DocumentCommentStore from '../stores/document-comment-store.js';
+import DocumentCommentStore from '../stores/document-comment-store.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {
   destroyTestEnvironment,

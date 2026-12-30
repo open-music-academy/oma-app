@@ -1,7 +1,7 @@
 import nodemailer from 'nodemailer';
 import routes from '../utils/routes.js';
 import Logger from '../common/logger.js';
-import UserStore from '../stores/user-store.js';
+import UserStore from '../stores/user-store.ts';
 import ServerConfig from '../bootstrap/server-config.js';
 import { escapeMarkdown } from '../utils/string-utils.js';
 import ResourceManager from '../resources/resource-manager.js';

@@ -1,4 +1,4 @@
-import Database from './database.js';
+import Database from './database.ts';
 import { validate } from '../domain/validation.ts';
 import escapeStringRegexp from 'escape-string-regexp';
 import { favoriteDBSchema, userDBSchema } from '../domain/schemas/user-schemas.ts';

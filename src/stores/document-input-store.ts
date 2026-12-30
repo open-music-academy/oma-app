@@ -1,4 +1,4 @@
-import Database from './database.js';
+import Database from './database.ts';
 import { validate } from '../domain/validation.ts';
 import { documentInputDbSchema } from '../domain/schemas/document-input-schemas.ts';
 

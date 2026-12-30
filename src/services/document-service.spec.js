@@ -1,11 +1,11 @@
-import Cdn from '../stores/cdn.js';
+import Cdn from '../stores/cdn.ts';
 import httpErrors from 'http-errors';
 import uniqueId from '../utils/unique-id.js';
-import Database from '../stores/database.js';
+import Database from '../stores/database.ts';
 import { assert, createSandbox } from 'sinon';
 import cloneDeep from '../utils/clone-deep.js';
-import LockStore from '../stores/lock-store.js';
-import EventStore from '../stores/event-store.js';
+import LockStore from '../stores/lock-store.ts';
+import EventStore from '../stores/event-store.ts';
 import DocumentService from './document-service.js';
 import MarkdownInfo from '../plugins/markdown/markdown-info.tsx';
 import { MEDIA_ASPECT_RATIO, ROLE } from '../domain/constants.ts';

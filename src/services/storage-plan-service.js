@@ -1,8 +1,8 @@
 import httpErrors from 'http-errors';
 import uniqueId from '../utils/unique-id.js';
-import UserStore from '../stores/user-store.js';
-import LockStore from '../stores/lock-store.js';
-import StoragePlanStore from '../stores/storage-plan-store.js';
+import UserStore from '../stores/user-store.ts';
+import LockStore from '../stores/lock-store.ts';
+import StoragePlanStore from '../stores/storage-plan-store.ts';
 
 const { BadRequest } = httpErrors;
 

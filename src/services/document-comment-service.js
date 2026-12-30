@@ -2,11 +2,11 @@ import by from 'thenby';
 import httpErrors from 'http-errors';
 import Logger from '../common/logger.js';
 import uniqueId from '../utils/unique-id.js';
-import RoomStore from '../stores/room-store.js';
-import EventStore from '../stores/event-store.js';
-import DocumentStore from '../stores/document-store.js';
-import TransactionRunner from '../stores/transaction-runner.js';
-import DocumentCommentStore from '../stores/document-comment-store.js';
+import RoomStore from '../stores/room-store.ts';
+import EventStore from '../stores/event-store.ts';
+import DocumentStore from '../stores/document-store.ts';
+import TransactionRunner from '../stores/transaction-runner.ts';
+import DocumentCommentStore from '../stores/document-comment-store.ts';
 import { checkPermissionsOnDocumentCommentCreation } from '../utils/document-comment-utils.js';
 
 const logger = new Logger(import.meta.url);

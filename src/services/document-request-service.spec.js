@@ -1,6 +1,6 @@
 import { ObjectId } from 'mongodb';
 import { createSandbox } from 'sinon';
-import Database from '../stores/database.js';
+import Database from '../stores/database.ts';
 import { DAY_OF_WEEK } from '../domain/constants.ts';
 import DocumentRequestService from './document-request-service.js';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';

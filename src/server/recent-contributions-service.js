@@ -1,5 +1,5 @@
-import DocumentStore from '../stores/document-store.js';
-import MediaLibraryItemStore from '../stores/media-library-item-store.js';
+import DocumentStore from '../stores/document-store.ts';
+import MediaLibraryItemStore from '../stores/media-library-item-store.ts';
 
 const MAX_DAYS_SINCE_CONTRIBUTION = 90;
 

@@ -1,4 +1,4 @@
-import RoomStore from './room-store.js';
+import RoomStore from './room-store.ts';
 import uniqueId from '../utils/unique-id.js';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {

@@ -1,7 +1,7 @@
 import by from 'thenby';
-import Cdn from '../stores/cdn.js';
+import Cdn from '../stores/cdn.ts';
 import uniqueId from '../utils/unique-id.js';
-import Database from '../stores/database.js';
+import Database from '../stores/database.ts';
 import { assert, createSandbox } from 'sinon';
 import MediaLibraryService from './media-library-service.js';
 import { RESOURCE_TYPE, ROLE } from '../domain/constants.ts';

@@ -1,10 +1,10 @@
 import dayjs from 'dayjs';
 import uniqueId from '../utils/unique-id.js';
-import Database from '../stores/database.js';
+import Database from '../stores/database.ts';
 import { assert, createSandbox } from 'sinon';
 import EventService from './event-service.js';
-import LockStore from '../stores/lock-store.js';
-import EventStore from '../stores/event-store.js';
+import LockStore from '../stores/lock-store.ts';
+import EventStore from '../stores/event-store.ts';
 import notificationUtils from '../utils/notification-utils.js';
 import { EVENT_TYPE, NOTIFICATION_REASON } from '../domain/constants.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';

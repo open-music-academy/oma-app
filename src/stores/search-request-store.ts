@@ -1,4 +1,4 @@
-import Database from './database.js';
+import Database from './database.ts';
 import { validate } from '../domain/validation.ts';
 import { searchRequestDBSchema } from '../domain/schemas/search-request-schemas.ts';
 

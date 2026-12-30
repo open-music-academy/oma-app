@@ -1,4 +1,4 @@
-import Database from './database.js';
+import Database from './database.ts';
 import { validate } from '../domain/validation.ts';
 import { mediaTrashItemDbSchema } from '../domain/schemas/media-trash-item-schemas.ts';
 
