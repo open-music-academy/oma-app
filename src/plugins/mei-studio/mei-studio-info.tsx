@@ -2,7 +2,7 @@ import * as z from 'zod';
 import React from 'react';
 import MeiStudioIcon from './mei-studio-icon.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
-import { PLUGIN_GROUP } from '../../domain/constants.js';
+import { PLUGIN_GROUP } from '../../domain/constants.ts';
 import {
   MAX_ZOOM_VALUE,
   MIN_ZOOM_VALUE,

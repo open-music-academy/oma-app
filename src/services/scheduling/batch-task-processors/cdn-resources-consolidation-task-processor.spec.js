@@ -5,7 +5,7 @@ import uniqueId from '../../../utils/unique-id.js';
 import SettingService from '../../setting-service.js';
 import DocumentService from '../../document-service.js';
 import DocumentCategoryService from '../../document-category-service.js';
-import { CDN_RESOURCES_CONSOLIDATION_TYPE } from '../../../domain/constants.js';
+import { CDN_RESOURCES_CONSOLIDATION_TYPE } from '../../../domain/constants.ts';
 import { setupTestEnvironment, destroyTestEnvironment } from '../../../test-helper.js';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import CdnResourcesConsolidationTaskProcessor from './cdn-resources-consolidation-task-processor.js';

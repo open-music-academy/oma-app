@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { Input } from './input.tsx';
 import { useTranslation } from 'react-i18next';
 import { displayName } from './form-schemas.ts';
-import { minUserDisplayNameLength, maxUserDisplayNameLength } from '../domain/validation-constants.js';
+import { minUserDisplayNameLength, maxUserDisplayNameLength } from '../domain/validation-constants.ts';
 import { inputCountClassName } from './utility-classes.ts';
 
 const renderInputCount = ({ count, maxLength }) => (

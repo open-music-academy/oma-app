@@ -1,7 +1,7 @@
 import Database from './database.js';
 import uniqueId from '../utils/unique-id.js';
 import { validate } from '../domain/validation.ts';
-import { externalAccountDbSchema } from '../domain/schemas/external-account-schemas.js';
+import { externalAccountDbSchema } from '../domain/schemas/external-account-schemas.ts';
 
 class ExternalAccountStore {
   static dependencies = [Database];

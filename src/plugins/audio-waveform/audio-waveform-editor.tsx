@@ -13,7 +13,7 @@ import { ensureIsExcluded } from '../../utils/array-utils.js';
 import { useService } from '../../components/container-context.js';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import { usePercentageFormat } from '../../components/locale-context.jsx';
-import { SOURCE_TYPE } from '../../domain/constants.js';
+import { SOURCE_TYPE } from '../../domain/constants.ts';
 import { getDefaultInteractivityConfig } from './audio-waveform-utils.ts';
 import AudioWaveformGeneratorDialog from './audio-waveform-generator-dialog.tsx';
 import { Form, FormItem } from '../../components/form.tsx';

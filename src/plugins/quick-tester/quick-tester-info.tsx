@@ -4,7 +4,7 @@ import { TESTS_ORDER } from './constants.ts';
 import uniqueId from '../../utils/unique-id.js';
 import cloneDeep from '../../utils/clone-deep.js';
 import QuickTesterIcon from './quick-tester-icon.tsx';
-import { PLUGIN_GROUP } from '../../domain/constants.js';
+import { PLUGIN_GROUP } from '../../domain/constants.ts';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { validate } from '../../domain/validation.ts';

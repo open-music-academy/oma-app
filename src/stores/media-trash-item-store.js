@@ -1,6 +1,6 @@
 import Database from './database.js';
 import { validate } from '../domain/validation.ts';
-import { mediaTrashItemDbSchema } from '../domain/schemas/media-trash-item-schemas.js';
+import { mediaTrashItemDbSchema } from '../domain/schemas/media-trash-item-schemas.ts';
 
 const mediaTrashItemProjection = {
   'originalItem.searchTokens': 0

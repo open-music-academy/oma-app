@@ -1,5 +1,5 @@
 import { EFFECT_TYPE } from '../../src/plugins/image/constants.ts';
-import { MEDIA_ASPECT_RATIO } from '../../src/domain/constants.js';
+import { MEDIA_ASPECT_RATIO } from '../../src/domain/constants.ts';
 import { TEST_MODE } from '../../src/plugins/ear-training/constants.ts';
 
 export default class Educandu_2022_09_07_02_streamline_nulls_in_plugins {

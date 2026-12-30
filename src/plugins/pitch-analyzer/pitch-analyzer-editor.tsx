@@ -15,7 +15,7 @@ import { ensureIsExcluded } from '../../utils/array-utils.js';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import CopyrightNoticeEditor from '../../components/copyright-notice-editor.tsx';
-import { SOURCE_TYPE } from '../../domain/constants.js';
+import { SOURCE_TYPE } from '../../domain/constants.ts';
 import { Form, FormItem } from '../../components/form.tsx';
 import type { SectionEditorProps } from '../plugin-types.ts';
 import type { PitchAnalyzerContent } from './pitch-analyzer-info.tsx';

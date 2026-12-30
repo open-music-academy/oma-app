@@ -2,7 +2,7 @@ import { cn } from 'cn';
 import React, { useMemo } from 'react';
 import { Slider } from './slider.tsx';
 import type { SliderProps } from './slider.tsx';
-import { EXTENDED_ASPECT_RATIO } from '../domain/constants.js';
+import { EXTENDED_ASPECT_RATIO } from '../domain/constants.ts';
 import { getHeightForAspectRatio } from '../utils/aspect-ratio-utils.js';
 import { noop } from '../utils/noop.ts';
 

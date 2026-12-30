@@ -1,8 +1,8 @@
 import Database from './database.js';
 import uniqueId from '../utils/unique-id.js';
 import { validate } from '../domain/validation.ts';
-import { EVENT_TYPE } from '../domain/constants.js';
-import { eventDbSchema } from '../domain/schemas/event-schemas.js';
+import { EVENT_TYPE } from '../domain/constants.ts';
+import { eventDbSchema } from '../domain/schemas/event-schemas.ts';
 
 class EventStore {
   static dependencies = [Database];

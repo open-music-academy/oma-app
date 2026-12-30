@@ -2,7 +2,7 @@ import React from 'react';
 import { Modal } from '../modal.tsx';
 import PropTypes from 'prop-types';
 import ResourceSelector from './resource-selector.jsx';
-import { SOURCE_TYPE } from '../../domain/constants.js';
+import { SOURCE_TYPE } from '../../domain/constants.ts';
 import { noop } from '../../utils/noop.ts';
 import { modalClassName } from '../utility-classes.ts';
 

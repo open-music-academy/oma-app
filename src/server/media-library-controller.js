@@ -1,11 +1,11 @@
 import express from 'express';
 import Cdn from '../stores/cdn.js';
 import PageRenderer from './page-renderer.jsx';
-import permissions from '../domain/permissions.js';
-import { PAGE_NAME } from '../domain/page-name.js';
-import multipartMiddleware from '../domain/multipart-middleware.js';
+import permissions from '../domain/permissions.ts';
+import { PAGE_NAME } from '../domain/page-name.ts';
+import multipartMiddleware from '../domain/multipart-middleware.ts';
 import MediaLibraryService from '../services/media-library-service.js';
-import needsPermission from '../domain/needs-permission-middleware.js';
+import needsPermission from '../domain/needs-permission-middleware.ts';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
 import { validateBody, validateParams, validateQuery } from '../domain/validation-middleware.ts';
 import {
@@ -16,7 +16,7 @@ import {
   mediaLibraryFindParamsSchema,
   mediaLibraryItemNameParamsSchema,
   mediaLibraryItemsFromTrashQuerySchema
-} from '../domain/schemas/media-library-item-schemas.js';
+} from '../domain/schemas/media-library-item-schemas.ts';
 
 const jsonParser = express.json();
 

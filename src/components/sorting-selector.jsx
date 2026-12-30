@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import { Dropdown } from './dropdown.tsx';
 import { Tooltip } from './tooltip.tsx';
 import { useTranslation } from 'react-i18next';
-import { SORTING_DIRECTION } from '../domain/constants.js';
+import { SORTING_DIRECTION } from '../domain/constants.ts';
 import { IconArrowDown, IconArrowUp } from './icons/icons.tsx';
 
 function SortingSelector({ sorting, options, size = 'middle', onChange }) {

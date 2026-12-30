@@ -1,12 +1,12 @@
 import Logger from '../common/logger.js';
 import PageRenderer from './page-renderer.jsx';
-import { PAGE_NAME } from '../domain/page-name.js';
+import { PAGE_NAME } from '../domain/page-name.ts';
 import DocumentService from '../services/document-service.js';
 import { validateQuery } from '../domain/validation-middleware.ts';
 import MediaLibraryService from '../services/media-library-service.js';
 import SearchRequestService from '../services/search-request-service.js';
 import DocumentRatingService from '../services/document-rating-service.js';
-import { getSearchQuerySchema } from '../domain/schemas/search-schemas.js';
+import { getSearchQuerySchema } from '../domain/schemas/search-schemas.ts';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
 
 const logger = new Logger(import.meta.url);

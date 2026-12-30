@@ -1,6 +1,6 @@
 import * as z from 'zod';
 import inputValidators from '../utils/input-validators.js';
-import { emailValidationPattern } from '../domain/validation-constants.js';
+import { emailValidationPattern } from '../domain/validation-constants.ts';
 
 /*
  * Zod schemas for the fields of the application's forms (Phase 5, step 10), replacing antd's rules. They take the

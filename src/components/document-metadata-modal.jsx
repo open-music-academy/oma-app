@@ -14,7 +14,7 @@ import { useService } from './container-context.js';
 import { useSettings } from './settings-context.js';
 import DocumentSelector from './document-selector.tsx';
 import { handleApiError } from '../ui/error-helper.js';
-import { ROOM_USER_ROLE } from '../domain/constants.js';
+import { ROOM_USER_ROLE } from '../domain/constants.ts';
 import ClientConfig from '../bootstrap/client-config.js';
 import WarningIcon from './icons/general/warning-icon.jsx';
 import RoomApiClient from '../api-clients/room-api-client.js';
@@ -24,7 +24,7 @@ import { useSessionAwareApiClient } from '../ui/api-helper.js';
 import { isRoomMediaSourceType } from '../utils/source-utils.ts';
 import NeverScrollingTextArea from './never-scrolling-text-area.tsx';
 import DocumentApiClient from '../api-clients/document-api-client.js';
-import permissions, { hasUserPermission } from '../domain/permissions.js';
+import permissions, { hasUserPermission } from '../domain/permissions.ts';
 import { ensureIsExcluded, ensureIsIncluded } from '../utils/array-utils.js';
 import React, { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { documentExtendedMetadataShape, documentMetadataEditShape } from '../ui/default-prop-types.js';
@@ -43,7 +43,7 @@ import { ButtonGroup } from './button-group.tsx';
 import {
   maxDocumentRevisionCreatedBecauseLength,
   maxDocumentShortDescriptionLength
-} from '../domain/validation-constants.js';
+} from '../domain/validation-constants.ts';
 import {
   CLONING_STRATEGY,
   determineActualTemplateDocumentId,

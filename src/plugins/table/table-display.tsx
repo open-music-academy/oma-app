@@ -1,7 +1,7 @@
 import { cn } from 'cn';
 import React, { useMemo } from 'react';
 import Markdown from '../../components/markdown.tsx';
-import { HORIZONTAL_ALIGNMENT, VERTICAL_ALIGNMENT } from '../../domain/constants.js';
+import { HORIZONTAL_ALIGNMENT, VERTICAL_ALIGNMENT } from '../../domain/constants.ts';
 import {
   calculateEvenColumnWidthsInPercent,
   CELL_TYPE,

@@ -6,3 +6,5 @@ export const documentInputMediaItemDbSchema = z.strictObject({
   roomId: idOrKeySchema,
   documentInputId: idOrKeySchema
 });
+
+export type DbDocumentInputMediaItem = z.infer<typeof documentInputMediaItemDbSchema>;

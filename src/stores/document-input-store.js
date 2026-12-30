@@ -1,6 +1,6 @@
 import Database from './database.js';
 import { validate } from '../domain/validation.ts';
-import { documentInputDbSchema } from '../domain/schemas/document-input-schemas.js';
+import { documentInputDbSchema } from '../domain/schemas/document-input-schemas.ts';
 
 class DocumentInputStore {
   static dependencies = [Database];

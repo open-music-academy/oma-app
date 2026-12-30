@@ -1,5 +1,5 @@
 import md5 from 'md5';
-import { AVATAR_SIZE } from '../domain/constants.js';
+import { AVATAR_SIZE } from '../domain/constants.ts';
 
 // Copied from: https://urlregex.com/
 const URL_REGEX =

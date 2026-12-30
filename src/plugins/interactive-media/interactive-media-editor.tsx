@@ -23,7 +23,7 @@ import EmptyState, { EMPTY_STATE_STATUS } from '../../components/empty-state.tsx
 import { formatMediaPosition, shouldDisableVideo } from '../../utils/media-utils.js';
 import PlayerSettingsEditor from '../../components/media-player/player-settings-editor.tsx';
 import TimecodeFineTunningInput from '../../components/media-player/timecode-fine-tunning-input.tsx';
-import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
+import { MEDIA_SCREEN_MODE } from '../../domain/constants.ts';
 import { Form, FormItem } from '../../components/form.tsx';
 import type { SectionEditorProps } from '../plugin-types.ts';
 import type { InteractiveMediaContent } from './interactive-media-info.tsx';

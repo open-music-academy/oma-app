@@ -7,7 +7,7 @@ import { ensureIsExcluded } from '../../utils/array-utils.js';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import { OPTIMAL_VIEWPORT_WIDTH_FACTOR } from './constants.ts';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
-import { SOURCE_TYPE } from '../../domain/constants.js';
+import { SOURCE_TYPE } from '../../domain/constants.ts';
 import CopyrightNoticeEditor from '../../components/copyright-notice-editor.tsx';
 import ExtendedAspectRatioPicker from '../../components/extended-aspect-ratio-picker.tsx';
 import { Form, FormItem } from '../../components/form.tsx';

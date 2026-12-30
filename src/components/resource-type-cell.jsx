@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import RsourceTypeIcon from './resource-type-icon.jsx';
-import { SEARCH_RESOURCE_TYPE } from '../domain/constants.js';
+import { SEARCH_RESOURCE_TYPE } from '../domain/constants.ts';
 
 function ResourceTypeCell({ searchResourceType }) {
   return (

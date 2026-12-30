@@ -1,7 +1,7 @@
 import Database from './database.js';
 import { validate } from '../domain/validation.ts';
 import escapeStringRegexp from 'escape-string-regexp';
-import { favoriteDBSchema, userDBSchema } from '../domain/schemas/user-schemas.js';
+import { favoriteDBSchema, userDBSchema } from '../domain/schemas/user-schemas.ts';
 
 const idAndDisplayNameProjection = {
   _id: 1,

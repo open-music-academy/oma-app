@@ -37,7 +37,7 @@ import DocumentCategoryDisplay from '../document-category-display.jsx';
 import { handleApiError, handleError } from '../../ui/error-helper.js';
 import DocumentApiClient from '../../api-clients/document-api-client.js';
 import { useDebouncedFetchingState, useIsMounted } from '../../ui/hooks.js';
-import permissions, { hasUserPermission } from '../../domain/permissions.js';
+import permissions, { hasUserPermission } from '../../domain/permissions.ts';
 import { isRoomOwnerOrInvitedCollaborator } from '../../utils/room-utils.js';
 import {
   IconTextCaption,
@@ -69,8 +69,8 @@ import React, { Fragment, useCallback, useEffect, useMemo, useRef, useState } fr
 import type { ChangeEvent, ComponentType, CSSProperties, ReactNode, RefObject } from 'react';
 import type { TFunction } from 'i18next';
 import { supportsClipboardPaste, tryBringElementIntoView } from '../../ui/browser-helper.js';
-import { maxDocumentRevisionCreatedBecauseLength } from '../../domain/validation-constants.js';
-import { DOC_VIEW_QUERY_PARAM, FAVORITE_TYPE, STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../domain/constants.js';
+import { maxDocumentRevisionCreatedBecauseLength } from '../../domain/validation-constants.ts';
+import { DOC_VIEW_QUERY_PARAM, FAVORITE_TYPE, STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../domain/constants.ts';
 import {
   ensureIsExcluded,
   ensureIsIncluded,

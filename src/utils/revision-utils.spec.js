@@ -1,7 +1,7 @@
 import uniqueId from './unique-id.js';
 import { createSandbox } from 'sinon';
 import cloneDeep from './clone-deep.js';
-import { ROLE } from '../domain/constants.js';
+import { ROLE } from '../domain/constants.ts';
 import DocumentService from '../services/document-service.js';
 import { destroyTestEnvironment, setupTestEnvironment } from '../test-helper.js';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';

@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { ERROR_CODES } from '../domain/constants.js';
+import { ERROR_CODES } from '../domain/constants.ts';
 import { useDialogs } from '../components/dialog-context.jsx';
 import { useService } from '../components/container-context.js';
 

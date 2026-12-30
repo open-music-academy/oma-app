@@ -1,7 +1,7 @@
 import httpErrors from 'http-errors';
 import uniqueId from '../utils/unique-id.js';
 import { assert, createSandbox } from 'sinon';
-import { ROLE } from '../domain/constants.js';
+import { ROLE } from '../domain/constants.ts';
 import RevisionController from './revision-controller.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

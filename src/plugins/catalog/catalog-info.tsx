@@ -1,7 +1,7 @@
 import React from 'react';
 import CatalogIcon from './catalog-icon.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
-import { PLUGIN_GROUP } from '../../domain/constants.js';
+import { PLUGIN_GROUP } from '../../domain/constants.ts';
 import { createDefaultContent, validateContent } from './catalog-utils.ts';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.ts';

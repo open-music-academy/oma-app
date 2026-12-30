@@ -1,6 +1,6 @@
 import Database from './database.js';
 import { validate } from '../domain/validation.ts';
-import { documentInputMediaItemDbSchema } from '../domain/schemas/document-input-media-item-schemas.js';
+import { documentInputMediaItemDbSchema } from '../domain/schemas/document-input-media-item-schemas.ts';
 
 class DocumentInputMediaItemStore {
   static dependencies = [Database];

@@ -3,7 +3,7 @@ import uniqueId from '../utils/unique-id.js';
 import { assert, createSandbox } from 'sinon';
 import UserStore from '../stores/user-store.js';
 import RoomStore from '../stores/room-store.js';
-import permissions from '../domain/permissions.js';
+import permissions from '../domain/permissions.ts';
 import DocumentStore from '../stores/document-store.js';
 import ServerConfig from '../bootstrap/server-config.js';
 import MarkdownInfo from '../plugins/markdown/markdown-info.tsx';
@@ -25,7 +25,7 @@ import {
   ROLE,
   SEARCH_RESOURCE_TYPE,
   TASK_TYPE
-} from '../domain/constants.js';
+} from '../domain/constants.ts';
 
 describe('client-data-mapping-service', () => {
   const sandbox = createSandbox();

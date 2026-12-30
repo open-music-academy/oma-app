@@ -8,7 +8,7 @@ import EmptyState from '../empty-state.tsx';
 import { useTranslation } from 'react-i18next';
 import { useDateFormat } from '../locale-context.jsx';
 import HistoryIcon from '../icons/general/history-icon.jsx';
-import { USER_ACTIVITY_TYPE } from '../../domain/constants.js';
+import { USER_ACTIVITY_TYPE } from '../../domain/constants.ts';
 import ItemEditedIcon from '../icons/user-activities/item-edited-icon.jsx';
 import RoomJoinedIcon from '../icons/user-activities/room-joined-icon.jsx';
 import RoomCreatedIcon from '../icons/user-activities/room-created-icon.jsx';

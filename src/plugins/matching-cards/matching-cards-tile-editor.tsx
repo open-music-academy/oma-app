@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import UrlInput from '../../components/url-input.tsx';
 import { analyzeMediaUrl } from '../../utils/media-utils.js';
 import MarkdownInput from '../../components/markdown-input.tsx';
-import { RESOURCE_TYPE } from '../../domain/constants.js';
+import { RESOURCE_TYPE } from '../../domain/constants.ts';
 import MediaRangeSelector from '../../components/media-player/media-range-selector.tsx';
 import MediaRangeReadonlyInput from '../../components/media-player/media-range-readonly-input.tsx';
 import { FormItem } from '../../components/form.tsx';

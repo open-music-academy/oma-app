@@ -19,7 +19,7 @@ import {
   MEDIA_PROGRESS_INTERVAL_IN_MILLISECONDS,
   DEFAULT_MEDIA_PLAYBACK_RATE,
   SOURCE_TYPE
-} from '../../domain/constants.js';
+} from '../../domain/constants.ts';
 import { noop } from '../../utils/noop.ts';
 import { contentWidthClassName } from '../utility-classes.ts';
 import type { MediaPlayerApi, MediaPlayerApiRef } from './media-player-types.ts';

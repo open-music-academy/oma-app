@@ -10,7 +10,7 @@ import Info from '../../components/info.tsx';
 import UrlInput from '../../components/url-input.tsx';
 import ItemPanel from '../../components/item-panel.tsx';
 import StepSlider from '../../components/step-slider.tsx';
-import { SOURCE_TYPE } from '../../domain/constants.js';
+import { SOURCE_TYPE } from '../../domain/constants.ts';
 import AbcInput from '../../components/abc-input.tsx';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';

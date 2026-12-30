@@ -10,7 +10,7 @@ import type { MediaLibraryItem } from '../shared/types.ts';
 import { useLocale } from '../../locale-context.jsx';
 import { usePermission } from '../../../ui/hooks.js';
 import { IconArrowLeft, IconLoader2 } from '../../icons/icons.tsx';
-import permissions from '../../../domain/permissions.js';
+import permissions from '../../../domain/permissions.ts';
 import React, { useEffect, useRef, useState } from 'react';
 import { FILE_UPLOAD_STATUS } from '../shared/constants.js';
 import { handleApiError } from '../../../ui/error-helper.js';
@@ -23,7 +23,7 @@ import JsMediaLibraryMetadataForm from './media-library-metadata-form.jsx';
 import JsMediaLibraryFilesDropzone from './media-library-files-dropzone.jsx';
 import MediaLibraryApiClient from '../../../api-clients/media-library-api-client.js';
 import { isEditableImageFile, processFileBeforeUpload } from '../../../utils/storage-utils.js';
-import { STORAGE_FILE_UPLOAD_COUNT_LIMIT, STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../../domain/constants.js';
+import { STORAGE_FILE_UPLOAD_COUNT_LIMIT, STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../../domain/constants.ts';
 import { noop } from '../../../utils/noop.ts';
 import {
   resourceSelectorContentSplitClassName,

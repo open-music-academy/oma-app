@@ -14,7 +14,7 @@ import UrlInput from '../../components/url-input.tsx';
 import AbcInput from '../../components/abc-input.tsx';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import { useService } from '../../components/container-context.js';
-import { SOURCE_TYPE } from '../../domain/constants.js';
+import { SOURCE_TYPE } from '../../domain/constants.ts';
 import DragAndDropContainer from '../../components/drag-and-drop-container.tsx';
 import MediaRangeSelector from '../../components/media-player/media-range-selector.tsx';
 import MediaRangeReadonlyInput from '../../components/media-player/media-range-readonly-input.tsx';

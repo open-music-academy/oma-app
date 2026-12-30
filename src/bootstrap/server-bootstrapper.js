@@ -7,7 +7,7 @@ import ServerConfig from './server-config.js';
 import { APP_CONFIG } from './app-config.js';
 import ClientConfig from './client-config.js';
 import spdxLicenseList from 'spdx-license-list';
-import PageResolver from '../domain/page-resolver.js';
+import PageResolver from '../domain/page-resolver.ts';
 import PluginRegistry from '../plugins/plugin-registry.js';
 import LicenseManager from '../resources/license-manager.js';
 import { ensureDragAndDropIsLoaded } from '../components/lazy-drag-and-drop-container.tsx';

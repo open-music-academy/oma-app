@@ -2,7 +2,7 @@ import * as z from 'zod';
 import React from 'react';
 import { DISPLAY_MODE } from './constants.ts';
 import cloneDeep from '../../utils/clone-deep.js';
-import { PLUGIN_GROUP } from '../../domain/constants.js';
+import { PLUGIN_GROUP } from '../../domain/constants.ts';
 import AudioWaveformIcon from './audio-waveform-icon.tsx';
 import { getDefaultContent } from './audio-waveform-utils.ts';
 import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.ts';

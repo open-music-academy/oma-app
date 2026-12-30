@@ -1,5 +1,5 @@
 import by from 'thenby';
-import permissions, { hasUserPermission } from '../domain/permissions.js';
+import permissions, { hasUserPermission } from '../domain/permissions.ts';
 import { isRoomOwner, isRoomOwnerOrInvitedMember } from './room-utils.js';
 
 export function groupDocumentCommentsByTopic(comments) {

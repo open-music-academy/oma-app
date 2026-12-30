@@ -1,7 +1,7 @@
 import { createSandbox } from 'sinon';
 import AmbService from './amb-service.js';
 import Database from '../stores/database.js';
-import { ROLE } from '../domain/constants.js';
+import { ROLE } from '../domain/constants.ts';
 import ServerConfig from '../bootstrap/server-config.js';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {

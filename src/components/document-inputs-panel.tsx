@@ -18,7 +18,7 @@ import { Tooltip } from './tooltip.tsx';
 import { Button } from './ui/button.tsx';
 import { confirmDocumentInputDelete } from './confirmation-dialogs.jsx';
 import { getVersionedDocumentRevisions } from '../utils/document-utils.js';
-import { STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../domain/constants.js';
+import { STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../domain/constants.ts';
 import { fullsizeDangerActionButtonClassName } from './utility-classes.ts';
 import {
   HistoryItem,

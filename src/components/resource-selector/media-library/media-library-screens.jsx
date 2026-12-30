@@ -13,7 +13,7 @@ import MediaLibraryUploadScreen from './media-library-upload-screen.tsx';
 import { getCookie, setSessionCookie } from '../../../common/cookie.js';
 import ResourcePreviewScreen from '../shared/resource-preview-screen.tsx';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
-import { MEDIA_SEARCH_RESOURCE_TYPE } from '../../../domain/constants.js';
+import { MEDIA_SEARCH_RESOURCE_TYPE } from '../../../domain/constants.ts';
 import MediaLibraryApiClient from '../../../api-clients/media-library-api-client.js';
 import { confirmMediaFileSoftDelete, confirmPublicUploadLiability } from '../../confirmation-dialogs.jsx';
 import { mapMediaSearchResourceTypeToMediaLibraryResourceTypes } from '../../../utils/media-library-utils.js';

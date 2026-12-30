@@ -1,5 +1,5 @@
 import { assert, createSandbox } from 'sinon';
-import { ERROR_CODES } from '../domain/constants.js';
+import { ERROR_CODES } from '../domain/constants.ts';
 import { tryApiCallWithLoginFallback } from './api-helper.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 

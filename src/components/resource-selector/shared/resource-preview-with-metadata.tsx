@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import urlUtils from '../../../utils/url-utils.js';
 import JsResourcePreview from './resource-preview.jsx';
 import mimeTypeHelper from '../../../ui/mime-type-helper.js';
-import { RESOURCE_TYPE } from '../../../domain/constants.js';
+import { RESOURCE_TYPE } from '../../../domain/constants.ts';
 import { usePercentageFormat } from '../../locale-context.jsx';
 import { formatMediaPosition } from '../../../utils/media-utils.js';
 import { resourceSelectorContentRowsClassName, resourceSelectorFileNameClassName } from '../../utility-classes.ts';

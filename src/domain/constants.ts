@@ -4,7 +4,7 @@ export const ROLE = {
   editor: 'editor',
   maintainer: 'maintainer',
   admin: 'admin'
-};
+} as const;
 
 export const EVENT_TYPE = {
   documentRevisionCreated: 'document-revision-created',
@@ -12,7 +12,7 @@ export const EVENT_TYPE = {
   roomMessageCreated: 'room-message-created',
   documentInputCreated: 'document-input-created',
   documentInputCommentCreated: 'document-input-comment-created'
-};
+} as const;
 
 export const NOTIFICATION_REASON = {
   roomMembership: 'room-membership',
@@ -20,19 +20,19 @@ export const NOTIFICATION_REASON = {
   documentFavorite: 'document-favorite',
   userFavorite: 'user-favorite',
   documentInputAuthor: 'document-input-author'
-};
+} as const;
 
 export const BATCH_TYPE = {
   documentRegeneration: 'document-regeneration',
   documentValidation: 'document-validation',
   cdnResourcesConsolidation: 'cdn-resources-consolidation'
-};
+} as const;
 
 export const TASK_TYPE = {
   documentRegeneration: 'document-regeneration',
   documentValidation: 'document-validation',
   cdnResourcesConsolidation: 'cdn-resources-consolidation'
-};
+} as const;
 
 export const CDN_RESOURCES_CONSOLIDATION_TYPE = {
   document: 'document',
@@ -40,39 +40,39 @@ export const CDN_RESOURCES_CONSOLIDATION_TYPE = {
   room: 'room',
   user: 'user',
   setting: 'setting'
-};
+} as const;
 
-export const FEATURE_TOGGLES = {};
+export const FEATURE_TOGGLES = {} as const;
 
 export const ROOM_USER_ROLE = {
   owner: 'owner',
   ownerOrMember: 'ownerOrMember',
   ownerOrCollaborator: 'ownerOrCollaborator'
-};
+} as const;
 
 export const SAVE_USER_RESULT = {
   success: 'success',
   duplicateEmail: 'duplicate-email'
-};
+} as const;
 
 export const ERROR_CODES = {
   userAccountLocked: 'user-account-locked',
   sessionExpired: 'session-expired',
   operationCancelled: 'operation-cancelled'
-};
+} as const;
 
 export const DOC_VIEW_QUERY_PARAM = {
   edit: 'edit',
   history: 'history',
   comments: 'comments',
   inputs: 'inputs'
-};
+} as const;
 
 export const FAVORITE_TYPE = {
   document: 'document',
   room: 'room',
   user: 'user'
-};
+} as const;
 
 export const USER_ACTIVITY_TYPE = {
   documentCreated: 'document-created',
@@ -83,21 +83,21 @@ export const USER_ACTIVITY_TYPE = {
   roomMarkedFavorite: 'room-marked-favorite',
   roomJoined: 'room-joined',
   userMarkedFavorite: 'user-marked-favorite'
-};
+} as const;
 
 export const EMAIL_NOTIFICATION_FREQUENCY = {
   daily: 'daily',
   weekly: 'weekly',
   monthly: 'monthly',
   never: 'never'
-};
+} as const;
 
 export const INVALID_ROOM_INVITATION_REASON = {
   token: 'token',
   room: 'room',
   differenUser: 'different-user',
   unconfirmedUser: 'unconfirmed-user'
-};
+} as const;
 
 export const RESOURCE_TYPE = {
   none: 'none',
@@ -106,22 +106,22 @@ export const RESOURCE_TYPE = {
   video: 'video',
   image: 'image',
   pdf: 'pdf'
-};
+} as const;
 
 export const MEDIA_SEARCH_RESOURCE_TYPE = {
   ...RESOURCE_TYPE,
   any: 'any'
-};
+} as const;
 
 export const SEARCH_RESOURCE_TYPE = {
   ...MEDIA_SEARCH_RESOURCE_TYPE,
   document: 'document'
-};
+} as const;
 
 export const MEDIA_ASPECT_RATIO = {
   sixteenToNine: '16:9',
   fourToThree: '4:3'
-};
+} as const;
 
 export const EXTENDED_ASPECT_RATIO = {
   fifteenToOne: '15:1',
@@ -136,18 +136,18 @@ export const EXTENDED_ASPECT_RATIO = {
   fiveToFour: '5:4',
   sixToFive: '6:5',
   oneToOne: '1:1'
-};
+} as const;
 
 export const MULTITRACK_PLAYER_TYPE = {
   default: 'default',
   precise: 'precise'
-};
+} as const;
 
 export const MEDIA_SCREEN_MODE = {
   none: 'none',
   audio: 'audio',
   video: 'video'
-};
+} as const;
 
 export const SOURCE_TYPE = {
   none: 'none',
@@ -157,13 +157,13 @@ export const SOURCE_TYPE = {
   wikimedia: 'wikimedia',
   roomMedia: 'room-media',
   unsupported: 'unsupported'
-};
+} as const;
 
 export const STORAGE_LOCATION_TYPE = {
   unknown: 'unknown',
   roomMedia: 'room-media',
   mediaLibrary: 'media-library'
-};
+} as const;
 
 export const DASHBOARD_TAB_KEY = {
   activities: 'activities',
@@ -174,34 +174,34 @@ export const DASHBOARD_TAB_KEY = {
   notifications: 'notifications',
   storage: 'storage',
   settings: 'settings'
-};
+} as const;
 
 export const ORIENTATION = {
   vertical: 'vertical',
   horizontal: 'horizontal'
-};
+} as const;
 
 export const VERTICAL_ALIGNMENT = {
   top: 'top',
   middle: 'middle',
   bottom: 'bottom'
-};
+} as const;
 
 export const HORIZONTAL_ALIGNMENT = {
   left: 'left',
   center: 'center',
   right: 'right'
-};
+} as const;
 
 export const FILES_VIEWER_DISPLAY = {
   grid: 'grid',
   list: 'list'
-};
+} as const;
 
 export const SAVE_DOCUMENT_CATEGORY_RESULT = {
   success: 'success',
   duplicateName: 'duplicate-name'
-};
+} as const;
 
 export const DAY_OF_WEEK = {
   monday: 1,
@@ -211,7 +211,7 @@ export const DAY_OF_WEEK = {
   friday: 5,
   saturday: 6,
   sunday: 7
-};
+} as const;
 
 export const MAX_SEARCH_QUERY_LENGTH = 250;
 
@@ -288,7 +288,7 @@ export const HTTP_STATUS = {
   notFound: 404,
   tooManyRequests: 429,
   internalServerError: 500
-};
+} as const;
 
 export const DEFAULT_CONTENT_TYPE = 'application/octet-stream';
 
@@ -305,9 +305,22 @@ export const PLUGIN_GROUP = {
   userInput: 'user-input',
   interactive: 'interactive',
   other: 'other'
-};
+} as const;
 
 export const SORTING_DIRECTION = {
   asc: 'asc',
   desc: 'desc'
-};
+} as const;
+
+// The union of the values of a constant object: ValueOf<typeof ROLE> is 'user' | 'accredited-author' | …
+export type ValueOf<T> = T[keyof T];
+
+export type Role = ValueOf<typeof ROLE>;
+export type EventType = ValueOf<typeof EVENT_TYPE>;
+export type BatchType = ValueOf<typeof BATCH_TYPE>;
+export type TaskType = ValueOf<typeof TASK_TYPE>;
+export type FavoriteType = ValueOf<typeof FAVORITE_TYPE>;
+export type ResourceType = ValueOf<typeof RESOURCE_TYPE>;
+export type RoomUserRole = ValueOf<typeof ROOM_USER_ROLE>;
+export type NotificationReason = ValueOf<typeof NOTIFICATION_REASON>;
+export type EmailNotificationFrequency = ValueOf<typeof EMAIL_NOTIFICATION_FREQUENCY>;

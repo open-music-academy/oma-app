@@ -1,7 +1,7 @@
 import * as z from 'zod';
 import React from 'react';
 import cloneDeep from '../../utils/clone-deep.js';
-import { PLUGIN_GROUP } from '../../domain/constants.js';
+import { PLUGIN_GROUP } from '../../domain/constants.ts';
 import FileUploadFieldIcon from './file-upload-field-icon.tsx';
 import { MAXIMUM_ALLOWED_UPLOAD_FILE_COUNT } from './constants.ts';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.ts';

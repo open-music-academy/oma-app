@@ -4,7 +4,7 @@ import { combineQueryConditions, createTagsPipelineQuery } from '../utils/query-
 import {
   mediaLibraryItemDbSchema,
   mediaLibraryItemMetadataUpdateDbSchema
-} from '../domain/schemas/media-library-item-schemas.js';
+} from '../domain/schemas/media-library-item-schemas.ts';
 
 const mediaLibraryItemProjection = {
   searchTokens: 0

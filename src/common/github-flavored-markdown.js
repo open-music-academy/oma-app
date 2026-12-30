@@ -2,7 +2,7 @@ import MarkdownIt from 'markdown-it';
 import slugify from '@sindresorhus/slugify';
 import markdownItAnchor from 'markdown-it-anchor';
 import { escapeHtml } from '../utils/string-utils.js';
-import { RESOURCE_TYPE } from '../domain/constants.js';
+import { RESOURCE_TYPE } from '../domain/constants.ts';
 import { getResourceType } from '../utils/resource-utils.js';
 import { getAccessibleUrl, isPortableCdnUrl, getCdnPath, getPortableUrl } from '../utils/source-utils.ts';
 

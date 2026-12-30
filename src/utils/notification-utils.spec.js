@@ -1,6 +1,6 @@
 import notificationUtils from './notification-utils.js';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { EVENT_TYPE, FAVORITE_TYPE, NOTIFICATION_REASON } from '../domain/constants.js';
+import { EVENT_TYPE, FAVORITE_TYPE, NOTIFICATION_REASON } from '../domain/constants.ts';
 
 describe('notification-utils', () => {
   describe('determineNotificationReasonsForDocumentRevisionCreatedEvent', () => {

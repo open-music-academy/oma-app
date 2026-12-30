@@ -1,4 +1,4 @@
-import { MEDIA_SEARCH_RESOURCE_TYPE } from '../domain/constants.js';
+import { MEDIA_SEARCH_RESOURCE_TYPE } from '../domain/constants.ts';
 
 const MEDIA_LIBRARY_RESOURCE_TYPES = {
   image: 'image',

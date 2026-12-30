@@ -6,7 +6,7 @@ import EventService from './event-service.js';
 import LockStore from '../stores/lock-store.js';
 import EventStore from '../stores/event-store.js';
 import notificationUtils from '../utils/notification-utils.js';
-import { EVENT_TYPE, NOTIFICATION_REASON } from '../domain/constants.js';
+import { EVENT_TYPE, NOTIFICATION_REASON } from '../domain/constants.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {
   destroyTestEnvironment,

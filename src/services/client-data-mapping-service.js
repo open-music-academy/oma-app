@@ -11,14 +11,14 @@ import { getResourceType } from '../utils/resource-utils.js';
 import StoragePlanStore from '../stores/storage-plan-store.js';
 import DocumentInputStore from '../stores/document-input-store.js';
 import { getAccessibleUrl, getPortableUrl } from '../utils/source-utils.ts';
-import permissions, { getUserPermissions, hasUserPermission } from '../domain/permissions.js';
-import { BATCH_TYPE, SEARCH_RESOURCE_TYPE, EVENT_TYPE, FAVORITE_TYPE, TASK_TYPE } from '../domain/constants.js';
+import permissions, { getUserPermissions, hasUserPermission } from '../domain/permissions.ts';
+import { BATCH_TYPE, SEARCH_RESOURCE_TYPE, EVENT_TYPE, FAVORITE_TYPE, TASK_TYPE } from '../domain/constants.ts';
 import {
   extractUserIdsFromDocsOrRevisions,
   extractUserIdsFromMediaLibraryItems,
   extractUserIdsFromMediaTrashItems,
   extractUserIdsFromRoomMediaItems
-} from '../domain/data-extractors.js';
+} from '../domain/data-extractors.ts';
 
 class ClientDataMappingService {
   static dependencies = [

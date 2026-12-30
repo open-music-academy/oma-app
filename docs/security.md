@@ -17,7 +17,7 @@ If a change makes a statement here wrong, correct it in the same commit.
 
 - **Passwords:** passport's local strategy with email and password (`src/server/user-controller.js`), hashed with bcrypt in `src/services/user-service.js`.
 - **SAML:** `@node-saml/passport-saml` with several identity providers. The providers are listed in `src/bootstrap/app-config.js` and enabled by `OMA_SAML_IDENTITY_PROVIDER_KEYS`. `SamlConfigService` loads their metadata (login URL, certificates); the job `load-saml-metadata` repeats that every hour. A first login leads to `/connect-external-account`, where the user connects it to an account.
-- **Rate limit:** login and password reset are limited by path and IP address (`ANTI_BRUTE_FORCE_…` in `src/domain/constants.js`), counted in the collection `requestLimitRecords`.
+- **Rate limit:** login and password reset are limited by path and IP address (`ANTI_BRUTE_FORCE_…` in `src/domain/constants.ts`), counted in the collection `requestLimitRecords`.
 
 ## Sessions
 
@@ -28,7 +28,7 @@ If a change makes a statement here wrong, correct it in the same commit.
 
 ## Permissions
 
-`src/domain/permissions.js` assigns permissions to the roles `user`, `accredited-author`, `editor`, `maintainer` and `admin`; each role has all permissions of the one before it. Check with `needsPermission(permissions.X)` in routes and `hasUserPermission(user, permissions.X)` in code; never compare roles.
+`src/domain/permissions.ts` assigns permissions to the roles `user`, `accredited-author`, `editor`, `maintainer` and `admin`; each role has all permissions of the one before it. Check with `needsPermission(permissions.X)` in routes and `hasUserPermission(user, permissions.X)` in code; never compare roles.
 
 `needsPermission` answers 401 without a login and 403 without the permission. With `{ value, condition }` it checks only requests for which `condition(req)` is true, for example only the edit view of a document.
 
@@ -37,7 +37,7 @@ In rooms, the role in the room counts: owner, collaborator or member (`src/utils
 ## Media files
 
 - Public files are in the CDN folder `media-library`. Files of rooms (`room-media`), of document inputs (`document-input-media`) and in the trash (`media-trash`) are protected: a Lambda function in front of the CDN (repository `rooms-auth-lambda`) asks the application's `…/authorize-resources-access` routes whether the user may read a file, and identifies itself with `OMA_X_ROOMS_AUTH_SECRET`. In development, its dev server runs on port 10000.
-- **Uploads** go through `src/domain/multipart-middleware.js` straight to the CDN folder `temporary-uploads`, then the service moves them. The limit is `STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES`; some routes lift it for users with `UPLOAD_WITHOUT_RESTRICTION`. The content type comes from the file name, not from the content.
+- **Uploads** go through `src/domain/multipart-middleware.ts` straight to the CDN folder `temporary-uploads`, then the service moves them. The limit is `STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES`; some routes lift it for users with `UPLOAD_WITHOUT_RESTRICTION`. The content type comes from the file name, not from the content.
 - Room media count against the storage plan of the room's owner.
 
 ## Validation

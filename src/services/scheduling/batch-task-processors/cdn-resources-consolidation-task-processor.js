@@ -4,7 +4,7 @@ import UserService from '../../user-service.js';
 import SettingService from '../../setting-service.js';
 import DocumentService from '../../document-service.js';
 import DocumentCategoryService from '../../document-category-service.js';
-import { CDN_RESOURCES_CONSOLIDATION_TYPE } from '../../../domain/constants.js';
+import { CDN_RESOURCES_CONSOLIDATION_TYPE } from '../../../domain/constants.ts';
 
 const logger = new Logger(import.meta.url);
 

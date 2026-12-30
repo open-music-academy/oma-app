@@ -5,7 +5,7 @@ import { Input } from './input.tsx';
 import type { TextAreaProps } from './input.tsx';
 import DebouncedInput from './debounced-input.tsx';
 import type { DebouncedInputApi } from './debounced-input.tsx';
-import { HORIZONTAL_ALIGNMENT, VERTICAL_ALIGNMENT } from '../domain/constants.js';
+import { HORIZONTAL_ALIGNMENT, VERTICAL_ALIGNMENT } from '../domain/constants.ts';
 import { inputCountClassName } from './utility-classes.ts';
 import { useFormItem } from './form-item-context.ts';
 

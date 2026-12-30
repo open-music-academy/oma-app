@@ -1,6 +1,6 @@
-import { ROLE } from './constants.js';
+import { ROLE } from './constants.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
-import permissions, { hasUserPermission, getUserPermissions } from './permissions.js';
+import permissions, { hasUserPermission, getUserPermissions } from './permissions.ts';
 
 describe('permissions', () => {
   describe('hasUserPermission', () => {

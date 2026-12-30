@@ -1,6 +1,6 @@
 import Database from './database.js';
 import { validate } from '../domain/validation.ts';
-import { searchRequestDBSchema } from '../domain/schemas/search-request-schemas.js';
+import { searchRequestDBSchema } from '../domain/schemas/search-request-schemas.ts';
 
 const searchRequestsProjection = {
   expiresOn: 0

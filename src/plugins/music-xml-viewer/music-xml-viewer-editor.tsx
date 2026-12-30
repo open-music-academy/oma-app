@@ -8,7 +8,7 @@ import { ensureAreExcluded } from '../../utils/array-utils.js';
 import { MAX_ZOOM_VALUE, MIN_ZOOM_VALUE } from './constants.ts';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import { usePercentageFormat } from '../../components/locale-context.jsx';
-import { SOURCE_TYPE } from '../../domain/constants.js';
+import { SOURCE_TYPE } from '../../domain/constants.ts';
 import { Form, FormItem } from '../../components/form.tsx';
 import type { SectionEditorProps } from '../plugin-types.ts';
 import type { MusicXmlViewerContent } from './music-xml-viewer-info.tsx';

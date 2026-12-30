@@ -15,7 +15,7 @@ import { toast } from 'sonner';
 import { Button } from '../ui/button.tsx';
 import PluginRegistry from '../../plugins/plugin-registry.js';
 import AnnouncementSettings from './announcement-settings.jsx';
-import { DASHBOARD_TAB_KEY } from '../../domain/constants.js';
+import { DASHBOARD_TAB_KEY } from '../../domain/constants.ts';
 import HomepageTagsSettings from './homepage-tags-settings.jsx';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import SettingsApiClient from '../../api-clients/settings-api-client.js';

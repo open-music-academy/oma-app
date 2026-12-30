@@ -7,7 +7,7 @@ import TrackMixerDisplay from './track-mixer-display.tsx';
 import EmptyState, { EMPTY_STATE_STATUS } from '../empty-state.tsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import MediaPlayerControls, { MEDIA_PLAYER_CONTROLS_STATE } from './media-player-controls.tsx';
-import { DEFAULT_MEDIA_PLAYBACK_RATE, MEDIA_ASPECT_RATIO, MEDIA_SCREEN_MODE } from '../../domain/constants.js';
+import { DEFAULT_MEDIA_PLAYBACK_RATE, MEDIA_ASPECT_RATIO, MEDIA_SCREEN_MODE } from '../../domain/constants.ts';
 import { noop } from '../../utils/noop.ts';
 import { cn } from 'cn';
 import type { MediaPlayerApiRef, MultitrackSource, VolumePreset } from './media-player-types.ts';

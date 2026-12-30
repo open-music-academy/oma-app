@@ -2,7 +2,7 @@ import Database from './database.js';
 import { validate } from '../domain/validation.ts';
 import { dateToNumericDay } from '../utils/date-utils.js';
 import { combineQueryConditions } from '../utils/query-utils.js';
-import { documentRequestDbInsertSchema } from '../domain/schemas/document-request-schemas.js';
+import { documentRequestDbInsertSchema } from '../domain/schemas/document-request-schemas.ts';
 
 class DocumentRequestStore {
   static dependencies = [Database];

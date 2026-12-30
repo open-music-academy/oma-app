@@ -1,14 +1,14 @@
 import express from 'express';
-import permissions from '../domain/permissions.js';
+import permissions from '../domain/permissions.ts';
 import StoragePlanService from '../services/storage-plan-service.js';
-import needsPermission from '../domain/needs-permission-middleware.js';
+import needsPermission from '../domain/needs-permission-middleware.ts';
 import { validateBody, validateQuery, validateParams } from '../domain/validation-middleware.ts';
 import {
   getStoragePlansQuerySchema,
   patchOrDeleteStoragePlanParamsSchema,
   patchStoragePlanBodySchema,
   postStoragePlanBodySchema
-} from '../domain/schemas/storage-plan-schemas.js';
+} from '../domain/schemas/storage-plan-schemas.ts';
 
 const jsonParser = express.json();
 

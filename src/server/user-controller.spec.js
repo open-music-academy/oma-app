@@ -6,7 +6,7 @@ import { assert, createSandbox } from 'sinon';
 import cloneDeep from '../utils/clone-deep.js';
 import UserController from './user-controller.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { FAVORITE_TYPE, SAVE_USER_RESULT } from '../domain/constants.js';
+import { FAVORITE_TYPE, SAVE_USER_RESULT } from '../domain/constants.ts';
 
 const { NotFound, BadRequest } = httpErrors;
 

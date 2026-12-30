@@ -3,7 +3,7 @@ import React from 'react';
 import TextFieldIcon from './text-field-icon.tsx';
 import { TEXT_FIELD_MODE } from './constants.ts';
 import cloneDeep from '../../utils/clone-deep.js';
-import { PLUGIN_GROUP } from '../../domain/constants.js';
+import { PLUGIN_GROUP } from '../../domain/constants.ts';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { validate } from '../../domain/validation.ts';

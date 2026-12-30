@@ -7,7 +7,7 @@ import UrlInput from '../../components/url-input.tsx';
 import { ensureIsExcluded } from '../../utils/array-utils.js';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import DocumentSelector from '../../components/document-selector.tsx';
-import { SOURCE_TYPE } from '../../domain/constants.js';
+import { SOURCE_TYPE } from '../../domain/constants.ts';
 import { FormItem } from '../../components/form.tsx';
 import { inputAndButtonClassName } from '../../components/utility-classes.ts';
 import type { ChangeEvent } from 'react';

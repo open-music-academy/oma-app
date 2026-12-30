@@ -1,6 +1,6 @@
 import * as z from 'zod';
-import { RESOURCE_TYPE } from '../constants.js';
-import { emailValidationPattern, slugValidationPattern } from '../validation-constants.js';
+import { RESOURCE_TYPE } from '../constants.ts';
+import { emailValidationPattern, slugValidationPattern } from '../validation-constants.ts';
 
 // Strings must not be empty, unless an empty string makes sense for the property: hence the many z.string().min(1).
 // Objects are strict: unknown keys are an error.

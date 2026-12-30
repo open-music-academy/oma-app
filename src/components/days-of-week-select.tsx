@@ -5,7 +5,7 @@ import { Checkbox } from './checkbox.tsx';
 import { Popover } from './popover.tsx';
 import { Button } from './ui/button.tsx';
 import { IconCircleFilled } from './icons/icons.tsx';
-import { DAY_OF_WEEK } from '../domain/constants.js';
+import { DAY_OF_WEEK } from '../domain/constants.ts';
 import { noop } from '../utils/noop.ts';
 
 const ALL_VALUES = Object.values(DAY_OF_WEEK).map(val => String(val));

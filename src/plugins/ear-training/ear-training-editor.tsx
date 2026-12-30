@@ -20,7 +20,7 @@ import MediaVolumeSlider from '../../components/media-player/media-volume-slider
 import MediaRangeSelector from '../../components/media-player/media-range-selector.tsx';
 import MediaRangeReadonlyInput from '../../components/media-player/media-range-readonly-input.tsx';
 import { swapItemsAt, removeItemAt, ensureIsExcluded, moveItem } from '../../utils/array-utils.js';
-import { SOURCE_TYPE } from '../../domain/constants.js';
+import { SOURCE_TYPE } from '../../domain/constants.ts';
 import { Form, FormItem } from '../../components/form.tsx';
 import { inputAndButtonClassName } from '../../components/utility-classes.ts';
 import type { SectionEditorProps } from '../plugin-types.ts';

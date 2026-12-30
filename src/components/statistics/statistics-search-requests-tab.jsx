@@ -9,7 +9,7 @@ import { useService } from '../container-context.js';
 import SortingSelector from '../sorting-selector.jsx';
 import { objectsToCsv } from '../../utils/csv-utils.js';
 import HttpClient from '../../api-clients/http-client.ts';
-import { SORTING_DIRECTION } from '../../domain/constants.js';
+import { SORTING_DIRECTION } from '../../domain/constants.ts';
 import { DateRangeField } from '../date-range-field.tsx';
 import { DataTable } from '../data-table.tsx';
 import { Tag } from '../tag.tsx';

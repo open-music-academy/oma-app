@@ -1,15 +1,15 @@
 import express from 'express';
 import httpErrors from 'http-errors';
-import permissions from '../domain/permissions.js';
+import permissions from '../domain/permissions.ts';
 import SettingService from '../services/setting-service.js';
 import { getPageSettings } from '../domain/page-settings.ts';
 import { validateBody, validateParams, validateQuery } from '../domain/validation-middleware.ts';
-import needsPermission from '../domain/needs-permission-middleware.js';
+import needsPermission from '../domain/needs-permission-middleware.ts';
 import {
   getPluginHelpTextParamsSchema,
   getPluginHelpTextQuerySchema,
   saveSettingsBodySchema
-} from '../domain/schemas/settings-schemas.js';
+} from '../domain/schemas/settings-schemas.ts';
 
 const { NotFound } = httpErrors;
 

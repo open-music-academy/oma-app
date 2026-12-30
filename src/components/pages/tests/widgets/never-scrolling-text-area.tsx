@@ -1,7 +1,7 @@
 import React from 'react';
 import { Form, FormItem } from '../../../form.tsx';
 import NeverScrollingTextArea from '../../../never-scrolling-text-area.tsx';
-import { HORIZONTAL_ALIGNMENT, VERTICAL_ALIGNMENT } from '../../../../domain/constants.js';
+import { HORIZONTAL_ALIGNMENT, VERTICAL_ALIGNMENT } from '../../../../domain/constants.ts';
 import { Sample, SampleSection } from '../sample.tsx';
 
 const GRID = 'grid grid-cols-3 gap-2.5 bg-background-light p-1.5';

@@ -4,7 +4,7 @@ import { Input } from './input.tsx';
 import { useTranslation } from 'react-i18next';
 import { userPassword } from './form-schemas.ts';
 import { IconEyeOff, IconEye } from './icons/icons.tsx';
-import { minUserPasswordLength } from '../domain/validation-constants.js';
+import { minUserPasswordLength } from '../domain/validation-constants.ts';
 import { noop } from '../utils/noop.ts';
 
 const renderIcon = isVisible =>

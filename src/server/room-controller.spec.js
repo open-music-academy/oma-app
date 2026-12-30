@@ -5,8 +5,8 @@ import uniqueId from '../utils/unique-id.js';
 import { assert, createSandbox } from 'sinon';
 import cloneDeep from '../utils/clone-deep.js';
 import RoomController from './room-controller.js';
-import { PAGE_NAME } from '../domain/page-name.js';
-import { ROOM_USER_ROLE } from '../domain/constants.js';
+import { PAGE_NAME } from '../domain/page-name.ts';
+import { ROOM_USER_ROLE } from '../domain/constants.ts';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const { NotFound, Forbidden, BadRequest } = httpErrors;

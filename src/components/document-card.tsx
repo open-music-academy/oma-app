@@ -7,7 +7,7 @@ import routes from '../utils/routes.js';
 import { useTranslation } from 'react-i18next';
 import JsFavoriteToggle from './favorite-toggle.jsx';
 import { useDateFormat } from './locale-context.jsx';
-import { FAVORITE_TYPE } from '../domain/constants.js';
+import { FAVORITE_TYPE } from '../domain/constants.ts';
 import { IconInfoCircle, IconUser } from './icons/icons.tsx';
 import { noop } from '../utils/noop.ts';
 

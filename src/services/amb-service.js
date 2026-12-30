@@ -5,7 +5,7 @@ import UserStore from '../stores/user-store.js';
 import SettingStore from '../stores/setting-store.js';
 import DocumentStore from '../stores/document-store.js';
 import ServerConfig from '../bootstrap/server-config.js';
-import { extractUserIdsFromDocsOrRevisions } from '../domain/data-extractors.js';
+import { extractUserIdsFromDocsOrRevisions } from '../domain/data-extractors.ts';
 
 const defaultMetadata = {
   '@context': [

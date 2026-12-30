@@ -23,4 +23,6 @@ export const PAGE_NAME = {
   browserNotSupported: 'browser-not-supported',
   connectExternalAccount: 'connect-external-account',
   roomMembershipConfirmation: 'room-membership-confirmation'
-};
+} as const;
+
+export type PageName = (typeof PAGE_NAME)[keyof typeof PAGE_NAME];

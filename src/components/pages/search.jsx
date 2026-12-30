@@ -23,7 +23,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import SearchApiClient from '../../api-clients/search-api-client.js';
 import { ensureIsExcluded, ensureIsIncluded } from '../../utils/array-utils.js';
-import { SEARCH_RESOURCE_TYPE, SORTING_DIRECTION } from '../../domain/constants.js';
+import { SEARCH_RESOURCE_TYPE, SORTING_DIRECTION } from '../../domain/constants.ts';
 import { pageTitleClassName, tableWithPaginationClassName } from '../utility-classes.ts';
 
 const logger = new Logger(import.meta.url);

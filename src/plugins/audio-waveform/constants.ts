@@ -1,4 +1,4 @@
-import { DEFAULT_COLOR_SWATCHES, IMAGE_OPTIMIZATION_THRESHOLD_WIDTH } from '../../domain/constants.js';
+import { DEFAULT_COLOR_SWATCHES, IMAGE_OPTIMIZATION_THRESHOLD_WIDTH } from '../../domain/constants.ts';
 
 export const DISPLAY_MODE = {
   static: 'static',

@@ -1,6 +1,6 @@
 import Database from './database.js';
 import { validate } from '../domain/validation.ts';
-import { roomInvitationDBSchema } from '../domain/schemas/room-schemas.js';
+import { roomInvitationDBSchema } from '../domain/schemas/room-schemas.ts';
 
 const roomInvitationMetadataProjection = {
   _id: 1,

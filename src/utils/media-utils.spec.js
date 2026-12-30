@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RESOURCE_TYPE } from '../domain/constants.js';
+import { RESOURCE_TYPE } from '../domain/constants.ts';
 import {
   analyzeMediaUrl,
   formatMediaPosition,

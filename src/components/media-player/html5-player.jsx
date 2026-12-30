@@ -8,7 +8,7 @@ import { memoAndTransformProps } from '../../ui/react-helper.jsx';
 import { isInternalSourceType } from '../../utils/source-utils.ts';
 import { useOnComponentUnmount, useStableCallback } from '../../ui/hooks.js';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { MEDIA_ASPECT_RATIO, MEDIA_PROGRESS_INTERVAL_IN_MILLISECONDS } from '../../domain/constants.js';
+import { MEDIA_ASPECT_RATIO, MEDIA_PROGRESS_INTERVAL_IN_MILLISECONDS } from '../../domain/constants.ts';
 import { noop } from '../../utils/noop.ts';
 
 const DEFAULT_HTLM5_PLAYER_PLAYBACK_RANGE = [0, 1];

@@ -3,7 +3,7 @@ import { EventEmitter } from 'node:events';
 import uniqueId from '../utils/unique-id.js';
 import { assert, createSandbox } from 'sinon';
 import BatchController from './batch-controller.js';
-import { BATCH_TYPE } from '../domain/constants.js';
+import { BATCH_TYPE } from '../domain/constants.ts';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 describe('admin-controller', () => {

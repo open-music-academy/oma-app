@@ -15,7 +15,7 @@ import RoomMediaItemStore from '../stores/room-media-item-store.js';
 import RoomInvitationStore from '../stores/room-invitation-store.js';
 import DocumentCommentStore from '../stores/document-comment-store.js';
 import DocumentRevisionStore from '../stores/document-revision-store.js';
-import { EVENT_TYPE, INVALID_ROOM_INVITATION_REASON } from '../domain/constants.js';
+import { EVENT_TYPE, INVALID_ROOM_INVITATION_REASON } from '../domain/constants.ts';
 import DocumentInputMediaItemStore from '../stores/document-input-media-item-store.js';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {

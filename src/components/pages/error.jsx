@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import routes from '../../utils/routes.js';
 import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
-import { HTTP_STATUS } from '../../domain/constants.js';
+import { HTTP_STATUS } from '../../domain/constants.ts';
 import EmptyState, { EMPTY_STATE_STATUS } from '../empty-state.tsx';
 import { IconArrowLeft, IconAlertCircleFilled, IconFileSearch, IconHome, IconBan } from '../icons/icons.tsx';
 

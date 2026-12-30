@@ -8,7 +8,7 @@ import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import CopyrightNoticeEditor from '../../components/copyright-notice-editor.tsx';
 import MediaVolumeSlider from '../../components/media-player/media-volume-slider.tsx';
 import MediaRangeSelector from '../../components/media-player/media-range-selector.tsx';
-import { MEDIA_ASPECT_RATIO, SOURCE_TYPE } from '../../domain/constants.js';
+import { MEDIA_ASPECT_RATIO, SOURCE_TYPE } from '../../domain/constants.ts';
 import MediaRangeReadonlyInput from '../../components/media-player/media-range-readonly-input.tsx';
 import { Form, FormItem } from '../../components/form.tsx';
 import { inputAndButtonClassName } from '../../components/utility-classes.ts';

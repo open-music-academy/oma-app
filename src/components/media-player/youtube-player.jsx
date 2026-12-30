@@ -5,7 +5,7 @@ import { memoAndTransformProps } from '../../ui/react-helper.jsx';
 import { useOnComponentUnmount, useStableCallback } from '../../ui/hooks.js';
 import { useMediaDurations, useYoutubeThumbnailUrl } from './media-hooks.js';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { MEDIA_ASPECT_RATIO, MEDIA_PROGRESS_INTERVAL_IN_MILLISECONDS } from '../../domain/constants.js';
+import { MEDIA_ASPECT_RATIO, MEDIA_PROGRESS_INTERVAL_IN_MILLISECONDS } from '../../domain/constants.ts';
 import { noop } from '../../utils/noop.ts';
 
 const YOUTUBE_STATE = {

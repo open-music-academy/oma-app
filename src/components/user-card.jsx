@@ -10,7 +10,7 @@ import DeleteButton from './delete-button.tsx';
 import { useTranslation } from 'react-i18next';
 import FavoriteToggle from './favorite-toggle.jsx';
 import { useDateFormat } from './locale-context.jsx';
-import { AVATAR_SIZE, FAVORITE_TYPE } from '../domain/constants.js';
+import { AVATAR_SIZE, FAVORITE_TYPE } from '../domain/constants.ts';
 import { IconInfoCircle, IconMail } from './icons/icons.tsx';
 import { favoriteUserShape, roomInvitationShape, roomMemberShape } from '../ui/default-prop-types.js';
 import { noop } from '../utils/noop.ts';

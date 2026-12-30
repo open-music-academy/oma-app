@@ -1,6 +1,6 @@
 import Database from './database.js';
 import { validate } from '../domain/validation.ts';
-import { roomMediaItemDbSchema } from '../domain/schemas/room-media-item-schemas.js';
+import { roomMediaItemDbSchema } from '../domain/schemas/room-media-item-schemas.ts';
 
 class RoomMediaItemStore {
   static dependencies = [Database];

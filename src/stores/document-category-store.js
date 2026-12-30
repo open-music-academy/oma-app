@@ -1,6 +1,6 @@
 import Database from './database.js';
 import { validate } from '../domain/validation.ts';
-import { documentCategoryDbSchema } from '../domain/schemas/document-category-schemas.js';
+import { documentCategoryDbSchema } from '../domain/schemas/document-category-schemas.ts';
 
 const cdnResourceUsageMetadataProjection = {
   _id: 1,

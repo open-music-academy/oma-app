@@ -1,7 +1,7 @@
 import { stub } from 'sinon';
 import uniqueId from './unique-id.js';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { STORAGE_LOCATION_TYPE } from '../domain/constants.js';
+import { STORAGE_LOCATION_TYPE } from '../domain/constants.ts';
 import {
   getStorageLocationTypeForPath,
   getRoomMediaRoomPath,

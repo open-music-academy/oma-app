@@ -11,7 +11,7 @@ import Database from '../stores/database.js';
 import requestUtils from '../utils/request-utils.js';
 import ControllerFactory from './controller-factory.js';
 import ServerConfig from '../bootstrap/server-config.js';
-import { COOKIE_SAME_SITE_POLICY } from '../domain/constants.js';
+import { COOKIE_SAME_SITE_POLICY } from '../domain/constants.ts';
 import { getDisposalInfo, DISPOSAL_PRIORITY } from '../common/di.ts';
 import sessionsStoreSpec from '../stores/collection-specs/sessions.js';
 import { generateSessionId, isSessionValid } from '../utils/session-utils.js';

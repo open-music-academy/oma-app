@@ -4,7 +4,7 @@ import { confirm } from './confirm.tsx';
 import { Form, FormItem, submitForm } from './form.tsx';
 import { Checkbox } from './checkbox.tsx';
 import NeverScrollingTextArea from './never-scrolling-text-area.tsx';
-import { maxDocumentRevisionCreatedBecauseLength } from '../domain/validation-constants.js';
+import { maxDocumentRevisionCreatedBecauseLength } from '../domain/validation-constants.ts';
 
 export function confirmDiscardUnsavedChanges(t, onOk, onCancel = () => {}) {
   confirm({

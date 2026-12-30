@@ -4,16 +4,16 @@ import httpErrors from 'http-errors';
 import routes from '../utils/routes.js';
 import { getRouteWildcardValue } from '../utils/route-utils.ts';
 import PageRenderer from './page-renderer.jsx';
-import { PAGE_NAME } from '../domain/page-name.js';
-import permissions from '../domain/permissions.js';
+import { PAGE_NAME } from '../domain/page-name.ts';
+import permissions from '../domain/permissions.ts';
 import RoomService from '../services/room-service.js';
 import UserService from '../services/user-service.js';
 import MailService from '../services/mail-service.js';
 import ServerConfig from '../bootstrap/server-config.js';
 import DocumentService from '../services/document-service.js';
-import multipartMiddleware from '../domain/multipart-middleware.js';
-import needsPermission from '../domain/needs-permission-middleware.js';
-import needsAuthentication from '../domain/needs-authentication-middleware.js';
+import multipartMiddleware from '../domain/multipart-middleware.ts';
+import needsPermission from '../domain/needs-permission-middleware.ts';
+import needsAuthentication from '../domain/needs-authentication-middleware.ts';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
 import { validateBody, validateParams, validateQuery } from '../domain/validation-middleware.ts';
 import { isRoomOwner, isRoomOwnerOrInvitedCollaborator, isRoomOwnerOrInvitedMember } from '../utils/room-utils.js';
@@ -22,7 +22,7 @@ import {
   NOT_ROOM_OWNER_OR_MEMBER_ERROR_MESSAGE,
   NOT_ROOM_OWNER_OR_COLLABORATOR_ERROR_MESSAGE,
   ROOM_USER_ROLE
-} from '../domain/constants.js';
+} from '../domain/constants.ts';
 import {
   postRoomBodySchema,
   getRoomParamsSchema,
@@ -45,7 +45,7 @@ import {
   getSingleRoomMediaOverviewParamsSchema,
   postRoomMediaParamsSchema,
   patchRoomContentBodySchema
-} from '../domain/schemas/room-schemas.js';
+} from '../domain/schemas/room-schemas.ts';
 
 const jsonParser = express.json();
 

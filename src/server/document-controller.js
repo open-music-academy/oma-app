@@ -3,16 +3,16 @@ import httpErrors from 'http-errors';
 import routes from '../utils/routes.js';
 import { getRouteWildcardValue } from '../utils/route-utils.ts';
 import PageRenderer from './page-renderer.jsx';
-import { PAGE_NAME } from '../domain/page-name.js';
+import { PAGE_NAME } from '../domain/page-name.ts';
 import { isRoomOwner } from '../utils/room-utils.js';
 import RoomService from '../services/room-service.js';
 import { shuffleItems } from '../utils/array-utils.js';
 import ServerConfig from '../bootstrap/server-config.js';
 import SettingService from '../services/setting-service.js';
 import DocumentService from '../services/document-service.js';
-import { DOC_VIEW_QUERY_PARAM } from '../domain/constants.js';
-import needsPermission from '../domain/needs-permission-middleware.js';
-import permissions, { hasUserPermission } from '../domain/permissions.js';
+import { DOC_VIEW_QUERY_PARAM } from '../domain/constants.ts';
+import needsPermission from '../domain/needs-permission-middleware.ts';
+import permissions, { hasUserPermission } from '../domain/permissions.ts';
 import DocumentRatingService from '../services/document-rating-service.js';
 import DocumentRequestService from '../services/document-request-service.js';
 import { canEditDocument, canViewDocument } from '../utils/document-utils.js';
@@ -33,7 +33,7 @@ import {
   getPublicNonArchivedDocumentsByContributingUserQuery,
   getSearchableDocumentsTitlesQuerySchema,
   publishDocumentBodySchema
-} from '../domain/schemas/document-schemas.js';
+} from '../domain/schemas/document-schemas.ts';
 
 const { NotFound, Forbidden, Unauthorized } = httpErrors;
 

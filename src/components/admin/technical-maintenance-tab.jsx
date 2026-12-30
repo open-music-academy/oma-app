@@ -5,7 +5,7 @@ import Logger from '../../common/logger.js';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { useDateFormat } from '../locale-context.jsx';
-import { BATCH_TYPE } from '../../domain/constants.js';
+import { BATCH_TYPE } from '../../domain/constants.ts';
 import { handleApiError } from '../../ui/error-helper.js';
 import WarningIcon from '../icons/general/warning-icon.jsx';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';

@@ -1,5 +1,5 @@
 import uniqueId from './unique-id.js';
-import { ROLE } from '../domain/constants.js';
+import { ROLE } from '../domain/constants.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { canEditDocument, canRestoreDocumentRevisions, canViewDocument } from './document-utils.js';
 

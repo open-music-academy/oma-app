@@ -1,4 +1,4 @@
-import { DAY_OF_WEEK } from '../domain/constants.js';
+import { DAY_OF_WEEK } from '../domain/constants.ts';
 
 export function getDayOfWeek(date) {
   const day = date.getUTCDay();

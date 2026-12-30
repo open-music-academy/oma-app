@@ -2,7 +2,7 @@ import * as z from 'zod';
 import React from 'react';
 import SeparatorIcon from './separator-icon.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
-import { PLUGIN_GROUP } from '../../domain/constants.js';
+import { PLUGIN_GROUP } from '../../domain/constants.ts';
 import { COLOR_INTENSITY, TITLE_POSITION } from './constants.ts';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';

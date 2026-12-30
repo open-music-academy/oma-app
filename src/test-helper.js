@@ -18,7 +18,7 @@ import DocumentCategoryService from './services/document-category-service.js';
 import { createDocumentInputUploadedFileName } from './utils/document-input-utils.js';
 import { APP_CONFIG } from './bootstrap/app-config.js';
 import { createContainer, disposeContainer } from './bootstrap/server-bootstrapper.js';
-import { CDN_URL_PREFIX, DEFAULT_CONTENT_TYPE, SAVE_USER_RESULT } from './domain/constants.js';
+import { CDN_URL_PREFIX, DEFAULT_CONTENT_TYPE, SAVE_USER_RESULT } from './domain/constants.ts';
 
 async function purgeDatabase(db) {
   const collections = await db._db.collections();

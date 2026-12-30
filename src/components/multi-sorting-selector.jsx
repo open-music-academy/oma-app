@@ -5,7 +5,7 @@ import { IconArrowBackUp, IconPlus } from './icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import SortingSelector from './sorting-selector.jsx';
 import { replaceItemAt } from '../utils/array-utils.js';
-import { SORTING_DIRECTION } from '../domain/constants.js';
+import { SORTING_DIRECTION } from '../domain/constants.ts';
 
 function MultiSortingSelector({ sortings, defaultSorting, options, size = 'middle', onChange }) {
   const { t } = useTranslation('multiSortingSelector');

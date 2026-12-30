@@ -1,6 +1,6 @@
 import * as z from 'zod';
 import { idOrKeySchema } from './shared-schemas.ts';
-import { maxDocumentCategoryNameLength } from '../validation-constants.js';
+import { maxDocumentCategoryNameLength } from '../validation-constants.ts';
 
 export const getDocumentCategoryPageParamsSchema = z.looseObject({
   documentCategoryId: idOrKeySchema
@@ -32,3 +32,5 @@ export const postDocumentCategoryBodySchema = z.strictObject({
 export const patchDocumentCategoryDocumentsBodySchema = z.strictObject({
   documentIds: z.array(idOrKeySchema)
 });
+
+export type DbDocumentCategory = z.infer<typeof documentCategoryDbSchema>;

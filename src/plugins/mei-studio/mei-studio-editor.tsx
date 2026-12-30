@@ -29,7 +29,7 @@ import { ensureAreExcluded } from '../../utils/array-utils.js';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import { useService } from '../../components/container-context.js';
 import { usePercentageFormat } from '../../components/locale-context.jsx';
-import { SOURCE_TYPE } from '../../domain/constants.js';
+import { SOURCE_TYPE } from '../../domain/constants.ts';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.ts';
 import { Form, FormItem } from '../../components/form.tsx';
 import type { SectionEditorProps } from '../plugin-types.ts';

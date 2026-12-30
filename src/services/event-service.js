@@ -12,7 +12,7 @@ import NotificationStore from '../stores/notification-store.js';
 import TransactionRunner from '../stores/transaction-runner.js';
 import DocumentInputStore from '../stores/document-input-store.js';
 import DocumentRevisionStore from '../stores/document-revision-store.js';
-import { EVENT_TYPE, NOTIFICATION_EXPIRATION_IN_MONTHS } from '../domain/constants.js';
+import { EVENT_TYPE, NOTIFICATION_EXPIRATION_IN_MONTHS } from '../domain/constants.ts';
 
 const logger = new Logger(import.meta.url);
 

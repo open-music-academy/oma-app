@@ -3,7 +3,7 @@ import { Tooltip } from './tooltip.tsx';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import DocumentIcon from './icons/general/document-icon.jsx';
-import { SEARCH_RESOURCE_TYPE } from '../domain/constants.js';
+import { SEARCH_RESOURCE_TYPE } from '../domain/constants.ts';
 import { getResourceIconByResourceType } from '../utils/resource-utils.js';
 
 function RsourceTypeIcon({ searchResourceType }) {

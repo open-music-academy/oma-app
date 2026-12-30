@@ -18,9 +18,9 @@ import React, { useState, useEffect, Fragment } from 'react';
 import { IconX, IconDeviceFloppy, IconLoader2 } from './icons/icons.tsx';
 import { documentCommentShape } from '../ui/default-prop-types.js';
 import { confirmDocumentCommentDelete } from './confirmation-dialogs.jsx';
-import permissions, { hasUserPermission } from '../domain/permissions.js';
+import permissions, { hasUserPermission } from '../domain/permissions.ts';
 import { groupDocumentCommentsByTopic } from '../utils/document-comment-utils.js';
-import { maxDocumentCommentTextLength, maxDocumentCommentTopicLength } from '../domain/validation-constants.js';
+import { maxDocumentCommentTextLength, maxDocumentCommentTopicLength } from '../domain/validation-constants.ts';
 
 const NEW_TOPIC_PANEL_KEY = '__NEW_TOPIC__';
 

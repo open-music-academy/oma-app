@@ -9,7 +9,7 @@ import { Container } from '../common/di.ts';
 import ReactDOMServer from 'react-dom/server';
 import cloneDeep from '../utils/clone-deep.js';
 import requestUtils from '../utils/request-utils.js';
-import PageResolver from '../domain/page-resolver.js';
+import PageResolver from '../domain/page-resolver.ts';
 import ServerConfig from '../bootstrap/server-config.js';
 import { getFilesToPreload } from './page-files.js';
 import { SUPPORTED_UI_LANGUAGES } from '../resources/ui-language.js';

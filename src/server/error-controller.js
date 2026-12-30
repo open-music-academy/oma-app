@@ -2,10 +2,10 @@ import createError from 'http-errors';
 import routes from '../utils/routes.js';
 import Logger from '../common/logger.js';
 import PageRenderer from './page-renderer.jsx';
-import { PAGE_NAME } from '../domain/page-name.js';
+import { PAGE_NAME } from '../domain/page-name.ts';
 import requestUtils from '../utils/request-utils.js';
 import ServerConfig from '../bootstrap/server-config.js';
-import { ERROR_CODES, HTTP_STATUS } from '../domain/constants.js';
+import { ERROR_CODES, HTTP_STATUS } from '../domain/constants.ts';
 import { ValidationError } from '../domain/validation.ts';
 
 const logger = new Logger(import.meta.url);

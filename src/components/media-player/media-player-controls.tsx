@@ -8,7 +8,7 @@ import MediaVolumeSlider from './media-volume-slider.tsx';
 import PlayIcon from '../icons/media-player/play-icon.jsx';
 import PauseIcon from '../icons/media-player/pause-icon.jsx';
 import { formatMillisecondsAsDuration } from '../../utils/media-utils.js';
-import { DEFAULT_MEDIA_PLAYBACK_RATE, MEDIA_PLAYBACK_RATES } from '../../domain/constants.js';
+import { DEFAULT_MEDIA_PLAYBACK_RATE, MEDIA_PLAYBACK_RATES } from '../../domain/constants.ts';
 import {
   IconDownload,
   IconMaximize,

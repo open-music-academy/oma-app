@@ -1,5 +1,5 @@
 import * as z from 'zod';
-import { MAX_SEARCH_QUERY_LENGTH } from '../constants.js';
+import { MAX_SEARCH_QUERY_LENGTH } from '../constants.ts';
 import { trimmedStringSchema } from './shared-schemas.ts';
 
 export const getSearchQuerySchema = z.strictObject({

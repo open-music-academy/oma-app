@@ -6,7 +6,7 @@ import {
   CDN_URL_PREFIX,
   ROOM_MEDIA_STORAGE_PATH_PATTERN,
   MEDIA_LIBRRY_STORAGE_PATH_PATTERN
-} from '../domain/constants.js';
+} from '../domain/constants.ts';
 
 export type SourceType = (typeof SOURCE_TYPE)[keyof typeof SOURCE_TYPE];
 

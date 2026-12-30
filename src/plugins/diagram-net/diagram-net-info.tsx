@@ -2,7 +2,7 @@ import * as z from 'zod';
 import React from 'react';
 import cloneDeep from '../../utils/clone-deep.js';
 import DiagramNetIcon from './diagram-net-icon.tsx';
-import { PLUGIN_GROUP } from '../../domain/constants.js';
+import { PLUGIN_GROUP } from '../../domain/constants.ts';
 import { validate } from '../../domain/validation.ts';
 import type { TFunction } from 'i18next';
 import type { PluginInfo } from '../plugin-types.ts';

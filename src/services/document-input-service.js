@@ -17,7 +17,7 @@ import TransactionRunner from '../stores/transaction-runner.js';
 import DocumentInputStore from '../stores/document-input-store.js';
 import RoomMediaItemStore from '../stores/room-media-item-store.js';
 import DocumentRevisionStore from '../stores/document-revision-store.js';
-import { CDN_URL_PREFIX, DEFAULT_CONTENT_TYPE } from '../domain/constants.js';
+import { CDN_URL_PREFIX, DEFAULT_CONTENT_TYPE } from '../domain/constants.ts';
 import DocumentInputMediaItemStore from '../stores/document-input-media-item-store.js';
 import { createDocumentInputUploadedFileName } from '../utils/document-input-utils.js';
 import { isRoomOwnerOrInvitedMember, isRoomOwnerOrInvitedCollaborator, isRoomOwner } from '../utils/room-utils.js';

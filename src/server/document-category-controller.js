@@ -4,9 +4,9 @@ import routes from '../utils/routes.js';
 import slugify from '@sindresorhus/slugify';
 import { getRouteWildcardValue } from '../utils/route-utils.ts';
 import PageRenderer from './page-renderer.jsx';
-import permissions from '../domain/permissions.js';
-import { PAGE_NAME } from '../domain/page-name.js';
-import needsPermission from '../domain/needs-permission-middleware.js';
+import permissions from '../domain/permissions.ts';
+import { PAGE_NAME } from '../domain/page-name.ts';
+import needsPermission from '../domain/needs-permission-middleware.ts';
 import DocumentCategoryService from '../services/document-category-service.js';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
 import { validateBody, validateParams } from '../domain/validation-middleware.ts';
@@ -15,7 +15,7 @@ import {
   getDocumentCategoryPageParamsSchema,
   patchDocumentCategoryDocumentsBodySchema,
   postDocumentCategoryBodySchema
-} from '../domain/schemas/document-category-schemas.js';
+} from '../domain/schemas/document-category-schemas.ts';
 
 const { NotFound } = httpErrors;
 const jsonParser = express.json();

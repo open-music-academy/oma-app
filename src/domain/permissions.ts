@@ -1,4 +1,4 @@
-import { ROLE } from './constants.js';
+import { ROLE, type Role } from './constants.ts';
 
 const BROWSE_USERS = 'browse-users';
 const MANAGE_USERS = 'manage-users';
@@ -17,14 +17,16 @@ const DELETE_ANY_PRIVATE_CONTENT = 'delete-any-private-content';
 const UPLOAD_WITHOUT_RESTRICTION = 'upload-without-restriction';
 const MANAGE_DELETED_PUBLIC_CONTENT = 'manage-deleted-public-content';
 
-const userPermissions = [CREATE_CONTENT, BROWSE_STORAGE, DELETE_OWN_PRIVATE_CONTENT];
+const userPermissions: Permission[] = [CREATE_CONTENT, BROWSE_STORAGE, DELETE_OWN_PRIVATE_CONTENT];
 
-const accreditedAuthorPermissions = [...userPermissions, PROTECT_OWN_PUBLIC_CONTENT];
+const accreditedAuthorPermissions: Permission[] = [...userPermissions, PROTECT_OWN_PUBLIC_CONTENT];
 
-const editorPermissions = [...new Set([...userPermissions, ...accreditedAuthorPermissions, MANAGE_PUBLIC_CONTENT])];
+const editorPermissions: Permission[] = [
+  ...new Set<Permission>([...userPermissions, ...accreditedAuthorPermissions, MANAGE_PUBLIC_CONTENT])
+];
 
-const maintainerPermissions = [
-  ...new Set([
+const maintainerPermissions: Permission[] = [
+  ...new Set<Permission>([
     ...userPermissions,
     ...accreditedAuthorPermissions,
     ...editorPermissions,
@@ -38,8 +40,8 @@ const maintainerPermissions = [
   ])
 ];
 
-const adminPermissions = [
-  ...new Set([
+const adminPermissions: Permission[] = [
+  ...new Set<Permission>([
     ...userPermissions,
     ...accreditedAuthorPermissions,
     ...editorPermissions,
@@ -51,7 +53,7 @@ const adminPermissions = [
   ])
 ];
 
-const permissionsPerRole = {
+const permissionsPerRole: Record<Role, Permission[]> = {
   [ROLE.user]: userPermissions,
   [ROLE.accreditedAuthor]: accreditedAuthorPermissions,
   [ROLE.editor]: editorPermissions,
@@ -59,15 +61,22 @@ const permissionsPerRole = {
   [ROLE.admin]: adminPermissions
 };
 
-export function hasUserPermission(user, permission) {
-  return permissionsPerRole[user?.role]?.includes(permission);
+// Users can come from the page data or the request, so the role can be missing or unknown
+type UserWithRole = { _id?: string; role?: string } | null | undefined;
+
+function getPermissionsOfRole(user: UserWithRole): Permission[] | undefined {
+  return permissionsPerRole[user?.role as Role];
 }
 
-export function getUserPermissions(user) {
-  return permissionsPerRole[user?.role] || [];
+export function hasUserPermission(user: UserWithRole, permission: Permission) {
+  return getPermissionsOfRole(user)?.includes(permission) ?? false;
 }
 
-export default {
+export function getUserPermissions(user: UserWithRole) {
+  return getPermissionsOfRole(user) || [];
+}
+
+const permissions = {
   BROWSE_USERS,
   MANAGE_USERS,
   MANAGE_SETUP,
@@ -84,4 +93,8 @@ export default {
   DELETE_ANY_PRIVATE_CONTENT,
   UPLOAD_WITHOUT_RESTRICTION,
   MANAGE_DELETED_PUBLIC_CONTENT
-};
+} as const;
+
+export type Permission = (typeof permissions)[keyof typeof permissions];
+
+export default permissions;

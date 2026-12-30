@@ -10,7 +10,7 @@ import ObjectWidthSlider from '../object-width-slider.tsx';
 import WarningIcon from '../icons/general/warning-icon.jsx';
 import { ensureIsExcluded } from '../../utils/array-utils.js';
 import { memoAndTransformProps } from '../../ui/react-helper.jsx';
-import { MEDIA_ASPECT_RATIO, MULTITRACK_PLAYER_TYPE, SOURCE_TYPE } from '../../domain/constants.js';
+import { MEDIA_ASPECT_RATIO, MULTITRACK_PLAYER_TYPE, SOURCE_TYPE, type ValueOf } from '../../domain/constants.ts';
 import { FormItem } from '../form.tsx';
 import type { RadioChangeEvent } from '../radio.tsx';
 
@@ -19,10 +19,13 @@ const RadioButton = Radio.Button;
 
 // The form items for the settings of a player's content; the `use…` props choose the ones it has
 
+type MultitrackPlayerType = ValueOf<typeof MULTITRACK_PLAYER_TYPE>;
+type AspectRatio = ValueOf<typeof MEDIA_ASPECT_RATIO>;
+
 type PlayerSettings = {
-  multitrackPlayerType?: string;
+  multitrackPlayerType?: MultitrackPlayerType;
   showVideo?: boolean;
-  aspectRatio?: string;
+  aspectRatio?: AspectRatio;
   posterImage?: { sourceUrl: string };
   width?: number;
   initialVolume: number;
@@ -59,7 +62,7 @@ function PlayerSettingsEditor({
     onContentChange(newContent);
   };
 
-  const handleMultitrackPlayerTypeChanged = (event: RadioChangeEvent<string>) => {
+  const handleMultitrackPlayerTypeChanged = (event: RadioChangeEvent<MultitrackPlayerType>) => {
     const newMultitrackPlayerType = event.target.value;
 
     const newContent: Partial<PlayerSettings> = { multitrackPlayerType: newMultitrackPlayerType };
@@ -93,7 +96,7 @@ function PlayerSettingsEditor({
     changeContent(newContent);
   };
 
-  const handleAspectRatioChanged = (event: RadioChangeEvent<string>) => {
+  const handleAspectRatioChanged = (event: RadioChangeEvent<AspectRatio>) => {
     changeContent({ aspectRatio: event.target.value });
   };
 

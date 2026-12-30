@@ -3,7 +3,7 @@ import {
   maxDocumentShortDescriptionLength,
   maxDocumentTagLength,
   minDocumentTagLength
-} from '../domain/validation-constants.js';
+} from '../domain/validation-constants.ts';
 
 export const DOCUMENT_METADATA_MODAL_MODE = {
   create: 'create',

@@ -9,3 +9,5 @@ export const searchRequestDBSchema = z.strictObject({
   registeredOn: z.date(),
   expiresOn: z.date()
 });
+
+export type DbSearchRequest = z.infer<typeof searchRequestDBSchema>;

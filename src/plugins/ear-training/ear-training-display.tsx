@@ -9,7 +9,7 @@ import AbcNotation from '../../components/abc-notation.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import CardSelector from '../../components/card-selector.tsx';
 import React, { Fragment, useEffect, useState } from 'react';
-import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
+import { MEDIA_SCREEN_MODE } from '../../domain/constants.ts';
 import IterationPanel from '../../components/iteration-panel.tsx';
 import { useService } from '../../components/container-context.js';
 import CopyrightNotice from '../../components/copyright-notice.tsx';

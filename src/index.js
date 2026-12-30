@@ -1,6 +1,6 @@
 import Graceful from 'node-graceful';
 import Logger from './common/logger.js';
-import { ROLE } from './domain/constants.js';
+import { ROLE } from './domain/constants.ts';
 import UserService from './services/user-service.js';
 import ServerConfig from './bootstrap/server-config.js';
 import EducanduServer from './server/educandu-server.js';

@@ -1,7 +1,7 @@
 import by from 'thenby';
 import escapeStringRegexp from 'escape-string-regexp';
 import { useCallback, useMemo, useState } from 'react';
-import { SORTING_DIRECTION } from '../domain/constants.js';
+import { SORTING_DIRECTION } from '../domain/constants.ts';
 
 const SEPARATOR = '~';
 

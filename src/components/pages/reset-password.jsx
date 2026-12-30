@@ -9,7 +9,7 @@ import PasswordField from '../password-field.jsx';
 import { useSetUser, useUser } from '../user-context.jsx';
 import WarningIcon from '../icons/general/warning-icon.jsx';
 import UserApiClient from '../../api-clients/user-api-client.js';
-import { PENDING_PASSWORD_RESET_REQUEST_EXPIRATION_IN_MINUTES } from '../../domain/constants.js';
+import { PENDING_PASSWORD_RESET_REQUEST_EXPIRATION_IN_MINUTES } from '../../domain/constants.ts';
 
 function ResetPassword() {
   const user = useUser();

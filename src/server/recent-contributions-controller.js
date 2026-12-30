@@ -1,8 +1,8 @@
 import PageRenderer from './page-renderer.jsx';
-import permissions from '../domain/permissions.js';
-import { PAGE_NAME } from '../domain/page-name.js';
+import permissions from '../domain/permissions.ts';
+import { PAGE_NAME } from '../domain/page-name.ts';
 import { validateQuery } from '../domain/validation-middleware.ts';
-import needsPermission from '../domain/needs-permission-middleware.js';
+import needsPermission from '../domain/needs-permission-middleware.ts';
 import { paginationSchema } from '../domain/schemas/shared-schemas.ts';
 import RecentContributionsService from './recent-contributions-service.js';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';

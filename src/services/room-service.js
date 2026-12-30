@@ -37,7 +37,7 @@ import {
   DEFAULT_CONTENT_TYPE,
   INVALID_ROOM_INVITATION_REASON,
   PENDING_ROOM_INVITATION_EXPIRATION_IN_DAYS
-} from '../domain/constants.js';
+} from '../domain/constants.ts';
 
 const { BadRequest, Forbidden, NotFound } = httpErrors;
 

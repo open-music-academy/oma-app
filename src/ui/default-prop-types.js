@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import { isBrowser } from './browser-helper.js';
-import { PAGE_NAME } from '../domain/page-name.js';
+import { PAGE_NAME } from '../domain/page-name.ts';
 import {
   BATCH_TYPE,
   TASK_TYPE,
@@ -9,7 +9,7 @@ import {
   EVENT_TYPE,
   CDN_RESOURCES_CONSOLIDATION_TYPE,
   FAVORITE_TYPE
-} from '../domain/constants.js';
+} from '../domain/constants.ts';
 
 // biome-ignore lint/suspicious/noShadow: fallback class named like the browser global it replaces
 const File = isBrowser() ? window.File : class File {};

@@ -24,3 +24,5 @@ export const storagePlanDBSchema = z.strictObject({
   name: z.string().min(1),
   maxBytes: z.number().min(0).max(Number.MAX_SAFE_INTEGER)
 });
+
+export type DbStoragePlan = z.infer<typeof storagePlanDBSchema>;

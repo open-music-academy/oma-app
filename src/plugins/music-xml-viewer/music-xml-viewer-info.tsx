@@ -1,7 +1,7 @@
 import * as z from 'zod';
 import React from 'react';
 import cloneDeep from '../../utils/clone-deep.js';
-import { PLUGIN_GROUP } from '../../domain/constants.js';
+import { PLUGIN_GROUP } from '../../domain/constants.ts';
 import MusicXmlViewerIcon from './music-xml-viewer-icon.tsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { DEFAULT_ZOOM_VALUE, MAX_ZOOM_VALUE, MIN_ZOOM_VALUE } from './constants.ts';

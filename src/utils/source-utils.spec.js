@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SOURCE_TYPE } from '../domain/constants.js';
+import { SOURCE_TYPE } from '../domain/constants.ts';
 import {
   getSourceType,
   getPortableUrl,

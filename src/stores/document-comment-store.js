@@ -1,6 +1,6 @@
 import Database from './database.js';
 import { validate } from '../domain/validation.ts';
-import { documentCommentDBSchema } from '../domain/schemas/document-comment-schemas.js';
+import { documentCommentDBSchema } from '../domain/schemas/document-comment-schemas.ts';
 
 class DocumentCommentStore {
   static dependencies = [Database];
