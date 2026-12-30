@@ -3,10 +3,10 @@
 Examples: `content-management` (the page loads its data by API) and `document-category` (the controller supplies the data).
 
 1. **Name:** add it to `PAGE_NAME` in `src/domain/page-name.ts`. The value is in kebab case and equals the file name of the component.
-2. **Component** `src/components/pages/<name>.tsx`, with a default export. It gets `initialState` and wraps its content in `PageTemplate`. As long as `page-template.tsx` is JavaScript, a TypeScript page has to give it a type, as `src/components/pages/room.tsx` does: `const PageTemplate = JsPageTemplate as unknown as ComponentType<{ children: ReactNode }>`.
+2. **Component** `src/components/pages/<name>.tsx`, with a default export. It gets `initialState` and wraps its content in `PageTemplate`. The types of the data are in `src/ui/client-types.ts`.
 3. **Resolver:** add the dynamic import to `pageImporters` in `src/domain/page-resolver.ts`. The page is then a chunk of its own, and the server preloads its files.
 4. **URL:** add a function to `src/utils/routes.ts` and use it for all links.
-5. **Controller** `src/server/<name>-controller.js` or an existing one that fits: `registerPages(router)` with the permission, and a handler that calls `this.pageRenderer.sendPage(req, res, PAGE_NAME.x, initialState)`. List a new controller in `pageAndApiControllers` in `src/server/controller-factory.ts`.
+5. **Controller** `src/server/<name>-controller.ts` or an existing one that fits: `registerPages(router)` with the permission, and a handler that calls `this.pageRenderer.sendPage(req, res, PAGE_NAME.x, initialState)`. List a new controller in `pageAndApiControllers` in `src/server/controller-factory.ts`.
 6. **Data in `initialState`** goes through `ClientDataMappingService` and must be serializable: dates as ISO strings. Everything in it is visible in the page's source.
 7. **Translations:** the page's title in `src/resources/page-names.yml`, its texts in `src/components/pages/<name>.yml`.
 8. **Styles:** an `@source` line in `src/tailwind.css`. The page title has a shared class, `pageTitleClassName` in `src/components/utility-classes.ts`.

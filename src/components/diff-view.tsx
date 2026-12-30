@@ -34,7 +34,7 @@ const DIFF_VARIABLES = {
 type DiffViewProps = {
   diff: {
     hunks: HunkData[];
-    tokens: HunkTokens;
+    tokens: HunkTokens | null;
     type: DiffType;
   };
 };

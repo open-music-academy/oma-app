@@ -1,4 +1,6 @@
-import by from 'thenby';
+import type { ChangeEvent } from 'react';
+import type { ClientRequest, SearchResult } from '../../ui/client-types.ts';
+import { firstBy as by } from 'thenby';
 import SearchBar from '../search-bar.tsx';
 import routes from '../../utils/routes.ts';
 import Logger from '../../common/logger.ts';
@@ -8,22 +10,22 @@ import TagsExpander from '../tags-expander.tsx';
 import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.tsx';
 import { useRequest } from '../request-context.ts';
-import SortingSelector from '../sorting-selector.tsx';
+import SortingSelector, { type Sorting } from '../sorting-selector.tsx';
 import { useDateFormat } from '../locale-context.tsx';
 import CloseIcon from '../icons/general/close-icon.tsx';
 import ResourceTypeCell from '../resource-type-cell.tsx';
 import ResourceInfoCell from '../resource-info-cell.tsx';
 import { handleApiError } from '../../ui/error-helper.ts';
-import { DataTable } from '../data-table.tsx';
+import { DataTable, type DataTableColumn } from '../data-table.tsx';
 import { Collapse } from '../collapse.tsx';
 import { Empty } from '../empty.tsx';
 import { Tag } from '../tag.tsx';
-import { Radio } from '../radio.tsx';
+import { Radio, type RadioChangeEvent } from '../radio.tsx';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
 import SearchApiClient from '../../api-clients/search-api-client.ts';
 import { ensureIsExcluded, ensureIsIncluded } from '../../utils/array-utils.ts';
-import { SEARCH_RESOURCE_TYPE, SORTING_DIRECTION } from '../../domain/constants.ts';
+import { SEARCH_RESOURCE_TYPE, SORTING_DIRECTION, type ValueOf } from '../../domain/constants.ts';
 import { pageTitleClassName, tableWithPaginationClassName } from '../utility-classes.ts';
 
 const logger = new Logger(import.meta.url);
@@ -37,20 +39,27 @@ const SORTING_VALUE = {
   createdOn: 'createdOn',
   updatedOn: 'updatedOn',
   averageRatingValue: 'averageRatingValue'
-};
+} as const;
 
-const getSanitizedQueryFromRequest = request => {
+type SearchResourceType = ValueOf<typeof SEARCH_RESOURCE_TYPE>;
+type Row = SearchResult & { key: string };
+
+// Whether a parameter of the URL is one of the known values
+const isOneOf = <T extends string>(values: Record<string, T>, value: string | undefined): value is T =>
+  Object.values<string | undefined>(values).includes(value);
+
+const getSanitizedQueryFromRequest = (request: ClientRequest) => {
   const query = request.query;
   const pageNumber = Number(query.page);
   const pageSizeNumber = Number(query.pageSize);
 
   return {
-    query: query.query.trim(),
+    query: query.query!.trim(),
     tags: (query.tags?.trim() || '').split(',').filter(tag => tag),
-    type: Object.values(SEARCH_RESOURCE_TYPE).includes(query.type) ? query.type : SEARCH_RESOURCE_TYPE.document,
+    type: isOneOf(SEARCH_RESOURCE_TYPE, query.type) ? query.type : SEARCH_RESOURCE_TYPE.document,
     text: query.text?.trim() || '',
-    sorting: Object.values(SORTING_VALUE).includes(query.sorting) ? query.sorting : SORTING_VALUE.relevance,
-    direction: Object.values(SORTING_DIRECTION).includes(query.direction) ? query.direction : SORTING_DIRECTION.desc,
+    sorting: isOneOf(SORTING_VALUE, query.sorting) ? query.sorting : SORTING_VALUE.relevance,
+    direction: isOneOf(SORTING_DIRECTION, query.direction) ? query.direction : SORTING_DIRECTION.desc,
     page: !isNaN(pageNumber) ? pageNumber : 1,
     pageSize: !isNaN(pageSizeNumber) ? pageSizeNumber : 10
   };
@@ -62,19 +71,19 @@ function Search() {
   const { formatDate } = useDateFormat();
   const searchApiClient = useSessionAwareApiClient(SearchApiClient);
 
-  const [allTags, setAllTags] = useState([]);
+  const [allTags, setAllTags] = useState<string[]>([]);
   const [isSearching, setIsSearching] = useState(true);
-  const [displayedRows, setDisplayedRows] = useState([]);
-  const [searchResults, setSearchResults] = useState([]);
-  const [unselectedTags, setUnselectedTags] = useState([]);
+  const [displayedRows, setDisplayedRows] = useState<Row[]>([]);
+  const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
+  const [unselectedTags, setUnselectedTags] = useState<string[]>([]);
 
   const requestQuery = getSanitizedQueryFromRequest(request);
 
   const [textFilter, setTextFilter] = useState(requestQuery.text);
   const [searchText, setSearchText] = useState(requestQuery.query);
   const [selectedTags, setSelectedTags] = useState(requestQuery.tags);
-  const [searchResourceType, setSearchResourceType] = useState(requestQuery.type);
-  const [sorting, setSorting] = useState({ value: requestQuery.sorting, direction: requestQuery.direction });
+  const [searchResourceType, setSearchResourceType] = useState<SearchResourceType>(requestQuery.type);
+  const [sorting, setSorting] = useState<Sorting>({ value: requestQuery.sorting, direction: requestQuery.direction });
   const [pagination, setPagination] = useState({ page: requestQuery.page, pageSize: requestQuery.pageSize });
 
   const sortingOptions = [
@@ -90,21 +99,22 @@ function Search() {
   ];
 
   const sorters = useMemo(
-    () => ({
+    (): Record<string, (rowsToSort: Row[]) => Row[]> => ({
       relevance: rowsToSort =>
         rowsToSort.sort(
-          by(row => row.relevance, sorting.direction).thenBy(row => row.updatedOn, SORTING_DIRECTION.desc)
+          by((row: Row) => row.relevance, sorting.direction).thenBy(row => row.updatedOn, SORTING_DIRECTION.desc)
         ),
       averageRatingValue: rowsToSort =>
         rowsToSort.sort(
-          by(row => (row.rating ? row.rating.averageRatingValue : -1), sorting.direction).thenBy(
+          by((row: Row) => (row.rating ? row.rating.averageRatingValue : -1), sorting.direction).thenBy(
             row => (row.rating ? row.rating.ratingsCount : 0),
             SORTING_DIRECTION.desc
           )
         ),
-      title: rowsToSort => rowsToSort.sort(by(row => row.title, { direction: sorting.direction, ignoreCase: true })),
-      createdOn: rowsToSort => rowsToSort.sort(by(row => row.createdOn, sorting.direction)),
-      updatedOn: rowsToSort => rowsToSort.sort(by(row => row.updatedOn, sorting.direction))
+      title: rowsToSort =>
+        rowsToSort.sort(by((row: Row) => row.title, { direction: sorting.direction, ignoreCase: true })),
+      createdOn: rowsToSort => rowsToSort.sort(by((row: Row) => row.createdOn, sorting.direction)),
+      updatedOn: rowsToSort => rowsToSort.sort(by((row: Row) => row.updatedOn, sorting.direction))
     }),
     [sorting.direction]
   );
@@ -162,11 +172,11 @@ function Search() {
 
     const sorter = sorters[sorting.value];
 
-    const doesRowMatchResourceType = row => {
+    const doesRowMatchResourceType = (row: Row) => {
       return searchResourceType === SEARCH_RESOURCE_TYPE.any || row.searchResourceType === searchResourceType;
     };
 
-    const doesRowMatchTextFilter = row => {
+    const doesRowMatchTextFilter = (row: Row) => {
       const sanitizedTextFilter = textFilter.trim().toLowerCase();
       return (
         !sanitizedTextFilter
@@ -175,7 +185,7 @@ function Search() {
       );
     };
 
-    const doesRowMatchSelectedTags = row => {
+    const doesRowMatchSelectedTags = (row: Row) => {
       return selectedTags.every(selectedTag => row.tags.some(tag => tag.toLowerCase() === selectedTag));
     };
 
@@ -189,17 +199,18 @@ function Search() {
     setDisplayedRows(sortedRows);
   }, [searchResults, selectedTags, searchResourceType, textFilter, sorting, sorters]);
 
-  const handleTextFilterChange = event => setTextFilter(event.target.value);
-  const handleSelectTag = tag => setSelectedTags(ensureIsIncluded(selectedTags, tag));
-  const handleDeselectTag = tag => setSelectedTags(ensureIsExcluded(selectedTags, tag));
+  const handleTextFilterChange = (event: ChangeEvent<HTMLInputElement>) => setTextFilter(event.target.value);
+  const handleSelectTag = (tag: string) => setSelectedTags(ensureIsIncluded(selectedTags, tag));
+  const handleDeselectTag = (tag: string) => setSelectedTags(ensureIsExcluded(selectedTags, tag));
   const handleDeselectTagsClick = () => setSelectedTags([]);
-  const handleSortingChange = ({ value, direction }) => setSorting({ value, direction });
-  const handlePageChange = (page, pageSize) => setPagination({ page, pageSize });
-  const handleSearcheResourceTypeChange = event => setSearchResourceType(event.target.value);
+  const handleSortingChange = ({ value, direction }: Sorting) => setSorting({ value, direction });
+  const handlePageChange = (page: number, pageSize: number) => setPagination({ page, pageSize });
+  const handleSearcheResourceTypeChange = (event: RadioChangeEvent) =>
+    setSearchResourceType(event.target.value as SearchResourceType);
 
-  const renderType = row => <ResourceTypeCell searchResourceType={row.searchResourceType} />;
+  const renderType = (row: Row) => <ResourceTypeCell searchResourceType={row.searchResourceType} />;
 
-  const renderTitle = row => {
+  const renderTitle = (row: Row) => {
     const subtext = [
       `${t('created')}: ${formatDate(row.createdOn)}`,
       `${t('lastUpdate')}: ${formatDate(row.updatedOn)}`
@@ -222,7 +233,7 @@ function Search() {
     );
   };
 
-  const renderCellTags = row => <TagsExpander tags={row.tags} />;
+  const renderCellTags = (row: Row) => <TagsExpander tags={row.tags} />;
 
   const renderSelectedTags = () =>
     selectedTags.map(tag => (
@@ -238,7 +249,7 @@ function Search() {
     />
   );
 
-  const columns = [
+  const columns: DataTableColumn<Row>[] = [
     { id: 'type', header: t('common:type'), cell: ({ row }) => renderType(row.original), meta: { width: '60px' } },
     { id: 'title', header: t('common:title'), cell: ({ row }) => renderTitle(row.original) },
     {

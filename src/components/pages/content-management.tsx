@@ -13,7 +13,8 @@ import ContentManagementMediaItemsTab from '../content-management/content-manage
 import ContentManagementDocumentCategoriesTab from '../content-management/content-management-document-categories-tab.tsx';
 import { pageSubtitleClassName, pageTitleWithSubtitleClassName } from '../utility-classes.ts';
 
-const determineTab = query => Object.values(TAB).find(val => val === query) || Object.keys(TAB)[0];
+const determineTab = (query: string | undefined): string =>
+  Object.values(TAB).find(val => val === query) || Object.keys(TAB)[0];
 
 function ContentManagement() {
   const request = useRequest();

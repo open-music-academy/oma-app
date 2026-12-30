@@ -1,5 +1,4 @@
 import { Button } from '../ui/button.tsx';
-import PropTypes from 'prop-types';
 import Spinner from '../spinner.tsx';
 import SiteLogo from '../site-logo.tsx';
 import Countdown from '../countdown.tsx';
@@ -12,11 +11,21 @@ import { handleApiError } from '../../ui/error-helper.ts';
 import { useDebouncedFetchingState } from '../../ui/hooks.ts';
 import RoomApiClient from '../../api-clients/room-api-client.ts';
 import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
-import { INVALID_ROOM_INVITATION_REASON } from '../../domain/constants.ts';
+import { INVALID_ROOM_INVITATION_REASON, type ValueOf } from '../../domain/constants.ts';
 
 const logger = new Logger(import.meta.url);
 
-function RoomMembershipConfirmation({ initialState }) {
+type RoomMembershipConfirmationProps = {
+  initialState: {
+    token: string;
+    roomId: string;
+    roomName: string;
+    roomSlug: string;
+    invalidInvitationReason?: ValueOf<typeof INVALID_ROOM_INVITATION_REASON> | null;
+  };
+};
+
+function RoomMembershipConfirmation({ initialState }: RoomMembershipConfirmationProps) {
   const { t } = useTranslation('roomMembershipConfirmation');
   const roomApiClient = useSessionAwareApiClient(RoomApiClient);
 
@@ -38,7 +47,7 @@ function RoomMembershipConfirmation({ initialState }) {
   }, [token, invalidInvitationReason, fetchingConfirmation, setFetchingConfirmation, t, roomApiClient]);
 
   const redirectToRoom = () => {
-    window.location = routes.getRoomUrl({ id: roomId, slug: roomSlug });
+    window.location.href = routes.getRoomUrl({ id: roomId, slug: roomSlug });
   };
 
   const renderSuccessMessage = () => {
@@ -55,7 +64,7 @@ function RoomMembershipConfirmation({ initialState }) {
     );
   };
 
-  const renderInvalidMessage = text => (
+  const renderInvalidMessage = (text: string) => (
     <Fragment>
       <p>{text}</p>
       <a href={routes.getHomeUrl()}>{t('homeLink')}</a>
@@ -66,7 +75,7 @@ function RoomMembershipConfirmation({ initialState }) {
     <PageTemplate fullScreen>
       <div className="RoomMembershipConfirmationPage">
         <div className="mb-8 text-center">
-          <SiteLogo readonly />
+          <SiteLogo />
         </div>
         <div className="grid grid-flow-row justify-items-center gap-5">
           {!invalidInvitationReason && !!fetchingConfirmation && <Spinner tip={t('spinnerMessage')} />}
@@ -82,15 +91,5 @@ function RoomMembershipConfirmation({ initialState }) {
     </PageTemplate>
   );
 }
-
-RoomMembershipConfirmation.propTypes = {
-  initialState: PropTypes.shape({
-    token: PropTypes.string,
-    roomId: PropTypes.string,
-    roomName: PropTypes.string,
-    roomSlug: PropTypes.string,
-    invalidInvitationReason: PropTypes.oneOf(Object.values(INVALID_ROOM_INVITATION_REASON))
-  }).isRequired
-};
 
 export default RoomMembershipConfirmation;

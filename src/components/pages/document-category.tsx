@@ -1,5 +1,5 @@
+import type { ClientDocumentCategory } from '../../ui/client-types.ts';
 import React from 'react';
-import PropTypes from 'prop-types';
 import Markdown from '../markdown.tsx';
 import routes from '../../utils/routes.ts';
 import EmptyState from '../empty-state.tsx';
@@ -7,14 +7,22 @@ import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.tsx';
 import DocumentIcon from '../icons/general/document-icon.tsx';
 import DocumentCategoryDisplay from '../document-category-display.tsx';
-import { documentCategoryShape } from '../../ui/default-prop-types.js';
 
-function DocumentCategory({ initialState }) {
+type CategoryDocument = NonNullable<ClientDocumentCategory['documents']>[number];
+
+type DocumentCategoryProps = {
+  initialState: {
+    currentDocumentCategory: ClientDocumentCategory & { documents: CategoryDocument[] };
+    otherDocumentCategories: ClientDocumentCategory[];
+  };
+};
+
+function DocumentCategory({ initialState }: DocumentCategoryProps) {
   const { t } = useTranslation('documentCategory');
 
   const { currentDocumentCategory, otherDocumentCategories } = initialState;
 
-  const renderDocument = doc => {
+  const renderDocument = (doc: CategoryDocument) => {
     const url = routes.getDocUrl({ id: doc._id, slug: doc.slug });
 
     return (
@@ -24,7 +32,7 @@ function DocumentCategory({ initialState }) {
     );
   };
 
-  const renderOtherDocumentCategory = documentCategory => {
+  const renderOtherDocumentCategory = (documentCategory: ClientDocumentCategory) => {
     return <DocumentCategoryDisplay key={documentCategory._id} bordered asLink documentCategory={documentCategory} />;
   };
 
@@ -69,12 +77,5 @@ function DocumentCategory({ initialState }) {
     </PageTemplate>
   );
 }
-
-DocumentCategory.propTypes = {
-  initialState: PropTypes.shape({
-    currentDocumentCategory: documentCategoryShape.isRequired,
-    otherDocumentCategories: PropTypes.arrayOf(documentCategoryShape).isRequired
-  }).isRequired
-};
 
 export default DocumentCategory;

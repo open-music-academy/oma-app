@@ -1,4 +1,4 @@
-import PropTypes from 'prop-types';
+import type { ClientMediaLibraryItem } from '../../ui/client-types.ts';
 import prettyBytes from 'pretty-bytes';
 import React, { useState } from 'react';
 import routes from '../../utils/routes.ts';
@@ -10,12 +10,15 @@ import ClientConfig from '../../bootstrap/client-config.ts';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { formatMediaPosition } from '../../utils/media-utils.ts';
 import ResourceUrl from '../resource-selector/shared/resource-url.tsx';
-import { mediaLibraryItemShape } from '../../ui/default-prop-types.js';
-import ResourcePreview from '../resource-selector/shared/resource-preview.tsx';
+import ResourcePreview, { type ResourceData } from '../resource-selector/shared/resource-preview.tsx';
 import LanguageDataProvider from '../../localization/language-data-provider.ts';
 import { useDateFormat, useLocale, usePercentageFormat } from '../locale-context.tsx';
 
-function MediaLibraryItem({ initialState }) {
+type MediaLibraryItemProps = {
+  initialState: { mediaLibraryItem: ClientMediaLibraryItem };
+};
+
+function MediaLibraryItem({ initialState }: MediaLibraryItemProps) {
   const { uiLanguage } = useLocale();
   const { formatDate } = useDateFormat();
   const clientConfig = useService(ClientConfig);
@@ -23,7 +26,7 @@ function MediaLibraryItem({ initialState }) {
   const { t } = useTranslation('mediaLibraryItem');
   const languageDataProvider = useService(LanguageDataProvider);
 
-  const [resourceData, setResourceData] = useState({ resourceType: RESOURCE_TYPE.none });
+  const [resourceData, setResourceData] = useState<ResourceData>({ resourceType: RESOURCE_TYPE.none });
 
   const { mediaLibraryItem } = initialState;
 
@@ -112,11 +115,5 @@ function MediaLibraryItem({ initialState }) {
     </PageTemplate>
   );
 }
-
-MediaLibraryItem.propTypes = {
-  initialState: PropTypes.shape({
-    mediaLibraryItem: mediaLibraryItemShape
-  }).isRequired
-};
 
 export default MediaLibraryItem;

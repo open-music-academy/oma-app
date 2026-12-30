@@ -1,6 +1,5 @@
 import React from 'react';
 import { Button } from '../ui/button.tsx';
-import PropTypes from 'prop-types';
 import routes from '../../utils/routes.ts';
 import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.tsx';
@@ -8,7 +7,14 @@ import { HTTP_STATUS } from '../../domain/constants.ts';
 import EmptyState, { EMPTY_STATE_STATUS } from '../empty-state.tsx';
 import { IconArrowLeft, IconAlertCircleFilled, IconFileSearch, IconHome, IconBan } from '../icons/icons.tsx';
 
-function ErrorPage({ initialState }) {
+// What the server tells about an error; the stack only for errors that may be shown
+type ErrorData = { name: string; status: number; message?: string; stack?: string };
+
+type ErrorPageProps = {
+  initialState: { error: ErrorData };
+};
+
+function ErrorPage({ initialState }: ErrorPageProps) {
   const { t } = useTranslation('error');
 
   const { error } = initialState;
@@ -23,7 +29,7 @@ function ErrorPage({ initialState }) {
   };
 
   const handleHomeClick = () => {
-    window.location = routes.getHomeUrl();
+    window.location.href = routes.getHomeUrl();
   };
 
   switch (error?.status) {
@@ -79,16 +85,5 @@ function ErrorPage({ initialState }) {
     </PageTemplate>
   );
 }
-
-ErrorPage.propTypes = {
-  initialState: PropTypes.shape({
-    error: PropTypes.shape({
-      name: PropTypes.string.isRequired,
-      status: PropTypes.oneOf(Object.values(HTTP_STATUS)).isRequired,
-      message: PropTypes.string,
-      stack: PropTypes.string
-    })
-  }).isRequired
-};
 
 export default ErrorPage;

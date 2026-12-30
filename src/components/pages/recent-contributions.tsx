@@ -1,4 +1,6 @@
-import { DataTable } from '../data-table.tsx';
+import type { ReactNode } from 'react';
+import type { ClientDocumentExtendedMetadata, ClientMediaLibraryItem, ClientRequest } from '../../ui/client-types.ts';
+import { DataTable, type DataTableColumn, type DataTableColumnMeta } from '../data-table.tsx';
 import { Tabs } from '../tabs.tsx';
 import routes from '../../utils/routes.ts';
 import TagsExpander from '../tags-expander.tsx';
@@ -27,9 +29,10 @@ const TAB = {
 
 const DEFAULT_PAGE_SIZE = 10;
 
-const determineTab = query => Object.values(TAB).find(val => val === query) || Object.keys(TAB)[0];
+const determineTab = (query: string | undefined): string =>
+  Object.values(TAB).find(val => val === query) || Object.keys(TAB)[0];
 
-const getSanitizedQueryFromRequest = request => {
+const getSanitizedQueryFromRequest = (request: ClientRequest) => {
   const query = request.query || {};
   const tab = determineTab(query.tab);
 
@@ -56,9 +59,9 @@ function RecentContributions() {
     pageSize: requestQuery.pageSize
   });
 
-  const [documents, setDocuments] = useState([]);
+  const [documents, setDocuments] = useState<ClientDocumentExtendedMetadata[]>([]);
   const [fetchingData, setFetchingData] = useState(false);
-  const [mediaLibraryItems, setMediaLibraryItems] = useState([]);
+  const [mediaLibraryItems, setMediaLibraryItems] = useState<ClientMediaLibraryItem[]>([]);
   const [documentsTotalCount, setDocumentsTotalCount] = useState(0);
   const [mediaLibraryItemsTotalCount, setMediaLibraryItemsTotalCount] = useState(0);
 
@@ -83,18 +86,18 @@ function RecentContributions() {
     })();
   }, [tab, pagination, recentContributionsApiClient]);
 
-  const handleTabChange = newTab => {
+  const handleTabChange = (newTab: string) => {
     setPagination({ page: 1, pageSize: DEFAULT_PAGE_SIZE });
     setTab(newTab);
   };
 
-  const handlePageChange = (page, pageSize) => {
+  const handlePageChange = (page: number, pageSize: number) => {
     setPagination({ page, pageSize });
   };
 
   const renderDocumentType = () => <ResourceTypeCell searchResourceType={SEARCH_RESOURCE_TYPE.document} />;
 
-  const renderDocumentTitle = docRow => (
+  const renderDocumentTitle = (docRow: ClientDocumentExtendedMetadata) => (
     <ResourceTitleCell
       title={docRow.title}
       shortDescription={docRow.shortDescription}
@@ -106,13 +109,15 @@ function RecentContributions() {
     />
   );
 
-  const renderDocumentBadges = docRow => <DocumentBadgesCell publicContext={docRow.publicContext} />;
+  const renderDocumentBadges = (docRow: ClientDocumentExtendedMetadata) => (
+    <DocumentBadgesCell publicContext={docRow.publicContext!} />
+  );
 
-  const renderMediaLibraryItemType = mediaLibraryItemRow => (
+  const renderMediaLibraryItemType = (mediaLibraryItemRow: ClientMediaLibraryItem) => (
     <ResourceTypeCell searchResourceType={mediaLibraryItemRow.resourceType} />
   );
 
-  const renderMediaLibraryItemName = mediaLibraryItemRow => {
+  const renderMediaLibraryItemName = (mediaLibraryItemRow: ClientMediaLibraryItem) => {
     return (
       <ResourceTitleCell
         title={mediaLibraryItemRow.name}
@@ -126,23 +131,27 @@ function RecentContributions() {
     );
   };
 
-  const renderTagsOrLicenses = tagsOrLicenses => <TagsExpander tags={tagsOrLicenses} />;
+  const renderTagsOrLicenses = (tagsOrLicenses: string[]) => <TagsExpander tags={tagsOrLicenses} />;
 
-  const typeColumn = renderType => ({
+  const typeColumn = <T extends object>(renderType: (row: T) => ReactNode): DataTableColumn<T> => ({
     id: 'type',
     header: t('common:type'),
     cell: ({ row }) => renderType(row.original),
     meta: { width: '60px' }
   });
 
-  const tagsOrLicensesColumn = (key, headerKey, meta) => ({
+  const tagsOrLicensesColumn = <K extends 'tags' | 'licenses', T extends Record<K, string[]>>(
+    key: K,
+    headerKey: string,
+    meta: DataTableColumnMeta
+  ): DataTableColumn<T> => ({
     id: key,
     header: t(headerKey),
     cell: ({ row }) => renderTagsOrLicenses(row.original[key]),
     meta
   });
 
-  const documentTableColumns = [
+  const documentTableColumns: DataTableColumn<ClientDocumentExtendedMetadata>[] = [
     typeColumn(renderDocumentType),
     { id: 'title', header: t('common:title'), cell: ({ row }) => renderDocumentTitle(row.original) },
     tagsOrLicensesColumn('tags', 'common:tags', { minScreen: 'lg', width: '300px' }),
@@ -154,7 +163,7 @@ function RecentContributions() {
     }
   ];
 
-  const mediaLibraryItemsTableColumns = [
+  const mediaLibraryItemsTableColumns: DataTableColumn<ClientMediaLibraryItem>[] = [
     typeColumn(renderMediaLibraryItemType),
     { id: 'name', header: t('common:name'), cell: ({ row }) => renderMediaLibraryItemName(row.original) },
     tagsOrLicensesColumn('tags', 'common:tags', { minScreen: 'lg', width: '300px' }),

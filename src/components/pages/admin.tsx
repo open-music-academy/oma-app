@@ -26,7 +26,8 @@ const TABS = {
   technicalMaintenance: 'technical-maintenance'
 };
 
-const determineTab = query => Object.values(TABS).find(val => val === query) || Object.keys(TABS)[0];
+const determineTab = (query: string | undefined): string =>
+  Object.values(TABS).find(val => val === query) || Object.keys(TABS)[0];
 
 function Admin() {
   const request = useRequest();
@@ -40,13 +41,13 @@ function Admin() {
     }
   });
 
-  const changeTab = tab => {
+  const changeTab = (tab: string) => {
     setCurrentTab(tab);
     setIsCurrentTabDirty(false);
     history.replaceState(null, '', routes.getAdminUrl({ tab }));
   };
 
-  const handleTabChange = newKey => {
+  const handleTabChange = (newKey: string) => {
     if (isCurrentTabDirty) {
       confirmDiscardUnsavedChanges(t, () => changeTab(newKey));
     } else {

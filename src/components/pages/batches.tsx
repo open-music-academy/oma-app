@@ -1,5 +1,6 @@
-import PropTypes from 'prop-types';
-import { DataTable } from '../data-table.tsx';
+import type { TFunction } from 'i18next';
+import type { ClientBatch, ClientTask } from '../../ui/client-types.ts';
+import { DataTable, type DataTableColumn } from '../data-table.tsx';
 import { List } from '../list.tsx';
 import routes from '../../utils/routes.ts';
 import Logger from '../../common/logger.ts';
@@ -12,12 +13,7 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
 import BatchApiClient from '../../api-clients/batch-api-client.ts';
 import { IconAlertTriangle, IconAlertCircle } from '../icons/icons.tsx';
-import { BATCH_TYPE, CDN_RESOURCES_CONSOLIDATION_TYPE } from '../../domain/constants.ts';
-import {
-  documentValidationBatchDetailsShape,
-  documentRegenerationBatchDetailsShape,
-  cdnResourcesConsolidationBatchDetailsShape
-} from '../../ui/default-prop-types.js';
+import { BATCH_TYPE, CDN_RESOURCES_CONSOLIDATION_TYPE, type BatchType, type ValueOf } from '../../domain/constants.ts';
 
 const MAX_ERROR_COUNT = 3;
 const POLL_INTERVAL_IN_MS = 2000;
@@ -29,9 +25,11 @@ export const STATUS = {
   success: 'success',
   warning: 'warning',
   error: 'error'
-};
+} as const;
 
-const localizeStatus = (status, t) => {
+type Status = ValueOf<typeof STATUS>;
+
+const localizeStatus = (status: Status, t: TFunction) => {
   switch (status) {
     case STATUS.pending:
       return t('status_pending');
@@ -46,21 +44,30 @@ const localizeStatus = (status, t) => {
   }
 };
 
-function Batches({ initialState }) {
+// The page always gets the tasks and the progress
+type BatchWithTasks = ClientBatch & { tasks: ClientTask[]; progress: number };
+type TaskAttempt = ClientTask['attempts'][number];
+type TaskItem = ClientTask & { status: Status; localizedStatus: string };
+
+type BatchesProps = {
+  initialState: { batch: BatchWithTasks };
+};
+
+function Batches({ initialState }: BatchesProps) {
   const isMounted = useIsMounted();
   const { formatDate } = useDateFormat();
   const { t } = useTranslation('batches');
   const batchApiClient = useSessionAwareApiClient(BatchApiClient);
 
   const [batch, setBatch] = useState(initialState.batch);
-  const [overallBatchStatus, setOverallBatchStatus] = useState(null);
-  const [taskErrorAndWarningTableItems, setTaskErrorAndWarningTableItems] = useState([]);
+  const [overallBatchStatus, setOverallBatchStatus] = useState<Status | null>(null);
+  const [taskErrorAndWarningTableItems, setTaskErrorAndWarningTableItems] = useState<TaskItem[]>([]);
 
   useEffect(() => {
     let errorCount = 0;
     let warningCount = 0;
 
-    const taskItems = [];
+    const taskItems: TaskItem[] = [];
     for (const task of batch.tasks) {
       if (task.processed && task.attempts[task.attempts.length - 1].errors.length) {
         taskItems.push({
@@ -81,7 +88,7 @@ function Batches({ initialState }) {
 
     setTaskErrorAndWarningTableItems(taskItems);
 
-    let batchStatus;
+    let batchStatus: Status;
     if (batch.progress < 1) {
       batchStatus = STATUS.pending;
     } else if (errorCount) {
@@ -97,7 +104,7 @@ function Batches({ initialState }) {
 
   useEffect(() => {
     let errorCount = 0;
-    let nextTimeout = null;
+    let nextTimeout: ReturnType<typeof setTimeout> | null = null;
 
     const getUpdate = async () => {
       if (batch.progress === 1) {
@@ -132,7 +139,7 @@ function Batches({ initialState }) {
     };
   }, [t, batchApiClient, batch._id, batch.progress]);
 
-  const renderBatchType = batchType => {
+  const renderBatchType = (batchType: BatchType) => {
     switch (batchType) {
       case BATCH_TYPE.documentValidation:
         return t('batchTypeDocumentValidation');
@@ -179,9 +186,9 @@ function Batches({ initialState }) {
     return <span className={statusClasses}>{statusMessage}</span>;
   };
 
-  const renderDate = date => formatDate(date);
+  const renderDate = (date: string | null) => formatDate(date);
 
-  const renderEntityId = taskItem => {
+  const renderEntityId = (taskItem: TaskItem) => {
     const { taskParams } = taskItem;
 
     if (batch.batchType !== BATCH_TYPE.cdnResourcesConsolidation) {
@@ -222,7 +229,7 @@ function Batches({ initialState }) {
     );
   };
 
-  const renderEntityType = taskItem => {
+  const renderEntityType = (taskItem: TaskItem) => {
     const { taskParams } = taskItem;
 
     if (batch.batchType !== BATCH_TYPE.cdnResourcesConsolidation) {
@@ -245,7 +252,7 @@ function Batches({ initialState }) {
     }
   };
 
-  const renderTaskStatus = taskItem => {
+  const renderTaskStatus = (taskItem: TaskItem) => {
     switch (taskItem.status) {
       case STATUS.warning:
         return (
@@ -264,17 +271,20 @@ function Batches({ initialState }) {
     }
   };
 
-  const renderErrorCount = attempt => (
+  const renderErrorCount = (attempt: TaskAttempt) => (
     <span>
       {attempt.errors?.length || 0} {t('errors')}
     </span>
   );
 
-  const renderErrors = attempt => (
-    <List dataSource={attempt.errors.map(JSON.stringify)} renderItem={error => <List.Item>{error}</List.Item>} />
+  const renderErrors = (attempt: TaskAttempt) => (
+    <List
+      dataSource={attempt.errors.map(error => JSON.stringify(error))}
+      renderItem={error => <List.Item>{error}</List.Item>}
+    />
   );
 
-  const attemtpsTableColumns = [
+  const attemtpsTableColumns: DataTableColumn<TaskAttempt>[] = [
     {
       id: 'startedOn',
       header: t('startedOn'),
@@ -295,7 +305,7 @@ function Batches({ initialState }) {
     }
   ];
 
-  const renderAttemptsSubTable = task => (
+  const renderAttemptsSubTable = (task: TaskItem) => (
     <DataTable
       key={task._id}
       getRowId={attempt => `${task._id}_${attempt.startedOn}`}
@@ -306,7 +316,7 @@ function Batches({ initialState }) {
     />
   );
 
-  const taskTableColumns = [
+  const taskTableColumns: DataTableColumn<TaskItem>[] = [
     { id: 'entityId', header: t('common:id'), cell: ({ row }) => renderEntityId(row.original) },
     { id: 'entityType', header: t('common:type'), cell: ({ row }) => renderEntityType(row.original) },
     { id: 'taskStatus', header: t('taskStatus'), cell: ({ row }) => renderTaskStatus(row.original) }
@@ -342,7 +352,7 @@ function Batches({ initialState }) {
               {t('completedOn')}: {renderDate(batch.completedOn)}
             </div>
             <div>
-              {t('common:user')}: {batch.createdBy.displayName}
+              {t('common:user')}: {batch.createdBy!.displayName}
             </div>
           </div>
         )}
@@ -370,15 +380,5 @@ function Batches({ initialState }) {
     </PageTemplate>
   );
 }
-
-Batches.propTypes = {
-  initialState: PropTypes.shape({
-    batch: PropTypes.oneOfType([
-      documentValidationBatchDetailsShape,
-      documentRegenerationBatchDetailsShape,
-      cdnResourcesConsolidationBatchDetailsShape
-    ]).isRequired
-  }).isRequired
-};
 
 export default Batches;

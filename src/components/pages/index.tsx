@@ -1,24 +1,27 @@
 import React from 'react';
 import { Tag } from '../tag.tsx';
-import PropTypes from 'prop-types';
 import SearchBar from '../search-bar.tsx';
 import routes from '../../utils/routes.ts';
 import { useTranslation } from 'react-i18next';
 import HomepageTemplate from '../homepage-template.tsx';
 
-function Index({ initialState }) {
+type IndexProps = {
+  initialState: { tags?: string[]; documentsCount?: number; mediaItemsCount?: number };
+};
+
+function Index({ initialState }: IndexProps) {
   const { t } = useTranslation('index');
   const { tags, documentsCount, mediaItemsCount } = initialState;
 
-  const handleSearch = searchText => {
-    window.location = routes.getSearchUrl({ query: searchText });
+  const handleSearch = (searchText: string) => {
+    window.location.href = routes.getSearchUrl({ query: searchText });
   };
 
-  const handleTagClick = tag => {
-    window.location = routes.getSearchUrl({ query: tag });
+  const handleTagClick = (tag: string) => {
+    window.location.href = routes.getSearchUrl({ query: tag });
   };
 
-  const renderTag = tag => {
+  const renderTag = (tag: string) => {
     return (
       <div key={tag} className="m-[5px]">
         <Tag variant="pill-inverted" onClick={() => handleTagClick(tag)}>
@@ -47,13 +50,5 @@ function Index({ initialState }) {
     </HomepageTemplate>
   );
 }
-
-Index.propTypes = {
-  initialState: PropTypes.shape({
-    tags: PropTypes.arrayOf(PropTypes.string),
-    documentsCount: PropTypes.number,
-    mediaItemsCount: PropTypes.number
-  }).isRequired
-};
 
 export default Index;

@@ -39,11 +39,11 @@ function ConnectExternalAccount() {
 
   const handleAbortChoiceClick = async () => {
     await userApiClient.abortExternalAccountConnection();
-    window.location = routes.getDefaultLogoutRedirectUrl();
+    window.location.href = routes.getDefaultLogoutRedirectUrl();
   };
 
   const handleLoginSucceeded = () => {
-    window.location = request.query.redirect || routes.getDefaultLoginRedirectUrl();
+    window.location.href = request.query.redirect || routes.getDefaultLoginRedirectUrl();
   };
 
   const handleBackButtonClick = () => {
@@ -56,7 +56,7 @@ function ConnectExternalAccount() {
     <PageTemplate fullScreen>
       <div className="ConnectExternalAccountPage">
         <div className="mb-8 text-center">
-          <SiteLogo readonly />
+          <SiteLogo />
         </div>
         {currentView === VIEW.choices && (
           <div className="mx-auto my-0 max-w-[480px]">

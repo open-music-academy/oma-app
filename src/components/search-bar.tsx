@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import React, { useState, useRef } from 'react';
 import { IconSearch } from './icons/icons.tsx';
 
-type SearchBarProps = Pick<ComponentProps<typeof Input>, 'size' | 'onBlur'> & {
+type SearchBarProps = Pick<ComponentProps<typeof Input>, 'size' | 'placeholder' | 'onBlur'> & {
   autoFocus?: boolean;
   initialValue?: string;
   onSearch: (searchText: string) => void;

@@ -17,21 +17,21 @@ function ResetPassword() {
   const { t } = useTranslation('resetPassword');
   const userApiClient = useService(UserApiClient);
 
-  const [passwordResetRequestId, setPasswordResetRequestId] = useState(null);
+  const [passwordResetRequestId, setPasswordResetRequestId] = useState<string | null>(null);
 
   const handleEnterDataStart = () => {
     setPasswordResetRequestId(null);
   };
 
-  const handleEnterDataFinish = async ({ email, password }) => {
+  const handleEnterDataFinish = async ({ email, password }: { email: string; password: string }) => {
     const response = await userApiClient.requestPasswordReset({ email, password });
     setPasswordResetRequestId(response.passwordResetRequestId);
     return true;
   };
 
-  const handleEnterCodeFinish = async ({ verificationCode }) => {
+  const handleEnterCodeFinish = async ({ verificationCode }: { verificationCode: string }) => {
     const response = await userApiClient.completePasswordReset({
-      passwordResetRequestId,
+      passwordResetRequestId: passwordResetRequestId!,
       verificationCode: verificationCode.trim()
     });
 
@@ -44,7 +44,7 @@ function ResetPassword() {
     <PageTemplate fullScreen>
       <div className="ResetPasswordPage pb-[150px]">
         <div className="mb-8 text-center">
-          <SiteLogo readonly />
+          <SiteLogo />
         </div>
         <div className="mx-auto my-0 max-w-[360px]">
           <UserStepsForm

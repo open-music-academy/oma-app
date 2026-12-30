@@ -43,8 +43,8 @@ type Section = {
 };
 
 // A revision as the server maps it for the client
-type DocumentRevision = {
-  sections: Section[];
+type DocumentRevision<S extends Section = Section> = {
+  sections: S[];
   createdBy: { _id: string };
   publicContext?: { allowedEditors: { _id: string }[] } | null;
 };
@@ -200,9 +200,9 @@ function createDiff(oldText: string, newText: string, type: DiffType) {
   return { type, hunks, tokens };
 }
 
-export function createDocumentRevisionComparison(
-  oldDocumentRevision: DocumentRevision,
-  newDocumentRevision: DocumentRevision,
+export function createDocumentRevisionComparison<S extends Section>(
+  oldDocumentRevision: DocumentRevision<S>,
+  newDocumentRevision: DocumentRevision<S>,
   pluginRegistry: PluginRegistry
 ) {
   const oldSectionKeys = oldDocumentRevision.sections.map(section => section.key);
