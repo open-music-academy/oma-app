@@ -7,7 +7,7 @@ import {
   hasScrollbarIssues,
   stripExtractedTags,
   stripLocalExternalTags
-} from './embedded-html-utils.js';
+} from './embedded-html-utils.ts';
 
 describe('extractStyles', () => {
   it('should extract content from a single style tag', () => {

@@ -1,5 +1,5 @@
 import { ValidationError } from '../../domain/validation.ts';
-import GapGeniusInfo from './gap-genius-info.jsx';
+import GapGeniusInfo from './gap-genius-info.tsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 

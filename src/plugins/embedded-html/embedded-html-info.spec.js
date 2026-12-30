@@ -1,4 +1,4 @@
-import EmbeddedHtmlInfo from './embedded-html-info.jsx';
+import EmbeddedHtmlInfo from './embedded-html-info.tsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 describe('embedded-html-info', () => {

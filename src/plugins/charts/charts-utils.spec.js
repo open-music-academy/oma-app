@@ -1,6 +1,6 @@
 import * as XLSX from 'xlsx';
 import { describe, expect, it } from 'vitest';
-import { collectLatestVotes, getDataRange, parseChartWorkbook, parseVotingText } from './charts-utils.js';
+import { collectLatestVotes, getDataRange, parseChartWorkbook, parseVotingText } from './charts-utils.ts';
 
 function makeWorkbook(data) {
   const ws = XLSX.utils.aoa_to_sheet(data);

@@ -106,9 +106,9 @@ export async function openMobileNavigation(page) {
 // The result view of gap-genius (a table and a chart.js pie) only appears after the inputs are checked
 export async function openGapGeniusEvaluation(page) {
   await page.goto(docUrl(getFixture().documents['plugin:musikisum/educandu-plugin-gap-genius']));
-  await page.locator('.gaptext-content input').first().fill('dominant');
+  await page.getByRole('textbox', { name: 'Gap 1', exact: true }).fill('dominant');
   await page.getByRole('button', { name: 'Check inputs' }).click();
-  await expect(page.locator('.gaptext-evaluation-area canvas')).toBeVisible();
+  await expect(page.locator('canvas')).toBeVisible();
   // Away from the button, so its tooltip does not show
   await page.mouse.move(0, 0);
 }
