@@ -14,7 +14,7 @@ import ResourceTitleCell from '../resource-title-cell.jsx';
 import DocumentBadgesCell from '../document-bagdes-cell.jsx';
 import { useDebouncedFetchingState } from '../../ui/hooks.js';
 import DuplicateIcon from '../icons/general/duplicate-icon.jsx';
-import DocumentMetadataModal from '../document-metadata-modal.jsx';
+import DocumentMetadataModal from '../lazy-document-metadata-modal.tsx';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import DocumentApiClient from '../../api-clients/document-api-client.js';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';

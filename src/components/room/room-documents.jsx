@@ -16,7 +16,7 @@ import DragAndDropContainer from '../drag-and-drop-container.tsx';
 import RoomApiClient from '../../api-clients/room-api-client.js';
 import { DOC_VIEW_QUERY_PARAM } from '../../domain/constants.js';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
-import DocumentMetadataModal from '../document-metadata-modal.jsx';
+import DocumentMetadataModal from '../lazy-document-metadata-modal.tsx';
 import { useSetRoomMediaContext } from '../room-media-context.jsx';
 import { confirmDocumentDelete } from '../confirmation-dialogs.jsx';
 import DocumentApiClient from '../../api-clients/document-api-client.js';

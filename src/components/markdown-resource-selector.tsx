@@ -1,20 +1,12 @@
 import { cn } from 'cn';
 import React, { Fragment, useState } from 'react';
-import type { ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Tooltip } from './tooltip.tsx';
 import { IconLink } from './icons/icons.tsx';
-import JsResourceSelectorDialog from './resource-selector/resource-selector-dialog.jsx';
+import ResourceSelectorDialog from './resource-selector/lazy-resource-selector-dialog.tsx';
 import { noop } from '../utils/noop.ts';
 
 // The button of a Markdown text area that opens the resource selector and inserts the chosen resource's URL.
-
-// The dialog is JavaScript (batch 3): its inferred props take `noop`'s type for the callbacks
-const ResourceSelectorDialog = JsResourceSelectorDialog as ComponentType<{
-  isOpen: boolean;
-  onSelect: (url: string) => void;
-  onClose: () => void;
-}>;
 
 type MarkdownResourceSelectorProps = {
   small?: boolean;

@@ -12,7 +12,7 @@ import ClientConfig from '../bootstrap/client-config.js';
 import PrivateIcon from './icons/general/private-icon.jsx';
 import { analyzeMediaUrl } from '../utils/media-utils.js';
 import WikimediaIcon from './icons/wikimedia/wikimedia-icon.jsx';
-import JsResourceSelectorDialog from './resource-selector/resource-selector-dialog.jsx';
+import ResourceSelectorDialog from './resource-selector/lazy-resource-selector-dialog.tsx';
 import { getSourceType, getPortableUrl, getAccessibleUrl } from '../utils/source-utils.ts';
 import { noop } from '../utils/noop.ts';
 import { inputAndButtonClassName } from './utility-classes.ts';
@@ -21,15 +21,6 @@ import { inputAndButtonClassName } from './utility-classes.ts';
 // warning under the field for an http:// URL. Typed and pasted URLs are made portable (CDN URLs become cdn:// URLs).
 
 type SourceType = (typeof SOURCE_TYPE)[keyof typeof SOURCE_TYPE];
-
-// The dialog is JavaScript (batch 3): its inferred props take `noop`'s type for the callbacks
-const ResourceSelectorDialog = JsResourceSelectorDialog as ComponentType<{
-  url: string;
-  isOpen: boolean;
-  allowedSourceTypes: SourceType[];
-  onSelect: (url: string) => void;
-  onClose: () => void;
-}>;
 
 const DEFAULT_URL_INPUT_ALLOWED_SOURCE_TYPES: SourceType[] = Object.values(SOURCE_TYPE);
 

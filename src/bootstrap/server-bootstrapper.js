@@ -10,6 +10,7 @@ import spdxLicenseList from 'spdx-license-list';
 import PageResolver from '../domain/page-resolver.js';
 import PluginRegistry from '../plugins/plugin-registry.js';
 import LicenseManager from '../resources/license-manager.js';
+import { ensureDragAndDropIsLoaded } from '../components/lazy-drag-and-drop-container.tsx';
 import { appPaths } from '../utils/app-paths.js';
 import ResourceManager from '../resources/resource-manager.js';
 
@@ -67,7 +68,11 @@ export async function createContainer(environmentValues = {}, appConfig = APP_CO
   container.registerInstance(PluginRegistry, pluginRegistry);
 
   logger.info('Preloading modules');
-  await Promise.all([pageResolver.ensureAllPagesAreCached(), pluginRegistry.ensureAllComponentsAreLoaded()]);
+  await Promise.all([
+    pageResolver.ensureAllPagesAreCached(),
+    pluginRegistry.ensureAllComponentsAreLoaded(),
+    ensureDragAndDropIsLoaded()
+  ]);
 
   return container;
 }

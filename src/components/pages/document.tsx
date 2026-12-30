@@ -27,7 +27,8 @@ import PluginRegistry from '../../plugins/plugin-registry.js';
 import DocumentInputsPanel from '../document-inputs-panel.tsx';
 import DuplicateIcon from '../icons/general/duplicate-icon.jsx';
 import DocumentCommentsPanel from '../document-comments-panel.jsx';
-import JsDocumentMetadataModal from '../document-metadata-modal.jsx';
+import { ensureDragAndDropIsLoaded } from '../lazy-drag-and-drop-container.tsx';
+import DocumentMetadataModal from '../lazy-document-metadata-modal.tsx';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import DocumentVersionHistory from '../document-version-history.tsx';
 import { RoomMediaContextProvider as JsRoomMediaContextProvider } from '../room-media-context.jsx';
@@ -219,12 +220,6 @@ const CreditsFooter = JsCreditsFooter as unknown as ComponentType<{
   doc: DocumentData | null;
   revision: DocumentRevision | null;
 }>;
-const DocumentMetadataModal = JsDocumentMetadataModal as unknown as ComponentType<
-  DocumentMetadataModalState & {
-    onSave: (updatedDocuments: DocumentData[]) => void;
-    onClose: () => void;
-  }
->;
 const getDocUrl = routes.getDocUrl as unknown as (args: {
   id: string;
   slug?: string;
@@ -364,11 +359,14 @@ class DocumentPreloader {
     request: { query: Record<string, string | undefined> };
   }) {
     const startsInEditMode = determineInitialViewState(request).view === VIEW.edit;
-    return ensurePluginComponentAreLoadedForSections({
-      sections: [...initialState.doc.sections, ...initialState.templateSections],
-      pluginRegistry: this.pluginRegistry,
-      displayOnly: !startsInEditMode
-    });
+    return Promise.all([
+      startsInEditMode ? ensureDragAndDropIsLoaded() : null,
+      ensurePluginComponentAreLoadedForSections({
+        sections: [...initialState.doc.sections, ...initialState.templateSections],
+        pluginRegistry: this.pluginRegistry,
+        displayOnly: !startsInEditMode
+      })
+    ]);
   }
 }
 
@@ -828,8 +826,13 @@ function Document({ initialState }: { initialState: InitialState }) {
     setIsRatingDialogOpen(false);
   };
 
-  const handleEditOpen = () => {
-    switchView(VIEW.edit, cloneDeep(doc.sections));
+  const handleEditOpen = async () => {
+    try {
+      await ensureDragAndDropIsLoaded();
+      switchView(VIEW.edit, cloneDeep(doc.sections));
+    } catch (error) {
+      handleApiError({ error, logger, t });
+    }
   };
 
   const handleRevisionCreatedBecauseChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
