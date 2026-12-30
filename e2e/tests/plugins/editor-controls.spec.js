@@ -73,6 +73,29 @@ test.describe('Controls in section editors', () => {
     expect((await findStoredContent(doc._id)).interactivityConfig.penColor).toBe('#1890ff');
   });
 
+  test('an ABC code without notes does not freeze the piano editor', async ({ page }) => {
+    const { doc, section } = await openPluginEditor(page, 'benewagner/educandu-plugin-piano');
+    await section.getByRole('button', { name: 'Add test' }).click();
+    await section.getByText('Note Sequence', { exact: true }).click();
+    await section.getByText('Predefined', { exact: true }).click();
+    const abcInput = formItem(section, /^ABC Code$/).getByRole('textbox');
+    const findStoredAbc = async () => {
+      const [noteSequence] = (await findStoredContent(doc._id)).tests[0].customNoteSequences;
+      return [noteSequence.abc, noteSequence.midiValueSequence];
+    };
+
+    await abcInput.fill('D E');
+    await abcInput.blur();
+    await saveDocumentChanges(page);
+    await expect.poll(findStoredAbc).toEqual(['D E', [62, 64]]);
+
+    // Like an empty field, it counts as the note C
+    await abcInput.fill('h');
+    await abcInput.blur();
+    await saveDocumentChanges(page);
+    await expect.poll(findStoredAbc).toEqual(['C', [60]]);
+  });
+
   for (const { name, move } of [
     {
       name: 'with the mouse',

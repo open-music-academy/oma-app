@@ -81,7 +81,6 @@ export function filterAbcString(string: string) {
   return newString;
 }
 
-// `string` has at least one note
 export function analyseABC(string: string) {
   const noteNameLetters = ['c', 'd', 'e', 'f', 'g', 'a', 'b', 'z', 'x', 'C', 'D', 'E', 'F', 'G', 'A', 'B'];
   const noteStartChars = ['^', '_', 'c', 'd', 'e', 'f', 'g', 'a', 'b', 'z', 'x', 'C', 'D', 'E', 'F', 'G', 'A', 'B'];
@@ -90,6 +89,11 @@ export function analyseABC(string: string) {
   const midiValueSequence: number[] = [];
   let newString = filterAbcString(string);
   const filteredAbc = newString;
+
+  // Without a note, the search for the next note would never end.
+  if (getNumberOfAbcNotes(filteredAbc) === 0) {
+    return { abcNoteNameSequence, midiNoteNameSequence, midiValueSequence, filteredAbc };
+  }
 
   while (newString.length > 0 || typeof newString !== 'undefined') {
     let index = 0;

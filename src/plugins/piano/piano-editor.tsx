@@ -285,7 +285,8 @@ export default function PianoEditor({ content, onContentChanged }: SectionEditor
   };
 
   const handleAbcCodeChanged = (string: string, testIndex: number, noteSequenceIndex: number) => {
-    const abcString = string.length !== 0 ? string : 'C';
+    // A note sequence needs at least one note.
+    const abcString = ut.getNumberOfAbcNotes(string) > 0 ? string : 'C';
     const { abcNoteNameSequence, midiNoteNameSequence, midiValueSequence, filteredAbc } = ut.analyseABC(abcString);
     const newCustomNoteSequences = tests[testIndex].customNoteSequences.map((nS, i) =>
       i === noteSequenceIndex
