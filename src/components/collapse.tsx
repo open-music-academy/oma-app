@@ -122,7 +122,13 @@ function PanelContent({
       }
     };
     animation.oncancel = animation.onfinish;
-    return () => animation.cancel();
+    return () => {
+      // Cancelling also reports to a finished animation: without this, the closing animation from before would hide the
+      // panel that is just being opened again
+      animation.onfinish = null;
+      animation.oncancel = null;
+      animation.cancel();
+    };
   }, [isActive]);
 
   if (!isRendered) {
