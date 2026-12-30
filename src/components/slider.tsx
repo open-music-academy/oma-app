@@ -18,7 +18,7 @@ import { TooltipContent } from './ui/tooltip.tsx';
  * touch screens (the former mixin m-antd-slider-mobile-enhancements).
  */
 
-type SliderValue = number | number[];
+export type SliderValue = number | number[];
 
 type MarkLabel = ReactNode | { label?: ReactNode; style?: CSSProperties };
 
