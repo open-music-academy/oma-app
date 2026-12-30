@@ -7,13 +7,13 @@ repository, run by the `package.json` scripts (see the Commands section of the r
 | File | Purpose |
 | --- | --- |
 | `tasks.ts` | The tasks (async functions): build, development server, lint, tests, e2e, Docker services, migrations, favicon |
-| `run.js` | Runs one task: `node dev-tools/run.js <task> [arguments]` |
-| `esbuild.js`, `esbuild-plugin-*.js` | Client bundle, server transpilation into `dist/server/`, the verovio and package-redirect plugins |
-| `compression.js`, `compression-worker.js` | Pre-compression (brotli, gzip) in worker threads |
-| `biome.js`, `typescript.js`, `vitest.js` | Run Biome, the TypeScript compiler (type check only) and Vitest with the current Node |
-| `docker-container.js`, `mongo-container.js`, `minio-container.js`, `minio-helper.js`, `maildev-container.js`, `tunnel-proxy-container.js` | The Docker services of the development environment |
-| `node-process.js`, `process.js`, `load-balanced-node-process-group.js`, `load-balancer.js` | Starting and restarting the server, also as several instances behind a load balancer |
+| `run.ts` | Runs one task: `node dev-tools/run.ts <task> [arguments]` |
+| `esbuild.ts`, `esbuild-plugin-*.ts` | Client bundle, server transpilation into `dist/server/`, the verovio and package-redirect plugins |
+| `compression.ts`, `compression-worker.ts` | Pre-compression (brotli, gzip) in worker threads |
+| `biome.ts`, `typescript.ts`, `vitest.ts` | Run Biome, the TypeScript compiler (type check only) and Vitest with the current Node |
+| `docker-container.ts`, `mongo-container.ts`, `minio-container.ts`, `minio-helper.ts`, `maildev-container.ts`, `tunnel-proxy-container.ts` | The Docker services of the development environment |
+| `node-process.ts`, `process.ts`, `load-balanced-node-process-group.ts`, `load-balancer.ts` | Starting and restarting the server, also as several instances behind a load balancer |
 | `migrations.ts` | Interactive database migrations (`pnpm migrate`) |
-| `cli.js`, `env.js`, `helpers.js` | Command-line arguments, environment variables, small helpers |
+| `cli.ts`, `env.ts`, `helpers.ts` | Command-line arguments, environment variables, small helpers |
 
 The license of the former package is in `LICENSE`.

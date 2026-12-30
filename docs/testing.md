@@ -19,7 +19,7 @@ Vitest, in `*.spec.ts` next to the file they test (older ones are `*.spec.js`). 
 - **Database:** specs that need it use `setupTestEnvironment` from `src/test-helper.js`. The container `mongo-test` (port 27018, data in memory) is started by `pnpm check` and `pnpm test`, otherwise with `pnpm mongo:test:up`.
 - **Shared modules:** a worker keeps loaded modules from one spec file to the next (`isolate: false`). A spec undoes what it changes in shared modules or globals: `sandbox.restore()` in `afterEach`.
 - **No longer timeouts for slow tests:** make them fast. Import a heavy component tree at the top of the spec, not inside a test.
-- `vitest.global-setup.js` builds `dist/resources.json` before the specs run, because the server container reads the translations from it.
+- `vitest.global-setup.ts` builds `dist/resources.json` before the specs run, because the server container reads the translations from it.
 - The specs run without Node's global `navigator`, like the server (`--no-experimental-global-navigator`): libraries such as plyr take it as the sign of a browser.
 
 ## e2e tests: which specs for which change

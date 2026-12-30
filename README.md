@@ -24,7 +24,7 @@ The application behind [openmusic.academy](https://openmusic.academy): the Open 
 
 ## Commands
 
-The `package.json` scripts call the tasks in `dev-tools/tasks.js` through `node dev-tools/run.js <task>`; arguments follow the script name (`pnpm e2e --spec rooms`).
+The `package.json` scripts call the tasks in `dev-tools/tasks.ts` through `node dev-tools/run.ts <task>`; arguments follow the script name (`pnpm e2e --spec rooms`).
 
 | Script | What it does |
 | --- | --- |

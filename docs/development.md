@@ -4,7 +4,7 @@ The commands are listed in the [README](../README.md#commands), the tests in [te
 
 ## Build
 
-The tasks are plain async functions in `dev-tools/tasks.js`; `dev-tools/run.js` runs them for the `package.json` scripts. `pnpm build` writes to `dist/`:
+The tasks are plain async functions in `dev-tools/tasks.ts`; `dev-tools/run.ts` runs them for the `package.json` scripts. `pnpm build` writes to `dist/`:
 
 | Part | From | To |
 | --- | --- | --- |
@@ -19,13 +19,13 @@ Files that the server reads at runtime are resolved in `src/utils/app-paths.ts`,
 
 ## TypeScript
 
-The application is TypeScript (`tsconfig.json`), migrations included. JavaScript stays only in `src/vendor/`: `xml2abc.cjs` (third-party) and `fake-jquery.cjs`, which it loads with `require`. Still to be converted: the tools, most specs and the test helpers.
+The application is TypeScript (`tsconfig.json`), migrations included. JavaScript stays only in `src/vendor/`: `xml2abc.cjs` (third-party) and `fake-jquery.cjs`, which it loads with `require`. Still to be converted: the e2e tests, most specs and the test helpers.
 
 - **New files are TypeScript:** `.ts`, or `.tsx` with JSX. Existing `.js` and `.jsx` files are converted when they are worked on, with `git mv`.
 - **Types of data come from the Zod schemas** (`z.infer`); what the server sends to the client is in `src/ui/client-types.ts`. Write a type by hand only for what has no schema.
 - **What is checked:** `.ts` and `.tsx` with `strict`. JavaScript files only supply inferred types (`// @ts-check` opts one in). Where those don't fit a TypeScript importer, convert the imported file first.
 - **Imports name the real file with its extension:** `./di.ts`, `./alert.tsx`.
-- **Not used:** `any`, enums, namespaces, parameter properties. Plain Node can therefore run the `.ts` files in `dev-tools/` and `migrations/`.
+- **Not used:** `any`, enums, namespaces, parameter properties. Plain Node can therefore run the `.ts` files in `dev-tools/`, `tools/` and `migrations/`.
 - **React:** types instead of `propTypes`, default parameters instead of `defaultProps`. Optional callbacks default to `noop` (`src/utils/noop.ts`), other non-primitive defaults to a module constant, so that their identity stays the same between renders.
 - A package without its own types needs its `@types/…` package as a dev dependency.
 
@@ -39,5 +39,5 @@ Biome (`biome.json`): single quotes, semicolons, 2 spaces, no trailing commas, l
 
 - **pnpm** has a strict layout: code can only import packages declared in `package.json`. Version overrides and the packages allowed to run build scripts (`allowBuilds`) are in `pnpm-workspace.yaml`.
 - **Native packages left out:** `canvas`, `@napi-rs/canvas` and `gl` are wanted only by optional dependencies for running fabric, pdf.js and OpenSheetMusicDisplay in Node. `overrides` keeps them from being installed.
-- **`navigator`:** the server runs with `--no-experimental-global-navigator` (`dev-tools/node-process.js`), because libraries take the global as the sign of a browser.
+- **`navigator`:** the server runs with `--no-experimental-global-navigator` (`dev-tools/node-process.ts`), because libraries take the global as the sign of a browser.
 - **`src/vendor/`** holds third-party code under its own license (and `fake-jquery.cjs`, which belongs to it). Keep it unchanged, or mark the change in the code; see [src/vendor/README.md](../src/vendor/README.md).
