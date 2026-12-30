@@ -1,7 +1,7 @@
 import * as z from 'zod';
 import uniqueId from '../../utils/unique-id.js';
-import { MEDIA_ASPECT_RATIO } from '../../domain/constants.js';
-import { hexCodeValidationPattern } from '../../domain/validation-constants.js';
+import { MEDIA_ASPECT_RATIO } from '../../domain/constants.ts';
+import { hexCodeValidationPattern } from '../../domain/validation-constants.ts';
 import { validate } from '../../domain/validation.ts';
 import { DUPLICATE_KEYS_MESSAGE, hasUniqueKeys } from '../../domain/schemas/shared-schemas.ts';
 

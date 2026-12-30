@@ -5,8 +5,8 @@ import { Router } from 'express';
 import httpErrors from 'http-errors';
 import prettyBytes from 'pretty-bytes';
 import { ensureIsArray } from '../utils/array-utils.js';
-import permissions, { hasUserPermission } from './permissions.js';
-import { STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from './constants.js';
+import permissions, { hasUserPermission } from './permissions.ts';
+import { STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from './constants.ts';
 import { createUniqueStorageFileName, getTemporaryUploadsPath } from '../utils/storage-utils.js';
 
 const { BadRequest } = httpErrors;

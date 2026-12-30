@@ -9,8 +9,8 @@ import MarkdownInput from '../markdown-input.tsx';
 import { useIsMounted } from '../../ui/hooks.js';
 import React, { useEffect, useState } from 'react';
 import { useService } from '../container-context.js';
-import { maxDocumentCategoryNameLength } from '../../domain/validation-constants.js';
-import { SAVE_DOCUMENT_CATEGORY_RESULT, SOURCE_TYPE } from '../../domain/constants.js';
+import { maxDocumentCategoryNameLength } from '../../domain/validation-constants.ts';
+import { SAVE_DOCUMENT_CATEGORY_RESULT, SOURCE_TYPE } from '../../domain/constants.ts';
 import DocumentCategoryApiClient from '../../api-clients/document-category-api-client.js';
 import { inputCountClassName, modalClassName, modalBodyClassName } from '../utility-classes.ts';
 

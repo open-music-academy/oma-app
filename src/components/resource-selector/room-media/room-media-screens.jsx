@@ -5,7 +5,7 @@ import urlUtils from '../../../utils/url-utils.js';
 import FileEditorScreen from '../shared/file-editor-screen.tsx';
 import RoomMediaUploadScreen from './room-media-upload-screen.tsx';
 import RoomMediaDefaultScreen from './room-media-default-screen.tsx';
-import { FILES_VIEWER_DISPLAY } from '../../../domain/constants.js';
+import { FILES_VIEWER_DISPLAY } from '../../../domain/constants.ts';
 import RoomApiClient from '../../../api-clients/room-api-client.js';
 import { useSessionAwareApiClient } from '../../../ui/api-helper.js';
 import ResourcePreviewScreen from '../shared/resource-preview-screen.tsx';

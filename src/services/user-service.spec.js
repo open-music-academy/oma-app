@@ -10,7 +10,7 @@ import {
   FAVORITE_TYPE,
   ROLE,
   USER_ACTIVITY_TYPE
-} from '../domain/constants.js';
+} from '../domain/constants.ts';
 import {
   destroyTestEnvironment,
   setupTestEnvironment,

@@ -22,7 +22,7 @@ import React, { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import RoomMediaUploadModal from '../resource-selector/room-media/room-media-upload-modal.jsx';
 import RoomMediaFilesViewer from '../resource-selector/room-media/room-media-files-viewer.jsx';
 import RoomMediaPreviewModal from '../resource-selector/room-media/room-media-preview-modal.jsx';
-import { FILES_VIEWER_DISPLAY, STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../domain/constants.js';
+import { FILES_VIEWER_DISPLAY, STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../domain/constants.ts';
 import { noop } from '../../utils/noop.ts';
 
 const logger = new Logger(import.meta.url);

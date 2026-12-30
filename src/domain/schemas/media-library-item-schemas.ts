@@ -1,7 +1,7 @@
 import * as z from 'zod';
 import spdxLicenseList from 'spdx-license-list';
-import { MAX_SEARCH_QUERY_LENGTH } from '../constants.js';
-import { maxMediaLibraryItemShortDescriptionLength } from '../validation-constants.js';
+import { MAX_SEARCH_QUERY_LENGTH } from '../constants.ts';
+import { maxMediaLibraryItemShortDescriptionLength } from '../validation-constants.ts';
 import { boolStringSchema, commonMediaItemProperties, idOrKeySchema, lowerCaseStringSchema } from './shared-schemas.ts';
 
 const licenseSchema = z.enum(Object.keys(spdxLicenseList));

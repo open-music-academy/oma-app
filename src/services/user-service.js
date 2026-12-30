@@ -25,7 +25,7 @@ import {
   PENDING_PASSWORD_RESET_REQUEST_EXPIRATION_IN_MINUTES,
   ERROR_CODES,
   EMAIL_NOTIFICATION_FREQUENCY
-} from '../domain/constants.js';
+} from '../domain/constants.ts';
 
 const { NotFound, Unauthorized } = httpErrors;
 

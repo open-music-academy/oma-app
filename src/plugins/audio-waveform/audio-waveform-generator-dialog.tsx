@@ -17,7 +17,7 @@ import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import { useService } from '../../components/container-context.js';
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { IconCloudUpload, IconSearch } from '../../components/icons/icons.tsx';
-import { IMAGE_OPTIMIZATION_THRESHOLD_WIDTH } from '../../domain/constants.js';
+import { IMAGE_OPTIMIZATION_THRESHOLD_WIDTH } from '../../domain/constants.ts';
 import { createWaveformImageUrl, extractPeaks } from './audio-waveform-utils.ts';
 import MediaLibraryApiClient from '../../api-clients/media-library-api-client.js';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.ts';

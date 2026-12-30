@@ -7,7 +7,7 @@ import { Popover } from '../../components/popover.tsx';
 import AbcPlayer from '../../components/abc-player.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import AbcNotation from '../../components/abc-notation.tsx';
-import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
+import { MEDIA_SCREEN_MODE } from '../../domain/constants.ts';
 import { useService } from '../../components/container-context.js';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import type { ComponentProps, KeyboardEvent, MouseEvent, ReactNode } from 'react';

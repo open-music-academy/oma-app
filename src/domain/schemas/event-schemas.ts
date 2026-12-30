@@ -1,5 +1,5 @@
 import * as z from 'zod';
-import { EVENT_TYPE } from '../constants.js';
+import { EVENT_TYPE } from '../constants.ts';
 import { idOrKeySchema } from './shared-schemas.ts';
 
 const documentRevisionCreatedParamsSchema = z.strictObject({

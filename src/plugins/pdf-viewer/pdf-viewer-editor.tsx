@@ -7,7 +7,7 @@ import UrlInput from '../../components/url-input.tsx';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import { ensureAreExcluded } from '../../utils/array-utils.js';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
-import { SOURCE_TYPE } from '../../domain/constants.js';
+import { SOURCE_TYPE } from '../../domain/constants.ts';
 import { Form, FormItem } from '../../components/form.tsx';
 import type { SectionEditorProps } from '../plugin-types.ts';
 import type { PdfViewerContent } from './pdf-viewer-info.tsx';

@@ -1,6 +1,6 @@
 import Logger from '../common/logger.js';
 import PageRenderer from './page-renderer.jsx';
-import { PAGE_NAME } from '../domain/page-name.js';
+import { PAGE_NAME } from '../domain/page-name.ts';
 
 const logger = new Logger(import.meta.url);
 

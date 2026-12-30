@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { DEFAULT_VOICE_VOLUME_VALUE, MAX_NOTE_COUNT_FOR_PLAYBACK } from './constants.ts';
 import { handleError } from '../../ui/error-helper.js';
 import MediaPlayer from '../../components/media-player/media-player.tsx';
-import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
+import { MEDIA_SCREEN_MODE } from '../../domain/constants.ts';
 import React, { useEffect, useRef, useState } from 'react';
 import { useIsMounted, useOnComponentUnmount } from '../../ui/hooks.js';
 import MediaPlayerProgressBar from '../../components/media-player/media-player-progress-bar.tsx';

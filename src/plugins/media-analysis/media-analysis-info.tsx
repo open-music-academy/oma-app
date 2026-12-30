@@ -1,6 +1,6 @@
 import React from 'react';
 import cloneDeep from '../../utils/clone-deep.js';
-import { PLUGIN_GROUP } from '../../domain/constants.js';
+import { PLUGIN_GROUP } from '../../domain/constants.ts';
 import MediaAnalysisIcon from './media-analysis-icon.tsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { createDefaultContent, validateContent } from './media-analysis-utils.ts';

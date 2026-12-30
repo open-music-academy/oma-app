@@ -1,9 +1,9 @@
 import PageRenderer from './page-renderer.jsx';
-import permissions from '../domain/permissions.js';
-import { PAGE_NAME } from '../domain/page-name.js';
+import permissions from '../domain/permissions.ts';
+import { PAGE_NAME } from '../domain/page-name.ts';
 import StatisticsService from '../services/statistics-service.js';
 import { parseTime, parseDaysOfWeek } from '../utils/date-utils.js';
-import needsPermission from '../domain/needs-permission-middleware.js';
+import needsPermission from '../domain/needs-permission-middleware.ts';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
 import { validateParams, validateQuery } from '../domain/validation-middleware.ts';
 import {
@@ -11,7 +11,7 @@ import {
   getTagDetailsParamsSchema,
   getUserContributionsDetailsParamsSchema,
   getUserContributionsQuerySchema
-} from '../domain/schemas/statistics-schemas.js';
+} from '../domain/schemas/statistics-schemas.ts';
 
 class StatisticsController {
   static dependencies = [StatisticsService, PageRenderer, ClientDataMappingService];

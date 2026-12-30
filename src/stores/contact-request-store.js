@@ -1,6 +1,6 @@
 import Database from './database.js';
 import { validate } from '../domain/validation.ts';
-import { contactRequestDbSchema } from '../domain/schemas/contact-request-schemas.js';
+import { contactRequestDbSchema } from '../domain/schemas/contact-request-schemas.ts';
 
 class ContactRequestStore {
   static dependencies = [Database];

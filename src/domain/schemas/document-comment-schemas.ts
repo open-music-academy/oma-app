@@ -1,6 +1,6 @@
 import * as z from 'zod';
 import { idOrKeySchema } from './shared-schemas.ts';
-import { maxDocumentCommentTextLength, maxDocumentCommentTopicLength } from '../validation-constants.js';
+import { maxDocumentCommentTextLength, maxDocumentCommentTopicLength } from '../validation-constants.ts';
 
 export const putDocumentCommentBodySchema = z.strictObject({
   documentId: idOrKeySchema,

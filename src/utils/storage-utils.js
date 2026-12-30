@@ -9,7 +9,7 @@ import {
   IMAGE_OPTIMIZATION_MAX_SIZE_OVER_THRESHOLD_WIDTH_IN_BYTES,
   IMAGE_OPTIMIZATION_MAX_SIZE_UNDER_THRESHOLD_WIDTH_IN_BYTES,
   MEDIA_LIBRRY_STORAGE_PATH_PATTERN
-} from '../domain/constants.js';
+} from '../domain/constants.ts';
 
 const rasterImageFileTypes = ['image/png', 'image/jpg', 'image/jpeg', 'image/webp'];
 

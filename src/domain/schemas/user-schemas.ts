@@ -1,6 +1,6 @@
 import * as z from 'zod';
 import { idOrKeySchema, lowerCaseStringSchema } from './shared-schemas.ts';
-import { FAVORITE_TYPE, ROLE, EMAIL_NOTIFICATION_FREQUENCY } from '../constants.js';
+import { FAVORITE_TYPE, ROLE, EMAIL_NOTIFICATION_FREQUENCY } from '../constants.ts';
 import {
   minUserPasswordLength,
   minUserDisplayNameLength,
@@ -8,7 +8,7 @@ import {
   maxUserDisplayNameLength,
   maxUserShortDescriptionLength,
   maxUserOrganizationLength
-} from '../validation-constants.js';
+} from '../validation-constants.ts';
 
 const emailSchema = lowerCaseStringSchema;
 const passwordSchema = z.string().regex(passwordValidationPattern).min(minUserPasswordLength);

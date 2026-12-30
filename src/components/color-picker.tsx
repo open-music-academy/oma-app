@@ -5,7 +5,7 @@ import { HexColorInput, HexColorPicker } from 'react-colorful';
 import { Popover } from './popover.tsx';
 import type { Placement } from './placement.ts';
 import ColorSwatches from './color-swatches.tsx';
-import { DEFAULT_COLOR_PICKER_WIDTH, DEFAULT_COLOR_SWATCHES } from '../domain/constants.js';
+import { DEFAULT_COLOR_PICKER_WIDTH, DEFAULT_COLOR_SWATCHES } from '../domain/constants.ts';
 import { noop } from '../utils/noop.ts';
 
 // The custom color area of the free color mode (react-colorful, Phase 5, step 13, D-067)

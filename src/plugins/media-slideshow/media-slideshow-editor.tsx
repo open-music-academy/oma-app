@@ -24,7 +24,7 @@ import CopyrightNoticeEditor from '../../components/copyright-notice-editor.tsx'
 import { useMediaDurations } from '../../components/media-player/media-hooks.js';
 import EmptyState, { EMPTY_STATE_STATUS } from '../../components/empty-state.tsx';
 import PlayerSettingsEditor from '../../components/media-player/player-settings-editor.tsx';
-import { MEDIA_SCREEN_MODE, SOURCE_TYPE } from '../../domain/constants.js';
+import { MEDIA_SCREEN_MODE, SOURCE_TYPE } from '../../domain/constants.ts';
 import { Form, FormItem } from '../../components/form.tsx';
 import type { SectionEditorProps } from '../plugin-types.ts';
 import type { MediaSlideshowContent } from './media-slideshow-info.tsx';

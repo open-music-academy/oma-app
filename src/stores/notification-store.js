@@ -1,6 +1,6 @@
 import Database from './database.js';
 import { validate } from '../domain/validation.ts';
-import { notificationDbSchema } from '../domain/schemas/notification-schemas.js';
+import { notificationDbSchema } from '../domain/schemas/notification-schemas.ts';
 
 class NotificationStore {
   static dependencies = [Database];

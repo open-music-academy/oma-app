@@ -11,7 +11,7 @@ import FilterInput from '../../filter-input.tsx';
 import FilterIcon from '../../icons/general/filter-icon.jsx';
 import FilesGridViewer from '../shared/files-grid-viewer.tsx';
 import FilesListViewer from '../shared/files-list-viewer.tsx';
-import { FILES_VIEWER_DISPLAY } from '../../../domain/constants.js';
+import { FILES_VIEWER_DISPLAY } from '../../../domain/constants.ts';
 import { roomMediaItemShape } from '../../../ui/default-prop-types.js';
 import { IconCloudUpload, IconTable, IconList } from '../../icons/icons.tsx';
 import { noop } from '../../../utils/noop.ts';

@@ -1,6 +1,6 @@
 import Database from './database.js';
 import { validate } from '../domain/validation.ts';
-import { storagePlanDBSchema } from '../domain/schemas/storage-plan-schemas.js';
+import { storagePlanDBSchema } from '../domain/schemas/storage-plan-schemas.ts';
 
 class StoragePlanStore {
   static dependencies = [Database];

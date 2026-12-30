@@ -1,13 +1,13 @@
 import httpErrors from 'http-errors';
 import PageRenderer from './page-renderer.jsx';
-import permissions from '../domain/permissions.js';
-import { PAGE_NAME } from '../domain/page-name.js';
-import { BATCH_TYPE } from '../domain/constants.js';
+import permissions from '../domain/permissions.ts';
+import { PAGE_NAME } from '../domain/page-name.ts';
+import { BATCH_TYPE } from '../domain/constants.ts';
 import BatchService from '../services/batch-service.js';
 import { validateParams } from '../domain/validation-middleware.ts';
-import needsPermission from '../domain/needs-permission-middleware.js';
+import needsPermission from '../domain/needs-permission-middleware.ts';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
-import { batchIdParamsSchema, batchTypeParamsSchema } from '../domain/schemas/batch-schemas.js';
+import { batchIdParamsSchema, batchTypeParamsSchema } from '../domain/schemas/batch-schemas.ts';
 
 const { NotFound } = httpErrors;
 

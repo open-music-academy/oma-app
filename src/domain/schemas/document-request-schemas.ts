@@ -1,5 +1,5 @@
 import * as z from 'zod';
-import { DAY_OF_WEEK } from '../constants.js';
+import { DAY_OF_WEEK } from '../constants.ts';
 import { idOrKeySchema } from './shared-schemas.ts';
 import { dateToNumericDay } from '../../utils/date-utils.js';
 

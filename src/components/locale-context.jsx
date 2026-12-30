@@ -12,7 +12,7 @@ import { useService } from './container-context.js';
 import { NO_BREAK_SPACE } from '../utils/string-utils.js';
 import { setLongLastingCookie } from '../common/cookie.js';
 import ResourceManager from '../resources/resource-manager.js';
-import { UI_LANGUAGE_COOKIE_NAME } from '../domain/constants.js';
+import { UI_LANGUAGE_COOKIE_NAME } from '../domain/constants.ts';
 import React, { useMemo, useEffect, useContext } from 'react';
 import { SUPPORTED_UI_LANGUAGES, getLocale } from '../resources/ui-language.js';
 

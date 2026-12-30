@@ -5,7 +5,7 @@ import routes from '../../utils/routes.js';
 import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
 import { useService } from '../container-context.js';
-import { RESOURCE_TYPE } from '../../domain/constants.js';
+import { RESOURCE_TYPE } from '../../domain/constants.ts';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { formatMediaPosition } from '../../utils/media-utils.js';

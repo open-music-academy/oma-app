@@ -9,7 +9,7 @@ import { ensureIsExcluded } from '../../utils/array-utils.js';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { useService } from '../../components/container-context.js';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
-import { SOURCE_TYPE } from '../../domain/constants.js';
+import { SOURCE_TYPE } from '../../domain/constants.ts';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import CopyrightNoticeEditor from '../../components/copyright-notice-editor.tsx';
 import { EFFECT_TYPE, HOVER_OR_REVEAL_ACTION, ORIENTATION } from './constants.ts';

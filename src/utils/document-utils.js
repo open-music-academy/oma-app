@@ -1,5 +1,5 @@
 import by from 'thenby';
-import permissions, { hasUserPermission } from '../domain/permissions.js';
+import permissions, { hasUserPermission } from '../domain/permissions.ts';
 import { getViewportMeasurementsForElement, tryBringElementIntoView } from '../ui/browser-helper.js';
 import { isRoomOwner, isRoomOwnerOrInvitedCollaborator, isRoomOwnerOrInvitedMember } from './room-utils.js';
 

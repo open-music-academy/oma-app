@@ -4,7 +4,7 @@ import slugify from '@sindresorhus/slugify';
 import { useTranslation } from 'react-i18next';
 import { handleError } from '../ui/error-helper.js';
 import MediaPlayer from './media-player/media-player.tsx';
-import { MEDIA_SCREEN_MODE } from '../domain/constants.js';
+import { MEDIA_SCREEN_MODE } from '../domain/constants.ts';
 import React, { useEffect, useRef, useState } from 'react';
 import { useIsMounted, useOnComponentUnmount } from '../ui/hooks.js';
 import { useRunningAudioContext } from './media-player/media-hooks.js';

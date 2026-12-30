@@ -1,17 +1,17 @@
 import express from 'express';
 import httpErrors from 'http-errors';
-import permissions from '../domain/permissions.js';
+import permissions from '../domain/permissions.ts';
 import DocumentService from '../services/document-service.js';
-import needsPermission from '../domain/needs-permission-middleware.js';
+import needsPermission from '../domain/needs-permission-middleware.ts';
 import DocumentCommentService from '../services/document-comment-service.js';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
-import { documentIdParamsOrQuerySchema } from '../domain/schemas/document-schemas.js';
+import { documentIdParamsOrQuerySchema } from '../domain/schemas/document-schemas.ts';
 import { validateBody, validateParams, validateQuery } from '../domain/validation-middleware.ts';
 import {
   documentCommentIdParamsOrQuerySchema,
   postDocumentCommentsTopicBodySchema,
   putDocumentCommentBodySchema
-} from '../domain/schemas/document-comment-schemas.js';
+} from '../domain/schemas/document-comment-schemas.ts';
 
 const jsonParser = express.json();
 const { BadRequest, NotFound } = httpErrors;

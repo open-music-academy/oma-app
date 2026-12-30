@@ -4,7 +4,7 @@ import Logger from '../common/logger.js';
 import { Container } from '../common/di.ts';
 import ClientConfig from './client-config.js';
 import ReactDOMClient from 'react-dom/client';
-import PageResolver from '../domain/page-resolver.js';
+import PageResolver from '../domain/page-resolver.ts';
 import PluginRegistry from '../plugins/plugin-registry.js';
 import LicenseManager from '../resources/license-manager.js';
 import ResourceManager from '../resources/resource-manager.js';

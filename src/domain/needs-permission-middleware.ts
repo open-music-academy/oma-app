@@ -1,5 +1,5 @@
 import httpErrors from 'http-errors';
-import { hasUserPermission } from './permissions.js';
+import { hasUserPermission } from './permissions.ts';
 
 const { Unauthorized, Forbidden } = httpErrors;
 

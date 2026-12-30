@@ -19,7 +19,7 @@ import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import DocumentApiClient from '../../api-clients/document-api-client.js';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { DOCUMENT_METADATA_MODAL_MODE } from '../document-metadata-modal-utils.js';
-import { DOC_VIEW_QUERY_PARAM, SORTING_DIRECTION } from '../../domain/constants.js';
+import { DOC_VIEW_QUERY_PARAM, SORTING_DIRECTION } from '../../domain/constants.ts';
 import DocumentRatingApiClient from '../../api-clients/document-rating-api-client.js';
 import ActionButton, { ActionButtonGroup, ACTION_BUTTON_INTENT } from '../action-button.tsx';
 import { tableWithPaginationClassName } from '../utility-classes.ts';

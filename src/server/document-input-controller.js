@@ -2,12 +2,12 @@ import express from 'express';
 import Cdn from '../stores/cdn.js';
 import httpErrors from 'http-errors';
 import PageRenderer from './page-renderer.jsx';
-import permissions from '../domain/permissions.js';
-import { PAGE_NAME } from '../domain/page-name.js';
+import permissions from '../domain/permissions.ts';
+import { PAGE_NAME } from '../domain/page-name.ts';
 import RoomService from '../services/room-service.js';
 import DocumentService from '../services/document-service.js';
-import multipartMiddleware from '../domain/multipart-middleware.js';
-import needsPermission from '../domain/needs-permission-middleware.js';
+import multipartMiddleware from '../domain/multipart-middleware.ts';
+import needsPermission from '../domain/needs-permission-middleware.ts';
 import DocumentInputService from '../services/document-input-service.js';
 import { isRoomOwnerOrInvitedCollaborator } from '../utils/room-utils.js';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
@@ -25,7 +25,7 @@ import {
   deleteDocumentInputSectionCommentBodySchema,
   getDocumentInputsByDocumentIdQuery,
   getAuthorizeResourcesAccessParamsSchema
-} from '../domain/schemas/document-input-schemas.js';
+} from '../domain/schemas/document-input-schemas.ts';
 
 const { Forbidden, NotFound } = httpErrors;
 

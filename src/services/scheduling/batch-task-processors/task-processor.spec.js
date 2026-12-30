@@ -3,7 +3,7 @@ import TaskProcessor from './task-processor.js';
 import { serializeError } from 'serialize-error';
 import LockStore from '../../../stores/lock-store.js';
 import TaskStore from '../../../stores/task-store.js';
-import { TASK_TYPE } from '../../../domain/constants.js';
+import { TASK_TYPE } from '../../../domain/constants.ts';
 import DocumentValidationTaskProcessor from './document-validation-task-processor.js';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { destroyTestEnvironment, pruneTestEnvironment, setupTestEnvironment } from '../../../test-helper.js';

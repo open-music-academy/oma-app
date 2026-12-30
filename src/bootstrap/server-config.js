@@ -2,7 +2,7 @@ import * as z from 'zod';
 import { APP_CONFIG } from './app-config.js';
 import uniqueId from '../utils/unique-id.js';
 import spdxLicenseList from 'spdx-license-list';
-import { FEATURE_TOGGLES } from '../domain/constants.js';
+import { FEATURE_TOGGLES } from '../domain/constants.ts';
 import { parse } from '../domain/validation.ts';
 import { anyRequiredValueSchema } from '../domain/schemas/shared-schemas.ts';
 

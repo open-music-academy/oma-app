@@ -1,6 +1,6 @@
 import React from 'react';
 import ClientConfig from '../../bootstrap/client-config.js';
-import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
+import { MEDIA_SCREEN_MODE } from '../../domain/constants.ts';
 import { useService } from '../../components/container-context.js';
 import CopyrightNotice from '../../components/copyright-notice.tsx';
 import MediaPlayer from '../../components/media-player/media-player.tsx';

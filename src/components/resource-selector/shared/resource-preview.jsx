@@ -8,7 +8,7 @@ import ClientConfig from '../../../bootstrap/client-config.js';
 import React, { useCallback, useEffect, useState } from 'react';
 import { getResourceType } from '../../../utils/resource-utils.js';
 import { browserFileType } from '../../../ui/default-prop-types.js';
-import { MEDIA_SCREEN_MODE, RESOURCE_TYPE } from '../../../domain/constants.js';
+import { MEDIA_SCREEN_MODE, RESOURCE_TYPE } from '../../../domain/constants.ts';
 import FileUnknownFilledIcon from '../../icons/files/file-unknown-filled-icon.jsx';
 import { getAccessibleUrl, isInternalSourceType } from '../../../utils/source-utils.ts';
 import { noop } from '../../../utils/noop.ts';

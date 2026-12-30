@@ -2,7 +2,7 @@ import Database from '../stores/database.js';
 import AmbService from '../services/amb-service.js';
 import requestUtils from '../utils/request-utils.js';
 import ServerConfig from '../bootstrap/server-config.js';
-import needsApiKey from '../domain/needs-api-key-middleware.js';
+import needsApiKey from '../domain/needs-api-key-middleware.ts';
 
 class AmbController {
   static dependencies = [ServerConfig, AmbService, Database];

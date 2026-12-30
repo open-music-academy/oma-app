@@ -8,7 +8,7 @@ import UserRoleInfo from '../user-role-info.tsx';
 import { IconTool } from '../icons/icons.tsx';
 import { useRequest } from '../request-context.js';
 import { useBeforeunload } from 'react-beforeunload';
-import permissions from '../../domain/permissions.js';
+import permissions from '../../domain/permissions.ts';
 import UsersIcon from '../icons/main-menu/users-icon.jsx';
 import PrivateIcon from '../icons/general/private-icon.jsx';
 import UserAccountsTab from '../admin/user-accounts-tab.jsx';

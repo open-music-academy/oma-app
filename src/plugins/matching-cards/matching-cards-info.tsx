@@ -2,7 +2,7 @@ import * as z from 'zod';
 import React from 'react';
 import { SIZE } from './constants.ts';
 import cloneDeep from '../../utils/clone-deep.js';
-import { PLUGIN_GROUP } from '../../domain/constants.js';
+import { PLUGIN_GROUP } from '../../domain/constants.ts';
 import MatchingCardsIcon from './matching-cards-icon.tsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { createDefaultTile, getTilePairCountBySize } from './matching-cards-utils.ts';

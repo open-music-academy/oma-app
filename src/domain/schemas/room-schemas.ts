@@ -1,6 +1,6 @@
 import * as z from 'zod';
-import { ROOM_USER_ROLE } from '../constants.js';
-import { maxRoomShortDescriptionLength } from '../validation-constants.js';
+import { ROOM_USER_ROLE } from '../constants.ts';
+import { maxRoomShortDescriptionLength } from '../validation-constants.ts';
 import { emailSchema, idOrKeySchema, slugSchema } from './shared-schemas.ts';
 
 export const getSingleRoomMediaOverviewParamsSchema = z.strictObject({

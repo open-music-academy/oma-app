@@ -1,10 +1,10 @@
 import deepEqual from 'fast-deep-equal';
 import { delay } from '../utils/time-utils.js';
 import { useUser } from '../components/user-context.jsx';
-import { hasUserPermission } from '../domain/permissions.js';
+import { hasUserPermission } from '../domain/permissions.ts';
 import { useRequest } from '../components/request-context.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { LOADING_SPINNER_MINIMUM_PERIOD_IN_MILLISECONDS } from '../domain/constants.js';
+import { LOADING_SPINNER_MINIMUM_PERIOD_IN_MILLISECONDS } from '../domain/constants.ts';
 import { getCurrentQueryFromLocation, getCurrentUrlFromLocation, isBrowser } from './browser-helper.js';
 
 export function useGetCurrentUrl() {

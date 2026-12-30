@@ -8,7 +8,7 @@ import {
   roomMetadataDBSchema,
   roomMessagesDBSchema,
   roomDocumentsDBSchema
-} from '../domain/schemas/room-schemas.js';
+} from '../domain/schemas/room-schemas.ts';
 
 const cdnResourceUsageMetadataProjection = {
   _id: 1

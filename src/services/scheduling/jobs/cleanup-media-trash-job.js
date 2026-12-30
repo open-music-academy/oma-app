@@ -1,6 +1,6 @@
 import Logger from '../../../common/logger.js';
 import MediaLibraryService from '../../media-library-service.js';
-import { MEDIA_TRASH_CLEANUP_CRON_PATTERN } from '../../../domain/constants.js';
+import { MEDIA_TRASH_CLEANUP_CRON_PATTERN } from '../../../domain/constants.ts';
 
 const logger = new Logger(import.meta.url);
 

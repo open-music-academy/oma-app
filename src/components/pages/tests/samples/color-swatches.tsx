@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import ColorSwatches from '../../../color-swatches.tsx';
-import { DEFAULT_COLOR_PICKER_WIDTH, DEFAULT_COLOR_SWATCHES } from '../../../../domain/constants.js';
+import { DEFAULT_COLOR_PICKER_WIDTH, DEFAULT_COLOR_SWATCHES } from '../../../../domain/constants.ts';
 import { Playground, Sample, SampleSection, SampleState, SampleStates, choice, number } from '../sample.tsx';
 
 // Each inner list is a column

@@ -1,5 +1,5 @@
 import { toast } from 'sonner';
-import { ERROR_CODES } from '../domain/constants.js';
+import { ERROR_CODES } from '../domain/constants.ts';
 
 // A notification as antd's: at the top right, with a title, a description and a close button; duration in seconds
 function showNotification(showToast, title, description, duration) {

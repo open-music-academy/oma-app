@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { IconSearch } from '../../icons/icons.tsx';
 import EditIcon from '../../icons/general/edit-icon.jsx';
 import DeleteIcon from '../../icons/general/delete-icon.jsx';
-import { RESOURCE_TYPE } from '../../../domain/constants.js';
+import { RESOURCE_TYPE } from '../../../domain/constants.ts';
 import PreviewIcon from '../../icons/general/preview-icon.jsx';
 import type { CommonMediaFile } from './types.ts';
 import { getResourceIconByUrl, getResourceType } from '../../../utils/resource-utils.js';

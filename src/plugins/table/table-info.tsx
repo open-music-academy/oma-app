@@ -4,7 +4,7 @@ import TableIcon from './table-icon.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
-import { HORIZONTAL_ALIGNMENT, PLUGIN_GROUP, VERTICAL_ALIGNMENT } from '../../domain/constants.js';
+import { HORIZONTAL_ALIGNMENT, PLUGIN_GROUP, VERTICAL_ALIGNMENT } from '../../domain/constants.ts';
 import { CELL_TYPE, COLUMN_DISTRIBUTION, createEmptyCell, createTableCellsFlat } from './table-utils.ts';
 import { validate } from '../../domain/validation.ts';
 import type { TFunction } from 'i18next';

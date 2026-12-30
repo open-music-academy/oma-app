@@ -4,7 +4,7 @@ import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
-import { ORIENTATION } from '../../domain/constants.js';
+import { ORIENTATION } from '../../domain/constants.ts';
 import MuteIcon from '../icons/media-player/mute-icon.jsx';
 import WarningIcon from '../icons/general/warning-icon.jsx';
 import { usePercentageFormat } from '../locale-context.jsx';

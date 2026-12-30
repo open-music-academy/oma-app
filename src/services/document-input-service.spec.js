@@ -3,7 +3,7 @@ import httpErrors from 'http-errors';
 import Database from '../stores/database.js';
 import uniqueId from '../utils/unique-id.js';
 import { assert, createSandbox } from 'sinon';
-import { ROLE } from '../domain/constants.js';
+import { ROLE } from '../domain/constants.ts';
 import StoragePlanStore from '../stores/storage-plan-store.js';
 import DocumentInputService from './document-input-service.js';
 import TextFieldInfo from '../plugins/text-field/text-field-info.tsx';

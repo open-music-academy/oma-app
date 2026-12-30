@@ -14,7 +14,7 @@ import MoveDownIcon from '../icons/general/move-down-icon.jsx';
 import DuplicateIcon from '../icons/general/duplicate-icon.jsx';
 import DragAndDropContainer from '../drag-and-drop-container.tsx';
 import RoomApiClient from '../../api-clients/room-api-client.js';
-import { DOC_VIEW_QUERY_PARAM } from '../../domain/constants.js';
+import { DOC_VIEW_QUERY_PARAM } from '../../domain/constants.ts';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import DocumentMetadataModal from '../lazy-document-metadata-modal.tsx';
 import { useSetRoomMediaContext } from '../room-media-context.jsx';

@@ -3,7 +3,7 @@ import { Input } from '../../input.tsx';
 import { Radio } from '../../radio.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
-import { MEDIA_SEARCH_RESOURCE_TYPE } from '../../../domain/constants.js';
+import { MEDIA_SEARCH_RESOURCE_TYPE } from '../../../domain/constants.ts';
 
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;

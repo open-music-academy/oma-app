@@ -1,7 +1,7 @@
 import { ObjectId } from 'mongodb';
 import { createSandbox } from 'sinon';
 import Database from '../stores/database.js';
-import { DAY_OF_WEEK } from '../domain/constants.js';
+import { DAY_OF_WEEK } from '../domain/constants.ts';
 import DocumentRequestService from './document-request-service.js';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {

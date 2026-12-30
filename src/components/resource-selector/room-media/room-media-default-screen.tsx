@@ -7,7 +7,7 @@ import UsedStorage from '../../used-storage.jsx';
 import JsUploadButton from '../shared/upload-button.jsx';
 import JsRoomMediaFilesViewer from './room-media-files-viewer.jsx';
 import { useRoomMediaContext } from '../../room-media-context.jsx';
-import { STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../../domain/constants.js';
+import { STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../../domain/constants.ts';
 import { resourceSelectorFooterButtonsClassName, resourceSelectorFooterClassName } from '../../utility-classes.ts';
 
 type FilesViewerApi = { open: () => void };

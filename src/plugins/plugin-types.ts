@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next';
 import type { ComponentType, ReactElement } from 'react';
-import type { PLUGIN_GROUP } from '../domain/constants.js';
+import type { PLUGIN_GROUP } from '../domain/constants.ts';
 
 // The contract between the application and a plugin: the props of its two components and its info class. `Content` is
 // what a section of the plugin stores (usually inferred from the schema in `validateContent`), `InputData` what a

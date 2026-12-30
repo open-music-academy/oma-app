@@ -10,7 +10,7 @@ import ObjectWidthSlider from '../object-width-slider.tsx';
 import WarningIcon from '../icons/general/warning-icon.jsx';
 import { ensureIsExcluded } from '../../utils/array-utils.js';
 import { memoAndTransformProps } from '../../ui/react-helper.jsx';
-import { MEDIA_ASPECT_RATIO, MULTITRACK_PLAYER_TYPE, SOURCE_TYPE } from '../../domain/constants.js';
+import { MEDIA_ASPECT_RATIO, MULTITRACK_PLAYER_TYPE, SOURCE_TYPE } from '../../domain/constants.ts';
 import { FormItem } from '../form.tsx';
 import type { RadioChangeEvent } from '../radio.tsx';
 

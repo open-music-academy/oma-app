@@ -1,4 +1,4 @@
-import { PAGE_NAME } from './page-name.js';
+import { PAGE_NAME } from './page-name.ts';
 
 // Every page is a chunk of its own, which the browser loads only for that page. The files are named like the pages:
 // the build finds the files to preload by that name (dev-tools/esbuild-plugin-page-files.js).

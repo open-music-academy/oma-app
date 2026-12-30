@@ -1,7 +1,7 @@
 import { firstBy } from 'thenby';
 import deepEqual from 'fast-deep-equal';
 import { insertItemAt, removeItemAt } from '../../utils/array-utils.js';
-import { HORIZONTAL_ALIGNMENT, VERTICAL_ALIGNMENT } from '../../domain/constants.js';
+import { HORIZONTAL_ALIGNMENT, VERTICAL_ALIGNMENT } from '../../domain/constants.ts';
 import type { TableContent } from './table-info.tsx';
 
 export const COLUMN_DISTRIBUTION = {

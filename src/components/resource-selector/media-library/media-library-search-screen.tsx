@@ -22,9 +22,9 @@ import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { useSessionAwareApiClient } from '../../../ui/api-helper.js';
 import { IconCloudUpload, IconSearch } from '../../icons/icons.tsx';
 import JsSelectedResourceDisplay from '../shared/selected-resource-display.jsx';
-import permissions, { hasUserPermission } from '../../../domain/permissions.js';
+import permissions, { hasUserPermission } from '../../../domain/permissions.ts';
 import MediaLibraryApiClient from '../../../api-clients/media-library-api-client.js';
-import { STORAGE_FILE_UPLOAD_COUNT_LIMIT, STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../../domain/constants.js';
+import { STORAGE_FILE_UPLOAD_COUNT_LIMIT, STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../../domain/constants.ts';
 import {
   resourceSelectorContentClassName,
   resourceSelectorFooterButtonsClassName,

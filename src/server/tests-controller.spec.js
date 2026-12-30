@@ -1,5 +1,5 @@
 import { createSandbox } from 'sinon';
-import { PAGE_NAME } from '../domain/page-name.js';
+import { PAGE_NAME } from '../domain/page-name.ts';
 import TestsController from './tests-controller.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

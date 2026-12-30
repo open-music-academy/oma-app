@@ -3,7 +3,7 @@ import ClientConfig from '../../bootstrap/client-config.js';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { useService } from '../../components/container-context.js';
 import CopyrightNotice from '../../components/copyright-notice.tsx';
-import { MULTITRACK_PLAYER_TYPE } from '../../domain/constants.js';
+import { MULTITRACK_PLAYER_TYPE } from '../../domain/constants.ts';
 import DefaultMultitrackMediaPlayer from '../../components/media-player/default-multitrack-media-player.tsx';
 import PreciseMultitrackMediaPlayer from '../../components/media-player/precise-multitrack-media-player.tsx';
 import { contentWidthClassName } from '../../components/utility-classes.ts';

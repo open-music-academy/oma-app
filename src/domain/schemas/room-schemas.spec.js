@@ -1,6 +1,6 @@
 import { validate } from '../validation.ts';
 import { describe, expect, it } from 'vitest';
-import { postRoomBodySchema, patchRoomMetadataBodySchema, postRoomInvitationsBodySchema } from './room-schemas.js';
+import { postRoomBodySchema, patchRoomMetadataBodySchema, postRoomInvitationsBodySchema } from './room-schemas.ts';
 
 describe('postRoomBodySchema', () => {
   describe('when the body contains the required data', () => {

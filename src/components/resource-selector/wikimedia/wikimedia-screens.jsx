@@ -6,7 +6,7 @@ import { useService } from '../../container-context.js';
 import { ensureIsUnique } from '../../../utils/array-utils.js';
 import WikimediaSearchScreen from './wikimedia-search-screen.tsx';
 import ResourcePreviewScreen from '../shared/resource-preview-screen.tsx';
-import { MEDIA_SEARCH_RESOURCE_TYPE } from '../../../domain/constants.js';
+import { MEDIA_SEARCH_RESOURCE_TYPE } from '../../../domain/constants.ts';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import WikimediaApiClient from '../../../api-clients/wikimedia-api-client.js';
 import {

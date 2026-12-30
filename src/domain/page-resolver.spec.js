@@ -1,5 +1,5 @@
-import { PAGE_NAME } from './page-name.js';
-import PageResolver from './page-resolver.js';
+import { PAGE_NAME } from './page-name.ts';
+import PageResolver from './page-resolver.ts';
 import { describe, expect, it } from 'vitest';
 import Index from '../components/pages/index.jsx';
 

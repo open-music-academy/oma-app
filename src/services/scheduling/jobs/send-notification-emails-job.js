@@ -1,7 +1,7 @@
 import Logger from '../../../common/logger.js';
 import MailService from '../../mail-service.js';
 import NotificationService from '../../notification-service.js';
-import { EMAIL_NOTIFICATION_SENDER_CRON_PATTERN } from '../../../domain/constants.js';
+import { EMAIL_NOTIFICATION_SENDER_CRON_PATTERN } from '../../../domain/constants.ts';
 
 const logger = new Logger(import.meta.url);
 

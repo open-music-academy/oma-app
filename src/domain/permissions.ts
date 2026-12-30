@@ -1,4 +1,4 @@
-import { ROLE } from './constants.js';
+import { ROLE } from './constants.ts';
 
 const BROWSE_USERS = 'browse-users';
 const MANAGE_USERS = 'manage-users';

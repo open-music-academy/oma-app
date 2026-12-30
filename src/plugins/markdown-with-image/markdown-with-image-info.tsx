@@ -2,7 +2,7 @@ import * as z from 'zod';
 import React from 'react';
 import { IMAGE_POSITION } from './constants.ts';
 import cloneDeep from '../../utils/clone-deep.js';
-import { PLUGIN_GROUP } from '../../domain/constants.js';
+import { PLUGIN_GROUP } from '../../domain/constants.ts';
 import MarkdownWithImageIcon from './markdown-with-image-icon.tsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { couldAccessUrlFromRoom, isInternalSourceType } from '../../utils/source-utils.ts';

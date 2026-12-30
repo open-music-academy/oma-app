@@ -9,7 +9,7 @@ import { Select } from '../select.tsx';
 import { Spin } from '../spin.tsx';
 import SortingSelector from '../sorting-selector.jsx';
 import { usePaging } from '../../ui/paging-hooks.js';
-import { SORTING_DIRECTION } from '../../domain/constants.js';
+import { SORTING_DIRECTION } from '../../domain/constants.ts';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import StatisticsApiClient from '../../api-clients/statistics-api-client.js';
 import { useDebouncedFetchingState, useInitialQuery } from '../../ui/hooks.js';

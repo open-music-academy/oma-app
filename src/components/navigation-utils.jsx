@@ -6,7 +6,7 @@ import UsersIcon from './icons/main-menu/users-icon.jsx';
 import IconSettings from './icons/main-menu/settings-icon.jsx';
 import DashboardIcon from './icons/main-menu/dashboard-icon.jsx';
 import AdministrationIcon from './icons/main-menu/administration-icon.jsx';
-import permissions, { hasUserPermission } from '../domain/permissions.js';
+import permissions, { hasUserPermission } from '../domain/permissions.ts';
 import RecentContributionsIcon from './icons/main-menu/recent-contributions-icon.jsx';
 import { IconZoomScan, IconCategory2, IconReportSearch, IconBell } from './icons/icons.tsx';
 

@@ -9,7 +9,7 @@ import { useAppForm } from './form.tsx';
 import inputValidators from '../utils/input-validators.js';
 import { roomMetadataProps } from '../ui/default-prop-types.js';
 import NeverScrollingTextArea from './never-scrolling-text-area.tsx';
-import { maxRoomShortDescriptionLength } from '../domain/validation-constants.js';
+import { maxRoomShortDescriptionLength } from '../domain/validation-constants.ts';
 import { noop } from '../utils/noop.ts';
 
 // The room's metadata. `formRef` receives the form (made with `useAppForm`): the parent submits it with `submitForm`

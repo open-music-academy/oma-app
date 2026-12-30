@@ -11,7 +11,7 @@ import {
   PENDING_ROOM_INVITATION_EXPIRATION_IN_DAYS,
   PENDING_USER_REGISTRATION_EXPIRATION_IN_MINUTES,
   PENDING_PASSWORD_RESET_REQUEST_EXPIRATION_IN_MINUTES
-} from '../domain/constants.js';
+} from '../domain/constants.ts';
 
 const logger = new Logger(import.meta.url);
 

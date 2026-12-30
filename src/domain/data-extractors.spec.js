@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { extractUserIdsFromDocsOrRevisions } from './data-extractors.js';
+import { extractUserIdsFromDocsOrRevisions } from './data-extractors.ts';
 
 describe('data-extractors', () => {
   describe('extractUserIdsFromDocsOrRevisions', () => {

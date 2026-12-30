@@ -6,7 +6,7 @@ import FilterInput from '../filter-input.tsx';
 import DeleteButton from '../delete-button.tsx';
 import { useTranslation } from 'react-i18next';
 import UserRoleInfo from '../user-role-info.tsx';
-import { ROLE } from '../../domain/constants.js';
+import { ROLE } from '../../domain/constants.ts';
 import EditIcon from '../icons/general/edit-icon.jsx';
 import { useDateFormat } from '../locale-context.jsx';
 import CloseIcon from '../icons/general/close-icon.jsx';

@@ -35,7 +35,7 @@ import DocumentApiClient from '../../api-clients/document-api-client.js';
 import NotificationsApiClient from '../../api-clients/notifications-api-client.js';
 import DocumentInputApiClient from '../../api-clients/document-input-api-client.js';
 import { useNotificationsCount, useSetNotificationsCount } from '../notification-context.jsx';
-import { AVATAR_SIZE_BIG, DASHBOARD_TAB_KEY, ROOM_USER_ROLE } from '../../domain/constants.js';
+import { AVATAR_SIZE_BIG, DASHBOARD_TAB_KEY, ROOM_USER_ROLE } from '../../domain/constants.ts';
 import { pageSubtitleClassName, pageTitleClassName } from '../utility-classes.ts';
 
 // JavaScript modules whose inferred types are too narrow (their optional props and arguments)

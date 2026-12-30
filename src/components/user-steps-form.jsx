@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { useStableCallback } from '../ui/hooks.js';
 import React, { useEffect, useState } from 'react';
 import { useDateFormat } from './locale-context.jsx';
-import { HTTP_STATUS } from './../domain/constants.js';
+import { HTTP_STATUS } from './../domain/constants.ts';
 import { handleApiError } from './../ui/error-helper.js';
 import { requiredText } from './form-schemas.ts';
 import { submitForm, useAppForm } from './form.tsx';

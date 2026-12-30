@@ -8,7 +8,7 @@ import { useService } from '../container-context.js';
 import ClientConfig from '../../bootstrap/client-config.js';
 import React, { Fragment, useEffect, useMemo, useState } from 'react';
 import TimecodeFineTunningInput from './timecode-fine-tunning-input.tsx';
-import { MEDIA_SCREEN_MODE, RESOURCE_TYPE } from '../../domain/constants.js';
+import { MEDIA_SCREEN_MODE, RESOURCE_TYPE } from '../../domain/constants.ts';
 import { getAccessibleUrl, getSourceDuration } from '../../utils/source-utils.ts';
 import { analyzeMediaUrl, ensureValidMediaPosition } from '../../utils/media-utils.js';
 import { noop } from '../../utils/noop.ts';

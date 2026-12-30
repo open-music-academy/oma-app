@@ -6,7 +6,7 @@ import { Popover } from '../../components/popover.tsx';
 import { Dropdown } from '../../components/dropdown.tsx';
 import { Tooltip } from '../../components/tooltip.tsx';
 import { Button } from '../../components/ui/button.tsx';
-import { DEFAULT_COLOR_SWATCHES, DEFAULT_COLOR_PICKER_WIDTH } from '../../domain/constants.js';
+import { DEFAULT_COLOR_SWATCHES, DEFAULT_COLOR_PICKER_WIDTH } from '../../domain/constants.ts';
 import {
   IconArrowRight,
   IconCircle,

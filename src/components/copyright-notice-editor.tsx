@@ -4,7 +4,7 @@ import { useIsMounted } from '../ui/hooks.js';
 import { useTranslation } from 'react-i18next';
 import MarkdownInput from './markdown-input.tsx';
 import { useService } from './container-context.js';
-import { SOURCE_TYPE } from '../domain/constants.js';
+import { SOURCE_TYPE } from '../domain/constants.ts';
 import { handleApiError } from '../ui/error-helper.js';
 import ClientConfig from '../bootstrap/client-config.js';
 import React, { useEffect, useRef, useState } from 'react';

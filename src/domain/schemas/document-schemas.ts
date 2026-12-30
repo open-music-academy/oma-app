@@ -1,7 +1,7 @@
 import * as z from 'zod';
-import { DOC_VIEW_QUERY_PARAM } from '../constants.js';
+import { DOC_VIEW_QUERY_PARAM } from '../constants.ts';
 import { anyRequiredValueSchema, idOrKeySchema, lowerCaseStringSchema, slugSchema } from './shared-schemas.ts';
-import { maxDocumentRevisionCreatedBecauseLength, maxDocumentShortDescriptionLength } from '../validation-constants.js';
+import { maxDocumentRevisionCreatedBecauseLength, maxDocumentShortDescriptionLength } from '../validation-constants.ts';
 
 const sectionSchema = z.strictObject({
   key: idOrKeySchema,

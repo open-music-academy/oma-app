@@ -9,7 +9,7 @@ import { shouldDisableVideo } from '../../utils/media-utils.js';
 import React, { useId, useMemo, useRef, useState } from 'react';
 import { createDefaultTrack } from './multitrack-media-utils.ts';
 import { useService } from '../../components/container-context.js';
-import { MULTITRACK_PLAYER_TYPE } from '../../domain/constants.js';
+import { MULTITRACK_PLAYER_TYPE } from '../../domain/constants.ts';
 import TrackEditor from '../../components/media-player/track-editor.tsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.tsx';
 import { removeItemAt, swapItemsAt, moveItem } from '../../utils/array-utils.js';

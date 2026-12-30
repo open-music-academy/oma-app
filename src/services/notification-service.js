@@ -9,7 +9,7 @@ import {
   EMAIL_NOTIFICATION_FREQUENCY,
   EMAIL_NOTIFICATION_DUE_DAY_OF_MONTH,
   EMAIL_NOTIFICATION_DUE_DAY_OF_WEEK
-} from '../domain/constants.js';
+} from '../domain/constants.ts';
 
 dayjs.extend(isoWeek);
 

@@ -4,8 +4,8 @@ import httpErrors from 'http-errors';
 import routes from '../utils/routes.js';
 import passportLocal from 'passport-local';
 import urlUtils from '../utils/url-utils.js';
-import { PAGE_NAME } from '../domain/page-name.js';
-import permissions from '../domain/permissions.js';
+import { PAGE_NAME } from '../domain/page-name.ts';
+import permissions from '../domain/permissions.ts';
 import passportSaml from '@node-saml/passport-saml';
 import requestUtils from '../utils/request-utils.js';
 import UserService from '../services/user-service.js';
@@ -13,12 +13,12 @@ import MailService from '../services/mail-service.js';
 import RoomService from '../services/room-service.js';
 import PageRenderer from '../server/page-renderer.jsx';
 import ServerConfig from '../bootstrap/server-config.js';
-import rateLimit from '../domain/rate-limit-middleware.js';
+import rateLimit from '../domain/rate-limit-middleware.ts';
 import SamlConfigService from '../services/saml-config-service.js';
-import needsPermission from '../domain/needs-permission-middleware.js';
+import needsPermission from '../domain/needs-permission-middleware.ts';
 import ContactRequestService from '../services/contact-request-service.js';
 import ExternalAccountService from '../services/external-account-service.js';
-import needsAuthentication from '../domain/needs-authentication-middleware.js';
+import needsAuthentication from '../domain/needs-authentication-middleware.ts';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
 import RequestLimitRecordService from '../services/request-limit-record-service.js';
 import PasswordResetRequestService from '../services/password-reset-request-service.js';
@@ -28,7 +28,7 @@ import {
   ANTI_BRUTE_FORCE_EXPIRES_IN_MS,
   SAVE_USER_RESULT,
   ERROR_CODES
-} from '../domain/constants.js';
+} from '../domain/constants.ts';
 import {
   postUserRegistrationRequestBodySchema,
   postUserRegistrationCompletionBodySchema,
@@ -47,7 +47,7 @@ import {
   postUserNotificationSettingsBodySchema,
   hiddenRoomsBodySchema,
   contactRequestBodySchema
-} from '../domain/schemas/user-schemas.js';
+} from '../domain/schemas/user-schemas.ts';
 
 const jsonParser = express.json();
 const { MultiSamlStrategy } = passportSaml;

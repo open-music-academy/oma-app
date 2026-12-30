@@ -1,5 +1,5 @@
 import cookie from 'js-cookie';
-import { COOKIE_SAME_SITE_POLICY } from '../domain/constants.js';
+import { COOKIE_SAME_SITE_POLICY } from '../domain/constants.ts';
 
 const LONG_LASTING_COOKIE_EXPIRATION_TIME_IN_MS = 365 * 24 * 60 * 60 * 1000;
 

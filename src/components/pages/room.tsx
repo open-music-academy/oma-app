@@ -18,7 +18,7 @@ import RoomIcon from '../icons/general/room-icon.jsx';
 import RoomDocuments from '../room/room-documents.jsx';
 import WriteIcon from '../icons/general/write-icon.jsx';
 import { handleApiError } from '../../ui/error-helper.js';
-import { FAVORITE_TYPE } from '../../domain/constants.js';
+import { FAVORITE_TYPE } from '../../domain/constants.ts';
 import PrivateIcon from '../icons/general/private-icon.jsx';
 import React, { Fragment, useMemo, useState } from 'react';
 import type { ComponentType, ReactNode } from 'react';

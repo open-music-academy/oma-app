@@ -1,7 +1,7 @@
 import Database from './database.js';
 import { validate } from '../domain/validation.ts';
 import { combineQueryConditions } from '../utils/query-utils.js';
-import { documentRevisionDBSchema } from '../domain/schemas/document-schemas.js';
+import { documentRevisionDBSchema } from '../domain/schemas/document-schemas.ts';
 
 const documentRevisionCreationProjection = {
   _id: 1,

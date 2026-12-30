@@ -16,7 +16,7 @@ import WarningIcon from '../../components/icons/general/warning-icon.jsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.tsx';
 import { createDefaultPlayer2Track } from './combined-multitrack-media-utils.ts';
 import TrackMixerEditor from '../../components/media-player/track-mixer-editor.tsx';
-import { MULTITRACK_PLAYER_TYPE } from '../../domain/constants.js';
+import { MULTITRACK_PLAYER_TYPE } from '../../domain/constants.ts';
 import PlayerSettingsEditor from '../../components/media-player/player-settings-editor.tsx';
 import { moveItem, removeItemAt, replaceItemAt, swapItemsAt } from '../../utils/array-utils.js';
 import DefaultMultitrackMediaPlayer from '../../components/media-player/default-multitrack-media-player.tsx';

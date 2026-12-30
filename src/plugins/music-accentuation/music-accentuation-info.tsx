@@ -1,7 +1,7 @@
 import * as z from 'zod';
 import React from 'react';
 import cloneDeep from '../../utils/clone-deep.js';
-import { PLUGIN_GROUP } from '../../domain/constants.js';
+import { PLUGIN_GROUP } from '../../domain/constants.ts';
 import { BEHAVIOR, ICON, COLOR_SCHEME } from './constants.ts';
 import MusicAccentuationIcon from './music-accentuation-icon.tsx';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.ts';

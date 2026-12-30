@@ -1,5 +1,5 @@
 import deepEqual from 'fast-deep-equal';
-import permissions, { hasUserPermission } from '../domain/permissions.js';
+import permissions, { hasUserPermission } from '../domain/permissions.ts';
 import { isRoomOwner, isRoomOwnerOrInvitedCollaborator } from './room-utils.js';
 
 export function checkRevisionOnDocumentCreation({ newRevision, room, user }) {

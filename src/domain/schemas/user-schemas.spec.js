@@ -1,8 +1,8 @@
-import { ROLE } from '../constants.js';
+import { ROLE } from '../constants.ts';
 import { validate } from '../validation.ts';
 import { describe, expect, it } from 'vitest';
 import uniqueId from '../../utils/unique-id.js';
-import { maxUserDisplayNameLength, minUserDisplayNameLength } from '../validation-constants.js';
+import { maxUserDisplayNameLength, minUserDisplayNameLength } from '../validation-constants.ts';
 import {
   postUserRegistrationRequestBodySchema,
   postUserAccountBodySchema,
@@ -10,7 +10,7 @@ import {
   postUserPasswordResetCompletionBodySchema,
   postUserRoleBodySchema,
   postUserProfileBodySchema
-} from './user-schemas.js';
+} from './user-schemas.ts';
 
 const displayName = 'John Doe';
 const password = 'joedoe78';

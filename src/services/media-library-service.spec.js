@@ -4,7 +4,7 @@ import uniqueId from '../utils/unique-id.js';
 import Database from '../stores/database.js';
 import { assert, createSandbox } from 'sinon';
 import MediaLibraryService from './media-library-service.js';
-import { RESOURCE_TYPE, ROLE } from '../domain/constants.js';
+import { RESOURCE_TYPE, ROLE } from '../domain/constants.ts';
 import MarkdownInfo from '../plugins/markdown/markdown-info.tsx';
 import { getMediaLibraryPath, getMediaTrashPath } from '../utils/storage-utils.js';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';

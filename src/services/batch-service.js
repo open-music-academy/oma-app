@@ -9,7 +9,7 @@ import SettingStore from '../stores/setting-store.js';
 import DocumentStore from '../stores/document-store.js';
 import TransactionRunner from '../stores/transaction-runner.js';
 import DocumentCategoryStore from '../stores/document-category-store.js';
-import { BATCH_TYPE, CDN_RESOURCES_CONSOLIDATION_TYPE, TASK_TYPE } from '../domain/constants.js';
+import { BATCH_TYPE, CDN_RESOURCES_CONSOLIDATION_TYPE, TASK_TYPE } from '../domain/constants.ts';
 
 const { BadRequest, NotFound } = httpErrors;
 

@@ -19,7 +19,7 @@ import React, { Fragment, useEffect, useMemo, useState } from 'react';
 import MediaPlayer from '../../components/media-player/media-player.tsx';
 import TrackEditor from '../../components/media-player/track-editor.tsx';
 import { usePercentageFormat } from '../../components/locale-context.jsx';
-import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
+import { MEDIA_SCREEN_MODE } from '../../domain/constants.ts';
 import EmptyState, { EMPTY_STATE_STATUS } from '../../components/empty-state.tsx';
 import { useMediaDurations } from '../../components/media-player/media-hooks.js';
 import { IconTableDown, IconTableImport } from '../../components/icons/icons.tsx';

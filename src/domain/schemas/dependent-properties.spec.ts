@@ -1,9 +1,9 @@
 import * as z from 'zod';
 import { describe, expect, it } from 'vitest';
-import { EVENT_TYPE } from '../constants.js';
-import { createSchemaWithEventParams } from './event-schemas.js';
-import { createDocumentDataBodySchema } from './document-schemas.js';
-import { mediaLibraryItemMetadataBodySchema } from './media-library-item-schemas.js';
+import { EVENT_TYPE } from '../constants.ts';
+import { createSchemaWithEventParams } from './event-schemas.ts';
+import { createDocumentDataBodySchema } from './document-schemas.ts';
+import { mediaLibraryItemMetadataBodySchema } from './media-library-item-schemas.ts';
 
 // Properties whose valid values depend on another property
 

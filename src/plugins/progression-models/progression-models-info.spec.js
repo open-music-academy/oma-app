@@ -4,7 +4,7 @@ import ProgressionModelsInfo from './progression-models-info.tsx';
 // Imported here as well, so loading the large component tree doesn't count as test time (I-008)
 import ProgressionModelsDisplay from './progression-models-display.tsx';
 import ProgressionModelsEditor from './progression-models-editor.tsx';
-import { PLUGIN_GROUP } from '../../domain/constants.js';
+import { PLUGIN_GROUP } from '../../domain/constants.ts';
 
 describe('ProgressionModelsInfo', () => {
   let progressionModelsInfo;

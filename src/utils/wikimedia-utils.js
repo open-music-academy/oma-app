@@ -1,5 +1,5 @@
 import urlUtils from './url-utils.js';
-import { MEDIA_SEARCH_RESOURCE_TYPE } from '../domain/constants.js';
+import { MEDIA_SEARCH_RESOURCE_TYPE } from '../domain/constants.ts';
 
 const WIKIMEDIA_COMMONS_PAGE_URL_PREFIX = 'https://commons.wikimedia.org/wiki/File:';
 

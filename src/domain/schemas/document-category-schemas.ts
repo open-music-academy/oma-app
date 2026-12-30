@@ -1,6 +1,6 @@
 import * as z from 'zod';
 import { idOrKeySchema } from './shared-schemas.ts';
-import { maxDocumentCategoryNameLength } from '../validation-constants.js';
+import { maxDocumentCategoryNameLength } from '../validation-constants.ts';
 
 export const getDocumentCategoryPageParamsSchema = z.looseObject({
   documentCategoryId: idOrKeySchema

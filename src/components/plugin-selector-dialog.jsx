@@ -7,7 +7,7 @@ import { Button } from './ui/button.tsx';
 import React, { useMemo, useState } from 'react';
 import { useService } from './container-context.js';
 import { IconQuestionMark } from './icons/icons.tsx';
-import { PLUGIN_GROUP } from '../domain/constants.js';
+import { PLUGIN_GROUP } from '../domain/constants.ts';
 import PluginRegistry from '../plugins/plugin-registry.js';
 import PasteFromClipboardIcon from './icons/general/paste-from-clipboard-icon.jsx';
 import { noop } from '../utils/noop.ts';

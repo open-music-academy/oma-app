@@ -9,7 +9,7 @@ import { IconTextCaption, IconBell } from '../icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import { useDateFormat } from '../locale-context.jsx';
 import CloseIcon from '../icons/general/close-icon.jsx';
-import { EVENT_TYPE } from '../../domain/constants.js';
+import { EVENT_TYPE } from '../../domain/constants.ts';
 import CommentIcon from '../icons/general/comment-icon.jsx';
 import MessageIcon from '../icons/general/message-icon.jsx';
 import WriteIconIcon from '../icons/general/write-icon.jsx';

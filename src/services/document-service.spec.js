@@ -8,7 +8,7 @@ import LockStore from '../stores/lock-store.js';
 import EventStore from '../stores/event-store.js';
 import DocumentService from './document-service.js';
 import MarkdownInfo from '../plugins/markdown/markdown-info.tsx';
-import { MEDIA_ASPECT_RATIO, ROLE } from '../domain/constants.js';
+import { MEDIA_ASPECT_RATIO, ROLE } from '../domain/constants.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { EFFECT_TYPE, HOVER_OR_REVEAL_ACTION, ORIENTATION } from '../plugins/image/constants.ts';
 import {

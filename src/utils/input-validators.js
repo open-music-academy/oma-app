@@ -4,7 +4,7 @@ import {
   minUserPasswordLength,
   documentTagValidationPattern,
   emailValidationPattern
-} from '../domain/validation-constants.js';
+} from '../domain/validation-constants.ts';
 
 function isValidPassword(password) {
   const sanitizedPassword = (password || '').trim();

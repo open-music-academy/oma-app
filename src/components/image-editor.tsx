@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Tooltip } from './tooltip.tsx';
 import { Button } from './ui/button.tsx';
 import JsDimensionsProvider from './dimensions-provider.tsx';
-import { IMAGE_OPTIMIZATION_QUALITY, IMAGE_OPTIMIZATION_THRESHOLD_WIDTH } from '../domain/constants.js';
+import { IMAGE_OPTIMIZATION_QUALITY, IMAGE_OPTIMIZATION_THRESHOLD_WIDTH } from '../domain/constants.ts';
 import {
   IconArrowAutofitHeight,
   IconArrowAutofitWidth,
