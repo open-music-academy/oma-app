@@ -37,6 +37,8 @@ export type SliderProps = {
   pushable?: number;
   allowCross?: boolean;
   enlargeOnTouch?: boolean;
+  // Aligns the first and the last label with the ends of the rail, so that they don't stick out
+  alignOuterLabels?: boolean;
   onChange?: (value: SliderValue) => void;
   onChangeComplete?: (value: SliderValue) => void;
   onAfterChange?: (value: SliderValue) => void;
@@ -56,6 +58,13 @@ function isMarkObject(mark: MarkLabel): mark is { label?: ReactNode; style?: CSS
   return typeof mark === 'object' && mark !== null && !React.isValidElement(mark) && !Array.isArray(mark);
 }
 
+function getOuterLabelStyle(index: number, count: number): CSSProperties | undefined {
+  if (index === count - 1) {
+    return { transform: 'translateX(-100%)' };
+  }
+  return index === 0 ? { transform: 'translateX(0)' } : undefined;
+}
+
 function Slider({
   min = 0,
   max = 100,
@@ -70,6 +79,7 @@ function Slider({
   tooltip,
   pushable,
   enlargeOnTouch = false,
+  alignOuterLabels = false,
   onChange,
   onChangeComplete,
   onAfterChange,
@@ -202,10 +212,11 @@ function Slider({
           data-slot="slider-mark"
           className={cn('absolute start-0 top-0 text-sm', vertical ? 'start-[17px] h-full' : 'top-3 w-full')}
         >
-          {markValues.map(v => {
+          {markValues.map((v, markIndex) => {
             const mark = marks?.[v];
             const label = isMarkObject(mark) ? mark.label : mark;
             const markStyle = isMarkObject(mark) ? mark.style : undefined;
+            const outerLabelStyle = alignOuterLabels ? getOuterLabelStyle(markIndex, markValues.length) : undefined;
             return (
               <span
                 key={v}
@@ -216,7 +227,7 @@ function Slider({
                   'absolute inline-block cursor-pointer text-center break-keep select-none group-data-disabled/slider:cursor-not-allowed',
                   'text-foreground'
                 )}
-                style={{ ...positionStyle(v), ...markStyle }}
+                style={{ ...positionStyle(v), ...outerLabelStyle, ...markStyle }}
                 onPointerDown={event => {
                   if (!disabled) {
                     event.stopPropagation();

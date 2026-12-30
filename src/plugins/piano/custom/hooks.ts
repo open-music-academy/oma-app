@@ -1,9 +1,30 @@
-import * as ut from './utils.js';
-import * as C from './constants.js';
+import * as ut from './utils.ts';
+import * as C from './constants.ts';
 import id from '../../../utils/unique-id.js';
 import Logger from '../../../common/logger.js';
 import HttpClient from '../../../api-clients/http-client.ts';
 import { useEffect, useState, useCallback, useMemo, useRef } from 'react';
+import type MidiPlayer from 'midi-player-js';
+import type { PianoContent } from '../piano-info.tsx';
+import type { ExerciseData, IntervalCheckboxStates, KeyRange, PianoSampler, PianoTest } from '../piano-types.ts';
+
+// Shared by all pianos on the page
+declare global {
+  interface Document {
+    midiAccessObj?: MIDIAccess;
+    // The pianos whose MIDI input was switched on
+    midiPianos?: { id: string; disableMidiInput: (id: string) => void }[];
+    toneJsSamplers?: Record<string, PianoSampler>;
+  }
+}
+
+type SampleType = keyof typeof C.SAMPLE_TYPES;
+type MidiPlayerHandler = {
+  handleMidiPlayerEvent: (event: MidiPlayer.Event) => void;
+  resetAllKeyStyles: () => void;
+  updateActiveNotes: (eventType: string, midiValue?: number) => void;
+};
+type Sequences = [midiValues: number[], midiNoteNames: string[], abcNoteNames: string[]];
 
 const logger = new Logger(import.meta.url);
 
@@ -25,7 +46,7 @@ export function useMidiDevice() {
       return;
     }
     // Triggers if browser supports Web MIDI API, even if no MIDI device is connected
-    function onMIDISuccess(midiAccessObj) {
+    function onMIDISuccess(midiAccessObj: MIDIAccess) {
       if (midiAccessObj.inputs.size > 0) {
         setIsMidiDeviceConnected(true);
       }
@@ -33,7 +54,7 @@ export function useMidiDevice() {
         document.midiAccessObj = midiAccessObj;
       }
     }
-    function onMIDIFailure(error) {
+    function onMIDIFailure(error: unknown) {
       logger.error(error);
     }
 
@@ -44,8 +65,13 @@ export function useMidiDevice() {
 }
 
 // Load the midi file defined in midi-piano-editor.js
-export function useMidiData(src, clientConfig, sourceUrl, isInternalSourceType) {
-  const [midiData, setMidiData] = useState(null);
+export function useMidiData(
+  src: string,
+  clientConfig: { cdnRootUrl: string },
+  sourceUrl: string,
+  isInternalSourceType: (options: { url: string; cdnRootUrl: string }) => boolean
+) {
+  const [midiData, setMidiData] = useState<ArrayBuffer | null>(null);
 
   useEffect(() => {
     if (!src || midiData) {
@@ -66,9 +92,9 @@ export function useMidiData(src, clientConfig, sourceUrl, isInternalSourceType) 
 }
 
 // Initialize midi player if midi data is loaded
-export function useMidiPlayer(midiData) {
-  const midiPlayer = useRef(null);
-  const midiPlayerHandler = useRef({
+export function useMidiPlayer(midiData: ArrayBuffer | null) {
+  const midiPlayer = useRef<MidiPlayer.Player | null>(null);
+  const midiPlayerHandler = useRef<MidiPlayerHandler>({
     handleMidiPlayerEvent: () => {},
     resetAllKeyStyles: () => {},
     updateActiveNotes: () => {}
@@ -76,28 +102,29 @@ export function useMidiPlayer(midiData) {
 
   if (!midiPlayer.current && midiData) {
     import('midi-player-js').then(module => {
-      midiPlayer.current = new module.default.Player();
-      midiPlayer.current.on('midiEvent', message => {
+      const player = new module.default.Player();
+      midiPlayer.current = player;
+      player.on('midiEvent', (message: MidiPlayer.Event) => {
         midiPlayerHandler.current.handleMidiPlayerEvent(message);
       });
-      midiPlayer.current.on('endOfFile', () => {
-        midiPlayer.current.stop();
+      player.on('endOfFile', () => {
+        player.stop();
         midiPlayerHandler.current.resetAllKeyStyles();
         midiPlayerHandler.current.updateActiveNotes('Reset');
       });
-      midiPlayer.current.loadArrayBuffer(midiData);
+      player.loadArrayBuffer(midiData);
     });
   }
 
-  return [midiPlayer, midiPlayerHandler];
+  return [midiPlayer, midiPlayerHandler] as const;
 }
 
 // Initialize a Tone.js sampler used for playback of any notes
 // Store Sampler on browser document object so that it can be accessed by every piano on the page
 // Currently only piano samples being used. By including the sampleType variable it will be easy to add further samples like Harpsichord later
-export function useToneJsSampler(sampleType) {
+export function useToneJsSampler(sampleType: string) {
   const [hasSamplerLoaded, setHasSamplerLoaded] = useState(false);
-  const sampler = useRef(null);
+  const sampler = useRef<PianoSampler | null>(null);
 
   const setupToneJsSampler = useCallback(() => {
     const instrumentBaseUrls = {
@@ -140,14 +167,15 @@ export function useToneJsSampler(sampleType) {
     };
 
     import('tone').then(Tone => {
-      document.toneJsSamplers[sampleType] = new Tone.Sampler({
-        urls: instrumentUrls[sampleType],
+      const newSampler = new Tone.Sampler({
+        urls: instrumentUrls[sampleType as SampleType],
         onload: () => {
           setHasSamplerLoaded(true);
-          sampler.current = document.toneJsSamplers[sampleType];
+          sampler.current = newSampler;
         },
-        baseUrl: instrumentBaseUrls[sampleType]
+        baseUrl: instrumentBaseUrls[sampleType as SampleType]
       }).toDestination();
+      document.toneJsSamplers = { ...document.toneJsSamplers, [sampleType]: newSampler };
     });
   }, [sampleType]);
 
@@ -167,11 +195,11 @@ export function useToneJsSampler(sampleType) {
     setupToneJsSampler();
   }, [hasSamplerLoaded, setHasSamplerLoaded, sampleType, setupToneJsSampler]);
 
-  return [sampler, hasSamplerLoaded];
+  return [sampler, hasSamplerLoaded] as const;
 }
 
-// Set unique pianoId which does not start with a number character for use as CSS selector in manageSiblingPianosMidiInput in piano-display.jsx
-export function usePianoId(defaultValue) {
+// Set unique pianoId which does not start with a number character for use as CSS selector in manageSiblingPianosMidiInput in piano-display.tsx
+export function usePianoId(defaultValue: string) {
   const [pianoId, setPianoId] = useState(defaultValue);
 
   useEffect(() => {
@@ -183,14 +211,14 @@ export function usePianoId(defaultValue) {
 }
 
 // Generate ear training exercise data
-export function useExercise(content, currentTestIndex, currentExerciseIndex) {
+export function useExercise(content: PianoContent, currentTestIndex: number, currentExerciseIndex: number) {
   const currentTest = useCallback(() => content.tests[currentTestIndex], [content.tests, currentTestIndex]);
 
   // Used for interval and noteSequence exercise modes. Chord mode has own method. NoteRange (defined with slider in editor) becomes rendered piano keyRange.
   // Both noteRange and keyRange are defined with white key indices (not midi values) for first and last key. Example: For full keyRange (52 white keys), will be {first: 0, last: 51}
   // Checks if noteRange is too narrow for exercise and if so widens it.
   const getKeyRange = useCallback(
-    params => {
+    (params: { intervalVectors?: number[]; midiNoteNameSequence?: string[]; noteRange: KeyRange }) => {
       const { intervalVectors, midiNoteNameSequence, noteRange } = params;
       const test = currentTest();
 
@@ -227,7 +255,7 @@ export function useExercise(content, currentTestIndex, currentExerciseIndex) {
   );
 
   const getKeyRangeForChordMode = useCallback(
-    (noteRange, chordVectors) => {
+    (noteRange: KeyRange, chordVectors: number[][]) => {
       let [firstKeyRangeMidiValue, lastKeyRangeMidiValue] = ut.getBorderKeyRangeMidiValues(noteRange);
 
       for (const chordVector of chordVectors) {
@@ -247,38 +275,39 @@ export function useExercise(content, currentTestIndex, currentExerciseIndex) {
   );
 
   // Get interval vectors used to generate subsequent notes in interval and noteSequence mode. Example: vector 7 is perfect fifth
-  const getIntervalVectors = useCallback((test, intervalCheckboxStates) => {
+  const getIntervalVectors = useCallback((test: PianoTest, intervalCheckboxStates: IntervalCheckboxStates) => {
     if (intervalCheckboxStates.all) {
       return C.INTERVAL_VECTORS.all;
     }
 
-    const intervalVectors = [];
+    const intervalVectors: number[] = [];
 
     for (const interval of C.INTERVAL_NAMES) {
-      if (typeof intervalCheckboxStates[interval].minor !== 'undefined') {
+      const state = intervalCheckboxStates[interval];
+      const vector = C.INTERVAL_VECTORS[interval];
+      if (typeof state === 'object' && typeof vector === 'object') {
         // If only white keys are used in random note sequence mode, you can not check minor or major type of interval in editor.
         // In this case only minor interval type vector is included.
         // If minor interval type vector leads to black key, minor interval type vector + 1 (major interval type vector) will be used to generate new note.
         if (ut.usesWhiteKeysOnly(test)) {
-          (intervalCheckboxStates[interval].minor || intervalCheckboxStates[interval].major)
-            && intervalVectors.push(C.INTERVAL_VECTORS[interval].minor);
+          (state.minor || state.major) && intervalVectors.push(vector.minor);
         } else {
-          intervalCheckboxStates[interval].minor && intervalVectors.push(C.INTERVAL_VECTORS[interval].minor);
-          intervalCheckboxStates[interval].major && intervalVectors.push(C.INTERVAL_VECTORS[interval].major);
+          state.minor && intervalVectors.push(vector.minor);
+          state.major && intervalVectors.push(vector.major);
         }
-      } else {
-        intervalCheckboxStates[interval] && intervalVectors.push(C.INTERVAL_VECTORS[interval]);
+      } else if (state && typeof vector === 'number') {
+        intervalVectors.push(vector);
       }
     }
     return intervalVectors;
   }, []);
 
   const getSequencesForIntervalMode = useCallback(
-    (keyRange, intervalVectors) => {
+    (keyRange: KeyRange, intervalVectors: number[]): Sequences => {
       const test = currentTest();
-      const midiValueSequence = [];
-      const abcNoteNameSequence = [];
-      const midiNoteNameSequence = [];
+      const midiValueSequence: number[] = [];
+      const abcNoteNameSequence: string[] = [];
+      const midiNoteNameSequence: string[] = [];
 
       let indicationMidiValue = ut.getIndicationMidiValue(keyRange);
       const [useVectorUpOnly, useVectorDownOnly] = ut.getVectorDirections(test);
@@ -313,12 +342,12 @@ export function useExercise(content, currentTestIndex, currentExerciseIndex) {
   );
 
   const getSequencesForRandomNoteSequenceMode = useCallback(
-    (keyRange, intervalVectors) => {
+    (keyRange: KeyRange, intervalVectors: number[]): Sequences => {
       const test = currentTest();
 
-      const midiValueSequence = [];
-      const abcNoteNameSequence = [];
-      const midiNoteNameSequence = [];
+      const midiValueSequence: number[] = [];
+      const abcNoteNameSequence: string[] = [];
+      const midiNoteNameSequence: string[] = [];
 
       const [indicationMidiValue, firstVector] = ut.getIndicationMidiValueAndFirstVector(
         test,
@@ -357,8 +386,8 @@ export function useExercise(content, currentTestIndex, currentExerciseIndex) {
   );
 
   const getSequencesAndChordVector = useCallback(
-    (keyRange, chordVectors) => {
-      let midiValueSequence = [];
+    (keyRange: KeyRange, chordVectors: number[][]): [...Sequences, chordVector: number[]] => {
+      let midiValueSequence: number[] = [];
       const [firstKeyRangeMidiValue, lastKeyRangeMidiValue] = ut.getBorderKeyRangeMidiValues(keyRange);
 
       // In chord mode indication key is always bass note. Make sure bassNote key is in lower half of keyRange
@@ -386,7 +415,7 @@ export function useExercise(content, currentTestIndex, currentExerciseIndex) {
     [currentTest]
   );
 
-  const getSolution = useCallback(abcNoteNameSequence => {
+  const getSolution = useCallback((abcNoteNameSequence: string[]) => {
     let solution = '';
     for (const noteName of abcNoteNameSequence) {
       solution += noteName;
@@ -395,34 +424,26 @@ export function useExercise(content, currentTestIndex, currentExerciseIndex) {
   }, []);
 
   const getChordVectors = useCallback(() => {
-    const chordVectors = [];
+    const chordVectors: number[][] = [];
     const test = currentTest();
-    const triadCheckboxStates = test.triadCheckboxStates;
-    const seventhChordCheckboxStates = test.seventhChordCheckboxStates;
-    const inversionCheckboxStates = test.inversionCheckboxStates;
-    const triads = Object.keys(triadCheckboxStates)
-      .map(key => triadCheckboxStates[key] && key)
-      .filter(elem => elem);
-    const seventhChords = Object.keys(seventhChordCheckboxStates)
-      .map(key => seventhChordCheckboxStates[key] && key)
-      .filter(elem => elem);
-    const inversions = Object.keys(inversionCheckboxStates)
-      .map(key => inversionCheckboxStates[key] && key)
-      .filter(elem => elem);
+    const checkedKeys = <Key extends string>(states: Record<Key, boolean>) =>
+      (Object.keys(states) as Key[]).filter(key => states[key]);
+    const triads = checkedKeys(test.triadCheckboxStates);
+    const seventhChords = checkedKeys(test.seventhChordCheckboxStates);
 
-    for (const inversion of inversions) {
+    for (const inversion of checkedKeys(test.inversionCheckboxStates)) {
       // Filter since triad does not have third inversion like seventh chord
-      chordVectors.push(...triads.map(triad => C.CHORD_VECTORS.triads[triad][inversion]).filter(elem => elem));
+      chordVectors.push(...triads.map(triad => C.CHORD_VECTORS.triads[triad][inversion]).filter(elem => !!elem));
       chordVectors.push(...seventhChords.map(seventhChord => C.CHORD_VECTORS.seventhChords[seventhChord][inversion]));
     }
 
     return chordVectors;
   }, [currentTest]);
 
-  const getData = useCallback(() => {
+  const getData = useCallback((): ExerciseData => {
     if (content.tests.length === 0) {
       return {
-        keyRange: content.keyRange
+        keyRange: content.keyRange as KeyRange
       };
     }
 
@@ -506,7 +527,7 @@ export function useExercise(content, currentTestIndex, currentExerciseIndex) {
     }
     // Never runs. Here for ESLint rule consistent return
     return {
-      keyRange: content.keyRange
+      keyRange: content.keyRange as KeyRange
     };
   }, [
     currentTest,
@@ -535,7 +556,7 @@ export function useExercise(content, currentTestIndex, currentExerciseIndex) {
 
   // If getData was called as useState callback, server and client would generate different indicationMidiValues,
   // which would result in blue indication piano key changing on page load.
-  const [exerciseData, setExerciseData] = useState(defaultData);
+  const [exerciseData, setExerciseData] = useState<ExerciseData>(defaultData);
 
   useEffect(() => {
     setExerciseData(() => getData());

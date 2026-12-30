@@ -6,8 +6,7 @@ import { Checkbox as CheckboxBox } from './ui/checkbox.tsx';
 /*
  * Checkbox and Checkbox.Group with the props of antd's that the application uses (Phase 5, step 9), drawn with
  * shadcn/ui's Checkbox (Radix). As in antd, a checkbox with children is a label around the box and the text, and
- * onChange receives an event whose target holds the checkbox's props with the new `checked` (the piano editor reads
- * its own props from there). antd's Form.Item passes `checked` (valuePropName), onChange, id and the aria attributes.
+ * onChange receives an event whose target holds the checkbox's props with the new `checked`. antd's Form.Item passes `checked` (valuePropName), onChange, id and the aria attributes.
  * The application's own prop `align="firstLine"` puts the box at the first line of a label with several lines.
  */
 
@@ -41,8 +40,6 @@ export type CheckboxProps = {
   'aria-label'?: string;
   'aria-invalid'?: boolean | 'true' | 'false';
   'aria-describedby'?: string;
-  // Other props (the piano editor's interval data) are handed back in the change event's target
-  [prop: string]: unknown;
 };
 
 type GroupContextValue = {

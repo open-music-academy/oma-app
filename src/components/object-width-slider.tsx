@@ -6,9 +6,10 @@ type ObjectWidthSliderProps = {
   // The width in percent
   value: number;
   onChange: (value: number) => void;
+  alignOuterLabels?: boolean;
 };
 
-function ObjectWidthSlider({ value, onChange }: ObjectWidthSliderProps) {
+function ObjectWidthSlider({ value, onChange, alignOuterLabels = false }: ObjectWidthSliderProps) {
   const formatPercentage = usePercentageFormat({ integerMode: true });
   return (
     <StepSlider
@@ -20,6 +21,7 @@ function ObjectWidthSlider({ value, onChange }: ObjectWidthSliderProps) {
       labelsStep={20}
       onChange={onChange}
       formatter={formatPercentage}
+      alignOuterLabels={alignOuterLabels}
     />
   );
 }

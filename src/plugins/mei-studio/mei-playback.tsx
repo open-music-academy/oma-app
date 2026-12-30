@@ -1,8 +1,7 @@
 import { Alert } from '../../components/alert.tsx';
-import PropTypes from 'prop-types';
 import Logger from '../../common/logger.js';
 import { useTranslation } from 'react-i18next';
-import { DEFAULT_VOICE_VOLUME_VALUE, MAX_NOTE_COUNT_FOR_PLAYBACK } from './constants.js';
+import { DEFAULT_VOICE_VOLUME_VALUE, MAX_NOTE_COUNT_FOR_PLAYBACK } from './constants.ts';
 import { handleError } from '../../ui/error-helper.js';
 import MediaPlayer from '../../components/media-player/media-player.tsx';
 import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
@@ -12,6 +11,8 @@ import MediaPlayerProgressBar from '../../components/media-player/media-player-p
 import MediaPlayerControls, {
   MEDIA_PLAYER_CONTROLS_STATE
 } from '../../components/media-player/media-player-controls.tsx';
+import type { MediaPlayerApi } from '../../components/media-player/media-player-types.ts';
+import type { NoteEvent, VoiceVolumes } from './mei-voice-utils.ts';
 
 const logger = new Logger(import.meta.url);
 
@@ -19,20 +20,23 @@ const MIN_VELOCITY = 45;
 const MAX_VELOCITY = 100;
 const DOWNLOAD_FILE_NAME = 'wiedergabe.wav';
 
-const registerUrlForDisposal = url => url && setTimeout(() => URL.revokeObjectURL(url), 1000);
+const registerUrlForDisposal = (url: string | null) => url && setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-const DEFAULT_MEI_PLAYBACK_NOTE_EVENTS = [];
-const DEFAULT_MEI_PLAYBACK_VOICE_VOLUMES = {};
+const DEFAULT_MEI_PLAYBACK_NOTE_EVENTS: NoteEvent[] = [];
+const DEFAULT_MEI_PLAYBACK_VOICE_VOLUMES: VoiceVolumes = {};
 
 function MeiPlayback({
   noteEvents = DEFAULT_MEI_PLAYBACK_NOTE_EVENTS,
   voiceVolumes = DEFAULT_MEI_PLAYBACK_VOICE_VOLUMES
+}: {
+  noteEvents?: NoteEvent[];
+  voiceVolumes?: VoiceVolumes;
 }) {
   const { t } = useTranslation('musikisum/educandu-plugin-mei-studio');
   const isMounted = useIsMounted();
-  const mediaPlayerRef = useRef(null);
-  const lastNoteEvents = useRef(null);
-  const [soundUrl, setSoundUrl] = useState(null);
+  const mediaPlayerRef = useRef<MediaPlayerApi | null>(null);
+  const lastNoteEvents = useRef<NoteEvent[] | null>(null);
+  const [soundUrl, setSoundUrl] = useState<string | null>(null);
   const [hasStartedRendering, setHasStartedRendering] = useState(false);
   const [shouldPlayAfterRendering, setShouldPlayAfterRendering] = useState(false);
 
@@ -105,7 +109,7 @@ function MeiPlayback({
           });
         }
       } catch (error) {
-        handleError({ message: error.message, error, logger, t });
+        handleError({ message: (error as Error).message, error, logger, t });
       }
     })();
   }, [hasStartedRendering, noteEvents, voiceVolumes, isTooLargeForPlayback, isMounted, t]);
@@ -117,34 +121,28 @@ function MeiPlayback({
 
   const handleMediaPlayerDuration = () => {
     if (shouldPlayAfterRendering) {
-      setTimeout(() => mediaPlayerRef.current.play(), 0);
+      setTimeout(() => mediaPlayerRef.current?.play(), 0);
     }
     setShouldPlayAfterRendering(false);
   };
 
   if (isTooLargeForPlayback) {
     return (
-      <div className="EP_Musikisum_MeiStudio_Playback">
+      <div>
         <Alert type="warning" showIcon message={t('playbackTooLargeWarning')} />
       </div>
     );
   }
 
-  let controlsState;
-  if (!noteEvents.length) {
-    controlsState = MEDIA_PLAYER_CONTROLS_STATE.disabled;
-  } else if (!hasStartedRendering) {
-    controlsState = MEDIA_PLAYER_CONTROLS_STATE.waiting;
-  } else if (!soundUrl) {
-    controlsState = MEDIA_PLAYER_CONTROLS_STATE.loading;
-  } else {
-    controlsState = null;
-  }
+  if (!noteEvents.length || !hasStartedRendering || !soundUrl) {
+    const startedState = hasStartedRendering
+      ? MEDIA_PLAYER_CONTROLS_STATE.loading
+      : MEDIA_PLAYER_CONTROLS_STATE.waiting;
+    const controlsState = noteEvents.length ? startedState : MEDIA_PLAYER_CONTROLS_STATE.disabled;
 
-  if (controlsState) {
     return (
-      <div className="EP_Musikisum_MeiStudio_Playback">
-        <div className="EP_Musikisum_MeiStudio_Playback-controls rounded-md bg-background-light p-[15px]">
+      <div>
+        <div className="rounded-md bg-background-light p-[15px]">
           <MediaPlayerProgressBar disabled />
           <MediaPlayerControls
             allowLoop
@@ -159,7 +157,7 @@ function MeiPlayback({
   }
 
   return (
-    <div className="EP_Musikisum_MeiStudio_Playback">
+    <div>
       <MediaPlayer
         allowLoop
         allowDownload
@@ -173,17 +171,5 @@ function MeiPlayback({
     </div>
   );
 }
-
-MeiPlayback.propTypes = {
-  noteEvents: PropTypes.arrayOf(
-    PropTypes.shape({
-      midiNumber: PropTypes.number.isRequired,
-      voiceKey: PropTypes.string.isRequired,
-      startMs: PropTypes.number.isRequired,
-      durationMs: PropTypes.number.isRequired
-    })
-  ),
-  voiceVolumes: PropTypes.objectOf(PropTypes.number)
-};
 
 export default MeiPlayback;

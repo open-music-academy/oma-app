@@ -1,37 +1,49 @@
 import { Checkbox } from '../../components/checkbox.tsx';
 import ColorPicker from '../../components/color-picker.tsx';
-import PropTypes from 'prop-types';
 import Info from '../../components/info.tsx';
+import { cn } from 'cn';
 import { useTranslation } from 'react-i18next';
 import React, { Fragment } from 'react';
 import TrackMixerDisplay from '../../components/media-player/track-mixer-display.tsx';
-import { DEFAULT_VOICE_VOLUME_VALUE } from './constants.js';
+import { DEFAULT_VOICE_VOLUME_VALUE } from './constants.ts';
+import type { MeiVoice, VoiceVolumes } from './mei-voice-utils.ts';
+
+export type MeiStudioVoiceToolsProps = {
+  voices: MeiVoice[];
+  hiddenVoices: string[];
+  voiceVolumes: VoiceVolumes;
+  highlightColor: string;
+  onHiddenVoicesChange: (hiddenVoices: string[]) => void;
+  onVoiceVolumesChange: (voiceVolumes: VoiceVolumes) => void;
+  onHighlightColorChange: (color: string) => void;
+  colorRowClassName?: string;
+};
 
 // Ear-training voice tools (hide-voice checkboxes, per-voice volume mixer, highlight color) -
 // identical content and behavior in the editor and in the display's practice panel. Only the
 // surrounding chrome differs (a Form.Item grid vs a plain flex panel), so callers wrap this in
-// their own container and just pass a `classNamePrefix` for the shared columns/row layout.
+// their own container.
 function MeiStudioVoiceTools({
-  classNamePrefix,
   voices,
   hiddenVoices,
   voiceVolumes,
   highlightColor,
   onHiddenVoicesChange,
   onVoiceVolumesChange,
-  onHighlightColorChange
-}) {
+  onHighlightColorChange,
+  colorRowClassName = 'gap-3'
+}: MeiStudioVoiceToolsProps) {
   const { t } = useTranslation('musikisum/educandu-plugin-mei-studio');
 
-  const handleVoiceVolumesChange = newTrackVolumes => {
-    const newVoiceVolumes = {};
+  const handleVoiceVolumesChange = (newTrackVolumes: number[]) => {
+    const newVoiceVolumes: VoiceVolumes = {};
     voices.forEach((voice, index) => {
       newVoiceVolumes[voice.key] = newTrackVolumes[index];
     });
     onVoiceVolumesChange(newVoiceVolumes);
   };
 
-  const handleHiddenVoiceChange = (voiceKey, isHidden) => {
+  const handleHiddenVoiceChange = (voiceKey: string, isHidden: boolean) => {
     onHiddenVoicesChange(isHidden ? [...hiddenVoices, voiceKey] : hiddenVoices.filter(key => key !== voiceKey));
   };
 
@@ -44,8 +56,8 @@ function MeiStudioVoiceTools({
 
   return (
     <Fragment>
-      <div className={`${classNamePrefix}-columns`}>
-        <div className={`${classNamePrefix}-column`}>
+      <div className="flex flex-wrap gap-[100px]">
+        <div className="flex flex-none flex-col gap-2.5">
           <Info tooltip={t('hiddenVoicesInfo')} iconAfterContent>
             {t('hiddenVoices')}
           </Info>
@@ -62,7 +74,7 @@ function MeiStudioVoiceTools({
           </div>
         </div>
         {!!voiceMixerTracks.length && (
-          <div className={`${classNamePrefix}-column`}>
+          <div className="flex flex-none flex-col gap-2.5">
             <Info tooltip={t('voiceVolumesInfo')} iconAfterContent>
               {t('voiceVolumes')}
             </Info>
@@ -77,7 +89,7 @@ function MeiStudioVoiceTools({
           </div>
         )}
       </div>
-      <div className={`${classNamePrefix}-row ${classNamePrefix}-row--inline`}>
+      <div className={cn('flex items-center', colorRowClassName)}>
         <span>{t('highlightColor')}</span>
         <ColorPicker
           inline
@@ -90,21 +102,5 @@ function MeiStudioVoiceTools({
     </Fragment>
   );
 }
-
-MeiStudioVoiceTools.propTypes = {
-  classNamePrefix: PropTypes.string.isRequired,
-  voices: PropTypes.arrayOf(
-    PropTypes.shape({
-      key: PropTypes.string.isRequired,
-      label: PropTypes.string
-    })
-  ).isRequired,
-  hiddenVoices: PropTypes.arrayOf(PropTypes.string).isRequired,
-  voiceVolumes: PropTypes.objectOf(PropTypes.number).isRequired,
-  highlightColor: PropTypes.string.isRequired,
-  onHiddenVoicesChange: PropTypes.func.isRequired,
-  onVoiceVolumesChange: PropTypes.func.isRequired,
-  onHighlightColorChange: PropTypes.func.isRequired
-};
 
 export default MeiStudioVoiceTools;

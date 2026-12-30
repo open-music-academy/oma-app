@@ -201,8 +201,8 @@ export function dropCaptureResizeEvents() {
 // is not enough under load: two equal screenshots of the not-yet-rendered state count as stable.
 const PLUGIN_READY = {
   'musikisum/educandu-plugin-mei-studio': async page => {
-    await expect(page.locator('.EP_Musikisum_MeiStudio_Document svg').first()).toBeVisible({ timeout: 30000 });
-    await expect(page.locator('.EP_Musikisum_MeiStudio_Document-spinner')).toHaveCount(0);
+    await expect(page.locator('svg g.note').first()).toBeVisible({ timeout: 30000 });
+    await expect(page.locator('main').getByRole('status')).toHaveCount(0);
   }
 };
 

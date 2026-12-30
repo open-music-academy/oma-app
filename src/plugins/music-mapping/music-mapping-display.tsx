@@ -1,14 +1,28 @@
-import Card from './Card.jsx';
+import Card from './card.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import XarrowImport from 'react-xarrows';
 import { useTranslation } from 'react-i18next';
 import React, { useLayoutEffect, useRef, useState, useMemo } from 'react';
-import { sectionDisplayProps } from '../../ui/default-prop-types.js';
+import type { SectionDisplayProps } from '../plugin-types.ts';
+import type { KeyboardEvent, SVGProps } from 'react';
+import type { MusicMappingContent, MusicMappingElement } from './music-mapping-info.tsx';
 
-const Arrow = XarrowImport?.default ?? XarrowImport;
+// The library is a CommonJS module, whose default export arrives wrapped in some environments
+const Arrow = (XarrowImport as unknown as { default?: typeof XarrowImport }).default ?? XarrowImport;
+
+type KeyPair = [questionKey: string, answerKey: string];
+
+const ARROW_PROPS = {
+  strokeWidth: 2.5,
+  showHead: true,
+  startAnchor: 'right',
+  endAnchor: 'left'
+} as const;
+
+const getCardId = (key: string) => `card-${key}`;
 
 // Fisher-Yates shuffle for unbiased randomization
-function shuffleArray(array) {
+function shuffleArray<T>(array: T[]): T[] {
   const result = [...array];
   for (let i = result.length - 1; i > 0; i -= 1) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -17,39 +31,33 @@ function shuffleArray(array) {
   return result;
 }
 
-export default function MusicMappingDisplay({ content }) {
+export default function MusicMappingDisplay({ content }: SectionDisplayProps<MusicMappingContent>) {
   const { elements = [], answers = [] } = content ?? {};
   const { t } = useTranslation('benewagner/educandu-plugin-music-mapping');
 
-  const [shuffledElements, setShuffledElements] = useState(null);
-  const [userAnswers, setUserAnswers] = useState([]); // Array<[questionKey, answerKey]>
-  const arrowIdentifiers = useRef(new Set()); // Set<'qKeyaKey'>
-  const drawNewArrowRef = useRef({}); // { question?: key, answer?: key }
-  const [selectedKeys, setSelectedKeys] = useState({ question: null, answer: null });
+  const [shuffledElements, setShuffledElements] = useState<MusicMappingElement[] | null>(null);
+  const [userAnswers, setUserAnswers] = useState<KeyPair[]>([]);
+  const arrowIdentifiers = useRef(new Set<string>()); // 'questionKey::answerKey'
+  const drawNewArrowRef = useRef<{ question?: string; answer?: string }>({});
+  const [selectedKeys, setSelectedKeys] = useState<{ question: string | null; answer: string | null }>({
+    question: null,
+    answer: null
+  });
 
-  const correctPairsRef = useRef([]); // Array<[qKey, aKey]>
-  const correctIdsRef = useRef(new Set()); // Set<'qKeyaKey'>
+  const correctPairsRef = useRef<KeyPair[]>([]);
+  const correctIdsRef = useRef(new Set<string>()); // 'questionKey::answerKey'
   const [isCheck, setIsCheck] = useState(false);
-
-  const arrowProps = {
-    strokeWidth: 2.5,
-    showHead: true,
-    startAnchor: 'right',
-    endAnchor: 'left'
-  };
-
-  const getCardId = key => `card-${key}`;
 
   // Build a map from element key to label for ARIA descriptions
   const elementLabelMap = useMemo(() => {
-    const map = new Map();
+    const map = new Map<string, string>();
     (elements ?? []).forEach(el => {
       map.set(el.key, el.label || el.text || el.key);
     });
     return map;
   }, [elements]);
 
-  const handleArrowClick = (qKey, aKey) => {
+  const handleArrowClick = (qKey: string, aKey: string) => {
     const id = `${qKey}::${aKey}`;
     arrowIdentifiers.current.delete(id);
     setUserAnswers(prev => prev.filter(([q, a]) => !(q === qKey && a === aKey)));
@@ -57,7 +65,7 @@ export default function MusicMappingDisplay({ content }) {
   };
 
   const renderArrows = () => {
-    const getArrowColor = (qKey, aKey) => {
+    const getArrowColor = (qKey: string, aKey: string) => {
       if (!isCheck) {
         return '#c4c4c4';
       }
@@ -65,18 +73,18 @@ export default function MusicMappingDisplay({ content }) {
       return correctIdsRef.current.has(id) ? '#4CAF50' : '#E57373';
     };
 
-    const isUserAnswer = (qKey, aKey) => arrowIdentifiers.current.has(`${qKey}::${aKey}`);
+    const isUserAnswer = (qKey: string, aKey: string) => arrowIdentifiers.current.has(`${qKey}::${aKey}`);
 
-    const hitAreaProps = (q, a) => ({
+    const hitAreaProps = (q: string, a: string): SVGProps<SVGPathElement> => ({
       'onClick': () => handleArrowClick(q, a),
-      'onKeyDown': e => {
+      'onKeyDown': (e: KeyboardEvent) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           handleArrowClick(q, a);
         }
       },
       'style': { cursor: 'pointer', pointerEvents: 'auto' },
-      'className': 'MusicMapping-arrowHitArea',
+      'className': 'outline-none focus:[outline:2px_solid_#E57373] active:[outline:2px_solid_#E57373]',
       'tabIndex': 0,
       'role': 'button',
       'aria-label': t('ariaConnectionRemove', {
@@ -105,7 +113,7 @@ export default function MusicMappingDisplay({ content }) {
               start={getCardId(q)}
               end={getCardId(a)}
               color={getArrowColor(q, a)}
-              {...arrowProps}
+              {...ARROW_PROPS}
               passProps={{ style: { pointerEvents: 'none' } }}
             />
           </React.Fragment>
@@ -113,7 +121,7 @@ export default function MusicMappingDisplay({ content }) {
         {isCheck
           ? correctPairsRef.current.map(([q, a]) =>
               isUserAnswer(q, a) ? null : (
-                <Arrow key={`ca-${q}-${a}`} start={getCardId(q)} end={getCardId(a)} color="#2196F3" {...arrowProps} />
+                <Arrow key={`ca-${q}-${a}`} start={getCardId(q)} end={getCardId(a)} color="#2196F3" {...ARROW_PROPS} />
               )
             )
           : null}
@@ -121,39 +129,22 @@ export default function MusicMappingDisplay({ content }) {
     );
   };
 
-  const toggleLoadedClass = key => {
-    const el = document.getElementById(getCardId(key));
-    if (!el) {
-      return;
-    }
-    el.classList.toggle('MusicMapping-loaded-card');
-  };
-
-  const clearLoadedClass = key => {
-    document.getElementById(getCardId(key))?.classList.remove('MusicMapping-loaded-card');
-  };
-
-  const handleCardClick = elem => {
+  const handleCardClick = (elem: MusicMappingElement) => {
     const oldQ = drawNewArrowRef.current.question;
     const oldA = drawNewArrowRef.current.answer;
 
     if (elem.type === 'question') {
       // Clicking the same question again deselects it
       if (oldQ === elem.key) {
-        clearLoadedClass(elem.key);
         delete drawNewArrowRef.current.question;
         setSelectedKeys(prev => ({ ...prev, question: null }));
         setIsCheck(false);
         return;
       }
 
-      if (oldQ) {
-        clearLoadedClass(oldQ);
-      }
       drawNewArrowRef.current.question = elem.key;
 
       if (oldA) {
-        clearLoadedClass(oldA);
         const id = `${elem.key}::${oldA}`;
         if (!arrowIdentifiers.current.has(id)) {
           arrowIdentifiers.current.add(id);
@@ -165,26 +156,20 @@ export default function MusicMappingDisplay({ content }) {
         drawNewArrowRef.current = {};
         setSelectedKeys({ question: null, answer: null });
       } else {
-        toggleLoadedClass(elem.key);
         setSelectedKeys(prev => ({ ...prev, question: elem.key }));
       }
     } else {
       // Clicking the same answer again deselects it
       if (oldA === elem.key) {
-        clearLoadedClass(elem.key);
         delete drawNewArrowRef.current.answer;
         setSelectedKeys(prev => ({ ...prev, answer: null }));
         setIsCheck(false);
         return;
       }
 
-      if (oldA) {
-        clearLoadedClass(oldA);
-      }
       drawNewArrowRef.current.answer = elem.key;
 
       if (oldQ) {
-        clearLoadedClass(oldQ);
         const id = `${oldQ}::${elem.key}`;
         if (!arrowIdentifiers.current.has(id)) {
           arrowIdentifiers.current.add(id);
@@ -196,7 +181,6 @@ export default function MusicMappingDisplay({ content }) {
         drawNewArrowRef.current = {};
         setSelectedKeys({ question: null, answer: null });
       } else {
-        toggleLoadedClass(elem.key);
         setSelectedKeys(prev => ({ ...prev, answer: elem.key }));
       }
     }
@@ -209,8 +193,8 @@ export default function MusicMappingDisplay({ content }) {
 
     // Baue die Menge korrekter Paare aus Question.answers (Antwort-KEYS) und answers (Key→Label)
     const answerKeySet = new Set((answers ?? []).map(a => a?.[0]));
-    const pairs = [];
-    const idSet = new Set();
+    const pairs: KeyPair[] = [];
+    const idSet = new Set<string>();
 
     elems
       .filter(el => el?.type === 'question')
@@ -239,7 +223,7 @@ export default function MusicMappingDisplay({ content }) {
   const hasQuestionWithoutAnswer = questions.some(el => !el.answers || el.answers.length === 0);
 
   // Build media number map: assign sequential numbers to all audio and video cards
-  const mediaNumberMap = new Map();
+  const mediaNumberMap = new Map<string, number>();
   let mediaCounter = 1;
   shuffledElements.forEach(el => {
     if (el.cardType === 'audio' || el.cardType === 'video') {
@@ -249,7 +233,7 @@ export default function MusicMappingDisplay({ content }) {
   });
 
   return (
-    <div className="EP_Educandu_Example_Display w-full" role="region" aria-label={t('ariaExerciseRegion')}>
+    <div className="w-full" role="region" aria-label={t('ariaExerciseRegion')}>
       <div
         style={{
           display: 'flex',
@@ -260,7 +244,6 @@ export default function MusicMappingDisplay({ content }) {
         }}
       >
         <div
-          className="MusicMapping-QuestionContainer"
           style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}
           role="group"
           aria-label={t('ariaQuestionsRegion')}
@@ -279,7 +262,6 @@ export default function MusicMappingDisplay({ content }) {
         </div>
 
         <div
-          className="MusicMapping-AnswerContainer"
           style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}
           role="group"
           aria-label={t('ariaAnswersRegion')}
@@ -317,8 +299,6 @@ export default function MusicMappingDisplay({ content }) {
             setSelectedKeys({ question: null, answer: null });
             setUserAnswers([]);
             setIsCheck(false);
-            // Clear any visual selection classes
-            shuffledElements.forEach(el => clearLoadedClass(el.key));
           }}
         >
           {t('reset')}
@@ -327,7 +307,3 @@ export default function MusicMappingDisplay({ content }) {
     </div>
   );
 }
-
-MusicMappingDisplay.propTypes = {
-  ...sectionDisplayProps
-};

@@ -36,10 +36,7 @@
 
 /* The plugins, in the order of the plugin glob of the LESS build */
 @import './plugins/flipbook/flipbook.css';
-@import './plugins/mei-studio/mei-studio.css';
-@import './plugins/music-mapping/music-mapping.css';
 @import './plugins/orchestration-assistant/orchestration-assistant.css';
-@import './plugins/piano/piano.css';
 @import './plugins/progression-models/progression-models.css';
 @import './plugins/pitch-analyzer/pitch-analyzer.css';
 
@@ -332,23 +329,25 @@
 @source './plugins/media-analysis/media-analysis-editor.tsx';
 @source './plugins/media-slideshow/media-slideshow-display.tsx';
 @source './plugins/media-slideshow/media-slideshow-editor.tsx';
-@source './plugins/mei-studio/mei-document.jsx';
-@source './plugins/mei-studio/mei-playback.jsx';
-@source './plugins/mei-studio/mei-studio-display.jsx';
-@source './plugins/mei-studio/mei-studio-practice-controls.jsx';
-@source './plugins/mei-studio/mei-studio-voice-tools.jsx';
+@source './plugins/mei-studio/mei-document.tsx';
+@source './plugins/mei-studio/mei-playback.tsx';
+@source './plugins/mei-studio/mei-studio-display.tsx';
+@source './plugins/mei-studio/mei-studio-editor.tsx';
+@source './plugins/mei-studio/mei-studio-practice-controls.tsx';
+@source './plugins/mei-studio/mei-studio-voice-tools.tsx';
 @source './plugins/multitrack-media/multitrack-media-display.tsx';
 @source './plugins/music-accentuation/music-accentuation-editor.tsx';
-@source './plugins/music-mapping/Card.jsx';
-@source './plugins/music-mapping/custom-item-panel.jsx';
-@source './plugins/music-mapping/music-mapping-display.jsx';
-@source './plugins/music-mapping/music-mapping-editor.jsx';
+@source './plugins/music-mapping/card.tsx';
+@source './plugins/music-mapping/music-mapping-display.tsx';
 @source './plugins/music-xml-viewer/music-xml-viewer-display.tsx';
 @source './plugins/orchestration-assistant/components/instrument-entry.jsx';
 @source './plugins/orchestration-assistant/orchestration-assistant-display.jsx';
 @source './plugins/pdf-viewer/pdf-viewer-display.tsx';
-@source './plugins/piano/piano-display.jsx';
-@source './plugins/piano/piano-editor.jsx';
+@source './plugins/piano/custom/keys.tsx';
+@source './plugins/piano/custom/piano.tsx';
+@source './plugins/piano/custom/switch.tsx';
+@source './plugins/piano/piano-display.tsx';
+@source './plugins/piano/piano-editor.tsx';
 @source './plugins/pitch-analyzer/analysis-log.jsx';
 @source './plugins/pitch-analyzer/input-section.jsx';
 @source './plugins/pitch-analyzer/musicxml-analyzer.jsx';
@@ -390,3 +389,4 @@
 /* :hover as in the former LESS styles, also on touch devices; Tailwind's hover: applies only where the device can
    hover, which the shadcn/ui components keep */
 @custom-variant hovered (&:hover);
+@custom-variant can-hover (@media (hover: hover));

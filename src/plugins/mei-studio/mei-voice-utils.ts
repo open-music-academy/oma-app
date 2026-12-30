@@ -2,16 +2,24 @@ import DOMPurify from 'dompurify';
 
 const SANITIZE_SVG_CONFIG = { USE_PROFILES: { svg: true, svgFilters: true }, ADD_TAGS: ['use'] };
 
+// A layer of a staff with notes; its key is '<staff number>-<layer number>'
+export type MeiVoice = { key: string; staffN: string | null; layerN: string | null; label: string | null };
+
+// Volumes from 0 to 1 by voice key
+export type VoiceVolumes = Record<string, number>;
+
+export type NoteEvent = { midiNumber: number; voiceKey: string; startMs: number; durationMs: number };
+
 let isUseHookRegistered = false;
 
 // Sanitizes SVG markup rendered by Verovio from MEI data before it gets inserted via innerHTML
-// (see mei-document.jsx) - the MEI file can come from anyone who can upload/link a file, so it has
+// (see mei-document.tsx) - the MEI file can come from anyone who can upload/link a file, so it has
 // to be treated as untrusted input. Verovio's own XML serialization already escapes text/attribute
 // content correctly (verified empirically against injected <script>/event-handler payloads before
 // this was added), but this stays in as a defense-in-depth layer independent of that: it doesn't
 // require trusting every past and future Verovio version to always get escaping right.
-export function sanitizeNotationSvg(svg) {
-  // Registered lazily on first actual (client-only, called from mei-document.jsx's effect) call
+export function sanitizeNotationSvg(svg: string) {
+  // Registered lazily on first actual (client-only, called from mei-document.tsx's effect) call
   // rather than as a module-load side effect: DOMPurify's default export auto-invokes itself
   // against whatever "window" it detects at import time, and educandu also imports/renders
   // display components during server-side rendering (no real DOM there) - calling DOMPurify
@@ -39,7 +47,7 @@ export function sanitizeNotationSvg(svg) {
   return DOMPurify.sanitize(svg, SANITIZE_SVG_CONFIG);
 }
 
-function findLabel(defElement) {
+function findLabel(defElement: Element | null | undefined) {
   if (!defElement) {
     return null;
   }
@@ -50,23 +58,23 @@ function findLabel(defElement) {
   }
 
   const labelChild = [...defElement.children].find(child => child.localName === 'label');
-  return labelChild?.textContent.trim() || null;
+  return labelChild?.textContent?.trim() || null;
 }
 
-export function countNotes(meiXmlString) {
+export function countNotes(meiXmlString: string) {
   const doc = new DOMParser().parseFromString(meiXmlString, 'application/xml');
   return doc.querySelectorAll('note').length;
 }
 
-export function extractVoices(meiXmlString) {
+export function extractVoices(meiXmlString: string) {
   const doc = new DOMParser().parseFromString(meiXmlString, 'application/xml');
 
-  const staffDefsByN = new Map();
+  const staffDefsByN = new Map<string | null, Element>();
   for (const staffDef of doc.querySelectorAll('staffDef')) {
     staffDefsByN.set(staffDef.getAttribute('n'), staffDef);
   }
 
-  const voices = [];
+  const voices: MeiVoice[] = [];
   const seenKeys = new Set();
 
   for (const staff of doc.querySelectorAll('staff')) {
@@ -90,10 +98,10 @@ export function extractVoices(meiXmlString) {
   return voices;
 }
 
-export function buildVoiceKeyByNoteId(processedMeiXmlString) {
+export function buildVoiceKeyByNoteId(processedMeiXmlString: string) {
   const doc = new DOMParser().parseFromString(processedMeiXmlString, 'application/xml');
 
-  const voiceKeyById = new Map();
+  const voiceKeyById = new Map<string, string>();
   for (const staff of doc.querySelectorAll('staff')) {
     const staffN = staff.getAttribute('n');
     for (const layer of staff.querySelectorAll('layer')) {
@@ -123,13 +131,17 @@ export function buildVoiceKeyByNoteId(processedMeiXmlString) {
 //   resolved (via their startid, which Verovio normalizes onto every tie/slur regardless of
 //   whether the source MEI used an explicit <tie>/<slur> element or the shorthand @tie attribute)
 //   and returned to be hidden directly by id instead.
-export function findVoiceHiddenElementIds(processedMeiXmlString, voiceKeyByNoteId, hiddenVoiceKeys) {
+export function findVoiceHiddenElementIds(
+  processedMeiXmlString: string,
+  voiceKeyByNoteId: Map<string, string>,
+  hiddenVoiceKeys: string[]
+) {
   if (!hiddenVoiceKeys.length) {
-    return new Set();
+    return new Set<string>();
   }
 
   const hiddenVoiceKeySet = new Set(hiddenVoiceKeys);
-  const idsToHide = new Set();
+  const idsToHide = new Set<string>();
 
   for (const [noteId, voiceKey] of voiceKeyByNoteId) {
     if (hiddenVoiceKeySet.has(voiceKey)) {
@@ -140,7 +152,7 @@ export function findVoiceHiddenElementIds(processedMeiXmlString, voiceKeyByNoteI
   const doc = new DOMParser().parseFromString(processedMeiXmlString, 'application/xml');
   for (const connector of doc.querySelectorAll('tie, slur')) {
     const startId = (connector.getAttribute('startid') || '').replace(/^#/, '');
-    if (hiddenVoiceKeySet.has(voiceKeyByNoteId.get(startId))) {
+    if (hiddenVoiceKeySet.has(voiceKeyByNoteId.get(startId) ?? '')) {
       const connectorId = connector.getAttribute('xml:id');
       if (connectorId) {
         idsToHide.add(connectorId);
@@ -154,7 +166,11 @@ export function findVoiceHiddenElementIds(processedMeiXmlString, voiceKeyByNoteI
 // Maps each note id to an opacity (0..1, clamped) reflecting its voice's volume, for the
 // ear-training note-highlighting feature. Falls back to defaultVolume for any voice missing from
 // voiceVolumes (e.g. content saved before that voice was added to the mixer).
-export function buildNoteOpacitiesById(voiceKeyByNoteId, voiceVolumes, defaultVolume) {
+export function buildNoteOpacitiesById(
+  voiceKeyByNoteId: Map<string, string>,
+  voiceVolumes: VoiceVolumes,
+  defaultVolume: number
+) {
   return new Map(
     [...voiceKeyByNoteId].map(([id, voiceKey]) => {
       const volume = voiceVolumes[voiceKey] ?? defaultVolume;
@@ -165,15 +181,25 @@ export function buildNoteOpacitiesById(voiceKeyByNoteId, voiceVolumes, defaultVo
 
 // Applies the ear-training note-opacity/highlight-color styling and voice-hiding to an already
 // rendered SVG (a container element holding Verovio's renderToSVG() output). Pure DOM
-// manipulation given its inputs, kept separate from mei-document.jsx so it can be unit-tested
+// manipulation given its inputs, kept separate from mei-document.tsx so it can be unit-tested
 // without a real Verovio toolkit.
-export function applyVoiceStyling(container, { noteOpacitiesById, highlightColor, hiddenElementIds }) {
+type VoiceStyling = {
+  noteOpacitiesById?: Map<string, number> | null;
+  highlightColor?: string;
+  hiddenElementIds?: Set<string> | null;
+};
+
+export function applyVoiceStyling(
+  container: Element,
+  { noteOpacitiesById, highlightColor = '', hiddenElementIds }: VoiceStyling
+) {
   if (noteOpacitiesById) {
-    for (const noteGroup of container.querySelectorAll('.note')) {
-      if (noteOpacitiesById.has(noteGroup.id)) {
+    for (const noteGroup of container.querySelectorAll<SVGElement>('.note')) {
+      const opacity = noteOpacitiesById.get(noteGroup.id);
+      if (opacity !== undefined) {
         noteGroup.style.fill = highlightColor;
         noteGroup.style.stroke = highlightColor;
-        noteGroup.style.opacity = noteOpacitiesById.get(noteGroup.id);
+        noteGroup.style.opacity = String(opacity);
       }
     }
   }
@@ -187,10 +213,10 @@ export function applyVoiceStyling(container, { noteOpacitiesById, highlightColor
     // A single querySelectorAll('[id]') pass (rather than one query per id) sidesteps CSS.escape
     // entirely - not just cheaper, but ids are compared by plain string equality instead of being
     // built into a CSS selector, so an id containing a CSS-meta character couldn't break the query.
-    const elementsToHide = new Set();
-    for (const element of container.querySelectorAll('[id]')) {
+    const elementsToHide = new Set<SVGElement>();
+    for (const element of container.querySelectorAll<SVGElement>('[id]')) {
       if (hiddenElementIds.has(element.id)) {
-        elementsToHide.add(element.closest('.layer') || element);
+        elementsToHide.add(element.closest<SVGElement>('.layer') || element);
       }
     }
     for (const element of elementsToHide) {
@@ -202,7 +228,10 @@ export function applyVoiceStyling(container, { noteOpacitiesById, highlightColor
 // Shortens any silent gap longer than maxSilenceMs (during which no voice sounds at all) down to
 // exactly maxSilenceMs, shifting every later event earlier by the difference. Shorter gaps (normal
 // musical rests) are left untouched.
-export function collapseLongSilences(noteEvents, maxSilenceMs) {
+export function collapseLongSilences<Event extends { startMs: number; durationMs: number }>(
+  noteEvents: Event[],
+  maxSilenceMs: number
+) {
   const sortedEvents = [...noteEvents].sort((a, b) => a.startMs - b.startMs);
 
   let soundingUntilMs = 0;

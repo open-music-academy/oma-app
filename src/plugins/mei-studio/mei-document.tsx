@@ -1,11 +1,10 @@
 import { Spin } from '../../components/spin.tsx';
 import { Alert } from '../../components/alert.tsx';
-import MeiPlayback from './mei-playback.jsx';
-import PropTypes from 'prop-types';
+import MeiPlayback from './mei-playback.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useRef, useState } from 'react';
 import { useIsMounted } from '../../ui/hooks.js';
-import { applyMeasuresPerLine } from './mei-layout-utils.js';
+import { applyMeasuresPerLine } from './mei-layout-utils.ts';
 import HttpClient from '../../api-clients/http-client.ts';
 import { useService } from '../../components/container-context.js';
 import {
@@ -16,7 +15,7 @@ import {
   countNotes,
   findVoiceHiddenElementIds,
   sanitizeNotationSvg
-} from './mei-voice-utils.js';
+} from './mei-voice-utils.ts';
 import {
   DEFAULT_HIGHLIGHT_COLOR_VALUE,
   DEFAULT_MEASURES_PER_LINE_VALUE,
@@ -24,7 +23,9 @@ import {
   DEFAULT_VOICE_VOLUME_VALUE,
   MAX_NOTE_COUNT_FOR_DISPLAY,
   MAX_SILENCE_MS
-} from './constants.js';
+} from './constants.ts';
+import type { NoteEvent, VoiceVolumes } from './mei-voice-utils.ts';
+import type { VerovioToolkit as VerovioToolkitType } from 'verovio/esm';
 
 // Verovio reports the specific reason a file failed to load (e.g. "No <body> element found in
 // the MEI data") only via console.error/console.warn, not via a return value or thrown error.
@@ -32,8 +33,8 @@ import {
 // "not a valid MEI file" message, which is misleading for files that are well-formed XML/MEI but
 // simply contain no notation (e.g. metadata-only exports).
 // biome-ignore-start lint/suspicious/noConsole: carried over from an eslint-disable comment
-function captureVerovioMessages(callback) {
-  const messages = [];
+function captureVerovioMessages<T>(callback: () => T) {
+  const messages: string[] = [];
   const originalError = console.error;
   const originalWarn = console.warn;
   console.error = (...args) => messages.push(args.join(' ').trim());
@@ -47,7 +48,7 @@ function captureVerovioMessages(callback) {
   // biome-ignore-end lint/suspicious/noConsole: carried over from an eslint-disable comment
 }
 
-let verovioToolkitPromise = null;
+let verovioToolkitPromise: Promise<VerovioToolkitType> | null = null;
 
 function loadVerovioToolkit() {
   verovioToolkitPromise ??= Promise.all([import('verovio/wasm'), import('verovio/esm')]).then(
@@ -61,7 +62,23 @@ function loadVerovioToolkit() {
 }
 
 const DEFAULT_MEI_DOCUMENT_VOICE_VOLUMES = {};
-const DEFAULT_MEI_DOCUMENT_HIDDEN_VOICES = [];
+const DEFAULT_MEI_DOCUMENT_HIDDEN_VOICES: string[] = [];
+
+type MeiDocumentProps = {
+  url?: string | null;
+  withCredentials?: boolean;
+  zoom?: number;
+  width?: number;
+  spacingSystem?: number;
+  measuresPerLine?: number;
+  soundEnabled?: boolean;
+  playbackEnabled?: boolean;
+  tempo?: number;
+  removeSilence?: boolean;
+  voiceVolumes?: VoiceVolumes;
+  highlightColor?: string;
+  hiddenVoices?: string[];
+};
 
 function MeiDocument({
   url = null,
@@ -77,19 +94,18 @@ function MeiDocument({
   voiceVolumes = DEFAULT_MEI_DOCUMENT_VOICE_VOLUMES,
   highlightColor = DEFAULT_HIGHLIGHT_COLOR_VALUE,
   hiddenVoices = DEFAULT_MEI_DOCUMENT_HIDDEN_VOICES
-}) {
-  const divRef = useRef(null);
+}: MeiDocumentProps) {
+  const divRef = useRef<HTMLDivElement>(null);
   const isMounted = useIsMounted();
-  const lastLoadedUrl = useRef(null);
-  const lastRawMeiData = useRef(null);
-  const lastLoadedMeasuresPerLine = useRef(null);
+  const lastLoadedUrl = useRef<string | null>(null);
+  const lastRawMeiData = useRef<string | null>(null);
+  const lastLoadedMeasuresPerLine = useRef<number | null>(null);
   const httpClient = useService(HttpClient);
   const [hasError, setHasError] = useState(false);
   const [errorDetails, setErrorDetails] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [noteEvents, setNoteEvents] = useState([]);
+  const [noteEvents, setNoteEvents] = useState<NoteEvent[]>([]);
   const [showResizeHint, setShowResizeHint] = useState(false);
-  const initialWindowWidth = useRef(null);
   const { t } = useTranslation('musikisum/educandu-plugin-mei-studio');
 
   // The notation's width is only measured once per layout pass (see below), not tracked reactively
@@ -103,10 +119,10 @@ function MeiDocument({
   // without the user actually resizing anything.
   useEffect(() => {
     const RESIZE_HINT_THRESHOLD_PX = 20;
-    initialWindowWidth.current = window.innerWidth;
+    const initialWindowWidth = window.innerWidth;
 
     const handleWindowResize = () => {
-      if (Math.abs(window.innerWidth - initialWindowWidth.current) > RESIZE_HINT_THRESHOLD_PX) {
+      if (Math.abs(window.innerWidth - initialWindowWidth) > RESIZE_HINT_THRESHOLD_PX) {
         setShowResizeHint(true);
       }
     };
@@ -189,11 +205,12 @@ function MeiDocument({
           // adversarially crafted file could hang the browser tab during that step. Checking the
           // note count upfront (a cheap DOMParser pass) avoids ever starting that expensive step
           // for a file far beyond what's practical to display at all.
-          if (countNotes(lastRawMeiData.current) > MAX_NOTE_COUNT_FOR_DISPLAY) {
+          const rawMeiData = lastRawMeiData.current ?? '';
+          if (countNotes(rawMeiData) > MAX_NOTE_COUNT_FOR_DISPLAY) {
             throw new Error(t('renderTooLargeError'));
           }
 
-          const meiData = applyMeasuresPerLine(lastRawMeiData.current, measuresPerLine);
+          const meiData = applyMeasuresPerLine(rawMeiData, measuresPerLine);
           const { result: isLoaded, messages } = captureVerovioMessages(() => toolkit.loadData(meiData));
           if (!isLoaded) {
             throw new Error(messages.join(' ') || 'Verovio could not load the given file as MEI data');
@@ -208,9 +225,9 @@ function MeiDocument({
         // none of those tools mean anything without audio to begin with. All of this is derived
         // from the toolkit's *currently loaded* document, so it can be (re-)computed here
         // regardless of whether this run reloaded the data or just redid the layout.
-        let newNoteEvents = [];
-        let noteOpacitiesById = null;
-        let hiddenElementIds = null;
+        let newNoteEvents: NoteEvent[] = [];
+        let noteOpacitiesById: Map<string, number> | null = null;
+        let hiddenElementIds: Set<string> | null = null;
         if (soundEnabled) {
           const processedMei = toolkit.getMEI();
           const voiceKeyByNoteId = buildVoiceKeyByNoteId(processedMei);
@@ -221,7 +238,7 @@ function MeiDocument({
           // accidentals encoded as child <accid> elements, etc. - instead of a re-implementation
           // of that logic that only covers the cases it was tested against.
           toolkit.renderToMIDI();
-          const rawNoteEvents = [];
+          const rawNoteEvents: NoteEvent[] = [];
           for (const [id, voiceKey] of voiceKeyByNoteId) {
             const midiValues = toolkit.getMIDIValuesForElement(id);
             if (typeof midiValues.pitch === 'number') {
@@ -265,7 +282,7 @@ function MeiDocument({
         lastLoadedMeasuresPerLine.current = null;
         if (!isStale && isMounted.current) {
           setHasError(true);
-          setErrorDetails(error.message || '');
+          setErrorDetails((error as Error).message || '');
           setNoteEvents([]);
           if (divRef.current) {
             divRef.current.innerHTML = '';
@@ -304,7 +321,7 @@ function MeiDocument({
   // page grid) treat it as non-shrinkable content and refuse to size below it, blowing up the whole page's width on
   // narrow viewports instead of just wrapping/scrolling locally here.
   return (
-    <div className="EP_Musikisum_MeiStudio_Document relative min-w-0 overflow-x-hidden">
+    <div className="relative min-w-0 overflow-x-hidden">
       {!!showResizeHint && (
         <Alert
           type="info"
@@ -312,22 +329,18 @@ function MeiDocument({
           closable
           message={t('resizeHint')}
           onClose={() => setShowResizeHint(false)}
-          className="EP_Musikisum_MeiStudio_Document-resizeHint mb-(--oma-content-padding)"
+          className="mb-(--oma-content-padding)"
         />
       )}
       {!!isLoading && (
-        <div className="EP_Musikisum_MeiStudio_Document-spinner absolute inset-0 flex items-center justify-center bg-[color-mix(in_srgb,var(--oma-background-light)_60%,transparent)]">
+        <div className="absolute inset-0 flex items-center justify-center bg-[color-mix(in_srgb,var(--oma-background-light)_60%,transparent)]">
           <Spin size="large" />
         </div>
       )}
       {!!hasError && (
-        <div className="EP_Musikisum_MeiStudio_Document-error italic">
+        <div className="italic">
           <div>{t('renderError')}</div>
-          {!!errorDetails && (
-            <div className="EP_Musikisum_MeiStudio_Document-errorDetails mt-1 text-[12px] not-italic opacity-[0.65]">
-              {errorDetails}
-            </div>
-          )}
+          {!!errorDetails && <div className="mt-1 text-[12px] not-italic opacity-[0.65]">{errorDetails}</div>}
         </div>
       )}
       <div ref={divRef} />
@@ -337,21 +350,5 @@ function MeiDocument({
     </div>
   );
 }
-
-MeiDocument.propTypes = {
-  url: PropTypes.string,
-  withCredentials: PropTypes.bool,
-  zoom: PropTypes.number,
-  width: PropTypes.number,
-  spacingSystem: PropTypes.number,
-  measuresPerLine: PropTypes.number,
-  soundEnabled: PropTypes.bool,
-  playbackEnabled: PropTypes.bool,
-  tempo: PropTypes.number,
-  removeSilence: PropTypes.bool,
-  voiceVolumes: PropTypes.objectOf(PropTypes.number),
-  highlightColor: PropTypes.string,
-  hiddenVoices: PropTypes.arrayOf(PropTypes.string)
-};
 
 export default MeiDocument;

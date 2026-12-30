@@ -1,9 +1,9 @@
-import PropTypes from 'prop-types';
 import React, { useEffect, useRef } from 'react';
 import id from '../../../utils/unique-id.js';
-import { KeyWhite, KeyWhiteWithBlack } from './keys.jsx';
-import { EXERCISE_TYPES, MIDI_NOTE_NAMES } from './constants.js';
-import { noop } from '../../../utils/noop.ts';
+import { KeyWhite, KeyWhiteWithBlack } from './keys.tsx';
+import { EXERCISE_TYPES, MIDI_NOTE_NAMES } from './constants.ts';
+import type { PianoContent } from '../piano-info.tsx';
+import type { ExerciseData, KeyColors, PianoSampler, PianoTest, ValueRef } from '../piano-types.ts';
 
 // 0 represents white and black key, 1 respresents white key. Second element is midiValue for white key.
 export const pianoLayout = [
@@ -61,69 +61,80 @@ export const pianoLayout = [
   [1, 108]
 ];
 
-const DEFAULT_PIANO_ANSWER_MIDI_VALUE_SEQUENCE = [];
-const DEFAULT_PIANO_EXERCISE_DATA = {};
-const DEFAULT_PIANO_IS_NOTE_INPUT_ENABLED = {};
-const DEFAULT_PIANO_SAMPLER = {};
-const DEFAULT_PIANO_TEST = { exerciseType: '' };
+type PianoProps = {
+  // The keys' elements by MIDI value
+  keys: ValueRef<HTMLElement[]>;
+  test: Partial<PianoTest>;
+  colors: KeyColors;
+  pianoId: string;
+  content: PianoContent;
+  sampler: ValueRef<PianoSampler | null>;
+  inputNote: (midiValue: number) => void;
+  activeNotes: ValueRef<number[]>;
+  exerciseData: ExerciseData;
+  updateKeyStyle: (eventType: string, midiValue: number) => void;
+  canShowSolution: boolean;
+  hasSamplerLoaded: boolean;
+  updateActiveNotes: (eventType: string, midiValue?: number) => void;
+  isNoteInputEnabled: ValueRef<boolean>;
+  isExercisePlayingRef: ValueRef<boolean>;
+  answerMidiValueSequence: number[];
+};
+
+const parseMidiValue = (key: HTMLElement) => parseInt(key.dataset.midiValue ?? '', 10);
 
 export default function Piano({
   keys,
-  test = DEFAULT_PIANO_TEST,
+  test,
   colors,
   pianoId,
   content,
-  sampler = DEFAULT_PIANO_SAMPLER,
-  inputNote = noop,
+  sampler,
+  inputNote,
   activeNotes,
-  exerciseData = DEFAULT_PIANO_EXERCISE_DATA,
+  exerciseData,
   updateKeyStyle,
-  canShowSolution = false,
+  canShowSolution,
   hasSamplerLoaded,
   updateActiveNotes,
-  isNoteInputEnabled = DEFAULT_PIANO_IS_NOTE_INPUT_ENABLED,
+  isNoteInputEnabled,
   isExercisePlayingRef,
-  answerMidiValueSequence = DEFAULT_PIANO_ANSWER_MIDI_VALUE_SEQUENCE
-}) {
-  const { keyRange } = exerciseData ? exerciseData : content;
-  const { midiValueSequence } = exerciseData ? exerciseData : [];
+  answerMidiValueSequence
+}: PianoProps) {
+  const { keyRange, midiValueSequence } = exerciseData;
   const indicationMidiValue = midiValueSequence ? midiValueSequence[0] : null;
-  const piano = useRef(null);
+  const piano = useRef<HTMLDivElement>(null);
   const exerciseType = test.exerciseType;
   const keyRangeLayout = pianoLayout.slice(keyRange.first, keyRange.last + 1);
 
-  const getNoteNameFromMidiValue = midiValue => {
+  const getNoteNameFromMidiValue = (midiValue: number) => {
     return MIDI_NOTE_NAMES[midiValue];
   };
 
-  const isBlackKey = key => {
-    if (key.classList.contains('Piano-keyBlack')) {
-      return true;
-    }
-    return false;
-  };
+  const isBlackKey = (key: HTMLElement) => 'blackKey' in key.dataset;
 
-  const playNote = midiValue => {
+  const playNote = (midiValue: number) => {
     if (!hasSamplerLoaded) {
       return;
     }
-    sampler.current.triggerAttack(getNoteNameFromMidiValue(midiValue));
+    sampler.current?.triggerAttack(getNoteNameFromMidiValue(midiValue));
   };
 
-  const stopNote = midiValue => {
+  const stopNote = (midiValue: number) => {
     if (!hasSamplerLoaded) {
       return;
     }
     setTimeout(() => {
-      sampler.current.triggerRelease(getNoteNameFromMidiValue(midiValue));
+      sampler.current?.triggerRelease(getNoteNameFromMidiValue(midiValue));
     }, 150);
   };
 
-  const handleMouseDown = e => {
-    if (typeof e.target.dataset.midiValue === 'undefined') {
+  const handleMouseDown = (e: MouseEvent) => {
+    const key = e.target as HTMLElement;
+    if (typeof key.dataset.midiValue === 'undefined') {
       return;
     }
-    const midiValue = parseInt(e.target.dataset.midiValue, 10);
+    const midiValue = parseMidiValue(key);
 
     if (isExercisePlayingRef.current) {
       return;
@@ -134,12 +145,13 @@ export default function Piano({
     playNote(midiValue);
   };
 
-  const handleMouseUp = e => {
-    if (typeof e.target.dataset.midiValue === 'undefined' || isExercisePlayingRef.current) {
+  const handleMouseUp = (e: MouseEvent) => {
+    const key = e.target as HTMLElement;
+    if (typeof key.dataset.midiValue === 'undefined' || isExercisePlayingRef.current) {
       return;
     }
 
-    const midiValue = parseInt(e.target.dataset.midiValue, 10);
+    const midiValue = parseMidiValue(key);
 
     if (isNoteInputEnabled.current) {
       inputNote(midiValue);
@@ -149,13 +161,12 @@ export default function Piano({
     stopNote(midiValue);
   };
 
-  const handleMouseOver = e => {
-    const key = e.target;
-    const midiValue = parseInt(key.dataset.midiValue, 10);
+  const handleMouseOver = (e: MouseEvent) => {
+    const key = e.target as HTMLElement;
+    const midiValue = parseMidiValue(key);
     if (isBlackKey(key)) {
       e.preventDefault();
-      const parent = key.parentElement;
-      const parentMidiValue = parseInt(parent.dataset.midiValue, 10);
+      const parentMidiValue = parseMidiValue(key.parentElement as HTMLElement);
       updateKeyStyle('Note off', parentMidiValue);
       const index = activeNotes.current.indexOf(parentMidiValue);
       if (index !== -1) {
@@ -169,22 +180,26 @@ export default function Piano({
     }
   };
 
-  const handleMouseOut = e => {
-    const key = e.target;
-    const midiValue = parseInt(key.dataset.midiValue, 10);
+  const handleMouseOut = (e: MouseEvent) => {
+    const key = e.target as HTMLElement;
+    const midiValue = parseMidiValue(key);
     const index = activeNotes.current.indexOf(midiValue);
     if (index !== -1) {
       updateActiveNotes('Note off', midiValue);
       stopNote(midiValue);
     }
-    if (![EXERCISE_TYPES.interval, EXERCISE_TYPES.chord].includes(exerciseType) && midiValue !== indicationMidiValue) {
+    if (
+      exerciseType !== EXERCISE_TYPES.interval
+      && exerciseType !== EXERCISE_TYPES.chord
+      && midiValue !== indicationMidiValue
+    ) {
       updateKeyStyle('Note off', midiValue);
     }
   };
 
   useEffect(() => {
-    piano.current.addEventListener('mousedown', handleMouseDown);
-    piano.current.addEventListener('mouseup', handleMouseUp);
+    piano.current?.addEventListener('mousedown', handleMouseDown);
+    piano.current?.addEventListener('mouseup', handleMouseUp);
 
     return function cleanup() {
       piano.current?.removeEventListener('mousedown', handleMouseDown);
@@ -193,15 +208,14 @@ export default function Piano({
   });
 
   useEffect(() => {
-    const keyElems = document.querySelectorAll(`#${pianoId} .Piano-key`);
+    const keyElems = piano.current?.querySelectorAll<HTMLElement>('[data-midi-value]') ?? [];
     for (const key of keyElems) {
       key.addEventListener('mouseover', handleMouseOver);
       key.addEventListener('mouseleave', handleMouseOut);
     }
     keys.current = [];
-    for (let i = 0; i < keyElems.length; i += 1) {
-      const index = parseInt(keyElems[i].dataset.midiValue, 10);
-      keys.current[index] = keyElems[i];
+    for (const key of keyElems) {
+      keys.current[parseMidiValue(key)] = key;
     }
   });
 
@@ -218,7 +232,11 @@ export default function Piano({
   });
 
   return (
-    <div ref={piano} id={pianoId} className="Piano-pianoContainer">
+    <div
+      ref={piano}
+      id={pianoId}
+      className="mx-auto my-0 flex max-w-[1200px] flex-row flex-nowrap justify-center border-collapse"
+    >
       {keyRangeLayout.map((elem, index) => {
         if (elem[0] === 0 && index < keyRangeLayout.length - 1) {
           return (
@@ -248,22 +266,3 @@ export default function Piano({
     </div>
   );
 }
-
-Piano.propTypes = {
-  activeNotes: PropTypes.object.isRequired,
-  answerMidiValueSequence: PropTypes.array,
-  canShowSolution: PropTypes.bool,
-  colors: PropTypes.object.isRequired,
-  content: PropTypes.object.isRequired,
-  exerciseData: PropTypes.object,
-  hasSamplerLoaded: PropTypes.bool.isRequired,
-  inputNote: PropTypes.func,
-  isExercisePlayingRef: PropTypes.object.isRequired,
-  isNoteInputEnabled: PropTypes.object,
-  keys: PropTypes.object.isRequired,
-  pianoId: PropTypes.string.isRequired,
-  sampler: PropTypes.object,
-  test: PropTypes.object,
-  updateActiveNotes: PropTypes.func.isRequired,
-  updateKeyStyle: PropTypes.func.isRequired
-};

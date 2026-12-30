@@ -1,5 +1,14 @@
+import type {
+  IntervalName,
+  IntervalQuality,
+  InversionName,
+  KeyColors,
+  SeventhChordName,
+  TriadName
+} from '../piano-types.ts';
+
 // Note names for each midi Value that can be played by Tone.js sampler. Also included in midi player namespace in .Constants.NOTES
-export const MIDI_NOTE_NAMES = [
+export const MIDI_NOTE_NAMES: string[] = [
   'C-1',
   'Db-1',
   'D-1',
@@ -135,7 +144,7 @@ export const MIDI_NOTE_NAMES = [
 ];
 
 // Chromatic abc note names
-export const ABC_NOTE_NAMES = [
+export const ABC_NOTE_NAMES: string[] = [
   'C,,,,,',
   '^C,,,,,',
   'D,,,,,',
@@ -352,7 +361,7 @@ const abcNaturalNoteNames = [
 ];
 
 // Vectors that lead from white key to next white key
-const incrementBy = new Map();
+const incrementBy = new Map<string, number>();
 incrementBy.set('c', 2);
 incrementBy.set('C', 2);
 incrementBy.set('d', 2);
@@ -370,7 +379,7 @@ incrementBy.set('B', 1);
 
 // Convert abc note names to midi note names which Tone.js sampler can play
 export const NOTE_CONVERSION_MAP = (() => {
-  const map = new Map();
+  const map = new Map<string, string>();
 
   map.set(abcNaturalNoteNames[0], MIDI_NOTE_NAMES[0]);
   map.set(`^${abcNaturalNoteNames[0]}`, MIDI_NOTE_NAMES[1]);
@@ -385,7 +394,7 @@ export const NOTE_CONVERSION_MAP = (() => {
     map.set(`_${abcNaturalNoteNames[i]}`, MIDI_NOTE_NAMES[midiValue - 1]);
     map.set(`__${abcNaturalNoteNames[i]}`, MIDI_NOTE_NAMES[midiValue - 2]);
 
-    midiValue += incrementBy.get(abcNaturalNoteNames[i][0]);
+    midiValue += incrementBy.get(abcNaturalNoteNames[i][0]) ?? 0;
   }
 
   map.set(abcNaturalNoteNames[abcNaturalNoteNames.length - 1], MIDI_NOTE_NAMES[MIDI_NOTE_NAMES.length - 1]);
@@ -417,20 +426,21 @@ export const WHITE_KEYS_MIDI_VALUES = (() => {
 
 export const SAMPLE_TYPES = {
   piano: 'piano'
-};
+} as const;
 
 export const MIDI_COMMANDS = {
   noteOn: 144,
   noteOff: 128
-};
+} as const;
 
 export const EXERCISE_TYPES = {
   interval: 'interval',
   chord: 'chord',
   noteSequence: 'noteSequence'
-};
+} as const;
 
-export const INTERVAL_VECTORS = {
+// The numbers of semitones
+export const INTERVAL_VECTORS: Record<IntervalName, number | Record<IntervalQuality, number>> & { all: number[] } = {
   all: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
   prime: 0,
   second: {
@@ -455,20 +465,30 @@ export const INTERVAL_VECTORS = {
   octave: 12
 };
 
-export const INTERVAL_NAMES = ['prime', 'second', 'third', 'fourth', 'tritone', 'fifth', 'sixth', 'seventh', 'octave'];
+export const INTERVAL_NAMES = [
+  'prime',
+  'second',
+  'third',
+  'fourth',
+  'tritone',
+  'fifth',
+  'sixth',
+  'seventh',
+  'octave'
+] as const;
 
 export const EVENT_TYPES = {
   noteOn: 'Note on',
   noteOff: 'Note off',
   toggle: 'toggle'
-};
+} as const;
 
 export const TRIADS = {
   majorTriad: 'majorTriad',
   minorTriad: 'minorTriad',
   diminished: 'diminished',
   augmented: 'augmented'
-};
+} as const;
 
 export const SEVENTH_CHORDS = [
   'majorTriadMinorSeventh',
@@ -477,16 +497,19 @@ export const SEVENTH_CHORDS = [
   'minorTriadMajorSeventh',
   'halfDiminished',
   'diminishedSeventh'
-];
+] as const;
 
 export const INVERSIONS = {
   fundamental: 'fundamental',
   firstInversion: 'firstInversion',
   secondInversion: 'secondInversion',
   thirdInversion: 'thirdInversion'
-};
+} as const;
 
-export const CHORD_VECTORS = {
+export const CHORD_VECTORS: {
+  triads: Record<TriadName, Partial<Record<InversionName, number[]>>>;
+  seventhChords: Record<SeventhChordName, Record<InversionName, number[]>>;
+} = {
   triads: {
     majorTriad: {
       fundamental: [4, 7],
@@ -583,7 +606,7 @@ export const CHORD_VECTOR_MAP = new Map([
   ['[3,6,9]', { type: 'diminishedSeventh', inversion: 'anyInversion' }]
 ]);
 
-export const KEY_COLORS = {
+export const KEY_COLORS: KeyColors = {
   blackKey: 'rgb(56, 56, 56)',
   whiteKey: 'rgb(255, 255, 255)',
   activeKey: '#82E2FF',

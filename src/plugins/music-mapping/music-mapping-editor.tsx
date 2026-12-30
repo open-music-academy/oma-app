@@ -1,8 +1,8 @@
 import React, { useRef, useId, useEffect, useState } from 'react';
-import ItemPanel from './custom-item-panel.jsx';
+import ItemPanel from '../../components/item-panel.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconPlus } from '../../components/icons/icons.tsx';
-import MusicMappingInfo from './music-mapping-info.jsx';
+import MusicMappingInfo from './music-mapping-info.tsx';
 import { Radio } from '../../components/radio.tsx';
 import { Input } from '../../components/input.tsx';
 import { Select } from '../../components/select.tsx';
@@ -14,7 +14,6 @@ import UrlInput from '../../components/url-input.tsx';
 import AbcInput from '../../components/abc-input.tsx';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import { useService } from '../../components/container-context.js';
-import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import { SOURCE_TYPE } from '../../domain/constants.js';
 import DragAndDropContainer from '../../components/drag-and-drop-container.tsx';
 import MediaRangeSelector from '../../components/media-player/media-range-selector.tsx';
@@ -22,12 +21,26 @@ import MediaRangeReadonlyInput from '../../components/media-player/media-range-r
 import { swapItemsAt, removeItemAt, ensureIsExcluded, moveItem } from '../../utils/array-utils.js';
 import { Form, FormItem } from '../../components/form.tsx';
 import { inputAndButtonClassName } from '../../components/utility-classes.ts';
+import type { SectionEditorProps } from '../plugin-types.ts';
+import type { MusicMappingContent, MusicMappingElement } from './music-mapping-info.tsx';
+import type { ChangeEvent } from 'react';
+import type { MediaRange } from '../../components/media-player/media-range-selector.tsx';
+import type { RadioChangeEvent } from '../../components/radio.tsx';
+import type { DragAndDropItem, DragAndDropItemState } from '../../components/drag-and-drop-container.tsx';
 
-function isExternalUrl(url) {
+function isExternalUrl(url: string) {
   return !!url && !url.startsWith('cdn:') && !url.startsWith('https://cdn.');
 }
 
-function createCopyrightForSource({ oldSourceUrl, oldCopyrightNotice, sourceUrl }) {
+function createCopyrightForSource({
+  oldSourceUrl,
+  oldCopyrightNotice,
+  sourceUrl
+}: {
+  oldSourceUrl: string;
+  oldCopyrightNotice: string;
+  sourceUrl: string;
+}) {
   if (oldSourceUrl === sourceUrl) {
     return oldCopyrightNotice;
   }
@@ -43,7 +56,7 @@ function createCopyrightForSource({ oldSourceUrl, oldCopyrightNotice, sourceUrl 
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
 
-export default function MusicMappingEditor({ content, onContentChanged }) {
+export default function MusicMappingEditor({ content, onContentChanged }: SectionEditorProps<MusicMappingContent>) {
   const { t } = useTranslation('benewagner/educandu-plugin-music-mapping');
 
   // defensiv: content kann fehlen
@@ -102,13 +115,17 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
     didNormalizeRef.current = true;
   }, [content, elements, answers, onContentChanged, t]);
 
-  const changeContent = newContentValues => {
+  const changeContent = (newContentValues: Partial<MusicMappingContent>) => {
     const newContent = { ...content, ...newContentValues };
     onContentChanged(newContent);
   };
 
   // Element-Typ umschalten (question/answer)
-  const handleElementTypeChanged = (event, index, elem) => {
+  const handleElementTypeChanged = (
+    event: RadioChangeEvent<MusicMappingElement['type']>,
+    index: number,
+    elem: MusicMappingElement
+  ) => {
     const value = event.target.value;
     const newElements = cloneDeep(elements);
     let newAnswers = [...(answers ?? [])];
@@ -140,7 +157,7 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
   };
 
   // Karten-Content-Typ (text/image/audio/video/abc)
-  const handleCardTypeChanged = (event, index) => {
+  const handleCardTypeChanged = (event: RadioChangeEvent<MusicMappingElement['cardType']>, index: number) => {
     const value = event.target.value;
     const newElements = cloneDeep(elements);
     newElements[index].cardType = value;
@@ -174,9 +191,9 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
   };
 
   // Element löschen
-  const handleDeleteElement = (index, elem) => {
+  const handleDeleteElement = (index: number, elem: MusicMappingElement) => {
     // 1) Element aus der Liste entfernen
-    const newElements = removeItemAt(elements, index).map(el => {
+    const newElements = removeItemAt(elements, index).map((el: MusicMappingElement) => {
       // Wenn ein Frage-Element gelöscht wird: nichts zu tun für andere
       // Wenn eine Antwort gelöscht wird: alle Fragen, die diesen Antwort-Key referenzieren, bereinigen
       if (el.type === 'question') {
@@ -196,29 +213,29 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
   };
 
   // Reihenfolge ändern (Up/Down oder Drag)
-  const handleMoveElementUp = index => {
+  const handleMoveElementUp = (index: number) => {
     const newElements = swapItemsAt(elements, index, index - 1);
     changeContent({ elements: newElements });
   };
 
-  const handleMoveElementDown = index => {
+  const handleMoveElementDown = (index: number) => {
     const newElements = swapItemsAt(elements, index, index + 1);
     changeContent({ elements: newElements });
   };
 
-  const handleMoveElement = (fromIndex, toIndex) => {
+  const handleMoveElement = (fromIndex: number, toIndex: number) => {
     changeContent({ elements: moveItem(elements, fromIndex, toIndex) });
   };
 
   // Text für Text-Karte
-  const handleTextChanged = (event, index) => {
+  const handleTextChanged = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, index: number) => {
     const newElements = cloneDeep(elements);
     newElements[index].text = event.target.value;
     changeContent({ elements: newElements });
   };
 
   // Medien-URL ändern
-  const handleSourceUrlChange = (value, elem, index) => {
+  const handleSourceUrlChange = (value: string, elem: MusicMappingElement, index: number) => {
     const newElements = cloneDeep(elements);
     newElements[index] = {
       ...elem,
@@ -238,7 +255,11 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
   const allowedMediaSourceTypes = Object.values(SOURCE_TYPE);
 
   // Label-Änderung eines Elements
-  const onLabelChange = (event, index, elem) => {
+  const onLabelChange = (
+    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    index: number,
+    elem: MusicMappingElement
+  ) => {
     const value = event.target.value;
 
     const newElements = cloneDeep(elements);
@@ -254,54 +275,54 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
   };
 
   // Abspielbereich ändern
-  const handlePlaybackRangeChange = (range, index) => {
+  const handlePlaybackRangeChange = (range: number[], index: number) => {
     const newElements = cloneDeep(elements);
     newElements[index].playbackRange = range;
     changeContent({ elements: newElements });
   };
 
   // Copyright Notice (Markdown) ändern
-  const handleCopyrightNoticeChange = (event, index) => {
+  const handleCopyrightNoticeChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, index: number) => {
     const newElements = cloneDeep(elements);
     newElements[index].copyrightNotice = event.target.value;
     changeContent({ elements: newElements });
   };
 
   // ABC Code ändern
-  const handleAbcCodeChange = (event, index) => {
+  const handleAbcCodeChange = (event: { target: { value: string } }, index: number) => {
     const newElements = cloneDeep(elements);
     newElements[index].abcCode = event.target.value;
     changeContent({ elements: newElements });
   };
 
   // Play MIDI ändern
-  const handlePlayMidiChange = (event, index) => {
+  const handlePlayMidiChange = (event: { target: { checked: boolean } }, index: number) => {
     const newElements = cloneDeep(elements);
     newElements[index].playMidi = event.target.checked;
     changeContent({ elements: newElements });
   };
 
   // Antworten der Frage ändern (hier werden Antwort-KEYS gespeichert)
-  const handleAnswerChanged = (values, index) => {
+  const handleAnswerChanged = (values: string[] | undefined, index: number) => {
     const newElements = cloneDeep(elements);
     newElements[index].answers = values ?? [];
     changeContent({ elements: newElements });
   };
 
   // UI-Subkomponenten
-  const renderCopyrightNoticeInput = (value, onChangeHandler, index) => (
+  const renderCopyrightNoticeInput = (value: string, index: number) => (
     <FormItem label={t('common:copyrightNotice')} columns="editor">
-      <MarkdownInput value={value} onChange={e => onChangeHandler(e, index)} />
+      <MarkdownInput value={value} onChange={e => handleCopyrightNoticeChange(e, index)} />
     </FormItem>
   );
 
-  const renderAnswerDropdown = index => (
+  const renderAnswerDropdown = (index: number) => (
     <FormItem label={t('answers')} columns="editor">
       <Select
         mode="multiple"
         allowClear
         value={elements[index].answers ?? []}
-        onChange={vals => handleAnswerChanged(vals, index)}
+        onChange={vals => handleAnswerChanged(vals as string[] | undefined, index)}
         placeholder={t('selectAnswers')}
       >
         {(answers ?? []).map(answer => (
@@ -313,7 +334,25 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
     </FormItem>
   );
 
-  const renderElementItemPanel = ({ elem, index, dragHandleProps, isDragged, isOtherDragged }) => {
+  // The element's type and name, and the names of the answers or questions it is assigned to
+  const renderItemHeader = (elem: MusicMappingElement, assignedNames: string[]) => (
+    <div style={{ display: 'flex', alignItems: 'center', marginLeft: '0.5rem', height: '32px', gap: '0.5rem' }}>
+      <span>
+        <strong>{t(elem.type)}:</strong> {elem.label || '—'}
+      </span>
+      <span style={{ color: '#666' }}>
+        | <strong>{t(elem.type === 'question' ? 'answers' : 'questions')}:</strong> {assignedNames.join(', ') || '—'}
+      </span>
+    </div>
+  );
+
+  const renderElementItemPanel = ({
+    elem,
+    index,
+    dragHandleProps,
+    isDragged,
+    isOtherDragged
+  }: { elem: MusicMappingElement; index: number } & DragAndDropItemState) => {
     // Get answer names for questions
     const answerKeyToLabel = new Map((answers ?? []).map(([k, lbl]) => [k, lbl]));
     const answerNames = (elem.answers ?? []).map(key => answerKeyToLabel.get(key) || key).filter(Boolean);
@@ -332,17 +371,20 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
         isDragged={isDragged}
         isOtherDragged={isOtherDragged}
         dragHandleProps={dragHandleProps}
-        label={elem.label}
-        answerNames={answerNames}
-        questionNames={questionNames}
-        elemType={elem.type}
+        header={elem.label}
+        headerContent={renderItemHeader(elem, elem.type === 'question' ? answerNames : questionNames)}
         defaultExpanded={elem.key === newlyAddedKey}
         onMoveUp={handleMoveElementUp}
         onMoveDown={handleMoveElementDown}
         onDelete={i => handleDeleteElement(i, elem)}
       >
         <FormItem label={t('elementType')} columns="editor">
-          <RadioGroup value={elem.type} onChange={event => handleElementTypeChanged(event, index, elem)}>
+          <RadioGroup
+            value={elem.type}
+            onChange={(event: RadioChangeEvent<MusicMappingElement['type']>) =>
+              handleElementTypeChanged(event, index, elem)
+            }
+          >
             <RadioButton value="question">{t('question')}</RadioButton>
             <RadioButton value="answer">{t('answer')}</RadioButton>
           </RadioGroup>
@@ -353,7 +395,10 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
         </FormItem>
 
         <FormItem label={t('cardType')} columns="editor">
-          <RadioGroup value={elem.cardType} onChange={event => handleCardTypeChanged(event, index)}>
+          <RadioGroup
+            value={elem.cardType}
+            onChange={(event: RadioChangeEvent<MusicMappingElement['cardType']>) => handleCardTypeChanged(event, index)}
+          >
             <RadioButton value="text">{t('text')}</RadioButton>
             <RadioButton value="image">{t('image')}</RadioButton>
             <RadioButton value="audio">{t('audio')}</RadioButton>
@@ -378,7 +423,7 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
               <MediaRangeReadonlyInput sourceUrl={elem.sourceUrl} playbackRange={elem.playbackRange || [0, 1]} />
               <MediaRangeSelector
                 sourceUrl={elem.sourceUrl}
-                range={elem.playbackRange || [0, 1]}
+                range={(elem.playbackRange as MediaRange | undefined) || [0, 1]}
                 onRangeChange={range => handlePlaybackRangeChange(range, index)}
               />
             </div>
@@ -403,15 +448,14 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
           </FormItem>
         )}
 
-        {!['text', 'abc'].includes(elem.cardType)
-          && renderCopyrightNoticeInput(elem.copyrightNotice, handleCopyrightNoticeChange, index)}
+        {!['text', 'abc'].includes(elem.cardType) && renderCopyrightNoticeInput(elem.copyrightNotice, index)}
 
         {elem.type === 'question' && renderAnswerDropdown(index)}
       </ItemPanel>
     );
   };
 
-  const dragAndDropPanelItems = (elements ?? []).map((elem, index) => ({
+  const dragAndDropPanelItems: DragAndDropItem[] = (elements ?? []).map((elem, index) => ({
     key: elem.key,
     render: ({ dragHandleProps, isDragged, isOtherDragged }) =>
       renderElementItemPanel({ elem, index, dragHandleProps, isDragged, isOtherDragged })
@@ -427,7 +471,7 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
     .map(([, label]) => label || answers.find(([k]) => k)?.[0]);
 
   return (
-    <div className="EP_Educandu_Example_Editor">
+    <div>
       <Form labelAlign="left">
         <DragAndDropContainer
           droppableId={droppableIdRef.current}
@@ -466,7 +510,3 @@ export default function MusicMappingEditor({ content, onContentChanged }) {
     </div>
   );
 }
-
-MusicMappingEditor.propTypes = {
-  ...sectionEditorProps
-};

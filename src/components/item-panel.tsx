@@ -27,9 +27,13 @@ type ExtraActionButtonInfo = ActionButtonInfo & { title: string };
 
 type ItemPanelProps = {
   index?: number;
+  // The name, also used in the confirmation before deleting
   header?: string;
+  // Shown in the header instead of the name
+  headerContent?: ReactNode;
   children: ReactNode;
   dragHandleProps?: HTMLAttributes<HTMLDivElement> | null;
+  defaultExpanded?: boolean;
   isDragged?: boolean;
   isOtherDragged?: boolean;
   // For a panel that is a drop zone: whether what is dragged over it would be accepted
@@ -48,8 +52,10 @@ const DEFAULT_ITEM_PANEL_EXTRA_ACTION_BUTTONS: ExtraActionButtonInfo[] = [];
 function ItemPanel({
   index = 0,
   header = '',
+  headerContent = null,
   children,
   dragHandleProps = null,
+  defaultExpanded = true,
   isDragged = false,
   isOtherDragged = false,
   dropState = null,
@@ -142,7 +148,7 @@ function ItemPanel({
   return (
     <Collapse
       collapsible="icon"
-      defaultActiveKey="panel"
+      defaultActiveKey={defaultExpanded ? 'panel' : undefined}
       headerAlign="center"
       headerVariant="light"
       className={cn(
@@ -160,7 +166,7 @@ function ItemPanel({
           key: 'panel',
           label: (
             <div {...dragHandleProps} className="line-clamp-1">
-              {header}
+              {headerContent ?? header}
             </div>
           ),
           extra: renderActionButtons(),

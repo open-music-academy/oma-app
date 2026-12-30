@@ -9,7 +9,7 @@ import {
   extractVoices,
   findVoiceHiddenElementIds,
   sanitizeNotationSvg
-} from './mei-voice-utils.js';
+} from './mei-voice-utils.ts';
 
 const MEI_NAMESPACE = 'http://www.music-encoding.org/ns/mei';
 

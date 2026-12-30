@@ -1,4 +1,4 @@
-export function applyMeasuresPerLine(meiXmlString, measuresPerLine) {
+export function applyMeasuresPerLine(meiXmlString: string, measuresPerLine: number) {
   if (!measuresPerLine || measuresPerLine <= 0) {
     return meiXmlString;
   }
