@@ -5,7 +5,7 @@ import Info from '../../components/info.tsx';
 import { upgradeContent } from './content-updater.js';
 import { TASK_MODE, TASK_AUDIO_TYPE } from './constants.js';
 import { parseMusicXmlAbcScore } from './musicxml-score-parser.js';
-import AbcInput from '../../components/abc-input.jsx';
+import AbcInput from '../../components/abc-input.tsx';
 import UrlInput from '../../components/url-input.tsx';
 import { Text } from '../../components/typography.tsx';
 import { Radio } from '../../components/radio.tsx';

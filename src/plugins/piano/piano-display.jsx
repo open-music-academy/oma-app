@@ -10,7 +10,7 @@ import { Radio } from '../../components/radio.tsx';
 import { InputNumber } from '../../components/input-number.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import React, { useEffect, useRef, useState } from 'react';
-import AbcNotation from '../../components/abc-notation.jsx';
+import AbcNotation from '../../components/abc-notation.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import CardSelector from '../../components/card-selector.tsx';
 import { useService } from '../../components/container-context.js';
@@ -26,6 +26,7 @@ import {
   useExercise,
   useMidiPlayer
 } from './custom/hooks.js';
+import { testsControlPanelClassName } from '../../components/utility-classes.ts';
 
 export default function PianoDisplay({ content }) {
   const clientConfig = useService(ClientConfig);
@@ -548,7 +549,7 @@ export default function PianoDisplay({ content }) {
   return (
     <React.Fragment>
       {testCards.length > 1 && (
-        <div className="EarTrainingDisplay-controlPanel">
+        <div className={testsControlPanelClassName}>
           <div className="Piano-CardSelectorWrapper mb-4">
             <CardSelector
               cards={testCards}

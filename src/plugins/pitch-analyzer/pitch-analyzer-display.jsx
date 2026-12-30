@@ -7,8 +7,8 @@ import abcPcsetAdapter from './adapter-abc-pcset.js';
 import MusicXmlAnalyzer from './musicxml-analyzer.jsx';
 import { TASK_MODE, TASK_AUDIO_TYPE } from './constants.js';
 import Markdown from '../../components/markdown.tsx';
-import AbcPlayer from '../../components/abc-player.jsx';
-import AbcNotation from '../../components/abc-notation.jsx';
+import AbcPlayer from '../../components/abc-player.tsx';
+import AbcNotation from '../../components/abc-notation.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
 import CopyrightNotice from '../../components/copyright-notice.tsx';
@@ -129,7 +129,7 @@ export default function PitchAnalyzerDisplay({ content }) {
 
           {!!parsedScore && <MusicXmlAnalyzer parsedScore={parsedScore} onNotesChange={setAbcNotes} />}
 
-          <div className="AbcNotation-player">
+          <div className="mt-[15px]">
             <AbcPlayer renderResult={lastRenderResult} />
           </div>
 

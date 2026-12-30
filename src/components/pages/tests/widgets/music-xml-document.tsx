@@ -1,19 +1,18 @@
 import React, { useState } from 'react';
 import { Slider } from '../../../slider.tsx';
 import JsUrlInput from '../../../url-input.tsx';
-import JsMusicXmlDocument from '../../../music-xml-document.jsx';
+import MusicXmlDocument from '../../../music-xml-document.tsx';
 import { Sample } from '../sample.tsx';
 import { Toolbar, untyped } from './widget-helpers.tsx';
 
 const UrlInput = untyped(JsUrlInput);
-const MusicXmlDocument = untyped(JsMusicXmlDocument);
 
 // Renders a MusicXML file (.xml or .mxl) chosen from the local media library or given as a URL
 export default function MusicXmlDocumentWidget() {
   const [url, setUrl] = useState('');
   const [zoom, setZoom] = useState(1);
   return (
-    <Sample title="MusicXmlDocument" source="src/components/music-xml-document.jsx">
+    <Sample title="MusicXmlDocument" source="src/components/music-xml-document.tsx">
       <Toolbar>
         <div className="min-w-80 flex-1">
           <UrlInput value={url} onChange={setUrl} />

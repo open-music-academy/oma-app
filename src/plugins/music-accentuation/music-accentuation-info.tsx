@@ -2,22 +2,37 @@ import * as z from 'zod';
 import React from 'react';
 import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
-import { BEHAVIOR, ICON, COLOR_SCHEME } from './constants.js';
-import MusicAccentuationIcon from './music-accentuation-icon.jsx';
+import { BEHAVIOR, ICON, COLOR_SCHEME } from './constants.ts';
+import MusicAccentuationIcon from './music-accentuation-icon.tsx';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { validate } from '../../domain/validation.ts';
+import type { TFunction } from 'i18next';
+import type { PluginInfo } from '../plugin-types.ts';
 
-class MusicAccentuationInfo {
+const contentSchema = z.strictObject({
+  title: z.string(),
+  icon: z.enum(ICON),
+  colorScheme: z.enum(COLOR_SCHEME),
+  behavior: z.enum(BEHAVIOR),
+  text: z.string(),
+  width: z.number().min(0).max(100)
+});
+
+export type MusicAccentuationContent = z.infer<typeof contentSchema>;
+
+class MusicAccentuationInfo implements PluginInfo<MusicAccentuationContent> {
   static dependencies = [GithubFlavoredMarkdown];
 
   static typeName = 'music-accentuation';
 
-  constructor(gfm) {
+  gfm: GithubFlavoredMarkdown;
+
+  constructor(gfm: GithubFlavoredMarkdown) {
     this.gfm = gfm;
   }
 
-  getDisplayName(t) {
+  getDisplayName(t: TFunction) {
     return t('musicAccentuation:name');
   }
 
@@ -30,14 +45,14 @@ class MusicAccentuationInfo {
   }
 
   async resolveDisplayComponent() {
-    return (await import('./music-accentuation-display.jsx')).default;
+    return (await import('./music-accentuation-display.tsx')).default;
   }
 
   async resolveEditorComponent() {
-    return (await import('./music-accentuation-editor.jsx')).default;
+    return (await import('./music-accentuation-editor.tsx')).default;
   }
 
-  getDefaultContent() {
+  getDefaultContent(): MusicAccentuationContent {
     return {
       title: '',
       icon: ICON.hint,
@@ -48,39 +63,30 @@ class MusicAccentuationInfo {
     };
   }
 
-  validateContent(content) {
-    const schema = z.strictObject({
-      title: z.string(),
-      icon: z.enum(ICON),
-      colorScheme: z.enum(COLOR_SCHEME),
-      behavior: z.enum(BEHAVIOR),
-      text: z.string(),
-      width: z.number().min(0).max(100)
-    });
-
-    validate(content, schema);
+  validateContent(content: unknown) {
+    validate(content, contentSchema);
   }
 
-  cloneContent(content) {
+  cloneContent(content: MusicAccentuationContent) {
     return cloneDeep(content);
   }
 
-  redactContent(content, targetRoomId) {
+  redactContent(content: MusicAccentuationContent, targetRoomId: string | null) {
     const redactedContent = cloneDeep(content);
 
-    redactedContent.title = this.gfm.redactCdnResources(redactedContent.title, url =>
+    redactedContent.title = this.gfm.redactCdnResources(redactedContent.title, (url: string) =>
       couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
-    redactedContent.text = this.gfm.redactCdnResources(redactedContent.text, url =>
+    redactedContent.text = this.gfm.redactCdnResources(redactedContent.text, (url: string) =>
       couldAccessUrlFromRoom(url, targetRoomId) ? url : ''
     );
 
     return redactedContent;
   }
 
-  getCdnResources(content) {
-    const cdnResources = [];
+  getCdnResources(content: MusicAccentuationContent) {
+    const cdnResources: string[] = [];
 
     cdnResources.push(...this.gfm.extractCdnResources(content.title));
     cdnResources.push(...this.gfm.extractCdnResources(content.text));

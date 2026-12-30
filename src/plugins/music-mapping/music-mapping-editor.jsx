@@ -11,7 +11,7 @@ import { Alert } from '../../components/alert.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import UrlInput from '../../components/url-input.tsx';
-import AbcInput from '../../components/abc-input.jsx';
+import AbcInput from '../../components/abc-input.tsx';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import { useService } from '../../components/container-context.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';

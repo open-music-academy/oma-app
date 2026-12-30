@@ -1,11 +1,12 @@
 import React from 'react';
-import { BEHAVIOR } from './constants.js';
+import { BEHAVIOR } from './constants.ts';
 import Markdown from '../../components/markdown.tsx';
 import Collapsible from '../../components/collapsible.tsx';
-import { sectionDisplayProps } from '../../ui/default-prop-types.js';
-import MusicAccentuationIconRenderer from './music-accentuation-icon-renderer.jsx';
+import MusicAccentuationIconRenderer from './music-accentuation-icon-renderer.tsx';
+import type { SectionDisplayProps } from '../plugin-types.ts';
+import type { MusicAccentuationContent } from './music-accentuation-info.tsx';
 
-export default function MusicAccentuationDisplay({ content }) {
+export default function MusicAccentuationDisplay({ content }: SectionDisplayProps<MusicAccentuationContent>) {
   const { title, icon, colorScheme, behavior, width } = content;
 
   return (
@@ -21,7 +22,3 @@ export default function MusicAccentuationDisplay({ content }) {
     </Collapsible>
   );
 }
-
-MusicAccentuationDisplay.propTypes = {
-  ...sectionDisplayProps
-};

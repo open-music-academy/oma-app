@@ -1,16 +1,10 @@
 import React from 'react';
 import { Icon } from '../../components/icons/icon.tsx';
+import type { IconSvgProps } from '../../components/icons/icon.tsx';
 
-export function MusicAccentuationIconComponent(props) {
+export function MusicAccentuationIconComponent(props: IconSvgProps) {
   return (
-    <svg
-      width="1em"
-      height="1em"
-      viewBox="0 0 1000 1000"
-      style={{ enableBackground: 'new 0 0 1000 1000' }}
-      role="img"
-      {...props}
-    >
+    <svg width="1em" height="1em" viewBox="0 0 1000 1000" role="img" {...props}>
       <path
         d="m94.17 976.16 60.5-60.5-54.84-54.84-77.3 73.73c-7.33 7-4.09 19.92 6.02 23.97l50.77 20.32c5.31 2.12 11.1 1.08 14.85-2.68z"
         style={{ fill: '#f2f2f2' }}

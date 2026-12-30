@@ -1,6 +1,5 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import { ICON } from './constants.js';
+import { ICON } from './constants.ts';
 import HintIcon from '../../components/icons/music-accentuation/hint-icon.jsx';
 import MelodyIcon from '../../components/icons/music-accentuation/melody-icon.jsx';
 import RhythmIcon from '../../components/icons/music-accentuation/rhythm-icon.jsx';
@@ -11,8 +10,14 @@ import MovementIcon from '../../components/icons/music-accentuation/movement-ico
 import ResearchIcon from '../../components/icons/music-accentuation/research-icon.jsx';
 import AssignmentIcon from '../../components/icons/music-accentuation/assignment-icon.jsx';
 import StandardSolutionIcon from '../../components/icons/music-accentuation/standard-solution-icon.jsx';
+import type { MusicAccentuationContent } from './music-accentuation-info.tsx';
 
-function MusicAccentuationIconRenderer({ icon, className = null }) {
+type MusicAccentuationIconRendererProps = {
+  icon: MusicAccentuationContent['icon'];
+  className?: string;
+};
+
+function MusicAccentuationIconRenderer({ icon, className }: MusicAccentuationIconRendererProps) {
   switch (icon) {
     case ICON.assignment:
       return (
@@ -78,10 +83,5 @@ function MusicAccentuationIconRenderer({ icon, className = null }) {
       return null;
   }
 }
-
-MusicAccentuationIconRenderer.propTypes = {
-  icon: PropTypes.string.isRequired,
-  className: PropTypes.string
-};
 
 export default MusicAccentuationIconRenderer;

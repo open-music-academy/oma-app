@@ -37,6 +37,11 @@ export const pageSubtitleClassName =
 // A text input with a button next to it (formerly u-input-and-button)
 export const inputAndButtonClassName = 'grid grid-flow-col grid-cols-[1fr_auto] gap-[5px] *:first:min-w-0';
 
+// The card selector and the buttons below the tests of a plugin, at both ends of a row; they wrap with the same spacing
+// (formerly EarTrainingDisplay-controlPanel)
+export const testsControlPanelClassName =
+  'mr-auto -mt-(--oma-control-spacing) -ml-(--oma-control-spacing) flex w-full justify-between *:mt-(--oma-control-spacing) *:ml-(--oma-control-spacing)';
+
 // A dialog box twice as wide as the wide content, nearly the full width on phones (formerly u-modal), and the body of
 // such a dialog (u-modal-body)
 export const modalClassName = 'max-w-[calc(var(--oma-content-width-wide)*2)]! phone:max-w-[95%]!';

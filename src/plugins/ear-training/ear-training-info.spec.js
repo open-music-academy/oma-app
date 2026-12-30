@@ -1,4 +1,4 @@
-import EarTrainingInfo from './ear-training-info.jsx';
+import EarTrainingInfo from './ear-training-info.tsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 

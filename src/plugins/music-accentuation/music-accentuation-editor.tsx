@@ -1,74 +1,73 @@
 import React from 'react';
 import { Radio } from '../../components/radio.tsx';
-import classNames from 'classnames';
+import { COLLAPSIBLE_SURFACE_CLASSES } from '../../components/collapsible.tsx';
 import Info from '../../components/info.tsx';
 import { useTranslation } from 'react-i18next';
-import { BEHAVIOR, ICON, COLOR_SCHEME } from './constants.js';
+import { BEHAVIOR, ICON, COLOR_SCHEME } from './constants.ts';
 import MarkdownInput from '../../components/markdown-input.tsx';
-import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
-import MusicAccentuationIconRenderer from './music-accentuation-icon-renderer.jsx';
+import MusicAccentuationIconRenderer from './music-accentuation-icon-renderer.tsx';
 import { Form, FormItem } from '../../components/form.tsx';
+import type { SectionEditorProps } from '../plugin-types.ts';
+import type { MusicAccentuationContent } from './music-accentuation-info.tsx';
+import type { ChangeEvent } from 'react';
+import type { RadioChangeEvent } from '../../components/radio.tsx';
 
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
 
-export default function MusicAccentuationEditor({ content, onContentChanged }) {
+export default function MusicAccentuationEditor({
+  content,
+  onContentChanged
+}: SectionEditorProps<MusicAccentuationContent>) {
   const { t } = useTranslation('musicAccentuation');
   const { title, text, behavior, icon, colorScheme, width } = content;
 
-  const updateContent = newContentValues => {
+  const updateContent = (newContentValues: Partial<MusicAccentuationContent>) => {
     onContentChanged({ ...content, ...newContentValues });
   };
 
-  const handleTitleChange = event => {
+  const handleTitleChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     updateContent({ title: event.target.value });
   };
 
-  const handleIconChange = event => {
+  const handleIconChange = (event: RadioChangeEvent<MusicAccentuationContent['icon']>) => {
     updateContent({ icon: event.target.value });
   };
 
-  const handleColorSchemeChange = event => {
+  const handleColorSchemeChange = (event: RadioChangeEvent<MusicAccentuationContent['colorScheme']>) => {
     updateContent({ colorScheme: event.target.value });
   };
 
-  const handleBehaviorChange = event => {
+  const handleBehaviorChange = (event: RadioChangeEvent<MusicAccentuationContent['behavior']>) => {
     updateContent({ behavior: event.target.value });
   };
 
-  const handleTextChange = event => {
+  const handleTextChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     updateContent({ text: event.target.value });
   };
 
-  const handleWidthChange = value => {
+  const handleWidthChange = (value: number) => {
     updateContent({ width: value });
   };
 
-  const renderIconRadio = iconValue => {
+  const renderIconRadio = (iconValue: MusicAccentuationContent['icon']) => {
     return (
-      <Radio key={iconValue} className="MusicAccentuationEditor-iconRadio" value={iconValue}>
-        <div className="MusicAccentuationEditor-iconRadioLabel grid grid-flow-col place-content-start items-center gap-2.5 pl-[5px]">
-          <MusicAccentuationIconRenderer
-            className="MusicAccentuationEditor-iconRadioIcon min-w-[25px] text-[1.5em]"
-            icon={iconValue}
-          />
+      <Radio key={iconValue} value={iconValue}>
+        <div className="grid grid-flow-col place-content-start items-center gap-2.5 pl-[5px]">
+          <MusicAccentuationIconRenderer className="min-w-[25px] text-[1.5em]" icon={iconValue} />
           {t(`icon_${iconValue}`)}
         </div>
       </Radio>
     );
   };
 
-  const renderColorSchemeRadio = colorSchemeValue => {
-    const colorBlockClassName = classNames(
-      'MusicAccentuation-colorScheme',
-      'MusicAccentuation-colorScheme--editor',
-      `MusicAccentuation-colorScheme--${colorSchemeValue}`
-    );
-
+  const renderColorSchemeRadio = (colorSchemeValue: MusicAccentuationContent['colorScheme']) => {
     return (
-      <Radio key={colorSchemeValue} className="MusicAccentuationEditor-colorSchemeRadio" value={colorSchemeValue}>
-        <div className={colorBlockClassName} />
+      <Radio key={colorSchemeValue} value={colorSchemeValue}>
+        <div
+          className={`h-[30px] w-[100px] rounded-md border pl-2.5 ${COLLAPSIBLE_SURFACE_CLASSES[colorSchemeValue]}`}
+        />
       </Radio>
     );
   };
@@ -98,22 +97,18 @@ export default function MusicAccentuationEditor({ content, onContentChanged }) {
   ];
 
   return (
-    <div className="MusicAccentuationEditor">
+    <div>
       <Form labelAlign="left">
         <FormItem label={t('common:title')} columns="editor">
           <MarkdownInput value={title} onChange={handleTitleChange} inline />
         </FormItem>
         <FormItem label={t('icon')} columns="editor">
-          <RadioGroup className="MusicAccentuationEditor-radioGroup" value={icon} onChange={handleIconChange}>
+          <RadioGroup value={icon} onChange={handleIconChange}>
             {sortedIcons.map(renderIconRadio)}
           </RadioGroup>
         </FormItem>
         <FormItem label={t('colorScheme')} columns="editor">
-          <RadioGroup
-            className="MusicAccentuationEditor-radioGroup"
-            value={colorScheme}
-            onChange={handleColorSchemeChange}
-          >
+          <RadioGroup value={colorScheme} onChange={handleColorSchemeChange}>
             {sortedColorSchemes.map(renderColorSchemeRadio)}
           </RadioGroup>
         </FormItem>
@@ -134,7 +129,3 @@ export default function MusicAccentuationEditor({ content, onContentChanged }) {
     </div>
   );
 }
-
-MusicAccentuationEditor.propTypes = {
-  ...sectionEditorProps
-};

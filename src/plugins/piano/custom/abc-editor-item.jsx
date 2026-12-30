@@ -3,7 +3,7 @@ import { Input } from '../../../components/input.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useRef, useState } from 'react';
 import { filterAbcString, getNumberOfAbcNotes } from './utils.js';
-import AbcNotation from '../../../components/abc-notation.jsx';
+import AbcNotation from '../../../components/abc-notation.tsx';
 import { FormItem } from '../../../components/form.tsx';
 
 function CustomAbcNotation({ clef, initialAbc, abcRef }) {
