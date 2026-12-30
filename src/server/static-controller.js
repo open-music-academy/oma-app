@@ -2,13 +2,18 @@ import compression from 'compression';
 import { appPaths } from '../utils/app-paths.js';
 import expressStaticGzip from 'express-static-gzip';
 
-// The build output (hashed file names, cached for a week), then the static files (favicons, fonts, images)
+// The build output, then the static files (favicons, fonts, images). A build file has a hash of its content in its name,
+// so a changed file gets a new name and browsers can keep the old one for a year without asking again. A file without
+// a hash must not get this header: browsers would not notice when it changes.
+const HASHED_FILE_NAME = /-[A-Z0-9]{8}\.(js|css|json)(\.map)?(\.(br|gz))?$/;
 const publicFolders = [
   {
     publicPath: '/',
     destination: appPaths.clientDir,
-    setHeaders: res => {
-      res.setHeader('Cache-Control', 'public, max-age=604800');
+    setHeaders: (res, filePath) => {
+      if (HASHED_FILE_NAME.test(filePath)) {
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      }
     }
   },
   {

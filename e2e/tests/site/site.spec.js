@@ -55,16 +55,26 @@ test.describe('Site: head and static files', () => {
     await expect(page.locator('body')).toHaveCSS('font-family', /^Lato/);
   });
 
-  test('response headers: no caching for pages, a week for build files, frame protection', async ({ request }) => {
+  test('response headers: no caching for pages, a year for build files, frame protection', async ({ request }) => {
     const pageResponse = await request.get('/');
     expect(pageResponse.headers()['cache-control']).toContain('no-store');
     expect(pageResponse.headers()['x-frame-options']).toBe('SAMEORIGIN');
 
     const html = await pageResponse.text();
-    const scriptUrl = html.match(/src="(\/main-[A-Z0-9]{8}\.js)"/)[1];
-    const scriptResponse = await request.get(scriptUrl);
-    expect(scriptResponse.status()).toBe(200);
-    expect(scriptResponse.headers()['cache-control']).toBe('public, max-age=604800');
+    const buildFiles = [
+      html.match(/src="(\/main-[A-Z0-9]{8}\.js)"/)[1],
+      html.match(/href="(\/tailwind-[A-Z0-9]{8}\.css)"/)[1],
+      html.match(/href="(\/translations-en-[A-Z0-9]{8}\.json)"/)[1]
+    ];
+    for (const url of buildFiles) {
+      const response = await request.get(url);
+      expect(response.status()).toBe(200);
+      expect(response.headers()['cache-control'], url).toBe('public, max-age=31536000, immutable');
+    }
+
+    const faviconResponse = await request.get('/favicon.ico');
+    expect(faviconResponse.status()).toBe(200);
+    expect(faviconResponse.headers()['cache-control']).not.toContain('immutable');
   });
 });
 
