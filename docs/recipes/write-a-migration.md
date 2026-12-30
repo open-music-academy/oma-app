@@ -1,6 +1,6 @@
 # Write a migration
 
-Examples in `migrations/`: `educandu-2025-04-02-01-add-hover-and-reveal-action-in-image-plugin.js` (a plugin's content), `educandu-2025-04-10-01-add-searchRequests-collection.js` (a collection).
+Examples in `migrations/`: `educandu-2025-04-02-01-add-hover-and-reveal-action-in-image-plugin.ts` (a plugin's content), `educandu-2025-04-10-01-add-searchRequests-collection.ts` (a collection).
 
 1. **File** `migrations/educandu-YYYY-MM-DD-NN-<what-it-does>.js` (or `.ts`), with today's date and a number for the order within the day. Files with other names are ignored. Migrations run in the order of their names.
 2. **Class** as the default export; the constructor gets the database (`db`), and as second argument the MongoDB client. `up()` makes the change; `down()` undoes it or throws `Not supported`.

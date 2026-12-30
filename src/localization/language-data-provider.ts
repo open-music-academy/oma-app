@@ -1,5 +1,5 @@
-import languageDataEn from './language-data-en.js';
-import languageDataDe from './language-data-de.js';
+import languageDataEn from './language-data-en.ts';
+import languageDataDe from './language-data-de.ts';
 
 const languageDataMap = {
   en: languageDataEn,

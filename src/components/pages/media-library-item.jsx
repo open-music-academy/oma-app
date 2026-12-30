@@ -12,7 +12,7 @@ import { formatMediaPosition } from '../../utils/media-utils.ts';
 import ResourceUrl from '../resource-selector/shared/resource-url.jsx';
 import { mediaLibraryItemShape } from '../../ui/default-prop-types.js';
 import ResourcePreview from '../resource-selector/shared/resource-preview.jsx';
-import LanguageDataProvider from '../../localization/language-data-provider.js';
+import LanguageDataProvider from '../../localization/language-data-provider.ts';
 import { useDateFormat, useLocale, usePercentageFormat } from '../locale-context.jsx';
 
 function MediaLibraryItem({ initialState }) {
