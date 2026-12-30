@@ -1,6 +1,6 @@
 import { cn } from 'cn';
-import React, { Children, isValidElement, useId, useLayoutEffect, useRef, useState } from 'react';
-import type { CSSProperties, KeyboardEvent, ReactElement, ReactNode } from 'react';
+import React, { useId, useLayoutEffect, useRef, useState } from 'react';
+import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import { IconChevronRight } from './icons/icons.tsx';
 
 /*
@@ -36,6 +36,7 @@ type ExpandIconProps = { isActive: boolean };
 
 type CollapseProps = {
   items?: CollapseItem[];
+  // Without items, children are rendered as they are inside the box, as antd's Collapse does with them
   children?: ReactNode;
   activeKey?: CollapseKey | CollapseKey[];
   defaultActiveKey?: CollapseKey | CollapseKey[];
@@ -54,36 +55,11 @@ type CollapseProps = {
   style?: CSSProperties;
 };
 
-type PanelProps = {
-  header?: ReactNode;
-  extra?: ReactNode;
-  children?: ReactNode;
-  className?: string;
-  collapsible?: Collapsible;
-  showArrow?: boolean;
-  forceRender?: boolean;
-};
-
-// antd's former way of declaring panels as children (`<Collapse.Panel key header extra>`), still used in one place
-function Panel(_props: PanelProps) {
-  return null;
-}
-
 function toKeys(value: CollapseKey | CollapseKey[] | undefined) {
   if (value === undefined || value === null) {
     return [];
   }
   return (Array.isArray(value) ? value : [value]).map(String);
-}
-
-function itemsFromChildren(children: ReactNode): CollapseItem[] {
-  return Children.toArray(children)
-    .filter((child): child is ReactElement<PanelProps> => isValidElement(child) && child.type === Panel)
-    .map((child, index) => {
-      const { header, ...rest } = child.props;
-      const key = child.key === null ? String(index) : String(child.key).replace(/^\.\$/, '');
-      return { key, label: header, ...rest };
-    });
 }
 
 const DURATION = 200;
@@ -207,11 +183,7 @@ function Collapse({
     onChange?.(newKeys);
   };
 
-  const panels = items ?? itemsFromChildren(children);
-  // Other children are rendered as they are inside the box, as antd's Collapse does with them
-  const otherChildren = items
-    ? null
-    : Children.toArray(children).filter(child => !isValidElement(child) || child.type !== Panel);
+  const panels = items ?? [];
 
   return (
     <div
@@ -319,11 +291,9 @@ function Collapse({
           </div>
         );
       })}
-      {otherChildren}
+      {items ? null : children}
     </div>
   );
 }
-
-Collapse.Panel = Panel;
 
 export { Collapse };

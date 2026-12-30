@@ -1,6 +1,6 @@
 import { Switch } from '../../components/switch.tsx';
 import { Alert } from '../../components/alert.tsx';
-import { countNotes, extractVoices } from './mei-voice-utils.js';
+import { countNotes, extractVoices } from './mei-voice-utils.ts';
 import { useTranslation } from 'react-i18next';
 import Info from '../../components/info.tsx';
 import UrlInput from '../../components/url-input.tsx';
@@ -8,7 +8,7 @@ import StepSlider from '../../components/step-slider.tsx';
 import { useIsMounted } from '../../ui/hooks.js';
 import React, { Fragment, useEffect, useState } from 'react';
 import HttpClient from '../../api-clients/http-client.ts';
-import MeiStudioVoiceTools from './mei-studio-voice-tools.jsx';
+import MeiStudioVoiceTools from './mei-studio-voice-tools.tsx';
 import {
   MAX_ZOOM_VALUE,
   MIN_ZOOM_VALUE,
@@ -22,26 +22,28 @@ import {
   MIN_TEMPO_VALUE,
   DEFAULT_TEMPO_VALUE,
   DEFAULT_REMOVE_SILENCE_VALUE
-} from './constants.js';
+} from './constants.ts';
 import CopyrightNoticeEditor from '../../components/copyright-notice-editor.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { ensureAreExcluded } from '../../utils/array-utils.js';
-import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import { useService } from '../../components/container-context.js';
 import { usePercentageFormat } from '../../components/locale-context.jsx';
 import { SOURCE_TYPE } from '../../domain/constants.js';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.ts';
 import { Form, FormItem } from '../../components/form.tsx';
+import type { SectionEditorProps } from '../plugin-types.ts';
+import type { MeiVoice, VoiceVolumes } from './mei-voice-utils.ts';
+import type { MeiStudioContent } from './mei-studio-info.tsx';
 
-export default function MeiStudioEditor({ content, onContentChanged }) {
+export default function MeiStudioEditor({ content, onContentChanged }: SectionEditorProps<MeiStudioContent>) {
   const { t } = useTranslation('musikisum/educandu-plugin-mei-studio');
   const isMounted = useIsMounted();
-  const clientConfig = useService(ClientConfig);
+  const clientConfig = useService(ClientConfig) as { cdnRootUrl: string };
   const httpClient = useService(HttpClient);
   const percentageFormatter = usePercentageFormat();
   const [isFileTooLarge, setIsFileTooLarge] = useState(false);
-  const [voices, setVoices] = useState([]);
+  const [voices, setVoices] = useState<MeiVoice[]>([]);
   const [isLoadingVoices, setIsLoadingVoices] = useState(false);
   const [isTooLargeForPlayback, setIsTooLargeForPlayback] = useState(false);
 
@@ -105,7 +107,7 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
   }, [sourceUrl, clientConfig, isMounted]);
 
   // isTooLargeForPlayback needs this regardless of playbackEnabled - audio playback itself is a
-  // general feature (see mei-document.jsx), not an ear-training-only one, so it only depends on
+  // general feature (see mei-document.tsx), not an ear-training-only one, so it only depends on
   // soundEnabled. voices is used further down only for the ear-training tools (hide-voice
   // checkboxes, volume mixer), which stay gated behind playbackEnabled - fetching it here
   // regardless just means it goes unused in that case, which is cheap (a client-side XML parse)
@@ -147,61 +149,61 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
     return () => abortController.abort();
   }, [soundEnabledValue, sourceUrl, clientConfig, httpClient, isMounted]);
 
-  const triggerContentChanged = newContentValues => {
+  const triggerContentChanged = (newContentValues: Partial<MeiStudioContent>) => {
     onContentChanged({ ...content, ...newContentValues });
   };
 
-  const handleSourceUrlChange = value => {
+  const handleSourceUrlChange = (value: string) => {
     triggerContentChanged({ sourceUrl: value });
   };
 
-  const handleZoomChange = newValue => {
+  const handleZoomChange = (newValue: number) => {
     triggerContentChanged({ zoom: newValue });
   };
 
-  const handleSpacingSystemChange = newValue => {
+  const handleSpacingSystemChange = (newValue: number) => {
     triggerContentChanged({ spacingSystem: newValue });
   };
 
-  const handleMeasuresPerLineChange = newValue => {
+  const handleMeasuresPerLineChange = (newValue: number) => {
     triggerContentChanged({ measuresPerLine: newValue });
   };
 
-  const formatMeasuresPerLine = value => (value === 0 ? t('automatic') : value.toString());
+  const formatMeasuresPerLine = (value: number) => (value === 0 ? t('automatic') : value.toString());
 
-  const handleWidthChange = newValue => {
+  const handleWidthChange = (newValue: number) => {
     triggerContentChanged({ width: newValue });
   };
 
-  const handleCopyrightNoticeChange = value => {
+  const handleCopyrightNoticeChange = (value: string) => {
     triggerContentChanged({ copyrightNotice: value });
   };
 
-  const handleSoundEnabledChange = newValue => {
+  const handleSoundEnabledChange = (newValue: boolean) => {
     triggerContentChanged({ soundEnabled: newValue });
   };
 
-  const handlePlaybackEnabledChange = newValue => {
+  const handlePlaybackEnabledChange = (newValue: boolean) => {
     triggerContentChanged({ playbackEnabled: newValue });
   };
 
-  const handleTempoChange = newValue => {
+  const handleTempoChange = (newValue: number) => {
     triggerContentChanged({ tempo: newValue });
   };
 
-  const handleRemoveSilenceChange = newValue => {
+  const handleRemoveSilenceChange = (newValue: boolean) => {
     triggerContentChanged({ removeSilence: newValue });
   };
 
-  const handleVoiceVolumesChange = newVoiceVolumes => {
+  const handleVoiceVolumesChange = (newVoiceVolumes: VoiceVolumes) => {
     triggerContentChanged({ voiceVolumes: newVoiceVolumes });
   };
 
-  const handleHighlightColorChange = hexColor => {
+  const handleHighlightColorChange = (hexColor: string) => {
     triggerContentChanged({ highlightColor: hexColor });
   };
 
-  const handleHiddenVoicesChange = newHiddenVoices => {
+  const handleHiddenVoicesChange = (newHiddenVoices: string[]) => {
     triggerContentChanged({ hiddenVoices: newHiddenVoices });
   };
 
@@ -211,7 +213,7 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
   ]);
 
   return (
-    <div className="EP_Musikisum_MeiStudio_Editor">
+    <div>
       <Form layout="horizontal" labelAlign="left">
         <FormItem columns="editor" label={t('common:url')}>
           <UrlInput value={sourceUrl} onChange={handleSourceUrlChange} allowedSourceTypes={allowedSourceTypes} />
@@ -226,6 +228,7 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
         </FormItem>
         <FormItem label={t('zoom')} columns="editor">
           <StepSlider
+            alignOuterLabels
             step={0.05}
             value={zoom}
             marksStep={0.05}
@@ -238,6 +241,7 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
         </FormItem>
         <FormItem label={t('spacingSystem')} columns="editor">
           <StepSlider
+            alignOuterLabels
             step={1}
             value={spacingSystem}
             marksStep={6}
@@ -249,6 +253,7 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
         </FormItem>
         <FormItem label={<Info tooltip={t('measuresPerLineInfo')}>{t('measuresPerLine')}</Info>} columns="editor">
           <StepSlider
+            alignOuterLabels
             step={1}
             value={measuresPerLine}
             marksStep={2}
@@ -260,7 +265,7 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
           />
         </FormItem>
         <FormItem label={<Info tooltip={t('common:widthInfo')}>{t('common:width')}</Info>} columns="editor">
-          <ObjectWidthSlider value={width} onChange={handleWidthChange} />
+          <ObjectWidthSlider value={width} onChange={handleWidthChange} alignOuterLabels />
         </FormItem>
         <FormItem label={<Info tooltip={t('soundEnabledInfo')}>{t('playbackSettings')}</Info>} columns="editor">
           <Switch checked={soundEnabledValue} onChange={handleSoundEnabledChange} />
@@ -269,6 +274,7 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
           <Fragment>
             <FormItem label={<Info tooltip={t('tempoInfo')}>{t('tempo')}</Info>} columns="editor">
               <StepSlider
+                alignOuterLabels
                 step={0.05}
                 value={tempoValue}
                 marksStep={0.25}
@@ -293,7 +299,7 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
             {!!playbackEnabled && !isLoadingVoices && !!voices.length && (
               <FormItem columns="editor" label=" " colon={false}>
                 <MeiStudioVoiceTools
-                  classNamePrefix="EP_Musikisum_MeiStudio_Editor"
+                  colorRowClassName="gap-2"
                   voices={voices}
                   hiddenVoices={hiddenVoicesValue}
                   voiceVolumes={voiceVolumesValue}
@@ -310,7 +316,3 @@ export default function MeiStudioEditor({ content, onContentChanged }) {
     </div>
   );
 }
-
-MeiStudioEditor.propTypes = {
-  ...sectionEditorProps
-};

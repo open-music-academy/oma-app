@@ -93,7 +93,7 @@ export function ModalBox({
           variant="ghost"
           size="icon-sm"
           aria-label="Close"
-          className="absolute top-4 right-4 text-black/45 hover:text-foreground"
+          className="absolute top-4 right-4 z-10 text-black/45 hover:text-foreground"
           onClick={onClose}
         >
           <IconX className="text-[22px]" />

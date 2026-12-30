@@ -103,14 +103,14 @@ const PLUGIN_CASES = {
   'combined-multitrack-media': { shows: 'E2E combined player note', element: 'video', edit: fillText('Hint') },
   'media-analysis': { shows: 'E2E Outro', edit: fillText('Copyright') },
   'benewagner/educandu-plugin-piano': {
-    element: '.Piano-abcDisplayContainer',
+    element: '[data-midi-value]',
     edit: fillText('Title', { visible: false })
   },
   'benewagner/educandu-plugin-music-mapping': {
     shows: 'E2E question for fast tempo',
     edit: custom(async (editor, marker) => {
       // The item panels only expand through their arrow, a button named after the panel's title.
-      await editor.locator('.ItemPanel').first().getByRole('button', { expanded: false }).first().click();
+      await editor.getByRole('button', { expanded: false }).first().click();
       await formItem(editor, exactLabel('Text')).first().getByRole('textbox').fill(marker);
     })
   },

@@ -29,7 +29,7 @@ function ModelDescription({
       items={[
         {
           key: 'panel',
-          label: <div className="ItemPanel-header">{t('showDescription')}</div>,
+          label: <div className="line-clamp-1">{t('showDescription')}</div>,
           children: (
             <MarkdownInput
               value={

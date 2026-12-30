@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
-import { applyMeasuresPerLine } from './mei-layout-utils.js';
+import { applyMeasuresPerLine } from './mei-layout-utils.ts';
 
 const MEI_NAMESPACE = 'http://www.music-encoding.org/ns/mei';
 

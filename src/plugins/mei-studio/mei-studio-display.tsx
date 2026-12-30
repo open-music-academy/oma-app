@@ -1,22 +1,24 @@
-import MeiDocument from './mei-document.jsx';
-import { extractVoices } from './mei-voice-utils.js';
+import MeiDocument from './mei-document.tsx';
+import { extractVoices } from './mei-voice-utils.ts';
+import type { MeiVoice, VoiceVolumes } from './mei-voice-utils.ts';
 import CopyrightNotice from '../../components/copyright-notice.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import HttpClient from '../../api-clients/http-client.ts';
 import { useDebouncedCallback, useIsMounted } from '../../ui/hooks.js';
 import React, { useEffect, useState } from 'react';
-import MeiStudioPracticeControls from './mei-studio-practice-controls.jsx';
+import MeiStudioPracticeControls from './mei-studio-practice-controls.tsx';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.ts';
 import { useService } from '../../components/container-context.js';
-import { sectionDisplayProps } from '../../ui/default-prop-types.js';
-import { DEFAULT_HIGHLIGHT_COLOR_VALUE, DEFAULT_REMOVE_SILENCE_VALUE, DEFAULT_TEMPO_VALUE } from './constants.js';
+import { DEFAULT_HIGHLIGHT_COLOR_VALUE, DEFAULT_REMOVE_SILENCE_VALUE, DEFAULT_TEMPO_VALUE } from './constants.ts';
 import { contentWidthClassName } from '../../components/utility-classes.ts';
+import type { SectionDisplayProps } from '../plugin-types.ts';
+import type { MeiStudioContent } from './mei-studio-info.tsx';
 
-export default function MeiStudioDisplay({ content }) {
+export default function MeiStudioDisplay({ content }: SectionDisplayProps<MeiStudioContent>) {
   const isMounted = useIsMounted();
-  const clientConfig = useService(ClientConfig);
+  const clientConfig = useService(ClientConfig) as { cdnRootUrl: string };
   const httpClient = useService(HttpClient);
-  const [voices, setVoices] = useState([]);
+  const [voices, setVoices] = useState<MeiVoice[]>([]);
 
   const {
     sourceUrl,
@@ -56,7 +58,7 @@ export default function MeiStudioDisplay({ content }) {
   const [documentVoiceVolumes, setDocumentVoiceVolumes] = useState(practiceVoiceVolumes);
   const setDocumentVoiceVolumesDebounced = useDebouncedCallback(setDocumentVoiceVolumes, 250);
 
-  const handlePracticeVoiceVolumesChange = newVoiceVolumes => {
+  const handlePracticeVoiceVolumesChange = (newVoiceVolumes: VoiceVolumes) => {
     setPracticeVoiceVolumes(newVoiceVolumes);
     setDocumentVoiceVolumesDebounced(newVoiceVolumes);
   };
@@ -101,8 +103,8 @@ export default function MeiStudioDisplay({ content }) {
   }, [soundEnabledValue, playbackEnabled, sourceUrl, actualUrl, withCredentials, httpClient, isMounted]);
 
   return (
-    <div className="EP_Musikisum_MeiStudio_Display">
-      <div className={`EP_Musikisum_MeiStudio_Display-viewer mx-auto my-0 ${contentWidthClassName(width || 100)}`}>
+    <div>
+      <div className={`mx-auto my-0 ${contentWidthClassName(width || 100)}`}>
         <MeiDocument
           url={actualUrl}
           withCredentials={withCredentials}
@@ -137,16 +139,10 @@ export default function MeiStudioDisplay({ content }) {
         />
       )}
       {!!copyrightNotice && (
-        <div
-          className={`EP_Musikisum_MeiStudio_Display-copyrightNotice mx-auto mb-0 ${contentWidthClassName(width || 100)}`}
-        >
+        <div className={`mx-auto mt-(--oma-page-padding) mb-0 ${contentWidthClassName(width || 100)}`}>
           <CopyrightNotice value={copyrightNotice} />
         </div>
       )}
     </div>
   );
 }
-
-MeiStudioDisplay.propTypes = {
-  ...sectionDisplayProps
-};

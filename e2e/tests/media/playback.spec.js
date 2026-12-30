@@ -457,12 +457,11 @@ test.describe('Players for notes', () => {
     await key(60).click({ delay: 100 });
     await expect.poll(async () => (await getStarts()).length).toBe(1);
 
-    const [play, , stop] = await section.locator('.Piano-midiPlayerControls button').all();
-    await play.click();
+    await section.getByRole('button', { name: 'Play MIDI' }).click();
     // Key 64 is lit for only 500 ms; the default back-off of expect.poll can miss it
     await expect.poll(() => colorOf(64), { intervals: [50] }).toBe('rgb(130, 226, 255)');
     await expect.poll(async () => (await getStarts()).length).toBe(4);
-    await stop.click();
+    await section.getByRole('button', { name: 'Stop MIDI' }).click();
     const [, first, second, third] = await getStarts();
     for (const interval of [second.when - first.when, third.when - second.when]) {
       expect(Math.abs(interval - 0.5)).toBeLessThan(0.2);

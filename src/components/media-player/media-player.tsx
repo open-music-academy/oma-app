@@ -25,8 +25,7 @@ import { contentWidthClassName } from '../utility-classes.ts';
 import type { MediaPlayerApi, MediaPlayerApiRef } from './media-player-types.ts';
 
 // Plays audio and video files and YouTube videos: the screen (or none), a progress bar and the controls, which the caller
-// can replace, with room for custom content. The class names MediaPlayer and MediaPlayer-underPlayerContent stay until
-// the music-mapping plugin, which styles them from outside, is converted (Phase 5c, batch 5).
+// can replace, with room for custom content.
 
 type MediaPart = { startPosition: number; text?: string };
 
@@ -68,6 +67,7 @@ export type MediaPlayerProps = {
   aspectRatio?: string;
   // Draws the content under the screen as a box that is attached to the screen, for custom content that needs one
   boxedUnderPlayerContent?: boolean;
+  className?: string;
   clickToPlay?: boolean;
   customScreenOverlay?: ReactNode;
   customUnderControlsContent?: ReactNode;
@@ -90,6 +90,8 @@ export type MediaPlayerProps = {
   // In percent
   screenWidth?: number;
   sourceUrl: string;
+  // Classes for the progress bar and the controls (except in fullscreen)
+  underPlayerContentClassName?: string;
   // Controls the volume from outside; `initialVolume` leaves it to the player
   volume?: number | null;
   onDuration?: (milliseconds: number) => void;
@@ -150,6 +152,7 @@ function MediaPlayer({
   allowPlaybackRate = false,
   aspectRatio = MEDIA_ASPECT_RATIO.sixteenToNine,
   boxedUnderPlayerContent = false,
+  className,
   clickToPlay = true,
   customScreenOverlay = null,
   customUnderControlsContent = null,
@@ -169,6 +172,7 @@ function MediaPlayer({
   screenMode = MEDIA_SCREEN_MODE.video,
   screenWidth = 100,
   sourceUrl,
+  underPlayerContentClassName,
   volume = null,
   onDuration = noop,
   onEnded = noop,
@@ -370,11 +374,12 @@ function MediaPlayer({
   const isHidden = noScreen && !!renderControls && !!renderProgressBar;
 
   const mainClasses = cn(
-    'MediaPlayer relative',
+    'relative',
     noScreen && 'bg-background-light',
     noScreen && (embedded ? 'rounded-b-md' : 'rounded-md'),
     noScreen && !embedded && !isHidden && 'p-[15px]',
     isHidden && 'h-0',
+    className,
     isFullscreen && 'grid grid-flow-row items-center bg-black'
   );
 
@@ -387,12 +392,12 @@ function MediaPlayer({
   );
 
   const underPlayerContentClasses = cn(
-    'MediaPlayer-underPlayerContent',
     // In fullscreen it covers the bottom of the screen and appears while the mouse is over it
     isFullscreen
       && 'absolute bottom-0 h-5 w-full bg-white px-[15px] py-[5px] opacity-0 hovered:h-auto hovered:opacity-100 hovered:[transition:all_300ms_ease]',
     boxedUnderPlayerContent && 'bg-background-light p-[15px]',
-    boxedUnderPlayerContent && !isFullscreen && 'rounded-b-md'
+    boxedUnderPlayerContent && !isFullscreen && 'rounded-b-md',
+    !isFullscreen && underPlayerContentClassName
   );
 
   return (

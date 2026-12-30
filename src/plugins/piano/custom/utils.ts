@@ -5,43 +5,57 @@ import {
   MIDI_NOTE_NAMES,
   INVERSIONS,
   TRIADS
-} from './constants.js';
+} from './constants.ts';
+import type {
+  InversionName,
+  KeyRange,
+  PianoSampler,
+  PianoTest,
+  SeventhChordName,
+  TriadName,
+  ValueRef
+} from '../piano-types.ts';
 
-export const hallo = 'Hallo';
-
-export const randomIntBetween = (min, max) => {
+export const randomIntBetween = (min: number, max: number) => {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 };
 
-export const sortLowToHigh = array => {
+export const sortLowToHigh = (array: number[]) => {
   return array.sort((a, b) => a - b);
 };
 
-export const randomArrayElem = array => {
+export const randomArrayElem = <T>(array: readonly T[]): T => {
   return array[randomIntBetween(0, array.length - 1)];
 };
 
-export const getMidiValueFromWhiteKeyIndex = index => WHITE_KEYS_MIDI_VALUES[index];
-export const getMidiValueFromNoteName = noteName => MIDI_NOTE_NAMES.indexOf(noteName);
-export const getMidiValueFromMidiNoteName = midiNoteName => MIDI_NOTE_NAMES.indexOf(midiNoteName);
-export const getNoteNameFromMidiValue = midiValue => MIDI_NOTE_NAMES[midiValue];
+export const getMidiValueFromWhiteKeyIndex = (index: number) => WHITE_KEYS_MIDI_VALUES[index];
+export const getMidiValueFromNoteName = (noteName: string) => MIDI_NOTE_NAMES.indexOf(noteName);
+export const getMidiValueFromMidiNoteName = (midiNoteName: string) => MIDI_NOTE_NAMES.indexOf(midiNoteName);
+export const getNoteNameFromMidiValue = (midiValue: number) => MIDI_NOTE_NAMES[midiValue];
 
-export const isIntervalExercise = test => test.exerciseType === EXERCISE_TYPES.interval;
-export const isChordExercise = test => test.exerciseType === EXERCISE_TYPES.chord;
-export const isNoteSequenceExercise = test => test.exerciseType === EXERCISE_TYPES.noteSequence;
-export const isRandomNoteSequenceExercise = test =>
+export const isIntervalExercise = (test: PianoTest) => test.exerciseType === EXERCISE_TYPES.interval;
+export const isChordExercise = (test: PianoTest) => test.exerciseType === EXERCISE_TYPES.chord;
+export const isNoteSequenceExercise = (test: PianoTest) => test.exerciseType === EXERCISE_TYPES.noteSequence;
+export const isRandomNoteSequenceExercise = (test: PianoTest) =>
   test.exerciseType === EXERCISE_TYPES.noteSequence && !test.isCustomNoteSequence;
-export const isCustomNoteSequenceExercise = test =>
+export const isCustomNoteSequenceExercise = (test: PianoTest) =>
   test.exerciseType === EXERCISE_TYPES.noteSequence && test.isCustomNoteSequence;
-export const isIntervalOrChordExercise = test => isIntervalExercise(test) || isChordExercise(test);
-export const allowsLargeIntervals = test => test[`${test.exerciseType}AllowsLargeIntervals`];
+export const isIntervalOrChordExercise = (test: PianoTest) => isIntervalExercise(test) || isChordExercise(test);
+export const allowsLargeIntervals = (test: PianoTest) =>
+  !!test.exerciseType && test[`${test.exerciseType}AllowsLargeIntervals`];
 
-export const getBorderKeyRangeMidiValues = noteRange => [
+export const getBorderKeyRangeMidiValues = (noteRange: KeyRange): [number, number] => [
   getMidiValueFromWhiteKeyIndex(noteRange.first),
   getMidiValueFromWhiteKeyIndex(noteRange.last)
 ];
 
-export const isAnswerComplete = params => {
+export const isAnswerComplete = (params: {
+  test: PianoTest;
+  answerMidiValueSequence: number[];
+  midiValueSequence: number[];
+  answerAbcNoteNameSequenceRef: ValueRef<string[]>;
+  abcNoteNameSequence: string[];
+}) => {
   const { test, answerMidiValueSequence, midiValueSequence, answerAbcNoteNameSequenceRef, abcNoteNameSequence } =
     params;
   if (isNoteSequenceExercise(test)) {
@@ -50,11 +64,11 @@ export const isAnswerComplete = params => {
   return answerMidiValueSequence.length >= midiValueSequence.length - 1;
 };
 
-export function filterAbcString(string) {
+export function filterAbcString(string: string) {
   let newString = string;
   const validChars = ['^', '_', 'c', 'd', 'e', 'f', 'g', 'a', 'b', 'C', 'D', 'E', 'F', 'G', 'A', 'B', "'", ','];
 
-  const charsToDelete = [];
+  const charsToDelete: string[] = [];
   for (let i = 0; i < newString.length; i += 1) {
     if (!validChars.includes(newString[i])) {
       !charsToDelete.includes(newString[i]) && charsToDelete.push(newString[i]);
@@ -67,22 +81,19 @@ export function filterAbcString(string) {
   return newString;
 }
 
-export function analyseABC(string) {
-  if (string.length === 0) {
-    return { abcNoteNameSequence: null, midiNoteNameSequence: null, midiValueSequence: null, filteredAbc: null };
-  }
-
+// `string` has at least one note
+export function analyseABC(string: string) {
   const noteNameLetters = ['c', 'd', 'e', 'f', 'g', 'a', 'b', 'z', 'x', 'C', 'D', 'E', 'F', 'G', 'A', 'B'];
   const noteStartChars = ['^', '_', 'c', 'd', 'e', 'f', 'g', 'a', 'b', 'z', 'x', 'C', 'D', 'E', 'F', 'G', 'A', 'B'];
-  const abcNoteNameSequence = [];
-  const midiNoteNameSequence = [];
-  const midiValueSequence = [];
+  const abcNoteNameSequence: string[] = [];
+  const midiNoteNameSequence: string[] = [];
+  const midiValueSequence: number[] = [];
   let newString = filterAbcString(string);
   const filteredAbc = newString;
 
   while (newString.length > 0 || typeof newString !== 'undefined') {
     let index = 0;
-    let noteNameLetterIndex;
+    let noteNameLetterIndex: number | undefined;
     let isNoteNameLetterFound = false;
 
     while (!noteStartChars.includes(newString[index])) {
@@ -95,7 +106,7 @@ export function analyseABC(string) {
     }
 
     const noteStartIndex = index;
-    let nextNoteStartIndex;
+    let nextNoteStartIndex: number | undefined;
     index += 1;
 
     while (!isNoteNameLetterFound || typeof nextNoteStartIndex === 'undefined') {
@@ -122,7 +133,7 @@ export function analyseABC(string) {
       }
       if (lastNote) {
         const abcNoteName = newString.substring(0);
-        const midiNoteName = NOTE_CONVERSION_MAP.get(abcNoteName);
+        const midiNoteName = NOTE_CONVERSION_MAP.get(abcNoteName) as string;
         const midiValue = getMidiValueFromMidiNoteName(midiNoteName);
         abcNoteNameSequence.push(abcNoteName);
         midiNoteNameSequence.push(midiNoteName);
@@ -132,13 +143,13 @@ export function analyseABC(string) {
     }
 
     const abcNoteName = newString.substring(noteStartIndex, nextNoteStartIndex);
-    const midiNoteName = NOTE_CONVERSION_MAP.get(abcNoteName);
+    const midiNoteName = NOTE_CONVERSION_MAP.get(abcNoteName) as string;
     const midiValue = getMidiValueFromMidiNoteName(midiNoteName);
     abcNoteNameSequence.push(abcNoteName);
     midiNoteNameSequence.push(midiNoteName);
     midiValueSequence.push(midiValue);
 
-    newString = newString.substring(nextNoteStartIndex);
+    newString = newString.substring(nextNoteStartIndex ?? 0);
 
     if (typeof newString[0] === 'undefined') {
       return { abcNoteNameSequence, midiNoteNameSequence, midiValueSequence, filteredAbc };
@@ -147,9 +158,14 @@ export function analyseABC(string) {
   return { abcNoteNameSequence, midiNoteNameSequence, midiValueSequence, filteredAbc };
 }
 
-export const playNotesSimultaneously = async (sampler, midiNoteNameSequence, noteDurationRef, isExercisePlayingRef) => {
+export const playNotesSimultaneously = async (
+  sampler: PianoSampler,
+  midiNoteNameSequence: string[],
+  noteDurationRef: ValueRef<number>,
+  isExercisePlayingRef: ValueRef<boolean>
+) => {
   sampler.triggerAttackRelease(midiNoteNameSequence, noteDurationRef.current / 1000);
-  await new Promise(res => {
+  await new Promise<void>(res => {
     setTimeout(() => {
       res();
       isExercisePlayingRef.current = false;
@@ -158,11 +174,11 @@ export const playNotesSimultaneously = async (sampler, midiNoteNameSequence, not
 };
 
 export const playNotesSuccessively = async (
-  sampler,
-  midiNoteNameSequence,
-  noteDurationRef,
-  isExercisePlayingRef,
-  playExerciseStartIndex
+  sampler: PianoSampler,
+  midiNoteNameSequence: string[],
+  noteDurationRef: ValueRef<number>,
+  isExercisePlayingRef: ValueRef<boolean>,
+  playExerciseStartIndex: number
 ) => {
   for (let i = playExerciseStartIndex; i < midiNoteNameSequence.length; i += 1) {
     // Check if stop button has been clicked
@@ -170,7 +186,7 @@ export const playNotesSuccessively = async (
       return;
     }
     sampler.triggerAttackRelease(midiNoteNameSequence[i], noteDurationRef.current / 1000);
-    await new Promise(res => {
+    await new Promise<void>(res => {
       setTimeout(() => {
         res();
       }, noteDurationRef.current);
@@ -179,25 +195,29 @@ export const playNotesSuccessively = async (
   isExercisePlayingRef.current = false;
 };
 
-export const isKeyOutOfRange = (keyRange, midiValue) => {
+export const isKeyOutOfRange = (keyRange: KeyRange, midiValue: number) => {
   if (midiValue < WHITE_KEYS_MIDI_VALUES[keyRange.first] || midiValue > WHITE_KEYS_MIDI_VALUES[keyRange.last]) {
     return true;
   }
   return false;
 };
 
-export const usesWhiteKeysOnly = test => {
+export const usesWhiteKeysOnly = (test: PianoTest) => {
   return test.exerciseType === EXERCISE_TYPES.noteSequence && !test.isCustomNoteSequence && test.whiteKeysOnly;
 };
 
-export const isInRange = (keyRange, midiValue) => {
+export const isInRange = (keyRange: KeyRange, midiValue: number) => {
   const [firstKeyRangeMidiValue, lastKeyRangeMidiValue] = getBorderKeyRangeMidiValues(keyRange);
   return midiValue >= firstKeyRangeMidiValue && midiValue <= lastKeyRangeMidiValue;
 };
 
-export const isWhiteKey = midiValue => WHITE_KEYS_MIDI_VALUES.indexOf(midiValue) !== -1;
+export const isWhiteKey = (midiValue: number) => WHITE_KEYS_MIDI_VALUES.indexOf(midiValue) !== -1;
 
-export const getIndicationMidiValueAndFirstVector = (test, keyRange, intervalVectors) => {
+export const getIndicationMidiValueAndFirstVector = (
+  test: PianoTest,
+  keyRange: KeyRange,
+  intervalVectors: number[]
+) => {
   const [firstKeyRangeMidiValue, lastKeyRangeMidiValue] = getBorderKeyRangeMidiValues(keyRange);
   let indicationMidiValue = randomIntBetween(firstKeyRangeMidiValue, lastKeyRangeMidiValue);
   const firstVector = randomArrayElem(intervalVectors);
@@ -223,23 +243,23 @@ export const getIndicationMidiValueAndFirstVector = (test, keyRange, intervalVec
   return [indicationMidiValue, firstVector];
 };
 
-export const getIndicationMidiValue = keyRange => {
+export const getIndicationMidiValue = (keyRange: KeyRange) => {
   const [firstKeyRangeMidiValue, lastKeyRangeMidiValue] = getBorderKeyRangeMidiValues(keyRange);
   const indicationMidiValue = randomIntBetween(firstKeyRangeMidiValue, lastKeyRangeMidiValue);
   return indicationMidiValue;
 };
 
-export const getWhiteKey = (midiValue, vector) => {
+export const getWhiteKey = (midiValue: number, vector: number) => {
   return vector < 0 ? midiValue + vector - 1 : midiValue + vector + 1;
 };
 
 export const getNextNoteSequenceVectorAndMidiValue = (
-  test,
-  currentMidiValue,
-  keyRange,
-  intervalVectors,
-  firstVector,
-  i
+  test: PianoTest,
+  currentMidiValue: number,
+  keyRange: KeyRange,
+  intervalVectors: number[],
+  firstVector: number,
+  i: number
 ) => {
   const [firstKeyRangeMidiValue, lastKeyRangeMidiValue] = getBorderKeyRangeMidiValues(keyRange);
   let newVector = i === 0 ? firstVector : randomArrayElem(intervalVectors) * randomArrayElem([-1, 1]);
@@ -251,7 +271,7 @@ export const getNextNoteSequenceVectorAndMidiValue = (
   }
 
   if (allowsLargeIntervals(test)) {
-    const possibleNextMidiValues = [];
+    const possibleNextMidiValues: number[] = [];
     if (newVector < 0) {
       while (currentMidiValue + newVector > firstKeyRangeMidiValue) {
         possibleNextMidiValues.push(currentMidiValue + newVector);
@@ -271,13 +291,18 @@ export const getNextNoteSequenceVectorAndMidiValue = (
   return nextMidiValue;
 };
 
-export const getNextChordMidiValue = (test, bassNoteMidiValue, vector, keyRange) => {
+export const getNextChordMidiValue = (
+  test: PianoTest,
+  bassNoteMidiValue: number,
+  vector: number,
+  keyRange: KeyRange
+) => {
   const lastKeyRangeMidiValue = WHITE_KEYS_MIDI_VALUES[keyRange.last];
   let currentMidiValue = bassNoteMidiValue;
   let nextMidiValue = bassNoteMidiValue + vector;
 
   if (allowsLargeIntervals(test)) {
-    const possibleMidiValues = [];
+    const possibleMidiValues: number[] = [];
 
     while (currentMidiValue + vector < lastKeyRangeMidiValue) {
       possibleMidiValues.push(currentMidiValue + vector);
@@ -289,7 +314,7 @@ export const getNextChordMidiValue = (test, bassNoteMidiValue, vector, keyRange)
   return nextMidiValue;
 };
 
-export const getVectorDirections = test => {
+export const getVectorDirections = (test: PianoTest) => {
   const directionCheckboxStates = test.directionCheckboxStates;
   if (directionCheckboxStates.up && !directionCheckboxStates.down) {
     return [true, false];
@@ -300,9 +325,9 @@ export const getVectorDirections = test => {
   return [false, false];
 };
 
-export const getVector = intervalVectors => randomArrayElem(intervalVectors);
+export const getVector = (intervalVectors: number[]) => randomArrayElem(intervalVectors);
 
-export const getVectorWithDirection = (vector, useVectorUpOnly, useVectorDownOnly) => {
+export const getVectorWithDirection = (vector: number, useVectorUpOnly: boolean, useVectorDownOnly: boolean) => {
   let vectorWithDirection = vector;
   if (useVectorDownOnly) {
     vectorWithDirection *= -1;
@@ -313,7 +338,7 @@ export const getVectorWithDirection = (vector, useVectorUpOnly, useVectorDownOnl
   return vectorWithDirection;
 };
 
-export const adjustIndicationMidiValue = (keyRange, vectorWithDirection) => {
+export const adjustIndicationMidiValue = (keyRange: KeyRange, vectorWithDirection: number) => {
   const [firstKeyRangeMidiValue, lastKeyRangeMidiValue] = getBorderKeyRangeMidiValues(keyRange);
   let indicationMidiValue = Math.floor((firstKeyRangeMidiValue + lastKeyRangeMidiValue) / 2);
   let nextMidiValue = indicationMidiValue + vectorWithDirection;
@@ -338,9 +363,13 @@ export const adjustIndicationMidiValue = (keyRange, vectorWithDirection) => {
   return indicationMidiValue;
 };
 
-export const getPossibleNextMidiValues = (indicationMidiValue, vectorWithDirection, keyRange) => {
+export const getPossibleNextMidiValues = (
+  indicationMidiValue: number,
+  vectorWithDirection: number,
+  keyRange: KeyRange
+) => {
   const [firstKeyRangeMidiValue, lastKeyRangeMidiValue] = getBorderKeyRangeMidiValues(keyRange);
-  const arr = [];
+  const arr: number[] = [];
   let modifiedVector = vectorWithDirection;
   if (modifiedVector < 0) {
     while (indicationMidiValue + modifiedVector > firstKeyRangeMidiValue) {
@@ -357,8 +386,14 @@ export const getPossibleNextMidiValues = (indicationMidiValue, vectorWithDirecti
   return arr;
 };
 
-export const widenKeyRangeIfNeeded = params => {
-  const { noteRange, midiNoteNameSequence, test, intervalVectors, chordVector } = params;
+export const widenKeyRangeIfNeeded = (params: {
+  test: PianoTest;
+  noteRange: KeyRange;
+  midiNoteNameSequence?: string[];
+  intervalVectors?: number[];
+  chordVector?: number[];
+}): [number, number] => {
+  const { noteRange, midiNoteNameSequence = [], test, intervalVectors = [], chordVector = [] } = params;
   let firstKeyRangeMidiValue = getMidiValueFromWhiteKeyIndex(noteRange.first);
   let lastKeyRangeMidiValue = getMidiValueFromWhiteKeyIndex(noteRange.last);
   const vectors = isChordExercise(test) ? chordVector : intervalVectors;
@@ -386,7 +421,7 @@ export const widenKeyRangeIfNeeded = params => {
   return [firstKeyRangeMidiValue, lastKeyRangeMidiValue];
 };
 
-export const shiftKeyRangeIfNeeded = (firstMidiVal, lastMidiVal) => {
+export const shiftKeyRangeIfNeeded = (firstMidiVal: number, lastMidiVal: number) => {
   let firstKeyRangeMidiValue = firstMidiVal;
   let lastKeyRangeMidiValue = lastMidiVal;
   const width = lastKeyRangeMidiValue - firstKeyRangeMidiValue;
@@ -399,10 +434,10 @@ export const shiftKeyRangeIfNeeded = (firstMidiVal, lastMidiVal) => {
   return [firstKeyRangeMidiValue, lastKeyRangeMidiValue];
 };
 
-export const ensureOneInversionIsChecked = (index, newTests) => {
+export const ensureOneInversionIsChecked = (index: number, newTests: PianoTest[]) => {
   let areAllInversionsUnchecked = true;
   for (const key of Object.keys(newTests[index].inversionCheckboxStates)) {
-    if (newTests[index].inversionCheckboxStates[key]) {
+    if (newTests[index].inversionCheckboxStates[key as InversionName]) {
       areAllInversionsUnchecked = false;
     }
   }
@@ -411,15 +446,15 @@ export const ensureOneInversionIsChecked = (index, newTests) => {
   }
 };
 
-export const ensureOneChordIsChecked = (index, newTests) => {
+export const ensureOneChordIsChecked = (index: number, newTests: PianoTest[]) => {
   let areAllChordsUnchecked = true;
   for (const key of Object.keys(newTests[index].triadCheckboxStates)) {
-    if (newTests[index].triadCheckboxStates[key]) {
+    if (newTests[index].triadCheckboxStates[key as TriadName]) {
       areAllChordsUnchecked = false;
     }
   }
   for (const key of Object.keys(newTests[index].seventhChordCheckboxStates)) {
-    if (newTests[index].seventhChordCheckboxStates[key]) {
+    if (newTests[index].seventhChordCheckboxStates[key as SeventhChordName]) {
       areAllChordsUnchecked = false;
     }
   }
@@ -428,30 +463,21 @@ export const ensureOneChordIsChecked = (index, newTests) => {
   }
 };
 
-export const ensureOneIntervalIsChecked = (index, newTests, exerciseType) => {
-  let areAllIntervalsUnchecked = true;
-  for (const key of Object.keys(newTests[index][`${exerciseType}CheckboxStates`])) {
-    if (typeof newTests[index][`${exerciseType}CheckboxStates`][key].minor === 'undefined') {
-      if (newTests[index][`${exerciseType}CheckboxStates`][key]) {
-        areAllIntervalsUnchecked = false;
-      }
-    } else if (typeof newTests[index][`${exerciseType}CheckboxStates`][key].minor !== 'undefined') {
-      if (
-        newTests[index][`${exerciseType}CheckboxStates`][key].minor
-        || newTests[index][`${exerciseType}CheckboxStates`][key].major
-      ) {
-        areAllIntervalsUnchecked = false;
-      }
-    }
-  }
-
-  if (areAllIntervalsUnchecked) {
-    newTests[index][`${exerciseType}CheckboxStates`].second.minor = true;
-    newTests[index][`${exerciseType}CheckboxStates`].second.major = true;
+export const ensureOneIntervalIsChecked = (
+  index: number,
+  newTests: PianoTest[],
+  exerciseType: 'interval' | 'noteSequence'
+) => {
+  const checkboxStates = newTests[index][`${exerciseType}CheckboxStates`];
+  const isOneChecked = Object.values(checkboxStates).some(state =>
+    typeof state === 'boolean' ? state : state.minor || state.major
+  );
+  if (!isOneChecked) {
+    checkboxStates.second = { minor: true, major: true };
   }
 };
 
-export const getNumberOfAbcNotes = string => {
+export const getNumberOfAbcNotes = (string: string) => {
   let numberOfAbcNotes = 0;
   const validNoteNameChars = ['c', 'd', 'e', 'f', 'g', 'a', 'b', 'C', 'D', 'E', 'F', 'G', 'A', 'B'];
   for (let i = 0; i < string.length; i += 1) {
