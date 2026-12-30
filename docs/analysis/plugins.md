@@ -11,7 +11,7 @@ Commit: HEAD
 
 ## Contract (Plugin-Info-Klasse)
 
-Pro Plugin existiert eine `*-info.jsx`. Referenz: [src/plugins/image/image-info.jsx](../../src/plugins/image/image-info.jsx).
+Pro Plugin existiert eine `*-info.tsx`. Referenz: [src/plugins/image/image-info.tsx](../../src/plugins/image/image-info.tsx); die Typen stehen in [src/plugins/plugin-types.ts](../../src/plugins/plugin-types.ts).
 
 **Statisch:**
 
@@ -37,11 +37,11 @@ Pro Plugin existiert eine `*-info.jsx`. Referenz: [src/plugins/image/image-info.
 
 Im Plugin-Ordner (`src/plugins/<name>/`):
 
-- `<name>-info.js` – Contract (s. o.).
-- `<name>-display.js` – Display-Komponente.
-- `<name>-editor.js` – Editor-Komponente.
-- `<name>-icon.js` – Icon.
-- `<name>.css` – Styles als reines CSS, optional; muss in `src/tailwind.css` importiert werden (`@import`), ebenso brauchen Dateien mit Tailwind-Klassen dort eine `@source`-Zeile.
+- `<name>-info.tsx` – Contract (s. o.).
+- `<name>-display.tsx` – Display-Komponente.
+- `<name>-editor.tsx` – Editor-Komponente.
+- `<name>-icon.tsx` – Icon.
+- `<name>.css` – reines CSS, optional, nur für gerendertes Markdown und das Markup fremder Bibliotheken (alles andere sind Tailwind-Klassen im JSX); muss in `src/tailwind.css` importiert werden (`@import`), ebenso brauchen Dateien mit Tailwind-Klassen dort eine `@source`-Zeile.
 - `<name>.yml` – Übersetzungen, optional, wird in `dist/resources.json` gemerged.
 
 ## Caching / Preload

@@ -10,10 +10,9 @@ A list with collapsible items, created from a CSV file.
 
 ## Names
 
-Documents store the type name: never change it. The translation namespace is the type name. The CSS classes are internal (no content uses them: Markdown is rendered without HTML, embedded HTML runs in its own frame) and are being replaced by Tailwind classes (D-078).
+Documents store the type name: never change it. The translation namespace is the type name. The styles are Tailwind classes in the components.
 
 - Type name and translation namespace: `benewagner/educandu-plugin-list`
-- CSS classes: `List-*`
 - Translations: `list.yml`
 
 ## Origin

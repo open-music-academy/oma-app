@@ -93,4 +93,4 @@ The unit tests (`src/test-helper.js`) start the container with their own values 
 
 ## Styles
 
-`src/tailwind.css` is the only style entry: Tailwind CSS and shadcn/ui (Phase 5), and the plain CSS files next to the components and plugins, which it imports (Phase 5b). OMA's design values (colors, font, radius, control heights) are defined once, as `--oma-*` custom properties in `src/styles/theme.css`.
+`src/tailwind.css` is the only style entry: Tailwind CSS and shadcn/ui (Phase 5), and the few plain CSS files, which it imports (theme, font, element rules, rendered Markdown, other libraries' markup). OMA's design values (colors, font, radius, control heights) are defined once, as `--oma-*` custom properties in `src/styles/theme.css`.

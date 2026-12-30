@@ -6,10 +6,9 @@ Developer notes (German, partly out of date): [CLAUDE.md](CLAUDE.md).
 
 ## Names
 
-Documents store the type name: never change it. The translation namespace is the type name. The CSS classes are internal (no content uses them: Markdown is rendered without HTML, embedded HTML runs in its own frame) and are being replaced by Tailwind classes (D-078).
+Documents store the type name: never change it. The translation namespace is the type name. The styles are Tailwind classes in the components.
 
 - Type name and translation namespace: `musikisum/educandu-plugin-gap-genius`
-- CSS classes: `EP_Educandu_Gap_Genius_*`
 - Translations: `gap-genius.yml`
 
 ## Origin
