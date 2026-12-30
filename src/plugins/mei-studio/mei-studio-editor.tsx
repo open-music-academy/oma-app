@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import Info from '../../components/info.tsx';
 import UrlInput from '../../components/url-input.tsx';
 import StepSlider from '../../components/step-slider.tsx';
-import { useIsMounted } from '../../ui/hooks.js';
+import { useIsMounted } from '../../ui/hooks.ts';
 import React, { Fragment, useEffect, useState } from 'react';
 import HttpClient from '../../api-clients/http-client.ts';
 import MeiStudioVoiceTools from './mei-studio-voice-tools.tsx';

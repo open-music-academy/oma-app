@@ -8,7 +8,7 @@ import { LocaleProvider } from './locale-context.jsx';
 import { RequestProvider } from './request-context.js';
 import { SettingsProvider } from './settings-context.js';
 import { PageNameProvider } from './page-name-context.js';
-import { useReloadPersistedWindow } from '../ui/hooks.js';
+import { useReloadPersistedWindow } from '../ui/hooks.ts';
 import { ContainerProvider } from './container-context.js';
 import { NotificationProvider } from './notification-context.jsx';
 import { userProps, requestProps, settingsProps, pageNameProps } from '../ui/default-prop-types.js';

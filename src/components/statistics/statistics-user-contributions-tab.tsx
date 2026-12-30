@@ -6,7 +6,7 @@ import FilterInput from '../filter-input.tsx';
 import type { DataTableColumn } from '../data-table.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconTableDown } from '../icons/icons.tsx';
-import { usePaging } from '../../ui/paging-hooks.js';
+import { usePaging } from '../../ui/paging-hooks.ts';
 import { useService } from '../container-context.js';
 import SortingSelector from '../sorting-selector.jsx';
 import { objectsToCsv } from '../../utils/csv-utils.ts';
@@ -17,18 +17,18 @@ import { DataTable } from '../data-table.tsx';
 import { Spin } from '../spin.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
-import { useSessionAwareApiClient } from '../../ui/api-helper.js';
+import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
 import { useNumberFormat } from '../locale-context.jsx';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import StatisticsApiClient from '../../api-clients/statistics-api-client.ts';
-import { useDebouncedFetchingState, useInitialQuery } from '../../ui/hooks.js';
-import { createSorter, useSorting, useSortingConfiguration } from '../../ui/sorting-hooks.js';
+import { useDebouncedFetchingState, useInitialQuery } from '../../ui/hooks.ts';
+import { createSorter, useSorting, useSortingConfiguration } from '../../ui/sorting-hooks.ts';
 import {
   createDateFilter,
   createTextFilter as jsCreateTextFilter,
   useFiltering,
   useFilteringConfiguration
-} from '../../ui/filtering-hooks.js';
+} from '../../ui/filtering-hooks.ts';
 import { tableWithPaginationClassName } from '../utility-classes.ts';
 
 // JavaScript modules whose inferred types are too narrow (their optional arguments)

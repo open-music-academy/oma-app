@@ -1,6 +1,6 @@
 import { Spin } from '../spin.tsx';
 import MediaPlayer from './media-player.tsx';
-import { useIsIOS } from '../../ui/hooks.js';
+import { useIsIOS } from '../../ui/hooks.ts';
 import { useTranslation } from 'react-i18next';
 import cloneDeep from '../../utils/clone-deep.ts';
 import TrackMixerDisplay from './track-mixer-display.tsx';

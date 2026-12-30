@@ -6,7 +6,7 @@ import ServerConfig from './bootstrap/server-config.ts';
 import EducanduServer from './server/educandu-server.ts';
 import JobScheduler from './services/scheduling/job-scheduler.ts';
 import MaintenanceService from './services/maintenance-service.ts';
-import { createContainer, disposeContainer } from './bootstrap/server-bootstrapper.js';
+import { createContainer, disposeContainer } from './bootstrap/server-bootstrapper.ts';
 import { getEnvironmentConfig } from './bootstrap/environment-config.ts';
 
 const logger = new Logger(import.meta.url);

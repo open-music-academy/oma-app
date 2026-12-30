@@ -29,14 +29,14 @@ import DuplicateIcon from '../icons/general/duplicate-icon.jsx';
 import DocumentCommentsPanel from '../document-comments-panel.jsx';
 import { ensureDragAndDropIsLoaded } from '../lazy-drag-and-drop-container.tsx';
 import DocumentMetadataModal from '../lazy-document-metadata-modal.tsx';
-import { useSessionAwareApiClient } from '../../ui/api-helper.js';
+import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
 import DocumentVersionHistory from '../document-version-history.tsx';
 import { RoomMediaContextProvider as JsRoomMediaContextProvider } from '../room-media-context.jsx';
 import NeverScrollingTextArea from '../never-scrolling-text-area.tsx';
 import DocumentCategoryDisplay from '../document-category-display.jsx';
-import { handleApiError, handleError } from '../../ui/error-helper.js';
+import { handleApiError, handleError } from '../../ui/error-helper.ts';
 import DocumentApiClient from '../../api-clients/document-api-client.ts';
-import { useDebouncedFetchingState, useIsMounted } from '../../ui/hooks.js';
+import { useDebouncedFetchingState, useIsMounted } from '../../ui/hooks.ts';
 import permissions, { hasUserPermission } from '../../domain/permissions.ts';
 import { isRoomOwnerOrInvitedCollaborator, type RoomWithMembers } from '../../utils/room-utils.ts';
 import {
@@ -68,7 +68,7 @@ import { createDocumentInputUploadedFileName } from '../../utils/document-input-
 import React, { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ChangeEvent, ComponentType, CSSProperties, ReactNode, RefObject } from 'react';
 import type { TFunction } from 'i18next';
-import { supportsClipboardPaste, tryBringElementIntoView } from '../../ui/browser-helper.js';
+import { supportsClipboardPaste, tryBringElementIntoView } from '../../ui/browser-helper.ts';
 import { maxDocumentRevisionCreatedBecauseLength } from '../../domain/validation-constants.ts';
 import { DOC_VIEW_QUERY_PARAM, FAVORITE_TYPE, STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../domain/constants.ts';
 import {

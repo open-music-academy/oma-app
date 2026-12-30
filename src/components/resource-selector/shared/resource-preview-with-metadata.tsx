@@ -5,7 +5,7 @@ import ResourceUrl from './resource-url.jsx';
 import { useTranslation } from 'react-i18next';
 import urlUtils from '../../../utils/url-utils.ts';
 import JsResourcePreview from './resource-preview.jsx';
-import mimeTypeHelper from '../../../ui/mime-type-helper.js';
+import mimeTypeHelper from '../../../ui/mime-type-helper.ts';
 import { RESOURCE_TYPE } from '../../../domain/constants.ts';
 import { usePercentageFormat } from '../../locale-context.jsx';
 import { formatMediaPosition } from '../../../utils/media-utils.ts';

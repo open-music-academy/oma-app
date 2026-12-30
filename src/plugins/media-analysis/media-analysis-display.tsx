@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import Markdown from '../../components/markdown.tsx';
 import React, { Fragment, useRef, useState } from 'react';
 import ClientConfig from '../../bootstrap/client-config.ts';
-import { getContrastColor } from '../../ui/color-helper.js';
+import { getContrastColor } from '../../ui/color-helper.ts';
 import { MEDIA_SCREEN_MODE } from '../../domain/constants.ts';
 import { useService } from '../../components/container-context.js';
 import CopyrightNotice from '../../components/copyright-notice.tsx';

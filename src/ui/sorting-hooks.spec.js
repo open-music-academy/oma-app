@@ -1,4 +1,4 @@
-import { createQueryParser } from './sorting-hooks.js';
+import { createQueryParser } from './sorting-hooks.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 describe('sorting-hooks', () => {

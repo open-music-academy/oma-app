@@ -8,7 +8,7 @@ import * as reactDropzoneNs from 'react-dropzone';
 import ItemPanel from '../../components/item-panel.tsx';
 import HttpClient from '../../api-clients/http-client.ts';
 import { removeItemAt } from '../../utils/array-utils.ts';
-import { handleApiError } from '../../ui/error-helper.js';
+import { handleApiError } from '../../ui/error-helper.ts';
 import ColorPicker from '../../components/color-picker.tsx';
 import ClientConfig from '../../bootstrap/client-config.ts';
 import MarkdownInput from '../../components/markdown-input.tsx';

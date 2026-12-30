@@ -16,7 +16,7 @@ import { useService } from '../container-context.js';
 import { useDateFormat } from '../locale-context.jsx';
 import DocumentSelector from '../document-selector.tsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
-import { useDebouncedFetchingState } from '../../ui/hooks.js';
+import { useDebouncedFetchingState } from '../../ui/hooks.ts';
 import DocumentCategoryDisplay from '../document-category-display.jsx';
 import { confirmDocumentCategoryDelete } from '../confirmation-dialogs.jsx';
 import DocumentCategoryMetadataModal from './document-category-metadata-modal.jsx';

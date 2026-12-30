@@ -12,7 +12,7 @@ import { FAVORITE_TYPE } from '../domain/constants.ts';
 import { useSetUser, useUser } from './user-context.jsx';
 import RoomApiClient from '../api-clients/room-api-client.ts';
 import UserApiClient from '../api-clients/user-api-client.ts';
-import { useSessionAwareApiClient } from '../ui/api-helper.js';
+import { useSessionAwareApiClient } from '../ui/api-helper.ts';
 import { favoriteRoomShape, roomInvitationBasicShape, roomShape } from '../ui/default-prop-types.js';
 import { IconEyeOff, IconEye, IconInfoCircle, IconMail, IconUsersGroup, IconUser } from './icons/icons.tsx';
 import { noop } from '../utils/noop.ts';

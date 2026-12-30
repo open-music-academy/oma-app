@@ -21,7 +21,7 @@ import type { ComponentType, ReactNode } from 'react';
 import type { CardDocument } from '../document-card.tsx';
 import DocumentApiClient from '../../api-clients/document-api-client.ts';
 import { IconSend, IconSendOff, IconPlus } from '../icons/icons.tsx';
-import { useDebouncedFetchingState, useGetCurrentUrl } from '../../ui/hooks.js';
+import { useDebouncedFetchingState, useGetCurrentUrl } from '../../ui/hooks.ts';
 import { AVATAR_SIZE_BIG, CONTACT_REQUEST_EXPIRATION_IN_DAYS, FAVORITE_TYPE } from '../../domain/constants.ts';
 import { modalBodyClassName, modalClassName, pageTitleClassName } from '../utility-classes.ts';
 

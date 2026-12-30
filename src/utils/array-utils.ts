@@ -1,4 +1,4 @@
-import { isBrowser } from '../ui/browser-helper.js';
+import { isBrowser } from '../ui/browser-helper.ts';
 
 export function swapItemsAt<T>(items: T[], index1: number, index2: number) {
   const lastIndex = items.length - 1;

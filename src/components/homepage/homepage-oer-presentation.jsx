@@ -3,7 +3,7 @@ import { Button } from '../ui/button.tsx';
 import Markdown from '../markdown.tsx';
 import routes from '../../utils/routes.ts';
 import { useTranslation } from 'react-i18next';
-import { useGetCurrentUrl } from '../../ui/hooks.js';
+import { useGetCurrentUrl } from '../../ui/hooks.ts';
 
 function HomepageOerPresentation() {
   const getCurrentUrl = useGetCurrentUrl();

@@ -1,7 +1,7 @@
 import Plyr from 'plyr';
 import PropTypes from 'prop-types';
-import { useStableCallback } from '../../ui/hooks.js';
-import { memoAndTransformProps } from '../../ui/react-helper.jsx';
+import { useStableCallback } from '../../ui/hooks.ts';
+import { memoAndTransformProps } from '../../ui/react-helper.tsx';
 import { isYoutubeSourceType } from '../../utils/source-utils.ts';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 

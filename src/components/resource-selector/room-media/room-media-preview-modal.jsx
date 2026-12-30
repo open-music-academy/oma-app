@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { Modal } from '../../modal.tsx';
 import { Button } from '../../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
-import { useIsMounted } from '../../../ui/hooks.js';
+import { useIsMounted } from '../../../ui/hooks.ts';
 import { roomMediaItemShape } from '../../../ui/default-prop-types.js';
 import ResourcePreviewWithMetadata from '../shared/resource-preview-with-metadata.tsx';
 import { modalClassName } from '../../utility-classes.ts';

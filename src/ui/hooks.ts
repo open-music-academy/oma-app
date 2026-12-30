@@ -5,7 +5,7 @@ import { hasUserPermission } from '../domain/permissions.ts';
 import { useRequest } from '../components/request-context.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LOADING_SPINNER_MINIMUM_PERIOD_IN_MILLISECONDS } from '../domain/constants.ts';
-import { getCurrentQueryFromLocation, getCurrentUrlFromLocation, isBrowser } from './browser-helper.js';
+import { getCurrentQueryFromLocation, getCurrentUrlFromLocation, isBrowser } from './browser-helper.ts';
 
 export function useGetCurrentUrl() {
   const req = useRequest();

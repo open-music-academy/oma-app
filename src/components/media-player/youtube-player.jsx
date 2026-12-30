@@ -1,8 +1,8 @@
 import Plyr from 'plyr';
 import PropTypes from 'prop-types';
 import { PlayCircleIcon } from '../icons/icons.tsx';
-import { memoAndTransformProps } from '../../ui/react-helper.jsx';
-import { useOnComponentUnmount, useStableCallback } from '../../ui/hooks.js';
+import { memoAndTransformProps } from '../../ui/react-helper.tsx';
+import { useOnComponentUnmount, useStableCallback } from '../../ui/hooks.ts';
 import { useMediaDurations, useYoutubeThumbnailUrl } from './media-hooks.js';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MEDIA_ASPECT_RATIO, MEDIA_PROGRESS_INTERVAL_IN_MILLISECONDS } from '../../domain/constants.ts';

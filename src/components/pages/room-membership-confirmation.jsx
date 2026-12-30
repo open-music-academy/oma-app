@@ -8,10 +8,10 @@ import Logger from '../../common/logger.ts';
 import PageTemplate from '../page-template.jsx';
 import React, { Fragment, useEffect } from 'react';
 import { useTranslation, Trans } from 'react-i18next';
-import { handleApiError } from '../../ui/error-helper.js';
-import { useDebouncedFetchingState } from '../../ui/hooks.js';
+import { handleApiError } from '../../ui/error-helper.ts';
+import { useDebouncedFetchingState } from '../../ui/hooks.ts';
 import RoomApiClient from '../../api-clients/room-api-client.ts';
-import { useSessionAwareApiClient } from '../../ui/api-helper.js';
+import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
 import { INVALID_ROOM_INVITATION_REASON } from '../../domain/constants.ts';
 
 const logger = new Logger(import.meta.url);

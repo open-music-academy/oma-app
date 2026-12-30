@@ -1,6 +1,6 @@
 import abcjs from 'abcjs';
 import React, { useEffect, useRef } from 'react';
-import { useStableCallback } from '../ui/hooks.js';
+import { useStableCallback } from '../ui/hooks.ts';
 import { noop } from '../utils/noop.ts';
 import type { AbcVisualParams, TuneObjectArray } from 'abcjs';
 

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Markdown from '../../../components/markdown.tsx';
 import OrchestrationUtilities from '../orchestration-utilities.tsx';
-import { getContrastColor } from '../../../ui/color-helper.js';
+import { getContrastColor } from '../../../ui/color-helper.ts';
 import type { Instrument } from '../orchestration-assistant-types.ts';
 import { DESCRIPTION_CLASS_NAME } from '../description-class-name.ts';
 

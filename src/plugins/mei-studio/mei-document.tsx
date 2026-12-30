@@ -3,7 +3,7 @@ import { Alert } from '../../components/alert.tsx';
 import MeiPlayback from './mei-playback.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useRef, useState } from 'react';
-import { useIsMounted } from '../../ui/hooks.js';
+import { useIsMounted } from '../../ui/hooks.ts';
 import { applyMeasuresPerLine } from './mei-layout-utils.ts';
 import HttpClient from '../../api-clients/http-client.ts';
 import { useService } from '../../components/container-context.js';

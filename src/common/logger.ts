@@ -1,5 +1,5 @@
 import { getCookie } from './cookie.ts';
-import { isBrowser } from '../ui/browser-helper.js';
+import { isBrowser } from '../ui/browser-helper.ts';
 import { LOG_LEVEL_COOKIE_NAME } from '../domain/constants.ts';
 
 const getServerLevel = () => process.env.EDUCANDU_LOG_LEVEL || 'info';

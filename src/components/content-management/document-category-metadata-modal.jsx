@@ -6,7 +6,7 @@ import { submitForm, useAppForm } from '../form.tsx';
 import { Input } from '../input.tsx';
 import { useTranslation } from 'react-i18next';
 import MarkdownInput from '../markdown-input.tsx';
-import { useIsMounted } from '../../ui/hooks.js';
+import { useIsMounted } from '../../ui/hooks.ts';
 import React, { useEffect, useState } from 'react';
 import { useService } from '../container-context.js';
 import { maxDocumentCategoryNameLength } from '../../domain/validation-constants.ts';

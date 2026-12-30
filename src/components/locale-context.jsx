@@ -6,7 +6,7 @@ import localizedFormat from 'dayjs/plugin/localizedFormat.js';
 import memoizee from 'memoizee';
 import PropTypes from 'prop-types';
 import Logger from '../common/logger.ts';
-import { handleError } from '../ui/error-helper.js';
+import { handleError } from '../ui/error-helper.ts';
 import { I18nextProvider, useTranslation } from 'react-i18next';
 import { useService } from './container-context.js';
 import { NO_BREAK_SPACE } from '../utils/string-utils.ts';

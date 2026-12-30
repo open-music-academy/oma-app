@@ -4,7 +4,7 @@ import { useSetUser } from './user-context.jsx';
 import { useLocale } from './locale-context.jsx';
 import EmailField from './email-field.jsx';
 import UserStepsForm from './user-steps-form.jsx';
-import { useGetCurrentUrl } from '../ui/hooks.js';
+import { useGetCurrentUrl } from '../ui/hooks.ts';
 import React, { useEffect, useRef, useState, Fragment } from 'react';
 import { useService } from './container-context.js';
 import { useSettings } from './settings-context.js';

@@ -1,5 +1,5 @@
 import Logger from '../../common/logger.ts';
-import { isBrowser } from '../../ui/browser-helper.js';
+import { isBrowser } from '../../ui/browser-helper.ts';
 import { AudioContext } from 'standardized-audio-context';
 import { DISPOSAL_PRIORITY, getDisposalInfo } from '../../common/di.ts';
 

@@ -3,7 +3,7 @@ import { Select } from './select.tsx';
 import { Button } from './ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
-import { useSessionAwareApiClient } from '../ui/api-helper.js';
+import { useSessionAwareApiClient } from '../ui/api-helper.ts';
 import DocumentApiClient from '../api-clients/document-api-client.ts';
 import { noop } from '../utils/noop.ts';
 import { inputAndButtonClassName } from './utility-classes.ts';

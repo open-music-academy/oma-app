@@ -4,7 +4,7 @@ import Logger from '../../common/logger.ts';
 import { useTranslation } from 'react-i18next';
 import { cssUrl } from '../../utils/css-utils.ts';
 import useDimensionsNs from 'react-cool-dimensions';
-import { handleError } from '../../ui/error-helper.js';
+import { handleError } from '../../ui/error-helper.ts';
 import HttpClient from '../../api-clients/http-client.ts';
 import React, { useEffect, useRef, useState } from 'react';
 import ClientConfig from '../../bootstrap/client-config.ts';
