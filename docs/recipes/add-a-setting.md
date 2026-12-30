@@ -9,4 +9,4 @@ Example: `announcement`.
 3. **Type:** add it to `Settings` in `src/ui/client-types.ts`.
 4. **Size and secrecy:** every page contains all settings, visible to everyone. A large one is taken out in `getPageSettings` (`src/domain/page-settings.ts`) and loaded by API, as the plugins' help texts are.
 5. **Media files in the value:** add the key to `_extractCdnResources` in `src/services/setting-service.ts`; otherwise the files count as unused.
-6. **e2e test** in `e2e/tests/admin/global-settings.spec.js`: tests that change settings affect all others, so they run last and restore the old value.
+6. **e2e test** in `e2e/tests/admin/global-settings.spec.ts`: tests that change settings affect all others, so they run last and restore the old value.

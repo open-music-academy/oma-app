@@ -595,7 +595,7 @@ async function runPlaywright({ args, env = {} }: { args: string[]; env?: Record<
   }
 }
 
-const e2eConfigArgs = ['test', '-c', 'e2e/playwright.config.js'];
+const e2eConfigArgs = ['test', '-c', 'e2e/playwright.config.ts'];
 
 export function runE2eTests() {
   return runPlaywright({ args: e2eConfigArgs });
@@ -626,7 +626,7 @@ function runE2eStylesUpdate() {
 }
 
 async function startE2eEnvironment() {
-  const { startEnvironment } = await import('../e2e/harness/environment.js');
+  const { startEnvironment } = await import('../e2e/harness/environment.ts');
   const stop = await startEnvironment({ log: (message: string) => console.log(`[e2e] ${message}`) });
   currentE2eEnvironment = { stop };
   console.log('[e2e] Environment is running. Run e2e tasks with --external in another terminal; Ctrl+C stops it.');
