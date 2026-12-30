@@ -1,9 +1,9 @@
 import { ValidationError } from '../../domain/validation.ts';
 import { describe, it, expect, beforeEach } from 'vitest';
-import ProgressionModelsInfo from './progression-models-info.jsx';
+import ProgressionModelsInfo from './progression-models-info.tsx';
 // Imported here as well, so loading the large component tree doesn't count as test time (I-008)
-import ProgressionModelsDisplay from './progression-models-display.jsx';
-import ProgressionModelsEditor from './progression-models-editor.jsx';
+import ProgressionModelsDisplay from './progression-models-display.tsx';
+import ProgressionModelsEditor from './progression-models-editor.tsx';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 
 describe('ProgressionModelsInfo', () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import lookupPcsetTable from './adapter-abc-pcset.js';
+import lookupPcsetTable from './adapter-abc-pcset.ts';
 
 describe('adapter-abc-pcset', () => {
   describe('lookupPcsetTable', () => {

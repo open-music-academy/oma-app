@@ -44,10 +44,12 @@ function Text({ children, strong = false, code = false, type, className, style }
 type ParagraphProps = {
   children?: ReactNode;
   className?: string;
+  // Classes of the copy icon, for example its color
+  iconClassName?: string;
   copyable?: { text: string; tooltips?: [ReactNode, ReactNode] };
 };
 
-function Paragraph({ children, className, copyable }: ParagraphProps) {
+function Paragraph({ children, className, iconClassName, copyable }: ParagraphProps) {
   const [isCopied, setIsCopied] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -79,7 +81,7 @@ function Paragraph({ children, className, copyable }: ParagraphProps) {
             )}
             onClick={handleCopyClick}
           >
-            {isCopied ? <IconCheck /> : <IconCopy />}
+            {isCopied ? <IconCheck className={iconClassName} /> : <IconCopy className={iconClassName} />}
           </button>
         </Tooltip>
       )}

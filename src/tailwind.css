@@ -37,8 +37,6 @@
 /* The plugins, in the order of the plugin glob of the LESS build */
 @import './plugins/flipbook/flipbook.css';
 @import './plugins/orchestration-assistant/orchestration-assistant.css';
-@import './plugins/progression-models/progression-models.css';
-@import './plugins/pitch-analyzer/pitch-analyzer.css';
 
 /* The files that use Tailwind's classes */
 @source './common/github-flavored-markdown.js';
@@ -299,9 +297,9 @@
 @source './plugins/embedded-html/embedded-html-display.tsx';
 @source './plugins/embedded-html/embedded-html-editor.tsx';
 @source './plugins/file-upload-field/file-upload-field-display.tsx';
-@source './plugins/flipbook/flipbook-display.jsx';
-@source './plugins/flipbook/flipbook-editor.jsx';
-@source './plugins/flipbook/flipbook-page-flip.jsx';
+@source './plugins/flipbook/flipbook-display.tsx';
+@source './plugins/flipbook/flipbook-editor.tsx';
+@source './plugins/flipbook/flipbook-page-flip.tsx';
 @source './plugins/gap-genius/components/editable-input.tsx';
 @source './plugins/gap-genius/components/footnote-text.tsx';
 @source './plugins/gap-genius/components/gap-game-text.tsx';
@@ -348,16 +346,22 @@
 @source './plugins/piano/custom/switch.tsx';
 @source './plugins/piano/piano-display.tsx';
 @source './plugins/piano/piano-editor.tsx';
-@source './plugins/pitch-analyzer/analysis-log.jsx';
-@source './plugins/pitch-analyzer/input-section.jsx';
-@source './plugins/pitch-analyzer/musicxml-analyzer.jsx';
-@source './plugins/pitch-analyzer/pc-set-view.jsx';
-@source './plugins/pitch-analyzer/pitch-analyzer-display.jsx';
-@source './plugins/pitch-analyzer/pitch-analyzer-editor.jsx';
-@source './plugins/progression-models/components/inspector.jsx';
-@source './plugins/progression-models/components/model-panel.jsx';
-@source './plugins/progression-models/components/model-render-factory.jsx';
-@source './plugins/progression-models/progression-models-display.jsx';
+@source './plugins/pitch-analyzer/analysis-log.tsx';
+@source './plugins/pitch-analyzer/input-section.tsx';
+@source './plugins/pitch-analyzer/musicxml-analyzer.tsx';
+@source './plugins/pitch-analyzer/pc-set-view.tsx';
+@source './plugins/pitch-analyzer/piano.tsx';
+@source './plugins/pitch-analyzer/pitch-analyzer-display.tsx';
+@source './plugins/pitch-analyzer/pitch-analyzer-editor.tsx';
+@source './plugins/progression-models/components/arrow-panel.tsx';
+@source './plugins/progression-models/components/inspector.tsx';
+@source './plugins/progression-models/components/model-description.tsx';
+@source './plugins/progression-models/components/model-panel.tsx';
+@source './plugins/progression-models/components/model-properties.tsx';
+@source './plugins/progression-models/components/model-render-factory.tsx';
+@source './plugins/progression-models/components/modelExample.tsx';
+@source './plugins/progression-models/progression-models-display.tsx';
+@source './plugins/progression-models/progression-models-editor.tsx';
 @source './plugins/quick-tester/quick-tester-display.tsx';
 @source './plugins/quick-tester/quick-tester-editor.tsx';
 @source './plugins/select-field/select-field-display.tsx';
