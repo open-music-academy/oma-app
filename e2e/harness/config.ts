@@ -93,7 +93,11 @@ export function getAppEnv() {
     OMA_SAML_AUTH_DECRYPTION: '',
     OMA_SAML_IDENTITY_PROVIDER_KEYS: '',
     OMA_TRUST_PROXY: 'true',
-    OMA_X_FRAME_OPTIONS: 'SAMEORIGIN'
+    OMA_X_FRAME_OPTIONS: 'SAMEORIGIN',
+    // The jobs handle one event (or batch task) per interval, the oldest first. With the normal second between two
+    // events, the notification tests wait for the events of all tests before them.
+    BUSY_POLL_INTERVAL_IN_MS: '50',
+    IDLE_POLL_INTERVAL_IN_MS: '1000'
   };
 }
 
