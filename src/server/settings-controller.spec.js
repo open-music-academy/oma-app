@@ -3,7 +3,7 @@ import { EventEmitter } from 'node:events';
 import uniqueId from '../utils/unique-id.js';
 import { assert, createSandbox } from 'sinon';
 import SettingsController from './settings-controller.js';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 describe('settings-controller', () => {
   const sandbox = createSandbox();
@@ -18,6 +18,7 @@ describe('settings-controller', () => {
   beforeEach(() => {
     settingsService = {
       getAllSettings: sandbox.stub(),
+      getPluginHelpText: sandbox.stub(),
       saveSettings: sandbox.stub()
     };
 
@@ -56,6 +57,41 @@ describe('settings-controller', () => {
 
     it('should return the loaded settings', () => {
       expect(res._getData()).toStrictEqual({ settings });
+    });
+  });
+
+  describe('handleGetPluginHelpText', () => {
+    beforeEach(() => {
+      req = httpMocks.createRequest({ params: { pluginType: 'markdown' }, query: { language: 'de' } });
+      res = httpMocks.createResponse({ eventEmitter: EventEmitter });
+    });
+
+    it('should return the help text of the plugin in the language', async () => {
+      settingsService.getPluginHelpText.withArgs({ pluginType: 'markdown', language: 'de' }).resolves('Hilfe');
+      await sut.handleGetPluginHelpText(req, res);
+      expect(res._getData()).toStrictEqual({ helpText: 'Hilfe' });
+    });
+
+    it('should fail with status 404 when the plugin has no help text', async () => {
+      settingsService.getPluginHelpText.resolves(null);
+      await expect(sut.handleGetPluginHelpText(req, res)).rejects.toMatchObject({ status: 404 });
+    });
+  });
+
+  describe('registerMiddleware', () => {
+    it('should give pages the settings without the help texts of the plugins', async () => {
+      const pluginsHelpTexts = { markdown: { en: 'Help', de: '' } };
+      settingsService.getAllSettings.resolves({ settingsKey: 'some value', pluginsHelpTexts });
+      const router = { use: vi.fn() };
+      sut.registerMiddleware(router);
+      req = {};
+      await new Promise(resolve => {
+        router.use.mock.calls[0][0](req, null, resolve);
+      });
+      expect(req.settings).toStrictEqual({
+        settingsKey: 'some value',
+        pluginsHelpLanguages: { markdown: ['en'] }
+      });
     });
   });
 
