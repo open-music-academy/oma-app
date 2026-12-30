@@ -1,3 +1,5 @@
+import type { z } from 'zod';
+import type { Request, Response, Router } from 'express';
 import express from 'express';
 import httpErrors from 'http-errors';
 import routes from '../utils/routes.ts';
@@ -23,15 +25,26 @@ const jsonParser = express.json();
 class DocumentCategoryController {
   static dependencies = [DocumentCategoryService, ClientDataMappingService, PageRenderer];
 
-  constructor(documentCategoryService, clientDataMappingService, pageRenderer) {
+  documentCategoryService: DocumentCategoryService;
+  clientDataMappingService: ClientDataMappingService;
+  pageRenderer: PageRenderer;
+
+  constructor(
+    documentCategoryService: DocumentCategoryService,
+    clientDataMappingService: ClientDataMappingService,
+    pageRenderer: PageRenderer
+  ) {
     this.documentCategoryService = documentCategoryService;
     this.clientDataMappingService = clientDataMappingService;
     this.pageRenderer = pageRenderer;
   }
 
-  async handleGetDocumentCategoryPage(req, res) {
+  async handleGetDocumentCategoryPage(
+    req: Request<z.infer<typeof getDocumentCategoryPageParamsSchema>>,
+    res: Response
+  ) {
     const { documentCategoryId } = req.params;
-    const routeWildcardValue = getRouteWildcardValue(req.params.slug);
+    const routeWildcardValue = getRouteWildcardValue(req.params.slug as string[] | undefined);
 
     const allDocumentCategories = await this.documentCategoryService.getAllDocumentCategories();
     const currentDocumentCategory = allDocumentCategories.find(
@@ -65,7 +78,7 @@ class DocumentCategoryController {
     return this.pageRenderer.sendPage(req, res, pageName, initialState);
   }
 
-  async handleGetDocumentCategories(req, res) {
+  async handleGetDocumentCategories(req: Request, res: Response) {
     const documentCategories = await this.documentCategoryService.getAllDocumentCategories();
     const mappedDocumentCategories = await this.clientDataMappingService.mapDocumentCategories(documentCategories, {
       includeMappedDocuments: true
@@ -74,8 +87,11 @@ class DocumentCategoryController {
     res.status(200).send({ documentCategories: mappedDocumentCategories });
   }
 
-  async handlePostDocumentCategory(req, res) {
-    const { user } = req;
+  async handlePostDocumentCategory(
+    req: Request<unknown, unknown, z.infer<typeof postDocumentCategoryBodySchema>>,
+    res: Response
+  ) {
+    const user = req.user!;
     const { name, iconUrl, description } = req.body;
 
     const { result, documentCategory } = await this.documentCategoryService.createDocumentCategory({
@@ -84,15 +100,22 @@ class DocumentCategoryController {
       description,
       user
     });
-    const mappedDocumentCategory = await this.clientDataMappingService.mapDocumentCategory(documentCategory, {
+    const mappedDocumentCategory = await this.clientDataMappingService.mapDocumentCategory(documentCategory!, {
       includeMappedDocuments: true
     });
 
     res.status(201).send({ result, documentCategory: mappedDocumentCategory });
   }
 
-  async handlePatchDocumentCategory(req, res) {
-    const { user } = req;
+  async handlePatchDocumentCategory(
+    req: Request<
+      z.infer<typeof documentCategoryIdParamsSchema>,
+      unknown,
+      z.infer<typeof postDocumentCategoryBodySchema>
+    >,
+    res: Response
+  ) {
+    const user = req.user!;
     const { documentCategoryId } = req.params;
     const { name, iconUrl, description } = req.body;
 
@@ -110,15 +133,22 @@ class DocumentCategoryController {
       user
     });
     const mappedDocumentCategory = await this.clientDataMappingService.mapDocumentCategory(
-      serviceResponse.documentCategory,
+      serviceResponse.documentCategory!,
       { includeMappedDocuments: true }
     );
 
     return res.status(201).send({ result: serviceResponse.result, documentCategory: mappedDocumentCategory });
   }
 
-  async handlePatchDocumentCategoryDocuments(req, res) {
-    const { user } = req;
+  async handlePatchDocumentCategoryDocuments(
+    req: Request<
+      z.infer<typeof documentCategoryIdParamsSchema>,
+      unknown,
+      z.infer<typeof patchDocumentCategoryDocumentsBodySchema>
+    >,
+    res: Response
+  ) {
+    const user = req.user!;
     const { documentCategoryId } = req.params;
     const { documentIds } = req.body;
 
@@ -133,14 +163,14 @@ class DocumentCategoryController {
       documentIds,
       user
     });
-    const mappedDocumentCategory = await this.clientDataMappingService.mapDocumentCategory(updatedDocumentCategory, {
+    const mappedDocumentCategory = await this.clientDataMappingService.mapDocumentCategory(updatedDocumentCategory!, {
       includeMappedDocuments: true
     });
 
     return res.status(201).send({ documentCategory: mappedDocumentCategory });
   }
 
-  async handleDeleteDocumentCategory(req, res) {
+  async handleDeleteDocumentCategory(req: Request<z.infer<typeof documentCategoryIdParamsSchema>>, res: Response) {
     const { documentCategoryId } = req.params;
 
     const documentCategory = await this.documentCategoryService.getDocumentCategoryById(documentCategoryId);
@@ -154,7 +184,7 @@ class DocumentCategoryController {
     return res.send({});
   }
 
-  registerPages(router) {
+  registerPages(router: Router) {
     router.get(
       '/document-categories/:documentCategoryId{/*slug}',
       validateParams(getDocumentCategoryPageParamsSchema),
@@ -162,7 +192,7 @@ class DocumentCategoryController {
     );
   }
 
-  registerApi(router) {
+  registerApi(router: Router) {
     router.get('/api/v1/document-categories', needsPermission(permissions.MANAGE_PUBLIC_CONTENT), (req, res) =>
       this.handleGetDocumentCategories(req, res)
     );

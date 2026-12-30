@@ -3,7 +3,9 @@ import HttpClient from './http-client.ts';
 class SettingsApiClient {
   static dependencies = [HttpClient];
 
-  constructor(httpClient) {
+  httpClient: HttpClient;
+
+  constructor(httpClient: HttpClient) {
     this.httpClient = httpClient;
   }
 
@@ -11,7 +13,7 @@ class SettingsApiClient {
     return this.httpClient.get('/api/v1/settings', { responseType: 'json' }).then(res => res.data);
   }
 
-  getPluginHelpText({ pluginType, language }) {
+  getPluginHelpText({ pluginType, language }: { pluginType: string; language: string }) {
     return this.httpClient
       .get(`/api/v1/settings/plugin-help-texts/${encodeURIComponent(pluginType)}`, {
         params: { language },
@@ -20,7 +22,7 @@ class SettingsApiClient {
       .then(res => res.data);
   }
 
-  saveSettings({ settings }) {
+  saveSettings({ settings }: { settings: Record<string, unknown> }) {
     return this.httpClient.post('/api/v1/settings', { settings }, { responseType: 'json' }).then(res => res.data);
   }
 }

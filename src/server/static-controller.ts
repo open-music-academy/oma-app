@@ -1,3 +1,5 @@
+import type { ServerResponse } from 'node:http';
+import type { Router } from 'express';
 import compression from 'compression';
 import { appPaths } from '../utils/app-paths.ts';
 import expressStaticGzip from 'express-static-gzip';
@@ -10,7 +12,7 @@ const publicFolders = [
   {
     publicPath: '/',
     destination: appPaths.clientDir,
-    setHeaders: (res, filePath) => {
+    setHeaders: (res: ServerResponse, filePath: string) => {
       if (HASHED_FILE_NAME.test(filePath)) {
         res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
       }
@@ -19,12 +21,12 @@ const publicFolders = [
   {
     publicPath: '/',
     destination: appPaths.staticDir,
-    setHeaders: null
+    setHeaders: undefined
   }
 ];
 
 class StaticController {
-  registerMiddleware(router) {
+  registerMiddleware(router: Router) {
     publicFolders.forEach(({ publicPath, destination, setHeaders }) => {
       router.use(
         publicPath,
@@ -41,7 +43,7 @@ class StaticController {
     });
   }
 
-  registerAfterMiddleware(router) {
+  registerAfterMiddleware(router: Router) {
     router.use(
       compression({
         level: 6,

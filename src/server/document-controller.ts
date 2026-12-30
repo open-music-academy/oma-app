@@ -1,3 +1,6 @@
+import type { z } from 'zod';
+import type { Request, Response, Router } from 'express';
+import type { DbDocumentSection } from '../domain/schemas/document-schemas.ts';
 import express from 'express';
 import httpErrors from 'http-errors';
 import routes from '../utils/routes.ts';
@@ -9,7 +12,7 @@ import RoomService from '../services/room-service.ts';
 import { shuffleItems } from '../utils/array-utils.ts';
 import ServerConfig from '../bootstrap/server-config.ts';
 import SettingService from '../services/setting-service.ts';
-import DocumentService from '../services/document-service.ts';
+import DocumentService, { type DocumentRevisionData } from '../services/document-service.ts';
 import { DOC_VIEW_QUERY_PARAM } from '../domain/constants.ts';
 import needsPermission from '../domain/needs-permission-middleware.ts';
 import permissions, { hasUserPermission } from '../domain/permissions.ts';
@@ -53,16 +56,26 @@ class DocumentController {
     ServerConfig
   ];
 
+  documentService: DocumentService;
+  roomService: RoomService;
+  documentRatingService: DocumentRatingService;
+  documentRequestService: DocumentRequestService;
+  documentCategoryService: DocumentCategoryService;
+  clientDataMappingService: ClientDataMappingService;
+  settingService: SettingService;
+  pageRenderer: PageRenderer;
+  serverConfig: ServerConfig;
+
   constructor(
-    documentService,
-    roomService,
-    documentRatingService,
-    documentRequestService,
-    documentCategoryService,
-    clientDataMappingService,
-    settingService,
-    pageRenderer,
-    serverConfig
+    documentService: DocumentService,
+    roomService: RoomService,
+    documentRatingService: DocumentRatingService,
+    documentRequestService: DocumentRequestService,
+    documentCategoryService: DocumentCategoryService,
+    clientDataMappingService: ClientDataMappingService,
+    settingService: SettingService,
+    pageRenderer: PageRenderer,
+    serverConfig: ServerConfig
   ) {
     this.documentService = documentService;
     this.roomService = roomService;
@@ -75,11 +88,11 @@ class DocumentController {
     this.serverConfig = serverConfig;
   }
 
-  async handleGetDocPage(req, res) {
+  async handleGetDocPage(req: Request<z.infer<typeof getDocumentParamsSchema>>, res: Response) {
     const { user } = req;
     const { documentId } = req.params;
-    const { view, templateDocumentId } = req.query;
-    const routeWildcardValue = getRouteWildcardValue(req.params.slug);
+    const { view, templateDocumentId } = req.query as unknown as z.infer<typeof getDocumentQuerySchema>;
+    const routeWildcardValue = getRouteWildcardValue(req.params.slug as string[] | undefined);
 
     const doc = await this.documentService.getDocumentById(documentId);
     if (!doc) {
@@ -130,7 +143,7 @@ class DocumentController {
         throw new Unauthorized();
       }
 
-      room = await this.roomService.getRoomById(doc.roomId);
+      room = (await this.roomService.getRoomById(doc.roomId))!;
 
       if (!canViewDocument({ doc, room, user })) {
         throw new Forbidden();
@@ -160,7 +173,7 @@ class DocumentController {
 
     let documentRating;
     let documentCategories;
-    let mappedDocumentCategories;
+    let mappedDocumentCategories: Awaited<ReturnType<ClientDataMappingService['mapDocumentCategories']>>;
     if (!room) {
       documentRating = await this.documentRatingService.getDocumentRatingByDocumentId(doc._id);
       documentCategories = await this.documentCategoryService.getDocumentCategoriesByDocumentId(doc._id);
@@ -177,7 +190,10 @@ class DocumentController {
       user
     );
     const templateSections = mappedTemplateDocument
-      ? this.clientDataMappingService.createProposedSections(mappedTemplateDocument, doc.roomId)
+      ? this.clientDataMappingService.createProposedSections(
+          mappedTemplateDocument as unknown as { sections: DbDocumentSection[] },
+          doc.roomId
+        )
       : [];
 
     const initialState = {
@@ -196,7 +212,7 @@ class DocumentController {
     return this.pageRenderer.sendPage(req, res, pageName, initialState);
   }
 
-  async handleGetDoc(req, res) {
+  async handleGetDoc(req: Request<z.infer<typeof documentIdParamsOrQuerySchema>>, res: Response) {
     const { user } = req;
     const { documentId } = req.params;
 
@@ -215,8 +231,8 @@ class DocumentController {
     return res.send({ doc: mappedDoc });
   }
 
-  async handleGetSearchableDocsTitles(req, res) {
-    const { query } = req.query;
+  async handleGetSearchableDocsTitles(req: Request, res: Response) {
+    const { query } = req.query as unknown as z.infer<typeof getSearchableDocumentsTitlesQuerySchema>;
 
     const documentsMetadata = await this.documentService.findDocumentsMetadataInSearchableDocuments({ query });
     const mappedDocumentsTitles = documentsMetadata.map(doc => ({ _id: doc._id, title: doc.title }));
@@ -224,14 +240,14 @@ class DocumentController {
     return res.send({ documents: mappedDocumentsTitles });
   }
 
-  async handleGetDocsForHomepage(req, res) {
+  async handleGetDocsForHomepage(req: Request, res: Response) {
     const { user } = req;
 
     const settings = await this.settingService.getAllSettings();
 
-    const shuffledDocumentIds = shuffleItems(settings.homepageDocuments || []);
+    const shuffledDocumentIds = shuffleItems((settings.homepageDocuments || []) as string[]);
     const idsOfDocumentsToShow = shuffledDocumentIds.slice(0, 3);
-    let mappedDocuments = [];
+    let mappedDocuments: unknown[] = [];
 
     if (idsOfDocumentsToShow.length) {
       const documents = await this.documentService.getDocumentsExtendedMetadataByIds(idsOfDocumentsToShow);
@@ -242,8 +258,8 @@ class DocumentController {
     return res.send({ documents: mappedDocuments });
   }
 
-  async handleGetDocsForContentManagementOrStatistics(req, res) {
-    const { user } = req;
+  async handleGetDocsForContentManagementOrStatistics(req: Request, res: Response) {
+    const user = req.user!;
 
     const documents = await this.documentService.getAllPublicDocumentsExtendedMetadata({ includeArchived: true });
     const mappedDocuments = await this.clientDataMappingService.mapDocsOrRevisions(documents, user);
@@ -251,7 +267,10 @@ class DocumentController {
     return res.send({ documents: mappedDocuments });
   }
 
-  async handleGetDocumentsByContributingUser(req, res) {
+  async handleGetDocumentsByContributingUser(
+    req: Request<z.infer<typeof getPublicNonArchivedDocumentsByContributingUserParams>>,
+    res: Response
+  ) {
     const { userId } = req.params;
     const createdOnly = req.query.createdOnly === true.toString();
 
@@ -264,11 +283,14 @@ class DocumentController {
     return res.send({ documents: mappedContributedDocuments });
   }
 
-  async handlePostDocument(req, res) {
-    const { user } = req;
+  async handlePostDocument(
+    req: Request<unknown, unknown, z.infer<typeof createDocumentDataBodySchema>>,
+    res: Response
+  ) {
+    const user = req.user!;
     const data = req.body;
 
-    const newDocument = await this.documentService.createDocument({ data, user });
+    const newDocument = await this.documentService.createDocument({ data: data as DocumentRevisionData, user });
     const mappedNewDocument = await this.clientDataMappingService.mapDocOrRevision(newDocument, user);
 
     await this.documentRequestService.tryRegisterDocumentWriteRequest({ document: newDocument, user });
@@ -276,14 +298,21 @@ class DocumentController {
     return res.status(201).send(mappedNewDocument);
   }
 
-  async handlePatchDocumentMetadata(req, res) {
-    const { user } = req;
+  async handlePatchDocumentMetadata(
+    req: Request<
+      z.infer<typeof documentIdParamsOrQuerySchema>,
+      unknown,
+      z.infer<typeof updateDocumentMetadataBodySchema>
+    >,
+    res: Response
+  ) {
+    const user = req.user!;
     const { documentId } = req.params;
     const { metadata, revisionCreatedBecause } = req.body;
 
     const updatedDocument = await this.documentService.updateDocumentMetadata({
       documentId,
-      metadata,
+      metadata: metadata as DocumentRevisionData,
       revisionCreatedBecause,
       user
     });
@@ -294,14 +323,17 @@ class DocumentController {
     return res.status(201).send(mappedUpdatedDocument);
   }
 
-  async handlePatchDocumentSections(req, res) {
-    const { user } = req;
+  async handlePatchDocumentSections(
+    req: Request<z.infer<typeof documentIdParamsOrQuerySchema>, unknown, z.infer<typeof patchDocSectionsBodySchema>>,
+    res: Response
+  ) {
+    const user = req.user!;
     const { documentId } = req.params;
     const { sections, revisionCreatedBecause } = req.body;
 
     const updatedDocument = await this.documentService.updateDocumentSections({
       documentId,
-      sections,
+      sections: sections!,
       revisionCreatedBecause,
       user
     });
@@ -312,8 +344,11 @@ class DocumentController {
     return res.status(201).send(mappedUpdatedDocument);
   }
 
-  async handlePatchDocumentRestoreRevision(req, res) {
-    const { user } = req;
+  async handlePatchDocumentRestoreRevision(
+    req: Request<z.infer<typeof documentIdParamsOrQuerySchema>, unknown, z.infer<typeof restoreRevisionBodySchema>>,
+    res: Response
+  ) {
+    const user = req.user!;
     const { documentId } = req.params;
     const { revisionId, revisionRestoredBecause } = req.body;
 
@@ -328,24 +363,31 @@ class DocumentController {
     }
 
     const updatedDocument = await this.documentService.getDocumentById(documentId);
-    const mappedDocument = await this.clientDataMappingService.mapDocOrRevision(updatedDocument, user);
+    const mappedDocument = await this.clientDataMappingService.mapDocOrRevision(updatedDocument!, user);
     const mappedDocumentRevisions = await this.clientDataMappingService.mapDocsOrRevisions(documentRevisions, user);
 
     return res.status(201).send({ document: mappedDocument, documentRevisions: mappedDocumentRevisions });
   }
 
-  async handlePatchDocumentPublish(req, res) {
-    const { user } = req;
+  async handlePatchDocumentPublish(
+    req: Request<z.infer<typeof documentIdParamsOrQuerySchema>, unknown, z.infer<typeof publishDocumentBodySchema>>,
+    res: Response
+  ) {
+    const user = req.user!;
     const { metadata } = req.body;
     const { documentId } = req.params;
 
-    const publishedDocument = await this.documentService.publishDocument({ documentId, metadata, user });
+    const publishedDocument = await this.documentService.publishDocument({
+      documentId,
+      metadata: metadata as DocumentRevisionData,
+      user
+    });
     const mappedDocument = await this.clientDataMappingService.mapDocOrRevision(publishedDocument, user);
 
     return res.status(201).send(mappedDocument);
   }
 
-  async handleGetDocumentRevisions(req, res) {
+  async handleGetDocumentRevisions(req: Request<z.infer<typeof documentIdParamsOrQuerySchema>>, res: Response) {
     const { user } = req;
     const { documentId } = req.params;
 
@@ -366,8 +408,11 @@ class DocumentController {
     return res.send({ documentRevisions });
   }
 
-  async handleDeleteDocSection(req, res) {
-    const { user } = req;
+  async handleDeleteDocSection(
+    req: Request<unknown, unknown, z.infer<typeof hardDeleteSectionBodySchema>>,
+    res: Response
+  ) {
+    const user = req.user!;
     const { documentId, sectionKey, sectionRevision, reason, deleteAllRevisions } = req.body;
     const document = await this.documentService.hardDeleteSection({
       documentId,
@@ -377,28 +422,31 @@ class DocumentController {
       deleteAllRevisions,
       user
     });
-    const mappedDocument = await this.clientDataMappingService.mapDocOrRevision(document, req.user);
+    const mappedDocument = await this.clientDataMappingService.mapDocOrRevision(document, req.user!);
 
     await this.documentRequestService.tryRegisterDocumentWriteRequest({ document, user });
 
     return res.send({ document: mappedDocument });
   }
 
-  async handleDeletePrivateDoc(req, res) {
-    const { user } = req;
+  async handleDeletePrivateDoc(
+    req: Request<unknown, unknown, z.infer<typeof hardDeletePrivateDocumentBodySchema>>,
+    res: Response
+  ) {
+    const user = req.user!;
     const { documentId } = req.body;
     await this.documentService.hardDeletePrivateDocument({ documentId, user });
     return res.send({});
   }
 
-  async handleGetDocTags(req, res) {
+  async handleGetDocTags(req: Request<{ searchString?: string[] }>, res: Response) {
     const searchString = getRouteWildcardValue(req.params.searchString);
 
     const result = await this.documentService.getDocumentTagsMatchingText(searchString);
     return res.send(result.length ? result[0].uniqueTags : []);
   }
 
-  registerPages(router) {
+  registerPages(router: Router) {
     router.get(
       '/docs/:documentId{/*slug}',
       validateParams(getDocumentParamsSchema),
@@ -411,7 +459,7 @@ class DocumentController {
     );
   }
 
-  registerApi(router) {
+  registerApi(router: Router) {
     router.get('/api/v1/docs/titles', validateQuery(getSearchableDocumentsTitlesQuerySchema), (req, res) =>
       this.handleGetSearchableDocsTitles(req, res)
     );

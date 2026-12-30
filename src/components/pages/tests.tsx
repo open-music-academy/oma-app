@@ -1,6 +1,6 @@
 // Development only (D-072): the application's components, each on its own tab, in its common states and in a
 // playground, and widgets to try out larger parts of the application. Served at /tests when NODE_ENV is "development"
-// (tests-controller.js), for users with the permission to manage the setup; its own texts are not translated.
+// (tests-controller.ts), for users with the permission to manage the setup; its own texts are not translated.
 import React, { useState } from 'react';
 import type { ReactNode } from 'react';
 import JsPageTemplate from '../page-template.jsx';

@@ -1,3 +1,5 @@
+import type { z } from 'zod';
+import type { Request, Response, Router } from 'express';
 import express from 'express';
 import permissions from '../domain/permissions.ts';
 import StoragePlanService from '../services/storage-plan-service.ts';
@@ -15,12 +17,14 @@ const jsonParser = express.json();
 class StoragePlanController {
   static dependencies = [StoragePlanService];
 
-  constructor(storagePlanService) {
+  storagePlanService: StoragePlanService;
+
+  constructor(storagePlanService: StoragePlanService) {
     this.storagePlanService = storagePlanService;
   }
 
-  async handleGetStoragePlans(req, res) {
-    const { includeAssignedUserCount } = req.query;
+  async handleGetStoragePlans(req: Request, res: Response) {
+    const { includeAssignedUserCount } = req.query as unknown as z.infer<typeof getStoragePlansQuerySchema>;
     const storagePlans =
       includeAssignedUserCount === true.toString()
         ? await this.storagePlanService.getAllStoragePlansWithAssignedUserCount()
@@ -28,26 +32,36 @@ class StoragePlanController {
     return res.send(storagePlans);
   }
 
-  async handlePostStoragePlan(req, res) {
+  async handlePostStoragePlan(
+    req: Request<unknown, unknown, z.infer<typeof postStoragePlanBodySchema>>,
+    res: Response
+  ) {
     const { name, maxBytes } = req.body;
     const newStoragePlan = await this.storagePlanService.createStoragePlan({ name, maxBytes });
     return res.status(201).send(newStoragePlan);
   }
 
-  async handlePatchStoragePlan(req, res) {
+  async handlePatchStoragePlan(
+    req: Request<
+      z.infer<typeof patchOrDeleteStoragePlanParamsSchema>,
+      unknown,
+      z.infer<typeof patchStoragePlanBodySchema>
+    >,
+    res: Response
+  ) {
     const { storagePlanId } = req.params;
     const { name, maxBytes } = req.body;
     const updatedStoragePlan = await this.storagePlanService.updateStoragePlan(storagePlanId, { name, maxBytes });
     return res.send(updatedStoragePlan);
   }
 
-  async handleDeleteStoragePlan(req, res) {
+  async handleDeleteStoragePlan(req: Request<z.infer<typeof patchOrDeleteStoragePlanParamsSchema>>, res: Response) {
     const { storagePlanId } = req.params;
     await this.storagePlanService.deleteStoragePlanById(storagePlanId);
     return res.send({});
   }
 
-  registerApi(router) {
+  registerApi(router: Router) {
     router.get(
       '/api/v1/storage-plans',
       needsPermission(permissions.MANAGE_SETUP),

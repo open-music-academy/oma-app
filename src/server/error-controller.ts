@@ -1,3 +1,4 @@
+import type { NextFunction, Request, Response, Router } from 'express';
 import createError from 'http-errors';
 import routes from '../utils/routes.ts';
 import Logger from '../common/logger.ts';
@@ -12,18 +13,31 @@ const logger = new Logger(import.meta.url);
 
 const IGNORED_NOT_FOUND_PATH_PATTERN = /(^\/\.well-known\/appspecific\/)|(^\/favicon\.ico)/;
 
+// The errors that reach the error handler: those of http-errors, of the validation and all others
+type AppError = Error & {
+  status?: number;
+  code?: string;
+  error?: unknown;
+  expose?: boolean;
+  request?: ReturnType<typeof requestUtils.expressReqToRequest>;
+  [key: string]: unknown;
+};
+
 class ErrorController {
   static dependencies = [ServerConfig, PageRenderer];
 
-  constructor(serverConfig, pageRenderer) {
+  pageRenderer: PageRenderer;
+  serverConfig: ServerConfig;
+
+  constructor(serverConfig: ServerConfig, pageRenderer: PageRenderer) {
     this.pageRenderer = pageRenderer;
     this.serverConfig = serverConfig;
   }
 
-  registerErrorHandler(router) {
+  registerErrorHandler(router: Router) {
     router.use((_req, _res, next) => next(createError(HTTP_STATUS.notFound)));
 
-    router.use((err, req, res, _next) => {
+    router.use((err: AppError, req: Request, res: Response, _next: NextFunction) => {
       const isApiCall = this.acceptsJson(req);
       const consolidatedErr = this.consolidateError(err, req);
 
@@ -47,9 +61,8 @@ class ErrorController {
     });
   }
 
-  transformToErrorObject(err) {
-    const isValidationError = err.error instanceof ValidationError;
-    if (isValidationError) {
+  transformToErrorObject(err: AppError) {
+    if (err.error instanceof ValidationError) {
       const message = `${err.error.name}: ${err.error.message}`;
       const props = { ...err, details: err.error.details };
       delete props.error;
@@ -59,18 +72,18 @@ class ErrorController {
     return createError(HTTP_STATUS.internalServerError, err);
   }
 
-  consolidateError(err, req) {
+  consolidateError(err: AppError, req: Request) {
     const consolidatedErr = err.status ? err : this.transformToErrorObject(err);
     consolidatedErr.expose = this.serverConfig.exposeErrorDetails;
     consolidatedErr.request = requestUtils.expressReqToRequest(req);
     return consolidatedErr;
   }
 
-  acceptsJson(req) {
+  acceptsJson(req: Request) {
     return req.accepts(['html', 'json']) === 'json';
   }
 
-  shouldLog(error) {
+  shouldLog(error: AppError) {
     if (
       error.status === HTTP_STATUS.notFound
       && error.request
@@ -83,7 +96,7 @@ class ErrorController {
     return true;
   }
 
-  tryRespondToApiError(req, res, err) {
+  tryRespondToApiError(req: Request, res: Response, err: AppError) {
     if (err.code === ERROR_CODES.userAccountLocked) {
       res.status(HTTP_STATUS.unauthorized).json(err);
       return true;
@@ -102,7 +115,7 @@ class ErrorController {
     return false;
   }
 
-  tryRespondToPageError(req, res, err) {
+  tryRespondToPageError(req: Request, res: Response, err: AppError) {
     if (
       err.status === HTTP_STATUS.unauthorized
       && err.code !== ERROR_CODES.userAccountLocked
@@ -116,17 +129,17 @@ class ErrorController {
     return false;
   }
 
-  sendErrorJson(res, err) {
-    res.status(err.status).type('json').send(this.errorToPlainObj(err));
+  sendErrorJson(res: Response, err: AppError) {
+    res.status(err.status!).type('json').send(this.errorToPlainObj(err));
   }
 
-  sendErrorPage(req, res, error) {
+  sendErrorPage(req: Request, res: Response, error: AppError) {
     const initialState = { error: this.errorToPlainObj(error) };
 
     this.pageRenderer.sendPage(req, res, PAGE_NAME.error, initialState);
   }
 
-  errorToPlainObj(err) {
+  errorToPlainObj(err: AppError) {
     let keysToExpose = ['name', 'status', 'message', 'code'];
     if (err.expose) {
       keysToExpose = [...keysToExpose, 'stack', ...Object.keys(err)];
@@ -134,7 +147,7 @@ class ErrorController {
 
     return keysToExpose
       .filter(key => !['expose', 'statusCode'].includes(key) && key in err && typeof err[key] !== 'function')
-      .reduce((obj, key) => {
+      .reduce<Record<string, unknown>>((obj, key) => {
         obj[key] = err[key];
         return obj;
       }, {});

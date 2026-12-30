@@ -1,3 +1,4 @@
+import type { Request, Response, Router } from 'express';
 import PageRenderer from './page-renderer.tsx';
 import permissions from '../domain/permissions.ts';
 import { PAGE_NAME } from '../domain/page-name.ts';
@@ -10,18 +11,26 @@ import ClientDataMappingService from '../services/client-data-mapping-service.ts
 class RecentContributionsController {
   static dependencies = [RecentContributionsService, ClientDataMappingService, PageRenderer];
 
-  constructor(recentContributionsService, clientDataMappingService, pageRenderer) {
+  pageRenderer: PageRenderer;
+  clientDataMappingService: ClientDataMappingService;
+  recentContributionsService: RecentContributionsService;
+
+  constructor(
+    recentContributionsService: RecentContributionsService,
+    clientDataMappingService: ClientDataMappingService,
+    pageRenderer: PageRenderer
+  ) {
     this.pageRenderer = pageRenderer;
     this.clientDataMappingService = clientDataMappingService;
     this.recentContributionsService = recentContributionsService;
   }
 
-  handleGetRecentContributionsPage(req, res) {
+  handleGetRecentContributionsPage(req: Request, res: Response) {
     return this.pageRenderer.sendPage(req, res, PAGE_NAME.recentContributions);
   }
 
-  async handleGetRecentDocuments(req, res) {
-    const { user } = req;
+  async handleGetRecentDocuments(req: Request, res: Response) {
+    const user = req.user!;
     const page = Number(req.query.page);
     const pageSize = Number(req.query.pageSize);
 
@@ -31,8 +40,8 @@ class RecentContributionsController {
     return res.send({ documents: mappedDocuments, documentsTotalCount: totalCount });
   }
 
-  async handleGetRecentMediaLibraryItems(req, res) {
-    const { user } = req;
+  async handleGetRecentMediaLibraryItems(req: Request, res: Response) {
+    const user = req.user!;
     const page = Number(req.query.page);
     const pageSize = Number(req.query.pageSize);
 
@@ -45,13 +54,13 @@ class RecentContributionsController {
     return res.send({ mediaLibraryItems: mappedMediaLibraryItems, mediaLibraryItemsTotalCount: totalCount });
   }
 
-  registerPages(router) {
+  registerPages(router: Router) {
     router.get('/recent-contributions', needsPermission(permissions.CREATE_CONTENT), (req, res) =>
       this.handleGetRecentContributionsPage(req, res)
     );
   }
 
-  registerApi(router) {
+  registerApi(router: Router) {
     router.get(
       '/api/v1/recent-contributions/documents',
       needsPermission(permissions.CREATE_CONTENT),

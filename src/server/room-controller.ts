@@ -1,3 +1,7 @@
+import type { z } from 'zod';
+import type { Request, Response, Router } from 'express';
+import type { DbRoom } from '../domain/schemas/room-schemas.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
 import express from 'express';
 import Cdn from '../stores/cdn.ts';
 import httpErrors from 'http-errors';
@@ -63,15 +67,24 @@ export default class RoomController {
     Cdn
   ];
 
+  cdn: Cdn;
+  roomService: RoomService;
+  userService: UserService;
+  mailService: MailService;
+  serverConfig: ServerConfig;
+  pageRenderer: PageRenderer;
+  documentService: DocumentService;
+  clientDataMappingService: ClientDataMappingService;
+
   constructor(
-    serverConfig,
-    roomService,
-    documentService,
-    userService,
-    mailService,
-    clientDataMappingService,
-    pageRenderer,
-    cdn
+    serverConfig: ServerConfig,
+    roomService: RoomService,
+    documentService: DocumentService,
+    userService: UserService,
+    mailService: MailService,
+    clientDataMappingService: ClientDataMappingService,
+    pageRenderer: PageRenderer,
+    cdn: Cdn
   ) {
     this.cdn = cdn;
     this.roomService = roomService;
@@ -83,8 +96,8 @@ export default class RoomController {
     this.clientDataMappingService = clientDataMappingService;
   }
 
-  async handleGetAllRoomMediaOverview(req, res) {
-    const { user } = req;
+  async handleGetAllRoomMediaOverview(req: Request, res: Response) {
+    const user = req.user!;
     const allRoomMediaOverview = await this.roomService.getAllRoomMediaOverview({ user });
     const mappedAllRoomMediaOverview = await this.clientDataMappingService.mapAllRoomMediaOverview(
       allRoomMediaOverview,
@@ -94,8 +107,11 @@ export default class RoomController {
     return res.send(mappedAllRoomMediaOverview);
   }
 
-  async handleGetSingleRoomMediaOverview(req, res) {
-    const { user } = req;
+  async handleGetSingleRoomMediaOverview(
+    req: Request<z.infer<typeof getSingleRoomMediaOverviewParamsSchema>>,
+    res: Response
+  ) {
+    const user = req.user!;
     const { roomId } = req.params;
     const singleRoomMediaOverview = await this.roomService.getSingleRoomMediaOverview({ user, roomId });
     const mappedSingleRoomMediaOverview = await this.clientDataMappingService.mapSingleRoomMediaOverview(
@@ -106,8 +122,10 @@ export default class RoomController {
     return res.send(mappedSingleRoomMediaOverview);
   }
 
-  async handlePostRoomMedia(req, res) {
-    const { user, file } = req;
+  async handlePostRoomMedia(req: Request<z.infer<typeof postRoomMediaParamsSchema>>, res: Response) {
+    const user = req.user!;
+    // From multer's storage in the CDN
+    const file = req.file as Express.MulterS3.File;
     const { roomId } = req.params;
     const singleRoomMediaOverview = await this.roomService.createRoomMedia({ user, roomId, file });
     const mappedSingleRoomMediaOverview = await this.clientDataMappingService.mapSingleRoomMediaOverview(
@@ -118,8 +136,8 @@ export default class RoomController {
     return res.status(201).send(mappedSingleRoomMediaOverview);
   }
 
-  async handleDeleteRoomMedia(req, res) {
-    const { user } = req;
+  async handleDeleteRoomMedia(req: Request<z.infer<typeof deleteRoomMediaParamsSchema>>, res: Response) {
+    const user = req.user!;
     const { roomId, roomMediaItemId } = req.params;
     const singleRoomMediaOverview = await this.roomService.deleteRoomMedia({ user, roomId, roomMediaItemId });
     const mappedSingleRoomMediaOverview = await this.clientDataMappingService.mapSingleRoomMediaOverview(
@@ -130,8 +148,11 @@ export default class RoomController {
     return res.send(mappedSingleRoomMediaOverview);
   }
 
-  async handleGetRoomMembershipConfirmationPage(req, res) {
-    const { user } = req;
+  async handleGetRoomMembershipConfirmationPage(
+    req: Request<z.infer<typeof getRoomMembershipConfirmationParamsSchema>>,
+    res: Response
+  ) {
+    const user = req.user!;
     const { token } = req.params;
 
     const { roomId, roomName, roomSlug, invalidInvitationReason } = await this.roomService.verifyInvitationToken({
@@ -143,9 +164,9 @@ export default class RoomController {
     return this.pageRenderer.sendPage(req, res, PAGE_NAME.roomMembershipConfirmation, initialState);
   }
 
-  async handleGetRooms(req, res) {
-    const { user } = req;
-    const { userRole } = req.query;
+  async handleGetRooms(req: Request, res: Response) {
+    const user = req.user!;
+    const { userRole } = req.query as unknown as z.infer<typeof getRoomsQuerySchema>;
 
     let rooms;
     switch (userRole) {
@@ -168,8 +189,8 @@ export default class RoomController {
     return res.send({ rooms: mappedRooms });
   }
 
-  async handleGetRoom(req, res) {
-    const { user } = req;
+  async handleGetRoom(req: Request<z.infer<typeof getRoomParamsSchema>>, res: Response) {
+    const user = req.user!;
     const { roomId } = req.params;
 
     const room = await this.roomService.getRoomById(roomId);
@@ -187,16 +208,19 @@ export default class RoomController {
     return res.send({ room: mappedRoom });
   }
 
-  async handlePostRoom(req, res) {
-    const { user } = req;
+  async handlePostRoom(req: Request<unknown, unknown, z.infer<typeof postRoomBodySchema>>, res: Response) {
+    const user = req.user!;
     const { name, slug, isCollaborative, shortDescription } = req.body;
     const newRoom = await this.roomService.createRoom({ name, slug, isCollaborative, shortDescription, user });
 
     return res.status(201).send(newRoom);
   }
 
-  async handlePatchRoomMetadata(req, res) {
-    const { user } = req;
+  async handlePatchRoomMetadata(
+    req: Request<z.infer<typeof patchRoomParamsSchema>, unknown, z.infer<typeof patchRoomMetadataBodySchema>>,
+    res: Response
+  ) {
+    const user = req.user!;
     const { roomId } = req.params;
     const { name, slug, isCollaborative, shortDescription } = req.body;
 
@@ -216,13 +240,16 @@ export default class RoomController {
       isCollaborative,
       shortDescription
     });
-    const mappedRoom = await this.clientDataMappingService.mapRoom({ room: updatedRoom, viewingUser: user });
+    const mappedRoom = await this.clientDataMappingService.mapRoom({ room: updatedRoom!, viewingUser: user });
 
     return res.status(201).send({ room: mappedRoom });
   }
 
-  async handlePatchRoomContent(req, res) {
-    const { user } = req;
+  async handlePatchRoomContent(
+    req: Request<z.infer<typeof patchRoomParamsSchema>, unknown, z.infer<typeof patchRoomContentBodySchema>>,
+    res: Response
+  ) {
+    const user = req.user!;
     const { roomId } = req.params;
     const { overview } = req.body;
 
@@ -237,13 +264,16 @@ export default class RoomController {
     }
 
     const updatedRoom = await this.roomService.updateRoomContent(roomId, { overview });
-    const mappedRoom = await this.clientDataMappingService.mapRoom({ room: updatedRoom, viewingUser: user });
+    const mappedRoom = await this.clientDataMappingService.mapRoom({ room: updatedRoom!, viewingUser: user });
 
     return res.status(201).send({ room: mappedRoom });
   }
 
-  async handlePatchRoomDocuments(req, res) {
-    const { user } = req;
+  async handlePatchRoomDocuments(
+    req: Request<z.infer<typeof patchRoomParamsSchema>, unknown, z.infer<typeof patchRoomDocumentsBodySchema>>,
+    res: Response
+  ) {
+    const user = req.user!;
     const { roomId } = req.params;
     const { documentIds } = req.body;
 
@@ -258,13 +288,13 @@ export default class RoomController {
     }
 
     const updatedRoom = await this.roomService.updateRoomDocumentsOrder(roomId, documentIds);
-    const mappedRoom = await this.clientDataMappingService.mapRoom({ room: updatedRoom, viewingUser: user });
+    const mappedRoom = await this.clientDataMappingService.mapRoom({ room: updatedRoom!, viewingUser: user });
 
     return res.status(201).send({ room: mappedRoom });
   }
 
-  async handleDeleteRoomsOwnedByUser(req, res) {
-    const { userId } = req.query;
+  async handleDeleteRoomsOwnedByUser(req: Request, res: Response) {
+    const { userId } = req.query as unknown as z.infer<typeof deleteRoomsOwnedByUserQuerySchema>;
 
     const roomOwner = await this.userService.getUserById(userId);
 
@@ -281,8 +311,8 @@ export default class RoomController {
     return res.send({});
   }
 
-  async handleDeleteOwnRoom(req, res) {
-    const { user } = req;
+  async handleDeleteOwnRoom(req: Request<z.infer<typeof deleteRoomParamsSchema>>, res: Response) {
+    const user = req.user!;
     const { roomId } = req.params;
 
     const room = await this.roomService.getRoomById(roomId);
@@ -300,8 +330,8 @@ export default class RoomController {
     return res.send({});
   }
 
-  async handleDeleteRoomMember(req, res) {
-    const { user } = req;
+  async handleDeleteRoomMember(req: Request<z.infer<typeof deleteRoomMemberParamsSchema>>, res: Response) {
+    const user = req.user!;
     const { roomId, memberUserId } = req.params;
 
     const room = await this.roomService.getRoomById(roomId);
@@ -316,7 +346,7 @@ export default class RoomController {
     }
 
     const updatedRoom = await this.roomService.removeRoomMember({ room, memberUserId });
-    const mappedRoom = await this.clientDataMappingService.mapRoom({ room: updatedRoom, viewingUser: user });
+    const mappedRoom = await this.clientDataMappingService.mapRoom({ room: updatedRoom!, viewingUser: user });
     if (memberUserId !== user._id) {
       await this.mailService.sendRoomMemberRemovalNotificationEmail({
         roomName: room.name,
@@ -327,8 +357,8 @@ export default class RoomController {
     return res.send({ room: mappedRoom });
   }
 
-  async handleDeleteRoomInvitation(req, res) {
-    const { user } = req;
+  async handleDeleteRoomInvitation(req: Request<z.infer<typeof deleteRoomInvitationParamsSchema>>, res: Response) {
+    const user = req.user!;
     const { invitationId } = req.params;
 
     const invitation = await this.roomService.getRoomInvitationById(invitationId);
@@ -336,7 +366,7 @@ export default class RoomController {
       throw new NotFound();
     }
 
-    const room = await this.roomService.getRoomById(invitation.roomId);
+    const room = (await this.roomService.getRoomById(invitation.roomId))!;
     if (!isRoomOwner({ room, userId: user._id })) {
       throw new Forbidden(NOT_ROOM_OWNER_ERROR_MESSAGE);
     }
@@ -352,9 +382,9 @@ export default class RoomController {
     return res.send({ invitations: mappedInvitations });
   }
 
-  async handleGetRoomInvitations(req, res) {
-    const { user } = req;
-    const invitations = await this.roomService.getRoomInvitationsByEmail(user.email);
+  async handleGetRoomInvitations(req: Request, res: Response) {
+    const user = req.user!;
+    const invitations = await this.roomService.getRoomInvitationsByEmail(user.email!);
     const mappedInvitations = await Promise.all(
       invitations.map(invitation => this.clientDataMappingService.mapUserOwnRoomInvitations(invitation))
     );
@@ -362,8 +392,11 @@ export default class RoomController {
     return res.send({ invitations: mappedInvitations });
   }
 
-  async handlePostRoomInvitations(req, res) {
-    const { user } = req;
+  async handlePostRoomInvitations(
+    req: Request<unknown, unknown, z.infer<typeof postRoomInvitationsBodySchema>>,
+    res: Response
+  ) {
+    const user = req.user!;
     const { roomId, emails } = req.body;
 
     const { room, ownerUser, invitations } = await this.roomService.createOrUpdateInvitations({
@@ -380,26 +413,32 @@ export default class RoomController {
     return res.status(201).send(invitations);
   }
 
-  async handlePostRoomInvitationConfirm(req, res) {
-    const { user } = req;
+  async handlePostRoomInvitationConfirm(
+    req: Request<unknown, unknown, z.infer<typeof postRoomInvitationConfirmBodySchema>>,
+    res: Response
+  ) {
+    const user = req.user!;
     const { token } = req.body;
     await this.roomService.confirmInvitation({ token, user });
 
     return res.status(201).end();
   }
 
-  async handlePostRoomMessage(req, res) {
-    const { user } = req;
+  async handlePostRoomMessage(
+    req: Request<{ roomId: string }, unknown, z.infer<typeof postRoomMessageBodySchema>>,
+    res: Response
+  ) {
+    const user = req.user!;
     const { roomId } = req.params;
     const { text, emailNotification } = req.body;
 
-    const room = await this.roomService.getRoomById(roomId);
+    const room = (await this.roomService.getRoomById(roomId))!;
     if (!isRoomOwner({ room, userId: user._id })) {
       throw new Forbidden(NOT_ROOM_OWNER_ERROR_MESSAGE);
     }
 
     const updatedRoom = await this.roomService.createRoomMessage({ room, text, emailNotification });
-    const mappedRoom = await this.clientDataMappingService.mapRoom({ room: updatedRoom, viewingUser: user });
+    const mappedRoom = await this.clientDataMappingService.mapRoom({ room: updatedRoom!, viewingUser: user });
 
     if (emailNotification) {
       await this.mailService.sendRoomMessageEmailsToMembers({ room });
@@ -408,25 +447,25 @@ export default class RoomController {
     return res.status(201).send({ room: mappedRoom });
   }
 
-  async handleDeleteRoomMessage(req, res) {
-    const { user } = req;
+  async handleDeleteRoomMessage(req: Request<z.infer<typeof deleteRoomMessageParamsSchema>>, res: Response) {
+    const user = req.user!;
     const { roomId, messageKey } = req.params;
 
-    const room = await this.roomService.getRoomById(roomId);
+    const room = (await this.roomService.getRoomById(roomId))!;
     if (!isRoomOwner({ room, userId: user._id })) {
       throw new Forbidden(NOT_ROOM_OWNER_ERROR_MESSAGE);
     }
 
     const updatedRoom = await this.roomService.deleteRoomMessage({ room, messageKey });
-    const mappedRoom = await this.clientDataMappingService.mapRoom({ room: updatedRoom, viewingUser: user });
+    const mappedRoom = await this.clientDataMappingService.mapRoom({ room: updatedRoom!, viewingUser: user });
 
     return res.send({ room: mappedRoom });
   }
 
-  async handleGetRoomPage(req, res) {
-    const { user } = req;
+  async handleGetRoomPage(req: Request<z.infer<typeof getRoomWithSlugParamsSchema>>, res: Response) {
+    const user = req.user!;
     const { roomId } = req.params;
-    const routeWildcardValue = getRouteWildcardValue(req.params.slug);
+    const routeWildcardValue = getRouteWildcardValue(req.params.slug as string[] | undefined);
 
     const room = await this.roomService.getRoomById(roomId);
     if (!room) {
@@ -475,7 +514,10 @@ export default class RoomController {
     return this.pageRenderer.sendPage(req, res, PAGE_NAME.room, initialState);
   }
 
-  async handleAuthorizeResourcesAccess(req, res) {
+  async handleAuthorizeResourcesAccess(
+    req: Request<z.infer<typeof getAuthorizeResourcesAccessParamsSchema>>,
+    res: Response
+  ) {
     const { roomId } = req.params;
 
     const userId = req.user?._id;
@@ -491,7 +533,7 @@ export default class RoomController {
     return res.status(200).end();
   }
 
-  async _deleteRoomAndNotify({ room, roomOwner }) {
+  async _deleteRoomAndNotify({ room, roomOwner }: { room: DbRoom; roomOwner: DbUser }) {
     await this.roomService.deleteRoom({ room, roomOwner });
     await this.mailService.sendRoomDeletionNotificationEmails({
       roomName: room.name,
@@ -500,73 +542,74 @@ export default class RoomController {
     });
   }
 
-  registerApi(router) {
+  registerApi(router: Router) {
     router.get(
       '/api/v1/rooms',
-      [needsPermission(permissions.CREATE_CONTENT), validateQuery(getRoomsQuerySchema)],
+      needsPermission(permissions.CREATE_CONTENT),
+      validateQuery(getRoomsQuerySchema),
       (req, res) => this.handleGetRooms(req, res)
     );
 
     router.get(
       '/api/v1/rooms/:roomId',
-      [needsPermission(permissions.CREATE_CONTENT), validateParams(getRoomParamsSchema)],
+      needsPermission(permissions.CREATE_CONTENT),
+      validateParams(getRoomParamsSchema),
       (req, res) => this.handleGetRoom(req, res)
     );
 
     router.post(
       '/api/v1/rooms',
-      [needsPermission(permissions.CREATE_CONTENT), jsonParser, validateBody(postRoomBodySchema)],
+      needsPermission(permissions.CREATE_CONTENT),
+      jsonParser,
+      validateBody(postRoomBodySchema),
       (req, res) => this.handlePostRoom(req, res)
     );
 
     router.patch(
       '/api/v1/rooms/:roomId/metadata',
-      [
-        needsPermission(permissions.CREATE_CONTENT),
-        jsonParser,
-        validateParams(patchRoomParamsSchema),
-        validateBody(patchRoomMetadataBodySchema)
-      ],
+      needsPermission(permissions.CREATE_CONTENT),
+      jsonParser,
+      validateParams(patchRoomParamsSchema),
+      validateBody(patchRoomMetadataBodySchema),
       (req, res) => this.handlePatchRoomMetadata(req, res)
     );
 
     router.patch(
       '/api/v1/rooms/:roomId/content',
-      [
-        needsPermission(permissions.CREATE_CONTENT),
-        jsonParser,
-        validateParams(patchRoomParamsSchema),
-        validateBody(patchRoomContentBodySchema)
-      ],
+      needsPermission(permissions.CREATE_CONTENT),
+      jsonParser,
+      validateParams(patchRoomParamsSchema),
+      validateBody(patchRoomContentBodySchema),
       (req, res) => this.handlePatchRoomContent(req, res)
     );
 
     router.patch(
       '/api/v1/rooms/:roomId/documents',
-      [
-        needsPermission(permissions.CREATE_CONTENT),
-        jsonParser,
-        validateParams(patchRoomParamsSchema),
-        validateBody(patchRoomDocumentsBodySchema)
-      ],
+      needsPermission(permissions.CREATE_CONTENT),
+      jsonParser,
+      validateParams(patchRoomParamsSchema),
+      validateBody(patchRoomDocumentsBodySchema),
       (req, res) => this.handlePatchRoomDocuments(req, res)
     );
 
     router.delete(
       '/api/v1/rooms',
-      [needsPermission(permissions.DELETE_ANY_PRIVATE_CONTENT), validateQuery(deleteRoomsOwnedByUserQuerySchema)],
+      needsPermission(permissions.DELETE_ANY_PRIVATE_CONTENT),
+      validateQuery(deleteRoomsOwnedByUserQuerySchema),
       (req, res) => this.handleDeleteRoomsOwnedByUser(req, res)
     );
 
     router.delete(
       '/api/v1/rooms/:roomId',
-      [needsPermission(permissions.CREATE_CONTENT), validateParams(deleteRoomParamsSchema)],
+      needsPermission(permissions.CREATE_CONTENT),
+      validateParams(deleteRoomParamsSchema),
       (req, res) => this.handleDeleteOwnRoom(req, res)
     );
 
     router.delete(
       '/api/v1/rooms/:roomId/members/:memberUserId',
-      [needsPermission(permissions.CREATE_CONTENT), validateParams(deleteRoomMemberParamsSchema)],
+      needsPermission(permissions.CREATE_CONTENT),
+      validateParams(deleteRoomMemberParamsSchema),
       (req, res) => this.handleDeleteRoomMember(req, res)
     );
 
@@ -602,31 +645,39 @@ export default class RoomController {
 
     router.post(
       '/api/v1/room-invitations',
-      [needsPermission(permissions.CREATE_CONTENT), jsonParser, validateBody(postRoomInvitationsBodySchema)],
+      needsPermission(permissions.CREATE_CONTENT),
+      jsonParser,
+      validateBody(postRoomInvitationsBodySchema),
       (req, res) => this.handlePostRoomInvitations(req, res)
     );
 
     router.delete(
       '/api/v1/room-invitations/:invitationId',
-      [needsPermission(permissions.CREATE_CONTENT), validateParams(deleteRoomInvitationParamsSchema)],
+      needsPermission(permissions.CREATE_CONTENT),
+      validateParams(deleteRoomInvitationParamsSchema),
       (req, res) => this.handleDeleteRoomInvitation(req, res)
     );
 
     router.post(
       '/api/v1/room-invitations/confirm',
-      [needsPermission(permissions.CREATE_CONTENT), jsonParser, validateBody(postRoomInvitationConfirmBodySchema)],
+      needsPermission(permissions.CREATE_CONTENT),
+      jsonParser,
+      validateBody(postRoomInvitationConfirmBodySchema),
       (req, res) => this.handlePostRoomInvitationConfirm(req, res)
     );
 
     router.post(
       '/api/v1/rooms/:roomId/messages',
-      [needsPermission(permissions.CREATE_CONTENT), jsonParser, validateBody(postRoomMessageBodySchema)],
+      needsPermission(permissions.CREATE_CONTENT),
+      jsonParser,
+      validateBody(postRoomMessageBodySchema),
       (req, res) => this.handlePostRoomMessage(req, res)
     );
 
     router.delete(
       '/api/v1/rooms/:roomId/messages/:messageKey',
-      [needsPermission(permissions.CREATE_CONTENT), validateParams(deleteRoomMessageParamsSchema)],
+      needsPermission(permissions.CREATE_CONTENT),
+      validateParams(deleteRoomMessageParamsSchema),
       (req, res) => this.handleDeleteRoomMessage(req, res)
     );
 
@@ -637,7 +688,7 @@ export default class RoomController {
     );
   }
 
-  registerPages(router) {
+  registerPages(router: Router) {
     router.get(
       '/rooms/:roomId{/*slug}',
       needsAuthentication(),

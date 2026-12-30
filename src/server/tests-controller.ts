@@ -1,3 +1,4 @@
+import type { Request, Response, Router } from 'express';
 import PageRenderer from './page-renderer.tsx';
 import permissions from '../domain/permissions.ts';
 import { PAGE_NAME } from '../domain/page-name.ts';
@@ -8,14 +9,22 @@ import ClientDataMappingService from '../services/client-data-mapping-service.ts
 class TestsController {
   static dependencies = [PageRenderer, RoomService, ClientDataMappingService];
 
-  constructor(pageRenderer, roomService, clientDataMappingService) {
+  pageRenderer: PageRenderer;
+  roomService: RoomService;
+  clientDataMappingService: ClientDataMappingService;
+
+  constructor(
+    pageRenderer: PageRenderer,
+    roomService: RoomService,
+    clientDataMappingService: ClientDataMappingService
+  ) {
     this.pageRenderer = pageRenderer;
     this.roomService = roomService;
     this.clientDataMappingService = clientDataMappingService;
   }
 
-  async handleGetTestsPage(req, res) {
-    const { user } = req;
+  async handleGetTestsPage(req: Request, res: Response) {
+    const user = req.user!;
 
     const rooms = await this.roomService.getRoomsOwnedByUser(user?._id || 'hihi');
     const room = rooms[0] || null;
@@ -41,7 +50,7 @@ class TestsController {
   }
 
   // Development only (D-072): the page is not served in production
-  registerPages(router) {
+  registerPages(router: Router) {
     if (process.env.NODE_ENV === 'development') {
       router.get('/tests', needsPermission(permissions.MANAGE_SETUP), (req, res) => this.handleGetTestsPage(req, res));
     }

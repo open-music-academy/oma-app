@@ -3,7 +3,9 @@ import HttpClient from './http-client.ts';
 class MediaTrashApiClient {
   static dependencies = [HttpClient];
 
-  constructor(httpClient) {
+  httpClient: HttpClient;
+
+  constructor(httpClient: HttpClient) {
     this.httpClient = httpClient;
   }
 
@@ -13,13 +15,13 @@ class MediaTrashApiClient {
       .then(res => res.data);
   }
 
-  deleteMediaTrashItem({ mediaTrashItemId }) {
+  deleteMediaTrashItem({ mediaTrashItemId }: { mediaTrashItemId: string }) {
     return this.httpClient
       .delete(`/api/v1/media-trash/items/${encodeURIComponent(mediaTrashItemId)}`, { responseType: 'json' })
       .then(res => res.data);
   }
 
-  restoreMediaTrashItem({ mediaTrashItemId }) {
+  restoreMediaTrashItem({ mediaTrashItemId }: { mediaTrashItemId: string }) {
     return this.httpClient
       .post('/api/v1/media-trash/restored-items', { mediaTrashItemId }, { responseType: 'json' })
       .then(res => res.data);

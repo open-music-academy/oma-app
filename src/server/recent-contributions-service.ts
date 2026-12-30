@@ -6,12 +6,15 @@ const MAX_DAYS_SINCE_CONTRIBUTION = 90;
 class RecentContributionsService {
   static dependencies = [DocumentStore, MediaLibraryItemStore];
 
-  constructor(documentStore, mediaLibraryItemStore) {
+  documentStore: DocumentStore;
+  mediaLibraryItemStore: MediaLibraryItemStore;
+
+  constructor(documentStore: DocumentStore, mediaLibraryItemStore: MediaLibraryItemStore) {
     this.documentStore = documentStore;
     this.mediaLibraryItemStore = mediaLibraryItemStore;
   }
 
-  async getRecentDocuments({ page, pageSize }) {
+  async getRecentDocuments({ page, pageSize }: { page: number; pageSize: number }) {
     const dateLimit = new Date();
     dateLimit.setDate(dateLimit.getDate() - MAX_DAYS_SINCE_CONTRIBUTION);
 
@@ -24,7 +27,7 @@ class RecentContributionsService {
     return { documents, totalCount };
   }
 
-  async getRecentMediaLibraryItems({ page, pageSize }) {
+  async getRecentMediaLibraryItems({ page, pageSize }: { page: number; pageSize: number }) {
     const dateLimit = new Date();
     dateLimit.setDate(dateLimit.getDate() - MAX_DAYS_SINCE_CONTRIBUTION);
 

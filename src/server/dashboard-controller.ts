@@ -1,3 +1,4 @@
+import type { Request, Response, Router } from 'express';
 import PageRenderer from './page-renderer.tsx';
 import { PAGE_NAME } from '../domain/page-name.ts';
 import UserService from '../services/user-service.ts';
@@ -22,14 +23,22 @@ class DashboardController {
     PageRenderer
   ];
 
+  userService: UserService;
+  roomService: RoomService;
+  pageRenderer: PageRenderer;
+  documentService: DocumentService;
+  notificationService: NotificationService;
+  documentInputService: DocumentInputService;
+  clientDataMappingService: ClientDataMappingService;
+
   constructor(
-    userService,
-    roomService,
-    documentService,
-    documentInputService,
-    notificationService,
-    clientDataMappingService,
-    pageRenderer
+    userService: UserService,
+    roomService: RoomService,
+    documentService: DocumentService,
+    documentInputService: DocumentInputService,
+    notificationService: NotificationService,
+    clientDataMappingService: ClientDataMappingService,
+    pageRenderer: PageRenderer
   ) {
     this.userService = userService;
     this.roomService = roomService;
@@ -40,12 +49,13 @@ class DashboardController {
     this.clientDataMappingService = clientDataMappingService;
   }
 
-  async handleGetDashboardPage(req, res) {
-    const { user } = req;
+  async handleGetDashboardPage(req: Request, res: Response) {
+    const user = req.user!;
 
     const initialTab = req.query.tab || DASHBOARD_TAB_KEY.activities;
 
-    const initialState = {
+    // The page gets the data of its initial tab, the rest is loaded later
+    const initialState: Record<string, unknown> = {
       initialTab,
       rooms: [],
       favorites: [],
@@ -71,7 +81,7 @@ class DashboardController {
       initialState.documents = mappedDocuments;
     } else if (initialTab === DASHBOARD_TAB_KEY.rooms) {
       const rooms = await this.roomService.getRoomsOwnedOrJoinedByUser(user._id);
-      const invitations = await this.roomService.getRoomInvitationsByEmail(user.email);
+      const invitations = await this.roomService.getRoomInvitationsByEmail(user.email!);
       const mappedRooms = await Promise.all(
         rooms.map(room => this.clientDataMappingService.mapRoom({ room, viewingUser: user }))
       );
@@ -112,7 +122,7 @@ class DashboardController {
     return this.pageRenderer.sendPage(req, res, PAGE_NAME.dashboard, initialState);
   }
 
-  registerPages(router) {
+  registerPages(router: Router) {
     router.get('/dashboard', needsAuthentication(), validateQuery(getDashboardPageQuerySchema), (req, res) =>
       this.handleGetDashboardPage(req, res)
     );

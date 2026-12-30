@@ -245,7 +245,7 @@ class UserService {
     await this.userStore.saveUser(clearedUserData);
   }
 
-  async updateUserStoragePlan(userId: string, storagePlanId: string) {
+  async updateUserStoragePlan(userId: string, storagePlanId: string | null) {
     logger.info(`Updating storage plan for user with id ${userId}: ${storagePlanId || '<null>'}`);
 
     const user = await this.userStore.getUserById(userId);

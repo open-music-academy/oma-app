@@ -1,3 +1,5 @@
+import type { NextFunction, Request, Response, Router } from 'express';
+import type { Details } from 'express-useragent';
 import Logger from '../common/logger.ts';
 import PageRenderer from './page-renderer.tsx';
 import { PAGE_NAME } from '../domain/page-name.ts';
@@ -10,21 +12,23 @@ const MIN_SAFARI_VERSION = { major: 16, minor: 4 };
 class UserAgentController {
   static dependencies = [PageRenderer];
 
-  constructor(pageRenderer) {
+  pageRenderer: PageRenderer;
+
+  constructor(pageRenderer: PageRenderer) {
     this.pageRenderer = pageRenderer;
   }
 
-  isSpecificallyAllowedUserAgent(useragent) {
+  isSpecificallyAllowedUserAgent(useragent: Details) {
     return (useragent.source || '').includes('Microsoft Office');
   }
 
-  isUnsuportedUserAgent(useragent) {
+  isUnsuportedUserAgent(useragent: Details) {
     if (useragent.isIE) {
       return true;
     }
     // Crawlers such as Applebot name an old Safari version although they run current code
     if (useragent.isSafari && !useragent.isBot) {
-      const [major, minor = 0] = useragent.version.split('.').map(part => parseInt(part, 10));
+      const [major, minor = 0] = useragent.version.split('.').map((part: string) => parseInt(part, 10));
       return (
         major < MIN_SAFARI_VERSION.major || (major === MIN_SAFARI_VERSION.major && minor < MIN_SAFARI_VERSION.minor)
       );
@@ -32,16 +36,16 @@ class UserAgentController {
     return false;
   }
 
-  handleDetectBrowserSupport(req, res, next) {
+  handleDetectBrowserSupport(req: Request, res: Response, next: NextFunction) {
     if (req.url.includes(PAGE_NAME.browserNotSupported)) {
       return next();
     }
 
-    if (this.isSpecificallyAllowedUserAgent(req.useragent)) {
+    if (this.isSpecificallyAllowedUserAgent(req.useragent!)) {
       return next();
     }
 
-    if (this.isUnsuportedUserAgent(req.useragent)) {
+    if (this.isUnsuportedUserAgent(req.useragent!)) {
       logger.warn(`Browser not supported. Redirecting due to useragent being: ${JSON.stringify(req.useragent)}`);
       // Temporary: browsers remember a permanent redirect and would still follow it after an update
       return res.redirect(302, `/${PAGE_NAME.browserNotSupported}`);
@@ -50,15 +54,15 @@ class UserAgentController {
     return next();
   }
 
-  registerMiddleware(router) {
+  registerMiddleware(router: Router) {
     router.use((req, res, next) => this.handleDetectBrowserSupport(req, res, next));
   }
 
-  handleGetNotSupportedBrowserPage(req, res) {
+  handleGetNotSupportedBrowserPage(req: Request, res: Response) {
     return this.pageRenderer.sendPage(req, res, PAGE_NAME.browserNotSupported);
   }
 
-  registerPages(router) {
+  registerPages(router: Router) {
     router.get(`/${PAGE_NAME.browserNotSupported}`, (req, res) => this.handleGetNotSupportedBrowserPage(req, res));
   }
 }

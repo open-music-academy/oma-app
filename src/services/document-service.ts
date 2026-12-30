@@ -49,7 +49,7 @@ const logger = new Logger(import.meta.url);
 const { BadRequest, Forbidden, NotFound } = httpErrors;
 
 /** The properties of a new revision; what is missing gets its default value */
-type DocumentRevisionData = Partial<Omit<DbDocumentRevision, '_id' | 'createdOn' | 'sections'>> & {
+export type DocumentRevisionData = Partial<Omit<DbDocumentRevision, '_id' | 'createdOn' | 'sections'>> & {
   _id?: string | null;
   createdOn?: Date | null;
   sections?: SectionData[];

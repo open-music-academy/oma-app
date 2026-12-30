@@ -1,13 +1,16 @@
+import type { BatchType } from '../domain/constants.ts';
 import HttpClient from './http-client.ts';
 
 class BatchApiClient {
   static dependencies = [HttpClient];
 
-  constructor(httpClient) {
+  httpClient: HttpClient;
+
+  constructor(httpClient: HttpClient) {
     this.httpClient = httpClient;
   }
 
-  getBatch(batchId) {
+  getBatch(batchId: string) {
     return this.httpClient
       .get(`/api/v1/batches/${encodeURIComponent(batchId)}`, { responseType: 'json' })
       .then(res => res.data);
@@ -17,7 +20,7 @@ class BatchApiClient {
     return this.httpClient.get('/api/v1/latest-batches', { responseType: 'json' }).then(res => res.data);
   }
 
-  postBatchRequest(batchType) {
+  postBatchRequest(batchType: BatchType) {
     return this.httpClient
       .post(`/api/v1/batch-request/${encodeURIComponent(batchType)}`, null, { responseType: 'json' })
       .then(res => res.data);

@@ -1,3 +1,5 @@
+import type { z } from 'zod';
+import type { Request, Response, Router } from 'express';
 import PageRenderer from './page-renderer.tsx';
 import permissions from '../domain/permissions.ts';
 import { PAGE_NAME } from '../domain/page-name.ts';
@@ -16,29 +18,39 @@ import {
 class StatisticsController {
   static dependencies = [StatisticsService, PageRenderer, ClientDataMappingService];
 
-  constructor(statisticsService, pageRenderer, clientDataMappingService) {
+  statisticsService: StatisticsService;
+  pageRenderer: PageRenderer;
+  clientDataMappingService: ClientDataMappingService;
+
+  constructor(
+    statisticsService: StatisticsService,
+    pageRenderer: PageRenderer,
+    clientDataMappingService: ClientDataMappingService
+  ) {
     this.statisticsService = statisticsService;
     this.pageRenderer = pageRenderer;
     this.clientDataMappingService = clientDataMappingService;
   }
 
-  handleGetStatisticsPage(req, res) {
+  handleGetStatisticsPage(req: Request, res: Response) {
     return this.pageRenderer.sendPage(req, res, PAGE_NAME.statistics);
   }
 
-  async handleGetTags(req, res) {
+  async handleGetTags(req: Request, res: Response) {
     const tags = await this.statisticsService.getTagsWithUsageCounts();
     return res.send({ tags });
   }
 
-  async handleGetTagDetails(req, res) {
+  async handleGetTagDetails(req: Request<z.infer<typeof getTagDetailsParamsSchema>>, res: Response) {
     const { tag } = req.params;
     const tagDetails = await this.statisticsService.getTagUsageDetails({ tag });
     return res.send({ tagDetails });
   }
 
-  async handleGetDocumentRequests(req, res) {
-    const { registeredFrom, registeredUntil, daysOfWeek } = req.query;
+  async handleGetDocumentRequests(req: Request, res: Response) {
+    const { registeredFrom, registeredUntil, daysOfWeek } = req.query as unknown as z.infer<
+      typeof getDocumentRequestsQuerySchema
+    >;
 
     const parsedRegisteredFrom = parseTime(registeredFrom);
     const parsedRegisteredUntil = parseTime(registeredUntil);
@@ -53,13 +65,15 @@ class StatisticsController {
     return res.send({ documentRequestCounters });
   }
 
-  async handleGetSearchRequests(req, res) {
+  async handleGetSearchRequests(req: Request, res: Response) {
     const searchRequests = await this.statisticsService.getSearchRequests();
     return res.send({ searchRequests });
   }
 
-  async handleGetUserContributions(req, res) {
-    const { contributedFrom, contributedUntil } = req.query;
+  async handleGetUserContributions(req: Request, res: Response) {
+    const { contributedFrom, contributedUntil } = req.query as unknown as z.infer<
+      typeof getUserContributionsQuerySchema
+    >;
 
     const parsedContributedFrom = parseTime(contributedFrom);
     const parsedContributedUntil = parseTime(contributedUntil);
@@ -72,9 +86,14 @@ class StatisticsController {
     return res.send({ userContributions });
   }
 
-  async handleGetUserContributionsDetails(req, res) {
+  async handleGetUserContributionsDetails(
+    req: Request<z.infer<typeof getUserContributionsDetailsParamsSchema>>,
+    res: Response
+  ) {
     const { userId } = req.params;
-    const { contributedFrom, contributedUntil } = req.query;
+    const { contributedFrom, contributedUntil } = req.query as unknown as z.infer<
+      typeof getUserContributionsQuerySchema
+    >;
 
     const parsedContributedFrom = parseTime(contributedFrom);
     const parsedContributedUntil = parseTime(contributedUntil);
@@ -88,13 +107,13 @@ class StatisticsController {
     return res.send({ contributions, documents });
   }
 
-  registerPages(router) {
+  registerPages(router: Router) {
     router.get('/statistics', needsPermission(permissions.VIEW_STATISTICS), (req, res) =>
       this.handleGetStatisticsPage(req, res)
     );
   }
 
-  registerApi(router) {
+  registerApi(router: Router) {
     router.get('/api/v1/statistics/tags', needsPermission(permissions.VIEW_STATISTICS), (req, res) =>
       this.handleGetTags(req, res)
     );

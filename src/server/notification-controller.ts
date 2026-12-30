@@ -1,3 +1,5 @@
+import type { z } from 'zod';
+import type { NextFunction, Request, Response, Router } from 'express';
 import express from 'express';
 import { validateBody } from '../domain/validation-middleware.ts';
 import NotificationService from '../services/notification-service.ts';
@@ -10,13 +12,16 @@ const jsonParser = express.json();
 class NotificationController {
   static dependencies = [NotificationService, ClientDataMappingService];
 
-  constructor(notificationService, clientDataMappingService) {
+  notificationService: NotificationService;
+  clientDataMappingService: ClientDataMappingService;
+
+  constructor(notificationService: NotificationService, clientDataMappingService: ClientDataMappingService) {
     this.notificationService = notificationService;
     this.clientDataMappingService = clientDataMappingService;
   }
 
-  async handleGetNotificationGroups(req, res) {
-    const { user } = req;
+  async handleGetNotificationGroups(req: Request, res: Response) {
+    const user = req.user!;
     const notificationGroups = await this.notificationService.getNotificationGroups({ user });
     const mappedNotificationGroups = await this.clientDataMappingService.mapUserNotificationGroups(
       notificationGroups,
@@ -25,8 +30,11 @@ class NotificationController {
     return res.send({ notificationGroups: mappedNotificationGroups });
   }
 
-  async handleDeleteNotifications(req, res) {
-    const { user } = req;
+  async handleDeleteNotifications(
+    req: Request<unknown, unknown, z.infer<typeof deleteNotificationsBodySchema>>,
+    res: Response
+  ) {
+    const user = req.user!;
     const { notificationIds } = req.body;
 
     await this.notificationService.deleteUserNotificationsByIds({ user, notificationIds });
@@ -38,7 +46,7 @@ class NotificationController {
     return res.send({ notificationGroups: mappedNotificationGroups });
   }
 
-  async handleBeforePages(req, _res, next) {
+  async handleBeforePages(req: Request, _res: Response, next: NextFunction) {
     let notificationsCount;
     try {
       const { user } = req;
@@ -57,19 +65,21 @@ class NotificationController {
     next();
   }
 
-  registerApi(router) {
+  registerApi(router: Router) {
     router.get('/api/v1/notifications/groups', needsAuthentication(), (req, res) =>
       this.handleGetNotificationGroups(req, res)
     );
 
     router.delete(
       '/api/v1/notifications',
-      [needsAuthentication(), jsonParser, validateBody(deleteNotificationsBodySchema)],
+      needsAuthentication(),
+      jsonParser,
+      validateBody(deleteNotificationsBodySchema),
       (req, res) => this.handleDeleteNotifications(req, res)
     );
   }
 
-  registerBeforePages(router) {
+  registerBeforePages(router: Router) {
     router.use((req, res, next) => this.handleBeforePages(req, res, next));
   }
 }

@@ -1,3 +1,5 @@
+import type { z } from 'zod';
+import type { Request, Response, Router } from 'express';
 import express from 'express';
 import permissions from '../domain/permissions.ts';
 import needsPermission from '../domain/needs-permission-middleware.ts';
@@ -11,35 +13,40 @@ const jsonParser = express.json();
 class DocumentRatingController {
   static dependencies = [DocumentRatingService];
 
-  constructor(documentRatingService) {
+  documentRatingService: DocumentRatingService;
+
+  constructor(documentRatingService: DocumentRatingService) {
     this.documentRatingService = documentRatingService;
   }
 
-  async handleGetRatingsForContentManagement(_req, res) {
+  async handleGetRatingsForContentManagement(_req: Request, res: Response) {
     const documentRatings = await this.documentRatingService.getAllDocumentRatings();
     return res.status(200).send({ documentRatings });
   }
 
-  async handleGetRating(req, res) {
+  async handleGetRating(req: Request<z.infer<typeof ratingParamsSchema>>, res: Response) {
     const { documentId } = req.params;
-    const rating = await this.documentRatingService.getRating({ documentId, user: req.user });
+    const rating = await this.documentRatingService.getRating({ documentId, user: req.user! });
     return res.status(200).send(rating);
   }
 
-  async handlePostRating(req, res) {
+  async handlePostRating(
+    req: Request<z.infer<typeof ratingParamsSchema>, unknown, z.infer<typeof postRatingBodySchema>>,
+    res: Response
+  ) {
     const { value } = req.body;
     const { documentId } = req.params;
-    const documentRating = await this.documentRatingService.saveRating({ documentId, user: req.user, value });
+    const documentRating = await this.documentRatingService.saveRating({ documentId, user: req.user!, value });
     return res.status(201).send({ documentRating });
   }
 
-  async handleDeleteRating(req, res) {
+  async handleDeleteRating(req: Request<z.infer<typeof ratingParamsSchema>>, res: Response) {
     const { documentId } = req.params;
-    const documentRating = await this.documentRatingService.deleteRating({ documentId, user: req.user });
+    const documentRating = await this.documentRatingService.deleteRating({ documentId, user: req.user! });
     return res.send({ documentRating });
   }
 
-  registerApi(router) {
+  registerApi(router: Router) {
     router.get(
       '/api/v1/document-ratings/content-management',
       needsPermission(permissions.MANAGE_PUBLIC_CONTENT),

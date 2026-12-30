@@ -5,7 +5,9 @@ import { WIKIMEDIA_API_FILE_TYPE, WIKIMEDIA_COMMONS_API_URL } from '../utils/wik
 class WikimediaApiClient {
   static dependencies = [HttpClient];
 
-  constructor(httpClient) {
+  httpClient: HttpClient;
+
+  constructor(httpClient: HttpClient) {
     this.httpClient = httpClient;
   }
 
@@ -15,6 +17,12 @@ class WikimediaApiClient {
     thumbnailHeight = 180,
     limit = 50,
     offset = 0
+  }: {
+    searchText: string;
+    fileTypes?: string[];
+    thumbnailHeight?: number;
+    limit?: number;
+    offset?: number;
   }) {
     const queryString = urlUtils.composeQueryString({
       action: 'query',

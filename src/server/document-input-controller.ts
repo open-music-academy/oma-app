@@ -1,3 +1,5 @@
+import type { z } from 'zod';
+import type { Request, Response, Router } from 'express';
 import express from 'express';
 import Cdn from '../stores/cdn.ts';
 import httpErrors from 'http-errors';
@@ -8,7 +10,7 @@ import RoomService from '../services/room-service.ts';
 import DocumentService from '../services/document-service.ts';
 import multipartMiddleware from '../domain/multipart-middleware.ts';
 import needsPermission from '../domain/needs-permission-middleware.ts';
-import DocumentInputService from '../services/document-input-service.ts';
+import DocumentInputService, { type NewDocumentInputSections } from '../services/document-input-service.ts';
 import { isRoomOwnerOrInvitedCollaborator } from '../utils/room-utils.ts';
 import ClientDataMappingService from '../services/client-data-mapping-service.ts';
 import { validateBody, validateParams, validateQuery } from '../domain/validation-middleware.ts';
@@ -42,7 +44,21 @@ class DocumentInputController {
     Cdn
   ];
 
-  constructor(documentInputService, documentService, roomService, clientDataMappingService, pageRenderer, cdn) {
+  roomService: RoomService;
+  documentService: DocumentService;
+  documentInputService: DocumentInputService;
+  clientDataMappingService: ClientDataMappingService;
+  pageRenderer: PageRenderer;
+  cdn: Cdn;
+
+  constructor(
+    documentInputService: DocumentInputService,
+    documentService: DocumentService,
+    roomService: RoomService,
+    clientDataMappingService: ClientDataMappingService,
+    pageRenderer: PageRenderer,
+    cdn: Cdn
+  ) {
     this.roomService = roomService;
     this.documentService = documentService;
     this.documentInputService = documentInputService;
@@ -51,8 +67,8 @@ class DocumentInputController {
     this.cdn = cdn;
   }
 
-  async handleGetDocumentInputPage(req, res) {
-    const { user } = req;
+  async handleGetDocumentInputPage(req: Request<{ documentInputId: string }>, res: Response) {
+    const user = req.user!;
     const { documentInputId } = req.params;
 
     const documentInput = await this.documentInputService.getDocumentInputById({ documentInputId, user });
@@ -66,7 +82,7 @@ class DocumentInputController {
       throw new NotFound(`Document revision '${documentInput.documentRevisionId}' not found.`);
     }
 
-    const room = await this.roomService.getRoomById(documentRevision.roomId);
+    const room = (await this.roomService.getRoomById(documentRevision.roomId!))!;
     if (documentInput.createdBy !== user._id && !isRoomOwnerOrInvitedCollaborator({ room, userId: user._id })) {
       throw new Forbidden(`User is not authorized to view document input '${documentInputId}'`);
     }
@@ -83,18 +99,21 @@ class DocumentInputController {
     });
   }
 
-  async handleGetDocumentInput(req, res) {
-    const { user } = req;
+  async handleGetDocumentInput(req: Request<z.infer<typeof documentInputIdParamsOrQuerySchema>>, res: Response) {
+    const user = req.user!;
     const { documentInputId } = req.params;
 
     const documentInput = await this.documentInputService.getDocumentInputById({ documentInputId, user });
-    const document = await this.documentService.getDocumentById(documentInput.documentId);
+    const document = (await this.documentService.getDocumentById(documentInput.documentId))!;
     const mappedDocumentInput = await this.clientDataMappingService.mapDocumentInput({ documentInput, document });
 
     return res.send({ documentInput: mappedDocumentInput });
   }
 
-  async handleGetAllDocumentInputsCreatedByUser(req, res) {
+  async handleGetAllDocumentInputsCreatedByUser(
+    req: Request<z.infer<typeof getDocumentInputsCreatedByUserParams>>,
+    res: Response
+  ) {
     const { userId } = req.params;
 
     const documentInputs = await this.documentInputService.getAllDocumentInputsCreatedByUser(userId);
@@ -106,9 +125,12 @@ class DocumentInputController {
     return res.send({ documentInputs: mappedDocumentInputs });
   }
 
-  async handleGetDocumentInputsByDocumentId(req, res) {
+  async handleGetDocumentInputsByDocumentId(
+    req: Request<z.infer<typeof getDocumentInputsByDocumentIdParams>>,
+    res: Response
+  ) {
     const { documentId } = req.params;
-    const { createdByUserId } = req.query;
+    const { createdByUserId } = req.query as unknown as z.infer<typeof getDocumentInputsByDocumentIdQuery>;
 
     let documentInputs = await this.documentInputService.getDocumentInputsByDocumentId(documentId);
 
@@ -124,7 +146,7 @@ class DocumentInputController {
     return res.send({ documentInputs: mappeddocumentInputs });
   }
 
-  async handleGetDocumentInputsByRoomId(req, res) {
+  async handleGetDocumentInputsByRoomId(req: Request<z.infer<typeof getDocumentInputsByRoomIdParams>>, res: Response) {
     const { roomId } = req.params;
 
     const documentInputs = await this.documentInputService.getDocumentInputsByRoomId(roomId);
@@ -136,26 +158,38 @@ class DocumentInputController {
     return res.send({ documentInputs: mappeddocumentInputs });
   }
 
-  async handlePostDocumentInput(req, res) {
-    const { user, files } = req;
+  async handlePostDocumentInput(
+    req: Request<unknown, unknown, z.infer<typeof createDocumentInputDataBodySchema>>,
+    res: Response
+  ) {
+    const user = req.user!;
+    // From multer's storage in the CDN
+    const files = req.files as Express.MulterS3.File[];
     const { documentId, documentRevisionId, sections } = req.body;
 
     const documentInput = await this.documentInputService.createDocumentInput({
       documentId,
       documentRevisionId,
-      sections,
+      sections: sections as NewDocumentInputSections,
       files,
       user
     });
-    const document = await this.documentService.getDocumentById(documentInput.documentId);
+    const document = (await this.documentService.getDocumentById(documentInput.documentId))!;
 
     const mappedNewDocumentInput = await this.clientDataMappingService.mapDocumentInput({ documentInput, document });
 
     return res.status(201).send({ documentInput: mappedNewDocumentInput });
   }
 
-  async handlePostDocumentInputSectionComment(req, res) {
-    const { user } = req;
+  async handlePostDocumentInputSectionComment(
+    req: Request<
+      z.infer<typeof createDocumentInputSectionCommentParams>,
+      unknown,
+      z.infer<typeof createDocumentInputSectionCommentBodySchema>
+    >,
+    res: Response
+  ) {
+    const user = req.user!;
     const { text } = req.body;
     const { documentInputId, sectionKey } = req.params;
 
@@ -170,8 +204,15 @@ class DocumentInputController {
     return res.status(201).send({ documentInput: mappedDocumentInput });
   }
 
-  async handleDeleteDocumentInputSectionComment(req, res) {
-    const { user } = req;
+  async handleDeleteDocumentInputSectionComment(
+    req: Request<
+      z.infer<typeof deleteDocumentInputSectionCommentParams>,
+      unknown,
+      z.infer<typeof deleteDocumentInputSectionCommentBodySchema>
+    >,
+    res: Response
+  ) {
+    const user = req.user!;
     const { documentInputId, sectionKey } = req.params;
     const { commentKey } = req.body;
 
@@ -186,14 +227,20 @@ class DocumentInputController {
     return res.send({ documentInput: mappedDocumentInput });
   }
 
-  async handleHardDeleteDocumentInput(req, res) {
-    const { user } = req;
+  async handleHardDeleteDocumentInput(
+    req: Request<unknown, unknown, z.infer<typeof hardDeleteDocumentInputBodySchema>>,
+    res: Response
+  ) {
+    const user = req.user!;
     const { documentInputId } = req.body;
     await this.documentInputService.hardDeleteDocumentInput({ documentInputId, user });
     return res.send({});
   }
 
-  async handleAuthorizeResourcesAccess(req, res) {
+  async handleAuthorizeResourcesAccess(
+    req: Request<z.infer<typeof getAuthorizeResourcesAccessParamsSchema>>,
+    res: Response
+  ) {
     const { user } = req;
     const { documentInputId } = req.params;
 
@@ -212,13 +259,13 @@ class DocumentInputController {
     return res.status(notFoundOrForbidden ? 403 : 200).end();
   }
 
-  registerPages(router) {
+  registerPages(router: Router) {
     router.get('/doc-inputs/:documentInputId', needsPermission(permissions.CREATE_CONTENT), (req, res) =>
       this.handleGetDocumentInputPage(req, res)
     );
   }
 
-  registerApi(router) {
+  registerApi(router: Router) {
     router.get(
       '/api/v1/doc-inputs/:documentInputId',
       needsPermission(permissions.CREATE_CONTENT),

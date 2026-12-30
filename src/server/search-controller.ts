@@ -1,3 +1,5 @@
+import type { z } from 'zod';
+import type { Request, Response, Router } from 'express';
 import Logger from '../common/logger.ts';
 import PageRenderer from './page-renderer.tsx';
 import { PAGE_NAME } from '../domain/page-name.ts';
@@ -21,13 +23,20 @@ export default class SearchController {
     PageRenderer
   ];
 
+  pageRenderer: PageRenderer;
+  documentService: DocumentService;
+  mediaLibraryService: MediaLibraryService;
+  searchRequestService: SearchRequestService;
+  documentRatingService: DocumentRatingService;
+  clientDataMappingService: ClientDataMappingService;
+
   constructor(
-    documentService,
-    mediaLibraryService,
-    documentRatingService,
-    searchRequestService,
-    clientDataMappingService,
-    pageRenderer
+    documentService: DocumentService,
+    mediaLibraryService: MediaLibraryService,
+    documentRatingService: DocumentRatingService,
+    searchRequestService: SearchRequestService,
+    clientDataMappingService: ClientDataMappingService,
+    pageRenderer: PageRenderer
   ) {
     this.pageRenderer = pageRenderer;
     this.documentService = documentService;
@@ -37,12 +46,12 @@ export default class SearchController {
     this.clientDataMappingService = clientDataMappingService;
   }
 
-  handleGetSearchPage(req, res) {
+  handleGetSearchPage(req: Request, res: Response) {
     return this.pageRenderer.sendPage(req, res, PAGE_NAME.search, {});
   }
 
-  async handleGetSearchResult(req, res) {
-    const { query } = req.query;
+  async handleGetSearchResult(req: Request, res: Response) {
+    const { query } = req.query as unknown as z.infer<typeof getSearchQuerySchema>;
 
     const [documents, mediaLibraryItems] = await Promise.all([
       this.documentService.getSearchableDocumentsMetadataByTags(query),
@@ -71,11 +80,11 @@ export default class SearchController {
     return res.send(searchableResults);
   }
 
-  registerPages(router) {
+  registerPages(router: Router) {
     router.get('/search', validateQuery(getSearchQuerySchema), (req, res) => this.handleGetSearchPage(req, res));
   }
 
-  registerApi(router) {
+  registerApi(router: Router) {
     router.get('/api/v1/search', validateQuery(getSearchQuerySchema), (req, res) =>
       this.handleGetSearchResult(req, res)
     );

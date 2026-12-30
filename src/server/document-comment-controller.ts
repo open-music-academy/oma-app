@@ -1,3 +1,5 @@
+import type { z } from 'zod';
+import type { Request, Response, Router } from 'express';
 import express from 'express';
 import httpErrors from 'http-errors';
 import permissions from '../domain/permissions.ts';
@@ -19,14 +21,22 @@ const { BadRequest, NotFound } = httpErrors;
 class DocumentCommentController {
   static dependencies = [DocumentCommentService, DocumentService, ClientDataMappingService];
 
-  constructor(documentCommentService, documentService, clientDataMappingService) {
+  documentCommentService: DocumentCommentService;
+  documentService: DocumentService;
+  clientDataMappingService: ClientDataMappingService;
+
+  constructor(
+    documentCommentService: DocumentCommentService,
+    documentService: DocumentService,
+    clientDataMappingService: ClientDataMappingService
+  ) {
     this.documentCommentService = documentCommentService;
     this.documentService = documentService;
     this.clientDataMappingService = clientDataMappingService;
   }
 
-  async handleGetDocumentComments(req, res) {
-    const { documentId } = req.query;
+  async handleGetDocumentComments(req: Request, res: Response) {
+    const { documentId } = req.query as unknown as z.infer<typeof documentIdParamsOrQuerySchema>;
 
     const documentComments = await this.documentCommentService.getAllDocumentComments(documentId);
     const mappedDocumentComments = await this.clientDataMappingService.mapDocumentComments(documentComments);
@@ -34,8 +44,11 @@ class DocumentCommentController {
     return res.send({ documentComments: mappedDocumentComments });
   }
 
-  async handlePutDocumentComment(req, res) {
-    const { user } = req;
+  async handlePutDocumentComment(
+    req: Request<unknown, unknown, z.infer<typeof putDocumentCommentBodySchema>>,
+    res: Response
+  ) {
+    const user = req.user!;
     const data = req.body;
 
     const document = await this.documentService.getDocumentById(data.documentId);
@@ -49,15 +62,18 @@ class DocumentCommentController {
     return res.status(201).send(mappedDocumentComment);
   }
 
-  async handlePostDocumentCommentsTopic(req, res) {
+  async handlePostDocumentCommentsTopic(
+    req: Request<unknown, unknown, z.infer<typeof postDocumentCommentsTopicBodySchema>>,
+    res: Response
+  ) {
     const { documentId, oldTopic, newTopic } = req.body;
 
     await this.documentCommentService.updateDocumentCommentsTopic({ documentId, oldTopic, newTopic });
     return res.status(201).send();
   }
 
-  async handleDeleteDocumentComment(req, res) {
-    const { user } = req;
+  async handleDeleteDocumentComment(req: Request<z.infer<typeof documentCommentIdParamsOrQuerySchema>>, res: Response) {
+    const user = req.user!;
     const { documentCommentId } = req.params;
 
     const documentComment = await this.documentCommentService.getDocumentCommentById(documentCommentId);
@@ -71,8 +87,8 @@ class DocumentCommentController {
     return res.send({});
   }
 
-  registerApi(router) {
-    router.get('/api/v1/document-comments', [validateQuery(documentIdParamsOrQuerySchema)], (req, res) =>
+  registerApi(router: Router) {
+    router.get('/api/v1/document-comments', validateQuery(documentIdParamsOrQuerySchema), (req, res) =>
       this.handleGetDocumentComments(req, res)
     );
 
@@ -86,21 +102,17 @@ class DocumentCommentController {
 
     router.post(
       '/api/v1/document-comments/topic',
-      [
-        needsPermission(permissions.MANAGE_PUBLIC_CONTENT),
-        jsonParser,
-        validateBody(postDocumentCommentsTopicBodySchema)
-      ],
+      needsPermission(permissions.MANAGE_PUBLIC_CONTENT),
+      jsonParser,
+      validateBody(postDocumentCommentsTopicBodySchema),
       (req, res) => this.handlePostDocumentCommentsTopic(req, res)
     );
 
     router.delete(
       '/api/v1/document-comments/:documentCommentId',
-      [
-        needsPermission(permissions.DELETE_PUBLIC_CONTENT),
-        jsonParser,
-        validateParams(documentCommentIdParamsOrQuerySchema)
-      ],
+      needsPermission(permissions.DELETE_PUBLIC_CONTENT),
+      jsonParser,
+      validateParams(documentCommentIdParamsOrQuerySchema),
       (req, res) => this.handleDeleteDocumentComment(req, res)
     );
   }

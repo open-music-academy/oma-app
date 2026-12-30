@@ -196,7 +196,7 @@ export default class RoomService {
       slug,
       isCollaborative,
       shortDescription
-    }: { name: string; slug: string; isCollaborative: boolean; shortDescription: string }
+    }: { name: string; slug: string; isCollaborative: boolean; shortDescription?: string }
   ) {
     await this.roomStore.updateRoomMetadata(roomId, {
       name: name.trim(),

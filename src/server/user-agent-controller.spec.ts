@@ -1,6 +1,7 @@
 import sinon from 'sinon';
 import useragent from 'express-useragent';
 import httpMocks from 'node-mocks-http';
+import type PageRenderer from './page-renderer.tsx';
 import UserAgentController from './user-agent-controller.ts';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -38,7 +39,7 @@ describe('user-agent-controller', () => {
   let sut: UserAgentController;
 
   beforeEach(() => {
-    sut = new UserAgentController({ sendPage: sinon.fake() });
+    sut = new UserAgentController({ sendPage: sinon.fake() } as unknown as PageRenderer);
   });
 
   describe('handleDetectBrowserSupport', () => {

@@ -1,3 +1,4 @@
+import type { Router } from 'express';
 import { Container } from '../common/di.ts';
 import AmbController from './amb-controller.ts';
 import RoomController from './room-controller.ts';
@@ -62,15 +63,31 @@ const finalMiddlewareControllers = [ErrorController];
 
 const controllerTypes = [...setupControllers, ...pageAndApiControllers, ...finalMiddlewareControllers];
 
+// A controller adds its handlers to the router in one or more of these methods, which the server calls in this order
+export interface Controller {
+  registerMiddleware?(router: Router): void;
+  registerAfterMiddleware?(router: Router): void;
+  registerBeforeApi?(router: Router): void;
+  registerApi?(router: Router): void;
+  registerAfterApi?(router: Router): void;
+  registerBeforePages?(router: Router): void;
+  registerPages?(router: Router): void;
+  registerAfterPages?(router: Router): void;
+  registerBeforeErrorHandler?(router: Router): void;
+  registerErrorHandler?(router: Router): void;
+}
+
 class ControllerFactory {
   static dependencies = [Container];
 
-  constructor(container) {
+  container: Container;
+
+  constructor(container: Container) {
     this.container = container;
   }
 
   getAllControllers() {
-    return controllerTypes.map(ControllerType => this.container.get(ControllerType));
+    return controllerTypes.map(ControllerType => this.container.get<Controller>(ControllerType));
   }
 }
 

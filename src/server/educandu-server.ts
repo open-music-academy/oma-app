@@ -1,3 +1,6 @@
+import type { EventEmitter } from 'node:events';
+import type { Server } from 'node:http';
+import type { Express, Router } from 'express';
 import util from 'node:util';
 import express from 'express';
 import session from 'express-session';
@@ -18,12 +21,18 @@ import { generateSessionId, isSessionValid } from '../utils/session-utils.ts';
 
 const logger = new Logger(import.meta.url);
 
-const SYMBOL_MAINTENACE = Symbol('SYMBOL_MAINTENACE');
+const SYMBOL_MAINTENACE = Symbol('SYMBOL_MAINTENACE') as unknown as string; // Express declares only string keys
 
 export default class EducanduServer {
   static dependencies = [ServerConfig, ControllerFactory, Database];
 
-  constructor(serverConfig, controllerFactory, database) {
+  serverConfig: ServerConfig;
+  controllerFactory: ControllerFactory;
+  database: Database;
+  server: Server | null;
+  app: Express;
+
+  constructor(serverConfig: ServerConfig, controllerFactory: ControllerFactory, database: Database) {
     this.serverConfig = serverConfig;
     this.controllerFactory = controllerFactory;
     this.database = database;
@@ -32,7 +41,7 @@ export default class EducanduServer {
 
     this.app = express();
 
-    this.app.on('error', err => logger.error(err));
+    (this.app as EventEmitter).on('error', err => logger.error(err));
 
     this.app.set('trust proxy', this.serverConfig.trustProxy);
 
@@ -64,28 +73,28 @@ export default class EducanduServer {
     const controllers = this.controllerFactory.getAllControllers();
 
     logger.info('Registering controller middlewares');
-    controllers.filter(c => c.registerMiddleware).forEach(c => c.registerMiddleware(router));
-    controllers.filter(c => c.registerAfterMiddleware).forEach(c => c.registerAfterMiddleware(router));
+    controllers.filter(c => c.registerMiddleware).forEach(c => c.registerMiddleware!(router));
+    controllers.filter(c => c.registerAfterMiddleware).forEach(c => c.registerAfterMiddleware!(router));
 
     logger.info('Registering APIs');
-    controllers.filter(c => c.registerBeforeApi).forEach(c => c.registerBeforeApi(router));
-    controllers.filter(c => c.registerApi).forEach(c => c.registerApi(router));
-    controllers.filter(c => c.registerAfterApi).forEach(c => c.registerAfterApi(router));
+    controllers.filter(c => c.registerBeforeApi).forEach(c => c.registerBeforeApi!(router));
+    controllers.filter(c => c.registerApi).forEach(c => c.registerApi!(router));
+    controllers.filter(c => c.registerAfterApi).forEach(c => c.registerAfterApi!(router));
 
     logger.info('Registering basic auth middleware');
     this.registerBasicAuthMiddleware(router);
 
     logger.info('Registering pages');
-    controllers.filter(c => c.registerBeforePages).forEach(c => c.registerBeforePages(router));
-    controllers.filter(c => c.registerPages).forEach(c => c.registerPages(router));
-    controllers.filter(c => c.registerAfterPages).forEach(c => c.registerAfterPages(router));
+    controllers.filter(c => c.registerBeforePages).forEach(c => c.registerBeforePages!(router));
+    controllers.filter(c => c.registerPages).forEach(c => c.registerPages!(router));
+    controllers.filter(c => c.registerAfterPages).forEach(c => c.registerAfterPages!(router));
 
     logger.info('Registering error handlers');
-    controllers.filter(c => c.registerBeforeErrorHandler).forEach(c => c.registerBeforeErrorHandler(router));
-    controllers.filter(c => c.registerErrorHandler).forEach(c => c.registerErrorHandler(router));
+    controllers.filter(c => c.registerBeforeErrorHandler).forEach(c => c.registerBeforeErrorHandler!(router));
+    controllers.filter(c => c.registerErrorHandler).forEach(c => c.registerErrorHandler!(router));
   }
 
-  registerHealthcheck(router) {
+  registerHealthcheck(router: Router) {
     router.get('/healthcheck', (req, res) => {
       return res.send({
         status: 'OK',
@@ -94,12 +103,12 @@ export default class EducanduServer {
     });
   }
 
-  registerPermanentRedirects(router) {
+  registerPermanentRedirects(router: Router) {
     router.get('/lessons/:id', (req, res) => res.redirect(301, routes.getDocUrl({ id: req.params.id })));
     router.get('/revs/articles/:id', (req, res) => res.redirect(301, routes.getDocumentRevisionUrl(req.params.id)));
   }
 
-  registerMaintenanceMiddleware(router) {
+  registerMaintenanceMiddleware(router: Router) {
     router.use((req, res, next) => {
       if (!req.app.locals[SYMBOL_MAINTENACE]) {
         return next();
@@ -112,18 +121,18 @@ export default class EducanduServer {
     });
   }
 
-  registerBasicAuthMiddleware(router) {
+  registerBasicAuthMiddleware(router: Router) {
     if (Object.keys(this.serverConfig.basicAuthUsers).length) {
       router.use(
         basicAuth({
-          users: this.serverConfig.basicAuthUsers,
+          users: this.serverConfig.basicAuthUsers as Record<string, string>,
           challenge: true
         })
       );
     }
   }
 
-  registerSessionMiddleware(router) {
+  registerSessionMiddleware(router: Router) {
     router.use(
       session({
         name: this.serverConfig.sessionCookieName,
@@ -137,7 +146,7 @@ export default class EducanduServer {
         resave: false,
         saveUninitialized: false, // Don't create session until something stored
         store: MongoStore.create({
-          client: this.database._mongoClient,
+          client: this.database._mongoClient!,
           collectionName: sessionsStoreSpec.name,
           ttl: this.serverConfig.sessionDurationInMinutes * 60,
           autoRemove: 'disabled', // We use our own index
@@ -167,9 +176,9 @@ export default class EducanduServer {
     this.app.locals[SYMBOL_MAINTENACE] = false;
   }
 
-  listen({ maintenance = false }) {
+  listen({ maintenance = false }: { maintenance?: boolean }) {
     this.app.locals[SYMBOL_MAINTENACE] = !!maintenance;
-    return new Promise((resolve, reject) => {
+    return new Promise<number>((resolve, reject) => {
       const { port } = this.serverConfig;
       if (this.server) {
         logger.info('Cannot start server, it is already listening');
