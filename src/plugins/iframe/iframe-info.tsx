@@ -1,7 +1,6 @@
 import * as z from 'zod';
 import React from 'react';
 import IframeIcon from './iframe-icon.tsx';
-import IframeDisplay from './iframe-display.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import { validate } from '../../domain/validation.ts';
@@ -33,7 +32,7 @@ class IframeInfo implements PluginInfo<IframeContent> {
   }
 
   async resolveDisplayComponent() {
-    return await Promise.resolve(IframeDisplay);
+    return (await import('./iframe-display.tsx')).default;
   }
 
   async resolveEditorComponent() {

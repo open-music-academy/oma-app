@@ -23,7 +23,7 @@ const appRoot = findAppRoot(path.dirname(fileURLToPath(import.meta.url)));
 export const appPaths = {
   // The client build (hashed JS and CSS files), served at "/"; the compiled server is in dist/server/
   clientDir: path.join(appRoot, 'dist/client'),
-  // The client files that each page needs, by page name
+  // The client files that each page and each plugin's display need (dev-tools/esbuild-plugin-page-files.js)
   pageFilesFile: path.join(appRoot, 'dist/page-files.json'),
   // The merged translations (src/**/*.yml)
   resourcesFile: path.join(appRoot, 'dist/resources.json'),

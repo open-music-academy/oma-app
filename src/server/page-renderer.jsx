@@ -1,7 +1,7 @@
 import React from 'react';
 import { globSync } from 'glob';
 import { EOL } from 'node:os';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { appPaths } from '../utils/app-paths.js';
 import htmlescape from 'htmlescape';
 import Root from '../components/root.jsx';
@@ -11,6 +11,7 @@ import cloneDeep from '../utils/clone-deep.js';
 import requestUtils from '../utils/request-utils.js';
 import PageResolver from '../domain/page-resolver.js';
 import ServerConfig from '../bootstrap/server-config.js';
+import { getFilesToPreload } from './page-files.js';
 import ClientConfig from '../bootstrap/client-config.js';
 import LicenseManager from '../resources/license-manager.js';
 import ResourceManager from '../resources/resource-manager.js';
@@ -25,9 +26,6 @@ const entryPoints = {
   scripts: hashedFiles('main-[hash].js').map(fileName => `/${fileName}`),
   styles: hashedFiles('tailwind-[hash].css').map(fileName => `/${fileName}`)
 };
-
-// The files that each page needs, for preloading (none before the first build)
-const pageFiles = existsSync(appPaths.pageFilesFile) ? JSON.parse(readFileSync(appPaths.pageFilesFile, 'utf8')) : {};
 
 // Favicon and web manifest links, generated with "pnpm favicon:generate"
 const faviconHeadHtml = JSON.parse(readFileSync(appPaths.faviconDataFile, 'utf8')).favicon.html_code;
@@ -127,7 +125,7 @@ class PageRenderer {
 
     const scripts = [{ content: inlineScript }, ...entryPoints.scripts.map(script => ({ src: script }))];
 
-    const modulePreloads = (pageFiles[pageName] || []).map(fileName => `/${fileName}`);
+    const modulePreloads = getFilesToPreload(pageName, initialState).map(fileName => `/${fileName}`);
 
     const html = this.renderHtml({
       uiLanguage,

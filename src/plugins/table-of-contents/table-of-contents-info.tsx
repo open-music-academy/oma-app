@@ -3,7 +3,6 @@ import React from 'react';
 import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import TableOfContentsIcon from './table-of-contents-icon.tsx';
-import TableOfContentsDisplay from './table-of-contents-display.tsx';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { validate } from '../../domain/validation.ts';
@@ -42,7 +41,7 @@ class TableOfContentsInfo implements PluginInfo<TableOfContentsContent> {
   }
 
   async resolveDisplayComponent() {
-    return await Promise.resolve(TableOfContentsDisplay);
+    return (await import('./table-of-contents-display.tsx')).default;
   }
 
   async resolveEditorComponent() {

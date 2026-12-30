@@ -4,7 +4,6 @@ import ReactDOMClient from 'react-dom/client';
 import { preloadImage } from './image-utils.js';
 import { getResourceType } from './resource-utils.js';
 import { RESOURCE_TYPE } from '../domain/constants.js';
-import MediaDurationIdentifier from '../components/media-player/media-duration-identifier.jsx';
 
 const MEDIA_TIMEOUT_IN_MS = 5000;
 
@@ -49,6 +48,11 @@ export function analyzeMediaUrl(url) {
 
 export const determineMediaDuration = memoizee(
   async url => {
+    // Loaded on demand, because it brings the media players with it
+    const { default: MediaDurationIdentifier } = await import(
+      '../components/media-player/media-duration-identifier.jsx'
+    );
+
     const element = window.document.createElement('div');
     element.style.display = 'none';
     window.document.body.appendChild(element);
@@ -63,10 +67,6 @@ export const determineMediaDuration = memoizee(
         cleanedUp = true;
       }
     };
-
-    // This function should never throw synchronously,
-    // so we have to await for a little moment here!
-    await Promise.resolve();
 
     const playerPromise = new Promise((resolve, reject) => {
       let validUrl;
