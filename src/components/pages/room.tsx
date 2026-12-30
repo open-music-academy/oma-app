@@ -112,7 +112,7 @@ export default function Room({ initialState }: RoomProps) {
 
   const handleLeaveRoom = async () => {
     try {
-      await roomApiClient.deleteRoomMember({ roomId: room._id, memberUserId: user?._id });
+      await roomApiClient.deleteRoomMember({ roomId: room._id, memberUserId: user?._id as string });
       window.location.href = routes.getDashboardUrl({ tab: 'rooms' });
     } catch (error) {
       handleApiError({ error, t, logger });

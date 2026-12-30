@@ -141,7 +141,7 @@ export function getSymmetricalDifference<T>(arrayA: T[], arrayB: T[]) {
 }
 
 // The methods that arrays and iterators have in common, and that return the same kind again
-type ArrayOrIterator<T> = {
+export type ArrayOrIterator<T> = {
   filter(predicate: (item: T) => unknown): ArrayOrIterator<T>;
   map<U>(mapper: (item: T) => U): ArrayOrIterator<U>;
 };

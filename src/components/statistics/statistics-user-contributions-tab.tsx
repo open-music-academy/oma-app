@@ -22,26 +22,14 @@ import { useNumberFormat } from '../locale-context.jsx';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import StatisticsApiClient from '../../api-clients/statistics-api-client.ts';
 import { useDebouncedFetchingState, useInitialQuery } from '../../ui/hooks.ts';
-import { createSorter, useSorting, useSortingConfiguration } from '../../ui/sorting-hooks.ts';
+import { type SortingValues, createSorter, useSorting, useSortingConfiguration } from '../../ui/sorting-hooks.ts';
 import {
   createDateFilter,
-  createTextFilter as jsCreateTextFilter,
+  createTextFilter,
   useFiltering,
   useFilteringConfiguration
 } from '../../ui/filtering-hooks.ts';
 import { tableWithPaginationClassName } from '../utility-classes.ts';
-
-// JavaScript modules whose inferred types are too narrow (their optional arguments)
-const createTextFilter = jsCreateTextFilter as unknown as <TItem>(
-  name: string,
-  filterFunc?: ((item: TItem, filterValue: string) => boolean) | null,
-  options?: {
-    defaultValue?: string;
-    prepareFilterValue?: (filterValue: string) => string;
-    skipFilterIf?: (filterValue: string) => boolean;
-  }
-) => ReturnType<typeof jsCreateTextFilter>;
-const getDocUrl = routes.getDocUrl as unknown as (args: { id: string; slug: string }) => string;
 
 type UserContribution = {
   userId: string;
@@ -124,7 +112,7 @@ const sortingParams = {
     ownDocumentsContributedToSorter,
     otherDocumentsContributedToSorter
   ],
-  defaultSorting: [['documentsContributedTo', SORTING_DIRECTION.desc]]
+  defaultSorting: [['documentsContributedTo', SORTING_DIRECTION.desc]] as SortingValues
 };
 
 function StatisticsUserContributionsTab() {
@@ -307,7 +295,7 @@ function StatisticsUserContributionsTab() {
 
   const renderDocumentLink = (documentId: string) => {
     const doc = documentsMap[documentId];
-    return <a href={getDocUrl({ id: doc._id, slug: doc.slug })}>{doc.title}</a>;
+    return <a href={routes.getDocUrl({ id: doc._id, slug: doc.slug })}>{doc.title}</a>;
   };
 
   const renderDocumentList = (documentIds: string[], header: string) => {

@@ -462,7 +462,7 @@ function Document({ initialState }: { initialState: InitialState }) {
 
     await documentApiClient.updateDocumentMetadata({
       documentId: doc._id,
-      metadata: documentMetadata
+      metadata: documentMetadata as Parameters<DocumentApiClient['updateDocumentMetadata']>[0]['metadata']
     });
 
     window.location.href = getDocUrl({ id: doc._id, slug: doc.slug });
@@ -651,7 +651,7 @@ function Document({ initialState }: { initialState: InitialState }) {
         ? await documentInputApiClient.getDocumentInputsByDocumentId(doc._id)
         : await documentInputApiClient.getDocumentInputsByDocumentIdAndUserId({
             documentId: doc._id,
-            createdByUserId: user?._id
+            createdByUserId: user?._id as string
           });
 
       const { documentRevisions } = await documentApiClient.getDocumentRevisions(doc._id);
@@ -850,7 +850,7 @@ function Document({ initialState }: { initialState: InitialState }) {
           .map(s => ({
             key: s.key,
             type: s.type,
-            content: s.content
+            content: s.content as Record<string, unknown> | null
           })),
         revisionCreatedBecause: isExtendedSave ? revisionCreatedBecause.trim() : ''
       });
@@ -1231,7 +1231,7 @@ function Document({ initialState }: { initialState: InitialState }) {
         const { document: updatedDoc } = await documentApiClient.hardDeleteSection({
           documentId,
           sectionKey,
-          sectionRevision,
+          sectionRevision: sectionRevision!,
           reason,
           deleteAllRevisions
         });
@@ -1343,7 +1343,7 @@ function Document({ initialState }: { initialState: InitialState }) {
             ...file,
             url: '<unset>'
           }))
-        }))
+        })) as Parameters<DocumentInputApiClient['createDocumentInput']>[0]['sections']
       });
       isSubmitted = true;
     } catch (error) {

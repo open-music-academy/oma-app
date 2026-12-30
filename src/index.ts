@@ -1,5 +1,6 @@
-import Graceful from 'node-graceful';
+import NodeGraceful from 'node-graceful';
 import Logger from './common/logger.ts';
+import type { Container } from './common/di.ts';
 import { ROLE } from './domain/constants.ts';
 import UserService from './services/user-service.ts';
 import ServerConfig from './bootstrap/server-config.ts';
@@ -11,12 +12,15 @@ import { getEnvironmentConfig } from './bootstrap/environment-config.ts';
 
 const logger = new Logger(import.meta.url);
 
+// A CommonJS package: node imports its class as the default export, its types describe a class within it
+const Graceful = NodeGraceful as unknown as typeof NodeGraceful.default;
+
 Graceful.captureExceptions = true;
 Graceful.captureRejections = true;
 Graceful.timeout = 10000;
 
-async function start(environmentValues) {
-  let container = null;
+async function start(environmentValues: ReturnType<typeof getEnvironmentConfig>) {
+  let container: Container | null = null;
 
   Graceful.on('exit', async (signal, detail) => {
     logger.info(`Received ${signal} - Starting graceful exit process`);

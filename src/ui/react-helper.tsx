@@ -1,26 +1,18 @@
-import React, { memo } from 'react';
+import React, { memo, type ComponentType } from 'react';
 
-/**
- * @template {object} P
- * @param {React.ComponentType<P>} Component
- * @param {(props: P) => P} transformProps
- * @returns {(props: P) => React.ReactElement}
- */
-export function memoAndTransformProps(Component, transformProps) {
-  const MemoizedComponent = memo(Component);
-  return function MemoTransformWrapper(props) {
+export function memoAndTransformProps<P extends object>(Component: ComponentType<P>, transformProps: (props: P) => P) {
+  // React's type for memoized components does not work with props that are a type parameter
+  const MemoizedComponent = memo(Component) as unknown as ComponentType<P>;
+  return function MemoTransformWrapper(props: P) {
     return <MemoizedComponent {...transformProps(props)} />;
   };
 }
 
-/**
- * @template {object} P
- * @param {React.ComponentType<P>} Component
- * @param {(props: P) => string} createMountKeyFromProps
- * @returns {(props: P) => React.ReactElement}
- */
-export function remountOnPropChanges(Component, createMountKeyFromProps) {
-  return function RemountWrapper(props) {
+export function remountOnPropChanges<P extends object>(
+  Component: ComponentType<P>,
+  createMountKeyFromProps: (props: P) => string
+) {
+  return function RemountWrapper(props: P) {
     return <Component key={createMountKeyFromProps(props)} {...props} />;
   };
 }

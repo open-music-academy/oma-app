@@ -1,9 +1,17 @@
 import type { ComponentType } from 'react';
+import type { ServiceClass } from '../common/di.ts';
 import { PAGE_NAME, type PageName } from './page-name.ts';
+
+export interface ClientPreloader {
+  preload(params: { initialState: unknown; request: unknown }): Promise<unknown>;
+}
 
 // The props of a page come from the server as page data; each page declares its own
 // biome-ignore lint/suspicious/noExplicitAny: the pages have different props
-export type PageComponent = ComponentType<any>;
+export type PageComponent = ComponentType<any> & {
+  // Loads what the page needs before it is hydrated
+  clientPreloader?: ServiceClass<ClientPreloader>;
+};
 
 // Every page is a chunk of its own, which the browser loads only for that page. The files are named like the pages:
 // the build finds the files to preload by that name (dev-tools/esbuild-plugin-page-files.js).

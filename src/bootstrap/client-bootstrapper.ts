@@ -65,5 +65,5 @@ export async function hydrateApp() {
   };
 
   logger.info('Hydrating application');
-  ReactDOMClient.hydrateRoot(document.getElementById('root'), React.createElement(Root, props));
+  ReactDOMClient.hydrateRoot(document.getElementById('root')!, React.createElement(Root, props));
 }

@@ -20,10 +20,10 @@ export function getCurrentUrlFromLocation() {
 }
 
 export function getCurrentQueryFromLocation() {
-  return Object.fromEntries(new URL(window.location).searchParams);
+  return Object.fromEntries(new URL(window.location.href).searchParams);
 }
 
-export function getViewportMeasurementsForElement(element) {
+export function getViewportMeasurementsForElement(element: Element) {
   const elementRect = element.getBoundingClientRect();
   const viewportRect = {
     left: 0,
@@ -60,7 +60,7 @@ export function getViewportMeasurementsForElement(element) {
   return { elementCoverage, viewportCoverage, elementTopIsInViewport };
 }
 
-export function tryBringElementIntoView(selector) {
+export function tryBringElementIntoView(selector: string) {
   const element = window.document.querySelector(selector);
   if (!element) {
     return;

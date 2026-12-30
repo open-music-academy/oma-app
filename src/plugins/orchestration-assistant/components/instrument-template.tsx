@@ -32,7 +32,7 @@ export default function InstrumentTemplate({ from, to, instrument, row }: Instru
     gridColumn: `${begin}/${end}`,
     gridRow: row,
     backgroundColor: instrument.color ?? undefined,
-    color: getContrastColor(instrument.color)
+    color: getContrastColor(instrument.color!)
   };
 
   return (

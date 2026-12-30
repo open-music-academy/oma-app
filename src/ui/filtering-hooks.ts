@@ -1,16 +1,47 @@
-import dayjs from 'dayjs';
+import dayjs, { type ConfigType } from 'dayjs';
 import { useCallback, useState } from 'react';
-import { processAsIteratorIfAvailable } from '../utils/array-utils.ts';
+import { type ArrayOrIterator, processAsIteratorIfAvailable } from '../utils/array-utils.ts';
+
+type Query = Record<string, string | undefined>;
+
+// The values of all filters of a table by the name of the filter: text filters have strings, date filters have dates
+// biome-ignore lint/suspicious/noExplicitAny: only the filter itself knows the type of its value
+type FilteringValues = Record<string, any>;
+
+type Filter = {
+  name: string;
+  queryToValues(query: Query): FilteringValues;
+  valuesToQuery(filteringValues: FilteringValues): Record<string, string>;
+  filterItems<T>(itemsIterator: ArrayOrIterator<T>, filteringValues: FilteringValues): ArrayOrIterator<T>;
+};
+
+type TextFilterOptions = {
+  defaultValue?: string;
+  prepareFilterValue?: (filterValue: string) => string;
+  skipFilterIf?: (filterValue: string) => boolean;
+};
+
+type FilterNamePair = [filterName1: string, filterName2: string];
+
+type FilteringConfiguration = ReturnType<typeof createFilteringConfiguration>;
+
+// The filters of a table all get the items of that table
+// biome-ignore lint/suspicious/noExplicitAny: see above
+type FilterFunction<V> = (item: any, filterValue: V) => unknown;
 
 export const createTextFilter = (
-  name,
-  filterFunc = null,
-  { defaultValue = '', prepareFilterValue = filterValue => filterValue, skipFilterIf = filterValue => !filterValue } = {
+  name: string,
+  filterFunc: FilterFunction<string> | null = null,
+  {
+    defaultValue = '',
+    prepareFilterValue = filterValue => filterValue,
+    skipFilterIf = filterValue => !filterValue
+  }: TextFilterOptions = {
     defaultValue: '',
     prepareFilterValue: filterValue => filterValue,
     skipFilterIf: filterValue => !filterValue
   }
-) => ({
+): Filter => ({
   name,
   queryToValues: query => ({ [name]: (query[name] || '').trim() || defaultValue }),
   valuesToQuery: filteringValues => ({ [name]: filteringValues[name] || '' }),
@@ -25,7 +56,7 @@ export const createTextFilter = (
   }
 });
 
-export const createDateFilter = (name, filterFunc = null) => ({
+export const createDateFilter = (name: string, filterFunc: FilterFunction<Date> | null = null): Filter => ({
   name,
   queryToValues: query => {
     const valueInMilliseconds = parseInt((query[name] || '').trim(), 10);
@@ -46,58 +77,61 @@ export const createDateFilter = (name, filterFunc = null) => ({
   }
 });
 
-const createFilteringConfiguration = filters => ({
+const createFilteringConfiguration = (filters: Filter[]) => ({
   filters,
   filtersByName: Object.fromEntries(filters.map(filter => [filter.name, filter])),
-  queryToValues: query => {
-    return filters.reduce((accu, filter) => ({ ...accu, ...filter.queryToValues(query) }), {});
+  queryToValues: (query: Query) => {
+    return filters.reduce<FilteringValues>((accu, filter) => ({ ...accu, ...filter.queryToValues(query) }), {});
   },
-  valuesToQuery: filteringValues => {
-    return filters.reduce((accu, filter) => ({ ...accu, ...filter.valuesToQuery(filteringValues) }), {});
+  valuesToQuery: (filteringValues: FilteringValues) => {
+    return filters.reduce<Record<string, string>>(
+      (accu, filter) => ({ ...accu, ...filter.valuesToQuery(filteringValues) }),
+      {}
+    );
   }
 });
 
-export function useFilteringConfiguration(filters) {
+export function useFilteringConfiguration(filters: Filter[]) {
   const [filteringConfiguration] = useState(() => createFilteringConfiguration(filters));
   return { filteringConfiguration };
 }
 
-const createFiltering = (filteringConfiguration, values) => ({
+const createFiltering = (filteringConfiguration: FilteringConfiguration, values: FilteringValues) => ({
   values,
   query: filteringConfiguration.valuesToQuery(values)
 });
 
-export function useFiltering(initialQuery, filteringConfiguration) {
+export function useFiltering(initialQuery: Query, filteringConfiguration: FilteringConfiguration) {
   const [filtering, setFiltering] = useState(() =>
     createFiltering(filteringConfiguration, filteringConfiguration.queryToValues(initialQuery))
   );
 
   const getTextFilterValue = useCallback(
-    filterName => {
+    (filterName: string): string => {
       return filtering.values[filterName];
     },
     [filtering]
   );
 
   const getDateFilterValuesAsMilliseconds = useCallback(
-    ([filterName1, filterName2]) => {
+    <A extends string, B extends string>([filterName1, filterName2]: [filterName1: A, filterName2: B]) => {
       return {
         [filterName1]: filtering.values[filterName1]?.getTime() ?? null,
         [filterName2]: filtering.values[filterName2]?.getTime() ?? null
-      };
+      } as Record<A | B, number | null>;
     },
     [filtering]
   );
 
   const getDateRangeFilterValues = useCallback(
-    ([filterName1, filterName2]) => {
+    ([filterName1, filterName2]: FilterNamePair): [Date | null, Date | null] => {
       return [filtering.values[filterName1] ?? null, filtering.values[filterName2] ?? null];
     },
     [filtering]
   );
 
   const handleTextFilterChange = useCallback(
-    (filterName, value) => {
+    (filterName: string, value: string) => {
       setFiltering(oldFiltering =>
         createFiltering(filteringConfiguration, { ...oldFiltering.values, [filterName]: value })
       );
@@ -106,7 +140,7 @@ export function useFiltering(initialQuery, filteringConfiguration) {
   );
 
   const handleDateRangeFilterChange = useCallback(
-    ([filterName1, filterName2], value) => {
+    ([filterName1, filterName2]: FilterNamePair, value: [ConfigType, ConfigType] | null | undefined) => {
       setFiltering(oldFiltering =>
         createFiltering(filteringConfiguration, {
           ...oldFiltering.values,
@@ -119,9 +153,9 @@ export function useFiltering(initialQuery, filteringConfiguration) {
   );
 
   const filterItems = useCallback(
-    items => {
-      return processAsIteratorIfAvailable(items, itemsIterator =>
-        filteringConfiguration.filters.reduce(
+    <T>(items: T[]): T[] => {
+      return processAsIteratorIfAvailable<T, T>(items, itemsIterator =>
+        filteringConfiguration.filters.reduce<ArrayOrIterator<T>>(
           (accu, filter) => filter.filterItems(accu, filtering.values),
           itemsIterator
         )
