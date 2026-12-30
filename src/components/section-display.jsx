@@ -1,12 +1,11 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import Markdown from './markdown.tsx';
-import { Modal } from './modal.tsx';
 import { Tooltip } from './tooltip.tsx';
 import { Button } from './ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from './locale-context.jsx';
 import LoadingSection from './loading-section.jsx';
+import PluginHelpDialog from './plugin-help-dialog.tsx';
 import { useStableCallback } from '../ui/hooks.js';
 import HelpIcon from './icons/general/help-icon.jsx';
 import EditIcon from './icons/general/edit-icon.jsx';
@@ -27,12 +26,7 @@ import { getSectionElementDataAttributes } from '../utils/document-utils.js';
 import DocumentInputSectionComments from './document-input-section-comments.jsx';
 import { IconCheck, IconCircleXFilled, IconX } from './icons/icons.tsx';
 import { sectionContextShape, sectionInputShape, sectionShape } from '../ui/default-prop-types.js';
-import {
-  actionButtonClassName,
-  dangerActionButtonClassName,
-  modalBodyClassName,
-  modalClassName
-} from './utility-classes.ts';
+import { actionButtonClassName, dangerActionButtonClassName } from './utility-classes.ts';
 
 const BORDER_DISPLAY = {
   permanent: 'permanent',
@@ -217,7 +211,7 @@ function SectionDisplay({
       tooltip: renderActionTooltip('openHelp'),
       icon: <HelpIcon key="openHelp" />,
       handleAction: () => setIsHelpModalOpen(true),
-      isVisible: canEdit && !!settings.pluginsHelpTexts?.[section.type]?.[uiLanguage],
+      isVisible: canEdit && !!settings.pluginsHelpLanguages?.[section.type]?.includes(uiLanguage),
       isEnabled: true,
       isDangerous: false
     }
@@ -423,15 +417,7 @@ function SectionDisplay({
         </Fragment>
       )}
 
-      <Modal
-        footer={null}
-        className={modalClassName}
-        open={isHelpModalOpen}
-        onCancel={() => setIsHelpModalOpen(false)}
-        destroyOnClose
-      >
-        <Markdown className={modalBodyClassName}>{settings.pluginsHelpTexts?.[section.type]?.[uiLanguage]}</Markdown>
-      </Modal>
+      <PluginHelpDialog pluginType={section.type} isOpen={isHelpModalOpen} onClose={() => setIsHelpModalOpen(false)} />
     </section>
   );
 }

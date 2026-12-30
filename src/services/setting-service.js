@@ -17,6 +17,12 @@ class SettingService {
     return Object.fromEntries(settings.map(({ _id, value }) => [_id, value]));
   }
 
+  async getPluginHelpText({ pluginType, language }) {
+    const setting = await this.settingStore.getSettingById('pluginsHelpTexts');
+    const helpTexts = new Map(Object.entries(setting?.value ?? {}));
+    return helpTexts.get(pluginType)?.[language] || null;
+  }
+
   saveSettings(settings) {
     const updatedSettings = Object.entries(settings).map(([_id, value]) => ({
       _id,

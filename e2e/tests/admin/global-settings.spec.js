@@ -1,8 +1,8 @@
 import { test, expect, authStateOf, getFixture, newPageIn } from '../../support/test.js';
 import { withDatabase } from '../../harness/reset.js';
 import { chooseOption, chooseSelectOption, panelContent } from '../../support/components.js';
-import { createPublicDocument } from '../../support/documents.js';
-import { adminUrl, docUrl, searchUrl } from '../../support/urls.js';
+import { clickSectionAction, createPublicDocument, markdownSections } from '../../support/documents.js';
+import { adminUrl, docEditUrl, docUrl, searchUrl } from '../../support/urls.js';
 import { apiClientFor, uniqueSuffix } from '../../support/actors.js';
 
 const { users } = getFixture();
@@ -99,5 +99,25 @@ test.describe('Global settings', () => {
     await visitor.getByRole('contentinfo').getByRole('link', { name: linkTitle }).click();
     await expect(visitor).toHaveURL(new RegExp(`/docs/${doc._id}`));
     await visitor.context().close();
+  });
+
+  test('the help text of a plugin is loaded when its help is opened in the editor', async ({ page }) => {
+    const helpText = `E2E help ${uniqueSuffix()}`;
+    const { settings } = await (await page.request.get('/api/v1/settings')).json();
+    const pluginsHelpTexts = { ...settings.pluginsHelpTexts, markdown: { en: `**${helpText}**`, de: '' } };
+    const response = await page.request.post('/api/v1/settings', { data: { settings: { pluginsHelpTexts } } });
+    expect(response.ok()).toBe(true);
+
+    const doc = await createPublicDocument(await apiClientFor(users.editor), {
+      title: `E2E Plugin Help ${uniqueSuffix()}`,
+      sections: markdownSections('A section with help')
+    });
+    const pageResponse = await page.goto(docEditUrl(doc));
+    expect(await pageResponse.text()).not.toContain(helpText);
+
+    const section = page.locator('section.SectionDisplay').filter({ hasText: 'A section with help' });
+    await section.hover();
+    await clickSectionAction(page, section, 'Open help');
+    await expect(page.getByRole('dialog').locator('strong', { hasText: helpText })).toBeVisible();
   });
 });

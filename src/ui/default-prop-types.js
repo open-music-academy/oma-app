@@ -92,7 +92,8 @@ export const settingsShape = PropTypes.shape({
   termsPage: settingsDocumentShape,
   footerLinks: PropTypes.objectOf(PropTypes.arrayOf(settingsDocumentShape)),
   license: settingsLicenseShape,
-  announcement: announcementShape
+  announcement: announcementShape,
+  pluginsHelpLanguages: PropTypes.objectOf(PropTypes.arrayOf(PropTypes.string))
 });
 
 export const settingsHomepagePresentationPerLanguageShape = PropTypes.shape({
