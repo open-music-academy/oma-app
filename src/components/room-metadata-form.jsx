@@ -1,5 +1,5 @@
 import React from 'react';
-import Info from './info.jsx';
+import Info from './info.tsx';
 import PropTypes from 'prop-types';
 import { Checkbox } from './checkbox.tsx';
 import { Input } from './input.tsx';

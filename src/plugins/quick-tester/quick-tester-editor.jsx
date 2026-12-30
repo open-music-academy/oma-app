@@ -1,6 +1,6 @@
 import { Radio } from '../../components/radio.tsx';
 import { Button } from '../../components/ui/button.tsx';
-import Info from '../../components/info.jsx';
+import Info from '../../components/info.tsx';
 import { TESTS_ORDER } from './constants.js';
 import React, { useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -10,8 +10,8 @@ import ItemPanel from '../../components/item-panel.tsx';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import { useService } from '../../components/container-context.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
-import ObjectWidthSlider from '../../components/object-width-slider.jsx';
-import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
+import ObjectWidthSlider from '../../components/object-width-slider.tsx';
+import DragAndDropContainer from '../../components/drag-and-drop-container.tsx';
 import { swapItemsAt, removeItemAt, moveItem } from '../../utils/array-utils.js';
 import { Form, FormItem } from '../../components/form.tsx';
 

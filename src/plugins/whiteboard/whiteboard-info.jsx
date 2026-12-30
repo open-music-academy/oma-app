@@ -5,7 +5,7 @@ import WhiteboardIcon from './whiteboard-icon.jsx';
 import { OPTIMAL_VIEWPORT_WIDTH_FACTOR } from './constants.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { EXTENDED_ASPECT_RATIO, PLUGIN_GROUP } from '../../domain/constants.js';
-import { couldAccessUrlFromRoom, isInternalSourceType } from '../../utils/source-utils.js';
+import { couldAccessUrlFromRoom, isInternalSourceType } from '../../utils/source-utils.ts';
 import { validate } from '../../domain/validation.ts';
 
 class WhiteboardInfo {

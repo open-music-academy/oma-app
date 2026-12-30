@@ -11,7 +11,7 @@ import MediaPlayer from '../../components/media-player/media-player.jsx';
 import AbcNotation from '../../components/abc-notation.jsx';
 import AbcPlayer from '../../components/abc-player.jsx';
 import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
-import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
+import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.ts';
 import { noop } from '../../utils/noop.ts';
 
 function Card({ elem, mediaNumber = null, onClick = noop, isSelected = false }) {

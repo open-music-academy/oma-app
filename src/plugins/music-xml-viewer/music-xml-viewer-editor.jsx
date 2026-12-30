@@ -1,5 +1,5 @@
 import React from 'react';
-import Info from '../../components/info.jsx';
+import Info from '../../components/info.tsx';
 import { useTranslation } from 'react-i18next';
 import UrlInput from '../../components/url-input.tsx';
 import StepSlider from '../../components/step-slider.tsx';
@@ -7,7 +7,7 @@ import MarkdownInput from '../../components/markdown-input.tsx';
 import { ensureAreExcluded } from '../../utils/array-utils.js';
 import { MAX_ZOOM_VALUE, MIN_ZOOM_VALUE } from './constants.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
-import ObjectWidthSlider from '../../components/object-width-slider.jsx';
+import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import { usePercentageFormat } from '../../components/locale-context.jsx';
 import { SOURCE_TYPE } from '../../domain/constants.js';
 import { Form, FormItem } from '../../components/form.tsx';

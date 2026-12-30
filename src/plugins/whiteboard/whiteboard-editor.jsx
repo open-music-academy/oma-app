@@ -1,15 +1,15 @@
 import React from 'react';
 import { Checkbox } from '../../components/checkbox.tsx';
-import Info from '../../components/info.jsx';
+import Info from '../../components/info.tsx';
 import { useTranslation } from 'react-i18next';
 import UrlInput from '../../components/url-input.tsx';
 import { ensureIsExcluded } from '../../utils/array-utils.js';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import { OPTIMAL_VIEWPORT_WIDTH_FACTOR } from './constants.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
-import ObjectWidthSlider from '../../components/object-width-slider.jsx';
+import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import { SOURCE_TYPE } from '../../domain/constants.js';
-import CopyrightNoticeEditor from '../../components/copyright-notice-editor.jsx';
+import CopyrightNoticeEditor from '../../components/copyright-notice-editor.tsx';
 import ExtendedAspectRatioPicker from '../../components/extended-aspect-ratio-picker.tsx';
 import { Form, FormItem } from '../../components/form.tsx';
 

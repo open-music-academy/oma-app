@@ -16,8 +16,9 @@ import { RadioDot, RadioGroupItem, radioGroupItemClassName } from './ui/radio-gr
 type RadioValue = string | number | boolean | null;
 type RadioSize = 'small' | 'middle' | 'large';
 
-export type RadioChangeEvent = {
-  target: { value: RadioValue; checked: true; name?: string };
+// `Value`: the values the group's radio buttons have
+export type RadioChangeEvent<Value extends RadioValue = RadioValue> = {
+  target: { value: Value; checked: true; name?: string };
   stopPropagation: () => void;
   preventDefault: () => void;
 };
@@ -48,7 +49,8 @@ type RadioOption = { label: ReactNode; value: RadioValue; disabled?: boolean };
 export type RadioGroupProps = {
   value?: RadioValue;
   defaultValue?: RadioValue;
-  onChange?: (event: RadioChangeEvent) => void;
+  // A method, so that a handler can name the values it expects (`RadioChangeEvent<'left' | 'right'>`)
+  onChange?(event: RadioChangeEvent): void;
   options?: (RadioOption | string | number)[];
   optionType?: 'default' | 'button';
   buttonStyle?: 'outline' | 'solid';

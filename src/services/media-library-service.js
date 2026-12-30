@@ -23,7 +23,7 @@ import MediaTrashItemStore from '../stores/media-trash-item-store.js';
 import DocumentRevisionStore from '../stores/document-revision-store.js';
 import DocumentCategoryStore from '../stores/document-category-store.js';
 import MediaLibraryItemStore from '../stores/media-library-item-store.js';
-import { getAccessibleUrl, getPortableUrl } from '../utils/source-utils.js';
+import { getAccessibleUrl, getPortableUrl } from '../utils/source-utils.ts';
 import { CDN_URL_PREFIX, DEFAULT_CONTENT_TYPE } from '../domain/constants.js';
 import { MEDIA_USAGE_KEY, MEDIA_USAGE_KEYS } from '../utils/media-usage-utils.js';
 import { createUniqueStorageFileName, getMediaLibraryPath, getMediaTrashPath } from '../utils/storage-utils.js';

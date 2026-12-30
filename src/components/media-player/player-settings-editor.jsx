@@ -1,4 +1,4 @@
-import Info from '../info.jsx';
+import Info from '../info.tsx';
 import PropTypes from 'prop-types';
 import UrlInput from '../url-input.tsx';
 import React, { Fragment } from 'react';
@@ -7,7 +7,7 @@ import { Switch } from '../switch.tsx';
 import { useTranslation } from 'react-i18next';
 import { useStableCallback } from '../../ui/hooks.js';
 import MediaVolumeSlider from './media-volume-slider.tsx';
-import ObjectWidthSlider from '../object-width-slider.jsx';
+import ObjectWidthSlider from '../object-width-slider.tsx';
 import WarningIcon from '../icons/general/warning-icon.jsx';
 import { ensureIsExcluded } from '../../utils/array-utils.js';
 import { memoAndTransformProps } from '../../ui/react-helper.jsx';

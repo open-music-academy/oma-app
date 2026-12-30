@@ -21,7 +21,7 @@ import {
   DEFAULT_REMOVE_SILENCE_VALUE
 } from './constants.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
-import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import { validate } from '../../domain/validation.ts';
 
 class MeiStudioInfo {

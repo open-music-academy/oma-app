@@ -4,7 +4,7 @@ import markdownItAnchor from 'markdown-it-anchor';
 import { escapeHtml } from '../utils/string-utils.js';
 import { RESOURCE_TYPE } from '../domain/constants.js';
 import { getResourceType } from '../utils/resource-utils.js';
-import { getAccessibleUrl, isPortableCdnUrl, getCdnPath, getPortableUrl } from '../utils/source-utils.js';
+import { getAccessibleUrl, isPortableCdnUrl, getCdnPath, getPortableUrl } from '../utils/source-utils.ts';
 
 // Matches both URLs in e.g.: [![alt](cdn://image.png "image title")](cdn://some-target)
 const imageInsideOfLinkPattern = /(\[!\[[^\]]*\]\()(\S*?)((?:\s+[^)]*)?\s*\)]\()(\S*?)((?:\s+[^)]*)?\s*\))(?!\])/g;

@@ -3,7 +3,7 @@ import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import MultitrackMediaIcon from './combined-multitrack-media-icon.jsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
-import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import { createDefaultContent, validateContent } from './combined-multitrack-media-utils.js';
 
 class CombinedMultitrackMediaInfo {

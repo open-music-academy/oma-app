@@ -5,7 +5,7 @@ import Database from '../stores/database.js';
 import { assert, createSandbox } from 'sinon';
 import MediaLibraryService from './media-library-service.js';
 import { RESOURCE_TYPE, ROLE } from '../domain/constants.js';
-import MarkdownInfo from '../plugins/markdown/markdown-info.jsx';
+import MarkdownInfo from '../plugins/markdown/markdown-info.tsx';
 import { getMediaLibraryPath, getMediaTrashPath } from '../utils/storage-utils.js';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {

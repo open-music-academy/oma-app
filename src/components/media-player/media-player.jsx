@@ -11,7 +11,7 @@ import { useIsFullscreenSupported } from '../../ui/hooks.js';
 import { remountOnPropChanges } from '../../ui/react-helper.jsx';
 import React, { useEffect, useId, useRef, useState } from 'react';
 import MediaPlayerProgressBar from './media-player-progress-bar.jsx';
-import { getSourceType, isInternalSourceType } from '../../utils/source-utils.js';
+import { getSourceType, isInternalSourceType } from '../../utils/source-utils.ts';
 import MediaPlayerControls, { MEDIA_PLAYER_CONTROLS_STATE } from './media-player-controls.jsx';
 import {
   MEDIA_SCREEN_MODE,

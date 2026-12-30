@@ -1,4 +1,4 @@
-import ImageInfo from './image-info.jsx';
+import ImageInfo from './image-info.tsx';
 import { beforeEach, describe, expect, it } from 'vitest';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 

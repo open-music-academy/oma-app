@@ -5,7 +5,7 @@ import { Text } from '../../components/typography.tsx';
 import { Input } from '../../components/input.tsx';
 import { toast } from 'sonner';
 import { Button } from '../../components/ui/button.tsx';
-import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
+import DragAndDropContainer from '../../components/drag-and-drop-container.tsx';
 import {
   IconTrash,
   IconDownload,

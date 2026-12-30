@@ -6,7 +6,7 @@ import { PLUGIN_GROUP } from '../../domain/constants.js';
 import MatchingCardsIcon from './matching-cards-icon.jsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { createDefaultTile, getTilePairCountBySize } from './matching-cards-utils.js';
-import { couldAccessUrlFromRoom, isInternalSourceType } from '../../utils/source-utils.js';
+import { couldAccessUrlFromRoom, isInternalSourceType } from '../../utils/source-utils.ts';
 import { validate } from '../../domain/validation.ts';
 
 class MatchingCardsInfo {

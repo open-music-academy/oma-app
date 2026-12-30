@@ -1,4 +1,4 @@
-import Info from './info.jsx';
+import Info from './info.tsx';
 import PropTypes from 'prop-types';
 import { Modal } from './modal.tsx';
 import { submitForm, useAppForm } from './form.tsx';

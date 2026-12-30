@@ -7,7 +7,7 @@ import PageTemplate from '../page-template.jsx';
 import { useService } from '../container-context.js';
 import { RESOURCE_TYPE } from '../../domain/constants.js';
 import ClientConfig from '../../bootstrap/client-config.js';
-import { getAccessibleUrl } from '../../utils/source-utils.js';
+import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { formatMediaPosition } from '../../utils/media-utils.js';
 import ResourceUrl from '../resource-selector/shared/resource-url.jsx';
 import { mediaLibraryItemShape } from '../../ui/default-prop-types.js';

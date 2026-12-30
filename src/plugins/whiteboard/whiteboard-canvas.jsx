@@ -11,7 +11,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { drawImageToCanvas } from '../../utils/image-utils.js';
 import { useService } from '../../components/container-context.js';
-import { isInternalSourceType } from '../../utils/source-utils.js';
+import { isInternalSourceType } from '../../utils/source-utils.ts';
 import { confirmWhiteboardReset } from '../../components/confirmation-dialogs.jsx';
 import { Canvas, Circle, Group, Line, PencilBrush, Rect, Textbox, Triangle } from './fabric-classes.ts';
 import {

@@ -1,4 +1,4 @@
-import Info from '../info.jsx';
+import Info from '../info.tsx';
 import routes from '../../utils/routes.js';
 import urlUtils from '../../utils/url-utils.js';
 import Logger from '../../common/logger.js';

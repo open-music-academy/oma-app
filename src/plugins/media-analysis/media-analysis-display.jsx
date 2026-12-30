@@ -7,10 +7,10 @@ import ClientConfig from '../../bootstrap/client-config.js';
 import { getContrastColor } from '../../ui/color-helper.js';
 import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
 import { useService } from '../../components/container-context.js';
-import CopyrightNotice from '../../components/copyright-notice.jsx';
+import CopyrightNotice from '../../components/copyright-notice.tsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import MediaPlayer from '../../components/media-player/media-player.jsx';
-import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
+import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.ts';
 import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 function MediaAnalysisDisplay({ content }) {

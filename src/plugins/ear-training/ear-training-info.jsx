@@ -6,7 +6,7 @@ import EarTrainingIcon from './ear-training-icon.jsx';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import { SOUND_MODE, TESTS_ORDER, TEST_MODE } from './constants.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
-import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import { validate } from '../../domain/validation.ts';
 import { DUPLICATE_KEYS_MESSAGE, hasUniqueKeys } from '../../domain/schemas/shared-schemas.ts';
 

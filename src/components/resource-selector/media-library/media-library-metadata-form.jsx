@@ -1,4 +1,4 @@
-import Info from '../../info.jsx';
+import Info from '../../info.tsx';
 import PropTypes from 'prop-types';
 import React, { useMemo } from 'react';
 import TagSelect from '../../tag-select.jsx';

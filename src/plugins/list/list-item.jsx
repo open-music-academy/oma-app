@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import ClientConfig from '../../bootstrap/client-config.js';
-import { getAccessibleUrl } from '../../utils/source-utils.js';
+import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import Markdown from '../../components/markdown.tsx';
 import { useService } from '../../components/container-context.js';
 

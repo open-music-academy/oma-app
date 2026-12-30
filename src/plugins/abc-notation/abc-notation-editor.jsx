@@ -1,11 +1,11 @@
 import React from 'react';
 import { Checkbox } from '../../components/checkbox.tsx';
-import Info from '../../components/info.jsx';
+import Info from '../../components/info.tsx';
 import { useTranslation } from 'react-i18next';
 import AbcInput from '../../components/abc-input.jsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
-import ObjectWidthSlider from '../../components/object-width-slider.jsx';
-import CopyrightNoticeEditor from '../../components/copyright-notice-editor.jsx';
+import ObjectWidthSlider from '../../components/object-width-slider.tsx';
+import CopyrightNoticeEditor from '../../components/copyright-notice-editor.tsx';
 import { Form, FormItem } from '../../components/form.tsx';
 
 function AbcNotationEditor({ content, onContentChanged }) {

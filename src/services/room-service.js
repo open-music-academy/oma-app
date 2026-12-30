@@ -11,7 +11,7 @@ import RoomStore from '../stores/room-store.js';
 import LockStore from '../stores/lock-store.js';
 import UserStore from '../stores/user-store.js';
 import EventStore from '../stores/event-store.js';
-import { getCdnPath } from '../utils/source-utils.js';
+import { getCdnPath } from '../utils/source-utils.ts';
 import DocumentStore from '../stores/document-store.js';
 import { getResourceType } from '../utils/resource-utils.js';
 import StoragePlanStore from '../stores/storage-plan-store.js';

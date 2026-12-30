@@ -1,4 +1,4 @@
-import Info from '../../components/info.jsx';
+import Info from '../../components/info.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconPlus } from '../../components/icons/icons.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
@@ -14,9 +14,9 @@ import MarkdownInput from '../../components/markdown-input.tsx';
 import { useService } from '../../components/container-context.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import { SOUND_MODE, TESTS_ORDER, TEST_MODE } from './constants.js';
-import ObjectWidthSlider from '../../components/object-width-slider.jsx';
-import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
-import CopyrightNoticeEditor from '../../components/copyright-notice-editor.jsx';
+import ObjectWidthSlider from '../../components/object-width-slider.tsx';
+import DragAndDropContainer from '../../components/drag-and-drop-container.tsx';
+import CopyrightNoticeEditor from '../../components/copyright-notice-editor.tsx';
 import MediaVolumeSlider from '../../components/media-player/media-volume-slider.tsx';
 import MediaRangeSelector from '../../components/media-player/media-range-selector.tsx';
 import MediaRangeReadonlyInput from '../../components/media-player/media-range-readonly-input.jsx';

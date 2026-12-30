@@ -2,7 +2,7 @@ import { Slider } from '../../../components/slider.tsx';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect } from 'react';
-import Info from '../../../components/info.jsx';
+import Info from '../../../components/info.tsx';
 import OrchestrationUtilities from '../orchestration-utilities.jsx';
 
 function EditRangeSliders({ instrument = null, saveSliderData = null }) {

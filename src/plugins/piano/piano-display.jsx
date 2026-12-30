@@ -17,7 +17,7 @@ import { useService } from '../../components/container-context.js';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import PlayIcon from '../../components/icons/media-player/play-icon.jsx';
 import PauseIcon from '../../components/icons/media-player/pause-icon.jsx';
-import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
+import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.ts';
 import {
   useMidiData,
   usePianoId,

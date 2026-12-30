@@ -4,7 +4,7 @@ import { PLUGIN_GROUP } from '../../domain/constants.js';
 import MediaAnalysisIcon from './media-analysis-icon.jsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { createDefaultContent, validateContent } from './media-analysis-utils.js';
-import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 
 class MediaAnalysisInfo {
   static dependencies = [GithubFlavoredMarkdown];

@@ -2,7 +2,7 @@ import Plyr from 'plyr';
 import PropTypes from 'prop-types';
 import { useStableCallback } from '../../ui/hooks.js';
 import { memoAndTransformProps } from '../../ui/react-helper.jsx';
-import { isYoutubeSourceType } from '../../utils/source-utils.js';
+import { isYoutubeSourceType } from '../../utils/source-utils.ts';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 function MediaDurationIdentifier({ sourceUrl = '', onDuration }) {

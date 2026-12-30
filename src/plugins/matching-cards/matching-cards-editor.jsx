@@ -1,7 +1,7 @@
 import classNames from 'classnames';
 import { SIZE } from './constants.js';
 import React, { useState } from 'react';
-import Info from '../../components/info.jsx';
+import Info from '../../components/info.tsx';
 import { useTranslation } from 'react-i18next';
 import cloneDeep from '../../utils/clone-deep.js';
 import { Radio } from '../../components/radio.tsx';
@@ -11,7 +11,7 @@ import { resizeTilePairs } from './matching-cards-utils.js';
 import { FlipCardFace } from '../../components/flip-card.jsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
 import MatchingCardsTileEditor from './matching-cards-tile-editor.jsx';
-import ObjectWidthSlider from '../../components/object-width-slider.jsx';
+import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import MatchingCardsTileDisplay from './matching-cards-tile-display.jsx';
 import { Form, FormItem } from '../../components/form.tsx';
 import { contentWidthClassName } from '../../components/utility-classes.ts';

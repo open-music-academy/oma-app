@@ -17,7 +17,7 @@ import { Switch } from '../../components/switch.tsx';
 import { InputNumber } from '../../components/input-number.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { Divider } from '../../components/divider.tsx';
-import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
+import DragAndDropContainer from '../../components/drag-and-drop-container.tsx';
 import { swapItemsAt, removeItemAt, moveItem } from '../../utils/array-utils.js';
 import { IconCloudUpload, IconTrash, IconDownload, IconPlus } from '../../components/icons/icons.tsx';
 import { Form, FormItem } from '../../components/form.tsx';

@@ -3,7 +3,7 @@ import React, { memo } from 'react';
 import UrlInput from '../url-input.tsx';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../locale-context.jsx';
-import DocumentSelector from '../document-selector.jsx';
+import DocumentSelector from '../document-selector.tsx';
 import LanguageIcon from '../localization/language-icon.jsx';
 import { settingsHomepagePresentationPerLanguageShape } from '../../ui/default-prop-types.js';
 import { Form, FormItem } from '../form.tsx';

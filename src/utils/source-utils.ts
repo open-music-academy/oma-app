@@ -1,0 +1,123 @@
+import urlUtils from './url-utils.js';
+import escapeStringRegexp from 'escape-string-regexp';
+import { determineMediaDuration } from './media-utils.js';
+import {
+  SOURCE_TYPE,
+  CDN_URL_PREFIX,
+  ROOM_MEDIA_STORAGE_PATH_PATTERN,
+  MEDIA_LIBRRY_STORAGE_PATH_PATTERN
+} from '../domain/constants.js';
+
+export type SourceType = (typeof SOURCE_TYPE)[keyof typeof SOURCE_TYPE];
+
+// Without a CDN root URL, only portable URLs (cdn://…) and CDN paths are recognized as CDN resources
+type UrlOptions = { url?: string; cdnRootUrl?: string };
+
+export function isCdnUrl({ url = '', cdnRootUrl = '' }: UrlOptions) {
+  return (!!cdnRootUrl && url.startsWith(cdnRootUrl)) || url.startsWith(CDN_URL_PREFIX);
+}
+
+export function isPortableCdnUrl(url: string) {
+  return url.startsWith(CDN_URL_PREFIX);
+}
+
+export function isCdnPath(path = '') {
+  return MEDIA_LIBRRY_STORAGE_PATH_PATTERN.test(path) || ROOM_MEDIA_STORAGE_PATH_PATTERN.test(path);
+}
+
+export function isYoutubeSourceType(url: string) {
+  return url.startsWith('https://www.youtube.com/') || url.startsWith('https://youtu.be/');
+}
+
+export function getCdnPath({ url = '', cdnRootUrl = '' }: UrlOptions = { url: '', cdnRootUrl: '' }) {
+  return url
+    .replace(new RegExp(`^${escapeStringRegexp(cdnRootUrl)}/?`), '')
+    .replace(new RegExp(`^${escapeStringRegexp(CDN_URL_PREFIX)}/?`), '');
+}
+
+export function getPortableUrl({ url = '', cdnRootUrl = '' }: UrlOptions = { url: '', cdnRootUrl: '' }) {
+  if (isCdnPath(url)) {
+    return `${CDN_URL_PREFIX}${url}`;
+  }
+  if (isCdnUrl({ url, cdnRootUrl })) {
+    return `${CDN_URL_PREFIX}${getCdnPath({ url, cdnRootUrl })}`;
+  }
+  return url;
+}
+
+export function getAccessibleUrl({ url = '', cdnRootUrl = '' }: UrlOptions = { url: '', cdnRootUrl: '' }) {
+  if (isCdnPath(url)) {
+    return `${cdnRootUrl}/${url}`;
+  }
+  if (isCdnUrl({ url, cdnRootUrl })) {
+    return `${cdnRootUrl}/${getCdnPath({ url, cdnRootUrl })}`;
+  }
+  return url;
+}
+
+export function getSourceType({ url, cdnRootUrl }: UrlOptions): SourceType {
+  if (!url) {
+    return SOURCE_TYPE.none;
+  }
+
+  if (isCdnUrl({ url, cdnRootUrl }) || isCdnPath(url)) {
+    const cdnPath = getCdnPath({ url, cdnRootUrl });
+
+    if (MEDIA_LIBRRY_STORAGE_PATH_PATTERN.test(cdnPath)) {
+      return SOURCE_TYPE.mediaLibrary;
+    }
+    if (ROOM_MEDIA_STORAGE_PATH_PATTERN.test(cdnPath)) {
+      return SOURCE_TYPE.roomMedia;
+    }
+  }
+
+  if (isYoutubeSourceType(url)) {
+    return SOURCE_TYPE.youtube;
+  }
+
+  if (url.startsWith('https://upload.wikimedia.org/')) {
+    return SOURCE_TYPE.wikimedia;
+  }
+
+  if (urlUtils.isFullyQualifiedUrl(url)) {
+    return SOURCE_TYPE.external;
+  }
+
+  return SOURCE_TYPE.unsupported;
+}
+
+export function isInternalSourceType({ url, cdnRootUrl }: UrlOptions) {
+  const sourceType = getSourceType({ url, cdnRootUrl });
+  return sourceType === SOURCE_TYPE.mediaLibrary || sourceType === SOURCE_TYPE.roomMedia;
+}
+
+export function isMediaLibrarySourceType({ url, cdnRootUrl }: UrlOptions) {
+  const sourceType = getSourceType({ url, cdnRootUrl });
+  return sourceType === SOURCE_TYPE.mediaLibrary;
+}
+
+export function isRoomMediaSourceType({ url, cdnRootUrl }: UrlOptions) {
+  const sourceType = getSourceType({ url, cdnRootUrl });
+  return sourceType === SOURCE_TYPE.roomMedia;
+}
+
+export function couldAccessUrlFromRoom(url: string, targetRoomId: string | null) {
+  const urlOrCdnPath = getCdnPath({ url });
+  const sourceRoomId = urlOrCdnPath.match(ROOM_MEDIA_STORAGE_PATH_PATTERN)?.[1];
+  return !sourceRoomId || sourceRoomId === targetRoomId;
+}
+
+export async function getSourceDuration({ url, cdnRootUrl }: UrlOptions) {
+  try {
+    const accessibleUrl = getAccessibleUrl({ url, cdnRootUrl });
+
+    if (!urlUtils.isFullyQualifiedUrl(url)) {
+      return 0;
+    }
+
+    const duration = await determineMediaDuration(accessibleUrl);
+    return duration;
+  } catch {
+    return 0;
+  }
+}

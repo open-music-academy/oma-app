@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import FileUploadFieldInfo from './file-upload-field-info.jsx';
+import FileUploadFieldInfo from './file-upload-field-info.tsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 
 describe('file-upload-field-info', () => {

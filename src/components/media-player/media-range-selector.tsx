@@ -9,7 +9,7 @@ import ClientConfig from '../../bootstrap/client-config.js';
 import React, { Fragment, useEffect, useMemo, useState } from 'react';
 import JsTimecodeFineTunningInput from './timecode-fine-tunning-input.jsx';
 import { MEDIA_SCREEN_MODE, RESOURCE_TYPE } from '../../domain/constants.js';
-import { getAccessibleUrl, getSourceDuration } from '../../utils/source-utils.js';
+import { getAccessibleUrl, getSourceDuration } from '../../utils/source-utils.ts';
 import { analyzeMediaUrl, ensureValidMediaPosition } from '../../utils/media-utils.js';
 import { noop } from '../../utils/noop.ts';
 import { modalClassName, modalBodyClassName } from '../utility-classes.ts';

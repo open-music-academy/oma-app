@@ -1,13 +1,13 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import Info from '../../components/info.jsx';
+import Info from '../../components/info.tsx';
 import { BEHAVIOR, COLOR_PALETTE } from './charts-info.jsx';
 import { Input } from '../../components/input.tsx';
 import { InputNumber } from '../../components/input-number.tsx';
 import { Radio } from '../../components/radio.tsx';
 import { Alert } from '../../components/alert.tsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
-import ObjectWidthSlider from '../../components/object-width-slider.jsx';
+import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import { FormItem } from '../../components/form.tsx';
 
 export default function VotingLockedEditor({ content = null, onContentChanged = null }) {

@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { IconUpload } from '../../components/icons/icons.tsx';
-import Info from '../../components/info.jsx';
+import Info from '../../components/info.tsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
-import ObjectWidthSlider from '../../components/object-width-slider.jsx';
+import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import { CHART_TYPE, AXIS_CHART_TYPES, BEHAVIOR, COLOR_PALETTE } from './charts-info.jsx';
 import { FileButton } from '../../components/file-button.tsx';
 import { Input } from '../../components/input.tsx';

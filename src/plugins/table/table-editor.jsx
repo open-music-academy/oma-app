@@ -1,11 +1,11 @@
 import React from 'react';
 import { Radio } from '../../components/radio.tsx';
-import Info from '../../components/info.jsx';
+import Info from '../../components/info.tsx';
 import { useTranslation } from 'react-i18next';
 import TableDesigner from './table-designer.jsx';
 import { COLUMN_DISTRIBUTION } from './table-utils.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
-import ObjectWidthSlider from '../../components/object-width-slider.jsx';
+import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import { Form, FormItem } from '../../components/form.tsx';
 import { panelClassName } from '../../components/utility-classes.ts';
 
