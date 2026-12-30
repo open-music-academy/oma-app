@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import pcsetToAbcNotes, { sortAbcNotesByPitch } from './adapter-pcset-abc.js';
+import pcsetToAbcNotes, { sortAbcNotesByPitch } from './adapter-pcset-abc.ts';
 
 describe('adapter-pcset-abc', () => {
   describe('pcsetToAbcNotes', () => {

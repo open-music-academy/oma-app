@@ -32,13 +32,13 @@ import CombinedMultitrackMediaInfo from './combined-multitrack-media/combined-mu
 import ListInfo from './list/list-info.tsx';
 import PianoInfo from './piano/piano-info.tsx';
 import ChartsInfo from './charts/charts-info.tsx';
-import FlipbookInfo from './flipbook/flipbook-info.jsx';
+import FlipbookInfo from './flipbook/flipbook-info.tsx';
 import GapGeniusInfo from './gap-genius/gap-genius-info.tsx';
 import MeiStudioInfo from './mei-studio/mei-studio-info.tsx';
 import EmbeddedHtmlInfo from './embedded-html/embedded-html-info.tsx';
 import MusicMappingInfo from './music-mapping/music-mapping-info.tsx';
-import PitchAnalyzerInfo from './pitch-analyzer/pitch-analyzer-info.jsx';
-import ProgressionModelsInfo from './progression-models/progression-models-info.jsx';
+import PitchAnalyzerInfo from './pitch-analyzer/pitch-analyzer-info.tsx';
+import ProgressionModelsInfo from './progression-models/progression-models-info.tsx';
 import OrchestrationAssistantInfo from './orchestration-assistant/orchestration-assistant-info.jsx';
 
 const logger = new Logger(import.meta.url);

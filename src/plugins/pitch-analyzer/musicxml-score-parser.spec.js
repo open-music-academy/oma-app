@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseMusicXmlAbcScore } from './musicxml-score-parser.js';
+import { parseMusicXmlAbcScore } from './musicxml-score-parser.ts';
 
 // Helper: returns the notes array for the first voice of the first measure.
 function firstMeasureNotes(abcString) {

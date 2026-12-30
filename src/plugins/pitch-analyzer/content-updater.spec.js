@@ -1,6 +1,6 @@
-import version from './version.js';
-import { upgradeContent } from './content-updater.js';
-import { getDefaultContent } from './default-content.js';
+import version from './version.ts';
+import { upgradeContent } from './content-updater.ts';
+import { getDefaultContent } from './default-content.ts';
 import { describe, expect, it } from 'vitest';
 
 const CURRENT_VERSION = version.toString();

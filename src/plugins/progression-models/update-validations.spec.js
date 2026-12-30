@@ -1,4 +1,4 @@
-import updateValidation from './update-validation.js';
+import updateValidation from './update-validation.ts';
 import { describe, it, expect, beforeEach } from 'vitest';
 
 describe('updateValidationTests', () => {
