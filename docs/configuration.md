@@ -9,8 +9,6 @@ The server is configured in two places:
 
 `dev-tools/tasks.js` (`omaEnv`) sets the variables for local development, `e2e/harness/config.js` (`getAppEnv`) for the e2e tests. Staging and production set them in their deployment.
 
-History: until Phase 2 this was the option reference of the npm package educandu, which the application `oma-web` called with its options. The options through which a host application extended educandu were removed in Phase 2b (D-036); the fixed values moved from the options to `app-config.js` in Phase 2c.
-
 ## Environment variables
 
 Boolean values are `true` or `false`; lists are comma-separated, and spaces around the items are ignored.
@@ -69,7 +67,7 @@ Boolean values are `true` or `false`; lists are comma-separated, and spaces arou
 | --- | --- | --- |
 | `OMA_ALLOWED_LICENSES` | List of SPDX license identifiers that authors can choose for their content | empty list |
 | `OMA_DISABLED_PLUGINS` | List of plugin type names (see `app-config.js`) that are not offered | all plugins of `app-config.js` |
-| `OMA_DISABLED_FEATURES` | List of disabled features; the application has no feature toggles at the moment, so it has no effect (I-010) | `[]` |
+| `OMA_DISABLED_FEATURES` | List of disabled features; the application has no feature toggles at the moment, so it has no effect | `[]` |
 
 ### Integrations
 
@@ -90,7 +88,3 @@ Boolean values are `true` or `false`; lists are comma-separated, and spaces arou
 | `samlIdentityProviders` | The SAML identity providers that `OMA_SAML_IDENTITY_PROVIDER_KEYS` can enable: key, display name, logo, how long an external account stays connected, metadata URL and entity id |
 
 The unit tests (`src/test-helper.js`) start the container with their own values for these: their own name and plugin list, e-mails to all addresses, no AMB metadata.
-
-## Styles
-
-`src/tailwind.css` is the only style entry: Tailwind CSS and shadcn/ui (Phase 5), and the few plain CSS files, which it imports (theme, font, element rules, rendered Markdown, other libraries' markup). OMA's design values (colors, font, radius, control heights) are defined once, as `--oma-*` custom properties in `src/styles/theme.css`.
