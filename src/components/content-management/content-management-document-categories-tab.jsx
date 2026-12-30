@@ -14,7 +14,7 @@ import { useRequest } from '../request-context.js';
 import EditIcon from '../icons/general/edit-icon.jsx';
 import { useService } from '../container-context.js';
 import { useDateFormat } from '../locale-context.jsx';
-import DocumentSelector from '../document-selector.jsx';
+import DocumentSelector from '../document-selector.tsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
 import { useDebouncedFetchingState } from '../../ui/hooks.js';
 import DocumentCategoryDisplay from '../document-category-display.jsx';

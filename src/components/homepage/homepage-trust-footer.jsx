@@ -4,7 +4,7 @@ import { cssUrl } from '../../utils/css-utils.js';
 import { useService } from '../container-context.js';
 import { useSettings } from '../settings-context.js';
 import ClientConfig from '../../bootstrap/client-config.js';
-import { getAccessibleUrl } from '../../utils/source-utils.js';
+import { getAccessibleUrl } from '../../utils/source-utils.ts';
 
 function HomepageTrustFooter() {
   const settings = useSettings();

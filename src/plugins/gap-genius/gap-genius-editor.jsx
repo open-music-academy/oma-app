@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Updater from './update-validation.js';
 import { useTranslation } from 'react-i18next';
 import GapGeniusUtils from './gap-genius-utils.js';
-import Info from '../../components/info.jsx';
+import Info from '../../components/info.tsx';
 import EditableInput from './components/editable-input.jsx';
 import { Switch } from '../../components/switch.tsx';
 import { Radio } from '../../components/radio.tsx';
@@ -11,7 +11,7 @@ import { Button } from '../../components/ui/button.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
-import ObjectWidthSlider from '../../components/object-width-slider.jsx';
+import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import { Form, FormItem } from '../../components/form.tsx';
 
 export default function GapGeniusEditor({ content, onContentChanged }) {

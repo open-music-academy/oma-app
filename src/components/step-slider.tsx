@@ -8,14 +8,38 @@ import { useNumberFormat } from './locale-context.jsx';
 // A slider over the values from `min` to `max` in steps of `step`, with a mark every `marksStep` and a label every
 // `labelsStep`; the labels and the tooltip show the values formatted (by `formatter` or as numbers of the locale).
 
-type StepSliderProps = Omit<SliderProps, 'min' | 'max' | 'step' | 'marks' | 'tooltip' | 'enlargeOnTouch'> & {
+// With `range`, the slider has two handles and its value is a pair
+type ValueProps<Range extends boolean, Value> = {
+  range?: Range;
+  value?: Value;
+  defaultValue?: Value;
+  onChange?: (value: Value) => void;
+  onChangeComplete?: (value: Value) => void;
+  onAfterChange?: (value: Value) => void;
+};
+
+type StepSliderProps = Omit<
+  SliderProps,
+  | 'min'
+  | 'max'
+  | 'step'
+  | 'marks'
+  | 'tooltip'
+  | 'enlargeOnTouch'
+  | 'range'
+  | 'value'
+  | 'defaultValue'
+  | 'onChange'
+  | 'onChangeComplete'
+  | 'onAfterChange'
+> & {
   min: number;
   max: number;
   step: number;
   marksStep?: number | null;
   labelsStep?: number | null;
   formatter?: ((value: number) => ReactNode) | null;
-};
+} & (ValueProps<false, number> | ValueProps<true, number[]>);
 
 function StepSlider({
   min,
@@ -51,7 +75,7 @@ function StepSlider({
 
   return (
     <Slider
-      {...sliderProps}
+      {...(sliderProps as SliderProps)}
       min={min}
       max={max}
       step={step}

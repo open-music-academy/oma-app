@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { Button } from '../../../ui/button.tsx';
-import JsDimensionsProvider from '../../../dimensions-provider.jsx';
+import JsDimensionsProvider from '../../../dimensions-provider.tsx';
 import JsAudioWaveformCanvas from '../../../../plugins/audio-waveform/audio-waveform-canvas.jsx';
 import {
   DEFAULT_WAVEFORM_BACKGROUND_COLOR,

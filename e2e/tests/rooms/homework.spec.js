@@ -20,7 +20,7 @@ async function newPageAs(browser, user) {
 }
 
 function uploadInput(page) {
-  return inputSection(page, 'Upload your analysis').locator('.FileUploadFieldDisplay-dropzone input[type="file"]');
+  return inputSection(page, 'Upload your analysis').locator('input[type="file"]');
 }
 
 async function submitInput(page) {

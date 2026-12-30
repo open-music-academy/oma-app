@@ -3,7 +3,7 @@ import React from 'react';
 import EmbeddedHtmlIcon from './embedded-html-icon.jsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
-import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import { validate } from '../../domain/validation.ts';
 
 const CDN_URL_REGEX = /cdn:\/\/[^\s"'>]+/g;

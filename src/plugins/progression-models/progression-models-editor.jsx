@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next';
 import Inspector from './components/inspector.jsx';
 import ModelPanel from './components/model-panel.jsx';
 import updateValidation from './update-validation.js';
-import Info from '../../components/info.jsx';
+import Info from '../../components/info.tsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
-import ObjectWidthSlider from '../../components/object-width-slider.jsx';
-import DragAndDropContainer from '../../components/drag-and-drop-container.jsx';
+import ObjectWidthSlider from '../../components/object-width-slider.tsx';
+import DragAndDropContainer from '../../components/drag-and-drop-container.tsx';
 import { swapItemsAt, removeItemAt, moveItem } from '../../utils/array-utils.js';
 import { Form, FormItem } from '../../components/form.tsx';
 

@@ -11,7 +11,7 @@ import EmptyState, { EMPTY_STATE_STATUS } from '../empty-state.tsx';
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import ResourceUrl from '../resource-selector/shared/resource-url.jsx';
 import MediaLibraryApiClient from '../../api-clients/media-library-api-client.js';
-import { getPortableUrl, isMediaLibrarySourceType } from '../../utils/source-utils.js';
+import { getPortableUrl, isMediaLibrarySourceType } from '../../utils/source-utils.ts';
 import { modalClassName, modalBodyClassName } from '../utility-classes.ts';
 
 const VIEW = {

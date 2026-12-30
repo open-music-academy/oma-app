@@ -4,7 +4,7 @@ import PianoIcon from './icons/piano-icon.jsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
-import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import { validate } from '../../domain/validation.ts';
 
 class PianoInfo {

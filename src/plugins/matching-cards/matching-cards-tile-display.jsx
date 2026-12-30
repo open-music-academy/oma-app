@@ -8,7 +8,7 @@ import { isTouchDevice } from '../../ui/browser-helper.js';
 import React, { useEffect, useRef, useState } from 'react';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { analyzeMediaUrl } from '../../utils/media-utils.js';
-import { getAccessibleUrl } from '../../utils/source-utils.js';
+import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { useService } from '../../components/container-context.js';
 import PlayIcon from '../../components/icons/media-player/play-icon.jsx';
 import MediaPlayer from '../../components/media-player/media-player.jsx';

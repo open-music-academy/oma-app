@@ -5,7 +5,7 @@ import VideoDisplay from './video-display.jsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import { MEDIA_ASPECT_RATIO, PLUGIN_GROUP } from '../../domain/constants.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
-import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import { validate } from '../../domain/validation.ts';
 
 class VideoInfo {

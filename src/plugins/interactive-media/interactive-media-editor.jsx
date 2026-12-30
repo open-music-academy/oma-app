@@ -11,7 +11,7 @@ import ClientConfig from '../../bootstrap/client-config.js';
 import DeleteButton from '../../components/delete-button.tsx';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import InteractiveMediaInfo from './interactive-media-info.jsx';
-import { getAccessibleUrl } from '../../utils/source-utils.js';
+import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { IconCheck, IconPlus } from '../../components/icons/icons.tsx';
 import Timeline from '../../components/media-player/timeline.jsx';
 import { useService } from '../../components/container-context.js';

@@ -8,7 +8,7 @@ import urlUtils from '../../../utils/url-utils.js';
 import { IconArrowLeft } from '../../icons/icons.tsx';
 import { useService } from '../../container-context.js';
 import ClientConfig from '../../../bootstrap/client-config.js';
-import { getAccessibleUrl } from '../../../utils/source-utils.js';
+import { getAccessibleUrl } from '../../../utils/source-utils.ts';
 import ResourcePreviewWithMetadata from './resource-preview-with-metadata.tsx';
 import JsMediaLibraryMetadataDisplay from '../media-library/media-library-metadata-display.jsx';
 import {

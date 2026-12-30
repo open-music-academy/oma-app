@@ -1,7 +1,7 @@
 import { Checkbox } from '../../components/checkbox.tsx';
 import ColorPicker from '../../components/color-picker.tsx';
 import PropTypes from 'prop-types';
-import Info from '../../components/info.jsx';
+import Info from '../../components/info.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { Fragment } from 'react';
 import TrackMixerDisplay from '../../components/media-player/track-mixer-display.jsx';

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import AbcPlayer from '../../components/abc-player.jsx';
 import AbcNotation from '../../components/abc-notation.jsx';
-import CopyrightNotice from '../../components/copyright-notice.jsx';
+import CopyrightNotice from '../../components/copyright-notice.tsx';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import { contentWidthClassName } from '../../components/utility-classes.ts';
 

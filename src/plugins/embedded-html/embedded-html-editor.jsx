@@ -9,9 +9,9 @@ import { Alert } from '../../components/alert.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { IconCircleCheck, IconCircleX, IconCode, IconUpload } from '../../components/icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
-import Info from '../../components/info.jsx';
+import Info from '../../components/info.tsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
-import ObjectWidthSlider from '../../components/object-width-slider.jsx';
+import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import {
   extractBodyContent,
   extractInlineScripts,

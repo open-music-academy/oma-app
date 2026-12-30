@@ -2,7 +2,7 @@ import { Switch } from '../../components/switch.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { Divider } from '../../components/divider.tsx';
 import PropTypes from 'prop-types';
-import Info from '../../components/info.jsx';
+import Info from '../../components/info.tsx';
 import { IconSettings } from '../../components/icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { Fragment, useState } from 'react';

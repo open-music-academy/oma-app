@@ -12,7 +12,7 @@ import ClientConfig from '../../bootstrap/client-config.js';
 import PdfIcon from '../icons/homepage-features/pdf-icon.jsx';
 import TextIcon from '../icons/homepage-features/text-icon.jsx';
 import RoomIcon from '../icons/homepage-features/room-icon.jsx';
-import { getAccessibleUrl } from '../../utils/source-utils.js';
+import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import MediaIcon from '../icons/homepage-features/media-icon.jsx';
 import ImageIcon from '../icons/homepage-features/image-icon.jsx';
 import NotationIcon from '../icons/homepage-features/notation-icon.jsx';

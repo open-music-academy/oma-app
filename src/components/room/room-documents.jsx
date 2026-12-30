@@ -12,7 +12,7 @@ import DeleteIcon from '../icons/general/delete-icon.jsx';
 import MoveUpIcon from '../icons/general/move-up-icon.jsx';
 import MoveDownIcon from '../icons/general/move-down-icon.jsx';
 import DuplicateIcon from '../icons/general/duplicate-icon.jsx';
-import DragAndDropContainer from '../drag-and-drop-container.jsx';
+import DragAndDropContainer from '../drag-and-drop-container.tsx';
 import RoomApiClient from '../../api-clients/room-api-client.js';
 import { DOC_VIEW_QUERY_PARAM } from '../../domain/constants.js';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';

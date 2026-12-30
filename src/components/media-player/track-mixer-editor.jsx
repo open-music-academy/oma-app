@@ -1,4 +1,4 @@
-import Info from '../info.jsx';
+import Info from '../info.tsx';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React, { useState } from 'react';
@@ -10,7 +10,7 @@ import cloneDeep from '../../utils/clone-deep.js';
 import { IconSettings } from '../icons/icons.tsx';
 import { useMediaDurations } from './media-hooks.js';
 import MediaVolumeSlider from './media-volume-slider.tsx';
-import DimensionsProvider from '../dimensions-provider.jsx';
+import DimensionsProvider from '../dimensions-provider.tsx';
 import VolumePresetsModal from './volume-presets-modal.jsx';
 import { formatMillisecondsAsDuration } from '../../utils/media-utils.js';
 

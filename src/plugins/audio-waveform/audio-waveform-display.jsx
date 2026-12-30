@@ -5,10 +5,10 @@ import { useTranslation } from 'react-i18next';
 import React, { Fragment, useRef, useState } from 'react';
 import ClientConfig from '../../bootstrap/client-config.js';
 import AudioWaveformCanvas from './audio-waveform-canvas.jsx';
-import { getAccessibleUrl } from '../../utils/source-utils.js';
+import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { useService } from '../../components/container-context.js';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
-import DimensionsProvider from '../../components/dimensions-provider.jsx';
+import DimensionsProvider from '../../components/dimensions-provider.tsx';
 import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 function AudioWaveformDisplay({ content }) {

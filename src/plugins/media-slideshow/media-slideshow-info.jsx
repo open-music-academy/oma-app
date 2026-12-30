@@ -6,7 +6,7 @@ import { PLUGIN_GROUP } from '../../domain/constants.js';
 import { CHAPTER_TYPE, IMAGE_FIT } from './constants.js';
 import MediaSlideshowIcon from './media-slideshow-icon.jsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
-import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import { validate } from '../../domain/validation.ts';
 import { DUPLICATE_KEYS_MESSAGE, hasUniqueKeys } from '../../domain/schemas/shared-schemas.ts';
 

@@ -3,7 +3,7 @@ import React from 'react';
 import TableIcon from './table-icon.jsx';
 import TableDisplay from './table-display.jsx';
 import cloneDeep from '../../utils/clone-deep.js';
-import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { HORIZONTAL_ALIGNMENT, PLUGIN_GROUP, VERTICAL_ALIGNMENT } from '../../domain/constants.js';
 import { CELL_TYPE, COLUMN_DISTRIBUTION, createEmptyCell, createTableCellsFlat } from './table-utils.js';

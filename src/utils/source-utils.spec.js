@@ -6,7 +6,7 @@ import {
   getAccessibleUrl,
   isInternalSourceType,
   couldAccessUrlFromRoom
-} from './source-utils.js';
+} from './source-utils.ts';
 
 describe('source-utils', () => {
   describe('getSourceType', () => {

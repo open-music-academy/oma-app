@@ -13,7 +13,7 @@ import PrivateIcon from './icons/general/private-icon.jsx';
 import { analyzeMediaUrl } from '../utils/media-utils.js';
 import WikimediaIcon from './icons/wikimedia/wikimedia-icon.jsx';
 import JsResourceSelectorDialog from './resource-selector/resource-selector-dialog.jsx';
-import { getSourceType, getPortableUrl, getAccessibleUrl } from '../utils/source-utils.js';
+import { getSourceType, getPortableUrl, getAccessibleUrl } from '../utils/source-utils.ts';
 import { noop } from '../utils/noop.ts';
 import { inputAndButtonClassName } from './utility-classes.ts';
 

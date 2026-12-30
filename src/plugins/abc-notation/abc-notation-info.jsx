@@ -3,7 +3,7 @@ import React from 'react';
 import cloneDeep from '../../utils/clone-deep.js';
 import AbcNotationIcon from './abc-notation-icon.jsx';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
-import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { validate } from '../../domain/validation.ts';
 

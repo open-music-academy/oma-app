@@ -4,7 +4,7 @@ import { PLUGIN_GROUP } from '../../domain/constants.js';
 import MultitrackMediaIcon from './multitrack-media-icon.jsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { createDefaultContent, validateContent } from './multitrack-media-utils.js';
-import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 
 class MultitrackMediaInfo {
   static dependencies = [GithubFlavoredMarkdown];

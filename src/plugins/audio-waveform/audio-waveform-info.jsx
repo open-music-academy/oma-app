@@ -5,7 +5,7 @@ import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import AudioWaveformIcon from './audio-waveform-icon.jsx';
 import { getDefaultContent } from './audio-waveform-utils.js';
-import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import { validate } from '../../domain/validation.ts';
 
 class AudioWaveformInfo {

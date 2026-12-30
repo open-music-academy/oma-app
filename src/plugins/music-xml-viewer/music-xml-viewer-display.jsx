@@ -1,7 +1,7 @@
 import React from 'react';
 import Markdown from '../../components/markdown.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
-import { getAccessibleUrl } from '../../utils/source-utils.js';
+import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { useService } from '../../components/container-context.js';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import MusicXmlDocument from '../../components/music-xml-document.jsx';

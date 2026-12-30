@@ -2,7 +2,7 @@ import { Switch } from '../../components/switch.tsx';
 import { Alert } from '../../components/alert.tsx';
 import { countNotes, extractVoices } from './mei-voice-utils.js';
 import { useTranslation } from 'react-i18next';
-import Info from '../../components/info.jsx';
+import Info from '../../components/info.tsx';
 import UrlInput from '../../components/url-input.tsx';
 import StepSlider from '../../components/step-slider.tsx';
 import { useIsMounted } from '../../ui/hooks.js';
@@ -23,15 +23,15 @@ import {
   DEFAULT_TEMPO_VALUE,
   DEFAULT_REMOVE_SILENCE_VALUE
 } from './constants.js';
-import CopyrightNoticeEditor from '../../components/copyright-notice-editor.jsx';
+import CopyrightNoticeEditor from '../../components/copyright-notice-editor.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { ensureAreExcluded } from '../../utils/array-utils.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
-import ObjectWidthSlider from '../../components/object-width-slider.jsx';
+import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import { useService } from '../../components/container-context.js';
 import { usePercentageFormat } from '../../components/locale-context.jsx';
 import { SOURCE_TYPE } from '../../domain/constants.js';
-import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
+import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.ts';
 import { Form, FormItem } from '../../components/form.tsx';
 
 export default function MeiStudioEditor({ content, onContentChanged }) {

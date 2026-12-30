@@ -1,10 +1,10 @@
 import React from 'react';
-import Info from '../../components/info.jsx';
+import Info from '../../components/info.tsx';
 import { useTranslation } from 'react-i18next';
 import UrlInput from '../../components/url-input.tsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
-import ObjectWidthSlider from '../../components/object-width-slider.jsx';
-import CopyrightNoticeEditor from '../../components/copyright-notice-editor.jsx';
+import ObjectWidthSlider from '../../components/object-width-slider.tsx';
+import CopyrightNoticeEditor from '../../components/copyright-notice-editor.tsx';
 import MediaVolumeSlider from '../../components/media-player/media-volume-slider.tsx';
 import MediaRangeSelector from '../../components/media-player/media-range-selector.tsx';
 import MediaRangeReadonlyInput from '../../components/media-player/media-range-readonly-input.jsx';

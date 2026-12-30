@@ -5,7 +5,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 
 import OrchestrationAssitantInfo from './orchestration-assistant-info.jsx';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
-import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 
 describe('OrchestrationAssitantInfo', () => {

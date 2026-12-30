@@ -8,7 +8,7 @@ import prettyBytes from 'pretty-bytes';
 import { useTranslation } from 'react-i18next';
 import DeleteIcon from '../../icons/general/delete-icon.jsx';
 import PreviewIcon from '../../icons/general/preview-icon.jsx';
-import JsDimensionsProvider from '../../dimensions-provider.jsx';
+import JsDimensionsProvider from '../../dimensions-provider.tsx';
 import { useDateFormat, useLocale } from '../../locale-context.jsx';
 import type { CommonMediaFile } from './types.ts';
 import { getResourceIconByUrl as jsGetResourceIconByUrl, getResourceType } from '../../../utils/resource-utils.js';

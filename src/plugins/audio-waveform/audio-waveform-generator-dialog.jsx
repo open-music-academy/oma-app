@@ -21,7 +21,7 @@ import { IconCloudUpload, IconSearch } from '../../components/icons/icons.tsx';
 import { IMAGE_OPTIMIZATION_THRESHOLD_WIDTH } from '../../domain/constants.js';
 import { createWaveformImageUrl, extractPeaks } from './audio-waveform-utils.js';
 import MediaLibraryApiClient from '../../api-clients/media-library-api-client.js';
-import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
+import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.ts';
 import ResourceSelectorDialog from '../../components/resource-selector/resource-selector-dialog.jsx';
 import MediaLibraryMetadataForm from '../../components/resource-selector/media-library/media-library-metadata-form.jsx';
 import {

@@ -2,7 +2,7 @@ import React from 'react';
 import { Checkbox } from '../../../components/checkbox.tsx';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
-import Info from '../../../components/info.jsx';
+import Info from '../../../components/info.tsx';
 
 function BeforeAfter({ instrument = null, saveInstrumentInContent = null }) {
   const { t } = useTranslation('musikisum/educandu-plugin-orchestration-assistant');

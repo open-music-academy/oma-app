@@ -1,7 +1,7 @@
 import by from 'thenby';
 import { Input } from '../../components/input.tsx';
 import classNames from 'classnames';
-import Info from '../../components/info.jsx';
+import Info from '../../components/info.tsx';
 import Logger from '../../common/logger.js';
 import { useTranslation } from 'react-i18next';
 import cloneDeep from '../../utils/clone-deep.js';
@@ -13,7 +13,7 @@ import { handleApiError } from '../../ui/error-helper.js';
 import ColorPicker from '../../components/color-picker.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import MarkdownInput from '../../components/markdown-input.tsx';
-import { getAccessibleUrl } from '../../utils/source-utils.js';
+import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import Timeline from '../../components/media-player/timeline.jsx';
 import { useService } from '../../components/container-context.js';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';

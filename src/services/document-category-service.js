@@ -1,7 +1,7 @@
 import Logger from '../common/logger.js';
 import uniqueId from '../utils/unique-id.js';
 import LockStore from '../stores/lock-store.js';
-import { isInternalSourceType } from '../utils/source-utils.js';
+import { isInternalSourceType } from '../utils/source-utils.ts';
 import TransactionRunner from '../stores/transaction-runner.js';
 import { SAVE_DOCUMENT_CATEGORY_RESULT } from '../domain/constants.js';
 import DocumentCategoryStore from '../stores/document-category-store.js';

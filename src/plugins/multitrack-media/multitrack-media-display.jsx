@@ -1,8 +1,8 @@
 import React, { Fragment, useMemo } from 'react';
 import ClientConfig from '../../bootstrap/client-config.js';
-import { getAccessibleUrl } from '../../utils/source-utils.js';
+import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { useService } from '../../components/container-context.js';
-import CopyrightNotice from '../../components/copyright-notice.jsx';
+import CopyrightNotice from '../../components/copyright-notice.tsx';
 import { MULTITRACK_PLAYER_TYPE } from '../../domain/constants.js';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import DefaultMultitrackMediaPlayer from '../../components/media-player/default-multitrack-media-player.jsx';

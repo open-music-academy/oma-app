@@ -1,4 +1,4 @@
-import { isInternalSourceType } from '../../utils/source-utils.js';
+import { isInternalSourceType } from '../../utils/source-utils.ts';
 
 export default class MediaDownloader {
   constructor(httpClient, clientConfig) {

@@ -4,7 +4,7 @@ import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import { BEHAVIOR, ICON, COLOR_SCHEME } from './constants.js';
 import MusicAccentuationIcon from './music-accentuation-icon.jsx';
-import { couldAccessUrlFromRoom } from '../../utils/source-utils.js';
+import { couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 import { validate } from '../../domain/validation.ts';
 

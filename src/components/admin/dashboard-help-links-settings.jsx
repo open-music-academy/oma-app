@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import React, { memo } from 'react';
 import { useLocale } from '../locale-context.jsx';
-import DocumentSelector from '../document-selector.jsx';
+import DocumentSelector from '../document-selector.tsx';
 import LanguageIcon from '../localization/language-icon.jsx';
 import { settingsDocumentShape } from '../../ui/default-prop-types.js';
 

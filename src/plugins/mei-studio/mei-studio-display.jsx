@@ -1,12 +1,12 @@
 import MeiDocument from './mei-document.jsx';
 import { extractVoices } from './mei-voice-utils.js';
-import CopyrightNotice from '../../components/copyright-notice.jsx';
+import CopyrightNotice from '../../components/copyright-notice.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import HttpClient from '../../api-clients/http-client.ts';
 import { useDebouncedCallback, useIsMounted } from '../../ui/hooks.js';
 import React, { useEffect, useState } from 'react';
 import MeiStudioPracticeControls from './mei-studio-practice-controls.jsx';
-import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
+import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.ts';
 import { useService } from '../../components/container-context.js';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import { DEFAULT_HIGHLIGHT_COLOR_VALUE, DEFAULT_REMOVE_SILENCE_VALUE, DEFAULT_TEMPO_VALUE } from './constants.js';

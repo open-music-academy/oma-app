@@ -12,12 +12,12 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
 import IterationPanel from '../../components/iteration-panel.jsx';
 import { useService } from '../../components/container-context.js';
-import CopyrightNotice from '../../components/copyright-notice.jsx';
+import CopyrightNotice from '../../components/copyright-notice.tsx';
 import { SOUND_MODE, TESTS_ORDER, TEST_MODE } from './constants.js';
 import { sectionDisplayProps } from '../../ui/default-prop-types.js';
 import MediaPlayer from '../../components/media-player/media-player.jsx';
 import { ensureIsIncluded, shuffleItems } from '../../utils/array-utils.js';
-import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.js';
+import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.ts';
 import { contentWidthClassName } from '../../components/utility-classes.ts';
 
 const RadioButton = Radio.Button;

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import cloneDeep from '../../utils/clone-deep.js';
 import LicenseSettings from './license-settings.jsx';
 import { useService } from '../container-context.js';
-import DocumentSelector from '../document-selector.jsx';
+import DocumentSelector from '../document-selector.tsx';
 import { handleApiError } from '../../ui/error-helper.js';
 import SpecialPageSettings from './special-page-settings.jsx';
 import FooterLinksSettings from './footer-links-settings.jsx';

@@ -124,6 +124,8 @@ export function useNumberWithUnitFormat({ unit, useGrouping = true }) {
   }, [uiLocale, unit, useGrouping]);
 }
 
+// The type for TypeScript callers: without it, the defaults are taken for the only possible values
+/** @param {{ decimalPlaces?: number, integerMode?: boolean }} [options] */
 export function usePercentageFormat(
   { decimalPlaces = 0, integerMode = false } = { decimalPlaces: 0, integerMode: false }
 ) {

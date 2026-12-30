@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import MiniPager from '../../mini-pager.jsx';
-import PdfDocument from '../../pdf-document.jsx';
+import MiniPager from '../../mini-pager.tsx';
+import PdfDocument from '../../pdf-document.tsx';
 import { useService } from '../../container-context.js';
 import MediaPlayer from '../../media-player/media-player.jsx';
 import ClientConfig from '../../../bootstrap/client-config.js';
@@ -10,7 +10,7 @@ import { getResourceType } from '../../../utils/resource-utils.js';
 import { browserFileType } from '../../../ui/default-prop-types.js';
 import { MEDIA_SCREEN_MODE, RESOURCE_TYPE } from '../../../domain/constants.js';
 import FileUnknownFilledIcon from '../../icons/files/file-unknown-filled-icon.jsx';
-import { getAccessibleUrl, isInternalSourceType } from '../../../utils/source-utils.js';
+import { getAccessibleUrl, isInternalSourceType } from '../../../utils/source-utils.ts';
 import { noop } from '../../../utils/noop.ts';
 
 function ResourcePreview({ urlOrFile, fullWidth = false, onResourceLoad = noop }) {

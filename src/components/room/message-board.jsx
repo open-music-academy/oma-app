@@ -1,5 +1,5 @@
 import by from 'thenby';
-import Info from '../info.jsx';
+import Info from '../info.tsx';
 import PropTypes from 'prop-types';
 import Markdown from '../markdown.tsx';
 import EmptyState from '../empty-state.tsx';

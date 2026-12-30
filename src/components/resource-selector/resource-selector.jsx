@@ -7,7 +7,7 @@ import { IconBuildingBank } from '../icons/icons.tsx';
 import { SOURCE_TYPE } from '../../domain/constants.js';
 import PrivateIcon from '../icons/general/private-icon.jsx';
 import ClientConfig from '../../bootstrap/client-config.js';
-import { getSourceType } from '../../utils/source-utils.js';
+import { getSourceType } from '../../utils/source-utils.ts';
 import { useRoomMediaContext } from '../room-media-context.jsx';
 import WikimediaScreens from './wikimedia/wikimedia-screens.jsx';
 import WikimediaIcon from '../icons/wikimedia/wikimedia-icon.jsx';

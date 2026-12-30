@@ -7,7 +7,7 @@ import slugify from '@sindresorhus/slugify';
 import { useTranslation } from 'react-i18next';
 import { useService } from './container-context.js';
 import ClientConfig from '../bootstrap/client-config.js';
-import { getAccessibleUrl } from '../utils/source-utils.js';
+import { getAccessibleUrl } from '../utils/source-utils.ts';
 import { documentCategoryShape } from '../ui/default-prop-types.js';
 
 function DocumentCategoryDisplay({

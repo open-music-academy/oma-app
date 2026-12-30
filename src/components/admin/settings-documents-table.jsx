@@ -6,7 +6,7 @@ import { IconPlus } from '../icons/icons.tsx';
 import { DataTable } from '../data-table.tsx';
 import { Input } from '../input.tsx';
 import { Button } from '../ui/button.tsx';
-import DocumentSelector from '../document-selector.jsx';
+import DocumentSelector from '../document-selector.tsx';
 import MoveUpIcon from '../icons/general/move-up-icon.jsx';
 import MoveDownIcon from '../icons/general/move-down-icon.jsx';
 import { settingsDocumentShape } from '../../ui/default-prop-types.js';

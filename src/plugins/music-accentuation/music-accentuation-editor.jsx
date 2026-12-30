@@ -1,12 +1,12 @@
 import React from 'react';
 import { Radio } from '../../components/radio.tsx';
 import classNames from 'classnames';
-import Info from '../../components/info.jsx';
+import Info from '../../components/info.tsx';
 import { useTranslation } from 'react-i18next';
 import { BEHAVIOR, ICON, COLOR_SCHEME } from './constants.js';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import { sectionEditorProps } from '../../ui/default-prop-types.js';
-import ObjectWidthSlider from '../../components/object-width-slider.jsx';
+import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import MusicAccentuationIconRenderer from './music-accentuation-icon-renderer.jsx';
 import { Form, FormItem } from '../../components/form.tsx';
 

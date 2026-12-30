@@ -34,6 +34,7 @@ function getUserProfileUrl(id) {
   return urlUtils.concatParts(userProfilePrefix, encodeURIComponent(id));
 }
 
+/** @param {{ id: string, slug?: string, view?: string, templateDocumentId?: string }} args */
 function getDocUrl({ id, slug, view, templateDocumentId }) {
   const idAndSlugPart = urlUtils.concatParts(encodeURIComponent(id), urlUtils.encodeURIParts(slug));
 
