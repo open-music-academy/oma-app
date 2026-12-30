@@ -159,11 +159,13 @@ export async function testWatch() {
   await vitest.watch();
 }
 
-// Fast feedback while working: lint, type check and the unit tests that import a file changed since the branch left
-// main (or --since <ref>), committed or not. All three run at the same time and report, even if one fails.
+// Fast feedback while working: lint, type check and unit tests at the same time; all three report, even if one fails.
+// With paths ("pnpm check src/plugins/charts"), only the specs there run. Vitest's own selection (--changed) is no
+// help: most specs import the whole server, so finding and running the affected ones takes longer than running all.
 export async function check() {
   await mongoTestUp();
-  const results = await Promise.allSettled([lint(), typecheck(), vitest.changed(cliArgs.since || 'main')]);
+  const paths = process.argv.slice(3).filter(arg => !arg.startsWith('-'));
+  const results = await Promise.allSettled([lint(), typecheck(), vitest.run(...paths)]);
   const failedNames = ['lint', 'type check', 'unit tests'].filter((_, index) => results[index].status === 'rejected');
   if (failedNames.length) {
     throw new Error(`Failed: ${failedNames.join(', ')} (see the output above)`);

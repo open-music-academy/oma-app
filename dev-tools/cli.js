@@ -12,8 +12,6 @@ const { values } = parseArgs({
     domain: { type: 'string' },
     days: { type: 'string' },
     dir: { type: 'string' },
-    // check
-    since: { type: 'string' },
     // e2e
     spec: { type: 'string', multiple: true },
     grep: { type: 'string' },
