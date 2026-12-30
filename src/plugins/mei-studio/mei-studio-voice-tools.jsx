@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import Info from '../../components/info.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { Fragment } from 'react';
-import TrackMixerDisplay from '../../components/media-player/track-mixer-display.jsx';
+import TrackMixerDisplay from '../../components/media-player/track-mixer-display.tsx';
 import { DEFAULT_VOICE_VOLUME_VALUE } from './constants.js';
 
 // Ear-training voice tools (hide-voice checkboxes, per-voice volume mixer, highlight color) -

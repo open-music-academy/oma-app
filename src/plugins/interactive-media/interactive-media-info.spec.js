@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import InteractiveMediaInfo from './interactive-media-info.jsx';
+import InteractiveMediaInfo from './interactive-media-info.tsx';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
 
 describe('interactive-media-info', () => {

@@ -42,6 +42,7 @@ const DEFAULT_UNRESOLVABLE_MEDIA_LIBRARY_ITEM = {
   error: null
 };
 
+/** @param {{ sourceUrl?: string | null, isOpen: boolean, onClose: () => void }} props */
 export default function MediaInfoDialog({ sourceUrl = null, isOpen, onClose }) {
   const isMountedRef = useIsMounted();
   const clientConfig = useService(ClientConfig);

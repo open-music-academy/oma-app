@@ -352,7 +352,10 @@ function YoutubePlayer({
   );
 
   return (
-    <div className="YoutubePlayer relative h-full" onClick={isPlaying ? triggerPause : triggerPlay}>
+    <div
+      className={`YoutubePlayer relative h-full ${audioOnly ? 'YoutubePlayer--audioOnly' : ''}`}
+      onClick={isPlaying ? triggerPause : triggerPlay}
+    >
       <video ref={plyrRef} />
       {!audioOnly && !isPlaying && !!clickToPlay && (
         <div

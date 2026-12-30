@@ -1,28 +1,23 @@
 import React, { useRef } from 'react';
 import { Button } from '../../../ui/button.tsx';
-import JsDimensionsProvider from '../../../dimensions-provider.tsx';
-import JsAudioWaveformCanvas from '../../../../plugins/audio-waveform/audio-waveform-canvas.jsx';
+import DimensionsProvider from '../../../dimensions-provider.tsx';
+import AudioWaveformCanvas from '../../../../plugins/audio-waveform/audio-waveform-canvas.tsx';
 import {
   DEFAULT_WAVEFORM_BACKGROUND_COLOR,
   DEFAULT_WAVEFORM_BASELINE_COLOR,
   DEFAULT_WAVEFORM_PEN_COLOR,
   DEFAULT_WAVEFORM_PEN_WIDTH,
   DEFAULT_WAVEFORM_SMOOTHING
-} from '../../../../plugins/audio-waveform/constants.js';
-import { untyped } from './widget-helpers.tsx';
+} from '../../../../plugins/audio-waveform/constants.ts';
 import { Playground, Sample, boolean, number, text } from '../sample.tsx';
-
-const DimensionsProvider = untyped(JsDimensionsProvider);
-const AudioWaveformCanvas = untyped(JsAudioWaveformCanvas);
-
-type CanvasApi = { clear: () => void };
+import type { WaveformApi } from '../../../../plugins/audio-waveform/audio-waveform-canvas.tsx';
 
 export default function AudioWaveformCanvasWidget() {
-  const apiRef = useRef<CanvasApi | null>(null);
+  const apiRef = useRef<WaveformApi | null>(null);
   return (
     <Sample
       title="AudioWaveformCanvas"
-      source="src/plugins/audio-waveform/audio-waveform-canvas.jsx"
+      source="src/plugins/audio-waveform/audio-waveform-canvas.tsx"
       description="draw a waveform with the mouse"
     >
       <Playground
@@ -41,7 +36,7 @@ export default function AudioWaveformCanvasWidget() {
             </Button>
             <div className="w-full border border-border">
               <DimensionsProvider>
-                {({ containerWidth }: { containerWidth: number }) => (
+                {({ containerWidth }) => (
                   <AudioWaveformCanvas
                     apiRef={apiRef}
                     width={containerWidth}

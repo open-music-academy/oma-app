@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocale } from '../locale-context.jsx';
 import { useService } from '../container-context.js';
 import { useSettings } from '../settings-context.js';
-import MediaPlayer from '../media-player/media-player.jsx';
+import MediaPlayer from '../media-player/media-player.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import PdfIcon from '../icons/homepage-features/pdf-icon.jsx';
 import TextIcon from '../icons/homepage-features/text-icon.jsx';

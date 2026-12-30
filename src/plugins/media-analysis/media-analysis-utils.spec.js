@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { exportChaptersToCsv, importChaptersFromCsv } from './media-analysis-utils.js';
+import { exportChaptersToCsv, importChaptersFromCsv } from './media-analysis-utils.ts';
 
 describe('media-analysis-utils', () => {
   describe('exportChaptersToCsv', () => {

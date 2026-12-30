@@ -32,6 +32,8 @@ type ItemPanelProps = {
   dragHandleProps?: HTMLAttributes<HTMLDivElement> | null;
   isDragged?: boolean;
   isOtherDragged?: boolean;
+  // For a panel that is a drop zone: whether what is dragged over it would be accepted
+  dropState?: 'accepted' | 'rejected' | null;
   itemsCount?: number;
   canDeleteLastItem?: boolean;
   extraActionButtons?: ExtraActionButtonInfo[];
@@ -50,6 +52,7 @@ function ItemPanel({
   dragHandleProps = null,
   isDragged = false,
   isOtherDragged = false,
+  dropState = null,
   itemsCount = 1,
   canDeleteLastItem = false,
   extraActionButtons = DEFAULT_ITEM_PANEL_EXTRA_ACTION_BUTTONS,
@@ -142,7 +145,16 @@ function ItemPanel({
       defaultActiveKey="panel"
       headerAlign="center"
       headerVariant="light"
-      className={cn('mx-0 my-[10px]', isDragged && 'border-border-dark', isOtherDragged && 'opacity-60')}
+      className={cn(
+        'mx-0 my-[10px]',
+        isDragged && 'border-border-dark',
+        isOtherDragged && 'opacity-60',
+        dropState && 'relative rounded-md bg-background-light',
+        dropState === 'accepted'
+          && "border-success [box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-success)] after:absolute after:inset-0 after:rounded-md after:bg-background-light after:opacity-60 after:content-['']",
+        dropState === 'rejected'
+          && 'border-destructive [box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-error)]'
+      )}
       items={[
         {
           key: 'panel',

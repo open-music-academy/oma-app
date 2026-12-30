@@ -9,6 +9,10 @@ import YoutubeThumbnailUrlCache from './youtube-thumbnail-url-cache.js';
 import RunningAudioContextCache from './running-audio-context-cache.js';
 import RunningAudioContextProvider from './running-audio-context-provider.js';
 
+/**
+ * @param {string[]} urls
+ * @returns {{ sourceUrl: string, hasError: boolean, isResolved: boolean, duration: number }[]}
+ */
 export function useMediaDurations(urls) {
   const [, setSemaphore] = useState(0);
   const cache = useService(MediaDurationCache);

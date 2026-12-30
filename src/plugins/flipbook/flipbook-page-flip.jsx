@@ -8,7 +8,7 @@ import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
 import { useService } from '../../components/container-context.js';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
-import MediaPlayer from '../../components/media-player/media-player.jsx';
+import MediaPlayer from '../../components/media-player/media-player.tsx';
 
 const ABC_OPTIONS = { paddingtop: 0, paddingbottom: 10, paddingright: 0, paddingleft: 0, responsive: 'resize' };
 
