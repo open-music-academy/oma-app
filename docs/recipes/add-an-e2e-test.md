@@ -15,4 +15,4 @@ pnpm e2e:serve                                       # terminal 1
 pnpm e2e --external --spec categories --grep "name"  # terminal 2
 ```
 
-It runs the production build: restart it after changing the application. To see what happens, use `pnpm e2e:debug --external --grep "name"`. Run a new test several times : tests run in parallel and must not depend on each other.
+It runs the production build: restart it after changing the application. To see what happens, use `pnpm e2e:debug --external --grep "name"`. Run a new test several times: tests run in parallel and must not depend on each other.
