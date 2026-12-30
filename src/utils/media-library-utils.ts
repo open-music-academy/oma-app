@@ -1,4 +1,4 @@
-import { MEDIA_SEARCH_RESOURCE_TYPE } from '../domain/constants.ts';
+import { MEDIA_SEARCH_RESOURCE_TYPE, type ValueOf } from '../domain/constants.ts';
 
 const MEDIA_LIBRARY_RESOURCE_TYPES = {
   image: 'image',
@@ -6,10 +6,10 @@ const MEDIA_LIBRARY_RESOURCE_TYPES = {
   video: 'video',
   pdf: 'pdf',
   unknown: 'unknown'
-};
+} as const;
 
-export function mapMediaSearchResourceTypeToMediaLibraryResourceTypes(mediaSearchResourceType) {
-  const resourceTypes = [];
+export function mapMediaSearchResourceTypeToMediaLibraryResourceTypes(mediaSearchResourceType: string) {
+  const resourceTypes: ValueOf<typeof MEDIA_LIBRARY_RESOURCE_TYPES>[] = [];
   if (
     mediaSearchResourceType === MEDIA_SEARCH_RESOURCE_TYPE.image
     || mediaSearchResourceType === MEDIA_SEARCH_RESOURCE_TYPE.any

@@ -232,7 +232,7 @@ function StatisticsDocumentRequestsTab() {
       'writeCount',
       'anonymousCount',
       'loggedInCount'
-    ];
+    ] as const;
     const csv = objectsToCsv(displayedItems, rowPropsToIncludeInCsv);
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
     await httpClient.download(url, 'document-requests.csv');

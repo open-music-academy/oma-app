@@ -116,7 +116,7 @@ export async function getSourceDuration({ url, cdnRootUrl }: UrlOptions) {
     }
 
     const duration = await determineMediaDuration(accessibleUrl);
-    return duration;
+    return duration ?? 0;
   } catch {
     return 0;
   }

@@ -1,9 +1,20 @@
+import type PluginRegistry from '../plugins/plugin-registry.js';
 import { ensureIsUnique } from './array-utils.ts';
 
-export function ensurePluginComponentAreLoadedForSections({ sections, pluginRegistry, displayOnly }) {
+type RegisteredPlugin = NonNullable<ReturnType<PluginRegistry['getRegisteredPlugin']>>;
+
+export function ensurePluginComponentAreLoadedForSections({
+  sections,
+  pluginRegistry,
+  displayOnly
+}: {
+  sections: { type: string }[];
+  pluginRegistry: PluginRegistry;
+  displayOnly?: boolean;
+}) {
   const neededSectionTypes = ensureIsUnique(sections.map(section => section.type));
-  const neededDisplays = [];
-  const neededEditors = [];
+  const neededDisplays: RegisteredPlugin[] = [];
+  const neededEditors: RegisteredPlugin[] = [];
 
   for (const type of neededSectionTypes) {
     const plugin = pluginRegistry.getRegisteredPlugin(type);

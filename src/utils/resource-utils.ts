@@ -1,5 +1,6 @@
 import urlUtils from './url-utils.ts';
-import { RESOURCE_TYPE } from '../domain/constants.ts';
+import type { TFunction } from 'i18next';
+import { RESOURCE_TYPE, type ResourceType } from '../domain/constants.ts';
 import FilePdfIcon from '../components/icons/files/file-pdf-icon.jsx';
 import FileImageIcon from '../components/icons/files/file-image-icon.jsx';
 import FileAudioIcon from '../components/icons/files/file-audio-icon.jsx';
@@ -11,7 +12,7 @@ import FileAudioFilledIcon from '../components/icons/files/file-audio-filled-ico
 import FileVideoFilledIcon from '../components/icons/files/file-video-filled-icon.jsx';
 import FileUnknownFilledIcon from '../components/icons/files/file-unknown-filled-icon.jsx';
 
-const resorceTypeByExtension = {
+const resorceTypeByExtension: Record<string, ResourceType> = {
   '.jpg': RESOURCE_TYPE.image,
   '.jpeg': RESOURCE_TYPE.image,
   '.gif': RESOURCE_TYPE.image,
@@ -39,13 +40,13 @@ const resorceTypeByExtension = {
   '.pdf': RESOURCE_TYPE.pdf
 };
 
-export const getResourceType = url => {
+export const getResourceType = (url: string | null | undefined): ResourceType => {
   const { extension } = urlUtils.splitAtExtension(url);
   const lowercasedExtension = extension.toLowerCase();
   return extension ? resorceTypeByExtension[lowercasedExtension] || RESOURCE_TYPE.unknown : RESOURCE_TYPE.none;
 };
 
-export const getResourceIconByResourceType = ({ resourceType, filled }) => {
+export const getResourceIconByResourceType = ({ resourceType, filled }: { resourceType: string; filled?: boolean }) => {
   switch (resourceType) {
     case RESOURCE_TYPE.image:
       return filled ? FileImageFilledIcon : FileImageIcon;
@@ -60,12 +61,12 @@ export const getResourceIconByResourceType = ({ resourceType, filled }) => {
   }
 };
 
-export const getResourceIconByUrl = ({ url, filled }) => {
+export const getResourceIconByUrl = ({ url, filled }: { url: string | null | undefined; filled?: boolean }) => {
   const resourceType = getResourceType(url);
 
   return getResourceIconByResourceType({ resourceType, filled });
 };
 
-export const getResourceTypeTranslation = ({ resourceType, t }) => {
+export const getResourceTypeTranslation = ({ resourceType, t }: { resourceType: string; t: TFunction }) => {
   return t(`common:resourceType_${resourceType}`);
 };

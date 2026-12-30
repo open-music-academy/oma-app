@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 
-export function resolvePathWithinPackage(moduleId, subPath) {
+export function resolvePathWithinPackage(moduleId: string, subPath: string) {
   const packageJsonPath = require.resolve(`${moduleId}/package.json`);
   const modulePath = path.dirname(packageJsonPath);
   return path.resolve(modulePath, subPath);

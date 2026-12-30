@@ -49,8 +49,8 @@ export default function SelectFieldDisplay({
       InputComponent = Checkbox;
       handleSelectionChange = event => {
         const newSelectedValues = event.target.checked
-          ? ensureIsIncluded(selectedValues, event.target.value)
-          : ensureIsExcluded(selectedValues, event.target.value);
+          ? ensureIsIncluded(selectedValues, event.target.value as string)
+          : ensureIsExcluded(selectedValues, event.target.value as string);
         onInputChanged({ selectedValues: newSelectedValues });
       };
       break;

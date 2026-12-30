@@ -1,4 +1,4 @@
-export const preloadImage = (url, minAcceptedWidth = 0) => {
+export const preloadImage = (url: string | null | undefined, minAcceptedWidth = 0) => {
   if (!url) {
     return Promise.resolve(false);
   }
@@ -7,7 +7,7 @@ export const preloadImage = (url, minAcceptedWidth = 0) => {
   element.style.display = 'none';
   element.src = url;
 
-  const promise = new Promise(resolve => {
+  const promise = new Promise<boolean>(resolve => {
     element.onload = () => {
       element.remove();
       resolve(element.naturalWidth >= minAcceptedWidth);
@@ -23,7 +23,11 @@ export const preloadImage = (url, minAcceptedWidth = 0) => {
   return promise;
 };
 
-export const drawImageToCanvas = (url, canvas, withCredentials = false) => {
+export const drawImageToCanvas = (
+  url: string | null | undefined,
+  canvas: HTMLCanvasElement,
+  withCredentials = false
+) => {
   if (!url) {
     return Promise.resolve(canvas);
   }
@@ -33,7 +37,7 @@ export const drawImageToCanvas = (url, canvas, withCredentials = false) => {
   element.style.display = 'none';
   element.src = url;
 
-  const promise = new Promise(resolve => {
+  const promise = new Promise<HTMLCanvasElement>(resolve => {
     element.onload = () => {
       const scaleFactor = Math.min(canvas.width / element.width, canvas.height / element.height);
       const xOffset = (canvas.width - element.width * scaleFactor) / 2;
@@ -41,7 +45,7 @@ export const drawImageToCanvas = (url, canvas, withCredentials = false) => {
       const targetWidth = element.width * scaleFactor;
       const targetHeight = element.height * scaleFactor;
       canvas
-        .getContext('2d')
+        .getContext('2d')!
         .drawImage(element, 0, 0, element.width, element.height, xOffset, yOffset, targetWidth, targetHeight);
       element.remove();
       resolve(canvas);

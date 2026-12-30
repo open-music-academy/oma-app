@@ -1,15 +1,26 @@
 import escapeStringRegexp from 'escape-string-regexp';
+import type { Filter } from 'mongodb';
 import { tokenizeForSearch } from './string-utils.ts';
 import { PARTIAL_SEARCH_THRESHOLD } from '../domain/constants.ts';
 
-const createTokenSearchRegex = token => {
+const createTokenSearchRegex = (token: string) => {
   const escapedToken = escapeStringRegexp(token);
   const needsExactMatch = token.length < PARTIAL_SEARCH_THRESHOLD;
   const regexString = needsExactMatch ? `^${escapedToken}$` : `.*${escapedToken}.*`;
   return { $regex: regexString, $options: 'i' };
 };
 
-export function combineQueryConditions(operator, conditions, allowEmpty = false) {
+export function combineQueryConditions<T>(
+  operator: '$and' | '$or',
+  conditions: Filter<T>[],
+  allowEmpty?: false
+): Filter<T>;
+export function combineQueryConditions<T>(
+  operator: '$and' | '$or',
+  conditions: Filter<T>[],
+  allowEmpty: boolean
+): Filter<T> | null;
+export function combineQueryConditions<T>(operator: '$and' | '$or', conditions: Filter<T>[], allowEmpty = false) {
   switch (conditions.length) {
     case 0:
       if (!allowEmpty) {
@@ -19,11 +30,11 @@ export function combineQueryConditions(operator, conditions, allowEmpty = false)
     case 1:
       return conditions[0];
     default:
-      return { [operator]: conditions };
+      return { [operator]: conditions } as Filter<T>;
   }
 }
 
-export function createTextSearchQuery(searchExpression, key) {
+export function createTextSearchQuery(searchExpression: string | null | undefined, key: string) {
   const { positiveTokens, negativeTokens } = tokenizeForSearch(searchExpression);
 
   const queryConditions = positiveTokens.size

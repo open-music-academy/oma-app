@@ -275,7 +275,7 @@ function StatisticsUserContributionsTab() {
       'ownDocumentsContributedToCount',
       'otherDocumentsContributedToCount',
       'documentsCreatedCount'
-    ];
+    ] as const;
     const csv = objectsToCsv(displayedItems, rowPropsToIncludeInCsv);
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
     await httpClient.download(url, 'user-contributions.csv');

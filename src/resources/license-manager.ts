@@ -1,6 +1,17 @@
+export type License = {
+  key: string;
+  name: string;
+  url: string;
+};
+
+type SpdxLicenseList = Record<string, { name: string; url: string }>;
+
 class LicenseManager {
+  _licenses: License[];
+  _licenseMap: Map<string, License>;
+
   constructor() {
-    this._licenses = {};
+    this._licenses = [];
     this._licenseMap = new Map();
   }
 
@@ -8,16 +19,16 @@ class LicenseManager {
     return this._licenses;
   }
 
-  getLicenseByKey(key) {
+  getLicenseByKey(key: string) {
     return this._licenseMap.get(key);
   }
 
-  setLicenses(licenses) {
+  setLicenses(licenses: License[]) {
     this._licenses = licenses;
     this._regenerateMap();
   }
 
-  setLicensesFromSpdxLicenseList(spdxLicenseList, allowedLicenses) {
+  setLicensesFromSpdxLicenseList(spdxLicenseList: SpdxLicenseList, allowedLicenses: string[]) {
     this._licenses = [...new Set(allowedLicenses)].map(key => {
       const foundLicense = spdxLicenseList[key];
       if (!foundLicense) {

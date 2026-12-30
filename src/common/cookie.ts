@@ -7,14 +7,14 @@ export function getLongLastingExpirationDateFromNow() {
   return new Date(new Date().getTime() + LONG_LASTING_COOKIE_EXPIRATION_TIME_IN_MS);
 }
 
-export function getCookie(name) {
+export function getCookie(name: string) {
   return cookie.get(name);
 }
 
-export function setLongLastingCookie(name, value) {
+export function setLongLastingCookie(name: string, value: string) {
   cookie.set(name, value, { expires: getLongLastingExpirationDateFromNow(), sameSite: COOKIE_SAME_SITE_POLICY });
 }
 
-export function setSessionCookie(name, value) {
+export function setSessionCookie(name: string, value: string) {
   cookie.set(name, value, { sameSite: COOKIE_SAME_SITE_POLICY });
 }

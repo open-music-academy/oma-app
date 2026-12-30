@@ -7,7 +7,7 @@ export const MEDIA_USAGE_KEY = {
   U: 'U', // used in user profiles
   S: 'S', // used in settings
   R: 'R' // used in rooms or any revision of room documents
-};
+} as const;
 
 export const MEDIA_USAGE_KEYS = Object.values(MEDIA_USAGE_KEY);
 
@@ -15,17 +15,23 @@ export const MEDIA_USAGE_FILTER_CRITERIA_VALUE = {
   i: 'i', // indeterminate
   y: 'y', // yes
   n: 'n' // no
-};
+} as const;
+
+export type MediaUsageKey = keyof typeof MEDIA_USAGE_KEY;
+export type MediaUsageFilterCriteriaValue = keyof typeof MEDIA_USAGE_FILTER_CRITERIA_VALUE;
+export type MediaUsageFilterMap = Record<MediaUsageKey, MediaUsageFilterCriteriaValue>;
 
 export const MEDIA_USAGE_FILTER_CRITERIA_VALUES = Object.values(MEDIA_USAGE_FILTER_CRITERIA_VALUE);
 
 // Converts the string represantation of a usage filter into a map
 // "XnDyHyAnCnUnSnRn" -> { X: "n", D: "y", H: "y", ... }
-export function usageFilterValueToUsageFilterMap(filterValue) {
-  let result = Object.fromEntries(MEDIA_USAGE_KEYS.map(key => [key, MEDIA_USAGE_FILTER_CRITERIA_VALUE.i]));
+export function usageFilterValueToUsageFilterMap(filterValue: string) {
+  let result = Object.fromEntries(
+    MEDIA_USAGE_KEYS.map(key => [key, MEDIA_USAGE_FILTER_CRITERIA_VALUE.i])
+  ) as MediaUsageFilterMap;
   for (let index = 0; index < filterValue.length - 1; index += 2) {
-    const key = filterValue[index];
-    const value = filterValue[index + 1];
+    const key = filterValue[index] as MediaUsageKey;
+    const value = filterValue[index + 1] as MediaUsageFilterCriteriaValue;
     if (!MEDIA_USAGE_KEY[key] || !MEDIA_USAGE_FILTER_CRITERIA_VALUE[value]) {
       throw new Error(`Invalid filter value '${filterValue}'`);
     }
@@ -36,7 +42,7 @@ export function usageFilterValueToUsageFilterMap(filterValue) {
 
 // Reverts the transformation done in `usageFilterValueToUsageFilterMap`
 // { X: "n", D: "y", H: "y", ... } -> "XnDyHyAnCnUnSnRn"
-export function usageFilterMapToUsageFilterValue(filterMap) {
+export function usageFilterMapToUsageFilterValue(filterMap: MediaUsageFilterMap) {
   return MEDIA_USAGE_KEYS.reduce((accu, key) => {
     const criteriaValue = filterMap[key];
     if (!MEDIA_USAGE_FILTER_CRITERIA_VALUE[criteriaValue]) {
@@ -50,7 +56,7 @@ export function usageFilterMapToUsageFilterValue(filterMap) {
 // be used against the usage string of any media (library|trash) item (with usage)
 // in order to test the item against a set of fine-grained usage criteria
 // "XnDyHyAiCyUnSnRn" -> /^DHA?C$/
-export function usageFilterValueToRegExp(filterValue) {
+export function usageFilterValueToRegExp(filterValue: string) {
   const keyMap = usageFilterValueToUsageFilterMap(filterValue);
   const regExpString = MEDIA_USAGE_KEYS.reduce((accu, key) => {
     const criteriaValue = keyMap[key];

@@ -1,5 +1,8 @@
 import MarkdownIt from 'markdown-it';
+import type { RenderRule } from 'markdown-it/lib/renderer.mjs';
 import slugify from '@sindresorhus/slugify';
+import type Token from 'markdown-it/lib/token.mjs';
+import type { PluginWithOptions } from 'markdown-it';
 import markdownItAnchor from 'markdown-it-anchor';
 import { escapeHtml } from '../utils/string-utils.ts';
 import { RESOURCE_TYPE } from '../domain/constants.ts';
@@ -15,13 +18,28 @@ const simpleLinkOrImagePattern = /(!?\[[^\]]*\]\()(\S*?)((?:\s+[^)]*)?\s*\))(?!\
 // Matches the URL in e.g.: <cdn://image.png>
 const autoLinkPattern = /(<)([a-zA-Z][a-zA-Z0-9+.-]{1,31}:[^<>]*)(>)/g;
 
-const overrideRenderer = (md, tokenType, targetAttributeName, allowMediaRendering) => {
-  // Remember original renderer, if overridden, or proxy to default renderer
-  const originalRender =
-    md.renderer.rules[tokenType]
-    || ((tokens, idx, options, env, self) => self.renderToken(tokens, idx, options, env, self));
+// The environment that is passed to the renderer
+type RenderEnvironment = {
+  cdnRootUrl?: string;
+  renderMedia?: boolean;
+  collectCdnUrl?: (url: string) => void;
+};
 
-  md.renderer.rules[tokenType] = (tokens, idx, options, env, self) => {
+type RenderOptions = Pick<RenderEnvironment, 'cdnRootUrl' | 'renderMedia'> & { renderAnchors?: boolean };
+
+type RedactionCallback = (url: string) => string;
+
+const overrideRenderer = (
+  md: MarkdownIt,
+  tokenType: string,
+  targetAttributeName: string,
+  allowMediaRendering: boolean
+) => {
+  // Remember original renderer, if overridden, or proxy to default renderer
+  const originalRender: RenderRule =
+    md.renderer.rules[tokenType] || ((tokens, idx, options, _env, self) => self.renderToken(tokens, idx, options));
+
+  md.renderer.rules[tokenType] = (tokens, idx, options, env: RenderEnvironment, self) => {
     const token = tokens[idx];
     const nextToken = tokens[idx + 1];
 
@@ -52,7 +70,7 @@ const overrideRenderer = (md, tokenType, targetAttributeName, allowMediaRenderin
   };
 };
 
-function educanduFeatures(md) {
+function educanduFeatures(md: MarkdownIt) {
   overrideRenderer(md, 'link_open', 'href', false);
   overrideRenderer(md, 'image', 'src', true);
 }
@@ -60,10 +78,10 @@ function educanduFeatures(md) {
 const markdownBlock = new MarkdownIt().use(educanduFeatures);
 
 const markdownBlockWithAnchors = new MarkdownIt()
-  .use(markdownItAnchor, {
+  .use(markdownItAnchor as unknown as PluginWithOptions<markdownItAnchor.AnchorOptions>, {
     slugify,
     tabIndex: false,
-    callback: token => {
+    callback: (token: Token) => {
       token.attrSet('data-header', 'true');
     },
     permalink: markdownItAnchor.permalink.linkInsideHeader({
@@ -80,24 +98,24 @@ const markdownInline = new MarkdownIt('zero')
   .use(educanduFeatures);
 
 class GithubFlavoredMarkdown {
-  render(markdown, { cdnRootUrl, renderMedia, renderAnchors } = {}) {
+  render(markdown: string, { cdnRootUrl, renderMedia, renderAnchors }: RenderOptions = {}) {
     return renderAnchors
       ? markdownBlockWithAnchors.render(markdown, { cdnRootUrl, renderMedia })
       : markdownBlock.render(markdown, { cdnRootUrl, renderMedia });
   }
 
-  renderInline(markdown, { cdnRootUrl } = {}) {
+  renderInline(markdown: string, { cdnRootUrl }: Pick<RenderOptions, 'cdnRootUrl'> = {}) {
     return markdownInline.renderInline(markdown, { cdnRootUrl });
   }
 
-  extractCdnResources(markdown) {
+  extractCdnResources(markdown: string | null | undefined) {
     if (!markdown) {
       return [];
     }
 
-    const linkSet = new Set();
+    const linkSet = new Set<string>();
     markdownBlock.render(markdown, {
-      collectCdnUrl: link => {
+      collectCdnUrl: (link: string) => {
         if (link) {
           linkSet.add(link);
         }
@@ -106,26 +124,26 @@ class GithubFlavoredMarkdown {
     return [...linkSet];
   }
 
-  _redactUrls(markdown, redactionCallback) {
+  _redactUrls<T extends string | null | undefined>(markdown: T, redactionCallback: RedactionCallback): T {
     return typeof markdown === 'string'
-      ? markdown
+      ? (markdown
           .replace(
             imageInsideOfLinkPattern,
             (_match, g1, g2, g3, g4, g5) => `${g1}${redactionCallback(g2)}${g3}${redactionCallback(g4)}${g5}`
           )
           .replace(simpleLinkOrImagePattern, (_match, g1, g2, g3) => `${g1}${redactionCallback(g2)}${g3}`)
-          .replace(autoLinkPattern, (_match, g1, g2, g3) => `${g1}${redactionCallback(g2)}${g3}`)
+          .replace(autoLinkPattern, (_match, g1, g2, g3) => `${g1}${redactionCallback(g2)}${g3}`) as T)
       : markdown;
   }
 
-  redactCdnResources(markdown, redactionCallback) {
+  redactCdnResources<T extends string | null | undefined>(markdown: T, redactionCallback: RedactionCallback) {
     return this._redactUrls(markdown, url => {
       const isRedactableUrl = isPortableCdnUrl(url) && !!getCdnPath({ url });
       return isRedactableUrl ? redactionCallback(url) : url;
     });
   }
 
-  makeCdnResourcesPortable(markdown, cdnRootUrl) {
+  makeCdnResourcesPortable<T extends string | null | undefined>(markdown: T, cdnRootUrl: string) {
     return this._redactUrls(markdown, url => getPortableUrl({ url, cdnRootUrl }));
   }
 }

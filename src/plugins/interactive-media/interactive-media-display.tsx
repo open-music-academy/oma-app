@@ -92,7 +92,7 @@ function InteractiveMediaDisplay({ content }: SectionDisplayProps<InteractiveMed
     handleGotoChapterClick(currentChapterIndex);
   };
 
-  const handleAnswerIndexChange = (event: RadioChangeEvent) => {
+  const handleAnswerIndexChange = (event: RadioChangeEvent<number>) => {
     const { value } = event.target;
     setSelectedAnswerPerChapter(replaceItemAt(selectedAnswerPerChapter, value, interactingChapterIndex));
   };

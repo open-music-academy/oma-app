@@ -28,14 +28,34 @@ const documentCategoriesPrefix = '/document-categories/';
 const samlAuthLoginCallbackPrefix = '/saml-auth/login-callback/';
 const roomMembershipConfirmationPrefix = '/room-membership-confirmation/';
 
+type SearchUrlParams = {
+  query?: string | null;
+  tags?: string[] | null;
+  type?: string;
+  text?: string | null;
+  sorting?: string;
+  direction?: string;
+  page?: number;
+  pageSize?: number;
+};
+
 const docPageRegex = new RegExp(`^(?:${escapeStringRegexp(docsPrefix)})([a-zA-Z0-9]+)\\b`, 'i');
 
-function getUserProfileUrl(id) {
+function getUserProfileUrl(id: string) {
   return urlUtils.concatParts(userProfilePrefix, encodeURIComponent(id));
 }
 
-/** @param {{ id: string, slug?: string, view?: string, templateDocumentId?: string }} args */
-function getDocUrl({ id, slug, view, templateDocumentId }) {
+function getDocUrl({
+  id,
+  slug,
+  view,
+  templateDocumentId
+}: {
+  id: string;
+  slug?: string | null;
+  view?: string;
+  templateDocumentId?: string;
+}) {
   const idAndSlugPart = urlUtils.concatParts(encodeURIComponent(id), urlUtils.encodeURIParts(slug));
 
   const url = urlUtils.concatParts(docsPrefix, idAndSlugPart);
@@ -43,48 +63,56 @@ function getDocUrl({ id, slug, view, templateDocumentId }) {
   return queryString ? `${url}?${queryString}` : url;
 }
 
-function getDocumentInputUrl(documentInputId) {
+function getDocumentInputUrl(documentInputId: string) {
   return urlUtils.concatParts(documentInputPrefix, documentInputId);
 }
 
-function getDocumentCategoryUrl({ id, slug }) {
+function getDocumentCategoryUrl({ id, slug }: { id: string; slug?: string | null }) {
   return urlUtils.concatParts(documentCategoriesPrefix, encodeURIComponent(id), urlUtils.encodeURIParts(slug));
 }
 
-function getDocumentRevisionUrl(revisionId) {
+function getDocumentRevisionUrl(revisionId: string) {
   return urlUtils.concatParts(revisionPrefix, revisionId);
 }
 
-function getDocumentRevisionComparisonUrl({ documentId, oldId, newId }) {
+function getDocumentRevisionComparisonUrl({
+  documentId,
+  oldId,
+  newId
+}: {
+  documentId: string;
+  oldId: string;
+  newId?: string | null;
+}) {
   const queryString = urlUtils.composeQueryString({ oldId, newId });
   return `${urlUtils.concatParts(comparisonPrefix, documentId)}?${queryString}`;
 }
 
-function getRecentContributionsUrl({ tab, page, pageSize } = {}) {
+function getRecentContributionsUrl({ tab, page, pageSize }: { tab?: string; page?: number; pageSize?: number } = {}) {
   const queryString = urlUtils.composeQueryString({ tab, page, pageSize });
   return queryString ? `${recentContributionsPath}?${queryString}` : recentContributionsPath;
 }
 
-function getContentManagementUrl(tab, params) {
+function getContentManagementUrl(tab?: string | null, params?: Record<string, unknown>) {
   const queryString = urlUtils.composeQueryString({ tab, ...params });
   return queryString ? `${contentManagementPath}?${queryString}` : contentManagementPath;
 }
 
-function getStatisticsUrl(tab, params) {
+function getStatisticsUrl(tab?: string | null, params?: Record<string, unknown>) {
   const queryString = urlUtils.composeQueryString({ tab, ...params });
   return queryString ? `${statisticsPath}?${queryString}` : statisticsPath;
 }
 
-function getAdminUrl({ tab } = {}) {
+function getAdminUrl({ tab }: { tab?: string } = {}) {
   const queryString = urlUtils.composeQueryString({ tab });
   return queryString ? `${adminPath}?${queryString}` : adminPath;
 }
 
-function getBatchUrl(id) {
+function getBatchUrl(id: string) {
   return urlUtils.concatParts(batchesPath, id);
 }
 
-function getRoomMembershipConfirmationUrl(token) {
+function getRoomMembershipConfirmationUrl(token: string) {
   return urlUtils.concatParts(roomMembershipConfirmationPrefix, token);
 }
 
@@ -96,11 +124,17 @@ function getDefaultLogoutRedirectUrl() {
   return homePath;
 }
 
-function getHomeUrl(language = null) {
+function getHomeUrl(language: string | null = null) {
   return language ? `${homePath}?language=${encodeURIComponent(language)}` : homePath;
 }
 
-function getLoginUrl({ currentUrl, suppressRedirect = false }) {
+function getLoginUrl({
+  currentUrl,
+  suppressRedirect = false
+}: {
+  currentUrl?: string | null;
+  suppressRedirect?: boolean;
+}) {
   const redirect = suppressRedirect || currentUrl === homePath ? null : currentUrl;
   return redirect ? urlUtils.createRedirectUrl(loginPath, redirect) : loginPath;
 }
@@ -109,7 +143,7 @@ function getLogoutUrl() {
   return logoutPath;
 }
 
-function getDashboardUrl({ tab } = {}) {
+function getDashboardUrl({ tab }: { tab?: string } = {}) {
   const queryString = urlUtils.composeQueryString({ tab });
   return queryString ? `${dashboardPath}?${queryString}` : dashboardPath;
 }
@@ -122,11 +156,11 @@ function getResetPasswordUrl() {
   return resetPasswordPath;
 }
 
-function getConnectExternalAccountPath(redirect = null) {
+function getConnectExternalAccountPath(redirect: string | null = null) {
   return redirect ? urlUtils.createRedirectUrl(connectExternalAccountPath, redirect) : connectExternalAccountPath;
 }
 
-function getSearchUrl({ query, tags, type, text, sorting, direction, page, pageSize }) {
+function getSearchUrl({ query, tags, type, text, sorting, direction, page, pageSize }: SearchUrlParams) {
   const queryString = urlUtils.composeQueryString({
     query: (query || '').trim(),
     tags: (tags || []).filter(tag => tag).join(','),
@@ -141,39 +175,39 @@ function getSearchUrl({ query, tags, type, text, sorting, direction, page, pageS
   return `${searchPath}?${queryString}`;
 }
 
-function getRoomUrl({ id, slug, tab } = {}) {
+function getRoomUrl({ id, slug, tab }: { id: string; slug?: string | null; tab?: string }) {
   const queryString = urlUtils.composeQueryString({ tab });
   const path = urlUtils.concatParts(roomsPrefix, encodeURIComponent(id), urlUtils.encodeURIParts(slug));
   return queryString ? `${path}?${queryString}` : path;
 }
 
-function getDocIdIfDocUrl(url) {
+function getDocIdIfDocUrl(url: string) {
   const documentId = url.match(docPageRegex)?.[1];
   return documentId || null;
 }
 
-function getSamlAuthLoginPath(providerKey, redirect = null) {
+function getSamlAuthLoginPath(providerKey: string, redirect: string | null = null) {
   const fullPath = urlUtils.concatParts(samlAuthLoginPrefix, encodeURIComponent(providerKey));
   return redirect ? urlUtils.createRedirectUrl(fullPath, redirect) : fullPath;
 }
 
-function getSamlAuthLoginCallbackPath(providerKey) {
+function getSamlAuthLoginCallbackPath(providerKey: string) {
   return urlUtils.concatParts(samlAuthLoginCallbackPrefix, encodeURIComponent(providerKey));
 }
 
-function getMediaLibraryItemUrl(mediaLibraryItemId) {
+function getMediaLibraryItemUrl(mediaLibraryItemId: string) {
   return urlUtils.concatParts(mediaLibraryPrefix, mediaLibraryItemId);
 }
 
-function isApiPath(path) {
+function isApiPath(path: string) {
   return path.startsWith(apiPrefix);
 }
 
-function isResetPasswordPath(path) {
+function isResetPasswordPath(path: string) {
   return path === resetPasswordPath;
 }
 
-function isConnectExternalAccountPath(path) {
+function isConnectExternalAccountPath(path: string) {
   return path === connectExternalAccountPath;
 }
 

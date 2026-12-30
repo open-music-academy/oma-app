@@ -38,7 +38,7 @@ import { handleApiError, handleError } from '../../ui/error-helper.js';
 import DocumentApiClient from '../../api-clients/document-api-client.js';
 import { useDebouncedFetchingState, useIsMounted } from '../../ui/hooks.js';
 import permissions, { hasUserPermission } from '../../domain/permissions.ts';
-import { isRoomOwnerOrInvitedCollaborator } from '../../utils/room-utils.ts';
+import { isRoomOwnerOrInvitedCollaborator, type RoomWithMembers } from '../../utils/room-utils.ts';
 import {
   IconTextCaption,
   IconWorldUpload,
@@ -122,7 +122,7 @@ type DocumentData = {
     verified?: boolean;
     review?: string;
   } | null;
-  roomContext?: { inputSubmittingDisabled?: boolean } | null;
+  roomContext?: { draft?: boolean; inputSubmittingDisabled?: boolean } | null;
 };
 
 type DocumentRevision = DocumentData & { documentId: string; order: number; createdOn: string; createdBy: UserRef };
@@ -133,7 +133,7 @@ type DocumentCategory = { _id: string; name: string };
 
 type DocumentRatingData = { averageRatingValue: number | null; ratingsCount: number };
 
-type Room = { _id: string; slug: string; name: string; ownedBy: string };
+type Room = RoomWithMembers & { _id: string; slug: string; name: string };
 
 type PageUser = { _id: string; displayName: string } | null;
 

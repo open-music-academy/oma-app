@@ -1,6 +1,6 @@
 import { DAY_OF_WEEK } from '../domain/constants.ts';
 
-export function getDayOfWeek(date) {
+export function getDayOfWeek(date: Date) {
   const day = date.getUTCDay();
   switch (day) {
     case 0:
@@ -22,26 +22,26 @@ export function getDayOfWeek(date) {
   }
 }
 
-export function dateToNumericDay(date) {
+export function dateToNumericDay(date: Date) {
   const year = date.getUTCFullYear();
   const month = date.getUTCMonth() + 1;
   const day = date.getUTCDate();
   return year * 10000 + month * 100 + day;
 }
 
-export function getStartOfDay(date) {
+export function getStartOfDay(date: Date) {
   const result = new Date(date);
   result.setUTCHours(0, 0, 0, 0);
   return result;
 }
 
-export function addDays(date, days) {
+export function addDays(date: Date, days: number) {
   const result = new Date(date);
   result.setUTCDate(result.getUTCDate() + days);
   return result;
 }
 
-export function parseDaysOfWeek(value) {
+export function parseDaysOfWeek(value: string | null | undefined) {
   return (value || '')
     .split('')
     .map(stringValue => Number.parseInt(stringValue, 10))
@@ -49,7 +49,7 @@ export function parseDaysOfWeek(value) {
 }
 
 // For values created with: new Date().getTime()
-export function parseTime(value) {
+export function parseTime(value: unknown) {
   // Only accept numbers or strings
   if (typeof value !== 'number' && typeof value !== 'string') {
     return null;
@@ -62,7 +62,7 @@ export function parseTime(value) {
     }
   }
 
-  const timestamp = Number.parseInt(value, 10);
+  const timestamp = Number.parseInt(value as string, 10);
   if (Number.isNaN(timestamp) || timestamp < 0) {
     return null;
   }

@@ -1,14 +1,14 @@
 import escapeStringRegexp from 'escape-string-regexp';
 import transliterate from '@sindresorhus/transliterate';
 
-const HTML_REPLACEMENT_MAP = {
+const HTML_REPLACEMENT_MAP: Record<string, string> = {
   '&': '&amp;',
   '<': '&lt;',
   '>': '&gt;',
   '"': '&quot;'
 };
 
-const MARKDOWN_REPLACEMENT_MAP = {
+const MARKDOWN_REPLACEMENT_MAP: Record<string, string> = {
   '*': '\\*',
   '#': '\\#',
   '/': '\\/',
@@ -34,35 +34,35 @@ const MARKDOWN_ESCAPE_REPLACEMENT_PATTERN = new RegExp(MARKDOWN_ESCAPE_TEST_PATT
 export const NO_BREAK_SPACE = '\u00A0';
 export const ZERO_WIDTH_SPACE = '\u200B';
 
-export function hasMoreWordCharactersThanNonWordCharacters(str) {
+export function hasMoreWordCharactersThanNonWordCharacters(str: string) {
   return [...str.matchAll(/\w/g)].length > str.length / 2;
 }
 
-export function escapeHtml(str) {
+export function escapeHtml(str: string) {
   return HTML_ESCAPE_TEST_PATTERN.test(str)
     ? str.replace(HTML_ESCAPE_REPLACEMENT_PATTERN, c => HTML_REPLACEMENT_MAP[c])
     : str;
 }
 
-export function escapeMarkdown(str) {
+export function escapeMarkdown(str: string) {
   return MARKDOWN_ESCAPE_TEST_PATTERN.test(str)
     ? str.replace(MARKDOWN_ESCAPE_REPLACEMENT_PATTERN, c => MARKDOWN_REPLACEMENT_MAP[c])
     : str;
 }
 
-export function kebabCaseToCamelCase(str) {
+export function kebabCaseToCamelCase(str: string) {
   return str.replace(/-[a-z0-9]/g, c => c.toUpperCase()).replace(/-/g, '');
 }
 
-export function hyphenizeExpression(expression) {
+export function hyphenizeExpression(expression: string) {
   return expression.split(' ').join('-');
 }
 
-export function makeCompoundWord(expression, language) {
+export function makeCompoundWord(expression: string, language: string) {
   return language === 'de' ? hyphenizeExpression(expression) : expression;
 }
 
-export function shorten(str, maxLength) {
+export function shorten(str: string | null | undefined, maxLength: number) {
   if (!str || str.length <= maxLength) {
     return str || '';
   }
@@ -70,13 +70,13 @@ export function shorten(str, maxLength) {
   return `${str.slice(0, maxLength - 1)}…`;
 }
 
-export function isLetter(char) {
+export function isLetter(char: string) {
   return /^\p{L}+$/u.test(char);
 }
 
-export function splitAroundWords(word) {
+export function splitAroundWords(word: string) {
   const unicodeChars = Array.from(word);
-  const tokens = [];
+  const tokens: string[] = [];
   let isInWord = false;
   for (const char of unicodeChars) {
     if (isLetter(char)) {
@@ -94,7 +94,9 @@ export function splitAroundWords(word) {
   return tokens;
 }
 
-function tryRenderInlineValue(value) {
+function tryRenderInlineValue(
+  value: unknown
+): [isInlineValue: true, text: string] | [isInlineValue: false, text: null] {
   if (['undefined', 'function', 'symbol'].includes(typeof value)) {
     return [true, `(${typeof value})`];
   }
@@ -116,8 +118,8 @@ function tryRenderInlineValue(value) {
   return [true, `${value}`];
 }
 
-function renderBlockValue(value) {
-  const lines = [];
+function renderBlockValue(value: unknown) {
+  const lines: string[] = [];
   if (Array.isArray(value)) {
     value.forEach(val => {
       const [isInlineValue, renderedInlineValue] = tryRenderInlineValue(val);
@@ -130,7 +132,7 @@ function renderBlockValue(value) {
       }
     });
   } else {
-    Object.entries(value).forEach(([key, val]) => {
+    Object.entries(value as object).forEach(([key, val]) => {
       const [isInlineValue, renderedInlineValue] = tryRenderInlineValue(val);
       if (isInlineValue) {
         lines.push(`${key}: ${renderedInlineValue}`);
@@ -145,17 +147,17 @@ function renderBlockValue(value) {
   return lines;
 }
 
-export function prettyPrintValue(value) {
+export function prettyPrintValue(value: unknown) {
   const [isInlineValue, renderedInlineValue] = tryRenderInlineValue(value);
   return isInlineValue ? renderedInlineValue : renderBlockValue(value).join('\n');
 }
 
-export function tokenizeForSearch(value) {
+export function tokenizeForSearch(value: string | null | undefined) {
   const tokens = (value || '').trim().split(/\s+/);
 
-  const allTokens = new Set();
-  const positiveTokens = new Set();
-  const negativeTokens = new Set();
+  const allTokens = new Set<string>();
+  const positiveTokens = new Set<string>();
+  const negativeTokens = new Set<string>();
 
   for (const token of tokens) {
     const isNegative = token.startsWith('-');

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 // unit tests) or compiled into dist/server/ (production), so paths relative to a module's own location
 // would differ between the two; they are resolved from the application root, the nearest folder above
 // this module with a package.json (server only).
-function findAppRoot(startDir) {
+function findAppRoot(startDir: string) {
   let dir = startDir;
   while (!existsSync(path.join(dir, 'package.json'))) {
     const parent = path.dirname(dir);

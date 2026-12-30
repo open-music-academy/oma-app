@@ -1,6 +1,11 @@
 import uniqueId from './unique-id.ts';
 import urlUtils from './url-utils.ts';
 import slugify from '@sindresorhus/slugify';
+import type RoomStore from '../stores/room-store.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type StoragePlanStore from '../stores/storage-plan-store.ts';
+import type RoomMediaItemStore from '../stores/room-media-item-store.ts';
+import type DocumentInputMediaItemStore from '../stores/document-input-media-item-store.ts';
 import {
   STORAGE_LOCATION_TYPE,
   IMAGE_OPTIMIZATION_QUALITY,
@@ -33,16 +38,16 @@ export function getDocumentInputMediaRootPath() {
   return 'document-input-media';
 }
 
-export function getRoomMediaRoomPath(roomId) {
+export function getRoomMediaRoomPath(roomId: string) {
   return `${getRoomMediaRootPath()}/${roomId}`;
 }
 
-export function getDocumentInputMediaPath({ roomId, documentInputId }) {
+export function getDocumentInputMediaPath({ roomId, documentInputId }: { roomId: string; documentInputId?: string }) {
   const roomPath = `${getDocumentInputMediaRootPath()}/${roomId}`;
   return documentInputId ? `${roomPath}/${documentInputId}` : roomPath;
 }
 
-const getScaledDownDimensions = img => {
+const getScaledDownDimensions = (img: HTMLImageElement) => {
   if (img.naturalWidth <= IMAGE_OPTIMIZATION_THRESHOLD_WIDTH) {
     return { width: img.naturalWidth, height: img.naturalHeight };
   }
@@ -54,7 +59,7 @@ const getScaledDownDimensions = img => {
   };
 };
 
-const imageCanBeOptimized = ({ naturalSize, naturalWidth }) => {
+const imageCanBeOptimized = ({ naturalSize, naturalWidth }: { naturalSize: number; naturalWidth: number }) => {
   const widthIsTooBig =
     naturalWidth > IMAGE_OPTIMIZATION_THRESHOLD_WIDTH
     && naturalSize > IMAGE_OPTIMIZATION_MAX_SIZE_OVER_THRESHOLD_WIDTH_IN_BYTES;
@@ -63,21 +68,21 @@ const imageCanBeOptimized = ({ naturalSize, naturalWidth }) => {
   return widthIsTooBig || sizeIsTooBig;
 };
 
-const convertImageToBlob = ({ file, optimize }) => {
-  return new Promise(resolve => {
+const convertImageToBlob = ({ file, optimize }: { file: File; optimize?: boolean }) => {
+  return new Promise<File>(resolve => {
     const reader = new FileReader();
     reader.readAsDataURL(file);
 
     reader.onload = () => {
       const img = new Image();
-      img.src = reader.result;
+      img.src = reader.result as string;
       img.onload = () => {
         if (!optimize || !imageCanBeOptimized({ naturalSize: file.size, naturalWidth: img.naturalWidth })) {
           resolve(file);
           return;
         }
         const canvas = document.createElement('canvas');
-        const context = canvas.getContext('2d');
+        const context = canvas.getContext('2d')!;
 
         const size = getScaledDownDimensions(img);
         canvas.width = size.width;
@@ -86,7 +91,7 @@ const convertImageToBlob = ({ file, optimize }) => {
 
         canvas.toBlob(
           blob => {
-            const processedFile = new File([blob], file.name);
+            const processedFile = new File([blob!], file.name);
             resolve(processedFile);
           },
           file.type,
@@ -97,19 +102,19 @@ const convertImageToBlob = ({ file, optimize }) => {
   });
 };
 
-export function isEditableImageFile(file) {
+export function isEditableImageFile(file: File) {
   return rasterImageFileTypes.includes(file.type);
 }
 
-export function processFileBeforeUpload({ file, optimizeImages }) {
+export function processFileBeforeUpload({ file, optimizeImages }: { file: File; optimizeImages?: boolean }) {
   return rasterImageFileTypes.includes(file.type) ? convertImageToBlob({ file, optimize: optimizeImages }) : file;
 }
 
-export function processFilesBeforeUpload({ files, optimizeImages }) {
+export function processFilesBeforeUpload({ files, optimizeImages }: { files: File[]; optimizeImages?: boolean }) {
   return Promise.all(files.map(file => processFileBeforeUpload({ file, optimizeImages })));
 }
 
-export function getStorageLocationTypeForPath(path) {
+export function getStorageLocationTypeForPath(path: string) {
   if (MEDIA_LIBRRY_STORAGE_PATH_PATTERN.test(path)) {
     return STORAGE_LOCATION_TYPE.mediaLibrary;
   }
@@ -119,12 +124,12 @@ export function getStorageLocationTypeForPath(path) {
   return STORAGE_LOCATION_TYPE.unknown;
 }
 
-export function tryGetRoomIdFromStoragePath(path) {
+export function tryGetRoomIdFromStoragePath(path: string) {
   const match = path.match(ROOM_MEDIA_STORAGE_PATH_PATTERN);
   return match ? match[1] : null;
 }
 
-export function createUniqueStorageFileName(fileName, generateId = uniqueId.create) {
+export function createUniqueStorageFileName(fileName: string, generateId: () => string = uniqueId.create) {
   const { baseName, extension } = urlUtils.splitAtExtension(fileName);
   const basenameWithId = [slugify(baseName), generateId()].filter(x => x).join('-');
   return `${basenameWithId}${extension.toLowerCase()}`;
@@ -136,6 +141,12 @@ export async function getPrivateStorageOverview({
   storagePlanStore,
   roomMediaItemStore,
   documentInputMediaItemStore
+}: {
+  user: Pick<DbUser, '_id' | 'storage'>;
+  roomStore: RoomStore;
+  storagePlanStore: StoragePlanStore;
+  roomMediaItemStore: RoomMediaItemStore;
+  documentInputMediaItemStore: DocumentInputMediaItemStore;
 }) {
   const storagePlan = user.storage.planId ? await storagePlanStore.getStoragePlanById(user.storage.planId) : null;
 
@@ -149,7 +160,7 @@ export async function getPrivateStorageOverview({
       const usedBytesByRoomMediaItems = roomMediaItems.reduce((accu, item) => accu + item.size, 0);
       const usedBytesByDocumentInputMediaItems = documentInputMediaItems.reduce((accu, item) => accu + item.size, 0);
 
-      const usedBytesPerDocumentInput = documentInputMediaItems.reduce((accu, mediaItem) => {
+      const usedBytesPerDocumentInput = documentInputMediaItems.reduce<Record<string, number>>((accu, mediaItem) => {
         accu[mediaItem.documentInputId] = (accu[mediaItem.documentInputId] || 0) + mediaItem.size;
         return accu;
       }, {});

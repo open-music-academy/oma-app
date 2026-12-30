@@ -1,12 +1,18 @@
 import mdiffNs from 'mdiff';
 import unidiffNs from 'unidiff';
 import cloneDeep from './clone-deep.ts';
+import type { ValueOf } from '../domain/constants.ts';
 import Logger from '../common/logger.ts';
 import { prettyPrintValue } from './string-utils.ts';
-import { parseDiff, tokenize, markEdits } from 'react-diff-view';
+import { parseDiff, tokenize, markEdits, type HunkData, type HunkTokens } from 'react-diff-view';
+import type PluginRegistry from '../plugins/plugin-registry.js';
 
-const mdiff = mdiffNs.default || mdiffNs;
-const unidiff = unidiffNs.default || unidiffNs;
+// Depending on the bundler, a CommonJS module is the import itself or its default export
+type Mdiff = (a: string[], b: string[]) => { getLcs(): string[] };
+type Unidiff = typeof unidiffNs;
+
+const mdiff: Mdiff = (mdiffNs as unknown as { default?: Mdiff }).default || (mdiffNs as unknown as Mdiff);
+const unidiff: Unidiff = (unidiffNs as unknown as { default?: Unidiff }).default || (unidiffNs as unknown as Unidiff);
 
 const logger = new Logger(import.meta.url);
 
@@ -17,16 +23,35 @@ export const SECTION_CHANGE_TYPE = {
   movedHere: 'movedHere',
   movedUp: 'movedUp',
   movedDown: 'movedDown'
-};
+} as const;
+
+export type SectionChangeType = ValueOf<typeof SECTION_CHANGE_TYPE>;
 
 // These must not be modified as the diff libraries also use those values!
 export const DIFF_TYPE = {
   add: 'add',
   delete: 'delete',
   modify: 'modify'
+} as const;
+
+export type DiffType = ValueOf<typeof DIFF_TYPE>;
+
+type Section = {
+  key: string;
+  type: string;
+  content: unknown;
 };
 
-function mapSectionChangeTypeToDiffType(sectionChangeType) {
+// A revision as the server maps it for the client
+type DocumentRevision = {
+  sections: Section[];
+  createdBy: { _id: string };
+  publicContext?: { allowedEditors: { _id: string }[] } | null;
+};
+
+type RegisteredPlugin = NonNullable<ReturnType<PluginRegistry['getRegisteredPlugin']>>;
+
+function mapSectionChangeTypeToDiffType(sectionChangeType: SectionChangeType) {
   switch (sectionChangeType) {
     case SECTION_CHANGE_TYPE.added:
       return DIFF_TYPE.add;
@@ -37,7 +62,7 @@ function mapSectionChangeTypeToDiffType(sectionChangeType) {
   }
 }
 
-export function getInterleavedSectionsChanges(oldSectionKeys, newSectionKeys) {
+export function getInterleavedSectionsChanges(oldSectionKeys: string[], newSectionKeys: string[]) {
   const oldSectionKeySet = new Set(oldSectionKeys);
   const newSectionKeySet = new Set(newSectionKeys);
   const orderedCommonKeysInOldSection = oldSectionKeys.filter(value => newSectionKeySet.has(value));
@@ -46,8 +71,8 @@ export function getInterleavedSectionsChanges(oldSectionKeys, newSectionKeys) {
   const nonMovedSectionKeySet = new Set(longestCommonSubsequence);
   const movedSectionKeySet = new Set(orderedCommonKeysInNewSection.filter(value => !nonMovedSectionKeySet.has(value)));
 
-  const result = [];
-  const processedSectionKeys = new Set();
+  const result: [sectionKey: string, changeType: SectionChangeType][] = [];
+  const processedSectionKeys = new Set<string>();
   let indexInOldSections = 0;
   let indexInNewSections = 0;
 
@@ -99,23 +124,26 @@ export function getInterleavedSectionsChanges(oldSectionKeys, newSectionKeys) {
   return result;
 }
 
-function getMetadataTextRepresentation(documentRevision) {
+function getMetadataTextRepresentation(documentRevision: DocumentRevision | null) {
   if (!documentRevision) {
     return '';
   }
 
-  const clonedRevision = cloneDeep(documentRevision);
+  // biome-ignore lint/suspicious/noExplicitAny: the copy is changed to the form in which it is shown
+  const clonedRevision: any = cloneDeep(documentRevision);
 
   delete clonedRevision.sections;
   clonedRevision.createdBy = clonedRevision.createdBy._id;
   if (clonedRevision.publicContext) {
-    clonedRevision.publicContext.allowedEditors = clonedRevision.publicContext.allowedEditors.map(editor => editor._id);
+    clonedRevision.publicContext.allowedEditors = clonedRevision.publicContext.allowedEditors.map(
+      (editor: { _id: string }) => editor._id
+    );
   }
 
   return prettyPrintValue(clonedRevision);
 }
 
-function getSectionTextRepresentation(section, plugin) {
+function getSectionTextRepresentation(section: Section | null | undefined, plugin: RegisteredPlugin | null) {
   if (!section?.content || !plugin) {
     return '';
   }
@@ -125,19 +153,19 @@ function getSectionTextRepresentation(section, plugin) {
     : prettyPrintValue(section.content);
 }
 
-function createHunksFromChangedText(oldText, newText) {
+function createHunksFromChangedText(oldText: string, newText: string): HunkData[] {
   const unifiedDiff = unidiff.formatLines(unidiff.diffLines(oldText, newText), { context: Number.MAX_VALUE });
   const [diff] = parseDiff(unifiedDiff, { nearbySequences: 'zip' });
   return diff.hunks;
 }
 
-function createPseudoHunksFromUnchangedText(text) {
+function createPseudoHunksFromUnchangedText(text: string): HunkData[] {
   const changes = text.split('\n').map((line, index) => ({
     content: line,
-    isNormal: true,
+    isNormal: true as const,
     newLineNumber: index + 1,
     oldLineNumber: index + 1,
-    type: 'normal'
+    type: 'normal' as const
   }));
   return [
     {
@@ -148,12 +176,12 @@ function createPseudoHunksFromUnchangedText(text) {
       newStart: 1,
       oldLines: changes.length,
       oldStart: 1
-    }
+    } as HunkData
   ];
 }
 
-function createDiff(oldText, newText, type) {
-  let hunks;
+function createDiff(oldText: string, newText: string, type: DiffType) {
+  let hunks: HunkData[];
   if (oldText !== newText) {
     hunks = createHunksFromChangedText(oldText, newText);
   } else if (oldText.length) {
@@ -162,7 +190,7 @@ function createDiff(oldText, newText, type) {
     hunks = [];
   }
 
-  let tokens;
+  let tokens: HunkTokens | null;
   try {
     tokens = hunks ? tokenize(hunks, { highlight: false, enhancers: [markEdits(hunks, { type: 'block' })] }) : null;
   } catch {
@@ -172,7 +200,11 @@ function createDiff(oldText, newText, type) {
   return { type, hunks, tokens };
 }
 
-export function createDocumentRevisionComparison(oldDocumentRevision, newDocumentRevision, pluginRegistry) {
+export function createDocumentRevisionComparison(
+  oldDocumentRevision: DocumentRevision,
+  newDocumentRevision: DocumentRevision,
+  pluginRegistry: PluginRegistry
+) {
   const oldSectionKeys = oldDocumentRevision.sections.map(section => section.key);
   const newSectionKeys = newDocumentRevision.sections.map(section => section.key);
   const oldSectionsByKey = new Map(oldDocumentRevision.sections.map(section => [section.key, section]));
@@ -190,7 +222,7 @@ export function createDocumentRevisionComparison(oldDocumentRevision, newDocumen
   const sections = interleavedSectionKeys.map(([sectionKey, changeType]) => {
     const oldSection = changeType === SECTION_CHANGE_TYPE.added ? null : oldSectionsByKey.get(sectionKey);
     const newSection = changeType === SECTION_CHANGE_TYPE.removed ? null : newSectionsByKey.get(sectionKey);
-    const sectionType = oldSection?.type || newSection.type;
+    const sectionType = oldSection?.type || newSection!.type;
     const plugin = pluginRegistry.getRegisteredPlugin(sectionType) || null;
     const oldSectionText = getSectionTextRepresentation(oldSection, plugin);
     const newSectionText = getSectionTextRepresentation(newSection, plugin);

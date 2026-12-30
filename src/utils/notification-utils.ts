@@ -1,16 +1,43 @@
 import cloneDeep from './clone-deep.ts';
+import type { DbRoom } from '../domain/schemas/room-schemas.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type { DbEvent } from '../domain/schemas/event-schemas.ts';
+import type { DbNotification } from '../domain/schemas/notification-schemas.ts';
+import type { DbDocumentInput } from '../domain/schemas/document-input-schemas.ts';
 import { isRoomOwnerOrInvitedCollaborator, isRoomOwnerOrInvitedMember } from './room-utils.ts';
-import { EVENT_TYPE, FAVORITE_TYPE, NOTIFICATION_REASON } from '../domain/constants.ts';
+import type { DbDocument, DbDocumentRevision } from '../domain/schemas/document-schemas.ts';
+import { EVENT_TYPE, FAVORITE_TYPE, NOTIFICATION_REASON, type NotificationReason } from '../domain/constants.ts';
 
-function shouldProcessEvent({ event, documentRevision, document, documentInput, room, notifiedUser }) {
-  let dataEntryWasDeleted = false;
+type Reasons = Set<NotificationReason>;
+
+// What an event refers to; null if it was deleted in the meantime
+type EventData = {
+  event: DbEvent;
+  documentRevision?: DbDocumentRevision | null;
+  document?: DbDocument | null;
+  documentInput?: DbDocumentInput | null;
+  room?: DbRoom | null;
+  notifiedUser: DbUser;
+};
+
+type NotificationGroup = {
+  notificationIds: string[];
+  eventType: DbNotification['eventType'];
+  eventParams: DbNotification['eventParams'];
+  firstCreatedOn: Date;
+  lastCreatedOn: Date;
+};
+
+function shouldProcessEvent({ event, documentRevision, document, documentInput, room, notifiedUser }: EventData) {
+  let dataEntryWasDeleted: boolean;
 
   switch (event.type) {
     case EVENT_TYPE.documentRevisionCreated:
-      dataEntryWasDeleted = !document || (document.roomId && !room) || (room && !document.roomId) || !documentRevision;
+      dataEntryWasDeleted =
+        !document || !!(document.roomId && !room) || !!(room && !document.roomId) || !documentRevision;
       break;
     case EVENT_TYPE.documentCommentCreated:
-      dataEntryWasDeleted = !document || (document.roomId && !room) || (room && !document.roomId);
+      dataEntryWasDeleted = !document || !!(document.roomId && !room) || !!(room && !document.roomId);
       break;
     case EVENT_TYPE.roomMessageCreated:
       dataEntryWasDeleted = !room || !room.messages.find(message => message.key === event.params.roomMessageKey);
@@ -20,14 +47,14 @@ function shouldProcessEvent({ event, documentRevision, document, documentInput, 
       dataEntryWasDeleted = !documentInput || !document || !room;
       break;
     default:
-      throw new Error(`Unexpected event type '${event.type}'`);
+      throw new Error(`Unexpected event type '${(event as DbEvent).type}'`);
   }
 
   if (dataEntryWasDeleted) {
     return false;
   }
 
-  const eventCreatedBeforeUserRegistration = notifiedUser.createdOn > event.createdOn;
+  const eventCreatedBeforeUserRegistration = (notifiedUser as { createdOn?: Date }).createdOn! > event.createdOn;
   if (eventCreatedBeforeUserRegistration) {
     return false;
   }
@@ -49,19 +76,37 @@ function shouldProcessEvent({ event, documentRevision, document, documentInput, 
   return true;
 }
 
-function collectRoomMembershipReasonsAfterDocumentEvent({ reasons, room, notifiedUser }) {
+function collectRoomMembershipReasonsAfterDocumentEvent({
+  reasons,
+  room,
+  notifiedUser
+}: Pick<EventData, 'room' | 'notifiedUser'> & { reasons: Reasons }) {
   if (room && isRoomOwnerOrInvitedMember({ room, userId: notifiedUser._id })) {
     reasons.add(NOTIFICATION_REASON.roomMembership);
   }
 }
 
-function collectRoomMembershipReasonsAfterRoomEvent({ reasons, room, notifiedUser }) {
+function collectRoomMembershipReasonsAfterRoomEvent({
+  reasons,
+  room,
+  notifiedUser
+}: Pick<EventData, 'room' | 'notifiedUser'> & { reasons: Reasons }) {
   if (room && isRoomOwnerOrInvitedMember({ room, userId: notifiedUser._id })) {
     reasons.add(NOTIFICATION_REASON.roomMembership);
   }
 }
 
-function collectFavoriteReasonsAfterDocumentEvent({ reasons, event, documentId, roomId, notifiedUser }) {
+function collectFavoriteReasonsAfterDocumentEvent({
+  reasons,
+  event,
+  documentId,
+  roomId,
+  notifiedUser
+}: Pick<EventData, 'event' | 'notifiedUser'> & {
+  reasons: Reasons;
+  documentId: string;
+  roomId: string | null;
+}) {
   for (const favorite of notifiedUser.favorites) {
     if (roomId && favorite.type === FAVORITE_TYPE.room && favorite.id === roomId) {
       reasons.add(NOTIFICATION_REASON.roomFavorite);
@@ -77,7 +122,11 @@ function collectFavoriteReasonsAfterDocumentEvent({ reasons, event, documentId, 
   }
 }
 
-function collectFavoriteReasonsAfterRoomEvent({ reasons, roomId, notifiedUser }) {
+function collectFavoriteReasonsAfterRoomEvent({
+  reasons,
+  roomId,
+  notifiedUser
+}: Pick<EventData, 'notifiedUser'> & { reasons: Reasons; roomId: string }) {
   for (const favorite of notifiedUser.favorites) {
     if (roomId && favorite.type === FAVORITE_TYPE.room && favorite.id === roomId) {
       reasons.add(NOTIFICATION_REASON.roomFavorite);
@@ -85,13 +134,24 @@ function collectFavoriteReasonsAfterRoomEvent({ reasons, roomId, notifiedUser })
   }
 }
 
-function collectAuthorReasonAfterDocumentInputEvent({ reasons, documentInput, notifiedUser }) {
+function collectAuthorReasonAfterDocumentInputEvent({
+  reasons,
+  documentInput,
+  notifiedUser
+}: Pick<EventData, 'notifiedUser'> & {
+  reasons: Reasons;
+  documentInput: DbDocumentInput;
+}) {
   if (documentInput.createdBy === notifiedUser._id) {
     reasons.add(NOTIFICATION_REASON.documentInputAuthor);
   }
 }
 
-function collectRoomMembershipReasonsAfterDocumentInputEvent({ reasons, room, notifiedUser }) {
+function collectRoomMembershipReasonsAfterDocumentInputEvent({
+  reasons,
+  room,
+  notifiedUser
+}: Pick<EventData, 'room' | 'notifiedUser'> & { reasons: Reasons }) {
   if (room && isRoomOwnerOrInvitedCollaborator({ room, userId: notifiedUser._id })) {
     reasons.add(NOTIFICATION_REASON.roomMembership);
   }
@@ -103,18 +163,18 @@ function determineNotificationReasonsForDocumentRevisionCreatedEvent({
   document,
   room,
   notifiedUser
-}) {
+}: EventData) {
   if (!shouldProcessEvent({ event, documentRevision, document, room, notifiedUser })) {
     return [];
   }
 
-  const reasons = new Set();
+  const reasons = new Set<NotificationReason>();
 
   collectRoomMembershipReasonsAfterDocumentEvent({ reasons, room, notifiedUser });
   collectFavoriteReasonsAfterDocumentEvent({
     reasons,
     event,
-    documentId: document._id,
+    documentId: document!._id,
     roomId: room?._id || null,
     notifiedUser
   });
@@ -122,18 +182,23 @@ function determineNotificationReasonsForDocumentRevisionCreatedEvent({
   return [...reasons];
 }
 
-function determineNotificationReasonsForDocumentCommentCreatedEvent({ event, document, room, notifiedUser }) {
+function determineNotificationReasonsForDocumentCommentCreatedEvent({
+  event,
+  document,
+  room,
+  notifiedUser
+}: EventData) {
   if (!shouldProcessEvent({ event, documentRevision: null, document, room, notifiedUser })) {
     return [];
   }
 
-  const reasons = new Set();
+  const reasons = new Set<NotificationReason>();
 
   collectRoomMembershipReasonsAfterDocumentEvent({ reasons, room, notifiedUser });
   collectFavoriteReasonsAfterDocumentEvent({
     reasons,
     event,
-    documentId: document._id,
+    documentId: document!._id,
     roomId: room?._id || null,
     notifiedUser
   });
@@ -141,15 +206,15 @@ function determineNotificationReasonsForDocumentCommentCreatedEvent({ event, doc
   return [...reasons];
 }
 
-function determineNotificationReasonsForRoomMessageCreatedEvent({ event, room, notifiedUser }) {
+function determineNotificationReasonsForRoomMessageCreatedEvent({ event, room, notifiedUser }: EventData) {
   if (!shouldProcessEvent({ event, room, notifiedUser })) {
     return [];
   }
 
-  const reasons = new Set();
+  const reasons = new Set<NotificationReason>();
 
   collectRoomMembershipReasonsAfterRoomEvent({ reasons, room, notifiedUser });
-  collectFavoriteReasonsAfterRoomEvent({ reasons, roomId: room._id, notifiedUser });
+  collectFavoriteReasonsAfterRoomEvent({ reasons, roomId: room!._id, notifiedUser });
 
   return [...reasons];
 }
@@ -160,12 +225,12 @@ function determineNotificationReasonsForDocumentInputCreatedEvent({
   document,
   room,
   notifiedUser
-}) {
+}: EventData) {
   if (!shouldProcessEvent({ event, documentInput, document, room, notifiedUser })) {
     return [];
   }
 
-  const reasons = new Set();
+  const reasons = new Set<NotificationReason>();
 
   collectRoomMembershipReasonsAfterDocumentInputEvent({ reasons, room, notifiedUser });
 
@@ -178,20 +243,20 @@ function determineNotificationReasonsForDocumentInputCommentCreatedEvent({
   document,
   room,
   notifiedUser
-}) {
+}: EventData) {
   if (!shouldProcessEvent({ event, documentInput, document, room, notifiedUser })) {
     return [];
   }
 
-  const reasons = new Set();
+  const reasons = new Set<NotificationReason>();
 
-  collectAuthorReasonAfterDocumentInputEvent({ reasons, documentInput, notifiedUser });
+  collectAuthorReasonAfterDocumentInputEvent({ reasons, documentInput: documentInput!, notifiedUser });
   collectRoomMembershipReasonsAfterDocumentInputEvent({ reasons, room, notifiedUser });
 
   return [...reasons];
 }
 
-function _createGroupKey(notification) {
+function _createGroupKey(notification: DbNotification) {
   switch (notification.eventType) {
     case EVENT_TYPE.documentRevisionCreated:
     case EVENT_TYPE.documentCommentCreated:
@@ -203,17 +268,21 @@ function _createGroupKey(notification) {
     case EVENT_TYPE.documentInputCreated:
       return [notification.eventType, notification.eventParams.documentInputId].join('|');
     case EVENT_TYPE.documentInputCommentCreated:
-      return [notification.eventType, notification.eventParams.documentInputId, notification.commentKey].join('|');
+      return [
+        notification.eventType,
+        notification.eventParams.documentInputId,
+        (notification as { commentKey?: string }).commentKey
+      ].join('|');
 
     default:
-      throw new Error(`Unsupported event type '${notification.eventType}'`);
+      throw new Error(`Unsupported event type '${(notification as DbNotification).eventType}'`);
   }
 }
 
-function groupNotifications(notifications) {
-  const groups = [];
+function groupNotifications(notifications: DbNotification[]) {
+  const groups: NotificationGroup[] = [];
 
-  let lastGroupKey = null;
+  let lastGroupKey: string | null = null;
   for (const notification of notifications) {
     const currentGroupKey = _createGroupKey(notification);
     if (currentGroupKey === lastGroupKey) {

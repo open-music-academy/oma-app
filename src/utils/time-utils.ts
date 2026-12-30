@@ -1,5 +1,5 @@
-export function delay(milliseconds) {
-  return new Promise(resolve => {
+export function delay(milliseconds: number) {
+  return new Promise<void>(resolve => {
     setTimeout(resolve, milliseconds);
   });
 }
