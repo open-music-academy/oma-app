@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import MiniPager from '../../mini-pager.tsx';
 import PdfDocument from '../../pdf-document.tsx';
 import { useService } from '../../container-context.js';
-import MediaPlayer from '../../media-player/media-player.tsx';
+import LazyMediaPlayer from '../../media-player/lazy-media-player.tsx';
 import ClientConfig from '../../../bootstrap/client-config.js';
 import React, { useCallback, useEffect, useState } from 'react';
 import { getResourceType } from '../../../utils/resource-utils.js';
@@ -64,12 +64,14 @@ function ResourcePreview({ urlOrFile, fullWidth = false, onResourceLoad = noop }
     onResourceLoad({ resourceType, durationInMilliseconds });
   };
 
+  // The placeholders are as high as the players before the file is loaded
   const renderAudio = () => {
     const classes = classNames('max-w-full items-center justify-center', fullWidth ? 'block' : 'flex');
 
     return (
       <div className={classes}>
-        <MediaPlayer
+        <LazyMediaPlayer
+          placeholder={<div className="h-[128px]" />}
           allowDownload
           allowLoop
           allowPlaybackRate
@@ -83,7 +85,14 @@ function ResourcePreview({ urlOrFile, fullWidth = false, onResourceLoad = noop }
 
   const renderVideo = () => (
     <div className="flex max-w-full items-center justify-center">
-      <MediaPlayer allowDownload allowLoop allowPlaybackRate sourceUrl={sourceUrl} onDuration={handleMediaLoad} />
+      <LazyMediaPlayer
+        placeholder={<div className="h-[270px]" />}
+        allowDownload
+        allowLoop
+        allowPlaybackRate
+        sourceUrl={sourceUrl}
+        onDuration={handleMediaLoad}
+      />
     </div>
   );
 
