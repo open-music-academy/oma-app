@@ -1,4 +1,6 @@
-import by from 'thenby';
+import type { DbDocumentComment } from '../domain/schemas/document-comment-schemas.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import { firstBy } from 'thenby';
 import httpErrors from 'http-errors';
 import Logger from '../common/logger.ts';
 import uniqueId from '../utils/unique-id.ts';
@@ -16,7 +18,19 @@ const { Forbidden, NotFound } = httpErrors;
 class DocumentCommentService {
   static dependencies = [DocumentCommentStore, DocumentStore, RoomStore, EventStore, TransactionRunner];
 
-  constructor(documentCommentStore, documentStore, roomStore, eventStore, transactionRunner) {
+  documentCommentStore: DocumentCommentStore;
+  documentStore: DocumentStore;
+  roomStore: RoomStore;
+  eventStore: EventStore;
+  transactionRunner: TransactionRunner;
+
+  constructor(
+    documentCommentStore: DocumentCommentStore,
+    documentStore: DocumentStore,
+    roomStore: RoomStore,
+    eventStore: EventStore,
+    transactionRunner: TransactionRunner
+  ) {
     this.documentCommentStore = documentCommentStore;
     this.documentStore = documentStore;
     this.roomStore = roomStore;
@@ -24,19 +38,27 @@ class DocumentCommentService {
     this.transactionRunner = transactionRunner;
   }
 
-  getDocumentCommentById(documentCommentId) {
+  getDocumentCommentById(documentCommentId: string) {
     return this.documentCommentStore.getDocumentCommentById(documentCommentId);
   }
 
-  async getAllDocumentComments(documentId) {
+  async getAllDocumentComments(documentId: string) {
     const comments = await this.documentCommentStore.getAllDocumentCommentsByDocumentId(documentId);
-    return comments.sort(by(comment => comment.createdOn, 'desc'));
+    return comments.sort(firstBy(comment => comment.createdOn, 'desc'));
   }
 
-  async createDocumentComment({ data, user, silentCreation = false }) {
+  async createDocumentComment({
+    data,
+    user,
+    silentCreation = false
+  }: {
+    data: { documentId: string; topic: string; text: string };
+    user: DbUser;
+    silentCreation?: boolean;
+  }) {
     const { documentId, topic, text } = data;
 
-    let newDocumentComment;
+    let newDocumentComment: DbDocumentComment;
     await this.transactionRunner.run(async session => {
       const document = await this.documentStore.getDocumentById(documentId, { session });
       if (!document) {
@@ -49,7 +71,7 @@ class DocumentCommentService {
         checkPermissionsOnDocumentCommentCreation({ document, room, user });
       } catch (error) {
         logger.error(error);
-        throw new Forbidden(error.message);
+        throw new Forbidden((error as Error).message);
       }
 
       newDocumentComment = {
@@ -72,15 +94,23 @@ class DocumentCommentService {
       }
     });
 
-    return newDocumentComment;
+    return newDocumentComment!;
   }
 
-  async updateDocumentCommentsTopic({ documentId, oldTopic, newTopic }) {
+  async updateDocumentCommentsTopic({
+    documentId,
+    oldTopic,
+    newTopic
+  }: {
+    documentId: string;
+    oldTopic: string;
+    newTopic: string;
+  }) {
     await this.documentCommentStore.updateDocumentCommentsTopic({ documentId, oldTopic, newTopic });
   }
 
-  async deleteDocumentComment({ documentCommentId, user }) {
-    const documentComment = await this.documentCommentStore.getDocumentCommentById(documentCommentId);
+  async deleteDocumentComment({ documentCommentId, user }: { documentCommentId: string; user: DbUser }) {
+    const documentComment = (await this.documentCommentStore.getDocumentCommentById(documentCommentId))!;
 
     await this.documentCommentStore.saveDocumentComment({
       ...documentComment,

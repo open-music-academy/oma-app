@@ -1,4 +1,7 @@
-import by from 'thenby';
+import type { DbFavorite, DbUser } from '../domain/schemas/user-schemas.ts';
+import type { DbLock } from '../stores/lock-store.ts';
+import type { FavoriteType, Role, EmailNotificationFrequency, ValueOf } from '../domain/constants.ts';
+import { firstBy } from 'thenby';
 import bcrypt from 'bcrypt';
 import dayjs from 'dayjs';
 import httpErrors from 'http-errors';
@@ -7,7 +10,8 @@ import uniqueId from '../utils/unique-id.ts';
 import UserStore from '../stores/user-store.ts';
 import LockStore from '../stores/lock-store.ts';
 import RoomStore from '../stores/room-store.ts';
-import DocumentStore from '../stores/document-store.ts';
+import type { DbRoom } from '../domain/schemas/room-schemas.ts';
+import DocumentStore, { type DocumentExtendedMetadata } from '../stores/document-store.ts';
 import { ensureIsUnique } from '../utils/array-utils.ts';
 import { canViewDocument } from '../utils/document-utils.ts';
 import StoragePlanStore from '../stores/storage-plan-store.ts';
@@ -37,6 +41,21 @@ const logger = new Logger(import.meta.url);
 
 const completionFunction = Symbol('completion');
 
+/** The data is the favorite user, room or document, if it (still) exists and the user has access to it */
+export type FavoriteWithData = DbFavorite & {
+  favoritedByCount: number;
+  data?: DbUser | DbRoom | DocumentExtendedMetadata;
+};
+
+export type UserActivity = {
+  type: ValueOf<typeof USER_ACTIVITY_TYPE>;
+  timestamp: Date;
+  data: { _id: string; title?: string | null; name?: string | null; displayName?: string | null } | null;
+  isDeprecated: boolean | null;
+  // Loads the data of an activity, once it is clear that the activity is in the result
+  [completionFunction]?: () => Promise<Pick<UserActivity, 'data' | 'isDeprecated'>>;
+};
+
 class UserService {
   static dependencies = [
     UserStore,
@@ -49,15 +68,24 @@ class UserService {
     GithubFlavoredMarkdown
   ];
 
+  userStore: UserStore;
+  storagePlanStore: StoragePlanStore;
+  passwordResetRequestStore: PasswordResetRequestStore;
+  roomStore: RoomStore;
+  documentStore: DocumentStore;
+  lockStore: LockStore;
+  transactionRunner: TransactionRunner;
+  githubFlavoredMarkdown: GithubFlavoredMarkdown;
+
   constructor(
-    userStore,
-    storagePlanStore,
-    passwordResetRequestStore,
-    documentStore,
-    roomStore,
-    lockStore,
-    transactionRunner,
-    githubFlavoredMarkdown
+    userStore: UserStore,
+    storagePlanStore: StoragePlanStore,
+    passwordResetRequestStore: PasswordResetRequestStore,
+    documentStore: DocumentStore,
+    roomStore: RoomStore,
+    lockStore: LockStore,
+    transactionRunner: TransactionRunner,
+    githubFlavoredMarkdown: GithubFlavoredMarkdown
   ) {
     this.userStore = userStore;
     this.storagePlanStore = storagePlanStore;
@@ -73,7 +101,7 @@ class UserService {
     return this.userStore.getAllUsers();
   }
 
-  async getActiveUsersBySearch({ query, limit = Number.MAX_VALUE }) {
+  async getActiveUsersBySearch({ query, limit = Number.MAX_VALUE }: { query: string; limit?: number }) {
     const sanitizedQuery = query.trim().toLowerCase();
     if (!sanitizedQuery) {
       return [];
@@ -82,7 +110,7 @@ class UserService {
     const matchingUsers = await this.userStore.getActiveUserBySearch(sanitizedQuery);
     return matchingUsers
       .map(user => {
-        const sanitizedEmail = user.email.toLowerCase();
+        const sanitizedEmail = user.email!.toLowerCase();
         const sanitizedDisplayName = user.displayName.toLowerCase();
 
         let relevance;
@@ -94,12 +122,12 @@ class UserService {
           relevance = 3;
         }
 
-        return { ...user, _relevance: relevance };
+        return { ...user, _relevance: relevance as number | undefined };
       })
       .sort(
-        by(user => user._relevance)
+        firstBy<DbUser & { _relevance?: number }>(user => user._relevance!)
           .thenBy(user => user.displayName, { ignoreCase: true })
-          .thenBy(user => user.email, { ignoreCase: true })
+          .thenBy(user => user.email!, { ignoreCase: true })
       )
       .map(user => {
         delete user._relevance;
@@ -108,15 +136,15 @@ class UserService {
       .slice(0, limit);
   }
 
-  getUserById(id) {
+  getUserById(id: string) {
     return this.userStore.getUserById(id);
   }
 
-  getActiveConfirmedUserByEmail(email) {
+  getActiveConfirmedUserByEmail(email: string) {
     return email ? this.userStore.findActiveConfirmedUserByEmail(email.toLowerCase()) : null;
   }
 
-  async updateUserAccount({ userId, email }) {
+  async updateUserAccount({ userId, email }: { userId: string; email: string }) {
     logger.info(`Updating account data for user with id ${userId}`);
     const lowerCasedEmail = email.toLowerCase();
 
@@ -126,16 +154,28 @@ class UserService {
       return { result: SAVE_USER_RESULT.duplicateEmail, user: null };
     }
 
-    const user = await this.userStore.getUserById(userId);
+    const user = (await this.userStore.getUserById(userId))!;
     const updatedUser = { ...user, email: lowerCasedEmail };
 
     await this.userStore.saveUser(updatedUser);
     return { result: SAVE_USER_RESULT.success, user: updatedUser };
   }
 
-  async updateUserProfile({ userId, displayName, organization, profileOverview, shortDescription }) {
+  async updateUserProfile({
+    userId,
+    displayName,
+    organization,
+    profileOverview,
+    shortDescription
+  }: {
+    userId: string;
+    displayName: string;
+    organization: string;
+    profileOverview: string;
+    shortDescription: string;
+  }) {
     logger.info(`Updating profile for user with id ${userId}`);
-    const user = await this.userStore.getUserById(userId);
+    const user = (await this.userStore.getUserById(userId))!;
     const cdnResources = this._extractCdnResources({ profileOverview });
     const updatedUser = { ...user, displayName, organization, profileOverview, shortDescription, cdnResources };
 
@@ -143,38 +183,46 @@ class UserService {
     return updatedUser;
   }
 
-  async updateUserNotificationSettings({ userId, emailNotificationFrequency, allowContactRequestEmails }) {
+  async updateUserNotificationSettings({
+    userId,
+    emailNotificationFrequency,
+    allowContactRequestEmails
+  }: {
+    userId: string;
+    emailNotificationFrequency: EmailNotificationFrequency;
+    allowContactRequestEmails: boolean;
+  }) {
     logger.info(`Updating notification settings for user with id ${userId}`);
-    const user = await this.userStore.getUserById(userId);
+    const user = (await this.userStore.getUserById(userId))!;
     const updatedUser = { ...user, emailNotificationFrequency, allowContactRequestEmails };
 
     await this.userStore.saveUser(updatedUser);
     return updatedUser;
   }
 
-  async updateUserRole(userId, newRole) {
+  async updateUserRole(userId: string, newRole: Role) {
     logger.info(`Updating role for user with id ${userId}: ${newRole}`);
-    const user = await this.userStore.getUserById(userId);
+    const user = (await this.userStore.getUserById(userId))!;
     user.role = newRole;
     await this.userStore.saveUser(user);
     return user.role;
   }
 
-  async updateUserAccountLockedOn(userId, accountLockedOn) {
+  async updateUserAccountLockedOn(userId: string, accountLockedOn: Date | null) {
     logger.info(`${accountLockedOn ? 'Locking' : 'Unlocking'} account for user with id ${userId}.`);
-    const user = await this.userStore.getUserById(userId);
+    const user = (await this.userStore.getUserById(userId))!;
     user.accountLockedOn = accountLockedOn;
     await this.userStore.saveUser(user);
     return user;
   }
 
-  async consolidateCdnResources(userId) {
-    let lock;
+  async consolidateCdnResources(userId: string) {
+    let lock: DbLock | null | undefined;
 
     try {
       lock = await this.lockStore.takeUserLock(userId);
       await this.transactionRunner.run(async session => {
-        const user = await this.userStore.getUserById(userId, { session });
+        const user = (await this.userStore.getUserById(userId, { session }))!;
         const consolidatedUser = { ...user, cdnResources: this._extractCdnResources(user) };
         await this.userStore.saveUser(consolidatedUser, { session });
       });
@@ -185,8 +233,8 @@ class UserService {
     }
   }
 
-  async closeUserAccount(userId) {
-    const user = await this.getUserById(userId);
+  async closeUserAccount(userId: string) {
+    const user = (await this.getUserById(userId))!;
     const clearedUserData = {
       ...this._buildEmptyUser(),
       _id: userId,
@@ -197,7 +245,7 @@ class UserService {
     await this.userStore.saveUser(clearedUserData);
   }
 
-  async updateUserStoragePlan(userId, storagePlanId) {
+  async updateUserStoragePlan(userId: string, storagePlanId: string) {
     logger.info(`Updating storage plan for user with id ${userId}: ${storagePlanId || '<null>'}`);
 
     const user = await this.userStore.getUserById(userId);
@@ -212,8 +260,8 @@ class UserService {
 
     const newStorage = { ...user.storage, planId: plan?._id || null };
 
-    let oldPlanLock;
-    let newPlanLock;
+    let oldPlanLock: DbLock | null | undefined;
+    let newPlanLock: DbLock | null | undefined;
     try {
       oldPlanLock = user.storage.planId ? await this.lockStore.takeStoragePlanLock(user.storage.planId) : null;
       newPlanLock = newStorage.planId ? await this.lockStore.takeStoragePlanLock(newStorage.planId) : null;
@@ -231,7 +279,7 @@ class UserService {
     return newStorage;
   }
 
-  async addUserStorageReminder(userId, executingUser) {
+  async addUserStorageReminder(userId: string, executingUser: DbUser) {
     logger.info(`Adding storage reminder for user with id ${userId}`);
 
     const user = await this.userStore.getUserById(userId);
@@ -254,7 +302,7 @@ class UserService {
     return newStorage;
   }
 
-  async deleteAllUserStorageReminders(userId) {
+  async deleteAllUserStorageReminders(userId: string) {
     logger.info(`Deleting all storage reminders for user with id ${userId}`);
 
     const user = await this.userStore.getUserById(userId);
@@ -271,7 +319,7 @@ class UserService {
     return newStorage;
   }
 
-  async getFavorites({ user }) {
+  async getFavorites({ user }: { user: DbUser }) {
     const documentIds = user.favorites.filter(f => f.type === FAVORITE_TYPE.document).map(d => d.id);
     const roomIds = user.favorites.filter(f => f.type === FAVORITE_TYPE.room).map(r => r.id);
     const userIds = user.favorites.filter(f => f.type === FAVORITE_TYPE.user).map(u => u.id);
@@ -282,7 +330,7 @@ class UserService {
       userIds.length ? await this.userStore.getUsersByIds(userIds) : []
     ]);
 
-    const docRoomIds = ensureIsUnique(documents.map(doc => doc.roomId).filter(roomId => !!roomId));
+    const docRoomIds = ensureIsUnique(documents.map(doc => doc.roomId).filter(roomId => !!roomId) as string[]);
     const docRooms = docRoomIds.length ? await this.roomStore.getRoomsByIds(docRoomIds) : [];
 
     const allowedDocuments = documents.filter(doc => {
@@ -294,11 +342,11 @@ class UserService {
       return isRoomOwnerOrInvitedMember({ room, userId: user._id });
     });
 
-    const mappedFavorites = [];
+    const mappedFavorites: FavoriteWithData[] = [];
 
     for (const favorite of user.favorites) {
       const favoritedByCount = await this.userStore.getFavoritesCount(favorite.id);
-      const mappedFavorite = { ...favorite, favoritedByCount };
+      const mappedFavorite: FavoriteWithData = { ...favorite, favoritedByCount };
 
       switch (favorite.type) {
         case FAVORITE_TYPE.user:
@@ -320,7 +368,7 @@ class UserService {
     return mappedFavorites.filter(fav => !!fav.data);
   }
 
-  async addFavorite({ type, id, user }) {
+  async addFavorite({ type, id, user }: { type: FavoriteType; id: string; user: DbUser }) {
     await this.userStore.addToUserFavorites({
       userId: user._id,
       favoriteType: type,
@@ -331,26 +379,26 @@ class UserService {
     return updatedUser;
   }
 
-  async deleteFavorite({ type, id, user }) {
+  async deleteFavorite({ type, id, user }: { type: FavoriteType; id: string; user: DbUser }) {
     await this.userStore.removeFromUserFavorites({ userId: user._id, favoriteType: type, favoriteId: id });
     const updatedUser = await this.userStore.getUserById(user._id);
     return updatedUser;
   }
 
-  async addHiddenRoom({ user, roomId }) {
+  async addHiddenRoom({ user, roomId }: { user: DbUser; roomId: string }) {
     await this.userStore.addToUserHiddenRooms({ userId: user._id, roomId });
     const updatedUser = await this.userStore.getUserById(user._id);
     return updatedUser;
   }
 
-  async deleteHiddenRoom({ user, roomId }) {
+  async deleteHiddenRoom({ user, roomId }: { user: DbUser; roomId: string }) {
     await this.userStore.removeFromUserHiddenRooms({ userId: user._id, roomId });
     const updatedUser = await this.userStore.getUserById(user._id);
     return updatedUser;
   }
 
-  async getActivities({ userId, limit = 25 }) {
-    const user = await this.userStore.getUserById(userId);
+  async getActivities({ userId, limit = 25 }: { userId: string; limit?: number }) {
+    const user = (await this.userStore.getUserById(userId))!;
 
     const createdRooms = await this.roomStore.getLatestRoomsCreatedByUser(userId, { limit });
     const joinedRooms = await this.roomStore.getLatestRoomsJoinedByUser(userId, { limit });
@@ -388,13 +436,13 @@ class UserService {
 
     const joinedRoomActivities = joinedRooms.map(room => ({
       type: USER_ACTIVITY_TYPE.roomJoined,
-      timestamp: room.members.find(member => member.userId === userId).joinedOn,
+      timestamp: room.members.find(member => member.userId === userId)!.joinedOn,
       data: { _id: room._id, name: room.name },
       isDeprecated: false
     }));
 
-    const latestFavorites = user.favorites.sort(by(f => f.setOn, 'desc')).slice(0, limit);
-    const favoriteActivitiesMetadata = latestFavorites.map(favorite => {
+    const latestFavorites = user.favorites.sort(firstBy(f => f.setOn, 'desc')).slice(0, limit);
+    const favoriteActivitiesMetadata = latestFavorites.map((favorite): UserActivity | null => {
       switch (favorite.type) {
         case FAVORITE_TYPE.document:
           return {
@@ -443,7 +491,7 @@ class UserService {
       }
     });
 
-    let incompleteActivities = [
+    let incompleteActivities: UserActivity[] = [
       ...createdDocumentActivities,
       ...updatedDocumentActivities,
       ...createdRoomActivities,
@@ -451,8 +499,8 @@ class UserService {
       ...joinedRoomActivities,
       ...favoriteActivitiesMetadata
     ]
-      .filter(item => item)
-      .sort(by(item => item.timestamp, 'desc'));
+      .filter(item => item !== null)
+      .sort(firstBy(item => item!.timestamp, 'desc'));
 
     if (limit) {
       incompleteActivities = incompleteActivities.slice(0, limit);
@@ -460,9 +508,9 @@ class UserService {
 
     return Promise.all(
       incompleteActivities.map(async activity => {
-        if (activity[completionFunction]) {
-          const completionValues = await activity[completionFunction]();
-          delete activity[completionFunction];
+        if (activity![completionFunction]) {
+          const completionValues = await activity![completionFunction]();
+          delete activity![completionFunction];
           Object.assign(activity, completionValues);
         }
 
@@ -479,6 +527,14 @@ class UserService {
     emailNotificationFrequency = DEFAULT_EMAIL_NOTIFICATION_FREQUENCY,
     allowContactRequestEmails = true,
     verified = false
+  }: {
+    email: string;
+    password: string;
+    displayName: string;
+    role?: Role;
+    emailNotificationFrequency?: EmailNotificationFrequency;
+    allowContactRequestEmails?: boolean;
+    verified?: boolean;
   }) {
     const lowerCasedEmail = email.toLowerCase();
 
@@ -504,11 +560,11 @@ class UserService {
     return { result: SAVE_USER_RESULT.success, user };
   }
 
-  recordUserLogIn(userId) {
+  recordUserLogIn(userId: string) {
     return this.userStore.updateUserLastLoggedInOn({ userId, lastLoggedInOn: new Date() });
   }
 
-  async verifyUser(userId, verificationCode) {
+  async verifyUser(userId: string, verificationCode: string) {
     logger.info(`Verifying user with verification code ${verificationCode}`);
     let user = null;
     try {
@@ -528,7 +584,7 @@ class UserService {
     return user;
   }
 
-  async findConfirmedActiveUserById({ userId, throwIfLocked = false }) {
+  async findConfirmedActiveUserById({ userId, throwIfLocked = false }: { userId: string; throwIfLocked?: boolean }) {
     const user = await this.userStore.findActiveUserById(userId);
     if (!user || user.expiresOn) {
       return null;
@@ -543,7 +599,15 @@ class UserService {
     return user;
   }
 
-  async findConfirmedActiveUserByEmailAndPassword({ email, password, throwIfLocked = false }) {
+  async findConfirmedActiveUserByEmailAndPassword({
+    email,
+    password,
+    throwIfLocked = false
+  }: {
+    email: string;
+    password: string;
+    throwIfLocked?: boolean;
+  }) {
     if (!email || !password) {
       return null;
     }
@@ -561,11 +625,11 @@ class UserService {
       throw err;
     }
 
-    const doesPasswordMatch = await bcrypt.compare(password, user.passwordHash);
+    const doesPasswordMatch = await bcrypt.compare(password, user.passwordHash!);
     return doesPasswordMatch ? user : null;
   }
 
-  async createPasswordResetRequest(user, newPassword) {
+  async createPasswordResetRequest(user: DbUser, newPassword: string) {
     const newPasswordHash = await this._hashPassword(newPassword);
     const request = {
       _id: uniqueId.create(),
@@ -585,7 +649,7 @@ class UserService {
     return request;
   }
 
-  async completePasswordResetRequest(passwordResetRequestId, verificationCode) {
+  async completePasswordResetRequest(passwordResetRequestId: string, verificationCode: string) {
     logger.info(`Completing password reset request ${passwordResetRequestId}`);
     const resetRequest = await this.passwordResetRequestStore.getRequestById(passwordResetRequestId);
     if (!resetRequest) {
@@ -615,7 +679,7 @@ class UserService {
     return user;
   }
 
-  _hashPassword(password) {
+  _hashPassword(password: string) {
     return bcrypt.hash(password, PASSWORD_SALT_ROUNDS);
   }
 
@@ -651,7 +715,7 @@ class UserService {
     };
   }
 
-  _extractCdnResources({ profileOverview }) {
+  _extractCdnResources({ profileOverview }: { profileOverview: string }) {
     const rawCdnResources = this.githubFlavoredMarkdown.extractCdnResources(profileOverview);
     return consolidateCdnResourcesForSaving(rawCdnResources);
   }

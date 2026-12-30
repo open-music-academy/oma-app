@@ -62,4 +62,6 @@ export interface PluginInfo<Content, InputData = unknown> {
   // Removes the URLs of room media that cannot be accessed from the target room
   redactContent(content: Content, targetRoomId: string | null): Content;
   getCdnResources(content: Content): string[];
+  // The text that is shown when two versions of the content are compared (default: the formatted content)
+  getTextRepresentation?(content: Content): string;
 }

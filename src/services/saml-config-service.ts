@@ -1,7 +1,7 @@
-import sax from 'sax';
+import sax, { type QualifiedTag } from 'sax';
 import memoizee from 'memoizee';
 import HttpClient from '../api-clients/http-client.ts';
-import ServerConfig from '../bootstrap/server-config.ts';
+import ServerConfig, { type IdentityProvider } from '../bootstrap/server-config.ts';
 import { ensureIsUnique } from '../utils/array-utils.ts';
 
 const REQUEST_TIMEOUT_IN_MS = 30 * 1000;
@@ -9,10 +9,24 @@ const XMLSN_URI_DS = 'http://www.w3.org/2000/09/xmldsig#';
 const XMLNS_URI_SM = 'urn:oasis:names:tc:SAML:2.0:metadata';
 const REDIRECT_BINDING = 'urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect';
 
+type SamlMetadata = {
+  entryPoint: string;
+  certificates: string[];
+};
+
+export type ResolvedIdentityProvider = IdentityProvider & {
+  resolvedMetadata: SamlMetadata;
+  lastUpdatedOn: Date;
+};
+
 export default class SamlConfigService {
   static dependencies = [ServerConfig, HttpClient];
 
-  constructor(serverConfig, httpClient) {
+  httpClient: HttpClient;
+  _identityProviderMap: Map<string, ResolvedIdentityProvider>;
+  serverConfig: ServerConfig;
+
+  constructor(serverConfig: ServerConfig, httpClient: HttpClient) {
     this.httpClient = httpClient;
     this.serverConfig = serverConfig;
     this._identityProviderMap = new Map();
@@ -22,16 +36,19 @@ export default class SamlConfigService {
     return [...this._identityProviderMap.values()];
   }
 
-  getIdentityProviderByKey(providerKey) {
+  getIdentityProviderByKey(providerKey: string) {
     return this._identityProviderMap.get(providerKey) || null;
   }
 
-  async loadXml(url) {
+  async loadXml(url: string) {
     try {
-      const response = await this.httpClient.get(url, { responseType: 'text', timeout: REQUEST_TIMEOUT_IN_MS });
+      const response = await this.httpClient.get(url, {
+        responseType: 'text',
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_IN_MS)
+      });
       return response.data;
     } catch (error) {
-      if (error.code === 'ECONNABORTED') {
+      if ((error as Error).name === 'TimeoutError') {
         throw new Error(`Timeout trying to fetch "${url}"`);
       } else {
         throw error;
@@ -39,16 +56,18 @@ export default class SamlConfigService {
     }
   }
 
-  resolveMetadata(xml, entityId) {
+  resolveMetadata(xml: string, entityId: string): Promise<SamlMetadata | null> {
     return new Promise((resolve, reject) => {
-      let entryPoint = null;
-      let certificates = [];
-      let currentEntityIdValue = null;
+      let entryPoint: string | null = null;
+      let certificates: string[] = [];
+      let currentEntityIdValue: string | null = null;
       let readNextTextAsCertificate = false;
 
       const parser = sax.parser(true, { xmlns: true });
 
-      parser.onopentag = node => {
+      parser.onopentag = tag => {
+        // With the option `xmlns` the tags are qualified
+        const node = tag as QualifiedTag;
         if (node.local === 'EntityDescriptor' && node.uri === XMLNS_URI_SM) {
           currentEntityIdValue = node.attributes.entityID?.value || null;
         }
@@ -67,7 +86,7 @@ export default class SamlConfigService {
 
         if (node.local === 'SingleSignOnService' && node.uri === XMLNS_URI_SM) {
           let isRedirectBinding = false;
-          let foundEntryPoint = null;
+          let foundEntryPoint: string | null = null;
           for (const attr of Object.values(node.attributes)) {
             if (attr.local === 'Binding' && attr.uri === '' && attr.value === REDIRECT_BINDING) {
               isRedirectBinding = true;
@@ -111,7 +130,7 @@ export default class SamlConfigService {
   }
 
   async resolveIdentityProviderMetadata() {
-    const loadXmlMemoized = memoizee(url => this.loadXml(url), { promise: true });
+    const loadXmlMemoized = memoizee((url: string) => this.loadXml(url), { promise: true });
 
     for (const provider of this.serverConfig.samlAuth?.identityProviders || []) {
       const xml = await loadXmlMemoized(provider.metadata.url);

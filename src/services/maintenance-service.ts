@@ -1,3 +1,5 @@
+import type { MongoServerError } from 'mongodb';
+import type { DbLock } from '../stores/lock-store.ts';
 import Cdn from '../stores/cdn.ts';
 import Logger from '../common/logger.ts';
 import Database from '../stores/database.ts';
@@ -18,20 +20,27 @@ const logger = new Logger(import.meta.url);
 export default class MaintenanceService {
   static dependencies = [Cdn, Database, LockStore];
 
-  constructor(cdn, database, lockStore) {
+  cdn: Cdn;
+  database: Database;
+  lockStore: LockStore;
+
+  static MAINTENANCE_LOCK_KEY = 'MAINTENANCE';
+  static MAINTENANCE_LOCK_INTERVAL_IN_SEC = 5;
+
+  constructor(cdn: Cdn, database: Database, lockStore: LockStore) {
     this.cdn = cdn;
     this.database = database;
     this.lockStore = lockStore;
   }
 
   async runMaintenance() {
-    let lock = null;
+    let lock: DbLock | null = null;
 
     while (!lock) {
       try {
         lock = await this.lockStore.takeMaintenanceLock(MaintenanceService.MAINTENANCE_LOCK_KEY);
       } catch (error) {
-        if (error.code === MONGO_DUPLUCATE_KEY_ERROR_CODE) {
+        if ((error as MongoServerError).code === MONGO_DUPLUCATE_KEY_ERROR_CODE) {
           logger.info(
             `Maintenance lock is already taken, waiting for ${MaintenanceService.MAINTENANCE_LOCK_INTERVAL_IN_SEC} sec.`
           );
@@ -65,6 +74,3 @@ export default class MaintenanceService {
     }
   }
 }
-
-MaintenanceService.MAINTENANCE_LOCK_KEY = 'MAINTENANCE';
-MaintenanceService.MAINTENANCE_LOCK_INTERVAL_IN_SEC = 5;

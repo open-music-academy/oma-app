@@ -1,12 +1,18 @@
+import type { AlwaysRunningJob, JobContext } from './job-types.ts';
 import { hrtime } from 'node:process';
 import Logger from '../../common/logger.ts';
 
 const logger = new Logger(import.meta.url);
 
 class JobRunner {
-  constructor(job) {
+  job: AlwaysRunningJob;
+  timeout: ReturnType<typeof setTimeout> | undefined;
+  currentTick: Promise<void>;
+  context: JobContext;
+
+  constructor(job: AlwaysRunningJob) {
     this.job = job;
-    this.timeout = null;
+    this.timeout = undefined;
     this.currentTick = Promise.resolve();
     this.context = { cancellationRequested: false };
   }
@@ -24,7 +30,7 @@ class JobRunner {
   _tick() {
     logger.debug(`Starting job '${this.job.name}'`);
     this.currentTick = (async () => {
-      let isThereMoreWork;
+      let isThereMoreWork: boolean;
 
       try {
         const startInNs = hrtime.bigint();
@@ -47,12 +53,15 @@ class JobRunner {
 }
 
 export default class AlwaysRunningJobScheduler {
+  jobs: AlwaysRunningJob[];
+  runners: JobRunner[];
+
   constructor() {
     this.jobs = [];
     this.runners = [];
   }
 
-  registerJobs(jobs) {
+  registerJobs(jobs: AlwaysRunningJob[]) {
     this.jobs = jobs;
   }
 

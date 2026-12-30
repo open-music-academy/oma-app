@@ -1,3 +1,5 @@
+import type { DbTask } from '../../../stores/task-store.ts';
+import type { TaskContext } from '../job-types.ts';
 import Logger from '../../../common/logger.ts';
 import RoomService from '../../room-service.ts';
 import UserService from '../../user-service.ts';
@@ -11,7 +13,19 @@ const logger = new Logger(import.meta.url);
 class CdnResourcesConsolidationTaskProcessor {
   static dependencies = [DocumentService, DocumentCategoryService, RoomService, UserService, SettingService];
 
-  constructor(documentService, documentCategoryService, roomService, userService, settingService) {
+  documentService: DocumentService;
+  documentCategoryService: DocumentCategoryService;
+  roomService: RoomService;
+  userService: UserService;
+  settingService: SettingService;
+
+  constructor(
+    documentService: DocumentService,
+    documentCategoryService: DocumentCategoryService,
+    roomService: RoomService,
+    userService: UserService,
+    settingService: SettingService
+  ) {
     this.documentService = documentService;
     this.documentCategoryService = documentCategoryService;
     this.roomService = roomService;
@@ -19,7 +33,7 @@ class CdnResourcesConsolidationTaskProcessor {
     this.settingService = settingService;
   }
 
-  async process(task, ctx) {
+  async process(task: DbTask, ctx: TaskContext) {
     const { type, entityId } = task.taskParams;
 
     if (ctx.cancellationRequested) {

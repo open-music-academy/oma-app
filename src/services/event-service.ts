@@ -1,3 +1,9 @@
+import type { EventType, NotificationReason, ValueOf } from '../domain/constants.ts';
+import type { DbNotification } from '../domain/schemas/notification-schemas.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type { DbEvent } from '../domain/schemas/event-schemas.ts';
+import type { DbLock } from '../stores/lock-store.ts';
+import type { JobContext } from './scheduling/job-types.ts';
 import dayjs from 'dayjs';
 import Logger from '../common/logger.ts';
 import uniqueId from '../utils/unique-id.ts';
@@ -22,9 +28,24 @@ const PROCESSING_RESULT = {
   succeeded: 'succeeded',
   cancelled: 'cancelled',
   failed: 'failed'
+} as const;
+
+type EventOfType<Type extends EventType> = Extract<DbEvent, { type: Type }>;
+
+type ProcessingResult = {
+  status: ValueOf<typeof PROCESSING_RESULT>;
+  notifications: DbNotification[];
 };
 
-const createNotificationForEvent = ({ event, user, reasons }) => {
+const createNotificationForEvent = ({
+  event,
+  user,
+  reasons
+}: {
+  event: DbEvent;
+  user: DbUser;
+  reasons: NotificationReason[];
+}) => {
   return {
     _id: uniqueId.create(),
     notifiedUserId: user._id,
@@ -34,7 +55,8 @@ const createNotificationForEvent = ({ event, user, reasons }) => {
     reasons,
     createdOn: event.createdOn,
     expiresOn: dayjs(event.createdOn).add(NOTIFICATION_EXPIRATION_IN_MONTHS, 'months').toDate()
-  };
+    // The type and the parameters belong together, which TypeScript cannot see here
+  } as DbNotification;
 };
 
 class EventService {
@@ -50,16 +72,26 @@ class EventService {
     TransactionRunner
   ];
 
+  eventStore: EventStore;
+  notificationStore: NotificationStore;
+  userStore: UserStore;
+  documentStore: DocumentStore;
+  documentRevisionStore: DocumentRevisionStore;
+  documentInputStore: DocumentInputStore;
+  roomStore: RoomStore;
+  lockStore: LockStore;
+  transactionRunner: TransactionRunner;
+
   constructor(
-    eventStore,
-    notificationStore,
-    userStore,
-    documentStore,
-    documentRevisionStore,
-    documentInputStore,
-    roomStore,
-    lockStore,
-    transactionRunner
+    eventStore: EventStore,
+    notificationStore: NotificationStore,
+    userStore: UserStore,
+    documentStore: DocumentStore,
+    documentRevisionStore: DocumentRevisionStore,
+    documentInputStore: DocumentInputStore,
+    roomStore: RoomStore,
+    lockStore: LockStore,
+    transactionRunner: TransactionRunner
   ) {
     this.eventStore = eventStore;
     this.notificationStore = notificationStore;
@@ -72,7 +104,10 @@ class EventService {
     this.transactionRunner = transactionRunner;
   }
 
-  async _processDocumentRevisionCreatedEvent(event, context) {
+  async _processDocumentRevisionCreatedEvent(
+    event: EventOfType<typeof EVENT_TYPE.documentRevisionCreated>,
+    context: JobContext
+  ) {
     const userIterator = this.userStore.getActiveUsersIterator();
 
     try {
@@ -81,7 +116,7 @@ class EventService {
       const document = await this.documentStore.getDocumentById(documentId);
       const room = roomId ? await this.roomStore.getRoomById(roomId) : null;
 
-      const createdNotifications = [];
+      const createdNotifications: DbNotification[] = [];
       for await (const user of userIterator) {
         if (context.cancellationRequested) {
           return {
@@ -112,7 +147,10 @@ class EventService {
     }
   }
 
-  async _processDocumentCommentCreatedEvent(event, context) {
+  async _processDocumentCommentCreatedEvent(
+    event: EventOfType<typeof EVENT_TYPE.documentCommentCreated>,
+    context: JobContext
+  ) {
     const userIterator = this.userStore.getActiveUsersIterator();
 
     try {
@@ -120,7 +158,7 @@ class EventService {
       const document = await this.documentStore.getDocumentById(documentId);
       const room = roomId ? await this.roomStore.getRoomById(roomId) : null;
 
-      const createdNotifications = [];
+      const createdNotifications: DbNotification[] = [];
       for await (const user of userIterator) {
         if (context.cancellationRequested) {
           return {
@@ -150,14 +188,14 @@ class EventService {
     }
   }
 
-  async _processRoomMessageCreatedEvent(event, context) {
+  async _processRoomMessageCreatedEvent(event: EventOfType<typeof EVENT_TYPE.roomMessageCreated>, context: JobContext) {
     const userIterator = this.userStore.getActiveUsersIterator();
 
     try {
       const { roomId } = event.params;
-      const room = await this.roomStore.getRoomById(roomId);
+      const room = await this.roomStore.getRoomById(roomId!);
 
-      const createdNotifications = [];
+      const createdNotifications: DbNotification[] = [];
       for await (const user of userIterator) {
         if (context.cancellationRequested) {
           return {
@@ -186,16 +224,19 @@ class EventService {
     }
   }
 
-  async _processDocumentInputCreatedEvent(event, context) {
+  async _processDocumentInputCreatedEvent(
+    event: EventOfType<typeof EVENT_TYPE.documentInputCreated>,
+    context: JobContext
+  ) {
     const userIterator = this.userStore.getActiveUsersIterator();
 
     try {
       const { documentInputId, documentId, roomId } = event.params;
       const documentInput = await this.documentInputStore.getDocumentInputById(documentInputId);
       const document = await this.documentStore.getDocumentById(documentId);
-      const room = await this.roomStore.getRoomById(roomId);
+      const room = await this.roomStore.getRoomById(roomId!);
 
-      const createdNotifications = [];
+      const createdNotifications: DbNotification[] = [];
       for await (const user of userIterator) {
         if (context.cancellationRequested) {
           return {
@@ -226,16 +267,19 @@ class EventService {
     }
   }
 
-  async _processDocumentInputCommentCreatedEvent(event, context) {
+  async _processDocumentInputCommentCreatedEvent(
+    event: EventOfType<typeof EVENT_TYPE.documentInputCommentCreated>,
+    context: JobContext
+  ) {
     const userIterator = this.userStore.getActiveUsersIterator();
 
     try {
       const { documentInputId, documentId, roomId } = event.params;
       const documentInput = await this.documentInputStore.getDocumentInputById(documentInputId);
       const document = await this.documentStore.getDocumentById(documentId);
-      const room = await this.roomStore.getRoomById(roomId);
+      const room = await this.roomStore.getRoomById(roomId!);
 
-      const createdNotifications = [];
+      const createdNotifications: DbNotification[] = [];
       for await (const user of userIterator) {
         if (context.cancellationRequested) {
           return {
@@ -266,8 +310,8 @@ class EventService {
     }
   }
 
-  async _processEvent(eventId, context) {
-    let lock;
+  async _processEvent(eventId: string, context: JobContext) {
+    let lock: DbLock | null | undefined;
     try {
       lock = await this.lockStore.takeEventLock(eventId);
     } catch {
@@ -276,14 +320,14 @@ class EventService {
     }
 
     try {
-      const event = await this.eventStore.getEventById(eventId);
+      const event = (await this.eventStore.getEventById(eventId))!;
       if (event.processedOn) {
         return;
       }
 
       logger.debug(`Processing event '${eventId}'`);
 
-      let processingResult;
+      let processingResult: ProcessingResult;
       try {
         switch (event.type) {
           case EVENT_TYPE.documentRevisionCreated:
@@ -302,7 +346,7 @@ class EventService {
             processingResult = await this._processDocumentInputCommentCreatedEvent(event, context);
             break;
           default:
-            throw new Error(`Event type ${event.type} is unknown`);
+            throw new Error(`Event type ${(event as DbEvent).type} is unknown`);
         }
       } catch (err) {
         event.processingErrors.push(serializeError(err));
@@ -324,11 +368,11 @@ class EventService {
         }
       });
     } finally {
-      await this.lockStore.releaseLock(lock);
+      await this.lockStore.releaseLock(lock!);
     }
   }
 
-  async processNextEvent(context) {
+  async processNextEvent(context: JobContext) {
     let eventId;
 
     try {

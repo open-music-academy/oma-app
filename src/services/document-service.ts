@@ -1,4 +1,9 @@
-import by from 'thenby';
+import type { DbRoom } from '../domain/schemas/room-schemas.ts';
+import type { DbDocument, DbDocumentRevision, DbDocumentSection } from '../domain/schemas/document-schemas.ts';
+import type { Filter } from 'mongodb';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type { DbLock } from '../stores/lock-store.ts';
+import { firstBy } from 'thenby';
 import Cdn from '../stores/cdn.ts';
 import httpErrors from 'http-errors';
 import deepEqual from 'fast-deep-equal';
@@ -13,7 +18,7 @@ import BatchStore from '../stores/batch-store.ts';
 import EventStore from '../stores/event-store.ts';
 import { isRoomOwner } from '../utils/room-utils.ts';
 import escapeStringRegexp from 'escape-string-regexp';
-import DocumentStore from '../stores/document-store.ts';
+import DocumentStore, { type ContributedDocumentMetadata } from '../stores/document-store.ts';
 import transliterate from '@sindresorhus/transliterate';
 import PluginRegistry from '../plugins/plugin-registry.ts';
 import TransactionRunner from '../stores/transaction-runner.ts';
@@ -31,11 +36,26 @@ import { ensureIsExcluded, ensureIsIncluded, ensureIsUnique } from '../utils/arr
 import { documentDBSchema, documentRevisionDBSchema } from '../domain/schemas/document-schemas.ts';
 import { checkRevisionOnDocumentCreation, checkRevisionOnDocumentUpdate } from '../utils/revision-utils.ts';
 import { validate } from '../domain/validation.ts';
-import { createSectionRevision, extractCdnResources, validateSection, validateSections } from './section-helper.ts';
+import {
+  createSectionRevision,
+  extractCdnResources,
+  validateSection,
+  validateSections,
+  type SectionData
+} from './section-helper.ts';
 
 const logger = new Logger(import.meta.url);
 
 const { BadRequest, Forbidden, NotFound } = httpErrors;
+
+/** The properties of a new revision; what is missing gets its default value */
+type DocumentRevisionData = Partial<Omit<DbDocumentRevision, '_id' | 'createdOn' | 'sections'>> & {
+  _id?: string | null;
+  createdOn?: Date | null;
+  sections?: SectionData[];
+};
+
+type ValidationErrorDetails = Record<string, unknown>;
 
 class DocumentService {
   static dependencies = [
@@ -56,22 +76,38 @@ class DocumentService {
     UserStore
   ];
 
+  cdn: Cdn;
+  documentRevisionStore: DocumentRevisionStore;
+  documentCommentStore: DocumentCommentStore;
+  documentOrderStore: DocumentOrderStore;
+  documentStore: DocumentStore;
+  documentInputStore: DocumentInputStore;
+  documentInputMediaItemStore: DocumentInputMediaItemStore;
+  roomStore: RoomStore;
+  batchStore: BatchStore;
+  taskStore: TaskStore;
+  lockStore: LockStore;
+  transactionRunner: TransactionRunner;
+  pluginRegistry: PluginRegistry;
+  eventStore: EventStore;
+  userStore: UserStore;
+
   constructor(
-    cdn,
-    documentRevisionStore,
-    documentCommentStore,
-    documentOrderStore,
-    documentStore,
-    documentInputStore,
-    documentInputMediaItemStore,
-    roomStore,
-    batchStore,
-    taskStore,
-    lockStore,
-    transactionRunner,
-    pluginRegistry,
-    eventStore,
-    userStore
+    cdn: Cdn,
+    documentRevisionStore: DocumentRevisionStore,
+    documentCommentStore: DocumentCommentStore,
+    documentOrderStore: DocumentOrderStore,
+    documentStore: DocumentStore,
+    documentInputStore: DocumentInputStore,
+    documentInputMediaItemStore: DocumentInputMediaItemStore,
+    roomStore: RoomStore,
+    batchStore: BatchStore,
+    taskStore: TaskStore,
+    lockStore: LockStore,
+    transactionRunner: TransactionRunner,
+    pluginRegistry: PluginRegistry,
+    eventStore: EventStore,
+    userStore: UserStore
   ) {
     this.cdn = cdn;
     this.documentRevisionStore = documentRevisionStore;
@@ -95,17 +131,17 @@ class DocumentService {
     return count;
   }
 
-  async getAllPublicDocumentsExtendedMetadata({ includeArchived } = {}) {
-    const conditions = [{ roomId: null }];
+  async getAllPublicDocumentsExtendedMetadata({ includeArchived }: { includeArchived?: boolean } = {}) {
+    const conditions: Filter<DbDocument>[] = [{ roomId: null }];
     if (includeArchived === false) {
       conditions.push({ 'publicContext.archived': false });
     }
     const documentsMetadata = await this.documentStore.getDocumentsExtendedMetadataByConditions(conditions);
-    return documentsMetadata.sort(by(doc => doc.updatedBy, 'desc'));
+    return documentsMetadata.sort(firstBy(doc => doc.updatedBy, 'desc'));
   }
 
-  async getTopDocumentTags({ maxCount = 0 } = { maxCount: 0 }) {
-    const conditions = [{ roomId: null }, { 'publicContext.archived': false }];
+  async getTopDocumentTags({ maxCount = 0 }: { maxCount?: number } = { maxCount: 0 }) {
+    const conditions: Filter<DbDocument>[] = [{ roomId: null }, { 'publicContext.archived': false }];
 
     const tagMap = new Map();
     const documentsTags = await this.documentStore.getDocumentsTagsByConditions(conditions);
@@ -121,20 +157,20 @@ class DocumentService {
     const tagsData = [...tagMap.values()];
 
     return tagsData
-      .sort(by(tagData => tagData.frequency, 'desc'))
+      .sort(firstBy(tagData => tagData.frequency, 'desc'))
       .map(tagData => tagData.key)
       .slice(0, maxCount);
   }
 
-  async getDocumentsMetadataBySlug(slug) {
+  async getDocumentsMetadataBySlug(slug: string) {
     const documentsMetadata = await this.documentStore.getDocumentsMetadataBySlug(slug);
-    return documentsMetadata.sort(by(doc => doc.createdOn, 'asc'));
+    return documentsMetadata.sort(firstBy(doc => doc.createdOn, 'asc'));
   }
 
-  async getPublicNonArchivedDocumentsByContributingUser(contributingUserId) {
+  async getPublicNonArchivedDocumentsByContributingUser(contributingUserId: string) {
     const documentsMetadata =
       await this.documentStore.getPublicNonArchivedDocumentsByContributingUser(contributingUserId);
-    const sortedDocumentsMetadata = documentsMetadata
+    const sortedDocumentsMetadata = (documentsMetadata as (ContributedDocumentMetadata & { relevance?: number })[])
       .map(doc => {
         const userIsMidContributorOnly = doc.createdBy !== contributingUserId && doc.updatedBy !== contributingUserId;
         const userIsFirstContributor = doc.createdBy === contributingUserId;
@@ -151,7 +187,12 @@ class DocumentService {
         }
         return doc;
       })
-      .sort(by(doc => doc.relevance, 'desc').thenBy(doc => doc.updatedOn, 'desc'))
+      .sort(
+        firstBy<ContributedDocumentMetadata & { relevance?: number }>(doc => doc.relevance!, 'desc').thenBy(
+          doc => doc.updatedOn,
+          'desc'
+        )
+      )
       .map(doc => {
         delete doc.relevance;
         return doc;
@@ -160,18 +201,22 @@ class DocumentService {
     return sortedDocumentsMetadata;
   }
 
-  async getPublicNonArchivedDocumentsByCreatingUser(creatingUserId) {
+  async getPublicNonArchivedDocumentsByCreatingUser(creatingUserId: string) {
     const documentsMetadata = await this.documentStore.getPublicNonArchivedDocumentsByCreatingUser(creatingUserId);
-    return documentsMetadata.sort(by(doc => doc.updatedOn, 'desc'));
+    return documentsMetadata.sort(firstBy(doc => doc.updatedOn, 'desc'));
   }
 
-  async getSearchableDocumentsMetadataByTags(searchQuery) {
+  async getSearchableDocumentsMetadataByTags(searchQuery: string) {
     const textQuery = createTextSearchQuery(searchQuery, 'searchTokens');
     if (!textQuery.isValid) {
       return [];
     }
 
-    const queryConditions = [{ roomId: null }, { 'publicContext.archived': false }, textQuery.query];
+    const queryConditions: Filter<DbDocument>[] = [
+      { roomId: null },
+      { 'publicContext.archived': false },
+      textQuery.query as Filter<DbDocument>
+    ];
 
     const documentsWithSearchTokens =
       await this.documentStore.getDocumentsExtendedMetadataWithSearchTokensByConditions(queryConditions);
@@ -180,48 +225,48 @@ class DocumentService {
       const exactTokenMatchCount = document.searchTokens.filter(searchToken =>
         textQuery.positiveTokens.has(searchToken.toLowerCase())
       ).length;
-      const verifiedPoints = document.publicContext.verified ? DOCUMENT_VERIFIED_RELEVANCE_POINTS : 0;
+      const verifiedPoints = document.publicContext!.verified ? DOCUMENT_VERIFIED_RELEVANCE_POINTS : 0;
       const relevance = exactTokenMatchCount + verifiedPoints;
 
-      delete document.searchTokens;
+      delete (document as Partial<typeof document>).searchTokens;
 
       return { ...document, relevance };
     });
   }
 
-  getDocumentById(documentId) {
+  getDocumentById(documentId: string) {
     return this.documentStore.getDocumentById(documentId);
   }
 
-  getAllDocumentRevisionsByDocumentId(documentId) {
+  getAllDocumentRevisionsByDocumentId(documentId: string) {
     return this.documentRevisionStore.getAllDocumentRevisionsByDocumentId(documentId);
   }
 
-  getDocumentsMetadataByIds(documentIds) {
+  getDocumentsMetadataByIds(documentIds: string[]) {
     return this.documentStore.getDocumentsMetadataByIds(documentIds);
   }
 
-  getDocumentsExtendedMetadataByIds(documentIds) {
+  getDocumentsExtendedMetadataByIds(documentIds: string[]) {
     return this.documentStore.getDocumentsExtendedMetadataByIds(documentIds);
   }
 
-  getRoomDocumentsMetadataByDocumentIds(documentIds) {
+  getRoomDocumentsMetadataByDocumentIds(documentIds: string[]) {
     return this.documentStore.getRoomDocumentsMetadataByDocumentIds(documentIds);
   }
 
-  getDocumentRevisionById(documentRevisionId) {
+  getDocumentRevisionById(documentRevisionId: string) {
     return this.documentRevisionStore.getDocumentRevisionById(documentRevisionId);
   }
 
-  getDocumentTagsMatchingText(searchString) {
+  getDocumentTagsMatchingText(searchString: string) {
     const sanitizedSearchString = escapeStringRegexp((searchString || '').trim());
     return this.documentStore.getDocumentTagsMatchingText(sanitizedSearchString);
   }
 
-  async findDocumentsMetadataInSearchableDocuments({ query }) {
+  async findDocumentsMetadataInSearchableDocuments({ query }: { query: string }) {
     const sanitizedQuery = escapeStringRegexp(query.trim());
 
-    const queryConditions = [{ roomId: null }, { 'publicContext.archived': false }];
+    const queryConditions: Filter<DbDocument>[] = [{ roomId: null }, { 'publicContext.archived': false }];
 
     if (sanitizedQuery) {
       queryConditions.push({ title: { $regex: sanitizedQuery, $options: 'i' } });
@@ -232,9 +277,17 @@ class DocumentService {
     return documentsMetadata;
   }
 
-  async createDocument({ data, user, silentCreation = false }) {
-    let roomLock;
-    let documentLock;
+  async createDocument({
+    data,
+    user,
+    silentCreation = false
+  }: {
+    data: DocumentRevisionData;
+    user: DbUser;
+    silentCreation?: boolean;
+  }) {
+    let roomLock: DbLock | undefined;
+    let documentLock: DbLock | undefined;
     const documentId = uniqueId.create();
 
     try {
@@ -243,7 +296,7 @@ class DocumentService {
         roomLock = await this.lockStore.takeRoomLock(data.roomId);
       }
 
-      let newDocument;
+      let newDocument: DbDocument;
       await this.transactionRunner.run(async session => {
         const existingDocumentRevisions = await this.documentRevisionStore.getAllDocumentRevisionsByDocumentId(
           documentId,
@@ -260,9 +313,9 @@ class DocumentService {
           createdBy: user._id
         });
 
-        let room;
+        let room: DbRoom | null;
         if (newDocumentRevision.roomId) {
-          room = await this.roomStore.getRoomById(newDocumentRevision.roomId, { session });
+          room = (await this.roomStore.getRoomById(newDocumentRevision.roomId, { session }))!;
           room.documents = ensureIsIncluded(room.documents, documentId);
         } else {
           room = null;
@@ -272,7 +325,7 @@ class DocumentService {
           checkRevisionOnDocumentCreation({ newRevision: newDocumentRevision, room, user });
         } catch (error) {
           logger.error(error);
-          throw new Forbidden(error.message);
+          throw new Forbidden((error as Error).message);
         }
 
         newDocumentRevision.order = await this.documentOrderStore.getNextOrder();
@@ -291,7 +344,7 @@ class DocumentService {
         }
       });
 
-      return newDocument;
+      return newDocument!;
     } finally {
       if (documentLock) {
         await this.lockStore.releaseLock(documentLock);
@@ -302,13 +355,25 @@ class DocumentService {
     }
   }
 
-  async updateDocument({ documentId, data, revisionCreatedBecause, user, silentUpdate = false }) {
-    let documentLock;
+  async updateDocument({
+    documentId,
+    data,
+    revisionCreatedBecause,
+    user,
+    silentUpdate = false
+  }: {
+    documentId: string;
+    data: DocumentRevisionData;
+    revisionCreatedBecause: string;
+    user: DbUser;
+    silentUpdate?: boolean;
+  }) {
+    let documentLock: DbLock | undefined;
 
     try {
       documentLock = await this.lockStore.takeDocumentLock(documentId);
 
-      let newDocument;
+      let newDocument: DbDocument;
       await this.transactionRunner.run(async session => {
         const existingDocumentRevisions = await this.documentRevisionStore.getAllDocumentRevisionsByDocumentId(
           documentId,
@@ -346,7 +411,7 @@ class DocumentService {
           checkRevisionOnDocumentUpdate({ previousRevision, newRevision: newDocumentRevision, room, user });
         } catch (error) {
           logger.error(error);
-          throw new Forbidden(error.message);
+          throw new Forbidden((error as Error).message);
         }
 
         newDocumentRevision.order = await this.documentOrderStore.getNextOrder();
@@ -362,7 +427,7 @@ class DocumentService {
         await this.documentStore.saveDocument(newDocument, { session });
       });
 
-      return newDocument;
+      return newDocument!;
     } finally {
       if (documentLock) {
         await this.lockStore.releaseLock(documentLock);
@@ -370,17 +435,47 @@ class DocumentService {
     }
   }
 
-  updateDocumentMetadata({ documentId, metadata, revisionCreatedBecause, user }) {
+  updateDocumentMetadata({
+    documentId,
+    metadata,
+    revisionCreatedBecause,
+    user
+  }: {
+    documentId: string;
+    metadata: DocumentRevisionData;
+    revisionCreatedBecause: string;
+    user: DbUser;
+  }) {
     return this.updateDocument({ documentId, data: metadata, revisionCreatedBecause, user });
   }
 
-  updateDocumentSections({ documentId, sections, revisionCreatedBecause, user }) {
+  updateDocumentSections({
+    documentId,
+    sections,
+    revisionCreatedBecause,
+    user
+  }: {
+    documentId: string;
+    sections: SectionData[];
+    revisionCreatedBecause: string;
+    user: DbUser;
+  }) {
     const data = { sections };
     return this.updateDocument({ documentId, data, revisionCreatedBecause, user });
   }
 
-  async publishDocument({ documentId, metadata, user, silentPublish = false }) {
-    let newPublicDocument;
+  async publishDocument({
+    documentId,
+    metadata,
+    user,
+    silentPublish = false
+  }: {
+    documentId: string;
+    metadata: DocumentRevisionData;
+    user: DbUser;
+    silentPublish?: boolean;
+  }) {
+    let newPublicDocument: DbDocument;
 
     await this.transactionRunner.run(async session => {
       const roomDocumentRevisions = await this.documentRevisionStore.getAllDocumentRevisionsByDocumentId(documentId, {
@@ -396,7 +491,7 @@ class DocumentService {
         throw new BadRequest(`Can not publish document ${documentId} because it is not a room document.`);
       }
 
-      const room = await this.roomStore.getRoomById(lastRoomDocumentRevision.roomId, { session });
+      const room = (await this.roomStore.getRoomById(lastRoomDocumentRevision.roomId, { session }))!;
       if (!isRoomOwner({ room, userId: user._id })) {
         throw new Forbidden('Only room owners can publish room documents.');
       }
@@ -424,7 +519,7 @@ class DocumentService {
         checkRevisionOnDocumentCreation({ newRevision: newPublicDocumentRevision, room: null, user });
       } catch (error) {
         logger.error(error);
-        throw new Forbidden(error.message);
+        throw new Forbidden((error as Error).message);
       }
 
       newPublicDocumentRevision.order = await this.documentOrderStore.getNextOrder();
@@ -442,15 +537,15 @@ class DocumentService {
 
     await this.hardDeletePrivateDocument({ documentId, user });
 
-    return newPublicDocument;
+    return newPublicDocument!;
   }
 
-  async hardDeletePrivateDocument({ documentId, user }) {
-    let doc;
-    let room;
-    let roomLock;
-    let documentLock;
-    let documentInputIds;
+  async hardDeletePrivateDocument({ documentId, user }: { documentId: string; user: DbUser }) {
+    let doc: DbDocument;
+    let room: DbRoom;
+    let roomLock: DbLock | undefined;
+    let documentLock: DbLock | undefined;
+    let documentInputIds: string[];
 
     try {
       documentLock = await this.lockStore.takeDocumentLock(documentId);
@@ -458,13 +553,13 @@ class DocumentService {
       logger.info(`Hard deleting document '${documentId}'`);
 
       await this.transactionRunner.run(async session => {
-        doc = await this.documentStore.getDocumentById(documentId, { session });
+        doc = (await this.documentStore.getDocumentById(documentId, { session }))!;
         if (!doc.roomId) {
           throw new Forbidden('Cannot delete public documents');
         }
 
         roomLock = await this.lockStore.takeRoomLock(doc.roomId);
-        room = await this.roomStore.getRoomById(doc.roomId, { session });
+        room = (await this.roomStore.getRoomById(doc.roomId, { session }))!;
         if (!isRoomOwner({ room, userId: user._id })) {
           throw new Forbidden('Only room owners can delete room documents');
         }
@@ -483,9 +578,9 @@ class DocumentService {
         });
       });
 
-      for (const documentInputId of documentInputIds) {
+      for (const documentInputId of documentInputIds!) {
         await this.cdn.deleteDirectory({
-          directoryPath: getDocumentInputMediaPath({ roomId: doc.roomId, documentInputId })
+          directoryPath: getDocumentInputMediaPath({ roomId: doc!.roomId!, documentInputId })
         });
       }
     } finally {
@@ -498,8 +593,22 @@ class DocumentService {
     }
   }
 
-  async hardDeleteSection({ documentId, sectionKey, sectionRevision, reason, deleteAllRevisions, user }) {
-    let lock;
+  async hardDeleteSection({
+    documentId,
+    sectionKey,
+    sectionRevision,
+    reason,
+    deleteAllRevisions,
+    user
+  }: {
+    documentId: string;
+    sectionKey: string;
+    sectionRevision: string;
+    reason: string;
+    deleteAllRevisions: boolean;
+    user: DbUser;
+  }) {
+    let lock: DbLock | null | undefined;
 
     if (!hasUserPermission(user, permissions.DELETE_PUBLIC_CONTENT)) {
       throw new Forbidden('User is not allowed to delete document sections');
@@ -508,7 +617,7 @@ class DocumentService {
     try {
       lock = await this.lockStore.takeDocumentLock(documentId);
 
-      let latestDocument;
+      let latestDocument: DbDocument;
       await this.transactionRunner.run(async session => {
         const revisionsBeforeDelete = await this.documentRevisionStore.getAllDocumentRevisionsByDocumentId(documentId, {
           session
@@ -518,11 +627,11 @@ class DocumentService {
           throw new NotFound(`Could not find existing revisions for document ${documentId}`);
         }
 
-        const revisionsAfterDelete = [];
-        const revisionsToUpdateById = new Map();
+        const revisionsAfterDelete: DbDocumentRevision[] = [];
+        const revisionsToUpdateById = new Map<string, DbDocumentRevision>();
 
         for (const originalRevision of revisionsBeforeDelete) {
-          let currentRevision = originalRevision;
+          let currentRevision: DbDocumentRevision = originalRevision;
 
           for (const section of currentRevision.sections) {
             if (
@@ -555,13 +664,13 @@ class DocumentService {
           );
         }
 
-        latestDocument = this._buildDocumentFromRevisions(revisionsAfterDelete, { session });
+        latestDocument = this._buildDocumentFromRevisions(revisionsAfterDelete);
 
         logger.info(`Saving latest document with revision ${latestDocument.revision}`);
         await this.documentStore.saveDocument(latestDocument, { session });
       });
 
-      return latestDocument;
+      return latestDocument!;
     } finally {
       if (lock) {
         await this.lockStore.releaseLock(lock);
@@ -569,8 +678,18 @@ class DocumentService {
     }
   }
 
-  async restoreDocumentRevision({ documentId, revisionId, revisionRestoredBecause, user }) {
-    let lock;
+  async restoreDocumentRevision({
+    documentId,
+    revisionId,
+    revisionRestoredBecause,
+    user
+  }: {
+    documentId: string;
+    revisionId: string;
+    revisionRestoredBecause: string;
+    user: DbUser;
+  }) {
+    let lock: DbLock | null | undefined;
 
     const document = await this.documentStore.getDocumentById(documentId);
     const documentRoom = document?.roomId ? await this.roomStore.getRoomById(document.roomId) : null;
@@ -634,7 +753,7 @@ class DocumentService {
           checkRevisionOnDocumentUpdate({ previousRevision, newRevision: newDocumentRevision, room, user });
         } catch (error) {
           logger.error(error);
-          throw new Forbidden(error.message);
+          throw new Forbidden((error as Error).message);
         }
 
         newDocumentRevision.order = await this.documentOrderStore.getNextOrder();
@@ -656,8 +775,8 @@ class DocumentService {
     }
   }
 
-  async regenerateDocument(documentId) {
-    let lock;
+  async regenerateDocument(documentId: string) {
+    let lock: DbLock | null | undefined;
 
     try {
       lock = await this.lockStore.takeDocumentLock(documentId);
@@ -680,15 +799,15 @@ class DocumentService {
     }
   }
 
-  async validateDocument(documentId) {
-    const validationErrors = [];
+  async validateDocument(documentId: string) {
+    const validationErrors: ValidationErrorDetails[] = [];
 
-    const doc = await this.documentStore.getDocumentById(documentId);
+    const doc = (await this.documentStore.getDocumentById(documentId))!;
     try {
       validate(doc, documentDBSchema);
     } catch (error) {
       validationErrors.push({
-        ...error,
+        ...(error as object),
         documentId: doc._id
       });
     }
@@ -698,7 +817,7 @@ class DocumentService {
         validateSection(section, this.pluginRegistry);
       } catch (error) {
         validationErrors.push({
-          ...error,
+          ...(error as object),
           documentId: doc._id,
           sectionKey: section.key
         });
@@ -711,7 +830,7 @@ class DocumentService {
         validate(revision, documentRevisionDBSchema);
       } catch (error) {
         validationErrors.push({
-          ...error,
+          ...(error as object),
           documentRevisionId: revision._id
         });
       }
@@ -721,7 +840,7 @@ class DocumentService {
           validateSection(section, this.pluginRegistry);
         } catch (error) {
           validationErrors.push({
-            ...error,
+            ...(error as object),
             documentRevisionId: revision._id,
             sectionKey: section.key
           });
@@ -732,18 +851,16 @@ class DocumentService {
     if (validationErrors.length) {
       const truncatedErrors = validationErrors.slice(-10);
 
-      const err = new Error(`Error validating document with ID ${documentId}`);
-      err.totalErrorCount = validationErrors.length;
-
-      err.lastErrors = truncatedErrors;
-      err.isIrrecoverable = true;
-
-      throw err;
+      throw Object.assign(new Error(`Error validating document with ID ${documentId}`), {
+        totalErrorCount: validationErrors.length,
+        lastErrors: truncatedErrors,
+        isIrrecoverable: true
+      });
     }
   }
 
-  async consolidateCdnResources(documentId) {
-    let lock;
+  async consolidateCdnResources(documentId: string) {
+    let lock: DbLock | null | undefined;
 
     try {
       lock = await this.lockStore.takeDocumentLock(documentId);
@@ -774,7 +891,7 @@ class DocumentService {
     }
   }
 
-  _buildDocumentRevision(data) {
+  _buildDocumentRevision(data: DocumentRevisionData): DbDocumentRevision {
     const mappedSections = data.sections?.map(section => this._buildSection(section)) || [];
     validateSections(mappedSections, this.pluginRegistry);
 
@@ -823,7 +940,7 @@ class DocumentService {
     };
   }
 
-  _buildSection(data) {
+  _buildSection(data: SectionData): DbDocumentSection {
     return {
       key: data.key || uniqueId.create(),
       revision: data.revision || uniqueId.create(),
@@ -835,7 +952,7 @@ class DocumentService {
     };
   }
 
-  _buildDocumentFromRevisions(revisions) {
+  _buildDocumentFromRevisions(revisions: DbDocumentRevision[]): DbDocument {
     const firstRevision = revisions[0];
     const lastRevision = revisions[revisions.length - 1];
     const contributors = [...new Set(revisions.map(r => r.createdBy))];

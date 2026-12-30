@@ -1,3 +1,5 @@
+import type { DbTask } from '../../../stores/task-store.ts';
+import type { TaskContext } from '../job-types.ts';
 import Logger from '../../../common/logger.ts';
 import DocumentService from '../../document-service.ts';
 
@@ -6,11 +8,13 @@ const logger = new Logger(import.meta.url);
 class DocumentValidationTaskProcessor {
   static dependencies = [DocumentService];
 
-  constructor(documentService) {
+  documentService: DocumentService;
+
+  constructor(documentService: DocumentService) {
     this.documentService = documentService;
   }
 
-  async process(task, ctx) {
+  async process(task: DbTask, ctx: TaskContext) {
     const { documentId } = task.taskParams;
 
     if (ctx.cancellationRequested) {

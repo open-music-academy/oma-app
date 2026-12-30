@@ -73,15 +73,35 @@ const configSchema = z.strictObject({
             metadata: z.strictObject({ url: z.string().min(1), entityId: z.string().min(1) })
           })
         )
-        .default(null)
+        .default(null as never)
     })
     .nullable()
     .default(null)
 });
 
-// Combines the values from the environment (environment-config.js) with the fixed configuration of the
-// application (app-config.js); tests pass their own application configuration
-function combineConfigValues(environmentValues, appConfig) {
+type ServerConfigValues = z.infer<typeof configSchema>;
+
+export type IdentityProvider = NonNullable<ServerConfigValues['samlAuth']>['identityProviders'][number];
+
+type AppConfig = {
+  appName: string;
+  plugins: string[];
+  emailAddressIgnorePattern: string | null;
+  ambMetadata?: unknown;
+  samlIdentityProviders?: Record<string, unknown>;
+};
+
+// Not validated yet, that happens after the values are combined
+type EnvironmentValues = Record<string, unknown> & {
+  disabledPlugins?: string[];
+  ambApiKey?: string;
+  samlAuthDecryption?: unknown;
+  samlIdentityProviderKeys?: string[];
+};
+
+// Combines the values from the environment (environment-config.ts) with the fixed configuration of the
+// application (app-config.ts); tests pass their own application configuration
+function combineConfigValues(environmentValues: EnvironmentValues, appConfig: AppConfig) {
   const {
     disabledPlugins = [],
     ambApiKey,
@@ -97,21 +117,25 @@ function combineConfigValues(environmentValues, appConfig) {
     emailAddressIgnorePattern: appConfig.emailAddressIgnorePattern,
     ambConfig: {
       apiKey: ambApiKey,
-      ...appConfig.ambMetadata
+      ...(appConfig.ambMetadata as object | undefined)
     },
     samlAuth: samlAuthDecryption
       ? {
           decryption: samlAuthDecryption,
           identityProviders: samlIdentityProviderKeys
-            .map(key => appConfig.samlIdentityProviders[key])
+            .map(key => appConfig.samlIdentityProviders![key])
             .filter(provider => !!provider)
         }
       : null
   };
 }
 
+// The values are assigned in the constructor
+// biome-ignore lint/correctness/noUnusedVariables: adds the properties of the type to the class below
+interface ServerConfig extends ServerConfigValues {}
+
 class ServerConfig {
-  constructor(environmentValues = {}, appConfig = APP_CONFIG) {
+  constructor(environmentValues: EnvironmentValues = {}, appConfig: AppConfig = APP_CONFIG) {
     const config = parse(combineConfigValues(environmentValues, appConfig), configSchema);
 
     Object.assign(this, config);
@@ -130,5 +154,7 @@ class ServerConfig {
     };
   }
 }
+
+export type ClientConfigValues = ReturnType<ServerConfig['exportClientConfigValues']>;
 
 export default ServerConfig;

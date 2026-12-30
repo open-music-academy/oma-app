@@ -9,15 +9,25 @@ const logger = new Logger(import.meta.url);
 class ContactRequestService {
   static dependencies = [ContactRequestStore];
 
-  constructor(contactRequestStore) {
+  contactRequestStore: ContactRequestStore;
+
+  constructor(contactRequestStore: ContactRequestStore) {
     this.contactRequestStore = contactRequestStore;
   }
 
-  getContactRequestFromUserToUser({ fromUserId, toUserId }) {
+  getContactRequestFromUserToUser({ fromUserId, toUserId }: { fromUserId: string; toUserId: string }) {
     return this.contactRequestStore.getContactRequestFromUserToUser({ fromUserId, toUserId });
   }
 
-  async createContactRequest({ fromUserId, toUserId, contactEmailAddress }) {
+  async createContactRequest({
+    fromUserId,
+    toUserId,
+    contactEmailAddress
+  }: {
+    fromUserId: string;
+    toUserId: string;
+    contactEmailAddress: string;
+  }) {
     const existingContactRequest = await this.contactRequestStore.getContactRequestFromUserToUser({
       fromUserId,
       toUserId

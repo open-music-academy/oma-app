@@ -5,7 +5,8 @@ import ImageInfo from './image/image-info.tsx';
 import TableInfo from './table/table-info.tsx';
 import IframeInfo from './iframe/iframe-info.tsx';
 import CatalogInfo from './catalog/catalog-info.tsx';
-import RegisteredPlugin from './registered-plugin.ts';
+import type { Container, ServiceClass } from '../common/di.ts';
+import RegisteredPlugin, { type AnyPluginInfo } from './registered-plugin.ts';
 import MarkdownInfo from './markdown/markdown-info.tsx';
 import SeparatorInfo from './separator/separator-info.tsx';
 import PdfViewerInfo from './pdf-viewer/pdf-viewer-info.tsx';
@@ -43,7 +44,7 @@ import OrchestrationAssistantInfo from './orchestration-assistant/orchestration-
 
 const logger = new Logger(import.meta.url);
 
-const builtInPluginInfos = [
+const builtInPluginInfos: (ServiceClass<AnyPluginInfo> & { typeName: string })[] = [
   AudioInfo,
   VideoInfo,
   ImageInfo,
@@ -88,11 +89,13 @@ const builtInPluginInfos = [
 ];
 
 class PluginRegistry {
+  pluginMap: Map<string, RegisteredPlugin>;
+
   constructor() {
     this.pluginMap = new Map();
   }
 
-  setPlugins(container, plugins) {
+  setPlugins(container: Container, plugins: string[]) {
     for (const name of plugins) {
       logger.info(`Registering plugin '${name}'`);
       const type = builtInPluginInfos.find(plugin => plugin.typeName === name);
@@ -114,7 +117,7 @@ class PluginRegistry {
     );
   }
 
-  getRegisteredPlugin(pluginName) {
+  getRegisteredPlugin(pluginName: string) {
     return this.pluginMap.get(pluginName);
   }
 

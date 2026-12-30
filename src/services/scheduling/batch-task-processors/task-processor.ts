@@ -1,5 +1,9 @@
+import type { DbLock } from '../../../stores/lock-store.ts';
+import type { JobContext } from '../job-types.ts';
 import Logger from '../../../common/logger.ts';
 import { serializeError } from 'serialize-error';
+import type { DbTask, DbTaskAttempt } from '../../../stores/task-store.ts';
+import type { TaskType } from '../../../domain/constants.ts';
 import LockStore from '../../../stores/lock-store.ts';
 import TaskStore from '../../../stores/task-store.ts';
 import { TASK_TYPE } from '../../../domain/constants.ts';
@@ -11,6 +15,10 @@ const logger = new Logger(import.meta.url);
 
 const MAX_TASK_PROCESSING_ATTEMPTS = 3;
 
+type TaskTypeProcessor = {
+  process(task: DbTask, batchParams: Record<string, unknown>, context: JobContext): Promise<void>;
+};
+
 export default class TaskProcessor {
   static dependencies = [
     TaskStore,
@@ -20,12 +28,17 @@ export default class TaskProcessor {
     CdnResourcesConsolidationTaskProcessor
   ];
 
+  taskStore: TaskStore;
+  lockStore: LockStore;
+
+  taskProcessors: Record<TaskType, TaskTypeProcessor>;
+
   constructor(
-    taskStore,
-    lockStore,
-    documentValidationTaskProcessor,
-    documentRegenerationTaskProcessor,
-    cdnResourcesConsolidationTaskProcessor
+    taskStore: TaskStore,
+    lockStore: LockStore,
+    documentValidationTaskProcessor: DocumentValidationTaskProcessor,
+    documentRegenerationTaskProcessor: DocumentRegenerationTaskProcessor,
+    cdnResourcesConsolidationTaskProcessor: CdnResourcesConsolidationTaskProcessor
   ) {
     this.taskStore = taskStore;
     this.lockStore = lockStore;
@@ -37,8 +50,8 @@ export default class TaskProcessor {
     };
   }
 
-  async process(taskId, batchParams, context) {
-    let lock;
+  async process(taskId: string, batchParams: Record<string, unknown>, context: JobContext) {
+    let lock: DbLock;
     try {
       lock = await this.lockStore.takeTaskLock(taskId);
     } catch {
@@ -57,7 +70,7 @@ export default class TaskProcessor {
         return;
       }
 
-      const currentAttempt = {
+      const currentAttempt: DbTaskAttempt = {
         startedOn: new Date(),
         completedOn: null,
         errors: []
@@ -73,7 +86,7 @@ export default class TaskProcessor {
       try {
         await taskProcessor.process(nextTask, batchParams, context);
       } catch (processingError) {
-        hasFailedIrrecoverably = !!processingError.isIrrecoverable;
+        hasFailedIrrecoverably = !!(processingError as { isIrrecoverable?: boolean }).isIrrecoverable;
         currentAttempt.errors.push(serializeError(processingError));
       }
 

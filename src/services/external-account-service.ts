@@ -10,7 +10,10 @@ const logger = new Logger(import.meta.url);
 export default class ExternalAccountService {
   static dependencies = [ExternalAccountStore, ServerConfig];
 
-  constructor(externalAccountStore, serverConfig) {
+  externalAccountStore: ExternalAccountStore;
+  serverConfig: ServerConfig;
+
+  constructor(externalAccountStore: ExternalAccountStore, serverConfig: ServerConfig) {
     this.externalAccountStore = externalAccountStore;
     this.serverConfig = serverConfig;
   }
@@ -19,7 +22,7 @@ export default class ExternalAccountService {
     return this.serverConfig.samlAuth?.identityProviders || [];
   }
 
-  getProvider(providerKey) {
+  getProvider(providerKey: string) {
     const provider = this.getAllProviders().find(prov => prov.key === providerKey);
     if (!provider) {
       throw new NotFound();
@@ -31,11 +34,17 @@ export default class ExternalAccountService {
     return this.externalAccountStore.getAllExternalAccounts();
   }
 
-  deleteExternalAccount({ externalAccountId }) {
+  deleteExternalAccount({ externalAccountId }: { externalAccountId: string }) {
     return this.externalAccountStore.deleteExternalAccount(externalAccountId);
   }
 
-  createOrUpdateExternalAccountOnLogin({ providerKey, externalUserId }) {
+  createOrUpdateExternalAccountOnLogin({
+    providerKey,
+    externalUserId
+  }: {
+    providerKey: string;
+    externalUserId: string;
+  }) {
     if (!providerKey || !externalUserId) {
       throw new BadRequest();
     }
@@ -57,7 +66,7 @@ export default class ExternalAccountService {
     });
   }
 
-  updateExternalAccountUserId({ externalAccountId, userId }) {
+  updateExternalAccountUserId({ externalAccountId, userId }: { externalAccountId: string; userId: string }) {
     logger.info(`Linking external account ${externalAccountId} with user ${userId}`);
     return this.externalAccountStore.updateExternalAccountUserId({ externalAccountId, userId });
   }

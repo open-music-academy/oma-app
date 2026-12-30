@@ -20,7 +20,7 @@ type EventData = {
   notifiedUser: DbUser;
 };
 
-type NotificationGroup = {
+export type NotificationGroup = {
   notificationIds: string[];
   eventType: DbNotification['eventType'];
   eventParams: DbNotification['eventParams'];

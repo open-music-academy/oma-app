@@ -1,3 +1,4 @@
+import type { AlwaysRunningJob, JobContext } from '../job-types.ts';
 import Logger from '../../../common/logger.ts';
 import { serializeError } from 'serialize-error';
 import TaskStore from '../../../stores/task-store.ts';
@@ -9,10 +10,17 @@ const logger = new Logger(import.meta.url);
 const IDLE_POLL_INTERVAL_IN_MS = 10000;
 const BUSY_POLL_INTERVAL_IN_MS = 200;
 
-export default class ProcessBatchesJob {
+export default class ProcessBatchesJob implements AlwaysRunningJob {
   static dependencies = [BatchStore, TaskStore, TaskProcessor];
 
-  constructor(batchStore, taskStore, taskProcessor) {
+  name: string;
+  idlePollIntervalInMs: number;
+  busyPollIntervalInMs: number;
+  batchStore: BatchStore;
+  taskStore: TaskStore;
+  taskProcessor: TaskProcessor;
+
+  constructor(batchStore: BatchStore, taskStore: TaskStore, taskProcessor: TaskProcessor) {
     this.name = 'process-batches';
     this.batchStore = batchStore;
     this.taskStore = taskStore;
@@ -21,7 +29,7 @@ export default class ProcessBatchesJob {
     this.busyPollIntervalInMs = Number(process.env.BUSY_POLL_INTERVAL_IN_MS) || BUSY_POLL_INTERVAL_IN_MS;
   }
 
-  async process(context) {
+  async process(context: JobContext) {
     let uncompletedBatch;
 
     try {

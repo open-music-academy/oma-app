@@ -1,3 +1,4 @@
+import type { CronJob, JobContext } from '../job-types.ts';
 import Logger from '../../../common/logger.ts';
 import MailService from '../../mail-service.ts';
 import NotificationService from '../../notification-service.ts';
@@ -5,10 +6,16 @@ import { EMAIL_NOTIFICATION_SENDER_CRON_PATTERN } from '../../../domain/constant
 
 const logger = new Logger(import.meta.url);
 
-export default class SendNotificationEmailsJob {
+export default class SendNotificationEmailsJob implements CronJob {
   static dependencies = [NotificationService, MailService];
 
-  constructor(notificationService, mailService) {
+  name: string;
+  cronExpression: string;
+  preventOverrun: boolean;
+  notificationService: NotificationService;
+  mailService: MailService;
+
+  constructor(notificationService: NotificationService, mailService: MailService) {
     this.notificationService = notificationService;
     this.mailService = mailService;
     this.name = 'send-notification-emails';
@@ -16,7 +23,7 @@ export default class SendNotificationEmailsJob {
     this.preventOverrun = true;
   }
 
-  async process(context) {
+  async process(context: JobContext) {
     let emailNotifications;
 
     try {

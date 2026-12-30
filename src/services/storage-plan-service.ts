@@ -1,3 +1,4 @@
+import type { DbLock } from '../stores/lock-store.ts';
 import httpErrors from 'http-errors';
 import uniqueId from '../utils/unique-id.ts';
 import UserStore from '../stores/user-store.ts';
@@ -9,7 +10,11 @@ const { BadRequest } = httpErrors;
 export default class StoragePlanService {
   static dependencies = [StoragePlanStore, UserStore, LockStore];
 
-  constructor(storagePlanStore, userStore, lockStore) {
+  lockStore: LockStore;
+  userStore: UserStore;
+  storagePlanStore: StoragePlanStore;
+
+  constructor(storagePlanStore: StoragePlanStore, userStore: UserStore, lockStore: LockStore) {
     this.lockStore = lockStore;
     this.userStore = userStore;
     this.storagePlanStore = storagePlanStore;
@@ -23,11 +28,11 @@ export default class StoragePlanService {
     return this.storagePlanStore.getAllStoragePlansWithAssignedUserCount();
   }
 
-  getStoragePlanById(id) {
+  getStoragePlanById(id: string) {
     return this.storagePlanStore.getStoragePlanById(id);
   }
 
-  async createStoragePlan({ name, maxBytes }) {
+  async createStoragePlan({ name, maxBytes }: { name: string; maxBytes: number }) {
     const storagePlan = {
       _id: uniqueId.create(),
       name,
@@ -38,14 +43,14 @@ export default class StoragePlanService {
     return storagePlan;
   }
 
-  async updateStoragePlan(storagePlanId, { name, maxBytes }) {
+  async updateStoragePlan(storagePlanId: string, { name, maxBytes }: { name: string; maxBytes: number }) {
     const updatedStoragePlan = {
       _id: storagePlanId,
       name,
       maxBytes
     };
 
-    let lock;
+    let lock: DbLock | null | undefined;
     try {
       lock = await this.lockStore.takeStoragePlanLock(storagePlanId);
       await this.storagePlanStore.saveStoragePlan(updatedStoragePlan);
@@ -58,8 +63,8 @@ export default class StoragePlanService {
     return updatedStoragePlan;
   }
 
-  async deleteStoragePlanById(storagePlanId) {
-    let lock;
+  async deleteStoragePlanById(storagePlanId: string) {
+    let lock: DbLock | null | undefined;
 
     try {
       lock = await this.lockStore.takeStoragePlanLock(storagePlanId);

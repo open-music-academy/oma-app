@@ -1,4 +1,7 @@
-import nodemailer from 'nodemailer';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type { DbRoom, DbRoomMember, DbRoomInvitation } from '../domain/schemas/room-schemas.ts';
+import type { TFunction } from 'i18next';
+import nodemailer, { type Transporter } from 'nodemailer';
 import routes from '../utils/routes.ts';
 import Logger from '../common/logger.ts';
 import UserStore from '../stores/user-store.ts';
@@ -19,10 +22,32 @@ const SUBJECT_LANGUAGE_SEPARATOR = ' / ';
 const TEXT_LANGUAGE_SEPARATOR = '\n\n';
 const MARKDOWN_LANGUAGE_SEPARATOR = '\n---\n';
 
+type MailMessage = {
+  from: string;
+  to: string;
+  subject: string;
+  text: string;
+  html: string;
+  replyTo?: string;
+};
+
 class MailService {
   static dependencies = [GithubFlavoredMarkdown, ServerConfig, UserStore, ResourceManager];
 
-  constructor(gfm, serverConfig, userStore, resourceManager) {
+  gfm: GithubFlavoredMarkdown;
+  serverConfig: ServerConfig;
+  userStore: UserStore;
+  resourceManager: ResourceManager;
+  transport: Transporter;
+  translators: TFunction[];
+  emailAddressIgnorePattern: RegExp | null;
+
+  constructor(
+    gfm: GithubFlavoredMarkdown,
+    serverConfig: ServerConfig,
+    userStore: UserStore,
+    resourceManager: ResourceManager
+  ) {
     this.gfm = gfm;
     this.serverConfig = serverConfig;
     this.userStore = userStore;
@@ -34,7 +59,15 @@ class MailService {
       : null;
   }
 
-  sendRegistrationVerificationEmail({ email, displayName, verificationCode }) {
+  sendRegistrationVerificationEmail({
+    email,
+    displayName,
+    verificationCode
+  }: {
+    email: string;
+    displayName: string;
+    verificationCode: string;
+  }) {
     logger.info(`Creating email with registration verification code ${verificationCode}`);
 
     const subject = this.translators
@@ -69,7 +102,15 @@ class MailService {
     return this._sendMail(message);
   }
 
-  sendPasswordResetEmail({ email, displayName, verificationCode }) {
+  sendPasswordResetEmail({
+    email,
+    displayName,
+    verificationCode
+  }: {
+    email: string;
+    displayName: string;
+    verificationCode: string;
+  }) {
     logger.info(`Creating email with password reset request verification code ${verificationCode}`);
 
     const subject = this.translators
@@ -104,7 +145,15 @@ class MailService {
     return this._sendMail(message);
   }
 
-  async sendRoomInvitationEmails({ invitations, ownerName, roomName }) {
+  async sendRoomInvitationEmails({
+    invitations,
+    ownerName,
+    roomName
+  }: {
+    invitations: DbRoomInvitation[];
+    ownerName: string;
+    roomName: string;
+  }) {
     const origin = this.serverConfig.appRootUrl;
 
     await Promise.all(
@@ -115,18 +164,26 @@ class MailService {
     );
   }
 
-  async sendRoomDeletionNotificationEmails({ roomName, ownerName, roomMembers }) {
+  async sendRoomDeletionNotificationEmails({
+    roomName,
+    ownerName,
+    roomMembers
+  }: {
+    roomName: string;
+    ownerName: string;
+    roomMembers: DbRoomMember[];
+  }) {
     const userIds = roomMembers.map(({ userId }) => userId);
     const users = await this.userStore.getUsersByIds(userIds);
 
     await Promise.all(
       users.map(({ email }) => {
-        return this._sendRoomDeletionNotificationEmail({ email, roomName, ownerName });
+        return this._sendRoomDeletionNotificationEmail({ email: email!, roomName, ownerName });
       })
     );
   }
 
-  sendNotificationReminderEmail({ user, notificationsCount }) {
+  sendNotificationReminderEmail({ user, notificationsCount }: { user: DbUser; notificationsCount: number }) {
     logger.info(`Sending user notifications reminder to ${user.email}`);
 
     const appName = this.serverConfig.appName;
@@ -156,7 +213,7 @@ class MailService {
           t('mailService:userNotificationEmail.markdown', {
             appName: escapeMarkdown(appName),
             userDisplayName: escapeMarkdown(user.displayName),
-            notificationsCount: escapeMarkdown(notificationsCount),
+            notificationsCount: escapeMarkdown(notificationsCount.toString()),
             notificationsLink: escapeMarkdown(notificationsLink),
             settingsLink: escapeMarkdown(settingsLink)
           })
@@ -164,18 +221,26 @@ class MailService {
         .join(MARKDOWN_LANGUAGE_SEPARATOR)
     );
 
-    const message = { from: this.serverConfig.emailSenderAddress, to: user.email, subject, text, html };
+    const message = { from: this.serverConfig.emailSenderAddress, to: user.email!, subject, text, html };
     return this._sendMail(message);
   }
 
-  async sendRoomMessageEmailsToMembers({ room }) {
+  async sendRoomMessageEmailsToMembers({ room }: { room: DbRoom }) {
     const userIds = room.members.map(member => member.userId);
     const users = await this.userStore.getUsersByIds(userIds);
 
     await Promise.all(users.map(user => this._sendRoomMessageEmailToUser({ room, user })));
   }
 
-  sendRoomMemberRemovalNotificationEmail({ roomName, ownerName, memberUser }) {
+  sendRoomMemberRemovalNotificationEmail({
+    roomName,
+    ownerName,
+    memberUser
+  }: {
+    roomName: string;
+    ownerName: string;
+    memberUser: DbUser;
+  }) {
     logger.info(`Sending room member removal notification to ${memberUser.email}`);
 
     const subject = this.translators
@@ -204,11 +269,19 @@ class MailService {
         .join(MARKDOWN_LANGUAGE_SEPARATOR)
     );
 
-    const message = { from: this.serverConfig.emailSenderAddress, to: memberUser.email, subject, text, html };
+    const message = { from: this.serverConfig.emailSenderAddress, to: memberUser.email!, subject, text, html };
     return this._sendMail(message);
   }
 
-  sendRoomInvitationDeletionNotificationEmail({ roomName, ownerName, email }) {
+  sendRoomInvitationDeletionNotificationEmail({
+    roomName,
+    ownerName,
+    email
+  }: {
+    roomName: string;
+    ownerName: string;
+    email: string;
+  }) {
     logger.info(`Sending room invitation deletion notification to ${email}`);
 
     const subject = this.translators
@@ -234,16 +307,34 @@ class MailService {
     return this._sendMail(message);
   }
 
-  sendContactRequestEmail({ fromUser, toUser, contactEmailAddress }) {
+  sendContactRequestEmail({
+    fromUser,
+    toUser,
+    contactEmailAddress
+  }: {
+    fromUser: DbUser;
+    toUser: DbUser;
+    contactEmailAddress: string;
+  }) {
     logger.info(`Sending contact request email to ${toUser.email}`);
     return this._sendContactRequestEmail({
       displayName: fromUser.displayName,
       contactEmailAddress,
-      email: toUser.email
+      email: toUser.email!
     });
   }
 
-  _sendRoomInvitationEmail({ ownerName, roomName, email, invitationLink }) {
+  _sendRoomInvitationEmail({
+    ownerName,
+    roomName,
+    email,
+    invitationLink
+  }: {
+    ownerName: string;
+    roomName: string;
+    email: string;
+    invitationLink: string;
+  }) {
     logger.info(`Creating email with room invitation link ${invitationLink}`);
 
     const subject = this.translators
@@ -278,7 +369,15 @@ class MailService {
     return this._sendMail(message);
   }
 
-  _sendRoomDeletionNotificationEmail({ email, ownerName, roomName }) {
+  _sendRoomDeletionNotificationEmail({
+    email,
+    ownerName,
+    roomName
+  }: {
+    email: string;
+    ownerName: string;
+    roomName: string;
+  }) {
     logger.info(`Sending delete notification to ${email}`);
 
     const subject = this.translators
@@ -304,7 +403,7 @@ class MailService {
     return this._sendMail(message);
   }
 
-  _sendRoomMessageEmailToUser({ room, user }) {
+  _sendRoomMessageEmailToUser({ room, user }: { room: DbRoom; user: DbUser }) {
     logger.info(`Sending room message email to ${user.email}`);
 
     const appName = this.serverConfig.appName;
@@ -339,11 +438,19 @@ class MailService {
         .join(MARKDOWN_LANGUAGE_SEPARATOR)
     );
 
-    const message = { from: this.serverConfig.emailSenderAddress, to: user.email, subject, text, html };
+    const message = { from: this.serverConfig.emailSenderAddress, to: user.email!, subject, text, html };
     return this._sendMail(message);
   }
 
-  _sendContactRequestEmail({ displayName, contactEmailAddress, email }) {
+  _sendContactRequestEmail({
+    displayName,
+    contactEmailAddress,
+    email
+  }: {
+    displayName: string;
+    contactEmailAddress: string;
+    email: string;
+  }) {
     logger.info(
       `Creating email with contact request from user '${displayName}' (contact email addresss: ${contactEmailAddress}) to send to ${email}`
     );
@@ -376,7 +483,7 @@ class MailService {
     return this._sendMail(message);
   }
 
-  async _sendMail(message) {
+  async _sendMail(message: MailMessage) {
     if (this.emailAddressIgnorePattern?.test(message.to)) {
       logger.info(`Skipping sending email with subject "${message.subject}" due to ignore pattern`);
       return;

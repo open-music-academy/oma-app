@@ -1,5 +1,5 @@
 // The fixed configuration of the application. The values that differ between environments come from the
-// OMA_* environment variables (environment-config.js); ServerConfig combines both and validates the result.
+// OMA_* environment variables (environment-config.ts); ServerConfig combines both and validates the result.
 
 const samlIdentityProviders = {
   hfmutm: {

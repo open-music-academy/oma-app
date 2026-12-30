@@ -1,4 +1,13 @@
-import by from 'thenby';
+import type { MediaTrashItem, MediaTrashItemMetadata } from '../stores/media-trash-item-store.ts';
+import type { Filter } from 'mongodb';
+import type { MediaUsageKey } from '../utils/media-usage-utils.ts';
+import type { DbMediaLibraryItem, DbMediaLibraryItemMetadata } from '../domain/schemas/media-library-item-schemas.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type { MediaLibraryItemWithoutSearchTokens } from '../stores/media-library-item-store.ts';
+import type { ResourceType } from '../domain/constants.ts';
+import type { JobContext } from './scheduling/job-types.ts';
+import type { UploadedFile } from '../utils/storage-utils.ts';
+import { firstBy } from 'thenby';
 import mime from 'mime';
 import dayjs from 'dayjs';
 import Cdn from '../stores/cdn.ts';
@@ -7,7 +16,7 @@ import Logger from '../common/logger.ts';
 import uniqueId from '../utils/unique-id.ts';
 import urlUtils from '../utils/url-utils.ts';
 import cloneDeep from '../utils/clone-deep.ts';
-import UserStore from '../stores/user-store.ts';
+import UserStore, { type IdAndDisplayName } from '../stores/user-store.ts';
 import RoomStore from '../stores/room-store.ts';
 import SettingStore from '../stores/setting-store.ts';
 import escapeStringRegexp from 'escape-string-regexp';
@@ -32,6 +41,24 @@ const logger = new Logger(import.meta.url);
 
 const { NotFound } = httpErrors;
 
+/** What a user enters for a media library item */
+type MediaLibraryItemData = Omit<DbMediaLibraryItemMetadata, 'searchTokens' | 'updatedBy' | 'updatedOn' | 'tags'> & {
+  tags?: string[];
+};
+
+// Which kinds of usage there are for a URL
+type UsageMap = Map<string, Partial<Record<MediaUsageKey, boolean>>>;
+
+type AffectedDocument = {
+  _id: string;
+  title: string;
+  slug: string;
+  firstAffectedRevisionId: string;
+  affectedRevisionCount: number;
+};
+
+export type MediaLibraryItemUsage = Awaited<ReturnType<MediaLibraryService['getMediaLibraryItemUsageByName']>>;
+
 class MediaLibraryService {
   static dependencies = [
     Cdn,
@@ -47,18 +74,30 @@ class MediaLibraryService {
     ServerConfig
   ];
 
+  cdn: Cdn;
+  mediaLibraryItemStore: MediaLibraryItemStore;
+  documentCategoryStore: DocumentCategoryStore;
+  documentRevisionStore: DocumentRevisionStore;
+  mediaTrashItemStore: MediaTrashItemStore;
+  documentStore: DocumentStore;
+  userStore: UserStore;
+  roomStore: RoomStore;
+  settingStore: SettingStore;
+  transactionRunner: TransactionRunner;
+  serverConfig: ServerConfig;
+
   constructor(
-    cdn,
-    mediaLibraryItemStore,
-    documentCategoryStore,
-    documentRevisionStore,
-    mediaTrashItemStore,
-    documentStore,
-    userStore,
-    roomStore,
-    settingStore,
-    transactionRunner,
-    serverConfig
+    cdn: Cdn,
+    mediaLibraryItemStore: MediaLibraryItemStore,
+    documentCategoryStore: DocumentCategoryStore,
+    documentRevisionStore: DocumentRevisionStore,
+    mediaTrashItemStore: MediaTrashItemStore,
+    documentStore: DocumentStore,
+    userStore: UserStore,
+    roomStore: RoomStore,
+    settingStore: SettingStore,
+    transactionRunner: TransactionRunner,
+    serverConfig: ServerConfig
   ) {
     this.cdn = cdn;
     this.mediaLibraryItemStore = mediaLibraryItemStore;
@@ -77,21 +116,21 @@ class MediaLibraryService {
     return this.mediaLibraryItemStore.getAllMediaLibraryItems();
   }
 
-  async getAllMediaLibraryItemsWithUsage({ fromTrash = false }) {
-    const userMap = new Map();
-    const usageMap = new Map();
+  async getAllMediaLibraryItemsWithUsage({ fromTrash = false }: { fromTrash?: boolean }) {
+    const userMap = new Map<string, IdAndDisplayName>();
+    const usageMap: UsageMap = new Map();
     const mediaLibraryUrlPrefix = `${CDN_URL_PREFIX}${getMediaLibraryPath()}/`;
     const emptyUsageMapEntry = Object.fromEntries(
       MEDIA_USAGE_KEYS.filter(key => key !== MEDIA_USAGE_KEY.X).map(key => [key, false])
     );
 
-    const addToUserMap = users => {
+    const addToUserMap = (users: IdAndDisplayName[]) => {
       for (const user of users) {
         userMap.set(user._id, user);
       }
     };
 
-    const addToUsageMap = (urls, usageCharCode) => {
+    const addToUsageMap = (urls: string[], usageCharCode: MediaUsageKey) => {
       for (const url of urls) {
         if (url.startsWith(mediaLibraryUrlPrefix)) {
           let entry = usageMap.get(url);
@@ -104,7 +143,7 @@ class MediaLibraryService {
       }
     };
 
-    const mapUser = userId => {
+    const mapUser = (userId: string) => {
       const entry = userMap.get(userId);
       if (!entry) {
         throw new Error(`User with ID '${userId}' could not be found`);
@@ -112,7 +151,7 @@ class MediaLibraryService {
       return entry;
     };
 
-    const mapMediaLibraryItem = item => {
+    const mapMediaLibraryItem = (item: MediaLibraryItemWithoutSearchTokens) => {
       const { url } = item;
       return {
         ...item,
@@ -123,7 +162,7 @@ class MediaLibraryService {
       };
     };
 
-    const mapMediaTrashItem = item => {
+    const mapMediaTrashItem = (item: MediaTrashItem) => {
       const { url } = item;
       return {
         ...ensureKeyIsExcluded(item, 'originalItem'),
@@ -160,13 +199,13 @@ class MediaLibraryService {
     ]);
 
     return fromTrash
-      ? items.map(item => ({
+      ? (items as MediaTrashItem[]).map(item => ({
           key: item._id,
           mediaLibraryItem: mapMediaLibraryItem(item.originalItem),
           mediaTrashItem: mapMediaTrashItem(item),
           usage: this._getMediaLibraryItemResourceUsage(item.originalItem, usageMap)
         }))
-      : items.map(item => ({
+      : (items as MediaLibraryItemWithoutSearchTokens[]).map(item => ({
           key: item._id,
           mediaLibraryItem: mapMediaLibraryItem(item),
           mediaTrashItem: null,
@@ -174,8 +213,8 @@ class MediaLibraryService {
         }));
   }
 
-  async getMediaLibraryItemUsageByName({ mediaLibraryItemName }) {
-    await new Promise(resolve => {
+  async getMediaLibraryItemUsageByName({ mediaLibraryItemName }: { mediaLibraryItemName: string }) {
+    await new Promise<void>(resolve => {
       setTimeout(() => resolve(), 5000);
     });
 
@@ -192,13 +231,13 @@ class MediaLibraryService {
       this.settingStore.getAllSettingsByReferencedCdnResourceName(cdnResourceName)
     ]);
 
-    const affectedRoomIds = new Set();
-    const affectedRoomDocumentIds = new Set();
-    const affectedPublicDocumentIds = new Set();
+    const affectedRoomIds = new Set<string>();
+    const affectedRoomDocumentIds = new Set<string>();
+    const affectedPublicDocumentIds = new Set<string>();
 
-    const nonArchivedDocuments = [];
-    const nonArchivedDocumentsWithHistory = [];
-    const archivedDocumentsWithHistory = [];
+    const nonArchivedDocuments: AffectedDocument[] = [];
+    const nonArchivedDocumentsWithHistory: AffectedDocument[] = [];
+    const archivedDocumentsWithHistory: AffectedDocument[] = [];
 
     for (const revision of affectedFirstDocumentRevisions) {
       const resultDoc = {
@@ -252,13 +291,19 @@ class MediaLibraryService {
     return count;
   }
 
-  async getSearchableMediaLibraryItems({ query, resourceTypes = null }) {
+  async getSearchableMediaLibraryItems({
+    query,
+    resourceTypes = null
+  }: {
+    query: string;
+    resourceTypes?: ResourceType[] | null;
+  }) {
     const textQuery = createTextSearchQuery(query, 'searchTokens');
     if (!textQuery.isValid) {
       return [];
     }
 
-    const textAndResourceTypeQueryConditions = [textQuery.query];
+    const textAndResourceTypeQueryConditions = [textQuery.query as Filter<DbMediaLibraryItem>];
     if (resourceTypes) {
       textAndResourceTypeQueryConditions.push({ resourceType: { $in: resourceTypes } });
     }
@@ -272,25 +317,37 @@ class MediaLibraryService {
         const exactTokenMatchCount = item.searchTokens.filter(searchToken =>
           textQuery.positiveTokens.has(searchToken.toLowerCase())
         ).length;
-        delete item.searchTokens;
+        delete (item as Partial<typeof item>).searchTokens;
         return { ...item, relevance: exactTokenMatchCount };
       })
-      .sort(by(item => item.relevance).thenBy(item => item.name));
+      .sort(
+        firstBy<MediaLibraryItemWithoutSearchTokens & { relevance: number }>(item => item.relevance).thenBy(
+          item => item.name
+        )
+      );
 
     return itemsWithRelevance;
   }
 
-  async getMediaLibraryItemByUrl({ url }) {
+  async getMediaLibraryItemByUrl({ url }: { url: string }) {
     const mediaLibraryItem = await this.mediaLibraryItemStore.getMediaLibraryItemByUrl(url);
     return mediaLibraryItem || null;
   }
 
-  async getMediaLibraryItemById(mediaLibraryItemId) {
+  async getMediaLibraryItemById(mediaLibraryItemId: string) {
     const mediaLibraryItem = await this.mediaLibraryItemStore.getMediaLibraryItemById(mediaLibraryItemId);
     return mediaLibraryItem || null;
   }
 
-  async createMediaLibraryItem({ file, metadata, user }) {
+  async createMediaLibraryItem({
+    file,
+    metadata,
+    user
+  }: {
+    file: UploadedFile;
+    metadata: MediaLibraryItemData;
+    user: DbUser;
+  }) {
     const now = new Date();
     const mediaLibraryItemId = uniqueId.create();
 
@@ -331,7 +388,15 @@ class MediaLibraryService {
     }
   }
 
-  async updateMediaLibraryItem({ mediaLibraryItemId, data, user }) {
+  async updateMediaLibraryItem({
+    mediaLibraryItemId,
+    data,
+    user
+  }: {
+    mediaLibraryItemId: string;
+    data: MediaLibraryItemData;
+    user: DbUser;
+  }) {
     const mediaLibraryItem = await this.mediaLibraryItemStore.getMediaLibraryItemById(mediaLibraryItemId);
     if (!mediaLibraryItem) {
       throw new NotFound();
@@ -354,7 +419,7 @@ class MediaLibraryService {
     return this.mediaLibraryItemStore.updateMediaLibraryItem(mediaLibraryItemId, newMediaLibraryItemMetadata);
   }
 
-  async deleteMediaLibraryItem({ mediaLibraryItemId, user }) {
+  async deleteMediaLibraryItem({ mediaLibraryItemId, user }: { mediaLibraryItemId: string; user: DbUser }) {
     const oldMediaLibraryItem =
       await this.mediaLibraryItemStore.getMediaLibraryItemWithSearchTokensById(mediaLibraryItemId);
     if (oldMediaLibraryItem) {
@@ -393,14 +458,14 @@ class MediaLibraryService {
     }
   }
 
-  async deleteMediaTrashItem({ mediaTrashItemId }) {
+  async deleteMediaTrashItem({ mediaTrashItemId }: { mediaTrashItemId: string }) {
     const itemToDelete = await this.mediaTrashItemStore.getMediaTrashItemMetadataById(mediaTrashItemId);
     if (itemToDelete) {
       await this._deleteMediaTrashItem(itemToDelete);
     }
   }
 
-  async restoreMediaTrashItem({ mediaTrashItemId }) {
+  async restoreMediaTrashItem({ mediaTrashItemId }: { mediaTrashItemId: string }) {
     const oldMediaTrashItem = await this.mediaTrashItemStore.getMediaTrashItemWithSearchTokensById(mediaTrashItemId);
     if (oldMediaTrashItem) {
       const newMediaLibraryItem = cloneDeep(oldMediaTrashItem.originalItem);
@@ -424,7 +489,7 @@ class MediaLibraryService {
     }
   }
 
-  async cleanupMediaTrash(context) {
+  async cleanupMediaTrash(context: JobContext) {
     const now = new Date();
     const beforeDate = dayjs(now).add(this.serverConfig.mediaTrashExpiryTimeoutInDays, 'days').toDate();
 
@@ -444,7 +509,7 @@ class MediaLibraryService {
     }
   }
 
-  async _deleteMediaTrashItem(itemToDelete) {
+  async _deleteMediaTrashItem(itemToDelete: MediaTrashItemMetadata) {
     const storagePath = urlUtils.concatParts(getMediaTrashPath(), itemToDelete.name);
     try {
       await this.cdn.deleteObject(storagePath);
@@ -455,13 +520,13 @@ class MediaLibraryService {
     }
   }
 
-  async getMediaLibraryItemTagsMatchingText(searchString) {
+  async getMediaLibraryItemTagsMatchingText(searchString: string) {
     const sanitizedSearchString = escapeStringRegexp((searchString || '').trim());
     const result = await this.mediaLibraryItemStore.getMediaLibraryItemTagsMatchingText(sanitizedSearchString);
     return result[0]?.uniqueTags || [];
   }
 
-  _getMediaLibraryItemResourceUsage(mediaLibraryItem, usageMap) {
+  _getMediaLibraryItemResourceUsage(mediaLibraryItem: MediaLibraryItemWithoutSearchTokens, usageMap: UsageMap) {
     let usage = '';
     const urlEntry = usageMap.get(mediaLibraryItem.url);
 

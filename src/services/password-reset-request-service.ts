@@ -3,11 +3,13 @@ import PasswordResetRequestStore from '../stores/password-reset-request-store.ts
 class PasswordResetRequestService {
   static dependencies = [PasswordResetRequestStore];
 
-  constructor(passwordResetRequestStore) {
+  passwordResetRequestStore: PasswordResetRequestStore;
+
+  constructor(passwordResetRequestStore: PasswordResetRequestStore) {
     this.passwordResetRequestStore = passwordResetRequestStore;
   }
 
-  getRequestById(id) {
+  getRequestById(id: string) {
     return this.passwordResetRequestStore.getRequestById(id);
   }
 }

@@ -1,17 +1,17 @@
 import parseBool from 'parseboolean';
 
 // The configuration values that differ between environments, read from the OMA_* environment variables;
-// the fixed values are in app-config.js
+// the fixed values are in app-config.ts
 
-const getCsv = str =>
+const getCsv = (str: string | undefined) =>
   (str || '')
     .split(',')
     .map(x => x.trim())
     .filter(x => !!x);
 
 export function getEnvironmentConfig() {
-  const trustProxy = /^\d+$/.test(process.env.OMA_TRUST_PROXY)
-    ? Number.parseInt(process.env.OMA_TRUST_PROXY, 10)
+  const trustProxy = /^\d+$/.test(process.env.OMA_TRUST_PROXY!)
+    ? Number.parseInt(process.env.OMA_TRUST_PROXY!, 10)
     : parseBool(process.env.OMA_TRUST_PROXY || false.toString());
 
   return {

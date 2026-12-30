@@ -1,3 +1,8 @@
+import type { ValueOf } from '../domain/constants.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type { DbRoom, DbRoomInvitation } from '../domain/schemas/room-schemas.ts';
+import type { DbLock } from '../stores/lock-store.ts';
+import type { UploadedFile } from '../utils/storage-utils.ts';
 import mime from 'mime';
 import dayjs from 'dayjs';
 import Cdn from '../stores/cdn.ts';
@@ -43,6 +48,13 @@ const { BadRequest, Forbidden, NotFound } = httpErrors;
 
 const logger = new Logger(import.meta.url);
 
+type InvitationVerificationResult = {
+  roomId: string | null;
+  roomName: string | null;
+  roomSlug: string | null;
+  invalidInvitationReason: ValueOf<typeof INVALID_ROOM_INVITATION_REASON> | null;
+};
+
 export default class RoomService {
   static dependencies = [
     Cdn,
@@ -62,22 +74,38 @@ export default class RoomService {
     GithubFlavoredMarkdown
   ];
 
+  cdn: Cdn;
+  roomStore: RoomStore;
+  lockStore: LockStore;
+  userStore: UserStore;
+  eventStore: EventStore;
+  documentStore: DocumentStore;
+  storagePlanStore: StoragePlanStore;
+  transactionRunner: TransactionRunner;
+  roomMediaItemStore: RoomMediaItemStore;
+  documentInputStore: DocumentInputStore;
+  roomInvitationStore: RoomInvitationStore;
+  documentCommentStore: DocumentCommentStore;
+  documentRevisionStore: DocumentRevisionStore;
+  githubFlavoredMarkdown: GithubFlavoredMarkdown;
+  documentInputMediaItemStore: DocumentInputMediaItemStore;
+
   constructor(
-    cdn,
-    roomStore,
-    roomInvitationStore,
-    roomMediaItemStore,
-    documentRevisionStore,
-    documentCommentStore,
-    documentStore,
-    documentInputStore,
-    userStore,
-    storagePlanStore,
-    eventStore,
-    lockStore,
-    transactionRunner,
-    documentInputMediaItemStore,
-    githubFlavoredMarkdown
+    cdn: Cdn,
+    roomStore: RoomStore,
+    roomInvitationStore: RoomInvitationStore,
+    roomMediaItemStore: RoomMediaItemStore,
+    documentRevisionStore: DocumentRevisionStore,
+    documentCommentStore: DocumentCommentStore,
+    documentStore: DocumentStore,
+    documentInputStore: DocumentInputStore,
+    userStore: UserStore,
+    storagePlanStore: StoragePlanStore,
+    eventStore: EventStore,
+    lockStore: LockStore,
+    transactionRunner: TransactionRunner,
+    documentInputMediaItemStore: DocumentInputMediaItemStore,
+    githubFlavoredMarkdown: GithubFlavoredMarkdown
   ) {
     this.cdn = cdn;
     this.roomStore = roomStore;
@@ -96,27 +124,39 @@ export default class RoomService {
     this.documentInputMediaItemStore = documentInputMediaItemStore;
   }
 
-  getRoomById(roomId) {
+  getRoomById(roomId: string) {
     return this.roomStore.getRoomById(roomId);
   }
 
-  getRoomInvitationById(roomInvitationId) {
+  getRoomInvitationById(roomInvitationId: string) {
     return this.roomInvitationStore.getRoomInvitationById(roomInvitationId);
   }
 
-  getRoomsOwnedByUser(userId) {
+  getRoomsOwnedByUser(userId: string) {
     return this.roomStore.getRoomsByOwnerUserId(userId);
   }
 
-  getRoomsOwnedOrJoinedByUser(userId) {
+  getRoomsOwnedOrJoinedByUser(userId: string) {
     return this.roomStore.getRoomsOwnedOrJoinedByUser(userId);
   }
 
-  getRoomsByOwnerOrCollaboratorUser(userId) {
+  getRoomsByOwnerOrCollaboratorUser(userId: string) {
     return this.roomStore.getRoomsByOwnerOrCollaboratorUser({ userId });
   }
 
-  async createRoom({ name, slug, isCollaborative, shortDescription, user }) {
+  async createRoom({
+    name,
+    slug,
+    isCollaborative,
+    shortDescription,
+    user
+  }: {
+    name: string;
+    slug: string;
+    isCollaborative: boolean;
+    shortDescription: string;
+    user: DbUser;
+  }) {
     const roomId = uniqueId.create();
     const roomMediaDirectoryPath = getRoomMediaRoomPath(roomId);
 
@@ -149,7 +189,15 @@ export default class RoomService {
     return newRoom;
   }
 
-  async updateRoomMetadata(roomId, { name, slug, isCollaborative, shortDescription }) {
+  async updateRoomMetadata(
+    roomId: string,
+    {
+      name,
+      slug,
+      isCollaborative,
+      shortDescription
+    }: { name: string; slug: string; isCollaborative: boolean; shortDescription: string }
+  ) {
     await this.roomStore.updateRoomMetadata(roomId, {
       name: name.trim(),
       slug: (slug || '').trim(),
@@ -162,7 +210,7 @@ export default class RoomService {
     return updatedRoom;
   }
 
-  async updateRoomContent(roomId, { overview }) {
+  async updateRoomContent(roomId: string, { overview }: { overview: string }) {
     const trimmedOverview = (overview || '').trim();
     await this.roomStore.updateRoomContent(roomId, {
       overview: trimmedOverview,
@@ -174,12 +222,12 @@ export default class RoomService {
     return updatedRoom;
   }
 
-  async updateRoomDocumentsOrder(roomId, documentIds) {
-    let lock;
+  async updateRoomDocumentsOrder(roomId: string, documentIds: string[]) {
+    let lock: DbLock | null | undefined;
 
     try {
       lock = await this.lockStore.takeRoomLock(roomId);
-      const room = await this.roomStore.getRoomById(roomId);
+      const room = (await this.roomStore.getRoomById(roomId))!;
       const allDocumentIdsCorrectlyProvided = getSymmetricalDifference(documentIds, room.documents).length === 0;
 
       if (!allDocumentIdsCorrectlyProvided) {
@@ -188,20 +236,20 @@ export default class RoomService {
 
       await this.roomStore.updateRoomDocuments(roomId, documentIds);
     } finally {
-      await this.lockStore.releaseLock(lock);
+      await this.lockStore.releaseLock(lock!);
     }
 
     const updatedRoom = await this.roomStore.getRoomById(roomId);
     return updatedRoom;
   }
 
-  async consolidateCdnResources(roomId) {
-    let lock;
+  async consolidateCdnResources(roomId: string) {
+    let lock: DbLock | null | undefined;
 
     try {
       lock = await this.lockStore.takeRoomLock(roomId);
       await this.transactionRunner.run(async session => {
-        const room = await this.roomStore.getRoomById(roomId, { session });
+        const room = (await this.roomStore.getRoomById(roomId, { session }))!;
         const consolidatedRoom = { ...room, cdnResources: this._extractCdnResources(room) };
         await this.roomStore.saveRoom(consolidatedRoom, { session });
       });
@@ -212,8 +260,8 @@ export default class RoomService {
     }
   }
 
-  async deleteRoom({ room, roomOwner }) {
-    let lock;
+  async deleteRoom({ room, roomOwner }: { room: DbRoom; roomOwner: DbUser }) {
+    let lock: DbLock | null | undefined;
 
     try {
       lock = await this.lockStore.takeUserLock(roomOwner._id);
@@ -240,11 +288,11 @@ export default class RoomService {
 
       Object.assign(roomOwner, updatedUser);
     } finally {
-      await this.lockStore.releaseLock(lock);
+      await this.lockStore.releaseLock(lock!);
     }
   }
 
-  getAllRoomMediaOverview({ user }) {
+  getAllRoomMediaOverview({ user }: { user: DbUser }) {
     return getPrivateStorageOverview({
       user,
       roomStore: this.roomStore,
@@ -254,15 +302,15 @@ export default class RoomService {
     });
   }
 
-  async getSingleRoomMediaOverview({ user, roomId }) {
-    const room = await this.roomStore.getRoomById(roomId);
+  async getSingleRoomMediaOverview({ user, roomId }: { user: DbUser; roomId: string }) {
+    const room = (await this.roomStore.getRoomById(roomId))!;
     if (!isRoomOwnerOrInvitedMember({ room, userId: user._id })) {
       throw new Forbidden(`User is not authorized to access media for room '${roomId}'`);
     }
 
     const roomOwner = isRoomOwner({ room, userId: user._id })
       ? user
-      : await this.userStore.findActiveUserById(room.ownedBy);
+      : (await this.userStore.findActiveUserById(room.ownedBy))!;
     const allRoomMediaOverview = await this.getAllRoomMediaOverview({ user: roomOwner });
 
     return {
@@ -272,7 +320,17 @@ export default class RoomService {
     };
   }
 
-  createRoomMediaItem({ user, roomId, file, storageUrl }) {
+  createRoomMediaItem({
+    user,
+    roomId,
+    file,
+    storageUrl
+  }: {
+    user: DbUser;
+    roomId: string;
+    file: UploadedFile;
+    storageUrl: string;
+  }) {
     const now = new Date();
     const roomMediaItemId = uniqueId.create();
 
@@ -295,10 +353,10 @@ export default class RoomService {
     return newRoomMediaItem;
   }
 
-  async createRoomMedia({ user, roomId, file }) {
-    let lock;
+  async createRoomMedia({ user, roomId, file }: { user: DbUser; roomId: string; file: UploadedFile }) {
+    let lock: DbLock | null | undefined;
     try {
-      const room = await this.roomStore.getRoomById(roomId);
+      const room = (await this.roomStore.getRoomById(roomId))!;
       if (!isRoomOwnerOrInvitedCollaborator({ room, userId: user._id })) {
         throw new Forbidden(`User is not authorized to create media for room '${roomId}'`);
       }
@@ -307,12 +365,12 @@ export default class RoomService {
 
       const roomOwner = isRoomOwner({ room, userId: user._id })
         ? user
-        : await this.userStore.findActiveUserById(room.ownedBy);
+        : (await this.userStore.findActiveUserById(room.ownedBy))!;
       if (!roomOwner.storage.planId) {
         throw new BadRequest('Cannot upload to room-media storage without a storage plan');
       }
 
-      const storagePlan = await this.storagePlanStore.getStoragePlanById(roomOwner.storage.planId);
+      const storagePlan = (await this.storagePlanStore.getStoragePlanById(roomOwner.storage.planId))!;
       const availableBytes = storagePlan.maxBytes - roomOwner.storage.usedBytes;
       if (availableBytes < file.size) {
         throw new BadRequest(
@@ -347,16 +405,16 @@ export default class RoomService {
         createdRoomMediaItemId: roomMediaItem._id
       };
     } finally {
-      await this.lockStore.releaseLock(lock);
+      await this.lockStore.releaseLock(lock!);
     }
   }
 
-  async deleteRoomMedia({ user, roomId, roomMediaItemId }) {
-    let lock;
+  async deleteRoomMedia({ user, roomId, roomMediaItemId }: { user: DbUser; roomId: string; roomMediaItemId: string }) {
+    let lock: DbLock | null | undefined;
     try {
       lock = await this.lockStore.takeUserLock(user._id);
 
-      const room = await this.roomStore.getRoomById(roomId);
+      const room = (await this.roomStore.getRoomById(roomId))!;
       if (!isRoomOwner({ room, userId: user._id })) {
         throw new Forbidden(`User is not authorized to delete media for room '${roomId}'`);
       }
@@ -379,19 +437,27 @@ export default class RoomService {
 
       return singleRoomMediaOverview;
     } finally {
-      await this.lockStore.releaseLock(lock);
+      await this.lockStore.releaseLock(lock!);
     }
   }
 
-  getRoomInvitationsByEmail(email) {
+  getRoomInvitationsByEmail(email: string) {
     return this.roomInvitationStore.getRoomInvitationsByEmail(email);
   }
 
-  getRoomInvitations(roomId) {
+  getRoomInvitations(roomId: string) {
     return this.roomInvitationStore.getRoomInvitationMetadataByRoomId(roomId);
   }
 
-  async createOrUpdateInvitations({ roomId, ownerUserId, emails }) {
+  async createOrUpdateInvitations({
+    roomId,
+    ownerUserId,
+    emails
+  }: {
+    roomId: string;
+    ownerUserId: string;
+    emails: string[];
+  }) {
     const now = new Date();
     const lowerCasedEmails = [...new Set(emails.map(email => email.toLowerCase()))];
 
@@ -400,8 +466,8 @@ export default class RoomService {
       throw new NotFound(`A room with ID '${roomId}' owned by '${ownerUserId}' could not be found`);
     }
 
-    const ownerUser = await this.userStore.getUserById(room.ownedBy);
-    const lowerCasedOwnerEmail = ownerUser.email.toLowerCase();
+    const ownerUser = (await this.userStore.getUserById(room.ownedBy))!;
+    const lowerCasedOwnerEmail = ownerUser.email!.toLowerCase();
     if (lowerCasedEmails.some(email => email === lowerCasedOwnerEmail)) {
       throw new BadRequest('Invited user is the same as room owner');
     }
@@ -410,19 +476,20 @@ export default class RoomService {
       lowerCasedEmails.map(async email => {
         let invitation = await this.roomInvitationStore.getRoomInvitationByRoomIdAndEmail({ roomId, email });
         if (!invitation) {
+          // The missing dates are set below
           invitation = {
             _id: uniqueId.create(),
             token: uniqueId.create(),
             roomId,
             email
-          };
+          } as DbRoomInvitation;
         }
 
-        invitation.sentOn = now;
-        invitation.expiresOn = dayjs(now).add(PENDING_ROOM_INVITATION_EXPIRATION_IN_DAYS, 'days').toDate();
+        invitation!.sentOn = now;
+        invitation!.expiresOn = dayjs(now).add(PENDING_ROOM_INVITATION_EXPIRATION_IN_DAYS, 'days').toDate();
 
-        logger.info(`Creating or updating room invitation with ID ${invitation._id}`);
-        await this.roomInvitationStore.saveRoomInvitation(invitation);
+        logger.info(`Creating or updating room invitation with ID ${invitation!._id}`);
+        await this.roomInvitationStore.saveRoomInvitation(invitation!);
         return invitation;
       })
     );
@@ -430,8 +497,8 @@ export default class RoomService {
     return { room, ownerUser, invitations };
   }
 
-  async verifyInvitationToken({ token, user }) {
-    const response = {
+  async verifyInvitationToken({ token, user }: { token: string; user: DbUser }) {
+    const response: InvitationVerificationResult = {
       roomId: null,
       roomName: null,
       roomSlug: null,
@@ -470,7 +537,7 @@ export default class RoomService {
     return response;
   }
 
-  async confirmInvitation({ token, user }) {
+  async confirmInvitation({ token, user }: { token: string; user: DbUser }) {
     const invitation = await this.roomInvitationStore.getRoomInvitationByToken(token);
     if (invitation?.email !== user.email) {
       throw new NotFound();
@@ -498,19 +565,27 @@ export default class RoomService {
 
         await this.roomInvitationStore.deleteRoomInvitationById(invitation._id, { session });
       } finally {
-        await this.lockStore.releaseLock(lock);
+        await this.lockStore.releaseLock(lock!);
       }
     });
   }
 
-  async deleteRoomInvitation({ room, invitation }) {
+  async deleteRoomInvitation({ room, invitation }: { room: DbRoom; invitation: DbRoomInvitation }) {
     await this.roomInvitationStore.deleteRoomInvitationById(invitation._id);
     const remainingRoomInvitations = await this.getRoomInvitations(room._id);
 
     return remainingRoomInvitations;
   }
 
-  async createRoomMessage({ room, text, emailNotification }) {
+  async createRoomMessage({
+    room,
+    text,
+    emailNotification
+  }: {
+    room: DbRoom;
+    text: string;
+    emailNotification: boolean;
+  }) {
     const messages = cloneDeep(room.messages);
     const newMessage = {
       key: uniqueId.create(),
@@ -534,8 +609,8 @@ export default class RoomService {
     return updatedRoom;
   }
 
-  async deleteRoomMessage({ room, messageKey }) {
-    const message = room.messages.find(m => m.key === messageKey);
+  async deleteRoomMessage({ room, messageKey }: { room: DbRoom; messageKey: string }) {
+    const message = room.messages.find(m => m.key === messageKey)!;
     const remainingMessages = ensureIsExcluded(room.messages, message);
 
     await this.roomStore.updateRoomMessages(room._id, remainingMessages);
@@ -545,8 +620,8 @@ export default class RoomService {
     return updatedRoom;
   }
 
-  async removeRoomMember({ room, memberUserId }) {
-    const member = room.members.find(m => m.userId === memberUserId);
+  async removeRoomMember({ room, memberUserId }: { room: DbRoom; memberUserId: string }) {
+    const member = room.members.find(m => m.userId === memberUserId)!;
     const remainingMembers = ensureIsExcluded(room.members, member);
 
     const userDocumentInputs = await this.documentInputStore.getAllDocumentInputsCreatedByUser(memberUserId);
@@ -561,7 +636,11 @@ export default class RoomService {
 
     for (const documentInputId of documentInputsToDelete) {
       await this.cdn.deleteDirectory({
-        directoryPath: getDocumentInputMediaPath({ roomId: room._id, documentInputId })
+        // The loop variable is the document input, not its ID
+        directoryPath: getDocumentInputMediaPath({
+          roomId: room._id,
+          documentInputId: documentInputId as unknown as string
+        })
       });
     }
 
@@ -570,11 +649,11 @@ export default class RoomService {
     return updatedRoom;
   }
 
-  async removeMembershipFromAllRoomsForUser(memberUserId) {
+  async removeMembershipFromAllRoomsForUser(memberUserId: string) {
     await this.roomStore.deleteRoomsMemberById(memberUserId);
   }
 
-  _extractCdnResources({ overview }) {
+  _extractCdnResources({ overview }: { overview: string }) {
     const rawCdnResources = this.githubFlavoredMarkdown.extractCdnResources(overview);
     return consolidateCdnResourcesForSaving(rawCdnResources);
   }

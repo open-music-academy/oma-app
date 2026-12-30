@@ -1,9 +1,16 @@
+import type { SimpleIntervalSchedule } from 'toad-scheduler';
+import type { IntervalBasedJob } from '../job-types.ts';
 import SamlConfigService from '../../saml-config-service.ts';
 
-export default class LoadSamlMetadataJob {
+export default class LoadSamlMetadataJob implements IntervalBasedJob {
   static dependencies = [SamlConfigService];
 
-  constructor(samlConfigService) {
+  name: string;
+  schedule: SimpleIntervalSchedule;
+  preventOverrun: boolean;
+  samlConfigService: SamlConfigService;
+
+  constructor(samlConfigService: SamlConfigService) {
     this.preventOverrun = true;
     this.name = 'load-saml-metadata';
     this.samlConfigService = samlConfigService;

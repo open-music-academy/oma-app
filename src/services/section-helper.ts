@@ -1,3 +1,5 @@
+import type PluginRegistry from '../plugins/plugin-registry.ts';
+import type { DbDocumentSection } from '../domain/schemas/document-schemas.ts';
 import deepEqual from 'fast-deep-equal';
 import Logger from '../common/logger.ts';
 import uniqueId from '../utils/unique-id.ts';
@@ -6,7 +8,16 @@ import { consolidateCdnResourcesForSaving } from '../utils/cdn-resource-utils.ts
 
 const logger = new Logger(import.meta.url);
 
-function checkPlausibility({ section, ancestorSection = null }) {
+/** A section before its revision is created: the properties of a deletion and the revision can be missing */
+export type SectionData = Pick<DbDocumentSection, 'key' | 'type' | 'content'> & Partial<DbDocumentSection>;
+
+function checkPlausibility({
+  section,
+  ancestorSection = null
+}: {
+  section: SectionData;
+  ancestorSection?: SectionData | null;
+}) {
   if (!section.key || !section.type) {
     throw new Error('Section key and type must be specified');
   }
@@ -20,20 +31,28 @@ function checkPlausibility({ section, ancestorSection = null }) {
   }
 }
 
-function createNewSectionRevisionFrom(data) {
+function createNewSectionRevisionFrom(data: SectionData): DbDocumentSection {
   const isDeleted = !data.content;
   return {
     revision: uniqueId.create(),
     key: data.key,
-    deletedOn: isDeleted ? new Date(data.deletedOn.getTime()) : null,
-    deletedBy: isDeleted ? data.deletedBy : null,
-    deletedBecause: isDeleted ? data.deletedBecause : null,
+    deletedOn: isDeleted ? new Date(data.deletedOn!.getTime()) : null,
+    deletedBy: isDeleted ? data.deletedBy! : null,
+    deletedBecause: isDeleted ? data.deletedBecause! : null,
     type: data.type,
     content: isDeleted ? null : cloneDeep(data.content)
   };
 }
 
-export function createSectionRevision({ section, ancestorSection = null, isRestoreOperation = false }) {
+export function createSectionRevision({
+  section,
+  ancestorSection = null,
+  isRestoreOperation = false
+}: {
+  section: SectionData;
+  ancestorSection?: DbDocumentSection | null;
+  isRestoreOperation?: boolean;
+}): DbDocumentSection {
   checkPlausibility({ section, ancestorSection });
 
   // If the section has no content, it could be ...
@@ -52,9 +71,9 @@ export function createSectionRevision({ section, ancestorSection = null, isResto
         && section.deletedBecause === ancestorSection?.deletedBecause
       ) {
         logger.info(
-          `Section has not changed compared to ancestor section with revision ${ancestorSection.revision}, using the existing`
+          `Section has not changed compared to ancestor section with revision ${ancestorSection!.revision}, using the existing`
         );
-        return cloneDeep(ancestorSection);
+        return cloneDeep(ancestorSection!);
       }
 
       // Otherwise we start a new revision:
@@ -64,7 +83,7 @@ export function createSectionRevision({ section, ancestorSection = null, isResto
 
     // (b) ... the continuation of a hard-deleted ancestor section
     if (!isRestoreOperation && ancestorSection && !ancestorSection.content) {
-      return cloneDeep(ancestorSection);
+      return cloneDeep(ancestorSection!);
     }
 
     // All other cases are not allowed
@@ -91,9 +110,9 @@ export function createSectionRevision({ section, ancestorSection = null, isResto
   // If there is an ancestor section with the same key and it has exactly the same content, we re-use the existing revision
   if (ancestorSection && deepEqual(ancestorSection.content, section.content)) {
     logger.info(
-      `Section has not changed compared to ancestor section with revision ${ancestorSection.revision}, using the existing`
+      `Section has not changed compared to ancestor section with revision ${ancestorSection!.revision}, using the existing`
     );
-    return cloneDeep(ancestorSection);
+    return cloneDeep(ancestorSection!);
   }
 
   // Create a new section revision:
@@ -101,8 +120,11 @@ export function createSectionRevision({ section, ancestorSection = null, isResto
   return createNewSectionRevisionFrom(section);
 }
 
-export function extractCdnResources(sections, pluginRegistry) {
-  const rawCdnResources = sections.reduce((cdnResources, section) => {
+export function extractCdnResources(
+  sections: Pick<DbDocumentSection, 'type' | 'content'>[],
+  pluginRegistry: PluginRegistry
+) {
+  const rawCdnResources = sections.reduce<string[]>((cdnResources, section) => {
     const plugin = pluginRegistry.getRegisteredPlugin(section.type);
     return plugin && section.content
       ? [...cdnResources, ...plugin.info.getCdnResources(section.content).filter(resource => resource)]
@@ -112,14 +134,17 @@ export function extractCdnResources(sections, pluginRegistry) {
   return consolidateCdnResourcesForSaving(rawCdnResources);
 }
 
-export function validateSection(section, pluginRegistry) {
+export function validateSection(section: Pick<DbDocumentSection, 'type' | 'content'>, pluginRegistry: PluginRegistry) {
   if (section.content) {
     const plugin = pluginRegistry.getRegisteredPlugin(section.type);
     plugin?.info?.validateContent?.(section.content);
   }
 }
 
-export function validateSections(sections, pluginRegistry) {
+export function validateSections(
+  sections: Pick<DbDocumentSection, 'type' | 'content'>[],
+  pluginRegistry: PluginRegistry
+) {
   for (const section of sections) {
     validateSection(section, pluginRegistry);
   }
@@ -127,11 +152,11 @@ export function validateSections(sections, pluginRegistry) {
 
 // The text is created synchronously, because Safari only lets a page write to the clipboard directly in the handler of
 // a click. The origin makes sure that sections are only pasted on the site they were copied from.
-export function createClipboardTextForSection(section, origin) {
+export function createClipboardTextForSection(section: Pick<DbDocumentSection, 'type' | 'content'>, origin: string) {
   return JSON.stringify({ origin, type: section.type, content: section.content });
 }
 
-function _parseClipboardText(clipboardText) {
+function _parseClipboardText(clipboardText: string) {
   try {
     return JSON.parse(clipboardText);
   } catch {
@@ -139,7 +164,7 @@ function _parseClipboardText(clipboardText) {
   }
 }
 
-export function createNewSectionFromClipboardText(clipboardText, origin) {
+export function createNewSectionFromClipboardText(clipboardText: string, origin: string) {
   const clipboardObject = _parseClipboardText(clipboardText);
   const isValidSection =
     clipboardObject?.origin === origin
@@ -151,7 +176,15 @@ export function createNewSectionFromClipboardText(clipboardText, origin) {
     : null;
 }
 
-export function redactSectionContent({ section, pluginRegistry, targetRoomId }) {
+export function redactSectionContent<Section extends Pick<DbDocumentSection, 'type' | 'content'>>({
+  section,
+  pluginRegistry,
+  targetRoomId
+}: {
+  section: Section;
+  pluginRegistry: PluginRegistry;
+  targetRoomId: string | null;
+}): Section {
   const plugin = pluginRegistry.getRegisteredPlugin(section.type);
   return plugin ? { ...section, content: plugin.info.redactContent(section.content, targetRoomId) } : section;
 }

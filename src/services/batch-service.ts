@@ -1,3 +1,6 @@
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type { DbBatch } from '../stores/batch-store.ts';
+import type { BatchType, TaskType } from '../domain/constants.ts';
 import httpErrors from 'http-errors';
 import uniqueId from '../utils/unique-id.ts';
 import TaskStore from '../stores/task-store.ts';
@@ -13,7 +16,7 @@ import { BATCH_TYPE, CDN_RESOURCES_CONSOLIDATION_TYPE, TASK_TYPE } from '../doma
 
 const { BadRequest, NotFound } = httpErrors;
 
-const mapBatchTypeToTaskType = batchType => {
+const mapBatchTypeToTaskType = (batchType: BatchType) => {
   return (
     {
       [BATCH_TYPE.documentRegeneration]: TASK_TYPE.documentRegeneration,
@@ -36,16 +39,26 @@ class BatchService {
     SettingStore
   ];
 
+  transactionRunner: TransactionRunner;
+  batchStore: BatchStore;
+  taskStore: TaskStore;
+  lockStore: LockStore;
+  documentStore: DocumentStore;
+  documentCategoryStore: DocumentCategoryStore;
+  roomStore: RoomStore;
+  userStore: UserStore;
+  settingStore: SettingStore;
+
   constructor(
-    transactionRunner,
-    batchStore,
-    taskStore,
-    lockStore,
-    documentStore,
-    documentCategoryStore,
-    roomStore,
-    userStore,
-    settingStore
+    transactionRunner: TransactionRunner,
+    batchStore: BatchStore,
+    taskStore: TaskStore,
+    lockStore: LockStore,
+    documentStore: DocumentStore,
+    documentCategoryStore: DocumentCategoryStore,
+    roomStore: RoomStore,
+    userStore: UserStore,
+    settingStore: SettingStore
   ) {
     this.transactionRunner = transactionRunner;
     this.batchStore = batchStore;
@@ -58,7 +71,7 @@ class BatchService {
     this.settingStore = settingStore;
   }
 
-  async createBatch({ batchType, user }) {
+  async createBatch({ batchType, user }: { batchType: BatchType; user: DbUser }) {
     const taskType = mapBatchTypeToTaskType(batchType);
     if (!taskType) {
       throw new BadRequest(`Invalid batch type: '${batchType}'`);
@@ -82,7 +95,7 @@ class BatchService {
     return batch;
   }
 
-  _createBatchObject(userId, batchType, batchParams = {}) {
+  _createBatchObject(userId: string, batchType: BatchType, batchParams: Record<string, unknown> = {}) {
     return {
       _id: uniqueId.create(),
       createdBy: userId,
@@ -94,7 +107,7 @@ class BatchService {
     };
   }
 
-  _createTaskObject(batchId, taskType, taskParams) {
+  _createTaskObject(batchId: string, taskType: TaskType, taskParams: Record<string, string>) {
     return {
       _id: uniqueId.create(),
       batchId,
@@ -105,7 +118,7 @@ class BatchService {
     };
   }
 
-  _createTaskParams(taskType) {
+  _createTaskParams(taskType: TaskType) {
     switch (taskType) {
       case TASK_TYPE.documentRegeneration:
       case TASK_TYPE.documentValidation:
@@ -138,7 +151,7 @@ class BatchService {
     }
   }
 
-  async _getProgressForBatch(batch) {
+  async _getProgressForBatch(batch: DbBatch) {
     if (batch.completedOn) {
       return 1;
     }
@@ -161,7 +174,7 @@ class BatchService {
     return stats.totalCount === 0 ? 1 : stats.processedCount / stats.totalCount;
   }
 
-  async getBatchesWithProgress(batchType) {
+  async getBatchesWithProgress(batchType: BatchType) {
     const batches = await this.batchStore.getBatchesByType(batchType);
 
     return Promise.all(
@@ -175,7 +188,7 @@ class BatchService {
     );
   }
 
-  async getBatchDetails(id) {
+  async getBatchDetails(id: string) {
     const batch = await this.batchStore.getBatchById(id);
     if (!batch) {
       throw new NotFound('Batch not found');
@@ -184,12 +197,13 @@ class BatchService {
     const tasks = await this.taskStore.getTasksByBatchId(id);
     const processedTasksCount = tasks.filter(task => task.processed).length;
 
-    batch.tasks = tasks;
-    batch.progress = batch.tasks.length === 0 ? 1 : processedTasksCount / tasks.length;
-    return batch;
+    return Object.assign(batch, {
+      tasks,
+      progress: tasks.length === 0 ? 1 : processedTasksCount / tasks.length
+    });
   }
 
-  getLastBatch(batchType) {
+  getLastBatch(batchType: BatchType) {
     return this.batchStore.getLastBatchByBatchType(batchType);
   }
 }

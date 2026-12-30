@@ -1,4 +1,5 @@
 import Logger from '../../common/logger.ts';
+import type { AlwaysRunningJob, CronJob, IntervalBasedJob } from './job-types.ts';
 import CronJobScheduler from './cron-job-scheduler.ts';
 import ProcessEventsJob from './jobs/process-events-job.ts';
 import ProcessBatchesJob from './jobs/process-batches-job.ts';
@@ -7,11 +8,15 @@ import CleanupMediaTrashJob from './jobs/cleanup-media-trash-job.ts';
 import AlwaysRunningJobScheduler from './always-running-job-scheduler.ts';
 import IntervalBasedJobScheduler from './interval-based-job-scheduler.ts';
 import SendNotificationEmailsJob from './jobs/send-notification-emails-job.ts';
-import { getDisposalInfo, DISPOSAL_PRIORITY, Container } from '../../common/di.ts';
+import { getDisposalInfo, DISPOSAL_PRIORITY, Container, type ServiceClass } from '../../common/di.ts';
 
 const logger = new Logger(import.meta.url);
 
-const jobs = {
+const jobs: {
+  alwaysRunning: ServiceClass<AlwaysRunningJob>[];
+  intervalBased: ServiceClass<IntervalBasedJob>[];
+  cron: ServiceClass<CronJob>[];
+} = {
   // An always running job ...
   // * has to have an async `process(context)` function that resolves to truthy if there is more work, or to falsy if it can switch to idle
   // * has to have a unique `name` field in order for the scheduler to create a meaningful log message in case an error occurs
@@ -45,7 +50,17 @@ const jobs = {
 export default class JobScheduler {
   static dependencies = [Container, AlwaysRunningJobScheduler, IntervalBasedJobScheduler, CronJobScheduler];
 
-  constructor(container, alwaysRunningJobScheduler, intervalBasedJobScheduler, cronJobScheduler) {
+  container: Container;
+  alwaysRunningJobScheduler: AlwaysRunningJobScheduler;
+  intervalBasedJobScheduler: IntervalBasedJobScheduler;
+  cronJobScheduler: CronJobScheduler;
+
+  constructor(
+    container: Container,
+    alwaysRunningJobScheduler: AlwaysRunningJobScheduler,
+    intervalBasedJobScheduler: IntervalBasedJobScheduler,
+    cronJobScheduler: CronJobScheduler
+  ) {
     this.container = container;
     this.alwaysRunningJobScheduler = alwaysRunningJobScheduler;
     this.intervalBasedJobScheduler = intervalBasedJobScheduler;

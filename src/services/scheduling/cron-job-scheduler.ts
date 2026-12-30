@@ -1,3 +1,4 @@
+import type { CronJob, JobContext } from './job-types.ts';
 import { hrtime } from 'node:process';
 import Logger from '../../common/logger.ts';
 import ToadSchedulerWrapper from './toad-scheduler-wrapper.ts';
@@ -7,14 +8,20 @@ const logger = new Logger(import.meta.url);
 export default class CronJobScheduler {
   static dependencies = [ToadSchedulerWrapper];
 
-  constructor(scheduler) {
+  scheduler: ToadSchedulerWrapper;
+  runningTasksCount: number;
+  // null until the scheduler is started
+  context: JobContext | null;
+  jobs: CronJob[];
+
+  constructor(scheduler: ToadSchedulerWrapper) {
     this.scheduler = scheduler;
     this.runningTasksCount = 0;
     this.context = null;
     this.jobs = [];
   }
 
-  registerJobs(jobs) {
+  registerJobs(jobs: CronJob[]) {
     this.jobs = jobs;
   }
 
@@ -32,7 +39,7 @@ export default class CronJobScheduler {
           this.runningTasksCount += 1;
           try {
             const startInNs = hrtime.bigint();
-            await job.process(this.context);
+            await job.process(this.context!);
             const endInNs = hrtime.bigint();
             const durationInMs = (endInNs - startInNs) / 1000000n;
             logger.debug(`Job '${job.name}' finished successfully in ${durationInMs} ms`);
@@ -50,7 +57,7 @@ export default class CronJobScheduler {
   }
 
   async stop() {
-    this.context.cancellationRequested = true;
+    this.context!.cancellationRequested = true;
     while (this.runningTasksCount !== 0) {
       await new Promise(resolve => {
         setTimeout(resolve, 250);

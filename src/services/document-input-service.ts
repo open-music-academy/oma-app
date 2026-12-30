@@ -1,4 +1,8 @@
-import by from 'thenby';
+import type { DbDocumentInput } from '../domain/schemas/document-input-schemas.ts';
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
+import type { DbLock } from '../stores/lock-store.ts';
+import type { UploadedFile } from '../utils/storage-utils.ts';
+import { firstBy } from 'thenby';
 import mime from 'mime';
 import Cdn from '../stores/cdn.ts';
 import httpErrors from 'http-errors';
@@ -29,6 +33,9 @@ import {
 
 const { BadRequest, Forbidden, NotFound } = httpErrors;
 
+// The sections as the user has sent them, before the files get their place in the storage
+type NewDocumentInputSections = NonNullable<DbDocumentInput['sections']>;
+
 class DocumentInputService {
   static dependencies = [
     DocumentInputStore,
@@ -45,19 +52,32 @@ class DocumentInputService {
     TransactionRunner
   ];
 
+  documentInputStore: DocumentInputStore;
+  documentStore: DocumentStore;
+  documentRevisionStore: DocumentRevisionStore;
+  roomStore: RoomStore;
+  roomMediaItemStore: RoomMediaItemStore;
+  documentInputMediaItemStore: DocumentInputMediaItemStore;
+  userStore: UserStore;
+  storagePlanStore: StoragePlanStore;
+  lockStore: LockStore;
+  cdn: Cdn;
+  eventStore: EventStore;
+  transactionRunner: TransactionRunner;
+
   constructor(
-    documentInputStore,
-    documentStore,
-    documentRevisionStore,
-    roomStore,
-    roomMediaItemStore,
-    documentInputMediaItemStore,
-    userStore,
-    storagePlanStore,
-    lockStore,
-    cdn,
-    eventStore,
-    transactionRunner
+    documentInputStore: DocumentInputStore,
+    documentStore: DocumentStore,
+    documentRevisionStore: DocumentRevisionStore,
+    roomStore: RoomStore,
+    roomMediaItemStore: RoomMediaItemStore,
+    documentInputMediaItemStore: DocumentInputMediaItemStore,
+    userStore: UserStore,
+    storagePlanStore: StoragePlanStore,
+    lockStore: LockStore,
+    cdn: Cdn,
+    eventStore: EventStore,
+    transactionRunner: TransactionRunner
   ) {
     this.documentInputStore = documentInputStore;
     this.documentStore = documentStore;
@@ -73,7 +93,7 @@ class DocumentInputService {
     this.transactionRunner = transactionRunner;
   }
 
-  async getDocumentInputById({ documentInputId, user }) {
+  async getDocumentInputById({ documentInputId, user }: { documentInputId: string; user: DbUser }) {
     const documentInput = await this.documentInputStore.getDocumentInputById(documentInputId);
 
     if (!documentInput) {
@@ -85,7 +105,7 @@ class DocumentInputService {
       throw new NotFound(`Document '${documentInput.documentId}' not found.`);
     }
 
-    const room = await this.roomStore.getRoomById(document.roomId);
+    const room = (await this.roomStore.getRoomById(document.roomId!))!;
     if (documentInput.createdBy !== user._id && !isRoomOwnerOrInvitedCollaborator({ room, userId: user._id })) {
       throw new Forbidden(`User is not authorized to view document input '${documentInputId}'`);
     }
@@ -93,25 +113,39 @@ class DocumentInputService {
     return documentInput;
   }
 
-  async getAllDocumentInputsCreatedByUser(userId) {
+  async getAllDocumentInputsCreatedByUser(userId: string) {
     const documentInputs = await this.documentInputStore.getAllDocumentInputsCreatedByUser(userId);
-    return documentInputs.sort(by(input => input.createdOn, 'desc'));
+    return documentInputs.sort(firstBy(input => input.createdOn, 'desc'));
   }
 
-  async getDocumentInputsByDocumentId(documentId) {
+  async getDocumentInputsByDocumentId(documentId: string) {
     const documentInputs = await this.documentInputStore.getDocumentInputsByDocumentId(documentId);
-    return documentInputs.sort(by(input => input.createdOn, 'desc'));
+    return documentInputs.sort(firstBy(input => input.createdOn, 'desc'));
   }
 
-  async getDocumentInputsByRoomId(roomId) {
-    const room = await this.roomStore.getRoomById(roomId);
+  async getDocumentInputsByRoomId(roomId: string) {
+    const room = (await this.roomStore.getRoomById(roomId))!;
 
     const documentInputs = await this.documentInputStore.getDocumentInputsByDocumentIds(room.documents);
-    return documentInputs.sort(by(input => input.createdOn, 'desc'));
+    return documentInputs.sort(firstBy(input => input.createdOn, 'desc'));
   }
 
-  async createDocumentInput({ documentId, documentRevisionId, sections, files, user, silentCreation }) {
-    let lock;
+  async createDocumentInput({
+    documentId,
+    documentRevisionId,
+    sections,
+    files,
+    user,
+    silentCreation
+  }: {
+    documentId: string;
+    documentRevisionId: string;
+    sections: NewDocumentInputSections;
+    files: UploadedFile[];
+    user: DbUser;
+    silentCreation: boolean;
+  }) {
+    let lock: DbLock | null | undefined;
     try {
       const documentInputId = uniqueId.create();
       const documentRevision = await this.documentRevisionStore.getDocumentRevisionById(documentRevisionId);
@@ -128,18 +162,18 @@ class DocumentInputService {
         throw new BadRequest('Creating document inputs for public documents is not supported.');
       }
 
-      if (documentRevision.roomContext.inputSubmittingDisabled) {
+      if (documentRevision.roomContext!.inputSubmittingDisabled) {
         throw new BadRequest('Creating document inputs for this document revision is not supported.');
       }
 
-      const room = await this.roomStore.getRoomById(documentRevision.roomId);
+      const room = (await this.roomStore.getRoomById(documentRevision.roomId))!;
       if (!isRoomOwnerOrInvitedMember({ room, userId: user._id })) {
         throw new Forbidden(`User is not authorized to create document inputs for room '${room._id}'`);
       }
 
       const roomOwner = isRoomOwner({ room, userId: user._id })
         ? user
-        : await this.userStore.findActiveUserById(room.ownedBy);
+        : (await this.userStore.findActiveUserById(room.ownedBy))!;
       if (files.length && !roomOwner.storage.planId) {
         throw new BadRequest('Cannot upload to room-media storage without a storage plan');
       }
@@ -208,7 +242,7 @@ class DocumentInputService {
       if (newCdnFiles.length) {
         lock = await this.lockStore.takeUserLock(room.ownedBy);
 
-        const storagePlan = await this.storagePlanStore.getStoragePlanById(roomOwner.storage.planId);
+        const storagePlan = (await this.storagePlanStore.getStoragePlanById(roomOwner.storage.planId!))!;
         const availableBytes = storagePlan.maxBytes - roomOwner.storage.usedBytes;
         if (availableBytes < totalRequiredSize) {
           throw new BadRequest(
@@ -253,14 +287,26 @@ class DocumentInputService {
     }
   }
 
-  async createDocumentInputSectionComment({ documentInputId, sectionKey, text, user, silentCreation }) {
+  async createDocumentInputSectionComment({
+    documentInputId,
+    sectionKey,
+    text,
+    user,
+    silentCreation
+  }: {
+    documentInputId: string;
+    sectionKey: string;
+    text: string;
+    user: DbUser;
+    silentCreation: boolean;
+  }) {
     const documentInput = await this.documentInputStore.getDocumentInputById(documentInputId);
 
     if (!documentInput) {
       throw new NotFound(`Document input '${documentInputId}' not found.`);
     }
 
-    if (!documentInput.sections[sectionKey]) {
+    if (!documentInput.sections![sectionKey]) {
       throw new BadRequest(`Document input '${documentInputId}' does not have a section with key '${sectionKey}'.`);
     }
 
@@ -269,7 +315,7 @@ class DocumentInputService {
       throw new NotFound(`Document '${documentInput.documentId}' not found.`);
     }
 
-    const room = await this.roomStore.getRoomById(document.roomId);
+    const room = (await this.roomStore.getRoomById(document.roomId!))!;
     if (documentInput.createdBy !== user._id && !isRoomOwnerOrInvitedCollaborator({ room, userId: user._id })) {
       throw new Forbidden(`User is not authorized to post comment on document input '${documentInputId}'`);
     }
@@ -282,7 +328,7 @@ class DocumentInputService {
       deletedBy: null,
       text: text.trim()
     };
-    documentInput.sections[sectionKey].comments.push(newComment);
+    documentInput.sections![sectionKey].comments.push(newComment);
 
     if (!silentCreation) {
       await this.eventStore.recordDocumentInputCommentCreatedEvent({
@@ -298,14 +344,24 @@ class DocumentInputService {
     return documentInput;
   }
 
-  async deleteDocumentInputSectionComment({ documentInputId, sectionKey, commentKey, user }) {
+  async deleteDocumentInputSectionComment({
+    documentInputId,
+    sectionKey,
+    commentKey,
+    user
+  }: {
+    documentInputId: string;
+    sectionKey: string;
+    commentKey: string;
+    user: DbUser;
+  }) {
     const documentInput = await this.documentInputStore.getDocumentInputById(documentInputId);
 
     if (!documentInput) {
       throw new NotFound(`Document input '${documentInputId}' not found.`);
     }
 
-    if (!documentInput.sections[sectionKey]) {
+    if (!documentInput.sections![sectionKey]) {
       throw new BadRequest(`Document input '${documentInputId}' does not have a section with key '${sectionKey}'.`);
     }
 
@@ -314,21 +370,21 @@ class DocumentInputService {
       throw new NotFound(`Document '${documentInput.documentId}' not found.`);
     }
 
-    const room = await this.roomStore.getRoomById(document.roomId);
+    const room = (await this.roomStore.getRoomById(document.roomId!))!;
     if (documentInput.createdBy !== user._id && !isRoomOwnerOrInvitedCollaborator({ room, userId: user._id })) {
       throw new Forbidden(`User is not authorized to post comment on document input '${documentInputId}'`);
     }
 
-    const deletedComment = documentInput.sections[sectionKey].comments.find(comment => comment.key === commentKey);
-    deletedComment.deletedOn = new Date();
-    deletedComment.deletedBy = user._id;
-    deletedComment.text = '';
+    const deletedComment = documentInput.sections![sectionKey].comments.find(comment => comment.key === commentKey);
+    deletedComment!.deletedOn = new Date();
+    deletedComment!.deletedBy = user._id;
+    deletedComment!.text = '';
 
     await this.documentInputStore.saveDocumentInput(documentInput);
     return documentInput;
   }
 
-  async hardDeleteDocumentInput({ documentInputId, user }) {
+  async hardDeleteDocumentInput({ documentInputId, user }: { documentInputId: string; user: DbUser }) {
     const documentInput = await this.documentInputStore.getDocumentInputById(documentInputId);
 
     if (!documentInput) {
@@ -340,7 +396,7 @@ class DocumentInputService {
       throw new NotFound(`Document '${documentInput.documentId}' not found.`);
     }
 
-    const room = await this.roomStore.getRoomById(document.roomId);
+    const room = (await this.roomStore.getRoomById(document.roomId!))!;
     if (documentInput.createdBy !== user._id && !isRoomOwnerOrInvitedCollaborator({ room, userId: user._id })) {
       throw new Forbidden(`User is not authorized to delete document input '${documentInputId}'`);
     }
@@ -352,7 +408,9 @@ class DocumentInputService {
       await this.documentInputStore.deleteDocumentInputById(documentInputId, { session });
     });
 
-    await this.cdn.deleteDirectory({ directoryPath: getDocumentInputMediaPath({ roomId: room._id, documentInputId }) });
+    await this.cdn.deleteDirectory({
+      directoryPath: getDocumentInputMediaPath({ roomId: room._id, documentInputId })
+    });
   }
 }
 

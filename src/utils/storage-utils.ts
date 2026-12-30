@@ -16,6 +16,13 @@ import {
   MEDIA_LIBRRY_STORAGE_PATH_PATTERN
 } from '../domain/constants.ts';
 
+// A file that has been uploaded to the CDN already, as the upload middleware describes it
+export type UploadedFile = {
+  key: string;
+  originalname: string;
+  size: number;
+};
+
 const rasterImageFileTypes = ['image/png', 'image/jpg', 'image/jpeg', 'image/webp'];
 
 export function getTemporaryUploadsPath() {

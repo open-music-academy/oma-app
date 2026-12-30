@@ -1,3 +1,4 @@
+import type { DbUser } from '../domain/schemas/user-schemas.ts';
 import httpErrors from 'http-errors';
 import DocumentStore from '../stores/document-store.ts';
 import DocumentRatingStore from '../stores/document-rating-store.ts';
@@ -7,7 +8,10 @@ const { BadRequest, NotFound } = httpErrors;
 class DocumentRatingService {
   static dependencies = [DocumentRatingStore, DocumentStore];
 
-  constructor(documentRatingStore, documentStore) {
+  documentRatingStore: DocumentRatingStore;
+  documentStore: DocumentStore;
+
+  constructor(documentRatingStore: DocumentRatingStore, documentStore: DocumentStore) {
     this.documentRatingStore = documentRatingStore;
     this.documentStore = documentStore;
   }
@@ -16,7 +20,7 @@ class DocumentRatingService {
     return this.documentRatingStore.getAllDocumentRatings();
   }
 
-  async getDocumentRatingsByDocumentIds(documentIds) {
+  async getDocumentRatingsByDocumentIds(documentIds: string[]) {
     const existingRatings = await this.documentRatingStore.getDocumentRatingsByDocumentIds(documentIds);
     const existingRatingsByDocumentId = new Map(existingRatings.map(rating => [rating.documentId, rating]));
     return documentIds.map(
@@ -24,16 +28,16 @@ class DocumentRatingService {
     );
   }
 
-  async getDocumentRatingByDocumentId(documentId) {
+  async getDocumentRatingByDocumentId(documentId: string) {
     const existingRating = await this.documentRatingStore.getDocumentRatingByDocumentId(documentId);
     return existingRating || this._createNonPersistedDocumentRating(documentId);
   }
 
-  getRating({ documentId, user }) {
+  getRating({ documentId, user }: { documentId: string; user: DbUser }) {
     return this.documentRatingStore.getRating({ documentId, userId: user._id });
   }
 
-  async saveRating({ documentId, user, value }) {
+  async saveRating({ documentId, user, value }: { documentId: string; user: DbUser; value: number }) {
     const document = await this.documentStore.getDocumentById(documentId);
     if (!document) {
       throw new NotFound(`Document '${documentId}' not found.`);
@@ -57,7 +61,7 @@ class DocumentRatingService {
     return this.documentRatingStore.getDocumentRatingByDocumentId(documentId);
   }
 
-  async deleteRating({ documentId, user }) {
+  async deleteRating({ documentId, user }: { documentId: string; user: DbUser }) {
     const document = await this.documentStore.getDocumentById(documentId);
     if (!document) {
       throw new NotFound(`Document '${documentId}' not found.`);
@@ -75,7 +79,7 @@ class DocumentRatingService {
     return this.documentRatingStore.getDocumentRatingByDocumentId(documentId);
   }
 
-  _createNonPersistedDocumentRating(documentId) {
+  _createNonPersistedDocumentRating(documentId: string) {
     return {
       _id: null,
       documentId,
