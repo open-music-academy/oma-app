@@ -3,7 +3,7 @@
 Examples: `content-management` (the page loads its data by API) and `document-category` (the controller supplies the data).
 
 1. **Name:** add it to `PAGE_NAME` in `src/domain/page-name.js`. The value is in kebab case and equals the file name of the component.
-2. **Component** `src/components/pages/<name>.tsx`, with a default export. It gets `initialState` and wraps its content in `PageTemplate`.
+2. **Component** `src/components/pages/<name>.tsx`, with a default export. It gets `initialState` and wraps its content in `PageTemplate`. As long as `page-template.jsx` is JavaScript, a TypeScript page has to give it a type, as `src/components/pages/room.tsx` does: `const PageTemplate = JsPageTemplate as unknown as ComponentType<{ children: ReactNode }>`.
 3. **Resolver:** add the dynamic import to `pageImporters` in `src/domain/page-resolver.js`. The page is then a chunk of its own, and the server preloads its files.
 4. **URL:** add a function to `src/utils/routes.js` and use it for all links.
 5. **Controller** `src/server/<name>-controller.js` or an existing one that fits: `registerPages(router)` with the permission, and a handler that calls `this.pageRenderer.sendPage(req, res, PAGE_NAME.x, initialState)`. List a new controller in `pageAndApiControllers` in `src/server/controller-factory.js`.
