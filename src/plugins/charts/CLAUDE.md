@@ -13,7 +13,6 @@ Es wird unter dem npm-Scope `@musikisum` veröffentlicht.
 |-----|------|
 | npm-Paket | `@musikisum/educandu-plugin-charts` |
 | plugin typeName | `musikisum/educandu-plugin-charts` |
-| CSS-Präfix | `EP_Musikisum_Charts_` |
 | GitHub | `git@github.com:musikisum/educandu-plugin-charts.git` |
 | Projektleitung | Ulrich Kaiser (`kontakt@kaiser-ulrich.de`) |
 
@@ -42,20 +41,19 @@ Es wird unter dem npm-Scope `@musikisum` veröffentlicht.
 
 | Datei | Zweck |
 |-------|-------|
-| `src/charts-info.js` | Plugin-Metadaten, typeName, CHART_TYPE, AXIS_CHART_TYPES, Zod-Schema, beide Modi |
-| `src/charts-display.js` | Darstellungskomponente — Chart-Mode und Voting-Mode (Routing + locked results) |
-| `src/voting-form.js` | VotingForm-Komponente — Abstimmungsformular, localStorage/sessionStorage-Logik |
-| `src/voting-locked-editor.js` | Editor-Ansicht für gesperrte Abstimmung (Farbpalette, Achse, Behavior, Titel, Breite) |
-| `src/charts-editor.js` | Editor — nur Mode-Toggle, delegiert an ChartModeEditor / VotingModeEditor |
-| `src/chart-mode-editor.js` | Editor-Unterkomponente für chart-Mode |
-| `src/voting-mode-editor.js` | Editor-Unterkomponente für voting-Mode (Upload, Fragen, Sperr-Button) |
-| `src/charts-utils.js` | Reine Utility-Funktionen: parseChartWorkbook, parseVotingWorkbook, parseVotingText, readFile, collectLatestVotes, getDataRange, MAX_UPLOAD_BYTES |
-| `src/charts-info.spec.js` | Tests für ChartsInfo (validateContent, cloneContent, getDefaultContent) |
-| `src/charts-utils.spec.js` | Tests für die reinen Utility-Funktionen |
-| `src/chart-icon.js` | Custom SVG-Icon (aus Inkscape bereinigt, nutzt currentColor) |
-| `src/charts.yml` | Übersetzungsschlüssel (Quelle!) |
+| `charts-info.tsx` | Plugin-Metadaten, typeName, CHART_TYPE, AXIS_CHART_TYPES, Zod-Schema, beide Modi |
+| `charts-display.tsx` | Darstellungskomponente — Chart-Mode und Voting-Mode (Routing + locked results) |
+| `voting-form.tsx` | VotingForm-Komponente — Abstimmungsformular, localStorage/sessionStorage-Logik |
+| `voting-locked-editor.tsx` | Editor-Ansicht für gesperrte Abstimmung (Farbpalette, Achse, Behavior, Titel, Breite) |
+| `charts-editor.tsx` | Editor — nur Mode-Toggle, delegiert an ChartModeEditor / VotingModeEditor |
+| `chart-mode-editor.tsx` | Editor-Unterkomponente für chart-Mode |
+| `voting-mode-editor.tsx` | Editor-Unterkomponente für voting-Mode (Upload, Fragen, Sperr-Button) |
+| `charts-utils.ts` | Reine Utility-Funktionen: parseChartWorkbook, parseVotingWorkbook, parseVotingText, readFile, collectLatestVotes, getDataRange, MAX_UPLOAD_BYTES |
+| `charts-info.spec.js` | Tests für ChartsInfo (validateContent, cloneContent, getDefaultContent) |
+| `charts-utils.spec.js` | Tests für die reinen Utility-Funktionen |
+| `chart-icon.tsx` | Custom SVG-Icon (aus Inkscape bereinigt, nutzt currentColor) |
+| `charts.yml` | Übersetzungsschlüssel (Quelle!) |
 | `src/translations.json` | Generiert aus charts.yml — nie direkt bearbeiten! |
-| `src/charts.css` | Plugin-CSS (der Rest als Tailwind-Klassen im JSX) |
 | `test-app/src/index.js` | Lokale Test-App-Konfiguration |
 | `gulpfile.js` | Build, Serve, Test, Release |
 
@@ -174,7 +172,7 @@ Mar      |    30    |   25
 
 ### Chart-Typen und Achsen
 
-`CHART_TYPE` in `charts-info.js`:
+`CHART_TYPE` in `charts-info.tsx`:
 
 | Wert | Beschreibung | Achsen-Controls |
 |------|-------------|-----------------|
@@ -193,7 +191,7 @@ bei allen anderen eine Farbe pro Dataset.
 
 ### Upload-Validierung
 
-`parseChartWorkbook()` / `parseVotingWorkbook()` in `charts-utils.js` gibt zurück:
+`parseChartWorkbook()` / `parseVotingWorkbook()` in `charts-utils.ts` gibt zurück:
 - `error`: harter Fehler (Datei wird nicht geladen) → Schlüssel für t()
 - `warnings`: Array von Warnungen (Datei wird geladen, Hinweise erscheinen)
 
@@ -328,46 +326,46 @@ Die gesamte Infrastruktur (DB-Collection, Room-Prüfung, Cleanup) stellt educand
 
 #### Implementierungsübersicht (v1.2.1)
 
-**`src/charts-info.js`:** `allowsInput = true`, konditionales Zod-Schema für beide Modi,
+**`charts-info.tsx`:** `allowsInput = true`, konditionales Zod-Schema für beide Modi,
 `cloneContent` setzt `isLocked: false` + `results: null` für voting-Duplikate,
 `createDefaultVotingContent(ownerUserId)` generiert `votingId` per `uniqueId.create()`.
 
-**`src/charts-editor.js`:** Mode-Toggle (Radio.Group chart|voting), voting-Button deaktiviert
+**`charts-editor.tsx`:** Mode-Toggle (Radio.Group chart|voting), voting-Button deaktiviert
 wenn kein Raum (`window.__initalState__?.room`). Delegiert an `ChartModeEditor` / `VotingModeEditor`.
 
-**`src/chart-mode-editor.js`:** Datei-Upload (max. 5 MB), Chart-Typ, Achsen-Controls,
+**`chart-mode-editor.tsx`:** Datei-Upload (max. 5 MB), Chart-Typ, Achsen-Controls,
 Behavior, Titel, Breite.
 
-**`src/voting-mode-editor.js`:** Datei-Upload für Fragen (xlsx/ods/txt), Single-/Multiple-Choice
+**`voting-mode-editor.tsx`:** Datei-Upload für Fragen (xlsx/ods/txt), Single-/Multiple-Choice
 pro Frage, MaxSelections, Submission-Count-Anzeige, Sperr-Button. Nach dem Sperren:
 delegiert an `VotingLockedEditor`.
 
-**`src/voting-locked-editor.js`:** Editor-Ansicht nach dem Sperren — Farbpalette, Werteachse
+**`voting-locked-editor.tsx`:** Editor-Ansicht nach dem Sperren — Farbpalette, Werteachse
 (Min/Max mit Validierung), Behavior, Titel, Breite.
 
-**`src/charts-display.js`:**
-- `mode === 'chart'`: Chart rendern (immer `--noInput`)
-- `mode === 'voting'` + öffentlicher Bereich: Warning-Alert (immer `--noInput`)
-- `mode === 'voting'` + `isLocked`: Ergebnisse als Bar-Chart (immer `--noInput`)
+**`charts-display.tsx`:**
+- `mode === 'chart'`: Chart rendern (immer `data-no-input`)
+- `mode === 'voting'` + öffentlicher Bereich: Warning-Alert (immer `data-no-input`)
+- `mode === 'voting'` + `isLocked`: Ergebnisse als Bar-Chart (immer `data-no-input`)
 - `mode === 'voting'` + Raum + aktiv: `VotingForm` — Radio/Checkbox-Formular, `onInputChanged`
 
-**`src/voting-form.js`:** Abstimmungsformular mit gesamter State-Logik:
+**`voting-form.tsx`:** Abstimmungsformular mit gesamter State-Logik:
 - localStorage-Persistenz vor Einreichen (`ep-charts-vote-userId-votingId`)
 - sessionStorage-Flag nach Einreichen (`ep-charts-submitted-userId-votingId`)
 - Single-Choice (Radio) und Multiple-Choice (Checkbox) mit maxSelections-Limit
 - Bestätigungsansicht nach Einreichen (read-only Darstellung der Antworten)
 
-**`src/charts-utils.js`:** `parseChartWorkbook`, `parseVotingWorkbook`, `parseVotingText`,
+**`charts-utils.ts`:** `parseChartWorkbook`, `parseVotingWorkbook`, `parseVotingText`,
 `readFile` (mit `onError`-Callback), `collectLatestVotes` (mit `sections ?? {}`-Guard),
 `getDataRange`, `MAX_UPLOAD_BYTES`.
 
-**`src/charts.css`:** Entfernt orangenen Rand für alle `--noInput`-Wrappers (chart-Mode,
+**Styles:** Tailwind-Klassen im JSX, keine CSS-Datei. `data-no-input` am äußeren Element entfernt den orangenen Rand der Section (Klassen in `src/components/section-display.jsx`: chart-Mode,
 locked voting, öffentlicher Bereich). Aktive Abstimmung im Raum behält den Rahmen
 (TODO: Rand wird derzeit noch nicht angezeigt — siehe Offene Probleme).
 
 #### Zod-Schema für voting-Mode
 
-Siehe `votingSchema` in `charts-info.jsx`.
+Siehe `votingSchema` in `charts-info.tsx`.
 
 #### Wie der Editor die Votes aggregiert — vollständig verifiziert
 

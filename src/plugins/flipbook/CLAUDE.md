@@ -56,15 +56,15 @@ Jede Seite ist einer von vier Typen:
 - Timecodes im Modal: Format `m:ss`, eine Eingabe pro Seite. Im Doppelseitenmodus (breite Displays) braucht man nur jeden zweiten Timecode.
 
 ## Dateistruktur
-- `src/flipbook-info.js` — Plugin-Klasse, typeName: `musikisum/educandu-plugin-flipbook`
-- `src/flipbook-display.js` — Display-Komponente
-- `src/flipbook-editor.js` — Editor mit Drag&Drop-Seitenliste, Live-Preview, Audio-Sektion
-- `src/flipbook-page-flip.js` — React-Wrapper um page-flip (imperativer DOM)
-- `src/flipbook-icon.js` — Plugin-Icon (React SVG-Komponente, quadratisches 100×100 viewBox, Farben `#f2f2f2`/`#666` wie educandu Image-Icon)
-- `src/flipbook-icon.svg` — Quell-SVG (Inkscape), wird nicht direkt eingebunden
-- `src/flipbook.css` (und Tailwind-Klassen im JSX) — Styles, Namespace: `EP_Musikisum_Flipbook_`
-- `src/flipbook.yml` — Übersetzungen EN/DE (→ translations.json, JSON nie manuell bearbeiten)
-- `src/flipbook-info.spec.js` — 21 Vitest-Tests (validateContent, redactContent, getCdnResources)
+- `flipbook-info.tsx` — Plugin-Klasse, typeName: `musikisum/educandu-plugin-flipbook`
+- `flipbook-display.tsx` — Display-Komponente
+- `flipbook-editor.tsx` — Editor mit Drag&Drop-Seitenliste, Live-Preview, Audio-Sektion
+- `flipbook-page-flip.tsx` — React-Wrapper um page-flip (imperativer DOM)
+- `flipbook-icon.tsx` — Plugin-Icon (React SVG-Komponente, quadratisches 100×100 viewBox, Farben `#f2f2f2`/`#666` wie educandu Image-Icon)
+- `flipbook.css` — nur gerendertes Markdown (`FlipbookPage`, `FlipbookText`), Notenhintergrund, Textfarben des Deckels (`FlipbookCoverTitle`, `FlipbookCoverSubtitle`) und die globalen Druckregeln; alles andere sind Tailwind-Klassen, meist in `flipbook-page-flip.tsx`
+- `flipbook.yml` — Übersetzungen EN/DE
+- `page-flip.d.ts` — Typen der Bibliothek page-flip
+- `flipbook-info.spec.js` — 21 Vitest-Tests (validateContent, redactContent, getCdnResources)
 
 ## Kritische Implementierungsdetails
 - `FlipbookPageFlip` initialisiert page-flip jedes Mal auf einem **frisch erstellten** `bookEl` — kein Reuse des React-ref-Elements, sonst schlägt Reinitialisierung nach Drag&Drop stumm fehl
@@ -74,40 +74,38 @@ Jede Seite ist einer von vier Typen:
 - Alle optionalen Seitenfelder im Zod-Schema erlauben `null`: `.nullish()` — Pflicht wegen alter gespeicherter Inhalte
 
 ## Portrait-Modus (Einzelseite auf kleinen Displays)
-- `PORTRAIT_THRESHOLD = 600` (px) in `flipbook-page-flip.js`
+- `PORTRAIT_THRESHOLD = 600` (px) in `flipbook-page-flip.tsx`
 - page-flip wechselt in Portrait, wenn `containerWidth < 2 * minWidth`. `usePortrait: true` allein reicht nicht zuverlässig.
 - **Trick**: `minWidth: isSinglePage ? Math.ceil(containerWidth / 2) + 1 : 100` — über der Hälfte erzwingt Portrait-Modus
 - `isSinglePage`-State wird im `ResizeObserver` gesetzt: `setIsSinglePage(w > 0 && w < PORTRAIT_THRESHOLD)`
-- **`disablePortrait`-Prop** auf `FlipbookPageFlip`: Editor-Preview (320px) bleibt immer zweiseitig; ResizeObserver und `isSinglePage`-Logik werden übersprungen wenn `disablePortrait=true`
+- **`isEditorPreview`-Prop** (früher `disablePortrait`) auf `FlipbookPageFlip`: Editor-Preview (320px) bleibt immer zweiseitig und hat keine Controls; ResizeObserver und `isSinglePage`-Logik werden übersprungen
 
 ## Dynamisches Content-Scaling (Display-Ansicht)
-- `CONTENT_SCALE_REF = 500` (px) in `flipbook-page-flip.js` — Referenzbreite für 1×-Zoom
-- `ResizeObserver` (im selben Effect wie Portrait-Logik, nur wenn `!disablePortrait`) berechnet und setzt CSS-Variable auf `wrapperRef.current`:
+- `CONTENT_SCALE_REF = 500` (px) in `flipbook-page-flip.tsx` — Referenzbreite für 1×-Zoom
+- `ResizeObserver` (im selben Effect wie Portrait-Logik, nur wenn `!isEditorPreview`) berechnet und setzt CSS-Variable auf `wrapperRef.current`:
   ```js
   const pageWidth = w < PORTRAIT_THRESHOLD ? w : w / 2;
   const scale = Math.min(1, pageWidth / CONTENT_SCALE_REF);
-  wrapperRef.current.style.setProperty('--ep-flipbook-content-scale', String(scale));
+  wrapperRef.current.style.setProperty('--flipbook-content-scale', String(scale));
   ```
 - Initiales Setzen beim Mount: `updateContentScale(container.offsetWidth)`
-- CSS in `.EP_Musikisum_Flipbook_Display` auf `PageText`, `PageAbcLayout`, `PageImageText`, `CoverContent`:
+- `DISPLAY_SCALE_CLASS_NAME` auf dem Inhalts-Div jeder Seite (Text, ABC, Bild+Text, Deckel) entspricht:
   ```css
-  zoom: var(--ep-flipbook-content-scale, 1);
-  height: calc(100% / var(--ep-flipbook-content-scale, 1));
+  zoom: var(--flipbook-content-scale, 1);
+  height: calc(100% / var(--flipbook-content-scale, 1));
   ```
   Der `height`-Trick kompensiert: das Div ist `100%/scale` groß, nach Zoom ergibt das wieder 100% Füllhöhe.
 - Kein Upscaling — `Math.min(1, ...)` — auf großen Displays bleibt scale=1
-- **Print-Fix**: `zoom: 1 !important` in `@media print` für dieselben Divs (CSS-Variable würde sonst Druck-Scaling beeinflussen)
+- **Druck**: die kopierten Druckseiten bekommen `[zoom:1]` (die CSS-Variable würde sonst das Druck-Scaling beeinflussen)
 
 ## Controls-Layout (drei Spalten)
 ```
 [Auto-Blättern | Manuell]    [◀ Seite X/N ▶]    [Drucken]
-    ControlsLeft                ControlsCenter      ControlsRight
+        links                       Mitte              rechts
 ```
-- `.EP_Musikisum_Flipbook_Controls`: `display: flex; align-items: center`
-- `ControlsLeft` / `ControlsRight`: `flex: 1`
-- `ControlsCenter`: `display: flex; align-items: center; gap: 16px`
-- `ControlsRight`: `display: flex; justify-content: flex-end`
-- Auto-Flip-Button mit `.is-active`-Klasse (blaue Umrandung + Hintergrund `#e6f4ff`) wenn aktiv
+- Flex-Zeile: links und rechts `flex-1`, dadurch bleibt die Navigation in der Mitte
+- Auto-Flip-Button: `aria-pressed`, blaue Umrandung und Hintergrund `#e6f4ff` wenn aktiv
+- Die Seiten-Buttons haben die Namen "Previous page" und "Next page"
 
 ## GitHub Actions
 - `verify.yml` — jeder Push: lint → test → build
@@ -156,9 +154,9 @@ Erster Lauf nach Cache-Leerung kann mit "Expression expected" (Rollup) fehlschla
 - v1.5.0 — Dynamisches Content-Scaling für Display (in Arbeit)
 
 ## Editor-Preview
-- Feste Breite 320px, immer zweiseitig (`disablePortrait={true}` auf `FlipbookPageFlip`)
-- Zoom: `zoom: 0.25; height: 400%` auf `PageText`, `PageAbcLayout`, `PageImageText`, `CoverContent` im Kontext `.EP_Musikisum_Flipbook_EditorPreviewBook` — kein dynamisches Scaling, fixer Wert
-- Bilder in Image+Text: Selektor `.EP_Musikisum_Flipbook_Page > img` (direktes Kind) — verhindert, dass `height: 100%` auf Bilder innerhalb von Layout-Divs wirkt
+- Feste Breite 320px, immer zweiseitig (`isEditorPreview` auf `FlipbookPageFlip`), ohne Controls
+- Zoom: `zoom: 0.25; height: 400%` (`EDITOR_PREVIEW_SCALE_CLASS_NAME`) auf dem Inhalts-Div jeder Seite — kein dynamisches Scaling, fixer Wert
+- Nur das Bild einer reinen Bildseite bekommt `h-full object-contain`, Bilder in Image+Text-Seiten nicht
 
 ## PDF-Druck
 
@@ -166,22 +164,22 @@ Button „Drucken / Als PDF speichern" neben den Navigationsbuttons ruft `window
 
 **Implementierung:**
 - Seiten werden im `useEffect` **nach** `abcjs.renderAbc()` aber **vor** `new PageFlip()` geklont — zu diesem Zeitpunkt ist der Inhalt fertig gerendert, page-flip hat noch keine Transforms angewendet
-- Klone landen in `EP_Musikisum_Flipbook_PrintView` (normaler div, `display: none` im Screen-Modus)
-- Beim Klick: Klasse `EP_Musikisum_Flipbook_IsPrinting` auf den eigenen Container-Div setzen → nach Druck via `afterprint`-Event wieder entfernen. Damit druckt bei mehreren Flipbooks auf einer Seite nur das angeklickte.
+- `createPrintPage` macht die Klone und gibt ihnen ihre Druck-Klassen; sie landen im Div `printContainerRef` (am Bildschirm `hidden`)
+- Beim Klick: State `isPrinting` (mit `flushSync`, damit die Klassen vor `window.print()` gesetzt sind) → nach dem Druck via `afterprint`-Event zurückgesetzt. Damit druckt bei mehreren Flipbooks auf einer Seite nur das angeklickte.
 - `@page { margin: 0 }` unterdrückt Browser-Metadaten (URL, Datum, Seitenzahl) in Chrome
-- `@media print`: `body { visibility: hidden }` + nur `IsPrinting`-Container sichtbar schalten; `EP_Musikisum_Flipbook_Display { overflow: visible }` verhindert Clipping
+- `@media print`: `body { visibility: hidden }` (`flipbook.css`), nur das druckende Flipbook ist sichtbar (`print:visible`); `print:overflow-visible` in `flipbook-display.tsx` verhindert Clipping
 
 **Kritische CSS-Details:**
 - `break-inside: avoid` + `break-after: page` auf jeder Druckseite — kein Umbrechen mitten in einer Seite
 - `padding: 20mm 10mm` auf der Druckseite (statt `@page`-Margin) → Rand ohne Browser-Metadaten
-- `CoverContent/PageText/PageAbcLayout/PageImageText`: `padding: 0` im Druck (das Seiten-Padding übernimmt)
-- `padding-top: 30%` auf dem Cover-CoverContent ist für schmale Flipbook-Seiten (~400px) berechnet — im Druck wäre das ~240px. Wird durch `padding: 0 !important` neutralisiert (Seiten-Padding greift)
-- Reine Bildseiten: `img` ist direktes Kind des Page-Div → `.EP_Musikisum_Flipbook_Page > img { max-height: calc(100vh - 40mm) }` begrenzt auf Seitenhöhe. `> img` (direktes Kind) schließt Bilder in Image+Text-Seiten aus — deren Inline-Styles (Breite, Float) bleiben unberührt
+- Inhalts-Div jeder Seite: `p-0` im Druck (das Seiten-Padding übernimmt)
+- `pt-[30%]` auf dem Inhalts-Div des Deckels ist für schmale Flipbook-Seiten (~400px) berechnet — im Druck wäre das ~240px. `p-0` hebt es auf (Seiten-Padding greift)
+- Reine Bildseiten: `img` ist direktes Kind des Page-Div → `max-h-[calc(100vh-40mm)]` begrenzt auf Seitenhöhe. Bilder in Image+Text-Seiten bekommen die Klasse nicht — deren Inline-Styles (Breite, Float) bleiben unberührt
 
 ## Ergänzungen aus `.claude/memory/` (Stand 2026-05-01, übernommen beim Import in oma-app)
 
 Das frühere Memory-Verzeichnis des Repositorys ist gelöscht (D-029). Was darin stand und hier oben fehlt:
 
 - **Warum nativ:** Das embedded-html-Plugin hat ein FlipBook per iFrame gezeigt. Dieses Plugin macht dasselbe nativ, um besser in educandu integriert zu sein; Aufbau und Konventionen folgen dem embedded-html-Plugin als Referenz.
-- **page-flip überschreibt `display`:** Die Library setzt `display: block` per `style.cssText` (inline) direkt auf das Seiten-Element. Das überschreibt `display: flex` aus CSS-Klassen, deshalb keine Flex-Layouts direkt auf `.EP_Musikisum_Flipbook_Page`. Ein innerer Wrapper (`position: absolute; inset: 0; display: flex`) wurde versucht, hat die Darstellung aber verschlechtert.
+- **page-flip überschreibt `display`:** Die Library setzt `display: block` per `style.cssText` (inline) direkt auf das Seiten-Element. Das überschreibt `display: flex` aus CSS-Klassen, deshalb keine Flex-Layouts direkt auf dem Seiten-Element. Ein innerer Wrapper (`position: absolute; inset: 0; display: flex`) wurde versucht, hat die Darstellung aber verschlechtert.
 - **Scrollbalken-Fix:** `.stf__parent { overflow: hidden }` in Display und `EditorPreviewBook`.

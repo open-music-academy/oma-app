@@ -11,14 +11,11 @@ Interactive mapping exercises that connect questions with answers.
 - Drag-and-drop reordering of the elements in the editor
 - Copyright notices with Markdown for media elements
 
-The CSS classes still carry the `Example` name of the plugin template it was created from.
-
 ## Names
 
-Documents store the type name: never change it. The translation namespace is the type name. The CSS classes are internal (no content uses them: Markdown is rendered without HTML, embedded HTML runs in its own frame) and are being replaced by Tailwind classes (D-078).
+Documents store the type name: never change it. The translation namespace is the type name. The styles are Tailwind classes in the components.
 
 - Type name and translation namespace: `benewagner/educandu-plugin-music-mapping`
-- CSS classes: `EP_Educandu_Example_*`
 - Translations: `music-mapping.yml`
 
 ## Origin
