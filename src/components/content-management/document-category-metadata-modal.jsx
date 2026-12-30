@@ -11,7 +11,7 @@ import React, { useEffect, useState } from 'react';
 import { useService } from '../container-context.js';
 import { maxDocumentCategoryNameLength } from '../../domain/validation-constants.ts';
 import { SAVE_DOCUMENT_CATEGORY_RESULT, SOURCE_TYPE } from '../../domain/constants.ts';
-import DocumentCategoryApiClient from '../../api-clients/document-category-api-client.js';
+import DocumentCategoryApiClient from '../../api-clients/document-category-api-client.ts';
 import { inputCountClassName, modalClassName, modalBodyClassName } from '../utility-classes.ts';
 
 function DocumentCategoryMetadataModal({ isOpen, isEditing, initialDocumentCategory, onSave, onClose }) {

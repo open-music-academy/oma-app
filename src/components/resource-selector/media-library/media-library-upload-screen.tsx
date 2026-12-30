@@ -21,7 +21,7 @@ import type { UploadItem } from '../shared/files-upload-viewer.tsx';
 import { useSessionAwareApiClient } from '../../../ui/api-helper.js';
 import JsMediaLibraryMetadataForm from './media-library-metadata-form.jsx';
 import JsMediaLibraryFilesDropzone from './media-library-files-dropzone.jsx';
-import MediaLibraryApiClient from '../../../api-clients/media-library-api-client.js';
+import MediaLibraryApiClient from '../../../api-clients/media-library-api-client.ts';
 import { isEditableImageFile, processFileBeforeUpload } from '../../../utils/storage-utils.ts';
 import { STORAGE_FILE_UPLOAD_COUNT_LIMIT, STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../../domain/constants.ts';
 import { noop } from '../../../utils/noop.ts';

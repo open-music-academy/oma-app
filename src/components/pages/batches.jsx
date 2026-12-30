@@ -10,7 +10,7 @@ import { useDateFormat } from '../locale-context.jsx';
 import { handleApiError } from '../../ui/error-helper.js';
 import React, { Fragment, useEffect, useState } from 'react';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
-import BatchApiClient from '../../api-clients/batch-api-client.js';
+import BatchApiClient from '../../api-clients/batch-api-client.ts';
 import { IconAlertTriangle, IconAlertCircle } from '../icons/icons.tsx';
 import { BATCH_TYPE, CDN_RESOURCES_CONSOLIDATION_TYPE } from '../../domain/constants.ts';
 import {

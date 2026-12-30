@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getFilesToPreload } from './page-files.js';
+import { getFilesToPreload } from './page-files.ts';
 
 const pageFiles = {
   pages: { login: ['main.js', 'login.js'], document: ['main.js', 'document.js', 'shared.js'] },

@@ -15,7 +15,7 @@ import { useDateFormat } from '../locale-context.jsx';
 import WriteIcon from '../icons/general/write-icon.jsx';
 import MessageIcon from '../icons/general/message-icon.jsx';
 import React, { Fragment, useEffect, useState } from 'react';
-import RoomApiClient from '../../api-clients/room-api-client.js';
+import RoomApiClient from '../../api-clients/room-api-client.ts';
 import { roomMessageShape } from '../../ui/default-prop-types.js';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import { confirmRoomMessageDelete } from '../confirmation-dialogs.jsx';

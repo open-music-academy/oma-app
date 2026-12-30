@@ -3,7 +3,7 @@ import Cdn from '../stores/cdn.ts';
 import httpErrors from 'http-errors';
 import routes from '../utils/routes.ts';
 import { getRouteWildcardValue } from '../utils/route-utils.ts';
-import PageRenderer from './page-renderer.jsx';
+import PageRenderer from './page-renderer.tsx';
 import { PAGE_NAME } from '../domain/page-name.ts';
 import permissions from '../domain/permissions.ts';
 import RoomService from '../services/room-service.ts';

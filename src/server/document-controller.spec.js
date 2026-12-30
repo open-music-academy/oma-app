@@ -4,7 +4,7 @@ import { EventEmitter } from 'node:events';
 import uniqueId from '../utils/unique-id.ts';
 import { ROLE } from '../domain/constants.ts';
 import { assert, createSandbox } from 'sinon';
-import DocumentController from './document-controller.js';
+import DocumentController from './document-controller.ts';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const { NotFound, Forbidden, Unauthorized } = httpErrors;

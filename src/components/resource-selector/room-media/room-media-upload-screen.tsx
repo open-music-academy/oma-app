@@ -12,7 +12,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import FilesUploadViewer from '../shared/files-upload-viewer.tsx';
 import type { UploadItem } from '../shared/files-upload-viewer.tsx';
 import type { CommonMediaFile } from '../shared/types.ts';
-import RoomApiClient from '../../../api-clients/room-api-client.js';
+import RoomApiClient from '../../../api-clients/room-api-client.ts';
 import { useSessionAwareApiClient } from '../../../ui/api-helper.js';
 import { STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../../domain/constants.ts';
 import { useRoomMediaContext, useSetRoomMediaContext } from '../../room-media-context.jsx';

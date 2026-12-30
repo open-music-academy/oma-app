@@ -2,7 +2,7 @@ import httpErrors from 'http-errors';
 import uniqueId from '../utils/unique-id.ts';
 import { assert, createSandbox } from 'sinon';
 import { ROLE } from '../domain/constants.ts';
-import RevisionController from './revision-controller.js';
+import RevisionController from './revision-controller.ts';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const { NotFound, Forbidden } = httpErrors;

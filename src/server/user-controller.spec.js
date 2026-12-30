@@ -4,7 +4,7 @@ import httpMocks from 'node-mocks-http';
 import uniqueId from '../utils/unique-id.ts';
 import { assert, createSandbox } from 'sinon';
 import cloneDeep from '../utils/clone-deep.ts';
-import UserController from './user-controller.js';
+import UserController from './user-controller.ts';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { FAVORITE_TYPE, SAVE_USER_RESULT } from '../domain/constants.ts';
 

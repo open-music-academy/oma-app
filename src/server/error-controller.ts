@@ -1,7 +1,7 @@
 import createError from 'http-errors';
 import routes from '../utils/routes.ts';
 import Logger from '../common/logger.ts';
-import PageRenderer from './page-renderer.jsx';
+import PageRenderer from './page-renderer.tsx';
 import { PAGE_NAME } from '../domain/page-name.ts';
 import requestUtils from '../utils/request-utils.ts';
 import ServerConfig from '../bootstrap/server-config.ts';

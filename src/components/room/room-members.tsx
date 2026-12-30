@@ -5,7 +5,7 @@ import EmptyState from '../empty-state.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { Fragment, useEffect, useState } from 'react';
 import type { ComponentType, MouseEvent } from 'react';
-import RoomApiClient from '../../api-clients/room-api-client.js';
+import RoomApiClient from '../../api-clients/room-api-client.ts';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import { IconMail, IconUsersGroup, IconUser } from '../icons/icons.tsx';
 import RoomInvitationCreationModal from '../room-invitation-creation-modal.jsx';

@@ -19,7 +19,7 @@ import { tokenizeForSearch } from '../../utils/string-utils.ts';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import { useDateFormat, useNumberFormat } from '../locale-context.jsx';
-import StatisticsApiClient from '../../api-clients/statistics-api-client.js';
+import StatisticsApiClient from '../../api-clients/statistics-api-client.ts';
 import { useDebouncedFetchingState, useInitialQuery } from '../../ui/hooks.js';
 import { createSorter, useSorting, useSortingConfiguration } from '../../ui/sorting-hooks.js';
 import {

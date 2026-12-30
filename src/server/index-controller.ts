@@ -1,4 +1,4 @@
-import PageRenderer from './page-renderer.jsx';
+import PageRenderer from './page-renderer.tsx';
 import { PAGE_NAME } from '../domain/page-name.ts';
 import SettingService from '../services/setting-service.ts';
 import DocumentService from '../services/document-service.ts';

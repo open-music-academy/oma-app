@@ -11,7 +11,7 @@ import requestUtils from '../utils/request-utils.ts';
 import UserService from '../services/user-service.ts';
 import MailService from '../services/mail-service.ts';
 import RoomService from '../services/room-service.ts';
-import PageRenderer from '../server/page-renderer.jsx';
+import PageRenderer from '../server/page-renderer.tsx';
 import ServerConfig from '../bootstrap/server-config.ts';
 import rateLimit from '../domain/rate-limit-middleware.ts';
 import SamlConfigService from '../services/saml-config-service.ts';

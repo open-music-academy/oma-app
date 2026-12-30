@@ -11,7 +11,7 @@ import { useSettings } from './settings-context.js';
 import { Trans, useTranslation } from 'react-i18next';
 import PasswordField from './password-field.jsx';
 import DisplayNameField from './display-name-field.jsx';
-import UserApiClient from './../api-clients/user-api-client.js';
+import UserApiClient from './../api-clients/user-api-client.ts';
 import { PENDING_USER_REGISTRATION_EXPIRATION_IN_MINUTES, SAVE_USER_RESULT } from './../domain/constants.ts';
 
 const ENTER_DATA_DEFAULT_VALUES = { email: '', password: '', displayName: '', agreement: false };

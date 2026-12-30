@@ -8,7 +8,7 @@ import WikimediaSearchScreen from './wikimedia-search-screen.tsx';
 import ResourcePreviewScreen from '../shared/resource-preview-screen.tsx';
 import { MEDIA_SEARCH_RESOURCE_TYPE } from '../../../domain/constants.ts';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
-import WikimediaApiClient from '../../../api-clients/wikimedia-api-client.js';
+import WikimediaApiClient from '../../../api-clients/wikimedia-api-client.ts';
 import {
   mapSearchResourceTypeToWikimediaApiFileTypes,
   processWikimediaResponse

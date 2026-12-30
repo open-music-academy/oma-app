@@ -15,7 +15,7 @@ import { handleApiError } from '../../ui/error-helper.js';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import { confirmStoragePlanDeletion } from '../confirmation-dialogs.jsx';
-import StoragePlanApiClient from '../../api-clients/storage-plan-api-client.js';
+import StoragePlanApiClient from '../../api-clients/storage-plan-api-client.ts';
 import ActionButton, { ACTION_BUTTON_INTENT, ActionButtonGroup } from '../action-button.tsx';
 
 const logger = new Logger(import.meta.url);

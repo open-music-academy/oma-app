@@ -13,7 +13,7 @@ import PasswordField from './password-field.jsx';
 import { emailAddress } from './form-schemas.ts';
 import { handleApiError } from '../ui/error-helper.js';
 import BlockedLoginError from './blocked-login-error.jsx';
-import UserApiClient from '../api-clients/user-api-client.js';
+import UserApiClient from '../api-clients/user-api-client.ts';
 import { ERROR_CODES, HTTP_STATUS } from '../domain/constants.ts';
 import { ensureFormValuesAfterHydration, submitForm, useAppForm } from './form.tsx';
 import { samlIdentityProviderClientShape } from '../ui/default-prop-types.js';

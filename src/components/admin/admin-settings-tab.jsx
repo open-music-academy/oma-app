@@ -18,7 +18,7 @@ import AnnouncementSettings from './announcement-settings.jsx';
 import { DASHBOARD_TAB_KEY } from '../../domain/constants.ts';
 import HomepageTagsSettings from './homepage-tags-settings.jsx';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
-import SettingsApiClient from '../../api-clients/settings-api-client.js';
+import SettingsApiClient from '../../api-clients/settings-api-client.ts';
 import HomepageDocumentsSettings from './homepage-documents-settings.jsx';
 import React, { useState, useCallback, useEffect, Fragment } from 'react';
 import { IconLoader2 } from '../icons/icons.tsx';

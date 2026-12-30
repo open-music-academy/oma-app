@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { handleApiError } from '../ui/error-helper.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { useSessionAwareApiClient } from '../ui/api-helper.js';
-import SettingsApiClient from '../api-clients/settings-api-client.js';
+import SettingsApiClient from '../api-clients/settings-api-client.ts';
 import { modalBodyClassName, modalClassName } from './utility-classes.ts';
 
 const logger = new Logger(import.meta.url);

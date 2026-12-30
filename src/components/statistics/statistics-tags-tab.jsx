@@ -11,7 +11,7 @@ import SortingSelector from '../sorting-selector.jsx';
 import { usePaging } from '../../ui/paging-hooks.js';
 import { SORTING_DIRECTION } from '../../domain/constants.ts';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
-import StatisticsApiClient from '../../api-clients/statistics-api-client.js';
+import StatisticsApiClient from '../../api-clients/statistics-api-client.ts';
 import { useDebouncedFetchingState, useInitialQuery } from '../../ui/hooks.js';
 import React, { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { createSorter, useSorting, useSortingConfiguration } from '../../ui/sorting-hooks.js';

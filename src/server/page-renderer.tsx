@@ -11,7 +11,7 @@ import cloneDeep from '../utils/clone-deep.ts';
 import requestUtils from '../utils/request-utils.ts';
 import PageResolver from '../domain/page-resolver.ts';
 import ServerConfig from '../bootstrap/server-config.ts';
-import { getFilesToPreload } from './page-files.js';
+import { getFilesToPreload } from './page-files.ts';
 import { SUPPORTED_UI_LANGUAGES } from '../resources/ui-language.ts';
 import ClientConfig from '../bootstrap/client-config.ts';
 import LicenseManager from '../resources/license-manager.ts';

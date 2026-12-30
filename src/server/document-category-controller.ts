@@ -3,7 +3,7 @@ import httpErrors from 'http-errors';
 import routes from '../utils/routes.ts';
 import slugify from '@sindresorhus/slugify';
 import { getRouteWildcardValue } from '../utils/route-utils.ts';
-import PageRenderer from './page-renderer.jsx';
+import PageRenderer from './page-renderer.tsx';
 import permissions from '../domain/permissions.ts';
 import { PAGE_NAME } from '../domain/page-name.ts';
 import needsPermission from '../domain/needs-permission-middleware.ts';

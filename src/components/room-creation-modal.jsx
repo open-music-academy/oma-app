@@ -7,7 +7,7 @@ import { submitForm } from './form.tsx';
 import RoomMetadataForm from './room-metadata-form.jsx';
 import { handleApiError } from '../ui/error-helper.js';
 import React, { useState, useRef, useEffect } from 'react';
-import RoomApiClient from '../api-clients/room-api-client.js';
+import RoomApiClient from '../api-clients/room-api-client.ts';
 import { useSessionAwareApiClient } from '../ui/api-helper.js';
 import { modalBodyClassName, modalClassName } from './utility-classes.ts';
 

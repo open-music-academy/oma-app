@@ -8,7 +8,7 @@ import { useService } from '../container-context.js';
 import PasswordField from '../password-field.jsx';
 import { useSetUser, useUser } from '../user-context.jsx';
 import WarningIcon from '../icons/general/warning-icon.jsx';
-import UserApiClient from '../../api-clients/user-api-client.js';
+import UserApiClient from '../../api-clients/user-api-client.ts';
 import { PENDING_PASSWORD_RESET_REQUEST_EXPIRATION_IN_MINUTES } from '../../domain/constants.ts';
 
 function ResetPassword() {

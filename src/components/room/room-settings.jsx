@@ -12,7 +12,7 @@ import DeleteIcon from '../icons/general/delete-icon.jsx';
 import { handleApiError } from '../../ui/error-helper.js';
 import { roomShape } from '../../ui/default-prop-types.js';
 import { confirmRoomDelete } from '../confirmation-dialogs.jsx';
-import RoomApiClient from '../../api-clients/room-api-client.js';
+import RoomApiClient from '../../api-clients/room-api-client.ts';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import IrreversibleActionsSection from '../irreversible-actions-section.jsx';
 

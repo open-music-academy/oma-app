@@ -12,7 +12,7 @@ import DeleteIcon from '../icons/general/delete-icon.jsx';
 import { handleApiError } from '../../ui/error-helper.js';
 import DisplayNameField from '../display-name-field.jsx';
 import { confirmCloseAccount } from '../confirmation-dialogs.jsx';
-import UserApiClient from '../../api-clients/user-api-client.js';
+import UserApiClient from '../../api-clients/user-api-client.ts';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import React, { useEffect, useMemo, useState } from 'react';
 import NeverScrollingTextArea from '../never-scrolling-text-area.tsx';

@@ -1,6 +1,6 @@
 # Add an API endpoint
 
-Example: document categories, `src/server/document-category-controller.js` with its service, store, schemas and API client.
+Example: document categories, `src/server/document-category-controller.ts` with its service, store, schemas and API client.
 
 1. **Schemas** in `src/domain/schemas/<area>-schemas`: for params, query and body, strict (`z.strictObject`). Query values are strings; the handler converts them.
 2. **Store**, if data is saved: a method that takes `{ session }` and validates the record with its `…DbSchema`. A new property belongs in that schema and, for existing records, in a [migration](write-a-migration.md).

@@ -9,7 +9,7 @@ import { BATCH_TYPE } from '../../domain/constants.ts';
 import { handleApiError } from '../../ui/error-helper.js';
 import WarningIcon from '../icons/general/warning-icon.jsx';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
-import BatchApiClient from '../../api-clients/batch-api-client.js';
+import BatchApiClient from '../../api-clients/batch-api-client.ts';
 
 const logger = new Logger(import.meta.url);
 

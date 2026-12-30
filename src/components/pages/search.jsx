@@ -21,7 +21,7 @@ import { Tag } from '../tag.tsx';
 import { Radio } from '../radio.tsx';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
-import SearchApiClient from '../../api-clients/search-api-client.js';
+import SearchApiClient from '../../api-clients/search-api-client.ts';
 import { ensureIsExcluded, ensureIsIncluded } from '../../utils/array-utils.ts';
 import { SEARCH_RESOURCE_TYPE, SORTING_DIRECTION } from '../../domain/constants.ts';
 import { pageTitleClassName, tableWithPaginationClassName } from '../utility-classes.ts';

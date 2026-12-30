@@ -1,4 +1,4 @@
-import PageRenderer from './page-renderer.jsx';
+import PageRenderer from './page-renderer.tsx';
 import permissions from '../domain/permissions.ts';
 import { PAGE_NAME } from '../domain/page-name.ts';
 import RoomService from '../services/room-service.ts';

@@ -1,5 +1,5 @@
 import httpErrors from 'http-errors';
-import PageRenderer from './page-renderer.jsx';
+import PageRenderer from './page-renderer.tsx';
 import { PAGE_NAME } from '../domain/page-name.ts';
 import RoomService from '../services/room-service.ts';
 import DocumentService from '../services/document-service.ts';

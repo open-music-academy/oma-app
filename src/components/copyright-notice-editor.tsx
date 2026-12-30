@@ -14,7 +14,7 @@ import { useSessionAwareApiClient } from '../ui/api-helper.js';
 import { getWikimediaPageFromUrl } from '../utils/wikimedia-utils.ts';
 import { getPortableUrl, getSourceType } from '../utils/source-utils.ts';
 import type { SourceType } from '../utils/source-utils.ts';
-import MediaLibraryApiClient from '../api-clients/media-library-api-client.js';
+import MediaLibraryApiClient from '../api-clients/media-library-api-client.ts';
 
 const logger = new Logger(import.meta.url);
 

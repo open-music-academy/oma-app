@@ -1,7 +1,7 @@
 import sinon from 'sinon';
 import useragent from 'express-useragent';
 import httpMocks from 'node-mocks-http';
-import UserAgentController from './user-agent-controller.js';
+import UserAgentController from './user-agent-controller.ts';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const safariOnMac = (version: string) =>

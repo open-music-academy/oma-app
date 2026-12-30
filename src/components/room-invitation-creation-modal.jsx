@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { handleApiError } from '../ui/error-helper.js';
 import inputValidators from '../utils/input-validators.ts';
-import RoomApiClient from '../api-clients/room-api-client.js';
+import RoomApiClient from '../api-clients/room-api-client.ts';
 import { useSessionAwareApiClient } from '../ui/api-helper.js';
 import NeverScrollingTextArea from './never-scrolling-text-area.tsx';
 import { modalBodyClassName, modalClassName } from './utility-classes.ts';
