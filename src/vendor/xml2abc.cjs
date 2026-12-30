@@ -6,7 +6,7 @@
 //~ See the Lesser GNU General Public License for more details. <http://www.gnu.org/licenses/lgpl.html>.
 
 // The following line has been added by the educandu team (path changed when the file moved to src/vendor/ in oma-app):
-var $ = require('../utils/abc-tools/fake-jquery.cjs');
+var $ = require('./fake-jquery.cjs');
 
 var xml2abc_VERSION = 118;
 var vertaal;
