@@ -13,4 +13,4 @@ Examples: `content-management` (the page loads its data by API) and `document-ca
 9. **Menu:** if the page belongs there, `src/components/navigation-utils.tsx`.
 10. **Tests:** open the page in `e2e/tests/smoke/` with a role that may see it, and check a role that may not. Add it to `getPages()` in `e2e/support/views.js` for the screenshot comparison.
 
-If the page shows sections of documents, it needs a `clientPreloader`, see `src/components/pages/revision.jsx` and [architecture.md](../architecture.md#pages-server-rendering-and-hydration).
+If the page shows sections of documents, it needs a `clientPreloader`, see `src/components/pages/revision.tsx` and [architecture.md](../architecture.md#pages-server-rendering-and-hydration).

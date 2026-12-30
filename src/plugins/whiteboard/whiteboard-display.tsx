@@ -6,7 +6,7 @@ import ClientConfig from '../../bootstrap/client-config.ts';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { useService } from '../../components/container-context.ts';
 import CopyrightNotice from '../../components/copyright-notice.tsx';
-import { getHeightForAspectRatio } from '../../utils/aspect-ratio-utils.js';
+import { getHeightForAspectRatio } from '../../utils/aspect-ratio-utils.ts';
 import { contentWidthClassName } from '../../components/utility-classes.ts';
 import type { SectionDisplayProps } from '../plugin-types.ts';
 import type { WhiteboardContent } from './whiteboard-info.tsx';

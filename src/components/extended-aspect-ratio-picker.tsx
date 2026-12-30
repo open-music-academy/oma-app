@@ -3,7 +3,7 @@ import React, { useMemo } from 'react';
 import { Slider } from './slider.tsx';
 import type { SliderProps } from './slider.tsx';
 import { EXTENDED_ASPECT_RATIO } from '../domain/constants.ts';
-import { getHeightForAspectRatio } from '../utils/aspect-ratio-utils.js';
+import { getHeightForAspectRatio } from '../utils/aspect-ratio-utils.ts';
 import { noop } from '../utils/noop.ts';
 
 // A slider over the extended aspect ratios (from 1:1 to the widest), with a preview of the ratio in its tooltip.
