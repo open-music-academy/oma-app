@@ -1,4 +1,4 @@
-import PropTypes from 'prop-types';
+import type { ClientMediaLibraryItemUsage } from '../../ui/client-types.ts';
 import routes from '../../utils/routes.ts';
 import slugify from '@sindresorhus/slugify';
 import { Modal } from '../modal.tsx';
@@ -12,9 +12,17 @@ import MediaLibraryApiClient from '../../api-clients/media-library-api-client.ts
 import { getResourceIconByResourceType, getResourceType } from '../../utils/resource-utils.ts';
 import { modalClassName, modalBodyClassName } from '../utility-classes.ts';
 
-function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClose }) {
-  const [usage, setUsage] = useState(null);
-  const displayedMediaLibraryItemName = useRef(null);
+type PublicUsage = ClientMediaLibraryItemUsage['publicUsage'];
+
+type MediaLibraryItemUsageModalProps = {
+  mediaLibraryItemName?: string | null;
+  isOpen: boolean;
+  onClose: () => void;
+};
+
+function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClose }: MediaLibraryItemUsageModalProps) {
+  const [usage, setUsage] = useState<ClientMediaLibraryItemUsage | null>(null);
+  const displayedMediaLibraryItemName = useRef<string>(null);
   const { t } = useTranslation('mediaLibraryItemUsageModal');
   const mediaLibraryApiClient = useSessionAwareApiClient(MediaLibraryApiClient);
 
@@ -39,7 +47,7 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClo
     return <div className="text-(length:--oma-font-size-sm) italic">{t('notUsed')}</div>;
   };
 
-  const renderPublicUsages = links => {
+  const renderPublicUsages = (links: { key: string; href: string; text: string }[]) => {
     if (!links.length) {
       return renderNotUsed();
     }
@@ -59,7 +67,7 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClo
     );
   };
 
-  const renderDocuments = documents =>
+  const renderDocuments = (documents: PublicUsage['nonArchivedDocuments']) =>
     renderPublicUsages(
       documents.map(document => ({
         key: document._id,
@@ -68,7 +76,7 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClo
       }))
     );
 
-  const renderFirstAffectedRevisions = documents =>
+  const renderFirstAffectedRevisions = (documents: PublicUsage['nonArchivedDocumentsWithHistory']) =>
     renderPublicUsages(
       documents.map(document => ({
         key: document._id,
@@ -77,7 +85,7 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClo
       }))
     );
 
-  const renderDocumentCategories = categories =>
+  const renderDocumentCategories = (categories: PublicUsage['documentCategories']) =>
     renderPublicUsages(
       categories.map(category => ({
         key: category._id,
@@ -86,16 +94,16 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClo
       }))
     );
 
-  const renderUsers = users =>
+  const renderUsers = (users: PublicUsage['users']) =>
     renderPublicUsages(
       users.map(user => ({
-        key: user._id,
-        href: routes.getUserProfileUrl(user._id),
-        text: user.displayName
+        key: user!._id,
+        href: routes.getUserProfileUrl(user!._id),
+        text: user!.displayName
       }))
     );
 
-  const renderSettingCount = settingCount => {
+  const renderSettingCount = (settingCount: number) => {
     if (!settingCount) {
       return renderNotUsed();
     }
@@ -107,7 +115,7 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClo
     );
   };
 
-  const renderPrivateUsage = privateUsage => {
+  const renderPrivateUsage = (privateUsage: ClientMediaLibraryItemUsage['privateUsage']) => {
     if (!privateUsage.roomContentCount && !privateUsage.roomDocumentCount && !privateUsage.roomCount) {
       return renderNotUsed();
     }
@@ -135,7 +143,7 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClo
     );
   };
 
-  const renderSubtitle = (text, tooltipText = null) => {
+  const renderSubtitle = (text: string, tooltipText: string | null = null) => {
     return (
       <div className="mt-control-wide text-(length:--oma-font-size-sm) font-bold">
         {text}
@@ -157,7 +165,6 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClo
       className={modalClassName}
       width="800px"
       open={isOpen}
-      onClose={onClose}
       onCancel={onClose}
       footer={null}
       closable
@@ -196,11 +203,5 @@ function MediaLibraryItemUsageModal({ mediaLibraryItemName = null, isOpen, onClo
     </Modal>
   );
 }
-
-MediaLibraryItemUsageModal.propTypes = {
-  mediaLibraryItemName: PropTypes.string,
-  isOpen: PropTypes.bool.isRequired,
-  onClose: PropTypes.func.isRequired
-};
 
 export default MediaLibraryItemUsageModal;

@@ -1,4 +1,4 @@
-import PropTypes from 'prop-types';
+import type { ClientDocumentCategory } from '../../ui/client-types.ts';
 import UrlInput from '../url-input.tsx';
 import { Modal } from '../modal.tsx';
 import { requiredText } from '../form-schemas.ts';
@@ -14,12 +14,26 @@ import { SAVE_DOCUMENT_CATEGORY_RESULT, SOURCE_TYPE } from '../../domain/constan
 import DocumentCategoryApiClient from '../../api-clients/document-category-api-client.ts';
 import { inputCountClassName, modalClassName, modalBodyClassName } from '../utility-classes.ts';
 
-function DocumentCategoryMetadataModal({ isOpen, isEditing, initialDocumentCategory, onSave, onClose }) {
+type DocumentCategoryMetadataModalProps = {
+  isOpen: boolean;
+  isEditing: boolean;
+  initialDocumentCategory: Pick<ClientDocumentCategory, 'name' | 'iconUrl' | 'description'> & { _id?: string };
+  onClose: () => void;
+  onSave: (documentCategory: ClientDocumentCategory) => void;
+};
+
+function DocumentCategoryMetadataModal({
+  isOpen,
+  isEditing,
+  initialDocumentCategory,
+  onSave,
+  onClose
+}: DocumentCategoryMetadataModalProps) {
   const isMounted = useIsMounted();
   const { t } = useTranslation('documentCategoryMetadataModal');
   const documentCategoryApiClient = useService(DocumentCategoryApiClient);
 
-  const [namesInUse, setNamesInUse] = useState([]);
+  const [namesInUse, setNamesInUse] = useState<string[]>([]);
 
   const form = useAppForm({
     defaultValues: {
@@ -56,13 +70,17 @@ function DocumentCategoryMetadataModal({ isOpen, isEditing, initialDocumentCateg
     onClose();
   };
 
-  const handleModalFormFinish = async ({ name, iconUrl, description }) => {
+  const handleModalFormFinish = async ({
+    name,
+    iconUrl,
+    description
+  }: Pick<ClientDocumentCategory, 'name' | 'iconUrl' | 'description'>) => {
     const trimmedName = name.trim();
     const trimmedDescription = description.trim();
 
     const { result, documentCategory } = isEditing
       ? await documentCategoryApiClient.updateDocumentCategory({
-          documentCategoryId: initialDocumentCategory._id,
+          documentCategoryId: initialDocumentCategory._id!,
           name: trimmedName,
           iconUrl,
           description: trimmedDescription
@@ -86,7 +104,7 @@ function DocumentCategoryMetadataModal({ isOpen, isEditing, initialDocumentCateg
     }
   };
 
-  const renderModalFormNameInputCount = ({ count, maxLength }) => {
+  const renderModalFormNameInputCount = ({ count, maxLength }: { count: number; maxLength?: number }) => {
     return <div className={inputCountClassName}>{`${count} / ${maxLength}`}</div>;
   };
 
@@ -136,18 +154,5 @@ function DocumentCategoryMetadataModal({ isOpen, isEditing, initialDocumentCateg
     )
   );
 }
-
-DocumentCategoryMetadataModal.propTypes = {
-  isOpen: PropTypes.bool.isRequired,
-  isEditing: PropTypes.bool.isRequired,
-  initialDocumentCategory: PropTypes.shape({
-    _id: PropTypes.string,
-    name: PropTypes.string.isRequired,
-    iconUrl: PropTypes.string.isRequired,
-    description: PropTypes.string.isRequired
-  }).isRequired,
-  onClose: PropTypes.func.isRequired,
-  onSave: PropTypes.func.isRequired
-};
 
 export default DocumentCategoryMetadataModal;

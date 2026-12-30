@@ -1,15 +1,16 @@
+import type { ChangeEvent } from 'react';
+import type { AnyAppForm } from './form.tsx';
 import React from 'react';
-import PropTypes from 'prop-types';
 import { Input } from './input.tsx';
 import { useTranslation } from 'react-i18next';
 import { emailAddress } from './form-schemas.ts';
 
-const normalizeEmail = value => value?.toLowerCase();
+const normalizeEmail = (value: unknown) => (value as string | undefined)?.toLowerCase();
 
-const NO_EMAILS = [];
+const NO_EMAILS: string[] = [];
 
 // Keeps the caret where it was: the value is lower-cased on every change, which puts the caret at the end
-const handleChange = event => {
+const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
   const element = event.target;
   const caret = element.selectionStart;
   window.requestAnimationFrame(() => {
@@ -20,7 +21,23 @@ const handleChange = event => {
 
 // The email field of a form made with `useAppForm`: required, a valid address, none of `emailsInUse` (lower case),
 // stored in lower case. `validateOn` is the event that validates it (TanStack's validator key).
-function EmailField({ form, name, readOnly = false, emailsInUse = NO_EMAILS, validateOn = 'onChange', className }) {
+type EmailFieldProps = {
+  form: AnyAppForm;
+  name: string;
+  readOnly?: boolean;
+  emailsInUse?: string[];
+  validateOn?: 'onChange' | 'onBlur' | 'onSubmit';
+  className?: string;
+};
+
+function EmailField({
+  form,
+  name,
+  readOnly = false,
+  emailsInUse = NO_EMAILS,
+  validateOn = 'onChange',
+  className
+}: EmailFieldProps) {
   const { t } = useTranslation('emailFormItem');
 
   const schema = emailAddress({
@@ -40,14 +57,5 @@ function EmailField({ form, name, readOnly = false, emailsInUse = NO_EMAILS, val
     </form.AppField>
   );
 }
-
-EmailField.propTypes = {
-  form: PropTypes.object.isRequired,
-  name: PropTypes.string.isRequired,
-  readOnly: PropTypes.bool,
-  emailsInUse: PropTypes.arrayOf(PropTypes.string),
-  validateOn: PropTypes.oneOf(['onChange', 'onBlur', 'onSubmit']),
-  className: PropTypes.string
-};
 
 export default EmailField;

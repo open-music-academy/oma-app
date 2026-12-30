@@ -5,23 +5,23 @@ import prettyBytes from 'pretty-bytes';
 import reactDropzoneNs from 'react-dropzone';
 import type { DropzoneRef } from 'react-dropzone';
 import type { ComponentType, ReactNode } from 'react';
-import type { CommonMediaFile, MediaLibraryItem } from '../shared/types.ts';
+import type { MediaLibraryItem, MediaSearchParams } from '../shared/types.ts';
 import EmptyState from '../../empty-state.tsx';
 import { useUser } from '../../user-context.tsx';
 import { usePermission } from '../../../ui/hooks.ts';
-import JsUploadButton from '../shared/upload-button.tsx';
+import UploadButton from '../shared/upload-button.tsx';
 import { Trans, useTranslation } from 'react-i18next';
 import EditIcon from '../../icons/general/edit-icon.tsx';
 import { useService } from '../../container-context.ts';
 import FilesGridViewer from '../shared/files-grid-viewer.tsx';
-import JsMediaLibraryOptions from './media-library-options.tsx';
+import MediaLibraryOptions from './media-library-options.tsx';
 import PreviewIcon from '../../icons/general/preview-icon.tsx';
 import ClientConfig from '../../../bootstrap/client-config.ts';
-import JsResourceSearchBar from '../shared/resource-search-bar.tsx';
+import ResourceSearchBar from '../shared/resource-search-bar.tsx';
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { useSessionAwareApiClient } from '../../../ui/api-helper.ts';
 import { IconCloudUpload, IconSearch } from '../../icons/icons.tsx';
-import JsSelectedResourceDisplay from '../shared/selected-resource-display.tsx';
+import SelectedResourceDisplay from '../shared/selected-resource-display.tsx';
 import permissions, { hasUserPermission } from '../../../domain/permissions.ts';
 import MediaLibraryApiClient from '../../../api-clients/media-library-api-client.ts';
 import { STORAGE_FILE_UPLOAD_COUNT_LIMIT, STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../../domain/constants.ts';
@@ -41,33 +41,14 @@ const SCREEN = {
   initialUrlPreview: 'initial-url-preview'
 };
 
-type SearchParams = { searchTerm: string; searchResourceType: string };
-
-type FileHandler = (file: CommonMediaFile) => void;
-
-// JavaScript modules whose inferred prop types are too narrow
-const UploadButton = JsUploadButton as unknown as ComponentType<{ uploadLimit: number | null; onClick: () => void }>;
-const ResourceSearchBar = JsResourceSearchBar as unknown as ComponentType<{
-  isLoading: boolean;
-  initialSearchParams: SearchParams;
-  onSearch: (searchParams: SearchParams) => void;
-}>;
-const MediaLibraryOptions = JsMediaLibraryOptions as unknown as ComponentType<{
-  option1: ReactNode;
-  option2: ReactNode;
-}>;
-const SelectedResourceDisplay = JsSelectedResourceDisplay as unknown as ComponentType<{
-  urlOrFile: string;
-  actions: ReactNode;
-  footer: string;
-}>;
+type FileHandler = (file: MediaLibraryItem) => void;
 
 type MediaLibrarySearchScreenProps = {
   files: MediaLibraryItem[];
   isHidden: boolean;
   isLoading: boolean;
   initialUrl?: string | null;
-  searchParams: SearchParams;
+  searchParams: MediaSearchParams;
   highlightedFile?: MediaLibraryItem | null;
   onFilesDrop: (files: File[]) => void;
   onFileClick: FileHandler;
@@ -76,7 +57,7 @@ type MediaLibrarySearchScreenProps = {
   onDeleteFileClick: FileHandler;
   onEditFileClick: FileHandler;
   onPreviewFileClick: FileHandler;
-  onSearchParamsChange: (searchParams: SearchParams) => void;
+  onSearchParamsChange: (searchParams: MediaSearchParams) => void;
   onSelectInitialUrlClick: () => void;
   onSelectHighlightedFileClick: () => void;
 };
@@ -133,7 +114,7 @@ function MediaLibrarySearchScreen({
     canSelectUrl = false;
   }
 
-  const handleSearch = (newSearchParams: SearchParams) => {
+  const handleSearch = (newSearchParams: MediaSearchParams) => {
     setHasSearchedAtLeastOnce(true);
     onSearchParamsChange(newSearchParams);
   };

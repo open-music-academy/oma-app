@@ -1,10 +1,20 @@
+import type { ReactNode } from 'react';
+import type { ClientDocumentRating } from '../ui/client-types.ts';
 import { Tooltip } from './tooltip.tsx';
-import PropTypes from 'prop-types';
 import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import DocumentRating from './document-rating.tsx';
 import { IconShieldCheck } from './icons/icons.tsx';
-import { documentRatingBasicShape } from '../ui/default-prop-types.js';
+
+type ResourceInfoCellProps = {
+  title: string;
+  url?: string | null;
+  shortDescription: string;
+  subtext: ReactNode;
+  documentRating?: Pick<ClientDocumentRating, 'ratingsCount' | 'ratingsCountPerValue' | 'averageRatingValue'> | null;
+  verified?: boolean;
+  onTitleClick?: (() => void) | null;
+};
 
 function ResourceInfoCell({
   title,
@@ -14,7 +24,7 @@ function ResourceInfoCell({
   documentRating = null,
   verified = false,
   onTitleClick = null
-}) {
+}: ResourceInfoCellProps) {
   const { t } = useTranslation('resourceInfoCell');
 
   const titleContent = (
@@ -29,7 +39,7 @@ function ResourceInfoCell({
   );
 
   const titleElement = url ? (
-    <a className="text-[1.25em] font-bold no-underline" href={url} onClick={onTitleClick}>
+    <a className="text-[1.25em] font-bold no-underline" href={url} onClick={onTitleClick || undefined}>
       {titleContent}
     </a>
   ) : (
@@ -62,15 +72,5 @@ function ResourceInfoCell({
     </div>
   );
 }
-
-ResourceInfoCell.propTypes = {
-  title: PropTypes.string.isRequired,
-  url: PropTypes.string,
-  shortDescription: PropTypes.string.isRequired,
-  subtext: PropTypes.node.isRequired,
-  documentRating: documentRatingBasicShape,
-  verified: PropTypes.bool,
-  onTitleClick: PropTypes.func
-};
 
 export default ResourceInfoCell;

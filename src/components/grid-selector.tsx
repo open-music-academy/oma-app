@@ -1,19 +1,31 @@
+import type { KeyboardEvent, ReactNode } from 'react';
 import React, { useEffect, useRef } from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { noop } from '../utils/noop.ts';
 
-const DEFAULT_GRID_SELECTOR_ITEMS = [];
+type GridSelectorItem = { key: string; icon?: ReactNode; label?: ReactNode };
 
-function GridSelector({ items = DEFAULT_GRID_SELECTOR_ITEMS, selectedItemKey = null, onSelectionChange = noop }) {
-  const listRef = useRef();
+const DEFAULT_GRID_SELECTOR_ITEMS: GridSelectorItem[] = [];
+
+type GridSelectorProps = {
+  items?: GridSelectorItem[];
+  onSelectionChange?: (itemKey: string, isConfirmed: boolean) => void;
+  selectedItemKey?: string | null;
+};
+
+function GridSelector({
+  items = DEFAULT_GRID_SELECTOR_ITEMS,
+  selectedItemKey = null,
+  onSelectionChange = noop
+}: GridSelectorProps) {
+  const listRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
     if (!selectedItemKey) {
       return;
     }
 
-    const selectedElement = listRef.current?.querySelector(
+    const selectedElement = listRef.current?.querySelector<HTMLElement>(
       `[data-item-key="${selectedItemKey.replaceAll('"', '\\"')}"]`
     );
     if (selectedElement && selectedElement !== document.activeElement) {
@@ -21,19 +33,19 @@ function GridSelector({ items = DEFAULT_GRID_SELECTOR_ITEMS, selectedItemKey = n
     }
   }, [selectedItemKey]);
 
-  const handleKeyUp = event => {
+  const handleKeyUp = (event: KeyboardEvent) => {
     if (event.key === 'Enter' && selectedItemKey) {
       onSelectionChange(selectedItemKey, true);
     }
   };
 
-  const handleItemFocus = itemKey => {
+  const handleItemFocus = (itemKey: string) => {
     if (itemKey !== selectedItemKey) {
       onSelectionChange(itemKey, false);
     }
   };
 
-  const handleItemDoubleClick = itemKey => {
+  const handleItemDoubleClick = (itemKey: string) => {
     onSelectionChange(itemKey, true);
   };
 
@@ -62,17 +74,5 @@ function GridSelector({ items = DEFAULT_GRID_SELECTOR_ITEMS, selectedItemKey = n
     </ul>
   );
 }
-
-GridSelector.propTypes = {
-  items: PropTypes.arrayOf(
-    PropTypes.shape({
-      key: PropTypes.string.isRequired,
-      icon: PropTypes.node,
-      label: PropTypes.node
-    })
-  ),
-  onSelectionChange: PropTypes.func,
-  selectedItemKey: PropTypes.string
-};
 
 export default GridSelector;

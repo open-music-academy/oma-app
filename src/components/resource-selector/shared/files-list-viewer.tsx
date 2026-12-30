@@ -8,25 +8,15 @@ import prettyBytes from 'pretty-bytes';
 import { useTranslation } from 'react-i18next';
 import DeleteIcon from '../../icons/general/delete-icon.tsx';
 import PreviewIcon from '../../icons/general/preview-icon.tsx';
-import JsDimensionsProvider from '../../dimensions-provider.tsx';
+import DimensionsProvider from '../../dimensions-provider.tsx';
 import { useDateFormat, useLocale } from '../../locale-context.tsx';
 import type { CommonMediaFile } from './types.ts';
-import { getResourceIconByUrl as jsGetResourceIconByUrl, getResourceType } from '../../../utils/resource-utils.ts';
+import { getResourceIconByUrl, getResourceType } from '../../../utils/resource-utils.ts';
 import { noop } from '../../../utils/noop.ts';
-
-// JavaScript modules whose inferred types are too narrow: the provider renders its child function with the size of its
-// container, the icon's `filled` is optional
-const DimensionsProvider = JsDimensionsProvider as unknown as (props: {
-  children: (dimensions: { containerWidth: number; containerHeight: number }) => ReactNode;
-}) => ReactNode;
-const getResourceIconByUrl = jsGetResourceIconByUrl as unknown as (args: {
-  url: string;
-  filled?: boolean;
-}) => ComponentType;
 
 const INITIAL_SORTING = [{ id: 'name', desc: false }];
 
-type FileHandler = (file: CommonMediaFile | null | undefined) => void;
+type FileHandler = (file: CommonMediaFile) => void;
 
 type FilesListViewerProps = {
   files: CommonMediaFile[];
@@ -64,21 +54,21 @@ function FilesListViewer({
   const getFile = (row: FileRow | null) => (row ? files.find(file => file.portableUrl === row.key) : null);
 
   const handleRowClick = (row: FileRow) => {
-    onFileClick(getFile(row));
+    onFileClick(getFile(row)!);
   };
 
   const handleRowDoubleClick = (row: FileRow) => {
-    onFileDoubleClick(getFile(row));
+    onFileDoubleClick(getFile(row)!);
   };
 
   const handlePreviewFileClick = (event: MouseEvent, row: FileRow) => {
     event.stopPropagation();
-    onPreviewFileClick(getFile(row));
+    onPreviewFileClick(getFile(row)!);
   };
 
   const handleDeleteFileClick = (event: MouseEvent, row: FileRow) => {
     event.stopPropagation();
-    onDeleteFileClick(getFile(row));
+    onDeleteFileClick(getFile(row)!);
   };
 
   const renderName = (row: FileRow) => {

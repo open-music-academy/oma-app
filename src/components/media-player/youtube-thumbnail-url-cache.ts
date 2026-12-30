@@ -6,16 +6,30 @@ import { analyzeMediaUrl, verifyMediaThumbnailUrl } from '../../utils/media-util
 const logger = new Logger(import.meta.url);
 const MIN_WIDTH_HIGH_RESOLUTION_THUMBNAIL = 500;
 
+type Subscriber = () => void;
+
+export type YoutubeThumbnailEntry = {
+  sourceUrl: string;
+  videoId: string;
+  lowResThumbnailUrl: string;
+  highResThumbnailUrl: string;
+  isHighResThumbnailUrlVerified: boolean;
+};
+
 class YoutubeThumbnailUrlCache {
+  _isDisposed: boolean;
+  _entries: Map<string, YoutubeThumbnailEntry>;
+  _subscribers: Set<Subscriber>;
+
   constructor() {
     this._isDisposed = false;
     this._entries = new Map();
     this._subscribers = new Set();
   }
 
-  getEntry(sourceUrl) {
+  getEntry(sourceUrl: string) {
     this._throwIfDisposed();
-    let entry = this._entries.get(sourceUrl);
+    let entry: YoutubeThumbnailEntry | null | undefined = this._entries.get(sourceUrl);
     if (!entry) {
       const { youtubeVideoId } = analyzeMediaUrl(sourceUrl);
       if (youtubeVideoId) {
@@ -34,21 +48,26 @@ class YoutubeThumbnailUrlCache {
     return entry;
   }
 
-  subscribe(callback) {
+  subscribe(callback: Subscriber) {
     this._throwIfDisposed();
     if (isBrowser()) {
       this._subscribers.add(callback);
     }
   }
 
-  unsubscribe(callback) {
+  unsubscribe(callback: Subscriber) {
     this._throwIfDisposed();
     if (isBrowser()) {
       this._subscribers.delete(callback);
     }
   }
 
-  _createUnverifiedYoutubeEntry(sourceUrl, videoId, lowResThumbnailUrl, highResThumbnailUrl) {
+  _createUnverifiedYoutubeEntry(
+    sourceUrl: string,
+    videoId: string,
+    lowResThumbnailUrl: string,
+    highResThumbnailUrl: string
+  ): YoutubeThumbnailEntry {
     return {
       sourceUrl,
       videoId,
@@ -58,7 +77,7 @@ class YoutubeThumbnailUrlCache {
     };
   }
 
-  async _tryVerifyHighResThumbnailUrl(entry) {
+  async _tryVerifyHighResThumbnailUrl(entry: YoutubeThumbnailEntry) {
     if (!isBrowser()) {
       return;
     }
@@ -73,7 +92,7 @@ class YoutubeThumbnailUrlCache {
     }
   }
 
-  _handleVerificationSuccess(entry) {
+  _handleVerificationSuccess(entry: YoutubeThumbnailEntry) {
     if (!this._isDisposed) {
       const newEntry = { ...entry, isHighResThumbnailUrlVerified: true };
       this._entries.set(newEntry.sourceUrl, newEntry);

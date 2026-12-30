@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React, { memo } from 'react';
 import TagSelect from '../tag-select.tsx';
 import Logger from '../../common/logger.ts';
@@ -9,14 +8,19 @@ import DocumentApiClient from '../../api-clients/document-api-client.ts';
 
 const logger = new Logger(import.meta.url);
 
-const DEFAULT_HOMEPAGE_TAGS_SETTINGS_TAGS = [];
+const DEFAULT_HOMEPAGE_TAGS_SETTINGS_TAGS: string[] = [];
 
-function HomepageTagsSettings({ tags = DEFAULT_HOMEPAGE_TAGS_SETTINGS_TAGS, onChange }) {
+type HomepageTagsSettingsProps = {
+  tags?: string[];
+  onChange: (tags: string[]) => void;
+};
+
+function HomepageTagsSettings({ tags = DEFAULT_HOMEPAGE_TAGS_SETTINGS_TAGS, onChange }: HomepageTagsSettingsProps) {
   const { t } = useTranslation('homepageTagsSettings');
 
   const documentApiClient = useService(DocumentApiClient);
 
-  const handleTagSuggestionsNeeded = searchText => {
+  const handleTagSuggestionsNeeded = (searchText: string) => {
     return documentApiClient.getDocumentTagSuggestions(searchText).catch(error => {
       handleApiError({ error, logger, t });
       return [];
@@ -29,16 +33,11 @@ function HomepageTagsSettings({ tags = DEFAULT_HOMEPAGE_TAGS_SETTINGS_TAGS, onCh
         mode="multiple"
         value={tags}
         minSearchTextLength={1}
-        onChange={onChange}
+        onChange={value => onChange(value as string[])}
         onSuggestionsNeeded={handleTagSuggestionsNeeded}
       />
     </div>
   );
 }
-
-HomepageTagsSettings.propTypes = {
-  tags: PropTypes.arrayOf(PropTypes.string),
-  onChange: PropTypes.func.isRequired
-};
 
 export default memo(HomepageTagsSettings);

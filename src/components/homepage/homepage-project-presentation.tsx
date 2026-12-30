@@ -1,6 +1,6 @@
+import type { ReactNode } from 'react';
 import React, { useState } from 'react';
 import { Button } from '../ui/button.tsx';
-import PropTypes from 'prop-types';
 import Markdown from '../markdown.tsx';
 import routes from '../../utils/routes.ts';
 import { useTranslation } from 'react-i18next';
@@ -21,7 +21,11 @@ import MultitrackIcon from '../icons/homepage-features/multitrack-icon.tsx';
 import EarTrainingIcon from '../icons/homepage-features/ear-training-icon.tsx';
 import GamificationIcon from '../icons/homepage-features/gamification-icon.tsx';
 
-function HomepageProjectPresentation({ logo }) {
+type HomepageProjectPresentationProps = {
+  logo: ReactNode;
+};
+
+function HomepageProjectPresentation({ logo }: HomepageProjectPresentationProps) {
   const settings = useSettings();
   const { uiLanguage } = useLocale();
   const clientConfig = useService(ClientConfig);
@@ -39,7 +43,7 @@ function HomepageProjectPresentation({ logo }) {
     && getAccessibleUrl({ url: homepageSettings.posterImageSourceUrl, cdnRootUrl: clientConfig.cdnRootUrl });
 
   const handleLearnMoreClick = () => {
-    window.location = aboutDocumentUrl;
+    window.location.href = aboutDocumentUrl!;
   };
 
   const features = [
@@ -55,7 +59,7 @@ function HomepageProjectPresentation({ logo }) {
     { icon: <GamificationIcon />, label: t('gamificationnFeature') }
   ];
 
-  const renderFeature = (feature, index) => {
+  const renderFeature = (feature: { icon: ReactNode; label: string }, index: number) => {
     return (
       <div className="grid grid-flow-col items-center gap-content" key={index}>
         <div className="text-[length:calc(2*var(--oma-font-size))]">{feature.icon}</div>
@@ -107,9 +111,5 @@ function HomepageProjectPresentation({ logo }) {
     </div>
   );
 }
-
-HomepageProjectPresentation.propTypes = {
-  logo: PropTypes.node.isRequired
-};
 
 export default HomepageProjectPresentation;

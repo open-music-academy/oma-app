@@ -1,12 +1,31 @@
+import type { AlertType } from './alert.tsx';
+import type { ReactNode, Ref } from 'react';
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import PageHeader from './page-header.tsx';
 import CustomAlert from './custom-alert.tsx';
 import ConsentDialog from './consent-dialog.tsx';
 import PageFooter from './page-footer.tsx';
 
-const DEFAULT_PAGE_TEMPLATE_ALERTS = [];
+export type PageAlert = {
+  message: ReactNode;
+  type?: AlertType;
+  closable?: boolean;
+  onClose?: () => void;
+  showInFullScreen?: boolean;
+};
+
+const DEFAULT_PAGE_TEMPLATE_ALERTS: PageAlert[] = [];
+
+type PageTemplateProps = {
+  alerts?: PageAlert[];
+  children?: ReactNode | null;
+  fullScreen?: boolean;
+  focusHeader?: ReactNode | null;
+  contentHeader?: ReactNode | null;
+  headerRef?: Ref<HTMLDivElement>;
+  contentRef?: Ref<HTMLDivElement>;
+};
 
 function PageTemplate({
   children = null,
@@ -16,7 +35,7 @@ function PageTemplate({
   alerts = DEFAULT_PAGE_TEMPLATE_ALERTS,
   headerRef = null,
   contentRef = null
-}) {
+}: PageTemplateProps) {
   const contentAreaClasses = classNames(
     'relative z-(--oma-z-content) flex flex-[1_0_0%]',
     fullScreen ? 'flex-row items-center' : 'flex-col items-start'
@@ -26,7 +45,7 @@ function PageTemplate({
     fullScreen ? 'max-w-narrow pb-[20vh]' : 'max-w-wide'
   );
 
-  const renderAlert = (alert, index) => {
+  const renderAlert = (alert: PageAlert, index: number) => {
     const shouldRenderAlert = !fullScreen || alert.showInFullScreen;
 
     if (!shouldRenderAlert) {
@@ -60,21 +79,5 @@ function PageTemplate({
     </div>
   );
 }
-
-PageTemplate.propTypes = {
-  alerts: PropTypes.arrayOf(
-    PropTypes.shape({
-      message: PropTypes.node.isRequired,
-      closable: PropTypes.bool,
-      onClose: PropTypes.func
-    })
-  ),
-  children: PropTypes.node,
-  fullScreen: PropTypes.bool,
-  focusHeader: PropTypes.node,
-  contentHeader: PropTypes.node,
-  headerRef: PropTypes.object,
-  contentRef: PropTypes.object
-};
 
 export default PageTemplate;

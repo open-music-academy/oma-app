@@ -1,10 +1,23 @@
+import type { ReactNode } from 'react';
 import { cn } from 'cn';
 import React from 'react';
 import { Button } from './ui/button.tsx';
-import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 
-function IrreversibleActionsSection({ actions, className = '' }) {
+type IrreversibleActionsSectionProps = {
+  actions: {
+    name: string;
+    description?: string;
+    button?: {
+      text?: string;
+      icon?: ReactNode;
+      onClick?: () => void;
+    };
+  }[];
+  className?: string;
+};
+
+function IrreversibleActionsSection({ actions, className = '' }: IrreversibleActionsSectionProps) {
   const { t } = useTranslation('irreversibleActionsSection');
 
   return (
@@ -20,9 +33,9 @@ function IrreversibleActionsSection({ actions, className = '' }) {
             <div className="font-bold">{action.name}</div>
             <div>{action.description}</div>
             <div>
-              <Button variant="destructive-solid" onClick={action.button.onClick || (() => {})}>
-                {action.button.icon || null}
-                {action.button.text}
+              <Button variant="destructive-solid" onClick={action.button!.onClick || (() => {})}>
+                {action.button!.icon || null}
+                {action.button!.text}
               </Button>
             </div>
           </div>
@@ -31,20 +44,5 @@ function IrreversibleActionsSection({ actions, className = '' }) {
     </section>
   );
 }
-
-IrreversibleActionsSection.propTypes = {
-  actions: PropTypes.arrayOf(
-    PropTypes.shape({
-      name: PropTypes.string.isRequired,
-      description: PropTypes.string,
-      button: PropTypes.shape({
-        text: PropTypes.string,
-        icon: PropTypes.node,
-        onClick: PropTypes.func
-      })
-    })
-  ).isRequired,
-  className: PropTypes.string
-};
 
 export default IrreversibleActionsSection;

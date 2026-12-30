@@ -1,5 +1,5 @@
+import type { MouseEvent } from 'react';
 import React from 'react';
-import PropTypes from 'prop-types';
 import { toast } from 'sonner';
 import { Tooltip } from '../../tooltip.tsx';
 import Logger from '../../../common/logger.ts';
@@ -13,12 +13,16 @@ import { getAccessibleUrl } from '../../../utils/source-utils.ts';
 
 const logger = new Logger(import.meta.url);
 
-function ResourceUrl({ url }) {
+type ResourceUrlProps = {
+  url?: string;
+};
+
+function ResourceUrl({ url }: ResourceUrlProps) {
   const { t } = useTranslation();
   const clientConfig = useService(ClientConfig);
   const accessibleUrl = getAccessibleUrl({ url, cdnRootUrl: clientConfig.cdnRootUrl });
 
-  const handleCopyUrlToClipboardClick = async event => {
+  const handleCopyUrlToClipboardClick = async (event: MouseEvent) => {
     event.preventDefault();
     event.stopPropagation();
     try {
@@ -42,9 +46,5 @@ function ResourceUrl({ url }) {
     </div>
   );
 }
-
-ResourceUrl.propTypes = {
-  url: PropTypes.string.isRequired
-};
 
 export default ResourceUrl;

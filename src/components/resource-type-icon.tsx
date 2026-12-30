@@ -1,12 +1,16 @@
+import type { ValueOf } from '../domain/constants.ts';
 import React from 'react';
 import { Tooltip } from './tooltip.tsx';
-import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import DocumentIcon from './icons/general/document-icon.tsx';
 import { SEARCH_RESOURCE_TYPE } from '../domain/constants.ts';
 import { getResourceIconByResourceType } from '../utils/resource-utils.ts';
 
-function RsourceTypeIcon({ searchResourceType }) {
+type RsourceTypeIconProps = {
+  searchResourceType: ValueOf<typeof SEARCH_RESOURCE_TYPE>;
+};
+
+function RsourceTypeIcon({ searchResourceType }: RsourceTypeIconProps) {
   const { t } = useTranslation();
 
   const Icon =
@@ -25,9 +29,5 @@ function RsourceTypeIcon({ searchResourceType }) {
     </Tooltip>
   );
 }
-
-RsourceTypeIcon.propTypes = {
-  searchResourceType: PropTypes.oneOf(Object.values(SEARCH_RESOURCE_TYPE)).isRequired
-};
 
 export default RsourceTypeIcon;

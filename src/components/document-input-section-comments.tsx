@@ -1,5 +1,6 @@
+import type { ChangeEvent } from 'react';
+import type { ClientSectionInputComment } from '../ui/client-types.ts';
 import { commentsCountClassName } from './utility-classes.ts';
-import PropTypes from 'prop-types';
 import Markdown from './markdown.tsx';
 import routes from '../utils/routes.ts';
 import { Collapse } from './collapse.tsx';
@@ -13,11 +14,20 @@ import { useDateFormat } from './locale-context.tsx';
 import React, { Fragment, useEffect, useState } from 'react';
 import { IconLoader2 } from './icons/icons.tsx';
 import { useSessionAwareApiClient } from '../ui/api-helper.ts';
-import { documentInputSectionCommentShape } from '../ui/default-prop-types.js';
 import DocumentInputApiClient from '../api-clients/document-input-api-client.ts';
 import { confirmDocumentInputSectionCommentDelete } from './confirmation-dialogs.tsx';
 
-function DocumentInputSectionComments({ documentInputId, sectionKey, initialComments }) {
+type DocumentInputSectionCommentsProps = {
+  documentInputId: string;
+  sectionKey: string;
+  initialComments: ClientSectionInputComment[];
+};
+
+function DocumentInputSectionComments({
+  documentInputId,
+  sectionKey,
+  initialComments
+}: DocumentInputSectionCommentsProps) {
   const user = useUser();
   const { formatDate } = useDateFormat();
   const { t } = useTranslation('documentInputSectionComments');
@@ -31,7 +41,7 @@ function DocumentInputSectionComments({ documentInputId, sectionKey, initialComm
     setComments(initialComments);
   }, [initialComments]);
 
-  const handleCurrentCommentChange = event => {
+  const handleCurrentCommentChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { value } = event.target;
     setCurrentComment(value);
   };
@@ -48,7 +58,7 @@ function DocumentInputSectionComments({ documentInputId, sectionKey, initialComm
     setComments(response.documentInput.sections[sectionKey].comments);
   };
 
-  const handleDeleteOwnCommentClick = comment => {
+  const handleDeleteOwnCommentClick = (comment: ClientSectionInputComment) => {
     const timestamp = formatDate(comment.createdOn);
     confirmDocumentInputSectionCommentDelete(t, timestamp, async () => {
       const response = await documentInputApiClient.deleteDocumentInputSectionComment({
@@ -60,7 +70,7 @@ function DocumentInputSectionComments({ documentInputId, sectionKey, initialComm
     });
   };
 
-  const renderComment = comment => {
+  const renderComment = (comment: ClientSectionInputComment) => {
     const userUrl = routes.getUserProfileUrl(comment.createdBy._id);
     const isOwnComment = comment.createdBy._id === user?._id;
 
@@ -80,7 +90,7 @@ function DocumentInputSectionComments({ documentInputId, sectionKey, initialComm
         )}
         {!!isOwnComment && (
           <div className="absolute right-[-25px] bottom-0">
-            <DeleteButton onClick={() => handleDeleteOwnCommentClick(comment)} disabled={comment.deletedOn} />
+            <DeleteButton onClick={() => handleDeleteOwnCommentClick(comment)} disabled={!!comment.deletedOn} />
           </div>
         )}
       </div>
@@ -143,11 +153,5 @@ function DocumentInputSectionComments({ documentInputId, sectionKey, initialComm
     </div>
   );
 }
-
-DocumentInputSectionComments.propTypes = {
-  documentInputId: PropTypes.string.isRequired,
-  sectionKey: PropTypes.string.isRequired,
-  initialComments: PropTypes.arrayOf(documentInputSectionCommentShape).isRequired
-};
 
 export default DocumentInputSectionComments;

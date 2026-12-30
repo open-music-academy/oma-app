@@ -1,5 +1,5 @@
+import type { ReactNode } from 'react';
 import React from 'react';
-import PropTypes from 'prop-types';
 import { toast } from 'sonner';
 import { Tooltip } from '../../tooltip.tsx';
 import { useTranslation } from 'react-i18next';
@@ -11,11 +11,16 @@ import { useService } from '../../container-context.ts';
 import { handleError } from '../../../ui/error-helper.ts';
 import ClientConfig from '../../../bootstrap/client-config.ts';
 import { getAccessibleUrl } from '../../../utils/source-utils.ts';
-import { browserFileType } from '../../../ui/default-prop-types.js';
 
 const logger = new Logger(import.meta.url);
 
-function SelectedResourceDisplay({ urlOrFile, actions = null, footer = null }) {
+type SelectedResourceDisplayProps = {
+  urlOrFile: string | File;
+  actions?: ReactNode | null;
+  footer?: ReactNode | null;
+};
+
+function SelectedResourceDisplay({ urlOrFile, actions = null, footer = null }: SelectedResourceDisplayProps) {
   const clientConfig = useService(ClientConfig);
   const { t } = useTranslation('selectedResourceDisplay');
 
@@ -32,7 +37,7 @@ function SelectedResourceDisplay({ urlOrFile, actions = null, footer = null }) {
   }
 
   const handleCopyToClipboardClick = async () => {
-    const accessibleUrl = getAccessibleUrl({ url: urlOrFile, cdnRootUrl: clientConfig.cdnRootUrl });
+    const accessibleUrl = getAccessibleUrl({ url: urlOrFile as string, cdnRootUrl: clientConfig.cdnRootUrl });
 
     try {
       await window.navigator.clipboard.writeText(accessibleUrl);
@@ -65,11 +70,5 @@ function SelectedResourceDisplay({ urlOrFile, actions = null, footer = null }) {
     </div>
   );
 }
-
-SelectedResourceDisplay.propTypes = {
-  urlOrFile: PropTypes.oneOfType([PropTypes.string, browserFileType]).isRequired,
-  actions: PropTypes.node,
-  footer: PropTypes.node
-};
 
 export default SelectedResourceDisplay;

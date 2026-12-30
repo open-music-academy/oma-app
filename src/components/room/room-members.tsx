@@ -1,37 +1,26 @@
 import { firstBy } from 'thenby';
 import { Button } from '../ui/button.tsx';
-import JsUserCard from '../user-card.tsx';
+import UserCard from '../user-card.tsx';
 import EmptyState from '../empty-state.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { Fragment, useEffect, useState } from 'react';
-import type { ComponentType, MouseEvent } from 'react';
+import type { ClientRoomInvitation, ClientRoomMember } from '../../ui/client-types.ts';
+import type { MouseEvent } from 'react';
 import RoomApiClient from '../../api-clients/room-api-client.ts';
 import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
 import { IconMail, IconUsersGroup, IconUser } from '../icons/icons.tsx';
 import RoomInvitationCreationModal from '../room-invitation-creation-modal.tsx';
 import { confirmRoomMemberDelete, confirmRoomInvitationDelete } from '../confirmation-dialogs.tsx';
 
-type RoomMember = { userId: string; displayName: string };
-
-type RoomInvitation = { _id: string; email: string; sentOn: string };
-
 type RoomMembersProps = {
   roomId: string;
   roomIsCollaborative: boolean;
-  initialRoomMembers: RoomMember[];
-  initialRoomInvitations: RoomInvitation[];
+  initialRoomMembers: ClientRoomMember[];
+  initialRoomInvitations: ClientRoomInvitation[];
   onChange: (counts: { membersCount: number; invitationsCount: number }) => void;
 };
 
-// A JavaScript module whose inferred prop types are too narrow (its optional props)
-const UserCard = JsUserCard as unknown as ComponentType<{
-  roomMember?: RoomMember;
-  roomInvitation?: RoomInvitation;
-  onDeleteRoomMember?: () => void;
-  onDeleteRoomInvitation?: () => void;
-}>;
-
-const bySentOn = firstBy((invitation: RoomInvitation) => invitation.sentOn);
+const bySentOn = firstBy((invitation: ClientRoomInvitation) => invitation.sentOn);
 
 export default function RoomMembers({
   roomId,
@@ -57,7 +46,7 @@ export default function RoomMembers({
     event.stopPropagation();
   };
 
-  const handleInvitationModalClose = (newInvitations?: RoomInvitation[]) => {
+  const handleInvitationModalClose = (newInvitations?: ClientRoomInvitation[]) => {
     setIsRoomInvitationModalOpen(false);
     if (newInvitations) {
       setInvitations(currentInvitations => {
@@ -68,25 +57,25 @@ export default function RoomMembers({
     }
   };
 
-  const handleDeleteRoomMemberClick = (member: RoomMember) => {
-    confirmRoomMemberDelete(t, member.displayName, async () => {
+  const handleDeleteRoomMemberClick = (member: ClientRoomMember) => {
+    confirmRoomMemberDelete(t, member.displayName!, async () => {
       const response = await roomApiClient.deleteRoomMember({ roomId, memberUserId: member.userId });
-      const newMembers: RoomMember[] = response.room.members;
+      const newMembers: ClientRoomMember[] = response.room.members;
 
       setMembers(newMembers);
     });
   };
 
-  const handleRemoveRoomInvitationClick = (invitation: RoomInvitation) => {
+  const handleRemoveRoomInvitationClick = (invitation: ClientRoomInvitation) => {
     confirmRoomInvitationDelete(t, invitation.email, async () => {
       const response = await roomApiClient.deleteRoomInvitation({ invitationId: invitation._id });
-      const newInvitations = (response.invitations as RoomInvitation[]).sort(bySentOn);
+      const newInvitations = (response.invitations as ClientRoomInvitation[]).sort(bySentOn);
 
       setInvitations(newInvitations);
     });
   };
 
-  const renderMember = (member: RoomMember) => {
+  const renderMember = (member: ClientRoomMember) => {
     return (
       <div key={member.userId}>
         <UserCard roomMember={member} onDeleteRoomMember={() => handleDeleteRoomMemberClick(member)} />
@@ -94,7 +83,7 @@ export default function RoomMembers({
     );
   };
 
-  const renderInvitation = (invitation: RoomInvitation) => {
+  const renderInvitation = (invitation: ClientRoomInvitation) => {
     return (
       <div key={invitation._id}>
         <UserCard

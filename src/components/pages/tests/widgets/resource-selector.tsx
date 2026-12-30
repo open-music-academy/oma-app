@@ -15,7 +15,7 @@ export default function ResourceSelectorWidget() {
   return (
     <Sample
       title="ResourceSelector"
-      source="src/components/resource-selector/resource-selector.jsx"
+      source="src/components/resource-selector/resource-selector.tsx"
       description="room media come from the first room you own"
     >
       <SampleSection title="Selected URL">

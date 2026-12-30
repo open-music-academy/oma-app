@@ -1,11 +1,16 @@
+import type { ComponentProps } from 'react';
 import React from 'react';
 import { Button } from '../../ui/button.tsx';
-import PropTypes from 'prop-types';
 import prettyBytes from 'pretty-bytes';
 import { useTranslation } from 'react-i18next';
 import UploadIcon from '../../icons/general/upload-icon.tsx';
 
-function UploadButton({ maxFiles = 1, uploadLimit = null, ...buttonProps }) {
+type UploadButtonProps = ComponentProps<typeof Button> & {
+  maxFiles?: number;
+  uploadLimit?: number | null;
+};
+
+function UploadButton({ maxFiles = 1, uploadLimit = null, ...buttonProps }: UploadButtonProps) {
   const { t } = useTranslation();
 
   return (
@@ -20,10 +25,5 @@ function UploadButton({ maxFiles = 1, uploadLimit = null, ...buttonProps }) {
     </span>
   );
 }
-
-UploadButton.propTypes = {
-  maxFiles: PropTypes.number,
-  uploadLimit: PropTypes.number
-};
 
 export default UploadButton;

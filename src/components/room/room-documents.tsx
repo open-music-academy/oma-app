@@ -1,4 +1,6 @@
-import PropTypes from 'prop-types';
+import type { DragAndDropItemState } from '../drag-and-drop-container.tsx';
+import type { ComponentProps } from 'react';
+import type { ClientDocument, ClientRoomDocumentMetadata } from '../../ui/client-types.ts';
 import classNames from 'classnames';
 import EmptyState from '../empty-state.tsx';
 import routes from '../../utils/routes.ts';
@@ -20,15 +22,26 @@ import DocumentMetadataModal from '../lazy-document-metadata-modal.tsx';
 import { useSetRoomMediaContext } from '../room-media-context.tsx';
 import { confirmDocumentDelete } from '../confirmation-dialogs.tsx';
 import DocumentApiClient from '../../api-clients/document-api-client.ts';
-import { roomDocumentMetadataShape } from '../../ui/default-prop-types.js';
 import React, { Fragment, useCallback, useId, useRef, useState } from 'react';
 import { DOCUMENT_METADATA_MODAL_MODE } from '../document-metadata-modal-utils.ts';
 import { ensureIsExcluded, moveItem, swapItemsAt } from '../../utils/array-utils.ts';
 import { actionButtonClassName, dangerActionButtonClassName } from '../utility-classes.ts';
 
-function getDocumentsByRoomDictatedOrder(roomDocumentIds, documents) {
-  return roomDocumentIds.map(documentId => documents.find(doc => doc._id === documentId)).filter(doc => doc);
+function getDocumentsByRoomDictatedOrder(roomDocumentIds: string[], documents: ClientRoomDocumentMetadata[]) {
+  return roomDocumentIds.map(documentId => documents.find(doc => doc._id === documentId)!).filter(doc => doc);
 }
+
+type MetadataModalState = Omit<ComponentProps<typeof DocumentMetadataModal>, 'onSave' | 'onClose'>;
+
+type RoomDocumentsProps = {
+  roomId: string;
+  canManageDocuments: boolean;
+  canDeleteDocuments: boolean;
+  canPublishDocuments: boolean;
+  canManageDraftDocuments: boolean;
+  initialRoomDocumentIds: string[];
+  initialRoomDocuments: ClientRoomDocumentMetadata[];
+};
 
 export default function RoomDocuments({
   roomId,
@@ -38,14 +51,14 @@ export default function RoomDocuments({
   canDeleteDocuments,
   canPublishDocuments,
   canManageDraftDocuments
-}) {
+}: RoomDocumentsProps) {
   const droppableIdRef = useRef(useId());
   const { t } = useTranslation('roomDocuments');
-  const setRoomMediaContext = useSetRoomMediaContext();
+  const setRoomMediaContext = useSetRoomMediaContext()!;
   const roomApiClient = useSessionAwareApiClient(RoomApiClient);
   const documentApiClient = useSessionAwareApiClient(DocumentApiClient);
 
-  const getDocumentMetadataModalStateForCreateMode = useCallback(() => {
+  const getDocumentMetadataModalStateForCreateMode = useCallback((): MetadataModalState => {
     return {
       isOpen: false,
       mode: DOCUMENT_METADATA_MODAL_MODE.create,
@@ -70,7 +83,7 @@ export default function RoomDocuments({
     });
   };
 
-  const handleCloneDocumentClick = documentToClone => {
+  const handleCloneDocumentClick = (documentToClone: ClientRoomDocumentMetadata) => {
     setDocumentMetadataModalState({
       isOpen: true,
       mode: DOCUMENT_METADATA_MODAL_MODE.clone,
@@ -85,7 +98,7 @@ export default function RoomDocuments({
     });
   };
 
-  const handlePublishDocumentClick = documentToPublish => {
+  const handlePublishDocumentClick = (documentToPublish: ClientRoomDocumentMetadata) => {
     setDocumentMetadataModalState({
       isOpen: true,
       mode: DOCUMENT_METADATA_MODAL_MODE.publish,
@@ -97,14 +110,15 @@ export default function RoomDocuments({
     });
   };
 
-  const handleDocumentMetadataModalSave = async (newDocuments, templateDocumentId) => {
-    const clonedOrTemplateDocumentId = documentMetadataModalState.cloneDocumentId || templateDocumentId;
+  const handleDocumentMetadataModalSave = async (newDocuments: ClientDocument[], templateDocumentId: string | null) => {
+    const clonedOrTemplateDocumentId =
+      (documentMetadataModalState as { cloneDocumentId?: string }).cloneDocumentId || templateDocumentId;
     const shouldNavigateToCreatedDocument = newDocuments.length === 1;
 
     if (shouldNavigateToCreatedDocument) {
       const shouldSeeDocumentInEditMode = documentMetadataModalState.mode !== DOCUMENT_METADATA_MODAL_MODE.publish;
 
-      window.location = routes.getDocUrl({
+      window.location.href = routes.getDocUrl({
         id: newDocuments[0]._id,
         slug: newDocuments[0].slug,
         view: shouldSeeDocumentInEditMode ? DOC_VIEW_QUERY_PARAM.edit : null,
@@ -115,7 +129,12 @@ export default function RoomDocuments({
       const newRoomDocumentIds = response.room.documents;
 
       setRoomDocumentIds(newRoomDocumentIds);
-      setRoomDocuments(getDocumentsByRoomDictatedOrder(newRoomDocumentIds, [...roomDocuments, ...newDocuments]));
+      setRoomDocuments(
+        getDocumentsByRoomDictatedOrder(newRoomDocumentIds, [
+          ...roomDocuments,
+          ...(newDocuments as ClientRoomDocumentMetadata[])
+        ])
+      );
       setDocumentMetadataModalState(prev => ({ ...prev, isOpen: false }));
       toast.success(t('common:changesSavedSuccessfully'));
     }
@@ -125,7 +144,7 @@ export default function RoomDocuments({
     setDocumentMetadataModalState(prev => ({ ...prev, isOpen: false }));
   };
 
-  const handleDeleteDocumentClick = doc => {
+  const handleDeleteDocumentClick = (doc: ClientRoomDocumentMetadata) => {
     confirmDocumentDelete(t, doc.title, async () => {
       await documentApiClient.hardDeletePrivateDocument(doc._id);
 
@@ -133,20 +152,20 @@ export default function RoomDocuments({
       const newRoomDocumentIds = response.room.documents;
 
       const singleRoomMediaOverview = await roomApiClient.getSingleRoomMediaOverview({ roomId });
-      setRoomMediaContext(oldContext => ({ ...oldContext, singleRoomMediaOverview }));
+      setRoomMediaContext(oldContext => ({ ...oldContext!, singleRoomMediaOverview }));
 
       setRoomDocumentIds(newRoomDocumentIds);
       setRoomDocuments(getDocumentsByRoomDictatedOrder(newRoomDocumentIds, ensureIsExcluded(roomDocuments, doc)));
     });
   };
 
-  const handleDocumentMoveUp = async movedDocIndex => {
+  const handleDocumentMoveUp = async (movedDocIndex: number) => {
     const idsOfVisibleDocumentsAbove = roomDocumentIds.filter((docId, docIndex) => {
       if (docIndex >= movedDocIndex) {
         return false;
       }
 
-      const documentIsNotDraft = !roomDocuments.find(d => d._id === docId).roomContext.draft;
+      const documentIsNotDraft = !roomDocuments.find(d => d._id === docId)!.roomContext!.draft;
       return canManageDraftDocuments || documentIsNotDraft;
     });
 
@@ -161,13 +180,13 @@ export default function RoomDocuments({
     toast.success(t('common:changesSavedSuccessfully'));
   };
 
-  const handleDocumentMoveDown = async movedDocIndex => {
+  const handleDocumentMoveDown = async (movedDocIndex: number) => {
     const idsOfVisibleDocumentsBelow = roomDocumentIds.filter((docId, docIndex) => {
       if (docIndex <= movedDocIndex) {
         return false;
       }
 
-      const documentIsNotDraft = !roomDocuments.find(d => d._id === docId).roomContext.draft;
+      const documentIsNotDraft = !roomDocuments.find(d => d._id === docId)!.roomContext!.draft;
       return canManageDraftDocuments || documentIsNotDraft;
     });
     const indexOfClosestVisibleDocumentBelow = roomDocumentIds.indexOf(idsOfVisibleDocumentsBelow[0]);
@@ -181,9 +200,9 @@ export default function RoomDocuments({
     toast.success(t('common:changesSavedSuccessfully'));
   };
 
-  const handleDocumentMove = async (fromIndex, toIndex) => {
+  const handleDocumentMove = async (fromIndex: number, toIndex: number) => {
     const reorderedDocumentIds = moveItem(roomDocumentIds, fromIndex, toIndex);
-    const clientSideDocumentsReordered = reorderedDocumentIds.map(_id => roomDocuments.find(doc => doc._id === _id));
+    const clientSideDocumentsReordered = reorderedDocumentIds.map(_id => roomDocuments.find(doc => doc._id === _id)!);
     setRoomDocuments(clientSideDocumentsReordered);
 
     const response = await roomApiClient.updateRoomDocumentsOrder({ roomId, documentIds: reorderedDocumentIds });
@@ -196,7 +215,11 @@ export default function RoomDocuments({
     toast.success(t('common:changesSavedSuccessfully'));
   };
 
-  const handleActionButtonClick = (doc, docIndex, actionButton) => {
+  const handleActionButtonClick = (
+    doc: ClientRoomDocumentMetadata,
+    docIndex: number,
+    actionButton: { key: string }
+  ) => {
     switch (actionButton.key) {
       case 'clone':
         return handleCloneDocumentClick(doc);
@@ -225,11 +248,19 @@ export default function RoomDocuments({
     );
   };
 
-  const renderDocumentActionButtons = ({ doc, docIndex, docs }) => {
-    const firstVisibleDocument = canManageDraftDocuments ? docs[0] : docs.filter(d => !d.roomContext.draft)[0];
+  const renderDocumentActionButtons = ({
+    doc,
+    docIndex,
+    docs
+  }: {
+    doc: ClientRoomDocumentMetadata;
+    docIndex: number;
+    docs: ClientRoomDocumentMetadata[];
+  }) => {
+    const firstVisibleDocument = canManageDraftDocuments ? docs[0] : docs.filter(d => !d.roomContext!.draft)[0];
     const lastVisibleDocument = canManageDraftDocuments
       ? docs.slice(-1)[0]
-      : docs.filter(d => !d.roomContext.draft).slice(-1)[0];
+      : docs.filter(d => !d.roomContext!.draft).slice(-1)[0];
 
     const actionButtons = [
       {
@@ -290,7 +321,7 @@ export default function RoomDocuments({
 
   const renderNonDraftDocumentsAsReadOnly = () => {
     const sortedNonDraftDocuments = getDocumentsByRoomDictatedOrder(roomDocumentIds, roomDocuments).filter(
-      doc => !doc.roomContext.draft
+      doc => !doc.roomContext!.draft
     );
 
     if (!sortedNonDraftDocuments.length) {
@@ -314,9 +345,15 @@ export default function RoomDocuments({
     );
   };
 
-  const renderDocumentAsManageable = ({ doc, docIndex, dragHandleProps, isDragged, isOtherDragged }) => {
+  const renderDocumentAsManageable = ({
+    doc,
+    docIndex,
+    dragHandleProps,
+    isDragged,
+    isOtherDragged
+  }: { doc: ClientRoomDocumentMetadata; docIndex: number } & DragAndDropItemState) => {
     const url = routes.getDocUrl({ id: doc._id, slug: doc.slug });
-    const isHidden = !canManageDraftDocuments && !!doc.roomContext.draft;
+    const isHidden = !canManageDraftDocuments && !!doc.roomContext!.draft;
     const actionButtons = renderDocumentActionButtons({ doc, docIndex, docs: roomDocuments });
 
     const classes = classNames(
@@ -332,7 +369,7 @@ export default function RoomDocuments({
           <a href={url}>{doc.title}</a>
         </div>
         <div className="flex items-center">
-          {!!doc.roomContext.draft && (
+          {!!doc.roomContext!.draft && (
             <div className="mr-2.5 rounded-md bg-background-base px-2 py-[2px] text-(length:--oma-font-size-sm) italic">
               {t('common:draft')}
             </div>
@@ -344,9 +381,9 @@ export default function RoomDocuments({
   };
 
   const renderDocumentsAsManageable = () => {
-    const draggableItems = roomDocuments.map((doc, docIndex) => ({
+    const draggableItems = roomDocuments.map((doc, docIndex: number) => ({
       key: doc._id,
-      render: ({ dragHandleProps, isDragged, isOtherDragged }) => {
+      render: ({ dragHandleProps, isDragged, isOtherDragged }: DragAndDropItemState) => {
         return renderDocumentAsManageable({ doc, docIndex, dragHandleProps, isDragged, isOtherDragged });
       }
     }));
@@ -361,7 +398,7 @@ export default function RoomDocuments({
   };
 
   const noDocuments = !roomDocuments.length;
-  const noNonDraftDocuments = !roomDocuments.filter(r => !r.roomContext.draft).length;
+  const noNonDraftDocuments = !roomDocuments.filter(r => !r.roomContext!.draft).length;
   const showEmptyState = noDocuments || (!canManageDocuments && noNonDraftDocuments);
 
   return (
@@ -403,13 +440,3 @@ export default function RoomDocuments({
     </section>
   );
 }
-
-RoomDocuments.propTypes = {
-  roomId: PropTypes.string.isRequired,
-  canManageDocuments: PropTypes.bool.isRequired,
-  canDeleteDocuments: PropTypes.bool.isRequired,
-  canPublishDocuments: PropTypes.bool.isRequired,
-  canManageDraftDocuments: PropTypes.bool.isRequired,
-  initialRoomDocumentIds: PropTypes.arrayOf(PropTypes.string).isRequired,
-  initialRoomDocuments: PropTypes.arrayOf(roomDocumentMetadataShape).isRequired
-};

@@ -1,20 +1,33 @@
+import type { AnyFormApi } from '@tanstack/react-form';
+import type { ClientRoom } from '../ui/client-types.ts';
 import React from 'react';
 import Info from './info.tsx';
-import PropTypes from 'prop-types';
 import { Checkbox } from './checkbox.tsx';
 import { Input } from './input.tsx';
 import { useTranslation } from 'react-i18next';
 import { requiredText } from './form-schemas.ts';
 import { useAppForm } from './form.tsx';
 import inputValidators from '../utils/input-validators.ts';
-import { roomMetadataProps } from '../ui/default-prop-types.js';
 import NeverScrollingTextArea from './never-scrolling-text-area.tsx';
 import { maxRoomShortDescriptionLength } from '../domain/validation-constants.ts';
 import { noop } from '../utils/noop.ts';
 
+export type RoomMetadata = Pick<ClientRoom, 'name' | 'slug' | 'isCollaborative' | 'shortDescription'>;
+
+/** What the parent may do with the form */
+export type RoomMetadataFormApi = AnyFormApi;
+
 // The room's metadata. `formRef` receives the form (made with `useAppForm`): the parent submits it with `submitForm`
 // and resets it with `reset()`.
-function RoomMetadataForm({ room, editMode = false, formRef, onFieldsChange = noop, onSubmit }) {
+type RoomMetadataFormProps = {
+  editMode?: boolean;
+  formRef: { current: RoomMetadataFormApi | null };
+  onFieldsChange?: () => void;
+  onSubmit: (metadata: RoomMetadata) => void;
+  room: RoomMetadata;
+};
+
+function RoomMetadataForm({ room, editMode = false, formRef, onFieldsChange = noop, onSubmit }: RoomMetadataFormProps) {
   const { t } = useTranslation('roomMetadataForm');
 
   const form = useAppForm({
@@ -32,7 +45,7 @@ function RoomMetadataForm({ room, editMode = false, formRef, onFieldsChange = no
   formRef.current = form;
 
   const nameSchema = requiredText(t('roomNameRequired'));
-  const validateSlug = ({ value }) =>
+  const validateSlug = ({ value }: { value: string }) =>
     value && !inputValidators.isValidSlug(value) ? t('common:invalidSlug') : undefined;
 
   const columns = editMode ? 'half' : undefined;
@@ -90,20 +103,5 @@ function RoomMetadataForm({ room, editMode = false, formRef, onFieldsChange = no
     </form.AppForm>
   );
 }
-
-const roomMetadataFormShape = {
-  ...roomMetadataProps,
-  _id: PropTypes.string
-};
-
-RoomMetadataForm.propTypes = {
-  editMode: PropTypes.bool,
-  formRef: PropTypes.shape({
-    current: PropTypes.object
-  }).isRequired,
-  onFieldsChange: PropTypes.func,
-  onSubmit: PropTypes.func.isRequired,
-  room: PropTypes.shape(roomMetadataFormShape).isRequired
-};
 
 export default RoomMetadataForm;

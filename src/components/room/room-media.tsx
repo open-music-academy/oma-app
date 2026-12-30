@@ -1,5 +1,6 @@
-import by from 'thenby';
-import PropTypes from 'prop-types';
+import type { ChangeEvent } from 'react';
+import type { ClientRoomMediaItem } from '../../ui/client-types.ts';
+import { firstBy as by } from 'thenby';
 import prettyBytes from 'pretty-bytes';
 import EmptyState from '../empty-state.tsx';
 import Logger from '../../common/logger.ts';
@@ -29,21 +30,25 @@ const logger = new Logger(import.meta.url);
 
 const MIN_DOWNLOAD_INTERVAL_IN_MS = 2000;
 
-export default function RoomMedia({ roomId }) {
+type RoomMediaProps = {
+  roomId: string;
+};
+
+export default function RoomMedia({ roomId }: RoomMediaProps) {
   const isMounted = useIsMounted();
   const { uiLocale } = useLocale();
   const { t } = useTranslation('roomMedia');
   const httpClient = useService(HttpClient);
   const roomMediaContext = useRoomMediaContext();
-  const setRoomMediaContext = useSetRoomMediaContext();
+  const setRoomMediaContext = useSetRoomMediaContext()!;
   const roomApiClient = useSessionAwareApiClient(RoomApiClient);
 
   const [isSaving, setIsSaving] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [filterText, setFilterText] = useState(null);
-  const [roomMediaItems, setRoomMediaItems] = useState([]);
+  const [filterText, setFilterText] = useState<string | null>(null);
+  const [roomMediaItems, setRoomMediaItems] = useState<ClientRoomMediaItem[]>([]);
   const [isDownloading, setIsDownloading] = useState(false);
-  const [filteredRoomMediaItems, setFilteredRoomMediaItems] = useState([]);
+  const [filteredRoomMediaItems, setFilteredRoomMediaItems] = useState<ClientRoomMediaItem[]>([]);
 
   const loadInitialData = useCallback(async () => {
     try {
@@ -70,7 +75,7 @@ export default function RoomMedia({ roomId }) {
     setFilteredRoomMediaItems(newFilteredRoomMediaItems);
   }, [roomMediaItems, filterText]);
 
-  const downloadRoomMediaItems = async roomMediaItemsToDownload => {
+  const downloadRoomMediaItems = async (roomMediaItemsToDownload: ClientRoomMediaItem[]) => {
     try {
       setIsDownloading(true);
       for (const roomMediaItem of roomMediaItemsToDownload) {
@@ -91,12 +96,12 @@ export default function RoomMedia({ roomId }) {
     }
   };
 
-  const handleFilterTextChange = event => {
+  const handleFilterTextChange = (event: ChangeEvent<HTMLInputElement>) => {
     const { value } = event.target;
     setFilterText(value);
   };
 
-  const handleDeleteRoomMediaItem = async roomMediaItem => {
+  const handleDeleteRoomMediaItem = async (roomMediaItem: ClientRoomMediaItem) => {
     setIsSaving(true);
     try {
       const singleRoomMediaOverview = await roomApiClient.deleteRoomMedia({
@@ -104,7 +109,7 @@ export default function RoomMedia({ roomId }) {
         roomMediaItemId: roomMediaItem._id
       });
       setRoomMediaItems(singleRoomMediaOverview.roomStorage.roomMediaItems);
-      setRoomMediaContext(oldContext => ({ ...oldContext, singleRoomMediaOverview }));
+      setRoomMediaContext(oldContext => ({ ...oldContext!, singleRoomMediaOverview }));
     } catch (error) {
       handleApiError({ error, logger, t });
     } finally {
@@ -116,15 +121,15 @@ export default function RoomMedia({ roomId }) {
     downloadRoomMediaItems(filteredRoomMediaItems);
   };
 
-  const handleRoomMediaItemDownloadClick = roomMediaItem => {
+  const handleRoomMediaItemDownloadClick = (roomMediaItem: ClientRoomMediaItem) => {
     downloadRoomMediaItems([roomMediaItem]);
   };
 
-  const handleRoomMediaItemDeleteClick = roomMediaItem => {
+  const handleRoomMediaItemDeleteClick = (roomMediaItem: ClientRoomMediaItem) => {
     confirmMediaFileHardDelete(t, roomMediaItem.name, () => handleDeleteRoomMediaItem(roomMediaItem));
   };
 
-  const renderRoomMediaItem = roomMediaItem => {
+  const renderRoomMediaItem = (roomMediaItem: ClientRoomMediaItem) => {
     const canDelete = roomMediaContext?.isDeletionEnabled || false;
     const Icon = getResourceIconByResourceType({ resourceType: roomMediaItem.resourceType });
 
@@ -185,7 +190,7 @@ export default function RoomMedia({ roomId }) {
             <div className="mb-[30px] grid grid-cols-[1fr_auto] grid-rows-[auto] items-center gap-[15px] phone:grid-cols-[100%] phone:grid-rows-[repeat(1,auto)]">
               <FilterInput
                 className="RoomMedia-textFilter w-full max-w-[300px] phone:max-w-none"
-                value={filterText}
+                value={filterText!}
                 onChange={handleFilterTextChange}
               />
               <Button disabled={!filteredRoomMediaItems.length} onClick={handleRoomMediaItemsDownloadClick}>
@@ -207,7 +212,3 @@ export default function RoomMedia({ roomId }) {
     </div>
   );
 }
-
-RoomMedia.propTypes = {
-  roomId: PropTypes.string.isRequired
-};

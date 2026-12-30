@@ -1,14 +1,15 @@
-import by from 'thenby';
+import type { StoragePlan } from '../../ui/client-types.ts';
+import { firstBy as by } from 'thenby';
 import prettyBytes from 'pretty-bytes';
 import Logger from '../../common/logger.ts';
-import { DataTable } from '../data-table.tsx';
+import { DataTable, type DataTableColumn } from '../data-table.tsx';
 import { toast } from 'sonner';
 import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../locale-context.tsx';
 import { IconPlus } from '../icons/icons.tsx';
 import EditIcon from '../icons/general/edit-icon.tsx';
-import SortingSelector from '../sorting-selector.tsx';
+import SortingSelector, { type Sorting } from '../sorting-selector.tsx';
 import StoragePlanModal from '../storage-plan-modal.tsx';
 import DeleteIcon from '../icons/general/delete-icon.tsx';
 import { handleApiError } from '../../ui/error-helper.ts';
@@ -20,18 +21,20 @@ import ActionButton, { ACTION_BUTTON_INTENT, ActionButtonGroup } from '../action
 
 const logger = new Logger(import.meta.url);
 
+type StoragePlanWithUserCount = StoragePlan & { assignedUserCount?: number };
+
 function StoragePlansTab() {
   const { uiLocale } = useLocale();
   const { t } = useTranslation('storagePlansTab');
   const [isSaving, setIsSaving] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [storagePlans, setStoragePlans] = useState([]);
-  const [editedStoragePlan, setEditedStoragePlan] = useState(null);
-  const [storagePlanNamesInUse, setStoragePlanNamesInUse] = useState([]);
-  const [displayedStoragePlans, setDisplayedStoragePlans] = useState([]);
+  const [storagePlans, setStoragePlans] = useState<StoragePlanWithUserCount[]>([]);
+  const [editedStoragePlan, setEditedStoragePlan] = useState<StoragePlan | null>(null);
+  const [storagePlanNamesInUse, setStoragePlanNamesInUse] = useState<string[]>([]);
+  const [displayedStoragePlans, setDisplayedStoragePlans] = useState<StoragePlanWithUserCount[]>([]);
   const storagePlanApiClient = useSessionAwareApiClient(StoragePlanApiClient);
   const [isStoragePlanModalOpen, setIsStoragePlanModalOpen] = useState(false);
-  const [sorting, setSorting] = useState({ value: 'name', direction: 'asc' });
+  const [sorting, setSorting] = useState<Sorting>({ value: 'name', direction: 'asc' });
 
   useEffect(() => {
     (async () => {
@@ -47,7 +50,7 @@ function StoragePlansTab() {
     })();
   }, [storagePlanApiClient, t]);
 
-  const handleEditClick = storagePlan => {
+  const handleEditClick = (storagePlan: StoragePlanWithUserCount) => {
     const { _id, name, maxBytes } = storagePlan;
     setEditedStoragePlan({ _id, name, maxBytes });
     setStoragePlanNamesInUse(storagePlans.filter(plan => plan._id !== storagePlan._id).map(plan => plan.name));
@@ -60,7 +63,7 @@ function StoragePlansTab() {
     setIsStoragePlanModalOpen(true);
   };
 
-  const handleDeleteClick = storagePlan => {
+  const handleDeleteClick = (storagePlan: StoragePlanWithUserCount) => {
     confirmStoragePlanDeletion(t, storagePlan, async () => {
       try {
         setIsSaving(true);
@@ -75,7 +78,7 @@ function StoragePlansTab() {
     });
   };
 
-  const handleModalOk = async storagePlan => {
+  const handleModalOk = async (storagePlan: StoragePlanWithUserCount) => {
     try {
       setIsSaving(true);
 
@@ -111,11 +114,11 @@ function StoragePlansTab() {
     setIsStoragePlanModalOpen(false);
   };
 
-  const handleSortingChange = ({ value, direction }) => setSorting({ value, direction });
+  const handleSortingChange = ({ value, direction }: Sorting) => setSorting({ value, direction });
 
-  const renderMaxBytes = maxBytes => prettyBytes(maxBytes, { locale: uiLocale });
+  const renderMaxBytes = (maxBytes: number) => prettyBytes(maxBytes, { locale: uiLocale });
 
-  const renderActions = storagePlan => {
+  const renderActions = (storagePlan: StoragePlanWithUserCount) => {
     return (
       <ActionButtonGroup>
         <ActionButton
@@ -143,7 +146,7 @@ function StoragePlansTab() {
   ];
 
   const sorters = useMemo(
-    () => ({
+    (): Record<string, (plans: StoragePlanWithUserCount[]) => StoragePlanWithUserCount[]> => ({
       name: documentsToSort =>
         documentsToSort.sort(by(doc => doc.name, { direction: sorting.direction, ignoreCase: true })),
       capacity: documentsToSort => documentsToSort.sort(by(doc => doc.maxBytes, sorting.direction)),
@@ -159,7 +162,7 @@ function StoragePlansTab() {
     setDisplayedStoragePlans(sortedPlans);
   }, [storagePlans, sorting, sorters]);
 
-  const columns = [
+  const columns: DataTableColumn<StoragePlanWithUserCount>[] = [
     { id: 'name', accessorKey: 'name', header: t('common:name') },
     { id: 'maxBytes', header: t('common:capacity'), cell: ({ row }) => renderMaxBytes(row.original.maxBytes) },
     {

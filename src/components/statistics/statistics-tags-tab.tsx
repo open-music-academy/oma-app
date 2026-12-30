@@ -1,9 +1,10 @@
-import by from 'thenby';
+import type StatisticsService from '../../services/statistics-service.ts';
+import { firstBy as by } from 'thenby';
 import { TAB } from './constants.ts';
 import routes from '../../utils/routes.ts';
 import FilterInput from '../filter-input.tsx';
 import { useTranslation } from 'react-i18next';
-import { DataTable } from '../data-table.tsx';
+import { DataTable, type DataTableColumn } from '../data-table.tsx';
 import { Tag } from '../tag.tsx';
 import { Select } from '../select.tsx';
 import { Spin } from '../spin.tsx';
@@ -14,10 +15,22 @@ import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
 import StatisticsApiClient from '../../api-clients/statistics-api-client.ts';
 import { useDebouncedFetchingState, useInitialQuery } from '../../ui/hooks.ts';
 import React, { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
-import { createSorter, useSorting, useSortingConfiguration } from '../../ui/sorting-hooks.ts';
+import { type SortingValues, createSorter, useSorting, useSortingConfiguration } from '../../ui/sorting-hooks.ts';
 import { createTextFilter, useFiltering, useFilteringConfiguration } from '../../ui/filtering-hooks.ts';
 import { useNumberFormat } from '../locale-context.tsx';
 import { tableWithPaginationClassName } from '../utility-classes.ts';
+
+type TagUsage = Awaited<ReturnType<StatisticsService['getTagsWithUsageCounts']>>[number];
+
+type CountKey = 'totalCount' | 'documentCount' | 'mediaLibraryItemCount';
+
+type Totals = Record<CountKey, number>;
+
+type TagDetailsEntry = {
+  isLoading: boolean;
+  hasError: boolean;
+  tagDetails: Awaited<ReturnType<StatisticsService['getTagUsageDetails']>> | null;
+};
 
 const TAG_CATEGORY_FILTER = {
   documentsAndMedia: 'documentsAndMedia',
@@ -51,25 +64,25 @@ const filteringParams = {
 };
 
 const tagSorter = createSorter('tag', 'tag', 'sortedByTag', direction =>
-  by(item => item.tag, { direction, ignoreCase: true })
+  by((item: TagUsage) => item.tag, { direction, ignoreCase: true })
 );
 const lengthSorter = createSorter('length', 'length', 'sortedByLength', direction =>
-  by(item => item.tag.length, { direction })
+  by((item: TagUsage) => item.tag.length, { direction })
 );
 const totalCountSorter = createSorter('totalCount', 'totalCount', 'sortedByTotalCount', direction =>
-  by(item => item.totalCount, { direction })
+  by((item: TagUsage) => item.totalCount, { direction })
 );
 const documentCountSorter = createSorter('documentCount', 'documentCount', 'sortedByDocumentCount', direction =>
-  by(item => item.documentCount, { direction })
+  by((item: TagUsage) => item.documentCount, { direction })
 );
 const mediaLibraryItemCountSorter = createSorter(
   'mediaLibraryItemCount',
   'mediaLibraryItemCount',
   'sortedByMediaLibraryItemCount',
-  direction => by(item => item.mediaLibraryItemCount, { direction })
+  direction => by((item: TagUsage) => item.mediaLibraryItemCount, { direction })
 );
 
-const sortingParams = {
+const sortingParams: { sorters: ReturnType<typeof createSorter<TagUsage>>[]; defaultSorting: SortingValues } = {
   sorters: [tagSorter, lengthSorter, totalCountSorter, documentCountSorter, mediaLibraryItemCountSorter],
   defaultSorting: [['totalCount', SORTING_DIRECTION.desc]]
 };
@@ -97,10 +110,10 @@ function StatisticsTagsTab() {
   const { sorting, handleSortingSelectorChange, sortItems } = useSorting(initialQuery, sortingConfiguration);
   const { paging, handlePageChange, adjustPagingToItems } = usePaging(initialQuery);
 
-  const [totals, setTotals] = useState({});
-  const [allItems, setAllItems] = useState([]);
-  const [tagDetailsMap, setTagDetailsMap] = useState({});
-  const [displayedItems, setDisplayedItems] = useState([]);
+  const [totals, setTotals] = useState<Totals | null>(null);
+  const [allItems, setAllItems] = useState<TagUsage[]>([]);
+  const [tagDetailsMap, setTagDetailsMap] = useState<Record<string, TagDetailsEntry>>({});
+  const [displayedItems, setDisplayedItems] = useState<TagUsage[]>([]);
 
   const fetchItems = useCallback(async () => {
     try {
@@ -113,7 +126,7 @@ function StatisticsTagsTab() {
   }, [setIsFetchingItems, statisticsApiClient]);
 
   const fetchTagDetails = useCallback(
-    async tag => {
+    async (tag: string) => {
       setTagDetailsMap(oldValue => ({
         ...oldValue,
         [tag]: { isLoading: true, hasError: false, tagDetails: null }
@@ -182,7 +195,7 @@ function StatisticsTagsTab() {
     return Object.values(TAG_CATEGORY_FILTER).map(value => ({ value, label: t(`tagCategoryFilter_${value}`) }));
   }, [t]);
 
-  const renderExpandedRow = ({ tag }) => {
+  const renderExpandedRow = ({ tag }: TagUsage) => {
     const entry = tagDetailsMap[tag];
     if (!entry) {
       setTimeout(() => fetchTagDetails(tag), 0);
@@ -206,11 +219,11 @@ function StatisticsTagsTab() {
 
     return (
       <div className="text-(length:--oma-font-size-sm)">
-        {!!entry.tagDetails.documents.length && (
+        {!!entry.tagDetails!.documents.length && (
           <Fragment>
             <div className="mb-[5px] font-bold not-first:mt-5">{t('documents')}:</div>
             <ul className="m-0 list-none p-0">
-              {entry.tagDetails.documents.map(doc => (
+              {entry.tagDetails!.documents.map(doc => (
                 <li key={doc._id}>
                   <a href={routes.getDocUrl({ id: doc._id, slug: doc.slug })}>{doc.title}</a>
                 </li>
@@ -218,11 +231,11 @@ function StatisticsTagsTab() {
             </ul>
           </Fragment>
         )}
-        {!!entry.tagDetails.mediaLibraryItems.length && (
+        {!!entry.tagDetails!.mediaLibraryItems.length && (
           <Fragment>
             <div className="mb-[5px] font-bold not-first:mt-5">{t('mediaLibraryItems')}:</div>
             <ul className="m-0 list-none p-0">
-              {entry.tagDetails.mediaLibraryItems.map(item => (
+              {entry.tagDetails!.mediaLibraryItems.map(item => (
                 <li key={item._id}>
                   <a href={routes.getMediaLibraryItemUrl(item._id)}>{item.name}</a>
                 </li>
@@ -230,11 +243,11 @@ function StatisticsTagsTab() {
             </ul>
           </Fragment>
         )}
-        {!!entry.tagDetails.companionTags.length && (
+        {!!entry.tagDetails!.companionTags.length && (
           <Fragment>
             <div className="mb-[5px] font-bold not-first:mt-5">{t('companionTags')}:</div>
             <div className="leading-[200%]">
-              {entry.tagDetails.companionTags.map(ctag => (
+              {entry.tagDetails!.companionTags.map(ctag => (
                 <span key={ctag.tag} className="whitespace-nowrap not-last:mr-[15px]">
                   <Tag>{ctag.tag}</Tag>
                   <span className="text-(length:--oma-font-size-xs)">({ctag.count})</span>
@@ -247,7 +260,7 @@ function StatisticsTagsTab() {
     );
   };
 
-  const renderColumnTitleWithCountSubtitle = ({ title, count = 0 }) => {
+  const renderColumnTitleWithCountSubtitle = ({ title, count = 0 }: { title: string; count?: number }) => {
     return (
       <div className="leading-narrow-em">
         <div>{title}</div>
@@ -256,14 +269,18 @@ function StatisticsTagsTab() {
     );
   };
 
-  const renderCountColumn = (key, columnHeaderKey, totalKey) => ({
+  const renderCountColumn = (
+    key: CountKey,
+    columnHeaderKey: string,
+    totalKey: CountKey
+  ): DataTableColumn<TagUsage> => ({
     id: key,
     accessorKey: key,
     header: () => renderColumnTitleWithCountSubtitle({ title: t(columnHeaderKey), count: totals?.[totalKey] }),
     meta: { align: 'center', width: '140px' }
   });
 
-  const tableColumns = [
+  const tableColumns: DataTableColumn<TagUsage>[] = [
     { id: 'tag', accessorKey: 'tag', header: t('tag') },
     renderCountColumn('totalCount', 'frequencyHeaderTotal', 'totalCount'),
     {
@@ -292,7 +309,7 @@ function StatisticsTagsTab() {
           options={tagCategoryFilterOptions}
           value={getTextFilterValue('tagCategory')}
           className="min-w-[220px]"
-          onChange={newValue => handleTextFilterChange('tagCategory', newValue)}
+          onChange={newValue => handleTextFilterChange('tagCategory', newValue as string)}
         />
         <div className="grid [justify-content:end]">
           <SortingSelector

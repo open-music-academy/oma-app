@@ -1,4 +1,6 @@
-import by from 'thenby';
+import type { ChangeEvent, MouseEvent } from 'react';
+import type { ClientDocumentCategory, ClientRequest } from '../../ui/client-types.ts';
+import { firstBy as by } from 'thenby';
 import Spinner from '../spinner.tsx';
 import { TAB } from './constants.ts';
 import Markdown from '../markdown.tsx';
@@ -25,6 +27,8 @@ import DocumentCategoryApiClient from '../../api-clients/document-category-api-c
 import { ensureIsExcluded, ensureIsIncluded, replaceItem } from '../../utils/array-utils.ts';
 import { dangerActionButtonClassName } from '../utility-classes.ts';
 
+type CategoryDocument = NonNullable<ClientDocumentCategory['documents']>[number];
+
 function getDefaultMetadataModalState() {
   return {
     isOpen: false,
@@ -37,7 +41,7 @@ function getDefaultMetadataModalState() {
   };
 }
 
-const getSanitizedQueryFromRequest = request => {
+const getSanitizedQueryFromRequest = (request: ClientRequest) => {
   const query = request.query.tab === TAB.documentCategories ? request.query : {};
   return { filter: (query.filter || '').trim() };
 };
@@ -48,9 +52,9 @@ function ContentManagementDocumentCategoriesTab() {
   const { t } = useTranslation('contentManagementDocumentCategoriesTab');
   const documentCategoryApiClient = useService(DocumentCategoryApiClient);
 
-  const [allDocumentCategories, setAllDocumentCategories] = useState([]);
+  const [allDocumentCategories, setAllDocumentCategories] = useState<ClientDocumentCategory[]>([]);
   const [fetchingData, setFetchingData] = useDebouncedFetchingState(true);
-  const [displayedDocumentCategories, setDisplayedDocumentCategories] = useState([]);
+  const [displayedDocumentCategories, setDisplayedDocumentCategories] = useState<ClientDocumentCategory[]>([]);
   const [metadataModalState, setMetadataModalState] = useState(getDefaultMetadataModalState());
 
   const requestQuery = useMemo(() => getSanitizedQueryFromRequest(request), [request]);
@@ -86,7 +90,7 @@ function ContentManagementDocumentCategoriesTab() {
     setDisplayedDocumentCategories(filteredAndSortedCategories);
   }, [allDocumentCategories, filter]);
 
-  const handleFilterChange = event => {
+  const handleFilterChange = (event: ChangeEvent<HTMLInputElement>) => {
     const newFilter = event.target.value;
     setFilter(newFilter);
   };
@@ -95,7 +99,7 @@ function ContentManagementDocumentCategoriesTab() {
     setMetadataModalState({ ...getDefaultMetadataModalState(), isOpen: true });
   };
 
-  const handleMetadataModalSave = savedDocumentCategory => {
+  const handleMetadataModalSave = (savedDocumentCategory: ClientDocumentCategory) => {
     const newDocumentCategories = metadataModalState.isEditing
       ? replaceItem(allDocumentCategories, savedDocumentCategory)
       : [...allDocumentCategories, savedDocumentCategory];
@@ -108,7 +112,7 @@ function ContentManagementDocumentCategoriesTab() {
     setMetadataModalState(prev => ({ ...prev, isOpen: false }));
   };
 
-  const handleDocumentCategoryEditClick = (event, documentCategory) => {
+  const handleDocumentCategoryEditClick = (event: MouseEvent, documentCategory: ClientDocumentCategory) => {
     event.stopPropagation();
     setMetadataModalState(prev => ({
       ...prev,
@@ -118,7 +122,7 @@ function ContentManagementDocumentCategoriesTab() {
     }));
   };
 
-  const handleDocumentCategoryDeleteClick = (event, documentCategory) => {
+  const handleDocumentCategoryDeleteClick = (event: MouseEvent, documentCategory: ClientDocumentCategory) => {
     event.stopPropagation();
 
     confirmDocumentCategoryDelete(t, documentCategory.name, async () => {
@@ -128,7 +132,7 @@ function ContentManagementDocumentCategoriesTab() {
     });
   };
 
-  const handleDocumentSelectorButtonClick = async (documentCategory, documentId) => {
+  const handleDocumentSelectorButtonClick = async (documentCategory: ClientDocumentCategory, documentId: string) => {
     const apiResponse = await documentCategoryApiClient.updateDocumentCategoryDocuments({
       documentCategoryId: documentCategory._id,
       documentIds: ensureIsIncluded([...documentCategory.documentIds], documentId)
@@ -138,7 +142,7 @@ function ContentManagementDocumentCategoriesTab() {
     setAllDocumentCategories(newDocumentCategories);
   };
 
-  const handleRemoveDocumentClick = async (documentCategory, documentId) => {
+  const handleRemoveDocumentClick = async (documentCategory: ClientDocumentCategory, documentId: string) => {
     const apiResponse = await documentCategoryApiClient.updateDocumentCategoryDocuments({
       documentCategoryId: documentCategory._id,
       documentIds: ensureIsExcluded([...documentCategory.documentIds], documentId)
@@ -148,7 +152,7 @@ function ContentManagementDocumentCategoriesTab() {
     setAllDocumentCategories(newDocumentCategories);
   };
 
-  const renderDocument = (documentCategory, doc) => {
+  const renderDocument = (documentCategory: ClientDocumentCategory, doc: CategoryDocument) => {
     const url = routes.getDocUrl({ id: doc._id, slug: doc.slug });
     return (
       <div
@@ -172,10 +176,10 @@ function ContentManagementDocumentCategoriesTab() {
     );
   };
 
-  const renderDocuments = documentCategory => {
+  const renderDocuments = (documentCategory: ClientDocumentCategory) => {
     return (
       <div>
-        {documentCategory.documents.map(doc => renderDocument(documentCategory, doc))}
+        {documentCategory.documents!.map(doc => renderDocument(documentCategory, doc))}
         <div className="p-2.5">
           <DocumentSelector
             useSelectButton
@@ -187,7 +191,7 @@ function ContentManagementDocumentCategoriesTab() {
     );
   };
 
-  const renderDocumentCategory = documentCategory => {
+  const renderDocumentCategory = (documentCategory: ClientDocumentCategory) => {
     const label = <DocumentCategoryDisplay documentCategory={documentCategory} />;
 
     const extra = (

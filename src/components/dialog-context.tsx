@@ -1,23 +1,36 @@
-import { useModal } from './confirm.tsx';
-import PropTypes from 'prop-types';
+import type { ReactNode } from 'react';
+import type { TFunction } from 'i18next';
+import { useModal, type ModalApi } from './confirm.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useContext, useMemo } from 'react';
 import { confirmWithPassword, reloginAfterSessionExpired } from './confirmation-dialogs.tsx';
 
-const DialogContext = React.createContext();
+type Dialogs = ReturnType<typeof createDialogsContextValue>;
 
-function createDialogsContextValue(modal, t) {
+const DialogContext = React.createContext<Dialogs | null>(null);
+
+// The arguments of a dialog after the modal API and the translation function
+type DialogArguments<T extends (...args: never[]) => unknown> =
+  Parameters<T> extends [ModalApi, TFunction, ...infer Rest] ? Rest : never;
+
+function createDialogsContextValue(modal: ModalApi, t: TFunction) {
   return {
-    confirmWithPassword: (...args) => confirmWithPassword(modal, t, ...args),
-    reloginAfterSessionExpired: (...args) => reloginAfterSessionExpired(modal, t, ...args)
+    confirmWithPassword: (...args: DialogArguments<typeof confirmWithPassword>) =>
+      confirmWithPassword(modal, t, ...args),
+    reloginAfterSessionExpired: (...args: DialogArguments<typeof reloginAfterSessionExpired>) =>
+      reloginAfterSessionExpired(modal, t, ...args)
   };
 }
 
 export function useDialogs() {
-  return useContext(DialogContext);
+  return useContext(DialogContext)!;
 }
 
-export function DialogProvider({ children = null }) {
+type DialogProviderProps = {
+  children?: ReactNode | null;
+};
+
+export function DialogProvider({ children = null }: DialogProviderProps) {
   const { t } = useTranslation();
   const [modal, contextHolder] = useModal();
   const value = useMemo(() => createDialogsContextValue(modal, t), [modal, t]);
@@ -29,7 +42,3 @@ export function DialogProvider({ children = null }) {
     </DialogContext.Provider>
   );
 }
-
-DialogProvider.propTypes = {
-  children: PropTypes.node
-};

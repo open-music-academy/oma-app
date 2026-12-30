@@ -1,5 +1,19 @@
+import type { ChangeEvent } from 'react';
+import type { FormItemProps } from './form.tsx';
+import type { RadioChangeEvent } from './radio.tsx';
+import type { SelectValueProp } from './select.tsx';
+import type { CloningStrategy, DocumentMetadataModalMode } from './document-metadata-modal-utils.ts';
+import type {
+  ClientDocument,
+  ClientDocumentExtendedMetadata,
+  ClientPublicContext,
+  ClientRoom,
+  ClientRoomContext,
+  ClientUser,
+  DocumentMetadataEdit
+} from '../ui/client-types.ts';
+import type { CheckboxChangeEvent } from './checkbox.tsx';
 import Info from './info.tsx';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import Markdown from './markdown.tsx';
 import TagSelect from './tag-select.tsx';
@@ -27,7 +41,6 @@ import DocumentApiClient from '../api-clients/document-api-client.ts';
 import permissions, { hasUserPermission } from '../domain/permissions.ts';
 import { ensureIsExcluded, ensureIsIncluded } from '../utils/array-utils.ts';
 import React, { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
-import { documentExtendedMetadataShape, documentMetadataEditShape } from '../ui/default-prop-types.js';
 import { Form, FormItem } from './form.tsx';
 import { Empty } from './empty.tsx';
 import { Collapse } from './collapse.tsx';
@@ -63,13 +76,21 @@ const RadioButton = Radio.Button;
 const logger = new Logger(import.meta.url);
 
 // A field's validation state (`getValidationState`) as the props of its form item
-const getFormItemValidationProps = ({ required = false, validateStatus, help }) => ({
+const getFormItemValidationProps = ({
+  required = false,
+  validateStatus,
+  help
+}: {
+  required?: boolean;
+  validateStatus: 'success' | 'error';
+  help: string | null;
+}): Pick<FormItemProps, 'required' | 'status' | 'help'> => ({
   required,
   status: validateStatus === 'error' ? 'error' : '',
   help
 });
 
-const getDefaultPublicContext = () => ({
+const getDefaultPublicContext = (): ClientPublicContext => ({
   allowedEditors: [],
   protected: false,
   archived: false,
@@ -77,10 +98,22 @@ const getDefaultPublicContext = () => ({
   review: ''
 });
 
-const getDefaultRoomContext = () => ({
+const getDefaultRoomContext = (): ClientRoomContext => ({
   draft: false,
   inputSubmittingDisabled: false
 });
+
+export type DocumentMetadataModalProps = {
+  allowDraftInRoomContext?: boolean;
+  allowMultipleInCreateMode?: boolean;
+  documentToClone?: ClientDocumentExtendedMetadata | null;
+  // Of a new document only the room is known
+  initialDocumentMetadata: Partial<DocumentMetadataEdit> & { _id?: string; roomId?: string | null };
+  isOpen: boolean;
+  mode: DocumentMetadataModalMode;
+  onClose: () => void;
+  onSave: (savedDocuments: ClientDocument[], templateDocumentId: string | null) => void;
+};
 
 function DocumentMetadataModal({
   isOpen,
@@ -91,7 +124,7 @@ function DocumentMetadataModal({
   allowMultipleInCreateMode = false,
   documentToClone = null,
   initialDocumentMetadata
-}) {
+}: DocumentMetadataModalProps) {
   const user = useUser();
   const settings = useSettings();
   const { uiLanguage } = useLocale();
@@ -102,15 +135,15 @@ function DocumentMetadataModal({
   const documentApiClient = useSessionAwareApiClient(DocumentApiClient);
 
   const [isSaving, setIsSaving] = useState(false);
-  const [availableRooms, setAvailableRooms] = useState([]);
+  const [availableRooms, setAvailableRooms] = useState<ClientRoom[]>([]);
   const [isLoadingRooms, setIsLoadingRooms] = useState(false);
 
   const [slug, setSlug] = useState('');
-  const [tags, setTags] = useState([]);
+  const [tags, setTags] = useState<string[]>([]);
   const [title, setTitle] = useState('');
-  const [language, setLanguage] = useState(null);
-  const [roomContext, setRoomContext] = useState(null);
-  const [publicContext, setPublicContext] = useState(null);
+  const [language, setLanguage] = useState<string | null>(null);
+  const [roomContext, setRoomContext] = useState<ClientRoomContext | null>(null);
+  const [publicContext, setPublicContext] = useState<ClientPublicContext | null>(null);
   const [shortDescription, setShortDescription] = useState('');
   const [revisionCreatedBecause, setRevisionCreatedBecause] = useState('');
 
@@ -119,7 +152,7 @@ function DocumentMetadataModal({
   const [cloningTargetRoomId, setCloningTargetRoomId] = useState('');
   const [useTemplateDocument, setUseTemplateDocument] = useState(false);
   const [showExtendedSaveScreen, setShowExtendedSaveScreen] = useState(false);
-  const [cloningStrategy, setCloningStrategy] = useState(CLONING_STRATEGY.none);
+  const [cloningStrategy, setCloningStrategy] = useState<CloningStrategy>(CLONING_STRATEGY.none);
 
   const documentRoomId = useMemo(
     () =>
@@ -210,7 +243,7 @@ function DocumentMetadataModal({
 
   const invalidFieldsExist = () => Object.values(validationState).some(field => field.validateStatus === 'error');
 
-  const handleTagSuggestionsNeeded = searchText => {
+  const handleTagSuggestionsNeeded = (searchText: string) => {
     return documentApiClient.getDocumentTagSuggestions(searchText).catch(error => {
       handleApiError({ error, logger, t });
       return [];
@@ -236,7 +269,7 @@ function DocumentMetadataModal({
     onClose();
   };
 
-  const handleUserSuggestionsNeeded = async searchText => {
+  const handleUserSuggestionsNeeded = async (searchText: string) => {
     try {
       const { users } = await userApiClient.searchUsers({ query: searchText });
       return users;
@@ -246,108 +279,108 @@ function DocumentMetadataModal({
     }
   };
 
-  const handleCloningStrategyChange = value => {
-    setCloningStrategy(value);
+  const handleCloningStrategyChange = (value: SelectValueProp) => {
+    setCloningStrategy(value as CloningStrategy);
   };
 
-  const handleCloningTargetRoomIdChange = value => {
-    setCloningTargetRoomId(value);
+  const handleCloningTargetRoomIdChange = (value: SelectValueProp) => {
+    setCloningTargetRoomId(value as string);
   };
 
-  const handleTitleChange = event => {
+  const handleTitleChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { value } = event.target;
     setTitle(value);
   };
 
-  const handleShortDescriptionChange = event => {
+  const handleShortDescriptionChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { value } = event.target;
     setShortDescription(value);
   };
 
-  const handleLanguageChange = value => {
+  const handleLanguageChange = (value: string) => {
     setLanguage(value);
   };
 
-  const handleSlugChange = event => {
+  const handleSlugChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { value } = event.target;
     setSlug(value);
   };
 
-  const handleGenerateSequenceChange = event => {
+  const handleGenerateSequenceChange = (event: CheckboxChangeEvent) => {
     const { checked } = event.target;
     setGenerateSequence(checked);
     setUseTemplateDocument(false);
   };
 
-  const handleSequenceCountChange = value => {
-    setSequenceCount(value);
+  const handleSequenceCountChange = (value: number | null) => {
+    setSequenceCount(value!);
   };
 
-  const handleUseTemplateDocumentChange = event => {
+  const handleUseTemplateDocumentChange = (event: RadioChangeEvent) => {
     const { value } = event.target;
-    setUseTemplateDocument(value);
+    setUseTemplateDocument(value as boolean);
   };
 
-  const handleAllowedEditorsChange = value => {
-    setPublicContext(prevState => ({ ...prevState, allowedEditors: value }));
+  const handleAllowedEditorsChange = (value: ClientUser[]) => {
+    setPublicContext(prevState => ({ ...prevState!, allowedEditors: value }));
   };
 
-  const handleProtectedChange = event => {
+  const handleProtectedChange = (event: CheckboxChangeEvent) => {
     setPublicContext(prevState => {
       const newProtected = event.target.checked;
 
-      let newAllowedEditors = prevState.allowedEditors;
+      let newAllowedEditors = prevState!.allowedEditors;
       if (
         !publicContextPermissions.canManageAssignedEditors
         && publicContextPermissions.canProtectOwnDocWhenCreating
         && mode !== DOCUMENT_METADATA_MODAL_MODE.update
       ) {
         newAllowedEditors = newProtected
-          ? ensureIsIncluded(newAllowedEditors, user)
-          : ensureIsExcluded(newAllowedEditors, user);
+          ? ensureIsIncluded(newAllowedEditors, user!)
+          : ensureIsExcluded(newAllowedEditors, user!);
       }
 
-      return { ...prevState, protected: newProtected, allowedEditors: newAllowedEditors };
+      return { ...prevState!, protected: newProtected, allowedEditors: newAllowedEditors };
     });
   };
 
-  const handleArchivedChange = event => {
+  const handleArchivedChange = (event: CheckboxChangeEvent) => {
     const { checked } = event.target;
     setPublicContext(prevState => ({
-      ...prevState,
+      ...prevState!,
       archived: checked,
       archiveRedirectionDocumentId: null
     }));
   };
 
-  const handleArchiveRedirectionDocumentIdChange = documentId => {
+  const handleArchiveRedirectionDocumentIdChange = (documentId: string | null) => {
     setPublicContext(prevState => ({
-      ...prevState,
+      ...prevState!,
       archiveRedirectionDocumentId: documentId
     }));
   };
 
-  const handleVerifiedChange = event => {
+  const handleVerifiedChange = (event: CheckboxChangeEvent) => {
     const { checked } = event.target;
-    setPublicContext(prevState => ({ ...prevState, verified: checked }));
+    setPublicContext(prevState => ({ ...prevState!, verified: checked }));
   };
 
-  const handleReviewChange = event => {
+  const handleReviewChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { value } = event.target;
-    setPublicContext(prevState => ({ ...prevState, review: value }));
+    setPublicContext(prevState => ({ ...prevState!, review: value }));
   };
 
-  const handleDraftChange = event => {
+  const handleDraftChange = (event: CheckboxChangeEvent) => {
     const { checked } = event.target;
-    setRoomContext(prevState => ({ ...prevState, draft: checked }));
+    setRoomContext(prevState => ({ ...prevState!, draft: checked }));
   };
 
-  const handleInputSubmittingDisabledChange = event => {
+  const handleInputSubmittingDisabledChange = (event: CheckboxChangeEvent) => {
     const { checked } = event.target;
-    setRoomContext(prevState => ({ ...prevState, inputSubmittingDisabled: checked }));
+    setRoomContext(prevState => ({ ...prevState!, inputSubmittingDisabled: checked }));
   };
 
-  const handleRevisionCreatedBecauseChange = event => {
+  const handleRevisionCreatedBecauseChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { value } = event.target;
     setRevisionCreatedBecause(value);
   };
@@ -368,21 +401,21 @@ function DocumentMetadataModal({
       });
 
       const mappedPublicContext = {
-        ...publicContext,
-        allowedEditors: publicContext.allowedEditors.map(e => e._id)
+        ...publicContext!,
+        allowedEditors: publicContext!.allowedEditors.map(e => e._id)
       };
 
       const mappedDocument = {
         title: title.trim(),
         slug: slug.trim(),
         shortDescription,
-        language,
+        language: language!,
         tags,
         publicContext: documentRoomId ? null : mappedPublicContext,
         roomContext: documentRoomId ? roomContext : null
       };
 
-      const savedDocuments = [];
+      const savedDocuments: ClientDocument[] = [];
 
       switch (mode) {
         case DOCUMENT_METADATA_MODAL_MODE.clone:
@@ -399,15 +432,15 @@ function DocumentMetadataModal({
         case DOCUMENT_METADATA_MODAL_MODE.publish:
           savedDocuments.push(
             await documentApiClient.publishDocument({
-              documentId: initialDocumentMetadata._id,
-              metadata: mappedDocument
+              documentId: initialDocumentMetadata._id!,
+              metadata: mappedDocument as Parameters<DocumentApiClient['publishDocument']>[0]['metadata']
             })
           );
           break;
         case DOCUMENT_METADATA_MODAL_MODE.update:
           savedDocuments.push(
             await documentApiClient.updateDocumentMetadata({
-              documentId: initialDocumentMetadata._id,
+              documentId: initialDocumentMetadata._id!,
               metadata: mappedDocument,
               revisionCreatedBecause: showExtendedSaveScreen ? revisionCreatedBecause.trim() : ''
             })
@@ -433,7 +466,7 @@ function DocumentMetadataModal({
   const isDocInRoomContext = !!documentRoomId && !!roomContext;
   const showDraftInput =
     isDocInRoomContext && allowDraftInRoomContext && cloningStrategy !== CLONING_STRATEGY.crossCloneIntoRoom;
-  const internalCdnResourcesCount = (initialDocumentMetadata.cdnResources || []).filter(url =>
+  const internalCdnResourcesCount = (initialDocumentMetadata.cdnResources || []).filter((url: string) =>
     isRoomMediaSourceType({ url, cdnRootUrl: clientConfig.cdnRootUrl })
   ).length;
 
@@ -550,7 +583,7 @@ function DocumentMetadataModal({
               value={tags}
               placeholder={t('common:tagsPlaceholder')}
               initialValue={initialDocumentMetadata.tags || []}
-              onChange={setTags}
+              onChange={value => setTags(value as string[])}
               onSuggestionsNeeded={handleTagSuggestionsNeeded}
             />
           </FormItem>
@@ -609,7 +642,7 @@ function DocumentMetadataModal({
                           }
                         >
                           <UserSelect
-                            value={publicContext.allowedEditors}
+                            value={publicContext!.allowedEditors}
                             onChange={handleAllowedEditorsChange}
                             onSuggestionsNeeded={handleUserSuggestionsNeeded}
                           />
@@ -619,7 +652,7 @@ function DocumentMetadataModal({
                         || !!publicContextPermissions.canProtectOwnDocWhenCreating) && (
                         <FormItem>
                           <Checkbox
-                            checked={publicContext.protected}
+                            checked={publicContext!.protected}
                             onChange={handleProtectedChange}
                             disabled={
                               !publicContextPermissions.canManageProtectedContent
@@ -635,13 +668,13 @@ function DocumentMetadataModal({
                       {!!publicContextPermissions.canManagePublicContent && (
                         <Fragment>
                           <FormItem>
-                            <Checkbox checked={publicContext.archived} onChange={handleArchivedChange}>
+                            <Checkbox checked={publicContext!.archived} onChange={handleArchivedChange}>
                               <Info tooltip={t('archivedInfo')} iconAfterContent>
                                 <span className="text-foreground">{t('common:archived')}</span>
                               </Info>
                             </Checkbox>
                           </FormItem>
-                          {!!publicContext.archived && (
+                          {!!publicContext!.archived && (
                             <FormItem
                               label={
                                 <Info tooltip={t('archiveRedirectionInfo')} iconAfterContent>
@@ -650,13 +683,13 @@ function DocumentMetadataModal({
                               }
                             >
                               <DocumentSelector
-                                documentId={publicContext.archiveRedirectionDocumentId}
+                                documentId={publicContext!.archiveRedirectionDocumentId}
                                 onChange={handleArchiveRedirectionDocumentIdChange}
                               />
                             </FormItem>
                           )}
                           <FormItem>
-                            <Checkbox checked={publicContext.verified} onChange={handleVerifiedChange}>
+                            <Checkbox checked={publicContext!.verified} onChange={handleVerifiedChange}>
                               <Info tooltip={t('verifiedInfo')} iconAfterContent>
                                 <span className="text-foreground">{t('verified')}</span>
                               </Info>
@@ -669,7 +702,7 @@ function DocumentMetadataModal({
                               </Info>
                             }
                           >
-                            <NeverScrollingTextArea value={publicContext.review} onChange={handleReviewChange} />
+                            <NeverScrollingTextArea value={publicContext!.review!} onChange={handleReviewChange} />
                           </FormItem>
                         </Fragment>
                       )}
@@ -683,7 +716,7 @@ function DocumentMetadataModal({
             <Fragment>
               {!!showDraftInput && (
                 <FormItem>
-                  <Checkbox checked={roomContext.draft} onChange={handleDraftChange}>
+                  <Checkbox checked={roomContext!.draft} onChange={handleDraftChange}>
                     <Info tooltip={t('draftInfo')} iconAfterContent>
                       {' '}
                       <span className="text-foreground">{t('draft')}</span>
@@ -692,7 +725,7 @@ function DocumentMetadataModal({
                 </FormItem>
               )}
               <FormItem>
-                <Checkbox checked={roomContext.inputSubmittingDisabled} onChange={handleInputSubmittingDisabledChange}>
+                <Checkbox checked={roomContext!.inputSubmittingDisabled} onChange={handleInputSubmittingDisabledChange}>
                   <Info tooltip={t('inputSubmittingDisabledInfo')} iconAfterContent>
                     <span className="text-foreground">{t('inputSubmittingDisabled')}</span>
                   </Info>
@@ -715,19 +748,5 @@ function DocumentMetadataModal({
     </Modal>
   );
 }
-
-DocumentMetadataModal.propTypes = {
-  allowDraftInRoomContext: PropTypes.bool,
-  allowMultipleInCreateMode: PropTypes.bool,
-  documentToClone: documentExtendedMetadataShape,
-  initialDocumentMetadata: PropTypes.oneOfType([
-    PropTypes.shape({ roomId: PropTypes.string }),
-    documentMetadataEditShape
-  ]).isRequired,
-  isOpen: PropTypes.bool.isRequired,
-  mode: PropTypes.oneOf(Object.values(DOCUMENT_METADATA_MODAL_MODE)).isRequired,
-  onClose: PropTypes.func.isRequired,
-  onSave: PropTypes.func.isRequired
-};
 
 export default DocumentMetadataModal;

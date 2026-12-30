@@ -1,5 +1,5 @@
+import type { MediaSearchParams, WikimediaFile } from '../shared/types.ts';
 import { toast } from 'sonner';
-import PropTypes from 'prop-types';
 import urlUtils from '../../../utils/url-utils.ts';
 import { useIsMounted } from '../../../ui/hooks.ts';
 import { useService } from '../../container-context.ts';
@@ -20,28 +20,34 @@ const SCREEN = {
   preview: 'preview'
 };
 
-function WikimediaScreens({ initialUrl = null, onSelect = noop, onCancel = noop }) {
+type WikimediaScreensProps = {
+  initialUrl?: string | null;
+  onCancel?: () => void;
+  onSelect?: (url: string) => void;
+};
+
+function WikimediaScreens({ initialUrl = null, onSelect = noop, onCancel = noop }: WikimediaScreensProps) {
   const wikimediaApiClient = useService(WikimediaApiClient);
 
   const isMounted = useIsMounted();
-  const [files, setFiles] = useState([]);
+  const [files, setFiles] = useState<WikimediaFile[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [nextSearchOffset, setNextSearchOffset] = useState(0);
-  const [highlightedFile, setHighlightedFile] = useState(null);
-  const [screenStack, setScreenStack] = useState([SCREEN.search]);
+  const [highlightedFile, setHighlightedFile] = useState<WikimediaFile | null>(null);
+  const [screenStack, setScreenStack] = useState<string[]>([SCREEN.search]);
   const [showInitialFileHighlighting, setShowInitialFileHighlighting] = useState(true);
-  const [searchParams, setSearchParams] = useState({
+  const [searchParams, setSearchParams] = useState<MediaSearchParams>({
     searchTerm: '',
     searchResourceType: MEDIA_SEARCH_RESOURCE_TYPE.any
   });
 
   const screen = screenStack[screenStack.length - 1];
-  const pushScreen = newScreen =>
+  const pushScreen = (newScreen: string) =>
     setScreenStack(oldVal => (oldVal[oldVal.length - 1] !== newScreen ? [...oldVal, newScreen] : oldVal));
   const popScreen = () => setScreenStack(oldVal => (oldVal.length > 1 ? oldVal.slice(0, -1) : oldVal));
 
   const fetchWikimediaFiles = useCallback(
-    async ({ searchTerm, searchResourceType }, searchOffset) => {
+    async ({ searchTerm, searchResourceType }: MediaSearchParams, searchOffset: number) => {
       if (!isMounted.current) {
         return;
       }
@@ -65,7 +71,7 @@ function WikimediaScreens({ initialUrl = null, onSelect = noop, onCancel = noop 
           });
         }
       } catch (err) {
-        toast.error(err.message);
+        toast.error((err as Error).message);
       } finally {
         setIsLoading(false);
       }
@@ -77,28 +83,28 @@ function WikimediaScreens({ initialUrl = null, onSelect = noop, onCancel = noop 
     fetchWikimediaFiles(searchParams, nextSearchOffset);
   };
 
-  const handleFileClick = newFile => {
+  const handleFileClick = (newFile: WikimediaFile) => {
     setShowInitialFileHighlighting(false);
     setHighlightedFile(oldFile => (oldFile?.url === newFile.url ? null : newFile));
   };
 
-  const handleFileDoubleClick = newFile => {
+  const handleFileDoubleClick = (newFile: WikimediaFile) => {
     onSelect(newFile.url);
   };
 
   const handleSelectInitialUrlClick = () => {
-    onSelect(initialUrl);
+    onSelect(initialUrl!);
   };
 
   const handleSelectHighlightedFileClick = () => {
-    onSelect(highlightedFile.url);
+    onSelect(highlightedFile!.url);
   };
 
   const handlePreviewFileClick = () => {
     pushScreen(SCREEN.preview);
   };
 
-  const handleOpenWikimediaPageClick = file => {
+  const handleOpenWikimediaPageClick = (file: WikimediaFile) => {
     window.open(file.pageUrl, '_blank');
   };
 
@@ -106,7 +112,7 @@ function WikimediaScreens({ initialUrl = null, onSelect = noop, onCancel = noop 
     popScreen();
   };
 
-  const handleSearchParamsChange = newSearchParams => {
+  const handleSearchParamsChange = (newSearchParams: MediaSearchParams) => {
     setSearchParams(newSearchParams);
   };
 
@@ -130,7 +136,7 @@ function WikimediaScreens({ initialUrl = null, onSelect = noop, onCancel = noop 
 
     if (initialResourceName) {
       const preSelectedFile = files.find(file => file.name === initialResourceName);
-      setHighlightedFile(preSelectedFile);
+      setHighlightedFile(preSelectedFile ?? null);
     }
   }, [initialUrl, showInitialFileHighlighting, files]);
 
@@ -167,7 +173,7 @@ function WikimediaScreens({ initialUrl = null, onSelect = noop, onCancel = noop 
 
       {screen === SCREEN.preview && (
         <ResourcePreviewScreen
-          file={highlightedFile}
+          file={highlightedFile!}
           onCancelClick={onCancel}
           onBackClick={handleScreenBackClick}
           onSelectClick={handleSelectHighlightedFileClick}
@@ -176,11 +182,5 @@ function WikimediaScreens({ initialUrl = null, onSelect = noop, onCancel = noop 
     </Fragment>
   );
 }
-
-WikimediaScreens.propTypes = {
-  initialUrl: PropTypes.string,
-  onCancel: PropTypes.func,
-  onSelect: PropTypes.func
-};
 
 export default WikimediaScreens;

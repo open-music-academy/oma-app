@@ -1,4 +1,4 @@
-import PropTypes from 'prop-types';
+import type { ClientDocumentCategory } from '../ui/client-types.ts';
 import classNames from 'classnames';
 import Markdown from './markdown.tsx';
 import routes from '../utils/routes.ts';
@@ -8,7 +8,14 @@ import { useTranslation } from 'react-i18next';
 import { useService } from './container-context.ts';
 import ClientConfig from '../bootstrap/client-config.ts';
 import { getAccessibleUrl } from '../utils/source-utils.ts';
-import { documentCategoryShape } from '../ui/default-prop-types.js';
+
+type DocumentCategoryDisplayProps = {
+  documentCategory: ClientDocumentCategory;
+  asLink?: boolean;
+  bordered?: boolean;
+  detailed?: boolean;
+  minimizable?: boolean;
+};
 
 function DocumentCategoryDisplay({
   documentCategory,
@@ -16,7 +23,7 @@ function DocumentCategoryDisplay({
   detailed = false,
   asLink = false,
   minimizable = false
-}) {
+}: DocumentCategoryDisplayProps) {
   const clientConfig = useService(ClientConfig);
   const { t } = useTranslation('documentCategoryDisplay');
 
@@ -73,13 +80,5 @@ function DocumentCategoryDisplay({
 
   return <div className={rootClasses}>{renderContent()}</div>;
 }
-
-DocumentCategoryDisplay.propTypes = {
-  documentCategory: documentCategoryShape.isRequired,
-  asLink: PropTypes.bool,
-  bordered: PropTypes.bool,
-  detailed: PropTypes.bool,
-  minimizable: PropTypes.bool
-};
 
 export default DocumentCategoryDisplay;

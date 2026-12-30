@@ -1,4 +1,4 @@
-import PropTypes from 'prop-types';
+import type { StoragePlan } from '../ui/client-types.ts';
 import ByteInput from './byte-input.tsx';
 import React, { useEffect } from 'react';
 import { Modal } from './modal.tsx';
@@ -7,10 +7,18 @@ import { requiredText } from './form-schemas.ts';
 import { submitForm, useAppForm } from './form.tsx';
 import { useIsMounted } from '../ui/hooks.ts';
 import { useTranslation } from 'react-i18next';
-import { storagePlanShape } from '../ui/default-prop-types.js';
 import { modalBodyClassName, modalClassName } from './utility-classes.ts';
 
-const DEFAULT_STORAGE_PLAN_MODAL_STORAGE_PLAN_NAMES_IN_USE = [];
+const DEFAULT_STORAGE_PLAN_MODAL_STORAGE_PLAN_NAMES_IN_USE: string[] = [];
+
+type StoragePlanModalProps = {
+  isOpen: boolean;
+  isLoading: boolean;
+  onCancel: () => void;
+  onOk: (storagePlan: StoragePlan) => void;
+  storagePlan?: StoragePlan | null;
+  storagePlanNamesInUse?: string[];
+};
 
 function StoragePlanModal({
   isOpen,
@@ -19,7 +27,7 @@ function StoragePlanModal({
   storagePlanNamesInUse = DEFAULT_STORAGE_PLAN_MODAL_STORAGE_PLAN_NAMES_IN_USE,
   onOk,
   onCancel
-}) {
+}: StoragePlanModalProps) {
   const isMounted = useIsMounted();
   const { t } = useTranslation('storagePlanModal');
 
@@ -29,7 +37,7 @@ function StoragePlanModal({
   );
 
   // antd's `{ type: 'number', min: 0, max: Number.MAX_SAFE_INTEGER }`: no value, or a number in the range
-  const validateMaxBytes = ({ value }) =>
+  const validateMaxBytes = ({ value }: { value: number | null | undefined }) =>
     value === undefined
     || value === null
     || (typeof value === 'number' && !Number.isNaN(value) && value >= 0 && value <= Number.MAX_SAFE_INTEGER)
@@ -92,14 +100,5 @@ function StoragePlanModal({
     )
   );
 }
-
-StoragePlanModal.propTypes = {
-  isOpen: PropTypes.bool.isRequired,
-  isLoading: PropTypes.bool.isRequired,
-  onCancel: PropTypes.func.isRequired,
-  onOk: PropTypes.func.isRequired,
-  storagePlan: storagePlanShape,
-  storagePlanNamesInUse: PropTypes.arrayOf(PropTypes.string)
-};
 
 export default StoragePlanModal;

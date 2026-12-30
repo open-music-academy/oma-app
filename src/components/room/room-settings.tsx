@@ -1,4 +1,4 @@
-import PropTypes from 'prop-types';
+import type { ClientRoom } from '../../ui/client-types.ts';
 import routes from '../../utils/routes.ts';
 import Logger from '../../common/logger.ts';
 import { submitForm, useAppForm } from '../form.tsx';
@@ -7,10 +7,9 @@ import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useRef, useState } from 'react';
 import MarkdownInput from '../markdown-input.tsx';
-import RoomMetadataForm from '../room-metadata-form.tsx';
+import RoomMetadataForm, { type RoomMetadata, type RoomMetadataFormApi } from '../room-metadata-form.tsx';
 import DeleteIcon from '../icons/general/delete-icon.tsx';
 import { handleApiError } from '../../ui/error-helper.ts';
-import { roomShape } from '../../ui/default-prop-types.js';
 import { confirmRoomDelete } from '../confirmation-dialogs.tsx';
 import RoomApiClient from '../../api-clients/room-api-client.ts';
 import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
@@ -18,8 +17,13 @@ import IrreversibleActionsSection from '../irreversible-actions-section.tsx';
 
 const logger = new Logger(import.meta.url);
 
-export default function RoomSettings({ room, onChange }) {
-  const metadataFormRef = useRef(null);
+type RoomSettingsProps = {
+  room: ClientRoom;
+  onChange: (room: ClientRoom) => void;
+};
+
+export default function RoomSettings({ room, onChange }: RoomSettingsProps) {
+  const metadataFormRef = useRef<RoomMetadataFormApi>(null);
   const { t } = useTranslation('roomSettings');
   const roomApiClient = useSessionAwareApiClient(RoomApiClient);
 
@@ -29,7 +33,7 @@ export default function RoomSettings({ room, onChange }) {
   const handleRoomDelete = async () => {
     try {
       await roomApiClient.deleteRoom({ roomId: room._id });
-      window.location = routes.getDashboardUrl({ tab: 'rooms' });
+      window.location.href = routes.getDashboardUrl({ tab: 'rooms' });
     } catch (error) {
       handleApiError({ error, t, logger });
     }
@@ -47,7 +51,7 @@ export default function RoomSettings({ room, onChange }) {
     setIsRoomContentUpdateButtonDisabled(false);
   };
 
-  const handleRoomContentFormSubmitted = async ({ overview }) => {
+  const handleRoomContentFormSubmitted = async ({ overview }: { overview: string }) => {
     try {
       const response = await roomApiClient.updateRoomContent({ roomId: room._id, overview });
 
@@ -65,7 +69,7 @@ export default function RoomSettings({ room, onChange }) {
     }
   };
 
-  const handleRoomMetadataFormSubmitted = async ({ name, slug, isCollaborative, shortDescription }) => {
+  const handleRoomMetadataFormSubmitted = async ({ name, slug, isCollaborative, shortDescription }: RoomMetadata) => {
     try {
       const response = await roomApiClient.updateRoomMetadata({
         roomId: room._id,
@@ -147,8 +151,3 @@ export default function RoomSettings({ room, onChange }) {
     </div>
   );
 }
-
-RoomSettings.propTypes = {
-  room: roomShape.isRequired,
-  onChange: PropTypes.func.isRequired
-};

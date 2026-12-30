@@ -1,3 +1,4 @@
+import type { AnyAppForm } from './form.tsx';
 import { Checkbox } from './checkbox.tsx';
 import routes from './../utils/routes.ts';
 import { useSetUser } from './user-context.tsx';
@@ -16,16 +17,18 @@ import { PENDING_USER_REGISTRATION_EXPIRATION_IN_MINUTES, SAVE_USER_RESULT } fro
 
 const ENTER_DATA_DEFAULT_VALUES = { email: '', password: '', displayName: '', agreement: false };
 
+type EnterData = typeof ENTER_DATA_DEFAULT_VALUES;
+
 function RegistrationForm() {
   const setUser = useSetUser();
   const settings = useSettings();
   const { uiLanguage } = useLocale();
-  const enterDataFormRef = useRef(null);
+  const enterDataFormRef = useRef<AnyAppForm | null>(null);
   const getCurrentUrl = useGetCurrentUrl();
   const userApiClient = useService(UserApiClient);
   const { t } = useTranslation('registrationForm');
-  const [createdUser, setCreatedUser] = useState(null);
-  const [forbiddenEmails, setForbiddenEmails] = useState([]);
+  const [createdUser, setCreatedUser] = useState<{ _id: string } | null>(null);
+  const [forbiddenEmails, setForbiddenEmails] = useState<string[]>([]);
 
   // Validated after the render that passes the new list to the field's rule (a timeout can run before it in React 19)
   useEffect(() => {
@@ -39,7 +42,7 @@ function RegistrationForm() {
     setForbiddenEmails([]);
   };
 
-  const handleEnterDataFinish = async ({ email, password, displayName }, form) => {
+  const handleEnterDataFinish = async ({ email, password, displayName }: EnterData, form: AnyAppForm) => {
     enterDataFormRef.current = form;
     const { result, user } = await userApiClient.requestRegistration({
       email: email.trim(),
@@ -59,18 +62,19 @@ function RegistrationForm() {
     }
   };
 
-  const handleEnterCodeFinish = async ({ verificationCode }) => {
+  const handleEnterCodeFinish = async ({ verificationCode }: { verificationCode: string }) => {
     const { user } = await userApiClient.completeRegistration({
-      userId: createdUser._id,
+      userId: createdUser!._id,
       verificationCode: verificationCode.trim()
     });
     setUser(user);
     setCreatedUser(user);
   };
 
-  const renderEnterDataFormContent = form => {
+  const renderEnterDataFormContent = (form: AnyAppForm) => {
     const termsPage = settings.termsPage?.[uiLanguage];
-    const validateAgreement = ({ value }) => (value ? undefined : t('common:confirmationValidationMessage'));
+    const validateAgreement = ({ value }: { value: boolean }) =>
+      value ? undefined : t('common:confirmationValidationMessage');
     return (
       <Fragment>
         <EmailField form={form} name="email" emailsInUse={forbiddenEmails} validateOn="onSubmit" />
@@ -86,7 +90,7 @@ function RegistrationForm() {
                   components={[
                     <a
                       key="terms-link"
-                      title={termsPage?.linkTitle || null}
+                      title={termsPage?.linkTitle || undefined}
                       href={termsPage?.documentId ? routes.getDocUrl({ id: termsPage.documentId }) : '#'}
                     />
                   ]}

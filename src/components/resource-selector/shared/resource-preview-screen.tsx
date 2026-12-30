@@ -10,7 +10,7 @@ import { useService } from '../../container-context.ts';
 import ClientConfig from '../../../bootstrap/client-config.ts';
 import { getAccessibleUrl } from '../../../utils/source-utils.ts';
 import ResourcePreviewWithMetadata from './resource-preview-with-metadata.tsx';
-import JsMediaLibraryMetadataDisplay from '../media-library/media-library-metadata-display.tsx';
+import MediaLibraryMetadataDisplay from '../media-library/media-library-metadata-display.tsx';
 import {
   resourceSelectorContentRowsClassName,
   resourceSelectorContentSplitClassName,
@@ -20,11 +20,6 @@ import {
   resourceSelectorHeadlineClassName,
   resourceSelectorScreenClassName
 } from '../../utility-classes.ts';
-
-// A JavaScript module whose inferred prop types are too narrow
-const MediaLibraryMetadataDisplay = JsMediaLibraryMetadataDisplay as unknown as ComponentType<{
-  mediaLibraryItem: MediaLibraryItem;
-}>;
 
 type ResourcePreviewScreenProps = {
   file: CommonMediaFile | MediaLibraryItem | WikimediaFile;

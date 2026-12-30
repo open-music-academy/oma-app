@@ -1,4 +1,5 @@
-import PropTypes from 'prop-types';
+import type { PluginGroup } from '../plugins/plugin-types.ts';
+import type RegisteredPlugin from '../plugins/registered-plugin.ts';
 import GridSelector from './grid-selector.tsx';
 import { useTranslation } from 'react-i18next';
 import { Collapse } from './collapse.tsx';
@@ -13,12 +14,12 @@ import PasteFromClipboardIcon from './icons/general/paste-from-clipboard-icon.ts
 import { noop } from '../utils/noop.ts';
 import { modalBodyClassName } from './utility-classes.ts';
 
-function isPluginInGroup(plugin, groupKey) {
+function isPluginInGroup(plugin: RegisteredPlugin, groupKey: PluginGroup) {
   const pluginGroups = plugin.info?.getGroups?.() || [PLUGIN_GROUP.other];
   return pluginGroups.includes(groupKey);
 }
 
-function groupPlugins(plugins) {
+function groupPlugins(plugins: RegisteredPlugin[]) {
   return Object.values(PLUGIN_GROUP)
     .map(groupKey => ({
       key: groupKey,
@@ -27,7 +28,19 @@ function groupPlugins(plugins) {
     .filter(group => !!group.plugins.length);
 }
 
-function PluginSelectorDialog({ isOpen = false, onSelect = noop, onCancel = noop, onPasteFromClipboard = noop }) {
+type PluginSelectorDialogProps = {
+  isOpen?: boolean;
+  onCancel?: () => void;
+  onPasteFromClipboard?: () => void;
+  onSelect?: (pluginType: string) => void;
+};
+
+function PluginSelectorDialog({
+  isOpen = false,
+  onSelect = noop,
+  onCancel = noop,
+  onPasteFromClipboard = noop
+}: PluginSelectorDialogProps) {
   const { t } = useTranslation('pluginSelectorDialog');
   const pluginRegistry = useService(PluginRegistry);
 
@@ -35,21 +48,24 @@ function PluginSelectorDialog({ isOpen = false, onSelect = noop, onCancel = noop
     return groupPlugins(pluginRegistry.getAllRegisteredPlugins());
   }, [pluginRegistry]);
 
-  const [activeGroupKey, setActiveGroupKey] = useState(pluginItemGroups[0]?.key || null);
-  const [selectedPluginType, setSelectedPluginType] = useState(pluginItemGroups[0]?.[0]?.key || null);
+  const [activeGroupKey, setActiveGroupKey] = useState<string | null>(pluginItemGroups[0]?.key || null);
+  // There is no property `0` in a group, so no plugin is selected at first (a known bug, kept as it was)
+  const [selectedPluginType, setSelectedPluginType] = useState<string | null>(
+    (pluginItemGroups[0] as { 0?: { key?: string } } | undefined)?.[0]?.key || null
+  );
 
   const handleOk = () => {
-    onSelect(selectedPluginType);
+    onSelect(selectedPluginType!);
   };
 
-  const handleSelectionChange = (type, isConfirmed) => {
+  const handleSelectionChange = (type: string, isConfirmed: boolean) => {
     setSelectedPluginType(type);
     if (isConfirmed) {
       onSelect(type);
     }
   };
 
-  const handleCollapseChange = newKeys => {
+  const handleCollapseChange = (newKeys: string[]) => {
     if (!newKeys.length) {
       return;
     }
@@ -61,7 +77,7 @@ function PluginSelectorDialog({ isOpen = false, onSelect = noop, onCancel = noop
   const collapseItems = pluginItemGroups.map(group => {
     const gridSelectorItems = group.plugins.map(plugin => ({
       key: plugin.name,
-      icon: plugin.info.getIcon?.(t) || <IconQuestionMark />,
+      icon: plugin.info.getIcon?.() || <IconQuestionMark />,
       label: plugin.info.getDisplayName(t)
     }));
 
@@ -112,12 +128,5 @@ function PluginSelectorDialog({ isOpen = false, onSelect = noop, onCancel = noop
     </Modal>
   );
 }
-
-PluginSelectorDialog.propTypes = {
-  isOpen: PropTypes.bool,
-  onCancel: PropTypes.func,
-  onPasteFromClipboard: PropTypes.func,
-  onSelect: PropTypes.func
-};
 
 export default PluginSelectorDialog;

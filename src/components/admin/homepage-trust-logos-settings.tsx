@@ -1,7 +1,8 @@
-import PropTypes from 'prop-types';
+import type { ChangeEvent } from 'react';
+import type { SettingsHomepageTrustLogo } from '../../ui/client-types.ts';
 import React, { memo } from 'react';
 import UrlInput from '../url-input.tsx';
-import { DataTable } from '../data-table.tsx';
+import { DataTable, type DataTableColumn } from '../data-table.tsx';
 import { Button } from '../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import DeleteButton from '../delete-button.tsx';
@@ -11,21 +12,30 @@ import MoveUpIcon from '../icons/general/move-up-icon.tsx';
 import MoveDownIcon from '../icons/general/move-down-icon.tsx';
 import { IconWorld, IconPlus } from '../icons/icons.tsx';
 import { removeItemAt, swapItemsAt } from '../../utils/array-utils.ts';
-import { settingsHomepageTrustLogoShape } from '../../ui/default-prop-types.js';
 import { Form, FormItem } from '../form.tsx';
 
-const DEFAULT_HOMEPAGE_TRUST_LOGOS_SETTINGS_SETTINGS = [];
+const DEFAULT_HOMEPAGE_TRUST_LOGOS_SETTINGS_SETTINGS: SettingsHomepageTrustLogo[] = [];
 
-function HomepageTrustLogosSettings({ settings = DEFAULT_HOMEPAGE_TRUST_LOGOS_SETTINGS_SETTINGS, onChange }) {
+type SettingItem = SettingsHomepageTrustLogo & { key: string };
+
+type HomepageTrustLogosSettingsProps = {
+  settings?: SettingsHomepageTrustLogo[];
+  onChange: (settings: SettingsHomepageTrustLogo[]) => void;
+};
+
+function HomepageTrustLogosSettings({
+  settings = DEFAULT_HOMEPAGE_TRUST_LOGOS_SETTINGS_SETTINGS,
+  onChange
+}: HomepageTrustLogosSettingsProps) {
   const { t } = useTranslation('homepageTrustLogosSettings');
 
-  const handleLogoUrlChange = (index, value) => {
+  const handleLogoUrlChange = (index: number, value: string) => {
     const newSettings = cloneDeep(settings);
     newSettings[index].logoUrl = value;
     onChange(newSettings);
   };
 
-  const handleInstitutionUrlChange = (index, event) => {
+  const handleInstitutionUrlChange = (index: number, event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { value } = event.target;
     const newSettings = cloneDeep(settings);
     newSettings[index].institutionUrl = value;
@@ -34,38 +44,38 @@ function HomepageTrustLogosSettings({ settings = DEFAULT_HOMEPAGE_TRUST_LOGOS_SE
 
   const handleAddClick = () => {
     const newSettings = cloneDeep(settings);
-    newSettings.push({ key: '', logoUrl: '', institutionUrl: '' });
+    newSettings.push({ key: '', logoUrl: '', institutionUrl: '' } as SettingsHomepageTrustLogo);
     onChange(newSettings);
   };
 
-  const handleDeleteClick = settingItemIndex => {
+  const handleDeleteClick = (settingItemIndex: number) => {
     const newSettings = removeItemAt(settings, settingItemIndex);
     onChange(newSettings);
   };
 
-  const handleMoveClick = (index, offset) => {
+  const handleMoveClick = (index: number, offset: number) => {
     const newSettings = swapItemsAt(settings, index, index + offset);
     onChange(newSettings);
   };
 
-  const renderSettingItem = rowItem => {
+  const renderSettingItem = (rowItem: SettingItem) => {
     return (
       <div className="HomepageTrustLogosSettings-group" key={rowItem.key}>
         <FormItem columns="full" label={t('logoUrl')}>
-          <UrlInput value={rowItem.logoUrl} onChange={value => handleLogoUrlChange(rowItem.key, value)} />
+          <UrlInput value={rowItem.logoUrl} onChange={value => handleLogoUrlChange(Number(rowItem.key), value)} />
         </FormItem>
         <FormItem columns="full" label={t('institutionUrl')}>
           <DebouncedInput
             value={rowItem.institutionUrl}
             addonBefore={<IconWorld />}
-            onChange={event => handleInstitutionUrlChange(rowItem.key, event)}
+            onChange={event => handleInstitutionUrlChange(Number(rowItem.key), event)}
           />
         </FormItem>
       </div>
     );
   };
 
-  const renderRank = index => (
+  const renderRank = (index: number) => (
     <span className="grid grid-flow-col gap-[3px]">
       <Button variant="outline" size="icon-sm" disabled={index === 0} onClick={() => handleMoveClick(index, -1)}>
         <MoveUpIcon />
@@ -87,9 +97,9 @@ function HomepageTrustLogosSettings({ settings = DEFAULT_HOMEPAGE_TRUST_LOGOS_SE
     </Button>
   );
 
-  const renderActions = index => <DeleteButton onClick={() => handleDeleteClick(index)} />;
+  const renderActions = (index: number) => <DeleteButton onClick={() => handleDeleteClick(index)} />;
 
-  const columns = [
+  const columns: DataTableColumn<SettingItem>[] = [
     { id: 'rank', header: t('common:rank'), cell: ({ row }) => renderRank(row.index), meta: { width: '75px' } },
     { id: 'setting', header: t('institution'), cell: ({ row }) => renderSettingItem(row.original) },
     {
@@ -112,10 +122,5 @@ function HomepageTrustLogosSettings({ settings = DEFAULT_HOMEPAGE_TRUST_LOGOS_SE
     </Form>
   );
 }
-
-HomepageTrustLogosSettings.propTypes = {
-  settings: PropTypes.arrayOf(settingsHomepageTrustLogoShape),
-  onChange: PropTypes.func.isRequired
-};
 
 export default memo(HomepageTrustLogosSettings);

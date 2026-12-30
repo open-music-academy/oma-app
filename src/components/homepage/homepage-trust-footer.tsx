@@ -1,3 +1,4 @@
+import type { SettingsHomepageTrustLogo } from '../../ui/client-types.ts';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { cssUrl } from '../../utils/css-utils.ts';
@@ -17,7 +18,7 @@ function HomepageTrustFooter() {
     return null;
   }
 
-  const renderTrustLogo = (item, index) => {
+  const renderTrustLogo = (item: SettingsHomepageTrustLogo, index: number) => {
     const logoUrl = getAccessibleUrl({ url: item.logoUrl, cdnRootUrl: clientConfig.cdnRootUrl });
 
     return (

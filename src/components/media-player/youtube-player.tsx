@@ -1,5 +1,5 @@
+import type { InnerPlayerProps } from './media-player-types.ts';
 import Plyr from 'plyr';
-import PropTypes from 'prop-types';
 import { PlayCircleIcon } from '../icons/icons.tsx';
 import { memoAndTransformProps } from '../../ui/react-helper.tsx';
 import { useOnComponentUnmount, useStableCallback } from '../../ui/hooks.ts';
@@ -18,9 +18,11 @@ const YOUTUBE_STATE = {
 };
 
 const DEFAULT_YOUTUBE_PLAYER_PLAYBACK_RANGE = [0, 1];
-const DEFAULT_YOUTUBE_PLAYER_PLAYER_REF = {
+const DEFAULT_YOUTUBE_PLAYER_PLAYER_REF: InnerPlayerProps['playerRef'] = {
   current: null
 };
+
+type YoutubePlayerProps = Partial<InnerPlayerProps> & Pick<InnerPlayerProps, 'sourceUrl'>;
 
 function YoutubePlayer({
   aspectRatio = MEDIA_ASPECT_RATIO.sixteenToNine,
@@ -41,20 +43,20 @@ function YoutubePlayer({
   onPlay = noop,
   onProgress = noop,
   onReady = noop
-}) {
-  const plyrRef = useRef(null);
-  const progressInterval = useRef(null);
+}: YoutubePlayerProps) {
+  const plyrRef = useRef<HTMLVideoElement>(null);
+  const progressInterval = useRef<ReturnType<typeof setInterval>>(null);
   const youtubeThumbnailUrl = useYoutubeThumbnailUrl(sourceUrl);
 
   const [endTimeInS, setEndTimeInS] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [startTimeInS, setStartTimeInS] = useState(0);
   const [sourceDurationInMs, setSourceDurationInMs] = useState(0);
-  const [lastPlaybackRange, setLastPlaybackRange] = useState(null);
+  const [lastPlaybackRange, setLastPlaybackRange] = useState<number[] | null>(null);
 
   const [sourceDurationInfo] = useMediaDurations([sourceUrl]);
 
-  const [player, setPlayer] = useState(null);
+  const [player, setPlayer] = useState<Plyr | null>(null);
   const [wasPlayStartedOnce, setWasPlayStartedOnce] = useState(false);
   const [wasPlayTriggeredOnce, setWasPlayTriggeredOnce] = useState(false);
   const [wasSeekingBeforeFirstPlay, setWasSeekingBeforeFirstPlay] = useState(false);
@@ -93,7 +95,7 @@ function YoutubePlayer({
   }, [player]);
 
   const triggerSeek = useCallback(
-    seekedTimeWithinRangeInMs => {
+    (seekedTimeWithinRangeInMs: number) => {
       if (player) {
         const startTimeInMs = startTimeInS * 1000;
         const currentActualTimeInMs = startTimeInMs + seekedTimeWithinRangeInMs;
@@ -119,12 +121,13 @@ function YoutubePlayer({
   const triggerReset = useCallback(() => {
     triggerSeek(0);
     onProgress(0);
+    // A known bug, kept as it was: `pause` is called at once, not after the timeout
     // Calling pause after seeking, to stop the video from re-playing automatically
-    setTimeout(player?.pause(), 100);
+    setTimeout(player?.pause() as unknown as () => void, 100);
   }, [player, triggerSeek, onProgress]);
 
-  const setProgressInterval = callback => {
-    clearInterval(progressInterval.current);
+  const setProgressInterval = (callback: (() => void) | null) => {
+    clearInterval(progressInterval.current!);
     progressInterval.current = null;
     if (callback) {
       progressInterval.current = setInterval(callback, MEDIA_PROGRESS_INTERVAL_IN_MILLISECONDS);
@@ -153,7 +156,7 @@ function YoutubePlayer({
     }
     const enableFullscreen = !!fullscreenContainerId;
 
-    const options = {
+    const options: Plyr.Options & { youtube: Record<string, number> } = {
       controls: [],
       ratio: aspectRatio,
       clickToPlay,
@@ -186,7 +189,7 @@ function YoutubePlayer({
       options.youtube.end = endTimeInS;
     }
 
-    const playerInstance = new Plyr(plyrRef.current, options);
+    const playerInstance = new Plyr(plyrRef.current!, options);
     setPlayer(playerInstance);
   }, [plyrRef, fullscreenContainerId, aspectRatio, sourceDurationInMs, startTimeInS, endTimeInS, clickToPlay]);
 
@@ -217,7 +220,7 @@ function YoutubePlayer({
     setIsPlaying(false);
     setProgressInterval(null);
 
-    if (player.currentTime > startTimeInS) {
+    if (player!.currentTime > startTimeInS) {
       // Compensate for cases where youtube actual source duration is shorter than reported,
       // thus having playback end 1s earlier. Likely a rounding issue on their side
       onProgress((endTimeInS - startTimeInS) * 1000);
@@ -279,13 +282,13 @@ function YoutubePlayer({
   // biome-ignore lint/correctness/useExhaustiveDependencies: ESLint's exhaustive-deps counts functions without captured values as stable; Biome does not
   const handleBuffering = useCallback(() => {
     if (wasPlayTriggeredOnce && !wasPlayStartedOnce && !wasSeekingBeforeFirstPlay) {
-      player.currentTime = startTimeInS;
+      player!.currentTime = startTimeInS;
     }
     setProgressInterval(null);
   }, [player, wasPlayTriggeredOnce, wasPlayStartedOnce, wasSeekingBeforeFirstPlay, startTimeInS]);
 
   const handleYoutubeStateChange = useCallback(
-    event => {
+    (event: Plyr.PlyrStateChangeEvent) => {
       // this call is essential for manual seeking, so that we have the latest progress reported on any state change
       handleProgress();
 
@@ -378,29 +381,6 @@ function YoutubePlayer({
     </div>
   );
 }
-
-YoutubePlayer.propTypes = {
-  aspectRatio: PropTypes.oneOf(Object.values(MEDIA_ASPECT_RATIO)),
-  audioOnly: PropTypes.bool,
-  clickToPlay: PropTypes.bool,
-  fullscreenContainerId: PropTypes.string,
-  playbackRange: PropTypes.arrayOf(PropTypes.number),
-  playbackRate: PropTypes.number,
-  playerRef: PropTypes.shape({
-    current: PropTypes.any
-  }),
-  posterImageUrl: PropTypes.string,
-  sourceUrl: PropTypes.string.isRequired,
-  volume: PropTypes.number,
-  onDuration: PropTypes.func,
-  onEnded: PropTypes.func,
-  onEnterFullscreen: PropTypes.func,
-  onExitFullscreen: PropTypes.func,
-  onPause: PropTypes.func,
-  onPlay: PropTypes.func,
-  onProgress: PropTypes.func,
-  onReady: PropTypes.func
-};
 
 export default memoAndTransformProps(
   YoutubePlayer,

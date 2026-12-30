@@ -1,21 +1,26 @@
-import PropTypes from 'prop-types';
+import type { ChangeEvent } from 'react';
+import type { SettingsLicense } from '../../ui/client-types.ts';
 import { Input } from '../input.tsx';
 import React, { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { settingsLicenseShape } from '../../ui/default-prop-types.js';
 import { FormItem } from '../form.tsx';
 
-function LicenseSettings({ license = null, onChange }) {
+type LicenseSettingsProps = {
+  license?: SettingsLicense | null;
+  onChange: (license: SettingsLicense) => void;
+};
+
+function LicenseSettings({ license = null, onChange }: LicenseSettingsProps) {
   const { t } = useTranslation();
 
   const name = license?.name || '';
   const url = license?.url || '';
 
-  const handleNameChange = event => {
+  const handleNameChange = (event: ChangeEvent<HTMLInputElement>) => {
     onChange({ name: event.target.value, url });
   };
 
-  const handleUrlChange = event => {
+  const handleUrlChange = (event: ChangeEvent<HTMLInputElement>) => {
     onChange({ name, url: event.target.value });
   };
 
@@ -30,10 +35,5 @@ function LicenseSettings({ license = null, onChange }) {
     </div>
   );
 }
-
-LicenseSettings.propTypes = {
-  license: settingsLicenseShape,
-  onChange: PropTypes.func.isRequired
-};
 
 export default memo(LicenseSettings);

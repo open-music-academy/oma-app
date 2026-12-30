@@ -1,11 +1,14 @@
-import PropTypes from 'prop-types';
+import type { UiLanguage } from '../../resources/ui-language.ts';
+import type { SettingsDocument } from '../../ui/client-types.ts';
 import React, { memo } from 'react';
 import { useLocale } from '../locale-context.tsx';
 import DocumentSelector from '../document-selector.tsx';
 import LanguageIcon from '../localization/language-icon.tsx';
-import { settingsDocumentShape } from '../../ui/default-prop-types.js';
 
-const settingsToDisplayList = (supportedUiLanguages, settings = {}) => {
+const settingsToDisplayList = (
+  supportedUiLanguages: readonly UiLanguage[],
+  settings: Record<string, SettingsDocument> = {}
+) => {
   return supportedUiLanguages.map(uiLanguage => {
     const setting = settings[uiLanguage];
     return {
@@ -16,8 +19,8 @@ const settingsToDisplayList = (supportedUiLanguages, settings = {}) => {
   });
 };
 
-const displayListToSettings = pageList => {
-  return pageList.reduce((map, item) => {
+const displayListToSettings = (pageList: { language: string; documentId: string }[]) => {
+  return pageList.reduce<Record<string, SettingsDocument>>((map, item) => {
     map[item.language] = {
       documentId: item.documentId
     };
@@ -27,13 +30,21 @@ const displayListToSettings = pageList => {
 
 const DEFAULT_DASHBOARD_HELP_LINKS_SETTINGS_SETTINGS = {};
 
-function DashboardHelpLinksSettings({ settings = DEFAULT_DASHBOARD_HELP_LINKS_SETTINGS_SETTINGS, onChange }) {
+type DashboardHelpLinksSettingsProps = {
+  onChange: (settings: Record<string, SettingsDocument>) => void;
+  settings?: Record<string, SettingsDocument>;
+};
+
+function DashboardHelpLinksSettings({
+  settings = DEFAULT_DASHBOARD_HELP_LINKS_SETTINGS_SETTINGS,
+  onChange
+}: DashboardHelpLinksSettingsProps) {
   const { supportedUiLanguages } = useLocale();
 
-  const handleDocumentIdChange = (language, value) => {
+  const handleDocumentIdChange = (language: string, value: string | null) => {
     const displayList = settingsToDisplayList(supportedUiLanguages, settings);
     const updatedDisplayList = displayList.map(item =>
-      item.language === language ? { ...item, documentId: value } : item
+      item.language === language ? { ...item, documentId: value! } : item
     );
     onChange(displayListToSettings(updatedDisplayList));
   };
@@ -57,10 +68,5 @@ function DashboardHelpLinksSettings({ settings = DEFAULT_DASHBOARD_HELP_LINKS_SE
     </div>
   );
 }
-
-DashboardHelpLinksSettings.propTypes = {
-  onChange: PropTypes.func.isRequired,
-  settings: PropTypes.objectOf(settingsDocumentShape)
-};
 
 export default memo(DashboardHelpLinksSettings);

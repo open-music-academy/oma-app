@@ -65,26 +65,27 @@ export type ClientUser = {
   email?: string | null;
 };
 
-/** The client gets dates as ISO strings and users instead of their IDs */
+/**
+ * The client gets dates as ISO strings and users instead of their IDs. A user is only missing where the data has no ID:
+ * looking up the users throws an error for an ID that doesn't exist.
+ */
 type MappedProperty<Key, Value> = Value extends Date
   ? string
   : Key extends 'createdBy' | 'updatedBy' | 'deletedBy'
-    ? ClientUser | null
+    ? ClientUser | Extract<Value, null | undefined>
     : Value;
 
-type Mapped<T> = { [Key in keyof T]: MappedProperty<Key, T[Key]> };
+export type Mapped<T> = { [Key in keyof T]: MappedProperty<Key, T[Key]> };
 
 export type ClientDocumentSection = Mapped<DbDocumentSection>;
 
 export type ClientDocOrRevision<T> = {
   [Key in keyof T]: Key extends 'contributors'
-    ? (ClientUser | null)[]
+    ? ClientUser[]
     : Key extends 'sections'
       ? ClientDocumentSection[]
       : Key extends 'publicContext'
-        ?
-            | (Omit<NonNullable<T[Key]>, 'allowedEditors'> & { allowedEditors: (ClientUser | null)[] })
-            | Extract<T[Key], null>
+        ? (Omit<NonNullable<T[Key]>, 'allowedEditors'> & { allowedEditors: ClientUser[] }) | Extract<T[Key], null>
         : MappedProperty<Key, T[Key]>;
 };
 
@@ -103,6 +104,10 @@ type ClientRoomMember = {
 };
 
 type ClientDocumentInputComment = Mapped<DbDocumentInputComment>;
+
+type ClientSectionInput = Omit<NonNullable<DbDocumentInput['sections']>[string], 'comments'> & {
+  comments: ClientDocumentInputComment[];
+};
 
 export type ClientMediaItem<T> = Mapped<Omit<T, 'originalItem'>> & {
   portableUrl: string;
@@ -383,8 +388,9 @@ class ClientDataMappingService {
     const mappedRoomMediaItems = roomMediaItems.map(roomMediaItem =>
       this._mapRoomMediaItem(roomMediaItem, userMap, grantedPermissions)
     );
-    return Object.assign(mappedSingleRoomMediaOverview, {
-      roomStorage: { ...mappedSingleRoomMediaOverview.roomStorage!, roomMediaItems: mappedRoomMediaItems }
+    const roomStorage = { ...mappedSingleRoomMediaOverview.roomStorage!, roomMediaItems: mappedRoomMediaItems };
+    return Object.assign(mappedSingleRoomMediaOverview as Omit<SingleRoomMediaOverview, 'roomStorage'>, {
+      roomStorage
     });
   }
 
@@ -702,7 +708,7 @@ class ClientDataMappingService {
 
   _mapDocumentComment(comment: DbDocumentComment, userMap: UserMap) {
     const mappedComment = cloneDeep(comment);
-    const createdBy = this._mapOtherUser({ user: userMap.get(comment.createdBy) });
+    const createdBy = this._mapOtherUser({ user: userMap.get(comment.createdBy) })!;
     const deletedBy = this._mapOtherUser({ user: userMap.get(comment.deletedBy!) });
 
     return {
@@ -731,8 +737,8 @@ class ClientDataMappingService {
       documentIds: [...documentCategory.documentIds],
       createdOn: documentCategory.createdOn.toISOString(),
       updatedOn: documentCategory.updatedOn.toISOString(),
-      createdBy: this._mapOtherUser({ user: userMap.get(documentCategory.createdBy) }),
-      updatedBy: this._mapOtherUser({ user: userMap.get(documentCategory.updatedBy) })
+      createdBy: this._mapOtherUser({ user: userMap.get(documentCategory.createdBy) })!,
+      updatedBy: this._mapOtherUser({ user: userMap.get(documentCategory.updatedBy) })!
     };
 
     if (documentMap) {
@@ -1010,14 +1016,14 @@ class ClientDataMappingService {
     userMap: UserMap;
   }) {
     const mappedDocumentInput = cloneDeep(documentInput);
-    const createdBy = this._mapOtherUser({ user: userMap.get(documentInput.createdBy) });
-    const updatedBy = this._mapOtherUser({ user: userMap.get(documentInput.updatedBy) });
+    const createdBy = this._mapOtherUser({ user: userMap.get(documentInput.createdBy) })!;
+    const updatedBy = this._mapOtherUser({ user: userMap.get(documentInput.updatedBy) })!;
 
     Object.values(mappedDocumentInput.sections!).forEach(section => {
       // The comments are changed in place, so they have the types of the source and of the result here
       (section.comments as (DbDocumentInputComment | ClientDocumentInputComment)[]).forEach(comment => {
         comment.createdOn = (comment.createdOn as Date).toISOString();
-        comment.createdBy = this._mapOtherUser({ user: userMap.get(comment.createdBy as string) });
+        comment.createdBy = this._mapOtherUser({ user: userMap.get(comment.createdBy as string) })!;
         comment.deletedOn = comment.deletedOn ? (comment.deletedOn as Date).toISOString() : '';
         comment.deletedBy = this._mapOtherUser({ user: userMap.get(comment.deletedBy as string) });
       });
@@ -1025,6 +1031,7 @@ class ClientDataMappingService {
 
     return {
       ...mappedDocumentInput,
+      sections: mappedDocumentInput.sections as Record<string, ClientSectionInput> | undefined,
       documentTitle: document?.title,
       createdBy,
       updatedBy,

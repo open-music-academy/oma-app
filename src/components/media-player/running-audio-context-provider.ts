@@ -1,5 +1,10 @@
+import type RunningAudioContextCache from './running-audio-context-cache.ts';
+import type { RunningAudioContextValue } from './running-audio-context-cache.ts';
+
 export default class RunningAudioContextProvider {
-  constructor(cache) {
+  cache: RunningAudioContextCache;
+
+  constructor(cache: RunningAudioContextCache) {
     this.cache = cache;
   }
 
@@ -11,7 +16,7 @@ export default class RunningAudioContextProvider {
     return this.cache.value[1]();
   }
 
-  waitForAudioContext() {
+  waitForAudioContext(): Promise<NonNullable<RunningAudioContextValue[0]>> {
     if (this.value) {
       return Promise.resolve(this.value);
     }

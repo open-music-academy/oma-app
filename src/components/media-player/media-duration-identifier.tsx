@@ -1,17 +1,22 @@
 import Plyr from 'plyr';
-import PropTypes from 'prop-types';
 import { useStableCallback } from '../../ui/hooks.ts';
 import { memoAndTransformProps } from '../../ui/react-helper.tsx';
 import { isYoutubeSourceType } from '../../utils/source-utils.ts';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 
-function MediaDurationIdentifier({ sourceUrl = '', onDuration }) {
-  const plyrRef = useRef(null);
+type MediaDurationIdentifierProps = {
+  sourceUrl?: string;
+  onDuration: (durationInMilliseconds: number) => void;
+  onReady?: () => void;
+};
 
-  const [player, setPlayer] = useState(null);
+function MediaDurationIdentifier({ sourceUrl = '', onDuration }: MediaDurationIdentifierProps) {
+  const plyrRef = useRef<HTMLVideoElement>(null);
+
+  const [player, setPlayer] = useState<Plyr | null>(null);
 
   useEffect(() => {
-    const playerInstance = new Plyr(plyrRef.current, {
+    const playerInstance = new Plyr(plyrRef.current!, {
       controls: [],
       clickToPlay: true,
       loadSprite: false,
@@ -31,8 +36,8 @@ function MediaDurationIdentifier({ sourceUrl = '', onDuration }) {
   }, [player, sourceUrl]);
 
   const handleDuration = useCallback(() => {
-    if (player.duration) {
-      const durationInMs = player.duration * 1000;
+    if (player!.duration) {
+      const durationInMs = player!.duration * 1000;
       onDuration(durationInMs);
     }
   }, [player, onDuration]);
@@ -54,11 +59,6 @@ function MediaDurationIdentifier({ sourceUrl = '', onDuration }) {
     </div>
   );
 }
-
-MediaDurationIdentifier.propTypes = {
-  sourceUrl: PropTypes.string,
-  onDuration: PropTypes.func.isRequired
-};
 
 export default memoAndTransformProps(MediaDurationIdentifier, ({ onReady, ...rest }) => ({
   onReady: useStableCallback(onReady),

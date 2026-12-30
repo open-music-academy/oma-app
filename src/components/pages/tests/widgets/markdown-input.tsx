@@ -8,7 +8,7 @@ export default function MarkdownInputWidget() {
   const [value, setValue] = useState('');
 
   return (
-    <Sample title="MarkdownInput" source="src/components/markdown-input.jsx">
+    <Sample title="MarkdownInput" source="src/components/markdown-input.tsx">
       <SampleSection title="Playground">
         <Playground
           controls={{

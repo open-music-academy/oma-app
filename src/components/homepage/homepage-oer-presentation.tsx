@@ -10,7 +10,7 @@ function HomepageOerPresentation() {
   const { t } = useTranslation('homepageOerPresentation');
 
   const handleSignUpClick = () => {
-    window.location = routes.getRegisterUrl();
+    window.location.href = routes.getRegisterUrl();
   };
 
   const logInUrl = routes.getLoginUrl({ currentUrl: getCurrentUrl() });

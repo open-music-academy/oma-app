@@ -42,6 +42,8 @@ type MarkdownInputProps = {
   [key: `aria-${string}`]: unknown;
   id?: string;
   placeholder?: string;
+  readOnly?: boolean;
+  autoFocus?: boolean;
 };
 
 type GithubFlavoredMarkdownService = { makeCdnResourcesPortable: (markdown: string, cdnRootUrl: string) => string };

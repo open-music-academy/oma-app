@@ -1,5 +1,5 @@
+import type { MediaLibraryItem, MediaLibraryItemMetadata, MediaSearchParams } from '../shared/types.ts';
 import { toast } from 'sonner';
-import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import urlUtils from '../../../utils/url-utils.ts';
 import { useIsMounted } from '../../../ui/hooks.ts';
@@ -26,30 +26,36 @@ const SCREEN = {
   edit: 'edit'
 };
 
-function MediaLibraryScreens({ initialUrl = null, onSelect = noop, onCancel = noop }) {
+type MediaLibraryScreensProps = {
+  initialUrl?: string | null;
+  onCancel?: () => void;
+  onSelect?: (url: string) => void;
+};
+
+function MediaLibraryScreens({ initialUrl = null, onSelect = noop, onCancel = noop }: MediaLibraryScreensProps) {
   const { t } = useTranslation();
   const isMounted = useIsMounted();
   const mediaLibraryApiClient = useSessionAwareApiClient(MediaLibraryApiClient);
 
-  const [files, setFiles] = useState([]);
+  const [files, setFiles] = useState<MediaLibraryItem[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [filesToUpload, setFilesToUpload] = useState([]);
-  const [highlightedFile, setHighlightedFile] = useState(null);
+  const [filesToUpload, setFilesToUpload] = useState<File[]>([]);
+  const [highlightedFile, setHighlightedFile] = useState<MediaLibraryItem | null>(null);
   const { uploadLiabilityCookieName } = useService(ClientConfig);
-  const [screenStack, setScreenStack] = useState([SCREEN.search]);
+  const [screenStack, setScreenStack] = useState<string[]>([SCREEN.search]);
   const [showInitialFileHighlighting, setShowInitialFileHighlighting] = useState(true);
-  const [searchParams, setSearchParams] = useState({
+  const [searchParams, setSearchParams] = useState<MediaSearchParams>({
     searchTerm: '',
     searchResourceType: MEDIA_SEARCH_RESOURCE_TYPE.any
   });
 
   const screen = screenStack[screenStack.length - 1];
-  const pushScreen = newScreen =>
+  const pushScreen = (newScreen: string) =>
     setScreenStack(oldVal => (oldVal[oldVal.length - 1] !== newScreen ? [...oldVal, newScreen] : oldVal));
   const popScreen = () => setScreenStack(oldVal => (oldVal.length > 1 ? oldVal.slice(0, -1) : oldVal));
 
   const queryMediaLibraryItems = useCallback(
-    async ({ searchTerm, searchResourceType }) => {
+    async ({ searchTerm, searchResourceType }: MediaSearchParams) => {
       if (!isMounted.current) {
         return;
       }
@@ -62,7 +68,7 @@ function MediaLibraryScreens({ initialUrl = null, onSelect = noop, onCancel = no
           setFiles(foundItems);
         }
       } catch (err) {
-        toast.error(err.message);
+        toast.error((err as Error).message);
       } finally {
         setIsLoading(false);
       }
@@ -70,7 +76,7 @@ function MediaLibraryScreens({ initialUrl = null, onSelect = noop, onCancel = no
     [mediaLibraryApiClient, isMounted]
   );
 
-  const handleFilesDrop = async fs => {
+  const handleFilesDrop = async (fs: File[]) => {
     const checkPreconditions = () => {
       return new Promise(resolve => {
         if (!getCookie(uploadLiabilityCookieName)) {
@@ -97,41 +103,41 @@ function MediaLibraryScreens({ initialUrl = null, onSelect = noop, onCancel = no
     pushScreen(SCREEN.upload);
   };
 
-  const handleFileClick = newFile => {
+  const handleFileClick = (newFile: MediaLibraryItem) => {
     setShowInitialFileHighlighting(false);
     setHighlightedFile(oldFile => (oldFile?.portableUrl === newFile.portableUrl ? null : newFile));
   };
 
-  const handleFileDoubleClick = newFile => {
+  const handleFileDoubleClick = (newFile: MediaLibraryItem) => {
     onSelect(newFile.portableUrl);
   };
 
   const handleSelectInitialUrlClick = () => {
-    onSelect(initialUrl);
+    onSelect(initialUrl!);
   };
 
   const handleSelectHighlightedFileClick = () => {
-    onSelect(highlightedFile.portableUrl);
+    onSelect(highlightedFile!.portableUrl);
   };
 
-  const handleUploadScreenSelectUrl = newUrl => {
+  const handleUploadScreenSelectUrl = (newUrl: string) => {
     onSelect(newUrl);
   };
 
-  const handleDeleteFileClick = file => {
+  const handleDeleteFileClick = (file: MediaLibraryItem) => {
     confirmMediaFileSoftDelete(t, file.name, async () => {
       await mediaLibraryApiClient.deleteMediaLibraryItem({ mediaLibraryItemId: file._id });
       setFiles(oldItems => oldItems.filter(item => item.portableUrl !== file.portableUrl));
-      setHighlightedFile(oldFile => (oldFile.portableUrl !== file.portableUrl ? oldFile : null));
+      setHighlightedFile(oldFile => (oldFile!.portableUrl !== file.portableUrl ? oldFile : null));
     });
   };
 
-  const handleEditFileClick = file => {
+  const handleEditFileClick = (file: MediaLibraryItem) => {
     setHighlightedFile(file);
     pushScreen(SCREEN.edit);
   };
 
-  const handlePreviewFileClick = file => {
+  const handlePreviewFileClick = (file: MediaLibraryItem) => {
     setHighlightedFile(file);
     pushScreen(SCREEN.preview);
   };
@@ -140,9 +146,15 @@ function MediaLibraryScreens({ initialUrl = null, onSelect = noop, onCancel = no
     popScreen();
   };
 
-  const handleSaveEditedMetadataClick = async ({ shortDescription, languages, licenses, allRightsReserved, tags }) => {
+  const handleSaveEditedMetadataClick = async ({
+    shortDescription,
+    languages,
+    licenses,
+    allRightsReserved,
+    tags
+  }: MediaLibraryItemMetadata) => {
     const editedFile = await mediaLibraryApiClient.updateMediaLibraryItem({
-      mediaLibraryItemId: highlightedFile._id,
+      mediaLibraryItemId: highlightedFile!._id,
       shortDescription,
       languages,
       licenses,
@@ -160,7 +172,7 @@ function MediaLibraryScreens({ initialUrl = null, onSelect = noop, onCancel = no
     popScreen();
   };
 
-  const handleSearchParamsChange = newSearchParams => {
+  const handleSearchParamsChange = (newSearchParams: MediaSearchParams) => {
     setSearchParams(newSearchParams);
   };
 
@@ -188,7 +200,7 @@ function MediaLibraryScreens({ initialUrl = null, onSelect = noop, onCancel = no
 
     if (initialResourceName) {
       const preSelectedFile = files.find(file => file.name === initialResourceName);
-      setHighlightedFile(preSelectedFile);
+      setHighlightedFile(preSelectedFile ?? null);
     }
   }, [initialUrl, showInitialFileHighlighting, files]);
 
@@ -231,7 +243,7 @@ function MediaLibraryScreens({ initialUrl = null, onSelect = noop, onCancel = no
       )}
       {screen === SCREEN.preview && (
         <ResourcePreviewScreen
-          file={highlightedFile}
+          file={highlightedFile!}
           renderMediaLibraryMetadata
           onCancelClick={onCancel}
           onBackClick={handleScreenBackClick}
@@ -240,8 +252,7 @@ function MediaLibraryScreens({ initialUrl = null, onSelect = noop, onCancel = no
       )}
       {screen === SCREEN.edit && (
         <MediaLibraryEditScreen
-          file={highlightedFile}
-          renderMediaLibraryMetadata
+          file={highlightedFile!}
           onCancelClick={onCancel}
           onBackClick={handleScreenBackClick}
           onSaveClick={handleSaveEditedMetadataClick}
@@ -250,11 +261,5 @@ function MediaLibraryScreens({ initialUrl = null, onSelect = noop, onCancel = no
     </Fragment>
   );
 }
-
-MediaLibraryScreens.propTypes = {
-  initialUrl: PropTypes.string,
-  onCancel: PropTypes.func,
-  onSelect: PropTypes.func
-};
 
 export default MediaLibraryScreens;

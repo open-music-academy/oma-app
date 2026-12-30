@@ -1,7 +1,10 @@
-import PropTypes from 'prop-types';
+import type { ChangeEvent, ReactNode, RefObject } from 'react';
+import type { DropzoneRef } from 'react-dropzone';
+import type { ValueOf } from '../../../domain/constants.ts';
+import type { CommonMediaFile } from '../shared/types.ts';
 import classNames from 'classnames';
 import React, { useRef } from 'react';
-import { Radio } from '../../radio.tsx';
+import { Radio, type RadioChangeEvent } from '../../radio.tsx';
 import { Spin } from '../../spin.tsx';
 import { Tooltip } from '../../tooltip.tsx';
 import reactDropzoneNs from 'react-dropzone';
@@ -12,13 +15,36 @@ import FilterIcon from '../../icons/general/filter-icon.tsx';
 import FilesGridViewer from '../shared/files-grid-viewer.tsx';
 import FilesListViewer from '../shared/files-list-viewer.tsx';
 import { FILES_VIEWER_DISPLAY } from '../../../domain/constants.ts';
-import { roomMediaItemShape } from '../../../ui/default-prop-types.js';
 import { IconCloudUpload, IconTable, IconList } from '../../icons/icons.tsx';
 import { noop } from '../../../utils/noop.ts';
 
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
 const ReactDropzone = reactDropzoneNs.default || reactDropzoneNs;
+
+export type FilesViewerDisplay = ValueOf<typeof FILES_VIEWER_DISPLAY>;
+
+export type FilesViewerApi = { open: () => void };
+
+type FileHandler = (file: CommonMediaFile) => void;
+
+type RoomMediaFilesViewerProps = {
+  files: CommonMediaFile[];
+  apiRef?: RefObject<FilesViewerApi | null> | null;
+  isLoading: boolean;
+  canDelete: boolean;
+  filterText?: string | null;
+  customFilter?: ReactNode | null;
+  highlightedFile?: CommonMediaFile | null;
+  filesViewerDisplay: FilesViewerDisplay;
+  onFileClick: FileHandler;
+  onFilesDropped: (files: File[]) => void;
+  onFileDoubleClick: FileHandler;
+  onDeleteFileClick: FileHandler;
+  onPreviewFileClick: FileHandler;
+  onFilterTextChange?: (filterText: string) => void;
+  onFilesViewerDisplayChange: (display: FilesViewerDisplay) => void;
+};
 
 function RoomMediaFilesViewer({
   files,
@@ -36,29 +62,29 @@ function RoomMediaFilesViewer({
   onPreviewFileClick,
   onFilterTextChange = noop,
   onFilesViewerDisplayChange
-}) {
-  const dropzoneRef = useRef(null);
+}: RoomMediaFilesViewerProps) {
+  const dropzoneRef = useRef<DropzoneRef>(null);
   const { t } = useTranslation('roomMediaFilesViewer');
 
   if (apiRef) {
     apiRef.current = {
       open() {
-        dropzoneRef.current.open();
+        dropzoneRef.current!.open();
       }
     };
   }
 
-  const handleFilterTextChange = event => {
+  const handleFilterTextChange = (event: ChangeEvent<HTMLInputElement>) => {
     const { value } = event.target;
     onFilterTextChange(value);
   };
 
-  const handleFilesViewerDisplayChange = event => {
+  const handleFilesViewerDisplayChange = (event: RadioChangeEvent) => {
     const { value } = event.target;
-    onFilesViewerDisplayChange(value);
+    onFilesViewerDisplayChange(value as FilesViewerDisplay);
   };
 
-  const getFilesViewerClasses = isDragActive => {
+  const getFilesViewerClasses = (isDragActive: boolean) => {
     const isDropping = isDragActive && !isLoading;
     const isDropRejected = isDragActive && isLoading;
     return classNames(
@@ -84,7 +110,7 @@ function RoomMediaFilesViewer({
     <div className="RoomMediaFilesViewer grid h-full grid-cols-[100%] grid-rows-[auto_1fr] overflow-hidden">
       <div className="flex flex-wrap items-center justify-between">
         <div className="mt-control w-full max-w-[500px]">
-          {customFilter || <FilterInput value={filterText} onChange={handleFilterTextChange} />}
+          {customFilter || <FilterInput value={filterText!} onChange={handleFilterTextChange} />}
         </div>
         <div className="mt-control w-auto max-w-[500px]">
           <RadioGroup value={filesViewerDisplay} onChange={handleFilesViewerDisplayChange}>
@@ -101,7 +127,7 @@ function RoomMediaFilesViewer({
           </RadioGroup>
         </div>
       </div>
-      <ReactDropzone noClick noKeyboard ref={dropzoneRef} onDrop={!isLoading ? onFilesDropped : null}>
+      <ReactDropzone noClick noKeyboard ref={dropzoneRef} onDrop={!isLoading ? onFilesDropped : undefined}>
         {({ getRootProps, getInputProps, isDragActive }) => (
           <div {...getRootProps({ className: getFilesViewerClasses(isDragActive) })}>
             <input {...getInputProps()} hidden />
@@ -141,23 +167,5 @@ function RoomMediaFilesViewer({
     </div>
   );
 }
-
-RoomMediaFilesViewer.propTypes = {
-  files: PropTypes.arrayOf(roomMediaItemShape).isRequired,
-  apiRef: PropTypes.shape({ current: PropTypes.object }),
-  isLoading: PropTypes.bool.isRequired,
-  canDelete: PropTypes.bool.isRequired,
-  filterText: PropTypes.string,
-  customFilter: PropTypes.node,
-  highlightedFile: roomMediaItemShape,
-  filesViewerDisplay: PropTypes.string.isRequired,
-  onFileClick: PropTypes.func.isRequired,
-  onFilesDropped: PropTypes.func.isRequired,
-  onFileDoubleClick: PropTypes.func.isRequired,
-  onDeleteFileClick: PropTypes.func.isRequired,
-  onPreviewFileClick: PropTypes.func.isRequired,
-  onFilterTextChange: PropTypes.func,
-  onFilesViewerDisplayChange: PropTypes.func.isRequired
-};
 
 export default RoomMediaFilesViewer;

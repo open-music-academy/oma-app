@@ -1,3 +1,4 @@
+import type { CurrentUser } from '../../ui/client-types.ts';
 import Info from '../info.tsx';
 import routes from '../../utils/routes.ts';
 import urlUtils from '../../utils/url-utils.ts';
@@ -35,8 +36,17 @@ const RadioGroup = Radio.Group;
 
 const AVATAR_SIZE = 110;
 
+type ProfileValues = {
+  displayName: string;
+  organization: string;
+  profileOverview: string;
+  shortDescription: string;
+};
+
+type NotificationValues = Pick<CurrentUser, 'emailNotificationFrequency' | 'allowContactRequestEmails'>;
+
 function SettingsTab() {
-  const user = useUser();
+  const user = useUser()!;
   const setUser = useSetUser();
   const dialogs = useDialogs();
   const { uiLanguage } = useLocale();
@@ -46,13 +56,17 @@ function SettingsTab() {
 
   const [isUserProfileFormDirty, setIsUserProfileFormDirty] = useState(false);
   const [isNotificationSettingsFormDirty, setIsNotificationSettingsFormDirty] = useState(false);
-  const [accountAccessFormState, setAccountAccessFormState] = useState({
+  const [accountAccessFormState, setAccountAccessFormState] = useState<{
+    isDirty: boolean;
+    email: string | null;
+    forbiddenEmails: string[];
+  }>({
     isDirty: false,
     email: null,
     forbiddenEmails: []
   });
 
-  const gravatarUrl = urlUtils.getGravatarUrl(user.email, AVATAR_SIZE);
+  const gravatarUrl = urlUtils.getGravatarUrl(user.email!, AVATAR_SIZE);
   const gravatarRegistrationUrl = `https://${uiLanguage}.gravatar.com/`;
 
   useEffect(() => {
@@ -78,7 +92,7 @@ function SettingsTab() {
     </div>
   );
 
-  const saveAccountAccessData = async ({ email }) => {
+  const saveAccountAccessData = async ({ email }: { email: string }) => {
     try {
       const { result, user: updatedUser } = await userApiClient.saveUserAccount({ email });
 
@@ -108,7 +122,12 @@ function SettingsTab() {
     setIsUserProfileFormDirty(true);
   };
 
-  const handleUserProfileFormFinish = async ({ displayName, organization, profileOverview, shortDescription }) => {
+  const handleUserProfileFormFinish = async ({
+    displayName,
+    organization,
+    profileOverview,
+    shortDescription
+  }: ProfileValues) => {
     try {
       const { user: updatedUser } = await userApiClient.saveUserProfile({
         displayName,
@@ -128,15 +147,18 @@ function SettingsTab() {
     setAccountAccessFormState(prevState => ({ ...prevState, isDirty: true }));
   };
 
-  const handleAccountAccessFormFinish = ({ email }) => {
-    dialogs.confirmWithPassword(user.email, () => saveAccountAccessData({ email }));
+  const handleAccountAccessFormFinish = ({ email }: { email: string }) => {
+    dialogs.confirmWithPassword(user.email!, () => saveAccountAccessData({ email }));
   };
 
   const handleNotificationSettingsFormValuesChange = () => {
     setIsNotificationSettingsFormDirty(true);
   };
 
-  const handleNotificationSettingsFormFinish = async ({ emailNotificationFrequency, allowContactRequestEmails }) => {
+  const handleNotificationSettingsFormFinish = async ({
+    emailNotificationFrequency,
+    allowContactRequestEmails
+  }: NotificationValues) => {
     try {
       const { user: updatedUser } = await userApiClient.saveUserNotificationSettings({
         emailNotificationFrequency,
@@ -153,8 +175,8 @@ function SettingsTab() {
   const handleCloseAccountClick = () => {
     try {
       confirmCloseAccount(t, async () => {
-        await userApiClient.closeUserAccount({ userId: user._id });
-        window.location = routes.getLogoutUrl();
+        await userApiClient.closeUserAccount();
+        window.location.href = routes.getLogoutUrl();
       });
     } catch (error) {
       handleApiError({ error, logger, t });
@@ -173,7 +195,7 @@ function SettingsTab() {
   });
 
   const accountAccessForm = useAppForm({
-    defaultValues: { email: user.email },
+    defaultValues: { email: user.email! },
     listeners: { onChange: handleAccountAccessFormValuesChange },
     onSubmit: ({ value }) => handleAccountAccessFormFinish(value)
   });
@@ -194,7 +216,7 @@ function SettingsTab() {
     }
   }, [accountAccessFormState.forbiddenEmails, accountAccessForm]);
 
-  const renderInputCount = ({ count, maxLength }) => {
+  const renderInputCount = ({ count, maxLength }: { count: number; maxLength?: number }) => {
     return <div className={inputCountClassName}>{`${count} / ${maxLength}`}</div>;
   };
 

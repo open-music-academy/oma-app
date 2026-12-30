@@ -19,7 +19,7 @@ export default function DebouncedInputWidget() {
   const [elementType, setElementType] = useState<ElementTypeName>('Input');
 
   return (
-    <Sample title="DebouncedInput" source="src/components/debounced-input.jsx">
+    <Sample title="DebouncedInput" source="src/components/debounced-input.tsx">
       <Toolbar>
         Element type:
         <Radio.Group value={elementType} onChange={event => setElementType(event.target.value as ElementTypeName)}>

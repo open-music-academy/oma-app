@@ -19,12 +19,12 @@ Files that the server reads at runtime are resolved in `src/utils/app-paths.ts`,
 
 ## TypeScript
 
-Everything outside the components is TypeScript (`tsconfig.json`), migrations included. Still JavaScript: many components with `src/ui/default-prop-types.js`, most specs and the test helpers.
+The application is TypeScript (`tsconfig.json`), components and migrations included. Still JavaScript: many of the pages with `src/ui/default-prop-types.js`, most specs and the test helpers.
 
 - **New files are TypeScript:** `.ts`, or `.tsx` with JSX. Existing `.js` and `.jsx` files are converted when they are worked on, with `git mv`.
 - **Types of data come from the Zod schemas** (`z.infer`). Write a type by hand only for what has no schema.
 - **What is checked:** `.ts` and `.tsx` with `strict`. JavaScript files only supply inferred types (`// @ts-check` opts one in). Where those don't fit a TypeScript importer, convert the imported file first.
-- **Imports name the real file with its extension:** `./di.ts`, `./icons.jsx`.
+- **Imports name the real file with its extension:** `./di.ts`, `./alert.tsx`.
 - **Not used:** `any`, enums, namespaces, parameter properties. Plain Node can therefore run the `.ts` files in `dev-tools/` and `migrations/`.
 - **React:** types instead of `propTypes`, default parameters instead of `defaultProps`. Optional callbacks default to `noop` (`src/utils/noop.ts`), other non-primitive defaults to a module constant, so that their identity stays the same between renders.
 - A package without its own types needs its `@types/…` package as a dev dependency.

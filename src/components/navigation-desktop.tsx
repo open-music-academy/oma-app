@@ -1,3 +1,4 @@
+import type { UiLanguage } from '../resources/ui-language.ts';
 import classNames from 'classnames';
 import routes from '../utils/routes.ts';
 import urlUtils from '../utils/url-utils.ts';
@@ -55,27 +56,27 @@ function NavigationDesktop() {
     }
   }, [isLanguageMenuOpen, isMainMenuOpen, topOffset, previousTopOffset]);
 
-  const handleLanguageMenuClick = async key => {
+  const handleLanguageMenuClick = async (key: string) => {
     setIsLanguageMenuOpen(false);
-    if (await changeUiLanguage(key)) {
+    if (await changeUiLanguage(key as UiLanguage)) {
       setSelectedLanguageCode(key);
     }
   };
 
-  const handleLanguageMenuOpenChange = value => {
+  const handleLanguageMenuOpenChange = (value: boolean) => {
     setIsLanguageMenuOpen(value);
   };
 
-  const handleMainMenuOpenChange = value => {
+  const handleMainMenuOpenChange = (value: boolean) => {
     setIsMainMenuOpen(value);
   };
 
   const handleLogInClick = () => {
-    window.location = routes.getLoginUrl({ currentUrl: getCurrentUrl() });
+    window.location.href = routes.getLoginUrl({ currentUrl: getCurrentUrl() });
   };
 
   const handleLogOutClick = () => {
-    window.location = routes.getLogoutUrl();
+    window.location.href = routes.getLogoutUrl();
   };
 
   const handleSearchClick = () => {
@@ -86,8 +87,8 @@ function NavigationDesktop() {
     setIsSearchBarActive(false);
   };
 
-  const handleSearch = searchText => {
-    window.location = routes.getSearchUrl({ query: searchText });
+  const handleSearch = (searchText: string) => {
+    window.location.href = routes.getSearchUrl({ query: searchText });
   };
 
   const renderNotificationsIndicator = () => (
@@ -131,7 +132,7 @@ function NavigationDesktop() {
   };
 
   const renderMainMenu = () => {
-    const gravatarUrl = urlUtils.getGravatarUrl(user.email, 80);
+    const gravatarUrl = urlUtils.getGravatarUrl(user!.email, 80);
 
     const actionableMenuItems = [
       ...getCommonNavigationMenuItems({ t, user, notificationsCount, helpPage, documentCategoriesPage }).filter(
@@ -146,8 +147,8 @@ function NavigationDesktop() {
       }
     ];
 
-    const handleMainMenuClick = key => {
-      actionableMenuItems.find(item => item.key === key).onClick();
+    const handleMainMenuClick = (key: string) => {
+      actionableMenuItems.find(item => item.key === key)!.onClick();
       setIsMainMenuOpen(false);
     };
 
@@ -175,10 +176,10 @@ function NavigationDesktop() {
             size="large"
             shape="circle"
             src={gravatarUrl}
-            alt={user.displayName}
+            alt={user!.displayName}
             className="border border-border-light"
           />
-          <div>{user.displayName}</div>
+          <div>{user!.displayName}</div>
           <div className="pr-2.5 text-(length:--oma-font-size-sm) text-foreground-secondary">
             {isMainMenuOpen ? <IconChevronUp /> : <IconChevronDown />}
           </div>
@@ -202,7 +203,8 @@ function NavigationDesktop() {
         )}
         onClick={handleSearchClick}
       >
-        <SearchBar onSearch={handleSearch} size="medium" onBlur={handleSearchBarBlur} />
+        {/* A known bug, kept as it was: there is no size "medium", so the field gets no size */}
+        <SearchBar onSearch={handleSearch} size={'medium' as 'middle'} onBlur={handleSearchBarBlur} />
         <div
           className={classNames(
             'absolute inset-0 w-[35px] items-center justify-center rounded-md bg-white pr-[5px] text-foreground hovered:w-0',

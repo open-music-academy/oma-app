@@ -1,4 +1,6 @@
-import PropTypes from 'prop-types';
+import type { AnyFormApi } from '@tanstack/react-form';
+import type { CurrentUser } from '../ui/client-types.ts';
+import type { SamlIdentityProvider } from '../ui/client-types.ts';
 import classNames from 'classnames';
 import routes from '../utils/routes.ts';
 import Logger from '../common/logger.ts';
@@ -16,14 +18,34 @@ import BlockedLoginError from './blocked-login-error.tsx';
 import UserApiClient from '../api-clients/user-api-client.ts';
 import { ERROR_CODES, HTTP_STATUS } from '../domain/constants.ts';
 import { ensureFormValuesAfterHydration, submitForm, useAppForm } from './form.tsx';
-import { samlIdentityProviderClientShape } from '../ui/default-prop-types.js';
 import ExternalAccountProviderDialog from './external-account-provider-dialog.tsx';
 import { noop } from '../utils/noop.ts';
 import { panelClassName } from './utility-classes.ts';
 
 const logger = new Logger(import.meta.url);
 
-const DEFAULT_LOGIN_FORM_SAML_IDENTITY_PROVIDERS = [];
+const DEFAULT_LOGIN_FORM_SAML_IDENTITY_PROVIDERS: SamlIdentityProvider[] = [];
+
+type LoginData = { email: string; password: string };
+
+type ApiError = { status?: number; code?: string };
+
+type LoginFormProps = {
+  name?: string;
+  redirect?: string | null;
+  formRef?: { current: AnyFormApi | null } | null;
+  fixedEmail?: string | null;
+  samlIdentityProviders?: SamlIdentityProvider[];
+  connectExternalAccount?: boolean;
+  showInPanel?: boolean;
+  showLoginButtons?: boolean;
+  showPasswordReset?: boolean;
+  showRegistration?: boolean;
+  onLoginFailed?: () => void;
+  onLoginStarted?: () => void;
+  onLoginSucceeded?: (user: CurrentUser, connectedExternalAccountId: string | null) => void;
+  onLoginBlocked?: () => void;
+};
 
 export default function LoginForm({
   name = 'login-form',
@@ -40,7 +62,7 @@ export default function LoginForm({
   onLoginSucceeded = noop,
   onLoginFailed = noop,
   onLoginBlocked = noop
-}) {
+}: LoginFormProps) {
   const setUser = useSetUser();
   const { t } = useTranslation('loginForm');
   const form = useAppForm({
@@ -62,7 +84,7 @@ export default function LoginForm({
     ensureFormValuesAfterHydration(form, ['email', 'password']);
   }, [form]);
 
-  const login = async ({ email, password }) => {
+  const login = async ({ email, password }: LoginData) => {
     try {
       onLoginStarted();
       const { user, connectedExternalAccountId } = await userApiClient.login({
@@ -78,11 +100,11 @@ export default function LoginForm({
         onLoginFailed();
       }
     } catch (error) {
-      if (error.status === HTTP_STATUS.tooManyRequests) {
+      if ((error as ApiError).status === HTTP_STATUS.tooManyRequests) {
         setHasLoginFailedTooOften(true);
         onLoginFailed();
         onLoginBlocked();
-      } else if (error.code === ERROR_CODES.userAccountLocked) {
+      } else if ((error as ApiError).code === ERROR_CODES.userAccountLocked) {
         setIsUserAccountLocked(true);
         setHasLoginFailed(true);
         onLoginFailed();
@@ -94,12 +116,12 @@ export default function LoginForm({
     }
   };
 
-  const loginUsingExternalProvider = providerKey => {
+  const loginUsingExternalProvider = (providerKey: string) => {
     const provider = samlIdentityProviders.find(p => p.key === providerKey);
-    window.location = routes.getSamlAuthLoginPath(provider.key, redirect);
+    window.location.href = routes.getSamlAuthLoginPath(provider!.key, redirect);
   };
 
-  const handleFinish = values => {
+  const handleFinish = (values: LoginData) => {
     setHasLoginFailed(false);
     setHasLoginFailedTooOften(false);
     const { email, password } = values;
@@ -123,7 +145,7 @@ export default function LoginForm({
     }
   };
 
-  const handleExternalAccountProviderDialogOk = providerKey => {
+  const handleExternalAccountProviderDialogOk = (providerKey: string) => {
     setIsExternalAccountProviderDialogOpen(false);
     loginUsingExternalProvider(providerKey);
   };
@@ -202,22 +224,3 @@ export default function LoginForm({
     </div>
   );
 }
-
-LoginForm.propTypes = {
-  name: PropTypes.string,
-  redirect: PropTypes.string,
-  formRef: PropTypes.shape({
-    current: PropTypes.object
-  }),
-  fixedEmail: PropTypes.string,
-  samlIdentityProviders: PropTypes.arrayOf(samlIdentityProviderClientShape),
-  connectExternalAccount: PropTypes.bool,
-  showInPanel: PropTypes.bool,
-  showLoginButtons: PropTypes.bool,
-  showPasswordReset: PropTypes.bool,
-  showRegistration: PropTypes.bool,
-  onLoginFailed: PropTypes.func,
-  onLoginStarted: PropTypes.func,
-  onLoginSucceeded: PropTypes.func,
-  onLoginBlocked: PropTypes.func
-};

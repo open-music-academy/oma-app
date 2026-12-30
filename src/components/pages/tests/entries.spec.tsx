@@ -1,3 +1,4 @@
+import type { Container } from '../../../common/di.ts';
 // @vitest-environment jsdom
 import fs from 'node:fs';
 import React, { act } from 'react';
@@ -21,7 +22,7 @@ const TestLocaleProvider = LocaleProvider as React.ComponentType<{ value: string
 
 const resourceManager = new ResourceManager();
 resourceManager.setResourcesFromTranslations([JSON.parse(fs.readFileSync(appPaths.resourcesFile, 'utf8'))]);
-const container = { get: () => resourceManager };
+const container = { get: () => resourceManager } as unknown as Container;
 
 // Radix measures some parts; jsdom has no ResizeObserver
 class ResizeObserverStub {

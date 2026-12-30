@@ -1,5 +1,6 @@
+import type { SortingDirection } from '../ui/sorting-hooks.ts';
+import type { ValueOf } from '../domain/constants.ts';
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { Dropdown } from './dropdown.tsx';
 import { Tooltip } from './tooltip.tsx';
@@ -7,7 +8,18 @@ import { useTranslation } from 'react-i18next';
 import { SORTING_DIRECTION } from '../domain/constants.ts';
 import { IconArrowDown, IconArrowUp } from './icons/icons.tsx';
 
-function SortingSelector({ sorting, options, size = 'middle', onChange }) {
+export type Sorting = { value: string; direction: SortingDirection };
+
+export type SortingOption = { value: string; label: string; appliedLabel?: string };
+
+type SortingSelectorProps = {
+  onChange: (sorting: Sorting) => void;
+  options: SortingOption[];
+  size?: 'small' | 'middle' | 'large';
+  sorting: Sorting;
+};
+
+function SortingSelector({ sorting, options, size = 'middle', onChange }: SortingSelectorProps) {
   const { t } = useTranslation('sortingSelector');
 
   const handleUpArrowClick = () => {
@@ -18,7 +30,7 @@ function SortingSelector({ sorting, options, size = 'middle', onChange }) {
     onChange({ value: sorting.value, direction: 'asc' });
   };
 
-  const handleChange = key => {
+  const handleChange = (key: string) => {
     onChange({ value: key, direction: sorting.direction });
   };
 
@@ -42,7 +54,7 @@ function SortingSelector({ sorting, options, size = 'middle', onChange }) {
     <div className={sortingSelectorClasses}>
       <Dropdown items={items} onSelect={handleChange}>
         <Tooltip placement="top" title={t('changeSortingValue')}>
-          <a>{selectedOption.appliedLabel || selectedOption.label}</a>
+          <a>{selectedOption!.appliedLabel || selectedOption!.label}</a>
         </Tooltip>
       </Dropdown>
 
@@ -67,21 +79,5 @@ function SortingSelector({ sorting, options, size = 'middle', onChange }) {
     </div>
   );
 }
-
-SortingSelector.propTypes = {
-  onChange: PropTypes.func.isRequired,
-  options: PropTypes.arrayOf(
-    PropTypes.shape({
-      appliedLabel: PropTypes.string,
-      label: PropTypes.string.isRequired,
-      value: PropTypes.string.isRequired
-    })
-  ).isRequired,
-  size: PropTypes.oneOf(['small', 'middle', 'large']),
-  sorting: PropTypes.shape({
-    value: PropTypes.string.isRequired,
-    direction: PropTypes.oneOf(Object.values(SORTING_DIRECTION)).isRequired
-  }).isRequired
-};
 
 export default SortingSelector;

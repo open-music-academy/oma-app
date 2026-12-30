@@ -27,7 +27,7 @@ export default function UrlInputWidget() {
   };
 
   return (
-    <Sample title="UrlInput" source="src/components/url-input.jsx">
+    <Sample title="UrlInput" source="src/components/url-input.tsx">
       <SampleSection title="Sample URLs">
         <div className="grid grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-2 justify-self-start">
           {getSampleUrls(cdnRootUrl).map(({ title, url }) => (

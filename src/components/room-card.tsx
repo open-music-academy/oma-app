@@ -1,5 +1,6 @@
+import type { ReactNode } from 'react';
+import type { ClientOwnRoomInvitation, ClientRoom } from '../ui/client-types.ts';
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import Markdown from './markdown.tsx';
 import { Card } from './card.tsx';
@@ -13,9 +14,22 @@ import { useSetUser, useUser } from './user-context.tsx';
 import RoomApiClient from '../api-clients/room-api-client.ts';
 import UserApiClient from '../api-clients/user-api-client.ts';
 import { useSessionAwareApiClient } from '../ui/api-helper.ts';
-import { favoriteRoomShape, roomInvitationBasicShape, roomShape } from '../ui/default-prop-types.js';
 import { IconEyeOff, IconEye, IconInfoCircle, IconMail, IconUsersGroup, IconUser } from './icons/icons.tsx';
 import { noop } from '../utils/noop.ts';
+
+type RoomCardProps = {
+  room?: ClientRoom | null;
+  favoriteRoom?: {
+    id: string;
+    type: string;
+    setOn: string;
+    favoritedByCount?: number;
+    data?: ClientRoom | null;
+  } | null;
+  roomInvitation?: ClientOwnRoomInvitation | null;
+  useHidden?: boolean;
+  onToggleFavorite?: (roomId: string, isFavorite: boolean) => void;
+};
 
 function RoomCard({
   room = null,
@@ -23,7 +37,7 @@ function RoomCard({
   roomInvitation = null,
   onToggleFavorite = noop,
   useHidden = false
-}) {
+}: RoomCardProps) {
   const user = useUser();
   const setUser = useSetUser();
   const { formatDate } = useDateFormat();
@@ -33,24 +47,24 @@ function RoomCard({
 
   const userAccessibleRoom = room || favoriteRoom?.data;
   const isDeletedRoom = !userAccessibleRoom && !roomInvitation?.room;
-  const roomId = room?._id || favoriteRoom?.id || roomInvitation?.room?._id;
-  const isHiddenRoom = useHidden && user.dashboardSettings.rooms.hiddenRooms.includes(roomId);
+  const roomId = (room?._id || favoriteRoom?.id || roomInvitation?.room?._id)!;
+  const isHiddenRoom = useHidden && user!.dashboardSettings!.rooms!.hiddenRooms!.includes(roomId);
 
   const handleCardClick = () => {
     if (userAccessibleRoom) {
-      window.location = routes.getRoomUrl({ id: roomId });
+      window.location.href = routes.getRoomUrl({ id: roomId });
     }
   };
 
   const handleAcceptInvitationClick = async () => {
-    await roomApiClient.confirmInvitation({ token: roomInvitation.token });
-    window.location = routes.getRoomUrl({ id: roomId });
+    await roomApiClient.confirmInvitation({ token: roomInvitation!.token });
+    window.location.href = routes.getRoomUrl({ id: roomId });
   };
 
   const handleHiddenRoomToggle = async () => {
     const updatedUser = isHiddenRoom
-      ? await userApiClient.removeHiddenRoom({ roomId: room._id })
-      : await userApiClient.addHiddenRoom({ roomId: room._id });
+      ? await userApiClient.removeHiddenRoom({ roomId: room!._id })
+      : await userApiClient.addHiddenRoom({ roomId: room!._id });
     setUser(updatedUser);
   };
 
@@ -71,7 +85,7 @@ function RoomCard({
     );
   };
 
-  const renderUserAction = (isCollaborative, tooltip) => {
+  const renderUserAction = (isCollaborative: boolean | undefined, tooltip: ReactNode) => {
     return (
       <Tooltip title={tooltip}>
         <div className="cursor-help">{isCollaborative ? <IconUsersGroup /> : <IconUser />}</div>
@@ -79,7 +93,7 @@ function RoomCard({
     );
   };
 
-  const renderInfoAction = tooltip => {
+  const renderInfoAction = (tooltip: ReactNode) => {
     return (
       <Tooltip title={tooltip}>
         <div className="cursor-help">
@@ -97,7 +111,7 @@ function RoomCard({
         <FavoriteToggle
           id={roomId}
           type={FAVORITE_TYPE.room}
-          onToggle={isFavorite => onToggleFavorite(roomId, isFavorite)}
+          onToggle={(isFavorite: boolean) => onToggleFavorite(roomId, isFavorite)}
         />
       </div>
     );
@@ -195,19 +209,5 @@ function RoomCard({
     </Card>
   );
 }
-
-RoomCard.propTypes = {
-  room: roomShape,
-  favoriteRoom: PropTypes.shape({
-    id: PropTypes.string.isRequired,
-    type: PropTypes.string.isRequired,
-    setOn: PropTypes.string.isRequired,
-    favoritedByCount: PropTypes.number,
-    data: favoriteRoomShape
-  }),
-  roomInvitation: roomInvitationBasicShape,
-  useHidden: PropTypes.bool,
-  onToggleFavorite: PropTypes.func
-};
 
 export default RoomCard;

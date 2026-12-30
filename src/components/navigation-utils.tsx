@@ -1,3 +1,5 @@
+import type { TFunction } from 'i18next';
+import type { CurrentUser, SettingsDocument } from '../ui/client-types.ts';
 import React from 'react';
 import { Badge } from './badge.tsx';
 import routes from '../utils/routes.ts';
@@ -10,7 +12,19 @@ import permissions, { hasUserPermission } from '../domain/permissions.ts';
 import RecentContributionsIcon from './icons/main-menu/recent-contributions-icon.tsx';
 import { IconZoomScan, IconCategory2, IconReportSearch, IconBell } from './icons/icons.tsx';
 
-export const getCommonNavigationMenuItems = ({ t, user, notificationsCount, helpPage, documentCategoriesPage }) => {
+export const getCommonNavigationMenuItems = ({
+  t,
+  user,
+  notificationsCount,
+  helpPage,
+  documentCategoriesPage
+}: {
+  t: TFunction;
+  user: CurrentUser | null;
+  notificationsCount: number;
+  helpPage?: SettingsDocument;
+  documentCategoriesPage?: SettingsDocument;
+}) => {
   return [
     {
       key: 'dashboard',
@@ -22,7 +36,7 @@ export const getCommonNavigationMenuItems = ({ t, user, notificationsCount, help
       ),
       badge: null,
       onClick: () => {
-        window.location = routes.getDashboardUrl();
+        window.location.href = routes.getDashboardUrl();
       },
       showWhen: !!user
     },
@@ -40,7 +54,7 @@ export const getCommonNavigationMenuItems = ({ t, user, notificationsCount, help
         </div>
       ),
       onClick: () => {
-        window.location = routes.getDashboardUrl({ tab: 'notifications' });
+        window.location.href = routes.getDashboardUrl({ tab: 'notifications' });
       },
       showWhen: !!user
     },
@@ -54,7 +68,7 @@ export const getCommonNavigationMenuItems = ({ t, user, notificationsCount, help
       ),
       badge: null,
       onClick: () => {
-        window.location = routes.getUserProfileUrl(user._id);
+        window.location.href = routes.getUserProfileUrl(user!._id);
       },
       showWhen: !!user
     },
@@ -68,7 +82,7 @@ export const getCommonNavigationMenuItems = ({ t, user, notificationsCount, help
       ),
       badge: null,
       onClick: () => {
-        window.location = routes.getDashboardUrl({ tab: 'settings' });
+        window.location.href = routes.getDashboardUrl({ tab: 'settings' });
       },
       showWhen: !!user
     },
@@ -82,7 +96,7 @@ export const getCommonNavigationMenuItems = ({ t, user, notificationsCount, help
       ),
       badge: null,
       onClick: () => {
-        window.location = routes.getRecentContributionsUrl();
+        window.location.href = routes.getRecentContributionsUrl();
       },
       showWhen: !!user
     },
@@ -96,7 +110,9 @@ export const getCommonNavigationMenuItems = ({ t, user, notificationsCount, help
       ),
       badge: null,
       onClick: () => {
-        window.location = documentCategoriesPage ? routes.getDocUrl({ id: documentCategoriesPage.documentId }) : '';
+        window.location.href = documentCategoriesPage
+          ? routes.getDocUrl({ id: documentCategoriesPage.documentId! })
+          : '';
       },
       showWhen: !!documentCategoriesPage?.documentId
     },
@@ -110,7 +126,7 @@ export const getCommonNavigationMenuItems = ({ t, user, notificationsCount, help
       ),
       badge: null,
       onClick: () => {
-        window.location = routes.getContentManagementUrl();
+        window.location.href = routes.getContentManagementUrl();
       },
       showWhen: hasUserPermission(user, permissions.MANAGE_PUBLIC_CONTENT)
     },
@@ -124,7 +140,7 @@ export const getCommonNavigationMenuItems = ({ t, user, notificationsCount, help
       ),
       badge: null,
       onClick: () => {
-        window.location = routes.getStatisticsUrl();
+        window.location.href = routes.getStatisticsUrl();
       },
       showWhen: hasUserPermission(user, permissions.VIEW_STATISTICS)
     },
@@ -138,7 +154,7 @@ export const getCommonNavigationMenuItems = ({ t, user, notificationsCount, help
       ),
       badge: null,
       onClick: () => {
-        window.location = routes.getAdminUrl();
+        window.location.href = routes.getAdminUrl();
       },
       showWhen: hasUserPermission(user, permissions.MANAGE_SETUP)
     },
@@ -152,7 +168,7 @@ export const getCommonNavigationMenuItems = ({ t, user, notificationsCount, help
       ),
       badge: null,
       onClick: () => {
-        window.location = helpPage ? routes.getDocUrl({ id: helpPage.documentId }) : '';
+        window.location.href = helpPage ? routes.getDocUrl({ id: helpPage.documentId! }) : '';
       },
       showWhen: !!helpPage?.documentId
     }

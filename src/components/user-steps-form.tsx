@@ -1,4 +1,4 @@
-import PropTypes from 'prop-types';
+import type { ReactNode } from 'react';
 import classNames from 'classnames';
 import Markdown from './markdown.tsx';
 import routes from './../utils/routes.ts';
@@ -7,10 +7,10 @@ import { useTranslation } from 'react-i18next';
 import { useStableCallback } from '../ui/hooks.ts';
 import React, { useEffect, useState } from 'react';
 import { useDateFormat } from './locale-context.tsx';
-import { HTTP_STATUS } from './../domain/constants.ts';
+import { HTTP_STATUS, type ValueOf } from './../domain/constants.ts';
 import { handleApiError } from './../ui/error-helper.ts';
 import { requiredText } from './form-schemas.ts';
-import { submitForm, useAppForm } from './form.tsx';
+import { submitForm, useAppForm, type AnyAppForm } from './form.tsx';
 import { Steps } from './steps.tsx';
 import { Result } from './result.tsx';
 import { Input } from './input.tsx';
@@ -33,37 +33,54 @@ const STEP_STATE = {
   process: 'process',
   finish: 'finish',
   error: 'error'
-};
+} as const;
 
 const createDefaultSteps = () => [
   {
     key: STEP.enterData,
-    status: STEP_STATE.wait,
+    status: STEP_STATE.wait as ValueOf<typeof STEP_STATE>,
     icon: <IconUser />,
     translationKey: 'step_enterData'
   },
   {
     key: STEP.enterCode,
-    status: STEP_STATE.wait,
+    status: STEP_STATE.wait as ValueOf<typeof STEP_STATE>,
     icon: <IconClipboardText />,
     translationKey: 'step_enterCode'
   },
   {
     key: STEP.completed,
-    status: STEP_STATE.wait,
+    status: STEP_STATE.wait as ValueOf<typeof STEP_STATE>,
     icon: <IconMoodSmile />,
     translationKey: 'step_completed'
   }
 ];
 
-const setStepError = (steps, key) =>
+type Step = ReturnType<typeof createDefaultSteps>[number];
+
+const setStepError = (steps: Step[], key: string): Step[] =>
   steps.map(step => (step.key === key ? { ...step, status: STEP_STATE.error } : step));
-const setStepSuccess = (steps, key) =>
+const setStepSuccess = (steps: Step[], key: string): Step[] =>
   steps.map(step => (step.key === key ? { ...step, status: STEP_STATE.finish } : step));
-const setStepProcess = (steps, key) =>
+const setStepProcess = (steps: Step[], key: string): Step[] =>
   steps.map(step => (step.key === key ? { ...step, status: STEP_STATE.process } : step));
 
-function UserStepsForm({
+type UserStepsFormProps<EnterData> = {
+  title: string;
+  enterDataFormDefaultValues: EnterData;
+  renderEnterDataFormContent: (form: AnyAppForm) => ReactNode;
+  enterDataFormButtonText: string;
+  verificationMessageDisclaimer?: ReactNode | null;
+  codeExpirationInMinutes: number;
+  completedMessageTitle: string;
+  completedMessageSubtitle: string;
+  onEnterDataStart?: () => void;
+  // Returns whether the data was accepted
+  onEnterDataFinish: (data: EnterData, form: AnyAppForm) => Promise<boolean>;
+  onEnterCodeFinish: (params: { verificationCode: string }) => Promise<void>;
+};
+
+function UserStepsForm<EnterData>({
   title,
   enterDataFormDefaultValues,
   renderEnterDataFormContent,
@@ -75,14 +92,14 @@ function UserStepsForm({
   onEnterDataStart = noop,
   onEnterDataFinish,
   onEnterCodeFinish
-}) {
+}: UserStepsFormProps<EnterData>) {
   const { formatDuration } = useDateFormat();
   const { t } = useTranslation('userStepsForm');
 
   const [isLoading, setIsLoading] = useState(false);
-  const [steps, setSteps] = useState(createDefaultSteps());
+  const [steps, setSteps] = useState<Step[]>(createDefaultSteps());
   const [currentStepKey, setCurrentStepKey] = useState(STEP.enterData);
-  const [invalidVerificationCodes, setInvalidVerificationCodes] = useState([]);
+  const [invalidVerificationCodes, setInvalidVerificationCodes] = useState<string[]>([]);
 
   const enterDataForm = useAppForm({
     formId: 'userStepsEnterData',
@@ -121,7 +138,7 @@ function UserStepsForm({
     submitForm(enterCodeForm);
   };
 
-  const handleEnterDataFinish = async data => {
+  const handleEnterDataFinish = async (data: EnterData) => {
     try {
       setIsLoading(true);
       const isSuccessfull = await onEnterDataFinish(data, enterDataForm);
@@ -139,14 +156,14 @@ function UserStepsForm({
     }
   };
 
-  const handleEnterCodeFinish = async ({ verificationCode }) => {
+  const handleEnterCodeFinish = async ({ verificationCode }: { verificationCode: string }) => {
     try {
       setIsLoading(true);
       await onEnterCodeFinish({ verificationCode });
       setCurrentStepKey(STEP.completed);
       setSteps(prev => setStepSuccess(prev, STEP.enterCode));
     } catch (error) {
-      if (error.status === HTTP_STATUS.notFound) {
+      if ((error as { status?: number }).status === HTTP_STATUS.notFound) {
         setInvalidVerificationCodes(prevState => [...prevState, verificationCode]);
       } else {
         handleApiError({ error, logger, t });
@@ -158,7 +175,7 @@ function UserStepsForm({
   };
 
   const handleGotoDashboardClick = () => {
-    window.location = routes.getDashboardUrl();
+    window.location.href = routes.getDashboardUrl();
   };
 
   const renderEnterDataForm = () => {
@@ -223,13 +240,13 @@ function UserStepsForm({
     />
   );
 
-  const renderStepTitel = step => (
+  const renderStepTitel = (step: Step) => (
     <span className={classNames('text-(length:--oma-font-size-sm)', { 'font-bold': currentStepKey === step.key })}>
       {t(step.translationKey)}
     </span>
   );
 
-  const renderStepIcon = step => (isLoading && currentStepKey === step.key ? <IconLoader2 spin /> : step.icon);
+  const renderStepIcon = (step: Step) => (isLoading && currentStepKey === step.key ? <IconLoader2 spin /> : step.icon);
 
   const renderSteps = () => {
     const stepItems = steps.map(step => ({
@@ -255,22 +272,7 @@ function UserStepsForm({
   );
 }
 
-UserStepsForm.propTypes = {
-  title: PropTypes.string.isRequired,
-  enterDataFormDefaultValues: PropTypes.object.isRequired,
-  // Renders the fields of the first step; receives its form (made with `useAppForm`)
-  renderEnterDataFormContent: PropTypes.func.isRequired,
-  enterDataFormButtonText: PropTypes.string.isRequired,
-  verificationMessageDisclaimer: PropTypes.node,
-  codeExpirationInMinutes: PropTypes.number.isRequired,
-  completedMessageTitle: PropTypes.string.isRequired,
-  completedMessageSubtitle: PropTypes.string.isRequired,
-  onEnterDataStart: PropTypes.func,
-  onEnterDataFinish: PropTypes.func.isRequired,
-  onEnterCodeFinish: PropTypes.func.isRequired
-};
-
 export default memoAndTransformProps(UserStepsForm, ({ onEnterDataStart, ...rest }) => ({
   onEnterDataStart: useStableCallback(onEnterDataStart),
   ...rest
-}));
+})) as typeof UserStepsForm;

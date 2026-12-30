@@ -1,17 +1,24 @@
-import PropTypes from 'prop-types';
+import type { SettingsDocument } from '../../ui/client-types.ts';
 import React, { memo } from 'react';
 import { useLocale } from '../locale-context.tsx';
 import LanguageIcon from '../localization/language-icon.tsx';
 import SettingsDocumentsTable from './settings-documents-table.tsx';
-import { settingsDocumentShape } from '../../ui/default-prop-types.js';
 
 const DEFAULT_FOOTER_LINKS_SETTINGS_FOOTER_LINKS = {};
 
-function FooterLinksSettings({ footerLinks = DEFAULT_FOOTER_LINKS_SETTINGS_FOOTER_LINKS, onChange }) {
+type FooterLinksSettingsProps = {
+  footerLinks?: Record<string, SettingsDocument[]>;
+  onChange: (footerLinks: Record<string, SettingsDocument[]>) => void;
+};
+
+function FooterLinksSettings({
+  footerLinks = DEFAULT_FOOTER_LINKS_SETTINGS_FOOTER_LINKS,
+  onChange
+}: FooterLinksSettingsProps) {
   const { supportedUiLanguages } = useLocale();
 
-  const handleChange = (lang, items) => {
-    const updatedFooterLinks = supportedUiLanguages.reduce((map, sl) => {
+  const handleChange = (lang: string, items: SettingsDocument[]) => {
+    const updatedFooterLinks = supportedUiLanguages.reduce<Record<string, SettingsDocument[]>>((map, sl) => {
       map[sl] = sl !== lang ? footerLinks?.[sl] || [] : items;
       return map;
     }, {});
@@ -35,10 +42,5 @@ function FooterLinksSettings({ footerLinks = DEFAULT_FOOTER_LINKS_SETTINGS_FOOTE
     </div>
   );
 }
-
-FooterLinksSettings.propTypes = {
-  footerLinks: PropTypes.objectOf(PropTypes.arrayOf(settingsDocumentShape)),
-  onChange: PropTypes.func.isRequired
-};
 
 export default memo(FooterLinksSettings);

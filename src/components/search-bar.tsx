@@ -1,15 +1,21 @@
+import type { ChangeEvent, ComponentProps } from 'react';
 import { Input } from './input.tsx';
-import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import React, { useState, useRef } from 'react';
 import { IconSearch } from './icons/icons.tsx';
 
-export default function SearchBar({ initialValue = '', autoFocus = false, onSearch, ...params }) {
-  const inputRef = useRef();
+type SearchBarProps = Pick<ComponentProps<typeof Input>, 'size' | 'onBlur'> & {
+  autoFocus?: boolean;
+  initialValue?: string;
+  onSearch: (searchText: string) => void;
+};
+
+export default function SearchBar({ initialValue = '', autoFocus = false, onSearch, ...params }: SearchBarProps) {
+  const inputRef = useRef<HTMLInputElement>(null);
   const { t } = useTranslation('searchBar');
   const [searchText, setSearchText] = useState(initialValue);
 
-  const handleSearchInputChange = event => {
+  const handleSearchInputChange = (event: ChangeEvent<HTMLInputElement>) => {
     setSearchText(event.target.value);
   };
 
@@ -39,9 +45,3 @@ export default function SearchBar({ initialValue = '', autoFocus = false, onSear
     </div>
   );
 }
-
-SearchBar.propTypes = {
-  autoFocus: PropTypes.bool,
-  initialValue: PropTypes.string,
-  onSearch: PropTypes.func.isRequired
-};

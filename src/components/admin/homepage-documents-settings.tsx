@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import React, { memo } from 'react';
 import { Button } from '../ui/button.tsx';
 import DeleteButton from '../delete-button.tsx';
@@ -11,25 +10,33 @@ import { inputAndButtonClassName } from '../utility-classes.ts';
 
 const MAX_DOCUMENTS_COUNT = 10;
 
-const hasValue = value => value && String(value).trim();
+const hasValue = (value: string) => value && String(value).trim();
 
-const getRequiredValidateStatus = value => (hasValue(value) ? '' : 'error');
+const getRequiredValidateStatus = (value: string) => (hasValue(value) ? '' : 'error');
 
-const DEFAULT_HOMEPAGE_DOCUMENTS_SETTINGS_DOCUMENT_IDS = [];
+const DEFAULT_HOMEPAGE_DOCUMENTS_SETTINGS_DOCUMENT_IDS: string[] = [];
 
-function HomepageDocumentsSettings({ documentIds = DEFAULT_HOMEPAGE_DOCUMENTS_SETTINGS_DOCUMENT_IDS, onChange }) {
+type HomepageDocumentsSettingsProps = {
+  documentIds?: string[];
+  onChange: (documentIds: string[]) => void;
+};
+
+function HomepageDocumentsSettings({
+  documentIds = DEFAULT_HOMEPAGE_DOCUMENTS_SETTINGS_DOCUMENT_IDS,
+  onChange
+}: HomepageDocumentsSettingsProps) {
   const { t } = useTranslation('homepageDocumentsSettings');
 
   const handleAddClick = () => {
     onChange([...documentIds, '']);
   };
 
-  const handleDeleteClick = index => {
+  const handleDeleteClick = (index: number) => {
     onChange(removeItemAt(documentIds, index));
   };
 
-  const handleDocumentIdChange = (index, value) => {
-    const updatedDocumentIds = replaceItemAt(documentIds, value, index);
+  const handleDocumentIdChange = (index: number, value: string | null) => {
+    const updatedDocumentIds = replaceItemAt(documentIds, value!, index);
     onChange(updatedDocumentIds);
   };
 
@@ -54,10 +61,5 @@ function HomepageDocumentsSettings({ documentIds = DEFAULT_HOMEPAGE_DOCUMENTS_SE
     </Form>
   );
 }
-
-HomepageDocumentsSettings.propTypes = {
-  documentIds: PropTypes.arrayOf(PropTypes.string),
-  onChange: PropTypes.func.isRequired
-};
 
 export default memo(HomepageDocumentsSettings);

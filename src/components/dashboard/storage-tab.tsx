@@ -1,5 +1,6 @@
-import by from 'thenby';
-import PropTypes from 'prop-types';
+import type { CommonMediaFile } from '../resource-selector/shared/types.ts';
+import type { AllRoomMediaOverview } from '../../ui/client-types.ts';
+import { firstBy as by } from 'thenby';
 import Spinner from '../spinner.tsx';
 import prettyBytes from 'pretty-bytes';
 import { Select } from '../select.tsx';
@@ -17,33 +18,54 @@ import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
 import { RoomMediaContextProvider } from '../room-media-context.tsx';
 import { confirmMediaFileHardDelete } from '../confirmation-dialogs.tsx';
 import UploadButton from '../resource-selector/shared/upload-button.tsx';
-import { allRoomMediaOverviewShape } from '../../ui/default-prop-types.js';
 import React, { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import RoomMediaUploadModal from '../resource-selector/room-media/room-media-upload-modal.tsx';
-import RoomMediaFilesViewer from '../resource-selector/room-media/room-media-files-viewer.tsx';
+import RoomMediaFilesViewer, {
+  type FilesViewerApi,
+  type FilesViewerDisplay
+} from '../resource-selector/room-media/room-media-files-viewer.tsx';
 import RoomMediaPreviewModal from '../resource-selector/room-media/room-media-preview-modal.tsx';
 import { FILES_VIEWER_DISPLAY, STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../domain/constants.ts';
 import { noop } from '../../utils/noop.ts';
 
 const logger = new Logger(import.meta.url);
 
-const createUploadModalProps = ({ isOpen = false, files = [] }) => ({ isOpen, files });
-const createPreviewModalProps = ({ isOpen = false, file = null }) => ({ isOpen, file });
+const createUploadModalProps = ({ isOpen = false, files = [] }: { isOpen?: boolean; files?: File[] }) => ({
+  isOpen,
+  files
+});
+const createPreviewModalProps = ({
+  isOpen = false,
+  file = null
+}: {
+  isOpen?: boolean;
+  file?: CommonMediaFile | null;
+}) => ({ isOpen, file });
 
-function StorageTab({ allRoomMediaOverview = null, loading = false, onAllRoomMediaOverviewChange = noop }) {
+type StorageTabProps = {
+  loading?: boolean;
+  allRoomMediaOverview?: AllRoomMediaOverview | null;
+  onAllRoomMediaOverviewChange?: (allRoomMediaOverview: AllRoomMediaOverview) => void;
+};
+
+function StorageTab({
+  allRoomMediaOverview = null,
+  loading = false,
+  onAllRoomMediaOverviewChange = noop
+}: StorageTabProps) {
   const { t } = useTranslation('storageTab');
 
   const { uiLocale } = useLocale();
-  const filesViewerApiRef = useRef(null);
-  const [files, setFiles] = useState([]);
-  const [roomOptions, setRoomOptions] = useState([]);
+  const filesViewerApiRef = useRef<FilesViewerApi>(null);
+  const [files, setFiles] = useState<CommonMediaFile[]>([]);
+  const [roomOptions, setRoomOptions] = useState<{ value: string; label: string }[]>([]);
   const [isUpdating, setIsUpdating] = useState(false);
-  const [selectedRoomId, setSelectedRoomId] = useState(null);
-  const [highlightedFile, setHighlightedFile] = useState(null);
+  const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
+  const [highlightedFile, setHighlightedFile] = useState<CommonMediaFile | null>(null);
   const roomApiClient = useSessionAwareApiClient(RoomApiClient);
   const [uploadModalProps, setUploadModalProps] = useState(createUploadModalProps({}));
   const [previewModalProps, setPreviewModalProps] = useState(createPreviewModalProps({}));
-  const [filesViewerDisplay, setFilesViewerDisplay] = useState(FILES_VIEWER_DISPLAY.grid);
+  const [filesViewerDisplay, setFilesViewerDisplay] = useState<FilesViewerDisplay>(FILES_VIEWER_DISPLAY.grid);
 
   const roomMediaContext = useMemo(() => {
     if (!selectedRoomId || !allRoomMediaOverview) {
@@ -53,7 +75,7 @@ function StorageTab({ allRoomMediaOverview = null, loading = false, onAllRoomMed
     const singleRoomMediaOverview = {
       storagePlan: allRoomMediaOverview.storagePlan,
       usedBytes: allRoomMediaOverview.usedBytes || 0,
-      roomStorage: allRoomMediaOverview.roomStorageList.find(roomStorage => roomStorage.roomId === selectedRoomId)
+      roomStorage: allRoomMediaOverview.roomStorageList.find(roomStorage => roomStorage.roomId === selectedRoomId)!
     };
 
     return {
@@ -89,19 +111,19 @@ function StorageTab({ allRoomMediaOverview = null, loading = false, onAllRoomMed
     setHighlightedFile(oldFile => newFiles.find(file => file.url === oldFile?.url) || null);
   }, [selectedRoomId, allRoomMediaOverview]);
 
-  const handleFileClick = newFile => {
+  const handleFileClick = (newFile: CommonMediaFile) => {
     setHighlightedFile(oldFile => (oldFile?.url === newFile.url ? null : newFile));
   };
 
-  const handleFilesDropped = filesToUpload => {
+  const handleFilesDropped = (filesToUpload: File[]) => {
     setUploadModalProps(createUploadModalProps({ files: filesToUpload, isOpen: true }));
   };
 
-  const handleDeleteFileClick = file => {
+  const handleDeleteFileClick = (file: CommonMediaFile) => {
     confirmMediaFileHardDelete(t, file.name, async () => {
       try {
         setIsUpdating(true);
-        await roomApiClient.deleteRoomMedia({ roomId: selectedRoomId, roomMediaItemId: file._id });
+        await roomApiClient.deleteRoomMedia({ roomId: selectedRoomId!, roomMediaItemId: file._id });
         const overview = await roomApiClient.getAllRoomMediaOverview();
         onAllRoomMediaOverviewChange(overview);
       } catch (error) {
@@ -112,7 +134,7 @@ function StorageTab({ allRoomMediaOverview = null, loading = false, onAllRoomMed
     });
   };
 
-  const handleFileDoubleClick = newHighlightedFile => {
+  const handleFileDoubleClick = (newHighlightedFile: CommonMediaFile) => {
     setHighlightedFile(newHighlightedFile);
     setPreviewModalProps(createPreviewModalProps({ isOpen: true, file: newHighlightedFile }));
   };
@@ -143,13 +165,13 @@ function StorageTab({ allRoomMediaOverview = null, loading = false, onAllRoomMed
   };
 
   const handleUploadButtonClick = () => {
-    filesViewerApiRef.current.open();
+    filesViewerApiRef.current!.open();
   };
 
   const renderRoomSelect = () => {
-    const { usedBytesByDocumentInputMediaItems } = allRoomMediaOverview.roomStorageList.find(
+    const { usedBytesByDocumentInputMediaItems } = allRoomMediaOverview!.roomStorageList.find(
       roomStorage => roomStorage.roomId === selectedRoomId
-    );
+    )!;
 
     return (
       <div className="grid grid-flow-col grid-cols-[auto_1fr] items-baseline gap-5">
@@ -158,7 +180,7 @@ function StorageTab({ allRoomMediaOverview = null, loading = false, onAllRoomMed
           <Select
             options={roomOptions}
             value={selectedRoomId}
-            onChange={setSelectedRoomId}
+            onChange={value => setSelectedRoomId(value as string)}
             popupMatchSelectWidth={false}
             className="w-[400px] phone:w-[200px]"
           />
@@ -238,17 +260,15 @@ function StorageTab({ allRoomMediaOverview = null, loading = false, onAllRoomMed
             </Fragment>
           )}
         </section>
-        <RoomMediaPreviewModal {...previewModalProps} onClose={handlePreviewModalClose} />
+        <RoomMediaPreviewModal
+          isOpen={previewModalProps.isOpen}
+          file={previewModalProps.file!}
+          onClose={handlePreviewModalClose}
+        />
         <RoomMediaUploadModal {...uploadModalProps} onOk={handleUploadModalOk} onCancel={handleUploadModalCancel} />
       </RoomMediaContextProvider>
     </div>
   );
 }
-
-StorageTab.propTypes = {
-  loading: PropTypes.bool,
-  allRoomMediaOverview: allRoomMediaOverviewShape,
-  onAllRoomMediaOverviewChange: PropTypes.func
-};
 
 export default StorageTab;

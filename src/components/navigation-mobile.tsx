@@ -1,3 +1,4 @@
+import type { UiLanguage } from '../resources/ui-language.ts';
 import classNames from 'classnames';
 import routes from '../utils/routes.ts';
 import SearchBar from './search-bar.tsx';
@@ -44,25 +45,25 @@ function NavigationMobile() {
   };
 
   const handleLogInClick = () => {
-    window.location = routes.getLoginUrl({ currentUrl: getCurrentUrl() });
+    window.location.href = routes.getLoginUrl({ currentUrl: getCurrentUrl() });
   };
 
   const handleLogOutClick = () => {
-    window.location = routes.getLogoutUrl();
+    window.location.href = routes.getLogoutUrl();
   };
 
-  const handleLanguageCollapseChange = activeKeys => {
+  const handleLanguageCollapseChange = (activeKeys: string[]) => {
     setIsLanguageMenuExpanded(!!activeKeys.length);
   };
 
-  const handleLanguageChange = async languageCode => {
-    if (await changeUiLanguage(languageCode)) {
+  const handleLanguageChange = async (languageCode: string) => {
+    if (await changeUiLanguage(languageCode as UiLanguage)) {
       setSelectedLanguageCode(languageCode);
     }
   };
 
-  const handleSearch = searchText => {
-    window.location = routes.getSearchUrl({ query: searchText });
+  const handleSearch = (searchText: string) => {
+    window.location.href = routes.getSearchUrl({ query: searchText });
   };
 
   const renderDrawerTitle = () => {

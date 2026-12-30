@@ -1,6 +1,9 @@
-import by from 'thenby';
+import type { ClientMediaLibraryItem, ClientMediaTrashItem } from '../../ui/client-types.ts';
+import type { ComponentProps } from 'react';
+import type { SortingValues } from '../../ui/sorting-hooks.ts';
+import type MediaLibraryService from '../../services/media-library-service.ts';
+import { firstBy as by } from 'thenby';
 import memoizee from 'memoizee';
-import PropTypes from 'prop-types';
 import { TAB } from './constants.ts';
 import routes from '../../utils/routes.ts';
 import Logger from '../../common/logger.ts';
@@ -18,7 +21,7 @@ import DeleteIcon from '../icons/general/delete-icon.tsx';
 import { handleApiError } from '../../ui/error-helper.ts';
 import { IconInfoCircle, IconRestore } from '../icons/icons.tsx';
 import { DateRangeField } from '../date-range-field.tsx';
-import { DataTable } from '../data-table.tsx';
+import { DataTable, type DataTableColumn } from '../data-table.tsx';
 import { toast } from 'sonner';
 import { Button } from '../ui/button.tsx';
 import PreviewIcon from '../icons/general/preview-icon.tsx';
@@ -55,14 +58,28 @@ const logger = new Logger(import.meta.url);
 
 const usageFilterValueToRegExpMemoized = memoizee(usageFilterValueToRegExp, { max: 1 });
 
+// The service maps these items itself, with only the names of the users
+type MediaItem = Pick<
+  Awaited<ReturnType<MediaLibraryService['getAllMediaLibraryItemsWithUsage']>>[number],
+  'key' | 'usage'
+> & {
+  mediaLibraryItem: ClientMediaLibraryItem;
+  mediaTrashItem: (ClientMediaTrashItem & { expiresOn: string }) | null;
+};
+
+type ItemsModalState = Pick<
+  ComponentProps<typeof MediaLibaryItemsModal>,
+  'mode' | 'isOpen' | 'mediaLibraryItem' | 'mediaTrashItem'
+>;
+
 // Common filters:
 const textFilter = createTextFilter(
   'text',
-  (item, filterValue) => {
+  (item: MediaItem, filterValue) => {
     return (
       item.mediaLibraryItem.name.toLowerCase().includes(filterValue)
-      || item.mediaLibraryItem.tags.some(tag => tag.toLowerCase().includes(filterValue))
-      || item.mediaLibraryItem.licenses.some(license => license.toLowerCase().includes(filterValue))
+      || item.mediaLibraryItem.tags.some((tag: string) => tag.toLowerCase().includes(filterValue))
+      || item.mediaLibraryItem.licenses.some((license: string) => license.toLowerCase().includes(filterValue))
       || item.mediaLibraryItem.createdBy.displayName.toLowerCase().includes(filterValue)
       || item.mediaLibraryItem.updatedBy.displayName.toLowerCase().includes(filterValue)
       || (item.mediaTrashItem && item.mediaTrashItem.createdBy.displayName.toLowerCase().includes(filterValue))
@@ -72,51 +89,53 @@ const textFilter = createTextFilter(
 );
 const licenseFilter = createTextFilter(
   'license',
-  (item, filterValue) => {
+  (item: MediaItem, filterValue) => {
     return filterValue === ALL_RIGHTS_RESERVED_KEY
       ? item.mediaLibraryItem.allRightsReserved
       : item.mediaLibraryItem.licenses.includes(filterValue);
   },
   { defaultValue: null, skipFilterIf: filterValue => !filterValue }
 );
-const usageFilter = createTextFilter('usage', (item, filterValue) => filterValue.test(item.usage), {
+const usageFilter = createTextFilter('usage', (item: MediaItem, filterValue: RegExp) => filterValue.test(item.usage), {
   prepareFilterValue: filterValue => usageFilterValueToRegExpMemoized(filterValue)
 });
 const createdFromFilter = createDateFilter(
   'createdFrom',
-  (item, filterValue) => new Date(item.mediaLibraryItem.createdOn) >= filterValue
+  (item: MediaItem, filterValue) => new Date(item.mediaLibraryItem.createdOn) >= filterValue
 );
 const createdUntilFilter = createDateFilter(
   'createdUntil',
-  (item, filterValue) => new Date(item.mediaLibraryItem.createdOn) <= filterValue
+  (item: MediaItem, filterValue) => new Date(item.mediaLibraryItem.createdOn) <= filterValue
 );
 
 // Library only filters:
 const updatedFromFilter = createDateFilter(
   'updatedFrom',
-  (item, filterValue) => new Date(item.mediaLibraryItem.updatedOn) >= filterValue
+  (item: MediaItem, filterValue) => new Date(item.mediaLibraryItem.updatedOn) >= filterValue
 );
 const updatedUntilFilter = createDateFilter(
   'updatedUntil',
-  (item, filterValue) => new Date(item.mediaLibraryItem.updatedOn) <= filterValue
+  (item: MediaItem, filterValue) => new Date(item.mediaLibraryItem.updatedOn) <= filterValue
 );
 
 // Trash only filters:
 const deletedFromFilter = createDateFilter(
   'deletedFrom',
-  (item, filterValue) => new Date(item.mediaTrashItem.createdOn) >= filterValue
+  (item: MediaItem, filterValue) => new Date(item.mediaTrashItem!.createdOn) >= filterValue
 );
 const deletedUntilFilter = createDateFilter(
   'deletedUntil',
-  (item, filterValue) => new Date(item.mediaTrashItem.createdOn) <= filterValue
+  (item: MediaItem, filterValue) => new Date(item.mediaTrashItem!.createdOn) <= filterValue
 );
 const expiresFromFilter = createDateFilter(
   'expiresFrom',
-  (item, filterValue) => new Date(item.mediaLibraryItem.expiresOn) >= filterValue
+  (item: MediaItem, filterValue) =>
+    new Date((item.mediaLibraryItem as unknown as { expiresOn: string }).expiresOn) >= filterValue
 );
 const expiresUntilFilter = createDateFilter(
   'expiresUntil',
-  (item, filterValue) => new Date(item.mediaLibraryItem.expiresOn) <= filterValue
+  (item: MediaItem, filterValue) =>
+    new Date((item.mediaLibraryItem as unknown as { expiresOn: string }).expiresOn) <= filterValue
 );
 
 const mediaLibraryFilteringParams = {
@@ -147,45 +166,51 @@ const mediaTrashFilteringParams = {
 
 // Common sorters:
 const nameSorter = createSorter('name', 'common:name', 'common:sortedByName', direction =>
-  by(item => item.mediaLibraryItem.name, { direction, ignoreCase: true })
+  by((item: MediaItem) => item.mediaLibraryItem.name, { direction, ignoreCase: true })
 );
 const createdOnSorter = createSorter('createdOn', 'common:creationDate', 'common:sortedByCreatedOn', direction =>
-  by(item => item.mediaLibraryItem.createdOn, { direction })
+  by((item: MediaItem) => item.mediaLibraryItem.createdOn, { direction })
 );
 const creatorSorter = createSorter('creator', 'common:creator', 'common:sortedByCreator', direction =>
-  by(item => item.mediaLibraryItem.createdBy.displayName, { direction, ignoreCase: true })
+  by((item: MediaItem) => item.mediaLibraryItem.createdBy.displayName, { direction, ignoreCase: true })
 );
 const sizeSorter = createSorter('size', 'common:size', 'common:sortedBySize', direction =>
-  by(item => item.mediaLibraryItem.size, { direction })
+  by((item: MediaItem) => item.mediaLibraryItem.size, { direction })
 );
 const typeSorter = createSorter('type', 'common:type', 'common:sortedByType', direction =>
-  by(item => item.mediaLibraryItem.resourceType, { direction })
+  by((item: MediaItem) => item.mediaLibraryItem.resourceType, { direction })
 );
 
 // Library only sorters:
 const updatedOnSorter = createSorter('updatedOn', 'common:updateDate', 'common:sortedByUpdatedOn', direction =>
-  by(item => item.mediaLibraryItem.updatedOn, { direction })
+  by((item: MediaItem) => item.mediaLibraryItem.updatedOn, { direction })
 );
 
 // Trash only sorters:
 const deletedOnSorter = createSorter('deletedOn', 'common:deletionDate', 'common:sortedByDeletedOn', direction =>
-  by(item => item.mediaTrashItem.createdOn, { direction })
+  by((item: MediaItem) => item.mediaTrashItem!.createdOn, { direction })
 );
 const expiresOnSorter = createSorter('expiresOn', 'common:expirationDate', 'common:sortedByExpiresOn', direction =>
-  by(item => item.mediaTrashItem.expiresOn, { direction })
+  by((item: MediaItem) => item.mediaTrashItem!.expiresOn, { direction })
 );
 
-const mediaLibrarySortingParams = {
+const mediaLibrarySortingParams: {
+  sorters: ReturnType<typeof createSorter<MediaItem>>[];
+  defaultSorting: SortingValues;
+} = {
   sorters: [nameSorter, createdOnSorter, updatedOnSorter, creatorSorter, sizeSorter, typeSorter],
   defaultSorting: [['updatedOn', SORTING_DIRECTION.desc]]
 };
 
-const mediaTrashSortingParams = {
+const mediaTrashSortingParams: {
+  sorters: ReturnType<typeof createSorter<MediaItem>>[];
+  defaultSorting: SortingValues;
+} = {
   sorters: [nameSorter, createdOnSorter, deletedOnSorter, expiresOnSorter, creatorSorter, sizeSorter, typeSorter],
   defaultSorting: [['deletedOn', SORTING_DIRECTION.desc]]
 };
 
-function getMediaLibraryItemsModalDefaultState() {
+function getMediaLibraryItemsModalDefaultState(): ItemsModalState {
   return {
     mode: MEDIA_LIBRARY_ITEMS_MODAL_MODE.none,
     mediaLibraryItem: null,
@@ -194,19 +219,23 @@ function getMediaLibraryItemsModalDefaultState() {
   };
 }
 
-function getMediaLibraryItemUsageModalDefaultState() {
+function getMediaLibraryItemUsageModalDefaultState(): { mediaLibraryItemName: string | null; isOpen: boolean } {
   return {
     mediaLibraryItemName: null,
     isOpen: false
   };
 }
 
-function ContentManagementMediaItemsTab({ tab }) {
+type ContentManagementMediaItemsTabProps = {
+  tab: typeof TAB.mediaLibrary | typeof TAB.mediaTrash;
+};
+
+function ContentManagementMediaItemsTab({ tab }: ContentManagementMediaItemsTabProps) {
   const user = useUser();
-  const [allItems, setAllItems] = useState([]);
+  const [allItems, setAllItems] = useState<MediaItem[]>([]);
   const { formatDate } = useDateFormat();
-  const [displayedItems, setDisplayedItems] = useState([]);
-  const [selectedItemKeys, setSelectedItemKeys] = useState([]);
+  const [displayedItems, setDisplayedItems] = useState<MediaItem[]>([]);
+  const [selectedItemKeys, setSelectedItemKeys] = useState<string[]>([]);
   const { t } = useTranslation('contentManagementMediaItemsTab');
   const mediaTrashApiClient = useSessionAwareApiClient(MediaTrashApiClient);
   const mediaLibraryApiClient = useSessionAwareApiClient(MediaLibraryApiClient);
@@ -292,18 +321,18 @@ function ContentManagementMediaItemsTab({ tab }) {
     adjustPagingToItems(newDisplayedItems);
   }, [isFetchingItems, allItems, filterItems, sortItems, adjustPagingToItems]);
 
-  const handleSelectedRowKeysChange = newSelectedKeys => {
+  const handleSelectedRowKeysChange = (newSelectedKeys: string[]) => {
     setSelectedItemKeys(newSelectedKeys);
   };
 
-  const handleViewItemUsageClick = item => {
+  const handleViewItemUsageClick = (item: MediaItem) => {
     setMediaLibraryItemUsageModalState({
       mediaLibraryItemName: item.mediaLibraryItem.name,
       isOpen: true
     });
   };
 
-  const handlePreviewItemClick = item => {
+  const handlePreviewItemClick = (item: MediaItem) => {
     setMediaLibraryItemsModalState({
       mode: isTrashTab ? MEDIA_LIBRARY_ITEMS_MODAL_MODE.trashPreview : MEDIA_LIBRARY_ITEMS_MODAL_MODE.preview,
       mediaLibraryItem: item.mediaLibraryItem,
@@ -312,7 +341,7 @@ function ContentManagementMediaItemsTab({ tab }) {
     });
   };
 
-  const handleEditMediaLibraryItemClick = item => {
+  const handleEditMediaLibraryItemClick = (item: MediaItem) => {
     setMediaLibraryItemsModalState({
       mode: MEDIA_LIBRARY_ITEMS_MODAL_MODE.update,
       mediaLibraryItem: item.mediaLibraryItem,
@@ -321,7 +350,7 @@ function ContentManagementMediaItemsTab({ tab }) {
     });
   };
 
-  const handleDeleteMediaLibraryItemClick = item => {
+  const handleDeleteMediaLibraryItemClick = (item: MediaItem) => {
     confirmMediaFileSoftDelete(t, item.mediaLibraryItem.name, async () => {
       try {
         await mediaLibraryApiClient.deleteMediaLibraryItem({ mediaLibraryItemId: item.mediaLibraryItem._id });
@@ -333,10 +362,10 @@ function ContentManagementMediaItemsTab({ tab }) {
     });
   };
 
-  const handleDeleteMediaTrashItemClick = item => {
+  const handleDeleteMediaTrashItemClick = (item: MediaItem) => {
     confirmMediaFileHardDelete(t, item.mediaLibraryItem.name, async () => {
       try {
-        await mediaTrashApiClient.deleteMediaTrashItem({ mediaTrashItemId: item.mediaTrashItem._id });
+        await mediaTrashApiClient.deleteMediaTrashItem({ mediaTrashItemId: item.mediaTrashItem!._id });
         setAllItems(oldItems => ensureIsExcluded(oldItems, item));
         toast.success(t('common:changesSavedSuccessfully'));
       } catch (error) {
@@ -345,10 +374,10 @@ function ContentManagementMediaItemsTab({ tab }) {
     });
   };
 
-  const handleRestoreMediaTrashItemClick = item => {
+  const handleRestoreMediaTrashItemClick = (item: MediaItem) => {
     confirmMediaFileRestore(t, item.mediaLibraryItem.name, async () => {
       try {
-        await mediaTrashApiClient.restoreMediaTrashItem({ mediaTrashItemId: item.mediaTrashItem._id });
+        await mediaTrashApiClient.restoreMediaTrashItem({ mediaTrashItemId: item.mediaTrashItem!._id });
         setAllItems(oldItems => ensureIsExcluded(oldItems, item));
         toast.success(t('common:changesSavedSuccessfully'));
       } catch (error) {
@@ -379,7 +408,7 @@ function ContentManagementMediaItemsTab({ tab }) {
     confirmMediaFileHardDelete(t, itemNames, async () => {
       try {
         for (const item of items) {
-          await mediaTrashApiClient.deleteMediaTrashItem({ mediaTrashItemId: item.mediaTrashItem._id });
+          await mediaTrashApiClient.deleteMediaTrashItem({ mediaTrashItemId: item.mediaTrashItem!._id });
         }
         setAllItems(oldItems => ensureAreExcluded(oldItems, items));
         toast.success(t('common:changesSavedSuccessfully'));
@@ -395,7 +424,7 @@ function ContentManagementMediaItemsTab({ tab }) {
     confirmMediaFileRestore(t, itemNames, async () => {
       try {
         for (const item of items) {
-          await mediaTrashApiClient.restoreMediaTrashItem({ mediaTrashItemId: item.mediaTrashItem._id });
+          await mediaTrashApiClient.restoreMediaTrashItem({ mediaTrashItemId: item.mediaTrashItem!._id });
         }
         setAllItems(oldItems => ensureAreExcluded(oldItems, items));
         toast.success(t('common:changesSavedSuccessfully'));
@@ -431,11 +460,11 @@ function ContentManagementMediaItemsTab({ tab }) {
     setMediaLibraryItemUsageModalState(getMediaLibraryItemUsageModalDefaultState());
   };
 
-  const determineDisabledDate = date => {
+  const determineDisabledDate = (date: Date) => {
     return date > new Date();
   };
 
-  const renderItem = item => {
+  const renderItem = (item: MediaItem) => {
     return (
       <div>
         <div className="grid grid-flow-col grid-cols-[auto_1fr] grid-rows-[auto] gap-2.5">
@@ -461,12 +490,12 @@ function ContentManagementMediaItemsTab({ tab }) {
         )}
         {!!isTrashTab && (
           <div className="text-[0.9em] text-foreground-secondary phone:hidden">
-            <span>{`${t('common:deletedOnDateBy', { date: formatDate(item.mediaTrashItem.createdOn, 'L') })} `}</span>
-            <a href={routes.getUserProfileUrl(item.mediaTrashItem.createdBy._id)}>
-              {item.mediaTrashItem.createdBy.displayName}
+            <span>{`${t('common:deletedOnDateBy', { date: formatDate(item.mediaTrashItem!.createdOn, 'L') })} `}</span>
+            <a href={routes.getUserProfileUrl(item.mediaTrashItem!.createdBy._id)}>
+              {item.mediaTrashItem!.createdBy.displayName}
             </a>
             <span>&nbsp;|&nbsp;</span>
-            <span>{`${t('common:expiresOnDate', { date: formatDate(item.mediaTrashItem.expiresOn, 'L') })} `}</span>
+            <span>{`${t('common:expiresOnDate', { date: formatDate(item.mediaTrashItem!.expiresOn, 'L') })} `}</span>
           </div>
         )}
         <div className="phone:hidden">
@@ -476,9 +505,9 @@ function ContentManagementMediaItemsTab({ tab }) {
     );
   };
 
-  const renderUsage = item => <div>{item.usage}</div>;
+  const renderUsage = (item: MediaItem) => <div>{item.usage}</div>;
 
-  const renderActions = item => {
+  const renderActions = (item: MediaItem) => {
     return (
       <div>
         <ActionButtonGroup>
@@ -531,7 +560,7 @@ function ContentManagementMediaItemsTab({ tab }) {
     );
   };
 
-  const columns = [
+  const columns: DataTableColumn<MediaItem>[] = [
     { id: 'item', header: t('itemColumnHeader'), cell: ({ row }) => renderItem(row.original) },
     {
       id: 'usage',
@@ -576,7 +605,7 @@ function ContentManagementMediaItemsTab({ tab }) {
               value={getTextFilterValue('license')}
               placeholder={t('licenseFilterPlaceholder')}
               className="w-full"
-              onChange={newValue => handleTextFilterChange('license', newValue)}
+              onChange={newValue => handleTextFilterChange('license', newValue as string)}
             />
           </div>
         )}
@@ -586,7 +615,6 @@ function ContentManagementMediaItemsTab({ tab }) {
             <MediaUsageSelect
               disabled={isFetchingItems}
               value={getTextFilterValue('usage')}
-              className="w-full"
               onChange={newValue => handleTextFilterChange('usage', newValue)}
             />
           </div>
@@ -718,9 +746,5 @@ function ContentManagementMediaItemsTab({ tab }) {
     </div>
   );
 }
-
-ContentManagementMediaItemsTab.propTypes = {
-  tab: PropTypes.oneOf([TAB.mediaLibrary, TAB.mediaTrash]).isRequired
-};
 
 export default ContentManagementMediaItemsTab;

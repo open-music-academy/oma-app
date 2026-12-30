@@ -35,7 +35,7 @@ const STAGE = {
 
 type Stage = (typeof STAGE)[keyof typeof STAGE];
 
-type QueuedFile = { file: File; isPristine: boolean };
+export type QueuedFile = { file: File; isPristine: boolean };
 
 type RoomMediaUploadItem = UploadItem & { createdRoomMediaItem?: CommonMediaFile | null };
 
@@ -101,7 +101,7 @@ function RoomMediaUploadScreen({
 }: RoomMediaUploadScreenProps) {
   const { uiLocale } = useLocale();
   const roomMediaContext = useRoomMediaContext();
-  const setRoomMediaContext = useSetRoomMediaContext();
+  const setRoomMediaContext = useSetRoomMediaContext()!;
   const { t } = useTranslation('roomMediaUploadScreen');
   const roomApiClient = useSessionAwareApiClient(RoomApiClient);
 
@@ -162,7 +162,7 @@ function RoomMediaUploadScreen({
           try {
             ensureCanUpload(file);
             const { storagePlan, usedBytes, roomStorage, createdRoomMediaItemId } = await roomApiClient.postRoomMedia({
-              roomId,
+              roomId: roomId!,
               file
             });
 
@@ -173,8 +173,8 @@ function RoomMediaUploadScreen({
                 roomStorage.roomMediaItems.find((item: CommonMediaFile) => item._id === createdRoomMediaItemId) || null
             };
 
-            setRoomMediaContext((oldContext: object) => ({
-              ...oldContext,
+            setRoomMediaContext(oldContext => ({
+              ...oldContext!,
               singleRoomMediaOverview: {
                 storagePlan,
                 usedBytes,

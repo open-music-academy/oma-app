@@ -1,10 +1,23 @@
+import type { ClientDocumentRating, ClientUser } from '../ui/client-types.ts';
 import React from 'react';
-import PropTypes from 'prop-types';
 import routes from '../utils/routes.ts';
 import { useTranslation } from 'react-i18next';
 import { useDateFormat } from './locale-context.tsx';
 import ResourceInfoCell from './resource-info-cell.tsx';
-import { documentRatingShape, otherUserShape } from '../ui/default-prop-types.js';
+
+type ResourceTitleCellProps = {
+  title: string;
+  shortDescription: string;
+  url?: string | null;
+  documentRating?: ClientDocumentRating | null;
+  createdOn: string;
+  createdBy: ClientUser;
+  updatedOn: string;
+  updatedBy: ClientUser;
+  deletedOn?: string | null;
+  deletedBy?: ClientUser | null;
+  expiresOn?: string | null;
+};
 
 function ResourceTitleCell({
   title,
@@ -18,7 +31,7 @@ function ResourceTitleCell({
   deletedOn = null,
   deletedBy = null,
   expiresOn = null
-}) {
+}: ResourceTitleCellProps) {
   const { formatDate } = useDateFormat();
   const { t } = useTranslation('resourceTitleCell');
 
@@ -54,19 +67,5 @@ function ResourceTitleCell({
     />
   );
 }
-
-ResourceTitleCell.propTypes = {
-  title: PropTypes.string.isRequired,
-  shortDescription: PropTypes.string.isRequired,
-  url: PropTypes.string,
-  documentRating: documentRatingShape,
-  createdOn: PropTypes.string.isRequired,
-  createdBy: otherUserShape.isRequired,
-  updatedOn: PropTypes.string.isRequired,
-  updatedBy: otherUserShape.isRequired,
-  deletedOn: PropTypes.string,
-  deletedBy: otherUserShape,
-  expiresOn: PropTypes.string
-};
 
 export default ResourceTitleCell;

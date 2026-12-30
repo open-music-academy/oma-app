@@ -1,5 +1,5 @@
+import type { SourceType } from '../../utils/source-utils.ts';
 import { Tabs } from '../tabs.tsx';
-import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { useService } from '../container-context.ts';
@@ -15,21 +15,28 @@ import RoomMediaScreens from './room-media/room-media-screens.tsx';
 import MediaLibraryScreens from './media-library/media-library-screens.tsx';
 import { noop } from '../../utils/noop.ts';
 
-const possibleSourceTypes = [SOURCE_TYPE.mediaLibrary, SOURCE_TYPE.wikimedia, SOURCE_TYPE.roomMedia];
+const possibleSourceTypes: SourceType[] = [SOURCE_TYPE.mediaLibrary, SOURCE_TYPE.wikimedia, SOURCE_TYPE.roomMedia];
 
-const DEFAULT_RESOURCE_SELECTOR_ALLOWED_SOURCE_TYPES = [];
+const DEFAULT_RESOURCE_SELECTOR_ALLOWED_SOURCE_TYPES: SourceType[] = [];
+
+type ResourceSelectorProps = {
+  allowedSourceTypes?: SourceType[];
+  initialUrl?: string;
+  onCancel?: () => void;
+  onSelect?: (url: string) => void;
+};
 
 function ResourceSelector({
   allowedSourceTypes = DEFAULT_RESOURCE_SELECTOR_ALLOWED_SOURCE_TYPES,
   initialUrl = '',
   onCancel = noop,
   onSelect = noop
-}) {
+}: ResourceSelectorProps) {
   const clientConfig = useService(ClientConfig);
   const roomMediaContext = useRoomMediaContext();
   const { t } = useTranslation('resourceSelector');
-  const [visibleSourceTypes, setVisibleSourceTypes] = useState([]);
-  const [selectedSourceType, setSelectedSourceType] = useState(null);
+  const [visibleSourceTypes, setVisibleSourceTypes] = useState<SourceType[]>([]);
+  const [selectedSourceType, setSelectedSourceType] = useState<SourceType | null>(null);
 
   useEffect(() => {
     const newVisibleSourceTypes = allowedSourceTypes.filter(sourceType => {
@@ -52,15 +59,15 @@ function ResourceSelector({
         firstVisibleSourceType
       ];
 
-      return newSourceTypePriorityList.filter(sourceType => newVisibleSourceTypes.includes(sourceType))[0] || null;
+      return newSourceTypePriorityList.filter(sourceType => newVisibleSourceTypes.includes(sourceType!))[0] || null;
     });
   }, [roomMediaContext, initialUrl, allowedSourceTypes, clientConfig]);
 
-  const handleSourceTypeTabChange = newSourceType => {
-    setSelectedSourceType(newSourceType);
+  const handleSourceTypeTabChange = (newSourceType: string) => {
+    setSelectedSourceType(newSourceType as SourceType);
   };
 
-  const renderTabIcon = sourceType => {
+  const renderTabIcon = (sourceType: SourceType) => {
     switch (sourceType) {
       case SOURCE_TYPE.mediaLibrary:
         return <IconBuildingBank />;
@@ -73,7 +80,7 @@ function ResourceSelector({
     }
   };
 
-  const renderTabContent = sourceType => {
+  const renderTabContent = (sourceType: SourceType) => {
     const props = { initialUrl, onSelect, onCancel };
 
     switch (sourceType) {
@@ -107,12 +114,5 @@ function ResourceSelector({
     </div>
   );
 }
-
-ResourceSelector.propTypes = {
-  allowedSourceTypes: PropTypes.arrayOf(PropTypes.oneOf(Object.values(SOURCE_TYPE))),
-  initialUrl: PropTypes.string,
-  onCancel: PropTypes.func,
-  onSelect: PropTypes.func
-};
 
 export default ResourceSelector;

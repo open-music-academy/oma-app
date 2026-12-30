@@ -1,5 +1,7 @@
+import type { Ref } from 'react';
+import type { AlertType } from './alert.tsx';
+import type { ReactNode } from 'react';
 import md5 from 'md5';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import HeaderLogo from './header-logo.tsx';
 import useDimensionsNs from 'react-cool-dimensions';
@@ -14,13 +16,18 @@ import NavigationMobile from './navigation-mobile.tsx';
 import NavigationDesktop from './navigation-desktop.tsx';
 import { getCookie, setLongLastingCookie } from '../common/cookie.ts';
 
-const useDimensions = useDimensionsNs.default || useDimensionsNs;
+const useDimensions = (useDimensionsNs as unknown as { default?: typeof useDimensionsNs }).default || useDimensionsNs;
 
-const generateCookieHash = textInAllLanguages => {
+const generateCookieHash = (textInAllLanguages: unknown) => {
   return textInAllLanguages ? md5(JSON.stringify(textInAllLanguages)) : '';
 };
 
-function PageHeader({ focusContent = null, headerRef = null }) {
+type PageHeaderProps = {
+  focusContent?: ReactNode | null;
+  headerRef?: Ref<HTMLDivElement>;
+};
+
+function PageHeader({ focusContent = null, headerRef = null }: PageHeaderProps) {
   const settings = useSettings();
   const topOffset = useScrollTopOffset();
   const [showAnnouncement, setShowAnnouncement] = useState(false);
@@ -72,8 +79,8 @@ function PageHeader({ focusContent = null, headerRef = null }) {
             <CustomAlert
               closable
               banner
-              type={settings.announcement.type}
-              message={<Markdown>{settings.announcement.text}</Markdown>}
+              type={settings.announcement!.type as AlertType}
+              message={<Markdown>{settings.announcement!.text}</Markdown>}
               className="mt-page"
               onClose={handleAnnouncementClose}
             />
@@ -83,10 +90,5 @@ function PageHeader({ focusContent = null, headerRef = null }) {
     </header>
   );
 }
-
-PageHeader.propTypes = {
-  focusContent: PropTypes.node,
-  headerRef: PropTypes.object
-};
 
 export default PageHeader;

@@ -1,25 +1,39 @@
-import PropTypes from 'prop-types';
+import type { SyntheticEvent } from 'react';
 import classNames from 'classnames';
 import MiniPager from '../../mini-pager.tsx';
-import PdfDocument from '../../pdf-document.tsx';
+import PdfDocument, { type LoadedPdf } from '../../pdf-document.tsx';
 import { useService } from '../../container-context.ts';
 import LazyMediaPlayer from '../../media-player/lazy-media-player.tsx';
 import ClientConfig from '../../../bootstrap/client-config.ts';
 import React, { useCallback, useEffect, useState } from 'react';
 import { getResourceType } from '../../../utils/resource-utils.ts';
-import { browserFileType } from '../../../ui/default-prop-types.js';
-import { MEDIA_SCREEN_MODE, RESOURCE_TYPE } from '../../../domain/constants.ts';
+import { MEDIA_SCREEN_MODE, RESOURCE_TYPE, type ResourceType } from '../../../domain/constants.ts';
 import FileUnknownFilledIcon from '../../icons/files/file-unknown-filled-icon.tsx';
 import { getAccessibleUrl, isInternalSourceType } from '../../../utils/source-utils.ts';
 import { noop } from '../../../utils/noop.ts';
 
-function ResourcePreview({ urlOrFile, fullWidth = false, onResourceLoad = noop }) {
-  const [pdf, setPdf] = useState(null);
-  const [pdfFile, setPdfFile] = useState(null);
+/** What the preview finds out about a file when it is loaded */
+export type ResourceData = {
+  resourceType: ResourceType;
+  width?: number;
+  height?: number;
+  numPages?: number;
+  durationInMilliseconds?: number;
+};
+
+type ResourcePreviewProps = {
+  urlOrFile: string | File;
+  fullWidth?: boolean;
+  onResourceLoad?: (resourceData: ResourceData) => void;
+};
+
+function ResourcePreview({ urlOrFile, fullWidth = false, onResourceLoad = noop }: ResourcePreviewProps) {
+  const [pdf, setPdf] = useState<LoadedPdf | null>(null);
+  const [pdfFile, setPdfFile] = useState<{ url: string | null; withCredentials?: boolean } | null>(null);
   const clientConfig = useService(ClientConfig);
-  const [sourceUrl, setSourceUrl] = useState(null);
+  const [sourceUrl, setSourceUrl] = useState<string | null>(null);
   const [pdfPageNumber, setPdfPageNumber] = useState(1);
-  const [resourceType, setResourceType] = useState(RESOURCE_TYPE.none);
+  const [resourceType, setResourceType] = useState<ResourceType>(RESOURCE_TYPE.none);
 
   useEffect(() => {
     if (typeof urlOrFile === 'string') {
@@ -48,19 +62,23 @@ function ResourcePreview({ urlOrFile, fullWidth = false, onResourceLoad = noop }
     return () => {};
   }, [urlOrFile, clientConfig]);
 
-  const handleImageLoad = event => {
-    onResourceLoad({ resourceType, width: event.target.naturalWidth, height: event.target.naturalHeight });
+  const handleImageLoad = (event: SyntheticEvent<HTMLImageElement>) => {
+    onResourceLoad({
+      resourceType,
+      width: event.currentTarget.naturalWidth,
+      height: event.currentTarget.naturalHeight
+    });
   };
 
   const handlePdfLoad = useCallback(
-    loadedPdf => {
+    (loadedPdf: LoadedPdf) => {
       setPdf(loadedPdf);
       onResourceLoad({ resourceType, numPages: loadedPdf.numPages });
     },
     [onResourceLoad, resourceType]
   );
 
-  const handleMediaLoad = durationInMilliseconds => {
+  const handleMediaLoad = (durationInMilliseconds: number) => {
     onResourceLoad({ resourceType, durationInMilliseconds });
   };
 
@@ -75,7 +93,7 @@ function ResourcePreview({ urlOrFile, fullWidth = false, onResourceLoad = noop }
           allowDownload
           allowLoop
           allowPlaybackRate
-          sourceUrl={sourceUrl}
+          sourceUrl={sourceUrl!}
           screenMode={MEDIA_SCREEN_MODE.none}
           onDuration={handleMediaLoad}
         />
@@ -90,7 +108,7 @@ function ResourcePreview({ urlOrFile, fullWidth = false, onResourceLoad = noop }
         allowDownload
         allowLoop
         allowPlaybackRate
-        sourceUrl={sourceUrl}
+        sourceUrl={sourceUrl!}
         onDuration={handleMediaLoad}
       />
     </div>
@@ -98,13 +116,17 @@ function ResourcePreview({ urlOrFile, fullWidth = false, onResourceLoad = noop }
 
   const renderImage = () => (
     <div className="ResourcePreview-image flex justify-center">
-      <img className="max-h-full max-w-full object-contain" src={sourceUrl} onLoad={handleImageLoad} />
+      <img className="max-h-full max-w-full object-contain" src={sourceUrl!} onLoad={handleImageLoad} />
     </div>
   );
 
   const renderPdf = () => (
     <div className="flex flex-col">
-      <PdfDocument file={pdfFile} pageNumber={pdfPageNumber} onLoadSuccess={handlePdfLoad} />
+      <PdfDocument
+        file={pdfFile as { url: string; withCredentials?: boolean } | null}
+        pageNumber={pdfPageNumber}
+        onLoadSuccess={handlePdfLoad}
+      />
       <MiniPager currentPage={pdfPageNumber} totalPages={pdf?.numPages || 0} onNavigate={setPdfPageNumber} />
     </div>
   );
@@ -138,11 +160,5 @@ function ResourcePreview({ urlOrFile, fullWidth = false, onResourceLoad = noop }
     </div>
   );
 }
-
-ResourcePreview.propTypes = {
-  urlOrFile: PropTypes.oneOfType([PropTypes.string, browserFileType]).isRequired,
-  fullWidth: PropTypes.bool,
-  onResourceLoad: PropTypes.func
-};
 
 export default ResourcePreview;

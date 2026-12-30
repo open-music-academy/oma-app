@@ -1,3 +1,8 @@
+import type { AnyFormApi } from '@tanstack/react-form';
+import type { TFunction } from 'i18next';
+import type { ChangeEvent } from 'react';
+import type { CheckboxChangeEvent } from './checkbox.tsx';
+import type { ConfirmConfig, ConfirmHandle, ModalApi } from './confirm.tsx';
 import LoginForm from './login-form.tsx';
 import React, { createRef } from 'react';
 import { confirm } from './confirm.tsx';
@@ -6,7 +11,7 @@ import { Checkbox } from './checkbox.tsx';
 import NeverScrollingTextArea from './never-scrolling-text-area.tsx';
 import { maxDocumentRevisionCreatedBecauseLength } from '../domain/validation-constants.ts';
 
-export function confirmDiscardUnsavedChanges(t, onOk, onCancel = () => {}) {
+export function confirmDiscardUnsavedChanges(t: TFunction, onOk: () => unknown, onCancel: () => unknown = () => {}) {
   confirm({
     title: t('confirmationDialogs:areYouSure'),
     content: t('confirmationDialogs:discardUnsavedChanges'),
@@ -18,7 +23,7 @@ export function confirmDiscardUnsavedChanges(t, onOk, onCancel = () => {}) {
   });
 }
 
-export function confirmSectionDelete(t, onOk, onCancel = () => {}) {
+export function confirmSectionDelete(t: TFunction, onOk: () => unknown, onCancel: () => unknown = () => {}) {
   confirm({
     title: t('confirmationDialogs:areYouSure'),
     content: t('confirmationDialogs:deleteSectionConfirmation'),
@@ -30,7 +35,12 @@ export function confirmSectionDelete(t, onOk, onCancel = () => {}) {
   });
 }
 
-export function confirmDocumentDelete(t, documentTitle, onOk, onCancel = () => {}) {
+export function confirmDocumentDelete(
+  t: TFunction,
+  documentTitle: string,
+  onOk: () => unknown,
+  onCancel: () => unknown = () => {}
+) {
   confirm({
     title: t('confirmationDialogs:areYouSure'),
     content: t('confirmationDialogs:deleteDocumentConfirmation', { title: documentTitle }),
@@ -42,7 +52,12 @@ export function confirmDocumentDelete(t, documentTitle, onOk, onCancel = () => {
   });
 }
 
-export function confirmDocumentInputDelete(t, timestamp, onOk, onCancel = () => {}) {
+export function confirmDocumentInputDelete(
+  t: TFunction,
+  timestamp: string,
+  onOk: () => unknown,
+  onCancel: () => unknown = () => {}
+) {
   confirm({
     title: t('confirmationDialogs:areYouSure'),
     content: t('confirmationDialogs:deleteDocumentInputConfirmation', { timestamp }),
@@ -54,7 +69,12 @@ export function confirmDocumentInputDelete(t, timestamp, onOk, onCancel = () => 
   });
 }
 
-export function confirmDocumentCategoryDelete(t, documentCategoryName, onOk, onCancel = () => {}) {
+export function confirmDocumentCategoryDelete(
+  t: TFunction,
+  documentCategoryName: string,
+  onOk: () => unknown,
+  onCancel: () => unknown = () => {}
+) {
   confirm({
     title: t('confirmationDialogs:areYouSure'),
     content: t('confirmationDialogs:deleteDocumentCategoryConfirmation', { name: documentCategoryName }),
@@ -66,7 +86,12 @@ export function confirmDocumentCategoryDelete(t, documentCategoryName, onOk, onC
   });
 }
 
-export function confirmAllOwnedRoomsDelete(t, ownerName, onOk, onCancel = () => {}) {
+export function confirmAllOwnedRoomsDelete(
+  t: TFunction,
+  ownerName: string,
+  onOk: () => unknown,
+  onCancel: () => unknown = () => {}
+) {
   confirm({
     title: t('confirmationDialogs:areYouSure'),
     content: t('confirmationDialogs:deleteAllOwnedRoomsConfirmation', { ownerName }),
@@ -78,7 +103,12 @@ export function confirmAllOwnedRoomsDelete(t, ownerName, onOk, onCancel = () => 
   });
 }
 
-export function confirmRoomDelete(t, roomName, onOk, onCancel = () => {}) {
+export function confirmRoomDelete(
+  t: TFunction,
+  roomName: string,
+  onOk: () => unknown,
+  onCancel: () => unknown = () => {}
+) {
   confirm({
     title: t('confirmationDialogs:areYouSure'),
     content: t('confirmationDialogs:deleteRoomConfirmation', { roomName }),
@@ -90,7 +120,12 @@ export function confirmRoomDelete(t, roomName, onOk, onCancel = () => {}) {
   });
 }
 
-export function confirmRoomMemberDelete(t, memberDisplayName, onOk, onCancel = () => {}) {
+export function confirmRoomMemberDelete(
+  t: TFunction,
+  memberDisplayName: string,
+  onOk: () => unknown,
+  onCancel: () => unknown = () => {}
+) {
   confirm({
     title: t('confirmationDialogs:areYouSure'),
     content: t('confirmationDialogs:deleteRoomMemberConfirmation', { memberDisplayName }),
@@ -102,7 +137,12 @@ export function confirmRoomMemberDelete(t, memberDisplayName, onOk, onCancel = (
   });
 }
 
-export function confirmRoomInvitationDelete(t, invitationEmail, onOk, onCancel = () => {}) {
+export function confirmRoomInvitationDelete(
+  t: TFunction,
+  invitationEmail: string,
+  onOk: () => unknown,
+  onCancel: () => unknown = () => {}
+) {
   confirm({
     title: t('confirmationDialogs:areYouSure'),
     content: t('confirmationDialogs:deleteRoomInvitationConfirmation', { invitationEmail }),
@@ -114,7 +154,12 @@ export function confirmRoomInvitationDelete(t, invitationEmail, onOk, onCancel =
   });
 }
 
-export function confirmRoomMessageDelete(t, timestamp, onOk, onCancel = () => {}) {
+export function confirmRoomMessageDelete(
+  t: TFunction,
+  timestamp: string,
+  onOk: () => unknown,
+  onCancel: () => unknown = () => {}
+) {
   confirm({
     title: t('confirmationDialogs:areYouSure'),
     content: t('confirmationDialogs:deleteRoomMessageConfirmation', { timestamp }),
@@ -126,7 +171,7 @@ export function confirmRoomMessageDelete(t, timestamp, onOk, onCancel = () => {}
   });
 }
 
-export function confirmDelete(t, title, onOk, onCancel = () => {}) {
+export function confirmDelete(t: TFunction, title: string, onOk: () => unknown, onCancel: () => unknown = () => {}) {
   confirm({
     title: t('confirmationDialogs:areYouSure'),
     content: t('confirmationDialogs:genericDeleteConfirmation', { title }),
@@ -138,7 +183,12 @@ export function confirmDelete(t, title, onOk, onCancel = () => {}) {
   });
 }
 
-export function confirmLeaveRoom(t, roomName, onOk, onCancel = () => {}) {
+export function confirmLeaveRoom(
+  t: TFunction,
+  roomName: string,
+  onOk: () => unknown,
+  onCancel: () => unknown = () => {}
+) {
   confirm({
     title: t('confirmationDialogs:areYouSure'),
     content: t('confirmationDialogs:leaveRoomConfirmation', { roomName }),
@@ -150,7 +200,12 @@ export function confirmLeaveRoom(t, roomName, onOk, onCancel = () => {}) {
   });
 }
 
-export function confirmMediaFileSoftDelete(t, fileNameOrFileNames, onOk, onCancel = () => {}) {
+export function confirmMediaFileSoftDelete(
+  t: TFunction,
+  fileNameOrFileNames: string | string[],
+  onOk: () => unknown,
+  onCancel: () => unknown = () => {}
+) {
   const fileNames = Array.isArray(fileNameOrFileNames) ? fileNameOrFileNames : [fileNameOrFileNames];
   confirm({
     title: t('confirmationDialogs:areYouSure'),
@@ -166,7 +221,12 @@ export function confirmMediaFileSoftDelete(t, fileNameOrFileNames, onOk, onCance
   });
 }
 
-export function confirmMediaFileHardDelete(t, fileNameOrFileNames, onOk, onCancel = () => {}) {
+export function confirmMediaFileHardDelete(
+  t: TFunction,
+  fileNameOrFileNames: string | string[],
+  onOk: () => unknown,
+  onCancel: () => unknown = () => {}
+) {
   const fileNames = Array.isArray(fileNameOrFileNames) ? fileNameOrFileNames : [fileNameOrFileNames];
   confirm({
     title: t('confirmationDialogs:areYouSure'),
@@ -182,7 +242,12 @@ export function confirmMediaFileHardDelete(t, fileNameOrFileNames, onOk, onCance
   });
 }
 
-export function confirmMediaFileRestore(t, fileNameOrFileNames, onOk, onCancel = () => {}) {
+export function confirmMediaFileRestore(
+  t: TFunction,
+  fileNameOrFileNames: string | string[],
+  onOk: () => unknown,
+  onCancel: () => unknown = () => {}
+) {
   const fileNames = Array.isArray(fileNameOrFileNames) ? fileNameOrFileNames : [fileNameOrFileNames];
   confirm({
     title: t('confirmationDialogs:areYouSure'),
@@ -198,10 +263,17 @@ export function confirmMediaFileRestore(t, fileNameOrFileNames, onOk, onCancel =
   });
 }
 
-export function confirmSectionHardDelete(t, onOk, onCancel = () => {}) {
-  let dialog = null;
-  let createDialogProps = null;
-  const values = { reason: '', deleteAllRevisions: false };
+export function confirmSectionHardDelete(
+  t: TFunction,
+  onOk: (params: { reason: string; deleteAllRevisions?: boolean }) => void,
+  onCancel: () => unknown = () => {}
+) {
+  let dialog: ConfirmHandle | null = null;
+  let createDialogProps: () => ConfirmConfig;
+  const values: { reason: string; deleteAllRevisions: boolean; deleteAllVersions?: boolean } = {
+    reason: '',
+    deleteAllRevisions: false
+  };
 
   const handleOk = () => {
     // The checkbox's value is read under another name, so it is always undefined (I-029, kept as it was)
@@ -210,15 +282,15 @@ export function confirmSectionHardDelete(t, onOk, onCancel = () => {}) {
   };
 
   const updateDialog = () => {
-    dialog.update(createDialogProps());
+    dialog!.update(createDialogProps());
   };
 
-  const handleReasonChange = event => {
+  const handleReasonChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
     values.reason = event.target.value;
     updateDialog();
   };
 
-  const handleDeleteAllRevisionsChange = event => {
+  const handleDeleteAllRevisionsChange = (event: CheckboxChangeEvent) => {
     values.deleteAllRevisions = event.target.checked;
   };
 
@@ -268,9 +340,14 @@ export function confirmSectionHardDelete(t, onOk, onCancel = () => {}) {
   dialog = confirm(createDialogProps());
 }
 
-export function confirmDocumentRevisionRestoration(t, revision, onOk, onCancel = () => {}) {
-  let dialog = null;
-  let createDialogProps = null;
+export function confirmDocumentRevisionRestoration(
+  t: TFunction,
+  revision: { _id: string } | null,
+  onOk: (params: { revisionRestoredBecause: string }) => void,
+  onCancel: () => unknown = () => {}
+) {
+  let dialog: ConfirmHandle | null = null;
+  let createDialogProps: () => ConfirmConfig;
   const values = { revisionRestoredBecause: '' };
 
   const handleOk = () => {
@@ -278,10 +355,10 @@ export function confirmDocumentRevisionRestoration(t, revision, onOk, onCancel =
   };
 
   const updateDialog = () => {
-    dialog.update(createDialogProps());
+    dialog!.update(createDialogProps());
   };
 
-  const handleRevisionRestoredBecauseChange = event => {
+  const handleRevisionRestoredBecauseChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
     values.revisionRestoredBecause = event.target.value;
     updateDialog();
   };
@@ -289,7 +366,7 @@ export function confirmDocumentRevisionRestoration(t, revision, onOk, onCancel =
   function createContent() {
     return (
       <div>
-        {t('confirmationDialogs:restoreDocumentVersionConfirmation', { id: revision._id })}
+        {t('confirmationDialogs:restoreDocumentVersionConfirmation', { id: revision!._id })}
         <br />
         <br />
         <Form layout="vertical">
@@ -324,25 +401,30 @@ export function confirmDocumentRevisionRestoration(t, revision, onOk, onCancel =
   dialog = confirm(createDialogProps());
 }
 
-export function confirmStoragePlanDeletion(t, storagePlan, onOk, onCancel = () => {}) {
-  let dialog = null;
+export function confirmStoragePlanDeletion(
+  t: TFunction,
+  storagePlan: { name: string },
+  onOk: () => Promise<unknown>,
+  onCancel: () => unknown = () => {}
+) {
+  let dialog: ConfirmHandle | null = null;
   let isDeleting = false;
-  let createDialogProps = null;
+  let createDialogProps: () => ConfirmConfig;
 
   const handleOkClick = () => {
     isDeleting = true;
-    dialog.update(createDialogProps());
+    dialog!.update(createDialogProps());
 
     onOk()
       .then(() => {
         isDeleting = false;
-        dialog.update(createDialogProps());
-        dialog.destroy();
+        dialog!.update(createDialogProps());
+        dialog!.destroy();
         dialog = null;
       })
       .catch(() => {
         isDeleting = false;
-        dialog.update(createDialogProps());
+        dialog!.update(createDialogProps());
       });
 
     return true;
@@ -366,39 +448,44 @@ export function confirmStoragePlanDeletion(t, storagePlan, onOk, onCancel = () =
   dialog = confirm(createDialogProps());
 }
 
-export function reloginAfterSessionExpired(modal, t, onOk, onCancel) {
-  const formRef = createRef();
+export function reloginAfterSessionExpired(
+  modal: ModalApi,
+  t: TFunction,
+  onOk: () => unknown,
+  onCancel: () => unknown
+) {
+  const formRef = createRef<AnyFormApi>();
 
-  let dialog = null;
+  let dialog: ConfirmHandle | null = null;
   let isLoggingIn = false;
   let isLoginBlocked = false;
-  let createDialogProps = null;
+  let createDialogProps: () => ConfirmConfig;
 
   const handleLoginStarted = () => {
     isLoggingIn = true;
-    dialog.update(createDialogProps());
+    dialog!.update(createDialogProps());
   };
 
   const handleLoginSucceeded = () => {
     isLoggingIn = false;
-    dialog.update(createDialogProps());
-    dialog.destroy();
+    dialog!.update(createDialogProps());
+    dialog!.destroy();
     dialog = null;
     onOk();
   };
 
   const handleLoginFailed = () => {
     isLoggingIn = false;
-    dialog.update(createDialogProps());
+    dialog!.update(createDialogProps());
   };
 
   const handleLoginBlocked = () => {
     isLoginBlocked = true;
-    dialog.update(createDialogProps());
+    dialog!.update(createDialogProps());
   };
 
   const handleOkClick = () => {
-    submitForm(formRef.current);
+    submitForm(formRef.current!);
     return true;
   };
 
@@ -434,39 +521,45 @@ export function reloginAfterSessionExpired(modal, t, onOk, onCancel) {
   dialog = modal.confirm(createDialogProps());
 }
 
-export function confirmWithPassword(modal, t, email, onOk, onCancel = () => {}) {
-  const formRef = createRef();
+export function confirmWithPassword(
+  modal: ModalApi,
+  t: TFunction,
+  email: string,
+  onOk: () => unknown,
+  onCancel: () => unknown = () => {}
+) {
+  const formRef = createRef<AnyFormApi>();
 
-  let dialog = null;
+  let dialog: ConfirmHandle | null = null;
   let isLoggingIn = false;
   let isLoginBlocked = false;
-  let createDialogProps = null;
+  let createDialogProps: () => ConfirmConfig;
 
   const handleLoginStarted = () => {
     isLoggingIn = true;
-    dialog.update(createDialogProps());
+    dialog!.update(createDialogProps());
   };
 
   const handleLoginSucceeded = () => {
     isLoggingIn = false;
-    dialog.update(createDialogProps());
-    dialog.destroy();
+    dialog!.update(createDialogProps());
+    dialog!.destroy();
     dialog = null;
     onOk();
   };
 
   const handleLoginFailed = () => {
     isLoggingIn = false;
-    dialog.update(createDialogProps());
+    dialog!.update(createDialogProps());
   };
 
   const handleLoginBlocked = () => {
     isLoginBlocked = true;
-    dialog.update(createDialogProps());
+    dialog!.update(createDialogProps());
   };
 
   const handleOkClick = () => {
-    submitForm(formRef.current);
+    submitForm(formRef.current!);
     return true;
   };
 
@@ -501,7 +594,7 @@ export function confirmWithPassword(modal, t, email, onOk, onCancel = () => {}) 
   dialog = modal.confirm(createDialogProps());
 }
 
-export function confirmDeleteItem(t, name, onOk, onCancel = () => {}) {
+export function confirmDeleteItem(t: TFunction, name: string, onOk: () => unknown, onCancel: () => unknown = () => {}) {
   confirm({
     title: t('confirmationDialogs:areYouSure'),
     content: t('confirmationDialogs:deleteItemConfirmation', { name }),
@@ -513,7 +606,7 @@ export function confirmDeleteItem(t, name, onOk, onCancel = () => {}) {
   });
 }
 
-export function confirmPublicUploadLiability(t, onOk, onCancel = () => {}) {
+export function confirmPublicUploadLiability(t: TFunction, onOk: () => unknown, onCancel: () => unknown = () => {}) {
   confirm({
     title: t('confirmationDialogs:attention'),
     content: t('confirmationDialogs:confirmPublicUploadLiability'),
@@ -525,7 +618,7 @@ export function confirmPublicUploadLiability(t, onOk, onCancel = () => {}) {
   });
 }
 
-export function confirmCloseAccount(t, onOk, onCancel = () => {}) {
+export function confirmCloseAccount(t: TFunction, onOk: () => unknown, onCancel: () => unknown = () => {}) {
   confirm({
     title: t('confirmationDialogs:areYouSure'),
     content: t('confirmationDialogs:closeAccountConfirmation'),
@@ -537,7 +630,7 @@ export function confirmCloseAccount(t, onOk, onCancel = () => {}) {
   });
 }
 
-export function confirmExitFileEditor(t, onOk, onCancel = () => {}) {
+export function confirmExitFileEditor(t: TFunction, onOk: () => unknown, onCancel: () => unknown = () => {}) {
   confirm({
     title: t('confirmationDialogs:areYouSure'),
     content: t('confirmationDialogs:exitFileEditor'),
@@ -549,7 +642,13 @@ export function confirmExitFileEditor(t, onOk, onCancel = () => {}) {
   });
 }
 
-export function confirmDocumentCommentDelete(t, author, timestamp, onOk, onCancel = () => {}) {
+export function confirmDocumentCommentDelete(
+  t: TFunction,
+  author: string,
+  timestamp: string,
+  onOk: () => unknown,
+  onCancel: () => unknown = () => {}
+) {
   confirm({
     title: t('confirmationDialogs:areYouSure'),
     content: t('confirmationDialogs:deleteDocumentCommentConfirmation', { author, timestamp }),
@@ -561,7 +660,12 @@ export function confirmDocumentCommentDelete(t, author, timestamp, onOk, onCance
   });
 }
 
-export function confirmDocumentInputSectionCommentDelete(t, timestamp, onOk, onCancel = () => {}) {
+export function confirmDocumentInputSectionCommentDelete(
+  t: TFunction,
+  timestamp: string,
+  onOk: () => unknown,
+  onCancel: () => unknown = () => {}
+) {
   confirm({
     title: t('confirmationDialogs:areYouSure'),
     content: t('confirmationDialogs:deleteDocumentInputSectionCommentConfirmation', { timestamp }),
@@ -573,7 +677,7 @@ export function confirmDocumentInputSectionCommentDelete(t, timestamp, onOk, onC
   });
 }
 
-export function confirmWhiteboardReset(t, onOk, onCancel = () => {}) {
+export function confirmWhiteboardReset(t: TFunction, onOk: () => unknown, onCancel: () => unknown = () => {}) {
   confirm({
     title: t('confirmationDialogs:areYouSure'),
     content: t('confirmationDialogs:whiteboardResetConfirmation'),

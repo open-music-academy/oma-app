@@ -1,3 +1,5 @@
+import type { BatchType } from '../../domain/constants.ts';
+import type { ClientBatch } from '../../ui/client-types.ts';
 import { Spin } from '../spin.tsx';
 import { Button } from '../ui/button.tsx';
 import routes from '../../utils/routes.ts';
@@ -16,7 +18,7 @@ const logger = new Logger(import.meta.url);
 function TechnicalMaintenanceTab() {
   const { formatDate } = useDateFormat();
   const [isLoading, setIsLoading] = useState(false);
-  const [latestBatches, setLatestBatches] = useState({});
+  const [latestBatches, setLatestBatches] = useState<Partial<Record<BatchType, ClientBatch>>>({});
   const { t } = useTranslation('technicalMaintenanceTab');
   const batchApiClient = useSessionAwareApiClient(BatchApiClient);
 
@@ -34,10 +36,10 @@ function TechnicalMaintenanceTab() {
     })();
   }, [batchApiClient, t]);
 
-  const handleStartBatchClick = async batchType => {
+  const handleStartBatchClick = async (batchType: BatchType) => {
     try {
       const batch = await batchApiClient.postBatchRequest(batchType);
-      window.location = routes.getBatchUrl(batch._id);
+      window.location.href = routes.getBatchUrl(batch._id);
     } catch (error) {
       handleApiError({ t, logger, error });
     }
@@ -61,8 +63,8 @@ function TechnicalMaintenanceTab() {
               {!!latestBatches[batchType] && (
                 <div className="mt-[5px] text-(length:--oma-font-size-sm)">
                   {t('lastExecution')}:&nbsp;
-                  <a href={routes.getBatchUrl(latestBatches[batchType]._id)}>
-                    {formatDate(latestBatches[batchType].createdOn)}
+                  <a href={routes.getBatchUrl(latestBatches[batchType]!._id)}>
+                    {formatDate(latestBatches[batchType]!.createdOn)}
                   </a>
                 </div>
               )}

@@ -70,7 +70,7 @@ function AbcPlayer({ renderResult = null, initialVolume = 1 }: AbcPlayerProps) {
       const createSynth = new abcjs.synth.CreateSynth();
       try {
         await createSynth.init({
-          audioContext: runningAudioContext,
+          audioContext: runningAudioContext as unknown as AudioContext,
           visualObj: renderResult[0],
           options: synthOptions
         });

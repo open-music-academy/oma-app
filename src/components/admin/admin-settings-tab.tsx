@@ -1,4 +1,4 @@
-import PropTypes from 'prop-types';
+import type { Settings, SettingsDocument } from '../../ui/client-types.ts';
 import Logger from '../../common/logger.ts';
 import { useTranslation } from 'react-i18next';
 import cloneDeep from '../../utils/clone-deep.ts';
@@ -29,12 +29,16 @@ import MarkdownSettingInSupportedLanguages from './markdown-setting-in-supported
 
 const logger = new Logger(import.meta.url);
 
-function AdminSettingsTab({ onDirtyStateChange }) {
+type AdminSettingsTabProps = {
+  onDirtyStateChange: (isDirty: boolean) => void;
+};
+
+function AdminSettingsTab({ onDirtyStateChange }: AdminSettingsTabProps) {
   const { t } = useTranslation('adminSettingsTab');
   const pluginRegistry = useService(PluginRegistry);
   const settingsApiClient = useSessionAwareApiClient(SettingsApiClient);
 
-  const [settings, setSettings] = useState({});
+  const [settings, setSettings] = useState<Settings>({});
   const [isDirty, setIsDirty] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -58,7 +62,7 @@ function AdminSettingsTab({ onDirtyStateChange }) {
   }, [isDirty, onDirtyStateChange]);
 
   const handleChange = useCallback(
-    (key, value) => {
+    <Key extends keyof Settings>(key: Key, value: Settings[Key]) => {
       setIsDirty(true);
       setSettings(prev => ({ ...prev, [key]: value }));
     },
@@ -66,84 +70,84 @@ function AdminSettingsTab({ onDirtyStateChange }) {
   );
 
   const handleAnnouncementChange = useCallback(
-    value => {
+    (value: Settings['announcement']) => {
       handleChange('announcement', value);
     },
     [handleChange]
   );
 
   const handleConsentTextChange = useCallback(
-    value => {
+    (value: Settings['consentText']) => {
       handleChange('consentText', value);
     },
     [handleChange]
   );
 
   const handleHomepageTagsChange = useCallback(
-    value => {
+    (value: Settings['homepageTags']) => {
       handleChange('homepageTags', value);
     },
     [handleChange]
   );
 
   const handleHomepageDocumentsChange = useCallback(
-    value => {
+    (value: Settings['homepageDocuments']) => {
       handleChange('homepageDocuments', value);
     },
     [handleChange]
   );
 
   const handleHomepagePresentationChange = useCallback(
-    value => {
+    (value: Settings['homepagePresentation']) => {
       handleChange('homepagePresentation', value);
     },
     [handleChange]
   );
 
   const handleHomepageTrustLogosChange = useCallback(
-    value => {
+    (value: Settings['homepageTrustLogos']) => {
       handleChange('homepageTrustLogos', value);
     },
     [handleChange]
   );
 
   const handleTemplateDocumentChange = useCallback(
-    documentId => {
-      handleChange('templateDocument', { documentId });
+    (documentId: string | null) => {
+      handleChange('templateDocument', { documentId: documentId! });
     },
     [handleChange]
   );
 
   const handleDocumentCategoriesPageChange = useCallback(
-    value => {
+    (value: Settings['documentCategoriesPage']) => {
       handleChange('documentCategoriesPage', value);
     },
     [handleChange]
   );
 
   const handleHelpPageChange = useCallback(
-    value => {
+    (value: Settings['helpPage']) => {
       handleChange('helpPage', value);
     },
     [handleChange]
   );
 
   const handleTermsPageChange = useCallback(
-    value => {
+    (value: Settings['termsPage']) => {
       handleChange('termsPage', value);
     },
     [handleChange]
   );
 
   const handleFooterLinksChange = useCallback(
-    value => {
+    (value: Settings['footerLinks']) => {
       handleChange('footerLinks', value);
     },
     [handleChange]
   );
 
   const handlePluginHelpTextChange = useCallback(
-    (pluginType, value) => {
+    (pluginType: string, value: Record<string, string>) => {
       const newPluginsHelpTexts = { ...cloneDeep(settings.pluginsHelpTexts), [pluginType]: value };
       handleChange('pluginsHelpTexts', newPluginsHelpTexts);
     },
@@ -151,14 +155,14 @@ function AdminSettingsTab({ onDirtyStateChange }) {
   );
 
   const handleLicenseChange = useCallback(
-    value => {
+    (value: Settings['license']) => {
       handleChange('license', value);
     },
     [handleChange]
   );
 
   const handleDashboardHelpLinksChange = useCallback(
-    (tabKey, value) => {
+    (tabKey: string, value: Record<string, SettingsDocument>) => {
       const newHelpLinks = { ...cloneDeep(settings.dashboardHelpLinks), [tabKey]: value };
       handleChange('dashboardHelpLinks', newHelpLinks);
     },
@@ -170,15 +174,15 @@ function AdminSettingsTab({ onDirtyStateChange }) {
       settings.announcement.text = settings.announcement.text.trim();
     }
     if (settings.homepageDocuments) {
-      settings.homepageDocuments = settings.homepageDocuments.filter(documentId => !!documentId);
+      settings.homepageDocuments = settings.homepageDocuments.filter((documentId: string) => !!documentId);
     }
     if (settings.homepageTrustLogos) {
-      settings.homepageTrustLogos = settings.homepageTrustLogos.filter(item => !!item.logoUrl.trim());
+      settings.homepageTrustLogos = settings.homepageTrustLogos.filter(item => !!item.logoUrl!.trim());
     }
     if (settings.footerLinks) {
       for (const language of Object.keys(settings.footerLinks)) {
         settings.footerLinks[language] = settings.footerLinks[language].filter(
-          item => item.linkTitle.trim().length && item.documentId
+          item => item.linkTitle!.trim().length && item.documentId
         );
       }
     }
@@ -472,9 +476,5 @@ function AdminSettingsTab({ onDirtyStateChange }) {
     </div>
   );
 }
-
-AdminSettingsTab.propTypes = {
-  onDirtyStateChange: PropTypes.func.isRequired
-};
 
 export default AdminSettingsTab;

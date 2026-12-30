@@ -1,15 +1,16 @@
 import React from 'react';
-import { parse } from 'parse5';
+import { parse, type DefaultTreeAdapterTypes } from 'parse5';
 import memoizee from 'memoizee';
-import PropTypes from 'prop-types';
 import { kebabCaseToCamelCase } from '../utils/string-utils.ts';
 
-const parseElementDefinitions = memoizee(html => {
-  const headElem = parse(html).childNodes[0].childNodes[0];
+const parseElementDefinitions = memoizee((html: string) => {
+  const htmlElem = parse(html).childNodes[0] as DefaultTreeAdapterTypes.Element;
+  const headElem = htmlElem.childNodes[0] as DefaultTreeAdapterTypes.Element;
   return headElem.childNodes
     .filter(({ nodeName }) => !nodeName.startsWith('#'))
-    .map(({ tagName, attrs }) => {
-      const attributes = attrs.reduce(
+    .map(node => {
+      const { tagName, attrs } = node as DefaultTreeAdapterTypes.Element;
+      const attributes = attrs.reduce<Record<string, string>>(
         (accu, { name, value }) => ({
           ...accu,
           [kebabCaseToCamelCase(name)]: value
@@ -21,9 +22,23 @@ const parseElementDefinitions = memoizee(html => {
     });
 });
 
-const DEFAULT_HTML_DOCUMENT_SCRIPTS = [];
-const DEFAULT_HTML_DOCUMENT_STYLES = [];
-const DEFAULT_HTML_DOCUMENT_PRELOADS = [];
+type HtmlDocumentScript = { src?: string; content?: string };
+type HtmlDocumentStyle = { href?: string; content?: string };
+
+const DEFAULT_HTML_DOCUMENT_SCRIPTS: HtmlDocumentScript[] = [];
+const DEFAULT_HTML_DOCUMENT_STYLES: HtmlDocumentStyle[] = [];
+const DEFAULT_HTML_DOCUMENT_PRELOADS: string[] = [];
+
+type HtmlDocumentProps = {
+  additionalHeadHtml?: string;
+  content: string;
+  fetchPreloads?: (string | undefined)[];
+  modulePreloads?: string[];
+  scripts?: HtmlDocumentScript[];
+  styles?: HtmlDocumentStyle[];
+  title: string;
+  uiLanguage: string;
+};
 
 function HtmlDocument({
   uiLanguage,
@@ -34,7 +49,7 @@ function HtmlDocument({
   modulePreloads = DEFAULT_HTML_DOCUMENT_PRELOADS,
   fetchPreloads = DEFAULT_HTML_DOCUMENT_PRELOADS,
   additionalHeadHtml = ''
-}) {
+}: HtmlDocumentProps) {
   const additionalHeadElementDefinitions = parseElementDefinitions(additionalHeadHtml);
 
   const additionalHeadElements = additionalHeadElementDefinitions.map((elem, index) => {
@@ -45,7 +60,7 @@ function HtmlDocument({
     return style.href ? (
       <link key={index.toString()} rel="stylesheet" href={style.href} />
     ) : (
-      <style key={index.toString()} dangerouslySetInnerHTML={{ __html: style.content }} />
+      <style key={index.toString()} dangerouslySetInnerHTML={{ __html: style.content! }} />
     );
   });
 
@@ -53,12 +68,15 @@ function HtmlDocument({
     return script.src ? (
       <script key={index.toString()} type="module" src={script.src} />
     ) : (
-      <script key={index.toString()} type="module" dangerouslySetInnerHTML={{ __html: script.content }} />
+      <script key={index.toString()} type="module" dangerouslySetInnerHTML={{ __html: script.content! }} />
     );
   });
 
+  // `language` is not an attribute of HTML (that would be `lang`); a known bug, kept as it was
+  const htmlAttributes = { language: uiLanguage };
+
   return (
-    <html language={uiLanguage}>
+    <html {...htmlAttributes}>
       <head>
         <title>{title}</title>
         <meta charSet="utf-8" />
@@ -82,16 +100,5 @@ function HtmlDocument({
     </html>
   );
 }
-
-HtmlDocument.propTypes = {
-  additionalHeadHtml: PropTypes.string,
-  content: PropTypes.string.isRequired,
-  fetchPreloads: PropTypes.arrayOf(PropTypes.string),
-  modulePreloads: PropTypes.arrayOf(PropTypes.string),
-  scripts: PropTypes.array,
-  styles: PropTypes.array,
-  title: PropTypes.string.isRequired,
-  uiLanguage: PropTypes.string.isRequired
-};
 
 export default HtmlDocument;

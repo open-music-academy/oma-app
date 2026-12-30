@@ -3,20 +3,16 @@ import MediaDownloader from './media-downloader.ts';
 import { useService } from '../container-context.ts';
 import { useEffect, useState, useMemo } from 'react';
 import HttpClient from '../../api-clients/http-client.ts';
-import MediaDurationCache from './media-duration-cache.ts';
+import MediaDurationCache, { type MediaDurationEntry } from './media-duration-cache.ts';
 import ClientConfig from '../../bootstrap/client-config.ts';
-import YoutubeThumbnailUrlCache from './youtube-thumbnail-url-cache.ts';
+import YoutubeThumbnailUrlCache, { type YoutubeThumbnailEntry } from './youtube-thumbnail-url-cache.ts';
 import RunningAudioContextCache from './running-audio-context-cache.ts';
 import RunningAudioContextProvider from './running-audio-context-provider.ts';
 
-/**
- * @param {string[]} urls
- * @returns {{ sourceUrl: string, hasError: boolean, isResolved: boolean, duration: number }[]}
- */
-export function useMediaDurations(urls) {
+export function useMediaDurations(urls: string[]): MediaDurationEntry[] {
   const [, setSemaphore] = useState(0);
   const cache = useService(MediaDurationCache);
-  const [lastReturnedValue, setLastReturnedValue] = useState(null);
+  const [lastReturnedValue, setLastReturnedValue] = useState<MediaDurationEntry[] | null>(null);
 
   useEffect(() => {
     const callback = () => setSemaphore(oldValue => oldValue + 1);
@@ -27,17 +23,17 @@ export function useMediaDurations(urls) {
   const currentValue = cache.getEntries(urls);
 
   if (deepEqual(currentValue, lastReturnedValue)) {
-    return lastReturnedValue;
+    return lastReturnedValue!;
   }
 
   setLastReturnedValue(currentValue);
   return currentValue;
 }
 
-export function useYoutubeThumbnailUrl(url) {
+export function useYoutubeThumbnailUrl(url: string) {
   const [, setSemaphore] = useState(0);
   const cache = useService(YoutubeThumbnailUrlCache);
-  const [lastReturnedValue, setLastReturnedValue] = useState(null);
+  const [lastReturnedValue, setLastReturnedValue] = useState<YoutubeThumbnailEntry | null>(null);
 
   useEffect(() => {
     const callback = () => setSemaphore(oldValue => oldValue + 1);

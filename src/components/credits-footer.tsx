@@ -1,3 +1,4 @@
+import type { ClientUser, ClientDocument, ClientDocumentRevision } from '../ui/client-types.ts';
 import routes from '../utils/routes.ts';
 import { useTranslation } from 'react-i18next';
 import { useRequest } from './request-context.ts';
@@ -5,9 +6,13 @@ import LiteralUrlLink from './literal-url-link.tsx';
 import { useSettings } from './settings-context.ts';
 import { useDateFormat } from './locale-context.tsx';
 import React, { Fragment, useEffect, useState } from 'react';
-import { documentShape, documentRevisionShape } from '../ui/default-prop-types.js';
 
-function CreditsFooter({ doc = null, revision = null }) {
+type CreditsFooterProps = {
+  doc?: ClientDocument | null;
+  revision?: ClientDocumentRevision | null;
+};
+
+function CreditsFooter({ doc = null, revision = null }: CreditsFooterProps) {
   if (!doc && !revision) {
     throw new Error("One of 'doc' or 'revision' is required by 'CreditsFooter' component.");
   }
@@ -30,22 +35,22 @@ function CreditsFooter({ doc = null, revision = null }) {
   const citation = t('citation', { title });
   const url = doc
     ? `${request.hostInfo.origin}${routes.getDocUrl({ id: doc._id, slug: doc.slug })}`
-    : `${request.hostInfo.origin}${routes.getDocumentRevisionUrl(revision._id)}`;
+    : `${request.hostInfo.origin}${routes.getDocumentRevisionUrl(revision!._id)}`;
 
   const date = formatDate(request.timestamp);
 
   const renderUrl = () => <LiteralUrlLink href={url} targetBlank />;
 
-  const renderUser = user => {
+  const renderUser = (user: ClientUser) => {
     return <a href={routes.getUserProfileUrl(user._id)}>{user.displayName}</a>;
   };
 
   const renderDocumentContributors = () => {
-    if (!doc.contributors.length) {
+    if (!doc!.contributors.length) {
       return null;
     }
 
-    const mappedContributors = doc.contributors.map((user, index) => (
+    const mappedContributors = doc!.contributors.map((user, index) => (
       <Fragment key={user._id}>
         {index !== 0 && ', '}
         {renderUser(user)}
@@ -61,7 +66,7 @@ function CreditsFooter({ doc = null, revision = null }) {
 
   const renderRevisionAuthor = () => (
     <span>
-      <b>{t('versionCreatedBy')}:</b> {renderUser(revision.createdBy)}
+      <b>{t('versionCreatedBy')}:</b> {renderUser(revision!.createdBy)}
     </span>
   );
 
@@ -84,10 +89,5 @@ function CreditsFooter({ doc = null, revision = null }) {
     </div>
   );
 }
-
-CreditsFooter.propTypes = {
-  doc: documentShape,
-  revision: documentRevisionShape
-};
 
 export default CreditsFooter;

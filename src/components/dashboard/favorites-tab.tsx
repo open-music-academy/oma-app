@@ -1,5 +1,6 @@
-import by from 'thenby';
-import PropTypes from 'prop-types';
+import type { ComponentProps } from 'react';
+import type { ClientFavorite } from '../../ui/client-types.ts';
+import { firstBy as by } from 'thenby';
 import Spinner from '../spinner.tsx';
 import RoomCard from '../room-card.tsx';
 import UserCard from '../user-card.tsx';
@@ -10,10 +11,19 @@ import { IconHeart } from '../icons/icons.tsx';
 import cloneDeep from '../../utils/clone-deep.ts';
 import { FAVORITE_TYPE } from '../../domain/constants.ts';
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import { favoriteItemWithDataShape } from '../../ui/default-prop-types.js';
 
-function createDisplayData(favorites) {
-  const sortedFavorites = favorites.map(item => ({ ...item, isFavorite: true })).sort(by(f => f.setOn, 'desc'));
+type FavoriteState = ClientFavorite & { isFavorite: boolean };
+
+type DisplayData = {
+  favoriteUsersStates: FavoriteState[];
+  favoriteRoomsStates: FavoriteState[];
+  favoriteDocumentsStates: FavoriteState[];
+};
+
+function createDisplayData(favorites: ClientFavorite[]): DisplayData {
+  const sortedFavorites = favorites
+    .map(item => ({ ...item, isFavorite: true }))
+    .sort(by((f: FavoriteState) => f.setOn, 'desc'));
   return {
     favoriteUsersStates: sortedFavorites.filter(favorite => favorite.type === FAVORITE_TYPE.user),
     favoriteRoomsStates: sortedFavorites.filter(favorite => favorite.type === FAVORITE_TYPE.room),
@@ -21,66 +31,81 @@ function createDisplayData(favorites) {
   };
 }
 
-function FavoritesTab({ favorites, loading }) {
+type FavoritesTabProps = {
+  favorites: ClientFavorite[];
+  loading: boolean;
+};
+
+function FavoritesTab({ favorites, loading }: FavoritesTabProps) {
   const lastLoadingState = useRef(loading);
   const { t } = useTranslation('favoritesTab');
   const [displayData, setDisplayData] = useState(() => createDisplayData(favorites));
 
   useEffect(() => {
     if (loading !== lastLoadingState.current) {
-      setDisplayData(loading ? [] : createDisplayData(favorites));
+      // Nothing is shown while the favorites are loading
+      setDisplayData(loading ? ([] as unknown as DisplayData) : createDisplayData(favorites));
       lastLoadingState.current = loading;
     }
   }, [favorites, loading]);
 
-  const toggleFavoriteState = (prevState, id, isFavorite) => {
+  const toggleFavoriteState = (prevState: FavoriteState[], id: string, isFavorite: boolean) => {
     const newState = cloneDeep(prevState);
     const toggledItem = newState.find(item => item.id === id);
-    toggledItem.isFavorite = isFavorite;
+    toggledItem!.isFavorite = isFavorite;
     return newState;
   };
 
-  const handleToggleFavoriteUser = (id, isFavorite) => {
+  const handleToggleFavoriteUser = (id: string, isFavorite: boolean) => {
     setDisplayData(oldDisplayData => ({
       ...oldDisplayData,
       favoriteUsersStates: toggleFavoriteState(oldDisplayData.favoriteUsersStates, id, isFavorite)
     }));
   };
 
-  const handleToggleFavoriteRoom = (id, isFavorite) => {
+  const handleToggleFavoriteRoom = (id: string, isFavorite: boolean) => {
     setDisplayData(oldDisplayData => ({
       ...oldDisplayData,
       favoriteRoomsStates: toggleFavoriteState(oldDisplayData.favoriteRoomsStates, id, isFavorite)
     }));
   };
 
-  const handleToggleFavoriteDocument = (id, isFavorite) => {
+  const handleToggleFavoriteDocument = (id: string | undefined, isFavorite: boolean) => {
     setDisplayData(oldDisplayData => ({
       ...oldDisplayData,
-      favoriteDocumentsStates: toggleFavoriteState(oldDisplayData.favoriteDocumentsStates, id, isFavorite)
+      favoriteDocumentsStates: toggleFavoriteState(oldDisplayData.favoriteDocumentsStates, id!, isFavorite)
     }));
   };
 
-  const renderFavoriteUserState = favoriteUserState => {
+  const renderFavoriteUserState = (favoriteUserState: FavoriteState) => {
     return (
       <div key={favoriteUserState.id}>
-        <UserCard favoriteUser={favoriteUserState} onToggleFavorite={handleToggleFavoriteUser} />
+        <UserCard
+          favoriteUser={favoriteUserState as ComponentProps<typeof UserCard>['favoriteUser']}
+          onToggleFavorite={handleToggleFavoriteUser}
+        />
       </div>
     );
   };
 
-  const renderFavoriteRoomState = favoriteRoomState => {
+  const renderFavoriteRoomState = (favoriteRoomState: FavoriteState) => {
     return (
       <div key={favoriteRoomState.id}>
-        <RoomCard favoriteRoom={favoriteRoomState} onToggleFavorite={handleToggleFavoriteRoom} />
+        <RoomCard
+          favoriteRoom={favoriteRoomState as ComponentProps<typeof RoomCard>['favoriteRoom']}
+          onToggleFavorite={handleToggleFavoriteRoom}
+        />
       </div>
     );
   };
 
-  const renderFavoriteDocumentState = favoriteDocumentState => {
+  const renderFavoriteDocumentState = (favoriteDocumentState: FavoriteState) => {
     return (
       <div key={favoriteDocumentState.id}>
-        <DocumentCard favoriteDocument={favoriteDocumentState} onToggleFavorite={handleToggleFavoriteDocument} />
+        <DocumentCard
+          favoriteDocument={favoriteDocumentState as ComponentProps<typeof DocumentCard>['favoriteDocument']}
+          onToggleFavorite={handleToggleFavoriteDocument}
+        />
       </div>
     );
   };
@@ -153,10 +178,5 @@ function FavoritesTab({ favorites, loading }) {
     </div>
   );
 }
-
-FavoritesTab.propTypes = {
-  favorites: PropTypes.arrayOf(favoriteItemWithDataShape).isRequired,
-  loading: PropTypes.bool.isRequired
-};
 
 export default FavoritesTab;

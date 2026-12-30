@@ -1,3 +1,6 @@
+import type { AdminAreaExternalAccount, AdminAreaUser, StoragePlan } from '../../ui/client-types.ts';
+import type { TFunction } from 'i18next';
+import type { Role } from '../../domain/constants.ts';
 import routes from '../../utils/routes.ts';
 import Logger from '../../common/logger.ts';
 import UsedStorage from '../used-storage.tsx';
@@ -21,12 +24,12 @@ import { confirmAllOwnedRoomsDelete } from '../confirmation-dialogs.tsx';
 import React, { Fragment, useCallback, useEffect, useId, useState } from 'react';
 import StoragePlanApiClient from '../../api-clients/storage-plan-api-client.ts';
 import UserAccountLockedStateEditor from './user-account-locked-state-editor.tsx';
-import { DataTable } from '../data-table.tsx';
+import { DataTable, type DataTableColumn, type DataTableColumnMeta } from '../data-table.tsx';
 import { Tabs } from '../tabs.tsx';
 import { Tag } from '../tag.tsx';
 import { Modal } from '../modal.tsx';
 import { Select } from '../select.tsx';
-import { Radio } from '../radio.tsx';
+import { Radio, type RadioChangeEvent } from '../radio.tsx';
 import { toast } from 'sonner';
 import { Dropdown } from '../dropdown.tsx';
 
@@ -55,35 +58,46 @@ const BATCH_ACTION_TYPE = {
 
 const roleWeights = new Map(Object.values(ROLE).map((role, index) => [role, index]));
 
-const getRoleWeight = role => roleWeights.get(role) ?? Number.MAX_VALUE;
+const getRoleWeight = (role: Role) => roleWeights.get(role) ?? Number.MAX_VALUE;
 
-const getRoleOptions = t => {
+const getRoleOptions = (t: TFunction) => {
   return Object.values(ROLE).map(role => ({
     label: <div className="grid grid-flow-row text-(length:--oma-font-size-sm)">{t(`common:role_${role}`)}</div>,
     value: role
   }));
 };
 
-const getBatchRoleOptions = t => Object.values(ROLE).map(role => ({ label: t(`common:role_${role}`), value: role }));
+const getBatchRoleOptions = (t: TFunction) =>
+  Object.values(ROLE).map(role => ({ label: t(`common:role_${role}`), value: role }));
 
 const DEFAULT_BATCH_ROLE = ROLE.user;
 const DEFAULT_BATCH_ACTION_TYPE = BATCH_ACTION_TYPE.assignRole;
 
-function createTableItemSubsets(users, externalAccounts, storagePlans) {
-  const accountTableItemsById = new Map();
+type AccountTableItem = AdminAreaUser & { key: string; storagePlan: StoragePlan | null };
+
+type ExternalAccountTableItem = AdminAreaExternalAccount & { key: string; connectedUser: AccountTableItem | null };
+
+type TableItem = AccountTableItem | ExternalAccountTableItem;
+
+function createTableItemSubsets(
+  users: AdminAreaUser[],
+  externalAccounts: AdminAreaExternalAccount[],
+  storagePlans: StoragePlan[]
+) {
+  const accountTableItemsById = new Map<string, AccountTableItem>();
   const storagePlansById = new Map(storagePlans.map(plan => [plan._id, plan]));
 
-  const activeAccountsTableItems = [];
-  const closedAccountsTableItems = [];
-  const unconfirmedAccountsTableItems = [];
-  const externalAccountsTableItems = [];
-  const accountsWithStorageTableItems = [];
+  const activeAccountsTableItems: AccountTableItem[] = [];
+  const closedAccountsTableItems: AccountTableItem[] = [];
+  const unconfirmedAccountsTableItems: AccountTableItem[] = [];
+  const externalAccountsTableItems: ExternalAccountTableItem[] = [];
+  const accountsWithStorageTableItems: AccountTableItem[] = [];
 
   for (const user of users) {
     const accountTableItem = {
       ...user,
       key: user._id,
-      storagePlan: storagePlansById.get(user.storage.planId) || null
+      storagePlan: storagePlansById.get(user.storage.planId!) || null
     };
 
     if (user.accountClosedOn) {
@@ -105,7 +119,7 @@ function createTableItemSubsets(users, externalAccounts, storagePlans) {
     const accountTableItem = {
       ...externalAccount,
       key: externalAccount._id,
-      connectedUser: accountTableItemsById.get(externalAccount.userId) || null
+      connectedUser: accountTableItemsById.get(externalAccount.userId!) || null
     };
 
     externalAccountsTableItems.push(accountTableItem);
@@ -121,9 +135,16 @@ function createTableItemSubsets(users, externalAccounts, storagePlans) {
   };
 }
 
-const filterTableItems = (items, filterText) => {
+// The search looks at the columns of both kinds of tables
+type SearchableTableItem = Partial<
+  Pick<AccountTableItem, 'displayName' | 'email'> &
+    Pick<ExternalAccountTableItem, 'providerKey' | 'externalUserId' | 'connectedUser'>
+>;
+
+const filterTableItems = <Item extends TableItem>(items: Item[], filterText: string) => {
   return filterText
-    ? items.filter(item => {
+    ? items.filter(tableItem => {
+        const item: SearchableTableItem = tableItem;
         const text = filterText.toLowerCase();
         return (
           item.displayName?.toLowerCase().includes(text)
@@ -136,33 +157,35 @@ const filterTableItems = (items, filterText) => {
     : items;
 };
 
+type MinScreen = DataTableColumnMeta['minScreen'];
+
 function UserAccountsTab() {
   const executingUser = useUser();
   const { formatDate } = useDateFormat();
-  const [users, setUsers] = useState([]);
+  const [users, setUsers] = useState<AdminAreaUser[]>([]);
   const { t } = useTranslation('userAccountsTab');
   const [isSaving, setIsSaving] = useState(false);
   const [filterText, setFilterText] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [storagePlans, setStoragePlans] = useState([]);
-  const [usersById, setUsersById] = useState(new Map());
+  const [storagePlans, setStoragePlans] = useState<StoragePlan[]>([]);
+  const [usersById, setUsersById] = useState(new Map<string, AdminAreaUser>());
   const [isBatchSaving, setIsBatchSaving] = useState(false);
-  const [externalAccounts, setExternalAccounts] = useState([]);
+  const [externalAccounts, setExternalAccounts] = useState<AdminAreaExternalAccount[]>([]);
   const userApiClient = useSessionAwareApiClient(UserApiClient);
   const roomApiClient = useSessionAwareApiClient(RoomApiClient);
-  const [selectedAccountKeys, setSelectedAccountKeys] = useState([]);
+  const [selectedAccountKeys, setSelectedAccountKeys] = useState<string[]>([]);
   const [currentTable, setCurrentTable] = useState(TABLE.activeAccounts);
-  const [accountTableItemsById, setAccountTableItemsById] = useState([]);
+  const [accountTableItemsById, setAccountTableItemsById] = useState<Map<string, AccountTableItem>>(new Map());
   const storagePlanApiClient = useSessionAwareApiClient(StoragePlanApiClient);
-  const [currentBatchStoragePlan, setCurrentBatchStoragePlan] = useState(null);
-  const [closedAccountsTableItems, setClosedAccountsTableItems] = useState([]);
-  const [activeAccountsTableItems, setActiveAccountsTableItems] = useState([]);
-  const [currentBatchRole, setCurrentBatchRole] = useState(DEFAULT_BATCH_ROLE);
+  const [currentBatchStoragePlan, setCurrentBatchStoragePlan] = useState<string | null>(null);
+  const [closedAccountsTableItems, setClosedAccountsTableItems] = useState<AccountTableItem[]>([]);
+  const [activeAccountsTableItems, setActiveAccountsTableItems] = useState<AccountTableItem[]>([]);
+  const [currentBatchRole, setCurrentBatchRole] = useState<Role>(DEFAULT_BATCH_ROLE);
   const batchRoleHeaderId = useId();
-  const [externalAccountsTableItems, setExternalAccountsTableItems] = useState([]);
-  const [unconfirmedAccountsTableItems, setPendingAccountsTableItems] = useState([]);
+  const [externalAccountsTableItems, setExternalAccountsTableItems] = useState<ExternalAccountTableItem[]>([]);
+  const [unconfirmedAccountsTableItems, setPendingAccountsTableItems] = useState<AccountTableItem[]>([]);
   const [isBatchProcessingModalOpen, setIsBatchProcessingModalOpen] = useState(false);
-  const [accountsWithStorageTableItems, setAccountsWithStorageTableItems] = useState([]);
+  const [accountsWithStorageTableItems, setAccountsWithStorageTableItems] = useState<AccountTableItem[]>([]);
   const [currentBatchActionType, setCurrentBatchActionType] = useState(DEFAULT_BATCH_ACTION_TYPE);
 
   const refreshData = useCallback(async () => {
@@ -200,7 +223,7 @@ function UserAccountsTab() {
     setAccountsWithStorageTableItems(filterTableItems(tableItemSubsets.accountsWithStorageTableItems, filterText));
   }, [users, externalAccounts, storagePlans, filterText]);
 
-  const changeUserRole = async (userId, newRole, isBatch) => {
+  const changeUserRole = async (userId: string, newRole: Role, isBatch: boolean) => {
     setIsSaving(true);
     setUsers(oldUsers => oldUsers.map(user => (user._id === userId ? { ...user, role: newRole } : user)));
 
@@ -226,7 +249,7 @@ function UserAccountsTab() {
     }
   };
 
-  const changeStoragePlan = async (userId, newStoragePlanId, isBatch) => {
+  const changeStoragePlan = async (userId: string, newStoragePlanId: string | null, isBatch = false) => {
     setIsSaving(true);
     setUsers(oldUsers =>
       oldUsers.map(user =>
@@ -260,11 +283,11 @@ function UserAccountsTab() {
     }
   };
 
-  const handleUserRoleChange = (userId, newRole) => {
+  const handleUserRoleChange = (userId: string, newRole: Role) => {
     return changeUserRole(userId, newRole, false);
   };
 
-  const handleUserAccountLockedOnChange = async (userId, newAccountLockedOn) => {
+  const handleUserAccountLockedOnChange = async (userId: string, newAccountLockedOn: string | null) => {
     setIsSaving(true);
     setUsers(oldUsers =>
       oldUsers.map(user => (user._id === userId ? { ...user, accountLockedOn: newAccountLockedOn } : user))
@@ -285,7 +308,7 @@ function UserAccountsTab() {
     }
   };
 
-  const handleRemoveExternalAccountClick = async externalAccountId => {
+  const handleRemoveExternalAccountClick = async (externalAccountId: string) => {
     setIsSaving(true);
     setExternalAccounts(oldAccounts => oldAccounts.filter(account => account._id !== externalAccountId));
 
@@ -300,11 +323,11 @@ function UserAccountsTab() {
     }
   };
 
-  const handleStoragePlanChange = (userId, newStoragePlanId) => {
+  const handleStoragePlanChange = (userId: string, newStoragePlanId: string) => {
     return changeStoragePlan(userId, newStoragePlanId);
   };
 
-  const handleAddReminderClick = async userId => {
+  const handleAddReminderClick = async (userId: string) => {
     setIsSaving(true);
     setUsers(oldUsers =>
       oldUsers.map(user => {
@@ -317,7 +340,7 @@ function UserAccountsTab() {
                   ...user.storage.reminders,
                   {
                     timestamp: new Date().toISOString(),
-                    createdBy: executingUser._id
+                    createdBy: executingUser!._id
                   }
                 ]
               }
@@ -338,7 +361,7 @@ function UserAccountsTab() {
     }
   };
 
-  const handleRemoveRemindersClick = async userId => {
+  const handleRemoveRemindersClick = async (userId: string) => {
     setIsSaving(true);
     setUsers(oldUsers =>
       oldUsers.map(user => {
@@ -366,9 +389,9 @@ function UserAccountsTab() {
     }
   };
 
-  const handleDeleteAllOwnedRoomsClick = userId => {
+  const handleDeleteAllOwnedRoomsClick = (userId: string) => {
     const displayName = usersById.get(userId)?.displayName || null;
-    confirmAllOwnedRoomsDelete(t, displayName, async () => {
+    confirmAllOwnedRoomsDelete(t, displayName!, async () => {
       setIsSaving(true);
       setUsers(oldUsers =>
         oldUsers.map(user => {
@@ -406,8 +429,8 @@ function UserAccountsTab() {
     setIsBatchProcessingModalOpen(true);
   };
 
-  const handleCurrentBatchActionTypeChange = event => {
-    const newBatchAction = event.target.value;
+  const handleCurrentBatchActionTypeChange = (event: RadioChangeEvent) => {
+    const newBatchAction = event.target.value as string;
     setCurrentBatchActionType(newBatchAction);
     if (newBatchAction === BATCH_ACTION_TYPE.assignRole) {
       setCurrentBatchStoragePlan(null);
@@ -421,17 +444,17 @@ function UserAccountsTab() {
   };
 
   const handleBatchProcessingModalOk = async () => {
-    let actionExecutor;
+    let actionExecutor: (userId: string) => unknown;
     switch (currentBatchActionType) {
       case BATCH_ACTION_TYPE.assignRole:
-        actionExecutor = userId => {
-          if (userId !== executingUser._id) {
+        actionExecutor = (userId: string) => {
+          if (userId !== executingUser!._id) {
             changeUserRole(userId, currentBatchRole, true);
           }
         };
         break;
       case BATCH_ACTION_TYPE.assignStoragePlan:
-        actionExecutor = userId => changeStoragePlan(userId, currentBatchStoragePlan, true);
+        actionExecutor = (userId: string) => changeStoragePlan(userId, currentBatchStoragePlan, true);
         break;
       default:
         throw new Error(`Invalid batch action type ${currentBatchActionType}`);
@@ -452,31 +475,31 @@ function UserAccountsTab() {
     }
   };
 
-  const renderDisplayName = item => {
+  const renderDisplayName = (item: AccountTableItem) => {
     return <a href={routes.getUserProfileUrl(item.key)}>{item.displayName}</a>;
   };
 
-  const renderConnectedUser = connectedUser => {
+  const renderConnectedUser = (connectedUser: AccountTableItem | null) => {
     return connectedUser ? renderDisplayName(connectedUser) : '';
   };
 
-  const renderEmail = email => {
-    return <a href={`mailto:${encodeURI(email)}`}>{email}</a>;
+  const renderEmail = (email: string | null) => {
+    return <a href={`mailto:${encodeURI(email!)}`}>{email}</a>;
   };
 
-  const renderRole = item => {
+  const renderRole = (item: AccountTableItem) => {
     return (
       <Select
         style={{ width: '100%' }}
         value={item.role}
         options={getRoleOptions(t)}
-        disabled={item._id === executingUser._id}
-        onChange={newRole => handleUserRoleChange(item._id, newRole)}
+        disabled={item._id === executingUser!._id}
+        onChange={newRole => handleUserRoleChange(item._id, newRole as Role)}
       />
     );
   };
 
-  const renderAccountLockedOn = item => {
+  const renderAccountLockedOn = (item: AccountTableItem) => {
     const userId = item.key;
 
     return (
@@ -487,23 +510,23 @@ function UserAccountsTab() {
     );
   };
 
-  const renderStorage = item => {
+  const renderStorage = (item: AccountTableItem) => {
     const userId = item.key;
 
     return (
       <StoragePlanSelect
         storagePlans={storagePlans}
         value={item.storage.planId}
-        onChange={newPlanId => handleStoragePlanChange(userId, newPlanId)}
+        onChange={newPlanId => handleStoragePlanChange(userId, newPlanId!)}
       />
     );
   };
 
-  const renderStorageSpace = item => {
+  const renderStorageSpace = (item: AccountTableItem) => {
     return <UsedStorage usedBytes={item.storage.usedBytes} maxBytes={item.storagePlan?.maxBytes || 0} />;
   };
 
-  const renderReminders = item => {
+  const renderReminders = (item: AccountTableItem) => {
     if (!item.storage.reminders.length) {
       return null;
     }
@@ -519,7 +542,7 @@ function UserAccountsTab() {
     );
   };
 
-  const renderExternalAccountsTableActions = item => {
+  const renderExternalAccountsTableActions = (item: ExternalAccountTableItem) => {
     const externalAccountId = item.key;
 
     return (
@@ -529,7 +552,7 @@ function UserAccountsTab() {
     );
   };
 
-  const renderAccountsWithStorageTableActions = item => {
+  const renderAccountsWithStorageTableActions = (item: AccountTableItem) => {
     const userId = item.key;
     const menuItems = [
       {
@@ -567,7 +590,7 @@ function UserAccountsTab() {
     );
   };
 
-  const renderAccountClosedOn = accountClosedOn => {
+  const renderAccountClosedOn = (accountClosedOn: string | null) => {
     return <span>{formatDate(accountClosedOn)}</span>;
   };
 
@@ -580,7 +603,7 @@ function UserAccountsTab() {
     );
   };
 
-  const displayNameColumn = {
+  const displayNameColumn: DataTableColumn<AccountTableItem> = {
     id: 'displayName',
     header: () => t('common:displayName'),
     accessorFn: x => x.displayName,
@@ -588,7 +611,7 @@ function UserAccountsTab() {
     cell: ({ row }) => renderDisplayName(row.original)
   };
 
-  const emailColumn = {
+  const emailColumn: DataTableColumn<AccountTableItem> = {
     id: 'email',
     header: () => t('common:email'),
     accessorFn: x => x.email,
@@ -596,7 +619,7 @@ function UserAccountsTab() {
     cell: ({ row }) => renderEmail(row.original.email)
   };
 
-  const storageColumn = minScreen => ({
+  const storageColumn = (minScreen: MinScreen): DataTableColumn<AccountTableItem> => ({
     id: 'storage',
     header: () => t('common:storage'),
     accessorFn: x => x.storagePlan?.name || '',
@@ -605,7 +628,11 @@ function UserAccountsTab() {
     meta: { minScreen }
   });
 
-  const dateColumn = (key, headerKey, minScreen) => ({
+  const dateColumn = <Item extends { [K in Key]?: string | Date | null }, Key extends string>(
+    key: Key,
+    headerKey: string,
+    minScreen: MinScreen
+  ): DataTableColumn<Item> => ({
     id: key,
     header: () => t(headerKey),
     accessorFn: x => x[key] || '',
@@ -614,7 +641,7 @@ function UserAccountsTab() {
     meta: { minScreen }
   });
 
-  const activeAccountsTableColumns = [
+  const activeAccountsTableColumns: DataTableColumn<AccountTableItem>[] = [
     displayNameColumn,
     emailColumn,
     dateColumn('lastLoggedInOn', 'lastLogin', 'lg'),
@@ -637,9 +664,13 @@ function UserAccountsTab() {
     storageColumn('lg')
   ];
 
-  const unconfirmedAccountsTableColumns = [displayNameColumn, emailColumn, dateColumn('expiresOn', 'expiryDate', 'lg')];
+  const unconfirmedAccountsTableColumns: DataTableColumn<AccountTableItem>[] = [
+    displayNameColumn,
+    emailColumn,
+    dateColumn('expiresOn', 'expiryDate', 'lg')
+  ];
 
-  const externalAccountsTableColumns = [
+  const externalAccountsTableColumns: DataTableColumn<ExternalAccountTableItem>[] = [
     {
       id: 'providerKey',
       header: () => t('providerKey'),
@@ -669,7 +700,7 @@ function UserAccountsTab() {
     }
   ];
 
-  const accountsWithStorageTableColumns = [
+  const accountsWithStorageTableColumns: DataTableColumn<AccountTableItem>[] = [
     displayNameColumn,
     emailColumn,
     storageColumn('md'),
@@ -707,7 +738,7 @@ function UserAccountsTab() {
     }
   ];
 
-  const closedAccountsTableColumns = [
+  const closedAccountsTableColumns: DataTableColumn<AccountTableItem>[] = [
     displayNameColumn,
     emailColumn,
     {
@@ -719,7 +750,11 @@ function UserAccountsTab() {
     }
   ];
 
-  const renderTable = (dataSource, columns, allowSelection) => {
+  const renderTable = <Item extends TableItem>(
+    dataSource: Item[],
+    columns: DataTableColumn<Item>[],
+    allowSelection: boolean
+  ) => {
     const rowSelection = allowSelection
       ? { selectedRowIds: selectedAccountKeys, onChange: setSelectedAccountKeys, preserveSelected: true }
       : undefined;
@@ -782,7 +817,7 @@ function UserAccountsTab() {
               variant="pill-selected"
               onClose={() => setSelectedAccountKeys(ensureIsExcluded(selectedAccountKeys, key))}
             >
-              {accountTableItemsById.get(key).displayName}
+              {accountTableItemsById.get(key)!.displayName}
             </Tag>
           ))}
           {!!selectedAccountKeys.length && (
@@ -810,7 +845,7 @@ function UserAccountsTab() {
           className="col-1 row-1 block not-desktop:hidden"
           options={options}
           value={currentTable}
-          onChange={event => setCurrentTable(event.target.value)}
+          onChange={event => setCurrentTable(event.target.value as string)}
           optionType="button"
           buttonStyle="solid"
         />
@@ -818,7 +853,7 @@ function UserAccountsTab() {
           className="col-1 row-1 hidden min-w-[200px] not-desktop:block"
           options={options}
           value={currentTable}
-          onChange={value => setCurrentTable(value)}
+          onChange={value => setCurrentTable(value as string)}
         />
         <FilterInput
           value={filterText}
@@ -826,7 +861,7 @@ function UserAccountsTab() {
           onChange={event => setFilterText(event.target.value)}
         />
       </div>
-      <Tabs activeKey={currentTable} disabled={isSaving} items={tabs} renderTabBar={() => null} />
+      <Tabs activeKey={currentTable} items={tabs} renderTabBar={() => null} />
       <Modal
         className={modalClassName}
         okText={t('processAll')}
@@ -861,7 +896,7 @@ function UserAccountsTab() {
                   className="w-full"
                   options={getBatchRoleOptions(t)}
                   value={currentBatchRole}
-                  onChange={setCurrentBatchRole}
+                  onChange={role => setCurrentBatchRole(role as Role)}
                 />
               </div>
             </Fragment>

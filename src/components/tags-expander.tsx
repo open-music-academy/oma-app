@@ -1,9 +1,14 @@
 import { Tag } from './tag.tsx';
-import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-function TagsExpander({ tags, initialTagCount = 10, small = false }) {
+type TagsExpanderProps = {
+  initialTagCount?: number;
+  tags: string[];
+  small?: boolean;
+};
+
+function TagsExpander({ tags, initialTagCount = 10, small = false }: TagsExpanderProps) {
   const { t } = useTranslation('tagsExpander');
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -38,11 +43,5 @@ function TagsExpander({ tags, initialTagCount = 10, small = false }) {
     </div>
   );
 }
-
-TagsExpander.propTypes = {
-  initialTagCount: PropTypes.number,
-  tags: PropTypes.arrayOf(PropTypes.string).isRequired,
-  small: PropTypes.bool
-};
 
 export default TagsExpander;

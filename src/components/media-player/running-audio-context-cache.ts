@@ -5,7 +5,19 @@ import { DISPOSAL_PRIORITY, getDisposalInfo } from '../../common/di.ts';
 
 const logger = new Logger(import.meta.url);
 
+type Subscriber = () => void;
+
+/** The audio context when it is running, and the function that starts it (during a user interaction) */
+export type RunningAudioContextValue = [AudioContext | null, () => Promise<void>];
+
 class RunningAudioContextCache {
+  _isDisposed: boolean;
+  _entries: Map<string, unknown>;
+  _subscribers: Set<Subscriber>;
+  _audioContext: AudioContext | null;
+  _autoResumeHandler: (() => Promise<void>) | null;
+  value: RunningAudioContextValue;
+
   constructor() {
     this._isDisposed = false;
     this._entries = new Map();
@@ -16,14 +28,14 @@ class RunningAudioContextCache {
     this._setupAutoResume();
   }
 
-  subscribe(callback) {
+  subscribe(callback: Subscriber) {
     this._throwIfDisposed();
     if (isBrowser()) {
       this._subscribers.add(callback);
     }
   }
 
-  unsubscribe(callback) {
+  unsubscribe(callback: Subscriber) {
     this._throwIfDisposed();
     if (isBrowser()) {
       this._subscribers.delete(callback);
@@ -46,9 +58,9 @@ class RunningAudioContextCache {
       }
 
       const listener = () => {
-        if (this._audioContext.state !== 'running') {
-          this._audioContext.removeEventListener('statechange', listener);
-          this._audioContext.close();
+        if (this._audioContext!.state !== 'running') {
+          this._audioContext!.removeEventListener('statechange', listener);
+          this._audioContext!.close();
           this._audioContext = null;
           this._setupAutoResume();
           this._updateValue();
@@ -56,7 +68,7 @@ class RunningAudioContextCache {
         }
       };
 
-      this._audioContext.addEventListener('statechange', listener);
+      this._audioContext!.addEventListener('statechange', listener);
       this._updateValue();
       this._notifySubscribers();
     }

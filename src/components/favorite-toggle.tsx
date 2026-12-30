@@ -1,4 +1,5 @@
-import PropTypes from 'prop-types';
+import type { CurrentUser } from '../ui/client-types.ts';
+import type { FavoriteType } from '../domain/constants.ts';
 import classNames from 'classnames';
 import { Tooltip } from './tooltip.tsx';
 import { Button } from './ui/button.tsx';
@@ -16,11 +17,27 @@ import { noop } from '../utils/noop.ts';
 
 const logger = new Logger(import.meta.url);
 
-function getIsSet(user, type, id) {
+function getIsSet(user: CurrentUser | null, type: FavoriteType, id: string) {
   return !!user?.favorites.find(x => x.type === type && x.id === id);
 }
 
-function FavoriteToggle({ type, id, useTooltip = true, showAsButton = false, disabled = false, onToggle = noop }) {
+type FavoriteToggleProps = {
+  disabled?: boolean;
+  id: string;
+  type: FavoriteType;
+  useTooltip?: boolean;
+  showAsButton?: boolean;
+  onToggle?: (isSet: boolean) => void;
+};
+
+function FavoriteToggle({
+  type,
+  id,
+  useTooltip = true,
+  showAsButton = false,
+  disabled = false,
+  onToggle = noop
+}: FavoriteToggleProps) {
   const user = useUser();
   const setUser = useSetUser();
   const getCurrentUrl = useGetCurrentUrl();
@@ -38,7 +55,7 @@ function FavoriteToggle({ type, id, useTooltip = true, showAsButton = false, dis
     }
 
     if (!user) {
-      window.location = routes.getLoginUrl({ currentUrl: getCurrentUrl() });
+      window.location.href = routes.getLoginUrl({ currentUrl: getCurrentUrl() });
     }
 
     const newIsSet = !isSet;
@@ -87,14 +104,5 @@ function FavoriteToggle({ type, id, useTooltip = true, showAsButton = false, dis
     </Fragment>
   );
 }
-
-FavoriteToggle.propTypes = {
-  disabled: PropTypes.bool,
-  id: PropTypes.string.isRequired,
-  type: PropTypes.string.isRequired,
-  useTooltip: PropTypes.bool,
-  showAsButton: PropTypes.bool,
-  onToggle: PropTypes.func
-};
 
 export default FavoriteToggle;

@@ -1,5 +1,5 @@
+import type { ClientMediaLibraryItem } from '../../ui/client-types.ts';
 import { Modal } from '../modal.tsx';
-import PropTypes from 'prop-types';
 import Spinner from '../spinner.tsx';
 import { useTranslation } from 'react-i18next';
 import { useIsMounted } from '../../ui/hooks.ts';
@@ -21,7 +21,14 @@ const VIEW = {
   notAvailable: 'notAvailable'
 };
 
-const getCurrentViewFromItem = item => {
+type InfoItem = {
+  canResolve: boolean;
+  isResolving: boolean;
+  resolvedItem: ClientMediaLibraryItem | null;
+  error: unknown;
+};
+
+const getCurrentViewFromItem = (item: InfoItem) => {
   if (item.error) {
     return VIEW.error;
   }
@@ -34,31 +41,41 @@ const getCurrentViewFromItem = item => {
   return VIEW.notAvailable;
 };
 
-const DEFAULT_RESOLVABLE_MEDIA_LIBRARY_ITEM = { canResolve: true, isResolving: true, resolvedItem: null, error: null };
-const DEFAULT_UNRESOLVABLE_MEDIA_LIBRARY_ITEM = {
+const DEFAULT_RESOLVABLE_MEDIA_LIBRARY_ITEM: InfoItem = {
+  canResolve: true,
+  isResolving: true,
+  resolvedItem: null,
+  error: null
+};
+const DEFAULT_UNRESOLVABLE_MEDIA_LIBRARY_ITEM: InfoItem = {
   canResolve: false,
   isResolving: false,
   resolvedItem: null,
   error: null
 };
 
-/** @param {{ sourceUrl?: string | null, isOpen: boolean, onClose: () => void }} props */
-export default function MediaInfoDialog({ sourceUrl = null, isOpen, onClose }) {
+type MediaInfoDialogProps = {
+  sourceUrl?: string | null;
+  isOpen: boolean;
+  onClose: () => void;
+};
+
+export default function MediaInfoDialog({ sourceUrl = null, isOpen, onClose }: MediaInfoDialogProps) {
   const isMountedRef = useIsMounted();
   const clientConfig = useService(ClientConfig);
   const { t } = useTranslation('mediaInfoDialog');
-  const currentLoadingSourceUrlRef = useRef(null);
+  const currentLoadingSourceUrlRef = useRef<string>(null);
   const licenseManager = useService(LicenseManager);
   const mediaLibraryApiClient = useSessionAwareApiClient(MediaLibraryApiClient);
-  const [currentItem, setCurrentItem] = useState(DEFAULT_UNRESOLVABLE_MEDIA_LIBRARY_ITEM);
+  const [currentItem, setCurrentItem] = useState<InfoItem>(DEFAULT_UNRESOLVABLE_MEDIA_LIBRARY_ITEM);
 
   useEffect(() => {
     if (!isOpen) {
       return;
     }
 
-    if (isMediaLibrarySourceType({ url: sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl })) {
-      const portableUrl = getPortableUrl({ url: sourceUrl, cdnRootUrl: clientConfig.cdnRootUrl });
+    if (isMediaLibrarySourceType({ url: sourceUrl!, cdnRootUrl: clientConfig.cdnRootUrl })) {
+      const portableUrl = getPortableUrl({ url: sourceUrl!, cdnRootUrl: clientConfig.cdnRootUrl });
       currentLoadingSourceUrlRef.current = portableUrl;
       setCurrentItem(DEFAULT_RESOLVABLE_MEDIA_LIBRARY_ITEM);
       (async () => {
@@ -84,7 +101,7 @@ export default function MediaInfoDialog({ sourceUrl = null, isOpen, onClose }) {
 
   const renderAllRightsReserved = () => <i>{t('common:allRightsReserved')}</i>;
 
-  const renderLicenses = licenses => {
+  const renderLicenses = (licenses: string[]) => {
     const elements = [];
 
     for (let i = 0; i < licenses.length; i += 1) {
@@ -109,22 +126,10 @@ export default function MediaInfoDialog({ sourceUrl = null, isOpen, onClose }) {
     return elements;
   };
 
-  const handleClose = () => {
-    setCurrentItem(DEFAULT_UNRESOLVABLE_MEDIA_LIBRARY_ITEM);
-  };
-
   const currentView = getCurrentViewFromItem(currentItem);
 
   return (
-    <Modal
-      centered
-      footer={null}
-      open={isOpen}
-      onCancel={onClose}
-      title={t('title')}
-      className={modalClassName}
-      onClose={handleClose}
-    >
+    <Modal centered footer={null} open={isOpen} onCancel={onClose} title={t('title')} className={modalClassName}>
       <div className={modalBodyClassName}>
         <div className="min-h-[250px]">
           {currentView === VIEW.error && (
@@ -143,23 +148,23 @@ export default function MediaInfoDialog({ sourceUrl = null, isOpen, onClose }) {
               <div className="grid grid-flow-row gap-content">
                 <div>
                   <b>{t('common:name')}</b>
-                  <div>{currentItem.resolvedItem.name}</div>
+                  <div>{currentItem.resolvedItem!.name}</div>
                 </div>
                 <div>
                   <b>{t('common:shortDescription')}</b>
-                  <div>{currentItem.resolvedItem.shortDescription || renderMissingData()}</div>
+                  <div>{currentItem.resolvedItem!.shortDescription || renderMissingData()}</div>
                 </div>
                 <div>
                   <b>{t('common:licenses')}</b>
                   <div>
-                    {currentItem.resolvedItem.allRightsReserved
+                    {currentItem.resolvedItem!.allRightsReserved
                       ? renderAllRightsReserved()
-                      : renderLicenses(currentItem.resolvedItem.licenses)}
+                      : renderLicenses(currentItem.resolvedItem!.licenses)}
                   </div>
                 </div>
               </div>
               <div className="truncate">
-                <ResourceUrl url={currentItem.resolvedItem.url} />
+                <ResourceUrl url={currentItem.resolvedItem!.url} />
               </div>
             </Fragment>
           )}
@@ -168,9 +173,3 @@ export default function MediaInfoDialog({ sourceUrl = null, isOpen, onClose }) {
     </Modal>
   );
 }
-
-MediaInfoDialog.propTypes = {
-  sourceUrl: PropTypes.string,
-  isOpen: PropTypes.bool.isRequired,
-  onClose: PropTypes.func.isRequired
-};

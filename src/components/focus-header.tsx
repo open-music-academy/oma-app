@@ -1,10 +1,16 @@
+import type { ReactNode } from 'react';
 import React from 'react';
 import { Button } from './ui/button.tsx';
-import PropTypes from 'prop-types';
 import { IconX } from './icons/icons.tsx';
 import { noop } from '../utils/noop.ts';
 
-function FocusHeader({ title, children = null, onClose = noop }) {
+type FocusHeaderProps = {
+  title: string;
+  children?: ReactNode | null;
+  onClose?: () => void;
+};
+
+function FocusHeader({ title, children = null, onClose = noop }: FocusHeaderProps) {
   return (
     <div className="FocusHeader grid grid-flow-col grid-cols-[auto_1fr_auto] items-center gap-control-wide">
       <div className="truncate font-medium text-(length:--oma-font-size-xl)">{title}</div>
@@ -19,11 +25,5 @@ function FocusHeader({ title, children = null, onClose = noop }) {
     </div>
   );
 }
-
-FocusHeader.propTypes = {
-  title: PropTypes.string.isRequired,
-  children: PropTypes.node,
-  onClose: PropTypes.func
-};
 
 export default FocusHeader;

@@ -1,11 +1,14 @@
 import React from 'react';
 import { Tooltip } from '../tooltip.tsx';
-import PropTypes from 'prop-types';
 import { useLocale } from '../locale-context.tsx';
 import { useService } from '../container-context.ts';
 import LanguageDataProvider from '../../localization/language-data-provider.ts';
 
-export default function LanguageIcon({ language }) {
+type LanguageIconProps = {
+  language: string;
+};
+
+export default function LanguageIcon({ language }: LanguageIconProps) {
   const { uiLanguage } = useLocale();
   const languageDataProvider = useService(LanguageDataProvider);
   const { name: languageName } = languageDataProvider.getLanguageData(language, uiLanguage);
@@ -18,7 +21,3 @@ export default function LanguageIcon({ language }) {
     </Tooltip>
   );
 }
-
-LanguageIcon.propTypes = {
-  language: PropTypes.string.isRequired
-};

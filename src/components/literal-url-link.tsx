@@ -1,8 +1,12 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import BreakIntoWords from './break-into-words.tsx';
 
-function LiteralUrlLink({ href = '', targetBlank = false, ...rest }) {
+type LiteralUrlLinkProps = {
+  href?: string;
+  targetBlank?: boolean;
+};
+
+function LiteralUrlLink({ href = '', targetBlank = false, ...rest }: LiteralUrlLinkProps) {
   const attributes = targetBlank ? { ...rest, target: '_blank', rel: 'noopener noreferrer' } : rest;
 
   return (
@@ -11,10 +15,5 @@ function LiteralUrlLink({ href = '', targetBlank = false, ...rest }) {
     </a>
   );
 }
-
-LiteralUrlLink.propTypes = {
-  href: PropTypes.string,
-  targetBlank: PropTypes.bool
-};
 
 export default LiteralUrlLink;

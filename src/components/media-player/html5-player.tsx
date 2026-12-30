@@ -1,5 +1,5 @@
+import type { InnerPlayerProps } from './media-player-types.ts';
 import Plyr from 'plyr';
-import PropTypes from 'prop-types';
 import { useService } from '../container-context.ts';
 import { PlayCircleIcon } from '../icons/icons.tsx';
 import HttpClient from '../../api-clients/http-client.ts';
@@ -12,9 +12,11 @@ import { MEDIA_ASPECT_RATIO, MEDIA_PROGRESS_INTERVAL_IN_MILLISECONDS } from '../
 import { noop } from '../../utils/noop.ts';
 
 const DEFAULT_HTLM5_PLAYER_PLAYBACK_RANGE = [0, 1];
-const DEFAULT_HTLM5_PLAYER_PLAYER_REF = {
+const DEFAULT_HTLM5_PLAYER_PLAYER_REF: InnerPlayerProps['playerRef'] = {
   current: null
 };
+
+type Htlm5PlayerProps = Partial<InnerPlayerProps> & Pick<InnerPlayerProps, 'sourceUrl'>;
 
 function Htlm5Player({
   aspectRatio = MEDIA_ASPECT_RATIO.sixteenToNine,
@@ -36,17 +38,17 @@ function Htlm5Player({
   onPlay = noop,
   onProgress = noop,
   onReady = noop
-}) {
-  const plyrRef = useRef(null);
-  const progressInterval = useRef(null);
+}: Htlm5PlayerProps) {
+  const plyrRef = useRef<HTMLVideoElement>(null);
+  const progressInterval = useRef<ReturnType<typeof setInterval>>(null);
   const httpClient = useService(HttpClient);
   const clientConfig = useService(ClientConfig);
 
-  const [player, setPlayer] = useState(null);
+  const [player, setPlayer] = useState<Plyr | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [loadedSourceUrl, setLoadedSourceUrl] = useState(null);
+  const [loadedSourceUrl, setLoadedSourceUrl] = useState<string | null>(null);
   const [sourceDurationInMs, setSourceDurationInMs] = useState(0);
-  const [lastLoadingSourceUrl, setLastLoadingSourceUrl] = useState(null);
+  const [lastLoadingSourceUrl, setLastLoadingSourceUrl] = useState<string | null>(null);
   const [wasPlayTriggeredOnce, setWasPlayTriggeredOnce] = useState(false);
 
   const playbackRangeInMs = useMemo(
@@ -76,7 +78,7 @@ function Htlm5Player({
   }, [player]);
 
   const triggerSeek = useCallback(
-    seekedTimeWithinRangeInMs => {
+    (seekedTimeWithinRangeInMs: number) => {
       if (player) {
         const actualTimeInMs = playbackRangeInMs[0] + seekedTimeWithinRangeInMs;
         player.currentTime = actualTimeInMs / 1000;
@@ -95,8 +97,8 @@ function Htlm5Player({
     player?.stop();
   }, [player, triggerSeek, onProgress]);
 
-  const setProgressInterval = callback => {
-    clearInterval(progressInterval.current);
+  const setProgressInterval = (callback: (() => void) | null) => {
+    clearInterval(progressInterval.current!);
     progressInterval.current = null;
     if (callback) {
       progressInterval.current = setInterval(callback, MEDIA_PROGRESS_INTERVAL_IN_MILLISECONDS);
@@ -149,7 +151,7 @@ function Htlm5Player({
   useEffect(() => {
     const enableFullscreen = !!fullscreenContainerId;
 
-    const playerInstance = new Plyr(plyrRef.current, {
+    const playerInstance = new Plyr(plyrRef.current!, {
       controls: [],
       ratio: aspectRatio,
       clickToPlay,
@@ -168,7 +170,7 @@ function Htlm5Player({
     if (player) {
       player.source = {
         type: audioOnly ? 'audio' : 'video',
-        sources: [{ src: loadedSourceUrl, provider: 'html5' }]
+        sources: [{ src: loadedSourceUrl!, provider: 'html5' }]
       };
     }
   }, [player, loadedSourceUrl, audioOnly]);
@@ -326,30 +328,6 @@ function Htlm5Player({
     </div>
   );
 }
-
-Htlm5Player.propTypes = {
-  aspectRatio: PropTypes.oneOf(Object.values(MEDIA_ASPECT_RATIO)),
-  audioOnly: PropTypes.bool,
-  clickToPlay: PropTypes.bool,
-  fullscreenContainerId: PropTypes.string,
-  playbackRange: PropTypes.arrayOf(PropTypes.number),
-  playbackRate: PropTypes.number,
-  playerRef: PropTypes.shape({
-    current: PropTypes.any
-  }),
-  preload: PropTypes.bool,
-  posterImageUrl: PropTypes.string,
-  sourceUrl: PropTypes.string.isRequired,
-  volume: PropTypes.number,
-  onDuration: PropTypes.func,
-  onEnded: PropTypes.func,
-  onEnterFullscreen: PropTypes.func,
-  onExitFullscreen: PropTypes.func,
-  onPause: PropTypes.func,
-  onPlay: PropTypes.func,
-  onProgress: PropTypes.func,
-  onReady: PropTypes.func
-};
 
 export default memoAndTransformProps(
   Htlm5Player,

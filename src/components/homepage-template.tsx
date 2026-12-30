@@ -1,4 +1,4 @@
-import PropTypes from 'prop-types';
+import type { ReactNode } from 'react';
 import SiteLogo from './site-logo.tsx';
 import React, { useRef } from 'react';
 import PageHeader from './page-header.tsx';
@@ -12,8 +12,12 @@ import HomepageDocumentCards from './homepage/homepage-document-cards.tsx';
 import HomepageOerPresentation from './homepage/homepage-oer-presentation.tsx';
 import HomepageProjectPresentation from './homepage/homepage-project-presentation.tsx';
 
-function HomepageTemplate({ children = null }) {
-  const headerRef = useRef();
+type HomepageTemplateProps = {
+  children?: ReactNode | null;
+};
+
+function HomepageTemplate({ children = null }: HomepageTemplateProps) {
+  const headerRef = useRef<HTMLDivElement>(null);
   const { t } = useTranslation('oma');
 
   return (
@@ -63,9 +67,5 @@ function HomepageTemplate({ children = null }) {
     </div>
   );
 }
-
-HomepageTemplate.propTypes = {
-  children: PropTypes.node
-};
 
 export default HomepageTemplate;

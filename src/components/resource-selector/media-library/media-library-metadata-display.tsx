@@ -1,11 +1,15 @@
+import type { MediaLibraryItemMetadata } from '../shared/types.ts';
 import React from 'react';
-import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../../locale-context.tsx';
 import { useService } from '../../container-context.ts';
 import LanguageDataProvider from '../../../localization/language-data-provider.ts';
 
-function MediaLibraryMetadataDisplay({ mediaLibraryItem }) {
+type MediaLibraryMetadataDisplayProps = {
+  mediaLibraryItem: MediaLibraryItemMetadata;
+};
+
+function MediaLibraryMetadataDisplay({ mediaLibraryItem }: MediaLibraryMetadataDisplayProps) {
   const { t } = useTranslation();
   const { uiLanguage } = useLocale();
   const languageDataProvider = useService(LanguageDataProvider);
@@ -46,17 +50,5 @@ function MediaLibraryMetadataDisplay({ mediaLibraryItem }) {
     </div>
   );
 }
-
-MediaLibraryMetadataDisplay.propTypes = {
-  mediaLibraryItem: PropTypes.shape({
-    url: PropTypes.string.isRequired,
-    size: PropTypes.number.isRequired,
-    shortDescription: PropTypes.string.isRequired,
-    languages: PropTypes.arrayOf(PropTypes.string).isRequired,
-    allRightsReserved: PropTypes.bool.isRequired,
-    licenses: PropTypes.arrayOf(PropTypes.string).isRequired,
-    tags: PropTypes.arrayOf(PropTypes.string).isRequired
-  }).isRequired
-};
 
 export default MediaLibraryMetadataDisplay;

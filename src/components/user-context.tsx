@@ -1,27 +1,33 @@
-import PropTypes from 'prop-types';
-import { userShape } from '../ui/default-prop-types.js';
+import type { ReactNode } from 'react';
+import type { CurrentUser } from '../ui/client-types.ts';
 import React, { useContext, useEffect, useMemo, useState } from 'react';
 
-const UserContext = React.createContext();
+type UserContextValue = {
+  // null if nobody is logged in
+  user: CurrentUser | null;
+  setUser: (user: CurrentUser | null) => void;
+};
+
+const UserContext = React.createContext<UserContextValue | null>(null);
 
 export function useUser() {
-  const { user } = useContext(UserContext);
+  const { user } = useContext(UserContext)!;
   return user;
 }
 
 export function useSetUser() {
-  const { setUser } = useContext(UserContext);
+  const { setUser } = useContext(UserContext)!;
   return setUser;
 }
 
-export function UserProvider({ value = null, children = null }) {
-  const [user, setUser] = useState(value);
+type UserProviderProps = {
+  children?: ReactNode | null;
+  value?: CurrentUser | null;
+};
+
+export function UserProvider({ value = null, children = null }: UserProviderProps) {
+  const [user, setUser] = useState<CurrentUser | null>(value);
   useEffect(() => setUser(value), [value]);
   const contextValue = useMemo(() => ({ user, setUser }), [user]);
   return <UserContext.Provider value={contextValue}>{children}</UserContext.Provider>;
 }
-
-UserProvider.propTypes = {
-  children: PropTypes.node,
-  value: userShape
-};

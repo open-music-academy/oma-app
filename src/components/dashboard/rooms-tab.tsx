@@ -1,5 +1,6 @@
-import by from 'thenby';
-import PropTypes from 'prop-types';
+import type { ChangeEvent } from 'react';
+import type { ClientRoom, ClientOwnRoomInvitation } from '../../ui/client-types.ts';
+import { firstBy as by } from 'thenby';
 import Spinner from '../spinner.tsx';
 import RoomCard from '../room-card.tsx';
 import EmptyState from '../empty-state.tsx';
@@ -14,13 +15,22 @@ import RoomCreationModal from '../room-creation-modal.tsx';
 import React, { Fragment, useMemo, useState } from 'react';
 import RoomJoinedIcon from '../icons/user-activities/room-joined-icon.tsx';
 import RoomCreatedIcon from '../icons/user-activities/room-created-icon.tsx';
-import { roomInvitationShape, roomShape } from '../../ui/default-prop-types.js';
 import { IconEyeOff, IconEye, IconPlus } from '../icons/icons.tsx';
 
-const DEFAULT_ROOMS_TAB_ROOMS = [];
-const DEFAULT_ROOMS_TAB_ROOM_INVITATIONS = [];
+const DEFAULT_ROOMS_TAB_ROOMS: ClientRoom[] = [];
+const DEFAULT_ROOMS_TAB_ROOM_INVITATIONS: ClientOwnRoomInvitation[] = [];
 
-function RoomsTab({ rooms = DEFAULT_ROOMS_TAB_ROOMS, roomInvitations = DEFAULT_ROOMS_TAB_ROOM_INVITATIONS, loading }) {
+type RoomsTabProps = {
+  loading: boolean;
+  rooms?: ClientRoom[];
+  roomInvitations?: ClientOwnRoomInvitation[];
+};
+
+function RoomsTab({
+  rooms = DEFAULT_ROOMS_TAB_ROOMS,
+  roomInvitations = DEFAULT_ROOMS_TAB_ROOM_INVITATIONS,
+  loading
+}: RoomsTabProps) {
   const user = useUser();
 
   const { t } = useTranslation('roomsTab');
@@ -31,17 +41,17 @@ function RoomsTab({ rooms = DEFAULT_ROOMS_TAB_ROOMS, roomInvitations = DEFAULT_R
 
   const displayData = useMemo(() => {
     const lowerCasedFilter = (filterText || '').toLowerCase().trim();
-    const hiddenRoomIds = new Set((!includeHiddenRooms && user.dashboardSettings.rooms.hiddenRooms) || []);
+    const hiddenRoomIds = new Set((!includeHiddenRooms && user!.dashboardSettings!.rooms!.hiddenRooms) || []);
 
-    const ownedRooms = rooms.filter(room => room.ownedBy === user._id).sort(by(room => room.createdOn));
+    const ownedRooms = rooms.filter(room => room.ownedBy === user!._id).sort(by(room => room.createdOn));
 
     const filteredOwnedRooms = ownedRooms.filter(
       room => room.name.toLowerCase().includes(lowerCasedFilter) && !hiddenRoomIds.has(room._id)
     );
 
     const memberOfRooms = rooms
-      .filter(room => room.ownedBy !== user._id)
-      .sort(by(room => room.members.find(member => member.userId === user._id).joinedOn));
+      .filter(room => room.ownedBy !== user!._id)
+      .sort(by(room => room.members.find(member => member.userId === user!._id)!.joinedOn!));
 
     const filteredMemberOfRooms = memberOfRooms.filter(
       room => room.name.toLowerCase().includes(lowerCasedFilter) && !hiddenRoomIds.has(room._id)
@@ -68,11 +78,11 @@ function RoomsTab({ rooms = DEFAULT_ROOMS_TAB_ROOMS, roomInvitations = DEFAULT_R
     setIsRoomCreationModalOpen(false);
   };
 
-  const handleFilterTextChange = event => {
+  const handleFilterTextChange = (event: ChangeEvent<HTMLInputElement>) => {
     setFilterText(event.target.value);
   };
 
-  const handleIncludeHiddenRoomsChange = checked => {
+  const handleIncludeHiddenRoomsChange = (checked: boolean) => {
     setIncludeHiddenRooms(checked);
   };
 
@@ -173,11 +183,5 @@ function RoomsTab({ rooms = DEFAULT_ROOMS_TAB_ROOMS, roomInvitations = DEFAULT_R
     </div>
   );
 }
-
-RoomsTab.propTypes = {
-  loading: PropTypes.bool.isRequired,
-  rooms: PropTypes.arrayOf(roomShape),
-  roomInvitations: PropTypes.arrayOf(roomInvitationShape)
-};
 
 export default RoomsTab;

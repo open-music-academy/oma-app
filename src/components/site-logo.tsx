@@ -1,8 +1,11 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 
-function SiteLogo({ inverted = false }) {
+type SiteLogoProps = {
+  inverted?: boolean;
+};
+
+function SiteLogo({ inverted = false }: SiteLogoProps) {
   return (
     <div
       className={classNames(
@@ -14,9 +17,5 @@ function SiteLogo({ inverted = false }) {
     </div>
   );
 }
-
-SiteLogo.propTypes = {
-  inverted: PropTypes.bool
-};
 
 export default SiteLogo;

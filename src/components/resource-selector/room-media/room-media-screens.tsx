@@ -1,5 +1,7 @@
+import type { CommonMediaFile } from '../shared/types.ts';
+import type { QueuedFile } from './room-media-upload-screen.tsx';
+import type { FilesViewerDisplay } from './room-media-files-viewer.tsx';
 import { toast } from 'sonner';
-import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import urlUtils from '../../../utils/url-utils.ts';
 import FileEditorScreen from '../shared/file-editor-screen.tsx';
@@ -21,27 +23,33 @@ const SCREEN = {
   preview: 'preview'
 };
 
-function RoomMediaScreens({ initialUrl = null, onSelect = noop, onCancel = noop }) {
+type RoomMediaScreensProps = {
+  initialUrl?: string | null;
+  onCancel?: () => void;
+  onSelect?: (url: string) => void;
+};
+
+function RoomMediaScreens({ initialUrl = null, onSelect = noop, onCancel = noop }: RoomMediaScreensProps) {
   const { t } = useTranslation('');
-  const roomMediaContext = useRoomMediaContext(null);
-  const setRoomMediaContext = useSetRoomMediaContext();
+  const roomMediaContext = useRoomMediaContext();
+  const setRoomMediaContext = useSetRoomMediaContext()!;
   const roomApiClient = useSessionAwareApiClient(RoomApiClient);
 
-  const [files, setFiles] = useState([]);
+  const [files, setFiles] = useState<CommonMediaFile[]>([]);
   const [filterText, setFilterText] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [uploadQueue, setUploadQueue] = useState([]);
-  const [highlightedFile, setHighlightedFile] = useState(null);
-  const [screenStack, setScreenStack] = useState([SCREEN.default]);
+  const [uploadQueue, setUploadQueue] = useState<QueuedFile[]>([]);
+  const [highlightedFile, setHighlightedFile] = useState<CommonMediaFile | null>(null);
+  const [screenStack, setScreenStack] = useState<string[]>([SCREEN.default]);
   const [currentEditedFileIndex, setCurrentEditedFileIndex] = useState(-1);
   const [showInitialFileHighlighting, setShowInitialFileHighlighting] = useState(true);
   const [uploadScreenPreviewedFileIndex, setUploadScreenPreviewedFileIndex] = useState(0);
-  const [filesViewerDisplay, setFilesViewerDisplay] = useState(FILES_VIEWER_DISPLAY.grid);
+  const [filesViewerDisplay, setFilesViewerDisplay] = useState<FilesViewerDisplay>(FILES_VIEWER_DISPLAY.grid);
 
   const roomId = roomMediaContext?.singleRoomMediaOverview.roomStorage.roomId || null;
 
   const screen = screenStack[screenStack.length - 1];
-  const pushScreen = newScreen =>
+  const pushScreen = (newScreen: string) =>
     setScreenStack(oldVal => (oldVal[oldVal.length - 1] !== newScreen ? [...oldVal, newScreen] : oldVal));
   const popScreen = () => setScreenStack(oldVal => (oldVal.length > 1 ? oldVal.slice(0, -1) : oldVal));
 
@@ -59,41 +67,41 @@ function RoomMediaScreens({ initialUrl = null, onSelect = noop, onCancel = noop 
       const newSingleRoomMediaOverview = await roomApiClient.getSingleRoomMediaOverview({ roomId });
       setFiles(newSingleRoomMediaOverview.roomStorage.roomMediaItems);
       setRoomMediaContext(oldContext => ({
-        ...oldContext,
+        ...oldContext!,
         singleRoomMediaOverview: newSingleRoomMediaOverview
       }));
     } catch (err) {
-      toast.error(err.message);
+      toast.error((err as Error).message);
     } finally {
       setIsLoading(false);
     }
   }, [roomId, setRoomMediaContext, roomApiClient]);
 
-  const handleDefaultScreenFileClick = newFile => {
+  const handleDefaultScreenFileClick = (newFile: CommonMediaFile) => {
     setShowInitialFileHighlighting(false);
     setHighlightedFile(oldFile => (oldFile?.url === newFile.url ? null : newFile));
   };
 
-  const handleDefaultScreenFileDoubleClick = newFile => {
+  const handleDefaultScreenFileDoubleClick = (newFile: CommonMediaFile) => {
     onSelect(newFile.portableUrl);
   };
 
   const handleSelectHighlightedFileClick = () => {
-    onSelect(highlightedFile.portableUrl);
+    onSelect(highlightedFile!.portableUrl);
   };
 
-  const handleUploadScreenSelectUrl = portableUrl => {
+  const handleUploadScreenSelectUrl = (portableUrl: string) => {
     onSelect(portableUrl);
   };
 
-  const handleDefaultScreenDeleteFileClick = file => {
+  const handleDefaultScreenDeleteFileClick = (file: CommonMediaFile) => {
     confirmMediaFileHardDelete(t, file.name, async () => {
       const { storagePlan, usedBytes, roomStorage } = await roomApiClient.deleteRoomMedia({
-        roomId,
+        roomId: roomId!,
         roomMediaItemId: file._id
       });
       setFiles(roomStorage.roomMediaItems);
-      setRoomMediaContext(oldContext => ({ ...oldContext, maxBytes: storagePlan.maxBytes, usedBytes }));
+      setRoomMediaContext(oldContext => ({ ...oldContext!, maxBytes: storagePlan.maxBytes, usedBytes }));
     });
   };
 
@@ -105,7 +113,7 @@ function RoomMediaScreens({ initialUrl = null, onSelect = noop, onCancel = noop 
     popScreen();
   };
 
-  const handleDefaultScreenFilesViewerDisplayChange = value => {
+  const handleDefaultScreenFilesViewerDisplayChange = (value: FilesViewerDisplay) => {
     setFilesViewerDisplay(value);
   };
 
@@ -118,24 +126,24 @@ function RoomMediaScreens({ initialUrl = null, onSelect = noop, onCancel = noop 
     await fetchStorageContent();
   };
 
-  const handleDefaultScreenFilesDropped = fs => {
+  const handleDefaultScreenFilesDropped = (fs: File[]) => {
     setUploadQueue(fs.map(f => ({ file: f, isPristine: true })));
   };
 
-  const handleDefaultScreenFilterTextChange = value => {
+  const handleDefaultScreenFilterTextChange = (value: string) => {
     setFilterText(value);
   };
 
-  const handleUploadScreenFileClick = fileIndex => {
+  const handleUploadScreenFileClick = (fileIndex: number) => {
     setUploadScreenPreviewedFileIndex(fileIndex);
   };
 
-  const handleUpoadScreenEditFileClick = fileIndex => {
+  const handleUpoadScreenEditFileClick = (fileIndex: number) => {
     setCurrentEditedFileIndex(fileIndex);
     pushScreen(SCREEN.editor);
   };
 
-  const handleFileEditorScreenApplyClick = newFile => {
+  const handleFileEditorScreenApplyClick = (newFile: File) => {
     setUploadQueue(queue =>
       queue.map((item, index) => (index !== currentEditedFileIndex ? item : { file: newFile, isPristine: false }))
     );
@@ -171,7 +179,7 @@ function RoomMediaScreens({ initialUrl = null, onSelect = noop, onCancel = noop 
 
     if (initialResourceName) {
       const preSelectedFile = displayedFiles.find(file => file.name === initialResourceName);
-      setHighlightedFile(preSelectedFile);
+      setHighlightedFile(preSelectedFile ?? null);
     }
   }, [initialUrl, showInitialFileHighlighting, displayedFiles]);
 
@@ -206,7 +214,7 @@ function RoomMediaScreens({ initialUrl = null, onSelect = noop, onCancel = noop 
 
       {screen === SCREEN.preview && (
         <ResourcePreviewScreen
-          file={highlightedFile}
+          file={highlightedFile!}
           onCancelClick={onCancel}
           onBackClick={handleScreenBackClick}
           onSelectClick={handleSelectHighlightedFileClick}
@@ -236,11 +244,5 @@ function RoomMediaScreens({ initialUrl = null, onSelect = noop, onCancel = noop 
     </Fragment>
   );
 }
-
-RoomMediaScreens.propTypes = {
-  initialUrl: PropTypes.string,
-  onCancel: PropTypes.func,
-  onSelect: PropTypes.func
-};
 
 export default RoomMediaScreens;

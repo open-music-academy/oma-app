@@ -1,14 +1,19 @@
+import type { CommonMediaFile } from '../shared/types.ts';
 import React from 'react';
-import PropTypes from 'prop-types';
 import { Modal } from '../../modal.tsx';
 import { Button } from '../../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
 import { useIsMounted } from '../../../ui/hooks.ts';
-import { roomMediaItemShape } from '../../../ui/default-prop-types.js';
 import ResourcePreviewWithMetadata from '../shared/resource-preview-with-metadata.tsx';
 import { modalClassName } from '../../utility-classes.ts';
 
-function RoomMediaPreviewModal({ isOpen = false, file = null, onClose }) {
+type RoomMediaPreviewModalProps = {
+  file?: CommonMediaFile | null;
+  isOpen?: boolean;
+  onClose: () => void;
+};
+
+function RoomMediaPreviewModal({ isOpen = false, file = null, onClose }: RoomMediaPreviewModalProps) {
   const { t } = useTranslation();
   const isMounted = useIsMounted();
 
@@ -36,11 +41,5 @@ function RoomMediaPreviewModal({ isOpen = false, file = null, onClose }) {
     )
   );
 }
-
-RoomMediaPreviewModal.propTypes = {
-  file: roomMediaItemShape,
-  isOpen: PropTypes.bool,
-  onClose: PropTypes.func.isRequired
-};
 
 export default RoomMediaPreviewModal;

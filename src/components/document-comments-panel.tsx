@@ -1,7 +1,8 @@
+import type { ChangeEvent, MouseEvent } from 'react';
+import type { ClientDocumentComment } from '../ui/client-types.ts';
 import Spinner from './spinner.tsx';
-import PropTypes from 'prop-types';
 import Markdown from './markdown.tsx';
-import { Collapse } from './collapse.tsx';
+import { Collapse, type CollapseItem } from './collapse.tsx';
 import { Button } from './ui/button.tsx';
 import routes from '../utils/routes.ts';
 import Restricted from './restricted.ts';
@@ -16,7 +17,6 @@ import WriteIcon from './icons/general/write-icon.tsx';
 import CommentIcon from './icons/general/comment-icon.tsx';
 import React, { useState, useEffect, Fragment } from 'react';
 import { IconX, IconDeviceFloppy, IconLoader2 } from './icons/icons.tsx';
-import { documentCommentShape } from '../ui/default-prop-types.js';
 import { confirmDocumentCommentDelete } from './confirmation-dialogs.tsx';
 import permissions, { hasUserPermission } from '../domain/permissions.ts';
 import { groupDocumentCommentsByTopic } from '../utils/document-comment-utils.ts';
@@ -24,21 +24,29 @@ import { maxDocumentCommentTextLength, maxDocumentCommentTopicLength } from '../
 
 const NEW_TOPIC_PANEL_KEY = '__NEW_TOPIC__';
 
+type DocumentCommentsPanelProps = {
+  documentComments: ClientDocumentComment[];
+  isLoading: boolean;
+  onDocumentCommentDeleteClick: (documentCommentId: string) => Promise<void>;
+  onDocumentCommentPostClick: (comment: { topic: string; text: string }) => Promise<void>;
+  onTopicChangeClick: (topics: { oldTopic: string; newTopic: string }) => Promise<void>;
+};
+
 function DocumentCommentsPanel({
   documentComments,
   isLoading,
   onDocumentCommentPostClick,
   onTopicChangeClick,
   onDocumentCommentDeleteClick
-}) {
+}: DocumentCommentsPanelProps) {
   const user = useUser();
   const { formatDate } = useDateFormat();
   const { t } = useTranslation('documentCommentsPanel');
 
   const [newTopic, setNewTopic] = useState('');
   const [editedTopic, setEditedTopic] = useState('');
-  const [commentGroups, setCommentGroups] = useState({});
-  const [expandedTopic, setExpandedTopic] = useState(null);
+  const [commentGroups, setCommentGroups] = useState<Record<string, ClientDocumentComment[]>>({});
+  const [expandedTopic, setExpandedTopic] = useState<string | null>(null);
   const [currentComment, setCurrentComment] = useState('');
   const [isSavingComment, setIsSavingComment] = useState(false);
   const [isRenamingTopic, setIsRenamingTopic] = useState(false);
@@ -56,21 +64,22 @@ function DocumentCommentsPanel({
     const newCommentGroupKeys = Object.keys(newCommentGroups);
     setCommentGroups(newCommentGroups);
     setExpandedTopic(previousExpandedTopic => {
-      return previousExpandedTopic === NEW_TOPIC_PANEL_KEY || newCommentGroupKeys.includes(previousExpandedTopic)
+      return previousExpandedTopic === NEW_TOPIC_PANEL_KEY || newCommentGroupKeys.includes(previousExpandedTopic!)
         ? previousExpandedTopic
         : newCommentGroupKeys[0] || NEW_TOPIC_PANEL_KEY;
     });
     setShowEmptyState(!documentComments.length);
   }, [documentComments, isLoading]);
 
-  const handleCollapseChange = panelTopic => {
+  // The collapse reports a list with the key of the open panel; the list is kept as it is (a known bug)
+  const handleCollapseChange = (panelTopic: string[]) => {
     setCurrentComment('');
-    setExpandedTopic(panelTopic);
+    setExpandedTopic(panelTopic as unknown as string);
   };
 
   const handlePostCommentClick = async () => {
     const newComment = {
-      topic: expandedTopic === NEW_TOPIC_PANEL_KEY ? newTopic.trim() : expandedTopic,
+      topic: expandedTopic === NEW_TOPIC_PANEL_KEY ? newTopic.trim() : expandedTopic!,
       text: currentComment.trim()
     };
 
@@ -82,16 +91,16 @@ function DocumentCommentsPanel({
     setExpandedTopic(newComment.topic);
   };
 
-  const handleCurrentCommentChange = event => {
+  const handleCurrentCommentChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { value } = event.target;
     setCurrentComment(value);
   };
 
-  const handleTopicInputClick = event => {
+  const handleTopicInputClick = (event: MouseEvent) => {
     event.stopPropagation();
   };
 
-  const handleNewTopicChange = event => {
+  const handleNewTopicChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { value } = event.target;
     setNewTopic(value);
   };
@@ -103,24 +112,24 @@ function DocumentCommentsPanel({
     setExpandedTopic(NEW_TOPIC_PANEL_KEY);
   };
 
-  const handleEditTopicClick = (event, topic) => {
+  const handleEditTopicClick = (event: MouseEvent, topic: string) => {
     event.stopPropagation();
     setEditedTopic(topic);
     setEditedTopicNewText(topic);
   };
 
-  const handleEditedTopicChange = event => {
+  const handleEditedTopicChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { value } = event.target;
     setEditedTopicNewText(value);
   };
 
-  const handleCancelEditedTopicClick = event => {
+  const handleCancelEditedTopicClick = (event: MouseEvent) => {
     event.stopPropagation();
     setEditedTopic('');
     setEditedTopicNewText('');
   };
 
-  const handleSaveEditedTopicClick = async event => {
+  const handleSaveEditedTopicClick = async (event: MouseEvent) => {
     event.stopPropagation();
     const newTopicText = editedTopicNewText.trim();
     const isEditingExistingTopic = editedTopic !== newTopicText;
@@ -136,7 +145,7 @@ function DocumentCommentsPanel({
     setEditedTopicNewText('');
   };
 
-  const handleDeleteCommentClick = comment => {
+  const handleDeleteCommentClick = (comment: ClientDocumentComment) => {
     const author = comment.createdBy.displayName;
     const timestamp = formatDate(comment.createdOn);
     confirmDocumentCommentDelete(t, author, timestamp, async () => {
@@ -144,7 +153,7 @@ function DocumentCommentsPanel({
     });
   };
 
-  const renderComment = comment => {
+  const renderComment = (comment: ClientDocumentComment) => {
     const userUrl = routes.getUserProfileUrl(comment.createdBy._id);
     return (
       <div
@@ -165,14 +174,14 @@ function DocumentCommentsPanel({
         )}
         <Restricted to={permissions.DELETE_PUBLIC_CONTENT}>
           <div className="absolute right-[-25px] bottom-0">
-            <DeleteButton onClick={() => handleDeleteCommentClick(comment)} disabled={comment.deletedOn} />
+            <DeleteButton onClick={() => handleDeleteCommentClick(comment)} disabled={!!comment.deletedOn} />
           </div>
         </Restricted>
       </div>
     );
   };
 
-  const renderTopicHeader = topic => {
+  const renderTopicHeader = (topic: string) => {
     return (
       <div className="flex items-center">
         <div className="mr-2.5 font-bold whitespace-nowrap">{t('topicHeaderPrefix')}:</div>
@@ -192,7 +201,7 @@ function DocumentCommentsPanel({
     );
   };
 
-  const renderEditTopicButton = topic => {
+  const renderEditTopicButton = (topic: string) => {
     if (!hasUserPermission(user, permissions.MANAGE_PUBLIC_CONTENT)) {
       return null;
     }
@@ -236,7 +245,7 @@ function DocumentCommentsPanel({
     return null;
   };
 
-  const renderNewCommentSection = topic => {
+  const renderNewCommentSection = (topic: string) => {
     const needsNewTopic = topic === NEW_TOPIC_PANEL_KEY && newTopic.trim().length === 0;
     const isPostingDisabled = currentComment.trim().length === 0 || needsNewTopic;
     const showAsLoading = !isPostingDisabled && isSavingComment;
@@ -269,7 +278,7 @@ function DocumentCommentsPanel({
   const shouldShowNewTopicPanel = expandedTopic === NEW_TOPIC_PANEL_KEY;
   const userCanWriteComments = hasUserPermission(user, permissions.CREATE_CONTENT);
 
-  const collapseItems = topics.map(topic => ({
+  const collapseItems: CollapseItem[] = topics.map(topic => ({
     key: topic,
     label: renderTopicHeader(topic),
     extra: renderEditTopicButton(topic),
@@ -348,13 +357,5 @@ function DocumentCommentsPanel({
     </div>
   );
 }
-
-DocumentCommentsPanel.propTypes = {
-  documentComments: PropTypes.arrayOf(documentCommentShape).isRequired,
-  isLoading: PropTypes.bool.isRequired,
-  onDocumentCommentDeleteClick: PropTypes.func.isRequired,
-  onDocumentCommentPostClick: PropTypes.func.isRequired,
-  onTopicChangeClick: PropTypes.func.isRequired
-};
 
 export default DocumentCommentsPanel;

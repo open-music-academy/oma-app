@@ -1,10 +1,13 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { useService } from './container-context.ts';
 import { Trans, useTranslation } from 'react-i18next';
 import ClientConfig from '../bootstrap/client-config.ts';
 
-export default function BlockedLoginError({ type }) {
+type BlockedLoginErrorProps = {
+  type: 'loginFailedTooOften' | 'userAccountLocked';
+};
+
+export default function BlockedLoginError({ type }: BlockedLoginErrorProps) {
   const { t } = useTranslation('blockedLoginError');
   const clientConfig = useService(ClientConfig);
 
@@ -47,7 +50,3 @@ export default function BlockedLoginError({ type }) {
     </div>
   );
 }
-
-BlockedLoginError.propTypes = {
-  type: PropTypes.oneOf(['loginFailedTooOften', 'userAccountLocked']).isRequired
-};

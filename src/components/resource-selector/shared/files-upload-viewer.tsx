@@ -9,7 +9,7 @@ import type { MediaLibraryItem } from './types.ts';
 import { IconCheck, IconX, IconLoader2 } from '../../icons/icons.tsx';
 import ResourcePreviewWithMetadata from './resource-preview-with-metadata.tsx';
 import type { UploadFile } from './resource-preview-with-metadata.tsx';
-import JsMediaLibraryMetadataDisplay from '../media-library/media-library-metadata-display.tsx';
+import MediaLibraryMetadataDisplay from '../media-library/media-library-metadata-display.tsx';
 import ActionButton, { ACTION_BUTTON_INTENT, ActionButtonGroup } from '../../action-button.tsx';
 import { noop } from '../../../utils/noop.ts';
 
@@ -20,11 +20,6 @@ export type UploadItem = {
   errorMessage?: string | null;
   createdMediaLibraryItem?: MediaLibraryItem | null;
 };
-
-// A JavaScript module whose inferred prop types are too narrow
-const MediaLibraryMetadataDisplay = JsMediaLibraryMetadataDisplay as unknown as ComponentType<{
-  mediaLibraryItem: MediaLibraryItem;
-}>;
 
 type FilesUploadViewerProps = {
   items: UploadItem[];

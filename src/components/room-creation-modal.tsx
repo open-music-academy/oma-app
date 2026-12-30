@@ -1,10 +1,9 @@
 import { Modal } from './modal.tsx';
-import PropTypes from 'prop-types';
 import routes from '../utils/routes.ts';
 import Logger from '../common/logger.ts';
 import { useTranslation } from 'react-i18next';
 import { submitForm } from './form.tsx';
-import RoomMetadataForm from './room-metadata-form.tsx';
+import RoomMetadataForm, { type RoomMetadata, type RoomMetadataFormApi } from './room-metadata-form.tsx';
 import { handleApiError } from '../ui/error-helper.ts';
 import React, { useState, useRef, useEffect } from 'react';
 import RoomApiClient from '../api-clients/room-api-client.ts';
@@ -13,8 +12,13 @@ import { modalBodyClassName, modalClassName } from './utility-classes.ts';
 
 const logger = new Logger(import.meta.url);
 
-function RoomCreationModal({ isOpen, onClose }) {
-  const formRef = useRef(null);
+type RoomCreationModalProps = {
+  isOpen: boolean;
+  onClose: () => void;
+};
+
+function RoomCreationModal({ isOpen, onClose }: RoomCreationModalProps) {
+  const formRef = useRef<RoomMetadataFormApi>(null);
   const { t } = useTranslation('roomCreationModal');
   const roomApiClient = useSessionAwareApiClient(RoomApiClient);
 
@@ -29,7 +33,7 @@ function RoomCreationModal({ isOpen, onClose }) {
 
   useEffect(() => {
     if (isOpen && formRef.current) {
-      formRef.current.reset();
+      formRef.current!.reset();
     }
   }, [isOpen]);
 
@@ -39,14 +43,14 @@ function RoomCreationModal({ isOpen, onClose }) {
     }
   };
 
-  const handleFormSubmitted = async ({ name, slug, isCollaborative, shortDescription }) => {
+  const handleFormSubmitted = async ({ name, slug, isCollaborative, shortDescription }: RoomMetadata) => {
     try {
       setLoading(true);
       const newRoom = await roomApiClient.addRoom({ name, slug, isCollaborative, shortDescription });
       setLoading(false);
       onClose();
 
-      window.location = routes.getRoomUrl({ id: newRoom._id, slug: newRoom.slug });
+      window.location.href = routes.getRoomUrl({ id: newRoom._id, slug: newRoom.slug });
     } catch (error) {
       handleApiError({ error, logger, t });
       setLoading(false);
@@ -71,10 +75,5 @@ function RoomCreationModal({ isOpen, onClose }) {
     </Modal>
   );
 }
-
-RoomCreationModal.propTypes = {
-  isOpen: PropTypes.bool.isRequired,
-  onClose: PropTypes.func.isRequired
-};
 
 export default RoomCreationModal;

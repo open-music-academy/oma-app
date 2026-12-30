@@ -1,9 +1,19 @@
+import type { ReactNode } from 'react';
 import React from 'react';
-import PropTypes from 'prop-types';
-import ReactCountdown from 'react-countdown';
+import ReactCountdownModule from 'react-countdown';
 import { noop } from '../utils/noop.ts';
 
-function Countdown({ children, seconds, isRunning = true, onComplete = noop }) {
+// The package's types describe the CommonJS module, in which the component is the property `default`
+const ReactCountdown = ReactCountdownModule as unknown as typeof ReactCountdownModule.default;
+
+type CountdownProps = {
+  children: (seconds: number) => ReactNode;
+  isRunning?: boolean;
+  onComplete?: () => void;
+  seconds: number;
+};
+
+function Countdown({ children, seconds, isRunning = true, onComplete = noop }: CountdownProps) {
   if (!isRunning) {
     return children(seconds);
   }
@@ -18,12 +28,5 @@ function Countdown({ children, seconds, isRunning = true, onComplete = noop }) {
     />
   );
 }
-
-Countdown.propTypes = {
-  children: PropTypes.func.isRequired,
-  isRunning: PropTypes.bool,
-  onComplete: PropTypes.func,
-  seconds: PropTypes.number.isRequired
-};
 
 export default Countdown;

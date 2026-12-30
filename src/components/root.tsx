@@ -1,5 +1,8 @@
+import type { ComponentType } from 'react';
+import type { PageName } from '../domain/page-name.ts';
+import type { UiLanguage } from '../resources/ui-language.ts';
+import type { ClientRequest, CurrentUser, Settings } from '../ui/client-types.ts';
 import React from 'react';
-import PropTypes from 'prop-types';
 import { Toaster } from './ui/sonner.tsx';
 import { Container } from '../common/di.ts';
 import { UserProvider } from './user-context.tsx';
@@ -11,7 +14,19 @@ import { PageNameProvider } from './page-name-context.ts';
 import { useReloadPersistedWindow } from '../ui/hooks.ts';
 import { ContainerProvider } from './container-context.ts';
 import { NotificationProvider } from './notification-context.tsx';
-import { userProps, requestProps, settingsProps, pageNameProps } from '../ui/default-prop-types.js';
+
+type RootProps = {
+  // biome-ignore lint/suspicious/noExplicitAny: every page has its own initial state
+  PageComponent: ComponentType<{ initialState: any }>;
+  container: Container;
+  initialState?: unknown;
+  notificationsCount?: number;
+  pageName: PageName;
+  request: ClientRequest;
+  settings: Settings;
+  uiLanguage: UiLanguage;
+  user?: CurrentUser | null;
+};
 
 function Root({
   request,
@@ -23,7 +38,7 @@ function Root({
   uiLanguage,
   pageName,
   PageComponent
-}) {
+}: RootProps) {
   useReloadPersistedWindow();
 
   return (
@@ -47,16 +62,5 @@ function Root({
     </ContainerProvider>
   );
 }
-
-Root.propTypes = {
-  ...userProps,
-  ...requestProps,
-  ...settingsProps,
-  ...pageNameProps,
-  PageComponent: PropTypes.func.isRequired,
-  container: PropTypes.instanceOf(Container).isRequired,
-  initialState: PropTypes.any,
-  uiLanguage: PropTypes.string.isRequired
-};
 
 export default Root;

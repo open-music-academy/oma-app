@@ -44,7 +44,7 @@ export default function ColorPickerSample() {
   return (
     <Sample
       title="ColorPicker"
-      source="src/components/color-picker.jsx"
+      source="src/components/color-picker.tsx"
       description="OMA's swatch palette; opens on hover, with allowCustomColor on click"
     >
       <SampleSection title="States">

@@ -1,18 +1,25 @@
+import type { AnyAppForm } from './form.tsx';
 import React from 'react';
-import PropTypes from 'prop-types';
 import { Input } from './input.tsx';
 import { useTranslation } from 'react-i18next';
 import { displayName } from './form-schemas.ts';
 import { minUserDisplayNameLength, maxUserDisplayNameLength } from '../domain/validation-constants.ts';
 import { inputCountClassName } from './utility-classes.ts';
 
-const renderInputCount = ({ count, maxLength }) => (
+const renderInputCount = ({ count, maxLength }: { count: number; maxLength?: number }) => (
   <div className={inputCountClassName}>{`${count} / ${maxLength}`}</div>
 );
 
 // The display name field of a form made with `useAppForm`: required, with the minimum length. `validateOn` is the
 // event that validates it (TanStack's validator key).
-function DisplayNameField({ form, name, validateOn = 'onChange', className }) {
+type DisplayNameFieldProps = {
+  form: AnyAppForm;
+  name: string;
+  validateOn?: 'onChange' | 'onBlur' | 'onSubmit';
+  className?: string;
+};
+
+function DisplayNameField({ form, name, validateOn = 'onChange', className }: DisplayNameFieldProps) {
   const { t } = useTranslation('displayNameFormItem');
 
   const schema = displayName({
@@ -31,12 +38,5 @@ function DisplayNameField({ form, name, validateOn = 'onChange', className }) {
     </form.AppField>
   );
 }
-
-DisplayNameField.propTypes = {
-  form: PropTypes.object.isRequired,
-  name: PropTypes.string.isRequired,
-  validateOn: PropTypes.oneOf(['onChange', 'onBlur', 'onSubmit']),
-  className: PropTypes.string
-};
 
 export default DisplayNameField;

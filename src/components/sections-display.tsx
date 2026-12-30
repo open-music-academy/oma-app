@@ -1,5 +1,8 @@
+import type { ComponentProps } from 'react';
+import type { DragAndDropItemState } from './drag-and-drop-container.tsx';
+import type { SectionInputFileChanges } from '../plugins/plugin-types.ts';
+import type { ClientDocumentInput, ClientDocumentSection } from '../ui/client-types.ts';
 import { Button } from './ui/button.tsx';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import EmptyState from './empty-state.tsx';
 import { useTranslation } from 'react-i18next';
@@ -9,14 +12,42 @@ import IconFile from './icons/general/file-icon.tsx';
 import PluginSelectorDialog from './plugin-selector-dialog.tsx';
 import DragAndDropContainer from './lazy-drag-and-drop-container.tsx';
 import React, { Fragment, memo, useId, useRef, useState } from 'react';
-import { documentInputShape, pendingDocumentInputShape, sectionShape } from '../ui/default-prop-types.js';
 import { noop } from '../utils/noop.ts';
 
 const SECTION_PREVIEW_CONTEXT = { isPreview: true };
 const SECTION_NON_PREVIEW_CONTEXT = { isPreview: false };
 
-const DEFAULT_SECTIONS_DISPLAY_EDITED_SECTION_KEYS = [];
-const DEFAULT_SECTIONS_DISPLAY_PENDING_SECTION_KEYS = [];
+const DEFAULT_SECTIONS_DISPLAY_EDITED_SECTION_KEYS: string[] = [];
+const DEFAULT_SECTIONS_DISPLAY_PENDING_SECTION_KEYS: string[] = [];
+
+type SectionDragState = Pick<ComponentProps<typeof SectionDisplay>, 'dragHandleProps' | 'isDragged'> & {
+  isOtherDragged: boolean;
+};
+
+type SectionsDisplayProps = {
+  canEdit?: boolean;
+  canModifyInputs?: boolean;
+  canHardDelete?: boolean;
+  canCopyToClipboard?: boolean;
+  editedSectionKeys?: string[];
+  onPendingSectionApply?: (index: number) => void;
+  onPendingSectionDiscard?: (index: number) => void;
+  onSectionContentChange?: (index: number, content: Record<string, unknown>) => void;
+  onSectionInputChange?: (sectionKey: string, data: unknown, fileChanges?: SectionInputFileChanges) => void;
+  onSectionCopyToClipboard?: (index: number) => void;
+  onSectionDelete?: (index: number) => void;
+  onSectionDuplicate?: (index: number) => void;
+  onSectionEditEnter?: (index: number) => void;
+  onSectionEditLeave?: (index: number) => void;
+  onSectionHardDelete?: (index: number) => void;
+  onSectionInsert?: (pluginType: string, index: number) => void;
+  onSectionMove?: (fromIndex: number, toIndex: number) => void;
+  // Returns whether a section was pasted
+  onSectionPasteFromClipboard?: (index: number) => void | Promise<boolean>;
+  pendingSectionKeys?: string[];
+  sections: ClientDocumentSection[];
+  documentInput?: (Pick<ClientDocumentInput, 'sections'> & { _id?: string }) | null;
+};
 
 function SectionsDisplay({
   sections,
@@ -40,20 +71,20 @@ function SectionsDisplay({
   onSectionCopyToClipboard = noop,
   onSectionPasteFromClipboard = noop,
   onSectionHardDelete = noop
-}) {
+}: SectionsDisplayProps) {
   const droppableIdRef = useRef(useId());
   const { t } = useTranslation('sectionsDisplay');
   const [currentNewSectionIndex, setCurrentNewSectionIndex] = useState(-1);
 
-  const handleSectionMove = (fromIndex, toIndex) => {
+  const handleSectionMove = (fromIndex: number, toIndex: number) => {
     onSectionMove(fromIndex, toIndex);
   };
 
-  const handleNewSectionClick = insertIndex => {
+  const handleNewSectionClick = (insertIndex: number) => {
     setCurrentNewSectionIndex(insertIndex);
   };
 
-  const handlePluginSelectorDialogSelect = pluginType => {
+  const handlePluginSelectorDialogSelect = (pluginType: string) => {
     onSectionInsert(pluginType, currentNewSectionIndex);
     setCurrentNewSectionIndex(-1);
   };
@@ -69,7 +100,13 @@ function SectionsDisplay({
     }
   };
 
-  const renderSection = ({ section, index, dragHandleProps = {}, isDragged = false, isOtherDragged = false }) => {
+  const renderSection = ({
+    section,
+    index,
+    dragHandleProps = {},
+    isDragged = false,
+    isOtherDragged = false
+  }: { section: ClientDocumentSection; index: number } & Partial<SectionDragState>) => {
     const isEditing = editedSectionKeys.includes(section.key);
     return (
       <SectionDisplay
@@ -77,7 +114,7 @@ function SectionsDisplay({
         context={canEdit && !isEditing ? SECTION_PREVIEW_CONTEXT : SECTION_NON_PREVIEW_CONTEXT}
         section={section}
         documentInputId={documentInput?._id}
-        sectionInput={documentInput?.sections[section.key] ?? null}
+        sectionInput={documentInput?.sections![section.key] ?? null}
         canEdit={canEdit}
         canHardDelete={canHardDelete}
         canModifyInput={canModifyInputs}
@@ -103,7 +140,7 @@ function SectionsDisplay({
     );
   };
 
-  const renderSectionDivider = ({ insertIndex, isDragged }) => {
+  const renderSectionDivider = ({ insertIndex, isDragged }: { insertIndex: number; isDragged: boolean }) => {
     return (
       <div className={classNames('flex justify-center p-5', { invisible: isDragged })}>
         <Button
@@ -124,7 +161,7 @@ function SectionsDisplay({
 
   const dragAndDropItems = sections.map((section, index) => ({
     key: section.key,
-    render: ({ dragHandleProps, isDragged, isOtherDragged }) => {
+    render: ({ dragHandleProps, isDragged, isOtherDragged }: DragAndDropItemState) => {
       return (
         <Fragment>
           {renderSection({ section, index, dragHandleProps, isDragged, isOtherDragged })}
@@ -170,29 +207,5 @@ function SectionsDisplay({
     </Fragment>
   );
 }
-
-SectionsDisplay.propTypes = {
-  canEdit: PropTypes.bool,
-  canModifyInputs: PropTypes.bool,
-  canHardDelete: PropTypes.bool,
-  canCopyToClipboard: PropTypes.bool,
-  editedSectionKeys: PropTypes.arrayOf(PropTypes.string),
-  onPendingSectionApply: PropTypes.func,
-  onPendingSectionDiscard: PropTypes.func,
-  onSectionContentChange: PropTypes.func,
-  onSectionInputChange: PropTypes.func,
-  onSectionCopyToClipboard: PropTypes.func,
-  onSectionDelete: PropTypes.func,
-  onSectionDuplicate: PropTypes.func,
-  onSectionEditEnter: PropTypes.func,
-  onSectionEditLeave: PropTypes.func,
-  onSectionHardDelete: PropTypes.func,
-  onSectionInsert: PropTypes.func,
-  onSectionMove: PropTypes.func,
-  onSectionPasteFromClipboard: PropTypes.func,
-  pendingSectionKeys: PropTypes.arrayOf(PropTypes.string),
-  sections: PropTypes.arrayOf(sectionShape).isRequired,
-  documentInput: PropTypes.oneOfType([documentInputShape, pendingDocumentInputShape])
-};
 
 export default memo(SectionsDisplay);

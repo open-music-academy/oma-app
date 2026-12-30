@@ -1,3 +1,4 @@
+import type { Container } from '../common/di.ts';
 // @vitest-environment jsdom
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -13,7 +14,7 @@ import ResourceManager from '../resources/resource-manager.ts';
 const TestLocaleProvider = LocaleProvider as React.ComponentType<{ value: string; children: React.ReactNode }>;
 
 const resourceManager = new ResourceManager();
-const container = { get: () => resourceManager };
+const container = { get: () => resourceManager } as unknown as Container;
 
 const PLACEHOLDER: [string, string] = ['From date', 'Until date'];
 

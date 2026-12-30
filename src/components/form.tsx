@@ -2,7 +2,7 @@ import { cn } from 'cn';
 import React, { Children, cloneElement, createContext, isValidElement, useContext } from 'react';
 import type { CSSProperties, FormEvent, ReactElement, ReactNode } from 'react';
 import { createFormHook, createFormHookContexts } from '@tanstack/react-form';
-import type { AnyFormApi } from '@tanstack/react-form';
+import type { AnyFormApi, AppFieldExtendedReactFormApi } from '@tanstack/react-form';
 import { FormItemContext } from './form-item-context.ts';
 
 /*
@@ -405,9 +405,34 @@ function BoundForm({
   return <Form {...props} name={form.formId} onSubmit={handleSubmit} />;
 }
 
+const fieldComponents = { FormItem: FieldFormItem };
+const formComponents = { Form: BoundForm };
+
 export const { useAppForm, withForm } = createFormHook({
   fieldContext,
   formContext,
-  fieldComponents: { FormItem: FieldFormItem },
-  formComponents: { Form: BoundForm }
+  fieldComponents,
+  formComponents
 });
+
+/** A form made with `useAppForm`, for components that render one of its fields and don't know its other values */
+export type { AnyFormApi };
+
+export type AnyAppForm = AppFieldExtendedReactFormApi<
+  // biome-ignore-start lint/suspicious/noExplicitAny: the values and the validators depend on the form
+  any,
+  any,
+  any,
+  any,
+  any,
+  any,
+  any,
+  any,
+  any,
+  any,
+  any,
+  any,
+  // biome-ignore-end lint/suspicious/noExplicitAny: see above
+  typeof fieldComponents,
+  typeof formComponents
+>;

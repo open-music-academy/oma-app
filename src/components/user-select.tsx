@@ -1,24 +1,35 @@
-import { Select } from './select.tsx';
-import PropTypes from 'prop-types';
+import type { ClientUser } from '../ui/client-types.ts';
+import { Select, type SelectOption, type SelectProps } from './select.tsx';
 import uniqueId from '../utils/unique-id.ts';
 import { ensureIsUnique } from '../utils/array-utils.ts';
-import { otherUserShape } from '../ui/default-prop-types.js';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { noop } from '../utils/noop.ts';
 
 const MIN_SEARCH_TEXT_LENGTH = 3;
 
-const filterOption = (inputValue, option) => option.label.toLowerCase().includes(inputValue.toLowerCase());
+const filterOption = (inputValue: string, option: SelectOption) =>
+  (option.label as string).toLowerCase().includes(inputValue.toLowerCase());
 
-const createUserLabel = user => (user.email ? `${user.displayName} (${user.email})` : user.displayName);
+const createUserLabel = (user: ClientUser) => (user.email ? `${user.displayName} (${user.email})` : user.displayName);
 
-const DEFAULT_USER_SELECT_VALUE = [];
+const DEFAULT_USER_SELECT_VALUE: ClientUser[] = [];
 
-function UserSelect({ value = DEFAULT_USER_SELECT_VALUE, onChange = noop, onSuggestionsNeeded, ...rest }) {
-  const fetchRef = useRef(0);
-  const [userOptions, setUserOptions] = useState([]);
-  const [suggestedUsers, setSuggestedUsers] = useState([]);
-  const [mergedUserMap, setMergedUserMap] = useState(new Map());
+type UserSelectProps = Omit<SelectProps, 'value' | 'onChange' | 'options' | 'onSearch' | 'mode'> & {
+  value?: ClientUser[];
+  onChange?: (users: ClientUser[]) => void;
+  onSuggestionsNeeded: (searchText: string) => Promise<ClientUser[]>;
+};
+
+function UserSelect({
+  value = DEFAULT_USER_SELECT_VALUE,
+  onChange = noop,
+  onSuggestionsNeeded,
+  ...rest
+}: UserSelectProps) {
+  const fetchRef = useRef<string | number>(0);
+  const [userOptions, setUserOptions] = useState<SelectOption[]>([]);
+  const [suggestedUsers, setSuggestedUsers] = useState<ClientUser[]>([]);
+  const [mergedUserMap, setMergedUserMap] = useState(new Map<string, ClientUser>());
   const [concurrentFetchCount, setConcurrentFetchCount] = useState(0);
 
   const selectedUserIds = useMemo(() => value.map(x => x._id), [value]);
@@ -29,12 +40,12 @@ function UserSelect({ value = DEFAULT_USER_SELECT_VALUE, onChange = noop, onSugg
     setUserOptions(newMergedUsers.map(user => ({ value: user._id, label: createUserLabel(user) })));
   }, [value, suggestedUsers]);
 
-  const handleChange = newUserIds => {
-    onChange(newUserIds.map(id => mergedUserMap.get(id)));
+  const handleChange = (newUserIds: SelectProps['value']) => {
+    onChange((newUserIds as string[]).map(id => mergedUserMap.get(id)!));
     setSuggestedUsers([]);
   };
 
-  const handleSearch = async searchText => {
+  const handleSearch = async (searchText: string) => {
     const trimmedSearchText = searchText.trim();
     if (trimmedSearchText.length < MIN_SEARCH_TEXT_LENGTH) {
       setSuggestedUsers([]);
@@ -64,11 +75,5 @@ function UserSelect({ value = DEFAULT_USER_SELECT_VALUE, onChange = noop, onSugg
     />
   );
 }
-
-UserSelect.propTypes = {
-  value: PropTypes.arrayOf(otherUserShape),
-  onChange: PropTypes.func,
-  onSuggestionsNeeded: PropTypes.func.isRequired
-};
 
 export default UserSelect;

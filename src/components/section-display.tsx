@@ -1,4 +1,8 @@
-import PropTypes from 'prop-types';
+import type { MouseEvent } from 'react';
+import type RegisteredPlugin from '../plugins/registered-plugin.ts';
+import type { DraggableProvidedDragHandleProps } from '@hello-pangea/dnd';
+import type { ClientDocumentSection, ClientSectionInput } from '../ui/client-types.ts';
+import type { SectionContext, SectionInputFileChanges } from '../plugins/plugin-types.ts';
 import classNames from 'classnames';
 import { Tooltip } from './tooltip.tsx';
 import { Button } from './ui/button.tsx';
@@ -25,7 +29,6 @@ import CopyToClipboardIcon from './icons/general/copy-to-clipboard-icon.tsx';
 import { getSectionElementDataAttributes } from '../utils/document-utils.ts';
 import DocumentInputSectionComments from './document-input-section-comments.tsx';
 import { IconCheck, IconCircleXFilled, IconX } from './icons/icons.tsx';
-import { sectionContextShape, sectionInputShape, sectionShape } from '../ui/default-prop-types.js';
 import { actionButtonClassName, dangerActionButtonClassName } from './utility-classes.ts';
 
 const BORDER_DISPLAY = {
@@ -39,7 +42,17 @@ const OVERLAY_BUTTON_CLASSES =
   'mx-[7px] my-0 block size-10 rounded-[50%] bg-white [box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border)] hovered:[box-shadow:0px_0px_var(--oma-box-shadow-blur)_var(--oma-border-dark)]';
 
 // The border of each display mode; the left border of a section that allows input only shows without a border display
-function getSectionBorderClasses({ borderDisplay, allowsInput, isDragged, isOtherSectionDragged }) {
+function getSectionBorderClasses({
+  borderDisplay,
+  allowsInput,
+  isDragged,
+  isOtherSectionDragged
+}: {
+  borderDisplay: string;
+  allowsInput: boolean;
+  isDragged: boolean;
+  isOtherSectionDragged: boolean;
+}) {
   switch (borderDisplay) {
     case BORDER_DISPLAY.permanent:
       return classNames(
@@ -56,10 +69,39 @@ function getSectionBorderClasses({ borderDisplay, allowsInput, isDragged, isOthe
   }
 }
 
-const createComponents = registeredPlugin => ({
+const createComponents = (registeredPlugin: RegisteredPlugin | undefined) => ({
   editorComponent: registeredPlugin?.editorComponent || null,
   displayComponent: registeredPlugin?.displayComponent || null
 });
+
+type SectionDisplayProps = {
+  documentInputId?: string | null;
+  sectionInput?: ClientSectionInput | null;
+  section: ClientDocumentSection;
+  context: SectionContext;
+  canEdit: boolean;
+  canHardDelete: boolean;
+  canModifyInput: boolean;
+  canCopyToClipboard: boolean;
+  // Empty while the sections can't be dragged
+  dragHandleProps: Partial<DraggableProvidedDragHandleProps> | null;
+  isDragged: boolean;
+  isEditing: boolean;
+  isOtherSectionDragged: boolean;
+  isPending: boolean;
+  onPendingSectionApply: () => void;
+  onPendingSectionDiscard: () => void;
+  onSectionContentChange: (content: Record<string, unknown>) => void;
+  onSectionInputChange: (data: unknown, fileChanges?: SectionInputFileChanges) => void;
+  onSectionCopyToClipboard: () => void;
+  onSectionDelete: () => void;
+  onSectionDuplicate: () => void;
+  onSectionEditEnter: () => void;
+  onSectionEditLeave: () => void;
+  onSectionHardDelete: () => void;
+  onSectionMoveDown: () => void;
+  onSectionMoveUp: () => void;
+};
 
 function SectionDisplay({
   documentInputId = null,
@@ -87,7 +129,7 @@ function SectionDisplay({
   onSectionContentChange,
   onSectionCopyToClipboard,
   onSectionHardDelete
-}) {
+}: SectionDisplayProps) {
   const settings = useSettings();
   const { uiLanguage } = useLocale();
   const { t } = useTranslation('sectionDisplay');
@@ -114,11 +156,11 @@ function SectionDisplay({
     }
   }, [registeredPlugin, components, isEditing]);
 
-  const macOSKeyMappings = { ctrl: 'cmd', alt: 'opt' };
+  const macOSKeyMappings: Record<string, string> = { ctrl: 'cmd', alt: 'opt' };
 
-  const composeShortcutText = parts => parts.map(part => t(`common:${part}`)).join(' + ');
+  const composeShortcutText = (parts: string[]) => parts.map(part => t(`common:${part}`)).join(' + ');
 
-  const renderActionTooltip = (action, shortcutParts = []) => {
+  const renderActionTooltip = (action: string, shortcutParts: string[] = []) => {
     const macOSShortcutParts = shortcutParts.map(part => macOSKeyMappings[part] || part);
     return (
       <div className="flex flex-col">
@@ -252,7 +294,7 @@ function SectionDisplay({
       <Fragment>
         <DisplayComponent
           context={context}
-          input={sectionInput}
+          input={sectionInput!}
           content={section.content}
           canModifyInput={canModifyInput}
           onInputChanged={onSectionInputChange}
@@ -261,14 +303,14 @@ function SectionDisplay({
           <DocumentInputSectionComments
             documentInputId={documentInputId}
             sectionKey={section.key}
-            initialComments={sectionInput.comments}
+            initialComments={sectionInput!.comments}
           />
         )}
       </Fragment>
     );
   };
 
-  const handleContentChange = content => {
+  const handleContentChange = (content: Record<string, unknown>) => {
     onSectionContentChange(content);
   };
 
@@ -289,7 +331,7 @@ function SectionDisplay({
     return <EditorComponent context={context} content={section.content} onContentChanged={handleContentChange} />;
   };
 
-  const renderToolbarAction = action => {
+  const renderToolbarAction = (action: (typeof toolbarActions)[number]) => {
     const button = (
       <Button
         variant="ghost"
@@ -325,7 +367,7 @@ function SectionDisplay({
     );
   };
 
-  const handleSectionClick = event => {
+  const handleSectionClick = (event: MouseEvent) => {
     if (canEdit && event.altKey) {
       if (event.shiftKey) {
         onSectionDuplicate();
@@ -421,34 +463,6 @@ function SectionDisplay({
     </section>
   );
 }
-
-SectionDisplay.propTypes = {
-  documentInputId: PropTypes.string,
-  sectionInput: sectionInputShape,
-  section: sectionShape.isRequired,
-  context: sectionContextShape.isRequired,
-  canEdit: PropTypes.bool.isRequired,
-  canHardDelete: PropTypes.bool.isRequired,
-  canModifyInput: PropTypes.bool.isRequired,
-  canCopyToClipboard: PropTypes.bool.isRequired,
-  dragHandleProps: PropTypes.object.isRequired,
-  isDragged: PropTypes.bool.isRequired,
-  isEditing: PropTypes.bool.isRequired,
-  isOtherSectionDragged: PropTypes.bool.isRequired,
-  isPending: PropTypes.bool.isRequired,
-  onPendingSectionApply: PropTypes.func.isRequired,
-  onPendingSectionDiscard: PropTypes.func.isRequired,
-  onSectionContentChange: PropTypes.func.isRequired,
-  onSectionInputChange: PropTypes.func.isRequired,
-  onSectionCopyToClipboard: PropTypes.func.isRequired,
-  onSectionDelete: PropTypes.func.isRequired,
-  onSectionDuplicate: PropTypes.func.isRequired,
-  onSectionEditEnter: PropTypes.func.isRequired,
-  onSectionEditLeave: PropTypes.func.isRequired,
-  onSectionHardDelete: PropTypes.func.isRequired,
-  onSectionMoveDown: PropTypes.func.isRequired,
-  onSectionMoveUp: PropTypes.func.isRequired
-};
 
 export default memoAndTransformProps(
   SectionDisplay,

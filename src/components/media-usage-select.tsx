@@ -1,5 +1,4 @@
 import memoizee from 'memoizee';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React, { useState } from 'react';
 import { Radio } from './radio.tsx';
@@ -11,7 +10,9 @@ import {
   MEDIA_USAGE_KEYS,
   MEDIA_USAGE_FILTER_CRITERIA_VALUES,
   usageFilterValueToUsageFilterMap,
-  usageFilterMapToUsageFilterValue
+  usageFilterMapToUsageFilterValue,
+  type MediaUsageFilterCriteriaValue,
+  type MediaUsageKey
 } from '../utils/media-usage-utils.ts';
 import { noop } from '../utils/noop.ts';
 
@@ -26,7 +27,13 @@ const usageOptionDisplayIconColorClasses = {
   n: 'text-destructive'
 };
 
-function MediaUsageSelect({ value = '', onChange = noop, disabled = false }) {
+type MediaUsageSelectProps = {
+  value?: string;
+  disabled?: boolean;
+  onChange?: (value: string) => void;
+};
+
+function MediaUsageSelect({ value = '', onChange = noop, disabled = false }: MediaUsageSelectProps) {
   const { t } = useTranslation('mediaUsageSelect');
   const optionValues = stringToMapMemoized(value);
   const [isEditorPopoverOpen, setIsEditorPopoverOpen] = useState(false);
@@ -37,18 +44,18 @@ function MediaUsageSelect({ value = '', onChange = noop, disabled = false }) {
     onChange(mapToStringMemoized(editorPopoverOptionValues));
   };
 
-  const handleEditorPopoverOpenChange = newOpen => {
+  const handleEditorPopoverOpenChange = (newOpen: boolean) => {
     setIsEditorPopoverOpen(newOpen);
     if (newOpen) {
       setEditorPopoverOptionValues(optionValues);
     }
   };
 
-  const handleEditorPopoverOptionChange = (key, newValue) => {
+  const handleEditorPopoverOptionChange = (key: MediaUsageKey, newValue: MediaUsageFilterCriteriaValue) => {
     setEditorPopoverOptionValues({ ...editorPopoverOptionValues, [key]: newValue });
   };
 
-  const renderUsageOptionDisplay = optionKey => {
+  const renderUsageOptionDisplay = (optionKey: MediaUsageKey) => {
     const iconClasses = classNames(
       'text-(length:--oma-font-size-sm)',
       disabled ? 'text-disabled' : usageOptionDisplayIconColorClasses[optionValues[optionKey]]
@@ -67,7 +74,7 @@ function MediaUsageSelect({ value = '', onChange = noop, disabled = false }) {
     );
   };
 
-  const renderUsageOptionEditor = optionKey => (
+  const renderUsageOptionEditor = (optionKey: MediaUsageKey) => (
     <div key={optionKey} className="mb-[25px] grid grid-cols-[auto_1fr] grid-rows-[auto_auto] gap-x-5 gap-y-[3px]">
       <div className="col-[1] row-[1/3] text-(length:--oma-font-size-xxl)">{optionKey}</div>
       <div className="col-[2] row-[1] font-bold">{t(`usageOptionEditorOptionText_${optionKey}`)}</div>
@@ -76,7 +83,9 @@ function MediaUsageSelect({ value = '', onChange = noop, disabled = false }) {
           name={optionKey}
           disabled={disabled}
           value={editorPopoverOptionValues[optionKey]}
-          onChange={event => handleEditorPopoverOptionChange(optionKey, event.target.value)}
+          onChange={event =>
+            handleEditorPopoverOptionChange(optionKey, event.target.value as MediaUsageFilterCriteriaValue)
+          }
           options={MEDIA_USAGE_FILTER_CRITERIA_VALUES.map(val => ({
             label: t(`usageOptionRadioLabel_${val}`),
             value: val
@@ -121,11 +130,5 @@ function MediaUsageSelect({ value = '', onChange = noop, disabled = false }) {
     </div>
   );
 }
-
-MediaUsageSelect.propTypes = {
-  value: PropTypes.string,
-  disabled: PropTypes.bool,
-  onChange: PropTypes.func
-};
 
 export default MediaUsageSelect;

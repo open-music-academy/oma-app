@@ -85,7 +85,7 @@ export default function MeiStudioDisplay({ content }: SectionDisplayProps<MeiStu
 
     (async () => {
       try {
-        const res = await httpClient.get(actualUrl, {
+        const res = await httpClient.get(actualUrl!, {
           responseType: 'text',
           withCredentials,
           signal: abortController.signal

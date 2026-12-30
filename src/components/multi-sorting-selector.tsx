@@ -1,16 +1,31 @@
+import type { SortingDirection } from '../ui/sorting-hooks.ts';
+import type { ValueOf } from '../domain/constants.ts';
 import { Button } from './ui/button.tsx';
-import PropTypes from 'prop-types';
 import React, { Fragment } from 'react';
 import { IconArrowBackUp, IconPlus } from './icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
-import SortingSelector from './sorting-selector.tsx';
+import SortingSelector, { type Sorting, type SortingOption } from './sorting-selector.tsx';
 import { replaceItemAt } from '../utils/array-utils.ts';
 import { SORTING_DIRECTION } from '../domain/constants.ts';
 
-function MultiSortingSelector({ sortings, defaultSorting, options, size = 'middle', onChange }) {
+type MultiSortingSelectorProps = {
+  onChange: (sortings: Sorting[]) => void;
+  options: SortingOption[];
+  size?: 'small' | 'middle' | 'large';
+  sortings: Sorting[];
+  defaultSorting: Sorting;
+};
+
+function MultiSortingSelector({
+  sortings,
+  defaultSorting,
+  options,
+  size = 'middle',
+  onChange
+}: MultiSortingSelectorProps) {
   const { t } = useTranslation('multiSortingSelector');
 
-  const handleSortingChange = (sortingsIndex, newValues) => {
+  const handleSortingChange = (sortingsIndex: number, newValues: Sorting) => {
     const newSortingPairs = replaceItemAt(sortings, newValues, sortingsIndex);
     onChange(newSortingPairs);
   };
@@ -51,27 +66,5 @@ function MultiSortingSelector({ sortings, defaultSorting, options, size = 'middl
     </div>
   );
 }
-
-MultiSortingSelector.propTypes = {
-  onChange: PropTypes.func.isRequired,
-  options: PropTypes.arrayOf(
-    PropTypes.shape({
-      appliedLabel: PropTypes.string,
-      label: PropTypes.string.isRequired,
-      value: PropTypes.string.isRequired
-    })
-  ).isRequired,
-  size: PropTypes.oneOf(['small', 'middle', 'large']),
-  sortings: PropTypes.arrayOf(
-    PropTypes.shape({
-      value: PropTypes.string.isRequired,
-      direction: PropTypes.oneOf(Object.values(SORTING_DIRECTION)).isRequired
-    })
-  ).isRequired,
-  defaultSorting: PropTypes.shape({
-    value: PropTypes.string.isRequired,
-    direction: PropTypes.oneOf(Object.values(SORTING_DIRECTION)).isRequired
-  }).isRequired
-};
 
 export default MultiSortingSelector;

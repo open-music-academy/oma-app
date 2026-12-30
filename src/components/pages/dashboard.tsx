@@ -1,7 +1,7 @@
 import routes from '../../utils/routes.ts';
 import { useUser } from '../user-context.tsx';
 import { useTranslation } from 'react-i18next';
-import JsPageTemplate from '../page-template.tsx';
+import PageTemplate from '../page-template.tsx';
 import UserRoleInfo from '../user-role-info.tsx';
 import urlUtils from '../../utils/url-utils.ts';
 import RoomsTab from '../dashboard/rooms-tab.tsx';
@@ -11,7 +11,7 @@ import { Badge } from '../badge.tsx';
 import { Tabs } from '../tabs.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import RoomIcon from '../icons/general/room-icon.tsx';
-import JsStorageTab from '../dashboard/storage-tab.tsx';
+import StorageTab from '../dashboard/storage-tab.tsx';
 import IconFile from '../icons/general/file-icon.tsx';
 import { useSettings } from '../settings-context.ts';
 import SettingsTab from '../dashboard/settings-tab.tsx';
@@ -25,7 +25,15 @@ import { IconHeart, IconTextCaption, IconBell } from '../icons/icons.tsx';
 import { useDebouncedFetchingState } from '../../ui/hooks.ts';
 import IconSettings from '../icons/main-menu/settings-icon.tsx';
 import React, { Fragment, useCallback, useState } from 'react';
-import type { ComponentProps, ComponentType, ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import type {
+  AllRoomMediaOverview,
+  ClientDocumentInput,
+  ClientFavorite,
+  ClientNotificationGroup,
+  ClientOwnRoomInvitation,
+  ClientRoom
+} from '../../ui/client-types.ts';
 import UserApiClient from '../../api-clients/user-api-client.ts';
 import RoomApiClient from '../../api-clients/room-api-client.ts';
 import NotificationsTab from '../dashboard/notifications-tab.tsx';
@@ -38,28 +46,17 @@ import { useNotificationsCount, useSetNotificationsCount } from '../notification
 import { AVATAR_SIZE_BIG, DASHBOARD_TAB_KEY, ROOM_USER_ROLE } from '../../domain/constants.ts';
 import { pageSubtitleClassName, pageTitleClassName } from '../utility-classes.ts';
 
-// JavaScript modules whose inferred types are too narrow (their optional props and arguments)
-const PageTemplate = JsPageTemplate as unknown as ComponentType<{ contentHeader?: ReactNode; children: ReactNode }>;
-const StorageTab = JsStorageTab as unknown as ComponentType<{
-  loading: boolean;
-  allRoomMediaOverview: unknown;
-  onAllRoomMediaOverviewChange: (newStorage: unknown) => void;
-}>;
-const getDocUrl = routes.getDocUrl as unknown as (args: { id: string }) => string;
-
-type NotificationGroup = { notificationIds: string[] };
-
 type DashboardProps = {
   initialState: {
     initialTab: string;
-    rooms: unknown[];
-    favorites: unknown[];
+    rooms: ClientRoom[];
+    favorites: ClientFavorite[];
     documents: ComponentProps<typeof DocumentsTab>['documents'];
     activities: ComponentProps<typeof ActivitiesTab>['activities'];
-    documentInputs: unknown[];
-    roomInvitations: unknown[];
-    notificationGroups: NotificationGroup[];
-    allRoomMediaOverview: unknown;
+    documentInputs: ClientDocumentInput[];
+    roomInvitations: ClientOwnRoomInvitation[];
+    notificationGroups: ClientNotificationGroup[];
+    allRoomMediaOverview: AllRoomMediaOverview | null;
   };
 };
 
@@ -71,7 +68,7 @@ type TabItemParams = {
 };
 
 function Dashboard({ initialState }: DashboardProps) {
-  const user = useUser() as { _id: string; email: string; displayName: string; role: string };
+  const user = useUser()!;
   const settings = useSettings();
   const { uiLanguage } = useLocale();
   const { t } = useTranslation('dashboard');
@@ -208,7 +205,7 @@ function Dashboard({ initialState }: DashboardProps) {
     history.replaceState(null, '', routes.getDashboardUrl({ tab }));
   };
 
-  const handleRemoveNotificationGroup = async (notificationGroup: NotificationGroup) => {
+  const handleRemoveNotificationGroup = async (notificationGroup: ClientNotificationGroup) => {
     const response = await notificationsApiClient.removeNotifications(notificationGroup.notificationIds);
     setNotificationGroups(response.notificationGroups);
     setNotificationsCount(response.notificationGroups.length);
@@ -221,7 +218,7 @@ function Dashboard({ initialState }: DashboardProps) {
     setNotificationsCount(response.notificationGroups.length);
   };
 
-  const handleAllRoomMediaOverviewChange = (newStorage: unknown) => {
+  const handleAllRoomMediaOverviewChange = (newStorage: AllRoomMediaOverview) => {
     setAllRoomMediaOverview(newStorage);
   };
 
@@ -232,7 +229,7 @@ function Dashboard({ initialState }: DashboardProps) {
 
   const createTabItem = ({ tabKey, icon, customLabel, content }: TabItemParams) => {
     const helpDocumentId = settings.dashboardHelpLinks?.[tabKey]?.[uiLanguage]?.documentId;
-    const helpUrl = helpDocumentId ? getDocUrl({ id: helpDocumentId }) : null;
+    const helpUrl = helpDocumentId ? routes.getDocUrl({ id: helpDocumentId }) : null;
 
     return {
       key: tabKey,

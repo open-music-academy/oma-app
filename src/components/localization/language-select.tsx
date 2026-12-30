@@ -1,16 +1,23 @@
-import by from 'thenby';
-import { Select } from '../select.tsx';
-import PropTypes from 'prop-types';
+import { firstBy as by } from 'thenby';
+import { Select, type SelectProps } from '../select.tsx';
 import { useLocale } from '../locale-context.tsx';
 import React, { useState, useEffect } from 'react';
 import { useService } from '../container-context.ts';
-import LanguageDataProvider from '../../localization/language-data-provider.ts';
+import LanguageDataProvider, { type LanguageData } from '../../localization/language-data-provider.ts';
 
 const Option = Select.Option;
 
-function LanguageSelect({ multi = false, languages = null, ...rest }) {
+type LanguageSelectProps = Omit<SelectProps, 'onChange'> & {
+  // The language's code, or the codes with `multi`
+  // biome-ignore lint/suspicious/noExplicitAny: see above
+  onChange?: (value: any) => void;
+  languages?: string[] | null;
+  multi?: boolean;
+};
+
+function LanguageSelect({ multi = false, languages = null, ...rest }: LanguageSelectProps) {
   const { uiLanguage } = useLocale();
-  const [languageList, setLanguageList] = useState([]);
+  const [languageList, setLanguageList] = useState<LanguageData[]>([]);
   const languageDataProvider = useService(LanguageDataProvider);
 
   useEffect(() => {
@@ -41,10 +48,5 @@ function LanguageSelect({ multi = false, languages = null, ...rest }) {
     </Select>
   );
 }
-
-LanguageSelect.propTypes = {
-  languages: PropTypes.arrayOf(PropTypes.string),
-  multi: PropTypes.bool
-};
 
 export default LanguageSelect;

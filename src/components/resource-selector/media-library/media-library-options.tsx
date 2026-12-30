@@ -1,9 +1,14 @@
+import type { ReactNode } from 'react';
 import { Divider } from '../../divider.tsx';
-import PropTypes from 'prop-types';
 import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 
-function MediaLibraryOptions({ option1, option2 = null }) {
+type MediaLibraryOptionsProps = {
+  option1: ReactNode;
+  option2?: ReactNode | null;
+};
+
+function MediaLibraryOptions({ option1, option2 = null }: MediaLibraryOptionsProps) {
   const { t } = useTranslation('mediaLibraryOptions');
 
   return (
@@ -25,10 +30,5 @@ function MediaLibraryOptions({ option1, option2 = null }) {
     </div>
   );
 }
-
-MediaLibraryOptions.propTypes = {
-  option1: PropTypes.node.isRequired,
-  option2: PropTypes.node
-};
 
 export default MediaLibraryOptions;

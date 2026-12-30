@@ -70,7 +70,7 @@ export default function InstrumentEntry({
       tooltip: t('common:delete'),
       icon: <DeleteIcon />,
       isDanger: true,
-      onClick: () => confirmDeleteItem(t, instrument.name, () => onDelete(index))
+      onClick: () => confirmDeleteItem(t, instrument.name!, () => onDelete(index))
     }
   ];
 

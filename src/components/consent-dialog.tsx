@@ -1,3 +1,4 @@
+import type { Settings } from '../ui/client-types.ts';
 import md5 from 'md5';
 import { Modal } from './modal.tsx';
 import { Button } from './ui/button.tsx';
@@ -12,7 +13,7 @@ import CookieAlertIcon from './icons/general/cookie-alert-icon.tsx';
 import { getCookie, setLongLastingCookie } from '../common/cookie.ts';
 import { modalClassName, modalBodyClassName } from './utility-classes.ts';
 
-const generateCookieHash = consentTextInAllLanguages => {
+const generateCookieHash = (consentTextInAllLanguages: Settings['consentText']) => {
   return consentTextInAllLanguages ? md5(JSON.stringify(consentTextInAllLanguages)) : '';
 };
 
@@ -58,5 +59,3 @@ export default function ConsentDialog() {
     </Modal>
   );
 }
-
-ConsentDialog.propTypes = {};

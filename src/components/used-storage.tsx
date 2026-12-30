@@ -1,11 +1,16 @@
 import React from 'react';
 import { Progress } from './progress.tsx';
-import PropTypes from 'prop-types';
 import prettyBytes from 'pretty-bytes';
 import { useLocale } from './locale-context.tsx';
 import { useTranslation } from 'react-i18next';
 
-function UsedStorage({ usedBytes = 0, maxBytes = 0, showLabel = false }) {
+type UsedStorageProps = {
+  maxBytes?: number;
+  showLabel?: boolean;
+  usedBytes?: number;
+};
+
+function UsedStorage({ usedBytes = 0, maxBytes = 0, showLabel = false }: UsedStorageProps) {
   const { t } = useTranslation('usedStorage');
   const { uiLocale } = useLocale();
 
@@ -33,11 +38,5 @@ function UsedStorage({ usedBytes = 0, maxBytes = 0, showLabel = false }) {
     </div>
   );
 }
-
-UsedStorage.propTypes = {
-  maxBytes: PropTypes.number,
-  showLabel: PropTypes.bool,
-  usedBytes: PropTypes.number
-};
 
 export default UsedStorage;

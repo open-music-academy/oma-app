@@ -1,13 +1,14 @@
-import by from 'thenby';
+import type { ChangeEvent } from 'react';
+import type { ClientRoomMessage } from '../../ui/client-types.ts';
+import { firstBy as by } from 'thenby';
 import Info from '../info.tsx';
-import PropTypes from 'prop-types';
 import Markdown from '../markdown.tsx';
 import EmptyState from '../empty-state.tsx';
 import DeleteButton from '../delete-button.tsx';
 import { useTranslation } from 'react-i18next';
 import MarkdownInput from '../markdown-input.tsx';
 import { IconMail, IconLoader2 } from '../icons/icons.tsx';
-import { Checkbox } from '../checkbox.tsx';
+import { Checkbox, type CheckboxChangeEvent } from '../checkbox.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import { useLoadingState } from '../../ui/hooks.ts';
@@ -16,11 +17,16 @@ import WriteIcon from '../icons/general/write-icon.tsx';
 import MessageIcon from '../icons/general/message-icon.tsx';
 import React, { Fragment, useEffect, useState } from 'react';
 import RoomApiClient from '../../api-clients/room-api-client.ts';
-import { roomMessageShape } from '../../ui/default-prop-types.js';
 import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
 import { confirmRoomMessageDelete } from '../confirmation-dialogs.tsx';
 
-export default function MessageBoard({ roomId, initialMessages, canManageMessages }) {
+type MessageBoardProps = {
+  roomId: string;
+  initialMessages: ClientRoomMessage[];
+  canManageMessages: boolean;
+};
+
+export default function MessageBoard({ roomId, initialMessages, canManageMessages }: MessageBoardProps) {
   const { formatDate } = useDateFormat();
   const { t } = useTranslation('messageBoard');
   const roomApiClient = useSessionAwareApiClient(RoomApiClient);
@@ -28,7 +34,7 @@ export default function MessageBoard({ roomId, initialMessages, canManageMessage
   const [messages, setMessages] = useState(initialMessages);
 
   const [newMessageText, setNewMessageText] = useState('');
-  const [isPostingNewMessage, setIsPostingNewMessage] = useLoadingState(false);
+  const [isPostingNewMessage, setIsPostingNewMessage] = useLoadingState();
   const [newMessageEmailNotification, setNewMessageEmailNotification] = useState(false);
   const [showEmptyState, setEmptyState] = useState(!!canManageMessages && !initialMessages.length);
 
@@ -38,7 +44,7 @@ export default function MessageBoard({ roomId, initialMessages, canManageMessage
     }
   }, [canManageMessages, messages]);
 
-  const handleNewMessageTextChange = event => {
+  const handleNewMessageTextChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { value } = event.target;
     setNewMessageText(value);
   };
@@ -59,12 +65,12 @@ export default function MessageBoard({ roomId, initialMessages, canManageMessage
     setNewMessageEmailNotification(false);
   };
 
-  const handleNewMessageEmailNotificationChange = event => {
+  const handleNewMessageEmailNotificationChange = (event: CheckboxChangeEvent) => {
     const { checked } = event.target;
     setNewMessageEmailNotification(checked);
   };
 
-  const handleDeleteMessageClick = msg => {
+  const handleDeleteMessageClick = (msg: ClientRoomMessage) => {
     confirmRoomMessageDelete(t, formatDate(msg.createdOn), async () => {
       const response = await roomApiClient.deleteRoomMessage({ roomId, messageKey: msg.key });
       setMessages(response.room.messages);
@@ -159,9 +165,3 @@ export default function MessageBoard({ roomId, initialMessages, canManageMessage
     </section>
   );
 }
-
-MessageBoard.propTypes = {
-  roomId: PropTypes.string.isRequired,
-  initialMessages: PropTypes.arrayOf(roomMessageShape).isRequired,
-  canManageMessages: PropTypes.bool.isRequired
-};

@@ -1,12 +1,23 @@
-import { Select } from './select.tsx';
-import PropTypes from 'prop-types';
+import { Select, type SelectProps } from './select.tsx';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useService } from './container-context.ts';
+import type { License } from '../resources/license-manager.ts';
 import LicenseManager from '../resources/license-manager.ts';
 import { noop } from '../utils/noop.ts';
 
 export const ALL_RIGHTS_RESERVED_KEY = 'all-rights-reserved';
+
+type LicenseSelectProps = Omit<SelectProps, 'mode' | 'options' | 'value' | 'onChange'> & {
+  multi?: boolean;
+  value?: string | string[] | null;
+  includeAllRightsReserved?: boolean;
+  onChange?: (
+    keyOrKeys: string | string[] | null,
+    licenseOrLicenses: License | (License | undefined)[] | null | undefined,
+    allRightsReserved: boolean
+  ) => void;
+};
 
 function LicenseSelect({
   multi = false,
@@ -14,7 +25,7 @@ function LicenseSelect({
   includeAllRightsReserved = false,
   onChange = noop,
   ...selectProps
-}) {
+}: LicenseSelectProps) {
   const { t } = useTranslation();
   const licenseManager = useService(LicenseManager);
   const licenseOptions = useMemo(() => {
@@ -24,8 +35,8 @@ function LicenseSelect({
       : opts;
   }, [licenseManager, includeAllRightsReserved, t]);
 
-  const handleLicenseChange = keyOrKeys => {
-    let licenseOrLicenses = null;
+  const handleLicenseChange = (keyOrKeys: SelectProps['value']) => {
+    let licenseOrLicenses: License | (License | undefined)[] | null | undefined = null;
     let allRightsReserved = false;
 
     if (Array.isArray(keyOrKeys)) {
@@ -34,16 +45,16 @@ function LicenseSelect({
         if (key === ALL_RIGHTS_RESERVED_KEY) {
           allRightsReserved = true;
         } else {
-          licenseOrLicenses.push(licenseManager.getLicenseByKey(key));
+          licenseOrLicenses.push(licenseManager.getLicenseByKey(key as string));
         }
       }
     } else if (keyOrKeys === ALL_RIGHTS_RESERVED_KEY) {
       allRightsReserved = true;
     } else {
-      licenseOrLicenses = licenseManager.getLicenseByKey(keyOrKeys);
+      licenseOrLicenses = licenseManager.getLicenseByKey(keyOrKeys as string);
     }
 
-    onChange(keyOrKeys ?? null, licenseOrLicenses, allRightsReserved);
+    onChange((keyOrKeys as string | string[] | null | undefined) ?? null, licenseOrLicenses, allRightsReserved);
   };
 
   return (
@@ -56,12 +67,5 @@ function LicenseSelect({
     />
   );
 }
-
-LicenseSelect.propTypes = {
-  multi: PropTypes.bool,
-  value: PropTypes.oneOfType([PropTypes.string, PropTypes.arrayOf(PropTypes.string)]),
-  includeAllRightsReserved: PropTypes.bool,
-  onChange: PropTypes.func
-};
 
 export default LicenseSelect;

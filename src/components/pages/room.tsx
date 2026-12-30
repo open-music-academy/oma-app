@@ -1,3 +1,9 @@
+import type {
+  ClientRoom,
+  ClientRoomDocumentMetadata,
+  ClientRoomInvitation,
+  RoomMediaContext
+} from '../../ui/client-types.ts';
 import Markdown from '../markdown.tsx';
 import { Tabs } from '../tabs.tsx';
 import { Breadcrumb } from '../breadcrumb.tsx';
@@ -8,10 +14,10 @@ import { useUser } from '../user-context.tsx';
 import RoomMedia from '../room/room-media.tsx';
 import { IconTextCaption, IconUsersGroup, IconUser } from '../icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
-import JsPageTemplate from '../page-template.tsx';
+import PageTemplate from '../page-template.tsx';
 import RoomMembers from '../room/room-members.tsx';
 import { useRequest } from '../request-context.ts';
-import JsFavoriteToggle from '../favorite-toggle.tsx';
+import FavoriteToggle from '../favorite-toggle.tsx';
 import MessageBoard from '../room/message-board.tsx';
 import RoomSettings from '../room/room-settings.tsx';
 import RoomIcon from '../icons/general/room-icon.tsx';
@@ -27,7 +33,7 @@ import IconSettings from '../icons/main-menu/settings-icon.tsx';
 import RoomApiClient from '../../api-clients/room-api-client.ts';
 import RoomDocumentInputs from '../room/room-document-inputs.tsx';
 import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
-import { RoomMediaContextProvider as JsRoomMediaContextProvider } from '../room-media-context.tsx';
+import { RoomMediaContextProvider } from '../room-media-context.tsx';
 import RoomExitedIcon from '../icons/user-activities/room-exited-icon.tsx';
 import { isRoomInvitedCollaborator, isRoomOwner } from '../../utils/room-utils.ts';
 
@@ -47,52 +53,24 @@ const TAB_KEYS = {
   settings: 'settings'
 };
 
-// JavaScript modules whose inferred prop types are too narrow (their optional props)
-const PageTemplate = JsPageTemplate as unknown as ComponentType<{ children: ReactNode }>;
-const FavoriteToggle = JsFavoriteToggle as unknown as ComponentType<{
-  type: string;
-  id: string;
-  showAsButton?: boolean;
-}>;
-
-const RoomMediaContextProvider = JsRoomMediaContextProvider as unknown as ComponentType<{
-  context: unknown;
-  children: ReactNode;
-}>;
-
-type RoomMember = { userId: string; displayName: string };
-
-type RoomData = {
-  _id: string;
-  slug: string;
-  name: string;
-  overview?: string;
-  ownedBy: string;
-  owner: { displayName: string };
-  isCollaborative: boolean;
-  members: RoomMember[];
-  documents: string[];
-  messages: unknown[];
-};
-
 type RoomProps = {
   initialState: {
-    room: RoomData;
-    invitations: { _id: string; email: string; sentOn: string }[];
-    documents: unknown[];
-    roomMediaContext?: unknown;
+    room: ClientRoom;
+    invitations: ClientRoomInvitation[];
+    documents: ClientRoomDocumentMetadata[];
+    roomMediaContext?: RoomMediaContext | null;
   };
 };
 
 export default function Room({ initialState }: RoomProps) {
-  const user = useUser() as { _id: string } | null;
+  const user = useUser();
   const request = useRequest();
   const { t } = useTranslation('room');
   const roomApiClient = useSessionAwareApiClient(RoomApiClient);
 
   const initialTab = request.query.tab || TAB_KEYS.view;
 
-  const [room, setRoom] = useState<RoomData>(initialState.room);
+  const [room, setRoom] = useState<ClientRoom>(initialState.room);
   const [membersCount, setMembersCount] = useState(initialState.room.members.length);
   const [invitationsCount, setInvitationsCount] = useState(initialState.invitations.length);
 
@@ -123,7 +101,7 @@ export default function Room({ initialState }: RoomProps) {
     confirmLeaveRoom(t, room.name, handleLeaveRoom);
   };
 
-  const handleRoomSettingsChange = (updatedRoom: RoomData) => {
+  const handleRoomSettingsChange = (updatedRoom: ClientRoom) => {
     if (room.slug !== updatedRoom.slug) {
       history.replaceState(null, '', routes.getRoomUrl({ id: room._id, slug: room.slug, tab: TAB_KEYS.settings }));
     }
@@ -143,7 +121,7 @@ export default function Room({ initialState }: RoomProps) {
       <div>
         {t('common:by')}{' '}
         <a className="text-inherit underline hovered:no-underline active:no-underline" href={ownerProfileUrl}>
-          {room.owner.displayName}
+          {room.owner!.displayName}
         </a>
       </div>
     );

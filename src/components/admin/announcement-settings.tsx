@@ -1,11 +1,13 @@
-import PropTypes from 'prop-types';
+import type { AlertType } from '../alert.tsx';
+import type { RadioChangeEvent } from '../radio.tsx';
+import type { ChangeEvent } from 'react';
+import type { SettingsAnnouncement } from '../../ui/client-types.ts';
 import { Radio } from '../radio.tsx';
 import React, { memo } from 'react';
 import Markdown from '../markdown.tsx';
 import CustomAlert from '../custom-alert.tsx';
 import { useTranslation } from 'react-i18next';
 import MarkdownInput from '../markdown-input.tsx';
-import { announcementShape } from '../../ui/default-prop-types.js';
 import { FormItem } from '../form.tsx';
 
 const ANNOUNCEMENT_TYPE = {
@@ -18,18 +20,23 @@ const ANNOUNCEMENT_TYPE = {
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
 
-function AnnouncementSettings({ announcement = null, onChange }) {
+type AnnouncementSettingsProps = {
+  announcement?: SettingsAnnouncement | null;
+  onChange: (announcement: SettingsAnnouncement) => void;
+};
+
+function AnnouncementSettings({ announcement = null, onChange }: AnnouncementSettingsProps) {
   const { t } = useTranslation('announcementSettings');
 
   const text = announcement?.text || '';
   const type = announcement?.type || ANNOUNCEMENT_TYPE.info;
 
-  const handleTextChange = event => {
+  const handleTextChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     onChange({ text: event.target.value, type });
   };
 
-  const handleTypeChange = event => {
-    onChange({ text, type: event.target.value });
+  const handleTypeChange = (event: RadioChangeEvent) => {
+    onChange({ text, type: event.target.value as string });
   };
 
   return (
@@ -50,15 +57,10 @@ function AnnouncementSettings({ announcement = null, onChange }) {
         </RadioGroup>
       </FormItem>
       <FormItem columns="full" label={t('common:preview')}>
-        <CustomAlert banner message={<Markdown>{text}</Markdown>} type={type} />
+        <CustomAlert banner message={<Markdown>{text}</Markdown>} type={type as AlertType} />
       </FormItem>
     </div>
   );
 }
-
-AnnouncementSettings.propTypes = {
-  announcement: announcementShape,
-  onChange: PropTypes.func.isRequired
-};
 
 export default memo(AnnouncementSettings);

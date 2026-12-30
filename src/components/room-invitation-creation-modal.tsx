@@ -1,5 +1,6 @@
+import type { ChangeEvent } from 'react';
+import type { ClientRoomInvitation } from '../ui/client-types.ts';
 import Info from './info.tsx';
-import PropTypes from 'prop-types';
 import { Modal } from './modal.tsx';
 import { submitForm, useAppForm } from './form.tsx';
 import Logger from '../common/logger.ts';
@@ -15,28 +16,35 @@ import { modalBodyClassName, modalClassName } from './utility-classes.ts';
 
 const logger = new Logger(import.meta.url);
 
-const normalizeEmails = value => value.toLowerCase();
-const extractEmails = value => value.match(/[^\s;,]+/g) || [];
+const normalizeEmails = (value: unknown) => (value as string).toLowerCase();
+const extractEmails = (value: string): string[] => value.match(/[^\s;,]+/g) || [];
 
-function RoomInvitationCreationModal({ isOpen, onOk, onCancel, roomId }) {
+type RoomInvitationCreationModalProps = {
+  isOpen: boolean;
+  onCancel: () => void;
+  onOk: (invitations: ClientRoomInvitation[]) => void;
+  roomId: string;
+};
+
+function RoomInvitationCreationModal({ isOpen, onOk, onCancel, roomId }: RoomInvitationCreationModalProps) {
   const isMounted = useIsMounted();
   const { t } = useTranslation('roomInvitationCreationModal');
   const roomApiClient = useSessionAwareApiClient(RoomApiClient);
 
   const [isLoading, setIsLoading] = useState(false);
 
-  const validateEmails = ({ value }) => {
+  const validateEmails = ({ value }: { value: string }) => {
     const emails = extractEmails(value);
     if (!emails.length) {
       return t('emailsRequired');
     }
-    if (emails.some(token => !inputValidators.isValidEmail(token))) {
+    if (emails.some((token: string) => !inputValidators.isValidEmail(token))) {
       return t('notAllEmailsValid');
     }
     return undefined;
   };
 
-  const handleOnEmailsChange = event => {
+  const handleOnEmailsChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const element = event.target;
     const caret = element.selectionStart;
     window.requestAnimationFrame(() => {
@@ -45,7 +53,7 @@ function RoomInvitationCreationModal({ isOpen, onOk, onCancel, roomId }) {
     });
   };
 
-  const handleFormFinish = async values => {
+  const handleFormFinish = async (values: { emails: string }) => {
     try {
       setIsLoading(true);
       const emails = extractEmails(values.emails);
@@ -110,12 +118,5 @@ function RoomInvitationCreationModal({ isOpen, onOk, onCancel, roomId }) {
     )
   );
 }
-
-RoomInvitationCreationModal.propTypes = {
-  isOpen: PropTypes.bool.isRequired,
-  onCancel: PropTypes.func.isRequired,
-  onOk: PropTypes.func.isRequired,
-  roomId: PropTypes.string.isRequired
-};
 
 export default RoomInvitationCreationModal;

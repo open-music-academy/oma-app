@@ -1,5 +1,7 @@
+import type { RefObject } from 'react';
+import type { DropzoneRef } from 'react-dropzone';
+import type { UploadItem } from '../shared/files-upload-viewer.tsx';
 import { Button } from '../../ui/button.tsx';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import prettyBytes from 'pretty-bytes';
 import React, { Fragment } from 'react';
@@ -9,12 +11,23 @@ import { Trans, useTranslation } from 'react-i18next';
 import { useService } from '../../container-context.ts';
 import { IconCloudUpload } from '../../icons/icons.tsx';
 import DeleteIcon from '../../icons/general/delete-icon.tsx';
-import { FILE_UPLOAD_STATUS } from '../shared/constants.ts';
 import ClientConfig from '../../../bootstrap/client-config.ts';
 import FilesUploadViewer from '../shared/files-upload-viewer.tsx';
 import { noop } from '../../../utils/noop.ts';
 
 const ReactDropzone = reactDropzoneNs.default || reactDropzoneNs;
+
+type MediaLibraryFilesDropzoneProps = {
+  dropzoneRef: RefObject<DropzoneRef | null>;
+  uploadItems: UploadItem[];
+  readOnly?: boolean;
+  previewedItemIndex?: number;
+  uploadLimit?: { sizeInBytes: number; fileCount: number } | null;
+  onPreviewItemClick?: (itemIndex: number) => void;
+  onFilesDrop: (files: File[]) => void;
+  onEditImageClick: (itemIndex: number) => void;
+  onClear?: () => void;
+};
 
 function MediaLibraryFilesDropzone({
   dropzoneRef,
@@ -26,25 +39,25 @@ function MediaLibraryFilesDropzone({
   onFilesDrop,
   onEditImageClick,
   onClear = noop
-}) {
+}: MediaLibraryFilesDropzoneProps) {
   const clientConfig = useService(ClientConfig);
   const { t } = useTranslation('mediaLibraryFilesDropzone');
 
   const handleUploadButtonClick = () => {
     if (!readOnly) {
-      dropzoneRef.current.open();
+      dropzoneRef.current!.open();
     }
   };
 
-  const handleUploadViewerItemClick = itemIndex => {
+  const handleUploadViewerItemClick = (itemIndex: number) => {
     onPreviewItemClick(itemIndex);
   };
 
-  const handleUploadViewerEditItemClick = itemIndex => {
+  const handleUploadViewerEditItemClick = (itemIndex: number) => {
     onEditImageClick(itemIndex);
   };
 
-  const handleFilesDrop = fs => {
+  const handleFilesDrop = (fs: File[]) => {
     if (!fs.length) {
       return;
     }
@@ -52,7 +65,7 @@ function MediaLibraryFilesDropzone({
     onFilesDrop(allowedFiles);
   };
 
-  const getPreviewAreaClasses = isDragActive => {
+  const getPreviewAreaClasses = (isDragActive: boolean) => {
     const hasError = uploadItems.some(item => item.errorMessage);
     const isDropping = !readOnly && isDragActive;
     const isDropRejected = readOnly && isDragActive;
@@ -91,7 +104,8 @@ function MediaLibraryFilesDropzone({
                 <div className="mt-[15px] flex justify-center">
                   <Button variant="outline" disabled={readOnly} onClick={onClear}>
                     <DeleteIcon />
-                    {t('clearDropzone', { count: uploadItems.count })}
+                    {/* A known bug, kept as it was: arrays have no `count` */}
+                    {t('clearDropzone', { count: (uploadItems as unknown as { count: number }).count })}
                   </Button>
                 </div>
               </div>
@@ -143,29 +157,5 @@ function MediaLibraryFilesDropzone({
     </ReactDropzone>
   );
 }
-
-MediaLibraryFilesDropzone.propTypes = {
-  dropzoneRef: PropTypes.shape({
-    current: PropTypes.object
-  }).isRequired,
-  uploadItems: PropTypes.arrayOf(
-    PropTypes.shape({
-      file: PropTypes.object.isRequired,
-      isEditable: PropTypes.bool.isRequired,
-      status: PropTypes.oneOf(Object.values(FILE_UPLOAD_STATUS)),
-      errorMessage: PropTypes.string
-    })
-  ).isRequired,
-  readOnly: PropTypes.bool,
-  previewedItemIndex: PropTypes.number,
-  uploadLimit: PropTypes.shape({
-    sizeInBytes: PropTypes.number,
-    fileCount: PropTypes.number
-  }),
-  onPreviewItemClick: PropTypes.func,
-  onFilesDrop: PropTypes.func.isRequired,
-  onEditImageClick: PropTypes.func.isRequired,
-  onClear: PropTypes.func
-};
 
 export default MediaLibraryFilesDropzone;

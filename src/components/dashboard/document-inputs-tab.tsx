@@ -1,6 +1,6 @@
+import type { ClientDocumentInput } from '../../ui/client-types.ts';
 import { cn } from 'cn';
 import React from 'react';
-import PropTypes from 'prop-types';
 import Spinner from '../spinner.tsx';
 import Markdown from '../markdown.tsx';
 import { Tooltip } from '../tooltip.tsx';
@@ -11,17 +11,22 @@ import { IconTextCaption, IconMessageDots } from '../icons/icons.tsx';
 import { useTranslation } from 'react-i18next';
 import { useDateFormat } from '../locale-context.tsx';
 import DeleteIcon from '../icons/general/delete-icon.tsx';
-import { documentInputShape } from '../../ui/default-prop-types.js';
 import { confirmDocumentInputDelete } from '../confirmation-dialogs.tsx';
 import { commentsCountClassName, dangerActionButtonClassName } from '../utility-classes.ts';
 
-function DocumentInputsTab({ loading, documentInputs, onDeleteDocumentInput }) {
+type DocumentInputsTabProps = {
+  loading: boolean;
+  documentInputs: ClientDocumentInput[];
+  onDeleteDocumentInput: (documentInput: ClientDocumentInput) => void;
+};
+
+function DocumentInputsTab({ loading, documentInputs, onDeleteDocumentInput }: DocumentInputsTabProps) {
   const { formatDate } = useDateFormat();
   const { t } = useTranslation('documentInputsTab');
 
   const showNoDataEmptyState = !documentInputs.length;
 
-  const handleDocumentInputDeleteClick = documentInput => {
+  const handleDocumentInputDeleteClick = (documentInput: ClientDocumentInput) => {
     confirmDocumentInputDelete(t, formatDate(documentInput.createdOn), () => onDeleteDocumentInput(documentInput));
   };
 
@@ -42,7 +47,7 @@ function DocumentInputsTab({ loading, documentInputs, onDeleteDocumentInput }) {
           <div>
             {documentInputs.map(documentInput => {
               const url = routes.getDocumentInputUrl(documentInput._id);
-              const commentsCount = Object.values(documentInput.sections).flatMap(
+              const commentsCount = Object.values(documentInput.sections!).flatMap(
                 sectionData => sectionData.comments
               ).length;
 
@@ -84,11 +89,5 @@ function DocumentInputsTab({ loading, documentInputs, onDeleteDocumentInput }) {
     </div>
   );
 }
-
-DocumentInputsTab.propTypes = {
-  loading: PropTypes.bool.isRequired,
-  documentInputs: PropTypes.arrayOf(documentInputShape).isRequired,
-  onDeleteDocumentInput: PropTypes.func.isRequired
-};
 
 export default DocumentInputsTab;

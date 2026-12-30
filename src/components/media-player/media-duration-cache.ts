@@ -8,7 +8,16 @@ const logger = new Logger(import.meta.url);
 const MAX_FAILED_ATTEMPTS = 3;
 const FAILED_ENTRIES_LIFETIME_IN_MS = 5000;
 
+type Subscriber = () => void;
+
+export type MediaDurationEntry = { sourceUrl: string; hasError: boolean; isResolved: boolean; duration: number };
+
 class MediaDurationCache {
+  _isDisposed: boolean;
+  _entries: Map<string, MediaDurationEntry>;
+  _subscribers: Set<Subscriber>;
+  _errorCountPerSourceUrl: Map<string, number>;
+
   constructor() {
     this._isDisposed = false;
     this._entries = new Map();
@@ -16,7 +25,7 @@ class MediaDurationCache {
     this._errorCountPerSourceUrl = new Map();
   }
 
-  getEntry(sourceUrl) {
+  getEntry(sourceUrl: string) {
     this._throwIfDisposed();
     let entry = this._entries.get(sourceUrl);
     if (!entry) {
@@ -30,31 +39,31 @@ class MediaDurationCache {
     return entry;
   }
 
-  getEntries(sourceUrls) {
+  getEntries(sourceUrls: string[]) {
     this._throwIfDisposed();
-    return sourceUrls.map(sourceUrl => this.getEntry(sourceUrl));
+    return sourceUrls.map((sourceUrl: string) => this.getEntry(sourceUrl));
   }
 
-  setEntry(sourceUrl, duration) {
+  setEntry(sourceUrl: string, duration: number) {
     this._throwIfDisposed();
     this._handleDurationDetermined(sourceUrl, duration, null);
   }
 
-  subscribe(callback) {
+  subscribe(callback: Subscriber) {
     this._throwIfDisposed();
     if (isBrowser()) {
       this._subscribers.add(callback);
     }
   }
 
-  unsubscribe(callback) {
+  unsubscribe(callback: Subscriber) {
     this._throwIfDisposed();
     if (isBrowser()) {
       this._subscribers.delete(callback);
     }
   }
 
-  _createUnresolvedEntry(sourceUrl) {
+  _createUnresolvedEntry(sourceUrl: string): MediaDurationEntry {
     return {
       sourceUrl,
       hasError: false,
@@ -63,16 +72,16 @@ class MediaDurationCache {
     };
   }
 
-  _createResolvedEntry(sourceUrl, duration, error) {
+  _createResolvedEntry(sourceUrl: string, duration: number | null, error: unknown): MediaDurationEntry {
     return {
       sourceUrl,
       hasError: !!error,
       isResolved: true,
-      duration: error ? 0 : duration
+      duration: error ? 0 : duration!
     };
   }
 
-  async _determineDuration(sourceUrl) {
+  async _determineDuration(sourceUrl: string) {
     if (!isBrowser()) {
       return;
     }
@@ -93,7 +102,7 @@ class MediaDurationCache {
     }
   }
 
-  _handleDurationDetermined(sourceUrl, duration, error) {
+  _handleDurationDetermined(sourceUrl: string, duration: number | null, error: unknown) {
     if (!this._isDisposed) {
       const newEntry = this._createResolvedEntry(sourceUrl, duration, error);
       this._entries.set(sourceUrl, newEntry);
@@ -111,7 +120,7 @@ class MediaDurationCache {
     }
   }
 
-  _registerForDeletion(sourceUrl) {
+  _registerForDeletion(sourceUrl: string) {
     window.setTimeout(() => {
       if (!this._isDisposed) {
         this._entries.delete(sourceUrl);

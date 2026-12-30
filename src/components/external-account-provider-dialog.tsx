@@ -1,16 +1,22 @@
+import type { SamlIdentityProvider } from '../ui/client-types.ts';
 import { Modal } from './modal.tsx';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
-import { samlIdentityProviderClientShape } from '../ui/default-prop-types.js';
 import { modalClassName, modalBodyClassName } from './utility-classes.ts';
 
-function ExternalAccountProviderDialog({ providers, isOpen, onCancel, onOk }) {
-  const { t } = useTranslation('externalAccountProviderDialog');
-  const [selectedProvider, setSelectedProvider] = useState(null);
+type ExternalAccountProviderDialogProps = {
+  providers: SamlIdentityProvider[];
+  isOpen: boolean;
+  onCancel: () => void;
+  onOk: (providerKey: string) => void;
+};
 
-  const handleProviderChange = (provider, close) => {
+function ExternalAccountProviderDialog({ providers, isOpen, onCancel, onOk }: ExternalAccountProviderDialogProps) {
+  const { t } = useTranslation('externalAccountProviderDialog');
+  const [selectedProvider, setSelectedProvider] = useState<SamlIdentityProvider | null>(null);
+
+  const handleProviderChange = (provider: SamlIdentityProvider, close: boolean) => {
     setSelectedProvider(provider);
     if (close) {
       onOk(provider.key);
@@ -18,7 +24,7 @@ function ExternalAccountProviderDialog({ providers, isOpen, onCancel, onOk }) {
   };
 
   const handleOk = () => {
-    onOk(selectedProvider.key);
+    onOk(selectedProvider!.key);
   };
 
   const handleCancel = () => {
@@ -60,12 +66,5 @@ function ExternalAccountProviderDialog({ providers, isOpen, onCancel, onOk }) {
     </Modal>
   );
 }
-
-ExternalAccountProviderDialog.propTypes = {
-  providers: PropTypes.arrayOf(samlIdentityProviderClientShape).isRequired,
-  isOpen: PropTypes.bool.isRequired,
-  onCancel: PropTypes.func.isRequired,
-  onOk: PropTypes.func.isRequired
-};
 
 export default ExternalAccountProviderDialog;

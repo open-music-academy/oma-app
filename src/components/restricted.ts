@@ -1,8 +1,13 @@
-import PropTypes from 'prop-types';
+import type { ReactNode } from 'react';
 import { useUser } from './user-context.tsx';
-import { hasUserPermission } from '../domain/permissions.ts';
+import { type Permission, hasUserPermission } from '../domain/permissions.ts';
 
-function Restricted({ to, children = null }) {
+type RestrictedProps = {
+  children?: ReactNode | null;
+  to: Permission | Permission[];
+};
+
+function Restricted({ to, children = null }: RestrictedProps) {
   const user = useUser();
 
   if (!to) {
@@ -13,10 +18,5 @@ function Restricted({ to, children = null }) {
   const allPermissionsGranted = permissionsToCheck.every(perm => hasUserPermission(user, perm));
   return allPermissionsGranted ? children : null;
 }
-
-Restricted.propTypes = {
-  children: PropTypes.node,
-  to: PropTypes.oneOfType([PropTypes.string, PropTypes.arrayOf(PropTypes.string)]).isRequired
-};
 
 export default Restricted;

@@ -4,7 +4,7 @@ import type Cropper from 'cropperjs';
 import { useTranslation } from 'react-i18next';
 import { Tooltip } from './tooltip.tsx';
 import { Button } from './ui/button.tsx';
-import JsDimensionsProvider from './dimensions-provider.tsx';
+import DimensionsProvider from './dimensions-provider.tsx';
 import { IMAGE_OPTIMIZATION_QUALITY, IMAGE_OPTIMIZATION_THRESHOLD_WIDTH } from '../domain/constants.ts';
 import {
   IconArrowAutofitHeight,
@@ -19,11 +19,6 @@ import { noop } from '../utils/noop.ts';
 
 // An editor that crops, zooms, rotates and flips an image file with Cropper.js (loaded on first use); `editorRef`
 // gives the parent `getCroppedFile`, which renders the result as a file of the original type.
-
-// The provider is JavaScript: it renders its child function with the size of its container
-const DimensionsProvider = JsDimensionsProvider as unknown as (props: {
-  children: (dimensions: { containerWidth: number; containerHeight: number }) => ReactNode;
-}) => ReactNode;
 
 export type ImageEditorApi = {
   getCroppedFile: (maxWidth?: number, quality?: number) => Promise<File>;

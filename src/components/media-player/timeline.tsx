@@ -66,7 +66,7 @@ function Timeline({
   });
 
   const handleSegmentDelete = (segment: Segment) => {
-    confirmDelete(t, segment.title, () => {
+    confirmDelete(t, segment.title!, () => {
       onPartDelete(segment.key);
     });
   };

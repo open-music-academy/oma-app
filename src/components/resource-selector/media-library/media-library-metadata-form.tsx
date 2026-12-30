@@ -1,9 +1,10 @@
 import Info from '../../info.tsx';
-import PropTypes from 'prop-types';
 import React, { useMemo } from 'react';
 import TagSelect from '../../tag-select.tsx';
 import { useStore } from '@tanstack/react-form';
-import { useAppForm } from '../../form.tsx';
+import type { RefObject } from 'react';
+import { type AnyFormApi, useAppForm } from '../../form.tsx';
+import type { MediaLibraryItemMetadata } from '../shared/types.ts';
 import { Checkbox } from '../../checkbox.tsx';
 import { Radio } from '../../radio.tsx';
 import Logger from '../../../common/logger.ts';
@@ -18,10 +19,26 @@ import { maxMediaLibraryItemShortDescriptionLength } from '../../../domain/valid
 
 const RadioGroup = Radio.Group;
 
+type FieldWithForm = { form: { getFieldValue: (name: 'allRightsReserved') => boolean } };
+
 const logger = new Logger(import.meta.url);
+
+export type MediaLibraryMetadataFormValues = MediaLibraryItemMetadata & {
+  optimizeImages: boolean;
+  allRightsReservedConfirmed: boolean;
+};
 
 // The metadata of media library items. `formRef` receives the form (made with `useAppForm`): the parent submits it with
 // `submitForm` and resets it with `reset()`.
+type MediaLibraryMetadataFormProps = {
+  formRef: RefObject<AnyFormApi | null>;
+  file?: Partial<MediaLibraryItemMetadata> | null;
+  useOptimizeImages?: boolean;
+  disableOptimizeImages?: boolean;
+  useAllRightsReserved?: boolean;
+  onFinish: (values: MediaLibraryMetadataFormValues) => void;
+};
+
 function MediaLibraryMetadataForm({
   formRef,
   file = null,
@@ -29,11 +46,11 @@ function MediaLibraryMetadataForm({
   useOptimizeImages = true,
   disableOptimizeImages = false,
   onFinish
-}) {
+}: MediaLibraryMetadataFormProps) {
   const { t } = useTranslation('mediaLibraryMetadataForm');
   const mediaLibraryApiClient = useSessionAwareApiClient(MediaLibraryApiClient);
 
-  const initialFormValues = useMemo(() => {
+  const initialFormValues = useMemo((): MediaLibraryMetadataFormValues => {
     return {
       shortDescription: '',
       languages: [],
@@ -62,7 +79,7 @@ function MediaLibraryMetadataForm({
     [t]
   );
 
-  const handleMediaLibraryTagSuggestionsNeeded = searchText => {
+  const handleMediaLibraryTagSuggestionsNeeded = (searchText: string) => {
     return mediaLibraryApiClient.getMediaLibraryTagSuggestions(searchText).catch(error => {
       handleApiError({ error, logger, t });
       return [];
@@ -75,19 +92,19 @@ function MediaLibraryMetadataForm({
     for (const [name, value] of [
       ['licenses', []],
       ['allRightsReservedConfirmed', false]
-    ]) {
-      form.setFieldValue(name, value, { dontUpdateMeta: true, dontValidate: true });
+    ] as const) {
+      form.setFieldValue(name, value as string[] & boolean, { dontUpdateMeta: true, dontValidate: true });
       form.setFieldMeta(name, meta => ({ ...meta, errorMap: {}, isTouched: false }));
     }
   };
 
-  const validateLicenses = ({ value, fieldApi }) =>
+  const validateLicenses = ({ value, fieldApi }: { value: string[]; fieldApi: FieldWithForm }) =>
     !fieldApi.form.getFieldValue('allRightsReserved') && !value?.length ? t('licensesRequired') : undefined;
 
-  const validateAllRightsReservedConfirmed = ({ value, fieldApi }) =>
+  const validateAllRightsReservedConfirmed = ({ value, fieldApi }: { value: boolean; fieldApi: FieldWithForm }) =>
     fieldApi.form.getFieldValue('allRightsReserved') && !value ? t('common:confirmationValidationMessage') : undefined;
 
-  const validateTags = ({ value }) => (value?.length ? undefined : t('tagsRequired'));
+  const validateTags = ({ value }: { value: string[] }) => (value?.length ? undefined : t('tagsRequired'));
 
   return (
     <form.AppForm>
@@ -165,20 +182,5 @@ function MediaLibraryMetadataForm({
     </form.AppForm>
   );
 }
-
-MediaLibraryMetadataForm.propTypes = {
-  formRef: PropTypes.shape({ current: PropTypes.object }).isRequired,
-  file: PropTypes.shape({
-    shortDescription: PropTypes.string,
-    languages: PropTypes.arrayOf(PropTypes.string),
-    allRightsReserved: PropTypes.bool,
-    licenses: PropTypes.arrayOf(PropTypes.string),
-    tags: PropTypes.arrayOf(PropTypes.string)
-  }),
-  useOptimizeImages: PropTypes.bool,
-  disableOptimizeImages: PropTypes.bool,
-  useAllRightsReserved: PropTypes.bool,
-  onFinish: PropTypes.func.isRequired
-};
 
 export default MediaLibraryMetadataForm;

@@ -1,37 +1,19 @@
-// The files that the resource selector's screens and viewers show (formerly the prop-types shapes commonMediaFileShape,
-// mediaLibraryItemShape and wikimediaFileShape in src/ui/default-prop-types.js)
+import type { MEDIA_SEARCH_RESOURCE_TYPE, ValueOf } from '../../../domain/constants.ts';
+import type { processWikimediaResponse } from '../../../utils/wikimedia-utils.ts';
+import type { ClientMediaLibraryItem, ClientRoomMediaItem } from '../../../ui/client-types.ts';
 
-type UserRef = { _id: string; displayName: string };
+// The files that the resource selector's screens and viewers show
 
-export type CommonMediaFile = {
-  _id: string;
-  name: string;
-  url: string;
-  portableUrl: string;
-  createdOn: string;
-  size: number;
-};
+export type CommonMediaFile = Pick<ClientRoomMediaItem, '_id' | 'name' | 'url' | 'portableUrl' | 'createdOn' | 'size'>;
 
-export type MediaLibraryItem = CommonMediaFile & {
-  resourceType: string;
-  contentType: string;
-  createdBy: UserRef;
-  updatedBy: UserRef;
-  updatedOn: string;
-  shortDescription: string;
-  languages: string[];
-  licenses: string[];
-  allRightsReserved: boolean;
-  tags: string[];
-};
+export type MediaLibraryItem = ClientMediaLibraryItem;
 
-export type WikimediaFile = {
-  pageId: number;
-  pageUrl: string;
-  name: string;
-  url: string;
-  thumbnailUrl?: string;
-  updatedOn?: string;
-  size: number;
-  mimeType: string;
-};
+export type WikimediaFile = ReturnType<typeof processWikimediaResponse>['files'][number];
+
+export type MediaSearchParams = { searchTerm: string; searchResourceType: ValueOf<typeof MEDIA_SEARCH_RESOURCE_TYPE> };
+
+/** The metadata of a media library item that the user enters */
+export type MediaLibraryItemMetadata = Pick<
+  MediaLibraryItem,
+  'shortDescription' | 'languages' | 'licenses' | 'allRightsReserved' | 'tags'
+>;

@@ -1,5 +1,6 @@
+import type { ReactNode } from 'react';
+import type { ClientRoomInvitation, ClientRoomMember, PublicUser } from '../ui/client-types.ts';
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import routes from '../utils/routes.ts';
 import urlUtils from '../utils/url-utils.ts';
@@ -12,8 +13,19 @@ import FavoriteToggle from './favorite-toggle.tsx';
 import { useDateFormat } from './locale-context.tsx';
 import { AVATAR_SIZE, FAVORITE_TYPE } from '../domain/constants.ts';
 import { IconInfoCircle, IconMail } from './icons/icons.tsx';
-import { favoriteUserShape, roomInvitationShape, roomMemberShape } from '../ui/default-prop-types.js';
 import { noop } from '../utils/noop.ts';
+
+// `accounClosedOn` is a misspelling in the code below: it is never set (see there)
+type CardUser = Partial<Omit<PublicUser, 'email'>> & { accounClosedOn?: undefined };
+
+type UserCardProps = {
+  favoriteUser?: { id: string; type: string; setOn: string; favoritedByCount?: number; data: PublicUser } | null;
+  roomMember?: ClientRoomMember | null;
+  roomInvitation?: (ClientRoomInvitation & { userId?: string; avatarUrl?: string }) | null;
+  onToggleFavorite?: (userId: string, isFavorite: boolean) => void;
+  onDeleteRoomMember?: () => void;
+  onDeleteRoomInvitation?: () => void;
+};
 
 function UserCard({
   favoriteUser = null,
@@ -22,18 +34,18 @@ function UserCard({
   onToggleFavorite = noop,
   onDeleteRoomMember = noop,
   onDeleteRoomInvitation = noop
-}) {
+}: UserCardProps) {
   const { formatDate } = useDateFormat();
   const { t } = useTranslation('userCard');
 
-  const accessibleUser = favoriteUser?.data || roomMember;
+  const accessibleUser: CardUser | null = favoriteUser?.data || roomMember;
   const userId = favoriteUser?.id || roomMember?.userId || roomInvitation?.userId;
   const userEmail = favoriteUser?.data?.email || roomMember?.email || roomInvitation?.email;
   const avatarUrl = favoriteUser?.data?.avatarUrl || roomMember?.avatarUrl || roomInvitation?.avatarUrl;
 
   const handleCardClick = () => {
     if (accessibleUser) {
-      window.location = routes.getUserProfileUrl(userId);
+      window.location.href = routes.getUserProfileUrl(userId!);
     }
   };
 
@@ -41,9 +53,9 @@ function UserCard({
     return (
       <div key="favorite">
         <FavoriteToggle
-          id={userId}
+          id={userId!}
           type={FAVORITE_TYPE.user}
-          onToggle={isFavorite => onToggleFavorite(userId, isFavorite)}
+          onToggle={(isFavorite: boolean) => onToggleFavorite(userId!, isFavorite)}
         />
       </div>
     );
@@ -52,14 +64,14 @@ function UserCard({
   const renderEmailAction = () => {
     return (
       <Tooltip title={t('sendEmailTo', { email: userEmail })} key="email">
-        <a aria-label="Send email" href={`mailto:${encodeURIComponent(userEmail)}`}>
+        <a aria-label="Send email" href={`mailto:${encodeURIComponent(userEmail!)}`}>
           <IconMail />
         </a>
       </Tooltip>
     );
   };
 
-  const renderInfoAction = info => {
+  const renderInfoAction = (info: ReactNode) => {
     return (
       <Tooltip title={info} key="info">
         <div className="cursor-help">
@@ -127,7 +139,7 @@ function UserCard({
           shape="circle"
           size={AVATAR_SIZE}
           className="border border-border-light m-[0_auto]"
-          src={avatarUrl || urlUtils.getGravatarUrl()}
+          src={avatarUrl || urlUtils.getGravatarUrl(undefined)}
         />
         <div className="truncate text-center font-bold">
           {accessibleUser?.displayName}
@@ -135,6 +147,7 @@ function UserCard({
         </div>
         <div className="line-clamp-3 text-center text-(length:--oma-font-size-sm)">
           {!!accessibleUser
+            // Misspelled, so it is always undefined (a known bug, kept as it was)
             && !accessibleUser.accounClosedOn
             && (accessibleUser.shortDescription || accessibleUser.organization)}
           <div className="pointer-events-none cursor-default text-foreground-secondary italic">
@@ -146,20 +159,5 @@ function UserCard({
     </Card>
   );
 }
-
-UserCard.propTypes = {
-  favoriteUser: PropTypes.shape({
-    id: PropTypes.string.isRequired,
-    type: PropTypes.string.isRequired,
-    setOn: PropTypes.string.isRequired,
-    favoritedByCount: PropTypes.number,
-    data: favoriteUserShape.isRequired
-  }),
-  roomMember: roomMemberShape,
-  roomInvitation: roomInvitationShape,
-  onToggleFavorite: PropTypes.func,
-  onDeleteRoomMember: PropTypes.func,
-  onDeleteRoomInvitation: PropTypes.func
-};
 
 export default UserCard;

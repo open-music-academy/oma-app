@@ -20,7 +20,7 @@ export default function MediaLibraryMetadataFormWidget() {
   return (
     <Sample
       title="MediaLibraryMetadataForm"
-      source="src/components/resource-selector/media-library/media-library-metadata-form.jsx"
+      source="src/components/resource-selector/media-library/media-library-metadata-form.tsx"
     >
       <SampleSection title="Form">
         <MediaLibraryMetadataForm formRef={formRef} onFinish={setResult} />

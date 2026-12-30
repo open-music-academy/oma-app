@@ -1,6 +1,5 @@
 import React from 'react';
 import { Tooltip } from './tooltip.tsx';
-import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import { IconInbox, IconKey, IconShieldCheck, IconUsersGroup } from './icons/icons.tsx';
 
@@ -8,7 +7,16 @@ import { IconInbox, IconKey, IconShieldCheck, IconUsersGroup } from './icons/ico
 const largeBadgeClassName =
   'flex h-[32px] w-[32px] cursor-help items-center justify-center rounded-[50%] bg-background-base text-(length:--oma-font-size-lg) text-foreground-secondary';
 
-function DocumentBadgesCell({ publicContext }) {
+type DocumentBadgesCellProps = {
+  publicContext: {
+    archived: boolean;
+    verified: boolean;
+    protected: boolean;
+    allowedEditors: unknown[];
+  };
+};
+
+function DocumentBadgesCell({ publicContext }: DocumentBadgesCellProps) {
   const { t } = useTranslation('documentBadgesCell');
 
   return (
@@ -44,14 +52,5 @@ function DocumentBadgesCell({ publicContext }) {
     </div>
   );
 }
-
-DocumentBadgesCell.propTypes = {
-  publicContext: PropTypes.shape({
-    archived: PropTypes.bool.isRequired,
-    verified: PropTypes.bool.isRequired,
-    protected: PropTypes.bool.isRequired,
-    allowedEditors: PropTypes.array.isRequired
-  }).isRequired
-};
 
 export default DocumentBadgesCell;

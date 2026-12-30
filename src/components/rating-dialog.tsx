@@ -1,4 +1,4 @@
-import PropTypes from 'prop-types';
+import type { ClientDocumentRating } from '../ui/client-types.ts';
 import Logger from '../common/logger.ts';
 import StarRating from './star-rating.tsx';
 import { useUser } from './user-context.tsx';
@@ -11,7 +11,6 @@ import { Spin } from './spin.tsx';
 import { Divider } from './divider.tsx';
 import { handleApiError } from '../ui/error-helper.ts';
 import { useSessionAwareApiClient } from '../ui/api-helper.ts';
-import { documentRatingShape } from '../ui/default-prop-types.js';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import DocumentRatingApiClient from '../api-clients/document-rating-api-client.ts';
 import { modalBodyClassName, modalClassName } from './utility-classes.ts';
@@ -20,12 +19,19 @@ const logger = new Logger(import.meta.url);
 
 const STAR_STROKE_COLOR = 'rgb(250, 219, 20)';
 
-function RatingDialog({ documentRating, isOpen, onDocumentRatingChange, onClose }) {
+type RatingDialogProps = {
+  documentRating: ClientDocumentRating;
+  isOpen: boolean;
+  onDocumentRatingChange: (documentRating: ClientDocumentRating) => void;
+  onClose: () => void;
+};
+
+function RatingDialog({ documentRating, isOpen, onDocumentRatingChange, onClose }: RatingDialogProps) {
   const user = useUser();
   const { t } = useTranslation('ratingDialog');
   const [isSaving, setIsSaving] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [userRatingValue, setUserRatingValue] = useState(null);
+  const [userRatingValue, setUserRatingValue] = useState<number | null>(null);
   const documentRatingApiClient = useSessionAwareApiClient(DocumentRatingApiClient);
 
   const { documentId } = documentRating;
@@ -47,7 +53,7 @@ function RatingDialog({ documentRating, isOpen, onDocumentRatingChange, onClose 
     }
   }, [isOpen, user, loadRating]);
 
-  const handleUserRatingValueChange = async val => {
+  const handleUserRatingValueChange = async (val: number) => {
     try {
       setIsSaving(true);
       setUserRatingValue(val);
@@ -122,12 +128,5 @@ function RatingDialog({ documentRating, isOpen, onDocumentRatingChange, onClose 
     </Modal>
   );
 }
-
-RatingDialog.propTypes = {
-  documentRating: documentRatingShape.isRequired,
-  isOpen: PropTypes.bool.isRequired,
-  onDocumentRatingChange: PropTypes.func.isRequired,
-  onClose: PropTypes.func.isRequired
-};
 
 export default RatingDialog;

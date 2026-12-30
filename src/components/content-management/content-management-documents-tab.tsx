@@ -1,6 +1,14 @@
-import by from 'thenby';
+import type { TFunction } from 'i18next';
+import type { ChangeEvent, ComponentProps } from 'react';
+import type { ValueOf } from '../../domain/constants.ts';
+import type { Sorting } from '../sorting-selector.tsx';
+import type { DocumentMetadataModalMode } from '../document-metadata-modal-utils.ts';
+import type { DocumentRating } from '../../stores/document-rating-store.ts';
+import type { ClientDocument, ClientDocumentExtendedMetadata, ClientRequest } from '../../ui/client-types.ts';
+import type { SortingDirection } from '../../ui/sorting-hooks.ts';
+import { firstBy as by } from 'thenby';
 import { TAB } from './constants.ts';
-import { DataTable } from '../data-table.tsx';
+import { DataTable, type DataTableColumn } from '../data-table.tsx';
 import { Button } from '../ui/button.tsx';
 import routes from '../../utils/routes.ts';
 import FilterInput from '../filter-input.tsx';
@@ -34,15 +42,31 @@ const SORTING_VALUE = {
   verified: 'verified',
   ratingsCount: 'ratingsCount',
   averageRatingValue: 'averageRatingValue'
-};
+} as const;
 
+type SortingValue = ValueOf<typeof SORTING_VALUE>;
+
+// A document without ratings gets an empty rating without an ID
+type ContentManagementRating = Omit<DocumentRating, '_id'> & { _id: string | null };
+
+type ModalState = Pick<
+  ComponentProps<typeof DocumentMetadataModal>,
+  'mode' | 'isOpen' | 'documentToClone' | 'initialDocumentMetadata'
+>;
+
+// `t` is only needed to clone a document
 function getDocumentMetadataModalState({
   t,
   mode = DOCUMENT_METADATA_MODAL_MODE.create,
   document = null,
   isOpen = false
-}) {
-  let initialDocumentMetadata;
+}: {
+  t?: TFunction;
+  mode?: DocumentMetadataModalMode;
+  document?: ClientDocumentExtendedMetadata | null;
+  isOpen?: boolean;
+}): ModalState {
+  let initialDocumentMetadata: ModalState['initialDocumentMetadata'];
   switch (mode) {
     case DOCUMENT_METADATA_MODAL_MODE.create:
       initialDocumentMetadata = {};
@@ -53,8 +77,8 @@ function getDocumentMetadataModalState({
     case DOCUMENT_METADATA_MODAL_MODE.clone:
       initialDocumentMetadata = {
         ...document,
-        title: `${document.title} ${t('common:copyTitleSuffix')}`,
-        slug: document.slug ? `${document.slug}-${t('common:copySlugSuffix')}` : ''
+        title: `${document!.title} ${t!('common:copyTitleSuffix')}`,
+        slug: document!.slug ? `${document!.slug}-${t!('common:copySlugSuffix')}` : ''
       };
       break;
     default:
@@ -68,7 +92,9 @@ function getDocumentMetadataModalState({
   };
 }
 
-function createTableRows(documents, documentRatings) {
+type TableRow = ReturnType<typeof createTableRows>[number];
+
+function createTableRows(documents: ClientDocumentExtendedMetadata[], documentRatings: ContentManagementRating[]) {
   const documentRatingsByDocumentId = new Map(documentRatings.map(r => [r.documentId, r]));
   return documents.map(doc => {
     const documentRating = documentRatingsByDocumentId.get(doc._id) || {
@@ -89,19 +115,18 @@ function createTableRows(documents, documentRatings) {
       createdBy: doc.createdBy,
       updatedOn: doc.updatedOn,
       updatedBy: doc.updatedBy,
-      user: doc.user,
       contributors: doc.contributors,
-      allowedEditors: doc.publicContext.allowedEditors,
-      protected: doc.publicContext.protected,
-      archived: doc.publicContext.archived,
-      verified: doc.publicContext.verified,
+      allowedEditors: doc.publicContext!.allowedEditors,
+      protected: doc.publicContext!.protected,
+      archived: doc.publicContext!.archived,
+      verified: doc.publicContext!.verified,
       tags: doc.tags,
       rating: documentRating
     };
   });
 }
 
-const getSanitizedQueryFromRequest = request => {
+const getSanitizedQueryFromRequest = (request: ClientRequest) => {
   const query = request.query.tab === TAB.documents ? request.query : {};
 
   const pageNumber = Number(query.page);
@@ -109,8 +134,12 @@ const getSanitizedQueryFromRequest = request => {
 
   return {
     filter: (query.filter || '').trim(),
-    sorting: Object.values(SORTING_VALUE).includes(query.sorting) ? query.sorting : SORTING_VALUE.updatedOn,
-    direction: Object.values(SORTING_DIRECTION).includes(query.direction) ? query.direction : SORTING_DIRECTION.desc,
+    sorting: Object.values(SORTING_VALUE).includes(query.sorting as SortingValue)
+      ? (query.sorting as SortingValue)
+      : SORTING_VALUE.updatedOn,
+    direction: Object.values(SORTING_DIRECTION).includes(query.direction as SortingDirection)
+      ? (query.direction as SortingDirection)
+      : SORTING_DIRECTION.desc,
     page: !isNaN(pageNumber) ? pageNumber : 1,
     pageSize: !isNaN(pageSizeNumber) ? pageSizeNumber : 10
   };
@@ -118,9 +147,9 @@ const getSanitizedQueryFromRequest = request => {
 
 function ContentManagementDocumentsTab() {
   const request = useRequest();
-  const [documents, setDocuments] = useState([]);
+  const [documents, setDocuments] = useState<ClientDocumentExtendedMetadata[]>([]);
   const { t } = useTranslation('contentManagementDocumentsTab');
-  const [documentRatings, setDocumentRatings] = useState([]);
+  const [documentRatings, setDocumentRatings] = useState<ContentManagementRating[]>([]);
   const documentApiClient = useSessionAwareApiClient(DocumentApiClient);
   const [fetchingData, setFetchingData] = useDebouncedFetchingState(true);
   const documentRatingApiClient = useSessionAwareApiClient(DocumentRatingApiClient);
@@ -130,10 +159,10 @@ function ContentManagementDocumentsTab() {
 
   const [filter, setFilter] = useState(requestQuery.filter);
   const [pagination, setPagination] = useState({ page: requestQuery.page, pageSize: requestQuery.pageSize });
-  const [sorting, setSorting] = useState({ value: requestQuery.sorting, direction: requestQuery.direction });
+  const [sorting, setSorting] = useState<Sorting>({ value: requestQuery.sorting, direction: requestQuery.direction });
 
-  const [allRows, setAllRows] = useState([]);
-  const [displayedRows, setDisplayedRows] = useState([]);
+  const [allRows, setAllRows] = useState<TableRow[]>([]);
+  const [displayedRows, setDisplayedRows] = useState<TableRow[]>([]);
 
   const fetchData = useCallback(async () => {
     try {
@@ -200,17 +229,24 @@ function ContentManagementDocumentsTab() {
 
   const tableSorters = useMemo(
     () => ({
-      title: (rowsToSort, direction) => [...rowsToSort].sort(by(row => row.title, { direction, ignoreCase: true })),
-      createdOn: (rowsToSort, direction) => [...rowsToSort].sort(by(row => row.createdOn, direction)),
-      updatedOn: (rowsToSort, direction) => [...rowsToSort].sort(by(row => row.updatedOn, direction)),
-      creator: (rowsToSort, direction) =>
-        [...rowsToSort].sort(by(row => row.createdBy.displayName, { direction, ignoreCase: true })),
-      archived: (rowsToSort, direction) => [...rowsToSort].sort(by(row => row.archived, direction)),
-      protected: (rowsToSort, direction) => [...rowsToSort].sort(by(row => row.protected, direction)),
-      verified: (rowsToSort, direction) => [...rowsToSort].sort(by(row => row.verified, direction)),
-      ratingsCount: (rowsToSort, direction) => [...rowsToSort].sort(by(row => row.rating.ratingsCount, direction)),
-      averageRatingValue: (rowsToSort, direction) =>
-        [...rowsToSort].sort(by(row => row.rating.averageRatingValue, direction))
+      title: (rowsToSort: TableRow[], direction: SortingDirection) =>
+        [...rowsToSort].sort(by((row: TableRow) => row.title, { direction, ignoreCase: true })),
+      createdOn: (rowsToSort: TableRow[], direction: SortingDirection) =>
+        [...rowsToSort].sort(by((row: TableRow) => row.createdOn, direction)),
+      updatedOn: (rowsToSort: TableRow[], direction: SortingDirection) =>
+        [...rowsToSort].sort(by((row: TableRow) => row.updatedOn, direction)),
+      creator: (rowsToSort: TableRow[], direction: SortingDirection) =>
+        [...rowsToSort].sort(by((row: TableRow) => row.createdBy.displayName, { direction, ignoreCase: true })),
+      archived: (rowsToSort: TableRow[], direction: SortingDirection) =>
+        [...rowsToSort].sort(by((row: TableRow) => row.archived, direction)),
+      protected: (rowsToSort: TableRow[], direction: SortingDirection) =>
+        [...rowsToSort].sort(by((row: TableRow) => row.protected, direction)),
+      verified: (rowsToSort: TableRow[], direction: SortingDirection) =>
+        [...rowsToSort].sort(by((row: TableRow) => row.verified, direction)),
+      ratingsCount: (rowsToSort: TableRow[], direction: SortingDirection) =>
+        [...rowsToSort].sort(by((row: TableRow) => row.rating.ratingsCount, direction)),
+      averageRatingValue: (rowsToSort: TableRow[], direction: SortingDirection) =>
+        [...rowsToSort].sort(by((row: TableRow) => row.rating.averageRatingValue, direction))
     }),
     []
   );
@@ -226,26 +262,26 @@ function ContentManagementDocumentsTab() {
         )
       : allRows;
 
-    const sorter = tableSorters[sorting.value];
+    const sorter = tableSorters[sorting.value as SortingValue];
     const sortedRows = sorter ? sorter(filteredRows, sorting.direction) : filteredRows;
 
     setDisplayedRows(sortedRows);
   }, [allRows, filter, sorting, tableSorters]);
 
-  const handlePageChange = (page, pageSize) => {
+  const handlePageChange = (page: number, pageSize: number) => {
     setPagination({ page, pageSize });
   };
 
-  const handleSortingChange = ({ value, direction }) => {
+  const handleSortingChange = ({ value, direction }: Sorting) => {
     setSorting({ value, direction });
   };
 
-  const handleFilterChange = event => {
+  const handleFilterChange = (event: ChangeEvent<HTMLInputElement>) => {
     const newFilter = event.target.value;
     setFilter(newFilter);
   };
 
-  const handleDocumentEditClick = row => {
+  const handleDocumentEditClick = (row: TableRow) => {
     const document = documents.find(d => d._id === row.documentId);
     setDocumentMetadataModalState(
       getDocumentMetadataModalState({
@@ -257,7 +293,7 @@ function ContentManagementDocumentsTab() {
     );
   };
 
-  const handleDocumentCloneClick = row => {
+  const handleDocumentCloneClick = (row: TableRow) => {
     const document = documents.find(d => d._id === row.documentId);
     setDocumentMetadataModalState(
       getDocumentMetadataModalState({
@@ -278,12 +314,12 @@ function ContentManagementDocumentsTab() {
     );
   };
 
-  const handleDocumentMetadataModalSave = (savedDocuments, templateDocumentId) => {
+  const handleDocumentMetadataModalSave = (savedDocuments: ClientDocument[], templateDocumentId: string | null) => {
     setDocumentMetadataModalState(prev => ({ ...prev, isOpen: false }));
     switch (documentMetadataModalState.mode) {
       case DOCUMENT_METADATA_MODAL_MODE.create:
       case DOCUMENT_METADATA_MODAL_MODE.clone:
-        window.location = routes.getDocUrl({
+        window.location.href = routes.getDocUrl({
           id: savedDocuments[0]._id,
           slug: savedDocuments[0].slug,
           view: DOC_VIEW_QUERY_PARAM.edit,
@@ -292,7 +328,10 @@ function ContentManagementDocumentsTab() {
         break;
       case DOCUMENT_METADATA_MODAL_MODE.update:
         setDocuments(oldDocuments => {
-          return savedDocuments.reduce((all, doc) => replaceItem(all, doc), oldDocuments);
+          return savedDocuments.reduce(
+            (all: ClientDocumentExtendedMetadata[], doc) => replaceItem(all, doc),
+            oldDocuments
+          );
         });
         break;
       default:
@@ -304,13 +343,13 @@ function ContentManagementDocumentsTab() {
     setDocumentMetadataModalState(prev => ({ ...prev, isOpen: false }));
   };
 
-  const renderDocumentTitle = row => {
+  const renderDocumentTitle = (row: TableRow) => {
     return (
       <ResourceTitleCell
         title={row.title}
         shortDescription={row.shortDescription}
         url={routes.getDocUrl({ id: row._id, slug: row.slug })}
-        documentRating={row.rating}
+        documentRating={row.rating as ComponentProps<typeof ResourceTitleCell>['documentRating']}
         createdOn={row.createdOn}
         createdBy={row.createdBy}
         updatedOn={row.updatedOn}
@@ -319,9 +358,9 @@ function ContentManagementDocumentsTab() {
     );
   };
 
-  const renderCellTags = row => <TagsExpander tags={row.tags} />;
+  const renderCellTags = (row: TableRow) => <TagsExpander tags={row.tags} />;
 
-  const renderDocumentActions = row => {
+  const renderDocumentActions = (row: TableRow) => {
     return (
       <div>
         <ActionButtonGroup>
@@ -342,11 +381,11 @@ function ContentManagementDocumentsTab() {
     );
   };
 
-  const renderDocumentBadges = row => {
+  const renderDocumentBadges = (row: TableRow) => {
     return <DocumentBadgesCell publicContext={row} />;
   };
 
-  const columns = [
+  const columns: DataTableColumn<TableRow>[] = [
     { id: 'title', header: t('common:title'), cell: ({ row }) => renderDocumentTitle(row.original) },
     {
       id: 'tags',

@@ -1,15 +1,20 @@
 import { Modal } from '../../modal.tsx';
-import PropTypes from 'prop-types';
 import React, { useEffect, useState } from 'react';
 import { useIsMounted } from '../../../ui/hooks.ts';
 import FileEditorScreen from '../shared/file-editor-screen.tsx';
-import RoomMediaUploadScreen from './room-media-upload-screen.tsx';
-import { browserFileType } from '../../../ui/default-prop-types.js';
+import RoomMediaUploadScreen, { type QueuedFile } from './room-media-upload-screen.tsx';
 import { modalClassName } from '../../utility-classes.ts';
 
-function RoomMediaUploadModal({ isOpen, files, onOk, onCancel }) {
+type RoomMediaUploadModalProps = {
+  files: File[];
+  isOpen: boolean;
+  onOk: () => void;
+  onCancel: () => void;
+};
+
+function RoomMediaUploadModal({ isOpen, files, onOk, onCancel }: RoomMediaUploadModalProps) {
   const isMounted = useIsMounted();
-  const [uploadQueue, setUploadQueue] = useState([]);
+  const [uploadQueue, setUploadQueue] = useState<QueuedFile[]>([]);
   const [currentEditedFileIndex, setCurrentEditedFileIndex] = useState(-1);
   const [currentPreviewedFileIndex, setCurrentPreviewedFileIndex] = useState(0);
 
@@ -18,7 +23,7 @@ function RoomMediaUploadModal({ isOpen, files, onOk, onCancel }) {
     setUploadQueue(files.map(file => ({ file, isPristine: true })));
   }, [files]);
 
-  const handleEditFileClick = fileIndex => {
+  const handleEditFileClick = (fileIndex: number) => {
     setCurrentEditedFileIndex(fileIndex);
   };
 
@@ -26,14 +31,14 @@ function RoomMediaUploadModal({ isOpen, files, onOk, onCancel }) {
     setCurrentEditedFileIndex(-1);
   };
 
-  const handleEditApplyClick = newFile => {
+  const handleEditApplyClick = (newFile: File) => {
     setUploadQueue(queue =>
       queue.map((item, index) => (index !== currentEditedFileIndex ? item : { file: newFile, isPristine: false }))
     );
     setCurrentEditedFileIndex(-1);
   };
 
-  const handleFileClick = fileIndex => {
+  const handleFileClick = (fileIndex: number) => {
     setCurrentPreviewedFileIndex(fileIndex);
   };
 
@@ -76,12 +81,5 @@ function RoomMediaUploadModal({ isOpen, files, onOk, onCancel }) {
     )
   );
 }
-
-RoomMediaUploadModal.propTypes = {
-  files: PropTypes.arrayOf(browserFileType).isRequired,
-  isOpen: PropTypes.bool.isRequired,
-  onOk: PropTypes.func.isRequired,
-  onCancel: PropTypes.func.isRequired
-};
 
 export default RoomMediaUploadModal;

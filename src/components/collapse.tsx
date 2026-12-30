@@ -38,7 +38,7 @@ type CollapseProps = {
   items?: CollapseItem[];
   // Without items, children are rendered as they are inside the box, as antd's Collapse does with them
   children?: ReactNode;
-  activeKey?: CollapseKey | CollapseKey[];
+  activeKey?: CollapseKey | CollapseKey[] | null;
   defaultActiveKey?: CollapseKey | CollapseKey[];
   onChange?: (keys: string[]) => void;
   accordion?: boolean;
@@ -55,7 +55,7 @@ type CollapseProps = {
   style?: CSSProperties;
 };
 
-function toKeys(value: CollapseKey | CollapseKey[] | undefined) {
+function toKeys(value: CollapseKey | CollapseKey[] | null | undefined) {
   if (value === undefined || value === null) {
     return [];
   }

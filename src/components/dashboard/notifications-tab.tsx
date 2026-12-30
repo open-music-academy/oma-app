@@ -1,5 +1,5 @@
+import type { ClientNotificationGroup } from '../../ui/client-types.ts';
 import React from 'react';
-import PropTypes from 'prop-types';
 import Spinner from '../spinner.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
@@ -13,13 +13,24 @@ import { EVENT_TYPE } from '../../domain/constants.ts';
 import CommentIcon from '../icons/general/comment-icon.tsx';
 import MessageIcon from '../icons/general/message-icon.tsx';
 import WriteIconIcon from '../icons/general/write-icon.tsx';
-import { notificationGroupShape } from '../../ui/default-prop-types.js';
 
-function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGroup, onRemoveNotifications }) {
+type NotificationsTabProps = {
+  loading: boolean;
+  notificationGroups: ClientNotificationGroup[];
+  onRemoveNotificationGroup: (notificationGroup: ClientNotificationGroup) => void;
+  onRemoveNotifications: () => void;
+};
+
+function NotificationsTab({
+  loading,
+  notificationGroups,
+  onRemoveNotificationGroup,
+  onRemoveNotifications
+}: NotificationsTabProps) {
   const { formatDate } = useDateFormat();
   const { t } = useTranslation('notificationsTab');
 
-  const renderNotificationGroup = notificationGroup => {
+  const renderNotificationGroup = (notificationGroup: ClientNotificationGroup) => {
     let icon;
     let href;
     let title;
@@ -31,8 +42,8 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
 
     if (notificationGroup.eventType === EVENT_TYPE.documentRevisionCreated) {
       icon = <WriteIconIcon />;
-      title = documentNotAvailable ? t('common:documentNotAvailable') : notificationGroup.eventParams.document.title;
-      href = documentNotAvailable ? null : routes.getDocUrl({ id: notificationGroup.eventParams.document._id });
+      title = documentNotAvailable ? t('common:documentNotAvailable') : notificationGroup.eventParams.document!.title;
+      href = documentNotAvailable ? null : routes.getDocUrl({ id: notificationGroup.eventParams.document!._id });
 
       if (!notificationGroup.eventParams.document) {
         description = t('documentRevisionCreatedNotification');
@@ -45,8 +56,8 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
 
     if (notificationGroup.eventType === EVENT_TYPE.documentCommentCreated) {
       icon = <CommentIcon />;
-      title = documentNotAvailable ? t('common:documentNotAvailable') : notificationGroup.eventParams.document.title;
-      href = documentNotAvailable ? null : routes.getDocUrl({ id: notificationGroup.eventParams.document._id });
+      title = documentNotAvailable ? t('common:documentNotAvailable') : notificationGroup.eventParams.document!.title;
+      href = documentNotAvailable ? null : routes.getDocUrl({ id: notificationGroup.eventParams.document!._id });
 
       if (!notificationGroup.eventParams.document) {
         description = t('documentCommentCreatedNotification');
@@ -59,8 +70,8 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
 
     if (notificationGroup.eventType === EVENT_TYPE.roomMessageCreated) {
       icon = <MessageIcon />;
-      title = roomNotAvailable ? t('common:roomNotAvailable') : notificationGroup.eventParams.room.name;
-      href = roomNotAvailable ? null : routes.getRoomUrl({ id: notificationGroup.eventParams.room._id });
+      title = roomNotAvailable ? t('common:roomNotAvailable') : notificationGroup.eventParams.room!.name;
+      href = roomNotAvailable ? null : routes.getRoomUrl({ id: notificationGroup.eventParams.room!._id });
       description = t('roomMessageCreatedNotification');
     }
 
@@ -70,7 +81,7 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
       title = documentInputNotAvailable ? t('documentInputNotAvailable') : documentTitle;
       href = documentInputNotAvailable
         ? null
-        : routes.getDocumentInputUrl(notificationGroup.eventParams.documentInput._id);
+        : routes.getDocumentInputUrl(notificationGroup.eventParams.documentInput!._id);
       description = t('documentInputCreatedNotification');
     }
 
@@ -80,7 +91,7 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
       title = documentInputNotAvailable ? t('documentInputNotAvailable') : documentTitle;
       href = documentInputNotAvailable
         ? null
-        : routes.getDocumentInputUrl(notificationGroup.eventParams.documentInput._id);
+        : routes.getDocumentInputUrl(notificationGroup.eventParams.documentInput!._id);
       description = t('documentInputCommentCreatedNotification');
     }
 
@@ -152,12 +163,5 @@ function NotificationsTab({ loading, notificationGroups, onRemoveNotificationGro
     </div>
   );
 }
-
-NotificationsTab.propTypes = {
-  loading: PropTypes.bool.isRequired,
-  notificationGroups: PropTypes.arrayOf(notificationGroupShape).isRequired,
-  onRemoveNotificationGroup: PropTypes.func.isRequired,
-  onRemoveNotifications: PropTypes.func.isRequired
-};
 
 export default NotificationsTab;

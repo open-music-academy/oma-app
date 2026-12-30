@@ -1,14 +1,21 @@
 import React from 'react';
 import { Switch } from '../switch.tsx';
-import PropTypes from 'prop-types';
 import { IconCheck } from '../icons/icons.tsx';
 import { useDateFormat } from '../locale-context.tsx';
 import CloseIcon from '../icons/general/close-icon.tsx';
 
-function UserAccountLockedStateEditor({ userAccountLockedOn = PropTypes.null, onAccountLockedOnChange }) {
+type UserAccountLockedStateEditorProps = {
+  userAccountLockedOn?: string | null;
+  onAccountLockedOnChange: (accountLockedOn: string | null) => unknown;
+};
+
+function UserAccountLockedStateEditor({
+  userAccountLockedOn,
+  onAccountLockedOnChange
+}: UserAccountLockedStateEditorProps) {
   const { formatDate } = useDateFormat();
 
-  const handleAccountLockedStateChange = isAccountLocked => {
+  const handleAccountLockedStateChange = (isAccountLocked: boolean) => {
     const accountLockedOn = isAccountLocked ? new Date().toISOString() : null;
     onAccountLockedOnChange(accountLockedOn);
   };
@@ -30,10 +37,5 @@ function UserAccountLockedStateEditor({ userAccountLockedOn = PropTypes.null, on
     </div>
   );
 }
-
-UserAccountLockedStateEditor.propTypes = {
-  userAccountLockedOn: PropTypes.string,
-  onAccountLockedOnChange: PropTypes.func.isRequired
-};
 
 export default UserAccountLockedStateEditor;

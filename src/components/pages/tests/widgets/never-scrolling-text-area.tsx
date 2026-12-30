@@ -14,7 +14,7 @@ const ALIGNMENTS = [
 
 export default function NeverScrollingTextAreaWidget() {
   return (
-    <Sample title="NeverScrollingTextArea" source="src/components/never-scrolling-text-area.jsx">
+    <Sample title="NeverScrollingTextArea" source="src/components/never-scrolling-text-area.tsx">
       <SampleSection title="Grid aligned (3, 4 and 5 rows at least)">
         <div className={GRID}>
           {[3, 4, 5].map(minRows => (

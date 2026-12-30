@@ -1,5 +1,6 @@
+import type { ChangeEvent } from 'react';
+import type { ClientDocumentInput } from '../../ui/client-types.ts';
 import { cn } from 'cn';
-import PropTypes from 'prop-types';
 import prettyBytes from 'pretty-bytes';
 import EmptyState from '../empty-state.tsx';
 import routes from '../../utils/routes.ts';
@@ -24,20 +25,24 @@ import { commentsCountClassName, dangerActionButtonClassName } from '../utility-
 
 const logger = new Logger(import.meta.url);
 
-export default function RoomDocumentInputs({ roomId }) {
+type RoomDocumentInputsProps = {
+  roomId: string;
+};
+
+export default function RoomDocumentInputs({ roomId }: RoomDocumentInputsProps) {
   const { uiLocale } = useLocale();
   const { formatDate } = useDateFormat();
   const roomMediaContext = useRoomMediaContext();
   const { t } = useTranslation('roomDocumentInputs');
-  const setRoomMediaContext = useSetRoomMediaContext();
+  const setRoomMediaContext = useSetRoomMediaContext()!;
   const roomApiClient = useSessionAwareApiClient(RoomApiClient);
   const documentInputApiClient = useSessionAwareApiClient(DocumentInputApiClient);
 
   const [isSaving, setIsSaving] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [filterText, setFilterText] = useState(null);
-  const [documentInputs, setDocumentInputs] = useState([]);
-  const [filteredDocumentInputs, setFilteredDocumentInputs] = useState([]);
+  const [filterText, setFilterText] = useState<string | null>(null);
+  const [documentInputs, setDocumentInputs] = useState<ClientDocumentInput[]>([]);
+  const [filteredDocumentInputs, setFilteredDocumentInputs] = useState<ClientDocumentInput[]>([]);
 
   const loadInitialData = useCallback(async () => {
     try {
@@ -60,7 +65,7 @@ export default function RoomDocumentInputs({ roomId }) {
 
     const newFilteredDocumentInputs = lowerCasedFilter
       ? documentInputs.filter(documentInput => {
-          const matchesDocumentTitle = documentInput.documentTitle.toLowerCase().includes(lowerCasedFilter);
+          const matchesDocumentTitle = documentInput.documentTitle!.toLowerCase().includes(lowerCasedFilter);
           const matchesUserDisplayName = documentInput.createdBy.displayName.toLowerCase().includes(lowerCasedFilter);
           return matchesDocumentTitle || matchesUserDisplayName;
         })
@@ -69,19 +74,19 @@ export default function RoomDocumentInputs({ roomId }) {
     setFilteredDocumentInputs(newFilteredDocumentInputs);
   }, [documentInputs, filterText]);
 
-  const handleFilterTextChange = event => {
+  const handleFilterTextChange = (event: ChangeEvent<HTMLInputElement>) => {
     const { value } = event.target;
     setFilterText(value);
   };
 
-  const handleDeleteDocumentInput = async documentInput => {
+  const handleDeleteDocumentInput = async (documentInput: ClientDocumentInput) => {
     setIsSaving(true);
     try {
       await documentInputApiClient.hardDeleteDocumentInput(documentInput._id);
       const documentInputApiResponse = await documentInputApiClient.getDocumentInputsByRoomId(roomId);
       const singleRoomMediaOverview = await roomApiClient.getSingleRoomMediaOverview({ roomId });
       setDocumentInputs(documentInputApiResponse.documentInputs);
-      setRoomMediaContext(oldContext => ({ ...oldContext, singleRoomMediaOverview }));
+      setRoomMediaContext(oldContext => ({ ...oldContext!, singleRoomMediaOverview }));
     } catch (error) {
       handleApiError({ error, logger, t });
     } finally {
@@ -89,14 +94,14 @@ export default function RoomDocumentInputs({ roomId }) {
     }
   };
 
-  const handleDocumentInputDeleteClick = documentInput => {
+  const handleDocumentInputDeleteClick = (documentInput: ClientDocumentInput) => {
     confirmDocumentInputDelete(t, formatDate(documentInput.createdOn), () => handleDeleteDocumentInput(documentInput));
   };
 
-  const renderDocumentInput = documentInput => {
+  const renderDocumentInput = (documentInput: ClientDocumentInput) => {
     const url = routes.getDocumentInputUrl(documentInput._id);
     const userProfileUrl = routes.getUserProfileUrl(documentInput.createdBy._id);
-    const commentsCount = Object.values(documentInput.sections).flatMap(sectionData => sectionData.comments).length;
+    const commentsCount = Object.values(documentInput.sections!).flatMap(sectionData => sectionData.comments).length;
     const usedBytes =
       roomMediaContext?.singleRoomMediaOverview.roomStorage.usedBytesPerDocumentInput[documentInput._id] || 0;
 
@@ -160,7 +165,7 @@ export default function RoomDocumentInputs({ roomId }) {
           <Fragment>
             <FilterInput
               className="RoomDocumentInputs-textFilter mb-[30px] max-w-[300px]"
-              value={filterText}
+              value={filterText!}
               onChange={handleFilterTextChange}
             />
 
@@ -179,7 +184,3 @@ export default function RoomDocumentInputs({ roomId }) {
     </div>
   );
 }
-
-RoomDocumentInputs.propTypes = {
-  roomId: PropTypes.string.isRequired
-};

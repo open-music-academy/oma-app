@@ -1,6 +1,5 @@
-import PropTypes from 'prop-types';
 import React, { useEffect, useState } from 'react';
-import NumberAndUnitInput from './number-and-unit-input.tsx';
+import NumberAndUnitInput, { type NumberAndUnit } from './number-and-unit-input.tsx';
 import { noop } from '../utils/noop.ts';
 
 const units = [
@@ -10,7 +9,7 @@ const units = [
   { name: 'GB', factor: 1000000000 }
 ];
 
-function findOptimalUnitForValue(value) {
+function findOptimalUnitForValue(value: number) {
   for (let i = units.length - 1; i > 0; i -= 1) {
     const unit = units[i];
     if (value >= unit.factor && value % unit.factor === 0) {
@@ -21,17 +20,22 @@ function findOptimalUnitForValue(value) {
   return units[0].name;
 }
 
-function getValueInUnit(value, unit) {
-  return value / units.find(x => x.name === unit).factor;
+function getValueInUnit(value: number, unit: string) {
+  return value / units.find(x => x.name === unit)!.factor;
 }
 
-function getByteValue(valueInUnit, unit) {
-  return valueInUnit * units.find(x => x.name === unit).factor;
+function getByteValue(valueInUnit: number, unit: string) {
+  return valueInUnit * units.find(x => x.name === unit)!.factor;
 }
 
 const unitOptions = units.map(unit => ({ value: unit.name, label: unit.name }));
 
-function ByteInput({ value = 0, onChange = noop }) {
+type ByteInputProps = {
+  onChange?: (value: number) => void;
+  value?: number;
+};
+
+function ByteInput({ value = 0, onChange = noop }: ByteInputProps) {
   const [lastValue, setLastValue] = useState(value);
   const [lastUnit, setLastUnit] = useState(findOptimalUnitForValue(lastValue));
   const [lastValueInUnit, setLastValueInUnit] = useState(getValueInUnit(lastValue, lastUnit));
@@ -44,7 +48,7 @@ function ByteInput({ value = 0, onChange = noop }) {
     }
   }, [value, lastValue, lastUnit]);
 
-  const handleChange = ({ number, unit }) => {
+  const handleChange = ({ number, unit }: NumberAndUnit) => {
     const newByteValue = getByteValue(number, unit);
     setLastUnit(unit);
     setLastValueInUnit(number);
@@ -63,10 +67,5 @@ function ByteInput({ value = 0, onChange = noop }) {
     />
   );
 }
-
-ByteInput.propTypes = {
-  onChange: PropTypes.func,
-  value: PropTypes.number
-};
 
 export default ByteInput;

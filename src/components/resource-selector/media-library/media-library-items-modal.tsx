@@ -1,10 +1,12 @@
-import PropTypes from 'prop-types';
+import type { ClientMediaLibraryItem, ClientMediaTrashItem } from '../../../ui/client-types.ts';
+import type { ValueOf } from '../../../domain/constants.ts';
 import Logger from '../../../common/logger.ts';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useRef, useState } from 'react';
 import { IconLoader2 } from '../../icons/icons.tsx';
 import ResourceUrl from '../shared/resource-url.tsx';
-import { submitForm } from '../../form.tsx';
+import { type AnyFormApi, submitForm } from '../../form.tsx';
+import type { MediaLibraryItemMetadata } from '../shared/types.ts';
 import { Modal } from '../../modal.tsx';
 import { toast } from 'sonner';
 import { Button } from '../../ui/button.tsx';
@@ -16,7 +18,6 @@ import MediaLibraryMetadataForm from './media-library-metadata-form.tsx';
 import MediaLibraryMetadataDisplay from './media-library-metadata-display.tsx';
 import MediaLibraryApiClient from '../../../api-clients/media-library-api-client.ts';
 import ResourcePreviewWithMetadata from '../shared/resource-preview-with-metadata.tsx';
-import { mediaLibraryItemShape, mediaTrashItemWithOptionalOriginalItemShape } from '../../../ui/default-prop-types.js';
 import { noop } from '../../../utils/noop.ts';
 import { modalClassName } from '../../utility-classes.ts';
 
@@ -28,9 +29,22 @@ export const MEDIA_LIBRARY_ITEMS_MODAL_MODE = {
   update: 'update',
   preview: 'preview',
   trashPreview: 'trashPreview'
-};
+} as const;
 
-const modesRequiringMediaLibraryItem = [MEDIA_LIBRARY_ITEMS_MODAL_MODE.preview, MEDIA_LIBRARY_ITEMS_MODAL_MODE.update];
+const modesRequiringMediaLibraryItem: string[] = [
+  MEDIA_LIBRARY_ITEMS_MODAL_MODE.preview,
+  MEDIA_LIBRARY_ITEMS_MODAL_MODE.update
+];
+
+type MediaLibaryItemsModalProps = {
+  mode: ValueOf<typeof MEDIA_LIBRARY_ITEMS_MODAL_MODE>;
+  isOpen: boolean;
+  mediaTrashItem?: ClientMediaTrashItem | null;
+  mediaLibraryItem?: ClientMediaLibraryItem | null;
+  onClose: () => void;
+  onCreated?: (createdMediaLibraryItems: ClientMediaLibraryItem[]) => void;
+  onUpdated?: (updatedMediaLibraryItem: ClientMediaLibraryItem) => void;
+};
 
 function MediaLibaryItemsModal({
   mode,
@@ -40,10 +54,10 @@ function MediaLibaryItemsModal({
   onCreated = noop,
   onUpdated = noop,
   onClose
-}) {
+}: MediaLibaryItemsModalProps) {
   const { t } = useTranslation();
   const isMounted = useIsMounted();
-  const updateFormRef = useRef(null);
+  const updateFormRef = useRef<AnyFormApi>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
   const [isFinishedUploading, setIsFinishedUploading] = useState(false);
@@ -70,14 +84,20 @@ function MediaLibaryItemsModal({
   }, [isOpen, isVisible, mode]);
 
   const handleUpdateSaveClick = () => {
-    submitForm(updateFormRef.current);
+    submitForm(updateFormRef.current!);
   };
 
-  const handleFormUpdateFinish = async ({ shortDescription, languages, licenses, allRightsReserved, tags }) => {
+  const handleFormUpdateFinish = async ({
+    shortDescription,
+    languages,
+    licenses,
+    allRightsReserved,
+    tags
+  }: MediaLibraryItemMetadata) => {
     try {
       setIsUpdating(true);
       const updatedMediaLibraryItem = await mediaLibraryApiClient.updateMediaLibraryItem({
-        mediaLibraryItemId: mediaLibraryItem._id,
+        mediaLibraryItemId: mediaLibraryItem!._id,
         shortDescription,
         languages,
         licenses,
@@ -98,13 +118,13 @@ function MediaLibaryItemsModal({
     onClose();
   };
 
-  const handleUploadFinish = createdMediaLibraryItems => {
+  const handleUploadFinish = (createdMediaLibraryItems: ClientMediaLibraryItem[]) => {
     toast.success(t('common:changesSavedSuccessfully'));
     setIsFinishedUploading(true);
     onCreated(createdMediaLibraryItems);
   };
 
-  const handleAfterOpenChange = open => {
+  const handleAfterOpenChange = (open: boolean) => {
     if (!open) {
       setIsVisible(false);
     }
@@ -143,13 +163,15 @@ function MediaLibaryItemsModal({
     if (isVisible && mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.preview) {
       return (
         <div className="MediaLibaryItemsModal">
-          <div className="mb-[25px] truncate text-center text-(length:--oma-font-size-lg)">{mediaLibraryItem.name}</div>
+          <div className="mb-[25px] truncate text-center text-(length:--oma-font-size-lg)">
+            {mediaLibraryItem!.name}
+          </div>
           <div className="grid grid-flow-col grid-cols-[repeat(2,1fr)] grid-rows-[auto] gap-5 phone:grid-flow-row phone:grid-cols-[auto] phone:grid-rows-[repeat(2,auto)]">
-            <ResourcePreviewWithMetadata urlOrFile={mediaLibraryItem.url} size={mediaLibraryItem.size} />
-            <MediaLibraryMetadataDisplay mediaLibraryItem={mediaLibraryItem} />
+            <ResourcePreviewWithMetadata urlOrFile={mediaLibraryItem!.url} size={mediaLibraryItem!.size} />
+            <MediaLibraryMetadataDisplay mediaLibraryItem={mediaLibraryItem!} />
           </div>
           <div className="mt-[25px] truncate text-center">
-            <ResourceUrl url={mediaLibraryItem.url} />
+            <ResourceUrl url={mediaLibraryItem!.url} />
           </div>
         </div>
       );
@@ -158,13 +180,15 @@ function MediaLibaryItemsModal({
     if (isVisible && mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.trashPreview) {
       return (
         <div className="MediaLibaryItemsModal">
-          <div className="mb-[25px] truncate text-center text-(length:--oma-font-size-lg)">{mediaLibraryItem.name}</div>
+          <div className="mb-[25px] truncate text-center text-(length:--oma-font-size-lg)">
+            {mediaLibraryItem!.name}
+          </div>
           <div className="grid grid-flow-col grid-cols-[repeat(2,1fr)] grid-rows-[auto] gap-5 phone:grid-flow-row phone:grid-cols-[auto] phone:grid-rows-[repeat(2,auto)]">
-            <ResourcePreviewWithMetadata urlOrFile={mediaTrashItem.url} size={mediaTrashItem.size} />
-            <MediaLibraryMetadataDisplay mediaLibraryItem={mediaLibraryItem} />
+            <ResourcePreviewWithMetadata urlOrFile={mediaTrashItem!.url} size={mediaTrashItem!.size} />
+            <MediaLibraryMetadataDisplay mediaLibraryItem={mediaLibraryItem!} />
           </div>
           <div className="mt-[25px] truncate text-center">
-            <ResourceUrl url={mediaTrashItem.url} />
+            <ResourceUrl url={mediaTrashItem!.url} />
           </div>
         </div>
       );
@@ -173,13 +197,14 @@ function MediaLibaryItemsModal({
     if (isVisible && mode === MEDIA_LIBRARY_ITEMS_MODAL_MODE.update) {
       return (
         <div className="MediaLibaryItemsModal">
-          <div className="mb-[25px] truncate text-center text-(length:--oma-font-size-lg)">{mediaLibraryItem.name}</div>
+          <div className="mb-[25px] truncate text-center text-(length:--oma-font-size-lg)">
+            {mediaLibraryItem!.name}
+          </div>
           <div className="grid grid-flow-col grid-cols-[repeat(2,1fr)] grid-rows-[auto] gap-5 phone:grid-flow-row phone:grid-cols-[auto] phone:grid-rows-[repeat(2,auto)]">
-            <ResourcePreviewWithMetadata urlOrFile={mediaLibraryItem.url} size={mediaLibraryItem.size} />
+            <ResourcePreviewWithMetadata urlOrFile={mediaLibraryItem!.url} size={mediaLibraryItem!.size} />
             <MediaLibraryMetadataForm
               formRef={updateFormRef}
               file={mediaLibraryItem}
-              useOptimizeImage={false}
               onFinish={handleFormUpdateFinish}
             />
           </div>
@@ -248,15 +273,5 @@ function MediaLibaryItemsModal({
     )
   );
 }
-
-MediaLibaryItemsModal.propTypes = {
-  mode: PropTypes.oneOf(Object.values(MEDIA_LIBRARY_ITEMS_MODAL_MODE)).isRequired,
-  isOpen: PropTypes.bool.isRequired,
-  mediaTrashItem: mediaTrashItemWithOptionalOriginalItemShape,
-  mediaLibraryItem: mediaLibraryItemShape,
-  onClose: PropTypes.func.isRequired,
-  onCreated: PropTypes.func,
-  onUpdated: PropTypes.func
-};
 
 export default MediaLibaryItemsModal;

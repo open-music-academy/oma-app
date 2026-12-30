@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { useLocale } from '../locale-context.tsx';
 import MarkdownInput from '../markdown-input.tsx';
 import cloneDeep from '../../utils/clone-deep.ts';
@@ -7,13 +6,18 @@ import LanguageIcon from '../localization/language-icon.tsx';
 
 const DEFAULT_MARKDOWN_SETTING_IN_SUPPORTED_LANGUAGES_SETTING_VALUE = {};
 
+type MarkdownSettingInSupportedLanguagesProps = {
+  onChange: (settingValue: Record<string, string>) => void;
+  settingValue?: Record<string, string>;
+};
+
 function MarkdownSettingInSupportedLanguages({
   settingValue = DEFAULT_MARKDOWN_SETTING_IN_SUPPORTED_LANGUAGES_SETTING_VALUE,
   onChange
-}) {
+}: MarkdownSettingInSupportedLanguagesProps) {
   const { supportedUiLanguages } = useLocale();
 
-  const handleSettingTextChanged = (lang, value) => {
+  const handleSettingTextChanged = (lang: string, value: string) => {
     const updatedSettingValue = cloneDeep(settingValue);
     updatedSettingValue[lang] = value;
     onChange(updatedSettingValue);
@@ -37,10 +41,5 @@ function MarkdownSettingInSupportedLanguages({
     </div>
   );
 }
-
-MarkdownSettingInSupportedLanguages.propTypes = {
-  onChange: PropTypes.func.isRequired,
-  settingValue: PropTypes.objectOf(PropTypes.string)
-};
 
 export default MarkdownSettingInSupportedLanguages;

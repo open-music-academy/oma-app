@@ -1,6 +1,7 @@
-import PropTypes from 'prop-types';
+import type { ChangeEvent, KeyboardEvent } from 'react';
+import type { MediaSearchParams } from './types.ts';
 import { Input } from '../../input.tsx';
-import { Radio } from '../../radio.tsx';
+import { Radio, type RadioChangeEvent } from '../../radio.tsx';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { MEDIA_SEARCH_RESOURCE_TYPE } from '../../../domain/constants.ts';
@@ -10,7 +11,13 @@ const RadioButton = Radio.Button;
 
 const MIN_SEARCH_TERM_LENGTH = 3;
 
-function ResourceSearchBar({ isLoading, initialSearchParams, onSearch }) {
+type ResourceSearchBarProps = {
+  isLoading: boolean;
+  initialSearchParams: MediaSearchParams;
+  onSearch: (searchParams: MediaSearchParams) => void;
+};
+
+function ResourceSearchBar({ isLoading, initialSearchParams, onSearch }: ResourceSearchBarProps) {
   const { t } = useTranslation('resourceSearchBar');
   const [typedInSearchTerm, setTypedInSearchTerm] = useState(initialSearchParams.searchTerm);
   const [selectedResourceType, setSelectedResourceType] = useState(initialSearchParams.searchResourceType);
@@ -23,24 +30,24 @@ function ResourceSearchBar({ isLoading, initialSearchParams, onSearch }) {
     setSelectedResourceType(initialSearchParams.searchResourceType);
   }, [initialSearchParams.searchResourceType]);
 
-  const handleSearchTermChange = event => {
+  const handleSearchTermChange = (event: ChangeEvent<HTMLInputElement>) => {
     setTypedInSearchTerm(event.target.value);
   };
 
-  const tryStartSearch = newSearchParams => {
+  const tryStartSearch = (newSearchParams: MediaSearchParams) => {
     if (newSearchParams.searchTerm.length >= MIN_SEARCH_TERM_LENGTH && newSearchParams.searchResourceType) {
       onSearch(newSearchParams);
     }
   };
 
-  const handleSelectedResourceTypeChange = event => {
-    const { value } = event.target;
+  const handleSelectedResourceTypeChange = (event: RadioChangeEvent) => {
+    const value = event.target.value as MediaSearchParams['searchResourceType'];
     setSelectedResourceType(value);
     tryStartSearch({ searchTerm: typedInSearchTerm, searchResourceType: value });
   };
 
-  const handleSearchEnterKey = event => {
-    const newSearchTerm = event.target.value;
+  const handleSearchEnterKey = (event: KeyboardEvent<HTMLInputElement>) => {
+    const newSearchTerm = event.currentTarget.value;
     setTypedInSearchTerm(newSearchTerm);
     tryStartSearch({ searchTerm: newSearchTerm.trim(), searchResourceType: selectedResourceType });
   };
@@ -76,14 +83,5 @@ function ResourceSearchBar({ isLoading, initialSearchParams, onSearch }) {
     </div>
   );
 }
-
-ResourceSearchBar.propTypes = {
-  isLoading: PropTypes.bool.isRequired,
-  initialSearchParams: PropTypes.shape({
-    searchTerm: PropTypes.string.isRequired,
-    searchResourceType: PropTypes.oneOf(Object.values(MEDIA_SEARCH_RESOURCE_TYPE)).isRequired
-  }).isRequired,
-  onSearch: PropTypes.func.isRequired
-};
 
 export default ResourceSearchBar;
