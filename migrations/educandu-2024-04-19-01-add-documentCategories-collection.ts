@@ -1,5 +1,9 @@
+import type { Db } from 'mongodb';
+
 export default class Educandu_2024_04_19_01_add_documentCategories_collection {
-  constructor(db) {
+  db: Db;
+
+  constructor(db: Db) {
     this.db = db;
   }
 

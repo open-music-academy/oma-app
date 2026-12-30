@@ -1,9 +1,13 @@
+import type { Db } from 'mongodb';
+
 export default class Educandu_2025_04_22_01_set_reveal_action_in_all_image_plugins_to_switch {
-  constructor(db) {
+  db: Db;
+
+  constructor(db: Db) {
     this.db = db;
   }
 
-  async collectionUp(collectionName) {
+  async collectionUp(collectionName: string) {
     const result = await this.db.collection(collectionName).updateMany(
       {},
       {
@@ -17,8 +21,7 @@ export default class Educandu_2025_04_22_01_set_reveal_action_in_all_image_plugi
             'sectionElement.type': 'image',
             'sectionElement.content': { $ne: null }
           }
-        ],
-        multi: true
+        ]
       }
     );
 

@@ -1,5 +1,9 @@
+import type { Db } from 'mongodb';
+
 export default class Educandu_2025_10_18_01_add_trackedCdnResources_to_documents_collection {
-  constructor(db) {
+  db: Db;
+
+  constructor(db: Db) {
     this.db = db;
   }
 

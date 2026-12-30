@@ -1,13 +1,19 @@
 import languageDataEn from './language-data-en.ts';
 import languageDataDe from './language-data-de.ts';
 
-const languageDataMap = {
+export type LanguageData = {
+  name: string;
+  code: string;
+  flag: string;
+};
+
+const languageDataMap: Record<string, Record<string, LanguageData>> = {
   en: languageDataEn,
   de: languageDataDe
 };
 
 class LanguageDataProvider {
-  _getRawData(inWhichLanguage) {
+  _getRawData(inWhichLanguage: string) {
     const data = languageDataMap[inWhichLanguage];
     if (!data) {
       throw new Error(`Language data for '${inWhichLanguage}' is not available`);
@@ -16,11 +22,11 @@ class LanguageDataProvider {
     return data;
   }
 
-  getAllLanguageData(inWhichLanguage) {
+  getAllLanguageData(inWhichLanguage: string) {
     return this._getRawData(inWhichLanguage);
   }
 
-  getLanguageData(forLanguage, inWhichLanguage) {
+  getLanguageData(forLanguage: string, inWhichLanguage: string) {
     return this._getRawData(inWhichLanguage)[forLanguage];
   }
 }

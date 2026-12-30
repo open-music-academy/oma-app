@@ -1,9 +1,13 @@
+import type { Db } from 'mongodb';
+
 export default class Educandu_2024_10_22_01_add_multitrackPlayerType_to_multitrack_media_plugin {
-  constructor(db) {
+  db: Db;
+
+  constructor(db: Db) {
     this.db = db;
   }
 
-  async collectionUp(collectionName) {
+  async collectionUp(collectionName: string) {
     const result = await this.db.collection(collectionName).updateMany(
       {},
       {
@@ -17,8 +21,7 @@ export default class Educandu_2024_10_22_01_add_multitrackPlayerType_to_multitra
             'sectionElement.type': 'multitrack-media',
             'sectionElement.content': { $ne: null }
           }
-        ],
-        multi: true
+        ]
       }
     );
 

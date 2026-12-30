@@ -1,14 +1,18 @@
-function ensureIsUnique(items) {
+import type { Db } from 'mongodb';
+
+function ensureIsUnique(items: string[]) {
   const itemsAsSet = new Set(items);
   return itemsAsSet.size !== items.length ? [...itemsAsSet] : items;
 }
 
 export default class Educandu_2025_10_14_01_consolidate_tags_and_search_tokens {
-  constructor(db) {
+  db: Db;
+
+  constructor(db: Db) {
     this.db = db;
   }
 
-  async collectionUp(collectionName, subObjectKey = null) {
+  async collectionUp(collectionName: string, subObjectKey: string | null = null) {
     console.log('------------------------------------------------------------');
     console.log(`Processing collection ${collectionName}`);
 
