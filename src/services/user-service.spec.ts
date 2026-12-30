@@ -19,7 +19,7 @@ import {
   createTestRoom,
   createTestDocument,
   updateTestUser
-} from '../test-helper.js';
+} from '../test-helper.ts';
 
 const { NotFound } = httpErrors;
 

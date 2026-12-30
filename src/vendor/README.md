@@ -1,6 +1,6 @@
 # Third-party code
 
-Code written by others under licenses other than the MIT license of this repository. Each file keeps its license header; changes are marked in the code. This is the only folder of `src/` in which JavaScript stays (without counting the tests, which are still being converted).
+Code written by others under licenses other than the MIT license of this repository. Each file keeps its license header; changes are marked in the code. This is the only folder of `src/` in which JavaScript stays.
 
 | File | Author and source | License | Used by |
 | --- | --- | --- | --- |

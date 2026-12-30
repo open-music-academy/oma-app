@@ -16,7 +16,7 @@ import {
   pruneTestEnvironment,
   setupTestEnvironment,
   createTestUser
-} from '../test-helper.js';
+} from '../test-helper.ts';
 import {
   BATCH_TYPE,
   EMAIL_NOTIFICATION_FREQUENCY,

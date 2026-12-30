@@ -6,7 +6,7 @@ import TaskStore from '../../../stores/task-store.ts';
 import { TASK_TYPE } from '../../../domain/constants.ts';
 import DocumentValidationTaskProcessor from './document-validation-task-processor.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { destroyTestEnvironment, pruneTestEnvironment, setupTestEnvironment } from '../../../test-helper.js';
+import { destroyTestEnvironment, pruneTestEnvironment, setupTestEnvironment } from '../../../test-helper.ts';
 
 describe('task-processor', () => {
   const now = new Date();

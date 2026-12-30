@@ -20,7 +20,7 @@ import {
   updateTestDocument,
   createTestSection,
   createTestDocumentInputMediaItem
-} from '../test-helper.js';
+} from '../test-helper.ts';
 
 const { NotFound, Forbidden, BadRequest } = httpErrors;
 

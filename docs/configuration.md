@@ -87,4 +87,4 @@ Boolean values are `true` or `false`; lists are comma-separated, and spaces arou
 | `ambMetadata` | Publisher, subject (`about`) and image of the AMB metadata |
 | `samlIdentityProviders` | The SAML identity providers that `OMA_SAML_IDENTITY_PROVIDER_KEYS` can enable: key, display name, logo, how long an external account stays connected, metadata URL and entity id |
 
-The unit tests (`src/test-helper.js`) start the container with their own values for these: their own name and plugin list, e-mails to all addresses, no AMB metadata.
+The unit tests (`src/test-helper.ts`) start the container with their own values for these: their own name and plugin list, e-mails to all addresses, no AMB metadata.

@@ -11,7 +11,7 @@ import {
   createTestUser,
   createTestDocument,
   createTestRoom
-} from '../test-helper.js';
+} from '../test-helper.ts';
 
 describe('document-request-service', () => {
   let db;

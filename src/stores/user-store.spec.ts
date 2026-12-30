@@ -1,7 +1,7 @@
 import UserStore from './user-store.ts';
 import { FAVORITE_TYPE } from '../domain/constants.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { destroyTestEnvironment, setupTestEnvironment, pruneTestEnvironment, createTestUser } from '../test-helper.js';
+import { destroyTestEnvironment, setupTestEnvironment, pruneTestEnvironment, createTestUser } from '../test-helper.ts';
 
 describe('user-store', () => {
   let sut;

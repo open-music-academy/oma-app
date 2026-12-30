@@ -248,7 +248,7 @@ export async function buildServer() {
   const { fileCount } = await esbuild.transpileDir({
     inputDir: 'src',
     outputDir: 'dist/server',
-    ignore: ['src/**/*.spec.{js,ts,tsx}', 'src/test-helper.js', 'src/test-setup.js']
+    ignore: ['src/**/*.spec.{ts,tsx}', 'src/test-helper.ts', 'src/test-setup.ts']
   });
   console.log(`Compiled the server: ${fileCount} files into dist/server/`);
 }

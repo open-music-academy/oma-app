@@ -14,7 +14,7 @@ import {
   pruneTestEnvironment,
   createTestUser,
   createTestRoom
-} from '../test-helper.js';
+} from '../test-helper.ts';
 
 describe('event-service', () => {
   let db;

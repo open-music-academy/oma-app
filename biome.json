@@ -322,7 +322,7 @@
       }
     },
     {
-      "includes": ["e2e/**/*.js", "e2e/**/*.ts"],
+      "includes": ["e2e/**/*.ts"],
       "linter": {
         "rules": {
           "suspicious": {
@@ -332,7 +332,7 @@
       }
     },
     {
-      "includes": ["dev-tools/**/*.js", "dev-tools/**/*.ts", "tools/**/*.js", "tools/**/*.ts"],
+      "includes": ["dev-tools/**/*.ts", "tools/**/*.ts"],
       "linter": {
         "rules": {
           "suspicious": {
@@ -342,7 +342,7 @@
       }
     },
     {
-      "includes": ["migrations/**/*.js", "migrations/**/*.ts"],
+      "includes": ["migrations/**/*.ts"],
       "linter": {
         "rules": {
           "style": {

@@ -7,7 +7,7 @@ import {
   pruneTestEnvironment,
   createTestUser,
   createTestRoom
-} from '../test-helper.js';
+} from '../test-helper.ts';
 
 describe('room-store', () => {
   let sut;

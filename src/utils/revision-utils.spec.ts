@@ -3,7 +3,7 @@ import { createSandbox } from 'sinon';
 import cloneDeep from './clone-deep.ts';
 import { ROLE } from '../domain/constants.ts';
 import DocumentService from '../services/document-service.ts';
-import { destroyTestEnvironment, setupTestEnvironment } from '../test-helper.js';
+import { destroyTestEnvironment, setupTestEnvironment } from '../test-helper.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { checkRevisionOnDocumentCreation, checkRevisionOnDocumentUpdate } from './revision-utils.ts';
 

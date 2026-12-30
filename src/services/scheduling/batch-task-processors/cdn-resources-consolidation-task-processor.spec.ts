@@ -6,7 +6,7 @@ import SettingService from '../../setting-service.ts';
 import DocumentService from '../../document-service.ts';
 import DocumentCategoryService from '../../document-category-service.ts';
 import { CDN_RESOURCES_CONSOLIDATION_TYPE } from '../../../domain/constants.ts';
-import { setupTestEnvironment, destroyTestEnvironment } from '../../../test-helper.js';
+import { setupTestEnvironment, destroyTestEnvironment } from '../../../test-helper.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import CdnResourcesConsolidationTaskProcessor from './cdn-resources-consolidation-task-processor.ts';
 

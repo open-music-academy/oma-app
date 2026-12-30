@@ -3,7 +3,7 @@ import Database from '../stores/database.ts';
 import DocumentCategoryService from './document-category-service.ts';
 import { SAVE_DOCUMENT_CATEGORY_RESULT } from '../domain/constants.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { destroyTestEnvironment, setupTestEnvironment, pruneTestEnvironment, createTestUser } from '../test-helper.js';
+import { destroyTestEnvironment, setupTestEnvironment, pruneTestEnvironment, createTestUser } from '../test-helper.ts';
 import uniqueId from '../utils/unique-id.ts';
 
 describe('document-category-service', () => {

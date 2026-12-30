@@ -9,7 +9,7 @@ import {
   pruneTestEnvironment,
   createTestUser,
   createTestDocument
-} from '../test-helper.js';
+} from '../test-helper.ts';
 
 describe('document-comment-service', () => {
   let sut;

@@ -19,7 +19,7 @@ import {
   createTestRoom,
   createTestSetting,
   createTestDocumentCategory
-} from '../test-helper.js';
+} from '../test-helper.ts';
 
 async function createTestMediaLibraryItem(sut, user, { tags, name }) {
   const file = {

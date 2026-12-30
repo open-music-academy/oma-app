@@ -21,7 +21,7 @@ In `src/plugins/<name>/`; only the specs are JavaScript.
 | `<name>-editor.tsx` | Edits the content |
 | `<name>-icon.tsx` | Icon in the plugin selector |
 | `<name>.yml` | Translations. The built-in plugins use the folder name as namespace, the OMA plugins their type name |
-| `<name>-info.spec.js` | Unit tests of the info class |
+| `<name>-info.spec.ts` | Unit tests of the info class |
 | `<name>.css` | Only for what cannot be Tailwind classes, see [styling.md](styling.md) |
 
 The file names matter: the build finds a plugin's display by its name, and the server derives the folder from the type name (`markdown` → `markdown`, `musikisum/educandu-plugin-charts` → `charts`) to preload it (`src/server/page-files.ts`).

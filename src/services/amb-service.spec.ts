@@ -12,7 +12,7 @@ import {
   setupTestEnvironment,
   createTestUser,
   updateTestDocument
-} from '../test-helper.js';
+} from '../test-helper.ts';
 
 describe('amb-service', () => {
   const now = new Date();

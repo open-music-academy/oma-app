@@ -1,6 +1,6 @@
 import DocumentOrderStore from './document-order-store.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { destroyTestEnvironment, pruneTestEnvironment, setupTestEnvironment } from '../test-helper.js';
+import { destroyTestEnvironment, pruneTestEnvironment, setupTestEnvironment } from '../test-helper.ts';
 
 describe('document-order-store', () => {
   let sut;

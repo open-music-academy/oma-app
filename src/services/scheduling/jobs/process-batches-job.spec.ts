@@ -4,7 +4,7 @@ import BatchStore from '../../../stores/batch-store.ts';
 import ProcessBatchesJob from './process-batches-job.ts';
 import TaskProcessor from '../batch-task-processors/task-processor.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { destroyTestEnvironment, pruneTestEnvironment, setupTestEnvironment } from '../../../test-helper.js';
+import { destroyTestEnvironment, pruneTestEnvironment, setupTestEnvironment } from '../../../test-helper.ts';
 
 describe('process-batches-job', () => {
   const now = new Date();

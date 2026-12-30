@@ -11,6 +11,5 @@ coverage/
 docs/
 e2e/
 tools/
-**/*.spec.js
 **/*.spec.ts
 **/*.spec.tsx
