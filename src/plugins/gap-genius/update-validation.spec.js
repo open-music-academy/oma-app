@@ -1,4 +1,4 @@
-import Updater from './update-validation.js';
+import Updater from './update-validation.ts';
 import { describe, expect, it } from 'vitest';
 
 describe('sanitizeReplacements', () => {

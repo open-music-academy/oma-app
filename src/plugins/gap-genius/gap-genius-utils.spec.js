@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import GapGeniusUtils from './gap-genius-utils.js';
+import GapGeniusUtils from './gap-genius-utils.ts';
 
 describe('gap-genius-utils', () => {
   describe('createNewReplacementObjects', () => {

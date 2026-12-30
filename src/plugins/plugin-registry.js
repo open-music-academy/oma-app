@@ -29,13 +29,13 @@ import InteractiveMediaInfo from './interactive-media/interactive-media-info.tsx
 import MusicAccentuationInfo from './music-accentuation/music-accentuation-info.tsx';
 import MarkdownWithImageInfo from './markdown-with-image/markdown-with-image-info.tsx';
 import CombinedMultitrackMediaInfo from './combined-multitrack-media/combined-multitrack-media-info.tsx';
-import ListInfo from './list/list-info.jsx';
+import ListInfo from './list/list-info.tsx';
 import PianoInfo from './piano/piano-info.jsx';
-import ChartsInfo from './charts/charts-info.jsx';
+import ChartsInfo from './charts/charts-info.tsx';
 import FlipbookInfo from './flipbook/flipbook-info.jsx';
-import GapGeniusInfo from './gap-genius/gap-genius-info.jsx';
+import GapGeniusInfo from './gap-genius/gap-genius-info.tsx';
 import MeiStudioInfo from './mei-studio/mei-studio-info.jsx';
-import EmbeddedHtmlInfo from './embedded-html/embedded-html-info.jsx';
+import EmbeddedHtmlInfo from './embedded-html/embedded-html-info.tsx';
 import MusicMappingInfo from './music-mapping/music-mapping-info.jsx';
 import PitchAnalyzerInfo from './pitch-analyzer/pitch-analyzer-info.jsx';
 import ProgressionModelsInfo from './progression-models/progression-models-info.jsx';

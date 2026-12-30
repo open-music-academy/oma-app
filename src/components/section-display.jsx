@@ -359,7 +359,7 @@ function SectionDisplay({
     'SectionDisplay relative min-h-[50px] bg-white p-content',
     {
       'SectionDisplay--hoverable [&:hover_.SectionDisplay-toolbar]:flex': borderDisplay === BORDER_DISPLAY.hoverable,
-      'SectionDisplay--allowsInput': allowsInput
+      'has-data-no-input:rounded-none! has-data-no-input:[border-left:none]!': allowsInput
     },
     getSectionBorderClasses({ borderDisplay, allowsInput, isDragged, isOtherSectionDragged })
   );
