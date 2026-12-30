@@ -3,7 +3,7 @@ import { Tooltip } from '../tooltip.tsx';
 import PropTypes from 'prop-types';
 import { useLocale } from '../locale-context.jsx';
 import { useService } from '../container-context.js';
-import LanguageDataProvider from '../../localization/language-data-provider.js';
+import LanguageDataProvider from '../../localization/language-data-provider.ts';
 
 export default function LanguageIcon({ language }) {
   const { uiLanguage } = useLocale();

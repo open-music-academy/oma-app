@@ -1,5 +1,9 @@
+import type { Db } from 'mongodb';
+
 export default class Educandu_2024_11_08_01_add_allowContactRequestEmails_to_users_collection {
-  constructor(db) {
+  db: Db;
+
+  constructor(db: Db) {
     this.db = db;
   }
 

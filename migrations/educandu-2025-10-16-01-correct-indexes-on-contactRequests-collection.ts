@@ -1,5 +1,9 @@
+import type { Db } from 'mongodb';
+
 export default class Educandu_2025_10_16_01_correct_indexes_on_contactRequests_collection {
-  constructor(db) {
+  db: Db;
+
+  constructor(db: Db) {
     this.db = db;
   }
 

@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import { useLocale } from '../locale-context.jsx';
 import React, { useState, useEffect } from 'react';
 import { useService } from '../container-context.js';
-import LanguageDataProvider from '../../localization/language-data-provider.js';
+import LanguageDataProvider from '../../localization/language-data-provider.ts';
 
 const Option = Select.Option;
 

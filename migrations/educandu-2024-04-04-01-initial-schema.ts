@@ -1,12 +1,16 @@
+import type { Db, IndexDescription } from 'mongodb';
+
 export default class Educandu_2024_04_04_01_initial_schema {
-  constructor(db) {
+  db: Db;
+
+  constructor(db: Db) {
     this.db = db;
   }
 
   async up() {
     const existingCollections = await this.db.listCollections().toArray();
 
-    const createCollectionWithIndexes = async (collectionName, indexes) => {
+    const createCollectionWithIndexes = async (collectionName: string, indexes: IndexDescription[]) => {
       if (!existingCollections.find(collection => collection.name === collectionName)) {
         await this.db.createCollection(collectionName);
       }

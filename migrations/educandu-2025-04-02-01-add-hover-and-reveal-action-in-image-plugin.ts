@@ -1,9 +1,13 @@
+import type { Db } from 'mongodb';
+
 export default class Educandu_2025_04_02_01_add_hover_and_reveal_action_in_image_plugin {
-  constructor(db) {
+  db: Db;
+
+  constructor(db: Db) {
     this.db = db;
   }
 
-  async collectionUp(collectionName) {
+  async collectionUp(collectionName: string) {
     // Set new properties to their default value
     const result1 = await this.db.collection(collectionName).updateMany(
       {},
@@ -19,8 +23,7 @@ export default class Educandu_2025_04_02_01_add_hover_and_reveal_action_in_image
             'sectionElement.type': 'image',
             'sectionElement.content': { $ne: null }
           }
-        ],
-        multi: true
+        ]
       }
     );
 
@@ -40,8 +43,7 @@ export default class Educandu_2025_04_02_01_add_hover_and_reveal_action_in_image
             'sectionElement.content': { $ne: null },
             'sectionElement.content.effectType': 'reveal'
           }
-        ],
-        multi: true
+        ]
       }
     );
 

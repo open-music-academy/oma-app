@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../../locale-context.jsx';
 import { useService } from '../../container-context.js';
-import LanguageDataProvider from '../../../localization/language-data-provider.js';
+import LanguageDataProvider from '../../../localization/language-data-provider.ts';
 
 function MediaLibraryMetadataDisplay({ mediaLibraryItem }) {
   const { t } = useTranslation();

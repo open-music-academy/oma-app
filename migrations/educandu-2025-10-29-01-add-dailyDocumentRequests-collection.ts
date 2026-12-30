@@ -1,5 +1,9 @@
+import type { Db } from 'mongodb';
+
 export default class Educandu_2025_10_29_01_add_dailyDocumentRequests_collection {
-  constructor(db) {
+  db: Db;
+
+  constructor(db: Db) {
     this.db = db;
   }
 

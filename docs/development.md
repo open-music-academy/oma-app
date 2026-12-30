@@ -19,7 +19,7 @@ Files that the server reads at runtime are resolved in `src/utils/app-paths.ts`,
 
 ## TypeScript
 
-Everything outside the components is TypeScript (`tsconfig.json`). Still JavaScript: many components with `src/ui/default-prop-types.js`, `src/localization/`, most specs and the test helpers.
+Everything outside the components is TypeScript (`tsconfig.json`), migrations included. Still JavaScript: many components with `src/ui/default-prop-types.js`, most specs and the test helpers.
 
 - **New files are TypeScript:** `.ts`, or `.tsx` with JSX. Existing `.js` and `.jsx` files are converted when they are worked on, with `git mv`.
 - **Types of data come from the Zod schemas** (`z.infer`). Write a type by hand only for what has no schema.

@@ -1,3 +1,5 @@
+import type { Db } from 'mongodb';
+
 // Helper functions copied from the codebase to make this migration independent
 
 const DAY_OF_WEEK = {
@@ -10,7 +12,7 @@ const DAY_OF_WEEK = {
   sunday: 7
 };
 
-function getDayOfWeek(date) {
+function getDayOfWeek(date: Date) {
   const day = date.getDay();
   switch (day) {
     case 0:
@@ -32,27 +34,29 @@ function getDayOfWeek(date) {
   }
 }
 
-function dateToNumericDay(date) {
+function dateToNumericDay(date: Date) {
   const year = date.getFullYear();
   const month = date.getMonth() + 1;
   const day = date.getDate();
   return year * 10000 + month * 100 + day;
 }
 
-function getStartOfDay(date) {
+function getStartOfDay(date: Date) {
   const result = new Date(date);
   result.setUTCHours(0, 0, 0, 0);
   return result;
 }
 
-function addDays(date, days) {
+function addDays(date: Date, days: number) {
   const result = new Date(date);
   result.setUTCDate(result.getUTCDate() + days);
   return result;
 }
 
 export default class Educandu_2025_10_29_02_migrate_documentRequests_to_dailyDocumentRequests {
-  constructor(db) {
+  db: Db;
+
+  constructor(db: Db) {
     this.db = db;
   }
 

@@ -16,7 +16,7 @@ import LanguageIcon from './icons/main-menu/language-icon.jsx';
 import { useNotificationsCount } from './notification-context.jsx';
 import { getCommonNavigationMenuItems } from './navigation-utils.jsx';
 import { IconX, IconChevronDown, IconChevronUp } from './icons/icons.tsx';
-import LanguageDataProvider from '../localization/language-data-provider.js';
+import LanguageDataProvider from '../localization/language-data-provider.ts';
 
 function NavigationMobile() {
   const user = useUser();

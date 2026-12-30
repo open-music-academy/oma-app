@@ -1,11 +1,14 @@
+import type { Db } from 'mongodb';
 import transliterate from '@sindresorhus/transliterate';
 
 export default class Educandu_2024_11_14_01_add_searchTokens_to_documents_and_document_revisions {
-  constructor(db) {
+  db: Db;
+
+  constructor(db: Db) {
     this.db = db;
   }
 
-  async processCollection(collectionName) {
+  async processCollection(collectionName: string) {
     await this.db.collection(collectionName).updateMany({}, { $set: { searchTokens: [] } });
 
     const docsWithTagsIterator = await this.db.collection(collectionName).find({ tags: { $ne: [] } });
@@ -14,7 +17,7 @@ export default class Educandu_2024_11_14_01_add_searchTokens_to_documents_and_do
 
     for await (const doc of docsWithTagsIterator) {
       updateCount += 1;
-      const searchTokens = doc.tags.map(tag => transliterate(tag));
+      const searchTokens = doc.tags.map((tag: string) => transliterate(tag));
       await this.db.collection(collectionName).updateOne({ _id: doc._id }, { $set: { searchTokens } });
     }
 

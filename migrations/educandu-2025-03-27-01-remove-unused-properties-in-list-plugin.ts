@@ -1,9 +1,13 @@
+import type { Db } from 'mongodb';
+
 export default class Educandu_2025_03_27_01_remove_unused_properties_in_list_plugin {
-  constructor(db) {
+  db: Db;
+
+  constructor(db: Db) {
     this.db = db;
   }
 
-  async collectionUp(collectionName) {
+  async collectionUp(collectionName: string) {
     const result = await this.db.collection(collectionName).updateMany(
       {},
       {
@@ -21,8 +25,7 @@ export default class Educandu_2025_03_27_01_remove_unused_properties_in_list_plu
             'sectionElement.type': 'benewagner/educandu-plugin-list',
             'sectionElement.content': { $ne: null }
           }
-        ],
-        multi: true
+        ]
       }
     );
 

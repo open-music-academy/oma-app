@@ -16,7 +16,7 @@ import LogoutIcon from './icons/main-menu/logout-icon.jsx';
 import { useNotificationsCount } from './notification-context.jsx';
 import { getCommonNavigationMenuItems } from './navigation-utils.jsx';
 import { useGetCurrentUrl, useScrollTopOffset } from '../ui/hooks.ts';
-import LanguageDataProvider from '../localization/language-data-provider.js';
+import LanguageDataProvider from '../localization/language-data-provider.ts';
 import { IconBell, IconChevronDown, IconSearch, IconChevronUp } from './icons/icons.tsx';
 
 function NavigationDesktop() {
