@@ -23,6 +23,23 @@ test.describe('Collapse', () => {
     await expect(content.getByRole('textbox').first()).toBeHidden();
   });
 
+  test('a panel shows its content again when it is opened a second time', async ({ page }) => {
+    await page.goto(adminUrl('settings'));
+    const header = page.getByRole('button', { name: /Global: Announcement/ });
+    await header.click();
+    const content = await panelContent(header);
+    const field = content.getByRole('textbox').first();
+    await expect(field).toBeVisible();
+
+    await header.click();
+    await expect(field).toBeHidden();
+
+    await header.click();
+    await expect(header).toHaveAttribute('aria-expanded', 'true');
+    await expect.poll(() => content.evaluate(element => element.getAnimations().length)).toBe(0);
+    await expect(field).toBeVisible();
+  });
+
   test('a closing panel does not show its content again at the end', async ({ page }) => {
     await page.goto(adminUrl('settings'));
     const header = page.getByRole('button', { name: /Global: Announcement/ });
