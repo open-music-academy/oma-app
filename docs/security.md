@@ -15,7 +15,7 @@ If a change makes a statement here wrong, correct it in the same commit.
 
 ## Login
 
-- **Passwords:** passport's local strategy with email and password (`src/server/user-controller.js`), hashed with bcrypt in `src/services/user-service.ts`.
+- **Passwords:** passport's local strategy with email and password (`src/server/user-controller.ts`), hashed with bcrypt in `src/services/user-service.ts`.
 - **SAML:** `@node-saml/passport-saml` with several identity providers. The providers are listed in `src/bootstrap/app-config.ts` and enabled by `OMA_SAML_IDENTITY_PROVIDER_KEYS`. `SamlConfigService` loads their metadata (login URL, certificates); the job `load-saml-metadata` repeats that every hour. A first login leads to `/connect-external-account`, where the user connects it to an account.
 - **Rate limit:** login and password reset are limited by path and IP address (`ANTI_BRUTE_FORCE_…` in `src/domain/constants.ts`), counted in the collection `requestLimitRecords`.
 

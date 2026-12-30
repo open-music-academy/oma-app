@@ -3,7 +3,7 @@ import Logger from './common/logger.ts';
 import { ROLE } from './domain/constants.ts';
 import UserService from './services/user-service.ts';
 import ServerConfig from './bootstrap/server-config.ts';
-import EducanduServer from './server/educandu-server.js';
+import EducanduServer from './server/educandu-server.ts';
 import JobScheduler from './services/scheduling/job-scheduler.ts';
 import MaintenanceService from './services/maintenance-service.ts';
 import { createContainer, disposeContainer } from './bootstrap/server-bootstrapper.js';

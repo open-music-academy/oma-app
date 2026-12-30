@@ -267,10 +267,7 @@ class ClientDataMappingService {
     return this._mapDocOrRevision(docOrRevision, userMap, grantedPermissions);
   }
 
-  async mapDocsOrRevisions<T extends DocOrRevision>(
-    docsOrRevisions: (T | null | undefined)[],
-    user: DbUser | null | undefined
-  ) {
+  async mapDocsOrRevisions<T extends DocOrRevision>(docsOrRevisions: (T | null | undefined)[], user?: DbUser | null) {
     const grantedPermissions = getUserPermissions(user);
     const userMap = await this._getUserMapForDocsOrRevisions(docsOrRevisions.filter((x): x is T => !!x));
 
@@ -285,7 +282,7 @@ class ClientDataMappingService {
     mediaLibraryItems
   }: {
     documents: (DocumentExtendedMetadata & { relevance: number })[];
-    documentRatings: DocumentRating[];
+    documentRatings: Omit<DocumentRating, '_id'>[];
     mediaLibraryItems: (MediaLibraryItemWithoutSearchTokens & { relevance: number })[];
   }) {
     const mappedDocuments = documents.map(document => {
@@ -649,7 +646,13 @@ class ClientDataMappingService {
     );
   }
 
-  async mapDocumentInput({ documentInput, document }: { documentInput: DbDocumentInput; document: DbDocument }) {
+  async mapDocumentInput({
+    documentInput,
+    document
+  }: {
+    documentInput: DbDocumentInput;
+    document?: Pick<DbDocument, 'title'>;
+  }) {
     const userMap = await this._getUserMapForDocumentInputs([documentInput]);
     return this._mapDocumentInput({ documentInput, document, userMap });
   }

@@ -28,11 +28,11 @@ import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { usageFilterValueToRegExp } from '../../utils/media-usage-utils.ts';
 import MediaLibraryItemUsageModal from './media-library-item-usage-modal.jsx';
 import permissions, { hasUserPermission } from '../../domain/permissions.ts';
-import MediaTrashApiClient from '../../api-clients/media-trash-api-client.js';
+import MediaTrashApiClient from '../../api-clients/media-trash-api-client.ts';
 import LicenseSelect, { ALL_RIGHTS_RESERVED_KEY } from '../license-select.jsx';
 import { useDebouncedFetchingState, useInitialQuery } from '../../ui/hooks.js';
 import { ensureAreExcluded, ensureIsExcluded } from '../../utils/array-utils.ts';
-import MediaLibraryApiClient from '../../api-clients/media-library-api-client.js';
+import MediaLibraryApiClient from '../../api-clients/media-library-api-client.ts';
 import ActionButton, { ActionButtonGroup, ACTION_BUTTON_INTENT } from '../action-button.tsx';
 import { createSorter, useSorting, useSortingConfiguration } from '../../ui/sorting-hooks.js';
 import {

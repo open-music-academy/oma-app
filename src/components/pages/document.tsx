@@ -35,7 +35,7 @@ import { RoomMediaContextProvider as JsRoomMediaContextProvider } from '../room-
 import NeverScrollingTextArea from '../never-scrolling-text-area.tsx';
 import DocumentCategoryDisplay from '../document-category-display.jsx';
 import { handleApiError, handleError } from '../../ui/error-helper.js';
-import DocumentApiClient from '../../api-clients/document-api-client.js';
+import DocumentApiClient from '../../api-clients/document-api-client.ts';
 import { useDebouncedFetchingState, useIsMounted } from '../../ui/hooks.js';
 import permissions, { hasUserPermission } from '../../domain/permissions.ts';
 import { isRoomOwnerOrInvitedCollaborator, type RoomWithMembers } from '../../utils/room-utils.ts';
@@ -53,7 +53,7 @@ import {
 } from '../icons/icons.tsx';
 import { DOCUMENT_METADATA_MODAL_MODE } from '../document-metadata-modal-utils.js';
 import { ensureKeyIsExcluded, mapObjectValues } from '../../utils/object-utils.ts';
-import DocumentInputApiClient from '../../api-clients/document-input-api-client.js';
+import DocumentInputApiClient from '../../api-clients/document-input-api-client.ts';
 import { Form, FormItem } from '../form.tsx';
 import { Breadcrumb } from '../breadcrumb.tsx';
 import { FloatButton } from '../float-button.tsx';
@@ -62,7 +62,7 @@ import { toast } from 'sonner';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import { ButtonGroup } from '../button-group.tsx';
-import DocumentCommentApiClient from '../../api-clients/document-comment-api-client.js';
+import DocumentCommentApiClient from '../../api-clients/document-comment-api-client.ts';
 import { ensurePluginComponentAreLoadedForSections } from '../../utils/plugin-utils.ts';
 import { createDocumentInputUploadedFileName } from '../../utils/document-input-utils.ts';
 import React, { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';

@@ -52,7 +52,7 @@ class ExternalAccountStore {
   }
 
   async updateExternalAccountUserId(
-    { externalAccountId, userId }: { externalAccountId: string; userId: string },
+    { externalAccountId, userId }: { externalAccountId: string; userId: string | null },
     { session }: StoreOptions = {}
   ) {
     const filter = { _id: externalAccountId };

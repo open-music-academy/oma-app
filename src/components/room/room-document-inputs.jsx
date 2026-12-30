@@ -14,11 +14,11 @@ import FilterIcon from '../icons/general/filter-icon.jsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
 import { handleApiError } from '../../ui/error-helper.js';
 import { useDateFormat, useLocale } from '../locale-context.jsx';
-import RoomApiClient from '../../api-clients/room-api-client.js';
+import RoomApiClient from '../../api-clients/room-api-client.ts';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import { confirmDocumentInputDelete } from '../confirmation-dialogs.jsx';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
-import DocumentInputApiClient from '../../api-clients/document-input-api-client.js';
+import DocumentInputApiClient from '../../api-clients/document-input-api-client.ts';
 import { useRoomMediaContext, useSetRoomMediaContext } from '../room-media-context.jsx';
 import { commentsCountClassName, dangerActionButtonClassName } from '../utility-classes.ts';
 

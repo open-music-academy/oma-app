@@ -21,7 +21,7 @@ import DocumentCategoryDisplay from '../document-category-display.jsx';
 import { confirmDocumentCategoryDelete } from '../confirmation-dialogs.jsx';
 import DocumentCategoryMetadataModal from './document-category-metadata-modal.jsx';
 import React, { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
-import DocumentCategoryApiClient from '../../api-clients/document-category-api-client.js';
+import DocumentCategoryApiClient from '../../api-clients/document-category-api-client.ts';
 import { ensureIsExcluded, ensureIsIncluded, replaceItem } from '../../utils/array-utils.ts';
 import { dangerActionButtonClassName } from '../utility-classes.ts';
 

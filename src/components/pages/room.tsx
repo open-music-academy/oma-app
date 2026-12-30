@@ -24,7 +24,7 @@ import React, { Fragment, useMemo, useState } from 'react';
 import type { ComponentType, ReactNode } from 'react';
 import { confirmLeaveRoom } from '../confirmation-dialogs.jsx';
 import IconSettings from '../icons/main-menu/settings-icon.jsx';
-import RoomApiClient from '../../api-clients/room-api-client.js';
+import RoomApiClient from '../../api-clients/room-api-client.ts';
 import RoomDocumentInputs from '../room/room-document-inputs.jsx';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import { RoomMediaContextProvider as JsRoomMediaContextProvider } from '../room-media-context.jsx';

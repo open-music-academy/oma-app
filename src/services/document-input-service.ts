@@ -34,7 +34,7 @@ import {
 const { BadRequest, Forbidden, NotFound } = httpErrors;
 
 // The sections as the user has sent them, before the files get their place in the storage
-type NewDocumentInputSections = NonNullable<DbDocumentInput['sections']>;
+export type NewDocumentInputSections = NonNullable<DbDocumentInput['sections']>;
 
 class DocumentInputService {
   static dependencies = [
@@ -143,7 +143,7 @@ class DocumentInputService {
     sections: NewDocumentInputSections;
     files: UploadedFile[];
     user: DbUser;
-    silentCreation: boolean;
+    silentCreation?: boolean;
   }) {
     let lock: DbLock | null | undefined;
     try {
@@ -298,7 +298,7 @@ class DocumentInputService {
     sectionKey: string;
     text: string;
     user: DbUser;
-    silentCreation: boolean;
+    silentCreation?: boolean;
   }) {
     const documentInput = await this.documentInputStore.getDocumentInputById(documentInputId);
 

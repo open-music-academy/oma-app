@@ -14,7 +14,7 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { IconLoader2 } from './icons/icons.tsx';
 import { useSessionAwareApiClient } from '../ui/api-helper.js';
 import { documentInputSectionCommentShape } from '../ui/default-prop-types.js';
-import DocumentInputApiClient from '../api-clients/document-input-api-client.js';
+import DocumentInputApiClient from '../api-clients/document-input-api-client.ts';
 import { confirmDocumentInputSectionCommentDelete } from './confirmation-dialogs.jsx';
 
 function DocumentInputSectionComments({ documentInputId, sectionKey, initialComments }) {

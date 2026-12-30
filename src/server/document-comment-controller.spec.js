@@ -5,7 +5,7 @@ import uniqueId from '../utils/unique-id.ts';
 import { assert, createSandbox } from 'sinon';
 import cloneDeep from '../utils/clone-deep.ts';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import DocumentCommentController from './document-comment-controller.js';
+import DocumentCommentController from './document-comment-controller.ts';
 
 const { NotFound, BadRequest } = httpErrors;
 

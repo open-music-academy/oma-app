@@ -2,7 +2,7 @@ import httpMocks from 'node-mocks-http';
 import { EventEmitter } from 'node:events';
 import uniqueId from '../utils/unique-id.ts';
 import { assert, createSandbox } from 'sinon';
-import SettingsController from './settings-controller.js';
+import SettingsController from './settings-controller.ts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 describe('settings-controller', () => {

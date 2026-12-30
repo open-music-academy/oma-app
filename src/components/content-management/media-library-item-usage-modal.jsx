@@ -8,7 +8,7 @@ import { IconExternalLink, IconHelpCircle } from '../icons/icons.tsx';
 import { Trans, useTranslation } from 'react-i18next';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import MediaLibraryApiClient from '../../api-clients/media-library-api-client.js';
+import MediaLibraryApiClient from '../../api-clients/media-library-api-client.ts';
 import { getResourceIconByResourceType, getResourceType } from '../../utils/resource-utils.ts';
 import { modalClassName, modalBodyClassName } from '../utility-classes.ts';
 

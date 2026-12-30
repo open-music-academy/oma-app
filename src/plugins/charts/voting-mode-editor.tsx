@@ -8,7 +8,7 @@ import { InputNumber } from '../../components/input-number.tsx';
 import { Radio } from '../../components/radio.tsx';
 import { Alert } from '../../components/alert.tsx';
 import { Button } from '../../components/ui/button.tsx';
-import DocumentInputApiClient from '../../api-clients/document-input-api-client.js';
+import DocumentInputApiClient from '../../api-clients/document-input-api-client.ts';
 import VotingLockedEditor from './voting-locked-editor.tsx';
 import {
   parseVotingWorkbook,

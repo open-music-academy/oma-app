@@ -14,7 +14,7 @@ import { getCookie, setSessionCookie } from '../../../common/cookie.ts';
 import ResourcePreviewScreen from '../shared/resource-preview-screen.tsx';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { MEDIA_SEARCH_RESOURCE_TYPE } from '../../../domain/constants.ts';
-import MediaLibraryApiClient from '../../../api-clients/media-library-api-client.js';
+import MediaLibraryApiClient from '../../../api-clients/media-library-api-client.ts';
 import { confirmMediaFileSoftDelete, confirmPublicUploadLiability } from '../../confirmation-dialogs.jsx';
 import { mapMediaSearchResourceTypeToMediaLibraryResourceTypes } from '../../../utils/media-library-utils.ts';
 import { noop } from '../../../utils/noop.ts';

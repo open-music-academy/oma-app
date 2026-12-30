@@ -4,7 +4,7 @@ import type { ComponentProps } from 'react';
 import React, { useEffect, useId, useState } from 'react';
 import { useService } from '../container-context.js';
 import { useSettings } from '../settings-context.js';
-import DocumentApiClient from '../../api-clients/document-api-client.js';
+import DocumentApiClient from '../../api-clients/document-api-client.ts';
 
 // The documents chosen for the homepage, as tiles, three in a row.
 

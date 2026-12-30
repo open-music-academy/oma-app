@@ -14,7 +14,7 @@ import { useSessionAwareApiClient } from '../../../ui/api-helper.js';
 import MediaLibraryUploadScreen from './media-library-upload-screen.tsx';
 import MediaLibraryMetadataForm from './media-library-metadata-form.jsx';
 import MediaLibraryMetadataDisplay from './media-library-metadata-display.jsx';
-import MediaLibraryApiClient from '../../../api-clients/media-library-api-client.js';
+import MediaLibraryApiClient from '../../../api-clients/media-library-api-client.ts';
 import ResourcePreviewWithMetadata from '../shared/resource-preview-with-metadata.tsx';
 import { mediaLibraryItemShape, mediaTrashItemWithOptionalOriginalItemShape } from '../../../ui/default-prop-types.js';
 import { noop } from '../../../utils/noop.ts';

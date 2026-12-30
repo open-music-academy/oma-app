@@ -20,7 +20,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import { useNumberFormat } from '../locale-context.jsx';
 import { DAY_OF_WEEK, SORTING_DIRECTION } from '../../domain/constants.ts';
-import StatisticsApiClient from '../../api-clients/statistics-api-client.js';
+import StatisticsApiClient from '../../api-clients/statistics-api-client.ts';
 import { useDebouncedFetchingState, useInitialQuery } from '../../ui/hooks.js';
 import { createSorter, useSorting, useSortingConfiguration } from '../../ui/sorting-hooks.js';
 import {

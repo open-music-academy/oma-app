@@ -20,7 +20,7 @@ import { Button } from '../ui/button.tsx';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import { useNumberFormat } from '../locale-context.jsx';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
-import StatisticsApiClient from '../../api-clients/statistics-api-client.js';
+import StatisticsApiClient from '../../api-clients/statistics-api-client.ts';
 import { useDebouncedFetchingState, useInitialQuery } from '../../ui/hooks.js';
 import { createSorter, useSorting, useSortingConfiguration } from '../../ui/sorting-hooks.js';
 import {

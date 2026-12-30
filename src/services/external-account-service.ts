@@ -66,7 +66,7 @@ export default class ExternalAccountService {
     });
   }
 
-  updateExternalAccountUserId({ externalAccountId, userId }: { externalAccountId: string; userId: string }) {
+  updateExternalAccountUserId({ externalAccountId, userId }: { externalAccountId: string; userId: string | null }) {
     logger.info(`Linking external account ${externalAccountId} with user ${userId}`);
     return this.externalAccountStore.updateExternalAccountUserId({ externalAccountId, userId });
   }

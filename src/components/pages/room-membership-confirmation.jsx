@@ -10,7 +10,7 @@ import React, { Fragment, useEffect } from 'react';
 import { useTranslation, Trans } from 'react-i18next';
 import { handleApiError } from '../../ui/error-helper.js';
 import { useDebouncedFetchingState } from '../../ui/hooks.js';
-import RoomApiClient from '../../api-clients/room-api-client.js';
+import RoomApiClient from '../../api-clients/room-api-client.ts';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import { INVALID_ROOM_INVITATION_REASON } from '../../domain/constants.ts';
 

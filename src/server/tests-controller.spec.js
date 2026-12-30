@@ -1,6 +1,6 @@
 import { createSandbox } from 'sinon';
 import { PAGE_NAME } from '../domain/page-name.ts';
-import TestsController from './tests-controller.js';
+import TestsController from './tests-controller.ts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 describe('tests-controller', () => {

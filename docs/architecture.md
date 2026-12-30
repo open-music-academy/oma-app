@@ -39,9 +39,9 @@ A request passes from the controller to services to stores. Services and `src/ut
 
 ## Requests
 
-`src/server/educandu-server.js` registers, in this order: healthcheck, permanent redirects, user agent, cookies, maintenance mode, session, the controllers' middleware, the APIs, basic auth, the pages, the error handlers.
+`src/server/educandu-server.ts` registers, in this order: healthcheck, permanent redirects, user agent, cookies, maintenance mode, session, the controllers' middleware, the APIs, basic auth, the pages, the error handlers.
 
-A controller is a class with any of these methods, each called with the router; the order of the controllers is the list in `src/server/controller-factory.js`:
+A controller is a class with any of these methods, each called with the router; the order of the controllers is the list in `src/server/controller-factory.ts`:
 
 | Method | For |
 | --- | --- |
@@ -82,7 +82,7 @@ The URLs of pages are built with `src/utils/routes.ts`, never by hand.
 A page component gets everything it shows at first as `initialState` from its controller:
 
 1. The controller calls `pageRenderer.sendPage(req, res, PAGE_NAME.x, initialState)`.
-2. `PageRenderer` (`src/server/page-renderer.jsx`) renders the page inside `Root` to HTML and writes the data into `window.__*__` globals, escaped with `htmlescape`: user, settings, language, licenses, client configuration, `initialState` and others.
+2. `PageRenderer` (`src/server/page-renderer.tsx`) renders the page inside `Root` to HTML and writes the data into `window.__*__` globals, escaped with `htmlescape`: user, settings, language, licenses, client configuration, `initialState` and others.
 3. The browser runs `hydrateApp()` (`src/bootstrap/client-bootstrapper.js`): it builds the client container from the globals, loads the page's chunk and the translations, runs the page's preloader and hydrates.
 
 - **Every page is a chunk of its own.** `src/domain/page-resolver.ts` maps page names to dynamic imports, and the component file is named like the page. The build writes the files that each page and each plugin's display need to `dist/page-files.json`, and the server adds preload links for them, so loading on demand causes no chain of requests.

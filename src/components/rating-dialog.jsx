@@ -13,7 +13,7 @@ import { handleApiError } from '../ui/error-helper.js';
 import { useSessionAwareApiClient } from '../ui/api-helper.js';
 import { documentRatingShape } from '../ui/default-prop-types.js';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
-import DocumentRatingApiClient from '../api-clients/document-rating-api-client.js';
+import DocumentRatingApiClient from '../api-clients/document-rating-api-client.ts';
 import { modalBodyClassName, modalClassName } from './utility-classes.ts';
 
 const logger = new Logger(import.meta.url);

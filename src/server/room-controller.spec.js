@@ -4,7 +4,7 @@ import { EventEmitter } from 'node:events';
 import uniqueId from '../utils/unique-id.ts';
 import { assert, createSandbox } from 'sinon';
 import cloneDeep from '../utils/clone-deep.ts';
-import RoomController from './room-controller.js';
+import RoomController from './room-controller.ts';
 import { PAGE_NAME } from '../domain/page-name.ts';
 import { ROOM_USER_ROLE } from '../domain/constants.ts';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';

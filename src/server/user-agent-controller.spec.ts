@@ -1,7 +1,8 @@
 import sinon from 'sinon';
 import useragent from 'express-useragent';
 import httpMocks from 'node-mocks-http';
-import UserAgentController from './user-agent-controller.js';
+import type PageRenderer from './page-renderer.tsx';
+import UserAgentController from './user-agent-controller.ts';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const safariOnMac = (version: string) =>
@@ -38,7 +39,7 @@ describe('user-agent-controller', () => {
   let sut: UserAgentController;
 
   beforeEach(() => {
-    sut = new UserAgentController({ sendPage: sinon.fake() });
+    sut = new UserAgentController({ sendPage: sinon.fake() } as unknown as PageRenderer);
   });
 
   describe('handleDetectBrowserSupport', () => {

@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocale } from '../locale-context.jsx';
 import { handleApiError } from '../../ui/error-helper.js';
 import PrivateIcon from '../icons/general/private-icon.jsx';
-import RoomApiClient from '../../api-clients/room-api-client.js';
+import RoomApiClient from '../../api-clients/room-api-client.ts';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import { RoomMediaContextProvider } from '../room-media-context.jsx';
 import { confirmMediaFileHardDelete } from '../confirmation-dialogs.jsx';

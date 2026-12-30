@@ -24,7 +24,7 @@ In `src/plugins/<name>/`; only the specs are JavaScript.
 | `<name>-info.spec.js` | Unit tests of the info class |
 | `<name>.css` | Only for what cannot be Tailwind classes, see [styling.md](styling.md) |
 
-The file names matter: the build finds a plugin's display by its name, and the server derives the folder from the type name (`markdown` → `markdown`, `musikisum/educandu-plugin-charts` → `charts`) to preload it (`src/server/page-files.js`).
+The file names matter: the build finds a plugin's display by its name, and the server derives the folder from the type name (`markdown` → `markdown`, `musikisum/educandu-plugin-charts` → `charts`) to preload it (`src/server/page-files.ts`).
 
 ## The info class
 
