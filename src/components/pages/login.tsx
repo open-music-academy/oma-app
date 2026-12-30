@@ -1,24 +1,27 @@
+import type { SamlIdentityProvider } from '../../ui/client-types.ts';
 import React from 'react';
-import PropTypes from 'prop-types';
 import SiteLogo from '../site-logo.tsx';
 import LoginForm from '../login-form.tsx';
 import routes from '../../utils/routes.ts';
 import PageTemplate from '../page-template.tsx';
 import { useRequest } from '../request-context.ts';
-import { samlIdentityProviderClientShape } from '../../ui/default-prop-types.js';
 
-function Login({ initialState }) {
+type LoginProps = {
+  initialState: { samlIdentityProviders: SamlIdentityProvider[] };
+};
+
+function Login({ initialState }: LoginProps) {
   const request = useRequest();
 
   const handleLoginSucceeded = () => {
-    window.location = request.query.redirect || routes.getDefaultLoginRedirectUrl();
+    window.location.href = request.query.redirect || routes.getDefaultLoginRedirectUrl();
   };
 
   return (
     <PageTemplate fullScreen>
       <div className="LoginPage">
         <div className="mb-8 text-center">
-          <SiteLogo readonly />
+          <SiteLogo />
         </div>
         <div className="mx-auto my-0 max-w-[360px] pb-[120px]">
           <LoginForm
@@ -36,11 +39,5 @@ function Login({ initialState }) {
     </PageTemplate>
   );
 }
-
-Login.propTypes = {
-  initialState: PropTypes.shape({
-    samlIdentityProviders: PropTypes.arrayOf(samlIdentityProviderClientShape).isRequired
-  }).isRequired
-};
 
 export default Login;

@@ -19,10 +19,10 @@ Files that the server reads at runtime are resolved in `src/utils/app-paths.ts`,
 
 ## TypeScript
 
-The application is TypeScript (`tsconfig.json`), components and migrations included. Still JavaScript: many of the pages with `src/ui/default-prop-types.js`, most specs and the test helpers.
+The application is TypeScript (`tsconfig.json`), migrations included. JavaScript stays only for a technical reason: `src/vendor/xml2abc.cjs` (third-party) and `src/utils/abc-tools/fake-jquery.cjs`, which it loads with `require`. Still to be converted: the tools, most specs and the test helpers.
 
 - **New files are TypeScript:** `.ts`, or `.tsx` with JSX. Existing `.js` and `.jsx` files are converted when they are worked on, with `git mv`.
-- **Types of data come from the Zod schemas** (`z.infer`). Write a type by hand only for what has no schema.
+- **Types of data come from the Zod schemas** (`z.infer`); what the server sends to the client is in `src/ui/client-types.ts`. Write a type by hand only for what has no schema.
 - **What is checked:** `.ts` and `.tsx` with `strict`. JavaScript files only supply inferred types (`// @ts-check` opts one in). Where those don't fit a TypeScript importer, convert the imported file first.
 - **Imports name the real file with its extension:** `./di.ts`, `./alert.tsx`.
 - **Not used:** `any`, enums, namespaces, parameter properties. Plain Node can therefore run the `.ts` files in `dev-tools/` and `migrations/`.

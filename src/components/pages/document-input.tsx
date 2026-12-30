@@ -1,5 +1,5 @@
+import type { ClientDocumentInput, ClientDocumentRevision } from '../../ui/client-types.ts';
 import React from 'react';
-import PropTypes from 'prop-types';
 import Markdown from '../markdown.tsx';
 import routes from '../../utils/routes.ts';
 import { useTranslation } from 'react-i18next';
@@ -10,16 +10,21 @@ import SectionsDisplay from '../sections-display.tsx';
 import { useDateFormat } from '../locale-context.tsx';
 import PluginRegistry from '../../plugins/plugin-registry.ts';
 import { ensurePluginComponentAreLoadedForSections } from '../../utils/plugin-utils.ts';
-import { documentInputShape, documentRevisionShape } from '../../ui/default-prop-types.js';
+
+type DocumentInputProps = {
+  initialState: { documentInput: ClientDocumentInput; documentRevision: ClientDocumentRevision };
+};
 
 class DocumentInputPreloader {
   static dependencies = [PluginRegistry];
 
-  constructor(pluginRegistry) {
+  pluginRegistry: PluginRegistry;
+
+  constructor(pluginRegistry: PluginRegistry) {
     this.pluginRegistry = pluginRegistry;
   }
 
-  preload({ initialState }) {
+  preload({ initialState }: DocumentInputProps & { request: unknown }) {
     return ensurePluginComponentAreLoadedForSections({
       sections: initialState.documentRevision.sections,
       pluginRegistry: this.pluginRegistry,
@@ -28,7 +33,7 @@ class DocumentInputPreloader {
   }
 }
 
-function DocumentInput({ initialState }) {
+function DocumentInput({ initialState }: DocumentInputProps) {
   const { formatDate } = useDateFormat();
   const { t } = useTranslation('documentInput');
   const { documentInput, documentRevision } = initialState;
@@ -62,13 +67,6 @@ function DocumentInput({ initialState }) {
     </PageTemplate>
   );
 }
-
-DocumentInput.propTypes = {
-  initialState: PropTypes.shape({
-    documentInput: documentInputShape.isRequired,
-    documentRevision: documentRevisionShape.isRequired
-  }).isRequired
-};
 
 DocumentInput.clientPreloader = DocumentInputPreloader;
 

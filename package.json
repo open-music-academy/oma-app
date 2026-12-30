@@ -117,7 +117,6 @@
     "pdfjs-dist": "5.4.296",
     "plyr": "3.7.8",
     "pretty-bytes": "^6.1.1",
-    "prop-types": "^15.8.1",
     "radix-ui": "^1.9.1",
     "react": "~19.3.1",
     "react-beforeunload": "^2.7.0",

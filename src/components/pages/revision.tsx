@@ -1,20 +1,25 @@
+import type { ClientDocumentRevision } from '../../ui/client-types.ts';
 import React from 'react';
-import PropTypes from 'prop-types';
 import PageTemplate from '../page-template.tsx';
 import CreditsFooter from '../credits-footer.tsx';
 import SectionsDisplay from '../sections-display.tsx';
 import PluginRegistry from '../../plugins/plugin-registry.ts';
-import { documentRevisionShape } from '../../ui/default-prop-types.js';
 import { ensurePluginComponentAreLoadedForSections } from '../../utils/plugin-utils.ts';
+
+type RevisionProps = {
+  initialState: { revision: ClientDocumentRevision };
+};
 
 class RevisionPreloader {
   static dependencies = [PluginRegistry];
 
-  constructor(pluginRegistry) {
+  pluginRegistry: PluginRegistry;
+
+  constructor(pluginRegistry: PluginRegistry) {
     this.pluginRegistry = pluginRegistry;
   }
 
-  preload({ initialState }) {
+  preload({ initialState }: RevisionProps & { request: unknown }) {
     return ensurePluginComponentAreLoadedForSections({
       sections: initialState.revision.sections,
       pluginRegistry: this.pluginRegistry,
@@ -23,7 +28,7 @@ class RevisionPreloader {
   }
 }
 
-function Revision({ initialState }) {
+function Revision({ initialState }: RevisionProps) {
   const { revision } = initialState;
 
   return (
@@ -35,12 +40,6 @@ function Revision({ initialState }) {
     </PageTemplate>
   );
 }
-
-Revision.propTypes = {
-  initialState: PropTypes.shape({
-    revision: documentRevisionShape.isRequired
-  }).isRequired
-};
 
 Revision.clientPreloader = RevisionPreloader;
 

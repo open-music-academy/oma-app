@@ -12,7 +12,8 @@ import StatisticsDocumentRequestsTab from '../statistics/statistics-document-req
 import StatisticsUserContributionsTab from '../statistics/statistics-user-contributions-tab.tsx';
 import { pageSubtitleClassName, pageTitleWithSubtitleClassName } from '../utility-classes.ts';
 
-const determineTab = query => Object.values(TAB).find(val => val === query) || Object.keys(TAB)[0];
+const determineTab = (query: string | undefined): string =>
+  Object.values(TAB).find(val => val === query) || Object.keys(TAB)[0];
 
 function Statistics() {
   const request = useRequest();

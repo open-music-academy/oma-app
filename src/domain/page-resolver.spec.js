@@ -1,7 +1,7 @@
 import { PAGE_NAME } from './page-name.ts';
 import PageResolver from './page-resolver.ts';
 import { describe, expect, it } from 'vitest';
-import Index from '../components/pages/index.jsx';
+import Index from '../components/pages/index.tsx';
 
 const allPageNames = Object.values(PAGE_NAME);
 
