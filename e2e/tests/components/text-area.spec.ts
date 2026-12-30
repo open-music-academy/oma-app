@@ -1,3 +1,4 @@
+import type { Locator } from '@playwright/test';
 import { test, expect, authStateOf } from '../../support/test.ts';
 import { formItem } from '../../support/components.ts';
 
@@ -5,10 +6,10 @@ import { formItem } from '../../support/components.ts';
 // component library changes (D-054). The short description of a new document is a NeverScrollingTextArea.
 
 // offsetHeight, not the bounding box: the dialog's opening animation scales it
-const heightOf = locator => locator.evaluate(element => element.offsetHeight);
+const heightOf = (locator: Locator) => locator.evaluate((element: HTMLElement) => element.offsetHeight);
 
 // The height once it has stopped changing
-async function settledHeightOf(locator) {
+async function settledHeightOf(locator: Locator) {
   let height = await heightOf(locator);
   await expect(async () => {
     const previous = height;

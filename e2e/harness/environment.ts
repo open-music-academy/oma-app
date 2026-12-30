@@ -1,3 +1,4 @@
+import type { Log } from './targets.ts';
 import { promises as fs } from 'node:fs';
 import { getTarget } from './targets.ts';
 import { isSamlIdpEnabled, startSamlIdp } from './saml-idp.ts';
@@ -8,7 +9,7 @@ import { APP_PORT, APP_URL, CDN_PROXY_PORT, CDN_PROXY_URL, getAppEnv, getCdnProx
 
 // Brings up the complete test environment: production build of the target, empty database and bucket,
 // CDN proxy and app, then the fixture data. Returns a function that stops the processes again.
-export async function startEnvironment({ log = console.log } = {}) {
+export async function startEnvironment({ log = console.log }: { log?: Log } = {}) {
   const target = getTarget();
   await fs.mkdir(stateDir, { recursive: true });
   await Promise.all([assertPortIsFree(APP_PORT), assertPortIsFree(CDN_PROXY_PORT)]);

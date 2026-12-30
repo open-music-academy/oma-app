@@ -1,3 +1,6 @@
+import type { Locator, Page, Route } from '@playwright/test';
+import type { ClientMediaLibraryItem } from '../../src/ui/client-types.ts';
+import type { PluginContents, PluginType } from '../fixture/plugins/types.ts';
 import { expect, getFixture } from './test.ts';
 import { createWav } from '../fixture/media/wav.ts';
 import { section } from '../fixture/sections.ts';
@@ -13,26 +16,38 @@ export const MEDIA_DURATION_IN_S = 8;
 // Uploads an audio and a video file that are longer than those of the fixture. Returns their addresses.
 export async function uploadPlaybackMedia() {
   const client = await apiClientFor(getFixture().users.editor);
-  const upload = (fileName, contentType, content) =>
+  const upload = (fileName: string, contentType: string, content?: Buffer<ArrayBuffer>) =>
     uploadMediaLibraryItem(client, fileName, {
       contentType,
       content,
       description: `E2E playback ${uniqueSuffix()}`,
       tags: ['e2e-playback']
     });
-  const wav = frequency => createWav({ seconds: MEDIA_DURATION_IN_S, frequency });
+  const wav = (frequency: number) => createWav({ seconds: MEDIA_DURATION_IN_S, frequency });
   const [audio, secondAudio, video] = await Promise.all([
     upload('e2e-playback-1.wav', 'audio/wav', wav(440)),
     upload('e2e-playback-2.wav', 'audio/wav', wav(660)),
     upload('e2e-playback.webm', 'video/webm')
   ]);
-  const portableUrl = item => ({ _id: item._id, portableUrl: `cdn://media-library/${item.name}` });
+  const portableUrl = (item: ClientMediaLibraryItem) => ({
+    _id: item._id,
+    portableUrl: `cdn://media-library/${item.name}`
+  });
   return { audio: portableUrl(audio), audioWebm: portableUrl(secondAudio), video: portableUrl(video) };
 }
 
+export type PlaybackMedia = Awaited<ReturnType<typeof uploadPlaybackMedia>>;
+
+export type ChangeContent<Type extends PluginType> = (content: PluginContents[Type]) => PluginContents[Type];
+
 // Creates a document with one section of the plugin and opens it. The content is the plugin's fixture content
 // with the longer media files, changed by `changeContent`. Returns the section.
-export async function openPluginDocument(page, pluginType, playbackMedia, changeContent = content => content) {
+export async function openPluginDocument<Type extends PluginType>(
+  page: Page,
+  pluginType: Type,
+  playbackMedia: PlaybackMedia,
+  changeContent: ChangeContent<Type> = content => content
+) {
   const client = await apiClientFor(getFixture().users.editor);
   const media = { ...getFixture().media, ...playbackMedia };
   const content = changeContent(PLUGIN_CONTENTS[pluginType]({ media, documents: {} }));
@@ -44,7 +59,7 @@ export async function openPluginDocument(page, pluginType, playbackMedia, change
 }
 
 // The controls of the first media player in `container`
-export function playerControls(container) {
+export function playerControls(container: Locator) {
   const controls = container.getByRole('group', { name: 'Player controls' }).first();
   const progressBar = container.locator('.MediaPlayerProgressBar').first();
   const time = controls.getByRole('timer', { name: 'Playback time' });
@@ -55,8 +70,8 @@ export function playerControls(container) {
     playbackRate: controls.getByRole('button', { name: 'Playback rate' }),
     loop: controls.getByRole('button', { name: 'Loop' }),
     fullscreen: controls.getByRole('button', { name: /^(Enter|Exit) fullscreen$/ }),
-    async seekTo(position) {
-      const { width, height } = await progressBar.boundingBox();
+    async seekTo(position: number) {
+      const { width, height } = (await progressBar.boundingBox())!;
       // The multitrack player moves its other tracks only while the button is held, so press it as long as a person does
       await progressBar.click({ position: { x: width * position, y: height / 2 }, delay: 80 });
     },
@@ -67,9 +82,9 @@ export function playerControls(container) {
 }
 
 // What the browser's media elements in `container` really do, in document order
-export function getMediaStates(container) {
+export function getMediaStates(container: Locator) {
   return container.locator('video, audio').evaluateAll(elements =>
-    elements.map(element => ({
+    (elements as HTMLMediaElement[]).map(element => ({
       paused: element.paused,
       currentTime: element.currentTime,
       duration: element.duration,
@@ -79,28 +94,37 @@ export function getMediaStates(container) {
   );
 }
 
-export async function expectPlaying(getState) {
+// Without a player there is no state
+type GetPlaybackState = () => Promise<{ paused: boolean; currentTime: number } | null | undefined>;
+
+export async function expectPlaying(getState: GetPlaybackState) {
   await expect.poll(async () => (await getState())?.paused, { message: 'should be playing' }).toBe(false);
-  const { currentTime } = await getState();
+  const { currentTime } = (await getState())!;
   await expect
-    .poll(async () => (await getState()).currentTime, { message: 'playback should advance' })
+    .poll(async () => (await getState())!.currentTime, { message: 'playback should advance' })
     .toBeGreaterThan(currentTime);
 }
 
-export async function expectPaused(getState) {
+export async function expectPaused(getState: GetPlaybackState) {
   await expect.poll(async () => (await getState())?.paused, { message: 'should be paused' }).toBe(true);
-  const { currentTime } = await getState();
+  const { currentTime } = (await getState())!;
   await new Promise(resolve => {
     setTimeout(resolve, 300);
   });
-  expect((await getState()).currentTime).toBeCloseTo(currentTime, 1);
+  expect((await getState())!.currentTime).toBeCloseTo(currentTime, 1);
+}
+
+declare global {
+  interface Window {
+    e2eSoundStarts: { when: number; offset: number; playbackRate: number }[];
+  }
 }
 
 // Runs in the page: remembers every sound that the Web Audio API is told to start
 function installSoundRecorder() {
   window.e2eSoundStarts = [];
   const { start: originalStart } = AudioBufferSourceNode.prototype;
-  AudioBufferSourceNode.prototype.start = function start(when = 0, offset = 0, ...rest) {
+  AudioBufferSourceNode.prototype.start = function start(when = 0, offset = 0, ...rest: [duration?: number]) {
     // Libraries play an empty or very short buffer to unlock the audio output
     if (this.buffer && this.buffer.duration > 0.5) {
       window.e2eSoundStarts.push({ when, offset, playbackRate: this.playbackRate.value });
@@ -111,18 +135,18 @@ function installSoundRecorder() {
 
 // For players that don't use media elements. Call it before opening the page; returns a function that gets the
 // sounds started so far.
-export async function recordSoundStarts(page) {
+export async function recordSoundStarts(page: Page) {
   await page.addInitScript(installSoundRecorder);
   return () => page.evaluate(() => window.e2eSoundStarts);
 }
 
 // Answers the requests for the instrument samples on GitHub Pages with a tone of two seconds. Returns the list of
 // the requested files, which is filled during the test.
-export async function simulateInstrumentSamples(page) {
-  const requestedFiles = [];
+export async function simulateInstrumentSamples(page: Page) {
+  const requestedFiles: string[] = [];
   const body = createWav({ seconds: 2, frequency: 440 });
-  await page.route(/^https:\/\/[a-z]+\.github\.io\//, route => {
-    requestedFiles.push(decodeURIComponent(new URL(route.request().url()).pathname.split('/').pop()));
+  await page.route(/^https:\/\/[a-z]+\.github\.io\//, (route: Route) => {
+    requestedFiles.push(decodeURIComponent(new URL(route.request().url()).pathname.split('/').pop()!));
     return route.fulfill({ contentType: 'audio/wav', headers: { 'access-control-allow-origin': '*' }, body });
   });
   return requestedFiles;
@@ -130,11 +154,11 @@ export async function simulateInstrumentSamples(page) {
 
 // Decodes the file that the first media element in `container` plays. `loudness` has one value for each of
 // `slices` equal parts.
-export function getSoundOfMediaElement(container, slices) {
+export function getSoundOfMediaElement(container: Locator, slices: number) {
   return container
     .locator('video, audio')
     .first()
-    .evaluate(async (element, sliceCount) => {
+    .evaluate(async (element: HTMLMediaElement, sliceCount) => {
       const response = await fetch(element.currentSrc || element.src);
       const buffer = await new OfflineAudioContext(1, 1, 44100).decodeAudioData(await response.arrayBuffer());
       const samples = buffer.getChannelData(0);

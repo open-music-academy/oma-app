@@ -1,3 +1,5 @@
+import type { ClientDocument } from '../../../src/ui/client-types.ts';
+import type { Locator, Page } from '@playwright/test';
 import { test, expect, authStateOf, getFixture, newPageIn } from '../../support/test.ts';
 import { apiClientFor, uniqueSuffix } from '../../support/actors.ts';
 import { docEditUrl, docUrl } from '../../support/urls.ts';
@@ -6,17 +8,17 @@ import { createPublicDocument, editModeHeader, findDocumentAction, leaveEditMode
 
 const { documents, users } = getFixture();
 
-async function openMetadataDialog(page, doc) {
+async function openMetadataDialog(page: Page, doc: ClientDocument) {
   await page.goto(docEditUrl(doc));
   await editModeHeader(page).getByRole('button', { name: 'Edit metadata' }).click();
   return page.getByRole('dialog', { name: 'Edit document metadata' });
 }
 
-async function openExtendedSettings(dialog) {
+async function openExtendedSettings(dialog: Locator) {
   await dialog.getByRole('button', { name: 'Extended settings' }).click();
 }
 
-async function saveMetadataDialog(page, dialog) {
+async function saveMetadataDialog(page: Page, dialog: Locator) {
   await dialog.getByRole('button', { name: 'Save' }).click();
   await expect(dialog).toBeHidden();
 }
@@ -39,7 +41,7 @@ test.describe('Document metadata', () => {
     await leaveEditMode(page);
 
     await expect(page.getByText(`Article “E2E Renamed ${suffix}”`)).toBeVisible();
-    const { doc: saved } = await editor.get(`/api/v1/docs/${doc._id}`);
+    const { doc: saved } = await editor.get<{ doc: ClientDocument }>(`/api/v1/docs/${doc._id}`);
     expect(saved).toMatchObject({
       title: `E2E Renamed ${suffix}`,
       shortDescription: `Description ${suffix}`,
@@ -82,7 +84,7 @@ test.describe('Protection, verification and review', () => {
     await expect(page.getByRole('alert').filter({ hasText: reviewText })).toBeVisible();
     await expect(page.getByRole('img', { name: 'Verified' })).toBeVisible();
 
-    const { doc: saved } = await editor.get(`/api/v1/docs/${doc._id}`);
+    const { doc: saved } = await editor.get<{ doc: ClientDocument }>(`/api/v1/docs/${doc._id}`);
     expect(saved.publicContext).toMatchObject({ protected: true, verified: true, review: reviewText });
 
     // A user without the maintainer role can no longer edit it.

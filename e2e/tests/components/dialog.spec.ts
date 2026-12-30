@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { test, expect, authStateOf, getFixture } from '../../support/test.ts';
 import { apiClientFor, uniqueSuffix } from '../../support/actors.ts';
 import { confirmationDialog } from '../../support/components.ts';
@@ -8,7 +9,7 @@ const { users } = getFixture();
 
 const CATEGORIES_TAB_URL = '/content-management?tab=document-categories';
 
-function categoryPanel(page, name) {
+function categoryPanel(page: Page, name: string) {
   return page
     .locator('.ContentManagementDocumentCategoriesTab-categoryCollapse')
     .filter({ has: page.getByRole('button', { name: new RegExp(name) }) });

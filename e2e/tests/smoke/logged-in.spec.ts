@@ -34,7 +34,7 @@ test.describe('Smoke: pages for a user with the "user" role', () => {
     await expect(page.getByText(/Markdown\|Version/).first()).toBeVisible();
   });
 
-  const forbiddenTargets = [
+  const forbiddenTargets: [name: string, getTarget: () => string][] = [
     ['administration', () => adminUrl()],
     ['statistics', () => '/statistics'],
     ['content management', () => '/content-management'],

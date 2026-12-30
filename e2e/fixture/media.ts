@@ -3,6 +3,8 @@ import url from 'node:url';
 
 export const mediaDir = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), 'media');
 
+type UploadedFile = { key: string; file: string; contentType: string };
+
 // Files uploaded to the media library during seeding. The key is used in content factories
 // (ctx.media.<key>) and in tests (fixture.media.<key>).
 export const MEDIA_LIBRARY_FILES = [
@@ -76,10 +78,14 @@ export const MEDIA_LIBRARY_FILES = [
     tags: ['e2e', 'e2e-fixture', 'list', 'csv'],
     description: 'E2E CSV list'
   }
-];
+] as const satisfies (UploadedFile & { tags: string[]; description: string })[];
+
+export type MediaKey = (typeof MEDIA_LIBRARY_FILES)[number]['key'];
 
 // Files uploaded into the private room during seeding (ctx.roomMedia.<key>).
 export const ROOM_MEDIA_FILES = [
   { key: 'image', file: 'e2e-image-2.png', contentType: 'image/png' },
   { key: 'pdf', file: 'e2e-document.pdf', contentType: 'application/pdf' }
-];
+] as const satisfies UploadedFile[];
+
+export type RoomMediaKey = (typeof ROOM_MEDIA_FILES)[number]['key'];

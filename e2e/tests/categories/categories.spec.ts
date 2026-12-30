@@ -1,3 +1,6 @@
+import type { ClientDocumentCategory } from '../../../src/ui/client-types.ts';
+import type { ApiClient } from '../../harness/api-client.ts';
+import type { Locator, Page } from '@playwright/test';
 import { test, expect, authStateOf, getFixture } from '../../support/test.ts';
 import { apiClientFor, uniqueSuffix } from '../../support/actors.ts';
 import { categoryUrl, docUrl } from '../../support/urls.ts';
@@ -9,23 +12,27 @@ const { categories, users } = getFixture();
 const CATEGORIES_TAB_URL = '/content-management?tab=document-categories';
 
 function createCategory(
-  client,
+  client: ApiClient,
   { name = `E2E Cat ${uniqueSuffix()}`, description = 'Created by an end-to-end test.' } = {}
 ) {
   return client
-    .post('/api/v1/document-categories', { name, iconUrl: '', description }, { expectedStatus: [200, 201] })
+    .post<{ documentCategory: ClientDocumentCategory }>(
+      '/api/v1/document-categories',
+      { name, iconUrl: '', description },
+      { expectedStatus: [200, 201] }
+    )
     .then(result => result.documentCategory);
 }
 
 // Every category is a collapsible panel of its own; its header holds the name and the edit and delete buttons.
-function categoryPanel(page, name) {
+function categoryPanel(page: Page, name: string) {
   return page
     .getByRole('tabpanel', { name: 'Document categories' })
     .locator('.ContentManagementDocumentCategoriesTab-categoryCollapse')
     .filter({ has: page.getByRole('button', { name: new RegExp(name) }) });
 }
 
-async function expandCategory(page, name) {
+async function expandCategory(page: Page, name: string) {
   await page.getByRole('textbox', { name: 'Filter by name' }).fill(name);
   const panel = categoryPanel(page, name);
   const header = panel.getByRole('button', { name: new RegExp(name) }).first();
@@ -36,7 +43,7 @@ async function expandCategory(page, name) {
   return panel;
 }
 
-async function addDocumentToCategory(page, panel, title) {
+async function addDocumentToCategory(page: Page, panel: Locator, title: string) {
   await chooseOption(page, panel.getByRole('combobox'), title, title);
   await panel.getByRole('button', { name: 'Add document' }).click();
   await expect(panel.getByRole('link', { name: title })).toBeVisible();

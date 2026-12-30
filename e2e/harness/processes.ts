@@ -6,8 +6,19 @@ import { stateDir } from './config.ts';
 
 const logDir = path.resolve(stateDir, 'logs');
 
-export function runToCompletion({ command, args, cwd, env = {} }) {
-  return new Promise((resolve, reject) => {
+type CommandOptions = {
+  command: string;
+  args: string[];
+  cwd: string;
+  env?: Record<string, string>;
+};
+
+export type ProcessOptions = CommandOptions & { name: string };
+
+export type RunningProcess = ReturnType<typeof startProcess>;
+
+export function runToCompletion({ command, args, cwd, env = {} }: CommandOptions) {
+  return new Promise<string>((resolve, reject) => {
     const child = spawn(command, args, { cwd, env: { ...process.env, ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
     let output = '';
     child.stdout.on('data', data => {
@@ -26,7 +37,7 @@ export function runToCompletion({ command, args, cwd, env = {} }) {
 }
 
 // Starts a long-running process in its own process group and writes its output to e2e/.state/logs/<name>.log.
-export function startProcess({ name, command, args, cwd, env = {} }) {
+export function startProcess({ name, command, args, cwd, env = {} }: ProcessOptions) {
   mkdirSync(logDir, { recursive: true });
   const logFile = path.resolve(logDir, `${name}.log`);
   const logStream = createWriteStream(logFile, { flags: 'w' });
@@ -41,7 +52,7 @@ export function startProcess({ name, command, args, cwd, env = {} }) {
   child.stdout.pipe(logStream);
   child.stderr.pipe(logStream);
 
-  let exitInfo = null;
+  let exitInfo: { code: number | null; signal: NodeJS.Signals | null } | null = null;
   child.on('exit', (code, signal) => {
     exitInfo = { code, signal };
   });
@@ -60,7 +71,7 @@ export function startProcess({ name, command, args, cwd, env = {} }) {
         child.once('exit', resolve);
       });
       try {
-        process.kill(-child.pid, 'SIGTERM');
+        process.kill(-child.pid!, 'SIGTERM');
       } catch {
         return;
       }
@@ -69,7 +80,7 @@ export function startProcess({ name, command, args, cwd, env = {} }) {
       });
       if ((await Promise.race([exited, timeout])) === 'timeout') {
         try {
-          process.kill(-child.pid, 'SIGKILL');
+          process.kill(-child.pid!, 'SIGKILL');
         } catch {
           // already gone
         }
@@ -78,7 +89,14 @@ export function startProcess({ name, command, args, cwd, env = {} }) {
   };
 }
 
-export async function waitForUrl(url, { process: proc, timeoutMs = 120000, isReady = res => res.status === 200 } = {}) {
+export async function waitForUrl(
+  url: string,
+  {
+    process: proc,
+    timeoutMs = 120000,
+    isReady = res => res.status === 200
+  }: { process?: RunningProcess; timeoutMs?: number; isReady?: (res: Response) => boolean } = {}
+) {
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
     if (proc?.exitInfo) {
@@ -103,8 +121,8 @@ export async function waitForUrl(url, { process: proc, timeoutMs = 120000, isRea
 
 // Fails early when a port is taken, for example by a test environment that was not shut down.
 // Otherwise the tests would silently run against the old processes.
-export function assertPortIsFree(port) {
-  return new Promise((resolve, reject) => {
+export function assertPortIsFree(port: number) {
+  return new Promise<void>((resolve, reject) => {
     const server = net.createServer();
     server.once('error', () =>
       reject(new Error(`Port ${port} is in use. Stop the process listening on it (e.g. a previous "pnpm e2eServe").`))

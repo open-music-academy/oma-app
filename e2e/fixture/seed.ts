@@ -1,3 +1,15 @@
+import type { UserKey } from './users.ts';
+import type { Log } from '../harness/targets.ts';
+import type { DbUser } from '../../src/domain/schemas/user-schemas.ts';
+import type { DbStoragePlan } from '../../src/domain/schemas/storage-plan-schemas.ts';
+import type { Fixture, FixtureDocument, SeedContext, TestUser } from './types.ts';
+import type {
+  ClientDocument,
+  ClientDocumentCategory,
+  ClientMediaLibraryItem,
+  ClientRoom,
+  SingleRoomMediaOverview
+} from '../../src/ui/client-types.ts';
 import path from 'node:path';
 import bcrypt from 'bcrypt';
 import { promises as fs } from 'node:fs';
@@ -24,7 +36,7 @@ export const CATEGORIES = [
 ];
 
 // User document as the app stores it for a verified, active account.
-export function buildUserRecord(user, passwordHash) {
+export function buildUserRecord(user: TestUser, passwordHash: string): DbUser {
   return {
     _id: user._id,
     email: user.email,
@@ -48,17 +60,21 @@ export function buildUserRecord(user, passwordHash) {
   };
 }
 
-async function uploadFile(client, apiPath, { file, contentType, metadata }) {
+async function uploadFile<Result>(
+  client: ApiClient,
+  apiPath: string,
+  { file, contentType, metadata }: { file: string; contentType: string; metadata?: Record<string, unknown> }
+) {
   const form = new FormData();
   const content = await fs.readFile(path.resolve(mediaDir, file));
   form.append('file', new Blob([content], { type: contentType }), file);
   if (metadata) {
     form.append('metadata', JSON.stringify(metadata));
   }
-  return client.request('POST', apiPath, { body: form });
+  return client.request<Result>('POST', apiPath, { body: form });
 }
 
-function summarizeDocument(doc) {
+function summarizeDocument(doc: ClientDocument): FixtureDocument {
   return {
     _id: doc._id,
     slug: doc.slug,
@@ -71,7 +87,7 @@ function summarizeDocument(doc) {
 // Creates all fixture data, mostly through the app's API so the app validates and stores it the
 // way it does for real users. Stores a logged-in browser state per fixture user and writes the
 // IDs tests need to e2e/.state/fixture.json.
-export async function seed({ log }) {
+export async function seed({ log }: { log: Log }) {
   await fs.mkdir(authDir, { recursive: true });
 
   const initialAdmin = new ApiClient();
@@ -85,7 +101,7 @@ export async function seed({ log }) {
   );
   await withDatabase(db => db.collection('users').insertMany(userRecords));
 
-  const clients = {};
+  const clients = {} as Record<UserKey, ApiClient>;
   for (const user of users) {
     const client = new ApiClient();
     await client.login(user);
@@ -94,7 +110,7 @@ export async function seed({ log }) {
   }
   log(`Created ${users.length} users`);
 
-  const storagePlan = await initialAdmin.post(
+  const storagePlan = await initialAdmin.post<DbStoragePlan>(
     '/api/v1/storage-plans',
     { name: 'E2E Storage Plan', maxBytes: 100 * 1024 * 1024 },
     { expectedStatus: [200, 201] }
@@ -103,10 +119,10 @@ export async function seed({ log }) {
     await initialAdmin.post(`/api/v1/users/${USERS[key]._id}/storagePlan`, { storagePlanId: storagePlan._id });
   }
 
-  const ctx = { users: USERS, media: {}, roomMedia: {}, documents: {}, rooms: {}, categories: {} };
+  const ctx = { users: USERS, media: {}, roomMedia: {}, documents: {}, rooms: {}, categories: {} } as SeedContext;
 
   for (const item of MEDIA_LIBRARY_FILES) {
-    const created = await uploadFile(clients.editor, '/api/v1/media-library/items', {
+    const created = await uploadFile<ClientMediaLibraryItem>(clients.editor, '/api/v1/media-library/items', {
       file: item.file,
       contentType: item.contentType,
       metadata: {
@@ -133,8 +149,8 @@ export async function seed({ log }) {
   const publicDocuments = [...getPublicDocuments(ctx), ...getPluginDocuments(ctx)];
   for (const definition of publicDocuments) {
     // Later definitions may refer to earlier documents, so the factories are re-evaluated per step.
-    const current = [...getPublicDocuments(ctx), ...getPluginDocuments(ctx)].find(d => d.key === definition.key);
-    const created = await clients[current.createdBy].post(
+    const current = [...getPublicDocuments(ctx), ...getPluginDocuments(ctx)].find(d => d.key === definition.key)!;
+    const created = await clients[current.createdBy].post<ClientDocument>(
       '/api/v1/docs',
       {
         ...current.data,
@@ -149,7 +165,7 @@ export async function seed({ log }) {
   log(`Created ${publicDocuments.length} public documents`);
 
   for (const category of CATEGORIES) {
-    const { documentCategory: created } = await clients.editor.post(
+    const { documentCategory: created } = await clients.editor.post<{ documentCategory: ClientDocumentCategory }>(
       '/api/v1/document-categories',
       { name: category.name, iconUrl: '', description: category.description },
       { expectedStatus: [200, 201] }
@@ -166,7 +182,7 @@ export async function seed({ log }) {
 
   for (const room of ROOMS) {
     const owner = clients[room.owner];
-    const created = await owner.post('/api/v1/rooms', room.data, { expectedStatus: [200, 201] });
+    const created = await owner.post<ClientRoom>('/api/v1/rooms', room.data, { expectedStatus: [200, 201] });
     if (room.overview) {
       await owner.patch(`/api/v1/rooms/${created._id}/content`, { overview: room.overview });
     }
@@ -188,12 +204,12 @@ export async function seed({ log }) {
     };
 
     if (room.key === 'private') {
-      ctx.roomMedia.private = {};
+      ctx.roomMedia.private = {} as SeedContext['roomMedia']['private'];
       for (const item of ROOM_MEDIA_FILES) {
         // The response is the room's storage overview; the new item is the one named after the file.
-        const overview = await uploadFile(owner, `/api/v1/room-media/${created._id}`, item);
+        const overview = await uploadFile<SingleRoomMediaOverview>(owner, `/api/v1/room-media/${created._id}`, item);
         const baseName = path.parse(item.file).name;
-        const uploaded = overview.roomStorage.roomMediaItems.find(mediaItem => mediaItem.name.startsWith(baseName));
+        const uploaded = overview.roomStorage.roomMediaItems.find(mediaItem => mediaItem.name.startsWith(baseName))!;
         ctx.roomMedia.private[item.key] = {
           _id: uploaded._id,
           name: uploaded.name,
@@ -206,7 +222,7 @@ export async function seed({ log }) {
 
   const roomDocuments = getRoomDocuments(ctx);
   for (const definition of roomDocuments) {
-    const created = await clients[definition.createdBy].post(
+    const created = await clients[definition.createdBy].post<ClientDocument>(
       '/api/v1/docs',
       {
         ...definition.data,
@@ -220,7 +236,7 @@ export async function seed({ log }) {
   }
   log(`Created ${ROOMS.length} rooms with ${roomDocuments.length} documents`);
 
-  const fixture = {
+  const fixture: Fixture = {
     users: {
       initialAdmin: { _id: initialAdminUser._id, key: 'initial-admin', ...INITIAL_ADMIN },
       ...USERS

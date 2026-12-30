@@ -1,3 +1,6 @@
+import type { DbDocumentSection } from '../../../src/domain/schemas/document-schemas.ts';
+import type { Locator, Page } from '@playwright/test';
+import type { PluginType } from '../../fixture/plugins/types.ts';
 import { test, expect, authStateOf, getFixture } from '../../support/test.ts';
 import { withDatabase } from '../../harness/reset.ts';
 import { apiClientFor, uniqueSuffix } from '../../support/actors.ts';
@@ -9,38 +12,47 @@ import { createPublicDocument, leaveEditMode, saveDocumentChanges } from '../../
 const fixture = getFixture();
 
 // The plugin section is the second section of every plugin document (the first is a heading).
-const pluginSection = page => page.locator('section.SectionDisplay').nth(1);
+const pluginSection = (page: Page) => page.locator('section.SectionDisplay').nth(1);
 
-const exactLabel = label => new RegExp(`^${label}$`);
+const exactLabel = (label: string) => new RegExp(`^${label}$`);
 
 // Some plugins render a text twice, once hidden (e.g. abcjs titles for screen readers).
-const visibleText = (container, text) => container.getByText(text).filter({ visible: true }).first();
+const visibleText = (container: Locator, text: string) => container.getByText(text).filter({ visible: true }).first();
 
 // ---- Edits: each changes one value in the section editor and describes how to verify it. ----
 
+type Edit = {
+  apply(editor: Locator, marker: string): Promise<unknown>;
+  // Whether the display shows the marker
+  visible: boolean;
+  // Checks the stored content; without it, the content has to contain the marker
+  verifyContent?(content: DbDocumentSection['content'], original: DbDocumentSection['content']): void;
+  storedValue?(marker: string): string;
+};
+
 // Fills a text input or textarea of the form item with the given label.
-const fillText = (label, { nth = 0, visible = true } = {}) => ({
-  async apply(editor, marker) {
+const fillText = (label: string, { nth = 0, visible = true } = {}): Edit => ({
+  async apply(editor: Locator, marker: string) {
     await formItem(editor, exactLabel(label)).nth(nth).getByRole('textbox').first().fill(marker);
     return marker;
   },
-  storedValue: marker => marker,
+  storedValue: (marker: string) => marker,
   visible
 });
 
 // Fills the nth text box of the editor (for editors without form labels, like the table cells).
-const fillNthTextbox = nth => ({
-  async apply(editor, marker) {
+const fillNthTextbox = (nth: number): Edit => ({
+  async apply(editor: Locator, marker: string) {
     await editor.getByRole('textbox').nth(nth).fill(marker);
     return marker;
   },
-  storedValue: marker => marker,
+  storedValue: (marker: string) => marker,
   visible: true
 });
 
 // Moves a slider one step with the keyboard and checks that the stored value moved the same way.
-const moveSlider = (label, property, direction) => ({
-  async apply(editor) {
+const moveSlider = (label: string, property: string, direction: 'up' | 'down'): Edit => ({
+  async apply(editor: Locator) {
     const slider = formItem(editor, exactLabel(label)).getByRole('slider');
     await slider.focus();
     await slider.press(direction === 'down' ? 'ArrowLeft' : 'ArrowRight');
@@ -55,8 +67,8 @@ const moveSlider = (label, property, direction) => ({
 const narrowWidth = () => moveSlider('Width', 'width', 'down');
 
 // Sets a number input.
-const setNumber = (label, value) => ({
-  async apply(editor) {
+const setNumber = (label: string, value: number): Edit => ({
+  async apply(editor: Locator) {
     const input = formItem(editor, exactLabel(label)).getByRole('spinbutton');
     await input.fill(String(value));
     await input.blur();
@@ -65,11 +77,15 @@ const setNumber = (label, value) => ({
   visible: false
 });
 
-const custom = (apply, visible = true) => ({ apply, storedValue: marker => marker, visible });
+const custom = (apply: Edit['apply'], visible = true): Edit => ({
+  apply,
+  storedValue: (marker: string) => marker,
+  visible
+});
 
 // ---- Per plugin: what the display shows, and which edit is made. ----
 // `shows`: text that the display renders; `element`: a selector inside the section that must be visible.
-const PLUGIN_CASES = {
+const PLUGIN_CASES: Record<PluginType, { shows?: string; element?: string; edit: Edit }> = {
   'markdown': { shows: 'E2E Markdown Heading', edit: fillText('Text') },
   'markdown-with-image': { shows: 'E2E Text Beside Image', element: 'img', edit: fillText('Text') },
   'image': { shows: 'E2E image copyright notice', element: 'img', edit: fillText('Copyright') },
@@ -86,7 +102,7 @@ const PLUGIN_CASES = {
   'iframe': { element: 'iframe', edit: moveSlider('Height', 'height', 'up') },
   'abc-notation': {
     shows: 'E2E Scale',
-    edit: custom(async (editor, marker) => {
+    edit: custom(async (editor: Locator, marker: string) => {
       await formItem(editor, exactLabel('ABC code'))
         .getByRole('textbox')
         .fill(`X:1\nT:${marker}\nL:1/4\nK:C\nC E G c |]`);
@@ -108,7 +124,7 @@ const PLUGIN_CASES = {
   },
   'benewagner/educandu-plugin-music-mapping': {
     shows: 'E2E question for fast tempo',
-    edit: custom(async (editor, marker) => {
+    edit: custom(async (editor: Locator, marker: string) => {
       // The item panels only expand through their arrow, a button named after the panel's title.
       await editor.getByRole('button', { expanded: false }).first().click();
       await formItem(editor, exactLabel('Text')).first().getByRole('textbox').fill(marker);
@@ -132,11 +148,11 @@ const PLUGIN_CASES = {
   'musikisum/educandu-plugin-mei-studio': { shows: 'E2E Test Score', element: 'svg', edit: fillText('Copyright') }
 };
 
-const shortName = pluginType => pluginType.replace(/^.*\/educandu-plugin-/, '');
+const shortName = (pluginType: PluginType) => pluginType.replace(/^.*\/educandu-plugin-/, '');
 
-async function findStoredContent(documentId) {
+async function findStoredContent(documentId: string) {
   const doc = await withDatabase(db => db.collection('documents').findOne({ _id: documentId }));
-  return doc.sections[1].content;
+  return doc!.sections[1].content;
 }
 
 test('every enabled plugin has a test case', () => {
@@ -206,7 +222,7 @@ test.describe('Image reveal effect', () => {
 
         // Which image is on top at a point along the slider's axis. clip-path also clips hit testing,
         // so the topmost element at a point is the image that is visible there.
-        const imageAt = fraction =>
+        const imageAt = (fraction: number) =>
           mainImage.evaluate(
             (img, { fraction: f, vertical, mainName, effectName }) => {
               const box = img.getBoundingClientRect();
@@ -263,7 +279,7 @@ test.describe('Plugin editing', () => {
       if (edit.verifyContent) {
         edit.verifyContent(stored, original);
       } else {
-        expect(JSON.stringify(stored)).toContain(edit.storedValue(marker));
+        expect(JSON.stringify(stored)).toContain(edit.storedValue!(marker));
       }
 
       await page.reload();

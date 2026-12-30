@@ -1,8 +1,19 @@
+import type { UserKey } from './users.ts';
+import type { DbRoom } from '../../src/domain/schemas/room-schemas.ts';
+import type { RoomDocumentDefinition, RoomKey, SeedContext } from './types.ts';
 import { chartsVoting, fileUploadField, image, markdown, selectField, textField, whiteboard } from './sections.ts';
+
+type RoomDefinition = {
+  key: RoomKey;
+  owner: UserKey;
+  members: UserKey[];
+  data: Pick<DbRoom, 'name' | 'slug' | 'isCollaborative' | 'shortDescription'>;
+  overview: string;
+};
 
 // Rooms are created by their owner through the API; members are added directly in the database,
 // because the API only knows the invitation flow (which is covered by the room tests).
-export const ROOMS = [
+export const ROOMS: RoomDefinition[] = [
   {
     key: 'private',
     owner: 'roomOwner',
@@ -30,7 +41,7 @@ export const ROOMS = [
 ];
 
 // Room documents. `room` is a key from ROOMS, `createdBy` a user key.
-export function getRoomDocuments(ctx) {
+export function getRoomDocuments(ctx: SeedContext): RoomDocumentDefinition[] {
   return [
     {
       key: 'roomLesson',

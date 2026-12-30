@@ -1,3 +1,4 @@
+import type { ProcessOptions } from './processes.ts';
 import path from 'node:path';
 import { promises as fs } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -15,11 +16,20 @@ function getOmaWebNodePath() {
   return execFileSync('fnm', args, { encoding: 'utf8' }).trim();
 }
 
+export type Log = (message: string) => void;
+
+type Target = {
+  dir: string;
+  ensureBuild(options: { log: Log }): Promise<void>;
+  getAppProcess(): ProcessOptions;
+  getCdnProxyProcess(): ProcessOptions;
+};
+
 // The application under test, selected with E2E_TARGET. The default is this repository ('oma-app').
 // 'oma-app-image' is the same code as a Docker image, built from the Dockerfile.
 // 'oma-web' is the frozen production code next to this repository; it is still needed to take the
 // screenshot baseline (decision D-020).
-const targets = {
+const targets: Record<string, Target> = {
   'oma-app': {
     dir: repoDir,
 
@@ -93,7 +103,7 @@ const targets = {
     async ensureBuild({ log }) {
       const distDir = path.resolve(this.dir, 'dist');
       const markerFile = path.resolve(distDir, BUILD_MARKER_FILE);
-      const distFiles = await fs.readdir(distDir).catch(() => []);
+      const distFiles = await fs.readdir(distDir).catch((): string[] => []);
       const entryScripts = distFiles.filter(file => /^main-[A-Z0-9]{8}\.js$/.test(file));
 
       if (distFiles.includes(BUILD_MARKER_FILE) && entryScripts.length === 1) {

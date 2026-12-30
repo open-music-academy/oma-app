@@ -1,3 +1,4 @@
+import type { APIResponse } from '@playwright/test';
 import { test, expect, authStateOf, getFixture, newPageIn } from '../../support/test.ts';
 import { adminUrl, docUrl, searchUrl } from '../../support/urls.ts';
 import { createPublicDocument } from '../../support/documents.ts';
@@ -74,7 +75,7 @@ test.describe('Statistics', () => {
 test.describe('Development pages', () => {
   test.use({ storageState: authStateOf('admin') });
 
-  const answer = async response => ({
+  const answer = async (response: APIResponse) => ({
     status: response.status(),
     isErrorPage: (await response.text()).includes('__pageName__="error"')
   });

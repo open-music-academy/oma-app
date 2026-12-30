@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { test, expect, authStateOf, getFixture } from '../../support/test.ts';
 import { apiClientFor, uniqueSuffix } from '../../support/actors.ts';
 import { docEditUrl, docUrl } from '../../support/urls.ts';
@@ -16,7 +17,7 @@ import {
 
 const { users } = getFixture();
 
-const sectionTexts = page => page.locator('section.SectionDisplay').allInnerTexts();
+const sectionTexts = (page: Page) => page.locator('section.SectionDisplay').allInnerTexts();
 
 test.describe('Creating and editing documents', () => {
   test.use({ storageState: authStateOf('editor') });

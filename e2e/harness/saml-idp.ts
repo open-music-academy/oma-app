@@ -1,3 +1,4 @@
+import type { Log } from './targets.ts';
 import path from 'node:path';
 import selfsigned from 'selfsigned';
 import { promises as fs } from 'node:fs';
@@ -19,13 +20,13 @@ export function isSamlIdpEnabled() {
   return !process.env.E2E_GALLERY && !process.env.E2E_STYLES && getTarget().name !== 'oma-web';
 }
 
-function createCertificate(name) {
+function createCertificate(name: string) {
   return selfsigned.generate([{ name: 'commonName', value: name }], { keySize: 2048 });
 }
 
 // Starts SimpleSAMLphp in Docker as the identity provider for the SAML login (configuration in e2e/saml-idp/).
 // The keys are created on every start. Returns the environment variables that the app needs for it.
-export async function startSamlIdp({ log }) {
+export async function startSamlIdp({ log }: { log: Log }) {
   log(`Starting the SAML identity provider on ${SAML_IDP_URL}`);
 
   const [idp, sp] = await Promise.all([createCertificate('e2e-idp'), createCertificate('e2e-sp')]);

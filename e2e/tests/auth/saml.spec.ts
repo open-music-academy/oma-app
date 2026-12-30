@@ -1,3 +1,5 @@
+import type { Page, Route, TestInfo } from '@playwright/test';
+import type { TestUser } from '../../fixture/types.ts';
 import { test, expect } from '../../support/test.ts';
 import { SAML_IDP_KEY, SAML_IDP_URL } from '../../harness/config.ts';
 import { createUser } from '../../support/actors.ts';
@@ -5,29 +7,29 @@ import { clickMenuItem } from '../../support/menu.ts';
 import { dashboardUrl } from '../../support/urls.ts';
 
 // The header of the home page has no banner role, so the name is looked up in the whole page
-const userMenu = (page, user) => page.getByText(user.displayName).first();
+const userMenu = (page: Page, user: TestUser) => page.getByText(user.displayName).first();
 const callbackUrl = `**/saml-auth/login-callback/${SAML_IDP_KEY}`;
 
 // Users of the identity provider (e2e/saml-idp/authsources.php). The app remembers which OMA account they are
 // connected to, so every test has its own, and another one when CI runs it again.
-function idpUser(number, testInfo) {
+function idpUser(number: number, testInfo: TestInfo) {
   const username = `student${number + testInfo.retry * 20}`;
   return { username, password: `${username}-password` };
 }
 
 // With a single identity provider, the app skips the dialog for choosing the institution
-async function startShibbolethLogin(page) {
+async function startShibbolethLogin(page: Page) {
   await page.getByRole('button', { name: 'Log in with Shibboleth' }).click();
 }
 
-async function logInAtIdentityProvider(page, { username, password }) {
+async function logInAtIdentityProvider(page: Page, { username, password }: ReturnType<typeof idpUser>) {
   await expect(page).toHaveURL(url => url.href.startsWith(SAML_IDP_URL));
   await page.locator('input[name="username"]').fill(username);
   await page.locator('input[name="password"]').fill(password);
   await page.locator('button[type="submit"], input[type="submit"]').last().click();
 }
 
-async function connectToAccount(page, user) {
+async function connectToAccount(page: Page, user: TestUser) {
   await page.getByRole('button', { name: 'Connect to an existing account' }).click();
   await page.getByLabel('Email address').fill(user.email);
   await page.getByRole('textbox', { name: 'Password' }).fill(user.password);
@@ -35,11 +37,11 @@ async function connectToAccount(page, user) {
 }
 
 // Changes the identity provider's response on its way through the browser, like an attacker would
-async function changeSamlResponse(page, change) {
+async function changeSamlResponse(page: Page, change: (xml: string) => string) {
   let isChanged = false;
-  await page.route(callbackUrl, async route => {
-    const form = new URLSearchParams(route.request().postData());
-    const original = Buffer.from(form.get('SAMLResponse'), 'base64').toString('utf8');
+  await page.route(callbackUrl, async (route: Route) => {
+    const form = new URLSearchParams(route.request().postData()!);
+    const original = Buffer.from(form.get('SAMLResponse')!, 'base64').toString('utf8');
     const changed = change(original);
     isChanged = changed !== original;
     form.set('SAMLResponse', Buffer.from(changed, 'utf8').toString('base64'));
@@ -102,12 +104,12 @@ test.describe('Rejected SAML responses', () => {
     {
       title: 'a response that was changed after it was signed',
       idpUserNumber: 3,
-      change: xml => xml.replace(/(<samlp:Response[^>]*IssueInstant=")\d{4}/, '$12001')
+      change: (xml: string) => xml.replace(/(<samlp:Response[^>]*IssueInstant=")\d{4}/, '$12001')
     },
     {
       title: 'a response without its signature',
       idpUserNumber: 4,
-      change: xml => xml.replace(/<ds:Signature[\s>][\s\S]*?<\/ds:Signature>/, '')
+      change: (xml: string) => xml.replace(/<ds:Signature[\s>][\s\S]*?<\/ds:Signature>/, '')
     }
   ];
 

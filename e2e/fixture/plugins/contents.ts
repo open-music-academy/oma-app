@@ -1,3 +1,8 @@
+import type { ModelProperties } from '../../../src/plugins/progression-models/progression-models-types.ts';
+import type { MediaKey } from '../media.ts';
+import type { FixtureFile, SectionDefinition, SeedContext } from '../types.ts';
+import type { PluginContents, PluginType } from './types.ts';
+import type { TableContent } from '../../../src/plugins/table/table-info.tsx';
 import { fixtureId } from '../ids.ts';
 
 // Content for one section of every enabled plugin (the plugin list of oma-web).
@@ -5,12 +10,17 @@ import { fixtureId } from '../ids.ts';
 // come from the fixture media library (ctx.media.<key>.portableUrl), so nothing depends on
 // production data or on external sites.
 
-const k = (plugin, name) => fixtureId(`plugin-${plugin}-${name}`);
+const k = (plugin: string, name: string) => fixtureId(`plugin-${plugin}-${name}`);
 
-const playback = { playbackRange: [0, 1] };
+const playback: { playbackRange: [number, number] } = { playbackRange: [0, 1] };
 const noPoster = { posterImage: { sourceUrl: '' } };
 
-const tableCell = (rowIndex, columnIndex, text, cellType = 'body') => ({
+const tableCell = (
+  rowIndex: number,
+  columnIndex: number,
+  text: string,
+  cellType: TableContent['cells'][number]['cellType'] = 'body'
+): TableContent['cells'][number] => ({
   rowIndex,
   columnIndex,
   rowSpan: 1,
@@ -35,9 +45,14 @@ const DIAGRAM_XML =
 const ABC_SCALE = 'X:1\nT:E2E Scale\nM:4/4\nL:1/4\nK:C\nC D E F | G A B c |]';
 const ABC_CHORDS = 'X:1\nL:1/1\nK:C\n[CEG] | [GBd] | [CEG] |]';
 
+// What the contents refer to
+export type ContentContext = Pick<SeedContext, 'documents'> & {
+  media: Record<MediaKey, Pick<FixtureFile, 'portableUrl'>> & { image: FixtureFile };
+};
+
 // The seed evaluates these factories once before any document exists (to list the keys) and again
 // per document, so references to other documents must tolerate a missing entry.
-export const PLUGIN_CONTENTS = {
+export const PLUGIN_CONTENTS: { [Type in PluginType]: (ctx: ContentContext) => PluginContents[Type] } = {
   'markdown': () => ({
     text: '## E2E Markdown Heading\n\nA paragraph with **bold** text and a [link](https://example.org).',
     width: 100
@@ -396,10 +411,10 @@ export const PLUGIN_CONTENTS = {
         ...['Fast', 'Slow'].map((label, index) => ({
           key: k('music-mapping', `question-${index}`),
           label: `E2E ${label}`,
-          type: 'question',
+          type: 'question' as const,
           sourceUrl: '',
           text: `E2E question for ${label.toLowerCase()} tempo`,
-          cardType: 'text',
+          cardType: 'text' as const,
           abcCode: '',
           playMidi: false,
           ...playback,
@@ -409,10 +424,10 @@ export const PLUGIN_CONTENTS = {
         ...answers.map(answer => ({
           key: answer.key,
           label: `E2E ${answer.text}`,
-          type: 'answer',
+          type: 'answer' as const,
           sourceUrl: '',
           text: answer.text,
-          cardType: 'text',
+          cardType: 'text' as const,
           abcCode: '',
           playMidi: false,
           ...playback,
@@ -502,7 +517,12 @@ export const PLUGIN_CONTENTS = {
         customDescription: '',
         showDescription: false,
         example: { name: 'cadence', abc: '' },
-        addProps: { isBegin: [false, false], isFinal: [false, false], isDeceptiv: [false, false] }
+        // This model has only these of the properties
+        addProps: {
+          isBegin: [false, false],
+          isFinal: [false, false],
+          isDeceptiv: [false, false]
+        } as Partial<ModelProperties> as ModelProperties
       }
     ]
   }),
@@ -616,19 +636,19 @@ export const PLUGIN_CONTENTS = {
   })
 };
 
-export const PLUGIN_TYPES = Object.keys(PLUGIN_CONTENTS);
+export const PLUGIN_TYPES = Object.keys(PLUGIN_CONTENTS) as PluginType[];
 
-export function pluginSlug(pluginType) {
+export function pluginSlug(pluginType: string) {
   return `e2e-plugin-${pluginType.replace(/^.*\/educandu-plugin-/, '')}`;
 }
 
-export function pluginTitle(pluginType) {
+export function pluginTitle(pluginType: string) {
   return `E2E Plugin ${pluginType.replace(/^.*\/educandu-plugin-/, '')}`;
 }
 
 // Sections of the plugin document: a heading (so the table of contents has something to list)
 // and the plugin section itself.
-export function pluginSections(ctx, pluginType) {
+export function pluginSections(ctx: ContentContext, pluginType: PluginType): SectionDefinition[] {
   return [
     { key: k(pluginType, 'heading'), type: 'markdown', content: { text: `# ${pluginTitle(pluginType)}`, width: 100 } },
     { key: k(pluginType, 'section'), type: pluginType, content: PLUGIN_CONTENTS[pluginType](ctx) }

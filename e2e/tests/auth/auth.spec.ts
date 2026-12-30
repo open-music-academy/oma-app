@@ -1,3 +1,5 @@
+import type { TestUser } from '../../fixture/types.ts';
+import type { Page } from '@playwright/test';
 import { test, expect, authStateOf, newPageIn } from '../../support/test.ts';
 import { chooseOption } from '../../support/components.ts';
 import { waitForEmail, extractVerificationCode } from '../../support/mail.ts';
@@ -5,13 +7,13 @@ import { apiClientFor, createUser, findUserRecord, signIn, uniqueSuffix } from '
 import { adminUrl, dashboardUrl, loginRedirectPattern, userProfileUrl } from '../../support/urls.ts';
 import { clickMenuItem } from '../../support/menu.ts';
 
-async function fillLoginForm(page, { email, password }) {
+async function fillLoginForm(page: Page, { email, password }: Pick<TestUser, 'email' | 'password'>) {
   await page.getByLabel('Email address').fill(email);
   await page.getByRole('textbox', { name: 'Password' }).fill(password);
   await page.getByRole('button', { name: 'Log in', exact: true }).click();
 }
 
-const header = page => page.getByRole('banner');
+const header = (page: Page) => page.getByRole('banner');
 
 test.describe('Login and logout', () => {
   test('a user logs in with the form and logs out from the user menu', async ({ page }) => {
@@ -157,7 +159,7 @@ test.describe('Profile', () => {
     await page.getByText('weekly', { exact: true }).click();
     await page.getByRole('button', { name: 'Save' }).last().click();
     await expect(page.getByText('Your account was updated successfully.')).toBeVisible();
-    await expect.poll(async () => (await findUserRecord(user._id)).emailNotificationFrequency).toBe('weekly');
+    await expect.poll(async () => (await findUserRecord(user._id))!.emailNotificationFrequency).toBe('weekly');
   });
 });
 
@@ -172,7 +174,7 @@ test.describe('User administration', () => {
     const row = page.getByRole('row').filter({ hasText: user.email });
     await expect(row).toBeVisible();
     await chooseOption(page, row.getByRole('combobox').first(), /^Editor$/);
-    await expect.poll(async () => (await findUserRecord(user._id)).role).toBe('editor');
+    await expect.poll(async () => (await findUserRecord(user._id))!.role).toBe('editor');
 
     const userContext = await browser.newContext();
     const userPage = await newPageIn(userContext);
@@ -199,6 +201,6 @@ test.describe('User administration', () => {
     await expect(dialog.getByText('Editor', { exact: true })).toBeVisible();
 
     await dialog.getByRole('button', { name: 'Execute action for all' }).click();
-    await expect.poll(async () => (await findUserRecord(user._id)).role).toBe('editor');
+    await expect.poll(async () => (await findUserRecord(user._id))!.role).toBe('editor');
   });
 });

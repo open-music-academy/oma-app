@@ -1,12 +1,19 @@
+import type { ApiClient } from '../harness/api-client.ts';
+import type { TestUser } from '../fixture/types.ts';
+import type { ClientRoom } from '../../src/ui/client-types.ts';
 import { uniqueSuffix } from './actors.ts';
 import { withDatabase } from '../harness/reset.ts';
 
 // Creates a room through the API, owned by the user of the client.
 export function createRoom(
-  client,
-  { name = `E2E Room ${uniqueSuffix()}`, isCollaborative = false, shortDescription = '' } = {}
+  client: ApiClient,
+  {
+    name = `E2E Room ${uniqueSuffix()}`,
+    isCollaborative = false,
+    shortDescription = ''
+  }: { name?: string; isCollaborative?: boolean; shortDescription?: string } = {}
 ) {
-  return client.post(
+  return client.post<ClientRoom>(
     '/api/v1/rooms',
     {
       name,
@@ -19,7 +26,7 @@ export function createRoom(
 }
 
 // Adds members directly in the database (the UI flow with invitations is covered by the room tests).
-export async function addRoomMembers(roomId, users) {
+export async function addRoomMembers(roomId: string, users: Pick<TestUser, '_id'>[]) {
   await withDatabase(db =>
     db
       .collection('rooms')
@@ -30,6 +37,6 @@ export async function addRoomMembers(roomId, users) {
   );
 }
 
-export function findRoomRecord(roomId) {
+export function findRoomRecord(roomId: string) {
   return withDatabase(db => db.collection('rooms').findOne({ _id: roomId }));
 }

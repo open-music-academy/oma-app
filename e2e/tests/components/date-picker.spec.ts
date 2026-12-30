@@ -1,3 +1,4 @@
+import type { Locator } from '@playwright/test';
 import { test, expect, authStateOf, getFixture } from '../../support/test.ts';
 import { apiClientFor, uniqueSuffix } from '../../support/actors.ts';
 import { chooseCalendarDay } from '../../support/components.ts';
@@ -13,7 +14,7 @@ const { users } = getFixture();
 
 const MEDIA_TAB_URL = '/content-management?tab=media-library';
 
-const rangeEnd = (filter, placeholder) => filter.getByRole('button', { name: placeholder });
+const rangeEnd = (filter: Locator, placeholder: string) => filter.getByRole('button', { name: placeholder });
 
 test.use({ storageState: authStateOf('editor') });
 
@@ -30,9 +31,9 @@ test.describe('Date picker', () => {
     // the tests in CI). Later days than today cannot be chosen.
     const days = await page.evaluate(() => {
       const now = new Date();
-      const startOf = (year, month, day) => new Date(year, month, day).getTime();
-      const endOf = (year, month, day) => new Date(year, month, day, 23, 59, 59, 999).getTime();
-      const iso = date => date.toLocaleDateString('sv-SE');
+      const startOf = (year: number, month: number, day: number) => new Date(year, month, day).getTime();
+      const endOf = (year: number, month: number, day: number) => new Date(year, month, day, 23, 59, 59, 999).getTime();
+      const iso = (date: Date) => date.toLocaleDateString('sv-SE');
       return {
         firstOfMonth: iso(new Date(now.getFullYear(), now.getMonth(), 1)),
         today: iso(now),

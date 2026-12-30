@@ -1,3 +1,5 @@
+import type { ImageContent } from '../../../src/plugins/image/image-info.tsx';
+import type { Locator, Page } from '@playwright/test';
 import { test, expect, authStateOf } from '../../support/test.ts';
 import { findStoredContent, openPluginEditor } from '../../support/plugins.ts';
 import { formItem, waitUntilSettled } from '../../support/components.ts';
@@ -6,11 +8,13 @@ import { saveDocumentChanges } from '../../support/documents.ts';
 // Controls of the section editors that are operated with the pointer: image region, color swatches, whiteboard
 // toolbar, drag and drop.
 
+type Point = [x: number, y: number];
+
 // Presses the mouse button at one place of an element and releases it at another, both in percent of its size
-async function drag(page, element, from, to) {
+async function drag(page: Page, element: Locator, from: Point, to: Point) {
   await element.scrollIntoViewIfNeeded();
-  const box = await element.boundingBox();
-  const toPage = ([x, y]) => [box.x + (box.width * x) / 100, box.y + (box.height * y) / 100];
+  const box = (await element.boundingBox())!;
+  const toPage = ([x, y]: Point): Point => [box.x + (box.width * x) / 100, box.y + (box.height * y) / 100];
   await page.mouse.move(...toPage(from));
   await page.mouse.down();
   await page.mouse.move(...toPage([(from[0] + to[0]) / 2, (from[1] + to[1]) / 2]), { steps: 5 });
@@ -18,14 +22,16 @@ async function drag(page, element, from, to) {
   await page.mouse.up();
 }
 
+type Region = ImageContent['clipEffect']['region'];
+
 // Saves and waits for the stored region: the message about an earlier save can still be visible. Tolerates a
 // few pixels, because it makes a difference where exactly a corner is gripped
-async function saveAndExpectRegion(page, documentId, expected) {
+async function saveAndExpectRegion(page: Page, documentId: string, expected: Region) {
   await saveDocumentChanges(page);
   await expect
     .poll(async () => {
       const { region } = (await findStoredContent(documentId)).clipEffect;
-      return Object.keys(expected).filter(key => Math.abs(region[key] - expected[key]) > 3);
+      return (Object.keys(expected) as (keyof Region)[]).filter(key => Math.abs(region[key] - expected[key]) > 3);
     })
     .toEqual([]);
 }
@@ -38,7 +44,7 @@ test.describe('Controls in section editors', () => {
     await section.getByText('clip', { exact: true }).click();
     const image = section.locator('#clipEffectImage');
     await expect(image).toBeVisible();
-    await expect.poll(() => image.evaluate(element => element.naturalWidth)).toBeGreaterThan(0);
+    await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
 
     // The region first leaves a margin of 10 percent; its corner makes it smaller
     await drag(page, image, [90, 90], [60, 50]);
@@ -99,8 +105,8 @@ test.describe('Controls in section editors', () => {
   for (const { name, move } of [
     {
       name: 'with the mouse',
-      async move(page, handles) {
-        const [from, to] = [await handles.nth(0).boundingBox(), await handles.nth(1).boundingBox()];
+      async move(page: Page, handles: Locator) {
+        const [from, to] = [(await handles.nth(0).boundingBox())!, (await handles.nth(1).boundingBox())!];
         const x = from.x + from.width / 2;
         await page.mouse.move(x, from.y + from.height / 2);
         await page.mouse.down();
@@ -111,7 +117,7 @@ test.describe('Controls in section editors', () => {
     },
     {
       name: 'with the keyboard',
-      async move(page, handles) {
+      async move(page: Page, handles: Locator) {
         await handles.nth(0).focus();
         await page.keyboard.press('Space');
         await page.keyboard.press('ArrowDown');
@@ -123,7 +129,7 @@ test.describe('Controls in section editors', () => {
   ]) {
     test(`items are put in another order ${name}`, async ({ page }) => {
       const { doc, section } = await openPluginEditor(page, 'quick-tester');
-      const original = (await findStoredContent(doc._id)).tests.map(item => item.key);
+      const original = (await findStoredContent(doc._id)).tests.map((item: { key: string }) => item.key);
       // The item panels' headers ("Test 1", …) are drag handles of @hello-pangea/dnd, which marks them (the section is
       // one too)
       const handles = section.locator('[data-rfd-drag-handle-draggable-id]').filter({ hasText: /^Test \d+$/ });
@@ -134,7 +140,7 @@ test.describe('Controls in section editors', () => {
 
       await expect(page.getByText('There are unsaved changes')).toBeVisible();
       await saveDocumentChanges(page);
-      const changed = (await findStoredContent(doc._id)).tests.map(item => item.key);
+      const changed = (await findStoredContent(doc._id)).tests.map((item: { key: string }) => item.key);
       expect(changed).toEqual([original[1], original[0]]);
     });
   }

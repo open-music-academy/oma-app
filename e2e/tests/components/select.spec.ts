@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { test, expect, authStateOf, getFixture } from '../../support/test.ts';
 import { apiClientFor } from '../../support/actors.ts';
 import {
@@ -22,7 +23,7 @@ const { users } = getFixture();
 
 test.use({ storageState: authStateOf('editor') });
 
-async function openComparisonOfThreeVersions(page) {
+async function openComparisonOfThreeVersions(page: Page) {
   const editor = await apiClientFor(users.editor);
   const doc = await createPublicDocument(editor, { sections: markdownSections('First version text') });
   await updateSections(editor, doc._id, markdownSections('Second version text'), 'Second');
@@ -77,7 +78,7 @@ test.describe('Select', () => {
     await page.keyboard.press('Enter');
 
     await expect(newer).toHaveAttribute('aria-expanded', 'false');
-    const expectedVersion = texts[neighbor].match(/Version \d/)[0];
+    const expectedVersion = texts[neighbor].match(/Version \d/)![0];
     await expect(selectValue(newer)).toHaveText(new RegExp(expectedVersion));
   });
 });

@@ -32,7 +32,8 @@ test.describe('Tabs', () => {
 
     test('shows buttons that scroll to the hidden tabs, and the chosen tab is scrolled into view', async ({ page }) => {
       await page.goto(dashboardUrl('activities'));
-      const scrollButton = direction => page.locator(`[data-slot="tabs-scroll-button"][data-direction="${direction}"]`);
+      const scrollButton = (direction: 'start' | 'end') =>
+        page.locator(`[data-slot="tabs-scroll-button"][data-direction="${direction}"]`);
       const settings = page.getByRole('tab', { name: 'Settings' });
       await expect(settings).not.toBeInViewport({ ratio: 1 });
       await expect(scrollButton('start')).toHaveCount(0);

@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { test, expect, getFixture } from '../../support/test.ts';
 import { chooseOpenSelectOption } from '../../support/components.ts';
 import { apiClientFor, uniqueSuffix } from '../../support/actors.ts';
@@ -6,13 +7,13 @@ import { docUrl, searchUrl } from '../../support/urls.ts';
 
 const { documents, media, users } = getFixture();
 
-const resultRows = page => page.getByRole('table').getByRole('rowgroup').last().getByRole('row');
-const resultTitles = page =>
+const resultRows = (page: Page) => page.getByRole('table').getByRole('rowgroup').last().getByRole('row');
+const resultTitles = (page: Page) =>
   resultRows(page)
     .getByRole('link')
     .filter({ hasNotText: /^E2E (Editor|Maintainer|User)$/ })
     .allInnerTexts();
-const nothingFound = page => page.getByText('Nothing found. Typo?');
+const nothingFound = (page: Page) => page.getByText('Nothing found. Typo?');
 
 test.describe('Document search', () => {
   // The search matches tags only (documents and media store their tags as search tokens), not words of the title.
@@ -118,7 +119,7 @@ test.describe('Media search', () => {
       ['audio', 'e2e audio', [media.audio.name]],
       ['video', 'e2e', [media.video.name, media.audioWebm.name]],
       ['pdf', 'e2e pdf', [media.pdf.name]]
-    ];
+    ] as const;
     for (const [type, query, names] of cases) {
       await page.goto(`/search?query=${encodeURIComponent(query)}&type=${type}`);
       for (const name of names) {

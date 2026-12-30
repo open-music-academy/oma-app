@@ -1,3 +1,4 @@
+import type { Locator } from '@playwright/test';
 import { test, expect, authStateOf } from '../../support/test.ts';
 import { adminUrl } from '../../support/urls.ts';
 
@@ -7,7 +8,7 @@ import { adminUrl } from '../../support/urls.ts';
 test.use({ storageState: authStateOf('admin') });
 
 // The texts of one column of the table body, in the order shown.
-async function columnTexts(table, columnIndex) {
+async function columnTexts(table: Locator, columnIndex: number) {
   const rows = table.getByRole('row').filter({ has: table.page().getByRole('cell') });
   const texts = [];
   for (const row of await rows.all()) {
@@ -17,10 +18,10 @@ async function columnTexts(table, columnIndex) {
 }
 
 // The application sorts names without regard to case.
-function isSorted(texts, direction) {
-  const keys = texts.map(text => text.toLowerCase());
+function isSorted(texts: string[], direction: 'ascending' | 'descending') {
+  const keys = texts.map((text: string) => text.toLowerCase());
   return keys.every(
-    (key, index) => index === 0 || (direction === 'ascending' ? keys[index - 1] <= key : keys[index - 1] >= key)
+    (key, index: number) => index === 0 || (direction === 'ascending' ? keys[index - 1] <= key : keys[index - 1] >= key)
   );
 }
 
@@ -29,7 +30,7 @@ test.describe('Table', () => {
     await page.goto(adminUrl('user-accounts'));
     const table = page.getByRole('table').first();
     const header = table.getByRole('columnheader', { name: /Display name/ });
-    const columnIndex = await header.evaluate(cell => cell.cellIndex);
+    const columnIndex = await header.evaluate((cell: HTMLTableCellElement) => cell.cellIndex);
     await expect(table.getByRole('cell').first()).toBeVisible();
 
     await header.click();

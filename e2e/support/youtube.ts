@@ -1,12 +1,54 @@
+import type { Page } from '@playwright/test';
+
+type PlayerOptions = {
+  videoId: string;
+  playerVars: { start?: number; end?: number };
+  events: Record<
+    'onReady' | 'onStateChange' | 'onPlaybackRateChange',
+    (event: { target: object; data?: number }) => void
+  >;
+};
+
+// What getYoutubeState reads from the simulated players
+type SimulatedPlayer = {
+  element: HTMLElement;
+  playerVars: PlayerOptions['playerVars'];
+  state: number;
+  position: number;
+  rate: number;
+  volume: number;
+  isMuted: boolean;
+  isDestroyed: boolean;
+};
+
+declare global {
+  interface Window {
+    e2eYoutubePlayers: SimulatedPlayer[];
+  }
+}
+
 // Runs in the page instead of YouTube's IFrame API: a player without picture and sound whose clock runs like
 // the real one's. It covers what plyr and the app call and the order of the state changes; whether YouTube
 // itself still behaves like this has to be checked by hand.
-function installYoutubeApi({ durationInS }) {
+function installYoutubeApi({ durationInS }: { durationInS: number }) {
   const STATE = { unstarted: -1, ended: 0, playing: 1, paused: 2, buffering: 3 };
   window.e2eYoutubePlayers = [];
 
   class Player {
-    constructor(element, { videoId, playerVars, events }) {
+    element: HTMLElement;
+    videoId: string;
+    playerVars: PlayerOptions['playerVars'];
+    events: PlayerOptions['events'];
+    state: number;
+    position: number;
+    end: number;
+    rate: number;
+    volume: number;
+    isMuted: boolean;
+    timer: number | undefined;
+    isDestroyed = false;
+
+    constructor(element: HTMLElement, { videoId, playerVars, events }: PlayerOptions) {
       this.element = element;
       this.videoId = videoId;
       this.playerVars = playerVars;
@@ -17,26 +59,25 @@ function installYoutubeApi({ durationInS }) {
       this.rate = 1;
       this.volume = 100;
       this.isMuted = false;
-      this.timer = null;
       window.e2eYoutubePlayers.push(this);
       setTimeout(() => events.onReady({ target: this }), 20);
     }
 
     // The real player lives in an iframe, so its events always arrive after the call that caused them
-    setState(state) {
+    setState(state: number) {
       this.state = state;
       setTimeout(() => this.events.onStateChange({ target: this, data: state }), 0);
     }
 
     stopClock() {
       clearInterval(this.timer);
-      this.timer = null;
+      this.timer = undefined;
     }
 
     startClock() {
       this.stopClock();
       let last = performance.now();
-      this.timer = setInterval(() => {
+      this.timer = window.setInterval(() => {
         const now = performance.now();
         this.position += ((now - last) / 1000) * this.rate;
         last = now;
@@ -69,7 +110,7 @@ function installYoutubeApi({ durationInS }) {
       this.setState(STATE.unstarted);
     }
 
-    seekTo(position) {
+    seekTo(position: number) {
       this.position = position;
       if (this.state === STATE.playing || this.state === STATE.paused) {
         this.setState(this.state);
@@ -109,12 +150,12 @@ function installYoutubeApi({ durationInS }) {
       return this.rate;
     }
 
-    setPlaybackRate(rate) {
+    setPlaybackRate(rate: number) {
       this.rate = rate;
       setTimeout(() => this.events.onPlaybackRateChange({ target: this, data: rate }), 0);
     }
 
-    setVolume(volume) {
+    setVolume(volume: number) {
       this.volume = volume;
     }
 
@@ -127,12 +168,13 @@ function installYoutubeApi({ durationInS }) {
     }
   }
 
-  window.YT = { Player, PlayerState: STATE };
-  window.onYouTubeIframeAPIReady?.();
+  const youtubeWindow = window as Window & { YT?: unknown; onYouTubeIframeAPIReady?: () => void };
+  youtubeWindow.YT = { Player, PlayerState: STATE };
+  youtubeWindow.onYouTubeIframeAPIReady?.();
 }
 
 // Answers all requests to YouTube locally, so the tests don't depend on the real site
-export async function simulateYoutube(page, { durationInS = 20 } = {}) {
+export async function simulateYoutube(page: Page, { durationInS = 20 } = {}) {
   await page.route(/youtube(-nocookie)?\.com\/iframe_api/, route =>
     route.fulfill({
       contentType: 'text/javascript',
@@ -149,7 +191,7 @@ export async function simulateYoutube(page, { durationInS = 20 } = {}) {
 }
 
 // State of the player that the visitor sees. The app creates more players, for example to find out the duration.
-export function getYoutubeState(page) {
+export function getYoutubeState(page: Page) {
   return page.evaluate(() => {
     const player = window.e2eYoutubePlayers.findLast(
       candidate => !candidate.isDestroyed && candidate.element.closest('.YoutubePlayer')

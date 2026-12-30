@@ -1,3 +1,4 @@
+import type { Locator, Page } from '@playwright/test';
 import { test, expect, authStateOf, getFixture } from '../../support/test.ts';
 import { apiClientFor, uniqueSuffix } from '../../support/actors.ts';
 import { CDN_PROXY_URL } from '../../harness/config.ts';
@@ -11,14 +12,14 @@ const { media, users } = getFixture();
 const MEDIA_TAB_URL = '/content-management?tab=media-library';
 const TRASH_TAB_URL = '/content-management?tab=media-trash';
 
-async function chooseOptionAndClose(page, combobox, searchText, optionText) {
+async function chooseOptionAndClose(page: Page, combobox: Locator, searchText: string, optionText: string) {
   await chooseOption(page, combobox, optionText, searchText);
   await combobox.press('Escape');
   // The list lies over the next field; under load a click there landed on a list that was not closed yet
   await expect(combobox).toHaveAttribute('aria-expanded', 'false');
 }
 
-async function addTags(combobox, tags) {
+async function addTags(combobox: Locator, tags: string[]) {
   for (const tag of tags) {
     await combobox.fill(tag);
     await combobox.press('Enter');
@@ -28,30 +29,30 @@ async function addTags(combobox, tags) {
 
 // Confirms with "Yes" and waits until the dialog is gone: it stays open until the request is done, and while it is
 // open or closing the page behind it is hidden from role queries (a row looked deleted before it was)
-async function confirmWithYes(page) {
+async function confirmWithYes(page: Page) {
   const dialog = confirmationDialog(page);
   await dialog.getByRole('button', { name: 'Yes' }).click();
   await expect(dialog).toBeHidden();
 }
 
 // After an upload, a summary of the created entries is shown.
-async function confirmCreatedEntries(page) {
+async function confirmCreatedEntries(page: Page) {
   const summary = page.getByRole('dialog', { name: 'Created media center entries' });
   await expect(summary.getByRole('img', { name: 'Uploaded' }).first()).toBeVisible();
   await summary.getByRole('button', { name: 'OK' }).click();
   await expect(summary).toBeHidden();
 }
 
-function mediaRow(page, text) {
+function mediaRow(page: Page, text: string) {
   return page.getByRole('row').filter({ hasText: text });
 }
 
-async function filterMediaCenter(page, text) {
+async function filterMediaCenter(page: Page, text: string) {
   await page.getByRole('textbox', { name: 'Filter by name, tag or user' }).fill(text);
 }
 
 // The row's action buttons are named by their tooltips
-function clickRowAction(row, name) {
+function clickRowAction(row: Locator, name: string) {
   return row.getByRole('button', { name, exact: true }).click();
 }
 
@@ -241,7 +242,7 @@ test.describe('Media trash', () => {
 test.describe('Media in the document editor', () => {
   test.use({ storageState: authStateOf('editor') });
 
-  async function addImageSectionAndOpenSelector(page) {
+  async function addImageSectionAndOpenSelector(page: Page) {
     const editor = await apiClientFor(users.editor);
     const doc = await createPublicDocument(editor);
     await page.goto(docEditUrl(doc));

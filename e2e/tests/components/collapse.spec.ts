@@ -51,9 +51,9 @@ test.describe('Collapse', () => {
     // Every frame until the panel is hidden: once its animation is over, it must not be open for a frame (Phase 5a
     // fixes; the hidden attribute came one render later)
     const openFramesAfterAnimation = await content.evaluate(
-      element =>
+      (element: HTMLElement) =>
         new Promise(resolve => {
-          const frames = [];
+          const frames: number[] = [];
           let wasAnimated = false;
           const check = () => {
             const isAnimated = element.getAnimations().length > 0;
@@ -67,7 +67,7 @@ test.describe('Collapse', () => {
               requestAnimationFrame(check);
             }
           };
-          document.querySelector(`[aria-controls="${element.id}"]`).click();
+          document.querySelector<HTMLElement>(`[aria-controls="${element.id}"]`)!.click();
           requestAnimationFrame(check);
         })
     );

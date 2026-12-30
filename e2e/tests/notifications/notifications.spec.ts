@@ -9,7 +9,7 @@ const { users } = getFixture();
 
 // Events (like a new document revision) are turned into notifications by a background job.
 // Waiting for it keeps earlier events from notifying users who start following a document later.
-async function waitForDocumentEvents(documentId) {
+async function waitForDocumentEvents(documentId: string) {
   await expect
     .poll(
       () =>

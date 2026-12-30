@@ -1,3 +1,7 @@
+import type { Page } from '@playwright/test';
+import type { Filter } from 'mongodb';
+import type { RoomContext } from '../../src/domain/schemas/document-schemas.ts';
+import type { DbDocumentInput } from '../../src/domain/schemas/document-input-schemas.ts';
 import { apiClientFor, createUser, uniqueSuffix } from './actors.ts';
 import { getFixture } from './test.ts';
 import { addRoomMembers, createRoom } from './rooms.ts';
@@ -24,17 +28,17 @@ export function homeworkSections({ whiteboardImageUrl = '' } = {}) {
   ];
 }
 
-export function findDocumentInputs(filter) {
+export function findDocumentInputs(filter: Filter<DbDocumentInput>) {
   return withDatabase(db => db.collection('documentInputs').find(filter).toArray());
 }
 
 // Section of the document page by the label of its input field.
-export function inputSection(page, label) {
+export function inputSection(page: Page, label: string) {
   return page.locator('section.SectionDisplay').filter({ hasText: label });
 }
 
 // A room with an owner (with a storage plan) and two members, and a document with every input plugin.
-export async function createHomeworkRoom({ roomContext = {} } = {}) {
+export async function createHomeworkRoom({ roomContext = {} }: { roomContext?: Partial<RoomContext> } = {}) {
   // Submitted files count against the storage of the room owner.
   const { storagePlan } = getFixture();
   const owner = await createUser({ storagePlanId: storagePlan._id });

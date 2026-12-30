@@ -10,7 +10,7 @@ import { chromium } from '@playwright/test';
 const outDir = path.dirname(url.fileURLToPath(import.meta.url));
 
 // CRC-32 as required by the PNG format
-function crc32(buffer) {
+function crc32(buffer: Buffer) {
   // biome-ignore-start lint/suspicious/noBitwiseOperators: carried over from an eslint-disable comment
   let crc = ~0;
   for (const byte of buffer) {
@@ -23,7 +23,7 @@ function crc32(buffer) {
   // biome-ignore-end lint/suspicious/noBitwiseOperators: carried over from an eslint-disable comment
 }
 
-function pngChunk(type, data) {
+function pngChunk(type: string, data: Buffer) {
   const length = Buffer.alloc(4);
   length.writeUInt32BE(data.length);
   const typeAndData = Buffer.concat([Buffer.from(type, 'ascii'), data]);
@@ -32,7 +32,15 @@ function pngChunk(type, data) {
   return Buffer.concat([length, typeAndData, crc]);
 }
 
-function createPng({ width, height, pixel }) {
+function createPng({
+  width,
+  height,
+  pixel
+}: {
+  width: number;
+  height: number;
+  pixel: (x: number, y: number) => number[];
+}) {
   const header = Buffer.alloc(13);
   header.writeUInt32BE(width, 0);
   header.writeUInt32BE(height, 4);
@@ -128,14 +136,14 @@ async function createWithBrowser() {
 
   // Short WebM video and audio, recorded from a canvas and an oscillator with MediaRecorder
   await page.setContent('<canvas id="c" width="320" height="180"></canvas>');
-  const record = (kind, ms) =>
+  const record = (kind: 'video' | 'audio', ms: number) =>
     page.evaluate(
       async ({ recordKind, durationMs }) => {
-        let stream;
+        let stream: MediaStream;
         let stop = () => {};
         if (recordKind === 'video') {
-          const canvas = document.getElementById('c');
-          const ctx = canvas.getContext('2d');
+          const canvas = document.querySelector<HTMLCanvasElement>('#c')!;
+          const ctx = canvas.getContext('2d')!;
           let frame = 0;
           const timer = setInterval(() => {
             frame += 1;
@@ -160,7 +168,7 @@ async function createWithBrowser() {
         const recorder = new MediaRecorder(stream, {
           mimeType: recordKind === 'video' ? 'video/webm;codecs=vp8' : 'audio/webm;codecs=opus'
         });
-        const chunks = [];
+        const chunks: Blob[] = [];
         recorder.ondataavailable = event => chunks.push(event.data);
         const done = new Promise(resolve => {
           recorder.onstop = resolve;

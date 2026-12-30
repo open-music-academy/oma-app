@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { docUrl } from '../../support/urls.ts';
 import { apiClientFor } from '../../support/actors.ts';
 import { clickDocumentAction, createPublicDocument, editModeHeader } from '../../support/documents.ts';
@@ -7,13 +8,13 @@ import { test, expect, authStateOf, getFixture } from '../../support/test.ts';
 test.describe('Editing tools loaded on demand', () => {
   test.use({ storageState: authStateOf('editor') });
 
-  const openDocument = async page => {
+  const openDocument = async (page: Page) => {
     const doc = await createPublicDocument(await apiClientFor(getFixture().users.editor));
     await page.goto(docUrl(doc));
   };
 
   test('reading a document does not load drag and drop, editing does', async ({ page }) => {
-    const requestedFiles = [];
+    const requestedFiles: string[] = [];
     page.on('request', request => requestedFiles.push(new URL(request.url()).pathname));
     const isDragAndDropRequested = () => requestedFiles.some(file => file.startsWith('/drag-and-drop-container-'));
     await openDocument(page);

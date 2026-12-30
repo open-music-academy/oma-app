@@ -1,5 +1,13 @@
 // A mono PCM WAV file with a sine tone
-export function createWav({ seconds, frequency, sampleRate = 8000 }) {
+export function createWav({
+  seconds,
+  frequency,
+  sampleRate = 8000
+}: {
+  seconds: number;
+  frequency: number;
+  sampleRate?: number;
+}) {
   const sampleCount = seconds * sampleRate;
   const data = Buffer.alloc(sampleCount * 2);
   for (let i = 0; i < sampleCount; i += 1) {

@@ -1,3 +1,5 @@
+import type { ClientDocument } from '../../../src/ui/client-types.ts';
+import type { Page } from '@playwright/test';
 import { test, expect, authStateOf, getFixture } from '../../support/test.ts';
 import { confirmationDialog, panelContent, waitUntilSettled } from '../../support/components.ts';
 import { apiClientFor } from '../../support/actors.ts';
@@ -19,12 +21,12 @@ async function createDocumentWithTwoRevisions() {
 }
 
 // Entry of the version list; its text runs label and date together, so it is found by its header button.
-function historyItem(page, versionLabel) {
+function historyItem(page: Page, versionLabel: string) {
   return page.getByRole('listitem').filter({ has: page.getByRole('button', { name: new RegExp(`${versionLabel} `) }) });
 }
 
 // Opens the history view and expands the entry of the given version.
-async function openHistoryItem(page, doc, versionLabel) {
+async function openHistoryItem(page: Page, doc: ClientDocument, versionLabel: string) {
   await page.goto(`${docUrl(doc)}?view=history`);
   // The list is filled after the revisions are fetched; expanding earlier would be undone.
   await expect(page.getByRole('button', { name: /Version 2 \(latest\)/ })).toBeVisible();

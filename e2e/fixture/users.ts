@@ -1,3 +1,5 @@
+import type { FixtureUser } from './types.ts';
+import type { Role } from '../../src/domain/constants.ts';
 import { fixtureId } from './ids.ts';
 
 // One user per role, plus the people of the room scenarios. All accounts are verified and active.
@@ -11,7 +13,9 @@ const userDefinitions = [
   { key: 'memberA', displayName: 'E2E Member A', role: 'user' },
   { key: 'memberB', displayName: 'E2E Member B', role: 'user' },
   { key: 'outsider', displayName: 'E2E Outsider', role: 'user' }
-];
+] as const satisfies { key: string; displayName: string; role: Role }[];
+
+export type UserKey = (typeof userDefinitions)[number]['key'];
 
 export const USERS = Object.fromEntries(
   userDefinitions.map(user => [
@@ -23,7 +27,7 @@ export const USERS = Object.fromEntries(
       password: `e2e-password-${user.key}`
     }
   ])
-);
+) as Record<UserKey, FixtureUser>;
 
 // Users that get a storage plan, so they can upload files into rooms.
-export const USERS_WITH_STORAGE_PLAN = ['roomOwner', 'user', 'editor', 'admin'];
+export const USERS_WITH_STORAGE_PLAN: UserKey[] = ['roomOwner', 'user', 'editor', 'admin'];

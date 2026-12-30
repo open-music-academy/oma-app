@@ -1,6 +1,8 @@
+import type { PublicDocumentDefinition, SeedContext } from './types.ts';
+import type { PublicContext } from '../../src/domain/schemas/document-schemas.ts';
 import { image, markdown } from './sections.ts';
 
-export const DEFAULT_PUBLIC_CONTEXT = {
+export const DEFAULT_PUBLIC_CONTEXT: PublicContext = {
   allowedEditors: [],
   protected: false,
   archived: false,
@@ -11,7 +13,7 @@ export const DEFAULT_PUBLIC_CONTEXT = {
 
 // Public documents with different metadata. They are created in this order, so a document can
 // refer to an earlier one (ctx.documents.<key>). `createdBy` is a user key from users.ts.
-export function getPublicDocuments(ctx) {
+export function getPublicDocuments(ctx: SeedContext): PublicDocumentDefinition[] {
   return [
     {
       key: 'harmony',

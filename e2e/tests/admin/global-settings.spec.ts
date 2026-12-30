@@ -1,3 +1,6 @@
+import type { WithId } from 'mongodb';
+import type { DbSetting } from '../../../src/stores/setting-store.ts';
+import type { Page } from '@playwright/test';
 import { test, expect, authStateOf, getFixture, newPageIn } from '../../support/test.ts';
 import { withDatabase } from '../../harness/reset.ts';
 import { chooseOption, chooseSelectOption, panelContent } from '../../support/components.ts';
@@ -11,13 +14,13 @@ const { users } = getFixture();
 const ANONYMOUS = { cookies: [], origins: [] };
 
 // Expands the collapsible settings panel with the given title and returns its content.
-async function openSettingsPanel(page, name) {
+async function openSettingsPanel(page: Page, name: string) {
   const header = page.getByRole('button', { name: new RegExp(name) });
   await header.click();
   return panelContent(header);
 }
 
-async function saveSettings(page) {
+async function saveSettings(page: Page) {
   await page.getByRole('tabpanel', { name: 'Settings' }).getByRole('button', { name: 'Save' }).click();
   await expect(page.getByText('Changes have been saved', { exact: false }).first()).toBeVisible();
 }
@@ -29,7 +32,7 @@ test.describe('Global settings', () => {
   test.describe.configure({ mode: 'serial' });
   test.use({ storageState: authStateOf('admin') });
 
-  let originalSettings;
+  let originalSettings: WithId<DbSetting>[];
   test.beforeAll(async () => {
     originalSettings = await withDatabase(db => db.collection('settings').find({}).toArray());
   });
@@ -114,7 +117,7 @@ test.describe('Global settings', () => {
       sections: markdownSections('A section with help')
     });
     const pageResponse = await page.goto(docEditUrl(doc));
-    expect(await pageResponse.text()).not.toContain(helpText);
+    expect(await pageResponse!.text()).not.toContain(helpText);
 
     const section = page.locator('section.SectionDisplay').filter({ hasText: 'A section with help' });
     await section.hover();
@@ -136,7 +139,7 @@ test.describe('Global settings', () => {
 
     const visitor = await newPageIn(await browser.newContext({ storageState: ANONYMOUS }));
     const pageResponse = await visitor.goto('/');
-    const html = (await pageResponse.text()).split('<script>')[0];
+    const html = (await pageResponse!.text()).split('<script>')[0];
     expect(html).toContain(getFixture().media.image2.name);
     expect(html).not.toContain('<video');
 

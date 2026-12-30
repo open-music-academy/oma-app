@@ -112,7 +112,7 @@ test.describe('Smoke: public pages for anonymous visitors', () => {
 });
 
 test.describe('Smoke: protected pages redirect anonymous visitors to the login', () => {
-  const protectedTargets = [
+  const protectedTargets: [name: string, getTarget: () => string][] = [
     ['dashboard', () => '/dashboard'],
     ['administration', () => '/admin'],
     ['statistics', () => '/statistics'],

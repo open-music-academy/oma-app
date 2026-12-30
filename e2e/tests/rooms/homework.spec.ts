@@ -1,3 +1,6 @@
+import type { SectionDefinition } from '../../fixture/types.ts';
+import type { Browser, Locator, Page } from '@playwright/test';
+import type { TestUser } from '../../fixture/types.ts';
 import { test, expect, newPageIn } from '../../support/test.ts';
 import { checkRadio, openMenus, waitUntilSettled } from '../../support/components.ts';
 import { CDN_PROXY_URL } from '../../harness/config.ts';
@@ -12,24 +15,27 @@ import { createHomeworkRoom, findDocumentInputs, inputSection } from '../../supp
 test.use({ allowedErrors: CHARTS_HYDRATION_ERRORS });
 
 // Pages opened here bypass the fixture `page`, so they wait for hydration themselves.
-async function newPageAs(browser, user) {
+async function newPageAs(browser: Browser, user: TestUser) {
   const context = await browser.newContext({ storageState: { cookies: [], origins: [] } });
   const page = await newPageIn(context);
   await signIn(page, user);
   return page;
 }
 
-function uploadInput(page) {
+function uploadInput(page: Page) {
   return inputSection(page, 'Upload your analysis').locator('input[type="file"]');
 }
 
-async function submitInput(page) {
+async function submitInput(page: Page) {
   await clickDocumentAction(page, 'Inputs management');
   await page.getByRole('banner').getByRole('button', { name: 'Submit input' }).click();
   await expect(page.getByRole('banner').getByText(/Input \d+ by/)).toBeVisible();
 }
 
-async function fillTextAnswers(page, { key, form }) {
+// The input of the whiteboard plugin
+type WhiteboardInput = { canvasData: { objects: unknown[] } };
+
+async function fillTextAnswers(page: Page, { key, form }: { key: string; form: string }) {
   await inputSection(page, 'Name the key of the piece').getByRole('textbox').fill(key);
   await inputSection(page, 'Describe the form of the piece').getByRole('textbox').fill(form);
 }
@@ -57,7 +63,7 @@ test.describe('Homework submissions', () => {
     await checkRadio(whiteboard.getByRole('group', { name: 'Whiteboard tools' }).getByRole('radio').nth(1));
     const canvas = whiteboard.locator('canvas').last();
     await canvas.scrollIntoViewIfNeeded();
-    const box = await canvas.boundingBox();
+    const box = (await canvas.boundingBox())!;
     // Draw in the middle: the top of the canvas can sit under the sticky page header.
     const [centerX, centerY] = [box.x + box.width / 2, box.y + box.height / 2];
     await page.mouse.move(centerX - 100, centerY - 40);
@@ -71,12 +77,12 @@ test.describe('Homework submissions', () => {
 
     const [input] = await findDocumentInputs({ documentId: doc._id, createdBy: member._id });
     const [, text, multiText, select, multiSelect, upload, board, voting] = sections;
-    const answer = section => input.sections[section.key];
+    const answer = (section: SectionDefinition) => input.sections![section.key]!;
     expect(answer(text).data).toEqual({ value: 'C major' });
     expect(answer(multiText).data).toEqual({ value: 'Binary form\nA and B' });
     expect(answer(select).data).toEqual({ selectedValues: [select.content.items[0].key] });
-    expect(answer(multiSelect).data.selectedValues).toEqual(
-      expect.arrayContaining(multiSelect.content.items.slice(0, 2).map(item => item.key))
+    expect(answer(multiSelect).data!.selectedValues).toEqual(
+      expect.arrayContaining(multiSelect.content.items.slice(0, 2).map((item: { key: string }) => item.key))
     );
     expect(answer(upload).files).toEqual([
       expect.objectContaining({
@@ -84,8 +90,10 @@ test.describe('Homework submissions', () => {
         url: expect.stringMatching(/^cdn:\/\/document-input-media\//)
       })
     ]);
-    expect(answer(board).data.canvasData.objects).toEqual([expect.objectContaining({ type: 'Path' })]);
-    expect(Object.keys(answer(voting).data)).toHaveLength(1);
+    expect((answer(board).data as WhiteboardInput).canvasData.objects).toEqual([
+      expect.objectContaining({ type: 'Path' })
+    ]);
+    expect(Object.keys(answer(voting).data!)).toHaveLength(1);
   });
 
   test('whiteboard objects are added, colored and deleted', async ({ page }) => {
@@ -125,7 +133,7 @@ test.describe('Homework submissions', () => {
     await submitInput(page);
 
     const [input] = await findDocumentInputs({ documentId: doc._id, createdBy: member._id });
-    const { objects } = input.sections[sections[6].key].data.canvasData;
+    const { objects } = (input.sections![sections[6].key]!.data as WhiteboardInput).canvasData;
     const color = '#1890ff';
     expect(objects).toEqual([
       expect.objectContaining({ type: 'Line', stroke: color }),
@@ -147,7 +155,7 @@ test.describe('Homework submissions', () => {
     for (const [member, key] of [
       [memberA, 'D minor'],
       [memberB, 'E flat major']
-    ]) {
+    ] as const) {
       const memberPage = await newPageAs(browser, member);
       await memberPage.goto(docUrl(doc));
       await fillTextAnswers(memberPage, { key, form: 'Ternary form' });
@@ -231,7 +239,7 @@ test.describe('Homework submissions', () => {
     await submitInput(authorPage);
 
     const [input] = await findDocumentInputs({ documentId: doc._id, createdBy: author._id });
-    const [file] = input.sections[sections[5].key].files;
+    const [file] = input.sections![sections[5].key].files;
     const fileUrl = file.url.replace(/^cdn:\/\//, `${CDN_PROXY_URL}/`);
     expect((await authorPage.context().request.get(fileUrl, { maxRedirects: 0 })).status()).toBe(200);
     await authorPage.context().close();

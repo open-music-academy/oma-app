@@ -1,3 +1,5 @@
+import type { Browser } from '@playwright/test';
+import type { TestUser } from '../../fixture/types.ts';
 import { test, expect, authStateOf, getFixture, newPageIn } from '../../support/test.ts';
 import { waitForEmail } from '../../support/mail.ts';
 import { CDN_PROXY_URL } from '../../harness/config.ts';
@@ -30,7 +32,7 @@ async function createRoomWithMembers({ memberCount = 0, isCollaborative = false 
   return { owner, ownerClient, room, members };
 }
 
-async function newPageAs(browser, user) {
+async function newPageAs(browser: Browser, user: TestUser) {
   const context = await browser.newContext({ storageState: { cookies: [], origins: [] } });
   const page = await newPageIn(context);
   await signIn(page, user);
@@ -66,17 +68,17 @@ test.describe('Creating and configuring rooms', () => {
     await page.goto(roomUrl(room, 'settings'));
     await page.getByRole('textbox', { name: 'Overview' }).fill('## Room news\n\nThe next lesson is on Monday.');
     await page.getByRole('button', { name: 'Update' }).first().click();
-    await expect.poll(async () => (await findRoomRecord(room._id)).overview).toContain('Room news');
+    await expect.poll(async () => (await findRoomRecord(room._id))!.overview).toContain('Room news');
 
     await page.getByRole('textbox', { name: 'Name' }).fill(newName);
     await page.getByRole('checkbox', { name: /Collaborative mode/ }).check();
     await page.getByRole('button', { name: 'Update' }).last().click();
-    await expect.poll(async () => (await findRoomRecord(room._id)).name).toBe(newName);
+    await expect.poll(async () => (await findRoomRecord(room._id))!.name).toBe(newName);
 
     await page.goto(roomUrl(room));
     await expect(page.getByText(newName).first()).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Room news' })).toBeVisible();
-    expect(await findRoomRecord(room._id)).toMatchObject({ name: newName, isCollaborative: true });
+    expect(await findRoomRecord(room._id))!.toMatchObject({ name: newName, isCollaborative: true });
   });
 
   test('the owner deletes a room', async ({ page }) => {
@@ -90,7 +92,7 @@ test.describe('Creating and configuring rooms', () => {
       .click();
 
     await expect(page).toHaveURL(/\/dashboard/);
-    expect(await findRoomRecord(room._id)).toBeNull();
+    expect(await findRoomRecord(room._id))!.toBeNull();
   });
 });
 
@@ -109,7 +111,7 @@ test.describe('Room membership', () => {
 
     const email = await waitForEmail({ to: invitee.email, subject: /You have been invited to a room/ });
     expect(email.text).toContain(room.name);
-    const invitationLink = email.text.match(/https?:\/\/\S+\/room-membership-confirmation\/\S+/)[0];
+    const invitationLink = email.text.match(/https?:\/\/\S+\/room-membership-confirmation\/\S+/)![0];
 
     const inviteePage = await newPageAs(browser, invitee);
     // A logged-in invitee joins right away when opening the link.
@@ -130,7 +132,7 @@ test.describe('Room membership', () => {
     const otherUser = await createUser();
     await ownerClient.post('/api/v1/room-invitations', { roomId: room._id, emails: [invitee.email] });
     const email = await waitForEmail({ to: invitee.email, subject: /You have been invited to a room/ });
-    const invitationLink = email.text.match(/https?:\/\/\S+\/room-membership-confirmation\/\S+/)[0];
+    const invitationLink = email.text.match(/https?:\/\/\S+\/room-membership-confirmation\/\S+/)![0];
 
     await signIn(page, otherUser);
     await page.goto(new URL(invitationLink).pathname);
@@ -172,7 +174,7 @@ test.describe('Room membership', () => {
       .getByRole('button', { name: /Yes|OK/ })
       .click();
     await expect(page).toHaveURL(/\/dashboard/);
-    expect((await findRoomRecord(room._id)).members).toHaveLength(0);
+    expect((await findRoomRecord(room._id))!.members).toHaveLength(0);
   });
 });
 
@@ -185,7 +187,7 @@ test.describe('Private room content', () => {
     await memberPage.goto(docUrl(documents.roomLesson));
     const image = memberPage.locator(`img[src*="${roomMedia.private.image.name}"]`);
     await expect(image).toBeVisible();
-    await expect.poll(() => image.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     expect((await memberContext.request.get(roomImageUrl)).status()).toBe(200);
     await memberContext.close();
 
@@ -267,7 +269,7 @@ test.describe('Private room content', () => {
         page
           .locator('section.SectionDisplay img')
           .first()
-          .evaluate(img => img.naturalWidth)
+          .evaluate((img: HTMLImageElement) => img.naturalWidth)
       )
       .toBeGreaterThan(0);
 

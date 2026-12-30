@@ -1,3 +1,5 @@
+import type { APIRequestContext } from '@playwright/test';
+import type { Locator } from '@playwright/test';
 import { test, expect, getFixture, authStateOf } from '../../support/test.ts';
 import { docUrl } from '../../support/urls.ts';
 import { switchLanguage } from '../../support/language.ts';
@@ -13,7 +15,7 @@ const { documents, settings } = fixture;
 
 const MOBILE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
 
-async function expectAsset(request, assetUrl, contentType) {
+async function expectAsset(request: APIRequestContext, assetUrl: string, contentType: string | RegExp) {
   const response = await request.get(assetUrl);
   expect(response.status(), assetUrl).toBe(200);
   expect(response.headers()['content-type'], assetUrl).toContain(contentType);
@@ -34,11 +36,11 @@ test.describe('Site: head and static files', () => {
     ];
     for (const [selector, contentType] of icons) {
       const href = await head.locator(selector).getAttribute('href');
-      await expectAsset(request, href, contentType);
+      await expectAsset(request, href!, contentType);
     }
 
     const manifestHref = await head.locator('link[rel="manifest"]').getAttribute('href');
-    const manifest = await (await request.get(manifestHref)).json();
+    const manifest = await (await request.get(manifestHref!)).json();
     expect(manifest.name).toBe('Open Music Academy');
     for (const icon of manifest.icons) {
       await expectAsset(request, icon.src, 'image/png');
@@ -62,9 +64,9 @@ test.describe('Site: head and static files', () => {
 
     const html = await pageResponse.text();
     const buildFiles = [
-      html.match(/src="(\/main-[A-Z0-9]{8}\.js)"/)[1],
-      html.match(/href="(\/tailwind-[A-Z0-9]{8}\.css)"/)[1],
-      html.match(/href="(\/translations-en-[A-Z0-9]{8}\.json)"/)[1]
+      html.match(/src="(\/main-[A-Z0-9]{8}\.js)"/)![1],
+      html.match(/href="(\/tailwind-[A-Z0-9]{8}\.css)"/)![1],
+      html.match(/href="(\/translations-en-[A-Z0-9]{8}\.json)"/)![1]
     ];
     for (const url of buildFiles) {
       const response = await request.get(url);
@@ -179,7 +181,7 @@ test.describe('Site: AMB metadata endpoint', () => {
     expect(response.status()).toBe(200);
     const items = await response.json();
 
-    const harmony = items.find(item => item.id.endsWith(`/docs/${documents.harmony._id}`));
+    const harmony = items.find((item: { id: string }) => item.id.endsWith(`/docs/${documents.harmony._id}`));
     expect(harmony).toMatchObject({
       name: documents.harmony.title,
       publisher: [{ type: 'Organization', name: 'Open Music Academy' }],
@@ -188,9 +190,9 @@ test.describe('Site: AMB metadata endpoint', () => {
     expect(harmony.image).toMatch(/\/images\/oma-amb-hero-logo\.png$/);
     await expectAsset(request, new URL(harmony.image).pathname, 'image/png');
 
-    const ids = items.map(item => item.id);
-    expect(ids.some(id => id.endsWith(`/docs/${documents.archived._id}`))).toBe(false);
-    expect(ids.some(id => id.endsWith(`/docs/${documents.roomLesson._id}`))).toBe(false);
+    const ids = items.map((item: { id: string }) => item.id);
+    expect(ids.some((id: string) => id.endsWith(`/docs/${documents.archived._id}`))).toBe(false);
+    expect(ids.some((id: string) => id.endsWith(`/docs/${documents.roomLesson._id}`))).toBe(false);
   });
 
   test('requires the API key', async ({ request }) => {

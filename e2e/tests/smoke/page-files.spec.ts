@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { docUrl } from '../../support/urls.ts';
 import { apiClientFor } from '../../support/actors.ts';
 import { test, expect, getFixture } from '../../support/test.ts';
@@ -7,7 +8,7 @@ import { pluginSections } from '../../fixture/plugins/contents.ts';
 // Every page loads only its own code, and the server names all of it in the HTML (modulepreload), so that the
 // browser does not find the files one after the other.
 test.describe('Smoke: files of a page', () => {
-  const loadedScripts = async (page, url) => {
+  const loadedScripts = async (page: Page, url: string) => {
     await page.goto(url);
     return page.evaluate(() => ({
       loaded: performance
@@ -36,7 +37,7 @@ test.describe('Smoke: files of a page', () => {
     const sections = pluginSections(fixture, 'musikisum/educandu-plugin-charts');
     const doc = await createPublicDocument(await apiClientFor(fixture.users.editor), { sections });
     const { loaded, preloaded } = await loadedScripts(page, docUrl(doc));
-    expect(preloaded.some(file => file.startsWith('/charts-display-'))).toBe(true);
+    expect(preloaded.some(file => file!.startsWith('/charts-display-'))).toBe(true);
     expect([...new Set(loaded)].sort()).toEqual([...preloaded].sort());
   });
 

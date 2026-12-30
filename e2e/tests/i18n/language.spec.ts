@@ -21,7 +21,7 @@ test.describe('Interface language', () => {
   });
 
   test('only the translations of the chosen language are loaded', async ({ page }) => {
-    const translationRequests = [];
+    const translationRequests: string[] = [];
     page.on('request', request => {
       const language = /\/translations-(\w+)-/.exec(request.url())?.[1];
       language && translationRequests.push(language);

@@ -19,7 +19,7 @@ Files that the server reads at runtime are resolved in `src/utils/app-paths.ts`,
 
 ## TypeScript
 
-The application is TypeScript (`tsconfig.json`), migrations included. JavaScript stays only in `src/vendor/`: `xml2abc.cjs` (third-party) and `fake-jquery.cjs`, which it loads with `require`. Still to be converted: the e2e tests, most specs and the test helpers.
+The application is TypeScript (`tsconfig.json`), migrations included. JavaScript stays only in `src/vendor/`: `xml2abc.cjs` (third-party) and `fake-jquery.cjs`, which it loads with `require`. Still to be converted: most specs of the unit tests and their helpers.
 
 - **New files are TypeScript:** `.ts`, or `.tsx` with JSX. Existing `.js` and `.jsx` files are converted when they are worked on, with `git mv`.
 - **Types of data come from the Zod schemas** (`z.infer`); what the server sends to the client is in `src/ui/client-types.ts`. Write a type by hand only for what has no schema.

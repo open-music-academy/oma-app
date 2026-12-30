@@ -1,3 +1,6 @@
+import type { Db } from 'mongodb';
+import type Database from '../../src/stores/database.ts';
+import type { ListObjectsV2CommandInput, ListObjectsV2CommandOutput } from '@aws-sdk/client-s3';
 import { MongoClient } from 'mongodb';
 import {
   S3Client,
@@ -21,10 +24,18 @@ export function createS3Client() {
   return s3;
 }
 
-export async function withDatabase(callback) {
+// The application's database with the types of its collections
+type TestCollections = {
+  [Name in keyof Database as Database[Name] extends { countDocuments: unknown } ? Name : never]: Database[Name];
+};
+type TestDatabase = Omit<Db, 'collection'> & {
+  collection<Name extends keyof TestCollections>(name: Name): TestCollections[Name];
+};
+
+export async function withDatabase<Result>(callback: (db: TestDatabase) => Promise<Result>) {
   const client = await MongoClient.connect(MONGO_ADMIN_URL);
   try {
-    return await callback(client.db(DB_NAME));
+    return await callback(client.db(DB_NAME) as TestDatabase);
   } finally {
     await client.close();
   }
@@ -62,12 +73,12 @@ export async function resetBucket() {
     return;
   }
 
-  let continuationToken = null;
+  let continuationToken: string | null | undefined = null;
   do {
-    const listParams = continuationToken
+    const listParams: ListObjectsV2CommandInput = continuationToken
       ? { Bucket: S3.bucketName, ContinuationToken: continuationToken }
       : { Bucket: S3.bucketName };
-    const page = await s3.send(new ListObjectsV2Command(listParams));
+    const page: ListObjectsV2CommandOutput = await s3.send(new ListObjectsV2Command(listParams));
     const keys = (page.Contents || []).map(obj => ({ Key: obj.Key }));
     if (keys.length) {
       await s3.send(new DeleteObjectsCommand({ Bucket: S3.bucketName, Delete: { Objects: keys, Quiet: true } }));

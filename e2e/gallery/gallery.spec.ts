@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { test, expect, authStateOf } from '../support/test.ts';
 import {
   ANONYMOUS,
@@ -23,7 +24,7 @@ import {
 
 // maskTables: the statistics tables show the top entries by request count, and the counts depend on
 // the order in which the gallery visits the pages. Their rows are masked, the layout stays checked.
-async function capture(page, name, { maskTables = false } = {}) {
+async function capture(page: Page, name: string, { maskTables = false } = {}) {
   await settleView(page);
   const mask = maskTables ? [page.getByRole('table').locator('tbody')] : [];
   await expect(page).toHaveScreenshot(`${name}.png`, { fullPage: true, mask });

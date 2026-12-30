@@ -1,7 +1,10 @@
+import type { Locator, Page } from '@playwright/test';
+import type { PluginType } from '../../fixture/plugins/types.ts';
 import { test, expect } from '../../support/test.ts';
 import { chooseOption } from '../../support/components.ts';
 import { mediaLibraryItemUrl } from '../../support/urls.ts';
 import { getYoutubeState, simulateYoutube } from '../../support/youtube.ts';
+import type { ChangeContent, PlaybackMedia } from '../../support/playback.ts';
 import {
   expectPaused,
   expectPlaying,
@@ -18,22 +21,22 @@ import {
 // These tests press the buttons of the media players and check what the browser's media elements do. The files
 // are 8 seconds long.
 
-let media;
+let media: PlaybackMedia;
 
 test.beforeAll(async () => {
   media = await uploadPlaybackMedia();
 });
 
-const firstMediaState = container => async () => (await getMediaStates(container))[0];
+const firstMediaState = (container: Locator) => async () => (await getMediaStates(container))[0];
 
-async function openPlayer(page, pluginType, changeContent) {
+async function openPlayer<Type extends PluginType>(page: Page, pluginType: Type, changeContent?: ChangeContent<Type>) {
   const section = await openPluginDocument(page, pluginType, media, changeContent);
   const controls = playerControls(section);
   await controls.waitUntilLoaded();
   return { section, controls, getState: firstMediaState(section) };
 }
 
-async function choosePlaybackRate(section, controls, rate) {
+async function choosePlaybackRate(section: Locator, controls: ReturnType<typeof playerControls>, rate: string) {
   await controls.playbackRate.click();
   await section.getByRole('menuitem').filter({ hasText: rate }).click();
 }
@@ -42,7 +45,7 @@ test.describe('Player of the media library', () => {
   for (const [type, item] of [
     ['audio', () => media.audio],
     ['video', () => media.video]
-  ]) {
+  ] as const) {
     test(`the page of a media library item loads the player and plays the ${type} file`, async ({ page }) => {
       await page.goto(mediaLibraryItemUrl(item()));
       const preview = page.locator('.ResourcePreview');
@@ -184,7 +187,7 @@ test.describe('Video player', () => {
     await expectPlaying(getState);
 
     // In fullscreen the controls appear only while the mouse is at the bottom of the screen
-    const { width, height } = page.viewportSize();
+    const { width, height } = page.viewportSize()!;
     await page.mouse.move(width / 2, height - 5);
     await controls.fullscreen.click();
     await expect.poll(isFullscreen).toBe(false);
@@ -208,7 +211,10 @@ test.describe('Video player', () => {
 });
 
 test.describe('YouTube player', () => {
-  const youtubeVideo = content => ({ ...content, sourceUrl: 'https://www.youtube.com/watch?v=e2eE2Ee2eE2' });
+  const youtubeVideo: ChangeContent<'video'> = content => ({
+    ...content,
+    sourceUrl: 'https://www.youtube.com/watch?v=e2eE2Ee2eE2'
+  });
 
   test.beforeEach(async ({ page }) => {
     await simulateYoutube(page, { durationInS: 20 });
@@ -216,7 +222,7 @@ test.describe('YouTube player', () => {
 
   test('plays, pauses and seeks', async ({ page }) => {
     const { controls } = await openPlayer(page, 'video', youtubeVideo);
-    const getState = () => getYoutubeState(page);
+    const getState = async () => (await getYoutubeState(page))!;
     await expect(controls.time).toHaveText(/00:00\s*\/\s*00:20/);
 
     await controls.playOrPause.click();
@@ -236,7 +242,7 @@ test.describe('YouTube player', () => {
       ...youtubeVideo(content),
       playbackRange: [0.5, 0.6]
     }));
-    const getState = () => getYoutubeState(page);
+    const getState = async () => (await getYoutubeState(page))!;
     await expect(controls.time).toHaveText(/00:00\s*\/\s*00:02/);
 
     await controls.playOrPause.click();
@@ -251,7 +257,7 @@ test.describe('YouTube player', () => {
 
   test('changes speed and volume', async ({ page }) => {
     const { section, controls } = await openPlayer(page, 'video', youtubeVideo);
-    const getState = () => getYoutubeState(page);
+    const getState = async () => (await getYoutubeState(page))!;
     await controls.playOrPause.click();
     await expectPlaying(getState);
     await choosePlaybackRate(section, controls, '1.5');
@@ -262,14 +268,14 @@ test.describe('YouTube player', () => {
 });
 
 test.describe('Multitrack player (default)', () => {
-  const expectInSync = async section => {
+  const expectInSync = async (section: Locator) => {
     const [first, second] = await getMediaStates(section);
     expect(Math.abs(first.currentTime - second.currentTime)).toBeLessThan(0.3);
   };
 
   test('plays, seeks and pauses all tracks together', async ({ page }) => {
     const { section, controls } = await openPlayer(page, 'multitrack-media');
-    const getTrack = index => async () => (await getMediaStates(section))[index];
+    const getTrack = (index: number) => async () => (await getMediaStates(section))[index];
     await expect(section.locator('video, audio')).toHaveCount(2);
 
     await controls.playOrPause.click();
@@ -312,7 +318,7 @@ test.describe('Multitrack player (default)', () => {
 test.describe('Multitrack player (precise)', () => {
   // This player decodes the files itself and plays them through the Web Audio API.
   // Every track reads the audio clock itself, so the starts can be one audio buffer (about 11 ms) apart
-  const expectSameStart = ([first, second]) => {
+  const expectSameStart = ([first, second]: Window['e2eSoundStarts']) => {
     expect(Math.abs(first.when - first.offset - (second.when - second.offset))).toBeLessThan(0.03);
   };
 
@@ -344,7 +350,7 @@ test.describe('Multitrack player (precise)', () => {
     await controls.playOrPause.click();
     const pausedTime = await controls.time.textContent();
     await page.waitForTimeout(1200);
-    await expect(controls.time).toHaveText(pausedTime);
+    await expect(controls.time).toHaveText(pausedTime!);
   });
 });
 
@@ -469,8 +475,8 @@ test.describe('Players for notes', () => {
       ...content,
       sourceUrl: 'https://e2e.invalid/notes.mid'
     }));
-    const key = midiValue => section.locator(`[data-midi-value="${midiValue}"]`).first();
-    const colorOf = midiValue => key(midiValue).evaluate(element => element.style.backgroundColor);
+    const key = (midiValue: number) => section.locator(`[data-midi-value="${midiValue}"]`).first();
+    const colorOf = (midiValue: number) => key(midiValue).evaluate(element => element.style.backgroundColor);
     await expect.poll(() => requestedFiles.length).toBe(30);
 
     await key(60).click({ delay: 100 });
