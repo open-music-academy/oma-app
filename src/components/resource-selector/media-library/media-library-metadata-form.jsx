@@ -6,7 +6,7 @@ import { useStore } from '@tanstack/react-form';
 import { useAppForm } from '../../form.tsx';
 import { Checkbox } from '../../checkbox.tsx';
 import { Radio } from '../../radio.tsx';
-import Logger from '../../../common/logger.js';
+import Logger from '../../../common/logger.ts';
 import { useTranslation } from 'react-i18next';
 import LicenseSelect from '../../license-select.jsx';
 import { handleApiError } from '../../../ui/error-helper.js';

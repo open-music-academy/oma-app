@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { IMAGE_POSITION } from './constants.ts';
 import UrlInput from '../../components/url-input.tsx';
 import StepSlider from '../../components/step-slider.tsx';
-import { ensureIsExcluded } from '../../utils/array-utils.js';
+import { ensureIsExcluded } from '../../utils/array-utils.ts';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import { SOURCE_TYPE } from '../../domain/constants.ts';

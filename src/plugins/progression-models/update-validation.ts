@@ -1,5 +1,5 @@
 import modelTemplates from './model-templates.ts';
-import cloneDeep from '../../utils/clone-deep.js';
+import cloneDeep from '../../utils/clone-deep.ts';
 import { getDefaultContent } from './default-content.ts';
 import type { ModelTemplate } from './progression-models-types.ts';
 import type { ProgressionModelsContent } from './progression-models-info.tsx';

@@ -3,7 +3,7 @@ import type { DbDocument } from '../domain/schemas/document-schemas.ts';
 import Database, { type Projected, type StoreOptions } from './database.ts';
 import { validate } from '../domain/validation.ts';
 import { documentDBSchema } from '../domain/schemas/document-schemas.ts';
-import { combineQueryConditions, createTagsPipelineQuery } from '../utils/query-utils.js';
+import { combineQueryConditions, createTagsPipelineQuery } from '../utils/query-utils.ts';
 
 const documentTagsProjection = {
   _id: 1,

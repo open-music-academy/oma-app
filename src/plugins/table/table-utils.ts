@@ -1,6 +1,6 @@
 import { firstBy } from 'thenby';
 import deepEqual from 'fast-deep-equal';
-import { insertItemAt, removeItemAt } from '../../utils/array-utils.js';
+import { insertItemAt, removeItemAt } from '../../utils/array-utils.ts';
 import { HORIZONTAL_ALIGNMENT, VERTICAL_ALIGNMENT } from '../../domain/constants.ts';
 import type { TableContent } from './table-info.tsx';
 

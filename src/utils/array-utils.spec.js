@@ -12,7 +12,7 @@ import {
   range,
   ensureIsUnique,
   getSymmetricalDifference
-} from './array-utils.js';
+} from './array-utils.ts';
 
 describe('array-utils', () => {
   describe('swapItemsAt', () => {

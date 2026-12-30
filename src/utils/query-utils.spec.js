@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { createTextSearchQuery, createTagsPipelineQuery } from './query-utils.js';
+import { createTextSearchQuery, createTagsPipelineQuery } from './query-utils.ts';
 
 describe('query-utils', () => {
   describe('createTextSearchQuery', () => {

@@ -15,7 +15,7 @@ import { useService } from '../../components/container-context.js';
 import CopyrightNotice from '../../components/copyright-notice.tsx';
 import { SOUND_MODE, TESTS_ORDER, TEST_MODE } from './constants.ts';
 import MediaPlayer from '../../components/media-player/media-player.tsx';
-import { ensureIsIncluded, shuffleItems } from '../../utils/array-utils.js';
+import { ensureIsIncluded, shuffleItems } from '../../utils/array-utils.ts';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.ts';
 import { contentWidthClassName, testsControlPanelClassName } from '../../components/utility-classes.ts';
 import type { SectionDisplayProps } from '../plugin-types.ts';

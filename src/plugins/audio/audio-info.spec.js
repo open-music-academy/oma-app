@@ -1,6 +1,6 @@
 import AudioInfo from './audio-info.tsx';
 import { beforeEach, describe, expect, it } from 'vitest';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 
 describe('audio-info', () => {
   let sut;

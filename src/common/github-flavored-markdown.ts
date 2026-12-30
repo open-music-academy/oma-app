@@ -1,9 +1,9 @@
 import MarkdownIt from 'markdown-it';
 import slugify from '@sindresorhus/slugify';
 import markdownItAnchor from 'markdown-it-anchor';
-import { escapeHtml } from '../utils/string-utils.js';
+import { escapeHtml } from '../utils/string-utils.ts';
 import { RESOURCE_TYPE } from '../domain/constants.ts';
-import { getResourceType } from '../utils/resource-utils.js';
+import { getResourceType } from '../utils/resource-utils.ts';
 import { getAccessibleUrl, isPortableCdnUrl, getCdnPath, getPortableUrl } from '../utils/source-utils.ts';
 
 // Matches both URLs in e.g.: [![alt](cdn://image.png "image title")](cdn://some-target)

@@ -1,7 +1,7 @@
 import * as ut from './utils.ts';
 import * as C from './constants.ts';
-import id from '../../../utils/unique-id.js';
-import Logger from '../../../common/logger.js';
+import id from '../../../utils/unique-id.ts';
+import Logger from '../../../common/logger.ts';
 import HttpClient from '../../../api-clients/http-client.ts';
 import { useEffect, useState, useCallback, useMemo, useRef } from 'react';
 import type MidiPlayer from 'midi-player-js';

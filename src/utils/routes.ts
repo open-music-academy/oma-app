@@ -1,4 +1,4 @@
-import urlUtils from './url-utils.js';
+import urlUtils from './url-utils.ts';
 import escapeStringRegexp from 'escape-string-regexp';
 
 const homePath = '/';

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Timeline } from '../timeline.tsx';
 import type { TimelineItem } from '../timeline.tsx';
 import Spinner from '../spinner.jsx';
-import routes from '../../utils/routes.js';
+import routes from '../../utils/routes.ts';
 import EmptyState from '../empty-state.tsx';
 import { useTranslation } from 'react-i18next';
 import { useDateFormat } from '../locale-context.jsx';

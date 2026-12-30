@@ -1,5 +1,5 @@
 import abcjs from 'abcjs';
-import Logger from '../common/logger.js';
+import Logger from '../common/logger.ts';
 import slugify from '@sindresorhus/slugify';
 import { useTranslation } from 'react-i18next';
 import { handleError } from '../ui/error-helper.js';
@@ -9,7 +9,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useIsMounted, useOnComponentUnmount } from '../ui/hooks.js';
 import { useRunningAudioContext } from './media-player/media-hooks.js';
 import MediaPlayerProgressBar from './media-player/media-player-progress-bar.tsx';
-import { hasMoreWordCharactersThanNonWordCharacters } from '../utils/string-utils.js';
+import { hasMoreWordCharactersThanNonWordCharacters } from '../utils/string-utils.ts';
 import MediaPlayerControls, { MEDIA_PLAYER_CONTROLS_STATE } from './media-player/media-player-controls.tsx';
 import type { TuneObjectArray } from 'abcjs';
 import type { MediaPlayerApi } from './media-player/media-player-types.ts';

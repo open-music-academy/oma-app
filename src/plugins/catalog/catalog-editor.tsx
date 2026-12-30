@@ -12,7 +12,7 @@ import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.tsx';
 import { createDefaultItem, consolidateForDisplayMode } from './catalog-utils.ts';
 import { TILES_HOVER_EFFECT, MAX_ALLOWED_TILES_PER_ROW, DISPLAY_MODE } from './constants.ts';
-import { swapItemsAt, removeItemAt, replaceItemAt, moveItem } from '../../utils/array-utils.js';
+import { swapItemsAt, removeItemAt, replaceItemAt, moveItem } from '../../utils/array-utils.ts';
 import { Form, FormItem } from '../../components/form.tsx';
 import type { SectionEditorProps } from '../plugin-types.ts';
 import type { CatalogContent } from './catalog-utils.ts';

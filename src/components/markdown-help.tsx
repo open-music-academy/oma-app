@@ -5,7 +5,7 @@ import { Tooltip } from './tooltip.tsx';
 import { Trans, useTranslation } from 'react-i18next';
 import MarkdownIcon from './icons/markdown/markdown-icon.jsx';
 import React, { Fragment, useCallback, useState } from 'react';
-import { isLetter, splitAroundWords, ZERO_WIDTH_SPACE } from '../utils/string-utils.js';
+import { isLetter, splitAroundWords, ZERO_WIDTH_SPACE } from '../utils/string-utils.ts';
 import { modalClassName, modalBodyClassName } from './utility-classes.ts';
 
 // The Markdown icon beside a Markdown field: inline, a tooltip with the inline syntax; otherwise a button that opens

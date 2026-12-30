@@ -1,11 +1,11 @@
-import uniqueId from './unique-id.js';
+import uniqueId from './unique-id.ts';
 import { createSandbox } from 'sinon';
-import cloneDeep from './clone-deep.js';
+import cloneDeep from './clone-deep.ts';
 import { ROLE } from '../domain/constants.ts';
 import DocumentService from '../services/document-service.js';
 import { destroyTestEnvironment, setupTestEnvironment } from '../test-helper.js';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { checkRevisionOnDocumentCreation, checkRevisionOnDocumentUpdate } from './revision-utils.js';
+import { checkRevisionOnDocumentCreation, checkRevisionOnDocumentUpdate } from './revision-utils.ts';
 
 describe('revision-utils', () => {
   const sandbox = createSandbox();

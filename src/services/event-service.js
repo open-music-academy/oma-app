@@ -1,13 +1,13 @@
 import dayjs from 'dayjs';
-import Logger from '../common/logger.js';
-import uniqueId from '../utils/unique-id.js';
+import Logger from '../common/logger.ts';
+import uniqueId from '../utils/unique-id.ts';
 import LockStore from '../stores/lock-store.ts';
 import UserStore from '../stores/user-store.ts';
 import RoomStore from '../stores/room-store.ts';
 import { serializeError } from 'serialize-error';
 import EventStore from '../stores/event-store.ts';
 import DocumentStore from '../stores/document-store.ts';
-import notificationUtils from '../utils/notification-utils.js';
+import notificationUtils from '../utils/notification-utils.ts';
 import NotificationStore from '../stores/notification-store.ts';
 import TransactionRunner from '../stores/transaction-runner.ts';
 import DocumentInputStore from '../stores/document-input-store.ts';

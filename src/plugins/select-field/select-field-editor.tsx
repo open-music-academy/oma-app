@@ -11,7 +11,7 @@ import MarkdownInput from '../../components/markdown-input.tsx';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import { MAXIMUM_MAX_COLUMNS_VALUE, SELECT_FIELD_MODE } from './constants.ts';
 import DragAndDropContainer from '../../components/drag-and-drop-container.tsx';
-import { swapItemsAt, removeItemAt, replaceItemAt, moveItem } from '../../utils/array-utils.js';
+import { swapItemsAt, removeItemAt, replaceItemAt, moveItem } from '../../utils/array-utils.ts';
 import { Form, FormItem } from '../../components/form.tsx';
 import type { SectionEditorProps } from '../plugin-types.ts';
 import type { SelectFieldContent } from './select-field-utils.ts';

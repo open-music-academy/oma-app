@@ -1,5 +1,5 @@
-import cloneDeep from './clone-deep.js';
-import { isRoomOwnerOrInvitedCollaborator, isRoomOwnerOrInvitedMember } from './room-utils.js';
+import cloneDeep from './clone-deep.ts';
+import { isRoomOwnerOrInvitedCollaborator, isRoomOwnerOrInvitedMember } from './room-utils.ts';
 import { EVENT_TYPE, FAVORITE_TYPE, NOTIFICATION_REASON } from '../domain/constants.ts';
 
 function shouldProcessEvent({ event, documentRevision, document, documentInput, room, notifiedUser }) {

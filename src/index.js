@@ -1,5 +1,5 @@
 import Graceful from 'node-graceful';
-import Logger from './common/logger.js';
+import Logger from './common/logger.ts';
 import { ROLE } from './domain/constants.ts';
 import UserService from './services/user-service.js';
 import ServerConfig from './bootstrap/server-config.js';

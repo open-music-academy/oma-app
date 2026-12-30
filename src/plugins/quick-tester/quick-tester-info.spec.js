@@ -1,7 +1,7 @@
 import { TESTS_ORDER } from './constants.ts';
 import QuickTesterInfo from './quick-tester-info.tsx';
 import { beforeEach, describe, expect, it } from 'vitest';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 
 describe('quick-tester-info', () => {
   let sut;

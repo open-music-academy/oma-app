@@ -1,5 +1,5 @@
 import escapeStringRegexp from 'escape-string-regexp';
-import { tokenizeForSearch } from './string-utils.js';
+import { tokenizeForSearch } from './string-utils.ts';
 import { PARTIAL_SEARCH_THRESHOLD } from '../domain/constants.ts';
 
 const createTokenSearchRegex = token => {

@@ -1,6 +1,6 @@
 import classNames from 'classnames';
-import routes from '../utils/routes.js';
-import urlUtils from '../utils/url-utils.js';
+import routes from '../utils/routes.ts';
+import urlUtils from '../utils/url-utils.ts';
 import SearchBar from './search-bar.jsx';
 import { useUser } from './user-context.jsx';
 import { useTranslation } from 'react-i18next';

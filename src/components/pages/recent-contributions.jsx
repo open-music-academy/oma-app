@@ -1,6 +1,6 @@
 import { DataTable } from '../data-table.tsx';
 import { Tabs } from '../tabs.tsx';
-import routes from '../../utils/routes.js';
+import routes from '../../utils/routes.ts';
 import TagsExpander from '../tags-expander.jsx';
 import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';

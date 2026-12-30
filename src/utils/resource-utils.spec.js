@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getResourceType } from './resource-utils.js';
+import { getResourceType } from './resource-utils.ts';
 import { RESOURCE_TYPE } from '../domain/constants.ts';
 
 describe('resource-utils', () => {

@@ -1,6 +1,6 @@
 import by from 'thenby';
 import { TAB } from './constants.js';
-import routes from '../../utils/routes.js';
+import routes from '../../utils/routes.ts';
 import FilterInput from '../filter-input.tsx';
 import { useTranslation } from 'react-i18next';
 import { DataTable } from '../data-table.tsx';

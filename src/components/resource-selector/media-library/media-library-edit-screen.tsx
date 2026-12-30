@@ -4,7 +4,7 @@ import type { MediaLibraryItem } from '../shared/types.ts';
 import { submitForm } from '../../form.tsx';
 import { Button } from '../../ui/button.tsx';
 import { useTranslation } from 'react-i18next';
-import urlUtils from '../../../utils/url-utils.js';
+import urlUtils from '../../../utils/url-utils.ts';
 import { IconArrowLeft } from '../../icons/icons.tsx';
 import { useService } from '../../container-context.js';
 import ClientConfig from '../../../bootstrap/client-config.js';

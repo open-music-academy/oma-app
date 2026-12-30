@@ -2,20 +2,20 @@ import by from 'thenby';
 import bcrypt from 'bcrypt';
 import dayjs from 'dayjs';
 import httpErrors from 'http-errors';
-import Logger from '../common/logger.js';
-import uniqueId from '../utils/unique-id.js';
+import Logger from '../common/logger.ts';
+import uniqueId from '../utils/unique-id.ts';
 import UserStore from '../stores/user-store.ts';
 import LockStore from '../stores/lock-store.ts';
 import RoomStore from '../stores/room-store.ts';
 import DocumentStore from '../stores/document-store.ts';
-import { ensureIsUnique } from '../utils/array-utils.js';
-import { canViewDocument } from '../utils/document-utils.js';
+import { ensureIsUnique } from '../utils/array-utils.ts';
+import { canViewDocument } from '../utils/document-utils.ts';
 import StoragePlanStore from '../stores/storage-plan-store.ts';
 import TransactionRunner from '../stores/transaction-runner.ts';
-import { isRoomOwnerOrInvitedMember } from '../utils/room-utils.js';
-import GithubFlavoredMarkdown from '../common/github-flavored-markdown.js';
+import { isRoomOwnerOrInvitedMember } from '../utils/room-utils.ts';
+import GithubFlavoredMarkdown from '../common/github-flavored-markdown.ts';
 import PasswordResetRequestStore from '../stores/password-reset-request-store.ts';
-import { consolidateCdnResourcesForSaving } from '../utils/cdn-resource-utils.js';
+import { consolidateCdnResourcesForSaving } from '../utils/cdn-resource-utils.ts';
 import {
   ROLE,
   FAVORITE_TYPE,

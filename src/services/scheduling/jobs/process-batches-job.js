@@ -1,4 +1,4 @@
-import Logger from '../../../common/logger.js';
+import Logger from '../../../common/logger.ts';
 import { serializeError } from 'serialize-error';
 import TaskStore from '../../../stores/task-store.ts';
 import BatchStore from '../../../stores/batch-store.ts';

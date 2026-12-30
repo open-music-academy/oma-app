@@ -1,9 +1,9 @@
 import { toast } from 'sonner';
 import PropTypes from 'prop-types';
-import urlUtils from '../../../utils/url-utils.js';
+import urlUtils from '../../../utils/url-utils.ts';
 import { useIsMounted } from '../../../ui/hooks.js';
 import { useService } from '../../container-context.js';
-import { ensureIsUnique } from '../../../utils/array-utils.js';
+import { ensureIsUnique } from '../../../utils/array-utils.ts';
 import WikimediaSearchScreen from './wikimedia-search-screen.tsx';
 import ResourcePreviewScreen from '../shared/resource-preview-screen.tsx';
 import { MEDIA_SEARCH_RESOURCE_TYPE } from '../../../domain/constants.ts';
@@ -12,7 +12,7 @@ import WikimediaApiClient from '../../../api-clients/wikimedia-api-client.js';
 import {
   mapSearchResourceTypeToWikimediaApiFileTypes,
   processWikimediaResponse
-} from '../../../utils/wikimedia-utils.js';
+} from '../../../utils/wikimedia-utils.ts';
 import { noop } from '../../../utils/noop.ts';
 
 const SCREEN = {

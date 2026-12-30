@@ -5,7 +5,7 @@ import { Radio } from '../../components/radio.tsx';
 import { InputNumber } from '../../components/input-number.tsx';
 import UrlInput from '../../components/url-input.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
-import { ensureIsExcluded } from '../../utils/array-utils.js';
+import { ensureIsExcluded } from '../../utils/array-utils.ts';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
 import { useService } from '../../components/container-context.js';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';

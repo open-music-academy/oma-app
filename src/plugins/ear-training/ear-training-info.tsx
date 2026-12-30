@@ -1,11 +1,11 @@
 import * as z from 'zod';
 import React from 'react';
-import uniqueId from '../../utils/unique-id.js';
-import cloneDeep from '../../utils/clone-deep.js';
+import uniqueId from '../../utils/unique-id.ts';
+import cloneDeep from '../../utils/clone-deep.ts';
 import EarTrainingIcon from './ear-training-icon.tsx';
 import { PLUGIN_GROUP } from '../../domain/constants.ts';
 import { SOUND_MODE, TESTS_ORDER, TEST_MODE } from './constants.ts';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import { validate } from '../../domain/validation.ts';
 import { DUPLICATE_KEYS_MESSAGE, hasUniqueKeys } from '../../domain/schemas/shared-schemas.ts';

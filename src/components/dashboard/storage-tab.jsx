@@ -5,7 +5,7 @@ import prettyBytes from 'pretty-bytes';
 import { Select } from '../select.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import EmptyState from '../empty-state.tsx';
-import Logger from '../../common/logger.js';
+import Logger from '../../common/logger.ts';
 import UsedStorage from '../used-storage.jsx';
 import { IconTextCaption } from '../icons/icons.tsx';
 import { useTranslation } from 'react-i18next';

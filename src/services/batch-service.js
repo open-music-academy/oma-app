@@ -1,5 +1,5 @@
 import httpErrors from 'http-errors';
-import uniqueId from '../utils/unique-id.js';
+import uniqueId from '../utils/unique-id.ts';
 import TaskStore from '../stores/task-store.ts';
 import LockStore from '../stores/lock-store.ts';
 import RoomStore from '../stores/room-store.ts';

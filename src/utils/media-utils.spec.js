@@ -5,7 +5,7 @@ import {
   formatMediaPosition,
   formatMillisecondsAsDuration,
   tryConvertDurationToMilliseconds
-} from './media-utils.js';
+} from './media-utils.ts';
 
 describe('media-utils', () => {
   describe('analyzeMediaUrl', () => {

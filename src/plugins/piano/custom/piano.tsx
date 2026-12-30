@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import id from '../../../utils/unique-id.js';
+import id from '../../../utils/unique-id.ts';
 import { KeyWhite, KeyWhiteWithBlack } from './keys.tsx';
 import { EXERCISE_TYPES, MIDI_NOTE_NAMES } from './constants.ts';
 import type { PianoContent } from '../piano-info.tsx';

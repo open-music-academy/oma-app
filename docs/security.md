@@ -7,7 +7,7 @@ If a change makes a statement here wrong, correct it in the same commit.
 ## Checklist for changes
 
 - A new route has `needsPermission(…)` or `needsAuthentication()`, unless everyone may use it.
-- **A permission says what a role may do, not which records a user may see.** A route that returns or changes something in a room (documents, revisions, comments, inputs, media) also checks membership, with the helpers in `src/utils/room-utils.js`, `document-utils.js` and `revision-utils.js`.
+- **A permission says what a role may do, not which records a user may see.** A route that returns or changes something in a room (documents, revisions, comments, inputs, media) also checks membership, with the helpers in `src/utils/room-utils.ts`, `document-utils.ts` and `revision-utils.ts`.
 - Params, query and body are validated with a strict Zod schema.
 - Records leave the server only through `ClientDataMappingService`, which picks the fields. Never send a user record as it is.
 - Nothing secret goes into `ClientConfig`, the settings or `initialState`: they are part of the page.
@@ -22,7 +22,7 @@ If a change makes a statement here wrong, correct it in the same commit.
 ## Sessions
 
 - `express-session`, stored in MongoDB. The cookie is `httpOnly` and `SameSite=Lax`; name, domain, `secure` flag and duration are configured.
-- A session ID begins with a hash of the client's IP address. A session used from another address is replaced by an empty one (`src/utils/session-utils.js`). Behind a proxy, `OMA_TRUST_PROXY` must be set, so that `req.ip` is the client's address.
+- A session ID begins with a hash of the client's IP address. A session used from another address is replaced by an empty one (`src/utils/session-utils.ts`). Behind a proxy, `OMA_TRUST_PROXY` must be set, so that `req.ip` is the client's address.
 - `OMA_SESSION_SECRET` must be set in production. Without it, a random secret is created at every start, which ends all sessions and does not work with several instances.
 - There are no CSRF tokens: protection rests on `SameSite=Lax` and on JSON bodies. So a `GET` route must never change data.
 
@@ -32,7 +32,7 @@ If a change makes a statement here wrong, correct it in the same commit.
 
 `needsPermission` answers 401 without a login and 403 without the permission. With `{ value, condition }` it checks only requests for which `condition(req)` is true, for example only the edit view of a document.
 
-In rooms, the role in the room counts: owner, collaborator or member (`src/utils/room-utils.js`). Drafts are visible to the owner only.
+In rooms, the role in the room counts: owner, collaborator or member (`src/utils/room-utils.ts`). Drafts are visible to the owner only.
 
 ## Media files
 

@@ -11,7 +11,7 @@ import React, { Fragment, useMemo, useRef, useState } from 'react';
 import { useService } from '../../components/container-context.js';
 import CopyrightNotice from '../../components/copyright-notice.tsx';
 import MediaPlayer from '../../components/media-player/media-player.tsx';
-import { ensureIsIncluded, replaceItemAt } from '../../utils/array-utils.js';
+import { ensureIsIncluded, replaceItemAt } from '../../utils/array-utils.ts';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.ts';
 import {
   IconChevronLeft,

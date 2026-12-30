@@ -1,5 +1,5 @@
 import * as z from 'zod';
-import uniqueId from '../../utils/unique-id.js';
+import uniqueId from '../../utils/unique-id.ts';
 import { MAXIMUM_MAX_COLUMNS_VALUE, SELECT_FIELD_MODE } from './constants.ts';
 import { validate } from '../../domain/validation.ts';
 import { DUPLICATE_KEYS_MESSAGE, hasUniqueKeys } from '../../domain/schemas/shared-schemas.ts';

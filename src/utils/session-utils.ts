@@ -1,5 +1,5 @@
 import md5 from 'md5';
-import uniqueId from './unique-id.js';
+import uniqueId from './unique-id.ts';
 
 export function generateSessionId(req) {
   return `${md5(req.ip).slice(0, 4)}${uniqueId.create(4)}`;

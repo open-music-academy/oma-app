@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import Markdown from './markdown.tsx';
-import routes from './../utils/routes.js';
-import Logger from './../common/logger.js';
+import routes from './../utils/routes.ts';
+import Logger from './../common/logger.ts';
 import { useTranslation } from 'react-i18next';
 import { useStableCallback } from '../ui/hooks.js';
 import React, { useEffect, useState } from 'react';

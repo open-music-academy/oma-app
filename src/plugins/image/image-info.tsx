@@ -1,9 +1,9 @@
 import * as z from 'zod';
 import React from 'react';
 import ImageIcon from './image-icon.tsx';
-import cloneDeep from '../../utils/clone-deep.js';
+import cloneDeep from '../../utils/clone-deep.ts';
 import { PLUGIN_GROUP } from '../../domain/constants.ts';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 import { EFFECT_TYPE, HOVER_OR_REVEAL_ACTION, ORIENTATION } from './constants.ts';
 import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import { createDefaultClipEffect, createDefaultHoverEffect, createDefaultRevealEffect } from './image-utils.ts';

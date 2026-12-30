@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import Markdown from './markdown.tsx';
-import routes from '../utils/routes.js';
+import routes from '../utils/routes.ts';
 import React, { Fragment } from 'react';
 import slugify from '@sindresorhus/slugify';
 import { useTranslation } from 'react-i18next';

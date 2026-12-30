@@ -1,6 +1,6 @@
 import React from 'react';
 import { Badge } from './badge.tsx';
-import routes from '../utils/routes.js';
+import routes from '../utils/routes.ts';
 import HelpIcon from './icons/main-menu/help-icon.jsx';
 import UsersIcon from './icons/main-menu/users-icon.jsx';
 import IconSettings from './icons/main-menu/settings-icon.jsx';

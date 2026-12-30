@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import TableOfContentsInfo from './table-of-contents-info.tsx';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 
 describe('table-of-contents-info', () => {
   let sut;

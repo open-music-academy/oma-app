@@ -1,11 +1,11 @@
 import * as z from 'zod';
 import React from 'react';
-import uniqueId from '../../utils/unique-id.js';
-import cloneDeep from '../../utils/clone-deep.js';
+import uniqueId from '../../utils/unique-id.ts';
+import cloneDeep from '../../utils/clone-deep.ts';
 import { PLUGIN_GROUP } from '../../domain/constants.ts';
 import { CHAPTER_TYPE, IMAGE_FIT } from './constants.ts';
 import MediaSlideshowIcon from './media-slideshow-icon.tsx';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 import { isInternalSourceType, couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import { validate } from '../../domain/validation.ts';
 import { DUPLICATE_KEYS_MESSAGE, hasUniqueKeys } from '../../domain/schemas/shared-schemas.ts';

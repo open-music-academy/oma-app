@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Button } from '../ui/button.tsx';
 import PropTypes from 'prop-types';
 import Markdown from '../markdown.tsx';
-import routes from '../../utils/routes.js';
+import routes from '../../utils/routes.ts';
 import { useTranslation } from 'react-i18next';
 import { useLocale } from '../locale-context.jsx';
 import { useService } from '../container-context.js';

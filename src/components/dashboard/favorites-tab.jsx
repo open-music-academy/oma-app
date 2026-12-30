@@ -7,7 +7,7 @@ import EmptyState from '../empty-state.tsx';
 import DocumentCard from '../document-card.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconHeart } from '../icons/icons.tsx';
-import cloneDeep from '../../utils/clone-deep.js';
+import cloneDeep from '../../utils/clone-deep.ts';
 import { FAVORITE_TYPE } from '../../domain/constants.ts';
 import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { favoriteItemWithDataShape } from '../../ui/default-prop-types.js';

@@ -1,13 +1,13 @@
 import express from 'express';
 import passport from 'passport';
 import httpErrors from 'http-errors';
-import routes from '../utils/routes.js';
+import routes from '../utils/routes.ts';
 import passportLocal from 'passport-local';
-import urlUtils from '../utils/url-utils.js';
+import urlUtils from '../utils/url-utils.ts';
 import { PAGE_NAME } from '../domain/page-name.ts';
 import permissions from '../domain/permissions.ts';
 import passportSaml from '@node-saml/passport-saml';
-import requestUtils from '../utils/request-utils.js';
+import requestUtils from '../utils/request-utils.ts';
 import UserService from '../services/user-service.js';
 import MailService from '../services/mail-service.js';
 import RoomService from '../services/room-service.js';

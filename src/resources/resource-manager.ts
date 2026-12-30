@@ -1,7 +1,7 @@
 import icu from 'i18next-icu';
 import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import { SUPPORTED_UI_LANGUAGES } from './ui-language.js';
+import { SUPPORTED_UI_LANGUAGES } from './ui-language.ts';
 
 const DEFAULT_NAMESPACE = 'default';
 

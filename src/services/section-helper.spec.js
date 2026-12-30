@@ -1,4 +1,4 @@
-import cloneDeep from '../utils/clone-deep.js';
+import cloneDeep from '../utils/clone-deep.ts';
 import {
   createClipboardTextForSection,
   createNewSectionFromClipboardText,

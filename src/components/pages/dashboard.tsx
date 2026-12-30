@@ -1,9 +1,9 @@
-import routes from '../../utils/routes.js';
+import routes from '../../utils/routes.ts';
 import { useUser } from '../user-context.jsx';
 import { useTranslation } from 'react-i18next';
 import JsPageTemplate from '../page-template.jsx';
 import UserRoleInfo from '../user-role-info.tsx';
-import urlUtils from '../../utils/url-utils.js';
+import urlUtils from '../../utils/url-utils.ts';
 import RoomsTab from '../dashboard/rooms-tab.jsx';
 import { useLocale } from '../locale-context.jsx';
 import { Avatar } from '../avatar.tsx';

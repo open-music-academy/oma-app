@@ -1,6 +1,6 @@
 import by from 'thenby';
 import prettyBytes from 'pretty-bytes';
-import Logger from '../../common/logger.js';
+import Logger from '../../common/logger.ts';
 import { DataTable } from '../data-table.tsx';
 import { toast } from 'sonner';
 import { Button } from '../ui/button.tsx';

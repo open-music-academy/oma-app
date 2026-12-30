@@ -1,6 +1,6 @@
 import type { Collection } from 'mongodb';
 import Database, { type Projected, type StoreOptions } from './database.ts';
-import uniqueId from '../utils/unique-id.js';
+import uniqueId from '../utils/unique-id.ts';
 
 const RATING_VALUES = [1, 2, 3, 4, 5];
 

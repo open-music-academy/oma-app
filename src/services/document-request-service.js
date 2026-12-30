@@ -1,6 +1,6 @@
 import ServerConfig from '../bootstrap/server-config.js';
 import DocumentRequestStore from '../stores/document-request-store.ts';
-import { addDays, dateToNumericDay, getDayOfWeek, getStartOfDay } from '../utils/date-utils.js';
+import { addDays, dateToNumericDay, getDayOfWeek, getStartOfDay } from '../utils/date-utils.ts';
 
 class DocumentRequestService {
   static dependencies = [DocumentRequestStore, ServerConfig];

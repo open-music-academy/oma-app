@@ -1,6 +1,6 @@
 import MeiStudioInfo from './mei-studio-info.tsx';
 import { beforeEach, describe, expect, it } from 'vitest';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 
 describe('mei-studio-info', () => {
   let sut;

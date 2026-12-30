@@ -1,7 +1,7 @@
-import Logger from '../../common/logger.js';
+import Logger from '../../common/logger.ts';
 import { isBrowser } from '../../ui/browser-helper.js';
 import { getDisposalInfo, DISPOSAL_PRIORITY } from '../../common/di.ts';
-import { analyzeMediaUrl, verifyMediaThumbnailUrl } from '../../utils/media-utils.js';
+import { analyzeMediaUrl, verifyMediaThumbnailUrl } from '../../utils/media-utils.ts';
 
 const logger = new Logger(import.meta.url);
 const MIN_WIDTH_HIGH_RESOLUTION_THUMBNAIL = 500;

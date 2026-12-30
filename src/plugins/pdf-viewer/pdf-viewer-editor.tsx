@@ -5,7 +5,7 @@ import { InputNumber } from '../../components/input-number.tsx';
 import { Switch } from '../../components/switch.tsx';
 import UrlInput from '../../components/url-input.tsx';
 import MarkdownInput from '../../components/markdown-input.tsx';
-import { ensureAreExcluded } from '../../utils/array-utils.js';
+import { ensureAreExcluded } from '../../utils/array-utils.ts';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import { SOURCE_TYPE } from '../../domain/constants.ts';
 import { Form, FormItem } from '../../components/form.tsx';

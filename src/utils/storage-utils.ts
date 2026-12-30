@@ -1,5 +1,5 @@
-import uniqueId from './unique-id.js';
-import urlUtils from './url-utils.js';
+import uniqueId from './unique-id.ts';
+import urlUtils from './url-utils.ts';
 import slugify from '@sindresorhus/slugify';
 import {
   STORAGE_LOCATION_TYPE,

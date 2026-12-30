@@ -3,7 +3,7 @@ import Spinner from '../spinner.jsx';
 import { TAB } from './constants.js';
 import Markdown from '../markdown.tsx';
 import EmptyState from '../empty-state.tsx';
-import routes from '../../utils/routes.js';
+import routes from '../../utils/routes.ts';
 import FilterInput from '../filter-input.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconCategory2, IconPlus } from '../icons/icons.tsx';
@@ -22,7 +22,7 @@ import { confirmDocumentCategoryDelete } from '../confirmation-dialogs.jsx';
 import DocumentCategoryMetadataModal from './document-category-metadata-modal.jsx';
 import React, { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import DocumentCategoryApiClient from '../../api-clients/document-category-api-client.js';
-import { ensureIsExcluded, ensureIsIncluded, replaceItem } from '../../utils/array-utils.js';
+import { ensureIsExcluded, ensureIsIncluded, replaceItem } from '../../utils/array-utils.ts';
 import { dangerActionButtonClassName } from '../utility-classes.ts';
 
 function getDefaultMetadataModalState() {

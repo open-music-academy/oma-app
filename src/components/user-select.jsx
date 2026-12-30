@@ -1,7 +1,7 @@
 import { Select } from './select.tsx';
 import PropTypes from 'prop-types';
-import uniqueId from '../utils/unique-id.js';
-import { ensureIsUnique } from '../utils/array-utils.js';
+import uniqueId from '../utils/unique-id.ts';
+import { ensureIsUnique } from '../utils/array-utils.ts';
 import { otherUserShape } from '../ui/default-prop-types.js';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { noop } from '../utils/noop.ts';

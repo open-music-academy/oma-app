@@ -8,7 +8,7 @@ import ClientConfig from '../../bootstrap/client-config.js';
 import { MEDIA_SCREEN_MODE } from '../../domain/constants.ts';
 import { useService } from '../../components/container-context.js';
 import { getAccessibleUrl } from '../../utils/source-utils.ts';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 import MediaPlayer from '../../components/media-player/media-player.tsx';
 import type { AbcVisualParams } from 'abcjs';
 import type { PageFlip } from 'page-flip';

@@ -1,4 +1,4 @@
-import routes from '../utils/routes.js';
+import routes from '../utils/routes.ts';
 import React, { Fragment } from 'react';
 import { useLocale } from './locale-context.jsx';
 import { useSettings } from './settings-context.js';

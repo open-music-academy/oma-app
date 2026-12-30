@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
-import routes from '../../utils/routes.js';
-import Logger from '../../common/logger.js';
+import routes from '../../utils/routes.ts';
+import Logger from '../../common/logger.ts';
 import { submitForm, useAppForm } from '../form.tsx';
 import { toast } from 'sonner';
 import { Button } from '../ui/button.tsx';

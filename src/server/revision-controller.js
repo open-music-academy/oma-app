@@ -3,7 +3,7 @@ import PageRenderer from './page-renderer.jsx';
 import { PAGE_NAME } from '../domain/page-name.ts';
 import RoomService from '../services/room-service.js';
 import DocumentService from '../services/document-service.js';
-import { isRoomOwnerOrInvitedMember } from '../utils/room-utils.js';
+import { isRoomOwnerOrInvitedMember } from '../utils/room-utils.ts';
 import permissions, { hasUserPermission } from '../domain/permissions.ts';
 import DocumentRequestService from '../services/document-request-service.js';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';

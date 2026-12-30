@@ -9,7 +9,7 @@ import QuickTesterIcon from './quick-tester-icon.tsx';
 import Collapsible from '../../components/collapsible.tsx';
 import CardSelector from '../../components/card-selector.tsx';
 import IterationPanel from '../../components/iteration-panel.tsx';
-import { ensureIsIncluded, shuffleItems } from '../../utils/array-utils.js';
+import { ensureIsIncluded, shuffleItems } from '../../utils/array-utils.ts';
 import { contentWidthClassName } from '../../components/utility-classes.ts';
 import type { SectionDisplayProps } from '../plugin-types.ts';
 import type { QuickTesterContent } from './quick-tester-info.tsx';

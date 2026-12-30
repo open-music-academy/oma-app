@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import type { ReactNode } from 'react';
 import { Slider } from './slider.tsx';
 import type { SliderProps } from './slider.tsx';
-import { range } from '../utils/array-utils.js';
+import { range } from '../utils/array-utils.ts';
 import { useNumberFormat } from './locale-context.jsx';
 
 // A slider over the values from `min` to `max` in steps of `step`, with a mark every `marksStep` and a label every

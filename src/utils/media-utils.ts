@@ -1,8 +1,8 @@
 import React from 'react';
 import memoizee from 'memoizee';
 import ReactDOMClient from 'react-dom/client';
-import { preloadImage } from './image-utils.js';
-import { getResourceType } from './resource-utils.js';
+import { preloadImage } from './image-utils.ts';
+import { getResourceType } from './resource-utils.ts';
 import { RESOURCE_TYPE } from '../domain/constants.ts';
 
 const MEDIA_TIMEOUT_IN_MS = 5000;

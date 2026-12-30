@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { appPaths } from '../utils/app-paths.js';
-import { ensureIsUnique } from '../utils/array-utils.js';
+import { appPaths } from '../utils/app-paths.ts';
+import { ensureIsUnique } from '../utils/array-utils.ts';
 
 // Written by the build; there is none before the first build (unit tests)
 const builtPageFiles = existsSync(appPaths.pageFilesFile)

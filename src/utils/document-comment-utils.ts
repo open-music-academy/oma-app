@@ -1,6 +1,6 @@
 import by from 'thenby';
 import permissions, { hasUserPermission } from '../domain/permissions.ts';
-import { isRoomOwner, isRoomOwnerOrInvitedMember } from './room-utils.js';
+import { isRoomOwner, isRoomOwnerOrInvitedMember } from './room-utils.ts';
 
 export function groupDocumentCommentsByTopic(comments) {
   const commentsSortedAsc = [...comments].sort(by(comment => comment.createdOn, 'asc'));

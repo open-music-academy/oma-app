@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { groupDocumentCommentsByTopic } from './document-comment-utils.js';
+import { groupDocumentCommentsByTopic } from './document-comment-utils.ts';
 
 describe('document-comment-utils', () => {
   let result;

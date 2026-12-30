@@ -1,13 +1,13 @@
-import uniqueId from '../utils/unique-id.js';
-import urlUtils from '../utils/url-utils.js';
-import cloneDeep from '../utils/clone-deep.js';
+import uniqueId from '../utils/unique-id.ts';
+import urlUtils from '../utils/url-utils.ts';
+import cloneDeep from '../utils/clone-deep.ts';
 import UserStore from '../stores/user-store.ts';
 import RoomStore from '../stores/room-store.ts';
 import DocumentStore from '../stores/document-store.ts';
 import ServerConfig from '../bootstrap/server-config.js';
-import { ensureIsUnique } from '../utils/array-utils.js';
+import { ensureIsUnique } from '../utils/array-utils.ts';
 import PluginRegistry from '../plugins/plugin-registry.js';
-import { getResourceType } from '../utils/resource-utils.js';
+import { getResourceType } from '../utils/resource-utils.ts';
 import StoragePlanStore from '../stores/storage-plan-store.ts';
 import DocumentInputStore from '../stores/document-input-store.ts';
 import { getAccessibleUrl, getPortableUrl } from '../utils/source-utils.ts';

@@ -4,7 +4,7 @@ import { Checkbox } from '../../components/checkbox.tsx';
 import { Radio } from '../../components/radio.tsx';
 import { SELECT_FIELD_MODE } from './constants.ts';
 import Markdown from '../../components/markdown.tsx';
-import { ensureIsExcluded, ensureIsIncluded } from '../../utils/array-utils.js';
+import { ensureIsExcluded, ensureIsIncluded } from '../../utils/array-utils.ts';
 import { Form, FormItem } from '../../components/form.tsx';
 import { contentWidthClassName } from '../../components/utility-classes.ts';
 import type { SectionDisplayProps } from '../plugin-types.ts';

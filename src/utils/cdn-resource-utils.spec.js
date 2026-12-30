@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { consolidateCdnResourcesForSaving } from './cdn-resource-utils.js';
+import { consolidateCdnResourcesForSaving } from './cdn-resource-utils.ts';
 
 describe('cdn-resource-utils', () => {
   describe('consolidateCdnResourcesForSaving', () => {

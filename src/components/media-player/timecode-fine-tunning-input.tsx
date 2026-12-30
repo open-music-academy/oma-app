@@ -5,7 +5,7 @@ import EditIcon from '../icons/general/edit-icon.jsx';
 import SaveIcon from '../icons/general/save-icon.jsx';
 import CloseIcon from '../icons/general/close-icon.jsx';
 import React, { Fragment, useEffect, useState } from 'react';
-import { formatMillisecondsAsDuration, tryConvertDurationToMilliseconds } from '../../utils/media-utils.js';
+import { formatMillisecondsAsDuration, tryConvertDurationToMilliseconds } from '../../utils/media-utils.ts';
 import type { ChangeEvent } from 'react';
 
 const getDuration = (milliseconds: number) => {

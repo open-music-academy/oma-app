@@ -3,12 +3,12 @@ import React, { useState } from 'react';
 import type { ComponentType } from 'react';
 import ResourceUrl from './resource-url.jsx';
 import { useTranslation } from 'react-i18next';
-import urlUtils from '../../../utils/url-utils.js';
+import urlUtils from '../../../utils/url-utils.ts';
 import JsResourcePreview from './resource-preview.jsx';
 import mimeTypeHelper from '../../../ui/mime-type-helper.js';
 import { RESOURCE_TYPE } from '../../../domain/constants.ts';
 import { usePercentageFormat } from '../../locale-context.jsx';
-import { formatMediaPosition } from '../../../utils/media-utils.js';
+import { formatMediaPosition } from '../../../utils/media-utils.ts';
 import { resourceSelectorContentRowsClassName, resourceSelectorFileNameClassName } from '../../utility-classes.ts';
 
 // A file picked for upload, with the object URL the upload screens give it

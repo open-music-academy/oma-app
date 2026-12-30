@@ -1,5 +1,5 @@
 import deepEqual from 'fast-deep-equal';
-import { delay } from '../utils/time-utils.js';
+import { delay } from '../utils/time-utils.ts';
 import { useUser } from '../components/user-context.jsx';
 import { hasUserPermission } from '../domain/permissions.ts';
 import { useRequest } from '../components/request-context.js';

@@ -1,6 +1,6 @@
 import * as z from 'zod';
 import { APP_CONFIG } from './app-config.js';
-import uniqueId from '../utils/unique-id.js';
+import uniqueId from '../utils/unique-id.ts';
 import spdxLicenseList from 'spdx-license-list';
 import { FEATURE_TOGGLES } from '../domain/constants.ts';
 import { parse } from '../domain/validation.ts';

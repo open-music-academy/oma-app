@@ -1,7 +1,7 @@
 import { ROLE } from '../constants.ts';
 import { validate } from '../validation.ts';
 import { describe, expect, it } from 'vitest';
-import uniqueId from '../../utils/unique-id.js';
+import uniqueId from '../../utils/unique-id.ts';
 import { maxUserDisplayNameLength, minUserDisplayNameLength } from '../validation-constants.ts';
 import {
   postUserRegistrationRequestBodySchema,

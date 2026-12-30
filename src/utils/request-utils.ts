@@ -1,4 +1,4 @@
-import cloneDeep from './clone-deep.js';
+import cloneDeep from './clone-deep.ts';
 import fastSafeStringify from 'fast-safe-stringify';
 
 const requestPropsToSerialize = [

@@ -1,7 +1,7 @@
 import Info from '../../components/info.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconPlus } from '../../components/icons/icons.tsx';
-import cloneDeep from '../../utils/clone-deep.js';
+import cloneDeep from '../../utils/clone-deep.ts';
 import { Radio } from '../../components/radio.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { Divider } from '../../components/divider.tsx';
@@ -19,7 +19,7 @@ import CopyrightNoticeEditor from '../../components/copyright-notice-editor.tsx'
 import MediaVolumeSlider from '../../components/media-player/media-volume-slider.tsx';
 import MediaRangeSelector from '../../components/media-player/media-range-selector.tsx';
 import MediaRangeReadonlyInput from '../../components/media-player/media-range-readonly-input.tsx';
-import { swapItemsAt, removeItemAt, ensureIsExcluded, moveItem } from '../../utils/array-utils.js';
+import { swapItemsAt, removeItemAt, ensureIsExcluded, moveItem } from '../../utils/array-utils.ts';
 import { SOURCE_TYPE } from '../../domain/constants.ts';
 import { Form, FormItem } from '../../components/form.tsx';
 import { inputAndButtonClassName } from '../../components/utility-classes.ts';

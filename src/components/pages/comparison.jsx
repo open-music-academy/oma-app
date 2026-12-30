@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import DiffView from '../diff-view.tsx';
-import routes from '../../utils/routes.js';
+import routes from '../../utils/routes.ts';
 import { Select } from '../select.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
@@ -16,12 +16,12 @@ import PreviewIcon from '../icons/general/preview-icon.jsx';
 import PluginRegistry from '../../plugins/plugin-registry.js';
 import React, { Fragment, useEffect, useMemo, useState } from 'react';
 import { documentRevisionShape } from '../../ui/default-prop-types.js';
-import { getVersionedDocumentRevisions } from '../../utils/document-utils.js';
-import { ensurePluginComponentAreLoadedForSections } from '../../utils/plugin-utils.js';
+import { getVersionedDocumentRevisions } from '../../utils/document-utils.ts';
+import { ensurePluginComponentAreLoadedForSections } from '../../utils/plugin-utils.ts';
 import {
   createDocumentRevisionComparison,
   SECTION_CHANGE_TYPE
-} from '../../utils/document-revision-comparison-utils.js';
+} from '../../utils/document-revision-comparison-utils.ts';
 import { actionButtonClassName, pageTitleClassName } from '../utility-classes.ts';
 
 const { Option } = Select;

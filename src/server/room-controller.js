@@ -1,7 +1,7 @@
 import express from 'express';
 import Cdn from '../stores/cdn.ts';
 import httpErrors from 'http-errors';
-import routes from '../utils/routes.js';
+import routes from '../utils/routes.ts';
 import { getRouteWildcardValue } from '../utils/route-utils.ts';
 import PageRenderer from './page-renderer.jsx';
 import { PAGE_NAME } from '../domain/page-name.ts';
@@ -16,7 +16,7 @@ import needsPermission from '../domain/needs-permission-middleware.ts';
 import needsAuthentication from '../domain/needs-authentication-middleware.ts';
 import ClientDataMappingService from '../services/client-data-mapping-service.js';
 import { validateBody, validateParams, validateQuery } from '../domain/validation-middleware.ts';
-import { isRoomOwner, isRoomOwnerOrInvitedCollaborator, isRoomOwnerOrInvitedMember } from '../utils/room-utils.js';
+import { isRoomOwner, isRoomOwnerOrInvitedCollaborator, isRoomOwnerOrInvitedMember } from '../utils/room-utils.ts';
 import {
   NOT_ROOM_OWNER_ERROR_MESSAGE,
   NOT_ROOM_OWNER_OR_MEMBER_ERROR_MESSAGE,

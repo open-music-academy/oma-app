@@ -6,7 +6,7 @@ import { Input } from './input.tsx';
 import { useTranslation } from 'react-i18next';
 import { requiredText } from './form-schemas.ts';
 import { useAppForm } from './form.tsx';
-import inputValidators from '../utils/input-validators.js';
+import inputValidators from '../utils/input-validators.ts';
 import { roomMetadataProps } from '../ui/default-prop-types.js';
 import NeverScrollingTextArea from './never-scrolling-text-area.tsx';
 import { maxRoomShortDescriptionLength } from '../domain/validation-constants.ts';

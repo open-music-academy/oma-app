@@ -1,6 +1,6 @@
 import * as XLSX from 'xlsx';
 import type { WorkBook } from 'xlsx';
-import uniqueId from '../../utils/unique-id.js';
+import uniqueId from '../../utils/unique-id.ts';
 import type { ChartData, Votes, VotingQuestion } from './charts-info.tsx';
 
 type ChartParseResult =

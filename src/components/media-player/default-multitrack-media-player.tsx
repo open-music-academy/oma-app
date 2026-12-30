@@ -2,7 +2,7 @@ import { Spin } from '../spin.tsx';
 import MediaPlayer from './media-player.tsx';
 import { useIsIOS } from '../../ui/hooks.js';
 import { useTranslation } from 'react-i18next';
-import cloneDeep from '../../utils/clone-deep.js';
+import cloneDeep from '../../utils/clone-deep.ts';
 import TrackMixerDisplay from './track-mixer-display.tsx';
 import EmptyState, { EMPTY_STATE_STATUS } from '../empty-state.tsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';

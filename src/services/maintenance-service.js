@@ -1,7 +1,7 @@
 import Cdn from '../stores/cdn.ts';
-import Logger from '../common/logger.js';
+import Logger from '../common/logger.ts';
 import Database from '../stores/database.ts';
-import { delay } from '../utils/time-utils.js';
+import { delay } from '../utils/time-utils.ts';
 import LockStore from '../stores/lock-store.ts';
 import {
   getDocumentInputMediaRootPath,
@@ -9,7 +9,7 @@ import {
   getMediaTrashPath,
   getRoomMediaRootPath,
   getTemporaryUploadsPath
-} from '../utils/storage-utils.js';
+} from '../utils/storage-utils.ts';
 
 const MONGO_DUPLUCATE_KEY_ERROR_CODE = 11000;
 

@@ -1,6 +1,6 @@
 import { createSandbox } from 'sinon';
 import { describe, expect, it } from 'vitest';
-import { generateSessionId, isSessionValid } from './session-utils.js';
+import { generateSessionId, isSessionValid } from './session-utils.ts';
 
 describe('session-utils', () => {
   const sandbox = createSandbox();

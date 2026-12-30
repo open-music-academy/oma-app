@@ -1,13 +1,13 @@
 import by from 'thenby';
 import httpErrors from 'http-errors';
-import Logger from '../common/logger.js';
-import uniqueId from '../utils/unique-id.js';
+import Logger from '../common/logger.ts';
+import uniqueId from '../utils/unique-id.ts';
 import RoomStore from '../stores/room-store.ts';
 import EventStore from '../stores/event-store.ts';
 import DocumentStore from '../stores/document-store.ts';
 import TransactionRunner from '../stores/transaction-runner.ts';
 import DocumentCommentStore from '../stores/document-comment-store.ts';
-import { checkPermissionsOnDocumentCommentCreation } from '../utils/document-comment-utils.js';
+import { checkPermissionsOnDocumentCommentCreation } from '../utils/document-comment-utils.ts';
 
 const logger = new Logger(import.meta.url);
 

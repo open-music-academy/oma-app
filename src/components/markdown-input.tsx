@@ -14,7 +14,7 @@ import ClientConfig from '../bootstrap/client-config.js';
 import PreviewIcon from './icons/general/preview-icon.jsx';
 import NeverScrollingTextArea from './never-scrolling-text-area.tsx';
 import MarkdownResourceSelector from './markdown-resource-selector.tsx';
-import GithubFlavoredMarkdown from '../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../common/github-flavored-markdown.ts';
 import { noop } from '../utils/noop.ts';
 import { inputCountClassName } from './utility-classes.ts';
 

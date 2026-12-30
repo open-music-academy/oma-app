@@ -1,5 +1,5 @@
 import { createSandbox } from 'sinon';
-import uniqueId from '../../src/utils/unique-id.js';
+import uniqueId from '../../src/utils/unique-id.ts';
 import { beforeEach, afterEach, describe, expect, it } from 'vitest';
 
 import MigrationScript from './educandu-2023-02-10-03-change-data-model-for-media-analysis-plugin.js';

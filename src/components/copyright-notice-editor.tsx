@@ -1,5 +1,5 @@
 import { Spin } from './spin.tsx';
-import Logger from '../common/logger.js';
+import Logger from '../common/logger.ts';
 import { useIsMounted } from '../ui/hooks.js';
 import { useTranslation } from 'react-i18next';
 import MarkdownInput from './markdown-input.tsx';
@@ -9,9 +9,9 @@ import { handleApiError } from '../ui/error-helper.js';
 import ClientConfig from '../bootstrap/client-config.js';
 import React, { useEffect, useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
-import LicenseManager from '../resources/license-manager.js';
+import LicenseManager from '../resources/license-manager.ts';
 import { useSessionAwareApiClient } from '../ui/api-helper.js';
-import { getWikimediaPageFromUrl } from '../utils/wikimedia-utils.js';
+import { getWikimediaPageFromUrl } from '../utils/wikimedia-utils.ts';
 import { getPortableUrl, getSourceType } from '../utils/source-utils.ts';
 import type { SourceType } from '../utils/source-utils.ts';
 import MediaLibraryApiClient from '../api-clients/media-library-api-client.js';

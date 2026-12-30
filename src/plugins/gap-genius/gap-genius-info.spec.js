@@ -1,7 +1,7 @@
 import { ValidationError } from '../../domain/validation.ts';
 import GapGeniusInfo from './gap-genius-info.tsx';
 import { beforeEach, describe, expect, it } from 'vitest';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 
 describe('gap-genius-info', () => {
   let sut;

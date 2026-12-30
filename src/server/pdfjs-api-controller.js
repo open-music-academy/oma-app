@@ -1,5 +1,5 @@
 import express from 'express';
-import { resolvePathWithinPackage } from '../utils/module-utils.js';
+import { resolvePathWithinPackage } from '../utils/module-utils.ts';
 
 class PdfJsApiController {
   registerMiddleware(router) {

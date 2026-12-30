@@ -1,12 +1,12 @@
 import nodemailer from 'nodemailer';
-import routes from '../utils/routes.js';
-import Logger from '../common/logger.js';
+import routes from '../utils/routes.ts';
+import Logger from '../common/logger.ts';
 import UserStore from '../stores/user-store.ts';
 import ServerConfig from '../bootstrap/server-config.js';
-import { escapeMarkdown } from '../utils/string-utils.js';
-import ResourceManager from '../resources/resource-manager.js';
-import { SUPPORTED_UI_LANGUAGES } from '../resources/ui-language.js';
-import GithubFlavoredMarkdown from '../common/github-flavored-markdown.js';
+import { escapeMarkdown } from '../utils/string-utils.ts';
+import ResourceManager from '../resources/resource-manager.ts';
+import { SUPPORTED_UI_LANGUAGES } from '../resources/ui-language.ts';
+import GithubFlavoredMarkdown from '../common/github-flavored-markdown.ts';
 import {
   PENDING_ROOM_INVITATION_EXPIRATION_IN_DAYS,
   PENDING_USER_REGISTRATION_EXPIRATION_IN_MINUTES,

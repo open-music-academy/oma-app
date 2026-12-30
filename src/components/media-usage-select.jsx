@@ -12,7 +12,7 @@ import {
   MEDIA_USAGE_FILTER_CRITERIA_VALUES,
   usageFilterValueToUsageFilterMap,
   usageFilterMapToUsageFilterValue
-} from '../utils/media-usage-utils.js';
+} from '../utils/media-usage-utils.ts';
 import { noop } from '../utils/noop.ts';
 
 const stringToMapMemoized = memoizee(usageFilterValueToUsageFilterMap, { max: 1 });

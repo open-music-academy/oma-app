@@ -1,7 +1,7 @@
 import { toast } from 'sonner';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
-import urlUtils from '../../../utils/url-utils.js';
+import urlUtils from '../../../utils/url-utils.ts';
 import FileEditorScreen from '../shared/file-editor-screen.tsx';
 import RoomMediaUploadScreen from './room-media-upload-screen.tsx';
 import RoomMediaDefaultScreen from './room-media-default-screen.tsx';

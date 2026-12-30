@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { processWikimediaResponse } from './wikimedia-utils.js';
+import { processWikimediaResponse } from './wikimedia-utils.ts';
 
 describe('wikimedia-utils', () => {
   describe('processWikimediaResponse', () => {

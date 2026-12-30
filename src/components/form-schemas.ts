@@ -1,5 +1,5 @@
 import * as z from 'zod';
-import inputValidators from '../utils/input-validators.js';
+import inputValidators from '../utils/input-validators.ts';
 import { emailValidationPattern } from '../domain/validation-constants.ts';
 
 /*

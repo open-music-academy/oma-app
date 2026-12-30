@@ -1,6 +1,6 @@
 import { SIZE } from './constants.ts';
-import uniqueId from '../../utils/unique-id.js';
-import { shuffleItems } from '../../utils/array-utils.js';
+import uniqueId from '../../utils/unique-id.ts';
+import { shuffleItems } from '../../utils/array-utils.ts';
 import type { MatchingCardsContent } from './matching-cards-info.tsx';
 
 type TilePairs = MatchingCardsContent['tilePairs'];

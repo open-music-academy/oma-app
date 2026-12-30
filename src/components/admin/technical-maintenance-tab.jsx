@@ -1,7 +1,7 @@
 import { Spin } from '../spin.tsx';
 import { Button } from '../ui/button.tsx';
-import routes from '../../utils/routes.js';
-import Logger from '../../common/logger.js';
+import routes from '../../utils/routes.ts';
+import Logger from '../../common/logger.ts';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { useDateFormat } from '../locale-context.jsx';

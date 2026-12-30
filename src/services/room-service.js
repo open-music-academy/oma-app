@@ -3,17 +3,17 @@ import dayjs from 'dayjs';
 import Cdn from '../stores/cdn.ts';
 import httpErrors from 'http-errors';
 import prettyBytes from 'pretty-bytes';
-import Logger from '../common/logger.js';
-import uniqueId from '../utils/unique-id.js';
-import urlUtils from '../utils/url-utils.js';
-import cloneDeep from '../utils/clone-deep.js';
+import Logger from '../common/logger.ts';
+import uniqueId from '../utils/unique-id.ts';
+import urlUtils from '../utils/url-utils.ts';
+import cloneDeep from '../utils/clone-deep.ts';
 import RoomStore from '../stores/room-store.ts';
 import LockStore from '../stores/lock-store.ts';
 import UserStore from '../stores/user-store.ts';
 import EventStore from '../stores/event-store.ts';
 import { getCdnPath } from '../utils/source-utils.ts';
 import DocumentStore from '../stores/document-store.ts';
-import { getResourceType } from '../utils/resource-utils.js';
+import { getResourceType } from '../utils/resource-utils.ts';
 import StoragePlanStore from '../stores/storage-plan-store.ts';
 import TransactionRunner from '../stores/transaction-runner.ts';
 import DocumentInputStore from '../stores/document-input-store.ts';
@@ -21,17 +21,17 @@ import RoomMediaItemStore from '../stores/room-media-item-store.ts';
 import RoomInvitationStore from '../stores/room-invitation-store.ts';
 import DocumentCommentStore from '../stores/document-comment-store.ts';
 import DocumentRevisionStore from '../stores/document-revision-store.ts';
-import GithubFlavoredMarkdown from '../common/github-flavored-markdown.js';
-import { consolidateCdnResourcesForSaving } from '../utils/cdn-resource-utils.js';
-import { ensureIsExcluded, getSymmetricalDifference } from '../utils/array-utils.js';
+import GithubFlavoredMarkdown from '../common/github-flavored-markdown.ts';
+import { consolidateCdnResourcesForSaving } from '../utils/cdn-resource-utils.ts';
+import { ensureIsExcluded, getSymmetricalDifference } from '../utils/array-utils.ts';
 import DocumentInputMediaItemStore from '../stores/document-input-media-item-store.ts';
-import { isRoomOwner, isRoomOwnerOrInvitedCollaborator, isRoomOwnerOrInvitedMember } from '../utils/room-utils.js';
+import { isRoomOwner, isRoomOwnerOrInvitedCollaborator, isRoomOwnerOrInvitedMember } from '../utils/room-utils.ts';
 import {
   createUniqueStorageFileName,
   getDocumentInputMediaPath,
   getPrivateStorageOverview,
   getRoomMediaRoomPath
-} from '../utils/storage-utils.js';
+} from '../utils/storage-utils.ts';
 import {
   CDN_URL_PREFIX,
   DEFAULT_CONTENT_TYPE,

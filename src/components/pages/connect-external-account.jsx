@@ -2,7 +2,7 @@ import { Button } from '../ui/button.tsx';
 import SiteLogo from '../site-logo.jsx';
 import React, { useState } from 'react';
 import LoginForm from '../login-form.jsx';
-import routes from '../../utils/routes.js';
+import routes from '../../utils/routes.ts';
 import CustomAlert from '../custom-alert.tsx';
 import { useTranslation } from 'react-i18next';
 import PageTemplate from '../page-template.jsx';
@@ -11,7 +11,7 @@ import { useRequest } from '../request-context.js';
 import { useService } from '../container-context.js';
 import RegistrationForm from '../registration-form.jsx';
 import ClientConfig from '../../bootstrap/client-config.js';
-import { makeCompoundWord } from '../../utils/string-utils.js';
+import { makeCompoundWord } from '../../utils/string-utils.ts';
 import UserApiClient from '../../api-clients/user-api-client.js';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 

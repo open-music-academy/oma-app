@@ -11,7 +11,7 @@ import { Text } from '../../components/typography.tsx';
 import { Radio } from '../../components/radio.tsx';
 import { toast } from 'sonner';
 import { Button } from '../../components/ui/button.tsx';
-import { ensureIsExcluded } from '../../utils/array-utils.js';
+import { ensureIsExcluded } from '../../utils/array-utils.ts';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import CopyrightNoticeEditor from '../../components/copyright-notice-editor.tsx';

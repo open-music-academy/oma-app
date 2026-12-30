@@ -1,6 +1,6 @@
 import dayjs from 'dayjs';
 import { useCallback, useState } from 'react';
-import { processAsIteratorIfAvailable } from '../utils/array-utils.js';
+import { processAsIteratorIfAvailable } from '../utils/array-utils.ts';
 
 export const createTextFilter = (
   name,

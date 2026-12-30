@@ -9,7 +9,7 @@ import {
 } from '@aws-sdk/client-s3';
 import { Upload } from '@aws-sdk/lib-storage';
 import { addContentMd5ToDeleteObjects } from './minio-support.ts';
-import { ensureIsUnique, splitIntoChunks } from '../utils/array-utils.js';
+import { ensureIsUnique, splitIntoChunks } from '../utils/array-utils.ts';
 
 const MAX_CONCURRENCY = 250;
 const HTTP_STATUS_NOT_FOUND = 404;

@@ -1,4 +1,4 @@
-import Logger from '../../common/logger.js';
+import Logger from '../../common/logger.ts';
 import CronJobScheduler from './cron-job-scheduler.js';
 import ProcessEventsJob from './jobs/process-events-job.js';
 import ProcessBatchesJob from './jobs/process-batches-job.js';

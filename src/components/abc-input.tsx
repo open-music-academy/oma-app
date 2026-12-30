@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import React, { useRef } from 'react';
-import Logger from '../common/logger.js';
+import Logger from '../common/logger.ts';
 import { Dropdown } from './dropdown.tsx';
 import { Tooltip } from './tooltip.tsx';
 import AbcNotation from './abc-notation.tsx';

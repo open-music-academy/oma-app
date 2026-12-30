@@ -1,5 +1,5 @@
 import compression from 'compression';
-import { appPaths } from '../utils/app-paths.js';
+import { appPaths } from '../utils/app-paths.ts';
 import expressStaticGzip from 'express-static-gzip';
 
 // The build output, then the static files (favicons, fonts, images). A build file has a hash of its content in its name,

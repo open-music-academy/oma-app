@@ -6,10 +6,10 @@ import express, { type RequestHandler } from 'express';
 import httpErrors from 'http-errors';
 import type Cdn from '../stores/cdn.ts';
 import prettyBytes from 'pretty-bytes';
-import { ensureIsArray } from '../utils/array-utils.js';
+import { ensureIsArray } from '../utils/array-utils.ts';
 import permissions, { hasUserPermission } from './permissions.ts';
 import { STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from './constants.ts';
-import { createUniqueStorageFileName, getTemporaryUploadsPath } from '../utils/storage-utils.js';
+import { createUniqueStorageFileName, getTemporaryUploadsPath } from '../utils/storage-utils.ts';
 
 const { BadRequest } = httpErrors;
 

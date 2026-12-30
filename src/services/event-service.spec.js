@@ -1,11 +1,11 @@
 import dayjs from 'dayjs';
-import uniqueId from '../utils/unique-id.js';
+import uniqueId from '../utils/unique-id.ts';
 import Database from '../stores/database.ts';
 import { assert, createSandbox } from 'sinon';
 import EventService from './event-service.js';
 import LockStore from '../stores/lock-store.ts';
 import EventStore from '../stores/event-store.ts';
-import notificationUtils from '../utils/notification-utils.js';
+import notificationUtils from '../utils/notification-utils.ts';
 import { EVENT_TYPE, NOTIFICATION_REASON } from '../domain/constants.ts';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {

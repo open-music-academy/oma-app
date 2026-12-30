@@ -9,7 +9,7 @@ import StepSlider from '../../components/step-slider.tsx';
 import ColorPicker from '../../components/color-picker.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import { getPortableUrl } from '../../utils/source-utils.ts';
-import { ensureIsExcluded } from '../../utils/array-utils.js';
+import { ensureIsExcluded } from '../../utils/array-utils.ts';
 import { useService } from '../../components/container-context.js';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import { usePercentageFormat } from '../../components/locale-context.jsx';

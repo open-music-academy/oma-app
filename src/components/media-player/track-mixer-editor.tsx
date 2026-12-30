@@ -5,13 +5,13 @@ import { useTranslation } from 'react-i18next';
 import { Select } from '../select.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
-import cloneDeep from '../../utils/clone-deep.js';
+import cloneDeep from '../../utils/clone-deep.ts';
 import { IconSettings } from '../icons/icons.tsx';
 import { useMediaDurations } from './media-hooks.js';
 import MediaVolumeSlider from './media-volume-slider.tsx';
 import DimensionsProvider from '../dimensions-provider.tsx';
 import VolumePresetsModal from './volume-presets-modal.tsx';
-import { formatMillisecondsAsDuration } from '../../utils/media-utils.js';
+import { formatMillisecondsAsDuration } from '../../utils/media-utils.ts';
 import type { MultitrackSource, VolumePreset } from './media-player-types.ts';
 
 const ALLOWED_TRACK_BAR_OVERFLOW_IN_PX = 10;

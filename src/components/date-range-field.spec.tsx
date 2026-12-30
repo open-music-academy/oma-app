@@ -7,7 +7,7 @@ import { DateRangeField } from './date-range-field.tsx';
 import type { DateRange } from './date-range-field.tsx';
 import { LocaleProvider } from './locale-context.jsx';
 import { ContainerProvider } from './container-context.js';
-import ResourceManager from '../resources/resource-manager.js';
+import ResourceManager from '../resources/resource-manager.ts';
 
 // The JavaScript provider's inferred props allow no children
 const TestLocaleProvider = LocaleProvider as React.ComponentType<{ value: string; children: React.ReactNode }>;

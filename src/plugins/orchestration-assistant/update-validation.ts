@@ -1,5 +1,5 @@
 import version from './version.ts';
-import cloneDeep from '../../utils/clone-deep.js';
+import cloneDeep from '../../utils/clone-deep.ts';
 import { getDefaultContent } from './default-content.ts';
 import type { Instrument } from './orchestration-assistant-types.ts';
 import type { OrchestrationAssistantContent } from './orchestration-assistant-info.tsx';

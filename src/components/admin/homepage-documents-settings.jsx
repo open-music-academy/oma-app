@@ -5,7 +5,7 @@ import DeleteButton from '../delete-button.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconPlus } from '../icons/icons.tsx';
 import DocumentSelector from '../document-selector.tsx';
-import { removeItemAt, replaceItemAt } from '../../utils/array-utils.js';
+import { removeItemAt, replaceItemAt } from '../../utils/array-utils.ts';
 import { Form, FormItem } from '../form.tsx';
 import { inputAndButtonClassName } from '../utility-classes.ts';
 

@@ -1,4 +1,4 @@
-import inputValidators from '../utils/input-validators.js';
+import inputValidators from '../utils/input-validators.ts';
 import {
   maxDocumentShortDescriptionLength,
   maxDocumentTagLength,

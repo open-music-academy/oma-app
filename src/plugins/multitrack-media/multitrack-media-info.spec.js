@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import MultitrackMediaInfo from './multitrack-media-info.tsx';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 
 describe('multitrack-media-info', () => {
   let sut;

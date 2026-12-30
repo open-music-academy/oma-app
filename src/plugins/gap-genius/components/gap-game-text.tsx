@@ -7,7 +7,7 @@ import GapResultTable from './gap-result-table.tsx';
 import React, { useState, useEffect } from 'react';
 import GapGeniusUtils from '../gap-genius-utils.ts';
 import GapGameTextInput from './gap-game-text-input.tsx';
-import cloneDeep from '../../../utils/clone-deep.js';
+import cloneDeep from '../../../utils/clone-deep.ts';
 import { contentWidthClassName } from '../../../components/utility-classes.ts';
 import type { ReactNode } from 'react';
 import type { GapGeniusContent } from '../gap-genius-info.tsx';

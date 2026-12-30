@@ -1,4 +1,4 @@
-import notificationUtils from './notification-utils.js';
+import notificationUtils from './notification-utils.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { EVENT_TYPE, FAVORITE_TYPE, NOTIFICATION_REASON } from '../domain/constants.ts';
 

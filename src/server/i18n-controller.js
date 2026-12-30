@@ -1,9 +1,9 @@
 import iso3166 from '@unly/iso3166-1';
-import Logger from '../common/logger.js';
+import Logger from '../common/logger.ts';
 import acceptLanguageParser from 'accept-language-parser';
 import { UI_LANGUAGE_COOKIE_NAME } from '../domain/constants.ts';
-import { getLongLastingExpirationDateFromNow } from '../common/cookie.js';
-import { SUPPORTED_UI_LANGUAGES, DEFAULT_UI_LANGUAGE } from '../resources/ui-language.js';
+import { getLongLastingExpirationDateFromNow } from '../common/cookie.ts';
+import { SUPPORTED_UI_LANGUAGES, DEFAULT_UI_LANGUAGE } from '../resources/ui-language.ts';
 
 const logger = new Logger(import.meta.url);
 

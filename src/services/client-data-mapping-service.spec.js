@@ -1,5 +1,5 @@
-import urlUtils from '../utils/url-utils.js';
-import uniqueId from '../utils/unique-id.js';
+import urlUtils from '../utils/url-utils.ts';
+import uniqueId from '../utils/unique-id.ts';
 import { assert, createSandbox } from 'sinon';
 import UserStore from '../stores/user-store.ts';
 import RoomStore from '../stores/room-store.ts';

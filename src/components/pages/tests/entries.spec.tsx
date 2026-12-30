@@ -4,10 +4,10 @@ import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { appPaths } from '../../../utils/app-paths.js';
+import { appPaths } from '../../../utils/app-paths.ts';
 import { LocaleProvider } from '../../locale-context.jsx';
 import { ContainerProvider } from '../../container-context.js';
-import ResourceManager from '../../../resources/resource-manager.js';
+import ResourceManager from '../../../resources/resource-manager.ts';
 import { TooltipProvider } from '../../ui/tooltip.tsx';
 import { TESTS_GROUPS } from './entries.ts';
 

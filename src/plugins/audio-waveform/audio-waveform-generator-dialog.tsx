@@ -1,7 +1,7 @@
 import { cn } from 'cn';
-import Logger from '../../common/logger.js';
+import Logger from '../../common/logger.ts';
 import { useTranslation } from 'react-i18next';
-import { cssUrl } from '../../utils/css-utils.js';
+import { cssUrl } from '../../utils/css-utils.ts';
 import reactDropzoneNs from 'react-dropzone';
 import EmptyState from '../../components/empty-state.tsx';
 import HttpClient from '../../api-clients/http-client.ts';

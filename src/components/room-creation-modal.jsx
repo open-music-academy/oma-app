@@ -1,7 +1,7 @@
 import { Modal } from './modal.tsx';
 import PropTypes from 'prop-types';
-import routes from '../utils/routes.js';
-import Logger from '../common/logger.js';
+import routes from '../utils/routes.ts';
+import Logger from '../common/logger.ts';
 import { useTranslation } from 'react-i18next';
 import { submitForm } from './form.tsx';
 import RoomMetadataForm from './room-metadata-form.jsx';

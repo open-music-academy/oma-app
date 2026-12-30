@@ -12,7 +12,7 @@ import { useSettings } from './settings-context.js';
 import { useService } from './container-context.js';
 import NavigationMobile from './navigation-mobile.jsx';
 import NavigationDesktop from './navigation-desktop.jsx';
-import { getCookie, setLongLastingCookie } from '../common/cookie.js';
+import { getCookie, setLongLastingCookie } from '../common/cookie.ts';
 
 const useDimensions = useDimensionsNs.default || useDimensionsNs;
 

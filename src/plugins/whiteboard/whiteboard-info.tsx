@@ -1,9 +1,9 @@
 import * as z from 'zod';
 import React from 'react';
-import cloneDeep from '../../utils/clone-deep.js';
+import cloneDeep from '../../utils/clone-deep.ts';
 import WhiteboardIcon from './whiteboard-icon.tsx';
 import { OPTIMAL_VIEWPORT_WIDTH_FACTOR } from './constants.ts';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 import { EXTENDED_ASPECT_RATIO, PLUGIN_GROUP } from '../../domain/constants.ts';
 import { couldAccessUrlFromRoom, isInternalSourceType } from '../../utils/source-utils.ts';
 import { validate } from '../../domain/validation.ts';

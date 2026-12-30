@@ -1,7 +1,7 @@
 import { submitForm } from '../../form.tsx';
 import { Button } from '../../ui/button.tsx';
 import prettyBytes from 'pretty-bytes';
-import Logger from '../../../common/logger.js';
+import Logger from '../../../common/logger.ts';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import type { DropzoneRef } from 'react-dropzone';
@@ -14,7 +14,7 @@ import permissions from '../../../domain/permissions.ts';
 import React, { useEffect, useRef, useState } from 'react';
 import { FILE_UPLOAD_STATUS } from '../shared/constants.js';
 import { handleApiError } from '../../../ui/error-helper.js';
-import { replaceItemAt } from '../../../utils/array-utils.js';
+import { replaceItemAt } from '../../../utils/array-utils.ts';
 import FileEditorScreen from '../shared/file-editor-screen.tsx';
 import FilesUploadViewer from '../shared/files-upload-viewer.tsx';
 import type { UploadItem } from '../shared/files-upload-viewer.tsx';
@@ -22,7 +22,7 @@ import { useSessionAwareApiClient } from '../../../ui/api-helper.js';
 import JsMediaLibraryMetadataForm from './media-library-metadata-form.jsx';
 import JsMediaLibraryFilesDropzone from './media-library-files-dropzone.jsx';
 import MediaLibraryApiClient from '../../../api-clients/media-library-api-client.js';
-import { isEditableImageFile, processFileBeforeUpload } from '../../../utils/storage-utils.js';
+import { isEditableImageFile, processFileBeforeUpload } from '../../../utils/storage-utils.ts';
 import { STORAGE_FILE_UPLOAD_COUNT_LIMIT, STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../../domain/constants.ts';
 import { noop } from '../../../utils/noop.ts';
 import {

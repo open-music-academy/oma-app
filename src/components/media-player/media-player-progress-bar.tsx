@@ -2,7 +2,7 @@ import { cn } from 'cn';
 import { isTouchDevice } from '../../ui/browser-helper.js';
 import { usePercentageFormat } from '../locale-context.jsx';
 import React, { Fragment, useCallback, useEffect, useRef, useState } from 'react';
-import { ensureValidMediaPosition, formatMediaPosition } from '../../utils/media-utils.js';
+import { ensureValidMediaPosition, formatMediaPosition } from '../../utils/media-utils.ts';
 import { noop } from '../../utils/noop.ts';
 import type { MouseEvent as ReactMouseEvent, TouchEvent as ReactTouchEvent } from 'react';
 

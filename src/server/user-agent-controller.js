@@ -1,4 +1,4 @@
-import Logger from '../common/logger.js';
+import Logger from '../common/logger.ts';
 import PageRenderer from './page-renderer.jsx';
 import { PAGE_NAME } from '../domain/page-name.ts';
 

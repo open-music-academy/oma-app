@@ -1,4 +1,4 @@
-import urlUtils from './url-utils.js';
+import urlUtils from './url-utils.ts';
 import { RESOURCE_TYPE } from '../domain/constants.ts';
 import FilePdfIcon from '../components/icons/files/file-pdf-icon.jsx';
 import FileImageIcon from '../components/icons/files/file-image-icon.jsx';

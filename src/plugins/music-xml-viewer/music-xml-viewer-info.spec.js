@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import MusicXmlViewerInfo from './music-xml-viewer-info.tsx';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 
 describe('music-xml-viewer-info', () => {
   let sut;

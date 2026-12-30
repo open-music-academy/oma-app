@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import routes from '../utils/routes.js';
-import Logger from '../common/logger.js';
+import routes from '../utils/routes.ts';
+import Logger from '../common/logger.ts';
 import { useSetUser } from './user-context.jsx';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';

@@ -1,6 +1,6 @@
 import { Button } from '../ui/button.tsx';
 import deepEqual from 'fast-deep-equal';
-import Logger from '../../common/logger.js';
+import Logger from '../../common/logger.ts';
 import { useTranslation } from 'react-i18next';
 import { LoadMusicIcon, IconLoader2 } from '../icons/icons.tsx';
 import { handleError } from '../../ui/error-helper.js';

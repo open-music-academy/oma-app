@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import Markdown from './markdown.tsx';
 import { Collapse } from './collapse.tsx';
 import { Button } from './ui/button.tsx';
-import routes from '../utils/routes.js';
+import routes from '../utils/routes.ts';
 import Restricted from './restricted.js';
 import EmptyState from './empty-state.tsx';
 import { useUser } from './user-context.jsx';
@@ -19,7 +19,7 @@ import { IconX, IconDeviceFloppy, IconLoader2 } from './icons/icons.tsx';
 import { documentCommentShape } from '../ui/default-prop-types.js';
 import { confirmDocumentCommentDelete } from './confirmation-dialogs.jsx';
 import permissions, { hasUserPermission } from '../domain/permissions.ts';
-import { groupDocumentCommentsByTopic } from '../utils/document-comment-utils.js';
+import { groupDocumentCommentsByTopic } from '../utils/document-comment-utils.ts';
 import { maxDocumentCommentTextLength, maxDocumentCommentTopicLength } from '../domain/validation-constants.ts';
 
 const NEW_TOPIC_PANEL_KEY = '__NEW_TOPIC__';

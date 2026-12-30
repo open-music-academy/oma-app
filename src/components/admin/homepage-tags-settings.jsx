@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import React, { memo } from 'react';
 import TagSelect from '../tag-select.jsx';
-import Logger from '../../common/logger.js';
+import Logger from '../../common/logger.ts';
 import { useTranslation } from 'react-i18next';
 import { useService } from '../container-context.js';
 import { handleApiError } from '../../ui/error-helper.js';

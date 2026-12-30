@@ -2,8 +2,8 @@ import Markdown from '../markdown.tsx';
 import { Tabs } from '../tabs.tsx';
 import { Breadcrumb } from '../breadcrumb.tsx';
 import EmptyState from '../empty-state.tsx';
-import routes from '../../utils/routes.js';
-import Logger from '../../common/logger.js';
+import routes from '../../utils/routes.ts';
+import Logger from '../../common/logger.ts';
 import { useUser } from '../user-context.jsx';
 import RoomMedia from '../room/room-media.jsx';
 import { IconTextCaption, IconUsersGroup, IconUser } from '../icons/icons.tsx';
@@ -29,7 +29,7 @@ import RoomDocumentInputs from '../room/room-document-inputs.jsx';
 import { useSessionAwareApiClient } from '../../ui/api-helper.js';
 import { RoomMediaContextProvider as JsRoomMediaContextProvider } from '../room-media-context.jsx';
 import RoomExitedIcon from '../icons/user-activities/room-exited-icon.jsx';
-import { isRoomInvitedCollaborator, isRoomOwner } from '../../utils/room-utils.js';
+import { isRoomInvitedCollaborator, isRoomOwner } from '../../utils/room-utils.ts';
 
 const logger = new Logger(import.meta.url);
 

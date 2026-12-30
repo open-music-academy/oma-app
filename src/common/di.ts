@@ -1,4 +1,4 @@
-import Logger from './logger.js';
+import Logger from './logger.ts';
 
 const logger = new Logger(import.meta.url);
 

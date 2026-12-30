@@ -1,7 +1,7 @@
 import by from 'thenby';
 import permissions, { hasUserPermission } from '../domain/permissions.ts';
 import { getViewportMeasurementsForElement, tryBringElementIntoView } from '../ui/browser-helper.js';
-import { isRoomOwner, isRoomOwnerOrInvitedCollaborator, isRoomOwnerOrInvitedMember } from './room-utils.js';
+import { isRoomOwner, isRoomOwnerOrInvitedCollaborator, isRoomOwnerOrInvitedMember } from './room-utils.ts';
 
 const DATA_ATTRIBUTE_SECTION_KEY = 'data-section-key';
 const DATA_ATTRIBUTE_SECTION_TYPE = 'data-section-type';

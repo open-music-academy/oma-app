@@ -1,8 +1,8 @@
 import mime from 'mime';
 import fs from 'node:fs';
 import S3Client, { type S3ClientOptions } from './s3-client.ts';
-import Logger from '../common/logger.js';
-import urlUtils from '../utils/url-utils.js';
+import Logger from '../common/logger.ts';
+import urlUtils from '../utils/url-utils.ts';
 import { getDisposalInfo, DISPOSAL_PRIORITY } from '../common/di.ts';
 import { DEFAULT_CONTENT_TYPE, STORAGE_DIRECTORY_MARKER_NAME } from '../domain/constants.ts';
 

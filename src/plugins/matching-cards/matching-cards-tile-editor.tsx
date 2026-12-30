@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import UrlInput from '../../components/url-input.tsx';
-import { analyzeMediaUrl } from '../../utils/media-utils.js';
+import { analyzeMediaUrl } from '../../utils/media-utils.ts';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import { RESOURCE_TYPE } from '../../domain/constants.ts';
 import MediaRangeSelector from '../../components/media-player/media-range-selector.tsx';

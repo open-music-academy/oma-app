@@ -1,4 +1,4 @@
-import { ensureIsUnique } from './array-utils.js';
+import { ensureIsUnique } from './array-utils.ts';
 
 export function consolidateCdnResourcesForSaving(rawCdnResources) {
   return ensureIsUnique(

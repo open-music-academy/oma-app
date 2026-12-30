@@ -1,4 +1,4 @@
-import { ensureIsUnique } from './array-utils.js';
+import { ensureIsUnique } from './array-utils.ts';
 
 export function ensurePluginComponentAreLoadedForSections({ sections, pluginRegistry, displayOnly }) {
   const neededSectionTypes = ensureIsUnique(sections.map(section => section.type));

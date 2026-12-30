@@ -1,5 +1,5 @@
 import { stub } from 'sinon';
-import uniqueId from './unique-id.js';
+import uniqueId from './unique-id.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { STORAGE_LOCATION_TYPE } from '../domain/constants.ts';
 import {
@@ -8,7 +8,7 @@ import {
   tryGetRoomIdFromStoragePath,
   createUniqueStorageFileName,
   getPrivateStorageOverview
-} from './storage-utils.js';
+} from './storage-utils.ts';
 
 describe('storage-utils', () => {
   describe('getStorageLocationTypeForPath', () => {

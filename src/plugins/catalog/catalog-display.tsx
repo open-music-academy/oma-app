@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import React, { Fragment } from 'react';
-import routes from '../../utils/routes.js';
+import routes from '../../utils/routes.ts';
 import { useTranslation } from 'react-i18next';
 import Markdown from '../../components/markdown.tsx';
 import Collapsible from '../../components/collapsible.tsx';

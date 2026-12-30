@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import SiteLogo from '../site-logo.jsx';
 import LoginForm from '../login-form.jsx';
-import routes from '../../utils/routes.js';
+import routes from '../../utils/routes.ts';
 import PageTemplate from '../page-template.jsx';
 import { useRequest } from '../request-context.js';
 import { samlIdentityProviderClientShape } from '../../ui/default-prop-types.js';

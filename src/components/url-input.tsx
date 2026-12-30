@@ -10,7 +10,7 @@ import { IconBuildingBank, IconWorld, IconAlertTriangle, IconBrandYoutube } from
 import { SOURCE_TYPE } from '../domain/constants.ts';
 import ClientConfig from '../bootstrap/client-config.js';
 import PrivateIcon from './icons/general/private-icon.jsx';
-import { analyzeMediaUrl } from '../utils/media-utils.js';
+import { analyzeMediaUrl } from '../utils/media-utils.ts';
 import WikimediaIcon from './icons/wikimedia/wikimedia-icon.jsx';
 import ResourceSelectorDialog from './resource-selector/lazy-resource-selector-dialog.tsx';
 import { getSourceType, getPortableUrl, getAccessibleUrl } from '../utils/source-utils.ts';

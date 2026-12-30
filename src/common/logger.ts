@@ -1,4 +1,4 @@
-import { getCookie } from './cookie.js';
+import { getCookie } from './cookie.ts';
 import { isBrowser } from '../ui/browser-helper.js';
 import { LOG_LEVEL_COOKIE_NAME } from '../domain/constants.ts';
 

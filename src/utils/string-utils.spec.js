@@ -8,7 +8,7 @@ import {
   prettyPrintValue,
   shorten,
   splitAroundWords
-} from './string-utils.js';
+} from './string-utils.ts';
 
 describe('string-utils', () => {
   describe('hasMoreWordCharactersThanNonWordCharacters', () => {

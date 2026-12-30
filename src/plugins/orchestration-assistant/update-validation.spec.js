@@ -2,7 +2,7 @@ import version from './version.ts';
 import updateValidation from './update-validation.ts';
 import { describe, it, expect, beforeEach } from 'vitest';
 import OrchestrationAssistantInfo from './orchestration-assistant-info.tsx';
-import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
+import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.ts';
 
 const CURRENT_VERSION = version.toString();
 

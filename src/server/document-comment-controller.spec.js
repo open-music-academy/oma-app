@@ -1,9 +1,9 @@
 import httpErrors from 'http-errors';
 import httpMocks from 'node-mocks-http';
 import { EventEmitter } from 'node:events';
-import uniqueId from '../utils/unique-id.js';
+import uniqueId from '../utils/unique-id.ts';
 import { assert, createSandbox } from 'sinon';
-import cloneDeep from '../utils/clone-deep.js';
+import cloneDeep from '../utils/clone-deep.ts';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import DocumentCommentController from './document-comment-controller.js';
 

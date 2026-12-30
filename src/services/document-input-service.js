@@ -3,15 +3,15 @@ import mime from 'mime';
 import Cdn from '../stores/cdn.ts';
 import httpErrors from 'http-errors';
 import prettyBytes from 'pretty-bytes';
-import uniqueId from '../utils/unique-id.js';
-import urlUtils from '../utils/url-utils.js';
-import cloneDeep from '../utils/clone-deep.js';
+import uniqueId from '../utils/unique-id.ts';
+import urlUtils from '../utils/url-utils.ts';
+import cloneDeep from '../utils/clone-deep.ts';
 import RoomStore from '../stores/room-store.ts';
 import UserStore from '../stores/user-store.ts';
 import LockStore from '../stores/lock-store.ts';
 import EventStore from '../stores/event-store.ts';
 import DocumentStore from '../stores/document-store.ts';
-import { getResourceType } from '../utils/resource-utils.js';
+import { getResourceType } from '../utils/resource-utils.ts';
 import StoragePlanStore from '../stores/storage-plan-store.ts';
 import TransactionRunner from '../stores/transaction-runner.ts';
 import DocumentInputStore from '../stores/document-input-store.ts';
@@ -19,13 +19,13 @@ import RoomMediaItemStore from '../stores/room-media-item-store.ts';
 import DocumentRevisionStore from '../stores/document-revision-store.ts';
 import { CDN_URL_PREFIX, DEFAULT_CONTENT_TYPE } from '../domain/constants.ts';
 import DocumentInputMediaItemStore from '../stores/document-input-media-item-store.ts';
-import { createDocumentInputUploadedFileName } from '../utils/document-input-utils.js';
-import { isRoomOwnerOrInvitedMember, isRoomOwnerOrInvitedCollaborator, isRoomOwner } from '../utils/room-utils.js';
+import { createDocumentInputUploadedFileName } from '../utils/document-input-utils.ts';
+import { isRoomOwnerOrInvitedMember, isRoomOwnerOrInvitedCollaborator, isRoomOwner } from '../utils/room-utils.ts';
 import {
   createUniqueStorageFileName,
   getDocumentInputMediaPath,
   getPrivateStorageOverview
-} from '../utils/storage-utils.js';
+} from '../utils/storage-utils.ts';
 
 const { BadRequest, Forbidden, NotFound } = httpErrors;
 

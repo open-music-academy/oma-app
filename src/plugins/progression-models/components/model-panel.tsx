@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import ModelTemplates from '../model-templates.ts';
 import ModelRenderFactory from './model-render-factory.tsx';
-import cloneDeep from '../../../utils/clone-deep.js';
+import cloneDeep from '../../../utils/clone-deep.ts';
 import { Text } from '../../../components/typography.tsx';
 import ItemPanel from '../../../components/item-panel.tsx';
 import { Select } from '../../../components/select.tsx';

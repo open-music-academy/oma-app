@@ -1,14 +1,14 @@
 import { firstBy } from 'thenby';
 import { TAB } from './constants.js';
 import deepEqual from 'fast-deep-equal';
-import routes from '../../utils/routes.js';
+import routes from '../../utils/routes.ts';
 import FilterInput from '../filter-input.tsx';
 import type { DataTableColumn, DataTableColumnMeta } from '../data-table.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconTableDown } from '../icons/icons.tsx';
 import { usePaging } from '../../ui/paging-hooks.js';
 import { useService } from '../container-context.js';
-import { objectsToCsv } from '../../utils/csv-utils.js';
+import { objectsToCsv } from '../../utils/csv-utils.ts';
 import DaysOfWeekSelect from '../days-of-week-select.tsx';
 import HttpClient from '../../api-clients/http-client.ts';
 import { DateRangeField } from '../date-range-field.tsx';

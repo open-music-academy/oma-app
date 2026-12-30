@@ -1,8 +1,8 @@
 import mdiffNs from 'mdiff';
 import unidiffNs from 'unidiff';
-import cloneDeep from './clone-deep.js';
-import Logger from '../common/logger.js';
-import { prettyPrintValue } from './string-utils.js';
+import cloneDeep from './clone-deep.ts';
+import Logger from '../common/logger.ts';
+import { prettyPrintValue } from './string-utils.ts';
 import { parseDiff, tokenize, markEdits } from 'react-diff-view';
 
 const mdiff = mdiffNs.default || mdiffNs;

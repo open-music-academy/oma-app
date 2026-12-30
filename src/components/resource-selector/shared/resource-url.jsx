@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { toast } from 'sonner';
 import { Tooltip } from '../../tooltip.tsx';
-import Logger from '../../../common/logger.js';
+import Logger from '../../../common/logger.ts';
 import { useTranslation } from 'react-i18next';
 import { IconLink } from '../../icons/icons.tsx';
 import LiteralUrlLink from '../../literal-url-link.jsx';

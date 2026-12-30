@@ -24,7 +24,7 @@ import SopranoRecorder from './instruments/s-recorder.ts';
 import PiccoloFlute from './instruments/piccolo-flute.ts';
 import TenorSaxophone from './instruments/t-saxophone.ts';
 import ContraBassoon from './instruments/contra-bassoon.ts';
-import cloneDeep from '../../utils/clone-deep.js';
+import cloneDeep from '../../utils/clone-deep.ts';
 import defaultInstrument from './instruments/default-instrument.ts';
 import type { Instrument } from './orchestration-assistant-types.ts';
 
