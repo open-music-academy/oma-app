@@ -14,8 +14,14 @@ const mediaLibraryItemMetadataProperties = {
   tags: z.array(z.string().min(1)).min(1)
 };
 
-function createSchemaWithLicenses(properties) {
-  return z.strictObject(properties).refine(item => item.allRightsReserved === !item.licenses.length, {
+function createSchemaWithLicenses<Shape extends typeof mediaLibraryItemMetadataProperties & z.ZodRawShape>(
+  properties: Shape
+) {
+  const hasLicensesOrAllRightsReserved = (item: unknown) => {
+    const { allRightsReserved, licenses } = item as { allRightsReserved: boolean; licenses: string[] };
+    return allRightsReserved === !licenses.length;
+  };
+  return z.strictObject(properties).refine(hasLicensesOrAllRightsReserved, {
     path: ['licenses'],
     error: 'Licenses are required, unless all rights are reserved'
   });
@@ -64,3 +70,6 @@ export const mediaLibraryItemsFromTrashQuerySchema = z.strictObject({
 export const mediaLibraryFindParamsSchema = z.strictObject({
   url: z.string().min(1)
 });
+
+export type DbMediaLibraryItem = z.infer<typeof mediaLibraryItemDbSchema>;
+export type DbMediaLibraryItemMetadata = z.infer<typeof mediaLibraryItemMetadataUpdateDbSchema>;

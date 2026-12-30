@@ -166,3 +166,10 @@ export const roomInvitationDBSchema = z.strictObject({
   token: idOrKeySchema,
   expiresOn: z.date()
 });
+
+export type DbRoom = z.infer<typeof roomDBSchema>;
+export type DbRoomMember = z.infer<typeof roomMemberDBSchema>;
+export type DbRoomMessage = z.infer<typeof roomMessageDBSchema>;
+export type DbRoomMetadata = z.infer<typeof roomMetadataDBSchema>;
+export type DbRoomContent = z.infer<typeof roomContentDBSchema>;
+export type DbRoomInvitation = z.infer<typeof roomInvitationDBSchema>;

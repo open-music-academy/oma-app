@@ -1,11 +1,23 @@
 import httpErrors from 'http-errors';
-import { hasUserPermission } from './permissions.ts';
+import { hasUserPermission, type Permission } from './permissions.ts';
+import type { NextFunction, Request, RequestHandler, Response } from 'express';
+
+type ConditionalPermission = {
+  value: Permission;
+  // The permission is only required if the condition is true for the request
+  condition?: ((req: Request) => boolean) | null;
+};
 
 const { Unauthorized, Forbidden } = httpErrors;
 
-function evaluatePermission(permission, req, res, next) {
-  let value;
-  let condition;
+function evaluatePermission(
+  permission: Permission | ConditionalPermission,
+  req: Request,
+  _res: Response,
+  next: NextFunction
+) {
+  let value: Permission;
+  let condition: ConditionalPermission['condition'];
   if (permission && typeof permission === 'object') {
     value = permission.value;
     condition = permission.condition;
@@ -31,7 +43,7 @@ function evaluatePermission(permission, req, res, next) {
   return next();
 }
 
-function needsPermission(permission) {
+function needsPermission(permission: Permission | ConditionalPermission): RequestHandler {
   return evaluatePermission.bind(null, permission);
 }
 

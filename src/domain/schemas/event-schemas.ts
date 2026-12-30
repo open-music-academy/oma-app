@@ -1,5 +1,5 @@
 import * as z from 'zod';
-import { EVENT_TYPE } from '../constants.ts';
+import { EVENT_TYPE, type EventType } from '../constants.ts';
 import { idOrKeySchema } from './shared-schemas.ts';
 
 const documentRevisionCreatedParamsSchema = z.strictObject({
@@ -45,12 +45,33 @@ const PARAMS_SCHEMAS_BY_EVENT_TYPE = {
   [EVENT_TYPE.documentInputCommentCreated]: documentInputCommentCreatedParamsSchema
 };
 
+export type EventParamsByType = {
+  [Type in EventType]: z.infer<(typeof PARAMS_SCHEMAS_BY_EVENT_TYPE)[Type]>;
+};
+
+type EventWithParams<TypeKey extends string, ParamsKey extends string> = {
+  [Type in EventType]: Record<TypeKey, Type> & Record<ParamsKey, EventParamsByType[Type]>;
+}[EventType];
+
+type SchemaWithEventParamsOptions<TypeKey, ParamsKey, Shape> = {
+  typeKey: TypeKey;
+  paramsKey: ParamsKey;
+  otherProperties: Shape;
+};
+
 // Creates the schema of an object that has an event type and, depending on it, the parameters of the event
-export function createSchemaWithEventParams({ typeKey, paramsKey, otherProperties }) {
+export function createSchemaWithEventParams<
+  TypeKey extends string,
+  ParamsKey extends string,
+  Shape extends z.ZodRawShape
+>({ typeKey, paramsKey, otherProperties }: SchemaWithEventParamsOptions<TypeKey, ParamsKey, Shape>) {
   const options = Object.entries(PARAMS_SCHEMAS_BY_EVENT_TYPE).map(([eventType, paramsSchema]) =>
     z.strictObject({ ...otherProperties, [typeKey]: z.literal(eventType), [paramsKey]: paramsSchema })
   );
-  return z.discriminatedUnion(typeKey, options);
+  // The keys are only known as variables here, so TypeScript cannot infer the result
+  return z.discriminatedUnion(typeKey, options as never) as unknown as z.ZodType<
+    z.infer<z.ZodObject<Shape>> & EventWithParams<TypeKey, ParamsKey>
+  >;
 }
 
 export const eventDbSchema = createSchemaWithEventParams({
@@ -63,3 +84,5 @@ export const eventDbSchema = createSchemaWithEventParams({
     processingErrors: z.array(z.looseObject({}))
   }
 });
+
+export type DbEvent = z.infer<typeof eventDbSchema>;

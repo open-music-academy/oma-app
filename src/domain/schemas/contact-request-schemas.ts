@@ -9,3 +9,5 @@ export const contactRequestDbSchema = z.strictObject({
   createdOn: z.date(),
   expiresOn: z.date()
 });
+
+export type DbContactRequest = z.infer<typeof contactRequestDbSchema>;

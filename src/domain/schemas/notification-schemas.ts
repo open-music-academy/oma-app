@@ -19,3 +19,5 @@ export const notificationDbSchema = createSchemaWithEventParams({
 export const deleteNotificationsBodySchema = z.strictObject({
   notificationIds: z.array(idOrKeySchema)
 });
+
+export type DbNotification = z.infer<typeof notificationDbSchema>;

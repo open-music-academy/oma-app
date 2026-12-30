@@ -9,3 +9,5 @@ export const externalAccountDbSchema = z.strictObject({
   lastLoggedInOn: z.date(),
   expiresOn: z.date()
 });
+
+export type DbExternalAccount = z.infer<typeof externalAccountDbSchema>;

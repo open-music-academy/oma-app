@@ -5,3 +5,5 @@ export const roomMediaItemDbSchema = z.strictObject({
   ...commonMediaItemProperties,
   roomId: idOrKeySchema
 });
+
+export type DbRoomMediaItem = z.infer<typeof roomMediaItemDbSchema>;

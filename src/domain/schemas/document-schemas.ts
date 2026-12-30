@@ -45,17 +45,19 @@ export const roomContextSchema = z.strictObject({
 });
 
 // Documents in a room have a room context, all others a public context
-function createSchemaWithContexts(properties) {
-  return z
-    .strictObject(properties)
-    .refine(
-      ({ roomId, publicContext, roomContext }) =>
-        roomId ? !!roomContext && !publicContext : !!publicContext && !roomContext,
-      {
-        path: ['roomId'],
-        error: 'Documents need a room context if they belong to a room, otherwise a public context'
-      }
-    );
+function createSchemaWithContexts<
+  Shape extends { roomId: z.ZodType; publicContext: z.ZodType; roomContext: z.ZodType } & z.ZodRawShape
+>(properties: Shape) {
+  return z.strictObject(properties).refine(
+    document => {
+      const { roomId, publicContext, roomContext } = document as Record<string, unknown>;
+      return roomId ? !!roomContext && !publicContext : !!publicContext && !roomContext;
+    },
+    {
+      path: ['roomId'],
+      error: 'Documents need a room context if they belong to a room, otherwise a public context'
+    }
+  );
 }
 
 export const createDocumentDataBodySchema = createSchemaWithContexts({
@@ -178,3 +180,9 @@ export const getDocumentQuerySchema = z.strictObject({
   view: z.enum(DOC_VIEW_QUERY_PARAM).optional(),
   templateDocumentId: idOrKeySchema.optional()
 });
+
+export type DbDocument = z.infer<typeof documentDBSchema>;
+export type DbDocumentRevision = z.infer<typeof documentRevisionDBSchema>;
+export type DbDocumentSection = z.infer<typeof documentSectionDBSchema>;
+export type PublicContext = z.infer<typeof publicContextSchema>;
+export type RoomContext = z.infer<typeof roomContextSchema>;

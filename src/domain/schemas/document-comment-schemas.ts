@@ -28,3 +28,5 @@ export const documentCommentDBSchema = z.strictObject({
   topic: z.string().min(1).max(maxDocumentCommentTopicLength),
   text: z.string().max(maxDocumentCommentTextLength).optional()
 });
+
+export type DbDocumentComment = z.infer<typeof documentCommentDBSchema>;

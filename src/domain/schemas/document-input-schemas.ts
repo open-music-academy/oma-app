@@ -86,3 +86,6 @@ export const hardDeleteDocumentInputBodySchema = z.strictObject({
 export const getAuthorizeResourcesAccessParamsSchema = z.strictObject({
   documentInputId: idOrKeySchema
 });
+
+export type DbDocumentInput = z.infer<typeof documentInputDbSchema>;
+export type DbDocumentInputComment = z.infer<typeof documentInputCommentSchema>;

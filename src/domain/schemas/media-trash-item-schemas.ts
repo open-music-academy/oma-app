@@ -10,3 +10,5 @@ export const mediaTrashItemDbSchema = z.strictObject({
 export const mediaTrashItemIdParamsOrBodySchema = z.strictObject({
   mediaTrashItemId: idOrKeySchema
 });
+
+export type DbMediaTrashItem = z.infer<typeof mediaTrashItemDbSchema>;

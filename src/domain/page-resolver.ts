@@ -1,8 +1,13 @@
-import { PAGE_NAME } from './page-name.ts';
+import type { ComponentType } from 'react';
+import { PAGE_NAME, type PageName } from './page-name.ts';
+
+// The props of a page come from the server as page data; each page declares its own
+// biome-ignore lint/suspicious/noExplicitAny: the pages have different props
+export type PageComponent = ComponentType<any>;
 
 // Every page is a chunk of its own, which the browser loads only for that page. The files are named like the pages:
 // the build finds the files to preload by that name (dev-tools/esbuild-plugin-page-files.js).
-const pageImporters = {
+const pageImporters: Record<PageName, () => Promise<{ default: PageComponent }>> = {
   [PAGE_NAME.room]: () => import('../components/pages/room.tsx'),
   [PAGE_NAME.error]: () => import('../components/pages/error.jsx'),
   [PAGE_NAME.index]: () => import('../components/pages/index.jsx'),
@@ -29,20 +34,25 @@ const pageImporters = {
   [PAGE_NAME.roomMembershipConfirmation]: () => import('../components/pages/room-membership-confirmation.jsx')
 };
 
+const isPageName = (pageName: string): pageName is PageName => pageName in pageImporters;
+
 export default class PageResolver {
+  // null until pages are cached
+  cache: Record<string, PageComponent> | null;
+
   constructor() {
     this.cache = null;
   }
 
-  async getPageComponent(pageName) {
-    if (!(pageName in pageImporters)) {
+  async getPageComponent(pageName: string) {
+    if (!isPageName(pageName)) {
       throw new Error(`Invalid page name: '${pageName}'`);
     }
 
     return (await pageImporters[pageName]()).default;
   }
 
-  getCachedPageComponent(pageName) {
+  getCachedPageComponent(pageName: string) {
     if (!this.cache) {
       throw new Error('Cached execution is only possible after prefilling the cache');
     }
@@ -54,13 +64,13 @@ export default class PageResolver {
     return this.cache[pageName];
   }
 
-  async _prefillCache(pageNames) {
-    const getEntryFromPageName = async pageName => [pageName, await this.getPageComponent(pageName)];
+  async _prefillCache(pageNames: string[]) {
+    const getEntryFromPageName = async (pageName: string) => [pageName, await this.getPageComponent(pageName)] as const;
     const allEntries = await Promise.all(pageNames.map(pageName => getEntryFromPageName(pageName)));
     this.cache = Object.fromEntries(allEntries);
   }
 
-  ensurePageIsCached(pageName) {
+  ensurePageIsCached(pageName: string) {
     return this._prefillCache([pageName]);
   }
 

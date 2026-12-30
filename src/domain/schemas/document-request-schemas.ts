@@ -17,3 +17,5 @@ export const documentRequestDbInsertSchema = z.strictObject({
   loggedInCount: z.int().min(0),
   expiresOn: z.date()
 });
+
+export type DbDocumentRequest = z.infer<typeof documentRequestDbInsertSchema>;

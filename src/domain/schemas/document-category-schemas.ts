@@ -32,3 +32,5 @@ export const postDocumentCategoryBodySchema = z.strictObject({
 export const patchDocumentCategoryDocumentsBodySchema = z.strictObject({
   documentIds: z.array(idOrKeySchema)
 });
+
+export type DbDocumentCategory = z.infer<typeof documentCategoryDbSchema>;

@@ -141,3 +141,6 @@ export const userDBSchema = z.strictObject({
     .optional(),
   cdnResources: z.array(z.string().min(1))
 });
+
+export type DbUser = z.infer<typeof userDBSchema>;
+export type DbFavorite = z.infer<typeof favoriteDBSchema>;
