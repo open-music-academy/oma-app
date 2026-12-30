@@ -106,19 +106,18 @@ test.describe('Controls in section editors', () => {
     {
       name: 'with the mouse',
       async move(page: Page, handles: Locator) {
+        // Both items have to be in the window: outside of it only the library's automatic scrolling would move the item
+        await handles.nth(0).evaluate(handle => window.scrollBy(0, handle.getBoundingClientRect().top - 150));
+        await waitUntilSettled(handles.nth(0));
         const [from, to] = [(await handles.nth(0).boundingBox())!, (await handles.nth(1).boundingBox())!];
         const x = from.x + from.width / 2;
         await page.mouse.move(x, from.y + from.height / 2);
         await page.mouse.down();
+        // The library says in a live region what it has done: a button released before that would lose the move
         await page.mouse.move(x, from.y + from.height / 2 + 20, { steps: 5 });
+        await expect(page.getByText('You have lifted an item in position 1')).toBeAttached();
         await page.mouse.move(x, to.y + to.height + 40, { steps: 10 });
-        // The library applies a move with the next frame and forgets it when the button is released before
-        await page.evaluate(
-          () =>
-            new Promise(resolve => {
-              requestAnimationFrame(() => requestAnimationFrame(resolve));
-            })
-        );
+        await expect(page.getByText(/You have moved the item from position 1\s+to position 2/)).toBeAttached();
         await page.mouse.up();
       }
     },
