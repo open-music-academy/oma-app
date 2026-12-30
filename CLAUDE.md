@@ -2,16 +2,16 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Deeper analysis in `docs/analysis/`
+## Deeper documentation in `docs/`
 
-Before doing non-trivial work, read the matching file(s) in [docs/analysis/](docs/analysis/):
+Before doing non-trivial work, read the matching file:
 
-- [architecture.md](docs/analysis/architecture.md) – DI, controllers, SSR/hydration, job scheduler
-- [security.md](docs/analysis/security.md) – auth, permissions, sessions, uploads, validation
-- [plugins.md](docs/analysis/plugins.md) – plugin contract and registration
-- [open-issues.md](docs/analysis/open-issues.md) – known caveats and gaps
+- [architecture.md](docs/architecture.md) – layers, dependency injection, requests and routes, server rendering, documents and revisions, database, jobs
+- [plugins.md](docs/plugins.md) – plugin contract and registration
+- [security.md](docs/security.md) – login, sessions, permissions, uploads, validation, and a checklist for changes
+- [configuration.md](docs/configuration.md) – all configuration options
 
-**Keep them current.** When your change invalidates a statement in one of those files, update the file in the same PR and bump the `Stand:` / `Commit:` header. Rules: [docs/analysis/README.md](docs/analysis/README.md).
+**Keep them current.** When a change makes a statement in one of these files wrong, correct it in the same commit. The repository is public: security problems never go into the docs, commits or comments.
 
 ## Project Overview
 

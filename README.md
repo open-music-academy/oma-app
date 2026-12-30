@@ -14,7 +14,7 @@ The application behind [openmusic.academy](https://openmusic.academy): the Open 
 | `dev-tools/` | The development tasks (`tasks.js`, run by the `package.json` scripts) and their build, Docker service, lint and migration helpers | `@educandu/dev-tools` |
 | `tools/` | Maintenance scripts `copy-data`, `dump-db`, `prune-env`, see [tools/README.md](tools/README.md) | `tools` |
 | `e2e/` | Playwright end-to-end tests and the screenshot comparison, see [e2e/README.md](e2e/README.md) | |
-| `docs/` | [Server configuration](docs/configuration.md), [code analysis](docs/analysis/) | |
+| `docs/` | [Architecture](docs/architecture.md), [plugins](docs/plugins.md), [security](docs/security.md), [server configuration](docs/configuration.md), [changelogs of the former plugin repositories](docs/history/) | |
 
 ## Prerequisites
 

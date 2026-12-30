@@ -13,4 +13,4 @@ Documents store the type name: never change it. The translation namespace is the
 
 Formerly the separate repository `educandu-plugin-mei-studio` (version 1.1.3), imported into `oma-app` with its history in Phase 2. It is no npm package any more: it is registered in `src/plugins/plugin-registry.js` and enabled in `src/bootstrap/app-config.js`, and its styles and translations are picked up by the build. Its changelog is in [docs/history/mei-studio-changelog.md](../../../docs/history/mei-studio-changelog.md).
 
-The plugin contract is described in [docs/analysis/plugins.md](../../../docs/analysis/plugins.md). License: MIT, see the [LICENSE](../../../LICENSE) in the repository root.
+The plugin contract is described in [docs/plugins.md](../../../docs/plugins.md). License: MIT, see the [LICENSE](../../../LICENSE) in the repository root.
