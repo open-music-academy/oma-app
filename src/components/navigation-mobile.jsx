@@ -8,7 +8,7 @@ import { useChangeUiLanguage, useLocale } from './locale-context.jsx';
 import { Collapse } from './collapse.tsx';
 import { Drawer } from './drawer.tsx';
 import { Button } from './ui/button.tsx';
-import { useGetCurrentUrl } from '../ui/hooks.js';
+import { useGetCurrentUrl } from '../ui/hooks.ts';
 import { useSettings } from './settings-context.js';
 import { useService } from './container-context.js';
 import MenuIcon from './icons/main-menu/menu-icon.jsx';

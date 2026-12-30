@@ -1,7 +1,7 @@
 import { firstBy } from 'thenby';
 import type { TFunction } from 'i18next';
 import permissions, { hasUserPermission } from '../domain/permissions.ts';
-import { getViewportMeasurementsForElement, tryBringElementIntoView } from '../ui/browser-helper.js';
+import { getViewportMeasurementsForElement, tryBringElementIntoView } from '../ui/browser-helper.ts';
 import {
   isRoomOwner,
   isRoomOwnerOrInvitedCollaborator,

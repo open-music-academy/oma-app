@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { isBrowser } from './browser-helper.js';
+import { isBrowser } from './browser-helper.ts';
 import { PAGE_NAME } from '../domain/page-name.ts';
 import {
   BATCH_TYPE,

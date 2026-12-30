@@ -9,11 +9,11 @@ import React, { useRef, useState } from 'react';
 import MarkdownInput from '../markdown-input.tsx';
 import RoomMetadataForm from '../room-metadata-form.jsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
-import { handleApiError } from '../../ui/error-helper.js';
+import { handleApiError } from '../../ui/error-helper.ts';
 import { roomShape } from '../../ui/default-prop-types.js';
 import { confirmRoomDelete } from '../confirmation-dialogs.jsx';
 import RoomApiClient from '../../api-clients/room-api-client.ts';
-import { useSessionAwareApiClient } from '../../ui/api-helper.js';
+import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
 import IrreversibleActionsSection from '../irreversible-actions-section.jsx';
 
 const logger = new Logger(import.meta.url);

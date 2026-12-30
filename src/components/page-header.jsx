@@ -5,7 +5,7 @@ import HeaderLogo from './header-logo.jsx';
 import useDimensionsNs from 'react-cool-dimensions';
 import React, { useEffect, useMemo, useState } from 'react';
 import Markdown from './markdown.tsx';
-import { useScrollTopOffset } from '../ui/hooks.js';
+import { useScrollTopOffset } from '../ui/hooks.ts';
 import CustomAlert from './custom-alert.tsx';
 import ClientConfig from '../bootstrap/client-config.ts';
 import { useSettings } from './settings-context.js';

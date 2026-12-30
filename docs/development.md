@@ -8,20 +8,20 @@ The tasks are plain async functions in `dev-tools/tasks.js`; `dev-tools/run.js` 
 
 | Part | From | To |
 | --- | --- | --- |
-| Client | `src/main.js`, bundled by esbuild; each page is a chunk of its own | `dist/client/`; the files each page needs are listed in `dist/page-files.json`, esbuild's report is in `dist/.meta.json` |
+| Client | `src/main.ts`, bundled by esbuild; each page is a chunk of its own | `dist/client/`; the files each page needs are listed in `dist/page-files.json`, esbuild's report is in `dist/.meta.json` |
 | Styles | `src/tailwind.css` | `dist/client/tailwind-[hash].css` |
 | Translations | `src/**/*.yml` | `dist/resources.json` for the server, `dist/client/translations-[language]-[hash].json` for the browser |
 | Server | `src/`, compiled file by file; `.jsx`, `.ts` and `.tsx` become `.js` | `dist/server/`, run with plain Node |
 
-In development, tsx runs `src/index.js` directly. `dist/client/` and `src/static/` are served at `/`; `dist/server/` is not served.
+In development, tsx runs `src/index.ts` directly. `dist/client/` and `src/static/` are served at `/`; `dist/server/` is not served.
 
 Files that the server reads at runtime are resolved in `src/utils/app-paths.ts`, so that they are found from the sources and from `dist/`. A new one outside `dist/` must also be copied in the `Dockerfile`; check it with `E2E_TARGET=oma-app-image pnpm e2e`.
 
 ## TypeScript
 
-The code moves from JavaScript to TypeScript step by step (`tsconfig.json`).
+Everything outside the components is TypeScript (`tsconfig.json`). Still JavaScript: many components with `src/ui/default-prop-types.js`, `src/localization/`, most specs and the test helpers.
 
-- **New files are TypeScript:** `.ts`, or `.tsx` with JSX. Existing `.js` and `.jsx` files are converted when their layer is worked on, with `git mv`.
+- **New files are TypeScript:** `.ts`, or `.tsx` with JSX. Existing `.js` and `.jsx` files are converted when they are worked on, with `git mv`.
 - **Types of data come from the Zod schemas** (`z.infer`). Write a type by hand only for what has no schema.
 - **What is checked:** `.ts` and `.tsx` with `strict`. JavaScript files only supply inferred types (`// @ts-check` opts one in). Where those don't fit a TypeScript importer, convert the imported file first.
 - **Imports name the real file with its extension:** `./di.ts`, `./icons.jsx`.

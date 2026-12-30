@@ -5,10 +5,10 @@ import Logger from '../common/logger.ts';
 import { useTranslation } from 'react-i18next';
 import { submitForm } from './form.tsx';
 import RoomMetadataForm from './room-metadata-form.jsx';
-import { handleApiError } from '../ui/error-helper.js';
+import { handleApiError } from '../ui/error-helper.ts';
 import React, { useState, useRef, useEffect } from 'react';
 import RoomApiClient from '../api-clients/room-api-client.ts';
-import { useSessionAwareApiClient } from '../ui/api-helper.js';
+import { useSessionAwareApiClient } from '../ui/api-helper.ts';
 import { modalBodyClassName, modalClassName } from './utility-classes.ts';
 
 const logger = new Logger(import.meta.url);

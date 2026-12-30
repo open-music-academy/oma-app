@@ -3,7 +3,7 @@ import { SIZE } from './constants.ts';
 import { Tooltip } from '../../components/tooltip.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { useTranslation } from 'react-i18next';
-import { useIsMounted } from '../../ui/hooks.js';
+import { useIsMounted } from '../../ui/hooks.ts';
 import { IconArrowBackUp } from '../../components/icons/icons.tsx';
 import React, { useEffect, useState } from 'react';
 import FlipCard from '../../components/flip-card.tsx';

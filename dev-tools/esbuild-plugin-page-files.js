@@ -35,7 +35,7 @@ export function pageFilesPlugin({ outputFile }) {
         }
         const { outputs } = metafile;
         const entries = Object.entries(outputs).filter(([, { entryPoint }]) => entryPoint);
-        const [mainFileName] = entries.find(([, { entryPoint }]) => entryPoint === 'src/main.js');
+        const [mainFileName] = entries.find(([, { entryPoint }]) => entryPoint === 'src/main.ts');
         const collectByName = (pattern, additionalFileNames) =>
           Object.fromEntries(
             entries

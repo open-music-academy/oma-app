@@ -1,6 +1,6 @@
 import Logger from '../../common/logger.ts';
 import { useTranslation } from 'react-i18next';
-import { handleError } from '../../ui/error-helper.js';
+import { handleError } from '../../ui/error-helper.ts';
 import React, { useEffect, useRef, useState } from 'react';
 import type { ComponentType, ReactNode } from 'react';
 import type { MediaPlayerProps } from './media-player.tsx';

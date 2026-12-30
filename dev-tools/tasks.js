@@ -213,11 +213,11 @@ export async function buildJs() {
     await currentAppBuildContext.rebuild();
   } else {
     currentAppBuildContext = await esbuild.bundle({
-      entryPoints: ['./src/main.js'],
+      entryPoints: ['./src/main.ts'],
       outdir: './dist/client',
       minify: true,
       incremental: isInWatchMode,
-      inject: ['./src/polyfills.js'],
+      inject: ['./src/polyfills.ts'],
       metaFilePath: './dist/.meta.json',
       plugins: [
         verovioNodeModuleImportPlugin(),
@@ -459,7 +459,7 @@ export async function startServer() {
 
   if (instances > 1) {
     currentApp = new LoadBalancedNodeProcessGroup({
-      script: 'src/index.js',
+      script: 'src/index.ts',
       nodeArgs: SERVER_SOURCE_NODE_ARGS,
       loadBalancerPort: 3000,
       getNodeProcessPort: index => 4000 + index,
@@ -471,7 +471,7 @@ export async function startServer() {
     });
   } else {
     currentApp = new NodeProcess({
-      script: 'src/index.js',
+      script: 'src/index.ts',
       nodeArgs: SERVER_SOURCE_NODE_ARGS,
       env: {
         ...finalOmaEnv,

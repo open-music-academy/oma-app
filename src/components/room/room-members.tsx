@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import React, { Fragment, useEffect, useState } from 'react';
 import type { ComponentType, MouseEvent } from 'react';
 import RoomApiClient from '../../api-clients/room-api-client.ts';
-import { useSessionAwareApiClient } from '../../ui/api-helper.js';
+import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
 import { IconMail, IconUsersGroup, IconUser } from '../icons/icons.tsx';
 import RoomInvitationCreationModal from '../room-invitation-creation-modal.jsx';
 import { confirmRoomMemberDelete, confirmRoomInvitationDelete } from '../confirmation-dialogs.jsx';

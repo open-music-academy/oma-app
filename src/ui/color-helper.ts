@@ -1,10 +1,10 @@
-function hexToRgb(hex) {
+function hexToRgb(hex: string) {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
   return result ? [parseInt(result[1], 16), parseInt(result[2], 16), parseInt(result[3], 16)] : [0, 0, 0];
 }
 
 // Algorithm followed: https://alienryderflex.com/hsp.html
-export function getContrastColor(hex, threshold = 0.6) {
+export function getContrastColor(hex: string, threshold = 0.6) {
   const rgb = hexToRgb(hex);
   const percievedRed = 0.299;
   const percievedGreen = 0.587;

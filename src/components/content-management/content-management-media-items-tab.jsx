@@ -9,13 +9,13 @@ import { useUser } from '../user-context.jsx';
 import TagsExpander from '../tags-expander.jsx';
 import { useTranslation } from 'react-i18next';
 import EditIcon from '../icons/general/edit-icon.jsx';
-import { usePaging } from '../../ui/paging-hooks.js';
+import { usePaging } from '../../ui/paging-hooks.ts';
 import SortingSelector from '../sorting-selector.jsx';
 import { useDateFormat } from '../locale-context.jsx';
 import ResourceTypeIcon from '../resource-type-icon.jsx';
 import MediaUsageSelect from '../media-usage-select.jsx';
 import DeleteIcon from '../icons/general/delete-icon.jsx';
-import { handleApiError } from '../../ui/error-helper.js';
+import { handleApiError } from '../../ui/error-helper.ts';
 import { IconInfoCircle, IconRestore } from '../icons/icons.tsx';
 import { DateRangeField } from '../date-range-field.tsx';
 import { DataTable } from '../data-table.tsx';
@@ -23,24 +23,24 @@ import { toast } from 'sonner';
 import { Button } from '../ui/button.tsx';
 import PreviewIcon from '../icons/general/preview-icon.jsx';
 import { SORTING_DIRECTION } from '../../domain/constants.ts';
-import { useSessionAwareApiClient } from '../../ui/api-helper.js';
+import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
 import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import { usageFilterValueToRegExp } from '../../utils/media-usage-utils.ts';
 import MediaLibraryItemUsageModal from './media-library-item-usage-modal.jsx';
 import permissions, { hasUserPermission } from '../../domain/permissions.ts';
 import MediaTrashApiClient from '../../api-clients/media-trash-api-client.ts';
 import LicenseSelect, { ALL_RIGHTS_RESERVED_KEY } from '../license-select.jsx';
-import { useDebouncedFetchingState, useInitialQuery } from '../../ui/hooks.js';
+import { useDebouncedFetchingState, useInitialQuery } from '../../ui/hooks.ts';
 import { ensureAreExcluded, ensureIsExcluded } from '../../utils/array-utils.ts';
 import MediaLibraryApiClient from '../../api-clients/media-library-api-client.ts';
 import ActionButton, { ActionButtonGroup, ACTION_BUTTON_INTENT } from '../action-button.tsx';
-import { createSorter, useSorting, useSortingConfiguration } from '../../ui/sorting-hooks.js';
+import { createSorter, useSorting, useSortingConfiguration } from '../../ui/sorting-hooks.ts';
 import {
   createDateFilter,
   createTextFilter,
   useFiltering,
   useFilteringConfiguration
-} from '../../ui/filtering-hooks.js';
+} from '../../ui/filtering-hooks.ts';
 import {
   confirmMediaFileHardDelete,
   confirmMediaFileRestore,

@@ -1,9 +1,9 @@
 import { Button } from '../../components/ui/button.tsx';
 import classNames from 'classnames';
-import { useIsMounted } from '../../ui/hooks.js';
+import { useIsMounted } from '../../ui/hooks.ts';
 import Markdown from '../../components/markdown.tsx';
 import { IconSquareFilled } from '../../components/icons/icons.tsx';
-import { isTouchDevice } from '../../ui/browser-helper.js';
+import { isTouchDevice } from '../../ui/browser-helper.ts';
 import React, { useEffect, useRef, useState } from 'react';
 import ClientConfig from '../../bootstrap/client-config.ts';
 import { analyzeMediaUrl } from '../../utils/media-utils.ts';

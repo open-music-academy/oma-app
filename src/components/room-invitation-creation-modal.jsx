@@ -3,13 +3,13 @@ import PropTypes from 'prop-types';
 import { Modal } from './modal.tsx';
 import { submitForm, useAppForm } from './form.tsx';
 import Logger from '../common/logger.ts';
-import { useIsMounted } from '../ui/hooks.js';
+import { useIsMounted } from '../ui/hooks.ts';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
-import { handleApiError } from '../ui/error-helper.js';
+import { handleApiError } from '../ui/error-helper.ts';
 import inputValidators from '../utils/input-validators.ts';
 import RoomApiClient from '../api-clients/room-api-client.ts';
-import { useSessionAwareApiClient } from '../ui/api-helper.js';
+import { useSessionAwareApiClient } from '../ui/api-helper.ts';
 import NeverScrollingTextArea from './never-scrolling-text-area.tsx';
 import { modalBodyClassName, modalClassName } from './utility-classes.ts';
 

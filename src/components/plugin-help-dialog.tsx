@@ -4,9 +4,9 @@ import Markdown from './markdown.tsx';
 import Logger from '../common/logger.ts';
 import { useLocale } from './locale-context.jsx';
 import { useTranslation } from 'react-i18next';
-import { handleApiError } from '../ui/error-helper.js';
+import { handleApiError } from '../ui/error-helper.ts';
 import React, { useEffect, useRef, useState } from 'react';
-import { useSessionAwareApiClient } from '../ui/api-helper.js';
+import { useSessionAwareApiClient } from '../ui/api-helper.ts';
 import SettingsApiClient from '../api-clients/settings-api-client.ts';
 import { modalBodyClassName, modalClassName } from './utility-classes.ts';
 

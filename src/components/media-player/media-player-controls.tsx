@@ -1,6 +1,6 @@
 import { Dropdown } from '../dropdown.tsx';
 import { Button } from '../ui/button.tsx';
-import { useIsIOS } from '../../ui/hooks.js';
+import { useIsIOS } from '../../ui/hooks.ts';
 import { useTranslation } from 'react-i18next';
 import React, { Fragment, useId } from 'react';
 import { useNumberFormat } from '../locale-context.jsx';

@@ -15,7 +15,7 @@ import DuplicateIcon from '../icons/general/duplicate-icon.jsx';
 import DragAndDropContainer from '../drag-and-drop-container.tsx';
 import RoomApiClient from '../../api-clients/room-api-client.ts';
 import { DOC_VIEW_QUERY_PARAM } from '../../domain/constants.ts';
-import { useSessionAwareApiClient } from '../../ui/api-helper.js';
+import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
 import DocumentMetadataModal from '../lazy-document-metadata-modal.tsx';
 import { useSetRoomMediaContext } from '../room-media-context.jsx';
 import { confirmDocumentDelete } from '../confirmation-dialogs.jsx';

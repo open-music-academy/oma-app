@@ -5,7 +5,7 @@ import { Modal } from './modal.tsx';
 import { Input } from './input.tsx';
 import { requiredText } from './form-schemas.ts';
 import { submitForm, useAppForm } from './form.tsx';
-import { useIsMounted } from '../ui/hooks.js';
+import { useIsMounted } from '../ui/hooks.ts';
 import { useTranslation } from 'react-i18next';
 import { storagePlanShape } from '../ui/default-prop-types.js';
 import { modalBodyClassName, modalClassName } from './utility-classes.ts';

@@ -17,7 +17,7 @@ import RoomSettings from '../room/room-settings.jsx';
 import RoomIcon from '../icons/general/room-icon.jsx';
 import RoomDocuments from '../room/room-documents.jsx';
 import WriteIcon from '../icons/general/write-icon.jsx';
-import { handleApiError } from '../../ui/error-helper.js';
+import { handleApiError } from '../../ui/error-helper.ts';
 import { FAVORITE_TYPE } from '../../domain/constants.ts';
 import PrivateIcon from '../icons/general/private-icon.jsx';
 import React, { Fragment, useMemo, useState } from 'react';
@@ -26,7 +26,7 @@ import { confirmLeaveRoom } from '../confirmation-dialogs.jsx';
 import IconSettings from '../icons/main-menu/settings-icon.jsx';
 import RoomApiClient from '../../api-clients/room-api-client.ts';
 import RoomDocumentInputs from '../room/room-document-inputs.jsx';
-import { useSessionAwareApiClient } from '../../ui/api-helper.js';
+import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
 import { RoomMediaContextProvider as JsRoomMediaContextProvider } from '../room-media-context.jsx';
 import RoomExitedIcon from '../icons/user-activities/room-exited-icon.jsx';
 import { isRoomInvitedCollaborator, isRoomOwner } from '../../utils/room-utils.ts';
@@ -112,7 +112,7 @@ export default function Room({ initialState }: RoomProps) {
 
   const handleLeaveRoom = async () => {
     try {
-      await roomApiClient.deleteRoomMember({ roomId: room._id, memberUserId: user?._id });
+      await roomApiClient.deleteRoomMember({ roomId: room._id, memberUserId: user?._id as string });
       window.location.href = routes.getDashboardUrl({ tab: 'rooms' });
     } catch (error) {
       handleApiError({ error, t, logger });

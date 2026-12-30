@@ -12,7 +12,7 @@ import ResourceTypeCell from '../resource-type-cell.jsx';
 import ResourceTitleCell from '../resource-title-cell.jsx';
 import DocumentBadgesCell from '../document-bagdes-cell.jsx';
 import { SEARCH_RESOURCE_TYPE } from '../../domain/constants.ts';
-import { useSessionAwareApiClient } from '../../ui/api-helper.js';
+import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
 import RecentContributionsApiClient from '../../api-clients/recent-contributions-api-client.ts';
 import {
   pageSubtitleClassName,

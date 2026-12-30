@@ -1,6 +1,8 @@
 import { useCallback, useState } from 'react';
 
-const queryToValues = query => {
+type PagingValues = { page: number; pageSize: number };
+
+const queryToValues = (query: Record<string, string | undefined>): PagingValues => {
   const pageNumber = Number(query.page);
   const pageSizeNumber = Number(query.pageSize);
   return {
@@ -9,29 +11,29 @@ const queryToValues = query => {
   };
 };
 
-const valuesToQuery = values => ({
+const valuesToQuery = (values: PagingValues) => ({
   page: String(values.page),
   pageSize: String(values.pageSize)
 });
 
-const adjustValuesToItems = (values, items) => ({
+const adjustValuesToItems = (values: PagingValues, items: unknown[]) => ({
   page: Math.max(1, Math.min(values.page, Math.ceil(items.length / values.pageSize))),
   pageSize: values.pageSize
 });
 
-const createPaging = values => ({
+const createPaging = (values: PagingValues) => ({
   values,
   query: valuesToQuery(values)
 });
 
-export function usePaging(initialQuery) {
+export function usePaging(initialQuery: Record<string, string | undefined>) {
   const [paging, setPaging] = useState(() => createPaging(queryToValues(initialQuery)));
 
-  const handlePageChange = useCallback((page, pageSize) => {
+  const handlePageChange = useCallback((page: number, pageSize: number) => {
     setPaging(createPaging({ page, pageSize }));
   }, []);
 
-  const adjustPagingToItems = useCallback(items => {
+  const adjustPagingToItems = useCallback((items: unknown[]) => {
     setPaging(oldPaging => createPaging(adjustValuesToItems(oldPaging.values, items)));
   }, []);
 

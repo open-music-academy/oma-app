@@ -13,7 +13,7 @@ import RegistrationForm from '../registration-form.jsx';
 import ClientConfig from '../../bootstrap/client-config.ts';
 import { makeCompoundWord } from '../../utils/string-utils.ts';
 import UserApiClient from '../../api-clients/user-api-client.ts';
-import { useSessionAwareApiClient } from '../../ui/api-helper.js';
+import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
 
 const VIEW = {
   choices: 'choices',

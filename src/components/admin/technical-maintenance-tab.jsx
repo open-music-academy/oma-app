@@ -6,9 +6,9 @@ import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { useDateFormat } from '../locale-context.jsx';
 import { BATCH_TYPE } from '../../domain/constants.ts';
-import { handleApiError } from '../../ui/error-helper.js';
+import { handleApiError } from '../../ui/error-helper.ts';
 import WarningIcon from '../icons/general/warning-icon.jsx';
-import { useSessionAwareApiClient } from '../../ui/api-helper.js';
+import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
 import BatchApiClient from '../../api-clients/batch-api-client.ts';
 
 const logger = new Logger(import.meta.url);

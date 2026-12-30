@@ -77,6 +77,6 @@ export async function createContainer(environmentValues = {}, appConfig = APP_CO
   return container;
 }
 
-export function disposeContainer(container) {
+export function disposeContainer(container: Container) {
   return container.dispose();
 }

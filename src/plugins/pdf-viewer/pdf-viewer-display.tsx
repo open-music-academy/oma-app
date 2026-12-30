@@ -6,7 +6,7 @@ import PdfDocument from '../../components/pdf-document.tsx';
 import ClientConfig from '../../bootstrap/client-config.ts';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useService } from '../../components/container-context.js';
-import { useIsMounted, useOnComponentUnmount } from '../../ui/hooks.js';
+import { useIsMounted, useOnComponentUnmount } from '../../ui/hooks.ts';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.ts';
 import { contentWidthClassName } from '../../components/utility-classes.ts';
 import type { SectionDisplayProps } from '../plugin-types.ts';

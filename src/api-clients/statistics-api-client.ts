@@ -24,9 +24,9 @@ class StatisticsApiClient {
     registeredUntil,
     daysOfWeek
   }: {
-    registeredFrom: string | null;
-    registeredUntil: string | null;
-    daysOfWeek: string;
+    registeredFrom: number | null;
+    registeredUntil: number | null;
+    daysOfWeek: string | null;
   }) {
     return this.httpClient
       .get('/api/v1/statistics/document-requests', {
@@ -44,8 +44,8 @@ class StatisticsApiClient {
     contributedFrom,
     contributedUntil
   }: {
-    contributedFrom: string | null;
-    contributedUntil: string | null;
+    contributedFrom: number | null;
+    contributedUntil: number | null;
   }) {
     return this.httpClient
       .get('/api/v1/statistics/user-contributions', {
@@ -61,8 +61,8 @@ class StatisticsApiClient {
     contributedUntil
   }: {
     userId: string;
-    contributedFrom: string | null;
-    contributedUntil: string | null;
+    contributedFrom: number | null;
+    contributedUntil: number | null;
   }) {
     return this.httpClient
       .get(`/api/v1/statistics/user-contributions/${encodeURIComponent(userId)}`, {

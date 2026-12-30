@@ -10,14 +10,14 @@ import { IconMail, IconLoader2 } from '../icons/icons.tsx';
 import { Checkbox } from '../checkbox.tsx';
 import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
-import { useLoadingState } from '../../ui/hooks.js';
+import { useLoadingState } from '../../ui/hooks.ts';
 import { useDateFormat } from '../locale-context.jsx';
 import WriteIcon from '../icons/general/write-icon.jsx';
 import MessageIcon from '../icons/general/message-icon.jsx';
 import React, { Fragment, useEffect, useState } from 'react';
 import RoomApiClient from '../../api-clients/room-api-client.ts';
 import { roomMessageShape } from '../../ui/default-prop-types.js';
-import { useSessionAwareApiClient } from '../../ui/api-helper.js';
+import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
 import { confirmRoomMessageDelete } from '../confirmation-dialogs.jsx';
 
 export default function MessageBoard({ roomId, initialMessages, canManageMessages }) {

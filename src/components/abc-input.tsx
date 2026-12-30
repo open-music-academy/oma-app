@@ -8,7 +8,7 @@ import reactDropzoneNs from 'react-dropzone';
 import { useTranslation } from 'react-i18next';
 import InputAndPreview from './input-and-preview.tsx';
 import PreviewIcon from './icons/general/preview-icon.jsx';
-import { handleError, handleWarning } from '../ui/error-helper.js';
+import { handleError, handleWarning } from '../ui/error-helper.ts';
 import NeverScrollingTextArea from './never-scrolling-text-area.tsx';
 import { convertMusicXmlToAbc, transposeAbc } from '../utils/abc-tools/index.ts';
 import { IconArrowsDownUp, IconSourceCode, IconTool } from './icons/icons.tsx';

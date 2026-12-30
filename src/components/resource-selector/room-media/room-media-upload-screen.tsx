@@ -13,7 +13,7 @@ import FilesUploadViewer from '../shared/files-upload-viewer.tsx';
 import type { UploadItem } from '../shared/files-upload-viewer.tsx';
 import type { CommonMediaFile } from '../shared/types.ts';
 import RoomApiClient from '../../../api-clients/room-api-client.ts';
-import { useSessionAwareApiClient } from '../../../ui/api-helper.js';
+import { useSessionAwareApiClient } from '../../../ui/api-helper.ts';
 import { STORAGE_FILE_UPLOAD_LIMIT_IN_BYTES } from '../../../domain/constants.ts';
 import { useRoomMediaContext, useSetRoomMediaContext } from '../../room-media-context.jsx';
 import { isEditableImageFile, processFileBeforeUpload } from '../../../utils/storage-utils.ts';

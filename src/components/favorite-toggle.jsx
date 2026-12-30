@@ -5,12 +5,12 @@ import { Button } from './ui/button.tsx';
 import routes from '../utils/routes.ts';
 import Logger from '../common/logger.ts';
 import { useTranslation } from 'react-i18next';
-import { useGetCurrentUrl } from '../ui/hooks.js';
-import { handleApiError } from '../ui/error-helper.js';
+import { useGetCurrentUrl } from '../ui/hooks.ts';
+import { handleApiError } from '../ui/error-helper.ts';
 import { useSetUser, useUser } from './user-context.jsx';
 import React, { Fragment, useEffect, useState } from 'react';
 import UserApiClient from '../api-clients/user-api-client.ts';
-import { useSessionAwareApiClient } from '../ui/api-helper.js';
+import { useSessionAwareApiClient } from '../ui/api-helper.ts';
 import { IconHeart, IconHeartFilled } from './icons/icons.tsx';
 import { noop } from '../utils/noop.ts';
 

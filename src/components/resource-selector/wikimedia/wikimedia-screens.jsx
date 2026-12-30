@@ -1,7 +1,7 @@
 import { toast } from 'sonner';
 import PropTypes from 'prop-types';
 import urlUtils from '../../../utils/url-utils.ts';
-import { useIsMounted } from '../../../ui/hooks.js';
+import { useIsMounted } from '../../../ui/hooks.ts';
 import { useService } from '../../container-context.js';
 import { ensureIsUnique } from '../../../utils/array-utils.ts';
 import WikimediaSearchScreen from './wikimedia-search-screen.tsx';

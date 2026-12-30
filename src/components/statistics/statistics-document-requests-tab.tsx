@@ -6,7 +6,7 @@ import FilterInput from '../filter-input.tsx';
 import type { DataTableColumn, DataTableColumnMeta } from '../data-table.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconTableDown } from '../icons/icons.tsx';
-import { usePaging } from '../../ui/paging-hooks.js';
+import { usePaging } from '../../ui/paging-hooks.ts';
 import { useService } from '../container-context.js';
 import { objectsToCsv } from '../../utils/csv-utils.ts';
 import DaysOfWeekSelect from '../days-of-week-select.tsx';
@@ -17,31 +17,19 @@ import { Tooltip } from '../tooltip.tsx';
 import { Button } from '../ui/button.tsx';
 import MultiSortingSelector from '../multi-sorting-selector.jsx';
 import React, { useCallback, useEffect, useState } from 'react';
-import { useSessionAwareApiClient } from '../../ui/api-helper.js';
+import { useSessionAwareApiClient } from '../../ui/api-helper.ts';
 import { useNumberFormat } from '../locale-context.jsx';
 import { DAY_OF_WEEK, SORTING_DIRECTION } from '../../domain/constants.ts';
 import StatisticsApiClient from '../../api-clients/statistics-api-client.ts';
-import { useDebouncedFetchingState, useInitialQuery } from '../../ui/hooks.js';
-import { createSorter, useSorting, useSortingConfiguration } from '../../ui/sorting-hooks.js';
+import { useDebouncedFetchingState, useInitialQuery } from '../../ui/hooks.ts';
+import { type SortingValues, createSorter, useSorting, useSortingConfiguration } from '../../ui/sorting-hooks.ts';
 import {
   createDateFilter,
-  createTextFilter as jsCreateTextFilter,
+  createTextFilter,
   useFiltering,
   useFilteringConfiguration
-} from '../../ui/filtering-hooks.js';
+} from '../../ui/filtering-hooks.ts';
 import { tableWithPaginationClassName } from '../utility-classes.ts';
-
-// JavaScript modules whose inferred types are too narrow (their optional arguments)
-const createTextFilter = jsCreateTextFilter as unknown as <TItem>(
-  name: string,
-  filterFunc?: ((item: TItem, filterValue: string) => boolean) | null,
-  options?: {
-    defaultValue?: string;
-    prepareFilterValue?: (filterValue: string) => string;
-    skipFilterIf?: (filterValue: string) => boolean;
-  }
-) => ReturnType<typeof jsCreateTextFilter>;
-const getDocUrl = routes.getDocUrl as unknown as (args: { id: string; slug: string }) => string;
 
 type DocumentRequestCounter = {
   documentId: string;
@@ -107,7 +95,7 @@ const loggedInCountSorter = createSorter(
 
 const sortingParams = {
   sorters: [totalCountSorter, readCountSorter, writeCountSorter, anonymousCountSorter, loggedInCountSorter],
-  defaultSorting: [['totalCount', SORTING_DIRECTION.desc]]
+  defaultSorting: [['totalCount', SORTING_DIRECTION.desc]] as SortingValues
 };
 
 function StatisticsDocumentRequestsTab() {
@@ -253,7 +241,7 @@ function StatisticsDocumentRequestsTab() {
   };
 
   const renderDocument = (item: DocumentRequestCounter) => {
-    const documentUrl = getDocUrl({ id: item.documentId, slug: item.documentSlug });
+    const documentUrl = routes.getDocUrl({ id: item.documentId, slug: item.documentSlug });
     return (
       <a href={documentUrl} className="line-clamp-1 no-underline">
         {item.documentTitle}

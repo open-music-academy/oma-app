@@ -4,7 +4,7 @@ import type { MeiVoice, VoiceVolumes } from './mei-voice-utils.ts';
 import CopyrightNotice from '../../components/copyright-notice.tsx';
 import ClientConfig from '../../bootstrap/client-config.ts';
 import HttpClient from '../../api-clients/http-client.ts';
-import { useDebouncedCallback, useIsMounted } from '../../ui/hooks.js';
+import { useDebouncedCallback, useIsMounted } from '../../ui/hooks.ts';
 import React, { useEffect, useState } from 'react';
 import MeiStudioPracticeControls from './mei-studio-practice-controls.tsx';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.ts';

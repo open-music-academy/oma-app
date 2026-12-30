@@ -8,7 +8,7 @@ import { IconLink } from '../../icons/icons.tsx';
 import ResourcePreview from './resource-preview.jsx';
 import BreakIntoWords from '../../break-into-words.tsx';
 import { useService } from '../../container-context.js';
-import { handleError } from '../../../ui/error-helper.js';
+import { handleError } from '../../../ui/error-helper.ts';
 import ClientConfig from '../../../bootstrap/client-config.ts';
 import { getAccessibleUrl } from '../../../utils/source-utils.ts';
 import { browserFileType } from '../../../ui/default-prop-types.js';

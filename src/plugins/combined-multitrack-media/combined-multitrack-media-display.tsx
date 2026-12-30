@@ -1,4 +1,4 @@
-import { useIsMounted } from '../../ui/hooks.js';
+import { useIsMounted } from '../../ui/hooks.ts';
 import Markdown from '../../components/markdown.tsx';
 import ClientConfig from '../../bootstrap/client-config.ts';
 import React, { Fragment, useEffect, useState } from 'react';

@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import mime from 'mime';
 
 const CATEGORY_TEXT = 'text';
@@ -13,7 +14,21 @@ const CATEGORY_PROGRAM = 'program';
 const CATEGORY_FOLDER = 'folder';
 const CATEGORY_UNKNOWN = 'unknown';
 
-const predefinedMappings = {
+type MimeTypeCategory =
+  | typeof CATEGORY_TEXT
+  | typeof CATEGORY_MARKUP
+  | typeof CATEGORY_IMAGE
+  | typeof CATEGORY_VIDEO
+  | typeof CATEGORY_AUDIO
+  | typeof CATEGORY_ARCHIVE
+  | typeof CATEGORY_DOCUMENT
+  | typeof CATEGORY_SPREADSHEET
+  | typeof CATEGORY_PRESENTATION
+  | typeof CATEGORY_PROGRAM
+  | typeof CATEGORY_FOLDER
+  | typeof CATEGORY_UNKNOWN;
+
+const predefinedMappings: Record<string, MimeTypeCategory> = {
   // Archive:
   'application/x-cpio': CATEGORY_ARCHIVE,
   'application/x-shar': CATEGORY_ARCHIVE,
@@ -201,10 +216,10 @@ const resourceKeyMap = {
   [CATEGORY_UNKNOWN]: 'mimeTypeHelper:mimeTypeCategoryUnknown'
 };
 
-const localizeCategory = (cat, t) => t(resourceKeyMap[cat]);
+const localizeCategory = (cat: MimeTypeCategory, t: TFunction) => t(resourceKeyMap[cat]);
 
 // Never returns CATEGORY_FOLDER
-function getCategory(pathOrExtension) {
+function getCategory(pathOrExtension: string): MimeTypeCategory {
   const mimeType = mime.getType(pathOrExtension);
   if (!mimeType) {
     return CATEGORY_UNKNOWN;

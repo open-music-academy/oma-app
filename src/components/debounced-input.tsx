@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import type { ChangeEvent, ElementType, FocusEvent, KeyboardEvent, RefObject } from 'react';
 import { Input } from './input.tsx';
 import type { InputProps, TextAreaProps } from './input.tsx';
-import { useDebouncedCallback } from '../ui/hooks.js';
+import { useDebouncedCallback } from '../ui/hooks.ts';
 import { noop } from '../utils/noop.ts';
 
 // An input (or, with `elementType`, a text area) that shows every keystroke at once but reports changes only after

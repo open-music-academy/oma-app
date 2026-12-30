@@ -1,6 +1,6 @@
 import { Dropdown } from '../../components/dropdown.tsx';
 import { useTranslation } from 'react-i18next';
-import { useStableCallback } from '../../ui/hooks.js';
+import { useStableCallback } from '../../ui/hooks.ts';
 import React, { useEffect, useRef, useState } from 'react';
 import { CELL_TYPE, DESIGNER_CELL_ACTION, DESIGNER_CELL_TYPE } from './table-utils.ts';
 import {

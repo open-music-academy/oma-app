@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import { isTouchDevice } from '../../ui/browser-helper.js';
+import { isTouchDevice } from '../../ui/browser-helper.ts';
 import { usePercentageFormat } from '../locale-context.jsx';
 import React, { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { ensureValidMediaPosition, formatMediaPosition } from '../../utils/media-utils.ts';

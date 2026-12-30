@@ -1,5 +1,5 @@
 import Logger from '../../common/logger.ts';
-import { isBrowser } from '../../ui/browser-helper.js';
+import { isBrowser } from '../../ui/browser-helper.ts';
 import { determineMediaDuration } from '../../utils/media-utils.ts';
 import { getDisposalInfo, DISPOSAL_PRIORITY } from '../../common/di.ts';
 

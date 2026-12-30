@@ -23,14 +23,14 @@ A request passes from the controller to services to stores. Services and `src/ut
 `src/common/di.ts` is a small container of singletons.
 
 - A class names its dependencies in `static dependencies = [...]` and receives the instances in its constructor, in the same order. The container creates an instance when it is first needed; classes need no registration.
-- Instances that need asynchronous or special setup (`ServerConfig`, `Database`, `Cdn`, `ResourceManager`, `PluginRegistry` and others) are created in `src/bootstrap/server-bootstrapper.js` or `client-bootstrapper.js` and registered with `container.registerInstance()`.
+- Instances that need asynchronous or special setup (`ServerConfig`, `Database`, `Cdn`, `ResourceManager`, `PluginRegistry` and others) are created in `src/bootstrap/server-bootstrapper.ts` or `client-bootstrapper.ts` and registered with `container.registerInstance()`.
 - Circular dependencies throw an error that names the circle.
 - On shutdown, objects with a `[getDisposalInfo]()` method are disposed in groups: server, domain (the job scheduler), storage.
 - React components get instances with `useService(SomeClass)` from `src/components/container-context.js`.
 
 ## Start of the server
 
-`src/index.js`:
+`src/index.ts`:
 
 1. Create the container: read the configuration, connect to MongoDB and S3, load translations and plugins, load all page components and plugin components, so that rendering needs no asynchronous import.
 2. Listen, in maintenance mode: requests get status 503, `/healthcheck` answers with `mode: "maintenance"`.
@@ -83,7 +83,7 @@ A page component gets everything it shows at first as `initialState` from its co
 
 1. The controller calls `pageRenderer.sendPage(req, res, PAGE_NAME.x, initialState)`.
 2. `PageRenderer` (`src/server/page-renderer.tsx`) renders the page inside `Root` to HTML and writes the data into `window.__*__` globals, escaped with `htmlescape`: user, settings, language, licenses, client configuration, `initialState` and others.
-3. The browser runs `hydrateApp()` (`src/bootstrap/client-bootstrapper.js`): it builds the client container from the globals, loads the page's chunk and the translations, runs the page's preloader and hydrates.
+3. The browser runs `hydrateApp()` (`src/bootstrap/client-bootstrapper.ts`): it builds the client container from the globals, loads the page's chunk and the translations, runs the page's preloader and hydrates.
 
 - **Every page is a chunk of its own.** `src/domain/page-resolver.ts` maps page names to dynamic imports, and the component file is named like the page. The build writes the files that each page and each plugin's display need to `dist/page-files.json`, and the server adds preload links for them, so loading on demand causes no chain of requests.
 - **`clientPreloader`:** a class that a page component names as a static property. Its `preload({ initialState, request })` loads what the first render needs, before hydration. The document, revision, comparison and document input pages load the displays of the plugins they show this way. Without it, the first client render would differ from the server's HTML.
