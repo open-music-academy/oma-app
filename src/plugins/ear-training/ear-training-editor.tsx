@@ -5,15 +5,14 @@ import cloneDeep from '../../utils/clone-deep.js';
 import { Radio } from '../../components/radio.tsx';
 import { Button } from '../../components/ui/button.tsx';
 import { Divider } from '../../components/divider.tsx';
-import EarTrainingInfo from './ear-training-info.jsx';
-import AbcInput from '../../components/abc-input.jsx';
+import EarTrainingInfo from './ear-training-info.tsx';
+import AbcInput from '../../components/abc-input.tsx';
 import UrlInput from '../../components/url-input.tsx';
 import ItemPanel from '../../components/item-panel.tsx';
 import React, { Fragment, useId, useRef } from 'react';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import { useService } from '../../components/container-context.js';
-import { sectionEditorProps } from '../../ui/default-prop-types.js';
-import { SOUND_MODE, TESTS_ORDER, TEST_MODE } from './constants.js';
+import { SOUND_MODE, TESTS_ORDER, TEST_MODE } from './constants.ts';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import DragAndDropContainer from '../../components/drag-and-drop-container.tsx';
 import CopyrightNoticeEditor from '../../components/copyright-notice-editor.tsx';
@@ -24,44 +23,51 @@ import { swapItemsAt, removeItemAt, ensureIsExcluded, moveItem } from '../../uti
 import { SOURCE_TYPE } from '../../domain/constants.js';
 import { Form, FormItem } from '../../components/form.tsx';
 import { inputAndButtonClassName } from '../../components/utility-classes.ts';
+import type { SectionEditorProps } from '../plugin-types.ts';
+import type { EarTrainingContent } from './ear-training-info.tsx';
+import type { ChangeEvent } from 'react';
+import type { RadioChangeEvent } from '../../components/radio.tsx';
+import type { DragAndDropItem, DragAndDropItemState } from '../../components/drag-and-drop-container.tsx';
+
+type EarTrainingTest = EarTrainingContent['tests'][number];
 
 const RadioGroup = Radio.Group;
 const RadioButton = Radio.Button;
 
-function EarTrainingEditor({ content, onContentChanged }) {
+function EarTrainingEditor({ content, onContentChanged }: SectionEditorProps<EarTrainingContent>) {
   const droppableIdRef = useRef(useId());
   const { t } = useTranslation('earTraining');
-  const earTrainingInfo = useService(EarTrainingInfo);
+  const earTrainingInfo = useService(EarTrainingInfo) as EarTrainingInfo;
 
   const { tests } = content;
 
-  const changeContent = newContentValues => {
+  const changeContent = (newContentValues: Partial<EarTrainingContent>) => {
     const newContent = { ...content, ...newContentValues };
     onContentChanged(newContent);
   };
 
-  const handleTitleChanged = event => {
+  const handleTitleChanged = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { value } = event.target;
     changeContent({ title: value });
   };
 
-  const handleWidthChanged = newValue => {
+  const handleWidthChanged = (newValue: number) => {
     changeContent({ width: newValue });
   };
 
-  const handleQuestionAbcCodeChanged = (event, index) => {
+  const handleQuestionAbcCodeChanged = (event: ChangeEvent<HTMLTextAreaElement>, index: number) => {
     const { value } = event.target;
     const newTests = tests.map((test, i) => (i === index ? { ...test, questionAbcCode: value } : test));
     changeContent({ tests: newTests });
   };
 
-  const handleAnswerAbcCodeChanged = (event, index) => {
+  const handleAnswerAbcCodeChanged = (event: ChangeEvent<HTMLTextAreaElement>, index: number) => {
     const { value } = event.target;
     const newTests = tests.map((test, i) => (i === index ? { ...test, answerAbcCode: value } : test));
     changeContent({ tests: newTests });
   };
 
-  const handleDeleteTest = index => {
+  const handleDeleteTest = (index: number) => {
     const newTests = removeItemAt(tests, index);
     changeContent({ tests: newTests });
   };
@@ -72,29 +78,29 @@ function EarTrainingEditor({ content, onContentChanged }) {
     changeContent({ tests: newTests });
   };
 
-  const handleMoveTestUp = index => {
+  const handleMoveTestUp = (index: number) => {
     const newTests = swapItemsAt(tests, index, index - 1);
     changeContent({ tests: newTests });
   };
 
-  const handleMoveTestDown = index => {
+  const handleMoveTestDown = (index: number) => {
     const newTests = swapItemsAt(tests, index, index + 1);
     changeContent({ tests: newTests });
   };
 
-  const handleMoveTest = (fromIndex, toIndex) => {
+  const handleMoveTest = (fromIndex: number, toIndex: number) => {
     changeContent({ tests: moveItem(tests, fromIndex, toIndex) });
   };
 
-  const handleTestsOrderChange = event => {
+  const handleTestsOrderChange = (event: RadioChangeEvent<EarTrainingContent['testsOrder']>) => {
     changeContent({ testsOrder: event.target.value });
   };
 
-  const handleTestModeChange = (event, index) => {
+  const handleTestModeChange = (event: RadioChangeEvent<EarTrainingTest['testMode']>, index: number) => {
     const { value } = event.target;
 
     const oldTest = tests[index];
-    const newTest = {
+    const newTest: EarTrainingTest = {
       ...earTrainingInfo.getDefaultTest(),
       key: oldTest.key,
       testMode: value,
@@ -114,11 +120,11 @@ function EarTrainingEditor({ content, onContentChanged }) {
     changeContent({ tests: newTests });
   };
 
-  const handleSoundModeChange = (event, index) => {
+  const handleSoundModeChange = (event: RadioChangeEvent<EarTrainingTest['soundMode']>, index: number) => {
     const { value } = event.target;
 
     const oldTest = tests[index];
-    const newTest = cloneDeep(oldTest);
+    const newTest: EarTrainingTest = cloneDeep(oldTest);
 
     switch (value) {
       case SOUND_MODE.abcMidi:
@@ -146,61 +152,66 @@ function EarTrainingEditor({ content, onContentChanged }) {
     changeContent({ tests: newTests });
   };
 
-  const handleQuestionImageSourceUrlChange = (value, index) => {
+  const handleQuestionImageSourceUrlChange = (value: string, index: number) => {
     const newTests = cloneDeep(tests);
     newTests[index].questionImage.sourceUrl = value;
     changeContent({ tests: newTests });
   };
 
-  const handleQuestionImageCopyrightNoticeChange = (value, index) => {
+  const handleQuestionImageCopyrightNoticeChange = (value: string, index: number) => {
     const newTests = cloneDeep(tests);
     newTests[index].questionImage.copyrightNotice = value;
     changeContent({ tests: newTests });
   };
 
-  const handleAnswerImageSourceUrlChange = (value, index) => {
+  const handleAnswerImageSourceUrlChange = (value: string, index: number) => {
     const newTests = cloneDeep(tests);
     newTests[index].answerImage.sourceUrl = value;
     changeContent({ tests: newTests });
   };
 
-  const handleAnswerImageCopyrightNoticeChange = (value, index) => {
+  const handleAnswerImageCopyrightNoticeChange = (value: string, index: number) => {
     const newTests = cloneDeep(tests);
     newTests[index].answerImage.copyrightNotice = value;
     changeContent({ tests: newTests });
   };
 
-  const handleSourceSoundSourceUrlChange = (value, index) => {
+  const handleSourceSoundSourceUrlChange = (value: string, index: number) => {
     const newTests = cloneDeep(tests);
     newTests[index].sourceSound.sourceUrl = value;
     changeContent({ tests: newTests });
   };
 
-  const handleSourceSoundPlaybackRangeChange = (value, index) => {
+  const handleSourceSoundPlaybackRangeChange = (value: number[], index: number) => {
     const newTests = cloneDeep(tests);
     newTests[index].sourceSound.playbackRange = value;
     changeContent({ tests: newTests });
   };
 
-  const handleSourceSoundCopyrightNoticeChange = (value, index) => {
+  const handleSourceSoundCopyrightNoticeChange = (value: string, index: number) => {
     const newTests = cloneDeep(tests);
     newTests[index].sourceSound.copyrightNotice = value;
     changeContent({ tests: newTests });
   };
 
-  const handleSourceSoundInitialVolumeChange = (value, index) => {
+  const handleSourceSoundInitialVolumeChange = (value: number, index: number) => {
     const newTests = cloneDeep(tests);
     newTests[index].sourceSound.initialVolume = value;
     changeContent({ tests: newTests });
   };
 
-  const handleAbcMidiSoundInitialVolumeChange = (value, index) => {
+  const handleAbcMidiSoundInitialVolumeChange = (value: number, index: number) => {
     const newTests = cloneDeep(tests);
     newTests[index].abcMidiSound.initialVolume = value;
     changeContent({ tests: newTests });
   };
 
-  const renderCopyrightNoticeInput = (index, value, sourceUrl, handleValueChange) => {
+  const renderCopyrightNoticeInput = (
+    index: number,
+    value: string,
+    sourceUrl: string,
+    handleValueChange: (value: string, index: number) => void
+  ) => {
     return (
       <FormItem label={t('common:copyrightNotice')} columns="editor">
         <CopyrightNoticeEditor
@@ -213,7 +224,13 @@ function EarTrainingEditor({ content, onContentChanged }) {
     );
   };
 
-  const renderTestItemPanel = ({ test, index, dragHandleProps, isDragged, isOtherDragged }) => {
+  const renderTestItemPanel = ({
+    test,
+    index,
+    dragHandleProps,
+    isDragged,
+    isOtherDragged
+  }: { test: EarTrainingTest; index: number } & DragAndDropItemState) => {
     return (
       <ItemPanel
         index={index}
@@ -228,7 +245,10 @@ function EarTrainingEditor({ content, onContentChanged }) {
         onDelete={handleDeleteTest}
       >
         <FormItem label={t('testMode')} columns="editor">
-          <RadioGroup value={test.testMode} onChange={event => handleTestModeChange(event, index)}>
+          <RadioGroup
+            value={test.testMode}
+            onChange={(event: RadioChangeEvent<EarTrainingTest['testMode']>) => handleTestModeChange(event, index)}
+          >
             <RadioButton value={TEST_MODE.image}>{t('testModeImage')}</RadioButton>
             <RadioButton value={TEST_MODE.abcCode}>{t('testModeAbcCode')}</RadioButton>
           </RadioGroup>
@@ -292,7 +312,10 @@ function EarTrainingEditor({ content, onContentChanged }) {
         <Divider plain>{t('audio')}</Divider>
 
         <FormItem label={t('soundMode')} columns="editor">
-          <RadioGroup value={test.soundMode} onChange={event => handleSoundModeChange(event, index)}>
+          <RadioGroup
+            value={test.soundMode}
+            onChange={(event: RadioChangeEvent<EarTrainingTest['soundMode']>) => handleSoundModeChange(event, index)}
+          >
             <RadioButton value={SOUND_MODE.source}>{t('soundModeSource')}</RadioButton>
             <RadioButton value={SOUND_MODE.abcMidi} disabled={test.testMode !== TEST_MODE.abcCode}>
               {t('soundModeAbcMidi')}
@@ -316,7 +339,7 @@ function EarTrainingEditor({ content, onContentChanged }) {
                 />
                 <MediaRangeSelector
                   sourceUrl={test.sourceSound.sourceUrl}
-                  range={test.sourceSound.playbackRange}
+                  range={test.sourceSound.playbackRange as [number, number]}
                   onRangeChange={value => handleSourceSoundPlaybackRangeChange(value, index)}
                 />
               </div>
@@ -354,7 +377,7 @@ function EarTrainingEditor({ content, onContentChanged }) {
     );
   };
 
-  const dragAndDropPanelItems = tests.map((test, index) => ({
+  const dragAndDropPanelItems: DragAndDropItem[] = tests.map((test, index) => ({
     key: test.key,
     render: ({ dragHandleProps, isDragged, isOtherDragged }) =>
       renderTestItemPanel({ test, index, dragHandleProps, isDragged, isOtherDragged })
@@ -390,9 +413,5 @@ function EarTrainingEditor({ content, onContentChanged }) {
     </div>
   );
 }
-
-EarTrainingEditor.propTypes = {
-  ...sectionEditorProps
-};
 
 export default EarTrainingEditor;

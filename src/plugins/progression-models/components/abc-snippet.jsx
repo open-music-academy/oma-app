@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import AbcPlayer from '../../../components/abc-player.jsx';
-import AbcNotation from '../../../components/abc-notation.jsx';
+import AbcPlayer from '../../../components/abc-player.tsx';
+import AbcNotation from '../../../components/abc-notation.tsx';
 
 function AbcSnippet({ playableABC = '' }) {
   const { t } = useTranslation('musikisum/educandu-plugin-progression-models');

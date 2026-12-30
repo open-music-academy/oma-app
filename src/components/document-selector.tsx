@@ -109,7 +109,6 @@ function DocumentSelector({
     <div className={inputAndButtonClassName}>
       <Select
         showSearch
-        className=""
         allowClear
         loading={loading}
         filterOption={false}

@@ -4,8 +4,8 @@ import { Tooltip } from '../../components/tooltip.tsx';
 import { useTranslation } from 'react-i18next';
 import { IconArrowsLeftRight } from '../../components/icons/icons.tsx';
 import Markdown from '../../components/markdown.tsx';
-import AbcPlayer from '../../components/abc-player.jsx';
-import AbcNotation from '../../components/abc-notation.jsx';
+import AbcPlayer from '../../components/abc-player.tsx';
+import AbcNotation from '../../components/abc-notation.tsx';
 import ClientConfig from '../../bootstrap/client-config.js';
 import CardSelector from '../../components/card-selector.tsx';
 import React, { Fragment, useEffect, useState } from 'react';
@@ -13,38 +13,42 @@ import { MEDIA_SCREEN_MODE } from '../../domain/constants.js';
 import IterationPanel from '../../components/iteration-panel.tsx';
 import { useService } from '../../components/container-context.js';
 import CopyrightNotice from '../../components/copyright-notice.tsx';
-import { SOUND_MODE, TESTS_ORDER, TEST_MODE } from './constants.js';
-import { sectionDisplayProps } from '../../ui/default-prop-types.js';
+import { SOUND_MODE, TESTS_ORDER, TEST_MODE } from './constants.ts';
 import MediaPlayer from '../../components/media-player/media-player.jsx';
 import { ensureIsIncluded, shuffleItems } from '../../utils/array-utils.js';
 import { getAccessibleUrl, isInternalSourceType } from '../../utils/source-utils.ts';
-import { contentWidthClassName } from '../../components/utility-classes.ts';
+import { contentWidthClassName, testsControlPanelClassName } from '../../components/utility-classes.ts';
+import type { SectionDisplayProps } from '../plugin-types.ts';
+import type { EarTrainingContent } from './ear-training-info.tsx';
+import type { RadioChangeEvent } from '../../components/radio.tsx';
+import type { TuneObjectArray } from 'abcjs';
 
 const RadioButton = Radio.Button;
 const RadioGroup = Radio.Group;
 
-function EarTrainingDisplay({ content }) {
-  const [tests, setTests] = useState([]);
+function EarTrainingDisplay({ content }: SectionDisplayProps<EarTrainingContent>) {
+  const [tests, setTests] = useState<EarTrainingContent['tests']>([]);
   const { t } = useTranslation('earTraining');
-  const clientConfig = useService(ClientConfig);
+  const clientConfig = useService(ClientConfig) as { cdnRootUrl: string };
   const [currentTestIndex, setCurrentTestIndex] = useState(0);
-  const [viewedTestIndices, setViewedTestIndices] = useState([0]);
-  const [renderResultForAnswer, setRenderResultForAnswer] = useState(null);
+  const [viewedTestIndices, setViewedTestIndices] = useState<number[]>([0]);
+  const [renderResultForAnswer, setRenderResultForAnswer] = useState<TuneObjectArray | null>(null);
   const [isCurrentTestAnswerVisible, setIsCurrentTestAnswerVisible] = useState(false);
 
   const { title, width } = content;
-  const currentTest = tests[currentTestIndex] || null;
+  // Undefined only until the effect below has set the tests
+  const currentTest = tests[currentTestIndex];
 
   useEffect(() => {
     setTests(content.testsOrder === TESTS_ORDER.random ? shuffleItems(content.tests) : content.tests);
   }, [content.testsOrder, content.tests]);
 
-  const handleAnswerVisibilityChange = event => {
+  const handleAnswerVisibilityChange = (event: RadioChangeEvent<boolean>) => {
     const { value } = event.target;
     setIsCurrentTestAnswerVisible(value);
   };
 
-  const handleTestCardSelected = testIndex => {
+  const handleTestCardSelected = (testIndex: number) => {
     if (currentTestIndex !== testIndex) {
       setCurrentTestIndex(testIndex);
       setViewedTestIndices(ensureIsIncluded(viewedTestIndices, testIndex));
@@ -86,7 +90,7 @@ function EarTrainingDisplay({ content }) {
       });
 
       return (
-        <div className="EarTrainingDisplay-soundPlayer mx-auto mt-5">
+        <div className="mx-auto mt-5">
           {!!url && (
             <MediaPlayer
               allowDownload={allowDownload}
@@ -105,7 +109,7 @@ function EarTrainingDisplay({ content }) {
     }
 
     return (
-      <div className="EarTrainingDisplay-soundPlayer mx-auto mt-5">
+      <div className="mx-auto mt-5">
         <AbcPlayer renderResult={renderResultForAnswer} initialVolume={currentTest.abcMidiSound.initialVolume} />
       </div>
     );
@@ -117,23 +121,21 @@ function EarTrainingDisplay({ content }) {
   }));
 
   return (
-    <div className="EarTrainingDisplay fa5">
-      <div
-        className={`EarTrainingDisplay-contentWrapper mx-auto flex max-w-full flex-col text-center ${contentWidthClassName(width)}`}
-      >
+    <div>
+      <div className={`mx-auto flex max-w-full flex-col text-center ${contentWidthClassName(width)}`}>
         <h3>
           <Markdown inline>{title}</Markdown>
         </h3>
         {!!tests.length && (
-          <div className="EarTrainingDisplay-test my-[15px] rounded-md p-2.5 [border:1px_solid_var(--oma-border)]">
+          <div className="my-[15px] rounded-md p-2.5 [border:1px_solid_var(--oma-border)]">
             {currentTest.testMode === TEST_MODE.image && (
               <Fragment>
-                <div className="EarTrainingDisplay-images grid grid-cols-[1fr] grid-rows-[1fr] items-center justify-items-center">
+                <div className="grid grid-cols-[1fr] grid-rows-[1fr] items-center justify-items-center">
                   <img
                     className={classNames(
-                      'EarTrainingDisplay-image max-w-full [grid-column:1] [grid-row:1]',
+                      'max-w-full [grid-column:1] [grid-row:1]',
                       isCurrentTestAnswerVisible
-                        ? 'EarTrainingDisplay-image--visible visible opacity-100 [transition:opacity_300ms_ease,visibility_300ms_step-start]'
+                        ? 'visible opacity-100 [transition:opacity_300ms_ease,visibility_300ms_step-start]'
                         : 'invisible opacity-0 [transition:opacity_300ms_ease,visibility_300ms_step-end]'
                     )}
                     src={getAccessibleUrl({
@@ -143,9 +145,9 @@ function EarTrainingDisplay({ content }) {
                   />
                   <img
                     className={classNames(
-                      'EarTrainingDisplay-image max-w-full [grid-column:1] [grid-row:1]',
+                      'max-w-full [grid-column:1] [grid-row:1]',
                       !isCurrentTestAnswerVisible
-                        ? 'EarTrainingDisplay-image--visible visible opacity-100 [transition:opacity_300ms_ease,visibility_300ms_step-start]'
+                        ? 'visible opacity-100 [transition:opacity_300ms_ease,visibility_300ms_step-start]'
                         : 'invisible opacity-0 [transition:opacity_300ms_ease,visibility_300ms_step-end]'
                     )}
                     src={getAccessibleUrl({
@@ -164,19 +166,19 @@ function EarTrainingDisplay({ content }) {
               </Fragment>
             )}
             {currentTest.testMode === TEST_MODE.abcCode && (
-              <div className="EarTrainingDisplay-testAbcWrapper grid">
+              <div className="grid">
                 <div
                   className={classNames(
-                    'EarTrainingDisplay-testAbc [grid-column:1] [grid-row:1]',
-                    !isCurrentTestAnswerVisible ? 'is-visible visible' : 'invisible'
+                    '[grid-column:1] [grid-row:1]',
+                    !isCurrentTestAnswerVisible ? 'visible' : 'invisible'
                   )}
                 >
                   <AbcNotation abcCode={currentTest.questionAbcCode} />
                 </div>
                 <div
                   className={classNames(
-                    'EarTrainingDisplay-testAbc [grid-column:1] [grid-row:1]',
-                    !!isCurrentTestAnswerVisible ? 'is-visible visible' : 'invisible'
+                    '[grid-column:1] [grid-row:1]',
+                    isCurrentTestAnswerVisible ? 'visible' : 'invisible'
                   )}
                 >
                   <AbcNotation abcCode={currentTest.answerAbcCode} onRender={setRenderResultForAnswer} />
@@ -185,21 +187,21 @@ function EarTrainingDisplay({ content }) {
             )}
             {renderSoundPlayer()}
             <RadioGroup
-              className="EarTrainingDisplay-radioGroup"
+              className="mx-auto mt-[15px] flex max-w-fit"
               value={isCurrentTestAnswerVisible}
               onChange={handleAnswerVisibilityChange}
             >
-              <RadioButton className="EarTrainingDisplay-radioButton flex select-none justify-center" value={false}>
+              <RadioButton className="flex select-none justify-center" value={false}>
                 {t('common:question')}
               </RadioButton>
-              <RadioButton className="EarTrainingDisplay-radioButton flex select-none justify-center" value>
+              <RadioButton className="flex select-none justify-center" value>
                 {t('common:answer')}
               </RadioButton>
             </RadioGroup>
           </div>
         )}
         {testCards.length > 1 && (
-          <div className="EarTrainingDisplay-controlPanel">
+          <div className={testsControlPanelClassName}>
             <div>
               <CardSelector
                 cards={testCards}
@@ -210,7 +212,10 @@ function EarTrainingDisplay({ content }) {
               />
               {content.testsOrder === TESTS_ORDER.random && (
                 <Tooltip title={t('common:randomizedTests')}>
-                  <IconArrowsLeftRight aria-label="Randomized order" className="EarTrainingDisplay-randomTestsIcon" />
+                  <IconArrowsLeftRight
+                    aria-label="Randomized order"
+                    className="ml-[5px] text-(length:--oma-font-size-xs)"
+                  />
                 </Tooltip>
               )}
             </div>
@@ -227,9 +232,5 @@ function EarTrainingDisplay({ content }) {
     </div>
   );
 }
-
-EarTrainingDisplay.propTypes = {
-  ...sectionDisplayProps
-};
 
 export default EarTrainingDisplay;

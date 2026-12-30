@@ -23,7 +23,8 @@ export const COLLAPSIBLE_COLOR = {
 
 export type CollapsibleColor = (typeof COLLAPSIBLE_COLOR)[keyof typeof COLLAPSIBLE_COLOR];
 
-const SURFACE_CLASSES: Record<CollapsibleColor, string> = {
+// Border and background in the color (the music accentuation's editor shows them as choices)
+export const COLLAPSIBLE_SURFACE_CLASSES: Record<CollapsibleColor, string> = {
   red: 'border-(--oma-banner-red-border) bg-(--oma-banner-red)',
   orange: 'border-(--oma-banner-orange-border) bg-(--oma-banner-orange)',
   pink: 'border-(--oma-banner-pink-border) bg-(--oma-banner-pink)',
@@ -93,7 +94,7 @@ export default function Collapsible({
         ? [
             'rounded-md',
             blockContent ? 'block' : 'grid grid-flow-col items-center [justify-content:start] gap-content',
-            color ? SURFACE_CLASSES[color] : DEFAULT_SURFACE_CLASSES
+            color ? COLLAPSIBLE_SURFACE_CLASSES[color] : DEFAULT_SURFACE_CLASSES
           ]
         : ['rounded-b-md border-t-0', color && colorContentBorder ? BORDER_CLASSES[color] : 'border-border-light']
     );
@@ -108,7 +109,7 @@ export default function Collapsible({
 
   const headerClasses = cn(
     'grid grid-flow-col grid-cols-[auto_1fr_auto] items-center gap-control-wide overflow-x-hidden rounded-md border px-4 py-3 text-foreground no-underline',
-    color ? SURFACE_CLASSES[color] : DEFAULT_SURFACE_CLASSES,
+    color ? COLLAPSIBLE_SURFACE_CLASSES[color] : DEFAULT_SURFACE_CLASSES,
     (isExpanded || (!isCollapsible && title)) && 'rounded-b-none'
   );
 

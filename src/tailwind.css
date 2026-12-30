@@ -37,17 +37,14 @@
 @import './components/pages/browser-not-supported.css';
 
 /* The plugins, in the order of the plugin glob of the LESS build */
-@import './plugins/abc-notation/abc-notation.css';
 @import './plugins/charts/charts.css';
 @import './plugins/combined-multitrack-media/combined-multitrack-media.css';
-@import './plugins/ear-training/ear-training.css';
 @import './plugins/embedded-html/embedded-html.css';
 @import './plugins/flipbook/flipbook.css';
 @import './plugins/gap-genius/gap-genius.css';
 @import './plugins/interactive-media/interactive-media.css';
 @import './plugins/media-analysis/media-analysis.css';
 @import './plugins/mei-studio/mei-studio.css';
-@import './plugins/music-accentuation/music-accentuation.css';
 @import './plugins/music-mapping/music-mapping.css';
 @import './plugins/orchestration-assistant/orchestration-assistant.css';
 @import './plugins/piano/piano.css';
@@ -56,9 +53,9 @@
 
 /* The files that use Tailwind's classes */
 @source './common/github-flavored-markdown.js';
-@source './components/abc-input.jsx';
-@source './components/abc-notation.jsx';
-@source './components/abc-player.jsx';
+@source './components/abc-input.tsx';
+@source './components/abc-notation.tsx';
+@source './components/abc-player.tsx';
 @source './components/action-button.tsx';
 @source './components/admin/admin-settings-tab.jsx';
 @source './components/admin/dashboard-help-links-settings.jsx';
@@ -289,7 +286,7 @@
 @source './components/user-role-info.tsx';
 @source './components/user-steps-form.jsx';
 @source './components/utility-classes.ts';
-@source './plugins/abc-notation/abc-notation-display.jsx';
+@source './plugins/abc-notation/abc-notation-display.tsx';
 @source './plugins/audio-waveform/audio-waveform-display.jsx';
 @source './plugins/audio-waveform/audio-waveform-generator-dialog.jsx';
 @source './plugins/audio/audio-display.jsx';
@@ -305,8 +302,8 @@
 @source './plugins/combined-multitrack-media/combined-multitrack-media-editor.jsx';
 @source './plugins/diagram-net/diagram-net-display.tsx';
 @source './plugins/diagram-net/diagram-net-editor.tsx';
-@source './plugins/ear-training/ear-training-display.jsx';
-@source './plugins/ear-training/ear-training-editor.jsx';
+@source './plugins/ear-training/ear-training-display.tsx';
+@source './plugins/ear-training/ear-training-editor.tsx';
 @source './plugins/embedded-html/embedded-html-display.jsx';
 @source './plugins/embedded-html/embedded-html-editor.jsx';
 @source './plugins/file-upload-field/file-upload-field-display.tsx';
@@ -345,12 +342,12 @@
 @source './plugins/mei-studio/mei-studio-voice-tools.jsx';
 @source './plugins/multitrack-media/multitrack-media-display.jsx';
 @source './plugins/multitrack-media/multitrack-media-editor.jsx';
-@source './plugins/music-accentuation/music-accentuation-editor.jsx';
+@source './plugins/music-accentuation/music-accentuation-editor.tsx';
 @source './plugins/music-mapping/Card.jsx';
 @source './plugins/music-mapping/custom-item-panel.jsx';
 @source './plugins/music-mapping/music-mapping-display.jsx';
 @source './plugins/music-mapping/music-mapping-editor.jsx';
-@source './plugins/music-xml-viewer/music-xml-viewer-display.jsx';
+@source './plugins/music-xml-viewer/music-xml-viewer-display.tsx';
 @source './plugins/orchestration-assistant/components/instrument-entry.jsx';
 @source './plugins/orchestration-assistant/orchestration-assistant-display.jsx';
 @source './plugins/pdf-viewer/pdf-viewer-display.tsx';

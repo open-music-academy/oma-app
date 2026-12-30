@@ -5,36 +5,38 @@ import UrlInput from '../../components/url-input.tsx';
 import StepSlider from '../../components/step-slider.tsx';
 import MarkdownInput from '../../components/markdown-input.tsx';
 import { ensureAreExcluded } from '../../utils/array-utils.js';
-import { MAX_ZOOM_VALUE, MIN_ZOOM_VALUE } from './constants.js';
-import { sectionEditorProps } from '../../ui/default-prop-types.js';
+import { MAX_ZOOM_VALUE, MIN_ZOOM_VALUE } from './constants.ts';
 import ObjectWidthSlider from '../../components/object-width-slider.tsx';
 import { usePercentageFormat } from '../../components/locale-context.jsx';
 import { SOURCE_TYPE } from '../../domain/constants.js';
 import { Form, FormItem } from '../../components/form.tsx';
+import type { SectionEditorProps } from '../plugin-types.ts';
+import type { MusicXmlViewerContent } from './music-xml-viewer-info.tsx';
+import type { ChangeEvent } from 'react';
 
-function MusicXmlViewerEditor({ content, onContentChanged }) {
+function MusicXmlViewerEditor({ content, onContentChanged }: SectionEditorProps<MusicXmlViewerContent>) {
   const { t } = useTranslation('musicXmlViewer');
   const percentageFormatter = usePercentageFormat();
 
   const { sourceUrl, zoom, width, caption } = content;
 
-  const triggerContentChanged = newContentValues => {
+  const triggerContentChanged = (newContentValues: Partial<MusicXmlViewerContent>) => {
     onContentChanged({ ...content, ...newContentValues });
   };
 
-  const handleSourceUrlChange = value => {
+  const handleSourceUrlChange = (value: string) => {
     triggerContentChanged({ sourceUrl: value });
   };
 
-  const handleZoomChange = newValue => {
+  const handleZoomChange = (newValue: number) => {
     triggerContentChanged({ zoom: newValue });
   };
 
-  const handleWidthChange = newValue => {
+  const handleWidthChange = (newValue: number) => {
     triggerContentChanged({ width: newValue });
   };
 
-  const handleCaptionChange = event => {
+  const handleCaptionChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     triggerContentChanged({ caption: event.target.value });
   };
 
@@ -44,7 +46,7 @@ function MusicXmlViewerEditor({ content, onContentChanged }) {
   ]);
 
   return (
-    <div className="MusicXmlViewerEditor">
+    <div>
       <Form layout="horizontal" labelAlign="left">
         <FormItem columns="editor" label={t('common:url')}>
           <UrlInput value={sourceUrl} onChange={handleSourceUrlChange} allowedSourceTypes={allowedSourceTypes} />
@@ -71,9 +73,5 @@ function MusicXmlViewerEditor({ content, onContentChanged }) {
     </div>
   );
 }
-
-MusicXmlViewerEditor.propTypes = {
-  ...sectionEditorProps
-};
 
 export default MusicXmlViewerEditor;

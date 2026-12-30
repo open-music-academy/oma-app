@@ -1,5 +1,4 @@
 import abcjs from 'abcjs';
-import PropTypes from 'prop-types';
 import Logger from '../common/logger.js';
 import slugify from '@sindresorhus/slugify';
 import { useTranslation } from 'react-i18next';
@@ -12,6 +11,7 @@ import { useRunningAudioContext } from './media-player/media-hooks.js';
 import MediaPlayerProgressBar from './media-player/media-player-progress-bar.jsx';
 import { hasMoreWordCharactersThanNonWordCharacters } from '../utils/string-utils.js';
 import MediaPlayerControls, { MEDIA_PLAYER_CONTROLS_STATE } from './media-player/media-player-controls.jsx';
+import type { TuneObjectArray } from 'abcjs';
 
 const logger = new Logger(import.meta.url);
 
@@ -20,9 +20,9 @@ const synthOptions = {
   soundFontUrl: 'https://educandu.github.io/abcjs-soundfonts/FluidR3_Salamander_GM'
 };
 
-const registerUrlForDisposal = url => url && setTimeout(() => URL.revokeObjectURL(url), 1000);
+const registerUrlForDisposal = (url: string | null) => url && setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-const createDownloadFileName = renderResult => {
+const createDownloadFileName = (renderResult: TuneObjectArray | null) => {
   const songTitleBaseName = slugify(renderResult?.[0]?.metaText?.title || '');
   return songTitleBaseName.length > 3
     && songTitleBaseName.length < 100
@@ -31,14 +31,21 @@ const createDownloadFileName = renderResult => {
     : 'generated-audio.wav';
 };
 
-const hasMusic = renderResult => !!renderResult?.[0].lines.length;
+const hasMusic = (renderResult: TuneObjectArray | null): renderResult is TuneObjectArray =>
+  !!renderResult?.[0].lines.length;
 
-function AbcPlayer({ renderResult = null, initialVolume = 1 }) {
+type AbcPlayerProps = {
+  // What AbcNotation's onRender gives
+  renderResult?: TuneObjectArray | null;
+  initialVolume?: number;
+};
+
+function AbcPlayer({ renderResult = null, initialVolume = 1 }: AbcPlayerProps) {
   const { t } = useTranslation();
   const isMounted = useIsMounted();
-  const mediaPlayerRef = useRef(null);
-  const lastRenderResult = useRef(null);
-  const [soundUrl, setSoundUrl] = useState(null);
+  const mediaPlayerRef = useRef<{ play: () => void }>(null);
+  const lastRenderResult = useRef<TuneObjectArray | null>(null);
+  const [soundUrl, setSoundUrl] = useState<string | null>(null);
   const [shouldPlayAfterRendering, setShouldPlayAfterRendering] = useState(false);
   const [runningAudioContext, createRunningAudioContext] = useRunningAudioContext();
   const [downloadFileName, setDownloadTitle] = useState(createDownloadFileName(renderResult));
@@ -75,7 +82,7 @@ function AbcPlayer({ renderResult = null, initialVolume = 1 }) {
           setDownloadTitle(createDownloadFileName(renderResult));
         }
       } catch (error) {
-        handleError({ message: error.message, error, logger, t });
+        handleError({ message: (error as Error).message, error, logger, t });
       }
     })();
   }, [renderResult, runningAudioContext, isMounted, t]);
@@ -87,7 +94,7 @@ function AbcPlayer({ renderResult = null, initialVolume = 1 }) {
 
   const handleMediaPlayerDuration = () => {
     if (shouldPlayAfterRendering) {
-      setTimeout(() => mediaPlayerRef.current.play(), 0);
+      setTimeout(() => mediaPlayerRef.current?.play(), 0);
     }
     setShouldPlayAfterRendering(false);
   };
@@ -105,7 +112,7 @@ function AbcPlayer({ renderResult = null, initialVolume = 1 }) {
 
   if (controlsState) {
     return (
-      <div className="AbcPlayer">
+      <div>
         <div className="rounded-md bg-background-light p-[15px]">
           <MediaPlayerProgressBar disabled />
           <MediaPlayerControls
@@ -122,7 +129,7 @@ function AbcPlayer({ renderResult = null, initialVolume = 1 }) {
   }
 
   return (
-    <div className="AbcPlayer">
+    <div>
       <MediaPlayer
         allowLoop
         allowDownload
@@ -137,10 +144,5 @@ function AbcPlayer({ renderResult = null, initialVolume = 1 }) {
     </div>
   );
 }
-
-AbcPlayer.propTypes = {
-  renderResult: PropTypes.arrayOf(PropTypes.object),
-  initialVolume: PropTypes.number
-};
 
 export default AbcPlayer;

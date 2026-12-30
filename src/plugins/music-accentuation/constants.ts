@@ -2,7 +2,7 @@ export const BEHAVIOR = {
   static: 'static',
   expandable: 'expandable',
   collapsible: 'collapsible'
-};
+} as const;
 
 export const ICON = {
   assignment: 'assignment',
@@ -15,7 +15,7 @@ export const ICON = {
   research: 'research',
   rhythm: 'rhythm',
   standardSolution: 'standard-solution'
-};
+} as const;
 
 export const COLOR_SCHEME = {
   red: 'red',
@@ -26,4 +26,4 @@ export const COLOR_SCHEME = {
   green: 'green',
   khaki: 'khaki',
   blue: 'blue'
-};
+} as const;

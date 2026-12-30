@@ -1,10 +1,9 @@
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import React, { useRef } from 'react';
 import Logger from '../common/logger.js';
 import { Dropdown } from './dropdown.tsx';
 import { Tooltip } from './tooltip.tsx';
-import AbcNotation from './abc-notation.jsx';
+import AbcNotation from './abc-notation.tsx';
 import reactDropzoneNs from 'react-dropzone';
 import { useTranslation } from 'react-i18next';
 import InputAndPreview from './input-and-preview.tsx';
@@ -14,6 +13,9 @@ import NeverScrollingTextArea from './never-scrolling-text-area.tsx';
 import { convertMusicXmlToAbc, transposeAbc } from '../utils/abc-tools/index.js';
 import { IconArrowsDownUp, IconSourceCode, IconTool } from './icons/icons.tsx';
 import { noop } from '../utils/noop.ts';
+import type { ChangeEvent } from 'react';
+import type { DropzoneRef } from 'react-dropzone';
+import type { DebouncedInputApi } from './debounced-input.tsx';
 
 const ReactDropzone = reactDropzoneNs.default || reactDropzoneNs;
 
@@ -21,14 +23,31 @@ const logger = new Logger(import.meta.url);
 
 const TRANSPOSITION_HALF_STEPS = [6, 5, 4, 3, 2, 1, -1, -2, -3, -4, -5, -6];
 
-function AbcInput({ value = '', minRows = 6, disabled = false, debounced = false, onChange = noop, ...rest }) {
-  const dropzoneRef = useRef(null);
-  const inputContainerRef = useRef(null);
-  const { t } = useTranslation('abcInput');
-  const debouncedInputApiRef = useRef(null);
+type AbcInputProps = {
+  value?: string;
+  minRows?: number;
+  disabled?: boolean;
+  debounced?: boolean;
+  onChange?: (event: ChangeEvent<HTMLTextAreaElement>) => void;
+  id?: string;
+  [key: `aria-${string}`]: unknown;
+};
 
-  const replaceValueAndFlush = newValue => {
-    const input = inputContainerRef.current.querySelector('textarea');
+function AbcInput({
+  value = '',
+  minRows = 6,
+  disabled = false,
+  debounced = false,
+  onChange = noop,
+  ...rest
+}: AbcInputProps) {
+  const dropzoneRef = useRef<DropzoneRef>(null);
+  const inputContainerRef = useRef<HTMLDivElement>(null);
+  const { t } = useTranslation('abcInput');
+  const debouncedInputApiRef = useRef<DebouncedInputApi | null>(null);
+
+  const replaceValueAndFlush = (newValue: string) => {
+    const input = inputContainerRef.current?.querySelector('textarea') as HTMLTextAreaElement;
     input.focus();
     input.setRangeText(newValue, 0, input.value.length, 'end');
     input.dispatchEvent(new Event('change', { bubbles: true, cancelable: true }));
@@ -36,28 +55,28 @@ function AbcInput({ value = '', minRows = 6, disabled = false, debounced = false
   };
 
   const importMusicXml = () => {
-    dropzoneRef.current.open();
+    dropzoneRef.current?.open();
   };
 
-  const transpose = halfSteps => {
+  const transpose = (halfSteps: number) => {
     try {
       const newValue = transposeAbc(value, halfSteps);
       replaceValueAndFlush(newValue);
     } catch (error) {
-      handleError({ message: error.message, error, logger, t });
+      handleError({ message: (error as Error).message, error, logger, t });
     }
   };
 
-  const handleMusixXmlFileSelect = async fs => {
+  const handleMusixXmlFileSelect = async (fs: File[]) => {
     if (!fs.length) {
       return;
     }
 
     try {
-      const xmlString = await new Promise((resolve, reject) => {
+      const xmlString = await new Promise<string>((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = event => resolve(event.target.result);
-        reader.onerror = event => reject(event.target.error);
+        reader.onload = () => resolve(reader.result as string);
+        reader.onerror = () => reject(reader.error);
         reader.readAsText(fs[0]);
       });
 
@@ -67,11 +86,11 @@ function AbcInput({ value = '', minRows = 6, disabled = false, debounced = false
         handleWarning({ message: warningMessage, logger, t });
       }
     } catch (error) {
-      handleError({ message: error.message, error, logger, t });
+      handleError({ message: (error as Error).message, error, logger, t });
     }
   };
 
-  const handleToolsItemClick = key => {
+  const handleToolsItemClick = (key: string) => {
     if (key === 'import-music-xml') {
       importMusicXml();
     } else {
@@ -125,7 +144,6 @@ function AbcInput({ value = '', minRows = 6, disabled = false, debounced = false
         minRows={minRows}
         disabled={disabled}
         debounced={debounced}
-        className="AbcInput-textarea"
         debouncedApiRef={debouncedInputApiRef}
         onChange={onChange}
       />
@@ -145,7 +163,7 @@ function AbcInput({ value = '', minRows = 6, disabled = false, debounced = false
   );
 
   return (
-    <div className="AbcInput grid">
+    <div className="grid">
       <InputAndPreview input={renderInput()} preview={renderPreview()} />
       <ReactDropzone ref={dropzoneRef} onDrop={handleMusixXmlFileSelect} noKeyboard noClick>
         {({ getRootProps, getInputProps }) => (
@@ -157,13 +175,5 @@ function AbcInput({ value = '', minRows = 6, disabled = false, debounced = false
     </div>
   );
 }
-
-AbcInput.propTypes = {
-  disabled: PropTypes.bool,
-  debounced: PropTypes.bool,
-  minRows: PropTypes.number,
-  onChange: PropTypes.func,
-  value: PropTypes.string
-};
 
 export default AbcInput;

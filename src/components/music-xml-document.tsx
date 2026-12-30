@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import { useIsMounted } from '../ui/hooks.js';
 import React, { useEffect, useRef } from 'react';
 import { useService } from './container-context.js';
@@ -12,19 +11,24 @@ const osmdOptions = {
   drawTitle: true
 };
 
-function MusicXmlDocument({ url = null, zoom = 1 }) {
-  const osmd = useRef(null);
-  const divRef = useRef(null);
+type MusicXmlDocumentProps = {
+  url?: string | null;
+  zoom?: number;
+};
+
+function MusicXmlDocument({ url = null, zoom = 1 }: MusicXmlDocumentProps) {
+  const osmd = useRef<InstanceType<typeof OpenSheetMusicDisplay> | null>(null);
+  const divRef = useRef<HTMLDivElement>(null);
   const isMounted = useIsMounted();
-  const lastLoadedUrl = useRef(null);
-  const httpClient = useService(HttpClient);
+  const lastLoadedUrl = useRef<string | null>(null);
+  const httpClient = useService(HttpClient) as HttpClient;
   const hasRenderedAtLeastOnce = useRef(false);
 
   useEffect(() => {
     (async () => {
       let currentOsmd = osmd.current;
       if (!currentOsmd) {
-        currentOsmd = new OpenSheetMusicDisplay(divRef.current, osmdOptions);
+        currentOsmd = new OpenSheetMusicDisplay(divRef.current as HTMLDivElement, osmdOptions);
         osmd.current = currentOsmd;
       }
 
@@ -38,10 +42,10 @@ function MusicXmlDocument({ url = null, zoom = 1 }) {
           const fileHeader = await blob.slice(0, 2).text();
           const isCompressed = fileHeader === 'PK';
 
-          const xmlDoc = await new Promise((resolve, reject) => {
+          const xmlDoc = await new Promise<string>((resolve, reject) => {
             const reader = new FileReader();
-            reader.onload = event => resolve(event.target.result);
-            reader.onerror = event => reject(event.target.error);
+            reader.onload = () => resolve(reader.result as string);
+            reader.onerror = () => reject(reader.error);
             isCompressed ? reader.readAsBinaryString(blob) : reader.readAsText(blob);
           });
 
@@ -49,7 +53,7 @@ function MusicXmlDocument({ url = null, zoom = 1 }) {
             await currentOsmd.load(xmlDoc);
           } catch (error) {
             // Another score was loaded in the meantime, which is rendered by its own call
-            if (error.name === 'AbortError') {
+            if ((error as Error).name === 'AbortError') {
               return;
             }
             throw error;
@@ -68,10 +72,5 @@ function MusicXmlDocument({ url = null, zoom = 1 }) {
 
   return <div ref={divRef} />;
 }
-
-MusicXmlDocument.propTypes = {
-  url: PropTypes.string,
-  zoom: PropTypes.number
-};
 
 export default MusicXmlDocument;
