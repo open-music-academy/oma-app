@@ -159,6 +159,19 @@ export async function testWatch() {
   await vitest.watch();
 }
 
+// Fast feedback while working: lint, type check and unit tests at the same time; all three report, even if one fails.
+// With paths ("pnpm check src/plugins/charts"), only the specs there run. Vitest's own selection (--changed) is no
+// help: most specs import the whole server, so finding and running the affected ones takes longer than running all.
+export async function check() {
+  await mongoTestUp();
+  const paths = process.argv.slice(3).filter(arg => !arg.startsWith('-'));
+  const results = await Promise.allSettled([lint(), typecheck(), vitest.run(...paths)]);
+  const failedNames = ['lint', 'type check', 'unit tests'].filter((_, index) => results[index].status === 'rejected');
+  if (failedNames.length) {
+    throw new Error(`Failed: ${failedNames.join(', ')} (see the output above)`);
+  }
+}
+
 // The translations of all src/**/*.yml files, merged into one file that the server reads at startup
 // All translations in one file for the server, and a file with a hashed name for each language for the browser
 export async function buildTranslations() {

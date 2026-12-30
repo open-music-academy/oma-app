@@ -10,6 +10,10 @@ export const vitest = {
   coverage(...args) {
     return runVitest('run', '--coverage', ...args);
   },
+  // Without coverage; arguments are paths of specs or folders (default: all specs)
+  run(...args) {
+    return runVitest('run', '--passWithNoTests', ...args);
+  },
   watch(...args) {
     return runVitest('watch', ...args);
   }
