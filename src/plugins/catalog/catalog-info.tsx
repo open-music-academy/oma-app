@@ -1,7 +1,6 @@
 import React from 'react';
 import CatalogIcon from './catalog-icon.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
-import CatalogDisplay from './catalog-display.tsx';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import { createDefaultContent, validateContent } from './catalog-utils.ts';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
@@ -34,7 +33,7 @@ export default class Catalog implements PluginInfo<CatalogContent> {
   }
 
   async resolveDisplayComponent() {
-    return await Promise.resolve(CatalogDisplay);
+    return (await import('./catalog-display.tsx')).default;
   }
 
   async resolveEditorComponent() {

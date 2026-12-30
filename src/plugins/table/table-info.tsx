@@ -1,7 +1,6 @@
 import * as z from 'zod';
 import React from 'react';
 import TableIcon from './table-icon.tsx';
-import TableDisplay from './table-display.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
@@ -59,7 +58,7 @@ class TableInfo implements PluginInfo<TableContent> {
   }
 
   async resolveDisplayComponent() {
-    return await Promise.resolve(TableDisplay);
+    return (await import('./table-display.tsx')).default;
   }
 
   async resolveEditorComponent() {

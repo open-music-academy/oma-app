@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { exportChaptersToCsv, importChaptersFromCsv } from './media-analysis-utils.ts';
+import { exportChaptersToCsv, importChaptersFromCsv } from './media-analysis-csv.ts';
 
-describe('media-analysis-utils', () => {
+describe('media-analysis-csv', () => {
   describe('exportChaptersToCsv', () => {
     it('exports the chapters correctly', () => {
       const chapters = [

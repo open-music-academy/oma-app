@@ -3,7 +3,6 @@ import React from 'react';
 import { BEHAVIOR, INTENT } from './constants.ts';
 import cloneDeep from '../../utils/clone-deep.js';
 import AnnotationIcon from './annotation-icon.tsx';
-import AnnotationDisplay from './annotation-display.tsx';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
@@ -45,7 +44,7 @@ class AnnotationInfo implements PluginInfo<AnnotationContent> {
   }
 
   async resolveDisplayComponent() {
-    return await Promise.resolve(AnnotationDisplay);
+    return (await import('./annotation-display.tsx')).default;
   }
 
   async resolveEditorComponent() {

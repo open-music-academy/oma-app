@@ -2,7 +2,6 @@ import * as z from 'zod';
 import React from 'react';
 import SeparatorIcon from './separator-icon.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
-import SeparatorDisplay from './separator-display.tsx';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import { COLOR_INTENSITY, TITLE_POSITION } from './constants.ts';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
@@ -44,7 +43,7 @@ class SeparatorInfo implements PluginInfo<SeparatorContent> {
   }
 
   async resolveDisplayComponent() {
-    return await Promise.resolve(SeparatorDisplay);
+    return (await import('./separator-display.tsx')).default;
   }
 
   async resolveEditorComponent() {

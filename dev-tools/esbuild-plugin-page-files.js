@@ -2,6 +2,7 @@ import path from 'node:path';
 import { promises as fs } from 'node:fs';
 
 const PAGE_FILE_PATTERN = /^src\/components\/pages\/([a-z-]+)\.[jt]sx$/;
+const PLUGIN_DISPLAY_FILE_PATTERN = /^src\/plugins\/([a-z-]+)\/\1-display\.[jt]sx$/;
 
 // All files that load with the given ones: their static imports, and the imports of those
 function collectStaticImports(outputs, fileNames) {
@@ -21,9 +22,9 @@ function collectStaticImports(outputs, fileNames) {
   return [...collected];
 }
 
-// Writes a JSON file with the files that each page needs, by page name: the client entry, the page's chunk and
-// everything they import statically. The server preloads them, so that the browser does not find them one after
-// the other. Runs after every build, also in watch mode. Needs `metafile: true`.
+// Writes a JSON file with the files that each page and each plugin's display need, by page name and by the name of the
+// plugin's folder: the chunk (for pages also the client entry) and everything it imports statically. The server
+// preloads them, so that the browser does not find them one after the other. Runs after every build, also in watch mode. Needs `metafile: true`.
 export function pageFilesPlugin({ outputFile }) {
   return {
     name: 'page-files',
@@ -35,15 +36,20 @@ export function pageFilesPlugin({ outputFile }) {
         const { outputs } = metafile;
         const entries = Object.entries(outputs).filter(([, { entryPoint }]) => entryPoint);
         const [mainFileName] = entries.find(([, { entryPoint }]) => entryPoint === 'src/main.js');
-        const pageFiles = Object.fromEntries(
-          entries
-            .map(([fileName, { entryPoint }]) => [PAGE_FILE_PATTERN.exec(entryPoint)?.[1], fileName])
-            .filter(([pageName]) => pageName)
-            .map(([pageName, fileName]) => [
-              pageName,
-              collectStaticImports(outputs, [mainFileName, fileName]).map(name => path.basename(name))
-            ])
-        );
+        const collectByName = (pattern, additionalFileNames) =>
+          Object.fromEntries(
+            entries
+              .map(([fileName, { entryPoint }]) => [pattern.exec(entryPoint)?.[1], fileName])
+              .filter(([name]) => name)
+              .map(([name, fileName]) => [
+                name,
+                collectStaticImports(outputs, [...additionalFileNames, fileName]).map(file => path.basename(file))
+              ])
+          );
+        const pageFiles = {
+          pages: collectByName(PAGE_FILE_PATTERN, [mainFileName]),
+          pluginDisplays: collectByName(PLUGIN_DISPLAY_FILE_PATTERN, [])
+        };
         await fs.writeFile(outputFile, JSON.stringify(pageFiles), 'utf8');
       });
     }

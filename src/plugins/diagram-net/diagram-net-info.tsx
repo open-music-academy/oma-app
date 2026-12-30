@@ -3,7 +3,6 @@ import React from 'react';
 import cloneDeep from '../../utils/clone-deep.js';
 import DiagramNetIcon from './diagram-net-icon.tsx';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
-import DiagramNetDisplay from './diagram-net-display.tsx';
 import { validate } from '../../domain/validation.ts';
 import type { TFunction } from 'i18next';
 import type { PluginInfo } from '../plugin-types.ts';
@@ -32,7 +31,7 @@ class DiagramNetInfo implements PluginInfo<DiagramNetContent> {
   }
 
   async resolveDisplayComponent() {
-    return await Promise.resolve(DiagramNetDisplay);
+    return (await import('./diagram-net-display.tsx')).default;
   }
 
   async resolveEditorComponent() {

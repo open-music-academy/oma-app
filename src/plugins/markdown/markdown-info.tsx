@@ -2,7 +2,6 @@ import * as z from 'zod';
 import React from 'react';
 import MarkdownIcon from './markdown-icon.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
-import MarkdownDisplay from './markdown-display.tsx';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import { couldAccessUrlFromRoom } from '../../utils/source-utils.ts';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
@@ -41,7 +40,7 @@ class MarkdownInfo implements PluginInfo<MarkdownContent> {
   }
 
   async resolveDisplayComponent() {
-    return await Promise.resolve(MarkdownDisplay);
+    return (await import('./markdown-display.tsx')).default;
   }
 
   async resolveEditorComponent() {

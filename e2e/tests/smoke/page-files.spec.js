@@ -1,4 +1,8 @@
-import { test, expect } from '../../support/test.js';
+import { docUrl } from '../../support/urls.js';
+import { apiClientFor } from '../../support/actors.js';
+import { test, expect, getFixture } from '../../support/test.js';
+import { createPublicDocument } from '../../support/documents.js';
+import { pluginSections } from '../../fixture/plugins/contents.js';
 
 // Every page loads only its own code, and the server names all of it in the HTML (modulepreload), so that the
 // browser does not find the files one after the other.
@@ -25,5 +29,14 @@ test.describe('Smoke: files of a page', () => {
     const search = await loadedScripts(page, '/search?query=e2e');
     expect(search.preloaded.filter(file => !login.preloaded.includes(file))).not.toEqual([]);
     expect(login.preloaded.filter(file => !search.preloaded.includes(file))).not.toEqual([]);
+  });
+
+  test('a document also preloads the plugins it uses', async ({ page }) => {
+    const fixture = getFixture();
+    const sections = pluginSections(fixture, 'musikisum/educandu-plugin-charts');
+    const doc = await createPublicDocument(await apiClientFor(fixture.users.editor), { sections });
+    const { loaded, preloaded } = await loadedScripts(page, docUrl(doc));
+    expect(preloaded.some(file => file.startsWith('/charts-display-'))).toBe(true);
+    expect([...new Set(loaded)].sort()).toEqual([...preloaded].sort());
   });
 });

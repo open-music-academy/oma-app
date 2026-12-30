@@ -26,7 +26,8 @@ import { IconTableDown, IconTableImport } from '../../components/icons/icons.tsx
 import { formatMediaPosition, shouldDisableVideo } from '../../utils/media-utils.js';
 import PlayerSettingsEditor from '../../components/media-player/player-settings-editor.tsx';
 import TimecodeFineTunningInput from '../../components/media-player/timecode-fine-tunning-input.tsx';
-import { createDefaultChapter, exportChaptersToCsv, importChaptersFromCsv } from './media-analysis-utils.ts';
+import { createDefaultChapter } from './media-analysis-utils.ts';
+import { exportChaptersToCsv, importChaptersFromCsv } from './media-analysis-csv.ts';
 import { Form, FormItem } from '../../components/form.tsx';
 import type { SectionEditorProps } from '../plugin-types.ts';
 import type { MediaAnalysisContent } from './media-analysis-utils.ts';

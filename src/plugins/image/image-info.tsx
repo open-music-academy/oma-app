@@ -1,7 +1,6 @@
 import * as z from 'zod';
 import React from 'react';
 import ImageIcon from './image-icon.tsx';
-import ImageDisplay from './image-display.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
@@ -65,7 +64,7 @@ class ImageInfo implements PluginInfo<ImageContent> {
   }
 
   async resolveDisplayComponent() {
-    return await Promise.resolve(ImageDisplay);
+    return (await import('./image-display.tsx')).default;
   }
 
   async resolveEditorComponent() {

@@ -1,7 +1,6 @@
 import * as z from 'zod';
 import React from 'react';
 import AudioIcon from './audio-icon.tsx';
-import AudioDisplay from './audio-display.tsx';
 import cloneDeep from '../../utils/clone-deep.js';
 import { PLUGIN_GROUP } from '../../domain/constants.js';
 import GithubFlavoredMarkdown from '../../common/github-flavored-markdown.js';
@@ -44,7 +43,7 @@ class AudioInfo implements PluginInfo<AudioContent> {
   }
 
   async resolveDisplayComponent() {
-    return await Promise.resolve(AudioDisplay);
+    return (await import('./audio-display.tsx')).default;
   }
 
   async resolveEditorComponent() {
