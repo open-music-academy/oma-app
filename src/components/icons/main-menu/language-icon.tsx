@@ -1,7 +1,8 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
+import type { IconSvgProps } from '../icon.tsx';
 
-export function LanguageIconComponent(props) {
+export function LanguageIconComponent(props: IconSvgProps) {
   return (
     <svg height="1em" style={{ enableBackground: 'new 0 0 1000 1000' }} width="1em" viewBox="0 0 1000 1000" {...props}>
       <ellipse
@@ -44,7 +45,7 @@ export function LanguageIconComponent(props) {
   );
 }
 
-function LanguageIcon(props) {
+function LanguageIcon(props: IconSvgProps) {
   return <Icon component={LanguageIconComponent} {...props} />;
 }
 

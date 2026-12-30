@@ -1,7 +1,8 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
+import type { IconSvgProps } from '../icon.tsx';
 
-export function MarkdownIconComponent(props) {
+export function MarkdownIconComponent(props: IconSvgProps) {
   return (
     <svg viewBox="0 0 1000 1000" width="1em" height="1em" {...props}>
       <path
@@ -13,7 +14,7 @@ export function MarkdownIconComponent(props) {
   );
 }
 
-function MarkdownIcon(props) {
+function MarkdownIcon(props: IconSvgProps) {
   return <Icon component={MarkdownIconComponent} {...props} />;
 }
 

@@ -1,7 +1,8 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
+import type { IconSvgProps } from '../icon.tsx';
 
-export function MenuIconComponent(props) {
+export function MenuIconComponent(props: IconSvgProps) {
   return (
     <svg
       height="1.5em"
@@ -18,7 +19,7 @@ export function MenuIconComponent(props) {
   );
 }
 
-function MenuIcon(props) {
+function MenuIcon(props: IconSvgProps) {
   return <Icon component={MenuIconComponent} {...props} />;
 }
 

@@ -1,7 +1,8 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
+import type { IconSvgProps } from '../icon.tsx';
 
-export function EarTrainingIconComponent(props) {
+export function EarTrainingIconComponent(props: IconSvgProps) {
   return (
     <svg
       width="1em"

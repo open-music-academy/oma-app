@@ -1,7 +1,8 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
+import type { IconSvgProps } from '../icon.tsx';
 
-export function SoloIconComponent(props) {
+export function SoloIconComponent(props: IconSvgProps) {
   return (
     <svg
       height="1.3em"

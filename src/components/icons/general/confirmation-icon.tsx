@@ -1,7 +1,8 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
+import type { IconSvgProps } from '../icon.tsx';
 
-export function ConfirmationIconComponent(props) {
+export function ConfirmationIconComponent(props: IconSvgProps) {
   return (
     <svg
       height="1.2em"
@@ -40,7 +41,7 @@ export function ConfirmationIconComponent(props) {
   );
 }
 
-function ConfirmationIcon(props) {
+function ConfirmationIcon(props: IconSvgProps) {
   return <Icon component={ConfirmationIconComponent} {...props} />;
 }
 

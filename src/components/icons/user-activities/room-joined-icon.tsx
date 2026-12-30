@@ -1,7 +1,8 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
+import type { IconSvgProps } from '../icon.tsx';
 
-export function RoomJoinedIconComponent(props) {
+export function RoomJoinedIconComponent(props: IconSvgProps) {
   return (
     <svg height="1em" style={{ enableBackground: 'new 0 0 1000 1000' }} width="1em" viewBox="0 0 1000 1000" {...props}>
       <path
@@ -53,7 +54,7 @@ export function RoomJoinedIconComponent(props) {
   );
 }
 
-function RoomJoinedIcon(props) {
+function RoomJoinedIcon(props: IconSvgProps) {
   return <Icon component={RoomJoinedIconComponent} {...props} />;
 }
 

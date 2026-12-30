@@ -1,6 +1,7 @@
 import React from 'react';
+import type { IconSvgProps } from '../icon.tsx';
 
-function LineIconComponent(props) {
+function LineIconComponent(props: IconSvgProps) {
   return (
     <svg
       height="1em"

@@ -1,7 +1,8 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
+import type { IconSvgProps } from '../icon.tsx';
 
-export function FilePdfIconComponent(props) {
+export function FilePdfIconComponent(props: IconSvgProps) {
   return (
     <svg height="1em" style={{ enableBackground: 'new 0 0 1000 1000' }} width="1em" viewBox="0 0 1000 1000" {...props}>
       <g style={{ display: 'inline' }}>
@@ -50,7 +51,7 @@ export function FilePdfIconComponent(props) {
   );
 }
 
-function FilePdfIcon(props) {
+function FilePdfIcon(props: IconSvgProps) {
   return <Icon component={FilePdfIconComponent} {...props} />;
 }
 

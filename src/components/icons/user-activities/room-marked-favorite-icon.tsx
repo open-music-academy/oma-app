@@ -1,7 +1,8 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
+import type { IconSvgProps } from '../icon.tsx';
 
-export function RoomMarkedFavoriteIconComponent(props) {
+export function RoomMarkedFavoriteIconComponent(props: IconSvgProps) {
   return (
     <svg width="1em" height="1em" viewBox="0 0 1000 1000" style={{ enableBackground: 'new 0 0 1000 1000' }} {...props}>
       <path
@@ -29,7 +30,7 @@ export function RoomMarkedFavoriteIconComponent(props) {
   );
 }
 
-function RoomMarkedFavoriteIcon(props) {
+function RoomMarkedFavoriteIcon(props: IconSvgProps) {
   return <Icon component={RoomMarkedFavoriteIconComponent} {...props} />;
 }
 

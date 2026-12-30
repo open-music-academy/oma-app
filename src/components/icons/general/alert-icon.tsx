@@ -1,7 +1,8 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
+import type { IconSvgProps } from '../icon.tsx';
 
-export function AlertIconComponent(props) {
+export function AlertIconComponent(props: IconSvgProps) {
   return (
     <svg
       height="1.2em"
@@ -33,7 +34,7 @@ export function AlertIconComponent(props) {
   );
 }
 
-function AlertIcon(props) {
+function AlertIcon(props: IconSvgProps) {
   return <Icon component={AlertIconComponent} {...props} />;
 }
 

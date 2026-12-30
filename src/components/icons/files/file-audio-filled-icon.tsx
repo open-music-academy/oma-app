@@ -1,7 +1,8 @@
 import React from 'react';
 import { Icon } from '../icon.tsx';
+import type { IconSvgProps } from '../icon.tsx';
 
-export function FileAudioFilledIconComponent(props) {
+export function FileAudioFilledIconComponent(props: IconSvgProps) {
   return (
     <svg height="1em" style={{ enableBackground: 'new 0 0 1000 1000' }} width="1em" viewBox="0 0 1000 1000" {...props}>
       <path
@@ -62,7 +63,7 @@ export function FileAudioFilledIconComponent(props) {
   );
 }
 
-function FileAudioFilledIcon(props) {
+function FileAudioFilledIcon(props: IconSvgProps) {
   return <Icon component={FileAudioFilledIconComponent} {...props} />;
 }
 
